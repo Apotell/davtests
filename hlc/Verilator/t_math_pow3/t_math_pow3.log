@@ -1,0 +1,587 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../tests/Verilator +incdir+. -nobuiltin -timescale=1ns/1ns -d ast -d db t_math_pow3.v -mt 0 -d dbstats -d cache -writepp -d db -nostdout -o ${HLC_DIR}/regression/Verilator/t_math_pow3
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/t_math_pow3.v".
+[INF:PA5502] Parsing source file "$Source01/t_math_pow3.v".
+[SNT:PA5508] $Source01/t_math_pow3.v:27:9: Syntax error: no viable alternative at input 'module t (/*AUTOARG*/);\n\n   bit fail;\n\n   // IEEE says for ** the size is L(i).  Thus Icarus Verilog is wrong in sizing some of the below.\n\n   initial begin\n      // NC=67b6cfc1b29a21  VCS=c1b29a20(wrong)   IV=67b6cfc1b29a21  Verilator=67b6cfc1b29a21\n      $display("15 ** 14    = %0x  expect 67b6cfc1b29a21", 64'b1111 ** 64'b1110);\n      // NC=1   VCS=0  IV=0   Verilator=1 (wrong,fixed)\n      $display("15 **-4'sd2 = %0x expect 0 (per IEEE negative power)", ((-4'd1 ** -4'sd2)));\n      // NC=1   VCS=0  IV=67b6cfc1b29a21(wrong)  Verilator=1\n      $display("15 ** 14    = %0x expect 1 (LSB 4-bits of 67b6cfc1b29a21)", ((-4'd1 ** -4'd2)));\n      // NC=1   VCS=0  IV=67b6cfc1b29a21(wrong)  Verilator=1\n      $display("15 ** 14    = %0x expect 1 (LSB 4-bits of 67b6cfc1b29a21)", ((4'd15 ** 4'd14)));\n      // NC=8765432187654321  VCS=8765432187654000(wrong) IV=8765432187654321   Verilator=8765432187654321\n      $display("64'big ** 1 = %0x  expect %0x", 64'h8765432187654321 ** 1, 64'h8765432187654321);\n      $display("\n");\n\n      do if',
+      do if (((64'b1111 ** 64'b1110)) !== (64'h67b6cfc1b29a21)) begin $write("%%Error: %s:%0d:  got='h%x exp='h%x\n", "$Source01/t_math_pow3.v",27, ((64'b1111 ** 64'b1110)), (64'h67b6cfc1b29a21)); fail=1; end while(0);
+         ^-- $Source01/t_math_pow3.v:27:9:.
+[SNT:PA5508] $Source01/t_math_pow3.v:14:3: Syntax error: mismatched input 'initial' expecting <EOF>,
+   initial begin
+   ^-- $Source01/t_math_pow3.v:14:3:.
+AST_DEBUG_BEGIN
+Count: 76
+LIB: work
+FILE<0>:$Source01/t_math_pow3.v
+n<$Source01/t_math_pow3.v> u<75> t<Top_level_rule> c<1> l<8:1> el<82:10>
+  n<> u<1> t<Null_rule> p<75> s<2> l<8:1> el<8:1>
+  n<// DESCRIPTION: Verilator: Verilog Test module> u<2> t<LINE_COMMENT> p<75> s<3> l<1:1> el<1:47>
+  n<//> u<3> t<LINE_COMMENT> p<75> s<4> l<2:1> el<2:3>
+  n<// This file ONLY is placed into the Public Domain, for any use,> u<4> t<LINE_COMMENT> p<75> s<5> l<3:1> el<3:65>
+  n<// without warranty, 2004 by Wilson Snyder.> u<5> t<LINE_COMMENT> p<75> s<28> l<4:1> el<4:44>
+  n<> u<28> t<Source_text> p<75> c<7> s<29> l<8:1> el<10:13>
+    n<> u<7> t<Description> p<28> c<6> s<9> l<8:1> el<8:1>
+      n<> u<6> t<Module_declaration> p<7> l<8:1> el<8:1>
+    n<> u<9> t<Description> p<28> c<8> s<12> l<8:1> el<8:7>
+      n<> u<8> t<Module_declaration> p<9> l<8:1> el<8:7>
+    n<> u<12> t<Description> p<28> c<11> s<16> l<8:8> el<8:8>
+      n<> u<11> t<Package_item> p<12> c<10> l<8:8> el<8:8>
+        n<> u<10> t<Package_or_generate_item_declaration> p<11> l<8:8> el<8:8>
+    n<> u<16> t<Description> p<28> c<15> s<19> l<8:8> el<8:23>
+      n<> u<15> t<Package_item> p<16> c<13> l<8:8> el<8:23>
+        n<> u<13> t<Package_or_generate_item_declaration> p<15> s<14> l<8:8> el<8:23>
+        n</*AUTOARG*/> u<14> t<BLOCK_COMMENT> p<15> l<8:8> el<8:23>
+    n<> u<19> t<Description> p<28> c<18> s<27> l<8:23> el<8:24>
+      n<> u<18> t<Package_item> p<19> c<17> l<8:23> el<8:24>
+        n<> u<17> t<Package_or_generate_item_declaration> p<18> l<8:23> el<8:24>
+    n<> u<27> t<Description> p<28> c<26> l<10:4> el<10:13>
+      n<> u<26> t<Package_item> p<27> c<25> l<10:4> el<10:13>
+        n<> u<25> t<Package_or_generate_item_declaration> p<26> c<24> l<10:4> el<10:13>
+          n<> u<24> t<Net_declaration> p<25> c<20> l<10:4> el<10:13>
+            n<bit> u<20> t<SIMPLE_IDENTIFIER> p<24> s<23> l<10:4> el<10:7>
+            n<> u<23> t<Net_decl_assignment_list> p<24> c<22> l<10:8> el<10:12>
+              n<> u<22> t<Net_decl_assignment> p<23> c<21> l<10:8> el<10:12>
+                n<fail> u<21> t<SIMPLE_IDENTIFIER> p<22> l<10:8> el<10:12>
+  n<// IEEE says for ** the size is L(i).  Thus Icarus Verilog is wrong in sizing some of the below.> u<29> t<LINE_COMMENT> p<75> s<30> l<12:4> el<12:100>
+  n<// NC=67b6cfc1b29a21  VCS=c1b29a20(wrong)   IV=67b6cfc1b29a21  Verilator=67b6cfc1b29a21> u<30> t<LINE_COMMENT> p<75> s<31> l<15:7> el<15:94>
+  n<// NC=1   VCS=0  IV=0   Verilator=1 (wrong,fixed)> u<31> t<LINE_COMMENT> p<75> s<32> l<17:7> el<17:56>
+  n<// NC=1   VCS=0  IV=67b6cfc1b29a21(wrong)  Verilator=1> u<32> t<LINE_COMMENT> p<75> s<33> l<19:7> el<19:61>
+  n<// NC=1   VCS=0  IV=67b6cfc1b29a21(wrong)  Verilator=1> u<33> t<LINE_COMMENT> p<75> s<34> l<21:7> el<21:61>
+  n<// NC=8765432187654321  VCS=8765432187654000(wrong) IV=8765432187654321   Verilator=8765432187654321> u<34> t<LINE_COMMENT> p<75> s<35> l<23:7> el<23:107>
+  n<//bug730> u<35> t<LINE_COMMENT> p<75> s<36> l<28:43> el<28:51>
+  n<// a**b  (-27)> u<36> t<LINE_COMMENT> p<75> s<37> l<33:46> el<33:60>
+  n<// -1^odd=-1, -1^even=1> u<37> t<LINE_COMMENT> p<75> s<38> l<34:46> el<34:69>
+  n<// -1^odd=-1, -1^even=1> u<38> t<LINE_COMMENT> p<75> s<39> l<35:46> el<35:69>
+  n<// 0> u<39> t<LINE_COMMENT> p<75> s<40> l<36:46> el<36:50>
+  n<// 1> u<40> t<LINE_COMMENT> p<75> s<41> l<37:46> el<37:50>
+  n<// a**b (27)> u<41> t<LINE_COMMENT> p<75> s<42> l<38:46> el<38:58>
+  n<// a**b (27)> u<42> t<LINE_COMMENT> p<75> s<43> l<39:46> el<39:58>
+  n<// a**b (216)> u<43> t<LINE_COMMENT> p<75> s<44> l<40:46> el<40:59>
+  n<// a**b (216)> u<44> t<LINE_COMMENT> p<75> s<45> l<41:46> el<41:59>
+  n<// a**b> u<45> t<LINE_COMMENT> p<75> s<46> l<43:46> el<43:53>
+  n<// -1^odd=-1, -1^even=1> u<46> t<LINE_COMMENT> p<75> s<47> l<44:46> el<44:69>
+  n<// -1^odd=-1, -1^even=1> u<47> t<LINE_COMMENT> p<75> s<48> l<45:46> el<45:69>
+  n<// 0> u<48> t<LINE_COMMENT> p<75> s<49> l<46:46> el<46:50>
+  n<// 1> u<49> t<LINE_COMMENT> p<75> s<50> l<47:47> el<47:51>
+  n<// a**b (27)> u<50> t<LINE_COMMENT> p<75> s<51> l<48:46> el<48:58>
+  n<// a**b (27)> u<51> t<LINE_COMMENT> p<75> s<52> l<49:46> el<49:58>
+  n<// a**b (216)> u<52> t<LINE_COMMENT> p<75> s<53> l<50:46> el<50:59>
+  n<// a**b (216)> u<53> t<LINE_COMMENT> p<75> s<54> l<51:46> el<51:59>
+  n<// a**0 always 1> u<54> t<LINE_COMMENT> p<75> s<55> l<53:45> el<53:61>
+  n<// a**0 always 1> u<55> t<LINE_COMMENT> p<75> s<56> l<54:45> el<54:61>
+  n<// a**0 always 1> u<56> t<LINE_COMMENT> p<75> s<57> l<55:45> el<55:61>
+  n<// a**0 always 1> u<57> t<LINE_COMMENT> p<75> s<58> l<56:45> el<56:61>
+  n<// a**0 always 1> u<58> t<LINE_COMMENT> p<75> s<59> l<57:45> el<57:61>
+  n<// a**0 always 1> u<59> t<LINE_COMMENT> p<75> s<60> l<58:45> el<58:61>
+  n<// a**0 always 1> u<60> t<LINE_COMMENT> p<75> s<61> l<59:45> el<59:61>
+  n<// a**0 always 1> u<61> t<LINE_COMMENT> p<75> s<62> l<61:45> el<61:61>
+  n<// a**0 always 1> u<62> t<LINE_COMMENT> p<75> s<63> l<62:45> el<62:61>
+  n<// a**0 always 1> u<63> t<LINE_COMMENT> p<75> s<64> l<63:45> el<63:61>
+  n<// a**0 always 1> u<64> t<LINE_COMMENT> p<75> s<65> l<64:45> el<64:61>
+  n<// a**0 always 1> u<65> t<LINE_COMMENT> p<75> s<66> l<65:45> el<65:61>
+  n<// a**0 always 1> u<66> t<LINE_COMMENT> p<75> s<67> l<66:45> el<66:61>
+  n<// a**0 always 1> u<67> t<LINE_COMMENT> p<75> s<68> l<67:45> el<67:61>
+  n<// 0 (a<-1)    // NCVERILOG bug> u<68> t<LINE_COMMENT> p<75> s<69> l<69:45> el<69:76>
+  n<// -1^odd=-1, -1^even=1> u<69> t<LINE_COMMENT> p<75> s<70> l<70:45> el<70:68>
+  n<// -1^odd=-1, -1^even=1> u<70> t<LINE_COMMENT> p<75> s<71> l<71:45> el<71:68>
+  n<//    `checkh(( 8'h0  ** -8'sh3),  8'hx );  // x  // NCVERILOG bug> u<71> t<LINE_COMMENT> p<75> s<72> l<72:1> el<72:67>
+  n<// 1**b always 1> u<72> t<LINE_COMMENT> p<75> s<73> l<73:45> el<73:61>
+  n<// 0  // NCVERILOG bug> u<73> t<LINE_COMMENT> p<75> s<74> l<74:45> el<74:67>
+  n<// 0  // NCVERILOG bug> u<74> t<LINE_COMMENT> p<75> l<75:45> el<75:67>
+AST_DEBUG_END
+[INF:CM5028] Using global timescale: "1ns/1ns".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:t_math_pow3.v file:$Source01/t_math_pow3.v:
+      vpiParent: Design name:unnamed
+      vpiName: t_math_pow3.v
+      vpiPreprocFile: "$Output/lib/work/t_math_pow3.v"
+      vpiPreprocMacroDefinition (1 items):
+        PreprocMacroDefinition name:checkh start:6:1 end:6:165:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:6:9 end:6:15:
+          vpiPMDType: define (1)
+          vpiArgument (2 items):
+            Identifier name:gotv start:6:16 end:6:20:
+            Identifier name:expv start:6:21 end:6:25:
+          vpiPMDToken (53 items):
+            Identifier name:do start:6:27 end:6:29:
+            "Identifier name:  start:6:29 end:6:30":
+            Identifier name:if start:6:30 end:6:32:
+            "Identifier name:  start:6:32 end:6:33":
+            Identifier name:( start:6:33 end:6:34:
+            Identifier name:( start:6:34 end:6:35:
+            Identifier name:gotv start:6:35 end:6:39:
+            Identifier name:) start:6:39 end:6:40:
+            "Identifier name:  start:6:40 end:6:41":
+            Identifier name:! start:6:41 end:6:42:
+            Identifier name:= start:6:42 end:6:43:
+            Identifier name:= start:6:43 end:6:44:
+            "Identifier name:  start:6:44 end:6:45":
+            Identifier name:( start:6:45 end:6:46:
+            Identifier name:expv start:6:46 end:6:50:
+            Identifier name:) start:6:50 end:6:51:
+            Identifier name:) start:6:51 end:6:52:
+            "Identifier name:  start:6:52 end:6:53":
+            Identifier name:begin start:6:53 end:6:58:
+            "Identifier name:  start:6:58 end:6:59":
+            Identifier name:$ start:6:59 end:6:60:
+            Identifier name:write start:6:60 end:6:65:
+            Identifier name:( start:6:65 end:6:66:
+            "Identifier name:\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\" start:6:66 end:6:105":
+            Identifier name:, start:6:105 end:6:106:
+            "Identifier name:  start:6:106 end:6:107":
+            Identifier name:`__FILE__ start:6:107 end:6:116:
+            Identifier name:, start:6:116 end:6:117:
+            Identifier name:`__LINE__ start:6:117 end:6:126:
+            Identifier name:, start:6:126 end:6:127:
+            "Identifier name:  start:6:127 end:6:128":
+            Identifier name:( start:6:128 end:6:129:
+            Identifier name:gotv start:6:129 end:6:133:
+            Identifier name:) start:6:133 end:6:134:
+            Identifier name:, start:6:134 end:6:135:
+            "Identifier name:  start:6:135 end:6:136":
+            Identifier name:( start:6:136 end:6:137:
+            Identifier name:expv start:6:137 end:6:141:
+            Identifier name:) start:6:141 end:6:142:
+            Identifier name:) start:6:142 end:6:143:
+            Identifier name:; start:6:143 end:6:144:
+            "Identifier name:  start:6:144 end:6:145":
+            Identifier name:fail start:6:145 end:6:149:
+            Identifier name:= start:6:149 end:6:150:
+            Identifier name:1 start:6:150 end:6:151:
+            Identifier name:; start:6:151 end:6:152:
+            "Identifier name:  start:6:152 end:6:153":
+            Identifier name:end start:6:153 end:6:156:
+            "Identifier name:  start:6:156 end:6:157":
+            Identifier name:while start:6:157 end:6:162:
+            Identifier name:( start:6:162 end:6:163:
+            Identifier name:0 start:6:163 end:6:164:
+            Identifier name:) start:6:164 end:6:165:
+      vpiPreprocMacroInstance (43 items):
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:27:7 end:27:59 ppstart:27:7 ppend:27:218:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:27:7 end:27:59:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(64'b1111 ** 64'b1110) start:27:16 end:27:38":
+            "Identifier name:64'h67b6cfc1b29a21 start:27:40 end:27:58":
+          "vpiPMIBody Identifier name:do if (((64'b1111 ** 64'b1110)) !== (64'h67b6cfc1b29a21)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",27, ((64'b1111 ** 64'b1110)), (64'h67b6cfc1b29a21)); fail=1; end while(0) start:6:27 end:6:238":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:28:7 end:28:40 ppstart:28:7 ppend:28:180:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:28:7 end:28:40:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-4'd1 ** -4'sd2) start:28:16 end:28:33":
+            "Identifier name:4'h0 start:28:35 end:28:39":
+          "vpiPMIBody Identifier name:do if (((-4'd1 ** -4'sd2)) !== (4'h0)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",28, ((-4'd1 ** -4'sd2)), (4'h0)); fail=1; end while(0) start:6:27 end:6:200":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:29:7 end:29:40 ppstart:29:7 ppend:29:178:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:29:7 end:29:40:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-4'd1 ** -4'd2) start:29:16 end:29:32":
+            "Identifier name:4'h1 start:29:35 end:29:39":
+          "vpiPMIBody Identifier name:do if (((-4'd1 ** -4'd2)) !== (4'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",29, ((-4'd1 ** -4'd2)), (4'h1)); fail=1; end while(0) start:6:27 end:6:198":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:30:7 end:30:40 ppstart:30:7 ppend:30:178:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:30:7 end:30:40:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(4'd15 ** 4'd14) start:30:16 end:30:32":
+            "Identifier name:4'h1 start:30:35 end:30:39":
+          "vpiPMIBody Identifier name:do if (((4'd15 ** 4'd14)) !== (4'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",30, ((4'd15 ** 4'd14)), (4'h1)); fail=1; end while(0) start:6:27 end:6:198":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:31:7 end:31:69 ppstart:31:7 ppend:31:238:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:31:7 end:31:69:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(64'h8765432187654321 ** 4'h1) start:31:16 end:31:46":
+            "Identifier name:64'h8765432187654321 start:31:48 end:31:68":
+          "vpiPMIBody Identifier name:do if (((64'h8765432187654321 ** 4'h1)) !== (64'h8765432187654321)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",31, ((64'h8765432187654321 ** 4'h1)), (64'h8765432187654321)); fail=1; end while(0) start:6:27 end:6:258":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:33:7 end:33:43 ppstart:33:7 ppend:33:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:33:7 end:33:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh3 **  8'h3) start:33:15 end:33:32":
+            "Identifier name:8'he5 start:33:36 end:33:41":
+          "vpiPMIBody Identifier name:do if (((-8'sh3 **  8'h3)) !== (8'he5)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",33, ((-8'sh3 **  8'h3)), (8'he5)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:34:7 end:34:43 ppstart:34:7 ppend:34:180:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:34:7 end:34:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 **  8'h2) start:34:15 end:34:32":
+            "Identifier name:8'h1 start:34:36 end:34:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 **  8'h2)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",34, ((-8'sh1 **  8'h2)), (8'h1)); fail=1; end while(0) start:6:27 end:6:200":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:35:7 end:35:43 ppstart:35:7 ppend:35:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:35:7 end:35:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 **  8'h3) start:35:15 end:35:32":
+            "Identifier name:8'hff start:35:36 end:35:41":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 **  8'h3)) !== (8'hff)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",35, ((-8'sh1 **  8'h3)), (8'hff)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:36:7 end:36:43 ppstart:36:7 ppend:36:180:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:36:7 end:36:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h0  **  8'h3) start:36:15 end:36:32":
+            "Identifier name:8'h0 start:36:36 end:36:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h0  **  8'h3)) !== (8'h0)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",36, (( 8'h0  **  8'h3)), (8'h0)); fail=1; end while(0) start:6:27 end:6:200":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:37:7 end:37:43 ppstart:37:7 ppend:37:180:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:37:7 end:37:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h1  **  8'h3) start:37:15 end:37:32":
+            "Identifier name:8'h1 start:37:36 end:37:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h1  **  8'h3)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",37, (( 8'h1  **  8'h3)), (8'h1)); fail=1; end while(0) start:6:27 end:6:200":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:38:7 end:38:43 ppstart:38:7 ppend:38:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:38:7 end:38:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h3  **  8'h3) start:38:15 end:38:32":
+            "Identifier name:8'h1b start:38:36 end:38:41":
+          "vpiPMIBody Identifier name:do if ((( 8'h3  **  8'h3)) !== (8'h1b)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",38, (( 8'h3  **  8'h3)), (8'h1b)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:39:7 end:39:43 ppstart:39:7 ppend:39:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:39:7 end:39:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'sh3 **  8'h3) start:39:15 end:39:32":
+            "Identifier name:8'h1b start:39:36 end:39:41":
+          "vpiPMIBody Identifier name:do if ((( 8'sh3 **  8'h3)) !== (8'h1b)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",39, (( 8'sh3 **  8'h3)), (8'h1b)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:40:7 end:40:43 ppstart:40:7 ppend:40:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:40:7 end:40:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h6  **  8'h3) start:40:15 end:40:32":
+            "Identifier name:8'hd8 start:40:36 end:40:41":
+          "vpiPMIBody Identifier name:do if ((( 8'h6  **  8'h3)) !== (8'hd8)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",40, (( 8'h6  **  8'h3)), (8'hd8)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:41:7 end:41:43 ppstart:41:7 ppend:41:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:41:7 end:41:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'sh6 **  8'h3) start:41:15 end:41:32":
+            "Identifier name:8'hd8 start:41:36 end:41:41":
+          "vpiPMIBody Identifier name:do if ((( 8'sh6 **  8'h3)) !== (8'hd8)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",41, (( 8'sh6 **  8'h3)), (8'hd8)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:43:7 end:43:43 ppstart:43:7 ppend:43:184:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:43:7 end:43:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh3 **  8'sh3) start:43:15 end:43:33":
+            "Identifier name:8'he5 start:43:36 end:43:41":
+          "vpiPMIBody Identifier name:do if (((-8'sh3 **  8'sh3)) !== (8'he5)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",43, ((-8'sh3 **  8'sh3)), (8'he5)); fail=1; end while(0) start:6:27 end:6:204":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:44:7 end:44:43 ppstart:44:7 ppend:44:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:44:7 end:44:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 **  8'sh2) start:44:15 end:44:33":
+            "Identifier name:8'h1 start:44:36 end:44:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 **  8'sh2)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",44, ((-8'sh1 **  8'sh2)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:45:7 end:45:43 ppstart:45:7 ppend:45:184:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:45:7 end:45:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 **  8'sh3) start:45:15 end:45:33":
+            "Identifier name:8'hff start:45:36 end:45:41":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 **  8'sh3)) !== (8'hff)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",45, ((-8'sh1 **  8'sh3)), (8'hff)); fail=1; end while(0) start:6:27 end:6:204":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:46:7 end:46:43 ppstart:46:7 ppend:46:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:46:7 end:46:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h0  **  8'sh3) start:46:15 end:46:33":
+            "Identifier name:8'h0 start:46:36 end:46:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h0  **  8'sh3)) !== (8'h0)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",46, (( 8'h0  **  8'sh3)), (8'h0)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:47:7 end:47:43 ppstart:47:7 ppend:47:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:47:7 end:47:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h1  **  8'sh3) start:47:15 end:47:33":
+            "Identifier name:8'h1 start:47:36 end:47:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h1  **  8'sh3)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",47, (( 8'h1  **  8'sh3)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:48:7 end:48:43 ppstart:48:7 ppend:48:184:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:48:7 end:48:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h3  **  8'sh3) start:48:15 end:48:33":
+            "Identifier name:8'h1b start:48:36 end:48:41":
+          "vpiPMIBody Identifier name:do if ((( 8'h3  **  8'sh3)) !== (8'h1b)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",48, (( 8'h3  **  8'sh3)), (8'h1b)); fail=1; end while(0) start:6:27 end:6:204":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:49:7 end:49:43 ppstart:49:7 ppend:49:184:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:49:7 end:49:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'sh3 **  8'sh3) start:49:15 end:49:33":
+            "Identifier name:8'h1b start:49:36 end:49:41":
+          "vpiPMIBody Identifier name:do if ((( 8'sh3 **  8'sh3)) !== (8'h1b)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",49, (( 8'sh3 **  8'sh3)), (8'h1b)); fail=1; end while(0) start:6:27 end:6:204":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:50:7 end:50:43 ppstart:50:7 ppend:50:184:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:50:7 end:50:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h6  **  8'sh3) start:50:15 end:50:33":
+            "Identifier name:8'hd8 start:50:36 end:50:41":
+          "vpiPMIBody Identifier name:do if ((( 8'h6  **  8'sh3)) !== (8'hd8)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",50, (( 8'h6  **  8'sh3)), (8'hd8)); fail=1; end while(0) start:6:27 end:6:204":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:51:7 end:51:43 ppstart:51:7 ppend:51:184:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:51:7 end:51:43:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'sh6 **  8'sh3) start:51:15 end:51:33":
+            "Identifier name:8'hd8 start:51:36 end:51:41":
+          "vpiPMIBody Identifier name:do if ((( 8'sh6 **  8'sh3)) !== (8'hd8)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",51, (( 8'sh6 **  8'sh3)), (8'hd8)); fail=1; end while(0) start:6:27 end:6:204":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:53:7 end:53:42 ppstart:53:7 ppend:53:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:53:7 end:53:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh3 ** -8'sh0) start:53:15 end:53:33":
+            "Identifier name:8'h1 start:53:36 end:53:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh3 ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",53, ((-8'sh3 ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:54:7 end:54:42 ppstart:54:7 ppend:54:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:54:7 end:54:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 ** -8'sh0) start:54:15 end:54:33":
+            "Identifier name:8'h1 start:54:36 end:54:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",54, ((-8'sh1 ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:55:7 end:55:42 ppstart:55:7 ppend:55:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:55:7 end:55:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 ** -8'sh0) start:55:15 end:55:33":
+            "Identifier name:8'h1 start:55:36 end:55:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",55, ((-8'sh1 ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:56:7 end:56:42 ppstart:56:7 ppend:56:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:56:7 end:56:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h0  ** -8'sh0) start:56:15 end:56:33":
+            "Identifier name:8'h1 start:56:36 end:56:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h0  ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",56, (( 8'h0  ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:57:7 end:57:42 ppstart:57:7 ppend:57:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:57:7 end:57:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h1  ** -8'sh0) start:57:15 end:57:33":
+            "Identifier name:8'h1 start:57:36 end:57:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h1  ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",57, (( 8'h1  ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:58:7 end:58:42 ppstart:58:7 ppend:58:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:58:7 end:58:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h3  ** -8'sh0) start:58:15 end:58:33":
+            "Identifier name:8'h1 start:58:36 end:58:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h3  ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",58, (( 8'h3  ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:59:7 end:59:42 ppstart:59:7 ppend:59:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:59:7 end:59:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'sh3 ** -8'sh0) start:59:15 end:59:33":
+            "Identifier name:8'h1 start:59:36 end:59:40":
+          "vpiPMIBody Identifier name:do if ((( 8'sh3 ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",59, (( 8'sh3 ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:61:7 end:61:42 ppstart:61:7 ppend:61:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:61:7 end:61:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh3 ** -8'sh0) start:61:15 end:61:33":
+            "Identifier name:8'h1 start:61:36 end:61:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh3 ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",61, ((-8'sh3 ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:62:7 end:62:42 ppstart:62:7 ppend:62:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:62:7 end:62:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 ** -8'sh0) start:62:15 end:62:33":
+            "Identifier name:8'h1 start:62:36 end:62:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",62, ((-8'sh1 ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:63:7 end:63:42 ppstart:63:7 ppend:63:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:63:7 end:63:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 ** -8'sh0) start:63:15 end:63:33":
+            "Identifier name:8'h1 start:63:36 end:63:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",63, ((-8'sh1 ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:64:7 end:64:42 ppstart:64:7 ppend:64:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:64:7 end:64:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h0  ** -8'sh0) start:64:15 end:64:33":
+            "Identifier name:8'h1 start:64:36 end:64:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h0  ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",64, (( 8'h0  ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:65:7 end:65:42 ppstart:65:7 ppend:65:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:65:7 end:65:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h1  ** -8'sh0) start:65:15 end:65:33":
+            "Identifier name:8'h1 start:65:36 end:65:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h1  ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",65, (( 8'h1  ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:66:7 end:66:42 ppstart:66:7 ppend:66:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:66:7 end:66:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h3  ** -8'sh0) start:66:15 end:66:33":
+            "Identifier name:8'h1 start:66:36 end:66:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h3  ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",66, (( 8'h3  ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:67:7 end:67:42 ppstart:67:7 ppend:67:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:67:7 end:67:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'sh3 ** -8'sh0) start:67:15 end:67:33":
+            "Identifier name:8'h1 start:67:36 end:67:40":
+          "vpiPMIBody Identifier name:do if ((( 8'sh3 ** -8'sh0)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",67, (( 8'sh3 ** -8'sh0)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:69:7 end:69:42 ppstart:69:7 ppend:69:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:69:7 end:69:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh3 ** -8'sh3) start:69:15 end:69:33":
+            "Identifier name:8'h0 start:69:36 end:69:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh3 ** -8'sh3)) !== (8'h0)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",69, ((-8'sh3 ** -8'sh3)), (8'h0)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:70:7 end:70:42 ppstart:70:7 ppend:70:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:70:7 end:70:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 ** -8'sh2) start:70:15 end:70:33":
+            "Identifier name:8'h1 start:70:36 end:70:40":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 ** -8'sh2)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",70, ((-8'sh1 ** -8'sh2)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:71:7 end:71:42 ppstart:71:7 ppend:71:184:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:71:7 end:71:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:(-8'sh1 ** -8'sh3) start:71:15 end:71:33":
+            "Identifier name:8'hff start:71:36 end:71:41":
+          "vpiPMIBody Identifier name:do if (((-8'sh1 ** -8'sh3)) !== (8'hff)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",71, ((-8'sh1 ** -8'sh3)), (8'hff)); fail=1; end while(0) start:6:27 end:6:204":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:73:7 end:73:42 ppstart:73:7 ppend:73:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:73:7 end:73:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h1  ** -8'sh3) start:73:15 end:73:33":
+            "Identifier name:8'h1 start:73:36 end:73:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h1  ** -8'sh3)) !== (8'h1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",73, (( 8'h1  ** -8'sh3)), (8'h1)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:74:7 end:74:42 ppstart:74:7 ppend:74:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:74:7 end:74:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'h3  ** -8'sh3) start:74:15 end:74:33":
+            "Identifier name:8'h0 start:74:36 end:74:40":
+          "vpiPMIBody Identifier name:do if ((( 8'h3  ** -8'sh3)) !== (8'h0)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",74, (( 8'h3  ** -8'sh3)), (8'h0)); fail=1; end while(0) start:6:27 end:6:202":
+        PreprocMacroInstance name:checkh file:$Source01/t_math_pow3.v start:75:7 end:75:42 ppstart:75:7 ppend:75:182:
+          vpiParent: SourceFile name:t_math_pow3.v
+          vpiName Identifier name:checkh start:75:7 end:75:42:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            "Identifier name:( 8'sh3 ** -8'sh3) start:75:15 end:75:33":
+            "Identifier name:8'h0 start:75:36 end:75:40":
+          "vpiPMIBody Identifier name:do if ((( 8'sh3 ** -8'sh3)) !== (8'h0)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_math_pow3.v\",75, (( 8'sh3 ** -8'sh3)), (8'h0)); fail=1; end while(0) start:6:27 end:6:202":
+  vpiAllModules (2 items):
+    Module file:$Source01/t_math_pow3.v start:8:1 end:8:1:
+      vpiParent: Design name:unnamed
+      vpiDefNetType: wire (1)
+    Module file:$Source01/t_math_pow3.v start:8:1 end:8:7:
+      vpiParent: Design name:unnamed
+      vpiDefNetType: wire (1)
+  vpiTypespec (2 items):
+    ModuleTypespec:
+      vpiParent: Design name:unnamed
+      vpiModule: Module
+    ModuleTypespec:
+      vpiParent: Design name:unnamed
+      vpiModule: Module
+  vpiVariable (1 items):
+    Variable name:fail start:10:8 end:10:12:
+      vpiParent: Design name:unnamed
+      vpiTypespec RefTypespec name:bit start:10:4 end:10:7:
+        vpiParent: Variable name:fail
+        vpiName: bit
+        vpiFullName: fail.bit
+      vpiName: fail
+      vpiFullName: fail
+===================
+[  FATAL] : 0
+[ SYNTAX] : 2
+[  ERROR] : 0
+[WARNING] : 0
+[   NOTE] : 0
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: Verilator/t_math_pow3
+   test-dirpath: ${HLC_DIR}/regression/Verilator/t_math_pow3
+  hldb-filepath: ${HLC_DIR}/regression/Verilator/t_math_pow3/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/Verilator/t_math_pow3/mounts.json
+
+
+{'result': {'coverage': 33.51,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/t_math_pow3.v': {'post_len': 5468,
+                                                         'pre_len': 8224}},
+            'post_len': 5468,
+            'pre_len': 8224,
+            'test_name': 'Verilator/t_math_pow3'}}
+
++--------------------------------+----------+-----------+
+| INPUT                          |   PRELEN |   POSTLEN |
++================================+==========+===========+
+| $Output/lib/work/t_math_pow3.v |     8224 |      5468 |
++================================+==========+===========+
+|                                |     8224 |      5468 |
++--------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 33.51
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/Verilator/t_math_pow3/design.hldb ${HLC_DIR}/regression/Verilator/t_math_pow3/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                             280     280       0         0
+----------------------------------------------------------------
+                                   280     280       0         0
+===================== END REDUCTION RESULT =====================

@@ -1,0 +1,177 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../tests/CmdLineOverride -d db -d ast dut.sv -nobuiltin -Pbar=1 -Pfoo=1 -mt 0 -d dbstats -d cache -writepp -d db -nostdout -o ${HLC_DIR}/regression/CmdLineOverride/CmdLineOverride
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/dut.sv".
+[INF:PA5502] Parsing source file "$Source01/dut.sv".
+AST_DEBUG_BEGIN
+Count: 37
+LIB: work
+FILE<0>:$Source01/dut.sv
+n<$Source01/dut.sv> u<36> t<Top_level_rule> c<1> l<1:1> el<8:1>
+  n<> u<1> t<Null_rule> p<36> s<34> l<1:1>
+  n<> u<34> t<Source_text> p<36> c<26> s<35> l<1:1> el<6:10>
+    n<> u<26> t<Description> p<34> c<25> s<33> l<1:1> el<3:10>
+      n<> u<25> t<Module_declaration> p<26> c<5> l<1:1> el<3:10>
+        n<> u<5> t<Module_ansi_header> p<25> c<2> s<23> l<1:1> el<1:12>
+          n<module> u<2> t<MODULE> p<5> s<3> l<1:1> el<1:7>
+          n<foo> u<3> t<SIMPLE_IDENTIFIER> p<5> s<4> l<1:8> el<1:11>
+          n<> u<4> t<Package_import_declaration_list> p<5> l<1:11> el<1:11>
+        n<> u<23> t<Non_port_module_item> p<25> c<22> s<24> l<2:3> el<2:25>
+          n<> u<22> t<Module_or_generate_item> p<23> c<21> l<2:3> el<2:25>
+            n<> u<21> t<Module_common_item> p<22> c<20> l<2:3> el<2:25>
+              n<> u<20> t<Module_or_generate_item_declaration> p<21> c<19> l<2:3> el<2:25>
+                n<> u<19> t<Package_or_generate_item_declaration> p<20> c<18> l<2:3> el<2:25>
+                  n<> u<18> t<Parameter_declaration> p<19> c<8> l<2:3> el<2:24>
+                    n<> u<8> t<Data_type_or_implicit> p<18> c<7> s<17> l<2:13> el<2:16>
+                      n<> u<7> t<Data_type> p<8> c<6> l<2:13> el<2:16>
+                        n<> u<6> t<INT> p<7> l<2:13> el<2:16>
+                    n<> u<17> t<Param_assignment_list> p<18> c<16> l<2:17> el<2:24>
+                      n<> u<16> t<Param_assignment> p<17> c<9> l<2:17> el<2:24>
+                        n<bar> u<9> t<SIMPLE_IDENTIFIER> p<16> s<15> l<2:17> el<2:20>
+                        n<> u<15> t<Constant_param_expression> p<16> c<14> l<2:23> el<2:24>
+                          n<> u<14> t<Constant_mintypmax_expression> p<15> c<13> l<2:23> el<2:24>
+                            n<> u<13> t<Constant_expression> p<14> c<12> l<2:23> el<2:24>
+                              n<> u<12> t<Constant_primary> p<13> c<11> l<2:23> el<2:24>
+                                n<> u<11> t<Primary_literal> p<12> c<10> l<2:23> el<2:24>
+                                  n<0> u<10> t<INTEGRAL_NUMBER> p<11> l<2:23> el<2:24>
+        n<> u<24> t<ENDMODULE> p<25> l<3:1> el<3:10>
+    n<> u<33> t<Description> p<34> c<32> l<5:1> el<6:10>
+      n<> u<32> t<Module_declaration> p<33> c<30> l<5:1> el<6:10>
+        n<> u<30> t<Module_ansi_header> p<32> c<27> s<31> l<5:1> el<5:12>
+          n<module> u<27> t<MODULE> p<30> s<28> l<5:1> el<5:7>
+          n<baz> u<28> t<SIMPLE_IDENTIFIER> p<30> s<29> l<5:8> el<5:11>
+          n<> u<29> t<Package_import_declaration_list> p<30> l<5:11> el<5:11>
+        n<> u<31> t<ENDMODULE> p<32> l<6:1> el<6:10>
+  n<// baz> u<35> t<LINE_COMMENT> p<36> l<6:11> el<6:17>
+AST_DEBUG_END
+[INF:CP5804] $Source01/dut.sv:1:1: Compile module "foo".
+[INF:CP5804] $Source01/dut.sv:5:1: Compile module "baz".
+[WRN:PA5506] $Source01/dut.sv:1:1: No timescale set for "foo".
+[WRN:PA5506] $Source01/dut.sv:5:1: No timescale set for "baz".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:dut.sv file:$Source01/dut.sv:
+      vpiParent: Design name:unnamed
+      vpiName: dut.sv
+      vpiPreprocFile: "$Output/lib/work/dut.sv"
+  vpiAllModules (2 items):
+    Module name:foo file:$Source01/dut.sv start:1:1 end:3:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:foo start:1:8 end:1:11:
+      vpiFullName: foo
+      vpiParameter (1 items):
+        Parameter name:bar start:2:17 end:2:20:
+          vpiParent: Module name:foo
+          vpiTypespec RefTypespec start:2:13 end:2:16:
+            vpiParent: Parameter name:bar
+            vpiFullName: foo.bar
+            vpiActual: IntTypespec
+          vpiName: bar
+          vpiFullName: foo.bar
+      vpiParamAssign (1 items):
+        ParamAssign start:2:17 end:2:24:
+          vpiParent: Module name:foo
+          vpiLhs RefObj name:bar start:2:17 end:2:20:
+            vpiParent: ParamAssign
+            vpiName: bar
+            vpiFullName: foo.bar
+            vpiActual: Parameter name:bar
+          vpiRhs Constant start:2:23 end:2:24:
+            vpiParent: ParamAssign
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: foo
+              vpiActual: IntTypespec
+            vpiConstType: unsigned int (9)
+            vpiSize: 64
+            vpiDecompile: "0"
+            vpiValue: 0
+      vpiDefName: foo
+      vpiDefNetType: wire (1)
+      vpiLibrary RefObj name:work:
+        vpiParent: Module name:foo
+        vpiName: work
+        vpiFullName: foo.work
+      vpiCell: foo
+    Module name:baz file:$Source01/dut.sv start:5:1 end:6:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:baz start:5:8 end:5:11:
+      vpiFullName: baz
+      vpiDefName: baz
+      vpiDefNetType: wire (1)
+      vpiLibrary RefObj name:work:
+        vpiParent: Module name:baz
+        vpiName: work
+        vpiFullName: baz.work
+      vpiCell: baz
+  vpiTypespec (3 items):
+    ModuleTypespec name:foo:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:foo start:1:8 end:1:11:
+      vpiModule: Module name:foo
+    IntTypespec:
+      vpiParent: Design name:unnamed
+      vpiSigned: true
+    ModuleTypespec name:baz:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:baz start:5:8 end:5:11:
+      vpiModule: Module name:baz
+===================
+[  FATAL] : 0
+[ SYNTAX] : 0
+[  ERROR] : 0
+[WARNING] : 2
+[   NOTE] : 0
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: CmdLineOverride/CmdLineOverride
+   test-dirpath: ${HLC_DIR}/regression/CmdLineOverride/CmdLineOverride
+  hldb-filepath: ${HLC_DIR}/regression/CmdLineOverride/CmdLineOverride/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/CmdLineOverride/CmdLineOverride/mounts.json
+
+
+{'result': {'coverage': 100.0,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/dut.sv': {'post_len': 0,
+                                                  'pre_len': 62}},
+            'post_len': 0,
+            'pre_len': 62,
+            'test_name': 'CmdLineOverride/CmdLineOverride'}}
+
++-------------------------+----------+-----------+
+| INPUT                   |   PRELEN |   POSTLEN |
++=========================+==========+===========+
+| $Output/lib/work/dut.sv |       62 |         0 |
++=========================+==========+===========+
+|                         |       62 |         0 |
++-------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 100.0
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/CmdLineOverride/CmdLineOverride/design.hldb ${HLC_DIR}/regression/CmdLineOverride/CmdLineOverride/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                              19      19       0         0
+----------------------------------------------------------------
+                                    19      19       0         0
+===================== END REDUCTION RESULT =====================
