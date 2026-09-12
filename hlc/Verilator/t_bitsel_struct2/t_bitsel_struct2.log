@@ -1,0 +1,666 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../tests/Verilator +incdir+. -nobuiltin -timescale=1ns/1ns -d ast -d db t_bitsel_struct2.v -mt 0 -d dbstats -d cache -writepp -d db -nostdout -o ${HLC_DIR}/regression/Verilator/t_bitsel_struct2
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/t_bitsel_struct2.v".
+[INF:PA5502] Parsing source file "$Source01/t_bitsel_struct2.v".
+[SNT:PA5508] $Source01/t_bitsel_struct2.v:22:9: Syntax error: no viable alternative at input 'module t (/*AUTOARG*/);\n\n   typedef struct packed {\n      logic [3:2] a;\n      logic [5:4][3:2] b;\n   } ab_t;\n   typedef ab_t [7:6] c_t;  // array of structs\n   typedef struct packed {\n      c_t [17:16] d;\n   } e_t;\n\n\n\n\n   initial begin\n      e_t e;\n      do if',
+      do if (($bits(ab_t)) !== (6)) begin $write("%%Error: %s:%0d:  got='h%x exp='h%x\n", "$Source01/t_bitsel_struct2.v",22, ($bits(ab_t)), (6)); $stop; end while(0);;
+         ^-- $Source01/t_bitsel_struct2.v:22:9:.
+[SNT:PA5508] $Source01/t_bitsel_struct2.v:20:3: Syntax error: mismatched input 'initial' expecting <EOF>,
+   initial begin
+   ^-- $Source01/t_bitsel_struct2.v:20:3:.
+AST_DEBUG_BEGIN
+Count: 124
+LIB: work
+FILE<0>:$Source01/t_bitsel_struct2.v
+n<$Source01/t_bitsel_struct2.v> u<123> t<Top_level_rule> c<1> l<6:1> el<44:10>
+  n<> u<1> t<Null_rule> p<123> s<2> l<6:1> el<6:1>
+  n<// DESCRIPTION: Verilator: Verilog Test module> u<2> t<LINE_COMMENT> p<123> s<3> l<1:1> el<1:47>
+  n<//> u<3> t<LINE_COMMENT> p<123> s<4> l<2:1> el<2:3>
+  n<// This file ONLY is placed into the Public Domain, for any use,> u<4> t<LINE_COMMENT> p<123> s<5> l<3:1> el<3:65>
+  n<// without warranty, 2013 by Wilson Snyder.> u<5> t<LINE_COMMENT> p<123> s<120> l<4:1> el<4:44>
+  n<> u<120> t<Source_text> p<123> c<7> s<121> l<6:1> el<15:10>
+    n<> u<7> t<Description> p<120> c<6> s<9> l<6:1> el<6:1>
+      n<> u<6> t<Module_declaration> p<7> l<6:1> el<6:1>
+    n<> u<9> t<Description> p<120> c<8> s<12> l<6:1> el<6:7>
+      n<> u<8> t<Module_declaration> p<9> l<6:1> el<6:7>
+    n<> u<12> t<Description> p<120> c<11> s<16> l<6:8> el<6:8>
+      n<> u<11> t<Package_item> p<12> c<10> l<6:8> el<6:8>
+        n<> u<10> t<Package_or_generate_item_declaration> p<11> l<6:8> el<6:8>
+    n<> u<16> t<Description> p<120> c<15> s<19> l<6:8> el<6:23>
+      n<> u<15> t<Package_item> p<16> c<13> l<6:8> el<6:23>
+        n<> u<13> t<Package_or_generate_item_declaration> p<15> s<14> l<6:8> el<6:23>
+        n</*AUTOARG*/> u<14> t<BLOCK_COMMENT> p<15> l<6:8> el<6:23>
+    n<> u<19> t<Description> p<120> c<18> s<73> l<6:23> el<6:24>
+      n<> u<18> t<Package_item> p<19> c<17> l<6:23> el<6:24>
+        n<> u<17> t<Package_or_generate_item_declaration> p<18> l<6:23> el<6:24>
+    n<> u<73> t<Description> p<120> c<72> s<91> l<8:4> el<11:11>
+      n<> u<72> t<Package_item> p<73> c<71> l<8:4> el<11:11>
+        n<> u<71> t<Package_or_generate_item_declaration> p<72> c<70> l<8:4> el<11:11>
+          n<> u<70> t<Data_declaration> p<71> c<69> l<8:4> el<11:11>
+            n<> u<69> t<Type_declaration> p<70> c<67> l<8:4> el<11:11>
+              n<> u<67> t<Data_type> p<69> c<21> s<68> l<8:12> el<11:5>
+                n<> u<21> t<Struct_union> p<67> c<20> s<22> l<8:12> el<8:18>
+                  n<> u<20> t<STRUCT> p<21> l<8:12> el<8:18>
+                n<> u<22> t<PACKED> p<67> s<39> l<8:19> el<8:25>
+                n<> u<39> t<Struct_union_member> p<67> c<35> s<66> l<9:7> el<9:21>
+                  n<> u<35> t<Data_type_or_void> p<39> c<34> s<38> l<9:7> el<9:18>
+                    n<logic> u<34> t<Data_type> p<35> c<23> l<9:7> el<9:18>
+                      n<logic> u<23> t<SIMPLE_IDENTIFIER> p<34> s<33> l<9:7> el<9:12>
+                      n<> u<33> t<Packed_dimension> p<34> c<32> l<9:13> el<9:18>
+                        n<> u<32> t<Constant_range> p<33> c<27> l<9:14> el<9:17>
+                          n<> u<27> t<Constant_expression> p<32> c<26> s<31> l<9:14> el<9:15>
+                            n<> u<26> t<Constant_primary> p<27> c<25> l<9:14> el<9:15>
+                              n<> u<25> t<Primary_literal> p<26> c<24> l<9:14> el<9:15>
+                                n<3> u<24> t<INTEGRAL_NUMBER> p<25> l<9:14> el<9:15>
+                          n<> u<31> t<Constant_expression> p<32> c<30> l<9:16> el<9:17>
+                            n<> u<30> t<Constant_primary> p<31> c<29> l<9:16> el<9:17>
+                              n<> u<29> t<Primary_literal> p<30> c<28> l<9:16> el<9:17>
+                                n<2> u<28> t<INTEGRAL_NUMBER> p<29> l<9:16> el<9:17>
+                  n<> u<38> t<Variable_decl_assignment_list> p<39> c<37> l<9:19> el<9:20>
+                    n<> u<37> t<Variable_decl_assignment> p<38> c<36> l<9:19> el<9:20>
+                      n<a> u<36> t<SIMPLE_IDENTIFIER> p<37> l<9:19> el<9:20>
+                n<> u<66> t<Struct_union_member> p<67> c<62> l<10:7> el<10:26>
+                  n<> u<62> t<Data_type_or_void> p<66> c<61> s<65> l<10:7> el<10:23>
+                    n<logic> u<61> t<Data_type> p<62> c<40> l<10:7> el<10:23>
+                      n<logic> u<40> t<SIMPLE_IDENTIFIER> p<61> s<50> l<10:7> el<10:12>
+                      n<> u<50> t<Packed_dimension> p<61> c<49> s<60> l<10:13> el<10:18>
+                        n<> u<49> t<Constant_range> p<50> c<44> l<10:14> el<10:17>
+                          n<> u<44> t<Constant_expression> p<49> c<43> s<48> l<10:14> el<10:15>
+                            n<> u<43> t<Constant_primary> p<44> c<42> l<10:14> el<10:15>
+                              n<> u<42> t<Primary_literal> p<43> c<41> l<10:14> el<10:15>
+                                n<5> u<41> t<INTEGRAL_NUMBER> p<42> l<10:14> el<10:15>
+                          n<> u<48> t<Constant_expression> p<49> c<47> l<10:16> el<10:17>
+                            n<> u<47> t<Constant_primary> p<48> c<46> l<10:16> el<10:17>
+                              n<> u<46> t<Primary_literal> p<47> c<45> l<10:16> el<10:17>
+                                n<4> u<45> t<INTEGRAL_NUMBER> p<46> l<10:16> el<10:17>
+                      n<> u<60> t<Packed_dimension> p<61> c<59> l<10:18> el<10:23>
+                        n<> u<59> t<Constant_range> p<60> c<54> l<10:19> el<10:22>
+                          n<> u<54> t<Constant_expression> p<59> c<53> s<58> l<10:19> el<10:20>
+                            n<> u<53> t<Constant_primary> p<54> c<52> l<10:19> el<10:20>
+                              n<> u<52> t<Primary_literal> p<53> c<51> l<10:19> el<10:20>
+                                n<3> u<51> t<INTEGRAL_NUMBER> p<52> l<10:19> el<10:20>
+                          n<> u<58> t<Constant_expression> p<59> c<57> l<10:21> el<10:22>
+                            n<> u<57> t<Constant_primary> p<58> c<56> l<10:21> el<10:22>
+                              n<> u<56> t<Primary_literal> p<57> c<55> l<10:21> el<10:22>
+                                n<2> u<55> t<INTEGRAL_NUMBER> p<56> l<10:21> el<10:22>
+                  n<> u<65> t<Variable_decl_assignment_list> p<66> c<64> l<10:24> el<10:25>
+                    n<> u<64> t<Variable_decl_assignment> p<65> c<63> l<10:24> el<10:25>
+                      n<b> u<63> t<SIMPLE_IDENTIFIER> p<64> l<10:24> el<10:25>
+              n<ab_t> u<68> t<SIMPLE_IDENTIFIER> p<69> l<11:6> el<11:10>
+    n<> u<91> t<Description> p<120> c<90> s<92> l<12:4> el<12:27>
+      n<> u<90> t<Package_item> p<91> c<89> l<12:4> el<12:27>
+        n<> u<89> t<Package_or_generate_item_declaration> p<90> c<88> l<12:4> el<12:27>
+          n<> u<88> t<Data_declaration> p<89> c<87> l<12:4> el<12:27>
+            n<> u<87> t<Type_declaration> p<88> c<85> l<12:4> el<12:27>
+              n<ab_t> u<85> t<Data_type> p<87> c<74> s<86> l<12:12> el<12:22>
+                n<ab_t> u<74> t<SIMPLE_IDENTIFIER> p<85> s<84> l<12:12> el<12:16>
+                n<> u<84> t<Packed_dimension> p<85> c<83> l<12:17> el<12:22>
+                  n<> u<83> t<Constant_range> p<84> c<78> l<12:18> el<12:21>
+                    n<> u<78> t<Constant_expression> p<83> c<77> s<82> l<12:18> el<12:19>
+                      n<> u<77> t<Constant_primary> p<78> c<76> l<12:18> el<12:19>
+                        n<> u<76> t<Primary_literal> p<77> c<75> l<12:18> el<12:19>
+                          n<7> u<75> t<INTEGRAL_NUMBER> p<76> l<12:18> el<12:19>
+                    n<> u<82> t<Constant_expression> p<83> c<81> l<12:20> el<12:21>
+                      n<> u<81> t<Constant_primary> p<82> c<80> l<12:20> el<12:21>
+                        n<> u<80> t<Primary_literal> p<81> c<79> l<12:20> el<12:21>
+                          n<6> u<79> t<INTEGRAL_NUMBER> p<80> l<12:20> el<12:21>
+              n<c_t> u<86> t<SIMPLE_IDENTIFIER> p<87> l<12:23> el<12:26>
+    n<// array of structs> u<92> t<LINE_COMMENT> p<120> s<119> l<12:29> el<12:48>
+    n<> u<119> t<Description> p<120> c<118> l<13:4> el<15:10>
+      n<> u<118> t<Package_item> p<119> c<117> l<13:4> el<15:10>
+        n<> u<117> t<Package_or_generate_item_declaration> p<118> c<116> l<13:4> el<15:10>
+          n<> u<116> t<Data_declaration> p<117> c<115> l<13:4> el<15:10>
+            n<> u<115> t<Type_declaration> p<116> c<113> l<13:4> el<15:10>
+              n<> u<113> t<Data_type> p<115> c<94> s<114> l<13:12> el<15:5>
+                n<> u<94> t<Struct_union> p<113> c<93> s<95> l<13:12> el<13:18>
+                  n<> u<93> t<STRUCT> p<94> l<13:12> el<13:18>
+                n<> u<95> t<PACKED> p<113> s<112> l<13:19> el<13:25>
+                n<> u<112> t<Struct_union_member> p<113> c<108> l<14:7> el<14:21>
+                  n<> u<108> t<Data_type_or_void> p<112> c<107> s<111> l<14:7> el<14:18>
+                    n<c_t> u<107> t<Data_type> p<108> c<96> l<14:7> el<14:18>
+                      n<c_t> u<96> t<SIMPLE_IDENTIFIER> p<107> s<106> l<14:7> el<14:10>
+                      n<> u<106> t<Packed_dimension> p<107> c<105> l<14:11> el<14:18>
+                        n<> u<105> t<Constant_range> p<106> c<100> l<14:12> el<14:17>
+                          n<> u<100> t<Constant_expression> p<105> c<99> s<104> l<14:12> el<14:14>
+                            n<> u<99> t<Constant_primary> p<100> c<98> l<14:12> el<14:14>
+                              n<> u<98> t<Primary_literal> p<99> c<97> l<14:12> el<14:14>
+                                n<17> u<97> t<INTEGRAL_NUMBER> p<98> l<14:12> el<14:14>
+                          n<> u<104> t<Constant_expression> p<105> c<103> l<14:15> el<14:17>
+                            n<> u<103> t<Constant_primary> p<104> c<102> l<14:15> el<14:17>
+                              n<> u<102> t<Primary_literal> p<103> c<101> l<14:15> el<14:17>
+                                n<16> u<101> t<INTEGRAL_NUMBER> p<102> l<14:15> el<14:17>
+                  n<> u<111> t<Variable_decl_assignment_list> p<112> c<110> l<14:19> el<14:20>
+                    n<> u<110> t<Variable_decl_assignment> p<111> c<109> l<14:19> el<14:20>
+                      n<d> u<109> t<SIMPLE_IDENTIFIER> p<110> l<14:19> el<14:20>
+              n<e_t> u<114> t<SIMPLE_IDENTIFIER> p<115> l<15:6> el<15:9>
+  n<//> u<121> t<LINE_COMMENT> p<123> s<122> l<30:7> el<30:9>
+  n<//> u<122> t<LINE_COMMENT> p<123> l<40:7> el<40:9>
+AST_DEBUG_END
+[INF:CM5028] Using global timescale: "1ns/1ns".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:t_bitsel_struct2.v file:$Source01/t_bitsel_struct2.v:
+      vpiParent: Design name:unnamed
+      vpiName: t_bitsel_struct2.v
+      vpiPreprocFile: "$Output/lib/work/t_bitsel_struct2.v"
+      vpiPreprocMacroDefinition (2 items):
+        PreprocMacroDefinition name:checkb start:17:1 end:17:165:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkb start:17:9 end:17:15:
+          vpiPMDType: define (1)
+          vpiArgument (2 items):
+            Identifier name:gotv start:17:16 end:17:20:
+            Identifier name:expv start:17:21 end:17:25:
+          vpiPMDToken (53 items):
+            Identifier name:do start:17:27 end:17:29:
+            "Identifier name:  start:17:29 end:17:30":
+            Identifier name:if start:17:30 end:17:32:
+            "Identifier name:  start:17:32 end:17:33":
+            Identifier name:( start:17:33 end:17:34:
+            Identifier name:( start:17:34 end:17:35:
+            Identifier name:gotv start:17:35 end:17:39:
+            Identifier name:) start:17:39 end:17:40:
+            "Identifier name:  start:17:40 end:17:41":
+            Identifier name:! start:17:41 end:17:42:
+            Identifier name:= start:17:42 end:17:43:
+            Identifier name:= start:17:43 end:17:44:
+            "Identifier name:  start:17:44 end:17:45":
+            Identifier name:( start:17:45 end:17:46:
+            Identifier name:expv start:17:46 end:17:50:
+            Identifier name:) start:17:50 end:17:51:
+            Identifier name:) start:17:51 end:17:52:
+            "Identifier name:  start:17:52 end:17:53":
+            Identifier name:begin start:17:53 end:17:58:
+            "Identifier name:  start:17:58 end:17:59":
+            Identifier name:$ start:17:59 end:17:60:
+            Identifier name:write start:17:60 end:17:65:
+            Identifier name:( start:17:65 end:17:66:
+            "Identifier name:\"%%Error: %s:%0d:  got='b%x exp='b%x\\n\" start:17:66 end:17:105":
+            Identifier name:, start:17:105 end:17:106:
+            "Identifier name:  start:17:106 end:17:107":
+            Identifier name:`__FILE__ start:17:107 end:17:116:
+            Identifier name:, start:17:116 end:17:117:
+            Identifier name:`__LINE__ start:17:117 end:17:126:
+            Identifier name:, start:17:126 end:17:127:
+            "Identifier name:  start:17:127 end:17:128":
+            Identifier name:( start:17:128 end:17:129:
+            Identifier name:gotv start:17:129 end:17:133:
+            Identifier name:) start:17:133 end:17:134:
+            Identifier name:, start:17:134 end:17:135:
+            "Identifier name:  start:17:135 end:17:136":
+            Identifier name:( start:17:136 end:17:137:
+            Identifier name:expv start:17:137 end:17:141:
+            Identifier name:) start:17:141 end:17:142:
+            Identifier name:) start:17:142 end:17:143:
+            Identifier name:; start:17:143 end:17:144:
+            "Identifier name:  start:17:144 end:17:145":
+            Identifier name:$ start:17:145 end:17:146:
+            Identifier name:stop start:17:146 end:17:150:
+            Identifier name:; start:17:150 end:17:151:
+            "Identifier name:  start:17:151 end:17:152":
+            Identifier name:end start:17:152 end:17:155:
+            "Identifier name:  start:17:155 end:17:156":
+            Identifier name:while start:17:156 end:17:161:
+            Identifier name:( start:17:161 end:17:162:
+            Identifier name:0 start:17:162 end:17:163:
+            Identifier name:) start:17:163 end:17:164:
+            Identifier name:; start:17:164 end:17:165:
+        PreprocMacroDefinition name:checkh start:18:1 end:18:165:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkh start:18:9 end:18:15:
+          vpiPMDType: define (1)
+          vpiArgument (2 items):
+            Identifier name:gotv start:18:16 end:18:20:
+            Identifier name:expv start:18:21 end:18:25:
+          vpiPMDToken (53 items):
+            Identifier name:do start:18:27 end:18:29:
+            "Identifier name:  start:18:29 end:18:30":
+            Identifier name:if start:18:30 end:18:32:
+            "Identifier name:  start:18:32 end:18:33":
+            Identifier name:( start:18:33 end:18:34:
+            Identifier name:( start:18:34 end:18:35:
+            Identifier name:gotv start:18:35 end:18:39:
+            Identifier name:) start:18:39 end:18:40:
+            "Identifier name:  start:18:40 end:18:41":
+            Identifier name:! start:18:41 end:18:42:
+            Identifier name:= start:18:42 end:18:43:
+            Identifier name:= start:18:43 end:18:44:
+            "Identifier name:  start:18:44 end:18:45":
+            Identifier name:( start:18:45 end:18:46:
+            Identifier name:expv start:18:46 end:18:50:
+            Identifier name:) start:18:50 end:18:51:
+            Identifier name:) start:18:51 end:18:52:
+            "Identifier name:  start:18:52 end:18:53":
+            Identifier name:begin start:18:53 end:18:58:
+            "Identifier name:  start:18:58 end:18:59":
+            Identifier name:$ start:18:59 end:18:60:
+            Identifier name:write start:18:60 end:18:65:
+            Identifier name:( start:18:65 end:18:66:
+            "Identifier name:\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\" start:18:66 end:18:105":
+            Identifier name:, start:18:105 end:18:106:
+            "Identifier name:  start:18:106 end:18:107":
+            Identifier name:`__FILE__ start:18:107 end:18:116:
+            Identifier name:, start:18:116 end:18:117:
+            Identifier name:`__LINE__ start:18:117 end:18:126:
+            Identifier name:, start:18:126 end:18:127:
+            "Identifier name:  start:18:127 end:18:128":
+            Identifier name:( start:18:128 end:18:129:
+            Identifier name:gotv start:18:129 end:18:133:
+            Identifier name:) start:18:133 end:18:134:
+            Identifier name:, start:18:134 end:18:135:
+            "Identifier name:  start:18:135 end:18:136":
+            Identifier name:( start:18:136 end:18:137:
+            Identifier name:expv start:18:137 end:18:141:
+            Identifier name:) start:18:141 end:18:142:
+            Identifier name:) start:18:142 end:18:143:
+            Identifier name:; start:18:143 end:18:144:
+            "Identifier name:  start:18:144 end:18:145":
+            Identifier name:$ start:18:145 end:18:146:
+            Identifier name:stop start:18:146 end:18:150:
+            Identifier name:; start:18:150 end:18:151:
+            "Identifier name:  start:18:151 end:18:152":
+            Identifier name:end start:18:152 end:18:155:
+            "Identifier name:  start:18:155 end:18:156":
+            Identifier name:while start:18:156 end:18:161:
+            Identifier name:( start:18:161 end:18:162:
+            Identifier name:0 start:18:162 end:18:163:
+            Identifier name:) start:18:163 end:18:164:
+            Identifier name:; start:18:164 end:18:165:
+      vpiPreprocMacroInstance (12 items):
+        PreprocMacroInstance name:checkh file:$Source01/t_bitsel_struct2.v start:22:7 end:22:29 ppstart:22:7 ppend:22:167:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkh start:22:7 end:22:29:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            Identifier name:$bits(ab_t) start:22:15 end:22:26:
+            Identifier name:6 start:22:27 end:22:28:
+          "vpiPMIBody Identifier name:do if (($bits(ab_t)) !== (6)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_bitsel_struct2.v\",22, ($bits(ab_t)), (6)); $stop; end while(0); start:18:27 end:18:187":
+        PreprocMacroInstance name:checkh file:$Source01/t_bitsel_struct2.v start:23:7 end:23:29 ppstart:23:7 ppend:23:167:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkh start:23:7 end:23:29:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            Identifier name:$bits(c_t) start:23:15 end:23:25:
+            Identifier name:12 start:23:26 end:23:28:
+          "vpiPMIBody Identifier name:do if (($bits(c_t)) !== (12)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_bitsel_struct2.v\",23, ($bits(c_t)), (12)); $stop; end while(0); start:18:27 end:18:187":
+        PreprocMacroInstance name:checkh file:$Source01/t_bitsel_struct2.v start:24:7 end:24:29 ppstart:24:7 ppend:24:167:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkh start:24:7 end:24:29:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            Identifier name:$bits(e_t) start:24:15 end:24:25:
+            Identifier name:24 start:24:26 end:24:28:
+          "vpiPMIBody Identifier name:do if (($bits(e_t)) !== (24)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_bitsel_struct2.v\",24, ($bits(e_t)), (24)); $stop; end while(0); start:18:27 end:18:187":
+        PreprocMacroInstance name:checkh file:$Source01/t_bitsel_struct2.v start:25:7 end:25:28 ppstart:25:7 ppend:25:163:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkh start:25:7 end:25:28:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            Identifier name:$bits(e) start:25:15 end:25:23:
+            Identifier name:24 start:25:25 end:25:27:
+          "vpiPMIBody Identifier name:do if (($bits(e)) !== (24)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_bitsel_struct2.v\",25, ($bits(e)), (24)); $stop; end while(0); start:18:27 end:18:183":
+        PreprocMacroInstance name:checkh file:$Source01/t_bitsel_struct2.v start:26:7 end:26:33 ppstart:26:7 ppend:26:175:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkh start:26:7 end:26:33:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            Identifier name:$bits(e.d[17]) start:26:15 end:26:29:
+            Identifier name:12 start:26:30 end:26:32:
+          "vpiPMIBody Identifier name:do if (($bits(e.d[17])) !== (12)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_bitsel_struct2.v\",26, ($bits(e.d[17])), (12)); $stop; end while(0); start:18:27 end:18:195":
+        PreprocMacroInstance name:checkh file:$Source01/t_bitsel_struct2.v start:27:7 end:27:35 ppstart:27:7 ppend:27:179:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkh start:27:7 end:27:35:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            Identifier name:$bits(e.d[16][6]) start:27:15 end:27:32:
+            Identifier name:6 start:27:33 end:27:34:
+          "vpiPMIBody Identifier name:do if (($bits(e.d[16][6])) !== (6)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_bitsel_struct2.v\",27, ($bits(e.d[16][6])), (6)); $stop; end while(0); start:18:27 end:18:199":
+        PreprocMacroInstance name:checkh file:$Source01/t_bitsel_struct2.v start:28:7 end:28:40 ppstart:28:7 ppend:28:189:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkh start:28:7 end:28:40:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            Identifier name:$bits(e.d[16][6].b[5]) start:28:15 end:28:37:
+            Identifier name:2 start:28:38 end:28:39:
+          "vpiPMIBody Identifier name:do if (($bits(e.d[16][6].b[5])) !== (2)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_bitsel_struct2.v\",28, ($bits(e.d[16][6].b[5])), (2)); $stop; end while(0); start:18:27 end:18:209":
+        PreprocMacroInstance name:checkh file:$Source01/t_bitsel_struct2.v start:29:7 end:29:44 ppstart:29:7 ppend:29:195:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkh start:29:7 end:29:44:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkh
+          vpiArgument (2 items):
+            Identifier name:$bits(e.d[16][6].b[5][2]) start:29:15 end:29:40:
+            Identifier name:1 start:29:42 end:29:43:
+          "vpiPMIBody Identifier name:do if (($bits(e.d[16][6].b[5][2])) !== (1)) begin $write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_bitsel_struct2.v\",29, ($bits(e.d[16][6].b[5][2])), (1)); $stop; end while(0); start:18:27 end:18:215":
+        PreprocMacroInstance name:checkb file:$Source01/t_bitsel_struct2.v start:32:7 end:32:47 ppstart:32:7 ppend:32:201:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkb start:32:7 end:32:47:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkb
+          vpiArgument (2 items):
+            Identifier name:e start:32:15 end:32:16:
+            "Identifier name:24'b101101010111010110101010 start:32:18 end:32:46":
+          "vpiPMIBody Identifier name:do if ((e) !== (24'b101101010111010110101010)) begin $write(\"%%Error: %s:%0d:  got='b%x exp='b%x\\n\", \"$Source01/t_bitsel_struct2.v\",32, (e), (24'b101101010111010110101010)); $stop; end while(0); start:17:27 end:17:221":
+        PreprocMacroInstance name:checkb file:$Source01/t_bitsel_struct2.v start:34:7 end:34:47 ppstart:34:7 ppend:34:201:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkb start:34:7 end:34:47:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkb
+          vpiArgument (2 items):
+            Identifier name:e start:34:15 end:34:16:
+            "Identifier name:24'b111110011011010110101010 start:34:18 end:34:46":
+          "vpiPMIBody Identifier name:do if ((e) !== (24'b111110011011010110101010)) begin $write(\"%%Error: %s:%0d:  got='b%x exp='b%x\\n\", \"$Source01/t_bitsel_struct2.v\",34, (e), (24'b111110011011010110101010)); $stop; end while(0); start:17:27 end:17:221":
+        PreprocMacroInstance name:checkb file:$Source01/t_bitsel_struct2.v start:36:7 end:36:47 ppstart:36:7 ppend:36:201:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkb start:36:7 end:36:47:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkb
+          vpiArgument (2 items):
+            Identifier name:e start:36:15 end:36:16:
+            "Identifier name:24'b111110011011010110010101 start:36:18 end:36:46":
+          "vpiPMIBody Identifier name:do if ((e) !== (24'b111110011011010110010101)) begin $write(\"%%Error: %s:%0d:  got='b%x exp='b%x\\n\", \"$Source01/t_bitsel_struct2.v\",36, (e), (24'b111110011011010110010101)); $stop; end while(0); start:17:27 end:17:221":
+        PreprocMacroInstance name:checkb file:$Source01/t_bitsel_struct2.v start:38:7 end:38:47 ppstart:38:7 ppend:38:201:
+          vpiParent: SourceFile name:t_bitsel_struct2.v
+          vpiName Identifier name:checkb start:38:7 end:38:47:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:checkb
+          vpiArgument (2 items):
+            Identifier name:e start:38:15 end:38:16:
+            "Identifier name:24'b111110011011010110011001 start:38:18 end:38:46":
+          "vpiPMIBody Identifier name:do if ((e) !== (24'b111110011011010110011001)) begin $write(\"%%Error: %s:%0d:  got='b%x exp='b%x\\n\", \"$Source01/t_bitsel_struct2.v\",38, (e), (24'b111110011011010110011001)); $stop; end while(0); start:17:27 end:17:221":
+  vpiAllModules (2 items):
+    Module file:$Source01/t_bitsel_struct2.v start:6:1 end:6:1:
+      vpiParent: Design name:unnamed
+      vpiDefNetType: wire (1)
+    Module file:$Source01/t_bitsel_struct2.v start:6:1 end:6:7:
+      vpiParent: Design name:unnamed
+      vpiDefNetType: wire (1)
+  vpiTypespec (15 items):
+    ModuleTypespec:
+      vpiParent: Design name:unnamed
+      vpiModule: Module
+    ModuleTypespec:
+      vpiParent: Design name:unnamed
+      vpiModule: Module
+    IntTypespec:
+      vpiParent: Design name:unnamed
+      vpiSigned: true
+    UnsupportedTypespec name:logic start:9:7 end:9:12:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:logic start:9:7 end:9:12:
+    ArrayTypespec:
+      vpiParent: Design name:unnamed
+      vpiArrayType: static (1)
+      vpiPacked: true
+      vpiRange Range start:9:13 end:9:18:
+        vpiParent: ArrayTypespec
+        vpiLeftRange Constant start:9:14 end:9:15:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "3"
+          vpiValue: 3
+        vpiRightRange Constant start:9:16 end:9:17:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "2"
+          vpiValue: 2
+      vpiElemTypespec RefTypespec name:logic:
+        vpiParent: ArrayTypespec
+        vpiName: logic
+        vpiFullName: logic
+        vpiActual: UnsupportedTypespec name:logic
+    UnsupportedTypespec name:logic start:10:7 end:10:12:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:logic start:10:7 end:10:12:
+    ArrayTypespec:
+      vpiParent: Design name:unnamed
+      vpiArrayType: static (1)
+      vpiPacked: true
+      vpiRange Range start:10:13 end:10:18:
+        vpiParent: ArrayTypespec
+        vpiLeftRange Constant start:10:14 end:10:15:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "5"
+          vpiValue: 5
+        vpiRightRange Constant start:10:16 end:10:17:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "4"
+          vpiValue: 4
+      vpiElemTypespec RefTypespec:
+        vpiParent: ArrayTypespec
+        vpiActual: ArrayTypespec
+    ArrayTypespec:
+      vpiParent: Design name:unnamed
+      vpiArrayType: static (1)
+      vpiPacked: true
+      vpiRange Range start:10:18 end:10:23:
+        vpiParent: ArrayTypespec
+        vpiLeftRange Constant start:10:19 end:10:20:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "3"
+          vpiValue: 3
+        vpiRightRange Constant start:10:21 end:10:22:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "2"
+          vpiValue: 2
+      vpiElemTypespec RefTypespec name:logic:
+        vpiParent: ArrayTypespec
+        vpiName: logic
+        vpiFullName: logic
+        vpiActual: UnsupportedTypespec name:logic
+    StructTypespec start:8:12 end:11:5:
+      vpiParent: Design name:unnamed
+      vpiStruct: Struct
+    TypedefTypespec name:ab_t start:8:4 end:11:11:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:ab_t start:11:6 end:11:10:
+      vpiTypedefKind: struct (4)
+      vpiTypedef: Typedef name:ab_t
+    ArrayTypespec:
+      vpiParent: Design name:unnamed
+      vpiArrayType: static (1)
+      vpiPacked: true
+      vpiRange Range start:12:17 end:12:22:
+        vpiParent: ArrayTypespec
+        vpiLeftRange Constant start:12:18 end:12:19:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "7"
+          vpiValue: 7
+        vpiRightRange Constant start:12:20 end:12:21:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "6"
+          vpiValue: 6
+      vpiElemTypespec RefTypespec name:ab_t:
+        vpiParent: ArrayTypespec
+        vpiName: ab_t
+        vpiFullName: ab_t
+        vpiActual: TypedefTypespec name:ab_t
+    TypedefTypespec name:c_t start:12:4 end:12:27:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:c_t start:12:23 end:12:26:
+      vpiTypedef: Typedef name:c_t
+    ArrayTypespec:
+      vpiParent: Design name:unnamed
+      vpiArrayType: static (1)
+      vpiPacked: true
+      vpiRange Range start:14:11 end:14:18:
+        vpiParent: ArrayTypespec
+        vpiLeftRange Constant start:14:12 end:14:14:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "17"
+          vpiValue: 17
+        vpiRightRange Constant start:14:15 end:14:17:
+          vpiParent: Range
+          vpiTypespec RefTypespec:
+            vpiParent: Constant
+            vpiActual: IntTypespec
+          vpiConstType: unsigned int (9)
+          vpiSize: 64
+          vpiDecompile: "16"
+          vpiValue: 16
+      vpiElemTypespec RefTypespec name:c_t:
+        vpiParent: ArrayTypespec
+        vpiName: c_t
+        vpiFullName: c_t
+        vpiActual: TypedefTypespec name:c_t
+    StructTypespec start:13:12 end:15:5:
+      vpiParent: Design name:unnamed
+      vpiStruct: Struct
+    TypedefTypespec name:e_t start:13:4 end:15:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:e_t start:15:6 end:15:9:
+      vpiTypedefKind: struct (4)
+      vpiTypedef: Typedef name:e_t
+  vpiStruct (2 items):
+    Struct start:8:12 end:11:5:
+      vpiParent: Design name:unnamed
+      vpiPacked: true
+      vpiTypespecMember (2 items):
+        TypespecMember name:a start:9:19 end:9:20:
+          vpiParent: Struct
+          vpiName: a
+          vpiTypespec RefTypespec name:logic start:9:7 end:9:18:
+            vpiParent: TypespecMember name:a
+            vpiName: logic
+            vpiFullName: a.logic
+            vpiActual: ArrayTypespec
+        TypespecMember name:b start:10:24 end:10:25:
+          vpiParent: Struct
+          vpiName: b
+          vpiTypespec RefTypespec name:logic start:10:7 end:10:23:
+            vpiParent: TypespecMember name:b
+            vpiName: logic
+            vpiFullName: b.logic
+            vpiActual: ArrayTypespec
+    Struct start:13:12 end:15:5:
+      vpiParent: Design name:unnamed
+      vpiPacked: true
+      vpiTypespecMember (1 items):
+        TypespecMember name:d start:14:19 end:14:20:
+          vpiParent: Struct
+          vpiName: d
+          vpiTypespec RefTypespec name:c_t start:14:7 end:14:18:
+            vpiParent: TypespecMember name:d
+            vpiName: c_t
+            vpiFullName: d.c_t
+            vpiActual: ArrayTypespec
+  vpiTypedef (3 items):
+    Typedef name:ab_t start:8:4 end:11:11:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:ab_t start:11:6 end:11:10:
+      vpiTypedefAlias RefTypespec start:8:12 end:11:5:
+        vpiParent: Typedef name:ab_t
+        vpiFullName: ab_t
+        vpiActual: StructTypespec
+    Typedef name:c_t start:12:4 end:12:27:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:c_t start:12:23 end:12:26:
+      vpiTypedefAlias RefTypespec start:12:12 end:12:22:
+        vpiParent: Typedef name:c_t
+        vpiFullName: c_t
+        vpiActual: ArrayTypespec
+    Typedef name:e_t start:13:4 end:15:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:e_t start:15:6 end:15:9:
+      vpiTypedefAlias RefTypespec start:13:12 end:15:5:
+        vpiParent: Typedef name:e_t
+        vpiFullName: e_t
+        vpiActual: StructTypespec
+===================
+[  FATAL] : 0
+[ SYNTAX] : 2
+[  ERROR] : 0
+[WARNING] : 0
+[   NOTE] : 0
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: Verilator/t_bitsel_struct2
+   test-dirpath: ${HLC_DIR}/regression/Verilator/t_bitsel_struct2
+  hldb-filepath: ${HLC_DIR}/regression/Verilator/t_bitsel_struct2/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/Verilator/t_bitsel_struct2/mounts.json
+
+
+{'result': {'coverage': 33.36,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/t_bitsel_struct2.v': {'post_len': 1692,
+                                                              'pre_len': 2539}},
+            'post_len': 1692,
+            'pre_len': 2539,
+            'test_name': 'Verilator/t_bitsel_struct2'}}
+
++-------------------------------------+----------+-----------+
+| INPUT                               |   PRELEN |   POSTLEN |
++=====================================+==========+===========+
+| $Output/lib/work/t_bitsel_struct2.v |     2539 |      1692 |
++=====================================+==========+===========+
+|                                     |     2539 |      1692 |
++-------------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 33.36
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/Verilator/t_bitsel_struct2/design.hldb ${HLC_DIR}/regression/Verilator/t_bitsel_struct2/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                             245     245       0         0
+----------------------------------------------------------------
+                                   245     245       0         0
+===================== END REDUCTION RESULT =====================
