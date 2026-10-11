@@ -1,0 +1,623 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../tests/SimpleClass2 +incdir+. -sverilog -writepp -d inst -mt max top.v -wd ${HLC_DIR}/third_party/UVM +incdir+uvm-1.2/src -d dbstats -d cache -writepp -d db -nostdout -o ${HLC_DIR}/regression/SimpleClass2/SimpleClass2
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/top.v".
+[INF:PP5223] Preprocessing source file "$Scratch/0_builtin.sv".
+[INF:PA5502] Parsing source file "$Source01/top.v".
+[INF:PA5502] Parsing source file "$Scratch/0_builtin.sv".
+[INF:CP5802] $Source01/top.v:8:1: Compile package "p1".
+[ERR:CP5824] $Source01/top.v:8:1: Multiply defined typedef "c1".
+[INF:CP5802] $Source01/top.v:26:1: Compile package "p3".
+[INF:CP5802] $Source01/top.v:31:1: Compile package "p2".
+[WRN:CP5851] $Source01/top.v:13:10: Failed to bind "new".
+[WRN:CP5851] $Source01/top.v:13:37: Failed to bind "uvm_component".
+[WRN:CP5851] $Source01/top.v:36:30: Failed to bind "uvm_action".
+[WRN:CP5851] $Source01/top.v:43:25: Failed to bind "id".
+[WRN:CP5851] $Source01/top.v:43:29: Failed to bind "action".
+[WRN:CP5851] $Source01/top.v:44:16: Failed to bind "addq".
+[WRN:CP5851] $Source01/top.v:44:21: Failed to bind "id".
+[WRN:CP5851] $Source01/top.v:44:25: Failed to bind "action".
+[WRN:CP5851] $Source01/top.v:46:21: Failed to bind "len1".
+[WRN:PA5506] $Source01/top.v:8:1: No timescale set for "p1".
+[WRN:PA5506] $Source01/top.v:26:1: No timescale set for "p3".
+[WRN:PA5506] $Source01/top.v:31:1: No timescale set for "p2".
+[ERR:LN7705] $Source01/top.v:44:16: Null Actual: id:157, type:SubroutineCall, name:addq, relation:vpiPathElem.
+[ERR:LN7705] $Source01/top.v:46:21: Null Actual: id:168, type:SubroutineCall, name:len1, relation:vpiPathElem.
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:top.v file:$Source01/top.v:
+      vpiParent: Design name:unnamed
+      vpiName: top.v
+      vpiPreprocFile: "$Output/lib/work/top.v"
+  vpiAllPackages (3 items):
+    Package name:p1 file:$Source01/top.v start:8:1 end:24:11:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:p1 start:8:9 end:8:11:
+      vpiFullName: p1
+      vpiTypedef (1 items):
+        Typedef name:c3 start:22:1 end:22:15:
+          vpiParent: Package name:p1
+          vpiName Identifier name:c3 start:22:12 end:22:14:
+          vpiTypedefAlias RefTypespec name:c1 start:22:9 end:22:11:
+            vpiParent: Typedef name:c3
+            vpiName: c1
+            vpiFullName: p1::c3::c1
+            vpiActual: ClassTypespec name:c1
+      vpiTypespec (3 items):
+        ClassTypespec name:c1 start:10:7 end:10:9:
+          vpiParent: Package name:p1
+          vpiName Identifier name:c1:
+          vpiDefName: c1
+          vpiClassDefn: ClassDefn name:c1
+        ClassTypespec name:c1 start:22:9 end:22:11:
+          vpiParent: Package name:p1
+          vpiName Identifier name:c1 start:22:9 end:22:11:
+          vpiDefName: c1
+          vpiClassDefn: ClassDefn name:c1
+        TypedefTypespec name:c3 start:22:1 end:22:15:
+          vpiParent: Package name:p1
+          vpiName Identifier name:c3 start:22:12 end:22:14:
+          vpiTypedefKind: class (1)
+          vpiTypedef: Typedef name:c3
+      vpiDefName: p1
+      vpiDefNetType: wire (1)
+      vpiLibrary RefObj name:work start:8:9 end:8:11:
+        vpiParent: Package name:p1
+        vpiName: work
+        vpiFullName: p1::work
+        vpiActual: Library name:work
+      vpiCell: p1
+      vpiClassDefn (1 items):
+        ClassDefn name:c1 file:$Source01/top.v start:10:1 end:19:9:
+          vpiParent: Package name:p1
+          vpiName Identifier name:c1 start:10:7 end:10:9:
+          vpiFullName: p1::c1
+          vpiVariable (1 items):
+            Variable name:toto start:11:10 end:11:14:
+              vpiParent: ClassDefn name:c1
+              vpiTypespec RefTypespec start:11:3 end:11:9:
+                vpiParent: Variable name:toto
+                vpiFullName: p1::c1::toto
+                vpiActual: StringTypespec
+              vpiName: toto
+              vpiFullName: p1::c1::toto
+              vpiAutomatic: true
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+          vpiTypespec (1 items):
+            ClassTypespec name:c1:
+              vpiParent: ClassDefn name:c1
+              vpiName Identifier name:c1:
+              vpiDefName: c1
+              vpiClassDefn: ClassDefn name:c1
+          vpiDefName: c1
+          vpiAutomatic: true
+          vpiClassType: userdefined class (3)
+          vpiLibrary RefObj name:work start:10:7 end:10:9:
+            vpiParent: ClassDefn name:c1
+            vpiName: work
+            vpiFullName: p1::c1::work
+            vpiActual: Library name:work
+          vpiCell: c1
+          vpiMethod (1 items):
+            Function name:foo start:15:3 end:17:16:
+              vpiParent: ClassDefn name:c1
+              vpiName Identifier name:foo start:15:12 end:15:15:
+              vpiFullName: p1::c1::foo
+              vpiTypespec (1 items):
+                LogicTypespec start:15:12 end:15:12:
+                  vpiParent: Function name:foo
+              vpiMethod: true
+              vpiVisibility: public (1)
+              vpiAutomatic: true
+              vpiIODecl (1 items):
+                IODecl name:name start:15:23 end:15:27:
+                  vpiParent: Function name:foo
+                  vpiName: name
+                  vpiDirection: input (1)
+                  vpiExpr Constant start:15:30 end:15:32:
+                    vpiParent: IODecl name:name
+                    vpiTypespec RefTypespec:
+                      vpiParent: Constant
+                      vpiFullName: p1::c1::foo::name
+                      vpiActual: StringTypespec
+                    vpiConstType: string (6)
+                    vpiDecompile: "\"\""
+                    vpiValue: ""
+                  vpiTypespec RefTypespec start:15:16 end:15:22:
+                    vpiParent: IODecl name:name
+                    vpiFullName: p1::c1::foo::name
+                    vpiActual: StringTypespec
+              vpiReturn RefTypespec start:15:12 end:15:12:
+                vpiParent: Function name:foo
+                vpiFullName: p1::c1::foo
+                vpiActual: LogicTypespec
+          vpiTaskFuncDecl (1 items):
+            FunctionDecl name:new start:13:10 end:13:58:
+              vpiParent: ClassDefn name:c1
+              vpiName Identifier name:new:
+              vpiFullName: p1::c1::new
+              vpiIODecl (2 items):
+                IODecl name:name start:13:31 end:13:35:
+                  vpiParent: FunctionDecl name:new
+                  vpiName: name
+                  vpiDirection: input (1)
+                  vpiTypespec RefTypespec start:13:24 end:13:30:
+                    vpiParent: IODecl name:name
+                    vpiFullName: p1::c1::new::name
+                    vpiActual: StringTypespec
+                IODecl name:parent start:13:51 end:13:57:
+                  vpiParent: FunctionDecl name:new
+                  vpiName: parent
+                  vpiDirection: input (1)
+                  vpiTypespec RefTypespec name:uvm_component start:13:37 end:13:50:
+                    vpiParent: IODecl name:parent
+                    vpiName: uvm_component
+                    vpiFullName: p1::c1::new::parent::uvm_component
+              vpiReturn RefTypespec name:c1:
+                vpiParent: FunctionDecl name:new
+                vpiName: c1
+                vpiFullName: p1::c1::new::c1
+                vpiActual: ClassTypespec name:c1
+    Package name:p3 file:$Source01/top.v start:26:1 end:29:11:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:p3 start:26:9 end:26:11:
+      vpiFullName: p3
+      vpiTypespec (1 items):
+        ClassTypespec name:c33 start:27:7 end:27:10:
+          vpiParent: Package name:p3
+          vpiName Identifier name:c33:
+          vpiDefName: c33
+          vpiClassDefn: ClassDefn name:c33
+      vpiDefName: p3
+      vpiDefNetType: wire (1)
+      vpiLibrary RefObj name:work start:26:9 end:26:11:
+        vpiParent: Package name:p3
+        vpiName: work
+        vpiFullName: p3::work
+        vpiActual: Library name:work
+      vpiCell: p3
+      vpiClassDefn (1 items):
+        ClassDefn name:c33 file:$Source01/top.v start:27:1 end:28:9:
+          vpiParent: Package name:p3
+          vpiName Identifier name:c33 start:27:7 end:27:10:
+          vpiFullName: p3::c33
+          vpiDefName: c33
+          vpiAutomatic: true
+          vpiClassType: userdefined class (3)
+          vpiLibrary RefObj name:work start:27:7 end:27:10:
+            vpiParent: ClassDefn name:c33
+            vpiName: work
+            vpiFullName: p3::c33::work
+            vpiActual: Library name:work
+          vpiCell: c33
+    Package name:p2 file:$Source01/top.v start:31:1 end:52:11:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:p2 start:31:9 end:31:11:
+      vpiFullName: p2
+      vpiTypespec (2 items):
+        ImportTypespec name:p1 start:33:8 end:33:13:
+          vpiParent: Package name:p2
+          vpiName Identifier name:p1 start:33:8 end:33:10:
+          vpiImportTypespecItem Constant start:33:12 end:33:13:
+            vpiParent: ImportTypespec name:p1
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: p2::p1
+              vpiActual: StringTypespec
+            vpiConstType: string (6)
+            vpiSize: 8
+            vpiDecompile: "*"
+            vpiValue: "*"
+        ClassTypespec name:c2 start:35:7 end:35:9:
+          vpiParent: Package name:p2
+          vpiName Identifier name:c2:
+          vpiDefName: c2
+          vpiClassDefn: ClassDefn name:c2
+      vpiDefName: p2
+      vpiDefNetType: wire (1)
+      vpiLibrary RefObj name:work start:31:9 end:31:11:
+        vpiParent: Package name:p2
+        vpiName: work
+        vpiFullName: p2::work
+        vpiActual: Library name:work
+      vpiCell: p2
+      vpiClassDefn (1 items):
+        ClassDefn name:c2 file:$Source01/top.v start:35:1 end:50:9:
+          vpiParent: Package name:p2
+          vpiName Identifier name:c2 start:35:7 end:35:9:
+          vpiFullName: p2::c2
+          vpiTypedef (1 items):
+            Typedef name:uvm_id_actions_array start:36:4 end:36:63:
+              vpiParent: ClassDefn name:c2
+              vpiName Identifier name:uvm_id_actions_array start:36:42 end:36:62:
+              vpiTypedefAlias RefTypespec name:uvm_pool #(string, uvm_action) start:36:12 end:36:41:
+                vpiParent: Typedef name:uvm_id_actions_array
+                vpiName: uvm_pool #(string, uvm_action)
+                vpiFullName: p2::c2::uvm_id_actions_array::uvm_pool #(string, uvm_action)
+                vpiActual: ClassTypespec name:uvm_pool #(string, uvm_action)
+          vpiVariable (2 items):
+            Variable name:id_actions start:37:26 end:37:36:
+              vpiParent: ClassDefn name:c2
+              vpiTypespec RefTypespec name:uvm_id_actions_array start:37:5 end:37:25:
+                vpiParent: Variable name:id_actions
+                vpiName: uvm_id_actions_array
+                vpiFullName: p2::c2::id_actions::uvm_id_actions_array
+                vpiActual: TypedefTypespec name:uvm_id_actions_array
+              vpiName: id_actions
+              vpiFullName: p2::c2::id_actions
+              vpiAutomatic: true
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+            Variable name:inst1 start:38:12 end:38:17:
+              vpiParent: ClassDefn name:c2
+              vpiTypespec RefTypespec name:p3::c33 start:38:4 end:38:11:
+                vpiParent: Variable name:inst1
+                vpiName: p3::c33
+                vpiFullName: p2::c2::inst1::p3::c33
+                vpiPathElem (2 items):
+                  RefObj name:p3 start:38:4 end:38:6:
+                    vpiParent: RefTypespec name:p3::c33
+                    vpiName: p3
+                    vpiFullName: p2::c2::inst1::p3
+                    vpiActual: Package name:p3
+                  RefTypespec name:c33 start:38:8 end:38:11:
+                    vpiParent: RefTypespec name:p3::c33
+                    vpiName: c33
+                    vpiFullName: p2::c2::inst1::p3::c33::c33
+                    vpiActual: ClassTypespec name:c33
+                vpiActual: ClassTypespec name:c33
+              vpiName: inst1
+              vpiFullName: p2::c2::inst1
+              vpiAutomatic: true
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+          vpiTypespec (4 items):
+            ClassTypespec name:uvm_pool #(string, uvm_action) start:36:12 end:36:41:
+              vpiParent: ClassDefn name:c2
+              vpiName Identifier name:uvm_pool #(string, uvm_action) start:36:12 end:36:20:
+              vpiDefName: uvm_pool
+              vpiParamAssign (2 items):
+                ParamAssign start:36:22 end:36:28:
+                  vpiParent: ClassTypespec name:uvm_pool #(string, uvm_action)
+                  vpiOverridden: true
+                  vpiRhs RefTypespec start:36:22 end:36:28:
+                    vpiParent: ParamAssign
+                    vpiFullName: p2::c2::uvm_pool #(string, uvm_action)
+                    vpiActual: StringTypespec
+                ParamAssign start:36:30 end:36:40:
+                  vpiParent: ClassTypespec name:uvm_pool #(string, uvm_action)
+                  vpiOverridden: true
+                  vpiRhs RefObj name:uvm_action start:36:30 end:36:40:
+                    vpiParent: ParamAssign
+                    vpiName: uvm_action
+                    vpiFullName: p2::c2::uvm_pool #(string, uvm_action)::uvm_action
+              vpiClassDefn: ClassDefn name:uvm_pool
+            TypedefTypespec name:uvm_id_actions_array start:36:4 end:36:63:
+              vpiParent: ClassDefn name:c2
+              vpiName Identifier name:uvm_id_actions_array start:36:42 end:36:62:
+              vpiTypedefKind: class (1)
+              vpiTypedef: Typedef name:uvm_id_actions_array
+            ClassTypespec name:c33 start:38:8 end:38:11:
+              vpiParent: ClassDefn name:c2
+              vpiName Identifier name:c33 start:38:8 end:38:11:
+              vpiDefName: c33
+              vpiClassDefn: ClassDefn name:c33
+            ClassTypespec name:c2:
+              vpiParent: ClassDefn name:c2
+              vpiName Identifier name:c2:
+              vpiDefName: c2
+              vpiClassDefn: ClassDefn name:c2
+          vpiDefName: c2
+          vpiAutomatic: true
+          vpiClassType: userdefined class (3)
+          vpiExtends Extends start:35:10 end:35:17:
+            vpiParent: ClassDefn name:c2
+            vpiClassTypespec (1 items):
+              RefTypespec name:c3 start:35:18 end:35:20:
+                vpiParent: Extends
+                vpiName: c3
+                vpiFullName: p2::c2::c3
+                vpiActual: TypedefTypespec name:c3
+          vpiLibrary RefObj name:work start:35:7 end:35:9:
+            vpiParent: ClassDefn name:c2
+            vpiName: work
+            vpiFullName: p2::c2::work
+            vpiActual: Library name:work
+          vpiCell: c2
+          vpiMethod (1 items):
+            Function name:new start:40:2 end:47:15:
+              vpiParent: ClassDefn name:c2
+              vpiName Identifier name:new:
+              vpiFullName: p2::c2::new
+              vpiMethod: true
+              vpiVisibility: public (1)
+              vpiAutomatic: true
+              vpiIODecl (1 items):
+                IODecl name:name start:40:22 end:40:26:
+                  vpiParent: Function name:new
+                  vpiName: name
+                  vpiDirection: input (1)
+                  vpiExpr Constant start:40:29 end:40:48:
+                    vpiParent: IODecl name:name
+                    vpiTypespec RefTypespec:
+                      vpiParent: Constant
+                      vpiFullName: p2::c2::new::name
+                      vpiActual: StringTypespec
+                    vpiConstType: string (6)
+                    vpiSize: 136
+                    vpiDecompile: "\"svaunit_sequencer\""
+                    vpiValue: svaunit_sequencer
+                  vpiTypespec RefTypespec start:40:15 end:40:21:
+                    vpiParent: IODecl name:name
+                    vpiFullName: p2::c2::new::name
+                    vpiActual: StringTypespec
+              vpiStmt Begin:
+                vpiParent: Function name:new
+                vpiFullName: p2::c2::new
+                vpiStmt (6 items):
+                  RefObj name:super.new(name) start:41:5 end:41:14:
+                    vpiParent: Begin
+                    vpiName: super.new(name)
+                    vpiFullName: p2::c2::new::super.new(name)
+                    vpiPathElem (2 items):
+                      RefObj name:super start:41:5 end:41:10:
+                        vpiParent: RefObj name:super.new(name)
+                        vpiName: super
+                        vpiFullName: p2::c2::new::super
+                        vpiActual: ClassDefn name:c1
+                      MethodFuncCall name:new start:41:11 end:41:19:
+                        vpiParent: RefObj name:super.new(name)
+                        vpiName Identifier name:new:
+                        vpiTaskFuncDecl: FunctionDecl name:new
+                        vpiArgument (1 items):
+                          NamedArgument start:41:15 end:41:19:
+                            vpiParent: MethodFuncCall name:new
+                            vpiHighConn RefObj name:name start:41:15 end:41:19:
+                              vpiParent: NamedArgument
+                              vpiName: name
+                              vpiFullName: p2::c2::new::super.new(name)::name
+                              vpiActual: IODecl name:name
+                  RefObj name:super.foo(name) start:42:5 end:42:20:
+                    vpiParent: Begin
+                    vpiName: super.foo(name)
+                    vpiFullName: p2::c2::new::super.foo(name)
+                    vpiPathElem (2 items):
+                      RefObj name:super start:42:5 end:42:10:
+                        vpiParent: RefObj name:super.foo(name)
+                        vpiName: super
+                        vpiFullName: p2::c2::new::super
+                        vpiActual: ClassDefn name:c1
+                      MethodFuncCall name:foo start:42:11 end:42:20:
+                        vpiParent: RefObj name:super.foo(name)
+                        vpiName Identifier name:foo start:42:11 end:42:14:
+                        vpiTaskFunc: Function name:foo
+                        vpiArgument (1 items):
+                          NamedArgument start:42:15 end:42:19:
+                            vpiParent: MethodFuncCall name:foo
+                            vpiHighConn RefObj name:name start:42:15 end:42:19:
+                              vpiParent: NamedArgument
+                              vpiName: name
+                              vpiFullName: p2::c2::new::super.foo(name)::name
+                              vpiActual: IODecl name:name
+                    vpiActual: MethodFuncCall name:foo
+                  RefObj name:this.id_actions.add(id, action) start:43:5 end:43:36:
+                    vpiParent: Begin
+                    vpiName: this.id_actions.add(id, action)
+                    vpiFullName: p2::c2::new::this.id_actions.add(id, action)
+                    vpiPathElem (3 items):
+                      RefObj name:this start:43:5 end:43:9:
+                        vpiParent: RefObj name:this.id_actions.add(id, action)
+                        vpiName: this
+                        vpiFullName: p2::c2::new::this
+                        vpiActual: ClassDefn name:c2
+                      RefObj name:id_actions start:43:10 end:43:20:
+                        vpiParent: RefObj name:this.id_actions.add(id, action)
+                        vpiName: id_actions
+                        vpiFullName: p2::c2::new::id_actions
+                        vpiActual: Variable name:id_actions
+                      MethodFuncCall name:add start:43:21 end:43:36:
+                        vpiParent: RefObj name:this.id_actions.add(id, action)
+                        vpiName Identifier name:add start:43:21 end:43:24:
+                        vpiTaskFunc: Function name:add
+                        vpiArgument (2 items):
+                          NamedArgument start:43:25 end:43:27:
+                            vpiParent: MethodFuncCall name:add
+                            vpiHighConn RefObj name:id start:43:25 end:43:27:
+                              vpiParent: NamedArgument
+                              vpiName: id
+                              vpiFullName: p2::c2::new::this.id_actions.add(id, action)::id
+                          NamedArgument start:43:29 end:43:35:
+                            vpiParent: MethodFuncCall name:add
+                            vpiHighConn RefObj name:action start:43:29 end:43:35:
+                              vpiParent: NamedArgument
+                              vpiName: action
+                              vpiFullName: p2::c2::new::this.id_actions.add(id, action)::action
+                    vpiActual: MethodFuncCall name:add
+                  RefObj name:id_actions.addq(id, action) start:44:5 end:44:32:
+                    vpiParent: Begin
+                    vpiName: id_actions.addq(id, action)
+                    vpiFullName: p2::c2::new::id_actions.addq(id, action)
+                    vpiPathElem (2 items):
+                      RefObj name:id_actions start:44:5 end:44:15:
+                        vpiParent: RefObj name:id_actions.addq(id, action)
+                        vpiName: id_actions
+                        vpiFullName: p2::c2::new::id_actions
+                        vpiActual: Variable name:id_actions
+                      SubroutineCall name:addq start:44:16 end:44:32:
+                        vpiParent: RefObj name:id_actions.addq(id, action)
+                        vpiName Identifier name:addq start:44:16 end:44:20:
+                        vpiArgument (2 items):
+                          NamedArgument start:44:21 end:44:23:
+                            vpiParent: SubroutineCall name:addq
+                            vpiHighConn RefObj name:id start:44:21 end:44:23:
+                              vpiParent: NamedArgument
+                              vpiName: id
+                              vpiFullName: p2::c2::new::id_actions.addq(id, action)::addq::id
+                          NamedArgument start:44:25 end:44:31:
+                            vpiParent: SubroutineCall name:addq
+                            vpiHighConn RefObj name:action start:44:25 end:44:31:
+                              vpiParent: NamedArgument
+                              vpiName: action
+                              vpiFullName: p2::c2::new::id_actions.addq(id, action)::addq::action
+                  RefObj name:super.toto.len() start:45:5 end:45:21:
+                    vpiParent: Begin
+                    vpiName: super.toto.len()
+                    vpiFullName: p2::c2::new::super.toto.len()
+                    vpiPathElem (3 items):
+                      RefObj name:super start:45:5 end:45:10:
+                        vpiParent: RefObj name:super.toto.len()
+                        vpiName: super
+                        vpiFullName: p2::c2::new::super
+                        vpiActual: ClassDefn name:c1
+                      RefObj name:toto start:45:11 end:45:15:
+                        vpiParent: RefObj name:super.toto.len()
+                        vpiName: toto
+                        vpiFullName: p2::c2::new::toto
+                        vpiActual: Variable name:toto
+                      MethodFuncCall name:len start:45:16 end:45:21:
+                        vpiParent: RefObj name:super.toto.len()
+                        vpiName Identifier name:len start:45:16 end:45:19:
+                        vpiTaskFunc: Function name:len
+                    vpiActual: MethodFuncCall name:len
+                  RefObj name:this.super.toto.len1() start:46:5 end:46:27:
+                    vpiParent: Begin
+                    vpiName: this.super.toto.len1()
+                    vpiFullName: p2::c2::new::this.super.toto.len1()
+                    vpiPathElem (4 items):
+                      RefObj name:this:
+                        vpiParent: RefObj name:this.super.toto.len1()
+                        vpiName: this
+                        vpiFullName: p2::c2::new::this
+                        vpiActual: ClassDefn name:c2
+                      RefObj name:super:
+                        vpiParent: RefObj name:this.super.toto.len1()
+                        vpiName: super
+                        vpiFullName: p2::c2::new::super
+                        vpiActual: ClassDefn name:c1
+                      RefObj name:toto start:46:16 end:46:20:
+                        vpiParent: RefObj name:this.super.toto.len1()
+                        vpiName: toto
+                        vpiFullName: p2::c2::new::toto
+                        vpiActual: Variable name:toto
+                      SubroutineCall name:len1 start:46:21 end:46:27:
+                        vpiParent: RefObj name:this.super.toto.len1()
+                        vpiName Identifier name:len1 start:46:21 end:46:25:
+              vpiReturn RefTypespec name:c2:
+                vpiParent: Function name:new
+                vpiName: c2
+                vpiFullName: p2::c2::new::c2
+                vpiActual: ClassTypespec name:c2
+  vpiAllClasses (1 items):
+    ClassDefn name:uvm_pool file:$Source01/top.v start:2:1 end:6:9:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:uvm_pool start:2:7 end:2:15:
+      vpiFullName: uvm_pool
+      vpiDefName: uvm_pool
+      vpiAutomatic: true
+      vpiClassType: userdefined class (3)
+      vpiLibrary RefObj name:work start:2:7 end:2:15:
+        vpiParent: ClassDefn name:uvm_pool
+        vpiName: work
+        vpiFullName: uvm_pool::work
+        vpiActual: Library name:work
+      vpiCell: uvm_pool
+      vpiMethod (1 items):
+        Function name:add start:3:3 end:4:14:
+          vpiParent: ClassDefn name:uvm_pool
+          vpiName Identifier name:add start:3:12 end:3:15:
+          vpiFullName: uvm_pool::add
+          vpiTypespec (1 items):
+            LogicTypespec start:3:12 end:3:12:
+              vpiParent: Function name:add
+          vpiMethod: true
+          vpiVisibility: public (1)
+          vpiAutomatic: true
+          vpiReturn RefTypespec start:3:12 end:3:12:
+            vpiParent: Function name:add
+            vpiFullName: uvm_pool::add
+            vpiActual: LogicTypespec
+  vpiTypespec (8 items):
+    ClassTypespec name:uvm_pool start:2:7 end:2:15:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:uvm_pool:
+      vpiDefName: uvm_pool
+      vpiClassDefn: ClassDefn name:uvm_pool
+    StringTypespec:
+      vpiParent: Design name:unnamed
+    IntTypespec:
+      vpiParent: Design name:unnamed
+      vpiSigned: true
+    VoidTypespec:
+      vpiParent: Design name:unnamed
+    IntTypespec:
+      vpiParent: Design name:unnamed
+    RealTypespec:
+      vpiParent: Design name:unnamed
+    ShortRealTypespec:
+      vpiParent: Design name:unnamed
+    TimeTypespec:
+      vpiParent: Design name:unnamed
+  vpiLibrary (1 items):
+    Library name:work:
+      vpiParent: Design name:unnamed
+      vpiName: work
+===================
+[  FATAL] : 0
+[ SYNTAX] : 0
+[  ERROR] : 3
+[WARNING] : 12
+[   NOTE] : 0
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: SimpleClass2/SimpleClass2
+   test-dirpath: ${HLC_DIR}/regression/SimpleClass2/SimpleClass2
+  hldb-filepath: ${HLC_DIR}/regression/SimpleClass2/SimpleClass2/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/SimpleClass2/SimpleClass2/mounts.json
+
+
+{'result': {'coverage': 100.0,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/top.v': {'post_len': 0,
+                                                 'pre_len': 608}},
+            'post_len': 0,
+            'pre_len': 608,
+            'test_name': 'SimpleClass2/SimpleClass2'}}
+
++------------------------+----------+-----------+
+| INPUT                  |   PRELEN |   POSTLEN |
++========================+==========+===========+
+| $Output/lib/work/top.v |      608 |         0 |
++========================+==========+===========+
+|                        |      608 |         0 |
++------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 100.0
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/SimpleClass2/SimpleClass2/design.hldb ${HLC_DIR}/regression/SimpleClass2/SimpleClass2/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                            1518    1518       0         0
+----------------------------------------------------------------
+                                  1518    1518       0         0
+===================== END REDUCTION RESULT =====================

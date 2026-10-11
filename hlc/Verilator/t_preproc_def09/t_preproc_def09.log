@@ -1,0 +1,417 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../tests/Verilator +incdir+. -nobuiltin -timescale=1ns/1ns -d ast -d db t_preproc_def09.v -mt 0 -d dbstats -d cache -writepp -d db -nostdout -o ${HLC_DIR}/regression/Verilator/t_preproc_def09
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/t_preproc_def09.v".
+[ERR:PP5210] $Source01/t_preproc_def09.v:56: Macro instantiation omits argument 3 (c) for "MACROQUOTE",
+             $Source01/t_preproc_def09.v:55:9: No default value for argument 3 (c) in macro definition.
+[INF:PA5502] Parsing source file "$Source01/t_preproc_def09.v".
+[SNT:PA5508] $Source01/t_preproc_def09.v:11: Syntax error: mismatched input ''' expecting <EOF>,
+'initial $display("start", "msg1" , "msg2", "end");'
+^-- $Source01/t_preproc_def09.v:11:0:.
+AST_DEBUG_BEGIN
+Count: 19
+LIB: work
+FILE<0>:$Source01/t_preproc_def09.v
+n<$Source01/t_preproc_def09.v> u<18> t<Top_level_rule> c<1> l<11:1> el<71:24>
+  n<> u<1> t<Null_rule> p<18> s<2> l<11:1> el<11:1>
+  n<> u<2> t<Source_text> p<18> s<3> l<11:1> el<11:1>
+  n<// DESCRIPTION: Verilator: Verilog Test module> u<3> t<LINE_COMMENT> p<18> s<4> l<1:1> el<1:47>
+  n<//> u<4> t<LINE_COMMENT> p<18> s<5> l<2:1> el<2:3>
+  n<// This file ONLY is placed into the Public Domain, for any use,> u<5> t<LINE_COMMENT> p<18> s<6> l<3:1> el<3:65>
+  n<// without warranty, 2009 by Wilson Snyder.> u<6> t<LINE_COMMENT> p<18> s<7> l<4:1> el<4:44>
+  n<// Definitions as speced> u<7> t<LINE_COMMENT> p<18> s<8> l<8:1> el<8:25>
+  n<// Note there are trailing spaces, which spec doesn't show properly> u<8> t<LINE_COMMENT> p<18> s<9> l<9:1> el<9:68>
+  n<//`D("msg1") // ILLEGAL: only one argument> u<9> t<LINE_COMMENT> p<18> s<10> l<21:1> el<21:43>
+  n<//`D()       // ILLEGAL: only one empty argument> u<10> t<LINE_COMMENT> p<18> s<11> l<22:1> el<22:49>
+  n<//`D(,,)     // ILLEGAL: more actual than formal arguments> u<11> t<LINE_COMMENT> p<18> s<12> l<23:1> el<23:59>
+  n<// Defaults:> u<12> t<LINE_COMMENT> p<18> s<13> l<25:1> el<25:13>
+  n<//`MACRO1 ( 1 )  // ILLEGAL: b and c omitted, no default for c> u<13> t<LINE_COMMENT> p<18> s<14> l<33:1> el<33:63>
+  n<//`MACRO3    // ILLEGAL: parentheses required> u<14> t<LINE_COMMENT> p<18> s<15> l<48:1> el<48:46>
+  n<// Local tests> u<15> t<LINE_COMMENT> p<18> s<16> l<54:1> el<54:15>
+  n<// Also check our line counting doesn't go bad> u<16> t<LINE_COMMENT> p<18> s<17> l<59:1> el<59:47>
+  n<//======================================================================> u<17> t<LINE_COMMENT> p<18> l<73:1> el<73:73>
+AST_DEBUG_END
+[INF:CM5028] Using global timescale: "1ns/1ns".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:t_preproc_def09.v file:$Source01/t_preproc_def09.v:
+      vpiParent: Design name:unnamed
+      vpiName: t_preproc_def09.v
+      vpiPreprocFile: "$Output/lib/work/t_preproc_def09.v"
+      vpiPreprocMacroDefinition (8 items):
+        PreprocMacroDefinition start:6:1 end:6:13:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier:
+          vpiPMDType: undef_all (3)
+        PreprocMacroDefinition name:D start:10:1 end:10:56:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:D start:10:9 end:10:10:
+          vpiPMDType: define (1)
+          vpiArgument (2 items):
+            Identifier name:x start:10:11 end:10:12:
+            Identifier name:y start:10:13 end:10:14:
+          vpiPMDToken (18 items):
+            Identifier name:initial start:10:16 end:10:23:
+            "Identifier name:  start:10:23 end:10:24":
+            Identifier name:$ start:10:24 end:10:25:
+            Identifier name:display start:10:25 end:10:32:
+            Identifier name:( start:10:32 end:10:33:
+            "Identifier name:\"start\" start:10:33 end:10:40":
+            Identifier name:, start:10:40 end:10:41:
+            "Identifier name:  start:10:41 end:10:42":
+            Identifier name:x start:10:42 end:10:43:
+            "Identifier name:  start:10:43 end:10:44":
+            Identifier name:, start:10:44 end:10:45:
+            "Identifier name:  start:10:45 end:10:46":
+            Identifier name:y start:10:46 end:10:47:
+            Identifier name:, start:10:47 end:10:48:
+            "Identifier name:  start:10:48 end:10:49":
+            "Identifier name:\"end\" start:10:49 end:10:54":
+            Identifier name:) start:10:54 end:10:55:
+            Identifier name:; start:10:55 end:10:56:
+        PreprocMacroDefinition name:MACRO1 start:26:1 end:26:47:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO1 start:26:9 end:26:15:
+          vpiPMDType: define (1)
+          vpiArgument (3 items):
+            Identifier name:a start:26:16 end:26:17:
+              vpiParent: PreprocMacroDefinition name:MACRO1
+              vpiName: a
+              vpiBuddy Identifier name:5 start:26:18 end:26:19:
+            Identifier name:b start:26:20 end:26:21:
+              vpiParent: PreprocMacroDefinition name:MACRO1
+              vpiName: b
+              "vpiBuddy Identifier name:\"B\" start:26:22 end:26:25":
+            Identifier name:c start:26:26 end:26:27:
+          vpiPMDToken (12 items):
+            Identifier name:$ start:26:29 end:26:30:
+            Identifier name:display start:26:30 end:26:37:
+            Identifier name:( start:26:37 end:26:38:
+            Identifier name:a start:26:38 end:26:39:
+            Identifier name:, start:26:39 end:26:40:
+            Identifier name:, start:26:40 end:26:41:
+            Identifier name:b start:26:41 end:26:42:
+            Identifier name:, start:26:42 end:26:43:
+            Identifier name:, start:26:43 end:26:44:
+            Identifier name:c start:26:44 end:26:45:
+            Identifier name:) start:26:45 end:26:46:
+            Identifier name:; start:26:46 end:26:47:
+        PreprocMacroDefinition name:MACRO2 start:35:1 end:35:49:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO2 start:35:9 end:35:15:
+          vpiPMDType: define (1)
+          vpiArgument (3 items):
+            Identifier name:a start:35:16 end:35:17:
+              vpiParent: PreprocMacroDefinition name:MACRO2
+              vpiName: a
+              vpiBuddy Identifier name:5 start:35:18 end:35:19:
+            Identifier name:b start:35:21 end:35:22:
+            Identifier name:c start:35:24 end:35:25:
+              vpiParent: PreprocMacroDefinition name:MACRO2
+              vpiName: c
+              "vpiBuddy Identifier name:\"C\" start:35:26 end:35:29":
+          vpiPMDToken (12 items):
+            Identifier name:$ start:35:31 end:35:32:
+            Identifier name:display start:35:32 end:35:39:
+            Identifier name:( start:35:39 end:35:40:
+            Identifier name:a start:35:40 end:35:41:
+            Identifier name:, start:35:41 end:35:42:
+            Identifier name:, start:35:42 end:35:43:
+            Identifier name:b start:35:43 end:35:44:
+            Identifier name:, start:35:44 end:35:45:
+            Identifier name:, start:35:45 end:35:46:
+            Identifier name:c start:35:46 end:35:47:
+            Identifier name:) start:35:47 end:35:48:
+            Identifier name:; start:35:48 end:35:49:
+        PreprocMacroDefinition name:MACRO3 start:43:1 end:43:51:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO3 start:43:9 end:43:15:
+          vpiPMDType: define (1)
+          vpiArgument (3 items):
+            Identifier name:a start:43:16 end:43:17:
+              vpiParent: PreprocMacroDefinition name:MACRO3
+              vpiName: a
+              vpiBuddy Identifier name:5 start:43:18 end:43:19:
+            Identifier name:b start:43:21 end:43:22:
+              vpiParent: PreprocMacroDefinition name:MACRO3
+              vpiName: b
+              vpiBuddy Identifier name:0 start:43:23 end:43:24:
+            Identifier name:c start:43:26 end:43:27:
+              vpiParent: PreprocMacroDefinition name:MACRO3
+              vpiName: c
+              "vpiBuddy Identifier name:\"C\" start:43:28 end:43:31":
+          vpiPMDToken (12 items):
+            Identifier name:$ start:43:33 end:43:34:
+            Identifier name:display start:43:34 end:43:41:
+            Identifier name:( start:43:41 end:43:42:
+            Identifier name:a start:43:42 end:43:43:
+            Identifier name:, start:43:43 end:43:44:
+            Identifier name:, start:43:44 end:43:45:
+            Identifier name:b start:43:45 end:43:46:
+            Identifier name:, start:43:46 end:43:47:
+            Identifier name:, start:43:47 end:43:48:
+            Identifier name:c start:43:48 end:43:49:
+            Identifier name:) start:43:49 end:43:50:
+            Identifier name:; start:43:50 end:43:51:
+        PreprocMacroDefinition name:DTOP start:50:1 end:50:24:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:DTOP start:50:9 end:50:13:
+          vpiPMDType: define (1)
+          vpiArgument (2 items):
+            Identifier name:a start:50:14 end:50:15:
+            Identifier name:b start:50:16 end:50:17:
+          vpiPMDToken (5 items):
+            Identifier name:a start:50:19 end:50:20:
+            "Identifier name:  start:50:20 end:50:21":
+            Identifier name:+ start:50:21 end:50:22:
+            "Identifier name:  start:50:22 end:50:23":
+            Identifier name:b start:50:23 end:50:24:
+        PreprocMacroDefinition name:MACROQUOTE start:55:1 end:55:51:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACROQUOTE start:55:9 end:55:19:
+          vpiPMDType: define (1)
+          vpiArgument (3 items):
+            Identifier name:a start:55:20 end:55:21:
+              vpiParent: PreprocMacroDefinition name:MACROQUOTE
+              vpiName: a
+              "vpiBuddy Identifier name:\"==)\" start:55:22 end:55:27":
+            Identifier name:b start:55:28 end:55:29:
+              vpiParent: PreprocMacroDefinition name:MACROQUOTE
+              vpiName: b
+              "vpiBuddy Identifier name:\"((((\" start:55:30 end:55:36":
+            Identifier name:c start:55:37 end:55:38:
+          vpiPMDToken (7 items):
+            "Identifier name:' start:55:44 end:55:45":
+            Identifier name:a start:55:45 end:55:46:
+            "Identifier name:  start:55:46 end:55:47":
+            Identifier name:b start:55:47 end:55:48:
+            "Identifier name:  start:55:48 end:55:49":
+            Identifier name:c start:55:49 end:55:50:
+            "Identifier name:' start:55:50 end:55:51":
+        PreprocMacroDefinition name:MACROPAREN start:60:1 end:62:16:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACROPAREN start:60:9 end:60:19:
+          vpiPMDType: define (1)
+          vpiArgument (3 items):
+            Identifier name:a start:60:20 end:60:21:
+              vpiParent: PreprocMacroDefinition name:MACROPAREN
+              vpiName: a
+              vpiBuddy Identifier name:(6) start:60:23 end:60:26:
+            Identifier name:b start:61:6 end:61:7:
+              vpiParent: PreprocMacroDefinition name:MACROPAREN
+              vpiName: b
+              vpiBuddy Identifier name:(eq=al) start:61:9 end:61:16:
+            Identifier name:c start:62:6 end:62:7:
+          vpiPMDToken (7 items):
+            "Identifier name:' start:62:9 end:62:10":
+            Identifier name:a start:62:10 end:62:11:
+            "Identifier name:  start:62:11 end:62:12":
+            Identifier name:b start:62:12 end:62:13:
+            "Identifier name:  start:62:13 end:62:14":
+            Identifier name:c start:62:14 end:62:15:
+            "Identifier name:' start:62:15 end:62:16":
+      vpiPreprocMacroInstance (15 items):
+        PreprocMacroInstance name:D file:$Source01/t_preproc_def09.v start:11:2 end:11:23 ppstart:11:2 ppend:11:52:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:D start:11:2 end:11:23:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:D
+          vpiArgument (2 items):
+            "Identifier name:\"msg1\" start:11:6 end:11:12":
+            "Identifier name:\"msg2\" start:11:15 end:11:21":
+          "vpiPMIBody Identifier name:initial $display(\"start\", \"msg1\" , \"msg2\", \"end\"); start:10:16 end:10:66":
+        PreprocMacroInstance name:D file:$Source01/t_preproc_def09.v start:13:2 end:13:16 ppstart:13:2 ppend:13:47:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:D start:13:2 end:13:16:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:D
+          vpiArgument (2 items):
+            "Identifier name:\" msg1\" start:13:6 end:13:13":
+            Identifier start:13:14 end:13:15:
+          "vpiPMIBody Identifier name:initial $display(\"start\", \" msg1\" , , \"end\"); start:10:16 end:10:61":
+        PreprocMacroInstance name:D file:$Source01/t_preproc_def09.v start:15:2 end:15:15 ppstart:15:2 ppend:15:47:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:D start:15:2 end:15:15:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:D
+          vpiArgument (2 items):
+            Identifier start:15:5 end:15:5:
+            "Identifier name:\"msg2 \" start:15:7 end:15:14":
+          "vpiPMIBody Identifier name:initial $display(\"start\",  , \"msg2 \", \"end\"); start:10:16 end:10:61":
+        PreprocMacroInstance name:D file:$Source01/t_preproc_def09.v start:17:2 end:17:7 ppstart:17:2 ppend:17:40:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:D start:17:2 end:17:7:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:D
+          vpiArgument (2 items):
+            Identifier start:17:5 end:17:5:
+            Identifier start:17:6 end:17:6:
+          "vpiPMIBody Identifier name:initial $display(\"start\",  , , \"end\"); start:10:16 end:10:54":
+        PreprocMacroInstance name:D file:$Source01/t_preproc_def09.v start:19:2 end:19:11 ppstart:19:2 ppend:19:40:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:D start:19:2 end:19:11:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:D
+          vpiArgument (2 items):
+            Identifier start:19:5 end:19:7:
+            Identifier start:19:8 end:19:10:
+          "vpiPMIBody Identifier name:initial $display(\"start\",  , , \"end\"); start:10:16 end:10:54":
+        PreprocMacroInstance name:MACRO1 file:$Source01/t_preproc_def09.v start:27:2 end:27:20 ppstart:27:2 ppend:27:20:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO1 start:27:2 end:27:20:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:MACRO1
+          vpiArgument (3 items):
+            Identifier start:27:11 end:27:12:
+            Identifier name:2 start:27:14 end:27:15:
+            Identifier name:3 start:27:17 end:27:18:
+          vpiPMIBody Identifier name:$display(5,,2,,3); start:26:29 end:26:47:
+        PreprocMacroInstance name:MACRO1 file:$Source01/t_preproc_def09.v start:29:2 end:29:21 ppstart:29:2 ppend:29:22:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO1 start:29:2 end:29:21:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:MACRO1
+          vpiArgument (3 items):
+            Identifier name:1 start:29:12 end:29:13:
+            Identifier start:29:15 end:29:16:
+            Identifier name:3 start:29:18 end:29:19:
+          "vpiPMIBody Identifier name:$display(1,,\"B\",,3); start:26:29 end:26:49":
+        PreprocMacroInstance name:MACRO1 file:$Source01/t_preproc_def09.v start:31:2 end:31:18 ppstart:31:2 ppend:31:19:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO1 start:31:2 end:31:18:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:MACRO1
+          vpiArgument (3 items):
+            Identifier start:31:11 end:31:12:
+            Identifier name:2 start:31:14 end:31:15:
+            Identifier start:31:16 end:31:17:
+          vpiPMIBody Identifier name:$display(5,,2,,); start:26:29 end:26:46:
+        PreprocMacroInstance name:MACRO2 file:$Source01/t_preproc_def09.v start:36:2 end:36:18 ppstart:36:2 ppend:36:19:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO2 start:36:2 end:36:18:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:MACRO2
+          vpiArgument (3 items):
+            Identifier name:1 start:36:11 end:36:12:
+            Identifier start:36:13 end:36:14:
+            Identifier name:3 start:36:16 end:36:17:
+          vpiPMIBody Identifier name:$display(1,,,,3); start:35:31 end:35:48:
+        PreprocMacroInstance name:MACRO2 file:$Source01/t_preproc_def09.v start:38:2 end:38:17 ppstart:38:2 ppend:38:22:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO2 start:38:2 end:38:17:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:MACRO2
+          vpiArgument (3 items):
+            Identifier start:38:11 end:38:11:
+            Identifier name:2 start:38:13 end:38:14:
+            Identifier start:38:15 end:38:16:
+          "vpiPMIBody Identifier name:$display(5,,2,,\"C\"); start:35:31 end:35:51":
+        PreprocMacroInstance name:MACRO2 file:$Source01/t_preproc_def09.v start:40:2 end:40:15 ppstart:40:2 ppend:40:22:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO2 start:40:2 end:40:15:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:MACRO2
+          vpiArgument (2 items):
+            Identifier start:40:11 end:40:11:
+            Identifier name:2 start:40:13 end:40:14:
+          "vpiPMIBody Identifier name:$display(5,,2,,\"C\"); start:35:31 end:35:51":
+        PreprocMacroInstance name:MACRO3 file:$Source01/t_preproc_def09.v start:44:2 end:44:15 ppstart:44:2 ppend:44:22:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO3 start:44:2 end:44:15:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:MACRO3
+          vpiArgument (1 items):
+            Identifier name:1 start:44:12 end:44:13:
+          "vpiPMIBody Identifier name:$display(1,,0,,\"C\"); start:43:33 end:43:53":
+        PreprocMacroInstance name:MACRO3 file:$Source01/t_preproc_def09.v start:46:2 end:46:13 ppstart:46:2 ppend:46:22:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACRO3 start:46:2 end:46:13:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:MACRO3
+          vpiArgument (1 items):
+            Identifier start:46:11 end:46:12:
+          "vpiPMIBody Identifier name:$display(5,,0,,\"C\"); start:43:33 end:43:53":
+        PreprocMacroInstance name:DTOP file:$Source01/t_preproc_def09.v start:51:2 end:51:34 ppstart:51:2 ppend:51:16:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:DTOP start:51:2 end:51:34:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:DTOP
+          vpiArgument (2 items):
+            Identifier name:`DTOP(b,1) start:51:9 end:51:19:
+            Identifier name:`DTOP(42,a) start:51:21 end:51:32:
+          vpiPMIBody Identifier name:1 + 1 + 42 + a start:50:19 end:50:33:
+          vpiPMIItem (2 items):
+            PreprocMacroInstance name:DTOP file:$Source01/t_preproc_def09.v start:50:19 end:50:29 ppstart:51:2 ppend:51:7:
+              vpiParent: PreprocMacroInstance name:DTOP
+              vpiName Identifier name:DTOP start:50:19 end:50:29:
+              vpiPreprocMacroDefinition: PreprocMacroDefinition name:DTOP
+              vpiArgument (2 items):
+                Identifier name:b start:50:25 end:50:26:
+                Identifier name:1 start:50:27 end:50:28:
+              vpiPMIBody Identifier name:1 + 1 start:50:19 end:50:24:
+            PreprocMacroInstance name:DTOP file:$Source01/t_preproc_def09.v start:50:32 end:50:43 ppstart:51:10 ppend:51:16:
+              vpiParent: PreprocMacroInstance name:DTOP
+              vpiName Identifier name:DTOP start:50:32 end:50:43:
+              vpiPreprocMacroDefinition: PreprocMacroDefinition name:DTOP
+              vpiArgument (2 items):
+                Identifier name:42 start:50:38 end:50:40:
+                Identifier name:a start:50:41 end:50:42:
+              vpiPMIBody Identifier name:42 + a start:50:19 end:50:25:
+        PreprocMacroInstance name:MACROPAREN file:$Source01/t_preproc_def09.v start:63:1 end:70:10 ppstart:63:1 ppend:63:18:
+          vpiParent: SourceFile name:t_preproc_def09.v
+          vpiName Identifier name:MACROPAREN start:63:1 end:70:10:
+          vpiPreprocMacroDefinition: PreprocMacroDefinition name:MACROPAREN
+          vpiArgument (3 items):
+            Identifier start:63:13 end:67:6:
+            Identifier start:67:7 end:67:7:
+            Identifier name:ZOT start:70:6 end:70:9:
+          "vpiPMIBody Identifier name:'(6) (eq=al) ZOT' start:60:9 end:62:26":
+  vpiLibrary (1 items):
+    Library name:work:
+      vpiParent: Design name:unnamed
+      vpiName: work
+===================
+[  FATAL] : 0
+[ SYNTAX] : 1
+[  ERROR] : 1
+[WARNING] : 0
+[   NOTE] : 0
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: Verilator/t_preproc_def09
+   test-dirpath: ${HLC_DIR}/regression/Verilator/t_preproc_def09
+  hldb-filepath: ${HLC_DIR}/regression/Verilator/t_preproc_def09/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/Verilator/t_preproc_def09/mounts.json
+
+
+{'result': {'coverage': 26.65,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/t_preproc_def09.v': {'post_len': 655,
+                                                             'pre_len': 893}},
+            'post_len': 655,
+            'pre_len': 893,
+            'test_name': 'Verilator/t_preproc_def09'}}
+
++------------------------------------+----------+-----------+
+| INPUT                              |   PRELEN |   POSTLEN |
++====================================+==========+===========+
+| $Output/lib/work/t_preproc_def09.v |      893 |       655 |
++====================================+==========+===========+
+|                                    |      893 |       655 |
++------------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 26.65
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/Verilator/t_preproc_def09/design.hldb ${HLC_DIR}/regression/Verilator/t_preproc_def09/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                             212     212       0         0
+----------------------------------------------------------------
+                                   212     212       0         0
+===================== END REDUCTION RESULT =====================
