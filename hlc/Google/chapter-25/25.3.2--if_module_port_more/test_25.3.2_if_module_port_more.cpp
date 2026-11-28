@@ -25,15 +25,14 @@
 //     q output, b an interface port of type bus_if
 //   - CHK2: c2_sub(b) with 'bus_if b;' in the body -- a non-ANSI interface port of type bus_if
 //     (23.2.2.1 interface_port_declaration)
-//   - CHK3: c3_mid passes its interface port b to c3_leaf u_leaf(.b(b))
+//   - CHK3: c3_mid passes its interface port b to c3_leaf u_leaf(.b(b)); the connection refers to the interface
+//     declaration bus_if the port names, not to the port itself (37.13 detail 3, 37.15)
 //   - CHK4: c4_outer_if has an interface port i of type bus_if
 //   - top: u1(.clk(clk), .b(b1), .q(q)), u2(b2), u3(.b(b3)), u4(b4) -- each bound to the right instance
 //   - No errors: the whole file is legal
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - NonAnsiInterfacePort: HLC gives the non-ANSI interface port b ('bus_if b;' in the body of c2_sub) no interface
-//   typespec.
-//   - PortPassedThroughHierarchy: HLC binds u_leaf(.b(b)) inside c3_mid to the interface definition bus_if, not to the
-//   port b.
+//   - NonAnsiInterfacePort: the non-ANSI interface port b ('bus_if b;' in the body of c2_sub) has the type bus_if
+//     (23.2.2.1); HLC gives the port no typespec.
 // Not checked:
 //   - Nothing intentionally left out
 //
@@ -349,9 +348,9 @@ TEST_F(IfModulePortMoreTest, InterfacePortAmongSignalPorts) {
 
 // CHK2: module c2_sub(b); bus_if b; endmodule
 TEST_F(IfModulePortMoreTest, NonAnsiInterfacePort) {
-  GTEST_SKIP()
-      << "HLC gives the non-ANSI interface port b ('bus_if b;' in the body of c2_sub) no interface typespec."
-         " IEEE 1800-2023 Sec 23.2.2.1 (interface_port_declaration) / 25.3.2: b is a port of type bus_if. Fix pending.";
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 23.2.2.1 (interface_port_declaration), 25.3.2, 37.14: 'bus_if b;' in the body"
+                  " of c2_sub declares the port b with the type bus_if. HLC gives the port no typespec (an ANSI"
+                  " interface port gets one).";
   const hldb::InterfaceTypespec *const b = getPortInterface(getModule("c2_sub"), "b");
   ASSERT_NE(b, nullptr) << "c2_sub.b is a non-ANSI interface port";
   EXPECT_EQ(b->getDefName(), std::string_view("bus_if"));
@@ -359,9 +358,6 @@ TEST_F(IfModulePortMoreTest, NonAnsiInterfacePort) {
 
 // CHK3: module c3_mid(bus_if b); c3_leaf u_leaf(.b(b)); endmodule
 TEST_F(IfModulePortMoreTest, PortPassedThroughHierarchy) {
-  GTEST_SKIP() << "HLC binds u_leaf(.b(b)) inside c3_mid to the interface definition bus_if, not to the port b."
-                  " IEEE 1800-2023 Sec 25.3.2 / 23.3.3.4: an interface port is connected to a higher-level interface "
-                  "port. Fix pending.";
   const hldb::Module *const mid = getModule("c3_mid");
   ASSERT_NE(mid, nullptr);
   const hldb::RefInstance *const leaf = getInst(mid, "u_leaf");
@@ -369,7 +365,9 @@ TEST_F(IfModulePortMoreTest, PortPassedThroughHierarchy) {
   EXPECT_EQ(getInstDefName(leaf), std::string_view("c3_leaf"));
   const hldb::Any *const hc = getHighConn(leaf, "b");
   ASSERT_NE(hc, nullptr) << "u_leaf.b is unconnected";
-  EXPECT_EQ(getBoundName(hc), std::string_view("b")) << "u_leaf.b is bound to c3_mid's port b";
+  // A ref obj's vpiActual is an interface or modport, never a port (IEEE 1800-2023 37.15); in the
+  // definition model it is the declaration c3_mid's port b names (37.13 detail 3).
+  EXPECT_EQ(getRootActual(hc), getInterface("bus_if")) << "u_leaf.b refers to the interface bus_if";
   const hldb::InterfaceTypespec *const leafPort = getPortInterface(getModule("c3_leaf"), "b");
   ASSERT_NE(leafPort, nullptr);
   EXPECT_EQ(leafPort->getDefName(), std::string_view("bus_if"));

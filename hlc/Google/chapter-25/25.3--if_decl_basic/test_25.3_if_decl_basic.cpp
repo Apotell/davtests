@@ -22,14 +22,13 @@
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
 //   - CHK1: c1_if exists and has no ports
-//   - CHK2: c2_if() exists and has no ports (empty port list)
+//   - CHK2: c2_if() exists and has one null port: no name, no low connection (37.14 details 8, 10, 11 --
+//     "module M();" is the standard's example of a null port)
 //   - CHK3: c3_if has end label c3_if and declares variable a
 //   - CHK4: 'interface automatic c4_if' has automatic lifetime and declares function get_one
 //   - CHK5: 'interface static c5_if' has static lifetime; c1_if (no keyword) is static too (default)
 //   - top instantiates u1..u5, each bound to the matching interface definition
 //   - No errors: the whole file is legal
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - InterfacesWithoutPorts: HLC gives interface c2_if() one port with an empty name.
 // Not checked:
 //   - Run-time result of get_one()
 //
@@ -321,13 +320,16 @@ class IfDeclBasicTest : public Test {
 
 // CHK1/CHK2: interface c1_if; / interface c2_if(); -- neither has ports.
 TEST_F(IfDeclBasicTest, InterfacesWithoutPorts) {
-  GTEST_SKIP() << "HLC gives interface c2_if() one port with an empty name."
-                  " IEEE 1800-2023 Syntax 25-1: an empty port list () declares no ports. Fix pending.";
-  for (const char *const name : {"c1_if", "c2_if"}) {
-    const hldb::Interface *const ifc = getInterface(name);
-    ASSERT_NE(ifc, nullptr) << name;
-    EXPECT_TRUE((ifc->getPorts() == nullptr) || ifc->getPorts()->empty()) << name << " has no ports";
-  }
+  const hldb::Interface *const c1 = getInterface("c1_if");
+  ASSERT_NE(c1, nullptr);
+  EXPECT_TRUE((c1->getPorts() == nullptr) || c1->getPorts()->empty()) << "c1_if has no port list";
+  // IEEE 1800-2023 Sec 37.14 details 8, 10, 11: "M()" has one null port -- no name, no low connection.
+  const hldb::Interface *const c2 = getInterface("c2_if");
+  ASSERT_NE(c2, nullptr);
+  ASSERT_NE(c2->getPorts(), nullptr);
+  ASSERT_EQ(c2->getPorts()->size(), 1u) << "c2_if() has one null port";
+  EXPECT_EQ(c2->getPorts()->at(0)->getName(), std::string_view(""));
+  EXPECT_EQ(c2->getPorts()->at(0)->getLowConn(), nullptr);
 }
 
 // CHK3: endinterface : c3_if

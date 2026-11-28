@@ -30,7 +30,8 @@
 //   - top instantiates u1..u5 and connects u1(clk), u5(.clk(clk), .q(q))
 //   - No errors: the whole file is legal
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - ExternHeaderPorts: HLC gives 'interface c5_if(.*)' no ports; the ports stay only on the extern header object.
+//   - ExternHeaderPorts: 'interface c5_if(.*)' has the ports clk, q of its extern declaration (23.5); HLC
+//     gives it no ports.
 // Not checked:
 //   - Whether the extern declaration itself is kept as a separate object
 //
@@ -366,9 +367,9 @@ TEST_F(IfDeclHeaderExtrasTest, Attribute) {
 // CHK5: extern interface c5_if(input logic clk, output logic q); interface c5_if(.*);
 // The declaration with (.*) takes its ports from the extern header (25.3, 23.2.1).
 TEST_F(IfDeclHeaderExtrasTest, ExternHeaderPorts) {
-  GTEST_SKIP()
-      << "HLC gives 'interface c5_if(.*)' no ports; the ports stay only on the extern header object."
-         " IEEE 1800-2023 Sec 25.3 / 23.2.1: (.*) takes the ports clk, q of the extern declaration. Fix pending.";
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 23.5 (for interfaces through Syntax 25-1 and 25.4): with an extern"
+                  " declaration, (.*) is equivalent to placing the extern declaration's ports on the interface, so"
+                  " c5_if has the ports clk and q. HLC gives 'interface c5_if(.*)' no ports.";
   const hldb::Interface *const c5 = getInterface("c5_if");
   ASSERT_NE(c5, nullptr);
   EXPECT_FALSE(c5->getExtern()) << "the declaration, not the extern header";

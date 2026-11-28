@@ -29,7 +29,8 @@
 //   - top instantiates u1..u4 of c1_if..c4_if
 //   - No errors: the whole file is legal
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - PropertyAndAssertion: HLC drops the label of 'a_req_gnt : assert property (...)': the Assert has an empty name.
+//   - PropertyAndAssertion: the labeled assertion is named by its label a_req_gnt (16.14, 37.49/37.50 vpiName);
+//     HLC keeps the label only as vpiLabel and gives the assertion no name.
 // Not checked:
 //   - Values of N-dependent ranges and of $clog2(DEPTH) (elaboration-time evaluation)
 //
@@ -351,8 +352,8 @@ TEST_F(IfItemAdvancedTest, ParameterAndGenerate) {
 
 // CHK2: property p_req_gnt; ... a_req_gnt : assert property (p_req_gnt);
 TEST_F(IfItemAdvancedTest, PropertyAndAssertion) {
-  GTEST_SKIP() << "HLC drops the label of 'a_req_gnt : assert property (...)': the Assert has an empty name."
-                  " IEEE 1800-2023 Sec 16.14 / 37: a labeled assertion is named by its label. Fix pending.";
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 16.14, 37.49/37.50: a concurrent assertion is named (vpiName) by its label,"
+                  " here a_req_gnt. HLC keeps the label only as vpiLabel and gives the assertion no name.";
   const hldb::Interface *const c2 = getInterface("c2_if");
   ASSERT_NE(c2, nullptr);
   EXPECT_NE(hldb::findByName<hldb::PropertyDecl>("p_req_gnt", c2->getPropertyDecls()), nullptr);

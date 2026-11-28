@@ -28,8 +28,8 @@
 //     c4_inner_if, and top's 'assign u4.u_inner.x = 1' writes that same x (hierarchical names)
 //   - No errors: the whole file is legal
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - HierarchicalAccessThroughNestedInstance: HLC leaves the hierarchical references u_inner.x and u4.u_inner.x
-//   unbound (null actual).
+//   - HierarchicalAccessThroughNestedInstance: u_inner.x (in c4_outer_if) and u4.u_inner.x (in top) name x of
+//     the c4_inner_if instance u_inner (23.6-23.8); HLC leaves them unresolved.
 // Not checked:
 //   - Nothing intentionally left out
 //
@@ -359,8 +359,9 @@ TEST_F(IfDeclPlacementTest, DeclaredInsideInterface) {
 
 // CHK4: assign y = u_inner.x; inside c4_outer_if and assign u4.u_inner.x = 1'b1; in top.
 TEST_F(IfDeclPlacementTest, HierarchicalAccessThroughNestedInstance) {
-  GTEST_SKIP() << "HLC leaves the hierarchical references u_inner.x and u4.u_inner.x unbound (null actual)."
-                  " IEEE 1800-2023 Sec 25.3 / 23.6: they name x of the nested c4_inner_if instance. Fix pending.";
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 23.6-23.8, 25.3: u_inner.x inside c4_outer_if and u4.u_inner.x in top are"
+                  " downward hierarchical names for x of the interface instance u_inner (no parameters or generate"
+                  " involved). HLC does not look into the instances an interface holds and leaves both unresolved.";
   const hldb::Interface *const inner = getInterface("c4_inner_if");
   const hldb::Interface *const outer = getInterface("c4_outer_if");
   ASSERT_NE(inner, nullptr);
