@@ -29,7 +29,7 @@
 //   - CHK5: 'assign y = arr[2].v' reads v of bus_if
 //   - No errors: the whole file is legal
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - InstanceArrays: HLC leaves the left bound of a size-form range [N] empty (no left expression on the array range).
+//   - InstanceArrayRange: HLC leaves the left bound of a size-form range [N] empty.
 // Not checked:
 //   - Number of generate iterations (3) and which branch is chosen: the definition model holds the
 //     generate constructs, not their elaborated copies
@@ -81,6 +81,7 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/array_typespec.h>
 #include <hldb/begin.h>
@@ -126,11 +127,6 @@ class IfInstArraysGenerateTest : public Test {
   // Definition of module 'top'.
   static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
 
-  // Net 'name' declared directly in 'scope' (module, interface, begin or generate block).
-  static const hldb::Net *getNet(const hldb::Any *scope, std::string_view name) {
-    return hldb::findByName<hldb::Net>(name, hldb::getNets(scope));
-  }
-
   // Instance 'name' instantiated directly in the module/interface 'scope'.
   static const hldb::RefInstance *getInst(const hldb::Any *scope, std::string_view name) {
     if (const hldb::Module *const m = any_cast<hldb::Module>(scope)) {
@@ -157,37 +153,6 @@ class IfInstArraysGenerateTest : public Test {
   // Name of the module/interface definition an instance refers to.
   static std::string_view getInstDefName(const hldb::RefInstance *inst) {
     return hldb::getDefName(getInstTypespec(inst));
-  }
-
-  // The module or interface definition an instance refers to.
-  static const hldb::Any *getInstDefinition(const hldb::RefInstance *inst) {
-    const hldb::Typespec *const ts = getInstTypespec(inst);
-    if (const hldb::ModuleTypespec *const mts = any_cast<hldb::ModuleTypespec>(ts)) {
-      if (mts->getModule() != nullptr) return mts->getModule();
-    }
-    if (const hldb::InterfaceTypespec *const its = any_cast<hldb::InterfaceTypespec>(ts)) {
-      if (its->getInterface() != nullptr) return its->getInterface();
-    }
-    const std::string_view def = getInstDefName(inst);
-    if (const hldb::Module *const m = hldb::findByDefName<hldb::Module>(def, m_design->getAllModules())) return m;
-    return hldb::findByDefName<hldb::Interface>(def, m_design->getAllInterfaces());
-  }
-
-  // The expression the parent connects to port 'port' of 'inst' (vpiHighConn): a named, .name or .*
-  // connection is matched by port name; a positional one by the port's position in the definition.
-  static const hldb::Any *getHighConn(const hldb::RefInstance *inst, std::string_view port) {
-    if ((inst == nullptr) || (inst->getArguments() == nullptr)) return nullptr;
-    if (const hldb::NamedArgument *const na = hldb::findByName<hldb::NamedArgument>(port, inst->getArguments())) {
-      return na->getHighConn();
-    }
-    const hldb::PortCollection *const ports = hldb::getPorts(getInstDefinition(inst));
-    if (ports == nullptr) return nullptr;
-    for (size_t i = 0; i < ports->size(); ++i) {
-      if (ports->at(i)->getName() == port) {
-        return (i < inst->getArguments()->size()) ? inst->getArguments()->at(i)->getHighConn() : nullptr;
-      }
-    }
-    return nullptr;
   }
 
   // Strips every select (bit, part, indexed part) and returns what the innermost reference is bound to.
@@ -233,17 +198,6 @@ class IfInstArraysGenerateTest : public Test {
     }
   }
 
-  // All instances named 'inst' and nets named 'net' inside the generate constructs of module 'mod'.
-  static void collectFromGenerate(const hldb::Module *mod, std::string_view inst, std::string_view net,
-                                  std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if ((mod == nullptr) || (mod->getGenStmts() == nullptr)) return;
-    for (const hldb::Any *const g : *mod->getGenStmts()) walkGenerate(g, inst, net, insts, nets);
-  }
-
-  static const hldb::Module *getModule(std::string_view name) {
-    return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
-  }
-
   // Interface definition 'name'; an extern interface header (25.3) is skipped in favor of the declaration.
   static const hldb::Interface *getInterface(std::string_view name) {
     if (m_design->getAllInterfaces() != nullptr) {
@@ -259,23 +213,6 @@ class IfInstArraysGenerateTest : public Test {
     return hldb::findByName<hldb::Variable>(name, hldb::getVariables(scope));
   }
 
-  // Type of 'object' with typedefs followed to the type they name.
-  static const hldb::Typespec *getResolvedTypespec(const hldb::Any *object) {
-    const hldb::Typespec *ts = hldb::getTypespec(object);
-    for (int i = 0; (i < 8) && (ts != nullptr); ++i) {
-      const hldb::TypedefTypespec *const td = any_cast<hldb::TypedefTypespec>(ts);
-      if ((td == nullptr) || (td->getTypedef() == nullptr) || (td->getTypedef()->getAlias() == nullptr)) break;
-      ts = td->getTypedef()->getAlias()->getActual();
-    }
-    return ts;
-  }
-
-  // Name of what an expression connected to a port refers to (an interface instance, port, ...).
-  static std::string_view getBoundName(const hldb::Any *expr) {
-    const hldb::Any *const actual = getRootActual(expr);
-    return (actual == nullptr) ? std::string_view() : actual->getName();
-  }
-
   // Left/right bounds of a range as written.
   static void expectRange(const hldb::Range *r, std::string_view left, std::string_view right, std::string_view what) {
     ASSERT_NE(r, nullptr) << what;
@@ -287,14 +224,18 @@ class IfInstArraysGenerateTest : public Test {
     EXPECT_EQ(rt->getDecompile(), right) << what;
   }
 
-  // A logic [left:right] typespec (one packed dimension).
-  static void expectLogicRange(const hldb::Typespec *ts, std::string_view left, std::string_view right,
-                               std::string_view what) {
-    const hldb::LogicTypespec *const lt = any_cast<hldb::LogicTypespec>(ts);
-    ASSERT_NE(lt, nullptr) << what << " should be a 4-state vector";
-    ASSERT_NE(lt->getRanges(), nullptr) << what;
-    ASSERT_EQ(lt->getRanges()->size(), 1u) << what;
-    expectRange(lt->getRanges()->at(0), left, right, what);
+  // The bounds of a range evaluate to 'left' and 'right', whatever expression holds them.
+  static void expectRangeValues(const hldb::Range *r, int64_t left, int64_t right, std::string_view what) {
+    ASSERT_NE(r, nullptr) << what;
+    ASSERT_NE(r->getLeftExpr(), nullptr) << what << ": left bound";
+    ASSERT_NE(r->getRightExpr(), nullptr) << what << ": right bound";
+    const hldb::ExprEval evaluator(nullptr, true);
+    int64_t l = -1;
+    int64_t rt = -1;
+    ASSERT_TRUE(evaluator.getInt64(r->getLeftExpr(), &l)) << what << ": left bound";
+    ASSERT_TRUE(evaluator.getInt64(r->getRightExpr(), &rt)) << what << ": right bound";
+    EXPECT_EQ(l, left) << what;
+    EXPECT_EQ(rt, right) << what;
   }
 
   // Array of instances 'name' in 'scope': the array typespec of its RefInstance.
@@ -303,21 +244,10 @@ class IfInstArraysGenerateTest : public Test {
     if ((inst == nullptr) || (inst->getTypespec() == nullptr)) return nullptr;
     return any_cast<hldb::ArrayTypespec>(inst->getTypespec()->getActual());
   }
-
-  // True when a parser error is reported on any line in [first, last].
-  bool parserErrorIn(uint32_t first, uint32_t last) {
-    for (uint32_t line = first; line <= last; ++line) {
-      if (!findEvents(EventType::PaSyntaxError, line).empty()) return true;
-      if (!findEvents(EventType::PaReservedKeyword, line).empty()) return true;
-    }
-    return false;
-  }
 };
 
 // CHK1/CHK2: scalar instance and two arrays of interface instances.
 TEST_F(IfInstArraysGenerateTest, InstanceArrays) {
-  GTEST_SKIP() << "HLC leaves the left bound of a size-form range [N] empty (no left expression on the array range)."
-                  " IEEE 1800-2023 Sec 7.4.2 / 25.3: [N] means [0:N-1], so the range must be [0:N-1]. Fix pending.";
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr) << "module top not found";
   const hldb::RefInstance *const scalar = getInst(top, "scalar1");
@@ -330,7 +260,16 @@ TEST_F(IfInstArraysGenerateTest, InstanceArrays) {
   expectRange(vector->getRange(), "9", "0", "vector[9:0]");
   const hldb::ArrayTypespec *const arr = getInstArray(top, "arr");
   ASSERT_NE(arr, nullptr) << "arr should be an array of instances";
-  expectRange(arr->getRange(), "0", "3", "arr[4] == arr[0:3]");
+  EXPECT_EQ(getInstDefName(getInst(top, "arr")), std::string_view("bus_if"));
+}
+
+// CHK2: bus_if arr[4](); -- the size form [4] is the range [0:3].
+TEST_F(IfInstArraysGenerateTest, InstanceArrayRange) {
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 7.4.2: [N] means [0:N-1]; HLC leaves the left bound of a size-form range [N]"
+                  " empty.";
+  const hldb::ArrayTypespec *const arr = getInstArray(getTop(), "arr");
+  ASSERT_NE(arr, nullptr) << "arr should be an array of instances";
+  expectRangeValues(arr->getRange(), 0, 3, "arr[4] == arr[0:3]");
 }
 
 // assign vector[3].x = scalar1.x; assign arr[0].x = arr[3].x; assign y = arr[2].v;
@@ -379,9 +318,9 @@ TEST_F(IfInstArraysGenerateTest, InstancesInGenerate) {
   ASSERT_EQ(insts.size(), 1u) << "the if branch instantiates u_if";
   EXPECT_EQ(getInstDefName(insts[0]), std::string_view("bus_if"));
   insts.clear();
+  ASSERT_NE(genIf->getElseStmt(), nullptr) << "else branch with logic unused";
   walkGenerate(genIf->getElseStmt(), "u_if", "", &insts, &nets);
   EXPECT_TRUE(insts.empty()) << "the else branch instantiates nothing";
-  EXPECT_NE(genIf->getElseStmt(), nullptr) << "else branch with logic unused";
 }
 
 // The file is legal SystemVerilog, so compilation must not report any error.

@@ -143,11 +143,6 @@ class IfDeclHeaderExtrasTest : public Test {
   // Definition of module 'top'.
   static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
 
-  // Net 'name' declared directly in 'scope' (module, interface, begin or generate block).
-  static const hldb::Net *getNet(const hldb::Any *scope, std::string_view name) {
-    return hldb::findByName<hldb::Net>(name, hldb::getNets(scope));
-  }
-
   // Instance 'name' instantiated directly in the module/interface 'scope'.
   static const hldb::RefInstance *getInst(const hldb::Any *scope, std::string_view name) {
     if (const hldb::Module *const m = any_cast<hldb::Module>(scope)) {
@@ -220,47 +215,6 @@ class IfDeclHeaderExtrasTest : public Test {
     return nullptr;
   }
 
-  // Walks generate statements/blocks and collects every instance named 'inst' and every net named 'net'
-  // found inside them.
-  static void walkGenerate(const hldb::Any *item, std::string_view inst, std::string_view net,
-                           std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if (item == nullptr) return;
-    if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(item)) {
-      if (ri->getName() == inst) insts->emplace_back(ri);
-      return;
-    }
-    if (const hldb::Net *const n = hldb::findByName<hldb::Net>(net, hldb::getNets(item))) nets->emplace_back(n);
-    const hldb::AnyCollection *stmts = nullptr;
-    if (const hldb::GenFor *const g = any_cast<hldb::GenFor>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIf *const g = any_cast<hldb::GenIf>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIfElse *const g = any_cast<hldb::GenIfElse>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-      walkGenerate(g->getElseStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenRegion *const g = any_cast<hldb::GenRegion>(item)) {
-      stmts = g->getStmts();
-    } else if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(item)) {
-      stmts = g->getStmts();
-    } else if (const hldb::Begin *const g = any_cast<hldb::Begin>(item)) {
-      stmts = g->getStmts();
-    }
-    if (stmts != nullptr) {
-      for (const hldb::Any *const s : *stmts) walkGenerate(s, inst, net, insts, nets);
-    }
-  }
-
-  // All instances named 'inst' and nets named 'net' inside the generate constructs of module 'mod'.
-  static void collectFromGenerate(const hldb::Module *mod, std::string_view inst, std::string_view net,
-                                  std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if ((mod == nullptr) || (mod->getGenStmts() == nullptr)) return;
-    for (const hldb::Any *const g : *mod->getGenStmts()) walkGenerate(g, inst, net, insts, nets);
-  }
-
-  static const hldb::Module *getModule(std::string_view name) {
-    return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
-  }
-
   // Interface definition 'name'; an extern interface header (25.3) is skipped in favor of the declaration.
   static const hldb::Interface *getInterface(std::string_view name) {
     if (m_design->getAllInterfaces() != nullptr) {
@@ -287,12 +241,6 @@ class IfDeclHeaderExtrasTest : public Test {
     return ts;
   }
 
-  // Name of what an expression connected to a port refers to (an interface instance, port, ...).
-  static std::string_view getBoundName(const hldb::Any *expr) {
-    const hldb::Any *const actual = getRootActual(expr);
-    return (actual == nullptr) ? std::string_view() : actual->getName();
-  }
-
   // Left/right bounds of a range as written.
   static void expectRange(const hldb::Range *r, std::string_view left, std::string_view right, std::string_view what) {
     ASSERT_NE(r, nullptr) << what;
@@ -312,22 +260,6 @@ class IfDeclHeaderExtrasTest : public Test {
     ASSERT_NE(lt->getRanges(), nullptr) << what;
     ASSERT_EQ(lt->getRanges()->size(), 1u) << what;
     expectRange(lt->getRanges()->at(0), left, right, what);
-  }
-
-  // Array of instances 'name' in 'scope': the array typespec of its RefInstance.
-  static const hldb::ArrayTypespec *getInstArray(const hldb::Any *scope, std::string_view name) {
-    const hldb::RefInstance *const inst = getInst(scope, name);
-    if ((inst == nullptr) || (inst->getTypespec() == nullptr)) return nullptr;
-    return any_cast<hldb::ArrayTypespec>(inst->getTypespec()->getActual());
-  }
-
-  // True when a parser error is reported on any line in [first, last].
-  bool parserErrorIn(uint32_t first, uint32_t last) {
-    for (uint32_t line = first; line <= last; ++line) {
-      if (!findEvents(EventType::PaSyntaxError, line).empty()) return true;
-      if (!findEvents(EventType::PaReservedKeyword, line).empty()) return true;
-    }
-    return false;
   }
 };
 
@@ -365,7 +297,7 @@ TEST_F(IfDeclHeaderExtrasTest, Attribute) {
 }
 
 // CHK5: extern interface c5_if(input logic clk, output logic q); interface c5_if(.*);
-// The declaration with (.*) takes its ports from the extern header (25.3, 23.2.1).
+// The declaration with (.*) takes its ports from the extern header (25.3, 23.5).
 TEST_F(IfDeclHeaderExtrasTest, ExternHeaderPorts) {
   GTEST_SKIP() << "IEEE 1800-2023 Sec 23.5 (for interfaces through Syntax 25-1 and 25.4): with an extern"
                   " declaration, (.*) is equivalent to placing the extern declaration's ports on the interface, so"
@@ -373,7 +305,6 @@ TEST_F(IfDeclHeaderExtrasTest, ExternHeaderPorts) {
   const hldb::Interface *const c5 = getInterface("c5_if");
   ASSERT_NE(c5, nullptr);
   EXPECT_FALSE(c5->getExtern()) << "the declaration, not the extern header";
-  ASSERT_NE(c5, nullptr);
   ASSERT_NE(c5->getPorts(), nullptr) << "(.*) takes the ports of the extern header";
   ASSERT_EQ(c5->getPorts()->size(), 2u);
   EXPECT_EQ(c5->getPorts()->at(0)->getName(), std::string_view("clk"));

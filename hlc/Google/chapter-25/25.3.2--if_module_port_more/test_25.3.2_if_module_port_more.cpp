@@ -23,8 +23,8 @@
 // Checked:
 //   - CHK1: c1_sub(input logic clk, bus_if b, output logic q) -- ports in this order; clk input,
 //     q output, b an interface port of type bus_if
-//   - CHK2: c2_sub(b) with 'bus_if b;' in the body -- a non-ANSI interface port of type bus_if
-//     (23.2.2.1 interface_port_declaration)
+//   - CHK2: c2_sub(b) with 'bus_if b;' in the body -- a non-ANSI interface port whose declaration
+//     (vpiIODecl) has the type bus_if (23.2.2.1 interface_port_declaration, 37.13)
 //   - CHK3: c3_mid passes its interface port b to c3_leaf u_leaf(.b(b)); the connection refers to the interface
 //     declaration bus_if the port names, not to the port itself (37.13 detail 3, 37.15)
 //   - CHK4: c4_outer_if has an interface port i of type bus_if
@@ -105,6 +105,7 @@
 #include <hldb/gen_region.h>
 #include <hldb/interface.h>
 #include <hldb/interface_typespec.h>
+#include <hldb/io_decl.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
@@ -135,11 +136,6 @@ class IfModulePortMoreTest : public Test {
  protected:
   // Definition of module 'top'.
   static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
-
-  // Net 'name' declared directly in 'scope' (module, interface, begin or generate block).
-  static const hldb::Net *getNet(const hldb::Any *scope, std::string_view name) {
-    return hldb::findByName<hldb::Net>(name, hldb::getNets(scope));
-  }
 
   // Instance 'name' instantiated directly in the module/interface 'scope'.
   static const hldb::RefInstance *getInst(const hldb::Any *scope, std::string_view name) {
@@ -213,43 +209,6 @@ class IfModulePortMoreTest : public Test {
     return nullptr;
   }
 
-  // Walks generate statements/blocks and collects every instance named 'inst' and every net named 'net'
-  // found inside them.
-  static void walkGenerate(const hldb::Any *item, std::string_view inst, std::string_view net,
-                           std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if (item == nullptr) return;
-    if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(item)) {
-      if (ri->getName() == inst) insts->emplace_back(ri);
-      return;
-    }
-    if (const hldb::Net *const n = hldb::findByName<hldb::Net>(net, hldb::getNets(item))) nets->emplace_back(n);
-    const hldb::AnyCollection *stmts = nullptr;
-    if (const hldb::GenFor *const g = any_cast<hldb::GenFor>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIf *const g = any_cast<hldb::GenIf>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIfElse *const g = any_cast<hldb::GenIfElse>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-      walkGenerate(g->getElseStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenRegion *const g = any_cast<hldb::GenRegion>(item)) {
-      stmts = g->getStmts();
-    } else if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(item)) {
-      stmts = g->getStmts();
-    } else if (const hldb::Begin *const g = any_cast<hldb::Begin>(item)) {
-      stmts = g->getStmts();
-    }
-    if (stmts != nullptr) {
-      for (const hldb::Any *const s : *stmts) walkGenerate(s, inst, net, insts, nets);
-    }
-  }
-
-  // All instances named 'inst' and nets named 'net' inside the generate constructs of module 'mod'.
-  static void collectFromGenerate(const hldb::Module *mod, std::string_view inst, std::string_view net,
-                                  std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if ((mod == nullptr) || (mod->getGenStmts() == nullptr)) return;
-    for (const hldb::Any *const g : *mod->getGenStmts()) walkGenerate(g, inst, net, insts, nets);
-  }
-
   static const hldb::Module *getModule(std::string_view name) {
     return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
   }
@@ -269,58 +228,10 @@ class IfModulePortMoreTest : public Test {
     return hldb::findByName<hldb::Variable>(name, hldb::getVariables(scope));
   }
 
-  // Type of 'object' with typedefs followed to the type they name.
-  static const hldb::Typespec *getResolvedTypespec(const hldb::Any *object) {
-    const hldb::Typespec *ts = hldb::getTypespec(object);
-    for (int i = 0; (i < 8) && (ts != nullptr); ++i) {
-      const hldb::TypedefTypespec *const td = any_cast<hldb::TypedefTypespec>(ts);
-      if ((td == nullptr) || (td->getTypedef() == nullptr) || (td->getTypedef()->getAlias() == nullptr)) break;
-      ts = td->getTypedef()->getAlias()->getActual();
-    }
-    return ts;
-  }
-
   // Name of what an expression connected to a port refers to (an interface instance, port, ...).
   static std::string_view getBoundName(const hldb::Any *expr) {
     const hldb::Any *const actual = getRootActual(expr);
     return (actual == nullptr) ? std::string_view() : actual->getName();
-  }
-
-  // Left/right bounds of a range as written.
-  static void expectRange(const hldb::Range *r, std::string_view left, std::string_view right, std::string_view what) {
-    ASSERT_NE(r, nullptr) << what;
-    const hldb::Constant *const l = any_cast<hldb::Constant>(r->getLeftExpr());
-    const hldb::Constant *const rt = any_cast<hldb::Constant>(r->getRightExpr());
-    ASSERT_NE(l, nullptr) << what << ": left bound";
-    ASSERT_NE(rt, nullptr) << what << ": right bound";
-    EXPECT_EQ(l->getDecompile(), left) << what;
-    EXPECT_EQ(rt->getDecompile(), right) << what;
-  }
-
-  // A logic [left:right] typespec (one packed dimension).
-  static void expectLogicRange(const hldb::Typespec *ts, std::string_view left, std::string_view right,
-                               std::string_view what) {
-    const hldb::LogicTypespec *const lt = any_cast<hldb::LogicTypespec>(ts);
-    ASSERT_NE(lt, nullptr) << what << " should be a 4-state vector";
-    ASSERT_NE(lt->getRanges(), nullptr) << what;
-    ASSERT_EQ(lt->getRanges()->size(), 1u) << what;
-    expectRange(lt->getRanges()->at(0), left, right, what);
-  }
-
-  // Array of instances 'name' in 'scope': the array typespec of its RefInstance.
-  static const hldb::ArrayTypespec *getInstArray(const hldb::Any *scope, std::string_view name) {
-    const hldb::RefInstance *const inst = getInst(scope, name);
-    if ((inst == nullptr) || (inst->getTypespec() == nullptr)) return nullptr;
-    return any_cast<hldb::ArrayTypespec>(inst->getTypespec()->getActual());
-  }
-
-  // True when a parser error is reported on any line in [first, last].
-  bool parserErrorIn(uint32_t first, uint32_t last) {
-    for (uint32_t line = first; line <= last; ++line) {
-      if (!findEvents(EventType::PaSyntaxError, line).empty()) return true;
-      if (!findEvents(EventType::PaReservedKeyword, line).empty()) return true;
-    }
-    return false;
   }
 };
 
@@ -346,7 +257,23 @@ TEST_F(IfModulePortMoreTest, InterfacePortAmongSignalPorts) {
   EXPECT_EQ(b->getDefName(), std::string_view("bus_if"));
 }
 
-// CHK2: module c2_sub(b); bus_if b; endmodule
+// CHK2: module c2_sub(b); bus_if b; endmodule -- the port is an interface port, and its declaration
+// (vpiIODecl, 37.13) has the type bus_if.
+TEST_F(IfModulePortMoreTest, NonAnsiInterfacePortDeclaration) {
+  const hldb::Module *const c2 = getModule("c2_sub");
+  ASSERT_NE(c2, nullptr);
+  const hldb::Port *const port = hldb::findByName<hldb::Port>("b", c2->getPorts());
+  ASSERT_NE(port, nullptr);
+  EXPECT_EQ(port->getPortType(), vpiInterfacePort);
+  const hldb::IODecl *const decl = hldb::findByName<hldb::IODecl>("b", c2->getIODecls());
+  ASSERT_NE(decl, nullptr) << "bus_if b; declares the port b";
+  ASSERT_NE(decl->getTypespec(), nullptr);
+  const hldb::InterfaceTypespec *const its = any_cast<hldb::InterfaceTypespec>(decl->getTypespec()->getActual());
+  ASSERT_NE(its, nullptr);
+  EXPECT_EQ(its->getDefName(), std::string_view("bus_if"));
+}
+
+// CHK2: the port itself carries the type of its declaration.
 TEST_F(IfModulePortMoreTest, NonAnsiInterfacePort) {
   GTEST_SKIP() << "IEEE 1800-2023 Sec 23.2.2.1 (interface_port_declaration), 25.3.2, 37.14: 'bus_if b;' in the body"
                   " of c2_sub declares the port b with the type bus_if. HLC gives the port no typespec (an ANSI"
