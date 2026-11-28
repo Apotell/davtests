@@ -30,9 +30,9 @@
 //   - CHK4: the generate loop connects u_drv.b to arr[i].initiator
 //   - CHK5: in pair, 'assign b[0].y = b[1].x' writes y and reads x of bus_if; each assigns y = x
 //   - No errors: the whole file is legal
+//   - PortArrayRange, InstanceArrayRange: the bounds of b[2] and u3[4] evaluate to 0..1 and 0..3 (7.4.2)
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - PortModports: HLC leaves the left bound of a size-form range [N] empty (no left expression on the array range).
-//   - Connections: HLC leaves the left bound of a size-form range [N] empty (no left expression on the array range).
+//   - PortArrayRange, InstanceArrayRange: HLC leaves the left bound of a size-form range [N] empty.
 // Not checked:
 //   - Which element each instance of u3 / each loop iteration receives (needs elaboration)
 //
@@ -91,6 +91,7 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/array_typespec.h>
 #include <hldb/begin.h>
@@ -124,6 +125,7 @@
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
+#include <cstdint>
 #include <initializer_list>
 #include <string_view>
 #include <vector>
@@ -138,11 +140,6 @@ class MpInterfaceArraysTest : public Test {
  protected:
   // Definition of module 'top'.
   static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
-
-  // Net 'name' declared directly in 'scope' (module, interface, begin or generate block).
-  static const hldb::Net *getNet(const hldb::Any *scope, std::string_view name) {
-    return hldb::findByName<hldb::Net>(name, hldb::getNets(scope));
-  }
 
   // Instance 'name' instantiated directly in the module/interface 'scope'.
   static const hldb::RefInstance *getInst(const hldb::Any *scope, std::string_view name) {
@@ -272,42 +269,24 @@ class MpInterfaceArraysTest : public Test {
     return hldb::findByName<hldb::Variable>(name, hldb::getVariables(scope));
   }
 
-  // Type of 'object' with typedefs followed to the type they name.
-  static const hldb::Typespec *getResolvedTypespec(const hldb::Any *object) {
-    const hldb::Typespec *ts = hldb::getTypespec(object);
-    for (int i = 0; (i < 8) && (ts != nullptr); ++i) {
-      const hldb::TypedefTypespec *const td = any_cast<hldb::TypedefTypespec>(ts);
-      if ((td == nullptr) || (td->getTypedef() == nullptr) || (td->getTypedef()->getAlias() == nullptr)) break;
-      ts = td->getTypedef()->getAlias()->getActual();
-    }
-    return ts;
-  }
-
   // Name of what an expression connected to a port refers to (an interface instance, port, ...).
   static std::string_view getBoundName(const hldb::Any *expr) {
     const hldb::Any *const actual = getRootActual(expr);
     return (actual == nullptr) ? std::string_view() : actual->getName();
   }
 
-  // Left/right bounds of a range as written.
-  static void expectRange(const hldb::Range *r, std::string_view left, std::string_view right, std::string_view what) {
+  // The bounds of a range evaluate to 'left' and 'right', whatever expression holds them.
+  static void expectRangeValues(const hldb::Range *r, int64_t left, int64_t right, std::string_view what) {
     ASSERT_NE(r, nullptr) << what;
-    const hldb::Constant *const l = any_cast<hldb::Constant>(r->getLeftExpr());
-    const hldb::Constant *const rt = any_cast<hldb::Constant>(r->getRightExpr());
-    ASSERT_NE(l, nullptr) << what << ": left bound";
-    ASSERT_NE(rt, nullptr) << what << ": right bound";
-    EXPECT_EQ(l->getDecompile(), left) << what;
-    EXPECT_EQ(rt->getDecompile(), right) << what;
-  }
-
-  // A logic [left:right] typespec (one packed dimension).
-  static void expectLogicRange(const hldb::Typespec *ts, std::string_view left, std::string_view right,
-                               std::string_view what) {
-    const hldb::LogicTypespec *const lt = any_cast<hldb::LogicTypespec>(ts);
-    ASSERT_NE(lt, nullptr) << what << " should be a 4-state vector";
-    ASSERT_NE(lt->getRanges(), nullptr) << what;
-    ASSERT_EQ(lt->getRanges()->size(), 1u) << what;
-    expectRange(lt->getRanges()->at(0), left, right, what);
+    ASSERT_NE(r->getLeftExpr(), nullptr) << what << ": left bound";
+    ASSERT_NE(r->getRightExpr(), nullptr) << what << ": right bound";
+    const hldb::ExprEval evaluator(nullptr, true);
+    int64_t l = -1;
+    int64_t rt = -1;
+    ASSERT_TRUE(evaluator.getInt64(r->getLeftExpr(), &l)) << what << ": left bound";
+    ASSERT_TRUE(evaluator.getInt64(r->getRightExpr(), &rt)) << what << ": right bound";
+    EXPECT_EQ(l, left) << what;
+    EXPECT_EQ(rt, right) << what;
   }
 
   // Array of instances 'name' in 'scope': the array typespec of its RefInstance.
@@ -315,15 +294,6 @@ class MpInterfaceArraysTest : public Test {
     const hldb::RefInstance *const inst = getInst(scope, name);
     if ((inst == nullptr) || (inst->getTypespec() == nullptr)) return nullptr;
     return any_cast<hldb::ArrayTypespec>(inst->getTypespec()->getActual());
-  }
-
-  // True when a parser error is reported on any line in [first, last].
-  bool parserErrorIn(uint32_t first, uint32_t last) {
-    for (uint32_t line = first; line <= last; ++line) {
-      if (!findEvents(EventType::PaSyntaxError, line).empty()) return true;
-      if (!findEvents(EventType::PaReservedKeyword, line).empty()) return true;
-    }
-    return false;
   }
 
   static const hldb::Modport *getModport(const hldb::Interface *ifc, std::string_view name) {
@@ -371,20 +341,6 @@ class MpInterfaceArraysTest : public Test {
       EXPECT_EQ(its->getModport()->getInterface()->getDefName(), ifc) << port;
     }
   }
-
-  static const hldb::Program *getProgram(std::string_view name) {
-    return hldb::findByDefName<hldb::Program>(name, m_design->getAllPrograms());
-  }
-
-  // True when an event of one of 'codes' is reported on a line in [first, last].
-  bool anyEvent(std::initializer_list<uint32_t> codes, uint32_t first, uint32_t last) {
-    for (const uint32_t code : codes) {
-      for (uint32_t line = first; line <= last; ++line) {
-        if (!findEvents(code, line).empty()) return true;
-      }
-    }
-    return false;
-  }
 };
 
 TEST_F(MpInterfaceArraysTest, Modports) {
@@ -394,8 +350,6 @@ TEST_F(MpInterfaceArraysTest, Modports) {
 }
 
 TEST_F(MpInterfaceArraysTest, PortModports) {
-  GTEST_SKIP() << "HLC leaves the left bound of a size-form range [N] empty (no left expression on the array range)."
-                  " IEEE 1800-2023 Sec 7.4.2: [N] means [0:N-1], so the range must be [0:N-1]. Fix pending.";
   expectInterfacePort(getModule("single"), "b", "bus_if", "");
   expectInterfacePort(getModule("pair"), "b", "bus_if", "target");
   expectInterfacePort(getModule("each"), "b", "bus_if", "target");
@@ -405,28 +359,46 @@ TEST_F(MpInterfaceArraysTest, PortModports) {
   const hldb::Port *const b = hldb::findByName<hldb::Port>("b", pair->getPorts());
   ASSERT_NE(b, nullptr);
   ASSERT_NE(b->getTypespec(), nullptr);
+  EXPECT_NE(any_cast<hldb::ArrayTypespec>(b->getTypespec()->getActual()), nullptr)
+      << "pair.b is an array of interface ports";
+}
+
+// 7.4.2: b[2] is b[0:1]. The bounds are compared as values, whatever expression holds them.
+TEST_F(MpInterfaceArraysTest, PortArrayRange) {
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 7.4.2: [N] means [0:N-1]; HLC leaves the left bound of a size-form range [N]"
+                  " empty.";
+  const hldb::Module *const pair = getModule("pair");
+  ASSERT_NE(pair, nullptr);
+  const hldb::Port *const b = hldb::findByName<hldb::Port>("b", pair->getPorts());
+  ASSERT_NE(b, nullptr);
+  ASSERT_NE(b->getTypespec(), nullptr);
   const hldb::ArrayTypespec *const at = any_cast<hldb::ArrayTypespec>(b->getTypespec()->getActual());
   ASSERT_NE(at, nullptr) << "pair.b is an array of interface ports";
-  expectRange(at->getRange(), "0", "1", "b[2] == b[0:1]");
+  expectRangeValues(at->getRange(), 0, 1, "b[2] == b[0:1]");
 }
 
 TEST_F(MpInterfaceArraysTest, Connections) {
-  GTEST_SKIP() << "HLC leaves the left bound of a size-form range [N] empty (no left expression on the array range)."
-                  " IEEE 1800-2023 Sec 7.4.2: [N] means [0:N-1], so the range must be [0:N-1]. Fix pending.";
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr) << "module top not found";
   EXPECT_EQ(getBoundName(getHighConn(getInst(top, "u1"), "b")), std::string_view("target")) << "arr[1].target";
   EXPECT_EQ(getBoundName(getHighConn(getInst(top, "u2"), "b")), std::string_view("two"));
-  const hldb::ArrayTypespec *const u3 = getInstArray(top, "u3");
-  ASSERT_NE(u3, nullptr) << "u3 is an array of instances";
+  EXPECT_NE(getInstArray(top, "u3"), nullptr) << "u3 is an array of instances";
   EXPECT_EQ(getInstDefName(getInst(top, "u3")), std::string_view("each"));
-  expectRange(u3->getRange(), "0", "3", "u3[4] == u3[0:3]");
   EXPECT_EQ(getBoundName(getHighConn(getInst(top, "u3"), "b")), std::string_view("arr"));
   std::vector<const hldb::RefInstance *> insts;
   std::vector<const hldb::Net *> nets;
   collectFromGenerate(top, "u_drv", "", &insts, &nets);
   ASSERT_EQ(insts.size(), 1u) << "u_drv inside the generate loop";
   EXPECT_EQ(getBoundName(getHighConn(insts[0], "b")), std::string_view("initiator")) << "arr[i].initiator";
+}
+
+// 7.4.2: u3[4] is u3[0:3]. The bounds are compared as values, whatever expression holds them.
+TEST_F(MpInterfaceArraysTest, InstanceArrayRange) {
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 7.4.2: [N] means [0:N-1]; HLC leaves the left bound of a size-form range [N]"
+                  " empty.";
+  const hldb::ArrayTypespec *const u3 = getInstArray(getTop(), "u3");
+  ASSERT_NE(u3, nullptr) << "u3 is an array of instances";
+  expectRangeValues(u3->getRange(), 0, 3, "u3[4] == u3[0:3]");
 }
 
 TEST_F(MpInterfaceArraysTest, AccessThroughModportArrays) {
