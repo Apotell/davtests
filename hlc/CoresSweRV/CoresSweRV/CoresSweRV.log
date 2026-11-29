@@ -654672,7 +654672,7 @@ Design name:unnamed:
                           vpiParent: Constant
                           vpiFullName: lsu_bus_buffer.TIMER_MAX
                           vpiActual: IntTypespec
-      vpiTypespec (163 items):
+      vpiTypespec (164 items):
         ImportTypespec name:swerv_types start:40:11 end:40:25:
           vpiParent: Module name:lsu_bus_buffer
           vpiName Identifier name:swerv_types start:40:11 end:40:22:
@@ -659447,6 +659447,7 @@ Design name:unnamed:
         ModuleTypespec name:rvdff #(.WIDTH(1)):
         ModuleTypespec name:rvdff #(.WIDTH(32)):
         ModuleTypespec name:rvdff #(.WIDTH(DEPTH_LOG2)):
+        ModuleTypespec name:rvdff_fpga #(.WIDTH(1)):
       vpiDefName: lsu_bus_buffer
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/design/lsu/lsu_bus_buffer.sv"
@@ -676827,8 +676828,9 @@ Design name:unnamed:
                         vpiName: lsu_axi_arready_q
                         vpiFullName: lsu_bus_buffer.lsu_axi_arready_q
                         vpiActual: Variable name:lsu_axi_arready_q
-      vpiSysTaskCall (1 items):
+      vpiSysTaskCall (2 items):
         SysFuncCall name:$clog2:
+        SysFuncCall name:$bits:
       vpiRefInstance (58 items):
         RefInstance name:ibuf_valid_ff start:470:38 end:470:51:
           vpiParent: Module name:lsu_bus_buffer
@@ -731211,7 +731213,7 @@ Design name:unnamed:
               vpiParent: Constant
               vpiFullName: dbg.DCCM_ENABLE
               vpiActual: BitTypespec
-      vpiTypespec (93 items):
+      vpiTypespec (94 items):
         LogicTypespec:
           vpiParent: Module name:dbg
           vpiRange (1 items):
@@ -733201,6 +733203,7 @@ Design name:unnamed:
         ModuleTypespec name:rvdffs #(.WIDTH(32)):
         ModuleTypespec name:rvdffs #(.WIDTH($bits(sb_state_t))):
         ModuleTypespec name:rvdff_fpga #(.WIDTH(2)):
+        ModuleTypespec name:rvdffs #(.WIDTH(1)):
       vpiDefName: dbg
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/design/dbg/dbg.sv"
@@ -923005,7 +923008,7 @@ Design name:unnamed:
           vpiAlwaysType: ff (3)
       vpiIsSpecialization: true
       vpiSpecializedFrom: Module name:rvdff #(.WIDTH(1))
-  vpiTypespec (333 items):
+  vpiTypespec (348 items):
     IntTypespec:
       vpiParent: Design name:unnamed
       vpiSigned: true
@@ -923811,6 +923814,25 @@ Design name:unnamed:
             vpiFullName: dec_gpr_ctl #(.GPR_BANKS(GPR_BANKS), .GPR_BANKS_LOG2(GPR_BANKS_LOG2)).GPR_BANKS_LOG2
             vpiActual: Parameter name:GPR_BANKS_LOG2
       vpiModule: Module name:dec_gpr_ctl #(.GPR_BANKS(1), .GPR_BANKS_LOG2(1))
+    ModuleTypespec name:rvdff #(.WIDTH(DEPTH_LOG2)) start:901:4 end:901:9:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdff #(.WIDTH(DEPTH_LOG2)):
+      vpiDefName: rvdff
+      vpiParamAssign (1 items):
+        ParamAssign start:901:12 end:901:30:
+          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(DEPTH_LOG2))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:901:13 end:901:18:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdff #(.WIDTH(DEPTH_LOG2)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs RefObj name:DEPTH_LOG2 start:901:19 end:901:29:
+            vpiParent: ParamAssign
+            vpiName: DEPTH_LOG2
+            vpiFullName: rvdff #(.WIDTH(DEPTH_LOG2)).DEPTH_LOG2
+            vpiActual: Parameter name:DEPTH_LOG2
+      vpiModule: Module name:rvdff #(.WIDTH(3))
     ModuleTypespec name:rvdff #(.WIDTH(3)) start:436:4 end:436:9:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdff #(.WIDTH(3)):
@@ -923833,25 +923855,6 @@ Design name:unnamed:
               vpiParent: Constant
               vpiFullName: rvdff #(.WIDTH(3))
               vpiActual: IntTypespec
-      vpiModule: Module name:rvdff #(.WIDTH(3))
-    ModuleTypespec name:rvdff #(.WIDTH(DEPTH_LOG2)) start:901:4 end:901:9:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdff #(.WIDTH(DEPTH_LOG2)):
-      vpiDefName: rvdff
-      vpiParamAssign (1 items):
-        ParamAssign start:901:12 end:901:30:
-          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(DEPTH_LOG2))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:901:13 end:901:18:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdff #(.WIDTH(DEPTH_LOG2)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs RefObj name:DEPTH_LOG2 start:901:19 end:901:29:
-            vpiParent: ParamAssign
-            vpiName: DEPTH_LOG2
-            vpiFullName: rvdff #(.WIDTH(DEPTH_LOG2)).DEPTH_LOG2
-            vpiActual: Parameter name:DEPTH_LOG2
       vpiModule: Module name:rvdff #(.WIDTH(3))
     ModuleTypespec name:rvdff #(.WIDTH(WIDTH)) start:54:4 end:54:9:
       vpiParent: Design name:unnamed
@@ -924012,6 +924015,25 @@ Design name:unnamed:
             vpiFullName: rvdff #(.WIDTH(WIDTH)).WIDTH
             vpiActual: Parameter name:WIDTH
       vpiModule: Module name:rvdff #(.WIDTH(31))
+    ModuleTypespec name:rvdff #(.WIDTH(DEPTH)) start:712:7 end:712:12:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdff #(.WIDTH(DEPTH)):
+      vpiDefName: rvdff
+      vpiParamAssign (1 items):
+        ParamAssign start:712:17 end:712:30:
+          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(DEPTH))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:712:18 end:712:23:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdff #(.WIDTH(DEPTH)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs RefObj name:DEPTH start:712:24 end:712:29:
+            vpiParent: ParamAssign
+            vpiName: DEPTH
+            vpiFullName: rvdff #(.WIDTH(DEPTH)).DEPTH
+            vpiActual: Parameter name:DEPTH
+      vpiModule: Module name:rvdff #(.WIDTH(8))
     ModuleTypespec name:rvdff #(.WIDTH(8)) start:590:4 end:590:9:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdff #(.WIDTH(8)):
@@ -924034,25 +924056,6 @@ Design name:unnamed:
               vpiParent: Constant
               vpiFullName: rvdff #(.WIDTH(8))
               vpiActual: IntTypespec
-      vpiModule: Module name:rvdff #(.WIDTH(8))
-    ModuleTypespec name:rvdff #(.WIDTH(DEPTH)) start:712:7 end:712:12:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdff #(.WIDTH(DEPTH)):
-      vpiDefName: rvdff
-      vpiParamAssign (1 items):
-        ParamAssign start:712:17 end:712:30:
-          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(DEPTH))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:712:18 end:712:23:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdff #(.WIDTH(DEPTH)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs RefObj name:DEPTH start:712:24 end:712:29:
-            vpiParent: ParamAssign
-            vpiName: DEPTH
-            vpiFullName: rvdff #(.WIDTH(DEPTH)).DEPTH
-            vpiActual: Parameter name:DEPTH
       vpiModule: Module name:rvdff #(.WIDTH(8))
     ModuleTypespec name:rvdff #(.WIDTH(ID_BITS)) start:372:1 end:372:6:
       vpiParent: Design name:unnamed
@@ -924354,6 +924357,30 @@ Design name:unnamed:
             vpiFullName: rvdff #(.WIDTH(WIDTH)).WIDTH
             vpiActual: Parameter name:WIDTH
       vpiModule: Module name:rvdff #(.WIDTH(6))
+    ModuleTypespec name:rvdff #(.WIDTH(32)) start:398:4 end:398:9:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdff #(.WIDTH(32)):
+      vpiDefName: rvdff
+      vpiParamAssign (1 items):
+        ParamAssign start:398:12 end:398:22:
+          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(32))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:398:13 end:398:18:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdff #(.WIDTH(32)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:398:19 end:398:21:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "32"
+            vpiValue: 32
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdff #(.WIDTH(32))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdff #(.WIDTH(32))
     ModuleTypespec name:rvdff #(.WIDTH(32)) start:305:4 end:305:9:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdff #(.WIDTH(32)):
@@ -924889,6 +924916,68 @@ Design name:unnamed:
             vpiFullName: rvdff #(.WIDTH(WIDTH)).WIDTH
             vpiActual: Parameter name:WIDTH
       vpiModule: Module name:rvdff #(.WIDTH(251))
+    ModuleTypespec name:rvdff #(.WIDTH(1)) start:243:4 end:243:9:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdff #(.WIDTH(1)):
+      vpiDefName: rvdff
+      vpiParamAssign (1 items):
+        ParamAssign start:243:12 end:243:21:
+          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(1))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:243:13 end:243:18:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdff #(.WIDTH(1)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:243:19 end:243:20:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "1"
+            vpiValue: 1
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdff #(.WIDTH(1))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdff #(.WIDTH(1))
+    ModuleTypespec name:rvdff #(.WIDTH(DEPTH_LOG2)) start:235:4 end:235:9:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdff #(.WIDTH(DEPTH_LOG2)):
+      vpiDefName: rvdff
+      vpiParamAssign (1 items):
+        ParamAssign start:235:12 end:235:30:
+          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(DEPTH_LOG2))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:235:13 end:235:18:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdff #(.WIDTH(DEPTH_LOG2)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs RefObj name:DEPTH_LOG2 start:235:19 end:235:29:
+            vpiParent: ParamAssign
+            vpiName: DEPTH_LOG2
+            vpiFullName: rvdff #(.WIDTH(DEPTH_LOG2)).DEPTH_LOG2
+            vpiActual: Parameter name:DEPTH_LOG2
+      vpiModule: Module name:rvdff #(.WIDTH(1))
+    ModuleTypespec name:rvdff #(.WIDTH(TIMER_LOG2)) start:484:4 end:484:9:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdff #(.WIDTH(TIMER_LOG2)):
+      vpiDefName: rvdff
+      vpiParamAssign (1 items):
+        ParamAssign start:484:14 end:484:32:
+          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(TIMER_LOG2))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:484:15 end:484:20:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdff #(.WIDTH(TIMER_LOG2)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs RefObj name:TIMER_LOG2 start:484:21 end:484:31:
+            vpiParent: ParamAssign
+            vpiName: TIMER_LOG2
+            vpiFullName: rvdff #(.WIDTH(TIMER_LOG2)).TIMER_LOG2
+            vpiActual: Parameter name:TIMER_LOG2
+      vpiModule: Module name:rvdff #(.WIDTH(1))
     ModuleTypespec name:rvdff #(.WIDTH($bits(load_cam_pkt_t))) start:839:4 end:839:9:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdff #(.WIDTH($bits(load_cam_pkt_t))):
@@ -925182,25 +925271,6 @@ Design name:unnamed:
               vpiFullName: rvdff #(.WIDTH(5))
               vpiActual: IntTypespec
       vpiModule: Module name:rvdff #(.WIDTH(1))
-    ModuleTypespec name:rvdff #(.WIDTH(DEPTH_LOG2)) start:235:4 end:235:9:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdff #(.WIDTH(DEPTH_LOG2)):
-      vpiDefName: rvdff
-      vpiParamAssign (1 items):
-        ParamAssign start:235:12 end:235:30:
-          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(DEPTH_LOG2))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:235:13 end:235:18:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdff #(.WIDTH(DEPTH_LOG2)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs RefObj name:DEPTH_LOG2 start:235:19 end:235:29:
-            vpiParent: ParamAssign
-            vpiName: DEPTH_LOG2
-            vpiFullName: rvdff #(.WIDTH(DEPTH_LOG2)).DEPTH_LOG2
-            vpiActual: Parameter name:DEPTH_LOG2
-      vpiModule: Module name:rvdff #(.WIDTH(1))
     ModuleTypespec name:rvdff #(.WIDTH(DEPTH_PTR)) start:300:4 end:300:9:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdff #(.WIDTH(DEPTH_PTR)):
@@ -925277,25 +925347,6 @@ Design name:unnamed:
                   vpiParent: Constant
                   vpiFullName: rvdff #(.WIDTH(ICCM_BITS - 4))
                   vpiActual: IntTypespec
-      vpiModule: Module name:rvdff #(.WIDTH(1))
-    ModuleTypespec name:rvdff #(.WIDTH(TIMER_LOG2)) start:484:4 end:484:9:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdff #(.WIDTH(TIMER_LOG2)):
-      vpiDefName: rvdff
-      vpiParamAssign (1 items):
-        ParamAssign start:484:14 end:484:32:
-          vpiParent: ModuleTypespec name:rvdff #(.WIDTH(TIMER_LOG2))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:484:15 end:484:20:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdff #(.WIDTH(TIMER_LOG2)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs RefObj name:TIMER_LOG2 start:484:21 end:484:31:
-            vpiParent: ParamAssign
-            vpiName: TIMER_LOG2
-            vpiFullName: rvdff #(.WIDTH(TIMER_LOG2)).TIMER_LOG2
-            vpiActual: Parameter name:TIMER_LOG2
       vpiModule: Module name:rvdff #(.WIDTH(1))
     ModuleTypespec name:rvdff #(.WIDTH(WIDTH)) start:54:4 end:54:9:
       vpiParent: Design name:unnamed
@@ -925397,6 +925448,25 @@ Design name:unnamed:
             vpiFullName: rvdff_fpga #(.WIDTH(IFU_BUS_TAG)).IFU_BUS_TAG
             vpiActual: Parameter name:IFU_BUS_TAG
       vpiModule: Module name:rvdff_fpga #(.WIDTH(3))
+    ModuleTypespec name:rvdff_fpga #(.WIDTH(BYTE_WIDTH)) start:240:4 end:240:14:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdff_fpga #(.WIDTH(BYTE_WIDTH)):
+      vpiDefName: rvdff_fpga
+      vpiParamAssign (1 items):
+        ParamAssign start:240:17 end:240:35:
+          vpiParent: ModuleTypespec name:rvdff_fpga #(.WIDTH(BYTE_WIDTH))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:240:18 end:240:23:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdff_fpga #(.WIDTH(BYTE_WIDTH)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs RefObj name:BYTE_WIDTH start:240:24 end:240:34:
+            vpiParent: ParamAssign
+            vpiName: BYTE_WIDTH
+            vpiFullName: rvdff_fpga #(.WIDTH(BYTE_WIDTH)).BYTE_WIDTH
+            vpiActual: Parameter name:BYTE_WIDTH
+      vpiModule: Module name:rvdff_fpga #(.WIDTH(4))
     ModuleTypespec name:rvdff_fpga #(.WIDTH(4)) start:506:4 end:506:14:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdff_fpga #(.WIDTH(4)):
@@ -925419,25 +925489,6 @@ Design name:unnamed:
               vpiParent: Constant
               vpiFullName: rvdff_fpga #(.WIDTH(4))
               vpiActual: IntTypespec
-      vpiModule: Module name:rvdff_fpga #(.WIDTH(4))
-    ModuleTypespec name:rvdff_fpga #(.WIDTH(BYTE_WIDTH)) start:240:4 end:240:14:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdff_fpga #(.WIDTH(BYTE_WIDTH)):
-      vpiDefName: rvdff_fpga
-      vpiParamAssign (1 items):
-        ParamAssign start:240:17 end:240:35:
-          vpiParent: ModuleTypespec name:rvdff_fpga #(.WIDTH(BYTE_WIDTH))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:240:18 end:240:23:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdff_fpga #(.WIDTH(BYTE_WIDTH)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs RefObj name:BYTE_WIDTH start:240:24 end:240:34:
-            vpiParent: ParamAssign
-            vpiName: BYTE_WIDTH
-            vpiFullName: rvdff_fpga #(.WIDTH(BYTE_WIDTH)).BYTE_WIDTH
-            vpiActual: Parameter name:BYTE_WIDTH
       vpiModule: Module name:rvdff_fpga #(.WIDTH(4))
     ModuleTypespec name:rvdff_fpga #(.WIDTH(LSU_BUS_TAG)) start:546:4 end:546:14:
       vpiParent: Design name:unnamed
@@ -925516,19 +925567,20 @@ Design name:unnamed:
             vpiFullName: rvdff_fpga #(.WIDTH(DCCM_ECC_WIDTH)).DCCM_ECC_WIDTH
             vpiActual: Parameter name:DCCM_ECC_WIDTH
       vpiModule: Module name:rvdff_fpga #(.WIDTH(7))
-    ModuleTypespec name:rvdff_fpga #(.WIDTH(1)) start:504:4 end:504:14:
+    ModuleTypespec name:rvdff_fpga #(.WIDTH(1)) start:183:4 end:183:14:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdff_fpga #(.WIDTH(1)):
       vpiDefName: rvdff_fpga
       vpiParamAssign (1 items):
-        ParamAssign start:504:17 end:504:18:
+        ParamAssign start:183:17 end:183:26:
           vpiParent: ModuleTypespec name:rvdff_fpga #(.WIDTH(1))
-          vpiLhs RefObj name:WIDTH start:76:32 end:76:37:
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:183:18 end:183:23:
             vpiParent: ParamAssign
             vpiName: WIDTH
             vpiFullName: rvdff_fpga #(.WIDTH(1)).WIDTH
             vpiActual: Parameter name:WIDTH
-          vpiRhs Constant start:504:17 end:504:18:
+          vpiRhs Constant start:183:24 end:183:25:
             vpiParent: ParamAssign
             vpiConstType: int (7)
             vpiSize: 32
@@ -925635,6 +925687,52 @@ Design name:unnamed:
               vpiFullName: rvdff_fpga #(.WIDTH(64))
               vpiActual: IntTypespec
       vpiModule: Module name:rvdff_fpga #(.WIDTH(1))
+    ModuleTypespec name:rvdff_fpga #(.WIDTH(1)) start:504:4 end:504:14:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdff_fpga #(.WIDTH(1)):
+      vpiDefName: rvdff_fpga
+      vpiParamAssign (1 items):
+        ParamAssign start:504:17 end:504:18:
+          vpiParent: ModuleTypespec name:rvdff_fpga #(.WIDTH(1))
+          vpiLhs RefObj name:WIDTH start:76:32 end:76:37:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdff_fpga #(.WIDTH(1)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:504:17 end:504:18:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "1"
+            vpiValue: 1
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdff_fpga #(.WIDTH(1))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdff_fpga #(.WIDTH(1))
+    ModuleTypespec name:rvdff_fpga #(.WIDTH(2)) start:440:4 end:440:14:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdff_fpga #(.WIDTH(2)):
+      vpiDefName: rvdff_fpga
+      vpiParamAssign (1 items):
+        ParamAssign start:440:17 end:440:18:
+          vpiParent: ModuleTypespec name:rvdff_fpga #(.WIDTH(2))
+          vpiLhs RefObj name:WIDTH start:76:32 end:76:37:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdff_fpga #(.WIDTH(2)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:440:17 end:440:18:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "2"
+            vpiValue: 2
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdff_fpga #(.WIDTH(2))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdff_fpga #(.WIDTH(1))
     ModuleTypespec name:rvdff_fpga #(.WIDTH(TIMER_LOG2)) start:535:4 end:535:14:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdff_fpga #(.WIDTH(TIMER_LOG2)):
@@ -925653,19 +925751,20 @@ Design name:unnamed:
             vpiFullName: rvdff_fpga #(.WIDTH(TIMER_LOG2)).TIMER_LOG2
             vpiActual: Parameter name:TIMER_LOG2
       vpiModule: Module name:rvdff_fpga #(.WIDTH(1))
-    ModuleTypespec name:rvdffe #(.WIDTH(32)) start:346:4 end:346:10:
+    ModuleTypespec name:rvdffe #(.WIDTH(32)) start:481:4 end:481:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffe #(.WIDTH(32)):
       vpiDefName: rvdffe
       vpiParamAssign (1 items):
-        ParamAssign start:346:13 end:346:15:
+        ParamAssign start:481:14 end:481:24:
           vpiParent: ModuleTypespec name:rvdffe #(.WIDTH(32))
-          vpiLhs RefObj name:WIDTH start:203:28 end:203:33:
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:481:15 end:481:20:
             vpiParent: ParamAssign
             vpiName: WIDTH
             vpiFullName: rvdffe #(.WIDTH(32)).WIDTH
             vpiActual: Parameter name:WIDTH
-          vpiRhs Constant start:346:13 end:346:15:
+          vpiRhs Constant start:481:21 end:481:23:
             vpiParent: ParamAssign
             vpiConstType: int (7)
             vpiSize: 32
@@ -925695,6 +925794,48 @@ Design name:unnamed:
             vpiFullName: rvdffe #(.WIDTH(DATA_WIDTH)).DATA_WIDTH
             vpiActual: Parameter name:DATA_WIDTH
       vpiModule: Module name:rvdffe #(.WIDTH(32), .OVERRIDE(0))
+    ModuleTypespec name:rvdffe #(.WIDTH(32)) start:346:4 end:346:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffe #(.WIDTH(32)):
+      vpiDefName: rvdffe
+      vpiParamAssign (1 items):
+        ParamAssign start:346:13 end:346:15:
+          vpiParent: ModuleTypespec name:rvdffe #(.WIDTH(32))
+          vpiLhs RefObj name:WIDTH start:203:28 end:203:33:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffe #(.WIDTH(32)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:346:13 end:346:15:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "32"
+            vpiValue: 32
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffe #(.WIDTH(32))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffe #(.WIDTH(32), .OVERRIDE(0))
+    ModuleTypespec name:rvdffe #(.WIDTH(LSU_SB_BITS)) start:227:7 end:227:13:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffe #(.WIDTH(LSU_SB_BITS)):
+      vpiDefName: rvdffe
+      vpiParamAssign (1 items):
+        ParamAssign start:227:16 end:227:35:
+          vpiParent: ModuleTypespec name:rvdffe #(.WIDTH(LSU_SB_BITS))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:227:17 end:227:22:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffe #(.WIDTH(LSU_SB_BITS)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs RefObj name:LSU_SB_BITS start:227:23 end:227:34:
+            vpiParent: ParamAssign
+            vpiName: LSU_SB_BITS
+            vpiFullName: rvdffe #(.WIDTH(LSU_SB_BITS)).LSU_SB_BITS
+            vpiActual: Parameter name:LSU_SB_BITS
+      vpiModule: Module name:rvdffe #(.WIDTH(16), .OVERRIDE(0))
     ModuleTypespec name:rvdffe #(.WIDTH(16)) start:454:4 end:454:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffe #(.WIDTH(16)):
@@ -925717,25 +925858,6 @@ Design name:unnamed:
               vpiParent: Constant
               vpiFullName: rvdffe #(.WIDTH(16))
               vpiActual: IntTypespec
-      vpiModule: Module name:rvdffe #(.WIDTH(16), .OVERRIDE(0))
-    ModuleTypespec name:rvdffe #(.WIDTH(LSU_SB_BITS)) start:227:7 end:227:13:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdffe #(.WIDTH(LSU_SB_BITS)):
-      vpiDefName: rvdffe
-      vpiParamAssign (1 items):
-        ParamAssign start:227:16 end:227:35:
-          vpiParent: ModuleTypespec name:rvdffe #(.WIDTH(LSU_SB_BITS))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:227:17 end:227:22:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdffe #(.WIDTH(LSU_SB_BITS)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs RefObj name:LSU_SB_BITS start:227:23 end:227:34:
-            vpiParent: ParamAssign
-            vpiName: LSU_SB_BITS
-            vpiFullName: rvdffe #(.WIDTH(LSU_SB_BITS)).LSU_SB_BITS
-            vpiActual: Parameter name:LSU_SB_BITS
       vpiModule: Module name:rvdffe #(.WIDTH(16), .OVERRIDE(0))
     ModuleTypespec name:rvdffe #(.WIDTH(31)) start:136:4 end:136:10:
       vpiParent: Design name:unnamed
@@ -925778,6 +925900,30 @@ Design name:unnamed:
             vpiFullName: rvdffe #(.WIDTH(MSIZE)).MSIZE
             vpiActual: Parameter name:MSIZE
       vpiModule: Module name:rvdffe #(.WIDTH(46 + 5), .OVERRIDE(0))
+    ModuleTypespec name:rvdffe #(.WIDTH(64)) start:561:4 end:561:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffe #(.WIDTH(64)):
+      vpiDefName: rvdffe
+      vpiParamAssign (1 items):
+        ParamAssign start:561:14 end:561:24:
+          vpiParent: ModuleTypespec name:rvdffe #(.WIDTH(64))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:561:15 end:561:20:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffe #(.WIDTH(64)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:561:21 end:561:23:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "64"
+            vpiValue: 64
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffe #(.WIDTH(64))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffe #(.WIDTH(64), .OVERRIDE(0))
     ModuleTypespec name:rvdffe #(.WIDTH(64)) start:737:3 end:737:9:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffe #(.WIDTH(64)):
@@ -926219,6 +926365,54 @@ Design name:unnamed:
             vpiFullName: rvdffe #(.WIDTH(DCCM_FDATA_WIDTH)).DCCM_FDATA_WIDTH
             vpiActual: Parameter name:DCCM_FDATA_WIDTH
       vpiModule: Module name:rvdffe #(.WIDTH(39), .OVERRIDE(0))
+    ModuleTypespec name:rvdffe #(.WIDTH(32)) start:256:4 end:256:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffe #(.WIDTH(32)):
+      vpiDefName: rvdffe
+      vpiParamAssign (1 items):
+        ParamAssign start:256:14 end:256:24:
+          vpiParent: ModuleTypespec name:rvdffe #(.WIDTH(32))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:256:15 end:256:20:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffe #(.WIDTH(32)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:256:21 end:256:23:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "32"
+            vpiValue: 32
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffe #(.WIDTH(32))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffe #(.WIDTH(1), .OVERRIDE(0))
+    ModuleTypespec name:rvdffe #(.WIDTH(64)) start:257:4 end:257:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffe #(.WIDTH(64)):
+      vpiDefName: rvdffe
+      vpiParamAssign (1 items):
+        ParamAssign start:257:14 end:257:24:
+          vpiParent: ModuleTypespec name:rvdffe #(.WIDTH(64))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:257:15 end:257:20:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffe #(.WIDTH(64)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:257:21 end:257:23:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "64"
+            vpiValue: 64
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffe #(.WIDTH(64))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffe #(.WIDTH(1), .OVERRIDE(0))
     ModuleTypespec name:rvdffe #(.WIDTH($bits(alu_pkt_t))) start:454:4 end:454:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffe #(.WIDTH($bits(alu_pkt_t))):
@@ -926383,54 +926577,6 @@ Design name:unnamed:
                   vpiFullName: rvdffe #(.WIDTH($bits(trap_pkt_t))).trap_pkt_t
                   vpiActual: TypedefTypespec name:trap_pkt_t
       vpiModule: Module name:rvdffe #(.WIDTH(1), .OVERRIDE(0))
-    ModuleTypespec name:rvdffe #(.WIDTH(32)) start:256:4 end:256:10:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdffe #(.WIDTH(32)):
-      vpiDefName: rvdffe
-      vpiParamAssign (1 items):
-        ParamAssign start:256:14 end:256:24:
-          vpiParent: ModuleTypespec name:rvdffe #(.WIDTH(32))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:256:15 end:256:20:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdffe #(.WIDTH(32)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs Constant start:256:21 end:256:23:
-            vpiParent: ParamAssign
-            vpiConstType: int (7)
-            vpiSize: 32
-            vpiDecompile: "32"
-            vpiValue: 32
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: rvdffe #(.WIDTH(32))
-              vpiActual: IntTypespec
-      vpiModule: Module name:rvdffe #(.WIDTH(1), .OVERRIDE(0))
-    ModuleTypespec name:rvdffe #(.WIDTH(64)) start:257:4 end:257:10:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdffe #(.WIDTH(64)):
-      vpiDefName: rvdffe
-      vpiParamAssign (1 items):
-        ParamAssign start:257:14 end:257:24:
-          vpiParent: ModuleTypespec name:rvdffe #(.WIDTH(64))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:257:15 end:257:20:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdffe #(.WIDTH(64)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs Constant start:257:21 end:257:23:
-            vpiParent: ParamAssign
-            vpiConstType: int (7)
-            vpiSize: 32
-            vpiDecompile: "64"
-            vpiValue: 64
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: rvdffe #(.WIDTH(64))
-              vpiActual: IntTypespec
-      vpiModule: Module name:rvdffe #(.WIDTH(1), .OVERRIDE(0))
     ModuleTypespec name:rvdffe #(.WIDTH(LRU_SIZE * 4)) start:862:4 end:862:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffe #(.WIDTH(LRU_SIZE * 4)):
@@ -926486,6 +926632,25 @@ Design name:unnamed:
               vpiFullName: rvdffs #(.WIDTH(5))
               vpiActual: IntTypespec
       vpiModule: Module name:rvdffs #(.WIDTH(5))
+    ModuleTypespec name:rvdffs #(.WIDTH(DEPTH_LOG2)) start:471:4 end:471:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs #(.WIDTH(DEPTH_LOG2)):
+      vpiDefName: rvdffs
+      vpiParamAssign (1 items):
+        ParamAssign start:471:14 end:471:32:
+          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(DEPTH_LOG2))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:471:15 end:471:20:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs #(.WIDTH(DEPTH_LOG2)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs RefObj name:DEPTH_LOG2 start:471:21 end:471:31:
+            vpiParent: ParamAssign
+            vpiName: DEPTH_LOG2
+            vpiFullName: rvdffs #(.WIDTH(DEPTH_LOG2)).DEPTH_LOG2
+            vpiActual: Parameter name:DEPTH_LOG2
+      vpiModule: Module name:rvdffs #(.WIDTH(3))
     ModuleTypespec name:rvdffs #(.WIDTH(3)) start:318:4 end:318:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs #(.WIDTH(3)):
@@ -926527,25 +926692,6 @@ Design name:unnamed:
             vpiFullName: rvdffs #(.WIDTH(DCCM_BANK_BITS)).DCCM_BANK_BITS
             vpiActual: Parameter name:DCCM_BANK_BITS
       vpiModule: Module name:rvdffs #(.WIDTH(3))
-    ModuleTypespec name:rvdffs #(.WIDTH(DEPTH_LOG2)) start:471:4 end:471:10:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdffs #(.WIDTH(DEPTH_LOG2)):
-      vpiDefName: rvdffs
-      vpiParamAssign (1 items):
-        ParamAssign start:471:14 end:471:32:
-          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(DEPTH_LOG2))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:471:15 end:471:20:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdffs #(.WIDTH(DEPTH_LOG2)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs RefObj name:DEPTH_LOG2 start:471:21 end:471:31:
-            vpiParent: ParamAssign
-            vpiName: DEPTH_LOG2
-            vpiFullName: rvdffs #(.WIDTH(DEPTH_LOG2)).DEPTH_LOG2
-            vpiActual: Parameter name:DEPTH_LOG2
-      vpiModule: Module name:rvdffs #(.WIDTH(3))
     ModuleTypespec name:rvdffs #(.WIDTH(WIDTH)) start:89:5 end:89:11:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs #(.WIDTH(WIDTH)) start:89:5 end:89:11:
@@ -926582,19 +926728,20 @@ Design name:unnamed:
             vpiFullName: rvdffs #(.WIDTH(WIDTH)).WIDTH
             vpiActual: Parameter name:WIDTH
       vpiModule: Module name:rvdffs #(.WIDTH(3))
-    ModuleTypespec name:rvdffs #(.WIDTH(4)) start:368:4 end:368:10:
+    ModuleTypespec name:rvdffs #(.WIDTH(4)) start:482:4 end:482:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs #(.WIDTH(4)):
       vpiDefName: rvdffs
       vpiParamAssign (1 items):
-        ParamAssign start:368:13 end:368:14:
+        ParamAssign start:482:14 end:482:23:
           vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(4))
-          vpiLhs RefObj name:WIDTH start:45:28 end:45:33:
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:482:15 end:482:20:
             vpiParent: ParamAssign
             vpiName: WIDTH
             vpiFullName: rvdffs #(.WIDTH(4)).WIDTH
             vpiActual: Parameter name:WIDTH
-          vpiRhs Constant start:368:13 end:368:14:
+          vpiRhs Constant start:482:21 end:482:22:
             vpiParent: ParamAssign
             vpiConstType: int (7)
             vpiSize: 32
@@ -926624,24 +926771,6 @@ Design name:unnamed:
             vpiFullName: rvdffs #(.WIDTH(BYTE_WIDTH)).BYTE_WIDTH
             vpiActual: Parameter name:BYTE_WIDTH
       vpiModule: Module name:rvdffs #(.WIDTH(4))
-    ModuleTypespec name:rvdffs #(.WIDTH(INTPRIORITY_BITS)) start:201:6 end:201:12:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdffs #(.WIDTH(INTPRIORITY_BITS)):
-      vpiDefName: rvdffs
-      vpiParamAssign (1 items):
-        ParamAssign start:201:15 end:201:31:
-          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(INTPRIORITY_BITS))
-          vpiLhs RefObj name:WIDTH start:45:28 end:45:33:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdffs #(.WIDTH(INTPRIORITY_BITS)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs RefObj name:INTPRIORITY_BITS start:201:15 end:201:31:
-            vpiParent: ParamAssign
-            vpiName: INTPRIORITY_BITS
-            vpiFullName: rvdffs #(.WIDTH(INTPRIORITY_BITS)).INTPRIORITY_BITS
-            vpiActual: Parameter name:INTPRIORITY_BITS
-      vpiModule: Module name:rvdffs #(.WIDTH(4))
     ModuleTypespec name:rvdffs #(.WIDTH(LSU_BUS_TAG)) start:553:4 end:553:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs #(.WIDTH(LSU_BUS_TAG)):
@@ -926661,6 +926790,47 @@ Design name:unnamed:
             vpiFullName: rvdffs #(.WIDTH(LSU_BUS_TAG)).LSU_BUS_TAG
             vpiActual: Parameter name:LSU_BUS_TAG
       vpiModule: Module name:rvdffs #(.WIDTH(4))
+    ModuleTypespec name:rvdffs #(.WIDTH(4)) start:368:4 end:368:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs #(.WIDTH(4)):
+      vpiDefName: rvdffs
+      vpiParamAssign (1 items):
+        ParamAssign start:368:13 end:368:14:
+          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(4))
+          vpiLhs RefObj name:WIDTH start:45:28 end:45:33:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs #(.WIDTH(4)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:368:13 end:368:14:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "4"
+            vpiValue: 4
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffs #(.WIDTH(4))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffs #(.WIDTH(4))
+    ModuleTypespec name:rvdffs #(.WIDTH(INTPRIORITY_BITS)) start:201:6 end:201:12:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs #(.WIDTH(INTPRIORITY_BITS)):
+      vpiDefName: rvdffs
+      vpiParamAssign (1 items):
+        ParamAssign start:201:15 end:201:31:
+          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(INTPRIORITY_BITS))
+          vpiLhs RefObj name:WIDTH start:45:28 end:45:33:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs #(.WIDTH(INTPRIORITY_BITS)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs RefObj name:INTPRIORITY_BITS start:201:15 end:201:31:
+            vpiParent: ParamAssign
+            vpiName: INTPRIORITY_BITS
+            vpiFullName: rvdffs #(.WIDTH(INTPRIORITY_BITS)).INTPRIORITY_BITS
+            vpiActual: Parameter name:INTPRIORITY_BITS
+      vpiModule: Module name:rvdffs #(.WIDTH(4))
     ModuleTypespec name:rvdffs #(.WIDTH(WIDTH)) start:89:5 end:89:11:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs #(.WIDTH(WIDTH)) start:89:5 end:89:11:
@@ -926679,6 +926849,30 @@ Design name:unnamed:
             vpiFullName: rvdffs #(.WIDTH(WIDTH)).WIDTH
             vpiActual: Parameter name:WIDTH
       vpiModule: Module name:rvdffs #(.WIDTH(4))
+    ModuleTypespec name:rvdffs #(.WIDTH(2)) start:480:4 end:480:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs #(.WIDTH(2)):
+      vpiDefName: rvdffs
+      vpiParamAssign (1 items):
+        ParamAssign start:480:14 end:480:23:
+          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(2))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:480:15 end:480:20:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs #(.WIDTH(2)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:480:21 end:480:22:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "2"
+            vpiValue: 2
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffs #(.WIDTH(2))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffs #(.WIDTH(2))
     ModuleTypespec name:rvdffs #(.WIDTH(2)) start:440:4 end:440:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs #(.WIDTH(2)):
@@ -927322,6 +927516,75 @@ Design name:unnamed:
             vpiFullName: rvdffs #(.WIDTH(WIDTH)).WIDTH
             vpiActual: Parameter name:WIDTH
       vpiModule: Module name:rvdffs #(.WIDTH(39))
+    ModuleTypespec name:rvdffs #(.WIDTH($bits(state_t))) start:711:7 end:711:13:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs #(.WIDTH($bits(state_t))):
+      vpiDefName: rvdffs
+      vpiParamAssign (1 items):
+        ParamAssign start:711:17 end:711:39:
+          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH($bits(state_t)))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:711:18 end:711:23:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs #(.WIDTH($bits(state_t))).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs SysFuncCall name:$bits start:711:24 end:711:38:
+            vpiParent: ParamAssign
+            vpiName Identifier name:$bits start:711:24 end:711:29:
+            vpiTaskFunc: Function name:$bits
+            vpiArgument (1 items):
+              NamedArgument start:711:30 end:711:37:
+                vpiParent: SysFuncCall name:$bits
+                vpiHighConn RefTypespec name:state_t start:711:30 end:711:37:
+                  vpiParent: NamedArgument
+                  vpiName: state_t
+                  vpiFullName: rvdffs #(.WIDTH($bits(state_t))).state_t
+                  vpiActual: TypedefTypespec name:state_t
+      vpiModule: Module name:rvdffs #(.WIDTH(1))
+    ModuleTypespec name:rvdffs #(.WIDTH(1)) start:703:4 end:703:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs #(.WIDTH(1)):
+      vpiDefName: rvdffs
+      vpiParamAssign (1 items):
+        ParamAssign start:703:13 end:703:22:
+          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(1))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:703:14 end:703:19:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs #(.WIDTH(1)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:703:20 end:703:21:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "1"
+            vpiValue: 1
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffs #(.WIDTH(1))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffs #(.WIDTH(1))
+    ModuleTypespec name:rvdffs #(.WIDTH(DEPTH_LOG2)) start:393:4 end:393:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs #(.WIDTH(DEPTH_LOG2)):
+      vpiDefName: rvdffs
+      vpiParamAssign (1 items):
+        ParamAssign start:393:13 end:393:31:
+          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(DEPTH_LOG2))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:393:14 end:393:19:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs #(.WIDTH(DEPTH_LOG2)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs RefObj name:DEPTH_LOG2 start:393:20 end:393:30:
+            vpiParent: ParamAssign
+            vpiName: DEPTH_LOG2
+            vpiFullName: rvdffs #(.WIDTH(DEPTH_LOG2)).DEPTH_LOG2
+            vpiActual: Parameter name:DEPTH_LOG2
+      vpiModule: Module name:rvdffs #(.WIDTH(1))
     ModuleTypespec name:rvdffs #(.WIDTH($bits(class_pkt_t))) start:2040:4 end:2040:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs #(.WIDTH($bits(class_pkt_t))):
@@ -927469,25 +927732,6 @@ Design name:unnamed:
               vpiParent: Constant
               vpiFullName: rvdffs #(.WIDTH(1))
               vpiActual: IntTypespec
-      vpiModule: Module name:rvdffs #(.WIDTH(1))
-    ModuleTypespec name:rvdffs #(.WIDTH(DEPTH_LOG2)) start:393:4 end:393:10:
-      vpiParent: Design name:unnamed
-      vpiName Identifier name:rvdffs #(.WIDTH(DEPTH_LOG2)):
-      vpiDefName: rvdffs
-      vpiParamAssign (1 items):
-        ParamAssign start:393:13 end:393:31:
-          vpiParent: ModuleTypespec name:rvdffs #(.WIDTH(DEPTH_LOG2))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:393:14 end:393:19:
-            vpiParent: ParamAssign
-            vpiName: WIDTH
-            vpiFullName: rvdffs #(.WIDTH(DEPTH_LOG2)).WIDTH
-            vpiActual: Parameter name:WIDTH
-          vpiRhs RefObj name:DEPTH_LOG2 start:393:20 end:393:30:
-            vpiParent: ParamAssign
-            vpiName: DEPTH_LOG2
-            vpiFullName: rvdffs #(.WIDTH(DEPTH_LOG2)).DEPTH_LOG2
-            vpiActual: Parameter name:DEPTH_LOG2
       vpiModule: Module name:rvdffs #(.WIDTH(1))
     ModuleTypespec name:rvdffs #(.WIDTH(DEPTH_PTR)) start:296:4 end:296:10:
       vpiParent: Design name:unnamed
@@ -927716,6 +927960,78 @@ Design name:unnamed:
               vpiFullName: rvdffs_fpga #(.WIDTH(8))
               vpiActual: IntTypespec
       vpiModule: Module name:rvdffs_fpga #(.WIDTH(8))
+    ModuleTypespec name:rvdffs_fpga #(.WIDTH(1)) start:247:4 end:247:15:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs_fpga #(.WIDTH(1)):
+      vpiDefName: rvdffs_fpga
+      vpiParamAssign (1 items):
+        ParamAssign start:247:19 end:247:28:
+          vpiParent: ModuleTypespec name:rvdffs_fpga #(.WIDTH(1))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:247:20 end:247:25:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs_fpga #(.WIDTH(1)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:247:26 end:247:27:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "1"
+            vpiValue: 1
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffs_fpga #(.WIDTH(1))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffs_fpga #(.WIDTH(1))
+    ModuleTypespec name:rvdffs_fpga #(.WIDTH(2)) start:248:4 end:248:15:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs_fpga #(.WIDTH(2)):
+      vpiDefName: rvdffs_fpga
+      vpiParamAssign (1 items):
+        ParamAssign start:248:19 end:248:28:
+          vpiParent: ModuleTypespec name:rvdffs_fpga #(.WIDTH(2))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:248:20 end:248:25:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs_fpga #(.WIDTH(2)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:248:26 end:248:27:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "2"
+            vpiValue: 2
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffs_fpga #(.WIDTH(2))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffs_fpga #(.WIDTH(1))
+    ModuleTypespec name:rvdffs_fpga #(.WIDTH(8)) start:249:4 end:249:15:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffs_fpga #(.WIDTH(8)):
+      vpiDefName: rvdffs_fpga
+      vpiParamAssign (1 items):
+        ParamAssign start:249:19 end:249:28:
+          vpiParent: ModuleTypespec name:rvdffs_fpga #(.WIDTH(8))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:249:20 end:249:25:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffs_fpga #(.WIDTH(8)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:249:26 end:249:27:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "8"
+            vpiValue: 8
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffs_fpga #(.WIDTH(8))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffs_fpga #(.WIDTH(1))
     ModuleTypespec name:rvdffs_fpga #(.WIDTH($bits(state_t))) start:192:4 end:192:15:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs_fpga #(.WIDTH($bits(state_t))):
@@ -927764,20 +928080,19 @@ Design name:unnamed:
               vpiFullName: rvdffs_fpga #(.WIDTH(1))
               vpiActual: IntTypespec
       vpiModule: Module name:rvdffs_fpga #(.WIDTH(1))
-    ModuleTypespec name:rvdffs_fpga #(.WIDTH(2)) start:248:4 end:248:15:
+    ModuleTypespec name:rvdffs_fpga #(.WIDTH(2)) start:430:4 end:430:15:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs_fpga #(.WIDTH(2)):
       vpiDefName: rvdffs_fpga
       vpiParamAssign (1 items):
-        ParamAssign start:248:19 end:248:28:
+        ParamAssign start:430:18 end:430:19:
           vpiParent: ModuleTypespec name:rvdffs_fpga #(.WIDTH(2))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:248:20 end:248:25:
+          vpiLhs RefObj name:WIDTH start:99:33 end:99:38:
             vpiParent: ParamAssign
             vpiName: WIDTH
             vpiFullName: rvdffs_fpga #(.WIDTH(2)).WIDTH
             vpiActual: Parameter name:WIDTH
-          vpiRhs Constant start:248:26 end:248:27:
+          vpiRhs Constant start:430:18 end:430:19:
             vpiParent: ParamAssign
             vpiConstType: int (7)
             vpiSize: 32
@@ -927811,20 +928126,19 @@ Design name:unnamed:
               vpiFullName: rvdffs_fpga #(.WIDTH(3))
               vpiActual: IntTypespec
       vpiModule: Module name:rvdffs_fpga #(.WIDTH(1))
-    ModuleTypespec name:rvdffs_fpga #(.WIDTH(8)) start:249:4 end:249:15:
+    ModuleTypespec name:rvdffs_fpga #(.WIDTH(8)) start:425:4 end:425:15:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffs_fpga #(.WIDTH(8)):
       vpiDefName: rvdffs_fpga
       vpiParamAssign (1 items):
-        ParamAssign start:249:19 end:249:28:
+        ParamAssign start:425:20 end:425:21:
           vpiParent: ModuleTypespec name:rvdffs_fpga #(.WIDTH(8))
-          vpiConnByName: true
-          vpiLhs RefObj name:WIDTH start:249:20 end:249:25:
+          vpiLhs RefObj name:WIDTH start:99:33 end:99:38:
             vpiParent: ParamAssign
             vpiName: WIDTH
             vpiFullName: rvdffs_fpga #(.WIDTH(8)).WIDTH
             vpiActual: Parameter name:WIDTH
-          vpiRhs Constant start:249:26 end:249:27:
+          vpiRhs Constant start:425:20 end:425:21:
             vpiParent: ParamAssign
             vpiConstType: int (7)
             vpiSize: 32
@@ -927918,6 +928232,53 @@ Design name:unnamed:
               vpiFullName: rvdffsc #(.WIDTH(1))
               vpiActual: IntTypespec
       vpiModule: Module name:rvdffsc #(.WIDTH(1))
+    ModuleTypespec name:rvdffsc #(.WIDTH(1)) start:268:7 end:268:14:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffsc #(.WIDTH(1)):
+      vpiDefName: rvdffsc
+      vpiParamAssign (1 items):
+        ParamAssign start:268:17 end:268:18:
+          vpiParent: ModuleTypespec name:rvdffsc #(.WIDTH(1))
+          vpiLhs RefObj name:WIDTH start:59:29 end:59:34:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffsc #(.WIDTH(1)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:268:17 end:268:18:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "1"
+            vpiValue: 1
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffsc #(.WIDTH(1))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffsc #(.WIDTH(1))
+    ModuleTypespec name:rvdffsc_fpga #(.WIDTH(1)) start:246:4 end:246:16:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:rvdffsc_fpga #(.WIDTH(1)):
+      vpiDefName: rvdffsc_fpga
+      vpiParamAssign (1 items):
+        ParamAssign start:246:19 end:246:28:
+          vpiParent: ModuleTypespec name:rvdffsc_fpga #(.WIDTH(1))
+          vpiConnByName: true
+          vpiLhs RefObj name:WIDTH start:246:20 end:246:25:
+            vpiParent: ParamAssign
+            vpiName: WIDTH
+            vpiFullName: rvdffsc_fpga #(.WIDTH(1)).WIDTH
+            vpiActual: Parameter name:WIDTH
+          vpiRhs Constant start:246:26 end:246:27:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "1"
+            vpiValue: 1
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: rvdffsc_fpga #(.WIDTH(1))
+              vpiActual: IntTypespec
+      vpiModule: Module name:rvdffsc_fpga #(.WIDTH(1))
     ModuleTypespec name:rvdffsc_fpga #(.WIDTH($bits(state_t))) start:426:4 end:426:16:
       vpiParent: Design name:unnamed
       vpiName Identifier name:rvdffsc_fpga #(.WIDTH($bits(state_t))):
@@ -928406,12 +928767,12 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/CoresSweRV/CoresSweRV/mounts.json
 
 
-{'result': {'coverage': 99.71,
+{'result': {'coverage': 99.72,
             'error_count': 0,
             'file_count': 46,
             'files': {'$Output/lib/work/ahb_sif.sv': {'post_len': 0,
                                                       'pre_len': 2052},
-                      '$Output/lib/work/design/dbg/dbg.sv': {'post_len': 91,
+                      '$Output/lib/work/design/dbg/dbg.sv': {'post_len': 84,
                                                              'pre_len': 35245},
                       '$Output/lib/work/design/dec/dec.sv': {'post_len': 0,
                                                              'pre_len': 14374},
@@ -928425,7 +928786,7 @@ mounts-filepath: ${HLC_DIR}/regression/CoresSweRV/CoresSweRV/mounts.json
                                                                      'pre_len': 99579},
                       '$Output/lib/work/design/dec/dec_trigger.sv': {'post_len': 0,
                                                                      'pre_len': 1389},
-                      '$Output/lib/work/design/dma_ctrl.sv': {'post_len': 182,
+                      '$Output/lib/work/design/dma_ctrl.sv': {'post_len': 181,
                                                               'pre_len': 24823},
                       '$Output/lib/work/design/dmi/dmi_jtag_to_core_sync.v': {'post_len': 0,
                                                                               'pre_len': 636},
@@ -928459,9 +928820,9 @@ mounts-filepath: ${HLC_DIR}/regression/CoresSweRV/CoresSweRV/mounts.json
                                                                      'pre_len': 55732},
                       '$Output/lib/work/design/include/swerv_types.sv': {'post_len': 0,
                                                                          'pre_len': 4478},
-                      '$Output/lib/work/design/lib/ahb_to_axi4.sv': {'post_len': 42,
+                      '$Output/lib/work/design/lib/ahb_to_axi4.sv': {'post_len': 28,
                                                                      'pre_len': 9099},
-                      '$Output/lib/work/design/lib/axi4_to_ahb.sv': {'post_len': 69,
+                      '$Output/lib/work/design/lib/axi4_to_ahb.sv': {'post_len': 66,
                                                                      'pre_len': 18161},
                       '$Output/lib/work/design/lib/beh_lib.sv': {'post_len': 5,
                                                                  'pre_len': 10530},
@@ -928469,11 +928830,11 @@ mounts-filepath: ${HLC_DIR}/regression/CoresSweRV/CoresSweRV/mounts.json
                                                                  'pre_len': 10494},
                       '$Output/lib/work/design/lsu/lsu.sv': {'post_len': 8,
                                                              'pre_len': 14945},
-                      '$Output/lib/work/design/lsu/lsu_addrcheck.sv': {'post_len': 78,
+                      '$Output/lib/work/design/lsu/lsu_addrcheck.sv': {'post_len': 71,
                                                                        'pre_len': 6719},
-                      '$Output/lib/work/design/lsu/lsu_bus_buffer.sv': {'post_len': 455,
+                      '$Output/lib/work/design/lsu/lsu_bus_buffer.sv': {'post_len': 406,
                                                                         'pre_len': 54046},
-                      '$Output/lib/work/design/lsu/lsu_bus_intf.sv': {'post_len': 67,
+                      '$Output/lib/work/design/lsu/lsu_bus_intf.sv': {'post_len': 59,
                                                                       'pre_len': 21112},
                       '$Output/lib/work/design/lsu/lsu_clkdomain.sv': {'post_len': 10,
                                                                        'pre_len': 8347},
@@ -928485,7 +928846,7 @@ mounts-filepath: ${HLC_DIR}/regression/CoresSweRV/CoresSweRV/mounts.json
                                                                  'pre_len': 5502},
                       '$Output/lib/work/design/lsu/lsu_lsc_ctl.sv': {'post_len': 98,
                                                                      'pre_len': 16052},
-                      '$Output/lib/work/design/lsu/lsu_stbuf.sv': {'post_len': 164,
+                      '$Output/lib/work/design/lsu/lsu_stbuf.sv': {'post_len': 157,
                                                                    'pre_len': 19908},
                       '$Output/lib/work/design/lsu/lsu_trigger.sv': {'post_len': 0,
                                                                      'pre_len': 1267},
@@ -928501,7 +928862,7 @@ mounts-filepath: ${HLC_DIR}/regression/CoresSweRV/CoresSweRV/mounts.json
                                                                                'pre_len': 0},
                       '$Output/lib/work/tb_top.sv': {'post_len': 0,
                                                      'pre_len': 42407}},
-            'post_len': 2425,
+            'post_len': 2329,
             'pre_len': 835582,
             'test_name': 'CoresSweRV/CoresSweRV'}}
 
@@ -928514,7 +928875,7 @@ mounts-filepath: ${HLC_DIR}/regression/CoresSweRV/CoresSweRV/mounts.json
 | $Output/lib/work/design/mem.sv                       |     2830 |         0 |
 | $Output/lib/work/design/pic_ctrl.sv                  |    18045 |        13 |
 | $Output/lib/work/design/swerv.sv                     |    23410 |         0 |
-| $Output/lib/work/design/dma_ctrl.sv                  |    24823 |       182 |
+| $Output/lib/work/design/dma_ctrl.sv                  |    24823 |       181 |
 | $Output/lib/work/design/ifu/ifu_aln_ctl.sv           |    36537 |        56 |
 | $Output/lib/work/design/ifu/ifu_compress_ctl.sv      |     8235 |         0 |
 | $Output/lib/work/design/ifu/ifu_ifc_ctl.sv           |     8127 |         6 |
@@ -928535,31 +928896,31 @@ mounts-filepath: ${HLC_DIR}/regression/CoresSweRV/CoresSweRV/mounts.json
 | $Output/lib/work/design/exu/exu.sv                   |    29820 |       212 |
 | $Output/lib/work/design/lsu/lsu.sv                   |    14945 |         8 |
 | $Output/lib/work/design/lsu/lsu_clkdomain.sv         |     8347 |        10 |
-| $Output/lib/work/design/lsu/lsu_addrcheck.sv         |     6719 |        78 |
+| $Output/lib/work/design/lsu/lsu_addrcheck.sv         |     6719 |        71 |
 | $Output/lib/work/design/lsu/lsu_lsc_ctl.sv           |    16052 |        98 |
-| $Output/lib/work/design/lsu/lsu_stbuf.sv             |    19908 |       164 |
-| $Output/lib/work/design/lsu/lsu_bus_buffer.sv        |    54046 |       455 |
-| $Output/lib/work/design/lsu/lsu_bus_intf.sv          |    21112 |        67 |
+| $Output/lib/work/design/lsu/lsu_stbuf.sv             |    19908 |       157 |
+| $Output/lib/work/design/lsu/lsu_bus_buffer.sv        |    54046 |       406 |
+| $Output/lib/work/design/lsu/lsu_bus_intf.sv          |    21112 |        59 |
 | $Output/lib/work/design/lsu/lsu_ecc.sv               |     5502 |         0 |
 | $Output/lib/work/design/lsu/lsu_dccm_mem.sv          |     4739 |        31 |
 | $Output/lib/work/design/lsu/lsu_dccm_ctl.sv          |     9448 |        34 |
 | $Output/lib/work/design/lsu/lsu_trigger.sv           |     1267 |         0 |
-| $Output/lib/work/design/dbg/dbg.sv                   |    35245 |        91 |
+| $Output/lib/work/design/dbg/dbg.sv                   |    35245 |        84 |
 | $Output/lib/work/design/dmi/dmi_wrapper.v            |     1002 |         0 |
 | $Output/lib/work/design/dmi/dmi_jtag_to_core_sync.v  |      636 |         0 |
 | $Output/lib/work/design/dmi/rvjtag_tap.sv            |     4899 |         0 |
 | $Output/lib/work/tb_top.sv                           |    42407 |         0 |
 | $Output/lib/work/ahb_sif.sv                          |     2052 |         0 |
-| $Output/lib/work/design/lib/ahb_to_axi4.sv           |     9099 |        42 |
-| $Output/lib/work/design/lib/axi4_to_ahb.sv           |    18161 |        69 |
+| $Output/lib/work/design/lib/ahb_to_axi4.sv           |     9099 |        28 |
+| $Output/lib/work/design/lib/axi4_to_ahb.sv           |    18161 |        66 |
 | $Output/lib/work/design/lib/beh_lib.sv               |    10530 |         5 |
 | $Output/lib/work/design/lib/mem_lib.sv               |    10494 |         0 |
 +======================================================+==========+===========+
-|                                                      |   835582 |      2425 |
+|                                                      |   835582 |      2329 |
 +------------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 99.71
+[COVERAGE] : 99.72
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -928569,17 +928930,17 @@ COMMAND: ${HLC_DIR}/regression/CoresSweRV/CoresSweRV/design.hldb ${HLC_DIR}/regr
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
-Constant                         28933   28213    2008      2728
-Identifier                        5929    5898       0        31
+Constant                         28947   28227    2008      2728
+Identifier                        5945    5914       0        31
 LogicTypespec                     3354    3355       1         0
 LongIntTypespec                      0       1       1         0
-NamedArgument                     8846    8815       0        31
+NamedArgument                     8847    8816       0        31
 Operation                        21308   19046       0      2262
-RefObj                           49424   47853       0      1571
-RefTypespec                      43716   42901    1913      2728
-SysFuncCall                        118      87       0        31
+RefObj                           49439   47868       0      1571
+RefTypespec                      43731   42916    1913      2728
+SysFuncCall                        119      88       0        31
 ----------------------------------------------------------------
-Others                           46119   46119       0         0
+Others                           46149   46149       0         0
 ----------------------------------------------------------------
-                                207747  202288    3923      9382
+                                207839  202380    3923      9382
 ===================== END REDUCTION RESULT =====================
