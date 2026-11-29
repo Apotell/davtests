@@ -1209,7 +1209,7 @@ Design name:unnamed:
             vpiParent: Variable name:d
             vpiFullName: top.d
             vpiActual: LogicTypespec
-      vpiTypespec (4 items):
+      vpiTypespec (5 items):
         InterfaceTypespec name:w_if #(.W(16)):
         LogicTypespec:
           vpiParent: Module name:top
@@ -1237,6 +1237,7 @@ Design name:unnamed:
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
+        InterfaceTypespec name:w_if #(.W(16)):
         InterfaceTypespec name:aw_dw_if #(.DW(32), .AW(10)):
         InterfaceTypespec name:sep_if #(.AW(10), .DW(32)):
       vpiDefName: top
@@ -1321,7 +1322,7 @@ Design name:unnamed:
             vpiName: sep_if #(10, 32)
             vpiFullName: top.u5.sep_if #(10, 32)
             vpiActual: InterfaceTypespec name:sep_if #(.AW(10), .DW(32))
-  vpiTypespec (14 items):
+  vpiTypespec (15 items):
     InterfaceTypespec name:w_if:
       vpiParent: Design name:unnamed
       vpiName Identifier name:w_if start:30:11 end:30:15:
@@ -1439,6 +1440,30 @@ Design name:unnamed:
               vpiFullName: sep_if #(.AW(10), .DW(32))
               vpiActual: IntTypespec
       vpiInterface: Interface name:sep_if #(.AW(10), .DW(32))
+    InterfaceTypespec name:w_if #(.W(16)) start:55:3 end:55:17:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:w_if #(.W(16)):
+      vpiDefName: w_if
+      vpiParamAssign (1 items):
+        ParamAssign start:55:10 end:55:16:
+          vpiParent: InterfaceTypespec name:w_if #(.W(16))
+          vpiConnByName: true
+          vpiLhs RefObj name:W start:55:11 end:55:12:
+            vpiParent: ParamAssign
+            vpiName: W
+            vpiFullName: w_if #(.W(16)).W
+            vpiActual: Parameter name:W
+          vpiRhs Constant start:55:13 end:55:15:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "16"
+            vpiValue: 16
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: w_if #(.W(16))
+              vpiActual: IntTypespec
+      vpiInterface: Interface name:w_if #(.W(16))
     InterfaceTypespec name:w_if #(.W(16)) start:51:3 end:51:13:
       vpiParent: Design name:unnamed
       vpiName Identifier name:w_if #(.W(16)):
@@ -1485,25 +1510,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-25/25.8--if_param_override/mounts.json
 
 
-{'result': {'coverage': 99.1,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/25.8--if_param_override.sv': {'post_len': 4,
+            'files': {'$Output/lib/work/25.8--if_param_override.sv': {'post_len': 0,
                                                                       'pre_len': 442}},
-            'post_len': 4,
+            'post_len': 0,
             'pre_len': 442,
             'test_name': 'Google/chapter-25/25.8--if_param_override'}}
 
 +---------------------------------------------+----------+-----------+
 | INPUT                                       |   PRELEN |   POSTLEN |
 +=============================================+==========+===========+
-| $Output/lib/work/25.8--if_param_override.sv |      442 |         4 |
+| $Output/lib/work/25.8--if_param_override.sv |      442 |         0 |
 +=============================================+==========+===========+
-|                                             |      442 |         4 |
+|                                             |      442 |         0 |
 +---------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 99.1
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -1513,12 +1538,12 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-25/25.8--if_param_override/design.
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
-Constant                            51      51      10        10
+Constant                            52      52      10        10
 Operation                           10       0       0        10
-RefObj                              26      16       0        10
-RefTypespec                        676     676      10        10
+RefObj                              27      17       0        10
+RefTypespec                        677     677      10        10
 ----------------------------------------------------------------
-Others                            1316    1316       0         0
+Others                            1319    1319       0         0
 ----------------------------------------------------------------
-                                  2079    2059      20        40
+                                  2085    2065      20        40
 ===================== END REDUCTION RESULT =====================
