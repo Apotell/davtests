@@ -1,0 +1,144 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../../tests/YosysTestSuite/errors -writepp -nobuiltin -timescale=1ns/1ns -d ast -d db syntax_err06.v -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/YosysTestSuite/errors/syntax_err06
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/syntax_err06.v".
+[INF:PA5502] Parsing source file "$Source01/syntax_err06.v".
+AST_DEBUG_BEGIN
+Count: 22
+LIB: work
+FILE<0>:$Source01/syntax_err06.v
+n<$Source01/syntax_err06.v> u<21> t<Top_level_rule> c<1> l<1:1> el<7:1>
+  n<> u<1> t<Null_rule> p<21> s<20> l<1:1>
+  n<> u<20> t<Source_text> p<21> c<19> l<1:1> el<5:10>
+    n<> u<19> t<Description> p<20> c<18> l<1:1> el<5:10>
+      n<> u<18> t<Module_declaration> p<19> c<5> l<1:1> el<5:10>
+        n<> u<5> t<Module_ansi_header> p<18> c<2> s<16> l<1:1> el<1:10>
+          n<module> u<2> t<MODULE> p<5> s<3> l<1:1> el<1:7>
+          n<a> u<3> t<SIMPLE_IDENTIFIER> p<5> s<4> l<1:8> el<1:9>
+          n<> u<4> t<Package_import_declaration_list> p<5> l<1:9> el<1:9>
+        n<> u<16> t<Non_port_module_item> p<18> c<15> s<17> l<2:1> el<4:12>
+          n<> u<15> t<Module_or_generate_item> p<16> c<14> l<2:1> el<4:12>
+            n<> u<14> t<Module_common_item> p<15> c<13> l<2:1> el<4:12>
+              n<> u<13> t<Initial_construct> p<14> c<12> l<2:1> el<4:12>
+                n<> u<12> t<Statement_or_null> p<13> c<11> l<3:1> el<4:12>
+                  n<> u<11> t<Statement> p<12> c<10> l<3:1> el<4:12>
+                    n<> u<10> t<Statement_item> p<11> c<9> l<3:1> el<4:12>
+                      n<> u<9> t<Seq_block> p<10> c<6> l<3:1> el<4:12>
+                        n<label1> u<6> t<SIMPLE_IDENTIFIER> p<9> s<8> l<3:9> el<3:15>
+                        n<> u<8> t<END> p<9> s<7> l<4:1> el<4:4>
+                        n<label2> u<7> t<SIMPLE_IDENTIFIER> p<9> l<4:6> el<4:12>
+        n<> u<17> t<ENDMODULE> p<18> l<5:1> el<5:10>
+AST_DEBUG_END
+[INF:CP5804] $Source01/syntax_err06.v:1:1: Compile module "a".
+[ERR:CP5842] $Source01/syntax_err06.v:3:9: Unmatched label "label1",
+             $Source01/syntax_err06.v:4:6: closing label "label2".
+[INF:CM5028] Using global timescale: "1ns/1ns".
+[NTE:EL6904] $Source01/syntax_err06.v:1:1: Top level module "a".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:syntax_err06.v file:$Source01/syntax_err06.v:
+      vpiParent: Design name:unnamed
+      vpiName: syntax_err06.v
+      vpiPreprocFile: "$Output/lib/work/syntax_err06.v"
+  vpiUnit (1 items):
+    Unit:
+      vpiParent: Design name:unnamed
+      vpiSourceFile (1 items):
+        SourceFile name:syntax_err06.v:
+  vpiAllModules (1 items):
+    Module name:a file:$Source01/syntax_err06.v start:1:1 end:5:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:a start:1:8 end:1:9:
+      vpiFullName: a
+      vpiDefName: a
+      vpiDefNetType: wire (1)
+      vpiDefFile: "$Source01/syntax_err06.v"
+      vpiDefLineNo: 1
+      vpiDefDelayMode: none (1)
+      vpiTimePrecision: -9
+      vpiTimeUnit: -9
+      vpiUnconnDrive: highz (1)
+      vpiLibrary RefObj name:work start:1:8 end:1:9:
+        vpiParent: Module name:a
+        vpiName: work
+        vpiFullName: a.work
+        vpiActual: Library name:work
+      vpiCell: a
+      vpiUnit: Unit
+      vpiProcess (1 items):
+        Initial start:2:1 end:4:12:
+          vpiParent: Module name:a
+          vpiStmt Begin name:label1 start:3:1 end:4:12:
+            vpiParent: Initial
+            vpiName Identifier name:label1 start:3:9 end:3:15:
+            vpiFullName: a.label1
+            vpiEndLabel Identifier name:label2 start:4:6 end:4:12:
+  vpiTypespec (1 items):
+    ModuleTypespec name:a:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:a start:1:8 end:1:9:
+      vpiDefName: a
+      vpiModule: Module name:a
+  vpiLibrary (1 items):
+    Library name:work:
+      vpiParent: Design name:unnamed
+      vpiName: work
+===================
+[  FATAL] : 0
+[ SYNTAX] : 0
+[  ERROR] : 1
+[WARNING] : 0
+[   NOTE] : 1
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: YosysTestSuite/errors/syntax_err06
+   test-dirpath: ${HLC_DIR}/regression/YosysTestSuite/errors/syntax_err06
+  hldb-filepath: ${HLC_DIR}/regression/YosysTestSuite/errors/syntax_err06/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/YosysTestSuite/errors/syntax_err06/mounts.json
+
+
+{'result': {'coverage': 100.0,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/syntax_err06.v': {'post_len': 0,
+                                                          'pre_len': 50}},
+            'post_len': 0,
+            'pre_len': 50,
+            'test_name': 'YosysTestSuite/errors/syntax_err06'}}
+
++---------------------------------+----------+-----------+
+| INPUT                           |   PRELEN |   POSTLEN |
++=================================+==========+===========+
+| $Output/lib/work/syntax_err06.v |       50 |         0 |
++=================================+==========+===========+
+|                                 |       50 |         0 |
++---------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 100.0
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/YosysTestSuite/errors/syntax_err06/design.hldb ${HLC_DIR}/regression/YosysTestSuite/errors/syntax_err06/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                              13      13       0         0
+----------------------------------------------------------------
+                                    13      13       0         0
+===================== END REDUCTION RESULT =====================

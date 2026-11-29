@@ -1,0 +1,197 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../tests/Verilator +incdir+. -nobuiltin -timescale=1ns/1ns -d ast -d db t_pp_dupdef.v -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/Verilator/t_pp_dupdef
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/t_pp_dupdef.v".
+[NTE:PP5206] $Source01/t_pp_dupdef.v:9:9: Multiply defined macro "DUP",
+             $Source01/t_pp_dupdef.v:8:9: previous definition.
+[NTE:PP5206] $Source01/t_pp_dupdef.v:12:9: Multiply defined macro "DUPP",
+             $Source01/t_pp_dupdef.v:11:9: previous definition.
+[INF:PA5502] Parsing source file "$Source01/t_pp_dupdef.v".
+AST_DEBUG_BEGIN
+Count: 29
+LIB: work
+FILE<0>:$Source01/t_pp_dupdef.v
+n<$Source01/t_pp_dupdef.v> u<28> t<Top_level_rule> c<1> l<6:1> el<17:1>
+  n<> u<1> t<Null_rule> p<28> s<2> l<6:1> el<6:1>
+  n<// DESCRIPTION: Verilator: Verilog Test module> u<2> t<LINE_COMMENT> p<28> s<3> l<1:1> el<1:47>
+  n<//> u<3> t<LINE_COMMENT> p<28> s<4> l<2:1> el<2:3>
+  n<// This file ONLY is placed into the Public Domain, for any use,> u<4> t<LINE_COMMENT> p<28> s<5> l<3:1> el<3:65>
+  n<// without warranty, 2008 by Wilson Snyder.> u<5> t<LINE_COMMENT> p<28> s<27> l<4:1> el<4:44>
+  n<> u<27> t<Source_text> p<28> c<26> l<6:1> el<16:10>
+    n<> u<26> t<Description> p<27> c<25> l<6:1> el<16:10>
+      n<> u<25> t<Module_declaration> p<26> c<9> l<6:1> el<16:10>
+        n<> u<9> t<Module_ansi_header> p<25> c<6> s<22> l<6:1> el<6:10>
+          n<module> u<6> t<MODULE> p<9> s<7> l<6:1> el<6:7>
+          n<t> u<7> t<SIMPLE_IDENTIFIER> p<9> s<8> l<6:8> el<6:9>
+          n<> u<8> t<Package_import_declaration_list> p<9> l<6:9> el<6:9>
+        n<> u<22> t<Non_port_module_item> p<25> c<21> s<23> l<14:6> el<14:20>
+          n<> u<21> t<Module_or_generate_item> p<22> c<20> l<14:6> el<14:20>
+            n<> u<20> t<Module_common_item> p<21> c<19> l<14:6> el<14:20>
+              n<> u<19> t<Initial_construct> p<20> c<18> l<14:6> el<14:20>
+                n<> u<18> t<Statement_or_null> p<19> c<17> l<14:14> el<14:20>
+                  n<> u<17> t<Statement> p<18> c<16> l<14:14> el<14:20>
+                    n<> u<16> t<Statement_item> p<17> c<15> l<14:14> el<14:20>
+                      n<> u<15> t<Subroutine_call_statement> p<16> c<14> l<14:14> el<14:20>
+                        n<> u<14> t<Subroutine_call> p<15> c<10> l<14:14> el<14:19>
+                          n<$> u<10> t<DOLLAR> p<14> s<11> l<14:14> el<14:15>
+                          n<stop> u<11> t<SIMPLE_IDENTIFIER> p<14> s<13> l<14:15> el<14:19>
+                          n<> u<13> t<Select> p<14> c<12> l<14:19> el<14:19>
+                            n<> u<12> t<Bit_select> p<13> l<14:19> el<14:19>
+        n<// Should have failed> u<23> t<LINE_COMMENT> p<25> s<24> l<14:21> el<14:42>
+        n<> u<24> t<ENDMODULE> p<25> l<16:1> el<16:10>
+AST_DEBUG_END
+[INF:CP5804] $Source01/t_pp_dupdef.v:6:1: Compile module "t".
+[INF:CM5028] Using global timescale: "1ns/1ns".
+[NTE:EL6904] $Source01/t_pp_dupdef.v:6:1: Top level module "t".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:t_pp_dupdef.v file:$Source01/t_pp_dupdef.v:
+      vpiParent: Design name:unnamed
+      vpiName: t_pp_dupdef.v
+      vpiPreprocFile: "$Output/lib/work/t_pp_dupdef.v"
+      vpiPreprocMacroDefinition (4 items):
+        PreprocMacroDefinition name:DUP start:8:1 end:8:17:
+          vpiParent: SourceFile name:t_pp_dupdef.v
+          vpiName Identifier name:DUP start:8:9 end:8:12:
+          vpiPMDType: define (1)
+          vpiPMDToken (1 items):
+            Identifier name:fred start:8:13 end:8:17:
+        PreprocMacroDefinition name:DUP start:9:1 end:9:19:
+          vpiParent: SourceFile name:t_pp_dupdef.v
+          vpiName Identifier name:DUP start:9:9 end:9:12:
+          vpiPMDType: define (1)
+          vpiPMDToken (1 items):
+            Identifier name:barney start:9:13 end:9:19:
+        PreprocMacroDefinition name:DUPP start:11:1 end:11:28:
+          vpiParent: SourceFile name:t_pp_dupdef.v
+          vpiName Identifier name:DUPP start:11:9 end:11:13:
+          vpiPMDType: define (1)
+          vpiPMDToken (8 items):
+            Identifier name:paramed start:11:14 end:11:21:
+            Identifier name:( start:11:21 end:11:22:
+            Identifier name:x start:11:22 end:11:23:
+            Identifier name:) start:11:23 end:11:24:
+            "Identifier name:  start:11:24 end:11:25":
+            Identifier name:( start:11:25 end:11:26:
+            Identifier name:x start:11:26 end:11:27:
+            Identifier name:) start:11:27 end:11:28:
+        PreprocMacroDefinition name:DUPP start:12:1 end:12:32:
+          vpiParent: SourceFile name:t_pp_dupdef.v
+          vpiName Identifier name:DUPP start:12:9 end:12:13:
+          vpiPMDType: define (1)
+          vpiPMDToken (12 items):
+            Identifier name:paramed start:12:14 end:12:21:
+            Identifier name:( start:12:21 end:12:22:
+            Identifier name:x start:12:22 end:12:23:
+            Identifier name:, start:12:23 end:12:24:
+            Identifier name:z start:12:24 end:12:25:
+            Identifier name:) start:12:25 end:12:26:
+            "Identifier name:  start:12:26 end:12:27":
+            Identifier name:( start:12:27 end:12:28:
+            Identifier name:x start:12:28 end:12:29:
+            Identifier name:* start:12:29 end:12:30:
+            Identifier name:z start:12:30 end:12:31:
+            Identifier name:) start:12:31 end:12:32:
+  vpiUnit (1 items):
+    Unit:
+      vpiParent: Design name:unnamed
+      vpiSourceFile (1 items):
+        SourceFile name:t_pp_dupdef.v:
+  vpiAllModules (1 items):
+    Module name:t file:$Source01/t_pp_dupdef.v start:6:1 end:16:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:t start:6:8 end:6:9:
+      vpiFullName: t
+      vpiDefName: t
+      vpiDefNetType: wire (1)
+      vpiDefFile: "$Source01/t_pp_dupdef.v"
+      vpiDefLineNo: 6
+      vpiDefDelayMode: none (1)
+      vpiTimePrecision: -9
+      vpiTimeUnit: -9
+      vpiUnconnDrive: highz (1)
+      vpiLibrary RefObj name:work start:6:8 end:6:9:
+        vpiParent: Module name:t
+        vpiName: work
+        vpiFullName: t.work
+        vpiActual: Library name:work
+      vpiCell: t
+      vpiUnit: Unit
+      vpiProcess (1 items):
+        Initial start:14:6 end:14:20:
+          vpiParent: Module name:t
+          vpiStmt SysTaskCall name:$stop start:14:14 end:14:19:
+            vpiParent: Initial
+            vpiName Identifier name:$stop start:14:14 end:14:19:
+            vpiIsProperty: true
+      vpiSysTaskCall (1 items):
+        SysTaskCall name:$stop:
+  vpiTypespec (1 items):
+    ModuleTypespec name:t:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:t start:6:8 end:6:9:
+      vpiDefName: t
+      vpiModule: Module name:t
+  vpiLibrary (1 items):
+    Library name:work:
+      vpiParent: Design name:unnamed
+      vpiName: work
+===================
+[  FATAL] : 0
+[ SYNTAX] : 0
+[  ERROR] : 0
+[WARNING] : 0
+[   NOTE] : 3
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: Verilator/t_pp_dupdef
+   test-dirpath: ${HLC_DIR}/regression/Verilator/t_pp_dupdef
+  hldb-filepath: ${HLC_DIR}/regression/Verilator/t_pp_dupdef/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/Verilator/t_pp_dupdef/mounts.json
+
+
+{'result': {'coverage': 100.0,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/t_pp_dupdef.v': {'post_len': 0,
+                                                         'pre_len': 32}},
+            'post_len': 0,
+            'pre_len': 32,
+            'test_name': 'Verilator/t_pp_dupdef'}}
+
++--------------------------------+----------+-----------+
+| INPUT                          |   PRELEN |   POSTLEN |
++================================+==========+===========+
+| $Output/lib/work/t_pp_dupdef.v |       32 |         0 |
++================================+==========+===========+
+|                                |       32 |         0 |
++--------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 100.0
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/Verilator/t_pp_dupdef/design.hldb ${HLC_DIR}/regression/Verilator/t_pp_dupdef/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                              42      42       0         0
+----------------------------------------------------------------
+                                    42      42       0         0
+===================== END REDUCTION RESULT =====================
