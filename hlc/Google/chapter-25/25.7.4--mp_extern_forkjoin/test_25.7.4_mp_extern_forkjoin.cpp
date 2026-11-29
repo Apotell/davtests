@@ -29,8 +29,8 @@
 //     png -> sb_intf.pinger; CHK5: cpu -> sb_intf.initiator
 //   - No errors: the whole file is legal
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - ExternPrototypes: HLC leaves the access type of the extern forkjoin task countTargets and the extern task
-//     Ping unset.
+//   - ExternAccessTypes: HLC leaves the access type of the extern forkjoin task countTargets and the extern
+//     task Ping unset.
 //   - CompilesWithoutErrors: HLC reports a 'Null Actual' error (DV8504) for the legal call b.countTargets() through
 //     the generic interface port b, which it cannot resolve without elaboration.
 // Not checked:
@@ -148,11 +148,6 @@ class MpExternForkjoinTest : public Test {
   // Definition of module 'top'.
   static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
 
-  // Net 'name' declared directly in 'scope' (module, interface, begin or generate block).
-  static const hldb::Net *getNet(const hldb::Any *scope, std::string_view name) {
-    return hldb::findByName<hldb::Net>(name, hldb::getNets(scope));
-  }
-
   // Instance 'name' instantiated directly in the module/interface 'scope'.
   static const hldb::RefInstance *getInst(const hldb::Any *scope, std::string_view name) {
     if (const hldb::Module *const m = any_cast<hldb::Module>(scope)) {
@@ -225,43 +220,6 @@ class MpExternForkjoinTest : public Test {
     return nullptr;
   }
 
-  // Walks generate statements/blocks and collects every instance named 'inst' and every net named 'net'
-  // found inside them.
-  static void walkGenerate(const hldb::Any *item, std::string_view inst, std::string_view net,
-                           std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if (item == nullptr) return;
-    if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(item)) {
-      if (ri->getName() == inst) insts->emplace_back(ri);
-      return;
-    }
-    if (const hldb::Net *const n = hldb::findByName<hldb::Net>(net, hldb::getNets(item))) nets->emplace_back(n);
-    const hldb::AnyCollection *stmts = nullptr;
-    if (const hldb::GenFor *const g = any_cast<hldb::GenFor>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIf *const g = any_cast<hldb::GenIf>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIfElse *const g = any_cast<hldb::GenIfElse>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-      walkGenerate(g->getElseStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenRegion *const g = any_cast<hldb::GenRegion>(item)) {
-      stmts = g->getStmts();
-    } else if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(item)) {
-      stmts = g->getStmts();
-    } else if (const hldb::Begin *const g = any_cast<hldb::Begin>(item)) {
-      stmts = g->getStmts();
-    }
-    if (stmts != nullptr) {
-      for (const hldb::Any *const s : *stmts) walkGenerate(s, inst, net, insts, nets);
-    }
-  }
-
-  // All instances named 'inst' and nets named 'net' inside the generate constructs of module 'mod'.
-  static void collectFromGenerate(const hldb::Module *mod, std::string_view inst, std::string_view net,
-                                  std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if ((mod == nullptr) || (mod->getGenStmts() == nullptr)) return;
-    for (const hldb::Any *const g : *mod->getGenStmts()) walkGenerate(g, inst, net, insts, nets);
-  }
-
   static const hldb::Module *getModule(std::string_view name) {
     return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
   }
@@ -276,132 +234,14 @@ class MpExternForkjoinTest : public Test {
     return hldb::findByDefName<hldb::Interface>(name, m_design->getAllInterfaces());
   }
 
-  // Variable 'name' declared directly in 'scope'.
-  static const hldb::Variable *getVar(const hldb::Any *scope, std::string_view name) {
-    return hldb::findByName<hldb::Variable>(name, hldb::getVariables(scope));
-  }
-
-  // Type of 'object' with typedefs followed to the type they name.
-  static const hldb::Typespec *getResolvedTypespec(const hldb::Any *object) {
-    const hldb::Typespec *ts = hldb::getTypespec(object);
-    for (int i = 0; (i < 8) && (ts != nullptr); ++i) {
-      const hldb::TypedefTypespec *const td = any_cast<hldb::TypedefTypespec>(ts);
-      if ((td == nullptr) || (td->getTypedef() == nullptr) || (td->getTypedef()->getAlias() == nullptr)) break;
-      ts = td->getTypedef()->getAlias()->getActual();
-    }
-    return ts;
-  }
-
   // Name of what an expression connected to a port refers to (an interface instance, port, ...).
   static std::string_view getBoundName(const hldb::Any *expr) {
     const hldb::Any *const actual = getRootActual(expr);
     return (actual == nullptr) ? std::string_view() : actual->getName();
   }
 
-  // Left/right bounds of a range as written.
-  static void expectRange(const hldb::Range *r, std::string_view left, std::string_view right, std::string_view what) {
-    ASSERT_NE(r, nullptr) << what;
-    const hldb::Constant *const l = any_cast<hldb::Constant>(r->getLeftExpr());
-    const hldb::Constant *const rt = any_cast<hldb::Constant>(r->getRightExpr());
-    ASSERT_NE(l, nullptr) << what << ": left bound";
-    ASSERT_NE(rt, nullptr) << what << ": right bound";
-    EXPECT_EQ(l->getDecompile(), left) << what;
-    EXPECT_EQ(rt->getDecompile(), right) << what;
-  }
-
-  // A logic [left:right] typespec (one packed dimension).
-  static void expectLogicRange(const hldb::Typespec *ts, std::string_view left, std::string_view right,
-                               std::string_view what) {
-    const hldb::LogicTypespec *const lt = any_cast<hldb::LogicTypespec>(ts);
-    ASSERT_NE(lt, nullptr) << what << " should be a 4-state vector";
-    ASSERT_NE(lt->getRanges(), nullptr) << what;
-    ASSERT_EQ(lt->getRanges()->size(), 1u) << what;
-    expectRange(lt->getRanges()->at(0), left, right, what);
-  }
-
-  // Array of instances 'name' in 'scope': the array typespec of its RefInstance.
-  static const hldb::ArrayTypespec *getInstArray(const hldb::Any *scope, std::string_view name) {
-    const hldb::RefInstance *const inst = getInst(scope, name);
-    if ((inst == nullptr) || (inst->getTypespec() == nullptr)) return nullptr;
-    return any_cast<hldb::ArrayTypespec>(inst->getTypespec()->getActual());
-  }
-
-  // True when a parser error is reported on any line in [first, last].
-  bool parserErrorIn(uint32_t first, uint32_t last) {
-    for (uint32_t line = first; line <= last; ++line) {
-      if (!findEvents(EventType::PaSyntaxError, line).empty()) return true;
-      if (!findEvents(EventType::PaReservedKeyword, line).empty()) return true;
-    }
-    return false;
-  }
-
   static const hldb::Modport *getModport(const hldb::Interface *ifc, std::string_view name) {
     return (ifc == nullptr) ? nullptr : hldb::findByName<hldb::Modport>(name, ifc->getModports());
-  }
-
-  // The modport lists exactly 'entries' (name, direction), in order (25.5 modport_ports_declaration).
-  static void expectEntries(const hldb::Modport *mp, const std::vector<std::pair<const char *, int32_t>> &entries,
-                            std::string_view what) {
-    ASSERT_NE(mp, nullptr) << "modport " << what << " not found";
-    ASSERT_NE(mp->getIODecls(), nullptr) << what;
-    ASSERT_EQ(mp->getIODecls()->size(), entries.size()) << what;
-    for (size_t i = 0; i < entries.size(); ++i) {
-      const hldb::IODecl *const io = mp->getIODecls()->at(i);
-      EXPECT_EQ(io->getName(), std::string_view(entries[i].first)) << what << " entry " << i;
-      EXPECT_EQ(io->getDirection(), entries[i].second) << what << "." << entries[i].first;
-    }
-  }
-
-  // The interface type of port 'port' of module/interface/program 'def' (element type for a port array).
-  static const hldb::InterfaceTypespec *getPortInterface(const hldb::Any *def, std::string_view port) {
-    const hldb::Port *const p = hldb::findByName<hldb::Port>(port, hldb::getPorts(def));
-    if ((p == nullptr) || (p->getTypespec() == nullptr)) return nullptr;
-    const hldb::Typespec *ts = p->getTypespec()->getActual();
-    if (const hldb::ArrayTypespec *const at = any_cast<hldb::ArrayTypespec>(ts)) {
-      ts = (at->getElemTypespec() == nullptr) ? nullptr : at->getElemTypespec()->getActual();
-    }
-    return any_cast<hldb::InterfaceTypespec>(ts);
-  }
-
-  // Port 'port' of 'def' has interface type 'ifc' and selects modport 'modport' ("" = no modport).
-  static void expectInterfacePort(const hldb::Any *def, std::string_view port, std::string_view ifc,
-                                  std::string_view modport) {
-    const hldb::InterfaceTypespec *const its = getPortInterface(def, port);
-    ASSERT_NE(its, nullptr) << port << " should be an interface port";
-    EXPECT_EQ(its->getDefName(), ifc) << port;
-    if (modport.empty()) {
-      EXPECT_EQ(its->getModport(), nullptr) << port << " selects no modport";
-    } else {
-      ASSERT_NE(its->getModport(), nullptr) << port << " should select modport " << modport;
-      EXPECT_EQ(its->getModport()->getName(), modport) << port;
-    }
-  }
-
-  static const hldb::Program *getProgram(std::string_view name) {
-    return hldb::findByDefName<hldb::Program>(name, m_design->getAllPrograms());
-  }
-
-  // True when an event of one of 'codes' is reported on a line in [first, last].
-  bool anyEvent(std::initializer_list<uint32_t> codes, uint32_t first, uint32_t last) {
-    for (const uint32_t code : codes) {
-      for (uint32_t line = first; line <= last; ++line) {
-        if (!findEvents(code, line).empty()) return true;
-      }
-    }
-    return false;
-  }
-
-  // Port 'name' of 'def': direction and whether its internal object is a net or a variable.
-  static void expectPortKind(const hldb::Any *def, std::string_view name, int32_t dir, bool isNet,
-                             std::string_view what) {
-    const hldb::Port *const p = hldb::findByName<hldb::Port>(name, hldb::getPorts(def));
-    ASSERT_NE(p, nullptr) << what << "." << name << " not found";
-    EXPECT_EQ(p->getDirection(), dir) << what << "." << name;
-    if (isNet) {
-      EXPECT_NE(getNet(def, name), nullptr) << what << "." << name << " should be a net";
-    } else {
-      EXPECT_NE(getVar(def, name), nullptr) << what << "." << name << " should be a variable";
-    }
   }
 
   static const hldb::TaskFunc *getTaskFunc(const hldb::Any *scope, std::string_view name) {
@@ -419,7 +259,20 @@ class MpExternForkjoinTest : public Test {
   }
 };
 
+// CHK1/CHK2: the interface declares countTargets and Ping as task prototypes (interface tf decls, 37.8).
 TEST_F(MpExternForkjoinTest, ExternPrototypes) {
+  const hldb::Interface *const bus = getInterface("simple_bus");
+  ASSERT_NE(bus, nullptr);
+  const hldb::TaskFuncDecl *const ct = hldb::findByName<hldb::TaskFuncDecl>("countTargets", bus->getTaskFuncDecls());
+  const hldb::TaskFuncDecl *const ping = hldb::findByName<hldb::TaskFuncDecl>("Ping", bus->getTaskFuncDecls());
+  ASSERT_NE(ct, nullptr) << "extern forkjoin task countTargets";
+  ASSERT_NE(ping, nullptr) << "extern task Ping";
+  EXPECT_EQ(ct->getAnyType(), hldb::AnyType::TaskDecl);
+  EXPECT_EQ(ping->getAnyType(), hldb::AnyType::TaskDecl);
+}
+
+// CHK1/CHK2: extern forkjoin and extern give the prototypes their access types.
+TEST_F(MpExternForkjoinTest, ExternAccessTypes) {
   GTEST_SKIP() << "IEEE 1800-2023 Sec 37.8 detail 2: the access type of an interface tf decl is vpiForkJoinAcc"
                   " (extern forkjoin) or vpiExternAcc (extern). HLC leaves it unset on countTargets and Ping.";
   const hldb::Interface *const bus = getInterface("simple_bus");

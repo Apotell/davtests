@@ -30,7 +30,8 @@
 //   - top: u_d.ch is connected to u_itf
 //   - No errors: the whole file is legal (LRM 25.6 example)
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - ModulePaths: HLC gives (ch.d => ch.q) no path type and (ch.q +: ch.d) an unknown data polarity.
+//   - PathTypeAndPolarity: HLC gives (ch.d => ch.q) no path type and (ch.q +: ch.d) an unknown data
+//     polarity.
 //   - SetupCheck: HLC does not list the $setup check in the module's timing checks (getTchks() is null).
 // Not checked:
 //   - Which interface signal each path terminal binds to (terminals are checked by count and edge)
@@ -133,11 +134,6 @@ class MpSpecifyBlockTest : public Test {
   // Definition of module 'top'.
   static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
 
-  // Net 'name' declared directly in 'scope' (module, interface, begin or generate block).
-  static const hldb::Net *getNet(const hldb::Any *scope, std::string_view name) {
-    return hldb::findByName<hldb::Net>(name, hldb::getNets(scope));
-  }
-
   // Instance 'name' instantiated directly in the module/interface 'scope'.
   static const hldb::RefInstance *getInst(const hldb::Any *scope, std::string_view name) {
     if (const hldb::Module *const m = any_cast<hldb::Module>(scope)) {
@@ -210,43 +206,6 @@ class MpSpecifyBlockTest : public Test {
     return nullptr;
   }
 
-  // Walks generate statements/blocks and collects every instance named 'inst' and every net named 'net'
-  // found inside them.
-  static void walkGenerate(const hldb::Any *item, std::string_view inst, std::string_view net,
-                           std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if (item == nullptr) return;
-    if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(item)) {
-      if (ri->getName() == inst) insts->emplace_back(ri);
-      return;
-    }
-    if (const hldb::Net *const n = hldb::findByName<hldb::Net>(net, hldb::getNets(item))) nets->emplace_back(n);
-    const hldb::AnyCollection *stmts = nullptr;
-    if (const hldb::GenFor *const g = any_cast<hldb::GenFor>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIf *const g = any_cast<hldb::GenIf>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIfElse *const g = any_cast<hldb::GenIfElse>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-      walkGenerate(g->getElseStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenRegion *const g = any_cast<hldb::GenRegion>(item)) {
-      stmts = g->getStmts();
-    } else if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(item)) {
-      stmts = g->getStmts();
-    } else if (const hldb::Begin *const g = any_cast<hldb::Begin>(item)) {
-      stmts = g->getStmts();
-    }
-    if (stmts != nullptr) {
-      for (const hldb::Any *const s : *stmts) walkGenerate(s, inst, net, insts, nets);
-    }
-  }
-
-  // All instances named 'inst' and nets named 'net' inside the generate constructs of module 'mod'.
-  static void collectFromGenerate(const hldb::Module *mod, std::string_view inst, std::string_view net,
-                                  std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if ((mod == nullptr) || (mod->getGenStmts() == nullptr)) return;
-    for (const hldb::Any *const g : *mod->getGenStmts()) walkGenerate(g, inst, net, insts, nets);
-  }
-
   static const hldb::Module *getModule(std::string_view name) {
     return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
   }
@@ -261,63 +220,10 @@ class MpSpecifyBlockTest : public Test {
     return hldb::findByDefName<hldb::Interface>(name, m_design->getAllInterfaces());
   }
 
-  // Variable 'name' declared directly in 'scope'.
-  static const hldb::Variable *getVar(const hldb::Any *scope, std::string_view name) {
-    return hldb::findByName<hldb::Variable>(name, hldb::getVariables(scope));
-  }
-
-  // Type of 'object' with typedefs followed to the type they name.
-  static const hldb::Typespec *getResolvedTypespec(const hldb::Any *object) {
-    const hldb::Typespec *ts = hldb::getTypespec(object);
-    for (int i = 0; (i < 8) && (ts != nullptr); ++i) {
-      const hldb::TypedefTypespec *const td = any_cast<hldb::TypedefTypespec>(ts);
-      if ((td == nullptr) || (td->getTypedef() == nullptr) || (td->getTypedef()->getAlias() == nullptr)) break;
-      ts = td->getTypedef()->getAlias()->getActual();
-    }
-    return ts;
-  }
-
   // Name of what an expression connected to a port refers to (an interface instance, port, ...).
   static std::string_view getBoundName(const hldb::Any *expr) {
     const hldb::Any *const actual = getRootActual(expr);
     return (actual == nullptr) ? std::string_view() : actual->getName();
-  }
-
-  // Left/right bounds of a range as written.
-  static void expectRange(const hldb::Range *r, std::string_view left, std::string_view right, std::string_view what) {
-    ASSERT_NE(r, nullptr) << what;
-    const hldb::Constant *const l = any_cast<hldb::Constant>(r->getLeftExpr());
-    const hldb::Constant *const rt = any_cast<hldb::Constant>(r->getRightExpr());
-    ASSERT_NE(l, nullptr) << what << ": left bound";
-    ASSERT_NE(rt, nullptr) << what << ": right bound";
-    EXPECT_EQ(l->getDecompile(), left) << what;
-    EXPECT_EQ(rt->getDecompile(), right) << what;
-  }
-
-  // A logic [left:right] typespec (one packed dimension).
-  static void expectLogicRange(const hldb::Typespec *ts, std::string_view left, std::string_view right,
-                               std::string_view what) {
-    const hldb::LogicTypespec *const lt = any_cast<hldb::LogicTypespec>(ts);
-    ASSERT_NE(lt, nullptr) << what << " should be a 4-state vector";
-    ASSERT_NE(lt->getRanges(), nullptr) << what;
-    ASSERT_EQ(lt->getRanges()->size(), 1u) << what;
-    expectRange(lt->getRanges()->at(0), left, right, what);
-  }
-
-  // Array of instances 'name' in 'scope': the array typespec of its RefInstance.
-  static const hldb::ArrayTypespec *getInstArray(const hldb::Any *scope, std::string_view name) {
-    const hldb::RefInstance *const inst = getInst(scope, name);
-    if ((inst == nullptr) || (inst->getTypespec() == nullptr)) return nullptr;
-    return any_cast<hldb::ArrayTypespec>(inst->getTypespec()->getActual());
-  }
-
-  // True when a parser error is reported on any line in [first, last].
-  bool parserErrorIn(uint32_t first, uint32_t last) {
-    for (uint32_t line = first; line <= last; ++line) {
-      if (!findEvents(EventType::PaSyntaxError, line).empty()) return true;
-      if (!findEvents(EventType::PaReservedKeyword, line).empty()) return true;
-    }
-    return false;
   }
 
   static const hldb::Modport *getModport(const hldb::Interface *ifc, std::string_view name) {
@@ -361,47 +267,6 @@ class MpSpecifyBlockTest : public Test {
       EXPECT_EQ(its->getModport()->getName(), modport) << port;
     }
   }
-
-  static const hldb::Program *getProgram(std::string_view name) {
-    return hldb::findByDefName<hldb::Program>(name, m_design->getAllPrograms());
-  }
-
-  // True when an event of one of 'codes' is reported on a line in [first, last].
-  bool anyEvent(std::initializer_list<uint32_t> codes, uint32_t first, uint32_t last) {
-    for (const uint32_t code : codes) {
-      for (uint32_t line = first; line <= last; ++line) {
-        if (!findEvents(code, line).empty()) return true;
-      }
-    }
-    return false;
-  }
-
-  // Port 'name' of 'def': direction and whether its internal object is a net or a variable.
-  static void expectPortKind(const hldb::Any *def, std::string_view name, int32_t dir, bool isNet,
-                             std::string_view what) {
-    const hldb::Port *const p = hldb::findByName<hldb::Port>(name, hldb::getPorts(def));
-    ASSERT_NE(p, nullptr) << what << "." << name << " not found";
-    EXPECT_EQ(p->getDirection(), dir) << what << "." << name;
-    if (isNet) {
-      EXPECT_NE(getNet(def, name), nullptr) << what << "." << name << " should be a net";
-    } else {
-      EXPECT_NE(getVar(def, name), nullptr) << what << "." << name << " should be a variable";
-    }
-  }
-
-  static const hldb::TaskFunc *getTaskFunc(const hldb::Any *scope, std::string_view name) {
-    const hldb::Instance *const inst = any_cast<hldb::Instance>(scope);
-    return (inst == nullptr) ? nullptr : hldb::findByName<hldb::TaskFunc>(name, inst->getTaskFuncs());
-  }
-
-  // Entry 'name' of modport 'mp' is an import (vpiImported) or an export (vpiExported) of a subroutine.
-  static void expectSubroutineEntry(const hldb::Modport *mp, std::string_view name, int32_t kind,
-                                    std::string_view what) {
-    ASSERT_NE(mp, nullptr) << what;
-    const hldb::IODecl *const io = hldb::findByName<hldb::IODecl>(name, mp->getIODecls());
-    ASSERT_NE(io, nullptr) << what << " should list " << name;
-    EXPECT_EQ(io->getImportExport(), kind) << what << "." << name;
-  }
 };
 
 TEST_F(MpSpecifyBlockTest, ModportAndPort) {
@@ -413,11 +278,8 @@ TEST_F(MpSpecifyBlockTest, ModportAndPort) {
   EXPECT_EQ(dtype->getProcesses()->size(), 1u) << "always_ff";
 }
 
-// CHK3/CHK5: the two module paths.
+// CHK3/CHK5: the two module paths -- terminals, edge, data path and delays.
 TEST_F(MpSpecifyBlockTest, ModulePaths) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 30.4.2: => establishes a parallel connection (vpiPathParallel); Sec 30.4.3:"
-                  " in (ch.q +: ch.d) the data path is not inverted (vpiDataPolarity vpiPositive). HLC gives"
-                  " (ch.d => ch.q) no path type and the +: data path an unknown polarity.";
   const hldb::Module *const dtype = getModule("dtype");
   ASSERT_NE(dtype, nullptr);
   ASSERT_NE(dtype->getModPaths(), nullptr);
@@ -431,16 +293,38 @@ TEST_F(MpSpecifyBlockTest, ModulePaths) {
   ASSERT_NE(edge, nullptr) << "path on line 41";
   ASSERT_NE(simple, nullptr) << "path on line 45";
   EXPECT_EQ(edge->getPathType(), vpiPathParallel);
-  EXPECT_EQ(edge->getDataPolarity(), vpiPositive) << "+: is a positive data polarity";
   ASSERT_NE(edge->getPathInTerms(), nullptr);
   ASSERT_EQ(edge->getPathInTerms()->size(), 1u);
   EXPECT_EQ(edge->getPathInTerms()->at(0)->getEdge(), vpiPosedge) << "posedge ch.c";
   EXPECT_NE(edge->getModDataPathIn(), nullptr) << "data path ch.d";
   ASSERT_NE(edge->getDelays(), nullptr);
   EXPECT_EQ(edge->getDelays()->size(), 2u) << "(5, 6)";
-  EXPECT_EQ(simple->getPathType(), vpiPathParallel);
+  ASSERT_NE(simple->getPathInTerms(), nullptr);
+  EXPECT_EQ(simple->getPathInTerms()->size(), 1u) << "ch.d";
+  ASSERT_NE(simple->getPathOutTerms(), nullptr);
+  EXPECT_EQ(simple->getPathOutTerms()->size(), 1u) << "ch.q";
   ASSERT_NE(simple->getDelays(), nullptr);
   EXPECT_EQ(simple->getDelays()->size(), 1u) << "= 2";
+}
+
+// CHK3/CHK5: the connection type and data polarity of the paths.
+TEST_F(MpSpecifyBlockTest, PathTypeAndPolarity) {
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 30.4.2: => establishes a parallel connection (vpiPathParallel); Sec 30.4.3:"
+                  " in (ch.q +: ch.d) the data path is not inverted (vpiDataPolarity vpiPositive). HLC gives"
+                  " (ch.d => ch.q) no path type and the +: data path an unknown polarity.";
+  const hldb::Module *const dtype = getModule("dtype");
+  ASSERT_NE(dtype, nullptr);
+  ASSERT_NE(dtype->getModPaths(), nullptr);
+  const hldb::ModPath *edge = nullptr;
+  const hldb::ModPath *simple = nullptr;
+  for (const hldb::ModPath *const p : *dtype->getModPaths()) {
+    if (p->getStartLine() == 41u) edge = p;
+    if (p->getStartLine() == 45u) simple = p;
+  }
+  ASSERT_NE(edge, nullptr) << "path on line 41";
+  ASSERT_NE(simple, nullptr) << "path on line 45";
+  EXPECT_EQ(edge->getDataPolarity(), vpiPositive) << "+: is a positive data polarity";
+  EXPECT_EQ(simple->getPathType(), vpiPathParallel) << "(ch.d => ch.q)";
 }
 
 // CHK4: $setup(ch.d, posedge ch.c, 1);
