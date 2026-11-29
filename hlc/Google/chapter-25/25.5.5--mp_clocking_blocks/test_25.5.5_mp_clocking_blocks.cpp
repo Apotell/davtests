@@ -355,10 +355,6 @@ TEST_F(MpClockingBlocksTest, Connections) {
 
 // The file is legal SystemVerilog, so compilation must not report any error.
 TEST_F(MpClockingBlocksTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.5.5 (its own A_Bus example): assert property (b1.sb.p1) names the property"
-                  " p1 of the clocking block sb through the modport STB and is legal. HLC builds the dotted property"
-                  " reference as a plain name reference and reports three model errors for it (the same happens for"
-                  " cb.p2 without a modport; a plain assert property (q) is fine).";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0);
 }

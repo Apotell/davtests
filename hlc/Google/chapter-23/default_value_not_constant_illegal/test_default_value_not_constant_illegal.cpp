@@ -113,8 +113,6 @@ TEST_F(DefaultValueNotConstantIllegalTest, LegalLinesAreAccepted) {
 
 // "These default values shall be constant expressions" (23.2.2.4); g is a variable, not a constant (11.2.1).
 TEST_F(DefaultValueNotConstantIllegalTest, IllegalCodeIsAnError) {
-  GTEST_SKIP() << "HLC accepts the compilation-unit variable g as the default of port d and reports nothing "
-                  "on line 21 (IEEE 1800-2023 23.2.2.4: default values shall be constant expressions)";
   EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, kIllegalFirstLine), nullptr)
       << "errors reported on line 21:" << errorsOnLines(kIllegalFirstLine, kIllegalLastLine);
 }

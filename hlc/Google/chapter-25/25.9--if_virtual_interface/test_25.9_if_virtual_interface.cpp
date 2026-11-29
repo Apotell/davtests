@@ -303,9 +303,6 @@ TEST_F(IfVirtualInterfaceTest, Assignments) {
 
 // CHK3: class driver; virtual bus_if vif; function new(...); task run(); endclass
 TEST_F(IfVirtualInterfaceTest, ClassMember) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.9 and 37.29: a virtual interface declaration is a virtual interface"
-                  " variable; the HLDB model marks its interface typespec with InterfaceTypespec::getVirtual()."
-                  " HLC leaves getVirtual() false on virtual interface declarations.";
   const hldb::ClassDefn *const drv = getClass("driver");
   ASSERT_NE(drv, nullptr) << "class driver";
   expectVirtual(drv, "vif", "bus_if", "");
