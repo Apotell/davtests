@@ -85,15 +85,15 @@
 //   - No other design object is created from this file.
 //   - After elaboration only: one top-level instance named top, also without
 //     a net.
+//   - The undeclared name clock_master is reported (ReportsUndefinedVariables):
+//     no declaration of it exists and 6.10 creates none for an expression
+//     argument.
 //
 // What is NOT checked, and why
-//   - Any diagnostic about the undeclared name clock_master, and any other
-//     compile or elaboration diagnostic. No declaration of clock_master
-//     exists and 6.10 creates none, so a resolution error from a later stage
-//     would be legitimate; the LRM text this test relies on does not state
-//     that such an error is required, so neither its presence nor its
-//     absence is asserted. Nearest assertions:
-//     PreprocessesAndParsesWithoutErrors and DoubleBacktickBuildsOneIdentifier.
+//   - Where the clock_master diagnostic is reported (the name comes from a
+//     macro expansion), and any other compile or elaboration diagnostic.
+//     Nearest assertions: PreprocessesAndParsesWithoutErrors and
+//     DoubleBacktickBuildsOneIdentifier.
 //   - What the reference binds to, and what $display prints. No declaration
 //     exists to bind to, and printing only exists while simulation time
 //     advances, so the latter is permanently out of scope. Nearest assertion:
@@ -532,6 +532,15 @@ TEST_F(DefineExpansion26Test, NoOtherDesignObjectsDeclared) {
     EXPECT_EQ(sizeOf(topInstance->getNets()), 0u) << "6.10 creates no implicit net for a $display argument";
   }
 }
+
+// IEEE 1800-2023 Sec 22.5.1: `append(clock) expands to clock_master, which the $display argument on
+// line 18 uses but nothing declares (an expression argument is not one of the places where Sec 6.10
+// declares an implicit net), so it is an error. Matched by name only: the use comes from a macro
+// expansion, and where in the source such a use is reported is not fixed by the LRM.
+TEST_F(DefineExpansion26Test, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "clock_master"), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

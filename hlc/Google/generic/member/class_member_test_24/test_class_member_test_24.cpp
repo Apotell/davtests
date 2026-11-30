@@ -35,12 +35,12 @@
 //   - Sec 6.3: "N" in the dimension "[N]" names no parameter, variable or
 //     net anywhere, so it must be an error.
 //   - Each undeclared name is checked by an error-level diagnostic at its
-//     exact position; the exact event code is not assumed.
+//     exact position; the exact event code is not assumed, except for "N",
+//     checked as HLC's CompUndefinedVariable.
 //
 // Confirmed by running this test (not from the .log): "mypkg::foo #(4)"
-// gets an error-level diagnostic at "foo" (7:34), but "N" (7:45) gets only
-// a warning (CompFailedToBind), so that check is GTEST_SKIP until HLC is
-// fixed.
+// gets an error-level diagnostic at "foo" (7:34), and "N" (7:45) is
+// reported as an error (CompUndefinedVariable).
 //
 // Not checked:
 //   - Any diagnostic on "subr" itself (missing out-of-block body): Sec 8.24
@@ -194,7 +194,7 @@ TEST_F(ClassMemberTest24Test, UndefinedPackageMypkgIsReported) {
 TEST_F(ClassMemberTest24Test, UndefinedIdentifierNIsReported) {
   // Sec 6.3: data shall be declared before use; "N" in "[N]" names no
   // parameter, variable or net anywhere in the compilation unit.
-  EXPECT_TRUE(hasErrorAt(7, 45)) << "'N' is never declared; an error-level diagnostic at 7:45 is expected";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 7, 45), nullptr) << "'N' is never declared";
 }
 
 }  // namespace hlc

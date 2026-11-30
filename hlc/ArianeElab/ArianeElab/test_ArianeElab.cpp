@@ -59,6 +59,7 @@
 //     confirmed against the headers.
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -340,6 +341,37 @@ TEST_F(ArianeElabTest, ExStageGenerateIfInstantiatesFpuWrapWhenFpPresent) {
   const hldb::ModuleTypespec *const mt = fpuI->getTypespec()->getActual<hldb::ModuleTypespec>();
   ASSERT_NE(mt, nullptr) << "fpu_i's typespec is not ModuleTypespec";
   EXPECT_EQ(mt->getName(), std::string_view("fpu_wrap"));
+}
+
+// IEEE 1800-2023 Sec 23.3.2.3: "It shall be an error if the name port_identifier has not been declared
+// (explicitly or implicitly) or imported from a package ... prior to the .port_identifier implicit port
+// connection." ex_stage declares no ports and none of these names; fpu_gen is always generated
+// (FP_PRESENT follows from package localparams).
+TEST_F(ArianeElabTest, ImplicitNamedConnectionsOfUndeclaredNamesAreErrors) {
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "clk_i", 2036, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "rst_ni", 2037, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "flush_i", 2038, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_valid_i", 2039, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_ready_o", 2040, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_fmt_i", 2042, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_rm_i", 2043, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_frm_i", 2044, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_prec_i", 2045, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_trans_id_o", 2046, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_valid_o", 2048, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_exception_o", 2049, 18), nullptr);
+}
+
+// IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
+// continuous assignment or appears in a port connection. Any other use of a name declared nowhere in
+// scope is an error, here reported as CompUndefinedVariable at each use. is_boxed, the target of
+// "assign is_boxed[fmt][op] = ..." (1976) and "assign is_boxed[fmt] = '1;" (1981), is such an implicit net.
+// The check block (1974) is generated: with the default Features = RV64D_Xsflt, NaN boxing is enabled
+// and a 32-bit format is narrower than the 64-bit WIDTH.
+TEST_F(ArianeElabTest, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "vectorial_op_i", 1976, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "operands_i", 1977, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "fu_data_i", 2033, 46), nullptr);
 }
 
 }  // namespace hlc

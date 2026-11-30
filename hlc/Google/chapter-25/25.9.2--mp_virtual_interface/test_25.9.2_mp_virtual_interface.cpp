@@ -28,8 +28,9 @@
 //   - CHK5: class Driver has the member vif of type 'virtual A_Bus.STB'
 //   - No errors: the whole file is legal
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - ModportsAndVirtuals: HLC leaves InterfaceTypespec::getVirtual() false on virtual interface declarations, and
-//     names a modport's interface typespec after the interface instead of the modport (37.30 detail 1).
+//   - ModportsAndVirtuals: HLC gives a modport's interface typespec the interface's name as def name instead of
+//     the modport identifier (37.30 detail 1), and the interface as parent instead of an interface typespec
+//     (37.30 detail 2).
 //   - ClassMember: same as ModportsAndVirtuals.
 // Not checked:
 //   - CHK4 vif.sb.req through the clocking modport inside a class method (run-time drive)
@@ -270,9 +271,9 @@ class MpVirtualInterfaceTest : public Test {
 };
 
 TEST_F(MpVirtualInterfaceTest, ModportsAndVirtuals) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.9 and 37.29: the HLDB model marks a virtual interface declaration's"
-                  " typespec with InterfaceTypespec::getVirtual(), which HLC leaves false. Sec 37.30 detail 1: the"
-                  " def name of a modport's interface typespec is the modport identifier; HLC uses the interface's.";
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 37.30 detail 1: the def name of a modport's interface typespec is the"
+                  " modport identifier, HLC uses the interface's; detail 2: its parent is the interface typespec of"
+                  " the interface, HLC uses the interface.";
   const hldb::Interface *const bus = getInterface("A_Bus");
   ASSERT_NE(bus, nullptr);
   EXPECT_NE(hldb::findByName<hldb::ClockingBlock>("sb", bus->getClockingBlocks()), nullptr);
@@ -307,9 +308,9 @@ TEST_F(MpVirtualInterfaceTest, Assignments) {
 
 // CHK5: class Driver; virtual A_Bus.STB vif; ...
 TEST_F(MpVirtualInterfaceTest, ClassMember) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.9 and 37.29: the HLDB model marks a virtual interface declaration's"
-                  " typespec with InterfaceTypespec::getVirtual(), which HLC leaves false. Sec 37.30 detail 1: the"
-                  " def name of a modport's interface typespec is the modport identifier; HLC uses the interface's.";
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 37.30 detail 1: the def name of a modport's interface typespec is the"
+                  " modport identifier, HLC uses the interface's; detail 2: its parent is the interface typespec of"
+                  " the interface, HLC uses the interface.";
   const hldb::ClassDefn *const drv = getClass("Driver");
   ASSERT_NE(drv, nullptr) << "class Driver";
   expectVirtual(drv, "vif", "A_Bus", "STB");

@@ -23,9 +23,9 @@
 //
 // Behaviour observed while writing this file (hlc.exe -d db over the fixture):
 // all three original modules (468, 476, 515) compile with no syntax errors.
-// The only diagnostic is a CP5811 "Port b definition missing its direction"
-// warning at 141:39, which is about how r515_m's header is written and has
-// nothing to do with any of these rules; it is not asserted.
+// r515_m's header (line 141) leaves out the direction of ports a and b; that
+// is legal (IEEE 1800-2023 23.2.2.3: each inherits the previous port's
+// direction, input) and has nothing to do with any of these rules.
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventType.h>

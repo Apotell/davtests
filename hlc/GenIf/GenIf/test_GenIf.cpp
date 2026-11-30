@@ -58,6 +58,7 @@
 // elaboration/unrolling is checked here.
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -205,6 +206,14 @@ TEST_F(GenIfTest, ElseBranchIsContAssignTemp2FromB) {
   const hldb::RefObj *const rhs = assign->getRhs<hldb::RefObj>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getName(), std::string_view{"b"});
+}
+
+// IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
+// continuous assignment or appears in a port connection. Any other use of a name declared nowhere in
+// scope is an error, here reported as CompUndefinedVariable at each use.
+TEST_F(GenIfTest, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "a", 9, 40), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 11, 40), nullptr);
 }
 
 }  // namespace hlc

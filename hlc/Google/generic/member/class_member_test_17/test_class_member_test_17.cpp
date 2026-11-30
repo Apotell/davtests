@@ -71,6 +71,8 @@
 //     (no class xtype exists); and no method with a body.
 //   - No module, no top-level module, no package, no other design element
 //     and no compilation-unit declaration.
+//   - The parameter values p and q (7:42, 7:44), declared nowhere, are each
+//     reported (ReportsUndefinedVariables).
 //
 // KNOWN FAILURE (wrong diagnostic), not a defect in this test: HLC 577
 // reports only UnsupportedTypespec (2510, 'Unsupported typespec') on line 7,
@@ -90,8 +92,6 @@
 //   - What an unresolved return type is bound to (nothing, or an
 //     "unsupported" placeholder typespec): the LRM only says the type does
 //     not exist; the test checks that it is not bound to a class.
-//   - Separate diagnostics for p and q: once yourpkg is unresolved, the LRM
-//     does not fix how many further diagnostics follow.
 //   - Whether an error is reported for the missing out-of-block body: no
 //     LRM sentence found makes a body-less extern prototype an error by
 //     itself (see class_member_test_16).
@@ -403,6 +403,14 @@ TEST_F(ClassMemberTest17Test, NoOtherCompilationUnitDeclarations) {
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getTypedefs()), 0u);
 }
+
+// IEEE 1800-2023 Sec 6.10 declares no implicit net in a parameter value assignment: p and q in
+// "xtype #(p,q)" are declared nowhere, so each is an error, here reported as CompUndefinedVariable.
+TEST_F(ClassMemberTest17Test, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "p", 7, 42), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "q", 7, 44), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

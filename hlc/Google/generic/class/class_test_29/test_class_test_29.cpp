@@ -129,8 +129,6 @@
 //   ReportsNoMisreadingDiagnostics            no syntax, keyword, identifier
 //                                             length or non-ASCII diagnostic
 //                                             at any severity
-//   ReportsNoPackageDiagnostics               no duplicate or undefined
-//                                             package
 //   ReportsNoClassDiagnostics                 no duplicate or undefined class,
 //                                             missing base class or label
 //                                             mismatch
@@ -497,21 +495,12 @@ TEST_F(ClassTest29Test, Lines25To26ModuleIsAccepted) {
   EXPECT_EQ(eventsOnLines(kModuleFirstLine, kModuleLastLine), "");
 }
 
-// Removed test: ReportsNoMisreadingDiagnostics. It only asserted that
-// diagnostics are absent (EXPECT_EQ(findEvent(...), nullptr)), which passes even
-// when HLC never raises them and proves nothing about this file; see
-// .claude/test_writing_guide.md, "Don't write checks that only assert a
-// diagnostic is absent".
+// Removed tests: ReportsNoMisreadingDiagnostics and ReportsNoPackageDiagnostics.
+// They only asserted that diagnostics are absent (EXPECT_EQ(findEvent(...),
+// nullptr)), which passes even when HLC never raises them and proves nothing
+// about this file; see .claude/test_writing_guide.md, "Don't write checks that
+// only assert a diagnostic is absent".
 // That the file compiles without errors is checked by CompilesWithoutErrors.
-
-// Pkg is declared once, on lines 16-18, before the class that names it on
-// line 23 (3.12, 26.3), so none of these diagnostics applies, at any
-// severity.
-TEST_F(ClassTest29Test, ReportsNoPackageDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedPackage), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUndefinedPackage), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabUndefinedPackage), nullptr);
-}
 
 // The four classes are each declared once, Base, Pkg::Bar and Baz are
 // declared before Foo names them (6.18, 8.26.4), and no endclass has a label,

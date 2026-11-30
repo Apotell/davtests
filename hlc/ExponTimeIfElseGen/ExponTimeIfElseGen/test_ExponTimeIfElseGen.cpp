@@ -95,14 +95,15 @@
 //   - for every other branch, a lighter check that getStmt() resolves to
 //     a GenBlock containing exactly one Always with getAlwaysType() ==
 //     vpiAlwaysFF (the 10 branches are textually identical).
+//   - Sec 27.5: "ADDR_OFFSET_PART_0", declared nowhere, is read in the
+//     first condition of the chain, evaluated in every iteration, so it is
+//     reported (ReportsUndefinedVariables, HLC's CompUndefinedVariable).
 //
 // NOT CHECKED (out of scope):
-//   - whether identifiers such as "ADDR_OFFSET_PART_0", "clk",
-//     "shift_foo_bar", and "foo_bar_4" (all otherwise undeclared in this
-//     single-module file) successfully BIND to a declaration -- RefObj
-//     existence/name is a syntactic fact independent of binding success,
-//     and per the test-writing guide, diagnostics/name-binding behavior
-//     is not this file's concern.
+//   - diagnostics for the other undeclared names ("ADDR_OFFSET_*", "clk",
+//     "shift_foo_bar", "foo_bar_4"): they sit in later conditions and in the
+//     branch bodies, and which branch is generated cannot be decided while
+//     ADDR_OFFSET_PART_0 has no value.
 //   - the elaborated/unrolled 18 iterations of the generate-for (only the
 //     single generate_block template is checked, per -d db -d ast).
 // ============================================================================
@@ -126,6 +127,7 @@
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <array>
@@ -385,6 +387,14 @@ TEST_F(ExponTimeIfElseGenTest, RemainingNineBranchesAreEachSingleAlwaysFF) {
   if (always != nullptr) {
     EXPECT_EQ(always->getAlwaysType(), vpiAlwaysFF) << "link #10";
   }
+}
+
+// IEEE 1800-2023 Sec 27.5: the first condition of the if-else-if chain, "i == ADDR_OFFSET_PART_0", is
+// evaluated in every iteration of the loop, and ADDR_OFFSET_PART_0 is declared nowhere, so it is an error,
+// here reported as CompUndefinedVariable. The names in the later conditions and in the branch bodies are
+// not asserted: which branch is generated cannot be decided while ADDR_OFFSET_PART_0 has no value.
+TEST_F(ExponTimeIfElseGenTest, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "ADDR_OFFSET_PART_0", 6, 22), nullptr);
 }
 
 }  // namespace hlc

@@ -41,9 +41,8 @@
 //     "modport_x" (7:35) or at its "virtual" keyword (7:18); the exact
 //     event code is not assumed.
 //
-// Confirmed by running this test (not from the .log): "array_if" (7:26) and
-// "modport_x" (7:35) get only warnings (CompFailedToBind) and no error, so
-// that check is GTEST_SKIP until HLC is fixed.
+// HLC reports the undefined interface as an error (CompUndefinedInterface) at
+// "array_if" (7:26).
 //
 // Not checked:
 //   - The resolved kind of the return type: the interface does not exist,

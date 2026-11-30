@@ -34,12 +34,11 @@
 //   - Sec 6.3 / 6.20: "N" in the parameter value "N+1" is never declared
 //     (no parameter, variable or net named N), so it must be an error.
 //   - Each undeclared name is checked by an error-level diagnostic at its
-//     exact position; the exact event code is not assumed.
+//     exact position; the exact event code is not assumed, except for "N",
+//     checked as HLC's CompUndefinedVariable.
 //
-// Confirmed by running this test (not from the .log): "sometype" (7:17)
-// and "ducktype" (7:38) get error-level diagnostics, but "N" (7:28) gets
-// only a warning (CompFailedToBind), so that check is GTEST_SKIP until HLC
-// is fixed.
+// Confirmed by running this test (not from the .log): "sometype" (7:17),
+// "ducktype" (7:38) and "N" (7:28) get error-level diagnostics.
 //
 // Not checked:
 //   - Any diagnostic on "subr" itself (missing out-of-block body): Sec 8.24
@@ -187,7 +186,7 @@ TEST_F(ClassMemberTest21Test, UndefinedFormalTypeDucktypeIsReported) {
 TEST_F(ClassMemberTest21Test, UndefinedIdentifierNIsReported) {
   // Sec 6.3: data shall be declared before use; "N" in "#(N+1)" names no
   // parameter, variable or net anywhere in the compilation unit.
-  EXPECT_TRUE(hasErrorAt(7, 28)) << "'N' is never declared; an error-level diagnostic at 7:28 is expected";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 7, 28), nullptr) << "'N' is never declared";
 }
 
 }  // namespace hlc

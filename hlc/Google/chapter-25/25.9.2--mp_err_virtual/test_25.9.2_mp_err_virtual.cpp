@@ -23,8 +23,8 @@
 //   - 25.9: a modport selected in a virtual interface declaration is part of its type:
 //   - ERR1 line 54: v_tb (A_Bus.TB) = v_dut (A_Bus.DUT) -- different modports -> CompIllegalVirtualInterface
 //     for v_dut
-//   - ERR2 line 49: 'virtual A_Bus.NOPE' -- A_Bus has no modport NOPE -> UnsupportedTypespec for the
-//     unknown type A_Bus::NOPE
+//   - ERR2 line 49: 'virtual A_Bus.NOPE' -- A_Bus has no modport NOPE -> CompUndefinedModport naming NOPE
+//     at NOPE
 //   - ERR3 line 56: v_plain (no modport) = v_tb (modport TB) -> CompIllegalVirtualInterface for v_tb (only
 //     the opposite direction is allowed)
 //   - ERR4 line 58: v_tb (A_Bus.TB) = b.TB (B_Bus) -> CompIllegalVirtualInterface for b.TB
@@ -101,7 +101,7 @@ TEST_F(MpErrVirtualTest, DifferentModportIsRejected) {
 
 // ERR2: virtual A_Bus.NOPE v_bad;
 TEST_F(MpErrVirtualTest, UnknownModportIsRejected) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "A_Bus::NOPE", 49, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::CompUndefinedModport, "NOPE", 49, 17), nullptr)
       << "line 49: A_Bus has no modport NOPE";
 }
 

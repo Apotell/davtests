@@ -47,6 +47,7 @@
 // E:\Davenche\davtests\davtests_02\build\include\hldb.
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -221,6 +222,19 @@ TEST_F(GenIfNamedTest, Tag2AndTag3AreDistinctScopes) {
   // ASSERT_NE(tag3, nullptr);
   // EXPECT_NE(static_cast<const void *>(tag2), static_cast<const void *>(tag3));
   // EXPECT_NE(tag2->getName(), tag3->getName());
+}
+
+// IEEE 1800-2023 Sec 27.4: the loop variable of a generate for is a genvar, and i is declared nowhere, so
+// each use of it is an error, here reported as CompUndefinedVariable: in the loop header and in tag2,
+// which "if (1)" always generates. Its uses in tag3 (lines 8-9) are not asserted: that branch is never
+// generated (Sec 27.5). tmp and tmp2, the targets of the continuous assignments, are implicit nets
+// (Sec 6.10).
+TEST_F(GenIfNamedTest, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 4, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 4, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 4, 23), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 4, 27), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 6, 20), nullptr);
 }
 
 }  // namespace hlc

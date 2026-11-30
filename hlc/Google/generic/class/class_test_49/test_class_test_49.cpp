@@ -139,8 +139,6 @@
 //   ReportsNoMisreadingDiagnostics            no syntax, keyword, identifier
 //                                             length or non-ASCII diagnostic
 //                                             at any severity
-//   ReportsNoPackageDiagnostics               no duplicate or undefined
-//                                             package
 //   ReportsNoClassDiagnostics                 no duplicate class, missing base
 //                                             class or label mismatch
 //   ReportsNoParameterDiagnostics             no duplicate parameter,
@@ -535,20 +533,12 @@ TEST_F(ClassTest49Test, Lines30To31ModuleIsAccepted) {
   EXPECT_EQ(eventsOnLines(kModuleFirstLine, kModuleLastLine), "");
 }
 
-// Removed test: ReportsNoMisreadingDiagnostics. It only asserted that
-// diagnostics are absent (EXPECT_EQ(findEvent(...), nullptr)), which passes even
-// when HLC never raises them and proves nothing about this file; see
-// .claude/test_writing_guide.md, "Don't write checks that only assert a
-// diagnostic is absent".
+// Removed tests: ReportsNoMisreadingDiagnostics and ReportsNoPackageDiagnostics.
+// They only asserted that diagnostics are absent (EXPECT_EQ(findEvent(...),
+// nullptr)), which passes even when HLC never raises them and proves nothing
+// about this file; see .claude/test_writing_guide.md, "Don't write checks that
+// only assert a diagnostic is absent".
 // That the file compiles without errors is checked by CompilesWithoutErrors.
-
-// glb is declared once, on lines 16-18, before the reference glb::arr on line
-// 27 (3.12, 26.3), so none of these diagnostics applies, at any severity.
-TEST_F(ClassTest49Test, ReportsNoPackageDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedPackage), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUndefinedPackage), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabUndefinedPackage), nullptr);
-}
 
 // The class is declared once, extends nothing, and endclass has no label, so
 // none of these diagnostics applies, at any severity.

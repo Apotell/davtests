@@ -39,13 +39,8 @@
 //     assignment "dout = {dout} << 1", whose right side is a left shift of
 //     the one-element concatenation "{dout}" by the constant 1.
 //   - Sec 6.3: "shft_idx", "c", "n_bits" and "dout" are never declared
-//     anywhere, so each reference must be flagged as an error. Checked by
-//     an error-level diagnostic at each position; the exact event code is
-//     not assumed.
-//
-// Confirmed by running this test (not from the .log): all seven references
-// get only a warning (CompFailedToBind) at the right position and no
-// error, so those four checks are GTEST_SKIP until HLC is fixed.
+//     anywhere, so each reference must be flagged as an error. Checked as
+//     HLC's CompUndefinedVariable at each position.
 //
 // Not checked:
 //   - Whether the single for-loop is wrapped in an implicit begin (both
@@ -129,24 +124,6 @@ class ClassMemberTest30Test : public Test {
     const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
     ASSERT_NE(rhs, nullptr) << "the assigned value '" << value << "' is a constant";
     EXPECT_EQ(rhs->getDecompile(), value);
-  }
-
-  // True when an error-or-worse diagnostic points at the given source
-  // position. The exact event code is not assumed: the LRM only requires
-  // that the construct is flagged as an error.
-  bool hasErrorAt(uint32_t line, uint16_t column) {
-    for (const Event &event : m_session->getEventListener()->getEvents()) {
-      const EventDefinition *const info = hldb::findEventDefinition(hlc::getEventTable(), event.getType());
-      if (info == nullptr || info->m_severity > EventSeverity::Error) {
-        continue;
-      }
-      for (const EventArg &arg : event.getArguments()) {
-        if (arg.m_line == line && arg.m_column == column) {
-          return true;
-        }
-      }
-    }
-    return false;
   }
 };
 
@@ -244,25 +221,29 @@ TEST_F(ClassMemberTest30Test, BodyRhsIsConcatShiftedLeftByOne) {
 TEST_F(ClassMemberTest30Test, UndeclaredShftIdxIsReported) {
   // Sec 6.3: data shall be declared before use; "shft_idx" names no
   // variable anywhere (not a class property, local or formal).
-  EXPECT_TRUE(hasErrorAt(8, 8)) << "'shft_idx' in the initializer is undeclared; an error at 8:8 is expected";
-  EXPECT_TRUE(hasErrorAt(8, 28)) << "'shft_idx' in the condition is undeclared; an error at 8:28 is expected";
-  EXPECT_TRUE(hasErrorAt(9, 8)) << "'shft_idx' in the step is undeclared; an error at 9:8 is expected";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "shft_idx", 8, 8), nullptr)
+      << "'shft_idx' in the initializer is undeclared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "shft_idx", 8, 28), nullptr)
+      << "'shft_idx' in the condition is undeclared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "shft_idx", 9, 8), nullptr)
+      << "'shft_idx' in the step is undeclared";
 }
 
 TEST_F(ClassMemberTest30Test, UndeclaredCIsReported) {
   // Sec 6.3, as above, for "c".
-  EXPECT_TRUE(hasErrorAt(8, 20)) << "'c' is undeclared; an error at 8:20 is expected";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "c", 8, 20), nullptr) << "'c' is undeclared";
 }
 
 TEST_F(ClassMemberTest30Test, UndeclaredNBitsIsReported) {
   // Sec 6.3, as above, for "n_bits".
-  EXPECT_TRUE(hasErrorAt(8, 39)) << "'n_bits' is undeclared; an error at 8:39 is expected";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "n_bits", 8, 39), nullptr) << "'n_bits' is undeclared";
 }
 
 TEST_F(ClassMemberTest30Test, UndeclaredDoutIsReported) {
-  // Sec 6.3, as above, for both references to "dout".
-  EXPECT_TRUE(hasErrorAt(10, 5)) << "'dout' as target is undeclared; an error at 10:5 is expected";
-  EXPECT_TRUE(hasErrorAt(10, 13)) << "'dout' in '{dout}' is undeclared; an error at 10:13 is expected";
+  // Sec 6.3, as above, for both references to "dout". A procedural assignment target is not one of the
+  // places where Sec 6.10 declares an implicit net.
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "dout", 10, 5), nullptr) << "'dout' as target is undeclared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "dout", 10, 13), nullptr) << "'dout' in '{dout}' is undeclared";
 }
 
 }  // namespace hlc
