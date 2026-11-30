@@ -318,9 +318,6 @@ TEST_F(MpExpressionsAdvancedTest, PortExpressions) {
 // m.E0 etc. name the modport port; 25.5.4 binds that port to its port expression, so a reference may be
 // bound to the port (IODecl) itself, to its expression, or to what the expression refers to.
 TEST_F(MpExpressionsAdvancedTest, UserAccess) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.5.4, 37.15 detail 4: m.E0 and m.B0 refer to the array element arr[0] and"
-                  " the bit v[0] named by their port expressions. The HLDB model has no object for an array element"
-                  " or a single bit, and HLC leaves both references unresolved.";
   expectInterfacePort(getModule("user"), "m", "bus_if", "mp");
   const hldb::Modport *const mp = getModport(getInterface("bus_if"), "mp");
   const hldb::Module *const user = getModule("user");

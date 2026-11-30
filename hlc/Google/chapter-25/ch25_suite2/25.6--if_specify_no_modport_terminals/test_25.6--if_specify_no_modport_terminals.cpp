@@ -89,8 +89,6 @@ TEST_F(IfSpecifyNoModportTerminalsTest, PathDestinationIsNetY) {
 }
 
 TEST_F(IfSpecifyNoModportTerminalsTest, PathIsParallel) {
-  GTEST_SKIP() << "HLC leaves vpiPathType unset on a simple '=>' path; should be vpiPathParallel per "
-                  "IEEE 1800-2023 Sec 30.4.5. Fix pending.";
   // Line 30: "=>" is a parallel connection.
   const hldb::ModPath *const path = getPath();
   ASSERT_NE(path, nullptr);

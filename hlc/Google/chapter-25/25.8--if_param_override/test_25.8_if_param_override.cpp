@@ -219,9 +219,6 @@ TEST_F(IfParamOverrideTest, Overrides) {
 }
 
 TEST_F(IfParamOverrideTest, NamedVsPositional) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 37.28 (param assign vpiConnByName) and Sec 23.10.2.2: the override of u3,"
-                  " written by name as #(.W(16)), is connected by name. HLC gives u3 the type of u2, written"
-                  " #(16) with the same value, so u3's param assign reports vpiConnByName false.";
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const std::pair<const char *, bool> kinds[] = {{"u2", false}, {"u3", true}, {"u4", true}, {"u5", false}};

@@ -273,8 +273,6 @@ TEST_F(MpExternForkjoinTest, ExternPrototypes) {
 
 // CHK1/CHK2: extern forkjoin and extern give the prototypes their access types.
 TEST_F(MpExternForkjoinTest, ExternAccessTypes) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 37.8 detail 2: the access type of an interface tf decl is vpiForkJoinAcc"
-                  " (extern forkjoin) or vpiExternAcc (extern). HLC leaves it unset on countTargets and Ping.";
   const hldb::Interface *const bus = getInterface("simple_bus");
   ASSERT_NE(bus, nullptr);
   const hldb::TaskFuncDecl *const ct = hldb::findByName<hldb::TaskFuncDecl>("countTargets", bus->getTaskFuncDecls());
