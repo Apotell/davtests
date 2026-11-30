@@ -33,3 +33,11 @@ module with_def(input logic clk, input logic [7:0] r);
     data <= #4 r;
   end
 endmodule
+
+module no_def_expr(input logic clk);
+  int n = 2;
+  initial begin
+    ##n;
+    ##(n + 1);
+  end
+endmodule

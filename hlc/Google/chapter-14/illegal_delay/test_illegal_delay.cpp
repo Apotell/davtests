@@ -18,7 +18,8 @@
 // interface, checker, or program, then the compiler shall issue an error" for a cycle delay: ##5 in
 // module no_def (line 20); ##2 in with_def (30) is legal. Sec 14.16.1: in a synchronous drive only a
 // cycle delay is allowed ("bus.data <= #4 r; // error"): line 32; cb.data <= ##2 r (31) is legal, and
-// data <= #4 r (33) is not a synchronous drive.
+// data <= #4 r (33) is not a synchronous drive. ##n and ##(n + 1) in no_def_expr (40, 41) are cycle
+// delays without a default clocking as well.
 // Arguments: illegal_delay.hlc
 
 #include <hlc/Events/EventType.h>
@@ -31,6 +32,9 @@
 #include <hldb/design.h>
 #include <hldb/initial.h>
 #include <hldb/module.h>
+#include <hldb/operation.h>
+#include <hldb/ref_obj.h>
+#include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
@@ -46,6 +50,39 @@ class IllegalDelayTest : public Test {
 
 TEST_F(IllegalDelayTest, CycleDelayWithoutDefaultClocking) {
   EXPECT_NE(findEvent(EventType::CompIllegalDelay, "no_def", 20, 5), nullptr);
+}
+
+TEST_F(IllegalDelayTest, CycleDelayByNameOrExpressionWithoutDefaultClocking) {
+  EXPECT_NE(findEvent(EventType::CompIllegalDelay, "no_def_expr", 40, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::CompIllegalDelay, "no_def_expr", 41, 5), nullptr);
+}
+
+TEST_F(IllegalDelayTest, CycleDelayByNameOrExpressionModel) {
+  // ##n; and ##(n + 1); are cycle delays whose delay is the name or the expression as written.
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("no_def_expr", m_design->getAllModules());
+  ASSERT_NE(m, nullptr);
+  ASSERT_NE(m->getProcesses(), nullptr);
+  ASSERT_EQ(m->getProcesses()->size(), 1u);
+  const hldb::Initial *const init = any_cast<hldb::Initial>(m->getProcesses()->front());
+  ASSERT_NE(init, nullptr);
+  const hldb::Begin *const body = init->getStmt<hldb::Begin>();
+  ASSERT_NE(body, nullptr);
+  ASSERT_NE(body->getStmts(), nullptr);
+  ASSERT_EQ(body->getStmts()->size(), 2u);
+
+  const hldb::DelayControl *const byName = any_cast<hldb::DelayControl>(body->getStmts()->at(0));
+  ASSERT_NE(byName, nullptr);
+  EXPECT_TRUE(byName->getCycleDelay());
+  const hldb::RefObj *const name = byName->getDelay<hldb::RefObj>();
+  ASSERT_NE(name, nullptr);
+  EXPECT_EQ(name->getName(), std::string_view("n"));
+
+  const hldb::DelayControl *const byExpr = any_cast<hldb::DelayControl>(body->getStmts()->at(1));
+  ASSERT_NE(byExpr, nullptr);
+  EXPECT_TRUE(byExpr->getCycleDelay());
+  const hldb::Operation *const sum = byExpr->getDelay<hldb::Operation>();
+  ASSERT_NE(sum, nullptr);
+  EXPECT_EQ(sum->getOpType(), vpiAddOp);
 }
 
 TEST_F(IllegalDelayTest, TimeDelayInSynchronousDrive) {

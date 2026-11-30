@@ -18,7 +18,7 @@
 // that section.
 //   Restriction 1: not and the strong operators (s_eventually, ...) cannot be applied to a property
 //     expression that instantiates a recursive property, or a property that depends on one (F.7):
-//     illegal_recursion_2 (line 31), strong_eventually (48), negated_dependency (52, through
+//     illegal_recursion_1 (line 67, prop_always(not p)), illegal_recursion_2 (31), strong_eventually (48), negated_dependency (52, through
 //     legal_3) and the assertion A2 (64).
 //   Restriction 2: disable iff cannot be used in a recursive property: illegal_recursion_3 (35).
 //   Restriction 3: every recursive instance occurs after a positive advance in time:
@@ -34,12 +34,14 @@
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/named_argument.h>
 #include <hldb/operation.h>
 #include <hldb/property_decl.h>
 #include <hldb/property_inst.h>
 #include <hldb/prop_formal_decl.h>
 #include <hldb/property_spec.h>
 #include <hldb/sv_vpi_user.h>
+#include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
@@ -61,6 +63,30 @@ class IllegalRecursivePropertyTest : public Test {
 
 TEST_F(IllegalRecursivePropertyTest, NotAppliedToRecursiveInstance) {
   EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "illegal_recursion_2", 31, 21), nullptr);
+}
+
+TEST_F(IllegalRecursivePropertyTest, NotAppliedToRecursiveInstanceWithPropertyArgument) {
+  // illegal_recursion_1: not prop_always(not p) -- the actual argument is the property expression not p.
+  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "prop_always", 67, 5), nullptr);
+}
+
+TEST_F(IllegalRecursivePropertyTest, PropertyExpressionAsActualArgument) {
+  const hldb::PropertyDecl *const decl = findProperty("illegal_recursion_1");
+  ASSERT_NE(decl, nullptr);
+  ASSERT_NE(decl->getPropertySpec(), nullptr);
+  const hldb::Operation *const negation = decl->getPropertySpec()->getPropertyExpr<hldb::Operation>();
+  ASSERT_NE(negation, nullptr);
+  EXPECT_EQ(negation->getOpType(), vpiNotOp);
+  ASSERT_NE(negation->getOperands(), nullptr);
+  ASSERT_EQ(negation->getOperands()->size(), 1u);
+  const hldb::PropertyInst *const inst = any_cast<hldb::PropertyInst>(negation->getOperands()->front());
+  ASSERT_NE(inst, nullptr);
+  EXPECT_EQ(inst->getName(), std::string_view("prop_always"));
+  ASSERT_NE(inst->getArguments(), nullptr);
+  ASSERT_EQ(inst->getArguments()->size(), 1u);
+  const hldb::Operation *const argument = inst->getArguments()->front()->getHighConn<hldb::Operation>();
+  ASSERT_NE(argument, nullptr);
+  EXPECT_EQ(argument->getOpType(), vpiNotOp);
 }
 
 TEST_F(IllegalRecursivePropertyTest, DisableIffInRecursiveProperty) {
