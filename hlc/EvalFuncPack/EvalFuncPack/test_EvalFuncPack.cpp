@@ -70,6 +70,9 @@
 //   references vbits' formal, which is held by a Variable in vbits' scope
 //   (an io decl's vpiExpr); an io decl is never a legal vpiActual target.
 //
+//   Sec 6.3: 'InfosPerBank' in "vbits(InfosPerBank)" (line 54) is declared
+//   nowhere, so it is reported where it is used (ReportsUndefinedVariables).
+//
 // What is NOT checked and why:
 //   - the runtime-evaluated numeric results of these functions as executed
 //     by a simulator are simulation-time concepts, not static/structural
@@ -83,6 +86,7 @@
 //     question and is out of scope for this file.
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -332,6 +336,13 @@ TEST_F(EvalFuncPackTest, InfosPerBankForwardReferencesMaxInfoPages) {
                      "regardless of textual order. Fix pending.";
   }
   EXPECT_EQ(resolved, maxInfoPages);
+}
+
+// IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
+// continuous assignment or appears in a port connection. Any other use of a name declared nowhere in
+// scope is an error, here reported as CompUndefinedVariable at each use.
+TEST_F(EvalFuncPackTest, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "InfosPerBank", 54, 38), nullptr);
 }
 
 }  // namespace hlc

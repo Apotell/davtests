@@ -129,8 +129,6 @@
 //   ReportsNoMisreadingDiagnostics            no syntax, keyword, identifier
 //                                             length or non-ASCII diagnostic
 //                                             at any severity
-//   ReportsNoPackageDiagnostics               no duplicate or undefined
-//                                             package
 //   ReportsNoClassDiagnostics                 no duplicate or undefined class,
 //                                             missing base class or label
 //                                             mismatch
@@ -434,21 +432,12 @@ TEST_F(ClassTest25Test, Lines21To22ModuleIsAccepted) {
   EXPECT_EQ(eventsOnLines(kModuleFirstLine, kModuleLastLine), "");
 }
 
-// Removed test: ReportsNoMisreadingDiagnostics. It only asserted that
-// diagnostics are absent (EXPECT_EQ(findEvent(...), nullptr)), which passes even
-// when HLC never raises them and proves nothing about this file; see
-// .claude/test_writing_guide.md, "Don't write checks that only assert a
-// diagnostic is absent".
+// Removed tests: ReportsNoMisreadingDiagnostics and ReportsNoPackageDiagnostics.
+// They only asserted that diagnostics are absent (EXPECT_EQ(findEvent(...),
+// nullptr)), which passes even when HLC never raises them and proves nothing
+// about this file; see .claude/test_writing_guide.md, "Don't write checks that
+// only assert a diagnostic is absent".
 // That the file compiles without errors is checked by CompilesWithoutErrors.
-
-// Package is declared once, on lines 15-17, before the class that names it
-// on line 19 (3.12, 26.3), so none of these diagnostics applies, at any
-// severity.
-TEST_F(ClassTest25Test, ReportsNoPackageDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedPackage), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUndefinedPackage), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabUndefinedPackage), nullptr);
-}
 
 // Bar and Foo are each declared once, Package::Bar is declared before Foo
 // implements it (8.26.4), Foo has no base class, and neither endclass has a

@@ -52,6 +52,7 @@
 // unrolling is checked here.
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -161,6 +162,15 @@ TEST_F(GenIfElseTest, ElseBranchIsUnnamedGenBlockWithTwoAssigns) {
   const hldb::RefObj *const efRhs = ef->getRhs<hldb::RefObj>();
   ASSERT_NE(efRhs, nullptr);
   EXPECT_EQ(efRhs->getName(), std::string_view{"f"});
+}
+
+// IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
+// continuous assignment or appears in a port connection. b, read in the branch "if (1)" always
+// generates, is declared nowhere, so it is an error, here reported as CompUndefinedVariable. d and f are
+// read only in the else branch, which is never generated (Sec 27.5), so no error is required for
+// them.
+TEST_F(GenIfElseTest, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 4, 16), nullptr);
 }
 
 }  // namespace hlc

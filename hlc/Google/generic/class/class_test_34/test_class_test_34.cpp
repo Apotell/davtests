@@ -127,6 +127,8 @@
 //   NoDesignObjectsDeclared                no module, interface, program,
 //                                          primitive, configuration, checker
 //                                          or variable comes from this file
+//   ReportsUndefinedVariables              HLC's own code: CompUndefinedVariable
+//                                          for N at 7:58
 //
 // No check is gated on Design::getElaborated(): the file has nothing that
 // elaborates or reduces. The 23.3.1 error an elaborating run may report is
@@ -140,7 +142,8 @@
 //     "The compiler shall maintain the current line number and file name of
 //     the file being compiled" (22.12), but that information only "can be
 //     used for error messages" (22.12), and no column is assigned to a
-//     diagnostic. Nearest assertion: ReportsAnErrorForTheUndeclaredNames.
+//     diagnostic. Nearest assertions: ReportsAnErrorForTheUndeclaredNames
+//     and ReportsUndefinedVariables (HLC's own code for N).
 //   - Diagnostics on lines 6 and 8, the class around the illegal prototype.
 //     The LRM does not fix where an error is reported. Nearest assertions:
 //     ReportsAnErrorForTheUndeclaredNames and NoCascadeErrors.
@@ -419,6 +422,13 @@ TEST_F(ClassTest34Test, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getCheckerDecls()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
 }
+
+// Not an LRM rule: the LRM requires an error for N (see ReportsAnErrorForTheUndeclaredNames) but no
+// particular code. HLC reports it as CompUndefinedVariable at the use.
+TEST_F(ClassTest34Test, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 7, 58), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

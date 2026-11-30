@@ -35,12 +35,8 @@
 //     begin-end body.
 //   - Sec 6.3: "shft_idx" and "n_bits" are never declared anywhere, so each
 //     reference must be flagged as an error: "shft_idx" at 8:11 and 9:8,
-//     "n_bits" at 8:22. Checked by an error-level diagnostic at each
-//     position; the exact event code is not assumed.
-//
-// Confirmed by running this test (not from the .log): all three references
-// get only a warning (CompFailedToBind) at the right position and no error,
-// so those two checks are GTEST_SKIP until HLC is fixed.
+//     "n_bits" at 8:22. Checked as HLC's CompUndefinedVariable at each
+//     position.
 //
 // Not checked:
 //   - Whether the single for-loop is wrapped in an implicit begin (both
@@ -98,24 +94,6 @@ class ClassMemberTest28Test : public Test {
       return nullptr;
     }
     return any_cast<hldb::ForStmt>(wrapper->getStmts()->at(0));
-  }
-
-  // True when an error-or-worse diagnostic points at the given source
-  // position. The exact event code is not assumed: the LRM only requires
-  // that the construct is flagged as an error.
-  bool hasErrorAt(uint32_t line, uint16_t column) {
-    for (const Event &event : m_session->getEventListener()->getEvents()) {
-      const EventDefinition *const info = hldb::findEventDefinition(hlc::getEventTable(), event.getType());
-      if (info == nullptr || info->m_severity > EventSeverity::Error) {
-        continue;
-      }
-      for (const EventArg &arg : event.getArguments()) {
-        if (arg.m_line == line && arg.m_column == column) {
-          return true;
-        }
-      }
-    }
-    return false;
   }
 };
 
@@ -184,13 +162,15 @@ TEST_F(ClassMemberTest28Test, ForBodyIsEmptyBegin) {
 TEST_F(ClassMemberTest28Test, UndeclaredShftIdxIsReported) {
   // Sec 6.3: data shall be declared before use; "shft_idx" names no
   // variable anywhere (not a class property, local or formal).
-  EXPECT_TRUE(hasErrorAt(8, 11)) << "'shft_idx' in the condition is undeclared; an error at 8:11 is expected";
-  EXPECT_TRUE(hasErrorAt(9, 8)) << "'shft_idx' in the step is undeclared; an error at 9:8 is expected";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "shft_idx", 8, 11), nullptr)
+      << "'shft_idx' in the condition is undeclared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "shft_idx", 9, 8), nullptr)
+      << "'shft_idx' in the step is undeclared";
 }
 
 TEST_F(ClassMemberTest28Test, UndeclaredNBitsIsReported) {
   // Sec 6.3, as above, for "n_bits".
-  EXPECT_TRUE(hasErrorAt(8, 22)) << "'n_bits' is undeclared; an error at 8:22 is expected";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "n_bits", 8, 22), nullptr) << "'n_bits' is undeclared";
 }
 
 }  // namespace hlc

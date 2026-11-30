@@ -33,36 +33,31 @@
 //   variable AND a net) in one scope -- this is what makes the file
 //   illegal, distinct from an ordinary "same-type" redeclaration.
 //
-//   HLC's actual (buggy) behavior, confirmed by running the compiler
-//   directly on this file, is to silently MERGE both declarations into a
-//   single Net object: vpiNetType comes out as vpiWire (the second/"wire"
+//   Besides reporting the redeclaration, HLC, confirmed by running the
+//   compiler directly on this file, MERGES both declarations into a
+//   single Net object (current HLC behaviour; the standard defines
+//   no model for illegal code, so these are not standard
+//   requirements): vpiNetType comes out as vpiWire (the second/"wire"
 //   declaration wins), and the typespec comes out as LogicTypespec (the
 //   "reg"/first declaration's type survives). The structural tests below
 //   describe this actual merged-object shape as ground truth for what
 //   HLC currently produces -- they are not claiming this Net/Variable
 //   split is correct, only documenting current behavior. The real
-//   problem -- that HLC never reports any error for this conflicting
-//   redeclaration -- is captured by the last, flipped test.
+//   point of the file -- the error HLC reports for this conflicting
+//   redeclaration -- is checked by the last test.
 //
 // What is checked:
 //   - module top exists, has exactly 1 Net named "v" (vpiNetType=vpiWire)
 //   - the Net has a RefTypespec whose actual is LogicTypespec (the "reg"
 //     declaration's type)
 //   - top has no continuous assignments, no processes
-//   - THE POINT OF THIS FILE: the compiler currently reports zero errors
-//     for redeclaring "v" as both reg (variable) and wire (net) in the
-//     same scope -- a documented compiler bug, already personally
-//     verified by the user (by re-running this exact assertion with the
-//     skip removed, confirming it fails as expected), so it is kept as
-//     GTEST_SKIP() with the real assertion code underneath, per the
-//     established gating rule: skips are only added after personal user
-//     verification.
+//   - THE POINT OF THIS FILE: redeclaring "v" as both reg (variable) and wire
+//     (net) in the same scope is an error (IEEE 1800-2023 6.5), reported as
+//     CompDuplicateDeclaration at the later declaration, the wire on line 19.
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
-//     simulation, and the one runtime-dependent assertion (the bug test)
-//     is skipped only because it was already verified, not because it's
-//     unwritten.
+//     simulation.
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
@@ -92,8 +87,8 @@ class VariableRedeclareTest : public Test {
 TEST_F(VariableRedeclareTest, ModuleExists) { EXPECT_NE(getTop(), nullptr); }
 
 // ---------------------------------------------------------------------------
-// Net -- reg v and wire v merge into a single Net named 'v' (HLC's actual,
-// buggy, current behavior -- documented as ground truth, not endorsed)
+// Net -- reg v and wire v merge into a single Net named 'v' (HLC's current
+// shape for this illegal code, documented as is, not required by the standard)
 // ---------------------------------------------------------------------------
 TEST_F(VariableRedeclareTest, OneNetExists) {
   const hldb::Module *const top = getTop();
@@ -165,11 +160,11 @@ TEST_F(VariableRedeclareTest, NoProcesses) {
 // ---------------------------------------------------------------------------
 // The actual point of this file: 'v' is redeclared as both reg and wire
 // ---------------------------------------------------------------------------
-TEST_F(VariableRedeclareTest, CompilerShouldRejectRedeclarationOfVButDoesNot) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.5: a single identifier cannot be redeclared as two fundamentally "
-                  "different kinds of thing (a variable via 'reg' and a net via 'wire') in the same "
-                  "scope. Compiler needs to report this as an error.";
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedVariable, "v"), nullptr)
+TEST_F(VariableRedeclareTest, RedeclarationOfVAsNetIsRejected) {
+  // 6.5: "Within a name space (see 3.13), it shall be illegal to redeclare a name already declared by a net,
+  // variable, or other declaration." 'reg v;' (line 18) is the first declaration; 'wire v;' (line 19, column 7)
+  // redeclares it and is the one reported.
+  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "v", 19, 7), nullptr)
       << "IEEE 1800-2023 6.5: 'v' is declared twice in one scope, first as a variable via "
          "'reg' and then as a net via 'wire'.";
 }

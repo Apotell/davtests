@@ -45,8 +45,11 @@
 //     p_num_type1_screeners
 //   - each parameter's default Expr is a sized decimal Constant
 //     with the expected vpiConstType/size/value/decompile
+//   - the generate loop variable m (line 848), never declared as a genvar,
+//     is reported at each use in the loop header (ReportsUndefinedVariables)
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -171,6 +174,18 @@ TEST_F(DecimalSizeTest, PNumType1ScreenersDefaultIs8BitDecimalZero) {
   EXPECT_EQ(rhs->getSize(), 8);
   EXPECT_EQ(std::string(rhs->getValue()), std::string_view("0"));
   EXPECT_EQ(std::string(rhs->getDecompile()), std::string_view("8'd0"));
+}
+
+// IEEE 1800-2023 Sec 27.4: the loop variable of a generate for is a genvar, and m in the loop header on
+// line 848 is declared nowhere, so each use there is an error, here reported as CompUndefinedVariable.
+// The uses inside the loop body (lines 854-865) are not asserted: whether the body is generated depends
+// on p_edma_queues (grouped_params[1155:1124]) in gem_top, which is not settled without elaboration. The
+// names connected to ports there and the target of the assign on line 865 are implicit nets (Sec 6.10).
+TEST_F(DecimalSizeTest, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 848, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 848, 20), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 848, 43), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 848, 45), nullptr);
 }
 
 }  // namespace hlc

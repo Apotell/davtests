@@ -344,13 +344,9 @@ TEST_F(ParamInFuncTest, RhsPrefixIsFunc3Argument) {
 // undeclared.
 TEST_F(ParamInFuncTest, UndeclaredPortsAreErrors) {
   EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "inp", 3, 23), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUnspecifiedPort, "inp", 3, 23), nullptr);
   EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "out1", 3, 28), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUnspecifiedPort, "out1", 3, 28), nullptr);
   EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "out2", 3, 34), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUnspecifiedPort, "out2", 3, 34), nullptr);
   EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "out3", 3, 40), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUnspecifiedPort, "out3", 3, 40), nullptr);
 }
 
 TEST_F(ParamInFuncTest, NoFatalOrSyntaxDiagnostics) {

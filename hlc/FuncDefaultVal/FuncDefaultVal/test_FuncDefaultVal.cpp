@@ -45,13 +45,16 @@
 //     "dasm" (the function's own name, IEEE 13.4.1 return-by-name idiom)
 //     whose rhs is a ternary Operation (vpiConditionOp), followed by an
 //     IfStmt
+//   - the undeclared variables "opcode", "regn" and "regv" used in the body
+//     are reported where they are used (ReportsUndefinedVariables)
 //
-// What is NOT checked and why: the undeclared identifiers referenced in the
-// body ("opcode", "pc", "regn", "regv", "dasm32", "dasm16") are unrelated to
-// the default-value-on-a-function-argument construct under test and are
-// left unchecked; no .log file was consulted to decide this file's shape.
+// What is NOT checked and why: the other undeclared names in the body ("pc",
+// and the subroutines "dasm32", "dasm16") are unrelated to the
+// default-value-on-a-function-argument construct under test and are left
+// unchecked; no .log file was consulted to decide this file's shape.
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -155,6 +158,16 @@ TEST_F(FuncDefaultValTest, DasmBodyIsBeginBlockWithAssignmentThenIfStmt) {
 
   const hldb::IfStmt *const ifStmt = any_cast<hldb::IfStmt>(body->getStmts()->at(1));
   ASSERT_NE(ifStmt, nullptr) << "'if(regn) ...;' should be an IfStmt";
+}
+
+// IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
+// continuous assignment or appears in a port connection. Any other use of a name declared nowhere in
+// scope is an error, here reported as CompUndefinedVariable at each use.
+TEST_F(FuncDefaultValTest, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "opcode", 6, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "regn", 7, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "regn", 7, 23), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "regv", 7, 31), nullptr);
 }
 
 }  // namespace hlc

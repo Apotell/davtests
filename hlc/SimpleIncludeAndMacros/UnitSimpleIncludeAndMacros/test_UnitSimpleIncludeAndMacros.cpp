@@ -65,6 +65,14 @@ TEST_F(UnitSimpleIncludeAndMacrosTest, CompilationHasExpectedMacroAndSyntaxError
   EXPECT_NE(findEvent(EventType::PpMacroNoDefaultValue, "MACRO1", 37, 0), nullptr) << "`MACRO1 ( , ) omits c, which has no default";
   EXPECT_NE(findEvent(EventType::PpMacroNoDefaultValue, "MACRO1", 39, 0), nullptr) << "`MACRO1 ( ) omits c, which has no default";
   EXPECT_NE(findEvent(EventType::PpMacroNoDefaultValue, "MACRO1", 41, 0), nullptr) << "`MACRO1 without parentheses gives c no value";
+  // IEEE 1800-2023 22.5.1 (p.708): "For a macro with arguments, the parentheses are always required in
+  // the macro call, even if all the arguments have defaults." top_3.v:41 is a bare `MACRO1.
+  EXPECT_NE(findEvent(EventType::PpMacroParenthesisNeeded, "MACRO1", 41, 1), nullptr) << "`MACRO1 needs parentheses";
+  // IEEE 1800-2023 22.5.1 (p.709): "The following is illegal syntax because it is split across a string:
+  // `define first_half "start of string / $display(`first_half end of string");" -- top_2.v:43-45. The lone
+  // quote before ");" on line 45 opens a string that the line never closes (5.9: "A quoted string shall be
+  // contained in a single line").
+  EXPECT_NE(findEvent(EventType::PpUnterminatedString, 45, 36), nullptr) << "top_2.v:45 split string";
   // IEEE 1800-2023 22.1/22.5.1: a grave accent starts either a compiler directive or the usage of
   // a defined text macro. top_3.v:16 `defaut_nettype (misspelled `default_nettype) is neither.
   EXPECT_NE(findEvent(EventType::PpUnkownMacro, "defaut_nettype", 16, 0), nullptr)
@@ -171,12 +179,34 @@ TEST_F(UnitSimpleIncludeAndMacrosTest, UnusedMacroArgumentsAreReported) {
       << "macro argument 'b' (line 43) is not used in the macro body";
 }
 
+// IEEE 1800-2023 22.5.2: "An attempt to undefine a text macro that was not previously defined using a
+// `define compiler directive can issue a warning." multipl (a typo of multiple) is never defined, and
+// HLC warns at its `undef: 15:8 in top.v, top_1.v, top_2.v and top_4.v, 18:8 in top_3.v. The warning
+// is HLC's choice.
+TEST_F(UnitSimpleIncludeAndMacrosTest, UndefOfUnknownMacroIsReported) {
+  EXPECT_NE(findEvent(EventType::PpUndefUnkownMacro, "multipl", 15, 8), nullptr) << "`undef multipl, line 15";
+  EXPECT_NE(findEvent(EventType::PpUndefUnkownMacro, "multipl", 18, 8), nullptr) << "top_3.v: `undef multipl tt";
+  EXPECT_EQ(findEvents(EventType::PpUndefUnkownMacro, 15, 8).size(), 4u) << "one per file at 15:8";
+}
+
 // Legal SystemVerilog: IEEE 1800-2023 5.9.1 says "An escaped character not appearing in Table 5-1 is
 // treated the same as if the character was not escaped", so "Hum\pty" means "Humpty". It is still
 // suspect (a likely typo), so HLC reports it as a warning: top_2.v:47 $display("Hum\pty ...").
 TEST_F(UnitSimpleIncludeAndMacrosTest, UnknownEscapedSequenceIsReported) {
   ASSERT_NE(findEvent(EventType::PpUnrecognizedEscapedSequence, "\\p", 47, 15), nullptr)
       << "5.9.1: '\\p' is not in Table 5-1 and is reported as a warning";
+}
+
+// IEEE 1800-2023 22.7: "It shall be illegal for the `timescale directive to be specified within a design
+// element." 22.3: the same for `resetall. `BLOB (mode.vh) expands to `timescale 10ns/10ps (N is defined, M1
+// and M2 are not) inside module top of every top file; the event is at the invocation. top.v also has a
+// `resetall before its endmodule. The 22:1 check matches top.v, top_1.v and top_2.v.
+TEST_F(UnitSimpleIncludeAndMacrosTest, DirectivesInsideModuleAreReported) {
+  EXPECT_NE(findEvent(EventType::PpIllegalDirectiveInDesignElement, "`timescale", 22, 1), nullptr)
+      << "`BLOB in top.v, top_1.v, top_2.v";
+  EXPECT_NE(findEvent(EventType::PpIllegalDirectiveInDesignElement, "`timescale", 25, 1), nullptr) << "`BLOB in top_3.v";
+  EXPECT_NE(findEvent(EventType::PpIllegalDirectiveInDesignElement, "`timescale", 34, 1), nullptr) << "`BLOB in top_4.v";
+  EXPECT_NE(findEvent(EventType::PpIllegalDirectiveInDesignElement, "`resetall", 39, 1), nullptr) << "top.v";
 }
 
 }  // namespace hlc
