@@ -4,7 +4,7 @@
 Copyright (c) 2020 Apotell,
 http://www.apache.org/licenses/LICENSE-2.0
 VERSION: 1.84
-COMMAND: -wd ../../../tests/Timescale -d ast -d db dut.sv timescale.sv decl.sv nested.sv cu_timeunit.sv units.sv errors.sv errors_timescale_inside.sv errors_cu_late.sv -fileunit -nobuiltin -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/Timescale/Timescale
+COMMAND: -wd ../../../tests/Timescale -d ast -d db dut.sv timescale.sv decl.sv nested.sv cu_timeunit.sv units.sv errors.sv errors_timescale_inside.sv errors_cu_late.sv timescale_late.sv -fileunit -nobuiltin -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/Timescale/Timescale
 [INF:CM5022] Creating log file "$Output/hlc.log".
 [INF:CM5019] Separate compilation-unit mode is on.
 [INF:PP5223] Preprocessing source file "$Source01/dut.sv".
@@ -16,6 +16,7 @@ COMMAND: -wd ../../../tests/Timescale -d ast -d db dut.sv timescale.sv decl.sv n
 [INF:PP5223] Preprocessing source file "$Source01/errors.sv".
 [INF:PP5223] Preprocessing source file "$Source01/errors_timescale_inside.sv".
 [INF:PP5223] Preprocessing source file "$Source01/errors_cu_late.sv".
+[INF:PP5223] Preprocessing source file "$Source01/timescale_late.sv".
 [ERR:PP5221] $Source01/errors_timescale_inside.sv:6:1: Illegal directive in design element "`timescale".
 [INF:PA5502] Parsing source file "$Source01/dut.sv".
 [INF:PA5502] Parsing source file "$Source01/timescale.sv".
@@ -26,6 +27,7 @@ COMMAND: -wd ../../../tests/Timescale -d ast -d db dut.sv timescale.sv decl.sv n
 [INF:PA5502] Parsing source file "$Source01/errors.sv".
 [INF:PA5502] Parsing source file "$Source01/errors_timescale_inside.sv".
 [INF:PA5502] Parsing source file "$Source01/errors_cu_late.sv".
+[INF:PA5502] Parsing source file "$Source01/timescale_late.sv".
 [SNT:PA5508] $Source01/errors_timescale_inside.sv:6: Syntax error: mismatched input '`timescale' expecting {';', 'default', 'module', 'endmodule', 'extern', 'macromodule', 'interface', 'program', 'virtual', 'class', 'timeunit', 'timeprecision', 'checker', 'type', 'clocking', 'defparam', 'bind', 'const', 'function', 'static', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'none', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'not', 'or', 'and', 'sequence', 'covergroup', 'pulldown', 'pullup', 'cmos', 'rcmos', 'bufif0', 'bufif1', 'notif0', 'notif1', 'nmos', 'pmos', 'rnmos', 'rpmos', 'nand', 'nor', 'xor', 'xnor', 'buf', 'tranif0', 'tranif1', 'rtranif1', 'rtranif0', 'tran', 'rtran', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'alias', 'always', 'always_comb', 'always_latch', 'always_ff', 'restrict', 'let', 'this', DOLLAR_ROOT, 'randomize', 'final', 'task', 'specify', 'sample', 'nettype', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER, '`pragma', HLC_MACRO_NOT_DEFINED},
              `timescale 1ns / 1ps
              ^-- $Source01/errors_timescale_inside.sv:6:0:.
@@ -1038,6 +1040,42 @@ n<$Source01/timescale.sv> u<193> t<Top_level_rule> c<1> l<5:1> el<64:1>
         n<> u<189> t<ENDMODULE> p<190> l<63:1> el<63:10>
 AST_DEBUG_END
 AST_DEBUG_BEGIN
+Count: 32
+LIB: work
+FILE<0>:$Source01/timescale_late.sv
+n<$Source01/timescale_late.sv> u<31> t<Top_level_rule> c<1> l<5:1> el<12:1>
+  n<> u<1> t<Null_rule> p<31> s<2> l<5:1> el<5:1>
+  n<// A `timescale written after a design element (IEEE 1800-2023 Sec 3.14.2.1, Sec 22.7).> u<2> t<LINE_COMMENT> p<31> s<3> l<1:1> el<1:88>
+  n<// No compilation-unit timeunit in this file.> u<3> t<LINE_COMMENT> p<31> s<4> l<2:1> el<2:46>
+  n<// Expected (unit / precision, 0 = default):> u<4> t<LINE_COMMENT> p<31> s<30> l<3:1> el<3:45>
+  n<> u<30> t<Source_text> p<31> c<12> l<5:1> el<11:10>
+    n<> u<12> t<Description> p<30> c<11> s<21> l<5:1> el<6:10>
+      n<> u<11> t<Module_declaration> p<12> c<8> l<5:1> el<6:10>
+        n<> u<8> t<Module_ansi_header> p<11> c<5> s<9> l<5:1> el<5:27>
+          n<module> u<5> t<MODULE> p<8> s<6> l<5:1> el<5:7>
+          n<t_before_timescale> u<6> t<SIMPLE_IDENTIFIER> p<8> s<7> l<5:8> el<5:26>
+          n<> u<7> t<Package_import_declaration_list> p<8> l<5:26> el<5:26>
+        n<// 0 / 0       (the `timescale below does not reach it, rule d)> u<9> t<LINE_COMMENT> p<11> s<10> l<5:41> el<5:104>
+        n<> u<10> t<ENDMODULE> p<11> l<6:1> el<6:10>
+    n<> u<21> t<Description> p<30> c<20> s<29> l<8:1> el<8:21>
+      n<> u<20> t<Top_directives> p<21> c<19> l<8:1> el<8:21>
+        n<> u<19> t<Timescale_directive> p<20> c<15> l<8:1> el<8:21>
+          n<1ns> u<15> t<Time_literal> p<19> c<13> s<18> l<8:12> el<8:15>
+            n<1> u<13> t<INTEGRAL_NUMBER> p<15> s<14> l<8:12> el<8:13>
+            n<ns> u<14> t<SIMPLE_IDENTIFIER> p<15> l<8:13> el<8:15>
+          n<1ps> u<18> t<Time_literal> p<19> c<16> l<8:18> el<8:21>
+            n<1> u<16> t<INTEGRAL_NUMBER> p<18> s<17> l<8:18> el<8:19>
+            n<ps> u<17> t<SIMPLE_IDENTIFIER> p<18> l<8:19> el<8:21>
+    n<> u<29> t<Description> p<30> c<28> l<10:1> el<11:10>
+      n<> u<28> t<Module_declaration> p<29> c<25> l<10:1> el<11:10>
+        n<> u<25> t<Module_ansi_header> p<28> c<22> s<26> l<10:1> el<10:26>
+          n<module> u<22> t<MODULE> p<25> s<23> l<10:1> el<10:7>
+          n<t_after_timescale> u<23> t<SIMPLE_IDENTIFIER> p<25> s<24> l<10:8> el<10:25>
+          n<> u<24> t<Package_import_declaration_list> p<25> l<10:25> el<10:25>
+        n<// -9 / -12    (rule b)> u<26> t<LINE_COMMENT> p<28> s<27> l<10:41> el<10:64>
+        n<> u<27> t<ENDMODULE> p<28> l<11:1> el<11:10>
+AST_DEBUG_END
+AST_DEBUG_BEGIN
 Count: 550
 LIB: work
 FILE<0>:$Source01/units.sv
@@ -1720,6 +1758,9 @@ AST_DEBUG_END
 [WRN:PA5506] $Source01/errors_cu_late.sv:6:1: No timescale set for "e_cu_before".
 [INF:CP5804] $Source01/errors_cu_late.sv:11:1: Compile module "e_cu_after".
 [WRN:PA5506] $Source01/errors_cu_late.sv:11:1: No timescale set for "e_cu_after".
+[INF:CP5804] $Source01/timescale_late.sv:5:1: Compile module "t_before_timescale".
+[WRN:PA5506] $Source01/timescale_late.sv:5:1: No timescale set for "t_before_timescale".
+[INF:CP5804] $Source01/timescale_late.sv:10:1: Compile module "t_after_timescale".
 [NTE:EL6905] Multiple top level modules in design.
 [NTE:EL6904] $Source01/dut.sv:1:1: Top level module "m1".
 [NTE:EL6904] $Source01/dut.sv:15:1: Top level module "m2".
@@ -1800,6 +1841,8 @@ AST_DEBUG_END
 [NTE:EL6904] $Source01/errors_timescale_inside.sv:5:1: Top level module "e_timescale_inside".
 [NTE:EL6904] $Source01/errors_cu_late.sv:6:1: Top level module "e_cu_before".
 [NTE:EL6904] $Source01/errors_cu_late.sv:11:1: Top level module "e_cu_after".
+[NTE:EL6904] $Source01/timescale_late.sv:5:1: Top level module "t_before_timescale".
+[NTE:EL6904] $Source01/timescale_late.sv:10:1: Top level module "t_after_timescale".
 [NTE:EL6904] $Source01/timescale.sv:39:1: Top level module "t_prog".
 [NTE:EL6904] $Source01/decl.sv:47:1: Top level module "d_prog".
 [NTE:EL6904] $Source01/cu_timeunit.sv:30:1: Top level module "c_prog".
@@ -1808,7 +1851,7 @@ AST_DEBUG_END
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
-  vpiSourceFile (9 items):
+  vpiSourceFile (10 items):
     SourceFile name:dut.sv file:$Source01/dut.sv:
       vpiParent: Design name:unnamed
       vpiName: dut.sv
@@ -1976,7 +2019,25 @@ Design name:unnamed:
       vpiName: errors_cu_late.sv
       vpiPreprocFile: "$Output/lib/work/errors_cu_late.sv"
       vpiTimeUnit: -9
-  vpiUnit (9 items):
+    SourceFile name:timescale_late.sv file:$Source01/timescale_late.sv:
+      vpiParent: Design name:unnamed
+      vpiName: timescale_late.sv
+      vpiPreprocFile: "$Output/lib/work/timescale_late.sv"
+      vpiDirective (1 items):
+        GenericDirective start:8:1 end:8:21:
+          vpiParent: SourceFile name:timescale_late.sv
+          vpiDirectiveType: timescale (34)
+          vpiValue Constant start:8:1 end:8:21:
+            vpiParent: GenericDirective
+            vpiConstType: string (6)
+            vpiSize: 7
+            vpiDecompile: "1ns/1ps"
+            vpiValue: "1ns/1ps"
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: timescale_late.sv
+              vpiActual: StringTypespec
+  vpiUnit (10 items):
     Unit:
       vpiParent: Design name:unnamed
       vpiSourceFile (1 items):
@@ -2029,6 +2090,12 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiSourceFile (1 items):
         SourceFile name:errors_cu_late.sv:
+    Unit:
+      vpiParent: Design name:unnamed
+      vpiSourceFile (1 items):
+        SourceFile name:timescale_late.sv:
+      vpiDirective (1 items):
+        GenericDirective:
   vpiAllPackages (3 items):
     Package name:t_pkg file:$Source01/timescale.sv start:42:1 end:43:11:
       vpiParent: Design name:unnamed
@@ -2234,7 +2301,7 @@ Design name:unnamed:
         vpiActual: Library name:work
       vpiCell: c_prog
       vpiUnit: Unit
-  vpiAllModules (79 items):
+  vpiAllModules (81 items):
     Module name:m1 file:$Source01/dut.sv start:1:1 end:11:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:m1 start:1:9 end:1:11:
@@ -4252,7 +4319,43 @@ Design name:unnamed:
         vpiActual: Library name:work
       vpiCell: e_cu_after
       vpiUnit: Unit
-  vpiTypespec (89 items):
+    Module name:t_before_timescale file:$Source01/timescale_late.sv start:5:1 end:6:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:t_before_timescale start:5:8 end:5:26:
+      vpiFullName: t_before_timescale
+      vpiDefName: t_before_timescale
+      vpiDefNetType: wire (1)
+      vpiDefFile: "$Source01/timescale_late.sv"
+      vpiDefLineNo: 5
+      vpiDefDelayMode: none (1)
+      vpiUnconnDrive: highz (1)
+      vpiLibrary RefObj name:work start:5:8 end:5:26:
+        vpiParent: Module name:t_before_timescale
+        vpiName: work
+        vpiFullName: t_before_timescale.work
+        vpiActual: Library name:work
+      vpiCell: t_before_timescale
+      vpiUnit: Unit
+    Module name:t_after_timescale file:$Source01/timescale_late.sv start:10:1 end:11:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:t_after_timescale start:10:8 end:10:25:
+      vpiFullName: t_after_timescale
+      vpiDefName: t_after_timescale
+      vpiDefNetType: wire (1)
+      vpiDefFile: "$Source01/timescale_late.sv"
+      vpiDefLineNo: 10
+      vpiDefDelayMode: none (1)
+      vpiTimePrecision: -12
+      vpiTimeUnit: -9
+      vpiUnconnDrive: highz (1)
+      vpiLibrary RefObj name:work start:10:8 end:10:25:
+        vpiParent: Module name:t_after_timescale
+        vpiName: work
+        vpiFullName: t_after_timescale.work
+        vpiActual: Library name:work
+      vpiCell: t_after_timescale
+      vpiUnit: Unit
+  vpiTypespec (91 items):
     ModuleTypespec name:m1:
       vpiParent: Design name:unnamed
       vpiName Identifier name:m1 start:1:9 end:1:11:
@@ -4687,6 +4790,16 @@ Design name:unnamed:
       vpiName Identifier name:e_cu_after start:11:8 end:11:18:
       vpiDefName: e_cu_after
       vpiModule: Module name:e_cu_after
+    ModuleTypespec name:t_before_timescale:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:t_before_timescale start:5:8 end:5:26:
+      vpiDefName: t_before_timescale
+      vpiModule: Module name:t_before_timescale
+    ModuleTypespec name:t_after_timescale:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:t_after_timescale start:10:8 end:10:25:
+      vpiDefName: t_after_timescale
+      vpiModule: Module name:t_after_timescale
   vpiLibrary (1 items):
     Library name:work:
       vpiParent: Design name:unnamed
@@ -4695,8 +4808,8 @@ Design name:unnamed:
 [  FATAL] : 0
 [ SYNTAX] : 2
 [  ERROR] : 7
-[WARNING] : 20
-[   NOTE] : 83
+[WARNING] : 21
+[   NOTE] : 85
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
 ********************************************************************************
@@ -4710,9 +4823,9 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Timescale/Timescale/mounts.json
 
 
-{'result': {'coverage': 88.67,
+{'result': {'coverage': 88.88,
             'error_count': 0,
-            'file_count': 9,
+            'file_count': 10,
             'files': {'$Output/lib/work/cu_timeunit.sv': {'post_len': 23,
                                                           'pre_len': 384},
                       '$Output/lib/work/decl.sv': {'post_len': 81,
@@ -4729,10 +4842,12 @@ mounts-filepath: ${HLC_DIR}/regression/Timescale/Timescale/mounts.json
                                                      'pre_len': 467},
                       '$Output/lib/work/timescale.sv': {'post_len': 23,
                                                         'pre_len': 574},
+                      '$Output/lib/work/timescale_late.sv': {'post_len': 0,
+                                                             'pre_len': 89},
                       '$Output/lib/work/units.sv': {'post_len': 300,
                                                     'pre_len': 1734}},
             'post_len': 531,
-            'pre_len': 4685,
+            'pre_len': 4774,
             'test_name': 'Timescale/Timescale'}}
 
 +---------------------------------------------+----------+-----------+
@@ -4747,12 +4862,13 @@ mounts-filepath: ${HLC_DIR}/regression/Timescale/Timescale/mounts.json
 | $Output/lib/work/errors.sv                  |      598 |        45 |
 | $Output/lib/work/errors_timescale_inside.sv |       55 |         0 |
 | $Output/lib/work/errors_cu_late.sv          |       68 |         3 |
+| $Output/lib/work/timescale_late.sv          |       89 |         0 |
 +=============================================+==========+===========+
-|                                             |     4685 |       531 |
+|                                             |     4774 |       531 |
 +---------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 88.67
+[COVERAGE] : 88.88
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -4763,7 +4879,7 @@ COMMAND: ${HLC_DIR}/regression/Timescale/Timescale/design.hldb ${HLC_DIR}/regres
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                             602     602       0         0
+Others                             617     617       0         0
 ----------------------------------------------------------------
-                                   602     602       0         0
+                                   617     617       0         0
 ===================== END REDUCTION RESULT =====================
