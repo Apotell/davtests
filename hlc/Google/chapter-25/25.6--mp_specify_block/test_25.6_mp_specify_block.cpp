@@ -309,9 +309,6 @@ TEST_F(MpSpecifyBlockTest, ModulePaths) {
 
 // CHK3/CHK5: the connection type and data polarity of the paths.
 TEST_F(MpSpecifyBlockTest, PathTypeAndPolarity) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 30.4.2: => establishes a parallel connection (vpiPathParallel); Sec 30.4.3:"
-                  " in (ch.q +: ch.d) the data path is not inverted (vpiDataPolarity vpiPositive). HLC gives"
-                  " (ch.d => ch.q) no path type and the +: data path an unknown polarity.";
   const hldb::Module *const dtype = getModule("dtype");
   ASSERT_NE(dtype, nullptr);
   ASSERT_NE(dtype->getModPaths(), nullptr);
@@ -329,8 +326,6 @@ TEST_F(MpSpecifyBlockTest, PathTypeAndPolarity) {
 
 // CHK4: $setup(ch.d, posedge ch.c, 1);
 TEST_F(MpSpecifyBlockTest, SetupCheck) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 37.5: a module reaches its timing checks through vpiTchk. HLC keeps the"
-                  " $setup check only in the specify block; Module::getTchks() is null.";
   const hldb::Module *const dtype = getModule("dtype");
   ASSERT_NE(dtype, nullptr);
   ASSERT_NE(dtype->getTchks(), nullptr);

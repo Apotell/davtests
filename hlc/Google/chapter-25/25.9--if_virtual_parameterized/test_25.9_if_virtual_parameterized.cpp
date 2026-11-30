@@ -221,9 +221,6 @@ class IfVirtualParameterizedTest : public Test {
 };
 
 TEST_F(IfVirtualParameterizedTest, VirtualTypes) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.9: the type of a virtual interface includes its parameters, default or"
-                  " overridden, so 'virtual w_if v8' has W = 8. HLC binds v8 to the type of w_if with W = 16, and"
-                  " leaves InterfaceTypespec::getVirtual() (HLDB's virtual interface marker) false.";
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr) << "module top not found";
   for (const char *const name : {"v16", "v8", "v4"}) expectVirtual(top, name, "w_if", "");
@@ -237,9 +234,6 @@ TEST_F(IfVirtualParameterizedTest, VirtualTypes) {
 
 // CHK4: task automatic show(virtual w_if #(16) v);
 TEST_F(IfVirtualParameterizedTest, TaskArgument) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.9 and 37.29: a virtual interface declaration is a virtual interface"
-                  " variable; the HLDB model marks its interface typespec with InterfaceTypespec::getVirtual()."
-                  " HLC leaves getVirtual() false on virtual interface declarations.";
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::TaskFunc *const show = hldb::findByName<hldb::TaskFunc>("show", top->getTaskFuncs());

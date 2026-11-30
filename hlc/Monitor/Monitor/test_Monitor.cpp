@@ -209,7 +209,6 @@ TEST_F(MonitorTest, MyMonitorExtendsUvmMonitor) { expectExtends("my_monitor", "u
 TEST_F(MonitorTest, MockScoreboardExtendsUvmScoreboard) { expectExtends("mock_scoreboard", "uvm_scoreboard"); }
 
 TEST_F(MonitorTest, IfPropertyIsVirtualInterface) {
-  GTEST_SKIP() << "HLC doesn't model interface modport yet";
   const hldb::ClassDefn *const c = getClass("my_monitor");
   ASSERT_NE(c, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("_if", c->getVariables());

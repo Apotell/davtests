@@ -275,9 +275,6 @@ TEST_F(IfModulePortMoreTest, NonAnsiInterfacePortDeclaration) {
 
 // CHK2: the port itself carries the type of its declaration.
 TEST_F(IfModulePortMoreTest, NonAnsiInterfacePort) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 23.2.2.1 (interface_port_declaration), 25.3.2, 37.14: 'bus_if b;' in the body"
-                  " of c2_sub declares the port b with the type bus_if. HLC gives the port no typespec (an ANSI"
-                  " interface port gets one).";
   const hldb::InterfaceTypespec *const b = getPortInterface(getModule("c2_sub"), "b");
   ASSERT_NE(b, nullptr) << "c2_sub.b is a non-ANSI interface port";
   EXPECT_EQ(b->getDefName(), std::string_view("bus_if"));
