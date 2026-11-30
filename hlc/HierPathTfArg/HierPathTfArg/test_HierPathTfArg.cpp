@@ -244,7 +244,6 @@ TEST_F(HierPathTfArgTest, EighthDisplayArgIsHierPathTopDotIDotBlkDotF) {
 }
 
 TEST_F(HierPathTfArgTest, CompilerReportsZeroErrors) {
-  GTEST_SKIP() << "HLC does have a way to reliably check for null actuals";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
