@@ -116,7 +116,8 @@ class ProcessRandstateTest : public Test {
   }
 
   const hldb::ClassDefn *processClass() const {
-    return hldb::findByDefName<hldb::ClassDefn>("process", m_design->getAllClasses());
+    hldb::Package *const pkg = hldb::findByName<hldb::Package>("std", m_design->getAllPackages());
+    return (pkg == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("process", pkg->getClassDefns());
   }
 };
 

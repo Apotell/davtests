@@ -370,7 +370,9 @@ TEST_F(ProcessClsAwaitTest, TaskScopeHasExactlyOneVariableJob) {
 }
 
 TEST_F(ProcessClsAwaitTest, ProcessClassExists) {
-  EXPECT_NE(hldb::findByDefName<hldb::ClassDefn>("process", m_design->getAllClasses()), nullptr)
+  hldb::Package *const pkg = hldb::findByName<hldb::Package>("std", m_design->getAllPackages());
+  ASSERT_NE(pkg, nullptr);
+  EXPECT_NE(hldb::findByDefName<hldb::ClassDefn>("process", pkg->getClassDefns()), nullptr)
       << "the built-in 'process' class should be modeled as a real ClassDefn";
 }
 
