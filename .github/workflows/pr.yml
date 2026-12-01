@@ -282,7 +282,8 @@ jobs:
 
 # Event Check #########################################################################################################
 
-  # Per test: the cpp's findEvent() checks, the log's events, and how many are in both. Runs once
+  # Per test: the cpp's findEvent() checks, the log's events, and how many are in both; fails when a
+  # test's events in the cpp and events in the log differ (the report is still uploaded). Runs once
   # both regression and the C++ tests are done. The logs come from this run's regression when it
   # ran; otherwise (e.g. only test_*.cpp files changed) from the latest master run of the hlc
   # workflow, limited to the tests this PR touches.
@@ -418,6 +419,7 @@ jobs:
                         build/share/hlc/events.json                 \
           --test-dirpath hlc                                        \
           --jobs $(nproc)                                           \
+          --fail-on-mismatch                                        \
           $filters
 
     - name: Archive artifacts
