@@ -1512,9 +1512,6 @@ AST_DEBUG_END
 [NTE:EL6904] $Source01/18--error_rules.sv:192:1: Top level module "r663_m".
 [NTE:EL6904] $Source01/18--error_rules.sv:206:1: Top level module "r665_m".
 [NTE:EL6904] $Source01/18--error_rules.sv:218:1: Top level module "r666_m".
-[WRN:DV8514] $Source01/18--error_rules.sv:171:11: Failed to bind "std".
-[WRN:DV8514] $Source01/18--error_rules.sv:171:16: Failed to bind "randomize".
-[WRN:DV8514] $Source01/18--error_rules.sv:171:26: Failed to bind "r652_a".
 [ERR:CP5954] $Source01/18--error_rules.sv:29:33: Illegal side effect in r614_c.
 [ERR:CP5963] $Source01/18--error_rules.sv:71:23: Illegal constraint: r632_c.
 [ERR:CP5963] $Source01/18--error_rules.sv:96:23: Illegal constraint: r636_u.
@@ -1522,7 +1519,6 @@ AST_DEBUG_END
 [ERR:CP5963] $Source01/18--error_rules.sv:123:23: Illegal constraint: r641_o.
 [ERR:CP5929] $Source01/18--error_rules.sv:133:33: Illegal expression in this context: r645_f.
 [ERR:CP5963] $Source01/18--error_rules.sv:160:28: Illegal constraint: r650_c.
-[ERR:DV8504] $Source01/18--error_rules.sv:171:16: Null Actual: id:543, type:MethodFuncCall, name:randomize, relation:vpiPathElem.
 [ERR:CP5929] $Source01/18--error_rules.sv:186:11: Illegal expression in this context: r659_a.
 ====== HLDB =======
 Design name:unnamed:
@@ -3411,25 +3407,23 @@ Design name:unnamed:
                     vpiParent: Operation
                     vpiFullName: r652_m
                     vpiActual: VoidTypespec
-                  RefObj name:std.randomize(r652_a) start:171:11 end:171:33:
+                  FuncCall name:randomize start:171:11 end:171:33:
                     vpiParent: Operation
-                    vpiName: std.randomize(r652_a)
-                    vpiFullName: r652_m.std.randomize(r652_a)
-                    vpiPathElem (2 items):
-                      RefObj name:std start:171:11 end:171:14:
-                        vpiParent: RefObj name:std.randomize(r652_a)
-                        vpiName: std
-                        vpiFullName: r652_m.std
-                      MethodFuncCall name:randomize start:171:16 end:171:33:
-                        vpiParent: RefObj name:std.randomize(r652_a)
-                        vpiName Identifier name:randomize start:171:16 end:171:25:
-                        vpiArgument (1 items):
-                          NamedArgument start:171:26 end:171:32:
-                            vpiParent: MethodFuncCall name:randomize
-                            vpiHighConn RefObj name:r652_a start:171:26 end:171:32:
-                              vpiParent: NamedArgument
-                              vpiName: r652_a
-                              vpiFullName: r652_m.std.randomize(r652_a).r652_a
+                    vpiName Identifier name:randomize start:171:16 end:171:25:
+                    vpiTaskFunc: Function name:randomize
+                    vpiArgument (1 items):
+                      NamedArgument start:171:26 end:171:32:
+                        vpiParent: FuncCall name:randomize
+                        vpiHighConn RefObj name:r652_a start:171:26 end:171:32:
+                          vpiParent: NamedArgument
+                          vpiName: r652_a
+                          vpiFullName: r652_m.r652_a
+                          vpiActual: Variable name:r652_a
+                    vpiNameQualifier RefObj name:std start:171:11 end:171:14:
+                      vpiParent: FuncCall name:randomize
+                      vpiName: std
+                      vpiFullName: r652_m.std
+                      vpiActual: Package name:std
     Module name:r659_m file:$Source01/18--error_rules.sv start:183:1 end:188:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:r659_m start:183:8 end:183:14:
@@ -3767,7 +3761,7 @@ Design name:unnamed:
                             vpiStmt (1 items):
                               NullStmt:
                                 vpiParent: Begin
-  vpiTypespec (12 items):
+  vpiTypespec (13 items):
     IntTypespec:
       vpiParent: Design name:unnamed
       vpiSigned: true
@@ -3802,11 +3796,14 @@ Design name:unnamed:
       vpiName Identifier name:r666_m start:218:8 end:218:14:
       vpiDefName: r666_m
       vpiModule: Module name:r666_m
-    IntTypespec:
+    LongIntTypespec:
       vpiParent: Design name:unnamed
+      vpiSigned: true
     ShortRealTypespec:
       vpiParent: Design name:unnamed
     TimeTypespec:
+      vpiParent: Design name:unnamed
+    IntTypespec:
       vpiParent: Design name:unnamed
   vpiLibrary (1 items):
     Library name:work:
@@ -3815,8 +3812,8 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 10
-[  ERROR] : 11
-[WARNING] : 3
+[  ERROR] : 10
+[WARNING] : 0
 [   NOTE] : 6
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
@@ -3861,9 +3858,9 @@ Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 Constant                            60      59       3         4
 Operation                           20      17       0         3
-RefTypespec                        705     703       2         4
+RefTypespec                        730     728       2         4
 ----------------------------------------------------------------
-Others                            1609    1609       0         0
+Others                            1668    1668       0         0
 ----------------------------------------------------------------
-                                  2394    2388       5        11
+                                  2478    2472       5        11
 ===================== END REDUCTION RESULT =====================
