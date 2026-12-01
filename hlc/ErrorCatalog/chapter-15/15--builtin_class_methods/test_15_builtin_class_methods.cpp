@@ -128,8 +128,10 @@ TEST_F(BuiltinClassMethodsTest, SemaphoreTryGetBindsToSemaphore) {
 // Sec 15.3.2 gives put the prototype "function void put(int keyCount = 1)" -- a void
 // function, not a task. get, by contrast, is a task (15.3.3), because it may block.
 TEST_F(BuiltinClassMethodsTest, SemaphorePutIsAFunctionAndGetIsATask) {
+  hldb::Package *const pkg = hldb::findByName<hldb::Package>("std", m_design->getAllPackages());
+  ASSERT_NE(pkg, nullptr);
   const hldb::ClassDefn *const sem =
-      hldb::findByDefName<hldb::ClassDefn>("semaphore", m_design->getAllClasses());
+      hldb::findByDefName<hldb::ClassDefn>("semaphore", pkg->getClassDefns());
   ASSERT_NE(sem, nullptr);
 
   const hldb::TaskFunc *const put = hldb::findByName<hldb::TaskFunc>("put", sem->getMethods());
