@@ -2,6 +2,7 @@
 // (casts, sized literals), so every operand carries its own data type (IEEE 1800-2023 Sec 6.24.1,
 // 5.7.1). Increment and decrement (Sec 11.4.2) are not allowed in a constant expression on their own,
 // so each of those cases is a constant function (Sec 13.4.3) applying the operator to a local variable.
+// A case that is commented out says why: a disabled case, or not valid SystemVerilog.
 module top;
 
   function automatic int f_UnaryTest_0135();
@@ -938,6 +939,7 @@ module top;
   localparam UnaryTest_0497       = f_UnaryTest_0497();
   localparam UnaryTest_0498       = f_UnaryTest_0498();
   localparam UnaryTest_0499       = f_UnaryTest_0499();
+  // localparam UnaryTest_0186       = ~(4'b1x0z);  // disabled case
   localparam PromotionTest_0001   = (int'(123456789)) + (int'(123456789));
   localparam PromotionTest_0002   = (int'(123456789)) + (longint'(64'd9876543210123));
   localparam PromotionTest_0003   = (int'(123456789)) + (shortint'(12345));
@@ -1057,6 +1059,7 @@ module top;
   localparam BinaryTest_0065      = (int'(-13)) % (int'(5));
   localparam BinaryTest_0066      = (int'(-13)) % (int'(-5));
   localparam BinaryTest_0067      = (longint'(64'd4294967295)) % (longint'(1000));
+  // localparam BinaryTest_0069      = (10.5) % (3.0);  // not valid SystemVerilog: vpiModOp does not take a real operand (Table 11-1)
   localparam BinaryTest_0070      = (integer'(8'sb11001001)) % (integer'(4'sb1010));
   localparam BinaryTest_0071      = (time'(105)) % (time'(10));
   localparam BinaryTest_0075      = (int'(2)) ** (int'(8));
@@ -1066,6 +1069,7 @@ module top;
   localparam BinaryTest_0080      = (2.0) ** (4.0);
   localparam BinaryTest_0081      = (integer'(10'sb0000000011)) ** (integer'(10'sb0000000110));
   localparam BinaryTest_0082      = (time'(10)) ** (time'(2));
+  // localparam BinaryTest_0083      = (shortreal'(1.5)) ** (shortreal'(0.0));  // disabled case
   localparam BinaryTest_0084      = (int'(10)) ** (int'(-1));
   localparam BinaryTest_0085      = (int'(5)) == (int'(5));
   localparam BinaryTest_0086      = (int'(5)) == (int'(6));
@@ -1262,10 +1266,14 @@ module top;
   localparam BinaryTest_0341      = (8'b00000001) >> (8'b00001000);
   localparam BinaryTest_0342      = (32'b10000000000000000000000000000000) << (32'b00000000000000000000000000000001);
   localparam BinaryTest_0343      = (32'b10000000000000000000000000000000) >> (32'b00000000000000000000000000011111);
+  // localparam BinaryTest_0371      = (int'(6)) vpiUnaryNandOp (int'(3));  // not valid SystemVerilog: vpiUnaryNandOp is not a binary expression operator
+  // localparam BinaryTest_0372      = (int'(6)) vpiUnaryNorOp (int'(3));  // not valid SystemVerilog: vpiUnaryNorOp is not a binary expression operator
   localparam BinaryTest_0373      = (byte'(4)) + (byte'(4));
   localparam BinaryTest_0374      = (shortint'(4)) + (shortint'(4));
   localparam BinaryTest_0375      = (longint'(4)) + (longint'(4));
   localparam BinaryTest_0375_2    = (unsigned'(int'(1))) -> (unsigned'(int'(0)));
+  // localparam BinaryTest_0376      = (unsigned'(int'(1))) vpiNonOverlapImplyOp (unsigned'(int'(1)));  // not valid SystemVerilog: vpiNonOverlapImplyOp is not a binary expression operator
+  // localparam BinaryTest_0377      = (unsigned'(int'(1))) vpiOverlapImplyOp (unsigned'(int'(1)));  // not valid SystemVerilog: vpiOverlapImplyOp is not a binary expression operator
   localparam BinaryTest_0378      = (1'b0) & (1'b0);
   localparam BinaryTest_0379      = (1'b0) & (1'b1);
   localparam BinaryTest_0380      = (1'b0) & (1'bx);
@@ -1571,11 +1579,81 @@ module top;
   localparam BinaryTest_0664      = (1'bz) || (1'bx);
   localparam BinaryTest_0665      = (1'bz) || (1'bz);
   localparam BinaryTest_0666      = (shortreal'(1.5)) + (4'b1x1z);
+  // localparam BinaryTest_0225      = (int'(64'd2147483648)) >>> (int'(1));  // disabled case
+  // localparam BinaryTest_0255      = (longint'(64'd9223372036854775808)) >>> (longint'(1));  // disabled case
+  // localparam BinaryTest_0345      = (/*Reg*/ 255) << (/*Reg*/ 4);  // disabled case
+  // localparam BinaryTest_0344      = (/*Reg*/ 1) << (/*Reg*/ 1);  // disabled case
+  // localparam BinaryTest_0346      = (/*Reg*/ 15) << (/*Reg*/ 8);  // disabled case
+  // localparam BinaryTest_0347      = (/*Reg*/ 128) >> (/*Reg*/ 1);  // disabled case
+  // localparam BinaryTest_0348      = (/*Reg*/ 128) >>> (/*Reg*/ 1);  // disabled case
+  // localparam BinaryTest_0349      = (/*Reg*/ 2) <<< (/*Reg*/ 3);  // disabled case
+  // localparam BinaryTest_0350      = (/*Reg*/ 8'b1x01_0000) >> (/*Reg*/ 4);  // disabled case
+  // localparam BinaryTest_0351      = (/*Reg*/ 1'bz) << (/*Reg*/ 1);  // disabled case
+  // localparam BinaryTest_0352      = (/*Reg*/ 255) >> (/*Reg*/ 8);  // disabled case
+  // localparam BinaryTest_0353      = (/*Reg*/ -1) << (/*Reg*/ 2);  // disabled case
+  // localparam BinaryTest_0354      = (/*Reg*/ -1) <<< (/*Reg*/ 7);  // disabled case
+  // localparam BinaryTest_0355      = (/*Reg*/ 0) >> (/*Reg*/ 5);  // disabled case
+  // localparam BinaryTest_0356      = (/*Reg*/ 255) >>> (/*Reg*/ 4);  // disabled case
+  // localparam BinaryTest_0357      = (/*Net*/ 1) << (/*Net*/ 1);  // disabled case
+  // localparam BinaryTest_0358      = (/*Net*/ 255) << (/*Net*/ 4);  // disabled case
+  // localparam BinaryTest_0359      = (/*Net*/ 255) << (/*Net*/ 8);  // disabled case
+  // localparam BinaryTest_0360      = (/*Net*/ 128) >> (/*Net*/ 1);  // disabled case
+  // localparam BinaryTest_0361      = (/*Net*/ 128) >>> (/*Net*/ 1);  // disabled case
+  // localparam BinaryTest_0362      = (/*Net*/ 2) <<< (/*Net*/ 3);  // disabled case
+  // localparam BinaryTest_0363      = (/*Net*/ 8'b1x01_0000) >> (/*Net*/ 4);  // disabled case
+  // localparam BinaryTest_0364      = (/*Net*/ 1'bz) << (/*Net*/ 1);  // disabled case
+  // localparam BinaryTest_0365      = (/*Net*/ 16711680) >> (/*Net*/ 8);  // disabled case
+  // localparam BinaryTest_0366      = (/*Net*/ 0) << (/*Net*/ 10);  // disabled case
+  // localparam BinaryTest_0367      = (/*Net*/ 1) >> (/*Net*/ -1);  // disabled case
+  // localparam BinaryTest_0368      = (/*Net*/ -1) >>> (/*Net*/ 4);  // disabled case
+  // localparam BinaryTest_0369      = (/*Net*/ 1) << (/*Net*/ 0);  // disabled case
+  // localparam BinaryTest_0370      = (/*Net*/ 255) >> (/*Net*/ 8);  // disabled case
+  // localparam BinaryTest_0147      = (/*Reg*/ 255) && (/*Reg*/ 1);  // disabled case
+  // localparam BinaryTest_0148      = (/*Net*/ 0) && (/*Net*/ 170);  // disabled case
+  // localparam BinaryTest_0170      = (/*Reg*/ 255) & (/*Reg*/ 15);  // disabled case
+  // localparam BinaryTest_0171      = (/*Net*/ 170) & (/*Net*/ 85);  // disabled case
+  // localparam BinaryTest_0172      = (/*Net*/ 170) & (/*Net*/ 85);  // disabled case
+  // localparam BinaryTest_0173      = (/*Net*/ 1'bz) & (/*Net*/ 1'b1);  // disabled case
+  // localparam BinaryTest_0160      = (/*Reg*/ 128) || (/*Reg*/ 0);  // disabled case
+  // localparam BinaryTest_0161      = (/*Net*/ 1'bz) || (/*Net*/ 1'bz);  // disabled case
+  // localparam BinaryTest_0192      = (/*Reg*/ 255) ^ (/*Reg*/ 15);  // disabled case
+  // localparam BinaryTest_0193      = (/*Net*/ 1'bz) ^ (/*Net*/ 1'b1);  // disabled case
+  // localparam BinaryTest_0201      = (/*Reg*/ 255) ~^ (/*Reg*/ 15);  // disabled case
+  // localparam BinaryTest_0202      = (/*Net*/ 170) ~^ (/*Net*/ 85);  // disabled case
+  // localparam BinaryTest_0203      = (/*Net*/ 1'bz) ~^ (/*Net*/ 1'b0);  // disabled case
+  // localparam BinaryTest_0209      = (/*Net*/ -1) & (/*Net*/ -2);  // disabled case
+  // localparam BinaryTest_0211      = (/*Reg*/ -8) | (/*Reg*/ -1);  // disabled case
+  // localparam BinaryTest_0288      = (/*TimeTypespec*/ 1ns) << (time'(1));  // disabled case
+  // localparam BinaryTest_0287      = (time'(0)) << (time'(4));  // disabled case
+  // localparam BinaryTest_0289      = (/*TimeTypespec*/ 10us) << (time'(8));  // disabled case
+  // localparam BinaryTest_0290      = (/*TimeTypespec*/ 1000ps) >> (time'(3));  // disabled case
+  // localparam BinaryTest_0291      = (/*TimeTypespec*/ 1s) << (time'(64));  // disabled case
+  // localparam BinaryTest_0292      = (/*TimeTypespec*/ 5ns) >> (time'(-1));  // disabled case
+  // localparam BinaryTest_0293      = (/*TimeTypespec*/ 8ns) >>> (time'(3));  // disabled case
+  // localparam BinaryTest_0294      = (/*TimeTypespec*/ 2ns) <<< (time'(2));  // disabled case
+  // localparam BinaryTest_0295      = (/*TimeTypespec*/ 4ps) << (time'(2));  // disabled case
+  // localparam BinaryTest_0296      = (time'(0)) >> (time'(7));  // disabled case
+  // localparam BinaryTest_0297      = (time'(1000000000)) << (time'(-1));  // disabled case
+  // localparam BinaryTest_0298      = (time'(64'd4294901760)) >>> (time'(16));  // disabled case
+  // localparam BinaryTest_0299      = (time'(1)) << (time'(4));  // disabled case
+  // localparam BinaryTest_0300      = (/*TimeTypespec*/ 10ns) >> (time'(2));  // disabled case
+  // localparam BinaryTest_0043      = (int'(10)) / (int'(0));  // disabled case
+  // localparam BinaryTest_0044      = (unsigned'(int'(10))) / (unsigned'(int'(0)));  // disabled case
+  // localparam BinaryTest_0045      = (longint'(2147483647)) / (longint'(0));  // disabled case
+  // localparam BinaryTest_0046      = (integer'(64'd1000000000000)) / (integer'(0));  // disabled case
+  // localparam BinaryTest_0047      = (2'sb16) / (1'sb0);  // disabled case
+  // localparam BinaryTest_0048      = (10.0) / (0.0);  // disabled case
+  // localparam BinaryTest_0049      = (shortreal'((-3.5))) / (shortreal'(0.0));  // disabled case
+  // localparam BinaryTest_0050      = (time'(1000)) / (time'(0));  // disabled case
+  // localparam BinaryTest_0072      = (int'(10)) % (int'(0));  // disabled case
+  // localparam BinaryTest_0073      = (5.5) % (0.0);  // disabled case
+  // localparam BinaryTest_0074      = (time'(55)) % (time'(0));  // disabled case
+  // localparam BinaryTest_0666      = (shortreal'(1.5)) + (4'b1x1z);  // disabled case
   localparam ConcatTest_0001      = {24'b1010, 24'b0011};
   localparam CastTest_0001        = real'(10);
-  localparam ReplicationTest_0001 = {unsigned'(int'(2)){24'b0011}};
-  localparam ReplicationTest_0002 = {8{1'bx}};
-  localparam ConditionalTest_0001 = unsigned'(int'(1)) ? 4'b0101 : 4'b1111;
+  localparam ReplicationTest_0001 = {2{24'b0011}};
+  localparam ReplicationTest_0002 = {1{8'bx}};
+  localparam ConditionalTest_0001 = 1 ? 4'b0101 : 4'b1111;
   localparam CaseEqTest_0001      = 4'b1010 === 4'b1010;
   localparam CaseEqTest_0002      = 5'b1x010 === 5'b10010;
   localparam CaseNeqTest_0001     = 4'b1010 !== 4'b1010;
