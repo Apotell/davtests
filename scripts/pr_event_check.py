@@ -33,7 +33,9 @@ Check problems (a cpp check no event satisfies, or a skip that no longer applies
 Writes event_check.csv (every event and check problem, one per row) and event_check.md, which
 is also appended to the GitHub job summary: one table, per test, of the cpp's checks (expect-
 present, not skipped, an any-of group counted once), the log's events, and how many of those
-checks found their event. The report never fails the job; ctest is what fails on a broken check.
+checks found their event. With --fail-on-mismatch (as PR Verification runs it), a test whose
+events in the cpp and events in the log differ fails the run (exit 1), after the report is
+written; without it the report never fails.
 """
 
 import argparse
@@ -172,22 +174,31 @@ def _count_checks(assertions):
 
 
 def _build_markdown(tests, reports_by_test, assertions_by_test):
-  """One row per test that has a cpp or events of its own, plus a total."""
+  """One row per test that has a cpp or events of its own, plus a total. Returns (markdown,
+  mismatches): mismatches lists (test_id, events in cpp, events in log) for every test whose two
+  counts differ, marked with a cross in the table."""
   rows = []
+  mismatches = []
   totals = [0, 0, 0]
   for test_id in tests:
     in_cpp, shared = _count_checks(assertions_by_test.get(test_id, []))
     in_log = sum(1 for r in reports_by_test.get(test_id, []) if r.scope == 'local')
     if not tests[test_id].cpp_filepaths and not in_log:
       continue
-    rows.append(f'| `{test_id}` | {in_cpp} | {in_log} | {shared} |')
+    mark = ''
+    if in_cpp != in_log:
+      mismatches.append((test_id, in_cpp, in_log))
+      mark = '❌ '
+    rows.append(f'| {mark}`{test_id}` | {in_cpp} | {in_log} | {shared} |')
     totals = [totals[0] + in_cpp, totals[1] + in_log, totals[2] + shared]
   out = ['## Event Check', '',
          '| Test | Events in cpp | Events in log | Shared |',
          '|---|---:|---:|---:|']
   out += rows
   out.append(f'| **Total** | **{totals[0]}** | **{totals[1]}** | **{totals[2]}** |')
-  return '\n'.join(out)
+  if mismatches:
+    out += ['', f'❌ {len(mismatches)} test(s) where the events in the cpp and the events in the log differ.']
+  return '\n'.join(out), mismatches
 
 
 def _write_csv(filepath, tests, reports_by_test, assertions_by_test, unparsed):
@@ -232,6 +243,9 @@ def _main():
   parser.add_argument('--ignore-file', dest='ignore_file', default=str(_this_dirpath / 'ignored_events.txt'),
                       help='Event codes to leave out, one name per line. Pass an empty string to ignore nothing.')
   parser.add_argument('--jobs', type=int, default=os.cpu_count() or 1, help='Worker processes.')
+  parser.add_argument('--fail-on-mismatch', dest='fail_on_mismatch', action='store_true',
+                      help='Exit with 1 (after writing the report) when a test\'s events in the cpp and events in '
+                           'the log differ; each such test gets an error annotation in GitHub Actions.')
   args = parser.parse_args()
   # The report contains emoji; do not depend on the console code page (cp1252 on Windows).
   sys.stdout.reconfigure(encoding='utf-8', errors='replace')
@@ -295,7 +309,7 @@ def _main():
   ec._regroup(assertions_by_test)
   ec._join(tests, reports_by_test, assertions_by_test)
 
-  markdown = _build_markdown(tests, reports_by_test, assertions_by_test)
+  markdown, mismatches = _build_markdown(tests, reports_by_test, assertions_by_test)
   (output_dirpath / 'event_check.md').write_text(markdown + '\n', encoding='utf-8')
   _write_csv(output_dirpath / 'event_check.csv', tests, reports_by_test, assertions_by_test, unparsed)
 
@@ -306,6 +320,14 @@ def _main():
 
   print(markdown)
   print(f'Wrote {output_dirpath / "event_check.md"} and {output_dirpath / "event_check.csv"}')
+
+  if mismatches and args.fail_on_mismatch:
+    in_actions = bool(os.environ.get('GITHUB_ACTIONS'))
+    for test_id, in_cpp, in_log in mismatches:
+      text = f'{test_id}: {in_log} event(s) in the log, {in_cpp} checked by the cpp'
+      print(f'::error title=Event check::{text}' if in_actions else f'Error: {text}', flush=True)
+    print(f'{len(mismatches)} test(s) where the events in the cpp and the log differ', flush=True)
+    return 1
   return 0
 
 
