@@ -160,8 +160,6 @@ TEST_F(IfSpecifyModportTerminalsTest, ParallelPathWithDelays5And6) {
 }
 
 TEST_F(IfSpecifyModportTerminalsTest, DataPathPolarityIsPositive) {
-  GTEST_SKIP() << "HLC leaves vpiDataPolarity vpiUnknown for '+:'; should be vpiPositive per IEEE "
-                  "1800-2023 Sec 30.4.4.2. Fix pending.";
   // Line 31: "+:" gives the data path positive polarity (Sec 30.4.4.2, vpiDataPolarity).
   const hldb::ModPath *const path = getPath();
   ASSERT_NE(path, nullptr);

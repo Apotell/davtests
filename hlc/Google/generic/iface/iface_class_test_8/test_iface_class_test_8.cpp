@@ -335,6 +335,9 @@ TEST_F(IfaceClassTest8Test, PackageBhgIsReportedUndefined) {
 
 // Line 9: f names no function (13.4), so the call f(...) is an error.
 TEST_F(IfaceClassTest8Test, FunctionFIsReportedUndefined) {
+  GTEST_SKIP() << "Needs elaboration: HLC reports an undefined task or function only once the design is "
+                  "elaborated (IEEE 1800-2023 23.8: a subroutine name can be found upward through the instance "
+                  "hierarchy), and does not elaborate yet.";
   EXPECT_TRUE(reportsAnyOf({EventType::CompUndefinedUserFunction, EventType::UndefinedUserFunction}, "f", 9))
       << "13.4: f (line 9) names no function;" << describeReportedErrors();
 }

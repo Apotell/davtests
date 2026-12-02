@@ -612,7 +612,7 @@ Design name:unnamed:
             vpiParent: Variable name:v8
             vpiName: w_if
             vpiFullName: top.v8.w_if
-            vpiActual: InterfaceTypespec name:w_if #(.W(16))
+            vpiActual: InterfaceTypespec name:w_if
         Variable name:v4 start:42:25 end:42:27:
           vpiParent: Module name:top
           vpiName: v4
@@ -624,8 +624,11 @@ Design name:unnamed:
             vpiName: w_if
             vpiFullName: top.v4.w_if
             vpiActual: InterfaceTypespec name:w_if #(.W(4))
-      vpiTypespec (2 items):
+      vpiTypespec (5 items):
         InterfaceTypespec name:w_if #(.W(16)):
+        InterfaceTypespec name:w_if #(.W(4)):
+        InterfaceTypespec name:w_if #(.W(16)):
+        InterfaceTypespec name:w_if:
         InterfaceTypespec name:w_if #(.W(4)):
       vpiDefName: top
       vpiDefNetType: wire (1)
@@ -787,7 +790,7 @@ Design name:unnamed:
             vpiParent: RefInstance name:u8
             vpiName: w_if
             vpiFullName: top.u8.w_if
-            vpiActual: InterfaceTypespec name:w_if #(.W(16))
+            vpiActual: InterfaceTypespec name:w_if
         RefInstance name:u4 start:36:17 end:36:19:
           vpiParent: Module name:top
           vpiName: u4
@@ -796,7 +799,7 @@ Design name:unnamed:
             vpiName: w_if #(.W(4))
             vpiFullName: top.u4.w_if #(.W(4))
             vpiActual: InterfaceTypespec name:w_if #(.W(4))
-  vpiTypespec (11 items):
+  vpiTypespec (15 items):
     InterfaceTypespec name:w_if:
       vpiParent: Design name:unnamed
       vpiName Identifier name:w_if start:29:11 end:29:15:
@@ -814,13 +817,16 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
     VoidTypespec:
       vpiParent: Design name:unnamed
-    IntTypespec:
+    LongIntTypespec:
       vpiParent: Design name:unnamed
+      vpiSigned: true
     RealTypespec:
       vpiParent: Design name:unnamed
     ShortRealTypespec:
       vpiParent: Design name:unnamed
     TimeTypespec:
+      vpiParent: Design name:unnamed
+    IntTypespec:
       vpiParent: Design name:unnamed
     InterfaceTypespec name:w_if #(.W(16)) start:34:3 end:34:13:
       vpiParent: Design name:unnamed
@@ -835,6 +841,30 @@ Design name:unnamed:
             vpiFullName: w_if #(.W(16)).W
             vpiActual: Parameter name:W
           vpiRhs Constant start:34:10 end:34:12:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "16"
+            vpiValue: 16
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: w_if #(.W(16))
+              vpiActual: IntTypespec
+      vpiInterface: Interface name:w_if #(.W(16))
+    InterfaceTypespec name:w_if #(.W(16)) start:38:11 end:38:21:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:w_if #(.W(16)):
+      vpiDefName: w_if
+      vpiVirtual: true
+      vpiParamAssign (1 items):
+        ParamAssign start:38:18 end:38:20:
+          vpiParent: InterfaceTypespec name:w_if #(.W(16))
+          vpiLhs RefObj name:W start:29:32 end:29:33:
+            vpiParent: ParamAssign
+            vpiName: W
+            vpiFullName: w_if #(.W(16)).W
+            vpiActual: Parameter name:W
+          vpiRhs Constant start:38:18 end:38:20:
             vpiParent: ParamAssign
             vpiConstType: int (7)
             vpiSize: 32
@@ -869,6 +899,37 @@ Design name:unnamed:
               vpiFullName: w_if #(.W(4))
               vpiActual: IntTypespec
       vpiInterface: Interface name:w_if #(.W(4))
+    InterfaceTypespec name:w_if #(.W(4)) start:42:11 end:42:24:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:w_if #(.W(4)):
+      vpiDefName: w_if
+      vpiVirtual: true
+      vpiParamAssign (1 items):
+        ParamAssign start:42:18 end:42:23:
+          vpiParent: InterfaceTypespec name:w_if #(.W(4))
+          vpiConnByName: true
+          vpiLhs RefObj name:W start:42:19 end:42:20:
+            vpiParent: ParamAssign
+            vpiName: W
+            vpiFullName: w_if #(.W(4)).W
+            vpiActual: Parameter name:W
+          vpiRhs Constant start:42:21 end:42:22:
+            vpiParent: ParamAssign
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "4"
+            vpiValue: 4
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: w_if #(.W(4))
+              vpiActual: IntTypespec
+      vpiInterface: Interface name:w_if #(.W(4))
+    InterfaceTypespec name:w_if start:40:11 end:40:15:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:w_if:
+      vpiDefName: w_if
+      vpiVirtual: true
+      vpiInterface: Interface name:w_if #(.W(8))
   vpiLibrary (1 items):
     Library name:work:
       vpiParent: Design name:unnamed
@@ -892,25 +953,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-25/25.9--if_virtual_parameterized/mounts.json
 
 
-{'result': {'coverage': 97.83,
+{'result': {'coverage': 99.38,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/25.9--if_virtual_parameterized.sv': {'post_len': 7,
+            'files': {'$Output/lib/work/25.9--if_virtual_parameterized.sv': {'post_len': 2,
                                                                              'pre_len': 323}},
-            'post_len': 7,
+            'post_len': 2,
             'pre_len': 323,
             'test_name': 'Google/chapter-25/25.9--if_virtual_parameterized'}}
 
 +----------------------------------------------------+----------+-----------+
 | INPUT                                              |   PRELEN |   POSTLEN |
 +====================================================+==========+===========+
-| $Output/lib/work/25.9--if_virtual_parameterized.sv |      323 |         7 |
+| $Output/lib/work/25.9--if_virtual_parameterized.sv |      323 |         2 |
 +====================================================+==========+===========+
-|                                                    |      323 |         7 |
+|                                                    |      323 |         2 |
 +----------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 97.83
+[COVERAGE] : 99.38
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -920,12 +981,12 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-25/25.9--if_virtual_parameterized/
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
-Constant                            26      26       3         3
+Constant                            28      28       3         3
 Operation                            3       0       0         3
-RefObj                              19      16       0         3
-RefTypespec                        639     639       3         3
+RefObj                              21      18       0         3
+RefTypespec                        666     666       3         3
 ----------------------------------------------------------------
-Others                            1286    1286       0         0
+Others                            1354    1354       0         0
 ----------------------------------------------------------------
-                                  1973    1967       6        12
+                                  2072    2066       6        12
 ===================== END REDUCTION RESULT =====================

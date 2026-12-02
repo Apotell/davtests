@@ -48,11 +48,13 @@
 //   - the function body is a Begin block with 2 statements: a plain
 //     Assignment ("a = a - 1;") followed by a ForStmt
 //   - the ForStmt's condition is a binary "a > 0" Operation (vpiGtOp)
+//   - the undeclared identifier "prodWidth" in the parameter expression of
+//     the "countLeadingZeros" instantiation is reported where it is used
+//     (ReportsUndefinedVariables)
 //
 // What is NOT checked and why: the module instantiation of the unresolved
-// "countLeadingZeros" module and the undeclared identifier "prodWidth" used
-// in its parameter expression are unrelated to the function-definition
-// construct under test here and are left unchecked (no .log file was
+// "countLeadingZeros" module is unrelated to the function-definition
+// construct under test here and is left unchecked (no .log file was
 // consulted to decide this).
 
 #include <hlc/Common/Session.h>
@@ -174,6 +176,13 @@ TEST_F(FuncDefTest, ForStmtConditionIsGreaterThanOperation) {
 TEST_F(FuncDefTest, ConnectionsToUndefinedModuleHaveUnnamedPorts) {
   EXPECT_NE(findEvent(EventType::LintInvalidName), nullptr)
       << "the ordered connections of 'countLeadingZeros_notCDom' to the undefined module have no port";
+}
+
+// IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
+// continuous assignment or appears in a port connection. Any other use of a name declared nowhere in
+// scope is an error, here reported as CompUndefinedVariable at each use.
+TEST_F(FuncDefTest, ReportsUndefinedVariables) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "prodWidth", 13, 30), nullptr);
 }
 
 }  // namespace hlc

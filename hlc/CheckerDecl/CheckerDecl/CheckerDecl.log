@@ -2841,7 +2841,7 @@ Design name:unnamed:
               vpiParent: CheckerDecl name:C3_DataDecl
               vpiName: r_state
               vpiFullName: C3_DataDecl.r_state
-              vpiRandType: (1)
+              vpiRandType: rand (2)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:46:11 end:46:16:
                 vpiParent: Variable name:r_state
@@ -3706,31 +3706,32 @@ Design name:unnamed:
             vpiActual: Library name:work
           vpiCell: C8_ClockingDefault
           vpiUnit: Unit
-          vpiClockingBlock (1 items):
-            ClockingBlock name:cb start:156:5 end:158:16:
-              vpiParent: CheckerDecl name:C8_ClockingDefault
-              vpiName Identifier name:cb start:156:14 end:156:16:
-              vpiFullName: C8_ClockingDefault.cb
-              vpiClockingEvent EventControl start:156:17 end:156:31:
+          vpiDefaultClocking ClockingBlock name:cb start:156:5 end:158:16:
+            vpiParent: CheckerDecl name:C8_ClockingDefault
+            vpiName Identifier name:cb start:156:14 end:156:16:
+            vpiFullName: C8_ClockingDefault.cb
+            vpiClockingEvent EventControl start:156:17 end:156:31:
+              vpiParent: ClockingBlock name:cb
+              vpiCondition Operation start:156:19 end:156:30:
+                vpiParent: EventControl
+                vpiOpType: posedge (39)
+                vpiOperand (1 items):
+                  RefObj name:clk start:156:27 end:156:30:
+                    vpiParent: Operation
+                    vpiName: clk
+                    vpiFullName: C8_ClockingDefault.cb.clk
+                    vpiActual: CheckerPort name:clk
+            vpiClockingIODecl (2 items):
+              ClockingIODecl name:a start:157:15 end:157:16:
                 vpiParent: ClockingBlock name:cb
-                vpiCondition Operation start:156:19 end:156:30:
-                  vpiParent: EventControl
-                  vpiOpType: posedge (39)
-                  vpiOperand (1 items):
-                    RefObj name:clk start:156:27 end:156:30:
-                      vpiParent: Operation
-                      vpiName: clk
-                      vpiFullName: C8_ClockingDefault.cb.clk
-                      vpiActual: CheckerPort name:clk
-              vpiClockingIODecl (2 items):
-                ClockingIODecl name:a start:157:15 end:157:16:
-                  vpiParent: ClockingBlock name:cb
-                  vpiName Identifier name:a:
-                  vpiDirection: input (1)
-                ClockingIODecl name:b start:157:18 end:157:19:
-                  vpiParent: ClockingBlock name:cb
-                  vpiName Identifier name:b:
-                  vpiDirection: input (1)
+                vpiName Identifier name:a:
+                vpiDirection: input (1)
+              ClockingIODecl name:b start:157:18 end:157:19:
+                vpiParent: ClockingBlock name:cb
+                vpiName Identifier name:b:
+                vpiDirection: input (1)
+          vpiClockingBlock (1 items):
+            ClockingBlock name:cb:
           vpiPort (4 items):
             CheckerPort name:clk start:150:5 end:150:20:
               vpiParent: CheckerDecl name:C8_ClockingDefault

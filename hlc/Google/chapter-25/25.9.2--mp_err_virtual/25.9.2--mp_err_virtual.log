@@ -312,7 +312,7 @@ AST_DEBUG_END
 [INF:CM5028] Using global timescale: "1ns/1ns".
 [NTE:EL6904] $Source01/25.9.2--mp_err_virtual.sv:42:1: Top level module "top".
 [WRN:DV8514] $Source01/25.9.2--mp_err_virtual.sv:60:14: Failed to bind "hidden".
-[ERR:DL2510] $Source01/25.9.2--mp_err_virtual.sv:49:11: Unknown or undefined type "A_Bus::NOPE".
+[ERR:CP6003] $Source01/25.9.2--mp_err_virtual.sv:49:17: Undefined modport "NOPE" of interface "A_Bus".
 [ERR:CP5976] $Source01/25.9.2--mp_err_virtual.sv:54:12: Illegal virtual interface use: v_dut.
 [ERR:CP5976] $Source01/25.9.2--mp_err_virtual.sv:56:15: Illegal virtual interface use: v_tb.
 [ERR:CP5976] $Source01/25.9.2--mp_err_virtual.sv:58:12: Illegal virtual interface use: b.TB.
@@ -366,7 +366,7 @@ Design name:unnamed:
             vpiParent: Variable name:hidden
             vpiFullName: A_Bus.hidden
             vpiActual: LogicTypespec
-      vpiTypespec (3 items):
+      vpiTypespec (5 items):
         LogicTypespec:
           vpiParent: Interface name:A_Bus
           vpiScalar: true
@@ -380,6 +380,20 @@ Design name:unnamed:
           vpiParent: Interface name:A_Bus
           vpiName Identifier name:TB start:34:11 end:34:13:
           vpiDefName: A_Bus
+          vpiModport: Modport name:TB
+          vpiInterface: Interface name:A_Bus
+        InterfaceTypespec name:A_Bus start:46:11 end:46:20:
+          vpiParent: Interface name:A_Bus
+          vpiName Identifier name:A_Bus:
+          vpiDefName: A_Bus
+          vpiVirtual: true
+          vpiModport: Modport name:DUT
+          vpiInterface: Interface name:A_Bus
+        InterfaceTypespec name:A_Bus start:45:11 end:45:19:
+          vpiParent: Interface name:A_Bus
+          vpiName Identifier name:A_Bus:
+          vpiDefName: A_Bus
+          vpiVirtual: true
           vpiModport: Modport name:TB
           vpiInterface: Interface name:A_Bus
       vpiDefName: A_Bus
@@ -543,7 +557,7 @@ Design name:unnamed:
                 vpiName: TB
                 vpiFullName: top.v_tb.A_Bus::TB.TB
                 vpiActual: InterfaceTypespec name:TB
-            vpiActual: InterfaceTypespec name:TB
+            vpiActual: InterfaceTypespec name:A_Bus
         Variable name:v_dut start:46:21 end:46:26:
           vpiParent: Module name:top
           vpiName: v_dut
@@ -565,7 +579,7 @@ Design name:unnamed:
                 vpiName: DUT
                 vpiFullName: top.v_dut.A_Bus::DUT.DUT
                 vpiActual: InterfaceTypespec name:DUT
-            vpiActual: InterfaceTypespec name:DUT
+            vpiActual: InterfaceTypespec name:A_Bus
         Variable name:v_plain start:47:21 end:47:28:
           vpiParent: Module name:top
           vpiName: v_plain
@@ -597,6 +611,7 @@ Design name:unnamed:
                 vpiParent: RefTypespec name:A_Bus::NOPE
                 vpiName: NOPE
                 vpiFullName: top.v_bad.A_Bus::NOPE.NOPE
+            vpiActual: InterfaceTypespec name:A_Bus
         Variable name:y start:50:9 end:50:10:
           vpiParent: Module name:top
           vpiName: y
@@ -607,7 +622,10 @@ Design name:unnamed:
             vpiParent: Variable name:y
             vpiFullName: top.y
             vpiActual: LogicTypespec
-      vpiTypespec (1 items):
+      vpiTypespec (4 items):
+        InterfaceTypespec name:A_Bus:
+        InterfaceTypespec name:A_Bus:
+        InterfaceTypespec name:A_Bus:
         LogicTypespec:
           vpiParent: Module name:top
           vpiScalar: true
@@ -740,7 +758,7 @@ Design name:unnamed:
             vpiName: B_Bus
             vpiFullName: top.b.B_Bus
             vpiActual: InterfaceTypespec name:B_Bus
-  vpiTypespec (10 items):
+  vpiTypespec (12 items):
     InterfaceTypespec name:A_Bus:
       vpiParent: Design name:unnamed
       vpiName Identifier name:A_Bus start:31:11 end:31:16:
@@ -763,14 +781,23 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
     StringTypespec:
       vpiParent: Design name:unnamed
-    IntTypespec:
+    LongIntTypespec:
       vpiParent: Design name:unnamed
+      vpiSigned: true
     RealTypespec:
       vpiParent: Design name:unnamed
     ShortRealTypespec:
       vpiParent: Design name:unnamed
     TimeTypespec:
       vpiParent: Design name:unnamed
+    IntTypespec:
+      vpiParent: Design name:unnamed
+    InterfaceTypespec name:A_Bus start:47:11 end:47:16:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:A_Bus:
+      vpiDefName: A_Bus
+      vpiVirtual: true
+      vpiInterface: Interface name:A_Bus
   vpiLibrary (1 items):
     Library name:work:
       vpiParent: Design name:unnamed
@@ -823,7 +850,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-25/25.9.2--mp_err_virtual/design.h
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1954    1954       0         0
+Others                            2045    2045       0         0
 ----------------------------------------------------------------
-                                  1954    1954       0         0
+                                  2045    2045       0         0
 ===================== END REDUCTION RESULT =====================

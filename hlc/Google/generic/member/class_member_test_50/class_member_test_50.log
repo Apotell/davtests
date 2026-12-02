@@ -88,12 +88,11 @@ n<$Source01/class_member_test_50.sv> u<75> t<Top_level_rule> c<1> l<6:1> el<10:9
                         n<blinterface> u<61> t<SIMPLE_IDENTIFIER> p<62> l<9:44> el<9:55>
             n<> u<69> t<ENDCLASS> p<70> l<10:1> el<10:9>
 AST_DEBUG_END
-[WRN:DV8514] $Source01/class_member_test_50.sv:7:9: Failed to bind "hinterface".
 [WRN:DV8514] $Source01/class_member_test_50.sv:8:28: Failed to bind "J".
 [WRN:DV8514] $Source01/class_member_test_50.sv:8:30: Failed to bind "K".
 [WRN:DV8514] $Source01/class_member_test_50.sv:9:24: Failed to bind "N".
 [WRN:DV8514] $Source01/class_member_test_50.sv:9:26: Failed to bind "N".
-[ERR:DL2510] $Source01/class_member_test_50.sv:7:9: Unknown or undefined type "hinterface::some_mod_port".
+[ERR:CP5809] $Source01/class_member_test_50.sv:7:9: Undefined interface "hinterface".
 [ERR:CP5809] $Source01/class_member_test_50.sv:8:19: Undefined interface "foo_if".
 [ERR:CP5809] $Source01/class_member_test_50.sv:9:9: Undefined interface "disinterface".
 [ERR:CP5828] $Source01/class_member_test_50.sv:8:28: Undefined variable "J".
@@ -144,6 +143,7 @@ Design name:unnamed:
                     vpiParent: RefTypespec name:hinterface::some_mod_port
                     vpiName: some_mod_port
                     vpiFullName: myclass::winterface::hinterface::some_mod_port::some_mod_port
+                vpiActual: InterfaceTypespec name:some_mod_port
             Variable name:bar_if start:8:33 end:8:39:
               vpiParent: ClassDefn name:myclass
               vpiName: bar_if
@@ -180,7 +180,12 @@ Design name:unnamed:
                 vpiName: disinterface
                 vpiFullName: myclass::blinterface::disinterface
                 vpiActual: InterfaceTypespec name:disinterface
-          vpiTypespec (2 items):
+          vpiTypespec (3 items):
+            InterfaceTypespec name:some_mod_port start:7:9 end:7:33:
+              vpiParent: ClassDefn name:myclass
+              vpiName Identifier name:some_mod_port:
+              vpiDefName: hinterface
+              vpiVirtual: true
             InterfaceTypespec name:foo_if start:8:19 end:8:32:
               vpiParent: ClassDefn name:myclass
               vpiName Identifier name:foo_if:
@@ -233,7 +238,7 @@ Design name:unnamed:
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 6
-[WARNING] : 5
+[WARNING] : 4
 [   NOTE] : 0
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
@@ -277,7 +282,7 @@ COMMAND: ${HLC_DIR}/regression/Google/generic/member/class_member_test_50/design
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                              30      30       0         0
+Others                              32      32       0         0
 ----------------------------------------------------------------
-                                    30      30       0         0
+                                    32      32       0         0
 ===================== END REDUCTION RESULT =====================

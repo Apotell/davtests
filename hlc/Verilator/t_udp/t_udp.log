@@ -1373,13 +1373,6 @@ AST_DEBUG_END
 [INF:CP5806] $Source01/t_udp.v:125:11: Compile udp "udp_dff".
 [INF:CM5028] Using global timescale: "1ns/1ns".
 [NTE:EL6904] $Source01/t_udp.v:6:1: Top level module "t".
-[ERR:CP5979] $Source01/t_udp.v:133:7: Illegal UDP table entry:  1 ? 1 : 1 : 1.
-[ERR:CP5979] $Source01/t_udp.v:134:7: Illegal UDP table entry:  0 1 ? : 0 : 0.
-[ERR:CP5979] $Source01/t_udp.v:136:7: Illegal UDP table entry: b  ? ? : ? : -.
-[ERR:CP5979] $Source01/t_udp.v:138:7: Illegal UDP table entry: b ?  1 : 1 : 1.
-[ERR:CP5979] $Source01/t_udp.v:139:7: Illegal UDP table entry: x 1  1 : 1 : 1.
-[ERR:CP5979] $Source01/t_udp.v:141:7: Illegal UDP table entry: b ? 1  : 0 : 0.
-[ERR:CP5979] $Source01/t_udp.v:142:7: Illegal UDP table entry: x 0 1  : 0 : 0.
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -1531,6 +1524,11 @@ Design name:unnamed:
               vpiParent: Constant
               vpiFullName: udp_mux2
               vpiActual: StringTypespec
+      vpiUdpLibrary RefObj name:work start:100:11 end:100:19:
+        vpiParent: UdpDefn name:udp_mux2
+        vpiName: work
+        vpiFullName: udp_mux2.work
+        vpiActual: Library name:work
     UdpDefn name:udp_latch start:114:1 end:123:13:
       vpiParent: Design name:unnamed
       vpiName Identifier name:udp_latch start:114:11 end:114:20:
@@ -1617,6 +1615,11 @@ Design name:unnamed:
               vpiParent: Constant
               vpiFullName: udp_latch
               vpiActual: StringTypespec
+      vpiUdpLibrary RefObj name:work start:114:11 end:114:20:
+        vpiParent: UdpDefn name:udp_latch
+        vpiName: work
+        vpiFullName: udp_latch.work
+        vpiActual: Library name:work
     UdpDefn name:udp_dff start:125:1 end:144:13:
       vpiParent: Design name:unnamed
       vpiName Identifier name:udp_dff start:125:11 end:125:18:
@@ -1717,8 +1720,8 @@ Design name:unnamed:
             vpiParent: TableEntry
             vpiConstType: string (6)
             vpiSize: 4
-            vpiDecompile: " 1 ? 1 : 1 : 1"
-            vpiValue: "1 ? 1 : 1 : 1"
+            vpiDecompile: "* 1 ? 1 : 1 : 1"
+            vpiValue: "* 1 ? 1 : 1 : 1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
               vpiFullName: udp_dff
@@ -1729,8 +1732,8 @@ Design name:unnamed:
             vpiParent: TableEntry
             vpiConstType: string (6)
             vpiSize: 4
-            vpiDecompile: " 0 1 ? : 0 : 0"
-            vpiValue: "0 1 ? : 0 : 0"
+            vpiDecompile: "* 0 1 ? : 0 : 0"
+            vpiValue: "* 0 1 ? : 0 : 0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
               vpiFullName: udp_dff
@@ -1753,8 +1756,8 @@ Design name:unnamed:
             vpiParent: TableEntry
             vpiConstType: string (6)
             vpiSize: 4
-            vpiDecompile: "b  ? ? : ? : -"
-            vpiValue: "b  ? ? : ? : -"
+            vpiDecompile: "b * ? ? : ? : -"
+            vpiValue: "b * ? ? : ? : -"
             vpiTypespec RefTypespec:
               vpiParent: Constant
               vpiFullName: udp_dff
@@ -1777,8 +1780,8 @@ Design name:unnamed:
             vpiParent: TableEntry
             vpiConstType: string (6)
             vpiSize: 4
-            vpiDecompile: "b ?  1 : 1 : 1"
-            vpiValue: "b ?  1 : 1 : 1"
+            vpiDecompile: "b ? * 1 : 1 : 1"
+            vpiValue: "b ? * 1 : 1 : 1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
               vpiFullName: udp_dff
@@ -1789,8 +1792,8 @@ Design name:unnamed:
             vpiParent: TableEntry
             vpiConstType: string (6)
             vpiSize: 4
-            vpiDecompile: "x 1  1 : 1 : 1"
-            vpiValue: "x 1  1 : 1 : 1"
+            vpiDecompile: "x 1 * 1 : 1 : 1"
+            vpiValue: "x 1 * 1 : 1 : 1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
               vpiFullName: udp_dff
@@ -1813,8 +1816,8 @@ Design name:unnamed:
             vpiParent: TableEntry
             vpiConstType: string (6)
             vpiSize: 4
-            vpiDecompile: "b ? 1  : 0 : 0"
-            vpiValue: "b ? 1  : 0 : 0"
+            vpiDecompile: "b ? 1 * : 0 : 0"
+            vpiValue: "b ? 1 * : 0 : 0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
               vpiFullName: udp_dff
@@ -1825,12 +1828,17 @@ Design name:unnamed:
             vpiParent: TableEntry
             vpiConstType: string (6)
             vpiSize: 4
-            vpiDecompile: "x 0 1  : 0 : 0"
-            vpiValue: "x 0 1  : 0 : 0"
+            vpiDecompile: "x 0 1 * : 0 : 0"
+            vpiValue: "x 0 1 * : 0 : 0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
               vpiFullName: udp_dff
               vpiActual: StringTypespec
+      vpiUdpLibrary RefObj name:work start:125:11 end:125:18:
+        vpiParent: UdpDefn name:udp_dff
+        vpiName: work
+        vpiFullName: udp_dff.work
+        vpiActual: Library name:work
   vpiAllModules (1 items):
     Module name:t file:$Source01/t_udp.v start:6:1 end:98:10:
       vpiParent: Design name:unnamed
@@ -3341,7 +3349,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 7
+[  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 1
 ********************************************************************************
@@ -3387,10 +3395,10 @@ Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 Constant                            82      82       6         6
 Operation                           24      18       0         6
-RefObj                              55      50       0         5
+RefObj                              58      53       0         5
 RefTypespec                         98      98       6         6
 ----------------------------------------------------------------
 Others                             194     194       0         0
 ----------------------------------------------------------------
-                                   453     442      12        23
+                                   456     445      12        23
 ===================== END REDUCTION RESULT =====================

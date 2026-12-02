@@ -656,6 +656,14 @@ _re_string_literal = re.compile(r'^(?:std::string(?:_view)?\s*[({]\s*)?"((?:[^"\
 _re_int_literal = re.compile(r'^(\d+)[uU]?$')
 
 
+_c_escapes = {'n': '\n', 't': '\t', 'r': '\r', '0': '\0'}
+
+
+def _unescape_c_string(text: str) -> str:
+  """The value of a C++ string literal's body: "\\\\p" is the two characters \\p, "\\"" is a quote."""
+  return re.sub(r'\\(.)', lambda m: _c_escapes.get(m.group(1), m.group(1)), text, flags=re.S)
+
+
 def _parse_call_args(args, codes):
   """findEvent(type[, symbol][, line[, col]]) -> (code or None, code_arg, symbol, line, col)"""
   if not args:
@@ -668,7 +676,7 @@ def _parse_call_args(args, codes):
     sm = _re_string_literal.match(rest[0])
     im = _re_int_literal.match(rest[0])
     if sm:
-      symbol = sm.group(1)
+      symbol = _unescape_c_string(sm.group(1))
       rest = rest[1:]
     elif im:
       pass
@@ -1429,7 +1437,7 @@ def _build_unchecked_worklist(tests, reports_by_test):
   return out
 
 
-def _build_event_coverage_json(codes, tests, stats, reports_by_test):
+def _build_event_coverage_json(codes, tests, stats, reports_by_test, assertions_by_test, missing_logs):
   """The figures of summary.md's 'Event codes' table, every code's bucket, and the 'Not checked, per
   cpp' worklist, as data for the dashboards (davdash), which track them across builds."""
   buckets = _Counter(s['bucket'] for s in stats.values() if s['code'] is not None)
@@ -1458,6 +1466,40 @@ def _build_event_coverage_json(codes, tests, stats, reports_by_test):
           'cpp': _cpp_names(test), 'test': test_id, 'severity': r.severity, 'code': r.code,
           'id': f'{r.prefix}{r.number}', 'location': _location(r), 'symbol': r.symbol or '',
         })
+  # Per test (with a cpp, or reporting events): the events of its own files, and how many its cpp
+  # checks -- the 'By test' sheet of report.xlsx. The goal is reported == checked for every test.
+  by_test = []
+  for test_id in sorted(tests, key=str.lower):
+    test = tests[test_id]
+    status, main, checked, _, _ = _test_status(test, reports_by_test, assertions_by_test, missing_logs)
+    if test.cpp_filepaths or main:
+      by_test.append({
+        'test': test_id, 'cpp': _cpp_names(test), 'status': status,
+        'reported': len(main), 'checked': len(checked),
+      })
+  # Per test with a cpp, every event either side knows of: each reported event (inLog), whether its
+  # cpp checks it (inCpp), and each event the cpp expects that the log does not report.
+  events = []
+  for test_id in sorted(tests, key=str.lower):
+    test = tests[test_id]
+    if not test.cpp_filepaths:
+      continue
+    for r in reports_by_test.get(test_id, []):
+      if r.scope == 'local' and r.severity in _main_severities:
+        events.append({
+          'test': test_id, 'severity': r.severity, 'code': r.code, 'id': f'{r.prefix}{r.number}',
+          'location': _location(r), 'symbol': r.symbol or '', 'status': r.status,
+          'inLog': True, 'inCpp': r.status == 'Checked',
+        })
+    for a in assertions_by_test.get(test_id, []):
+      if a.status in ('Pending', 'Broken'):
+        code = codes.get(a.code)
+        location = f'{a.line}:{a.col}' if a.line and a.col else (str(a.line) if a.line else '')
+        events.append({
+          'test': test_id, 'severity': code.severity if code else '', 'code': a.code, 'id': '',
+          'location': location, 'symbol': a.symbol or '', 'status': a.status,
+          'inLog': False, 'inCpp': True, 'cppLine': f'{Path(a.cpp_filepath).name}:{a.cpp_line}',
+        })
   return {
     'version': 1,
     'codes': {
@@ -1470,8 +1512,64 @@ def _build_event_coverage_json(codes, tests, stats, reports_by_test):
       'dead': buckets['Dead'],
     },
     'byCode': by_code,
+    'byTest': by_test,
+    'events': events,
     'notChecked': not_checked,
   }
+
+
+def _gtests(cpp_filepath) -> list[dict]:
+  """The TEST/TEST_F/TEST_P cases of a test_*.cpp, in file order, with whether each is skipped
+  (DISABLED_, a fixture whose SetUp skips, or GTEST_SKIP as its first statement)."""
+  text = Path(cpp_filepath).read_text(encoding='utf-8', errors='replace')
+  code, masked = _mask_cpp(text)
+  regions = _find_regions(masked)
+  fixture_skipped = set()
+  for region in regions:
+    if region.kind == 'function' and region.name in ('SetUpTestSuite', 'SetUp', 'SetUpTestCase') \
+        and _first_statement_is_skip(code, region):
+      cls = _innermost(regions, region.start, ('class',))
+      if cls:
+        fixture_skipped.add(cls.name)
+  out = []
+  for region in regions:
+    if region.kind != 'test':
+      continue
+    name = region.name.split('.', 1)[-1]
+    skipped = (region.fixture in fixture_skipped or name.startswith('DISABLED_')
+               or region.fixture.startswith('DISABLED_') or _first_statement_is_skip(code, region))
+    out.append({'name': region.name, 'skipped': skipped})
+  return out
+
+
+def _build_unit_tests_json(test_dirpath, tests, blacklisted, assertions_by_test):
+  """Every test with a test_*.cpp (blacklisted ones too, flagged, without checks): its cpp files,
+  their gtest cases, and the findEvent() checks made on its log. Tests not listed have no cpp.
+  Checks on ignored codes are not listed (they are dropped before the join)."""
+  def rel(p):
+    try:
+      return Path(p).resolve().relative_to(test_dirpath).as_posix()
+    except ValueError:
+      return Path(p).name
+
+  cpps = {}
+  out = {}
+  for test_id, test in sorted({**tests, **blacklisted}.items(), key=lambda kv: kv[0].lower()):
+    if not test.cpp_filepaths:
+      continue
+    for cpp in test.cpp_filepaths:
+      if rel(cpp) not in cpps:
+        cpps[rel(cpp)] = _gtests(cpp)
+    checks = []
+    for a in sorted(assertions_by_test.get(test_id, []), key=lambda a: (a.cpp_filepath, a.cpp_line)):
+      checks.append({
+        'gtest': a.test_name, 'cpp': rel(a.cpp_filepath), 'cppLine': a.cpp_line, 'code': a.code,
+        'symbol': a.symbol or '', 'line': a.line, 'col': a.col, 'polarity': a.polarity,
+        'skipped': a.skipped, 'status': a.status,
+      })
+    out[test_id] = {'cpps': [rel(c) for c in test.cpp_filepaths], 'blacklisted': test_id in blacklisted,
+                    'checks': checks}
+  return {'cpps': cpps, 'tests': out}
 
 
 def _shown_severities(codes, ignored=()):
@@ -1776,9 +1874,11 @@ def _main():
   # applied once the logs and checks are in (_drop_blacklisted_files).
   test_patterns, file_patterns = (_load_blacklist(Path(args.blacklist_file)) if args.blacklist_file else ([], []))
   blacklisted_tests = {p: sorted(t for t in tests if fnmatch.fnmatchcase(t, p)) for p in test_patterns}
+  blacklisted_cases = {}   # still listed in event_coverage.json's unitTests, without checks
   for test_ids in blacklisted_tests.values():
     for test_id in test_ids:
-      tests.pop(test_id, None)
+      if test_id in tests:
+        blacklisted_cases[test_id] = tests.pop(test_id)
   for p, test_ids in blacklisted_tests.items():
     if not test_ids:
       print(f'Warning: blacklisted test {p} matches no test', flush=True)
@@ -1846,7 +1946,10 @@ def _main():
                                             assertions_by_test, unparsed, missing_logs, build_info,
                                             coverage_by_test, ignored_listed, blacklist_rows)
   (output_dirpath / 'summary.md').write_text(summary_md + '\n', encoding='utf-8')
-  event_coverage_json = _build_event_coverage_json(codes, tests, stats, reports_by_test)
+  event_coverage_json = _build_event_coverage_json(codes, tests, stats, reports_by_test, assertions_by_test,
+                                                   missing_logs)
+  _link_cpp(test_dirpath, blacklisted_cases)
+  event_coverage_json['unitTests'] = _build_unit_tests_json(test_dirpath, tests, blacklisted_cases, assertions_by_test)
   (output_dirpath / 'event_coverage.json').write_text(json.dumps(event_coverage_json, indent=1) + '\n', encoding='utf-8')
   _write_xlsx(output_dirpath / 'report.xlsx', codes, tests, stats, reports_by_test, assertions_by_test,
               unparsed, missing_logs, summary_rows, blacklist_rows)
