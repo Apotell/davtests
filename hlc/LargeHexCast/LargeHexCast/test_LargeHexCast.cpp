@@ -68,11 +68,11 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/range.h>
@@ -222,19 +222,11 @@ TEST_F(LargeHexCastTest, ModuleKmacEntropyImportsPackage) {
   const hldb::Module *const m = hldb::findByDefName<hldb::Module>("kmac_entropy", m_design->getAllModules());
   ASSERT_NE(m, nullptr);
   EXPECT_EQ(m->getEndLabel(), "kmac_entropy");
-  const hldb::ImportTypespec *imp = nullptr;
-  if (m->getTypespecs() != nullptr) {
-    for (const hldb::Typespec *const ts : *m->getTypespecs()) {
-      if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) {
-        imp = it;
-        break;
-      }
-    }
-  }
-  ASSERT_NE(imp, nullptr) << "26.3: 'import kmac_pkg::*;'";
-  EXPECT_EQ(imp->getName(), "kmac_pkg");
-  ASSERT_NE(imp->getItem(), nullptr);
-  EXPECT_EQ(imp->getItem()->getDecompile(), "*") << "wildcard import";
+  ASSERT_NE(m->getPackageImports(), nullptr) << "26.3: 'import kmac_pkg::*;'";
+  ASSERT_EQ(m->getPackageImports()->size(), 1u) << "exactly one package import is written";
+  const hldb::PackageImport *const imp = m->getPackageImports()->at(0);
+  EXPECT_EQ(imp->getName(), std::string_view("kmac_pkg"));
+  EXPECT_EQ(imp->getItem(), std::string_view("*")) << "wildcard import";
 }
 
 }  // namespace hlc

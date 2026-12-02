@@ -118,9 +118,9 @@
 //
 // Model convention: an unelaborated instance refers, through its
 // RefTypespec, to a ModuleTypespec that names the instantiated module and
-// holds the instance's parameter overrides; a package import is held as an
-// ImportTypespec among the importing module's typespecs. The tests read the
-// overrides and the import there.
+// holds the instance's parameter overrides; a package import is held as a
+// PackageImport among the importing module's package imports. The tests read
+// the overrides and the import there.
 //
 // What is NOT checked, and why:
 //   - The vpiConstType of the literals 1, 2, 5, 7 and 8. The VPI header in
@@ -139,12 +139,12 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/int_typespec.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
@@ -373,16 +373,13 @@ TEST_F(ParamScopeTest, LowerDefaultIsValueTempPlusTwo) {
 TEST_F(ParamScopeTest, LowerImportsAllOfFooPkg) {
   const hldb::Module *const m = getModule("lower");
   ASSERT_NE(m, nullptr);
-  std::vector<const hldb::ImportTypespec *> imports;
-  if (m->getTypespecs() != nullptr) {
-    for (const hldb::Typespec *const ts : *m->getTypespecs()) {
-      if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) imports.emplace_back(it);
-    }
+  std::vector<const hldb::PackageImport *> imports;
+  if (m->getPackageImports() != nullptr) {
+    for (const hldb::PackageImport *const imp : *m->getPackageImports()) imports.emplace_back(imp);
   }
   ASSERT_EQ(imports.size(), 1u) << "lower writes exactly one import";
   EXPECT_EQ(imports[0]->getName(), "foo_pkg");
-  ASSERT_NE(imports[0]->getItem(), nullptr);
-  EXPECT_EQ(imports[0]->getItem()->getDecompile(), "*") << "26.3: a wildcard import";
+  EXPECT_EQ(imports[0]->getItem(), std::string_view("*")) << "26.3: a wildcard import";
 }
 
 TEST_F(ParamScopeTest, LowerInstantiatesBottomOnce) {

@@ -125,8 +125,8 @@
 //     constructor instead (a self-reference); end label
 //     "uvm_report_object"
 //   - module "m" (declared with an ANSI, genuinely-empty port list):
-//     imports "test_pkg::*" (an ImportTypespec named "test_pkg" in the
-//     module's own typespecs); has exactly 1 Module-level Variable
+//     imports "test_pkg::*" (a wildcard PackageImport named "test_pkg"
+//     in the module's package imports); has exactly 1 Module-level Variable
 //     ("u0", NOT a Net -- see the structural note above) whose typespec
 //     resolves to uvm_object's ClassDefn; has zero Nets
 //   - the initial process is a NAMED block ("begin : test ... end :
@@ -177,12 +177,12 @@
 #include <hldb/extends.h>
 #include <hldb/function.h>
 #include <hldb/identifier.h>
-#include <hldb/import_typespec.h>
 #include <hldb/initial.h>
 #include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
@@ -477,11 +477,10 @@ TEST_F(ClassSuperDefaultNewTest, ModuleMExists) { EXPECT_NE(getModuleM(), nullpt
 TEST_F(ClassSuperDefaultNewTest, ModuleMImportsTestPkg) {
   const hldb::Module *const m = getModuleM();
   ASSERT_NE(m, nullptr);
-  ASSERT_NE(m->getTypespecs(), nullptr);
-  ASSERT_GT(m->getTypespecs()->size(), 0u);
-  const hldb::ImportTypespec *const imp = any_cast<hldb::ImportTypespec>(m->getTypespecs()->at(0));
-  ASSERT_NE(imp, nullptr) << "'import test_pkg::*;' should attach an ImportTypespec";
-  EXPECT_EQ(imp->getName(), "test_pkg");
+  const hldb::PackageImport *const imp = hldb::findByName<hldb::PackageImport>("test_pkg", m->getPackageImports());
+  ASSERT_NE(imp, nullptr) << "'import test_pkg::*;' should be recorded as a package import of module m";
+  EXPECT_EQ(imp->getName(), std::string_view("test_pkg"));
+  EXPECT_EQ(imp->getItem(), std::string_view("*")) << "26.3: a wildcard import";
 }
 
 // THE structural note of this file: because module "m" uses an ANSI

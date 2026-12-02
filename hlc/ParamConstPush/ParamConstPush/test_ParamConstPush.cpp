@@ -88,11 +88,11 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
@@ -275,16 +275,13 @@ TEST_F(ParamConstPushTest, EmptyParameterPortListDeclaresNoParameter) {
 TEST_F(ParamConstPushTest, TopHeaderImportsAllOfErrorPkg) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
-  std::vector<const hldb::ImportTypespec *> imports;
-  if (top->getTypespecs() != nullptr) {
-    for (const hldb::Typespec *const ts : *top->getTypespecs()) {
-      if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) imports.emplace_back(it);
-    }
+  std::vector<const hldb::PackageImport *> imports;
+  if (top->getPackageImports() != nullptr) {
+    for (const hldb::PackageImport *const imp : *top->getPackageImports()) imports.emplace_back(imp);
   }
   ASSERT_EQ(imports.size(), 1u) << "26.4: top's header writes exactly one import";
   EXPECT_EQ(imports[0]->getName(), "error_pkg");
-  ASSERT_NE(imports[0]->getItem(), nullptr);
-  EXPECT_EQ(imports[0]->getItem()->getDecompile(), "*") << "26.3: a wildcard import";
+  EXPECT_EQ(imports[0]->getItem(), std::string_view("*")) << "26.3: a wildcard import";
 }
 
 // ---------------------------------------------------------------------------

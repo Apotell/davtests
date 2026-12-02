@@ -74,10 +74,10 @@
 #include <hldb/constant.h>
 #include <hldb/cont_assign.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/part_select.h>
 #include <hldb/range.h>
 #include <hldb/ref_obj.h>
@@ -130,11 +130,10 @@ class PartSelectHierPathTest : public Test {
 TEST_F(PartSelectHierPathTest, TopImportsSwervTypes) {
   const hldb::Module *const m = getTop();
   ASSERT_NE(m, nullptr);
-  const hldb::ImportTypespec *const imp = hldb::findByName<hldb::ImportTypespec>("swerv_types", m->getTypespecs());
+  const hldb::PackageImport *const imp =
+      hldb::findByName<hldb::PackageImport>("swerv_types", m->getPackageImports());
   ASSERT_NE(imp, nullptr) << "26.3: 'import swerv_types::*'";
-  const hldb::Constant *const item = imp->getItem<hldb::Constant>();
-  ASSERT_NE(item, nullptr);
-  EXPECT_EQ(item->getDecompile(), "*") << "26.3: a wildcard import";
+  EXPECT_EQ(imp->getItem(), std::string_view("*")) << "26.3: a wildcard import";
 }
 
 TEST_F(PartSelectHierPathTest, TracePktTHasTwoMembers) {

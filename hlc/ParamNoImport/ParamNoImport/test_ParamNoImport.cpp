@@ -101,12 +101,12 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
@@ -332,12 +332,7 @@ TEST_F(ParamNoImportTest, DefaultIsPatternOfSlowClkValTwoBOne0) {
 TEST_F(ParamNoImportTest, DutRecordsNoImport) {
   const hldb::Module *const dut = getModule("dut");
   ASSERT_NE(dut, nullptr) << "module 'dut' not found";
-  size_t imports = 0;
-  if (dut->getTypespecs() != nullptr) {
-    for (const hldb::Typespec *const ts : *dut->getTypespecs()) {
-      if (any_cast<hldb::ImportTypespec>(ts) != nullptr) ++imports;
-    }
-  }
+  const size_t imports = (dut->getPackageImports() == nullptr) ? 0u : dut->getPackageImports()->size();
   EXPECT_EQ(imports, 0u) << "5.4: '//import pkg::*;' is a one-line comment";
 }
 

@@ -171,7 +171,6 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/int_typespec.h>
 #include <hldb/integer_typespec.h>
 #include <hldb/logic_typespec.h>
@@ -179,6 +178,7 @@
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
@@ -429,16 +429,13 @@ TEST_F(ParamRefTest, DmEndLabelIsDm) {
 TEST_F(ParamRefTest, TopEarlgreyImportsAllOfTlMainPkg) {
   const hldb::Module *const m = getModule("top_earlgrey");
   ASSERT_NE(m, nullptr) << "module 'top_earlgrey' not found";
-  std::vector<const hldb::ImportTypespec *> imports;
-  if (m->getTypespecs() != nullptr) {
-    for (const hldb::Typespec *const ts : *m->getTypespecs()) {
-      if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) imports.emplace_back(it);
-    }
+  std::vector<const hldb::PackageImport *> imports;
+  if (m->getPackageImports() != nullptr) {
+    for (const hldb::PackageImport *const imp : *m->getPackageImports()) imports.emplace_back(imp);
   }
   ASSERT_EQ(imports.size(), 1u) << "top_earlgrey writes exactly one import";
   EXPECT_EQ(imports[0]->getName(), "tl_main_pkg");
-  ASSERT_NE(imports[0]->getItem(), nullptr);
-  EXPECT_EQ(imports[0]->getItem()->getDecompile(), "*") << "26.3: a wildcard import";
+  EXPECT_EQ(imports[0]->getItem(), std::string_view("*")) << "26.3: a wildcard import";
 }
 
 TEST_F(ParamRefTest, TopEarlgreyDeclaresNoParameter) {

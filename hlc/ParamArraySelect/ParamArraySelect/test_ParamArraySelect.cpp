@@ -59,6 +59,7 @@
 //
 //   module top ();
 //     import otp_ctrl_part_pkg::*;
+//     import otp_ctrl_pkg::*;
 //     otp_ctrl_lci #(
 //       .Info(PartInfo[LifeCycleIdx])
 //     ) u_otp_ctrl_lci ();
@@ -103,7 +104,11 @@
 //       to the EnumConst LifeCycleIdx, both through the wildcard import
 //     - OtpByteAddrWidth is a parameter of the module body; the module has no
 //       parameter port list, so it is not local (6.20.1)
-//     - exactly 1 generate construct, the loop generate gen_part_sel (27.4)
+//     - exactly 1 generate construct, the loop generate gen_part_sel (27.4),
+//       whose condition 'k < NumPart' names otp_ctrl_pkg's NumPart through
+//       top's own wildcard import of otp_ctrl_pkg. The import of
+//       otp_ctrl_part_pkg alone would not make NumPart visible:
+//       otp_ctrl_part_pkg imports it but does not export it (26.6)
 //   Elaboration (all values follow from 6.20.2: a parameter value is a
 //   constant expression)
 //     - top is the only top-level instance (23.3.1); u_otp_ctrl_lci gets
@@ -184,7 +189,6 @@
 #include <hldb/gen_if.h>
 #include <hldb/gen_scope.h>
 #include <hldb/gen_scope_array.h>
-#include <hldb/import_typespec.h>
 #include <hldb/int_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
@@ -459,6 +463,25 @@ TEST_F(ParamArraySelectTest, TopHasOneLoopGenerateGenPartSel) {
   ASSERT_EQ(top->getGenStmts()->size(), 1u) << "the module body holds one generate construct";
   EXPECT_NE(any_cast<hldb::GenFor>(top->getGenStmts()->at(0)), nullptr)
       << "27.4: 'for (genvar k = 0; ...)' is a loop generate construct";
+}
+
+TEST_F(ParamArraySelectTest, GenPartSelConditionNamesNumPartOfOtpCtrlPkg) {
+  const hldb::Module *const top = getModule("top");
+  ASSERT_NE(top, nullptr);
+  ASSERT_NE(top->getGenStmts(), nullptr);
+  ASSERT_EQ(top->getGenStmts()->size(), 1u);
+  const hldb::GenFor *const genFor = any_cast<hldb::GenFor>(top->getGenStmts()->at(0));
+  ASSERT_NE(genFor, nullptr);
+  const hldb::Operation *const lt = genFor->getCondition<hldb::Operation>();
+  ASSERT_NE(lt, nullptr) << "27.4: the loop condition is 'k < NumPart'";
+  EXPECT_EQ(lt->getOpType(), vpiLtOp);
+  ASSERT_NE(lt->getOperands(), nullptr);
+  ASSERT_EQ(lt->getOperands()->size(), 2u);
+  const hldb::RefObj *const numPart = any_cast<hldb::RefObj>(lt->getOperands()->at(1));
+  ASSERT_NE(numPart, nullptr);
+  EXPECT_EQ(numPart->getName(), std::string_view("NumPart"));
+  EXPECT_EQ(numPart->getActual(), getParameter(getPkg("otp_ctrl_pkg"), "NumPart"))
+      << "26.3: NumPart is visible through top's wildcard import of otp_ctrl_pkg";
 }
 
 // ---------------------------------------------------------------------------

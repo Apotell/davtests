@@ -68,9 +68,9 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/port.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/typedef_typespec.h>
@@ -95,11 +95,10 @@ class PkgImportPkgTest : public Test {
     return hldb::findByDefName<hldb::Module>("otp_ctrl", m_design->getAllModules());
   }
 
-  static void ExpectWildcardImport(const hldb::TypespecCollection *ts, std::string_view where) {
-    const hldb::ImportTypespec *const imp = hldb::findByName<hldb::ImportTypespec>("otp_ctrl_pkg", ts);
+  static void ExpectWildcardImport(const hldb::PackageImportCollection *imports, std::string_view where) {
+    const hldb::PackageImport *const imp = hldb::findByName<hldb::PackageImport>("otp_ctrl_pkg", imports);
     ASSERT_NE(imp, nullptr) << "26.3: " << where << " imports otp_ctrl_pkg";
-    ASSERT_NE(imp->getItem(), nullptr);
-    EXPECT_EQ(imp->getItem()->getDecompile(), "*") << "26.3: a wildcard import";
+    EXPECT_EQ(imp->getItem(), std::string_view("*")) << "26.3: a wildcard import";
   }
 };
 
@@ -112,9 +111,9 @@ TEST_F(PkgImportPkgTest, OtpCtrlPkgDeclaresOtpAstReqT) {
 TEST_F(PkgImportPkgTest, PartPkgAndModuleImportOtpCtrlPkg) {
   const hldb::Package *const part = getPkg("otp_ctrl_part_pkg");
   ASSERT_NE(part, nullptr);
-  ExpectWildcardImport(part->getTypespecs(), "otp_ctrl_part_pkg");
+  ExpectWildcardImport(part->getPackageImports(), "otp_ctrl_part_pkg");
   ASSERT_NE(getOtpCtrl(), nullptr);
-  ExpectWildcardImport(getOtpCtrl()->getTypespecs(), "otp_ctrl's header (26.4)");
+  ExpectWildcardImport(getOtpCtrl()->getPackageImports(), "otp_ctrl's header (26.4)");
 }
 
 TEST_F(PkgImportPkgTest, PortsAreOutputThenInput) {

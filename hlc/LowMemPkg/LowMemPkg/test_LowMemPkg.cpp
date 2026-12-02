@@ -69,16 +69,18 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/source_file.h>
 #include <hldb/typedef.h>
 #include <hldb/typedef_typespec.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
+
+#include <string_view>
 
 namespace hlc {
 
@@ -126,17 +128,16 @@ TEST_F(LowMemPkgTest, IncludeFileIsRecordedUnderDut) {
 // 3.12.1 / 26.3: the wildcard import lives in the compilation-unit scope.
 TEST_F(LowMemPkgTest, WildcardImportIsInCompilationUnitScope) {
   ASSERT_NE(m_unit, nullptr);
-  const hldb::ImportTypespec *const imp = hldb::findByName<hldb::ImportTypespec>("wddr_pkg", m_unit->getTypespecs());
+  const hldb::PackageImport *const imp =
+      hldb::findByName<hldb::PackageImport>("wddr_pkg", m_unit->getPackageImports());
   ASSERT_NE(imp, nullptr) << "'import wddr_pkg::*;' is outside any module/package (compilation-unit scope)";
-  const hldb::Constant *const item = imp->getItem();
-  ASSERT_NE(item, nullptr);
-  EXPECT_EQ(item->getDecompile(), "*");
+  EXPECT_EQ(imp->getItem(), std::string_view("*"));
 }
 
 TEST_F(LowMemPkgTest, ImportIsNotAnItemOfModuleTop) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
-  EXPECT_EQ(hldb::findByName<hldb::ImportTypespec>("wddr_pkg", top->getTypespecs()), nullptr)
+  EXPECT_EQ(hldb::findByName<hldb::PackageImport>("wddr_pkg", top->getPackageImports()), nullptr)
       << "3.12.1: the import precedes 'module top' and is not inside it";
 }
 
