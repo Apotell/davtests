@@ -180,6 +180,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -585,6 +586,20 @@ TEST_F(PackageHierRefTest, NoSyntaxOrFatalDiagnostics) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0) << "both files are syntactically well formed";
+}
+
+TEST_F(PackageHierRefTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "bug", 21, 8), nullptr)
+      << "Sec 26.3: the imported package must exist";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_module", 34, 5), nullptr)
+      << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
+}
+
+TEST_F(PackageHierRefTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "bug", 21, 8), nullptr)
+      << "Sec 26.3: the imported package must exist";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_module", 34, 5), nullptr)
+      << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
 }
 
 }  // namespace hlc

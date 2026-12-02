@@ -47,6 +47,7 @@
 // '$root.tb.dut...' occurrence -- see the guide's "focus on a meaningful
 // subset" direction. It checks a representative sample instead.
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
@@ -210,6 +211,11 @@ TEST_F(DollarRootTest, CompilerReportsAtLeastOneError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GT(stats.m_errors + stats.m_fatals + stats.m_syntaxes, 0u);
+}
+
+TEST_F(DollarRootTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "verbosity_pkg", 7, 11), nullptr)
+      << "the imported package is not defined (IEEE 1800-2023 26.3)";
 }
 
 }  // namespace hlc

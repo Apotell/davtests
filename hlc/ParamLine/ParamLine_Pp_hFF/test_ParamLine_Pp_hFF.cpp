@@ -123,6 +123,7 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -357,6 +358,11 @@ TEST_F(ParamLinePpHffTest, NoFatalOrSyntaxDiagnostics) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0) << "the file and the option value are syntactically well formed";
+}
+
+TEST_F(ParamLinePpHffTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_HEXA", 13, 7), nullptr)
+      << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
 }
 
 }  // namespace hlc

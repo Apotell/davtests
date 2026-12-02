@@ -78,6 +78,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -409,6 +410,16 @@ TEST_F(NegParamTest, GenIfBlockHoldsInstanceBad) {
   const hldb::RefInstance *const inst = any_cast<hldb::RefInstance>(blk->getStmts()->at(0));
   ASSERT_NE(inst, nullptr);
   EXPECT_EQ(inst->getName(), std::string_view("bad"));
+}
+
+TEST_F(NegParamTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "bp_proc_param_s", 4, 13), nullptr)
+      << "Sec 6.18: the type name must be declared";
+}
+
+TEST_F(NegParamTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "bp_proc_param_s", 4, 13), nullptr)
+      << "Sec 6.18: the type name must be declared";
 }
 
 }  // namespace hlc

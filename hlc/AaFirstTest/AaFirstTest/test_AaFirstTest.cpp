@@ -59,6 +59,11 @@ TEST_F(AaFirstTest, ConnectionToUndefinedModuleHasUnnamedPort) {
       << "the ordered connection of 'b' to the undefined module 'bottom' has no port";
 }
 
+TEST_F(AaFirstTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "bottom", 5, 3), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

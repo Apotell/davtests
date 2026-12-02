@@ -278,6 +278,57 @@ TEST_F(HierBitSliceTest, ReportsUndefinedVariables) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_ERET", 335, 13), nullptr);
 }
 
+TEST_F(HierBitSliceTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "trap_cause_t", 16, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "register_idx_t", 20, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "register_idx_t", 22, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "register_idx_t", 24, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "register_idx_t", 26, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "register_idx_t", 29, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "alu_op_t", 30, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "mask_src_t", 31, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "op1_src_t", 32, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "op2_src_t", 33, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "branch_type_t", 37, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "pipeline_sel_t", 39, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "memory_op_t", 41, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "subcycle_t", 44, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "control_register_t", 45, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "cache_op_t", 47, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "vector_mask_t", 74, 12), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "local_thread_idx_t", 75, 12), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "subcycle_t", 78, 12), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "vector_mask_t", 60, 11), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "local_thread_idx_t", 63, 11), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "subcycle_t", 64, 11), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "local_thread_idx_t", 68, 11), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "reciprocal_rom", 214, 13), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

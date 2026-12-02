@@ -115,6 +115,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -441,6 +442,16 @@ TEST_F(PackedArrayHierPathTest, NoSyntaxOrFatalDiagnostics) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0) << "the file is syntactically well formed";
+}
+
+TEST_F(PackedArrayHierPathTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "fp_format_e", 17, 42), nullptr)
+      << "Sec 6.18: the type name must be declared";
+}
+
+TEST_F(PackedArrayHierPathTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "fp_format_e", 17, 42), nullptr)
+      << "Sec 6.18: the type name must be declared";
 }
 
 }  // namespace hlc

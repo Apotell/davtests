@@ -44,6 +44,10 @@ TEST_F(IfModportClockingForeignErrTest, CompilerReportsAnError) {
   EXPECT_GE(m_session->getEventListener()->getStats().m_errors, 1);
 }
 
+TEST_F(IfModportClockingForeignErrTest, ForeignClockingBlockIsUndefined) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "cb", 30, 25), nullptr) << "Sec 25.5.5: a clocking block in a modport shall be declared by the same interface";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

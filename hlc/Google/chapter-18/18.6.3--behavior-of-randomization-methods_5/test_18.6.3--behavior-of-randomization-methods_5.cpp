@@ -1194,6 +1194,13 @@ TEST_F(BehaviorOfRandomizationMethods5Test, NoErrorOnTheLegalLinesOfThisFile) {
   }
 }
 
+TEST_F(BehaviorOfRandomizationMethods5Test, UnqualifiedClassMemberIsUndefinedInModule) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 43, 10), nullptr)
+      << "IEEE 1800-2023 23.9: b is a class member, not visible unqualified in the module";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 43, 19), nullptr)
+      << "IEEE 1800-2023 23.9: b is a class member, not visible unqualified in the module";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

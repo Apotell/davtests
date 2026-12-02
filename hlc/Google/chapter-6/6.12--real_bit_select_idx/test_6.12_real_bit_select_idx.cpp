@@ -254,6 +254,11 @@ TEST_F(RealBitSelectIdxTest, CompilerRejectsRealTypedBitSelectIndex) {
          "own :should_fail_because: tag";
 }
 
+TEST_F(RealBitSelectIdxTest, RealIndexIsRejected) {
+  EXPECT_NE(findEvent(EventType::RealTypeAsSelect, "a", 22, 15), nullptr)
+      << "IEEE 1800-2023 6.12.1: a real shall not be used as a bit-select index";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

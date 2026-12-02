@@ -41,6 +41,7 @@
 // declaration under which the applied selects would be valid, so each must
 // fail to bind/elaborate.
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
@@ -112,6 +113,15 @@ TEST_F(HierBitSelectTest, StateD1FailsToBind) {
                      "resolve to a legal target. Fix pending.";
   }
   EXPECT_NE(err, nullptr);
+}
+
+TEST_F(HierBitSelectTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "mido_bytes_in", 3, 8), nullptr)
+      << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "state_d", 4, 8), nullptr)
+      << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "state_d1", 5, 8), nullptr)
+      << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
 }
 
 }  // namespace hlc

@@ -75,6 +75,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -310,6 +311,16 @@ TEST_F(NetTypeTest, MyRealNetTypeResolvesToMyRealNettype) {
 
 TEST_F(NetTypeTest, MyRealInDutBindsWithoutError) {
   GTEST_SKIP() << "HLC doesn't report this diagnosis";
+}
+
+TEST_F(NetTypeTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_other_type", 18, 9), nullptr)
+      << "Sec 6.18: the type name must be declared";
+}
+
+TEST_F(NetTypeTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_other_type", 18, 9), nullptr)
+      << "Sec 6.18: the type name must be declared";
 }
 
 }  // namespace hlc

@@ -241,6 +241,11 @@ TEST_F(Chapter3ErrorRulesTest, ProgramReportsObsoleteUsage) {
       << "program r2_prog (3--error_rules.sv:102)";
 }
 
+TEST_F(Chapter3ErrorRulesTest, Row6_DuplicatePackageNameCollides) {
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "r6_p"), nullptr)
+      << "IEEE 1800-2023 3.13(a): package names share one name space; r6_p is declared twice";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

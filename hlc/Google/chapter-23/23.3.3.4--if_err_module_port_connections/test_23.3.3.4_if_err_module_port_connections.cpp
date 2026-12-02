@@ -281,6 +281,17 @@ TEST_F(IfErrModulePortConnectionsTest, InstancesExist) {
   }
 }
 
+TEST_F(IfErrModulePortConnectionsTest, InterfacePortConnectionErrorsAtTheirPositions) {
+  EXPECT_NE(findEvent(EventType::CompMissingArgument, "b", 45, 7), nullptr)
+      << "IEEE 1800-2023 23.3.3.4: an interface port shall always be connected";
+  EXPECT_NE(findEvent(EventType::CompMissingArgument, "b", 47, 7), nullptr)
+      << "IEEE 1800-2023 23.3.3.4: an interface port shall always be connected";
+  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "ib", 49, 13), nullptr)
+      << "IEEE 1800-2023 23.3.3.4: the instance shall be of the port's interface type";
+  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "not_an_if", 51, 13), nullptr)
+      << "IEEE 1800-2023 23.3.3.4: an interface port shall connect to an interface instance";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

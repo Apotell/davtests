@@ -355,6 +355,11 @@ TEST_F(Attributes2, ProgramsReportObsoleteUsage) {
       << "program Attributes2_program_ansi (dut.sv:123)";
 }
 
+TEST_F(Attributes2, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompIllegalBind, "Attributes2_checker", 150, 31), nullptr)
+      << "the bind target scope must be a module or interface (IEEE 1800-2023 23.11, A.1.4)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

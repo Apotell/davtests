@@ -43,6 +43,7 @@
 // shadows the outer "slave_id" input argument within the foreach body's
 // scope -- it does not refer back to the port.
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/SourceCompile/Compiler.h>
@@ -174,6 +175,11 @@ TEST_F(ForeachFunctionTest, ForeachIndexCountExceedsArrayRank) {
                    "with no diagnostic at all; per IEEE 1800-2023 Sec 12.7.3, 'the number of loop "
                    "variables shall be less than or equal to the number of dimensions of the array', "
                    "so this should be reported as an error. Fix pending.";
+}
+
+TEST_F(ForeachFunctionTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompIllegalLoopVariable, "i", 6, 50), nullptr)
+      << "more foreach loop variables than array dimensions (IEEE 1800-2023 12.7.3)";
 }
 
 }  // namespace hlc

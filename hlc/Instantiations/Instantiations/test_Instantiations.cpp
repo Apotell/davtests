@@ -249,6 +249,16 @@ TEST_F(Instantiations, ProgramReportsObsoleteUsage) {
       << "program my_prog (dut.sv:65)";
 }
 
+TEST_F(Instantiations, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "black_box", 124, 3), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition";
+}
+
+TEST_F(Instantiations, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "black_box", 124, 3), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

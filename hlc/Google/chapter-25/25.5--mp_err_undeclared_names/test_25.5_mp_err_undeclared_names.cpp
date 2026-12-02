@@ -141,6 +141,27 @@ TEST_F(MpErrUndeclaredNamesTest, UndeclaredImportIsRejected) {
       << "line 61: no_task is not declared";
 }
 
+TEST_F(MpErrUndeclaredNamesTest, UndeclaredModportNamesAreReportedAsUndefined) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "ghost", 34, 24), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "a", 48, 28), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "b", 48, 31), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "c", 48, 41), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "d", 48, 44), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "a", 49, 26), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "b", 49, 29), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "c", 49, 38), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "d", 49, 41), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "a", 48, 28), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 48, 31), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "c", 48, 41), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 48, 44), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "a", 49, 26), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 49, 29), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "c", 49, 38), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 49, 41), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "no_cb", 55, 24), nullptr) << "Sec 25.5: every name in a modport shall be declared by the same interface";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

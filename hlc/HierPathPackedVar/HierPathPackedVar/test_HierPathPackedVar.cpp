@@ -180,6 +180,13 @@ TEST_F(HierPathPackedVarTest, ReportsUndefinedVariables) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "SERVING", 23, 21), nullptr);
 }
 
+TEST_F(HierPathPackedVarTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "ariane_axi::ad_req_t", 4, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "ariane_pkg::amo_t", 5, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

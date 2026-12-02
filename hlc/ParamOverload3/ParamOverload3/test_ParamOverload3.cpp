@@ -138,6 +138,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventDefinition.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -470,6 +471,40 @@ TEST_F(ParamOverload3Test, NoFatalOrSyntaxDiagnostics) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0) << "the file is syntactically well formed";
+}
+
+TEST_F(ParamOverload3Test, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "fpu_features_t", 29, 14), nullptr)
+      << "Sec 6.18: the type name must be declared";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "fpnew_pkg::fpu_features_t", 45, 14), nullptr)
+      << "Sec 6.18: the type name must be declared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "NUM_OPERANDS", 53, 37), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "is_boxed", 54, 16), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "vectorial_op_i", 54, 38), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "operands_i", 55, 38), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "is_boxed", 59, 14), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+}
+
+TEST_F(ParamOverload3Test, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "fpu_features_t", 29, 14), nullptr)
+      << "Sec 6.18: the type name must be declared";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "fpnew_pkg::fpu_features_t", 45, 14), nullptr)
+      << "Sec 6.18: the type name must be declared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "NUM_OPERANDS", 53, 37), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "is_boxed", 54, 16), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "vectorial_op_i", 54, 38), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "operands_i", 55, 38), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "is_boxed", 59, 14), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
 }
 
 }  // namespace hlc

@@ -158,6 +158,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -584,6 +585,12 @@ TEST_F(IfaceClassTest7Test, NoTopLevelInstances) {
   ASSERT_NE(m_design, nullptr);
   EXPECT_EQ(countFromSourceFile(m_design->getTopModules()), 0u);
 }
+TEST_F(IfaceClassTest7Test, UndeclaredTypesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "bool", 7, 25), nullptr) << "Sec 6.18/25.9: bool, blah_if and some_class are never declared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "blah_if", 9, 17), nullptr) << "Sec 6.18/25.9: bool, blah_if and some_class are never declared";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_class", 10, 9), nullptr) << "Sec 6.18/25.9: bool, blah_if and some_class are never declared";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -501,6 +501,37 @@ TEST_F(DoublePresTest, A15CallsIncrDWithNoArguments) {
       << "'incr_d()' is called with no arguments";
 }
 
+TEST_F(DoublePresTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 56, 7), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 60, 7), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 64, 7), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 68, 7), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 72, 7), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 76, 7), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 80, 7), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 84, 7), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 88, 6), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 92, 6), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 96, 6), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 100, 6), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 104, 6), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 108, 6), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

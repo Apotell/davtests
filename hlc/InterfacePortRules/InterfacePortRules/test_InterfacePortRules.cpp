@@ -457,6 +457,16 @@ TEST_F(InterfacePortRules, InnerIndexOfInstanceArrayOutOfRange) {
   EXPECT_NE(findEvent(EventType::CompIndexOutOfRange, "u[1][9]", 219, 5), nullptr);
 }
 
+TEST_F(InterfacePortRules, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "nocb", 159, 38), nullptr)
+      << "Sec 25.5: a modport clocking item must name a clocking block of the interface";
+}
+
+TEST_F(InterfacePortRules, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "nocb", 159, 38), nullptr)
+      << "Sec 25.5: a modport clocking item must name a clocking block of the interface";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

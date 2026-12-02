@@ -71,6 +71,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -284,6 +285,13 @@ TEST_F(PartSelectRangeTest, NoFatalOrSyntaxDiagnostics) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
+}
+
+TEST_F(PartSelectRangeTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "foo", 11, 7), nullptr)
+      << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "bar", 15, 7), nullptr)
+      << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
 }
 
 }  // namespace hlc

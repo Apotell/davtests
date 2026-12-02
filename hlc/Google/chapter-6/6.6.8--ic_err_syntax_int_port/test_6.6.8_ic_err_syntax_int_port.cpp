@@ -78,6 +78,11 @@ TEST_F(IcErrSyntaxIntPortTest, SyntaxErrorIsReported) {
   EXPECT_TRUE(syntax || keyword) << "line 28 violates the interconnect grammar and must be rejected by the parser";
 }
 
+TEST_F(IcErrSyntaxIntPortTest, IntOnInterconnectPortIsReportedAtTheKeyword) {
+  EXPECT_NE(findEvent(EventType::PaReservedKeyword, "int", 28, 28), nullptr)
+      << "IEEE 1800-2023 A.2.2.1: interconnect takes only an implicit_data_type, not int";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

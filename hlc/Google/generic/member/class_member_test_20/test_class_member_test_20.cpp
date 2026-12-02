@@ -39,6 +39,7 @@
 //     does not make a never-defined extern prototype an explicit error.
 //   - vpiFullName on any object (never asserted per the test writing guide).
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hlc/Common/Session.h>
@@ -170,6 +171,10 @@ TEST_F(ClassMemberTest20Test, UndefinedTypeDucktypeIsReported) {
   // and "the compiler flags it as an error"; Sec 6.18 likewise requires a
   // type identifier to resolve to a data type. "ducktype" starts at 7:27.
   EXPECT_TRUE(hasErrorAt(7, 27)) << "'ducktype' is never declared; an error-level diagnostic at 7:27 is expected";
+}
+
+TEST_F(ClassMemberTest20Test, UndefinedTypeDucktypeEvent) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "ducktype", 7, 27), nullptr) << "Sec 8.27: ducktype is never declared";
 }
 
 }  // namespace hlc
