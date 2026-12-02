@@ -100,7 +100,7 @@ class PatternOrderTest : public Test {
   static const hldb::TaggedPattern *getItem(size_t i) {
     const hldb::Variable *const v = getAbc();
     if (v == nullptr) return nullptr;
-    const hldb::Operation *const pat = any_cast<hldb::Operation>(v->getValue());
+    const hldb::Operation *const pat = v->getExpr<hldb::Operation>();
     if ((pat == nullptr) || (pat->getOperands() == nullptr) || (pat->getOperands()->size() != 3)) return nullptr;
     return any_cast<hldb::TaggedPattern>(pat->getOperands()->at(i));
   }
@@ -135,7 +135,7 @@ TEST_F(PatternOrderTest, AbcIsUnpackedStructOfABc1Bc2) {
 TEST_F(PatternOrderTest, InitializerIsThreeItemPattern) {
   const hldb::Variable *const v = getAbc();
   ASSERT_NE(v, nullptr);
-  const hldb::Operation *const pat = any_cast<hldb::Operation>(v->getValue());
+  const hldb::Operation *const pat = v->getExpr<hldb::Operation>();
   ASSERT_NE(pat, nullptr) << "ABC has an initializer";
   EXPECT_EQ(pat->getOpType(), vpiAssignmentPatternOp) << "10.9.2: an assignment pattern";
   ASSERT_NE(pat->getOperands(), nullptr);

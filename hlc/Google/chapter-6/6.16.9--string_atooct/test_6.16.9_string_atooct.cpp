@@ -95,7 +95,7 @@ TEST_F(StringAtooctTest, AVariableInitialValueIs777) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getDecompile(), "\"777\"");
@@ -114,7 +114,7 @@ TEST_F(StringAtooctTest, BVariableHasValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_NE(b->getValue(), nullptr) << "variable 'b' should have a vpiValue set from int b = a.atooct()";
+  EXPECT_NE(b->getExpr(), nullptr) << "variable 'b' should have a vpiValue set from int b = a.atooct()";
 }
 
 TEST_F(StringAtooctTest, BVariableValueIsNotPreEvaluatedConstant) {
@@ -122,7 +122,7 @@ TEST_F(StringAtooctTest, BVariableValueIsNotPreEvaluatedConstant) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr)
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr)
       << "HLC does not pre-evaluate a.atooct() to a constant; b holds only the call expression";
 }
 
@@ -131,7 +131,7 @@ TEST_F(StringAtooctTest, BVariableValueIsCall) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("atooct"));
 }
@@ -141,7 +141,7 @@ TEST_F(StringAtooctTest, CallReceiverIsA) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(receiver, nullptr);
@@ -154,7 +154,7 @@ TEST_F(StringAtooctTest, CallMethodIsAtooct) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), "atooct");
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "atooct() takes no arguments";

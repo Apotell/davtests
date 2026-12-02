@@ -176,7 +176,7 @@ TEST_F(Arrays, InitializerIsAssignPatternOpWithTwoRows) {
   const hldb::Variable *const n = getVarN(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Operation *const val = n->getValue<hldb::Operation>();
+  const hldb::Operation *const val = n->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr) << "variable 'n' value is not an Operation";
   EXPECT_EQ(val->getOpType(), vpiAssignmentPatternOp);
   ASSERT_NE(val->getOperands(), nullptr);
@@ -187,7 +187,7 @@ TEST_F(Arrays, FirstRowIsAssignPatternWithThreeConstants) {
   const hldb::Variable *const n = getVarN(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Operation *const val = n->getValue<hldb::Operation>();
+  const hldb::Operation *const val = n->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 
@@ -208,7 +208,7 @@ TEST_F(Arrays, SecondRowIsAssignPatternWithTwoOperands) {
   const hldb::Variable *const n = getVarN(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Operation *const val = n->getValue<hldb::Operation>();
+  const hldb::Operation *const val = n->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 
@@ -224,7 +224,7 @@ TEST_F(Arrays, SecondRowOperandsAreConstants) {
   const hldb::Variable *const n = getVarN(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Operation *const val = n->getValue<hldb::Operation>();
+  const hldb::Operation *const val = n->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 

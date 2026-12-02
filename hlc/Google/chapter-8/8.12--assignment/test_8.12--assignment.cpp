@@ -260,7 +260,7 @@ TEST_F(ClassAssignmentTest, ClassHasOnePropertyA) {
 TEST_F(ClassAssignmentTest, PropertyAHasNoInitializer) {
   const hldb::Variable *const a = getPropertyA();
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue(), nullptr) << "'int a;' declares no initializer";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'int a;' declares no initializer";
 }
 
 TEST_F(ClassAssignmentTest, PropertyAIsPublicByDefault) {

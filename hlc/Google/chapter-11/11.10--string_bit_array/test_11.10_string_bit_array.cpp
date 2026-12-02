@@ -147,8 +147,8 @@ TEST_F(StringBitArrayTest, VariableAHasNoDeclarationTimeInitializer) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue(), nullptr) << "'a' is declared bare; its value comes only from the "
-                                        "procedural assignment inside the initial block";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'a' is declared bare; its value comes only from the "
+                                      "procedural assignment inside the initial block";
 }
 
 TEST_F(StringBitArrayTest, VariableAHasBitTypespecWithUnfoldedRangeEightTimesFourteenToOne) {
@@ -228,7 +228,7 @@ TEST_F(StringBitArrayTest, AEndsUpEqualToTest) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const finalValue = a->getValue<hldb::Constant>();
+  const hldb::Constant *const finalValue = a->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "no field captures a's post-assignment runtime value";
   EXPECT_EQ(finalValue->getValue(), "Test");
 }

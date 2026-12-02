@@ -789,7 +789,7 @@ TEST_F(BehaviorOfRandomizationMethods5Test, BIsPublicRandSignedIntWithoutInitial
   EXPECT_TRUE(ts->getSigned()) << "6.11: 'int' is a signed type";
   EXPECT_TRUE(b->getIsRandomized()) << "18.4: 'b' is declared with the 'rand' qualifier";
   EXPECT_EQ(b->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
-  EXPECT_EQ(b->getValue(), nullptr) << "'rand int b;' has no initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'rand int b;' has no initializer";
   EXPECT_EQ(b->getVisibility(), vpiPublicVis) << "8.18: 'b' has no 'local'/'protected' qualifier";
   EXPECT_FALSE(b->getConstantVariable()) << "8.19: 'b' has no 'const' qualifier";
 }
@@ -901,7 +901,7 @@ TEST_F(BehaviorOfRandomizationMethods5Test, ObjIsClassAHandleInitializedWithNew)
   const hldb::Variable *const obj = getObj();
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";

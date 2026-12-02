@@ -237,7 +237,7 @@ TEST_F(StringWordAssignment, VariableA_RangeRight_Is0) {
 // are preserved in order. The decompile confirms the full source representation.
 // ----
 TEST_F(StringWordAssignment, VariableA_Value_IsStringConst) {
-  const auto *c = getVariable(m_design, "a")->getValue<hldb::Constant>();
+  const auto *c = getVariable(m_design, "a")->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr) << "var 'a' has no inline value Constant";
   EXPECT_EQ(c->getConstType(), 6) << "Sec 5.9: string literal must be vpiStringConst (6)";
 }
@@ -245,7 +245,7 @@ TEST_F(StringWordAssignment, VariableA_Value_IsStringConst) {
 TEST_F(StringWordAssignment, VariableA_Value_SizeIs24_ExactFit) {
   // Sec 5.9: "hi0" = 3 chars x 8 bits = 24 bits.
   // Target 'bit [8*3-1:0]' = 24 bits. Size must equal 24 -- no bits lost.
-  const auto *c = getVariable(m_design, "a")->getValue<hldb::Constant>();
+  const auto *c = getVariable(m_design, "a")->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getSize(), 24) << "Sec 5.9: \"hi0\" = 3 chars x 8 = 24 bits; 'bit [8*3-1:0]' = 24 bits "
                                  "-- exact fit, no truncation and no zero-padding";
@@ -253,14 +253,14 @@ TEST_F(StringWordAssignment, VariableA_Value_SizeIs24_ExactFit) {
 
 TEST_F(StringWordAssignment, VariableA_Value_AllCharsPreserved) {
   // Sec 5.9: no characters were truncated -- value holds all 3 source chars.
-  const auto *c = getVariable(m_design, "a")->getValue<hldb::Constant>();
+  const auto *c = getVariable(m_design, "a")->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getValue(), "hi0") << "Sec 5.9: all 3 characters of \"hi0\" must be preserved in the packed "
                                      "assignment (exact fit -- none truncated from the left)";
 }
 
 TEST_F(StringWordAssignment, VariableA_Value_HasStringTypespec) {
-  const auto *c = getVariable(m_design, "a")->getValue<hldb::Constant>();
+  const auto *c = getVariable(m_design, "a")->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   ASSERT_NE(c->getTypespec(), nullptr);
   EXPECT_NE(c->getTypespec()->getActual<hldb::StringTypespec>(), nullptr)
@@ -334,7 +334,7 @@ TEST_F(StringWordAssignment, VariableB_ArrayTypespec_RangeRight_Is0) {
 // size=24 < 32 is the indicator that padding applies for b[3].
 // ----
 TEST_F(StringWordAssignment, VariableB_Value_IsStringConst) {
-  const auto *c = getVariable(m_design, "b")->getValue<hldb::Constant>();
+  const auto *c = getVariable(m_design, "b")->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr) << "var 'b' has no inline value Constant";
   EXPECT_EQ(c->getConstType(), 6) << "Sec 5.9: string literal must be vpiStringConst (6)";
 }
@@ -344,7 +344,7 @@ TEST_F(StringWordAssignment, VariableB_Value_SizeIs24_ShorterThanArray) {
   // Array capacity = 4 elements x 8 bits = 32 bits.
   // size=24 < 32 confirms the string is shorter than the array, so Sec 5.9
   // left-zero-padding applies: b[3] = 0x00.
-  const auto *c = getVariable(m_design, "b")->getValue<hldb::Constant>();
+  const auto *c = getVariable(m_design, "b")->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getSize(), 24) << "Sec 5.9: \"hi2\" = 3 chars x 8 = 24 bits; array 'byte b[3:0]' = 32 bits "
                                  "-- size=24 < 32 means b[3] is zero-padded per Sec 5.9";
@@ -353,14 +353,14 @@ TEST_F(StringWordAssignment, VariableB_Value_SizeIs24_ShorterThanArray) {
 TEST_F(StringWordAssignment, VariableB_Value_AllCharsPreserved) {
   // Sec 5.9: "hi2" has 3 chars and the array has 4 elements -- no truncation.
   // Only zero-padding at b[3] occurs; b[2..0] hold all source characters.
-  const auto *c = getVariable(m_design, "b")->getValue<hldb::Constant>();
+  const auto *c = getVariable(m_design, "b")->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getValue(), "hi2") << "Sec 5.9: all 3 source characters of \"hi2\" must be preserved "
                                      "(string shorter than array -> padding not truncation)";
 }
 
 TEST_F(StringWordAssignment, VariableB_Value_HasStringTypespec) {
-  const auto *c = getVariable(m_design, "b")->getValue<hldb::Constant>();
+  const auto *c = getVariable(m_design, "b")->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   ASSERT_NE(c->getTypespec(), nullptr);
   EXPECT_NE(c->getTypespec()->getActual<hldb::StringTypespec>(), nullptr)

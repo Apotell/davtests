@@ -777,7 +777,7 @@ TEST_F(BehaviorOfRandomizationMethods3Test, BIsRandSignedIntWithoutInitializer) 
   ExpectSignedInt(b->getTypespec(), "'b'");
   EXPECT_TRUE(b->getIsRandomized()) << "18.4: 'b' is declared with the 'rand' qualifier";
   EXPECT_EQ(b->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
-  EXPECT_EQ(b->getValue(), nullptr) << "'rand int b;' has no initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'rand int b;' has no initializer";
 }
 
 TEST_F(BehaviorOfRandomizationMethods3Test, DIsNonRandomSignedIntInitializedToOne) {
@@ -785,8 +785,8 @@ TEST_F(BehaviorOfRandomizationMethods3Test, DIsNonRandomSignedIntInitializedToOn
   ASSERT_NE(d, nullptr);
   ExpectSignedInt(d->getTypespec(), "'d'");
   EXPECT_FALSE(d->getIsRandomized()) << "18.4: 'int d = 1;' has no 'rand'/'randc' qualifier";
-  ASSERT_NE(d->getValue(), nullptr) << "8.8: 'int d = 1;' gives d an initializer";
-  ExpectIntLiteral(d->getValue(), "1");
+  ASSERT_NE(d->getExpr(), nullptr) << "8.8: 'int d = 1;' gives d an initializer";
+  ExpectIntLiteral(d->getExpr(), "1");
 }
 
 TEST_F(BehaviorOfRandomizationMethods3Test, ClassAHasOneConstraintBlockC) {
@@ -915,7 +915,7 @@ TEST_F(BehaviorOfRandomizationMethods3Test, ObjIsClassAHandleInitializedWithNew)
   const hldb::Variable *const obj = getEnvProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -925,7 +925,7 @@ TEST_F(BehaviorOfRandomizationMethods3Test, StatusIsAnUninitializedSignedInt) {
   const hldb::Variable *const status = getEnvProperty("status");
   ASSERT_NE(status, nullptr);
   ExpectSignedInt(status->getTypespec(), "'status'");
-  EXPECT_EQ(status->getValue(), nullptr) << "'int status;' has no initializer";
+  EXPECT_EQ(status->getExpr(), nullptr) << "'int status;' has no initializer";
 }
 
 TEST_F(BehaviorOfRandomizationMethods3Test, ClassEnvHasMethodsNewAndRunPhase) {

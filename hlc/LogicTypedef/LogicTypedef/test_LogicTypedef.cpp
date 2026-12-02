@@ -115,7 +115,7 @@ class LogicTypedefTest : public Test {
     ASSERT_EQ(rts->getActual()->getAnyType(), hldb::AnyType::TypedefTypespec);
     const hldb::TypedefTypespec *const tts = rts->getActual<hldb::TypedefTypespec>();
     EXPECT_EQ(tts->getName(), typeName);
-    EXPECT_EQ(v->getValue(), nullptr) << "'" << varName << "' has no initializer";
+    EXPECT_EQ(v->getExpr(), nullptr) << "'" << varName << "' has no initializer";
   }
 };
 

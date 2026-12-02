@@ -104,7 +104,7 @@ TEST_F(StringGetcTest, AVariableInitialValueIsTest) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getDecompile(), "\"Test\"");
@@ -128,7 +128,7 @@ TEST_F(StringGetcTest, BVariableHasValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_NE(b->getValue(), nullptr) << "variable 'b' should have a vpiValue set from byte b = a.getc(2)";
+  EXPECT_NE(b->getExpr(), nullptr) << "variable 'b' should have a vpiValue set from byte b = a.getc(2)";
 }
 
 TEST_F(StringGetcTest, BVariableValueIsNotPreEvaluatedConstant) {
@@ -136,7 +136,7 @@ TEST_F(StringGetcTest, BVariableValueIsNotPreEvaluatedConstant) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr)
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr)
       << "HLC does not pre-evaluate a.getc(2) to a constant; b holds only the call expression";
 }
 
@@ -145,7 +145,7 @@ TEST_F(StringGetcTest, BVariableValueIsCall) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr) << "variable 'b' initial value is not a MethodFuncCall (IEEE 1800-2023 37.42)";
   EXPECT_EQ(call->getName(), std::string_view("getc"));
 }
@@ -155,7 +155,7 @@ TEST_F(StringGetcTest, CallReceiverIsA) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
 
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
@@ -169,7 +169,7 @@ TEST_F(StringGetcTest, CallMethodIsGetc) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
 
   EXPECT_EQ(call->getName(), "getc");
@@ -189,7 +189,7 @@ TEST_F(StringGetcTest, GetcArgumentIsTwo) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 1u);
@@ -206,7 +206,7 @@ TEST_F(StringGetcTest, GetcArgumentIsIntConst) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::NamedArgument *const arg0 = call->getArguments()->at(0);
   ASSERT_NE(arg0, nullptr);
@@ -225,7 +225,7 @@ TEST_F(StringGetcTest, GetcResultIsPreEvaluated) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::Constant *const value = b->getValue<hldb::Constant>();
+  const hldb::Constant *const value = b->getExpr<hldb::Constant>();
   if (m_design->getElaborated()) {
     ASSERT_NE(value, nullptr) << "variable 'b' should hold a pre-evaluated Constant";
     EXPECT_EQ(value->getDecompile(), "115") << "a.getc(2) should evaluate to the ASCII code of 's' (115)";

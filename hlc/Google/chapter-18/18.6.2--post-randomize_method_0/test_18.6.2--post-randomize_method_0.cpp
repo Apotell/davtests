@@ -266,7 +266,7 @@ TEST_F(PostRandomizeMethod0Test, BIsRandSignedIntWithoutInitializer) {
   ExpectSignedInt(b->getTypespec(), "'b'");
   EXPECT_TRUE(b->getIsRandomized()) << "18.4: 'b' is declared with the 'rand' qualifier";
   EXPECT_EQ(b->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
-  EXPECT_EQ(b->getValue(), nullptr) << "'rand int b;' has no initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'rand int b;' has no initializer";
 }
 
 TEST_F(PostRandomizeMethod0Test, DIsNonRandomSignedIntWithoutInitializer) {
@@ -274,7 +274,7 @@ TEST_F(PostRandomizeMethod0Test, DIsNonRandomSignedIntWithoutInitializer) {
   ASSERT_NE(d, nullptr);
   ExpectSignedInt(d->getTypespec(), "'d'");
   EXPECT_FALSE(d->getIsRandomized()) << "18.4: 'int d;' has no 'rand'/'randc' qualifier";
-  EXPECT_EQ(d->getValue(), nullptr) << "'int d;' has no initializer";
+  EXPECT_EQ(d->getExpr(), nullptr) << "'int d;' has no initializer";
 }
 
 // ---------------------------------------------------------------------------

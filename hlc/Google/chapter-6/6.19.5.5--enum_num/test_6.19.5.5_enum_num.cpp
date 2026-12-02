@@ -138,7 +138,7 @@ TEST_F(EnumNumTest, ValVariableDeclaredWithInitA) {
   ASSERT_NE(val, nullptr);
   EXPECT_EQ(val->getName(), std::string_view("val"));
   EXPECT_NE(val->getTypespec()->getActual<hldb::TypedefTypespec>(), nullptr);
-  const hldb::RefObj *const initVal = val->getValue<hldb::RefObj>();
+  const hldb::RefObj *const initVal = val->getExpr<hldb::RefObj>();
   ASSERT_NE(initVal, nullptr);
   EXPECT_EQ(initVal->getName(), std::string_view("a"));
   EXPECT_NE(initVal->getActual<hldb::EnumConst>(), nullptr);
@@ -170,7 +170,7 @@ TEST_F(EnumNumTest, NInitializerIsCall) {
   ASSERT_NE(blk, nullptr);
   const hldb::Variable *const n = blk->getVariables()->at(1);
   ASSERT_NE(n, nullptr);
-  const hldb::MethodFuncCall *const call = n->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = n->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr) << "n's vpiValue should be a MethodFuncCall (IEEE 1800-2023 37.42) (inline initializer int n = val.num())";
   EXPECT_EQ(call->getName(), std::string_view("num"));
 }
@@ -184,7 +184,7 @@ TEST_F(EnumNumTest, CallReceiverAndMethod) {
   ASSERT_NE(blk, nullptr);
   const hldb::Variable *const n = blk->getVariables()->at(1);
   ASSERT_NE(n, nullptr);
-  const hldb::MethodFuncCall *const call = n->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = n->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(receiver, nullptr);
@@ -202,7 +202,7 @@ TEST_F(EnumNumTest, CallReceiverResolvesToVariable) {
   ASSERT_NE(blk, nullptr);
   const hldb::Variable *const n = blk->getVariables()->at(1);
   ASSERT_NE(n, nullptr);
-  const hldb::MethodFuncCall *const call = n->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = n->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(receiver, nullptr);
@@ -219,7 +219,7 @@ TEST_F(EnumNumTest, NumCallBindsToBuiltinEnumTypespec) {
   ASSERT_NE(blk, nullptr);
   const hldb::Variable *const n = blk->getVariables()->at(1);
   ASSERT_NE(n, nullptr);
-  const hldb::MethodFuncCall *const call = n->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = n->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   // IEEE 1800-2023 Sec 6.19.5.5: "num()" is an enumerated-type method. It is declared in
   // no user scope, so it can only resolve to the builtin "EnumTypespec" class.

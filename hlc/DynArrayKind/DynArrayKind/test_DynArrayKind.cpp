@@ -146,7 +146,7 @@ TEST_F(DynArrayKindTest, NoneOfTheVariablesHaveAnInitialValue) {
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getVariables(), nullptr);
   for (const hldb::Variable *const v : *top->getVariables()) {
-    EXPECT_EQ(v->getValue(), nullptr) << v->getName() << " has no initializer";
+    EXPECT_EQ(v->getExpr(), nullptr) << v->getName() << " has no initializer";
   }
 }
 

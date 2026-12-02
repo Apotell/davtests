@@ -265,7 +265,7 @@ TEST_F(FflushTest, InitialBeginDeclaresOneLocalSignedIntFd) {
   const hldb::IntTypespec *const it = fd->getTypespec()->getActual<hldb::IntTypespec>();
   ASSERT_NE(it, nullptr) << "'int fd' must resolve to an IntTypespec";
   EXPECT_TRUE(it->getSigned()) << "IEEE 1800-2023 Table 6-8: 'int' is a 2-state 32-bit signed type";
-  EXPECT_EQ(fd->getValue(), nullptr) << "'int fd;' has no '= expression' initializer";
+  EXPECT_EQ(fd->getExpr(), nullptr) << "'int fd;' has no '= expression' initializer";
 }
 
 TEST_F(FflushTest, InitialBeginHasExactlyThreeStatements) {

@@ -117,7 +117,7 @@ TEST_F(ReplOpSimTest, VariableAHasNoDeclarationTimeInitializer) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue(), nullptr) << "'a' is declared without an initializer";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'a' is declared without an initializer";
 }
 
 TEST_F(ReplOpSimTest, VariableBHasBinaryInitializer) {
@@ -125,7 +125,7 @@ TEST_F(ReplOpSimTest, VariableBHasBinaryInitializer) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::Constant *const init = b->getValue<hldb::Constant>();
+  const hldb::Constant *const init = b->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "2'b10");
   EXPECT_EQ(init->getValue(), "10");
@@ -207,9 +207,9 @@ TEST_F(ReplOpSimTest, AEndsUpEqualToRepeatedPattern) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  ASSERT_NE(a->getValue(), nullptr) << "a's post-assignment runtime value is "
-                                        "not captured anywhere in the object model";
-  EXPECT_EQ(a->getValue()->getAnyType(), hldb::AnyType::Constant);
+  ASSERT_NE(a->getExpr(), nullptr) << "a's post-assignment runtime value is "
+                                      "not captured anywhere in the object model";
+  EXPECT_EQ(a->getExpr()->getAnyType(), hldb::AnyType::Constant);
 }
 
 }  // namespace hlc

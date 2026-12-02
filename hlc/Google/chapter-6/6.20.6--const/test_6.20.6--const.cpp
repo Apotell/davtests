@@ -279,7 +279,7 @@ TEST_F(ConstTest, TestObj_Typespec_ClassIs_TestCls) {
 TEST_F(ConstTest, TestObj_InitValue_IsNew) {
   const hldb::Variable *v = getVar(m_design, "test_obj");
   ASSERT_NE(v, nullptr);
-  EXPECT_NE(v->getValue<hldb::MethodFuncCall>(), nullptr)
+  EXPECT_NE(v->getExpr<hldb::MethodFuncCall>(), nullptr)
       << "ss.6.20.6: '= new' must be represented as a MethodFuncCall";
 }
 
@@ -287,7 +287,7 @@ TEST_F(ConstTest, TestObj_InitValue_IsNew) {
 TEST_F(ConstTest, TestObj_InitValue_Named_New) {
   const hldb::Variable *v = getVar(m_design, "test_obj");
   ASSERT_NE(v, nullptr);
-  const hldb::MethodFuncCall *mfc = v->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *mfc = v->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(mfc, nullptr);
   EXPECT_EQ(mfc->getName(), "new") << "ss.6.20.6: the constructor call must be named 'new'";
 }

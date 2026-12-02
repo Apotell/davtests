@@ -179,7 +179,7 @@ TEST_F(DefaultValueInputVariableTest, PortDIsUnsigned) {
 TEST_F(DefaultValueInputVariableTest, PortDKnowsItsDefault) {
   const hldb::Variable *const variable = findVariableD();
   ASSERT_NE(variable, nullptr);
-  const hldb::Constant *const value = variable->getValue<hldb::Constant>();
+  const hldb::Constant *const value = variable->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr) << "the default 8'h5A of d is missing";
   EXPECT_EQ(value->getDecompile(), std::string_view("8'h5A"));
 }

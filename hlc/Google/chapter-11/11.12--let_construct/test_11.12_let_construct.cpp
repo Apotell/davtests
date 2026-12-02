@@ -163,7 +163,7 @@ TEST_F(LetConstructTest, VariablesAAndBAndCAreFourBitLogicDeclAssigned) {
     ASSERT_EQ(lt->getRanges()->size(), 1u);
     EXPECT_EQ(lt->getRanges()->at(0)->getLeftExpr<hldb::Constant>()->getDecompile(), "3") << "variable " << names[i];
     EXPECT_EQ(lt->getRanges()->at(0)->getRightExpr<hldb::Constant>()->getDecompile(), "0") << "variable " << names[i];
-    const hldb::Constant *const init = var->getValue<hldb::Constant>();
+    const hldb::Constant *const init = var->getExpr<hldb::Constant>();
     ASSERT_NE(init, nullptr) << "variable " << names[i] << " should have a declaration-time initializer";
     EXPECT_EQ(init->getDecompile(), values[i]);
   }
@@ -177,7 +177,7 @@ TEST_F(LetConstructTest, VariableDIsScalarLogicWithNoInitializer) {
   const hldb::LogicTypespec *const lt = d->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>();
   ASSERT_NE(lt, nullptr);
   EXPECT_EQ(lt->getRanges(), nullptr) << "'logic d;' has no packed range -- a plain scalar";
-  EXPECT_EQ(d->getValue(), nullptr) << "'d' is assigned inside the initial block, not decl-assigned";
+  EXPECT_EQ(d->getExpr(), nullptr) << "'d' is assigned inside the initial block, not decl-assigned";
 }
 
 // --- let declaration: let op(x, y, z) = |((x | y) & z); ---------------------
@@ -313,7 +313,7 @@ TEST_F(LetConstructTest, DEndsUpEqualToLetBodyResult) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const d = hldb::findByName<hldb::Variable>("d", top->getVariables());
   ASSERT_NE(d, nullptr);
-  const hldb::Constant *const finalValue = d->getValue<hldb::Constant>();
+  const hldb::Constant *const finalValue = d->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "d's post-assignment runtime value is not captured anywhere";
   EXPECT_EQ(finalValue->getDecompile(), "1");
 }

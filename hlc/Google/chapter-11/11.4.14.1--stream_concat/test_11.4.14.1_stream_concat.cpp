@@ -98,7 +98,7 @@ class StreamConcatTest : public Test {
   static void expectFourCharConcat(const hldb::Variable *variable, const char *const chars[4]) {
     ASSERT_NE(variable, nullptr);
     EXPECT_NE(variable->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr);
-    const hldb::Operation *const pack = variable->getValue<hldb::Operation>();
+    const hldb::Operation *const pack = variable->getExpr<hldb::Operation>();
     ASSERT_NE(pack, nullptr) << variable->getName() << "'s decl-value should be a concatenation Operation";
     EXPECT_EQ(pack->getOpType(), vpiConcatOp);
     ASSERT_NE(pack->getOperands(), nullptr);
@@ -150,7 +150,7 @@ TEST_F(StreamConcatTest, VariableCIsSixtyFourBitLogicWithNoInitializer) {
   const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", top->getVariables());
   ASSERT_NE(c, nullptr);
   EXPECT_NE(c->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>(), nullptr);
-  EXPECT_EQ(c->getValue(), nullptr);
+  EXPECT_EQ(c->getExpr(), nullptr);
 }
 
 // --- the point of the file: streaming concat wraps an ordinary concat -----
@@ -227,7 +227,7 @@ TEST_F(StreamConcatTest, CHoldsAInHighWordAndBInLowWord) {
   // 'c' has no declaration-time initializer -- it is assigned only inside
   // the initial block -- so getValue<T>() is null today. This ASSERT_NE
   // fails, proving no field anywhere captures c's post-assignment value.
-  ASSERT_NE(c->getValue<hldb::Constant>(), nullptr) << "c's runtime value is not captured anywhere in the object model";
+  ASSERT_NE(c->getExpr<hldb::Constant>(), nullptr) << "c's runtime value is not captured anywhere in the object model";
 }
 
 }  // namespace hlc

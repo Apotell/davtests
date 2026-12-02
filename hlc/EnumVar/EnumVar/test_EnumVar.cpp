@@ -214,8 +214,8 @@ TEST_F(EnumVarTest, VariableAAndBHaveNoInitialValue) {
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", dut->getVariables());
   ASSERT_NE(a, nullptr);
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Any>(), nullptr);
-  EXPECT_EQ(b->getValue<hldb::Any>(), nullptr);
+  EXPECT_EQ(a->getExpr(), nullptr);
+  EXPECT_EQ(b->getExpr(), nullptr);
 }
 
 TEST_F(EnumVarTest, DutHasNoProcesses) {

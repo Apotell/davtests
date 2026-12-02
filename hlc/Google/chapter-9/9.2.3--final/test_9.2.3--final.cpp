@@ -139,7 +139,7 @@ TEST_F(FinalTest, VariableATypespecHasNoDeclaredRanges) {
 TEST_F(FinalTest, VariableAInitialValueIsConstantZero) {
   const hldb::Variable *const a = getVariableA();
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const val = a->getValue<hldb::Constant>();
+  const hldb::Constant *const val = a->getExpr<hldb::Constant>();
   ASSERT_NE(val, nullptr) << "'reg a = 0' must carry an initial value";
   EXPECT_EQ(val->getDecompile(), "0");
   EXPECT_EQ(val->getConstType(), vpiIntConst) << "bare decimal literal -> constType int";

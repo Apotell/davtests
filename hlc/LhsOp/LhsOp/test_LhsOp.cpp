@@ -210,7 +210,7 @@ TEST_F(LhsOpTest, Hw2regWrapIsVariableInitializedWithConcat) {
   ASSERT_NE(tt, nullptr);
   EXPECT_EQ(tt->getName(), "hw2reg_wrap_t");
 
-  const hldb::Operation *const init = v->getValue<hldb::Operation>();
+  const hldb::Operation *const init = v->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr) << "initializer '{ c, d }' must be an Operation";
   EXPECT_EQ(init->getOpType(), vpiConcatOp);
   ASSERT_NE(init->getOperands(), nullptr);

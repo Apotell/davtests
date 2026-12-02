@@ -290,7 +290,7 @@ TEST_F(Alloc, ArrVariableHasNoInitialValue) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getVariables(), nullptr);
-  EXPECT_EQ(top->getVariables()->at(0)->getValue<hldb::Any>(), nullptr) << "int arr[int] is declared without an initializer";
+  EXPECT_EQ(top->getVariables()->at(0)->getExpr(), nullptr) << "int arr[int] is declared without an initializer";
 }
 
 TEST_F(Alloc, NoContAssigns) {

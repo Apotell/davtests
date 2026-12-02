@@ -94,8 +94,8 @@ TEST_F(UnaryOpDecTest, VariableAIsIntInitializedToTwelve) {
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
   EXPECT_NE(a->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr);
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "12");
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "12");
 }
 
 TEST_F(UnaryOpDecTest, ModuleHasNoNets) {

@@ -295,7 +295,7 @@ TEST_F(ClassStaticMethodsTest, ClassHasOnePropertyId) {
 TEST_F(ClassStaticMethodsTest, PropertyIdHasInitializerZero) {
   const hldb::Variable *const id = getPropertyId();
   ASSERT_NE(id, nullptr);
-  const hldb::Constant *const init = id->getValue<hldb::Constant>();
+  const hldb::Constant *const init = id->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'static int id = 0;' should attach '0' as the property's own initializer value";
   EXPECT_EQ(init->getDecompile(), "0");
 }

@@ -310,7 +310,7 @@ const hldb::ClassDefn *classOf(const hldb::Variable *var) {
 // Declaration initializer of a variable ("int v = <expr>;"), or nullptr.
 const hldb::Any *initializerOf(const hldb::Variable *var) {
   if (var->getExpr() != nullptr) return var->getExpr();
-  return var->getValue();
+  return var->getExpr();
 }
 }  // namespace
 
@@ -557,23 +557,23 @@ TEST_F(ObjectStability1Test, RuntimeEqualSeedsGiveEqualStatesAndValues) {
   ASSERT_NE(env, nullptr);
   const hldb::Variable *const x = hldb::findByName<hldb::Variable>("x", a1->getVariables());
   ASSERT_NE(x, nullptr);
-  ASSERT_NE(x->getValue(), nullptr) << "x should hold its value after run_phase executed";
-  const hldb::Constant *const xValue = x->getValue<hldb::Constant>();
+  ASSERT_NE(x->getExpr(), nullptr) << "x should hold its value after run_phase executed";
+  const hldb::Constant *const xValue = x->getExpr<hldb::Constant>();
   ASSERT_NE(xValue, nullptr);
   const hldb::Variable *const y = hldb::findByName<hldb::Variable>("y", a2->getVariables());
   ASSERT_NE(y, nullptr);
-  ASSERT_NE(y->getValue(), nullptr) << "y should hold its value after run_phase executed";
-  const hldb::Constant *const yValue = y->getValue<hldb::Constant>();
+  ASSERT_NE(y->getExpr(), nullptr) << "y should hold its value after run_phase executed";
+  const hldb::Constant *const yValue = y->getExpr<hldb::Constant>();
   ASSERT_NE(yValue, nullptr);
   const hldb::Variable *const state1 = hldb::findByName<hldb::Variable>("randstate1", env->getVariables());
   ASSERT_NE(state1, nullptr);
-  ASSERT_NE(state1->getValue(), nullptr) << "randstate1 should hold its value after run_phase executed";
-  const hldb::Constant *const state1Value = state1->getValue<hldb::Constant>();
+  ASSERT_NE(state1->getExpr(), nullptr) << "randstate1 should hold its value after run_phase executed";
+  const hldb::Constant *const state1Value = state1->getExpr<hldb::Constant>();
   ASSERT_NE(state1Value, nullptr);
   const hldb::Variable *const state2 = hldb::findByName<hldb::Variable>("randstate2", env->getVariables());
   ASSERT_NE(state2, nullptr);
-  ASSERT_NE(state2->getValue(), nullptr) << "randstate2 should hold its value after run_phase executed";
-  const hldb::Constant *const state2Value = state2->getValue<hldb::Constant>();
+  ASSERT_NE(state2->getExpr(), nullptr) << "randstate2 should hold its value after run_phase executed";
+  const hldb::Constant *const state2Value = state2->getExpr<hldb::Constant>();
   ASSERT_NE(state2Value, nullptr);
   EXPECT_EQ(xValue->getDecompile(), yValue->getDecompile());
   EXPECT_EQ(state1Value->getDecompile(), state2Value->getDecompile());

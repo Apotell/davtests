@@ -112,10 +112,10 @@ TEST_F(IdxSelectSimTest, ModuleHasThreeVariablesOnlyADeclAssigned) {
   ASSERT_NE(b, nullptr);
   ASSERT_NE(c, nullptr);
 
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "16'h1000");
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr) << "'b' has no decl-assignment";
-  EXPECT_EQ(c->getValue<hldb::Constant>(), nullptr) << "'c' has no decl-assignment";
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "16'h1000");
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr) << "'b' has no decl-assignment";
+  EXPECT_EQ(c->getExpr<hldb::Constant>(), nullptr) << "'c' has no decl-assignment";
 
   const hldb::LogicTypespec *const bType = b->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>();
   const hldb::LogicTypespec *const cType = c->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>();
@@ -231,8 +231,8 @@ TEST_F(IdxSelectSimTest, BEqualsOneAndCEqualsZeroAtRuntime) {
   const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", top->getVariables());
   ASSERT_NE(b, nullptr);
   ASSERT_NE(c, nullptr);
-  const hldb::Constant *const bValue = b->getValue<hldb::Constant>();
-  const hldb::Constant *const cValue = c->getValue<hldb::Constant>();
+  const hldb::Constant *const bValue = b->getExpr<hldb::Constant>();
+  const hldb::Constant *const cValue = c->getExpr<hldb::Constant>();
   ASSERT_NE(bValue, nullptr) << "no field captures b's post-assignment runtime value";
   ASSERT_NE(cValue, nullptr) << "no field captures c's post-assignment runtime value";
   EXPECT_EQ(bValue->getDecompile(), "1");

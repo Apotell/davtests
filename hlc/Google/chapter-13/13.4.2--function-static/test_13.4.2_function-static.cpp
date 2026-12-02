@@ -179,7 +179,7 @@ TEST_F(FunctionStaticTest, FunctionScopeHasVariableAInitializedToZero) {
       << "37.12, Note 5: the implicit begin holds statements only";
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", add->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "0");
 }

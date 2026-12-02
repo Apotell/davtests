@@ -112,11 +112,11 @@ TEST_F(SetMemberTest, VariableAHasNoInitializerVariableBIsTwelve) {
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
   EXPECT_NE(a->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr);
-  EXPECT_EQ(a->getValue(), nullptr);
+  EXPECT_EQ(a->getExpr(), nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  ASSERT_NE(b->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>()->getDecompile(), "12");
+  ASSERT_NE(b->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(b->getExpr<hldb::Constant>()->getDecompile(), "12");
 }
 
 // --- the localparams: implicit LogicTypespec, value lives on the Parameter --

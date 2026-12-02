@@ -301,7 +301,7 @@ TEST_F(EqualityOpTest, AllSixComparisonsEvaluateToZero) {
     // runtime, let alone a computed comparison result between two of
     // them. This ASSERT_NE fails today, which is the point: it proves no
     // such field exists.
-    ASSERT_NE(var->getValue<hldb::Constant>(), nullptr) << names[i] << "'s runtime value is not "
+    ASSERT_NE(var->getExpr<hldb::Constant>(), nullptr) << names[i] << "'s runtime value is not "
                                                              "captured anywhere in the object model";
   }
 }

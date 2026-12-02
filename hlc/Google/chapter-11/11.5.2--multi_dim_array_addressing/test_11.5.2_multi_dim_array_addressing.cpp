@@ -106,7 +106,7 @@ TEST_F(MultiDimArrayAddressingTest, MemIsTwoNestedStaticArrayTypespecsEndingInLo
 
   const hldb::Variable *const mem = hldb::findByName<hldb::Variable>("mem", top->getVariables());
   ASSERT_NE(mem, nullptr);
-  EXPECT_EQ(mem->getValue<hldb::Constant>(), nullptr);
+  EXPECT_EQ(mem->getExpr<hldb::Constant>(), nullptr);
 
   const hldb::ArrayTypespec *const outer = mem->getTypespec<hldb::RefTypespec>()->getActual<hldb::ArrayTypespec>();
   ASSERT_NE(outer, nullptr);

@@ -288,7 +288,7 @@ TEST_F(MonitorTest, ClockingBlockOfVirtualInterfaceIsReadThroughDotPath) {
   ASSERT_NE(thenBlock, nullptr);
   const hldb::Variable *const pkt = hldb::findByName<hldb::Variable>("pkt", thenBlock->getVariables());
   ASSERT_NE(pkt, nullptr) << "'int pkt = _if.cb.data;'";
-  const hldb::RefObj *const init = pkt->getValue<hldb::RefObj>();
+  const hldb::RefObj *const init = pkt->getExpr<hldb::RefObj>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getName(), std::string_view("_if.cb.data"));
   ASSERT_NE(init->getPathElems(), nullptr);

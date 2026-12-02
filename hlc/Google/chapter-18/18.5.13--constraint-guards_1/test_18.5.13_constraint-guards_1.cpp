@@ -343,8 +343,8 @@ TEST_F(ConstraintGuards1Test, RuntimeB1RandomizesToFive) {
   ASSERT_NE(cls, nullptr);
   const hldb::Variable *const b1 = hldb::findByName<hldb::Variable>("b1", cls->getVariables());
   ASSERT_NE(b1, nullptr);
-  ASSERT_NE(b1->getValue(), nullptr) << "b1 should hold its randomized value";
-  const hldb::Constant *const value = b1->getValue<hldb::Constant>();
+  ASSERT_NE(b1->getExpr(), nullptr) << "b1 should hold its randomized value";
+  const hldb::Constant *const value = b1->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr);
   EXPECT_EQ(value->getDecompile(), "5");
 }

@@ -72,18 +72,6 @@
 #include <hldb/variable.h>
 
 namespace hlc {
-namespace {
-// Tries Variable::getExpr() first (the declared variable_decl_assignment
-// initializer expression), then falls back to Variable::getValue() --
-// which of the two hldb actually populates for a plain scalar initializer
-// like "reg a = 0;" was not confirmed via a header or a .log, so both are
-// accepted rather than assuming one.
-const hldb::Constant *InitializerConstant(const hldb::Variable *const variable) {
-  if (const hldb::Constant *const viaExpr = any_cast<hldb::Constant>(variable->getExpr())) return viaExpr;
-  return any_cast<hldb::Constant>(variable->getValue());
-}
-}  // namespace
-
 class EventBlockingAssignmentDelayTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "9.4.5--event_blocking_assignment_delay.hlc"}); }
@@ -101,13 +89,13 @@ TEST_F(EventBlockingAssignmentDelayTest, AAndBAreVariables) {
 
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr) << "'a' is declared with the variable-type keyword 'reg' (IEEE 1800-2023 6.8)";
-  const hldb::Constant *const aInit = InitializerConstant(a);
+  const hldb::Constant *const aInit = a->getExpr<hldb::Constant>();
   ASSERT_NE(aInit, nullptr);
   EXPECT_EQ(aInit->getDecompile(), "0");
 
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr) << "'b' is declared with the variable-type keyword 'reg' (IEEE 1800-2023 6.8)";
-  const hldb::Constant *const bInit = InitializerConstant(b);
+  const hldb::Constant *const bInit = b->getExpr<hldb::Constant>();
   ASSERT_NE(bInit, nullptr);
   EXPECT_EQ(bInit->getDecompile(), "1");
 }

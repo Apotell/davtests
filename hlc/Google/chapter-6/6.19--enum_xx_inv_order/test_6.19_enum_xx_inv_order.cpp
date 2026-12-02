@@ -168,7 +168,7 @@ TEST_F(EnumXxInvOrderTest, ConstCHasNoValue) {
   const hldb::EnumConst *const c = e->getEnumConsts()->at(2);
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getName(), std::string_view("c"));
-  EXPECT_EQ(c->getValue<hldb::Any>(), nullptr) << "c is unassigned after an x-value -- it has no vpiValue in UHDM";
+  EXPECT_EQ(c->getValue(), nullptr) << "c is unassigned after an x-value -- it has no vpiValue in UHDM";
 }
 
 // ---------------------------------------------------------------------------
@@ -187,7 +187,7 @@ TEST_F(EnumXxInvOrderTest, VariableValHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const val = hldb::findByName<hldb::Variable>("val", top->getVariables());
   ASSERT_NE(val, nullptr);
-  EXPECT_EQ(val->getValue<hldb::Any>(), nullptr);
+  EXPECT_EQ(val->getExpr(), nullptr);
 }
 
 TEST_F(EnumXxInvOrderTest, NoProcesses) {

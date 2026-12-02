@@ -85,18 +85,6 @@
 #include <hldb/variable.h>
 
 namespace hlc {
-namespace {
-// Tries Variable::getExpr() first (the declared variable_decl_assignment
-// initializer expression), then falls back to Variable::getValue() --
-// which of the two hldb actually populates for a plain scalar initializer
-// like "int i = 3;" was not confirmed via a header or a .log, so both are
-// accepted rather than assuming one.
-const hldb::Constant *InitializerConstant(const hldb::Variable *const variable) {
-  if (const hldb::Constant *const viaExpr = any_cast<hldb::Constant>(variable->getExpr())) return viaExpr;
-  return any_cast<hldb::Constant>(variable->getValue());
-}
-}  // namespace
-
 class EventNonblockingAssignmentRepeatIntTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "9.4.5--event_nonblocking_assignment_repeat_int.hlc"}); }
@@ -121,7 +109,7 @@ TEST_F(EventNonblockingAssignmentRepeatIntTest, AAndBAreVariablesClkIsNetIIsVari
 
   const hldb::Variable *const i = hldb::findByName<hldb::Variable>("i", top->getVariables());
   ASSERT_NE(i, nullptr) << "'int i' is a variable-type keyword (IEEE 1800-2023 6.8 integer_atom_type)";
-  const hldb::Constant *const iInit = InitializerConstant(i);
+  const hldb::Constant *const iInit = i->getExpr<hldb::Constant>();
   ASSERT_NE(iInit, nullptr);
   EXPECT_EQ(iInit->getDecompile(), "3");
 }

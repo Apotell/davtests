@@ -332,7 +332,7 @@ TEST_F(FposTest, BeginScopeOwnsTheIntVariableFd) {
   const hldb::IntTypespec *const ts = fd->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>();
   ASSERT_NE(ts, nullptr) << "'int fd;' must resolve to an IntTypespec";
   EXPECT_TRUE(ts->getSigned()) << "IEEE 1800-2023 Sec 6.11.1: 'int' is a signed type";
-  EXPECT_EQ(fd->getValue(), nullptr) << "'int fd;' is declared with no '=' initializer";
+  EXPECT_EQ(fd->getExpr(), nullptr) << "'int fd;' is declared with no '=' initializer";
 }
 
 // Sec 9.3.1 again, from the other side: because the declaration is not a

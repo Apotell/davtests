@@ -134,7 +134,7 @@ TEST_F(StringCompareTest, ModuleHasNoNetsAndTwoBitVariables) {
   for (uint32_t i = 0; i < 2u; ++i) {
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>(names[i], top->getVariables());
     ASSERT_NE(var, nullptr) << "variable " << names[i];
-    EXPECT_EQ(var->getValue(), nullptr) << names[i] << " is declared bare, no decl-time initializer";
+    EXPECT_EQ(var->getExpr(), nullptr) << names[i] << " is declared bare, no decl-time initializer";
     const hldb::BitTypespec *const bt = var->getTypespec<hldb::RefTypespec>()->getActual<hldb::BitTypespec>();
     ASSERT_NE(bt, nullptr) << "variable " << names[i] << " should have a BitTypespec";
     ASSERT_NE(bt->getRanges(), nullptr);
@@ -214,7 +214,7 @@ TEST_F(StringCompareTest, AAndBEndUpEqualToTest) {
   for (uint32_t i = 0; i < 2u; ++i) {
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>(names[i], top->getVariables());
     ASSERT_NE(var, nullptr) << "variable " << names[i];
-    const hldb::Constant *const finalValue = var->getValue<hldb::Constant>();
+    const hldb::Constant *const finalValue = var->getExpr<hldb::Constant>();
     ASSERT_NE(finalValue, nullptr) << names[i] << "'s post-assignment runtime value is not captured anywhere";
     EXPECT_EQ(finalValue->getValue(), "Test");
   }

@@ -152,7 +152,7 @@ TEST_F(IfElseConstraints3Test, RandIntVariables) {
     const hldb::Variable *const v = hldb::findByName<hldb::Variable>(name, a->getVariables());
     ASSERT_NE(v, nullptr) << "'" << name << "' not found";
     EXPECT_EQ(v->getRandType(), vpiRand) << "'rand' applies to " << name;
-    EXPECT_EQ(v->getValue(), nullptr) << name << " has no initializer";
+    EXPECT_EQ(v->getExpr(), nullptr) << name << " has no initializer";
     ASSERT_NE(v->getTypespec(), nullptr);
     ASSERT_NE(v->getTypespec()->getActual(), nullptr);
     ASSERT_EQ(v->getTypespec()->getActual()->getAnyType(), hldb::AnyType::IntTypespec) << name << " is 'int'";

@@ -145,13 +145,13 @@ TEST_F(ExprShortCircuitTest, ModuleHasFourLogicVariablesWithExpectedInitialValue
   EXPECT_NE(c->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>(), nullptr);
   EXPECT_NE(d->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>(), nullptr);
 
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr);
-  ASSERT_NE(b->getValue<hldb::Constant>(), nullptr);
-  ASSERT_NE(c->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "1");
-  EXPECT_EQ(b->getValue<hldb::Constant>()->getDecompile(), "1");
-  EXPECT_EQ(c->getValue<hldb::Constant>()->getDecompile(), "0");
-  EXPECT_EQ(d->getValue<hldb::Constant>(), nullptr) << "'d' has no decl-assignment";
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr);
+  ASSERT_NE(b->getExpr<hldb::Constant>(), nullptr);
+  ASSERT_NE(c->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "1");
+  EXPECT_EQ(b->getExpr<hldb::Constant>()->getDecompile(), "1");
+  EXPECT_EQ(c->getExpr<hldb::Constant>()->getDecompile(), "0");
+  EXPECT_EQ(d->getExpr<hldb::Constant>(), nullptr) << "'d' has no decl-assignment";
 }
 
 TEST_F(ExprShortCircuitTest, ModuleHasNoNets) {
@@ -337,7 +337,7 @@ TEST_F(ExprShortCircuitTest, FunMustNeverExecuteBecauseAAndBAreBothTrue) {
   // 'd' has none (it is assigned inside the initial block, not at
   // declaration), so this is null today -- there is no field anywhere
   // that captures the value the "&&"/"||" expression actually produced.
-  const hldb::Constant *const finalValue = d->getValue<hldb::Constant>();
+  const hldb::Constant *const finalValue = d->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "no field captures d's post-assignment runtime value";
   EXPECT_EQ(finalValue->getDecompile(), "1");
 }

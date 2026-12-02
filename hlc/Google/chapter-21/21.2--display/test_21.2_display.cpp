@@ -269,7 +269,7 @@ TEST_F(DisplayTest, ValTypespecIsSignedRangelessIntTypespec) {
 TEST_F(DisplayTest, ValInitialValueIsConstant1234) {
   const hldb::Variable *const val = getVal();
   ASSERT_NE(val, nullptr);
-  const hldb::Constant *const initValue = val->getValue<hldb::Constant>();
+  const hldb::Constant *const initValue = val->getExpr<hldb::Constant>();
   ASSERT_NE(initValue, nullptr) << "'int val = 1234' carries a declaration-time initializer";
   EXPECT_EQ(initValue->getDecompile(), "1234");
   EXPECT_EQ(initValue->getConstType(), vpiIntConst) << "5.7.1: bare decimal literal -> constType signed int";

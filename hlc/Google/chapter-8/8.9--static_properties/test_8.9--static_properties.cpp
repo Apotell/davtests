@@ -296,7 +296,7 @@ TEST_F(ClassStaticPropertiesTest, ClassHasOnePropertyS) {
 TEST_F(ClassStaticPropertiesTest, PropertySHasInitializerTwentyFour) {
   const hldb::Variable *const s = getPropertyS();
   ASSERT_NE(s, nullptr);
-  const hldb::Constant *const init = s->getValue<hldb::Constant>();
+  const hldb::Constant *const init = s->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'static int s = 24;' should attach '24' as the property's own initializer value";
   EXPECT_EQ(init->getDecompile(), "24");
 }

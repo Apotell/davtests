@@ -129,7 +129,7 @@ TEST_F(UnpackedSumTest, VarBInitialValueIsConcatenationOfOneTwoThreeFour) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::Operation *const init = b->getValue<hldb::Operation>();
+  const hldb::Operation *const init = b->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getOpType(), vpiConcatOp);
   ASSERT_NE(init->getOperands(), nullptr);
@@ -146,7 +146,7 @@ TEST_F(UnpackedSumTest, VarYIsPlainSignedIntWithNoInitialValue) {
   const hldb::Variable *const y = hldb::findByName<hldb::Variable>("y", top->getVariables());
   ASSERT_NE(y, nullptr);
   EXPECT_NE(y->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr);
-  EXPECT_EQ(y->getValue(), nullptr);
+  EXPECT_EQ(y->getExpr(), nullptr);
 }
 
 // --- initial process ----

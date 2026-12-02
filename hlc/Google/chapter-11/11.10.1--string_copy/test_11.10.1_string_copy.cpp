@@ -203,7 +203,7 @@ TEST_F(StringCopyTest, AAndBEndUpEqualToTest) {
   for (uint32_t i = 0; i < 2u; ++i) {
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>(names[i], top->getVariables());
     ASSERT_NE(var, nullptr) << "variable " << names[i];
-    const hldb::Constant *const finalValue = var->getValue<hldb::Constant>();
+    const hldb::Constant *const finalValue = var->getExpr<hldb::Constant>();
     ASSERT_NE(finalValue, nullptr) << names[i] << "'s post-assignment runtime value is not captured anywhere";
     EXPECT_EQ(finalValue->getValue(), "Test");
   }

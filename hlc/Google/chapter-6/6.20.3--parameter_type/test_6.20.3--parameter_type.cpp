@@ -220,7 +220,7 @@ TEST_F(ParameterTypeTest, Num_Typespec_RefersToT) {
 TEST_F(ParameterTypeTest, Num_InitValueExists) {
   const hldb::Variable *v = getVar(m_design, "num");
   ASSERT_NE(v, nullptr);
-  EXPECT_NE(v->getValue(), nullptr) << "ss.6.8: 'T num = 0.0' must have a non-null initial value expression";
+  EXPECT_NE(v->getExpr(), nullptr) << "ss.6.8: 'T num = 0.0' must have a non-null initial value expression";
 }
 
 // ss.5.7.2: '0.0' is a real number literal; the initial value must be a
@@ -228,7 +228,7 @@ TEST_F(ParameterTypeTest, Num_InitValueExists) {
 TEST_F(ParameterTypeTest, Num_InitValue_IsRealConst) {
   const hldb::Variable *v = getVar(m_design, "num");
   ASSERT_NE(v, nullptr);
-  const hldb::Constant *c = v->getValue<hldb::Constant>();
+  const hldb::Constant *c = v->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr) << "initial value '0.0' must be a Constant node";
   EXPECT_EQ(c->getConstType(), vpiRealConst) << "ss.5.7.2: '0.0' must have constType vpiRealConst (2)";
 }

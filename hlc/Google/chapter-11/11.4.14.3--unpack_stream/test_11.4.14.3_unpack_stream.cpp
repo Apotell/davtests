@@ -124,8 +124,8 @@ TEST_F(UnpackStreamTest, ModuleHasThreeIntVariablesOneTwoThree) {
     ASSERT_NE(var, nullptr) << "variable " << names[i];
     ASSERT_NE(var->getTypespec(), nullptr);
     EXPECT_NE(var->getTypespec()->getActual<hldb::IntTypespec>(), nullptr);
-    ASSERT_NE(var->getValue<hldb::Constant>(), nullptr);
-    EXPECT_EQ(var->getValue<hldb::Constant>()->getDecompile(), values[i]);
+    ASSERT_NE(var->getExpr<hldb::Constant>(), nullptr);
+    EXPECT_EQ(var->getExpr<hldb::Constant>()->getDecompile(), values[i]);
   }
 }
 
@@ -164,7 +164,7 @@ TEST_F(UnpackStreamTest, DValueIsStreamRLWithNoSliceSizeOperand) {
   const hldb::Variable *const d = hldb::findByName<hldb::Variable>("d", blk->getVariables());
   ASSERT_NE(d, nullptr);
 
-  const hldb::Operation *const stream = d->getValue<hldb::Operation>();
+  const hldb::Operation *const stream = d->getExpr<hldb::Operation>();
   ASSERT_NE(stream, nullptr);
   EXPECT_EQ(stream->getOpType(), vpiStreamRLOp);
   ASSERT_NE(stream->getOperands(), nullptr);

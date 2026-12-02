@@ -371,7 +371,7 @@ TEST_F(InLineConstraintsRandomize5Test, ClassAXIsRandWithNoInitializer) {
   ASSERT_NE(x, nullptr);
   EXPECT_TRUE(x->getIsRandomized()) << "18.4: 'x' is declared with the 'rand' qualifier";
   EXPECT_EQ(x->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
-  EXPECT_EQ(x->getValue(), nullptr) << "'rand int x;' has no initializer";
+  EXPECT_EQ(x->getExpr(), nullptr) << "'rand int x;' has no initializer";
 }
 
 TEST_F(InLineConstraintsRandomize5Test, ClassAYIsNotRandAndInitializedToMinusOne) {
@@ -379,7 +379,7 @@ TEST_F(InLineConstraintsRandomize5Test, ClassAYIsNotRandAndInitializedToMinusOne
   ASSERT_NE(y, nullptr);
   EXPECT_FALSE(y->getIsRandomized()) << "18.4: 'y' has no 'rand'/'randc' qualifier";
   EXPECT_EQ(y->getRandType(), vpiNotRand) << "18.4: 'y' has no 'rand'/'randc' qualifier";
-  ExpectMinusOne(y->getValue());
+  ExpectMinusOne(y->getExpr());
 }
 
 // ---------------------------------------------------------------------------

@@ -336,7 +336,7 @@ TEST_F(ClassMemberTest11Test, BuzzCountIsPublicNonRandIntProperty) {
   EXPECT_EQ(buzzCount->getRandType(), vpiNotRand) << "18.4: 'rand'/'randc' is not written";
   EXPECT_EQ(buzzCount->getVisibility(), vpiPublicVis) << "8.18: class members are public unless otherwise specified";
   EXPECT_FALSE(buzzCount->getConstantVariable()) << "8.19: 'const' is not written";
-  EXPECT_EQ(buzzCount->getValue(), nullptr) << "no initializer is written";
+  EXPECT_EQ(buzzCount->getExpr(), nullptr) << "no initializer is written";
 }
 
 // Lines 19-20: 'module test; endmodule' has no port list and no module

@@ -103,7 +103,7 @@ TEST_F(StringPutcTest, AVariableInitialValueIsTest) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getDecompile(), "\"Test\"");
@@ -208,7 +208,7 @@ TEST_F(StringPutcTest, PutcMutationIsPreEvaluated) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const value = a->getValue<hldb::Constant>();
+  const hldb::Constant *const value = a->getExpr<hldb::Constant>();
   if (m_design->getElaborated()) {
     ASSERT_NE(value, nullptr) << "variable 'a' should hold a pre-evaluated Constant reflecting the putc mutation";
     EXPECT_EQ(value->getDecompile(), "\"TeBt\"") << "a.putc(2, \"B\") should mutate 'a' to \"TeBt\"";

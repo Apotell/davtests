@@ -253,8 +253,8 @@ void expectIntType(const hldb::Variable *property) {
 
 // Checks that 'property' is initialized with the constant written as 'text'.
 void expectConstantInitializer(const hldb::Variable *property, std::string_view text) {
-  ASSERT_NE(property->getValue(), nullptr) << property->getName() << " has an initializer";
-  const hldb::Constant *const value = property->getValue<hldb::Constant>();
+  ASSERT_NE(property->getExpr(), nullptr) << property->getName() << " has an initializer";
+  const hldb::Constant *const value = property->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr) << property->getName() << " is initialized with a literal";
   EXPECT_EQ(value->getDecompile(), text) << property->getName() << " is initialized to " << text;
 }
@@ -399,7 +399,7 @@ TEST_F(ClassMemberTest13Test, CountIsProtectedIntWithoutInitializer) {
   expectProtectedNonRand(count);
   expectIntType(count);
   EXPECT_FALSE(count->getConstantVariable()) << "8.19: 'const' is not written";
-  EXPECT_EQ(count->getValue(), nullptr) << "no initializer is written";
+  EXPECT_EQ(count->getExpr(), nullptr) << "no initializer is written";
 }
 
 // Line 8: 'protected const int countess = 1;' is a protected constant int
@@ -445,7 +445,7 @@ TEST_F(ClassMemberTest13Test, NullMsgIsProtectedConstWithUnresolvedType) {
   ASSERT_NE(nullMsg, nullptr);
   expectProtectedNonRand(nullMsg);
   EXPECT_TRUE(nullMsg->getConstantVariable()) << "8.19: null_msg is declared 'const'";
-  EXPECT_NE(nullMsg->getValue(), nullptr) << "'= {1'b1, 1'b0}' is written";
+  EXPECT_NE(nullMsg->getExpr(), nullptr) << "'= {1'b1, 1'b0}' is written";
 
   const hldb::RefTypespec *const type = nullMsg->getTypespec();
   ASSERT_NE(type, nullptr) << "'myclass::msg_t' is written as null_msg's data type";

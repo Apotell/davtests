@@ -192,7 +192,7 @@ TEST_F(EnumXxInvTest, VariableValHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const val = hldb::findByName<hldb::Variable>("val", top->getVariables());
   ASSERT_NE(val, nullptr);
-  EXPECT_EQ(val->getValue<hldb::Any>(), nullptr);
+  EXPECT_EQ(val->getExpr(), nullptr);
 }
 
 TEST_F(EnumXxInvTest, NoProcesses) {

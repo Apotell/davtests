@@ -267,7 +267,7 @@ TEST_F(ApbSlaveTest, StateConstantsFoldToZeroOneTwo) {
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>(kNames[i], mod->getVariables());
     ASSERT_NE(var, nullptr) << kNames[i];
     EXPECT_TRUE(var->getConstantVariable()) << kNames[i];
-    const hldb::Constant *const value = var->getValue<hldb::Constant>();
+    const hldb::Constant *const value = var->getExpr<hldb::Constant>();
     ASSERT_NE(value, nullptr) << kNames[i];
     EXPECT_EQ(value->getDecompile(), kValues[i]) << kNames[i];
   }

@@ -265,7 +265,7 @@ TEST_F(PureConstraint1Test, RandomizedB2Is5) {
   const hldb::Variable *const b2 = findVariable(a2, "b2");
   ASSERT_NE(b2, nullptr);
   if (m_design->getElaborated()) {
-    const hldb::Constant *const value = b2->getValue<hldb::Constant>();
+    const hldb::Constant *const value = b2->getExpr<hldb::Constant>();
     ASSERT_NE(value, nullptr) << "'b2' should hold its randomized value";
     EXPECT_EQ(value->getDecompile(), "5");
   }

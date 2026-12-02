@@ -237,7 +237,7 @@ TEST_F(QueuesMaxSizeTest, NetQElemTypespecIsSignedIntTypespec) {
 TEST_F(QueuesMaxSizeTest, NetQHasNoInitialValue) {
   const hldb::Variable *const q = getNetQ();
   ASSERT_NE(q, nullptr);
-  EXPECT_EQ(q->getValue(), nullptr);
+  EXPECT_EQ(q->getExpr(), nullptr);
 }
 
 // --- initial process structure ----

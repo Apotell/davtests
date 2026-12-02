@@ -130,7 +130,7 @@ TEST_F(VariableAssignmentTest, VHasNoDeclarationTimeInitializer) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("v", top->getVariables());
   ASSERT_NE(v, nullptr);
-  EXPECT_EQ(v->getValue<hldb::Constant>(), nullptr)
+  EXPECT_EQ(v->getExpr<hldb::Constant>(), nullptr)
       << "IEEE 1800-2023 10.3.2: a variable driven by a continuous assignment must not also "
          "have a declaration-time initializer -- this file correctly has none";
 }

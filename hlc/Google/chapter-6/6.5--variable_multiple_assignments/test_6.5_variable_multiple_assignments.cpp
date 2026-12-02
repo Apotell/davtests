@@ -109,7 +109,7 @@ TEST_F(VariableMultipleAssignmentsTest, VariableHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("v", top->getVariables());
   ASSERT_NE(v, nullptr);
-  EXPECT_EQ(v->getValue<hldb::Any>(), nullptr) << "'int v' has no inline initializer";
+  EXPECT_EQ(v->getExpr(), nullptr) << "'int v' has no inline initializer";
 }
 
 // ---------------------------------------------------------------------------

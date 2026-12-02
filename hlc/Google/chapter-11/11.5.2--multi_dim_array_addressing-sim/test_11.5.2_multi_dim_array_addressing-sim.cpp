@@ -108,8 +108,8 @@ TEST_F(MultiDimArrayAddressingSimTest, ModuleHasTwoVariablesNeitherDeclAssigned)
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(mem, nullptr);
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(mem->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr);
+  EXPECT_EQ(mem->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr);
 
   const hldb::ArrayTypespec *const outer = mem->getTypespec<hldb::RefTypespec>()->getActual<hldb::ArrayTypespec>();
   ASSERT_NE(outer, nullptr);
@@ -222,7 +222,7 @@ TEST_F(MultiDimArrayAddressingSimTest, AEqualsOneTwentyFiveAtRuntime) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const aValue = a->getValue<hldb::Constant>();
+  const hldb::Constant *const aValue = a->getExpr<hldb::Constant>();
   ASSERT_NE(aValue, nullptr) << "no field captures a's post-assignment runtime value";
   EXPECT_EQ(aValue->getDecompile(), "125");
 }

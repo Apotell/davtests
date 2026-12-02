@@ -208,7 +208,7 @@ TEST_F(QueuesPopFrontTest, NetQElemTypespecIsSignedIntTypespec) {
 TEST_F(QueuesPopFrontTest, NetQHasNoInitialValue) {
   const hldb::Variable *const q = getNetQ();
   ASSERT_NE(q, nullptr);
-  EXPECT_EQ(q->getValue(), nullptr);
+  EXPECT_EQ(q->getExpr(), nullptr);
 }
 
 // --- net "r": plain "int r;" ----
@@ -225,7 +225,7 @@ TEST_F(QueuesPopFrontTest, NetRTypespecIsSignedIntTypespec) {
 TEST_F(QueuesPopFrontTest, NetRHasNoInitialValue) {
   const hldb::Variable *const r = getNetR();
   ASSERT_NE(r, nullptr);
-  EXPECT_EQ(r->getValue(), nullptr);
+  EXPECT_EQ(r->getExpr(), nullptr);
 }
 
 // --- initial process structure ----

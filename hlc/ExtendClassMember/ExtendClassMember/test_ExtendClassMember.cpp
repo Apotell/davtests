@@ -204,7 +204,7 @@ TEST_F(ExtendClassMemberTest, TlmFifoHasOnePropertyPrintEnabled) {
 TEST_F(ExtendClassMemberTest, PrintEnabledHasInitializerOne) {
   const hldb::Variable *const p = getPrintEnabled();
   ASSERT_NE(p, nullptr);
-  const hldb::Constant *const init = p->getValue<hldb::Constant>();
+  const hldb::Constant *const init = p->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'bit print_enabled = 1;' should attach '1' as its own initializer";
   EXPECT_EQ(init->getDecompile(), "1");
 }

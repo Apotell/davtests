@@ -295,7 +295,7 @@ TEST_F(ClassSuperTest, SuperClsHasOnePropertyS) {
 TEST_F(ClassSuperTest, PropertySHasInitializerTwo) {
   const hldb::Variable *const s = getPropertyS();
   ASSERT_NE(s, nullptr);
-  const hldb::Constant *const init = s->getValue<hldb::Constant>();
+  const hldb::Constant *const init = s->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "2");
 }

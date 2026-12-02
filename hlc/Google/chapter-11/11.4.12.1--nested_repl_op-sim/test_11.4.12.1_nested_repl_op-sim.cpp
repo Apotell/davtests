@@ -114,7 +114,7 @@ TEST_F(NestedReplOpSimTest, VariableAHasNoDeclarationTimeInitializer) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr) << "'a' is declared without an initializer";
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr) << "'a' is declared without an initializer";
 }
 
 TEST_F(NestedReplOpSimTest, VariablesBCDHaveExpectedInitializers) {
@@ -125,7 +125,7 @@ TEST_F(NestedReplOpSimTest, VariablesBCDHaveExpectedInitializers) {
   for (uint32_t i = 0; i < 3u; ++i) {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>(names[i], top->getVariables());
     ASSERT_NE(variable, nullptr) << "variable " << names[i];
-    const hldb::Constant *const init = variable->getValue<hldb::Constant>();
+    const hldb::Constant *const init = variable->getExpr<hldb::Constant>();
     ASSERT_NE(init, nullptr);
     EXPECT_EQ(init->getDecompile(), decompiles[i]);
   }
@@ -216,8 +216,8 @@ TEST_F(NestedReplOpSimTest, AEndsUpEqualToExpectedSixteenBitPattern) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr) << "a's post-assignment runtime value is "
-                                                        "not captured anywhere in the object model";
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr) << "a's post-assignment runtime value is "
+                                                      "not captured anywhere in the object model";
 }
 
 }  // namespace hlc

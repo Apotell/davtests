@@ -390,8 +390,8 @@ TEST_F(PackageVarTest, PackageVariableIsStaticOptionsContainerHandle) {
 TEST_F(PackageVarTest, PackageVariableInitializerCallsUndeclaredInit) {
   const hldb::Variable *const v = getAutoOptionsObject();
   ASSERT_NE(v, nullptr);
-  ASSERT_NE(v->getValue(), nullptr) << "the declaration has an initializer";
-  const hldb::Any *callExpr = v->getValue();
+  ASSERT_NE(v->getExpr(), nullptr) << "the declaration has an initializer";
+  const hldb::Any *callExpr = v->getExpr();
   if (const hldb::RefObj *const path = any_cast<hldb::RefObj>(callExpr)) {
     // 'ovm_options_container::init()' modeled as a path: the class, then the
     // call.

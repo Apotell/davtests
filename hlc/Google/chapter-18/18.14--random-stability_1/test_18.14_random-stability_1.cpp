@@ -300,7 +300,7 @@ const hldb::ClassDefn *classOf(const hldb::Variable *var) {
 // Declaration initializer of a variable ("int v = <expr>;"), or nullptr.
 const hldb::Any *initializerOf(const hldb::Variable *var) {
   if (var->getExpr() != nullptr) return var->getExpr();
-  return var->getValue();
+  return var->getExpr();
 }
 }  // namespace
 
@@ -489,12 +489,12 @@ TEST_F(RandomStability1Test, RuntimeBothShufflesGiveTheSameOrder) {
   const hldb::Variable *const tab2 = hldb::findByName<hldb::Variable>("tab2", env->getVariables());
   ASSERT_NE(tab1, nullptr);
   ASSERT_NE(tab2, nullptr);
-  ASSERT_NE(tab1->getValue(), nullptr) << "tab1 should hold its post-shuffle value";
-  ASSERT_NE(tab2->getValue(), nullptr) << "tab2 should hold its post-shuffle value";
-  EXPECT_NE(static_cast<const hldb::Any *>(tab1->getValue()), tab1->getExpr()) << "must not be the initializer";
-  EXPECT_NE(static_cast<const hldb::Any *>(tab2->getValue()), tab2->getExpr()) << "must not be the initializer";
-  const hldb::Operation *const v1 = any_cast<hldb::Operation>(tab1->getValue());
-  const hldb::Operation *const v2 = any_cast<hldb::Operation>(tab2->getValue());
+  ASSERT_NE(tab1->getExpr(), nullptr) << "tab1 should hold its post-shuffle value";
+  ASSERT_NE(tab2->getExpr(), nullptr) << "tab2 should hold its post-shuffle value";
+  EXPECT_NE(static_cast<const hldb::Any *>(tab1->getExpr()), tab1->getExpr()) << "must not be the initializer";
+  EXPECT_NE(static_cast<const hldb::Any *>(tab2->getExpr()), tab2->getExpr()) << "must not be the initializer";
+  const hldb::Operation *const v1 = any_cast<hldb::Operation>(tab1->getExpr());
+  const hldb::Operation *const v2 = any_cast<hldb::Operation>(tab2->getExpr());
   ASSERT_NE(v1, nullptr);
   ASSERT_NE(v2, nullptr);
   ASSERT_NE(v1->getOperands(), nullptr);

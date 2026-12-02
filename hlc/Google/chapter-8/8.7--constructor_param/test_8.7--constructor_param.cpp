@@ -351,7 +351,7 @@ TEST_F(ClassConstructorParamTest, LocalTestObjTypespecResolvesToTestClsClassDefn
 TEST_F(ClassConstructorParamTest, LocalTestObjValueIsNewCallWithArgThirtySeven) {
   const hldb::Variable *const testObj = getLocalTestObj();
   ASSERT_NE(testObj, nullptr);
-  const hldb::MethodFuncCall *const newCall = testObj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const newCall = testObj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(newCall, nullptr) << "'= new(37)' should be attached as the Variable's own getValue()";
   EXPECT_EQ(newCall->getName(), "new");
   ASSERT_NE(newCall->getArguments(), nullptr);
@@ -367,7 +367,7 @@ TEST_F(ClassConstructorParamTest, LocalTestObjValueIsNewCallWithArgThirtySeven) 
 TEST_F(ClassConstructorParamTest, LocalTestObjNewCallResolvesToConstructor) {
   const hldb::Variable *const testObj = getLocalTestObj();
   ASSERT_NE(testObj, nullptr);
-  const hldb::MethodFuncCall *const newCall = testObj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const newCall = testObj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(newCall, nullptr);
   EXPECT_EQ(newCall->getTaskFunc<hldb::Function>(), getConstructorFunction())
       << "8.7: 'new(37)' must resolve back to the SAME user-written 'function new(int def = 42)' declared on "

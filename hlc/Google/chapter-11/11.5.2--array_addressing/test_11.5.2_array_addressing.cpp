@@ -99,8 +99,8 @@ TEST_F(ArrayAddressingTest, ModuleHasStaticArrayMemAndScalarVariableANeitherDecl
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(mem, nullptr);
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(mem->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr);
+  EXPECT_EQ(mem->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr);
 
   const hldb::ArrayTypespec *const memType = mem->getTypespec<hldb::RefTypespec>()->getActual<hldb::ArrayTypespec>();
   ASSERT_NE(memType, nullptr);

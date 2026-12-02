@@ -137,7 +137,7 @@ TEST_F(UnpackedIndexTest, VarArrInitialValueIsConcatenationOfZeroOneThreeThree) 
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const arr = hldb::findByName<hldb::Variable>("arr", top->getVariables());
   ASSERT_NE(arr, nullptr);
-  const hldb::Operation *const init = arr->getValue<hldb::Operation>();
+  const hldb::Operation *const init = arr->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getOpType(), vpiConcatOp);
   ASSERT_NE(init->getOperands(), nullptr);

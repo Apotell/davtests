@@ -284,7 +284,7 @@ TEST_F(AlwaysFfTest, VariableQTypespecHasNoDeclaredRanges) {
 TEST_F(AlwaysFfTest, VariableQInitialValueIsConstantZero) {
   const hldb::Variable *const q = getVariableQ();
   ASSERT_NE(q, nullptr);
-  const hldb::Constant *const val = q->getValue<hldb::Constant>();
+  const hldb::Constant *const val = q->getExpr<hldb::Constant>();
   ASSERT_NE(val, nullptr) << "'reg q = 0' must carry an initial value";
   EXPECT_EQ(val->getDecompile(), "0");
   EXPECT_EQ(val->getConstType(), vpiIntConst) << "bare decimal literal -> constType int";

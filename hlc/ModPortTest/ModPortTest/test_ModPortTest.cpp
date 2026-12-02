@@ -314,7 +314,7 @@ TEST_F(ModPortTestTest, Dff0N1IsInitializedRegVariable) {
   ASSERT_NE(m, nullptr);
   const hldb::Variable *const n1 = hldb::findByName<hldb::Variable>("n1", m->getVariables());
   ASSERT_NE(n1, nullptr) << "6.8: 'reg n1' declares a variable";
-  const hldb::Any *const init = (n1->getExpr() != nullptr) ? n1->getExpr() : n1->getValue();
+  const hldb::Any *const init = n1->getExpr();
   ASSERT_NE(init, nullptr) << "variable output port initializer '= 32'd0' must be kept";
   const hldb::Constant *const c = any_cast<hldb::Constant>(init);
   ASSERT_NE(c, nullptr);

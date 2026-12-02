@@ -323,7 +323,7 @@ TEST_F(DumpfileTest, ModuleHasExactlyOneIntegerVariableI) {
   EXPECT_NE(i->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntegerTypespec>(), nullptr)
       << "Sec 6.11.1: 'integer' is the 4-state type, so it must resolve to an IntegerTypespec, not an "
          "IntTypespec";
-  EXPECT_EQ(i->getValue(), nullptr) << "'integer i;' is declared with no '=' initializer";
+  EXPECT_EQ(i->getExpr(), nullptr) << "'integer i;' is declared with no '=' initializer";
 }
 
 // --- the single procedure -----------------------------------------------------

@@ -127,7 +127,7 @@ TEST_F(DoWhileTest, InitialBeginScopeHasVariableIInitializedToZero) {
   ASSERT_NE(body->getVariables(), nullptr) << "'int i' should live in the enclosing Begin's scope";
   const hldb::Variable *const i = hldb::findByName<hldb::Variable>("i", body->getVariables());
   ASSERT_NE(i, nullptr) << "Variable 'i' not found";
-  const hldb::Constant *const init = i->getValue<hldb::Constant>();
+  const hldb::Constant *const init = i->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "0");
 }

@@ -110,7 +110,7 @@ TEST_F(StreamConcatSimTest, ModuleHasThreeVariablesAAndBPackedFromStrings) {
   ASSERT_EQ(top->getVariables()->size(), 3u);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const aPack = a->getValue<hldb::Operation>();
+  const hldb::Operation *const aPack = a->getExpr<hldb::Operation>();
   ASSERT_NE(aPack, nullptr);
   EXPECT_EQ(aPack->getOpType(), vpiConcatOp);
   ASSERT_NE(aPack->getOperands(), nullptr);
@@ -119,7 +119,7 @@ TEST_F(StreamConcatSimTest, ModuleHasThreeVariablesAAndBPackedFromStrings) {
   const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", top->getVariables());
   ASSERT_NE(c, nullptr);
   EXPECT_NE(c->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>(), nullptr);
-  EXPECT_EQ(c->getValue(), nullptr);
+  EXPECT_EQ(c->getExpr(), nullptr);
 }
 
 // --- the streaming assignment + its assertion ------------------------------
@@ -197,7 +197,7 @@ TEST_F(StreamConcatSimTest, CEqualsAShiftedLeftThirtyTwoPlusB) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", top->getVariables());
   ASSERT_NE(c, nullptr);
-  ASSERT_NE(c->getValue<hldb::Constant>(), nullptr) << "c's runtime value is not captured anywhere in the object model";
+  ASSERT_NE(c->getExpr<hldb::Constant>(), nullptr) << "c's runtime value is not captured anywhere in the object model";
 }
 
 }  // namespace hlc

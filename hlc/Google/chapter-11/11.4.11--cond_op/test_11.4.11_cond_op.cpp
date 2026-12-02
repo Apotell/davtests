@@ -103,11 +103,11 @@ TEST_F(CondOpTest, VariablesAAndBHaveDeclaredValuesCHasNone) {
   EXPECT_NE(b->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr);
   EXPECT_NE(c->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr);
 
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr);
-  ASSERT_NE(b->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "12");
-  EXPECT_EQ(b->getValue<hldb::Constant>()->getDecompile(), "5");
-  EXPECT_EQ(c->getValue<hldb::Constant>(), nullptr) << "'c' has no decl-assignment";
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr);
+  ASSERT_NE(b->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "12");
+  EXPECT_EQ(b->getExpr<hldb::Constant>()->getDecompile(), "5");
+  EXPECT_EQ(c->getExpr<hldb::Constant>(), nullptr) << "'c' has no decl-assignment";
 }
 
 // --- the point of the file: the ternary is one 3-ary Operation node -----

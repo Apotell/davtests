@@ -190,7 +190,7 @@ TEST_F(EmptyStringSimTest, AEqualsZeroActuallyHoldsAtRuntime) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const finalValue = a->getValue<hldb::Constant>();
+  const hldb::Constant *const finalValue = a->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "a's post-assignment runtime value is not captured anywhere";
   EXPECT_EQ(finalValue->getValue(), "");
 }

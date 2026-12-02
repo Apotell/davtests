@@ -791,7 +791,7 @@ TEST_F(BehaviorOfRandomizationMethods1Test, BIsStaticRandSignedInt) {
   EXPECT_EQ(b->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
   EXPECT_FALSE(b->getAutomatic())
       << "8.9 / 18.6.3: 'static' makes b a single copy shared by all instances, so its lifetime is static";
-  EXPECT_EQ(b->getValue(), nullptr) << "'static rand int b;' has no initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'static rand int b;' has no initializer";
 }
 
 TEST_F(BehaviorOfRandomizationMethods1Test, BIsPublicAndNotConst) {
@@ -884,7 +884,7 @@ TEST_F(BehaviorOfRandomizationMethods1Test, Obj1AndObj2AreClassAHandlesInitializ
     const hldb::Variable *const obj = getEnvProperty(name);
     ASSERT_NE(obj, nullptr) << "'" << name << "' not found";
     ExpectClassHandle(obj->getTypespec(), getClassA(), name);
-    const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+    const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
     ASSERT_NE(init, nullptr) << "8.7: 'a " << name << " = new;' initializes it with a constructor call";
     EXPECT_EQ(init->getName(), "new");
     EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty())

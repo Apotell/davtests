@@ -208,7 +208,7 @@ TEST_F(StructuredArrays, ArrayVariableHasInitializer) {
 
   const hldb::Variable *const ms = hldb::findByName<hldb::Variable>("ms", top->getVariables());
   ASSERT_NE(ms, nullptr);
-  EXPECT_NE(ms->getValue(), nullptr) << "variable 'ms' has no initializer";
+  EXPECT_NE(ms->getExpr(), nullptr) << "variable 'ms' has no initializer";
 }
 
 TEST_F(StructuredArrays, InitializerIsAssignPattern) {
@@ -219,7 +219,7 @@ TEST_F(StructuredArrays, InitializerIsAssignPattern) {
   const hldb::Variable *const ms = hldb::findByName<hldb::Variable>("ms", top->getVariables());
   ASSERT_NE(ms, nullptr);
 
-  const hldb::Operation *const init = ms->getValue<hldb::Operation>();
+  const hldb::Operation *const init = ms->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr) << "initializer is not an Operation";
   EXPECT_EQ(init->getOpType(), vpiAssignmentPatternOp)
       << "initializer op is not vpiAssignmentPatternOp (expected '{...})";
@@ -233,7 +233,7 @@ TEST_F(StructuredArrays, InitializerHasTwoElements) {
   const hldb::Variable *const ms = hldb::findByName<hldb::Variable>("ms", top->getVariables());
   ASSERT_NE(ms, nullptr);
 
-  const hldb::Operation *const init = ms->getValue<hldb::Operation>();
+  const hldb::Operation *const init = ms->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   ASSERT_NE(init->getOperands(), nullptr) << "initializer has no operands";
   EXPECT_EQ(init->getOperands()->size(), 2u) << "expected 2 elements in outer assign pattern ('{0,0} and '{1,1})";
@@ -247,7 +247,7 @@ TEST_F(StructuredArrays, EachElementIsAssignPattern) {
   const hldb::Variable *const ms = hldb::findByName<hldb::Variable>("ms", top->getVariables());
   ASSERT_NE(ms, nullptr);
 
-  const hldb::Operation *const init = ms->getValue<hldb::Operation>();
+  const hldb::Operation *const init = ms->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   ASSERT_NE(init->getOperands(), nullptr);
   ASSERT_EQ(init->getOperands()->size(), 2u);
@@ -268,7 +268,7 @@ TEST_F(StructuredArrays, EachElementHasTwoFields) {
   const hldb::Variable *const ms = hldb::findByName<hldb::Variable>("ms", top->getVariables());
   ASSERT_NE(ms, nullptr);
 
-  const hldb::Operation *const init = ms->getValue<hldb::Operation>();
+  const hldb::Operation *const init = ms->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   ASSERT_NE(init->getOperands(), nullptr);
   ASSERT_EQ(init->getOperands()->size(), 2u);

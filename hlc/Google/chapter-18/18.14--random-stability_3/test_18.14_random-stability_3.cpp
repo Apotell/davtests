@@ -502,13 +502,13 @@ TEST_F(RandomStability3Test, RuntimeRestoredStateSelectsTheSameBranch) {
   ASSERT_NE(env, nullptr);
   const hldb::Variable *const x = hldb::findByName<hldb::Variable>("x", env->getVariables());
   ASSERT_NE(x, nullptr);
-  ASSERT_NE(x->getValue(), nullptr) << "x should hold its value after run_phase executed";
-  const hldb::Constant *const xValue = x->getValue<hldb::Constant>();
+  ASSERT_NE(x->getExpr(), nullptr) << "x should hold its value after run_phase executed";
+  const hldb::Constant *const xValue = x->getExpr<hldb::Constant>();
   ASSERT_NE(xValue, nullptr);
   const hldb::Variable *const y = hldb::findByName<hldb::Variable>("y", env->getVariables());
   ASSERT_NE(y, nullptr);
-  ASSERT_NE(y->getValue(), nullptr) << "y should hold its value after run_phase executed";
-  const hldb::Constant *const yValue = y->getValue<hldb::Constant>();
+  ASSERT_NE(y->getExpr(), nullptr) << "y should hold its value after run_phase executed";
+  const hldb::Constant *const yValue = y->getExpr<hldb::Constant>();
   ASSERT_NE(yValue, nullptr);
   EXPECT_EQ(xValue->getDecompile(), yValue->getDecompile());
 }

@@ -185,7 +185,7 @@ TEST_F(FuncStaticTest, Accumulate1IsExplicitlyStaticWithStaticLocalAcc) {
   const hldb::RefTypespec *const accRts = acc->getTypespec();
   ASSERT_NE(accRts, nullptr);
   EXPECT_NE(accRts->getActual<hldb::IntTypespec>(), nullptr) << "'int acc' should resolve to IntTypespec";
-  const hldb::Constant *const init = acc->getValue<hldb::Constant>();
+  const hldb::Constant *const init = acc->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "1");
 

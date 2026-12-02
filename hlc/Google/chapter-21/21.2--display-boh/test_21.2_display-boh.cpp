@@ -222,8 +222,8 @@ TEST_F(DisplayBohTest, InitialBlockDeclaresSignedIntValInitializedTo1234) {
   ASSERT_NE(intTypespec, nullptr);
   EXPECT_TRUE(intTypespec->getSigned()) << "IEEE 1800-2023 Sec 6.11.2: 'int' is a signed 32-bit integer type";
 
-  ASSERT_NE(val->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(val->getValue<hldb::Constant>()->getDecompile(), "1234");
+  ASSERT_NE(val->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(val->getExpr<hldb::Constant>()->getDecompile(), "1234");
 }
 
 // ---- the three radix variants: $displayb / $displayo / $displayh ----

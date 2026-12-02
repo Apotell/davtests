@@ -201,7 +201,7 @@ TEST_F(AlwaysNoElabTest, DeviceVariableHasInlineInitializerValue) {
 
   const hldb::Variable *const var = hldb::findByName<hldb::Variable>("device", mod->getVariables());
   ASSERT_NE(var, nullptr);
-  const hldb::Constant *const value = var->getValue<hldb::Constant>();
+  const hldb::Constant *const value = var->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr) << "'int device = 2' should store its initializer on the Variable itself";
   EXPECT_EQ(value->getDecompile(), "2");
 }

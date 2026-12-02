@@ -107,7 +107,7 @@ TEST_F(CastFnTest, AIsIntTypeWithNoValue) {
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
   EXPECT_NE(a->getTypespec()->getActual<hldb::IntTypespec>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Any>(), nullptr) << "int a; has no inline initializer -- vpiValue should be null";
+  EXPECT_EQ(a->getExpr(), nullptr) << "int a; has no inline initializer -- vpiValue should be null";
 }
 
 // ---------------------------------------------------------------------------

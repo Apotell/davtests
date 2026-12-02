@@ -122,8 +122,8 @@ TEST_F(UnpackStreamInvTest, ModuleHasThreeIntVariablesOneTwoThree) {
   for (uint32_t i = 0; i < 3u; ++i) {
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>(names[i], top->getVariables());
     ASSERT_NE(var, nullptr) << "variable " << names[i];
-    ASSERT_NE(var->getValue<hldb::Constant>(), nullptr);
-    EXPECT_EQ(var->getValue<hldb::Constant>()->getDecompile(), values[i]);
+    ASSERT_NE(var->getExpr<hldb::Constant>(), nullptr);
+    EXPECT_EQ(var->getExpr<hldb::Constant>()->getDecompile(), values[i]);
   }
 }
 
@@ -147,7 +147,7 @@ TEST_F(UnpackStreamInvTest, DValueIsStreamRLOfConcatenatedAAndBAndC) {
   const hldb::Variable *const d = hldb::findByName<hldb::Variable>("d", blk->getVariables());
   ASSERT_NE(d, nullptr);
 
-  const hldb::Operation *const stream = d->getValue<hldb::Operation>();
+  const hldb::Operation *const stream = d->getExpr<hldb::Operation>();
   ASSERT_NE(stream, nullptr);
   EXPECT_EQ(stream->getOpType(), vpiStreamRLOp);
   ASSERT_NE(stream->getOperands(), nullptr);

@@ -115,7 +115,7 @@ TEST_F(StringConcatOpTest, VariableStrIsStringTyped) {
   EXPECT_NE(str->getTypespec<hldb::RefTypespec>()->getActual<hldb::StringTypespec>(), nullptr);
   // "str" is declared bare ("string str;"), with no decl-assignment --
   // its entire value must come from the "str = {...}" assignment below.
-  EXPECT_EQ(str->getValue(), nullptr) << "'str' is declared without an initializer";
+  EXPECT_EQ(str->getExpr(), nullptr) << "'str' is declared without an initializer";
 }
 
 TEST_F(StringConcatOpTest, ModuleHasNoPackedRangeTypespec) {
@@ -214,10 +214,9 @@ TEST_F(StringConcatOpTest, StrEndsUpEqualToHelloWorldBang) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const str = hldb::findByName<hldb::Variable>("str", top->getVariables());
   ASSERT_NE(str, nullptr);
-  ASSERT_NE(str->getValue(), nullptr) << "str's post-assignment runtime value "
-                                          "is not captured anywhere in the "
-                                          "object model";
-  EXPECT_EQ(str->getValue()->getAnyType(), hldb::AnyType::Constant);
+  ASSERT_NE(str->getExpr(), nullptr) << "str's post-assignment runtime value "
+                                        "is not captured anywhere in the object model";
+  EXPECT_EQ(str->getExpr()->getAnyType(), hldb::AnyType::Constant);
 }
 
 }  // namespace hlc

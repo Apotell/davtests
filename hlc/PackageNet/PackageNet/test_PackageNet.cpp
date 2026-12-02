@@ -274,7 +274,7 @@ TEST_F(PackageNetTest, VariableVIsStaticWithoutInitializer) {
   const hldb::Variable *const v = getV();
   ASSERT_NE(v, nullptr);
   EXPECT_FALSE(v->getAutomatic()) << "6.21: a variable declared in a package is static";
-  EXPECT_EQ(v->getValue(), nullptr) << "'word v;' has no initializer";
+  EXPECT_EQ(v->getExpr(), nullptr) << "'word v;' has no initializer";
 }
 
 // ---------------------------------------------------------------------------

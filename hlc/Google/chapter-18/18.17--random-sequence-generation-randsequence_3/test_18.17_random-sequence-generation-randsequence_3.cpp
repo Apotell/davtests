@@ -311,8 +311,8 @@ TEST_F(RandomSequenceGenerationRandsequence3Test, RuntimeOneAlternativeIsChosen)
   ASSERT_NE(env, nullptr);
   const hldb::Variable *const x = hldb::findByName<hldb::Variable>("x", env->getVariables());
   ASSERT_NE(x, nullptr);
-  ASSERT_NE(x->getValue(), nullptr) << "x should hold its value after run_phase executed";
-  const hldb::Constant *const value = x->getValue<hldb::Constant>();
+  ASSERT_NE(x->getExpr(), nullptr) << "x should hold its value after run_phase executed";
+  const hldb::Constant *const value = x->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr);
   EXPECT_TRUE((value->getDecompile() == "-2") || (value->getDecompile() == "2")) << "x is " << value->getDecompile();
 }

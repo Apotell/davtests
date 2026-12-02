@@ -238,7 +238,7 @@ TEST_F(WriteBohTest, BeginOwnsOneLocalVariableValOfSignedIntType) {
 TEST_F(WriteBohTest, ValInitializerIsUnsizedDecimal1234) {
   const hldb::Variable *const val = getVal();
   ASSERT_NE(val, nullptr);
-  const hldb::Constant *const init = val->getValue<hldb::Constant>();
+  const hldb::Constant *const init = val->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'int val = 1234;' carries a declaration-time initializer";
   EXPECT_EQ(init->getConstType(), vpiIntConst)
       << "IEEE 1800-2017 Sec 5.7.1: '1234' is an unsized, unbased decimal literal";

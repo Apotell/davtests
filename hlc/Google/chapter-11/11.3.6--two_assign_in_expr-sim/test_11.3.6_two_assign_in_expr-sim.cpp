@@ -282,7 +282,7 @@ TEST_F(TwoAssignInExprSimTest, BAndDBothEndUpEqualToEPlusCPlusTwo) {
     // initial block), so this is null today -- there is no field anywhere
     // that captures what the nested compound-assignment expression
     // produced.
-    const hldb::Constant *const finalValue = var->getValue<hldb::Constant>();
+    const hldb::Constant *const finalValue = var->getExpr<hldb::Constant>();
     ASSERT_NE(finalValue, nullptr) << names[i] << "'s post-assignment runtime value is not captured anywhere";
     EXPECT_EQ(finalValue->getDecompile(), "2")
         << names[i] << ": e and c are b's and a's original values (default-initialized int, IEEE "

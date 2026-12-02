@@ -122,7 +122,7 @@ TEST_F(UnpackedSortTest, VarIaInitialValueIsConcatenationOfFourFiveThreeOne) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const ia = hldb::findByName<hldb::Variable>("ia", top->getVariables());
   ASSERT_NE(ia, nullptr);
-  const hldb::Operation *const init = ia->getValue<hldb::Operation>();
+  const hldb::Operation *const init = ia->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getOpType(), vpiConcatOp);
   ASSERT_NE(init->getOperands(), nullptr);

@@ -284,7 +284,7 @@ TEST_F(ClassInheritanceTest, SuperClsHasOnePropertyS) {
 TEST_F(ClassInheritanceTest, PropertySHasInitializerTwo) {
   const hldb::Variable *const s = getPropertyS();
   ASSERT_NE(s, nullptr);
-  const hldb::Constant *const init = s->getValue<hldb::Constant>();
+  const hldb::Constant *const init = s->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'int s = 2;' should attach '2' as the property's own initializer value";
   EXPECT_EQ(init->getDecompile(), "2");
 }
@@ -485,7 +485,7 @@ TEST_F(ClassInheritanceTest, TestClsHasOnePropertyA) {
 TEST_F(ClassInheritanceTest, PropertyAHasNoInitializer) {
   const hldb::Variable *const a = getPropertyA();
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue(), nullptr) << "'int a;' declares no initializer";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'int a;' declares no initializer";
 }
 
 TEST_F(ClassInheritanceTest, PropertyAIsPublicByDefault) {

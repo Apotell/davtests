@@ -183,7 +183,7 @@ TEST_F(EnumTypeCheckingTest, ValVariableHasNoInitialValue) {
   ASSERT_NE(blk, nullptr);
   const hldb::Variable *const val = blk->getVariables()->at(0);
   ASSERT_NE(val, nullptr);
-  EXPECT_EQ(val->getValue<hldb::Any>(), nullptr);
+  EXPECT_EQ(val->getExpr(), nullptr);
 }
 
 // ---------------------------------------------------------------------------

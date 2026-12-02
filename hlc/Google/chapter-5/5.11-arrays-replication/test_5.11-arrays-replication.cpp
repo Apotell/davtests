@@ -162,7 +162,7 @@ TEST_F(ArraysReplication, InitializerIsAssignPatternWithTwoOperands) {
   const hldb::Variable *const n = getVarN(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Operation *const val = n->getValue<hldb::Operation>();
+  const hldb::Operation *const val = n->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr) << "variable 'n' value is not an Operation";
   EXPECT_EQ(val->getOpType(), vpiMultiAssignmentPatternOp);
   ASSERT_NE(val->getOperands(), nullptr);
@@ -173,7 +173,7 @@ TEST_F(ArraysReplication, OuterReplicationCountIsTwo) {
   const hldb::Variable *const n = getVarN(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Operation *const val = n->getValue<hldb::Operation>();
+  const hldb::Operation *const val = n->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 
@@ -190,7 +190,7 @@ TEST_F(ArraysReplication, InnerPatternIsAssignPatternWithThreeOperands) {
   const hldb::Variable *const n = getVarN(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Operation *const val = n->getValue<hldb::Operation>();
+  const hldb::Operation *const val = n->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 
@@ -205,7 +205,7 @@ TEST_F(ArraysReplication, InnerReplicationCountIsThree) {
   const hldb::Variable *const n = getVarN(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Operation *const val = n->getValue<hldb::Operation>();
+  const hldb::Operation *const val = n->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 
@@ -222,7 +222,7 @@ TEST_F(ArraysReplication, InnerPatternValuesAreFourAndFive) {
   const hldb::Variable *const n = getVarN(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Operation *const val = n->getValue<hldb::Operation>();
+  const hldb::Operation *const val = n->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 

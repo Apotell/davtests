@@ -123,7 +123,7 @@ TEST_F(NestedReplOpTest, VariableAHasNoDeclarationTimeInitializer) {
   ASSERT_NE(a, nullptr);
   // "a" is declared bare ("bit [15:0] a;"), with no decl-assignment --
   // its entire value must come from the "a = {{3{b, c}}, d};" assignment.
-  EXPECT_EQ(a->getValue(), nullptr) << "'a' is declared without an initializer";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'a' is declared without an initializer";
 }
 
 TEST_F(NestedReplOpTest, VariablesBCDHaveExpectedInitializers) {
@@ -136,7 +136,7 @@ TEST_F(NestedReplOpTest, VariablesBCDHaveExpectedInitializers) {
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>(names[i], top->getVariables());
     ASSERT_NE(var, nullptr) << "variable " << names[i];
     EXPECT_NE(var->getTypespec<hldb::RefTypespec>()->getActual<hldb::BitTypespec>(), nullptr);
-    const hldb::Constant *const init = var->getValue<hldb::Constant>();
+    const hldb::Constant *const init = var->getExpr<hldb::Constant>();
     ASSERT_NE(init, nullptr);
     EXPECT_EQ(init->getDecompile(), decompiles[i]);
     EXPECT_EQ(init->getValue(), values[i]);

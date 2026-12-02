@@ -199,7 +199,7 @@ const hldb::ClassDefn *classOf(const hldb::Variable *var) {
 // Declaration initializer of a variable ("int v = <expr>;"), or nullptr.
 const hldb::Any *initializerOf(const hldb::Variable *var) {
   if (var->getExpr() != nullptr) return var->getExpr();
-  return var->getValue();
+  return var->getExpr();
 }
 
 // Checks the randcase-specific shape of a case statement (18.16, Syntax 18-12).
@@ -389,13 +389,13 @@ TEST_F(RandomStability2Test, RuntimeZeroWeightBranchIsNeverTaken) {
   ASSERT_NE(env, nullptr);
   const hldb::Variable *const x = hldb::findByName<hldb::Variable>("x", env->getVariables());
   ASSERT_NE(x, nullptr);
-  ASSERT_NE(x->getValue(), nullptr) << "x should hold its value after run_phase executed";
-  const hldb::Constant *const xValue = x->getValue<hldb::Constant>();
+  ASSERT_NE(x->getExpr(), nullptr) << "x should hold its value after run_phase executed";
+  const hldb::Constant *const xValue = x->getExpr<hldb::Constant>();
   ASSERT_NE(xValue, nullptr);
   const hldb::Variable *const y = hldb::findByName<hldb::Variable>("y", env->getVariables());
   ASSERT_NE(y, nullptr);
-  ASSERT_NE(y->getValue(), nullptr) << "y should hold its value after run_phase executed";
-  const hldb::Constant *const yValue = y->getValue<hldb::Constant>();
+  ASSERT_NE(y->getExpr(), nullptr) << "y should hold its value after run_phase executed";
+  const hldb::Constant *const yValue = y->getExpr<hldb::Constant>();
   ASSERT_NE(yValue, nullptr);
   EXPECT_EQ(xValue->getDecompile(), "0");
   EXPECT_EQ(yValue->getDecompile(), "10");

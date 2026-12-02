@@ -299,7 +299,7 @@ const hldb::ClassDefn *classOf(const hldb::Variable *var) {
 // Declaration initializer of a variable ("int v = <expr>;"), or nullptr.
 const hldb::Any *initializerOf(const hldb::Variable *var) {
   if (var->getExpr() != nullptr) return var->getExpr();
-  return var->getValue();
+  return var->getExpr();
 }
 }  // namespace
 
@@ -487,13 +487,13 @@ TEST_F(ManuallySeedingRandomize1Test, RuntimeReseedingRepeatsTheValue) {
   ASSERT_NE(env, nullptr);
   const hldb::Variable *const x = hldb::findByName<hldb::Variable>("x", cls->getVariables());
   ASSERT_NE(x, nullptr);
-  ASSERT_NE(x->getValue(), nullptr) << "x should hold its value after run_phase executed";
-  const hldb::Constant *const xValue = x->getValue<hldb::Constant>();
+  ASSERT_NE(x->getExpr(), nullptr) << "x should hold its value after run_phase executed";
+  const hldb::Constant *const xValue = x->getExpr<hldb::Constant>();
   ASSERT_NE(xValue, nullptr);
   const hldb::Variable *const prevX = hldb::findByName<hldb::Variable>("prev_x", env->getVariables());
   ASSERT_NE(prevX, nullptr);
-  ASSERT_NE(prevX->getValue(), nullptr) << "prev_x should hold its value after run_phase executed";
-  const hldb::Constant *const prevXValue = prevX->getValue<hldb::Constant>();
+  ASSERT_NE(prevX->getExpr(), nullptr) << "prev_x should hold its value after run_phase executed";
+  const hldb::Constant *const prevXValue = prevX->getExpr<hldb::Constant>();
   ASSERT_NE(prevXValue, nullptr);
   EXPECT_EQ(xValue->getDecompile(), prevXValue->getDecompile());
 }

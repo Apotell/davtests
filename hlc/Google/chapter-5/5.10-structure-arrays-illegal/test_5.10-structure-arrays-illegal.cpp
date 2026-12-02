@@ -150,9 +150,9 @@ TEST_F(StructuredArraysIllegal, InitializerIsFlatAssignPattern) {
 
   const hldb::Variable *const ms = hldb::findByName<hldb::Variable>("ms", top->getVariables());
   ASSERT_NE(ms, nullptr);
-  ASSERT_NE(ms->getValue(), nullptr) << "variable 'ms' has no initializer";
+  ASSERT_NE(ms->getExpr(), nullptr) << "variable 'ms' has no initializer";
 
-  const hldb::Operation *const init = ms->getValue<hldb::Operation>();
+  const hldb::Operation *const init = ms->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr) << "initializer is not an Operation";
   EXPECT_EQ(init->getOpType(), vpiAssignmentPatternOp) << "initializer op is not vpiAssignmentPatternOp";
 }
@@ -165,7 +165,7 @@ TEST_F(StructuredArraysIllegal, InitializerHasFourOperands) {
   const hldb::Variable *const ms = hldb::findByName<hldb::Variable>("ms", top->getVariables());
   ASSERT_NE(ms, nullptr);
 
-  const hldb::Operation *const init = ms->getValue<hldb::Operation>();
+  const hldb::Operation *const init = ms->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   ASSERT_NE(init->getOperands(), nullptr) << "initializer has no operands";
   // '{0, 0, 1, 1} -- flat C-like list: 4 Constants, not 2 nested patterns
@@ -180,7 +180,7 @@ TEST_F(StructuredArraysIllegal, OperandsAreAllConstants) {
   const hldb::Variable *const ms = hldb::findByName<hldb::Variable>("ms", top->getVariables());
   ASSERT_NE(ms, nullptr);
 
-  const hldb::Operation *const init = ms->getValue<hldb::Operation>();
+  const hldb::Operation *const init = ms->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   ASSERT_NE(init->getOperands(), nullptr);
   ASSERT_EQ(init->getOperands()->size(), 4u);
@@ -209,7 +209,7 @@ TEST_F(StructuredArraysIllegal, NoNestedAssignPatterns) {
   const hldb::Variable *const ms = hldb::findByName<hldb::Variable>("ms", top->getVariables());
   ASSERT_NE(ms, nullptr);
 
-  const hldb::Operation *const init = ms->getValue<hldb::Operation>();
+  const hldb::Operation *const init = ms->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   ASSERT_NE(init->getOperands(), nullptr);
 

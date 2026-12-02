@@ -204,7 +204,7 @@ TEST_F(QueuesInsertAssignTest, NetQHasNoInitialValue) {
   // via the Assignment statements in the initial block.
   const hldb::Variable *const q = getNetQ();
   ASSERT_NE(q, nullptr);
-  EXPECT_EQ(q->getValue(), nullptr);
+  EXPECT_EQ(q->getExpr(), nullptr);
 }
 
 // --- initial process structure ----

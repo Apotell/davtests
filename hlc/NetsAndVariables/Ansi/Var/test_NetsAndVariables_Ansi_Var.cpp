@@ -159,7 +159,7 @@ TEST_F(AnsiVarTest, VarInitializedHasInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = getVarNoNetDuplicate(top, "var_initialized");
   ASSERT_NE(v, nullptr);
-  const hldb::Constant *const init = v->getValue<hldb::Constant>();
+  const hldb::Constant *const init = v->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'var logic var_initialized = 1'b0;' should have an initial value";
 }
 

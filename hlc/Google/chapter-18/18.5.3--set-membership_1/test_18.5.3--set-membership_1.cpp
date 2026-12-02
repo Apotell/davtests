@@ -279,7 +279,7 @@ TEST_F(SetMembership1Test, RandomizedBIsInSet) {
   const hldb::Variable *const b = findVariable(a, "b");
   ASSERT_NE(b, nullptr);
   if (m_design->getElaborated()) {
-    const hldb::Constant *const value = b->getValue<hldb::Constant>();
+    const hldb::Constant *const value = b->getExpr<hldb::Constant>();
     ASSERT_NE(value, nullptr) << "'b' should hold its randomized value";
     EXPECT_TRUE(value->getDecompile() == "3" || value->getDecompile() == "10") << value->getDecompile();
   }

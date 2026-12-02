@@ -259,8 +259,8 @@ TEST_F(FdisplayBohTest, VariableFdIsSignedIntWithNoInitializer) {
   const hldb::IntTypespec *const it = fd->getTypespec()->getActual<hldb::IntTypespec>();
   ASSERT_NE(it, nullptr) << "'int' must resolve to an IntTypespec";
   EXPECT_TRUE(it->getSigned()) << "IEEE 1800-2017 Sec 6.11.1: 'int' is a 2-state SIGNED 32-bit integer type";
-  EXPECT_EQ(fd->getValue(), nullptr) << "'int fd;' is written with no decl-assignment -- its whole value "
-                                        "comes from the '$fopen' assignment in the initial block";
+  EXPECT_EQ(fd->getExpr(), nullptr) << "'int fd;' is written with no decl-assignment -- its whole value "
+                                       "comes from the '$fopen' assignment in the initial block";
 }
 
 TEST_F(FdisplayBohTest, VariableStrIsStringTypedInitializedToAbc) {
@@ -270,7 +270,7 @@ TEST_F(FdisplayBohTest, VariableStrIsStringTypedInitializedToAbc) {
   EXPECT_NE(str->getTypespec()->getActual<hldb::StringTypespec>(), nullptr)
       << "IEEE 1800-2017 Sec 6.16: 'string' is its own data type, not a packed vector";
 
-  const hldb::Constant *const init = str->getValue<hldb::Constant>();
+  const hldb::Constant *const init = str->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'string str = \"abc\";' carries a declaration-time initializer";
   EXPECT_EQ(init->getConstType(), vpiStringConst) << "IEEE 1800-2017 Sec 5.9: a double-quoted literal is a "
                                                      "string constant";

@@ -226,7 +226,7 @@ TEST_F(PackedArrayEnumTest, TransitionTargetDIsTypedByExtDecLcStateT) {
   ASSERT_NE(v, nullptr) << "variable 'transition_target_d' not found";
   EXPECT_TRUE(namesTypedef(v->getTypespec(), getTypedef("ext_dec_lc_state_t")))
       << "6.18: the variable is declared with the type ext_dec_lc_state_t";
-  EXPECT_EQ(v->getValue(), nullptr) << "the declaration has no initializer";
+  EXPECT_EQ(v->getExpr(), nullptr) << "the declaration has no initializer";
 }
 
 // ---------------------------------------------------------------------------

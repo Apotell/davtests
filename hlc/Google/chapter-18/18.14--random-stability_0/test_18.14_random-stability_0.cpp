@@ -457,13 +457,13 @@ TEST_F(RandomStability0Test, RuntimeRestoredStateRepeatsTheDraw) {
   ASSERT_NE(env, nullptr);
   const hldb::Variable *const val1 = hldb::findByName<hldb::Variable>("val1", env->getVariables());
   ASSERT_NE(val1, nullptr);
-  ASSERT_NE(val1->getValue(), nullptr) << "val1 should hold its value after run_phase executed";
-  const hldb::Constant *const val1Value = val1->getValue<hldb::Constant>();
+  ASSERT_NE(val1->getExpr(), nullptr) << "val1 should hold its value after run_phase executed";
+  const hldb::Constant *const val1Value = val1->getExpr<hldb::Constant>();
   ASSERT_NE(val1Value, nullptr);
   const hldb::Variable *const val2 = hldb::findByName<hldb::Variable>("val2", env->getVariables());
   ASSERT_NE(val2, nullptr);
-  ASSERT_NE(val2->getValue(), nullptr) << "val2 should hold its value after run_phase executed";
-  const hldb::Constant *const val2Value = val2->getValue<hldb::Constant>();
+  ASSERT_NE(val2->getExpr(), nullptr) << "val2 should hold its value after run_phase executed";
+  const hldb::Constant *const val2Value = val2->getExpr<hldb::Constant>();
   ASSERT_NE(val2Value, nullptr);
   EXPECT_EQ(val1Value->getDecompile(), val2Value->getDecompile());
 }

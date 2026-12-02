@@ -279,7 +279,7 @@ TEST_F(ArrayReductionIterativeConstraints1Test, RandomizedElementsSumTo5) {
   const hldb::Variable *const b = findB();
   ASSERT_NE(b, nullptr);
   if (m_design->getElaborated()) {
-    const hldb::Operation *const pattern = b->getValue<hldb::Operation>();
+    const hldb::Operation *const pattern = b->getExpr<hldb::Operation>();
     ASSERT_NE(pattern, nullptr) << "'B' should hold its randomized value '{...}";
     ASSERT_NE(pattern->getOperands(), nullptr);
     ASSERT_EQ(pattern->getOperands()->size(), 5u);

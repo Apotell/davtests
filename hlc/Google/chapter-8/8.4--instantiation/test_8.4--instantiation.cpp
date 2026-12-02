@@ -270,7 +270,7 @@ TEST_F(ClassInstantiationTest, VariableTestObjTypespecResolvesToTestClsClassDefn
 TEST_F(ClassInstantiationTest, VariableTestObjHasNoInitialValue) {
   const hldb::Variable *const testObj = getVariableTestObj();
   ASSERT_NE(testObj, nullptr);
-  EXPECT_EQ(testObj->getValue(), nullptr) << "8.4: 'test_cls test_obj;' has no initializer, "
+  EXPECT_EQ(testObj->getExpr(), nullptr) << "8.4: 'test_cls test_obj;' has no initializer, "
                                              "consistent with the handle defaulting to null before "
                                              "any object is assigned to it";
 }

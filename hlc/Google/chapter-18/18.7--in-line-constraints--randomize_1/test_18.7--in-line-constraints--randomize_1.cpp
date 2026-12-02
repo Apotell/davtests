@@ -420,7 +420,7 @@ TEST_F(InLineConstraintsRandomize1Test, ClassA1HasOneRandIntPropertyX) {
   ExpectSignedInt(x->getTypespec(), "class a1's 'x'");
   EXPECT_TRUE(x->getIsRandomized()) << "18.4: 'x' is declared with the 'rand' qualifier";
   EXPECT_EQ(x->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
-  EXPECT_EQ(x->getValue(), nullptr) << "'rand int x;' has no initializer";
+  EXPECT_EQ(x->getExpr(), nullptr) << "'rand int x;' has no initializer";
   EXPECT_EQ(x->getVisibility(), vpiPublicVis) << "8.18: 'x' has no 'local'/'protected' qualifier";
   EXPECT_FALSE(x->getConstantVariable()) << "8.19: 'x' has no 'const' qualifier";
 }
@@ -442,7 +442,7 @@ TEST_F(InLineConstraintsRandomize1Test, ClassA2HasIntPropertiesXAndYInOrder) {
     ASSERT_NE(prop, nullptr) << "property " << i;
     EXPECT_EQ(prop->getName(), expected[i]) << "property " << i;
     ExpectSignedInt(prop->getTypespec(), expected[i]);
-    EXPECT_EQ(prop->getValue(), nullptr) << "'" << expected[i] << "' has no initializer";
+    EXPECT_EQ(prop->getExpr(), nullptr) << "'" << expected[i] << "' has no initializer";
     EXPECT_FALSE(prop->getIsRandomized()) << "18.4: '" << expected[i] << "' has no 'rand'/'randc' qualifier";
     EXPECT_EQ(prop->getRandType(), vpiNotRand) << "18.4: '" << expected[i] << "' has no 'rand'/'randc' qualifier";
     EXPECT_EQ(prop->getVisibility(), vpiPublicVis) << "8.18: '" << expected[i] << "' has no 'local'/'protected'";
@@ -496,7 +496,7 @@ TEST_F(InLineConstraintsRandomize1Test, DoRandomizeDeclaresLocalIntResult) {
   const hldb::Variable *const result = getResult();
   ASSERT_NE(result, nullptr) << "'int result;' declares a variable local to the task";
   ExpectSignedInt(result->getTypespec(), "'result'");
-  EXPECT_EQ(result->getValue(), nullptr) << "'int result;' has no initializer";
+  EXPECT_EQ(result->getExpr(), nullptr) << "'int result;' has no initializer";
   EXPECT_FALSE(result->getIsRandomized()) << "18.4: 'result' is not a rand class property";
 }
 

@@ -102,7 +102,7 @@ TEST_F(PkgImportFuncTest, PrimUtilPkgDeclaresGet5) {
   ASSERT_NE(f->getVariables(), nullptr);
   const hldb::Variable *const result = hldb::findByName<hldb::Variable>("result", f->getVariables());
   ASSERT_NE(result, nullptr) << "the function declares result";
-  const hldb::Constant *const init = any_cast<hldb::Constant>(result->getValue());
+  const hldb::Constant *const init = result->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "5");
   const hldb::ReturnStmt *const ret = any_cast<hldb::ReturnStmt>(f->getStmt());

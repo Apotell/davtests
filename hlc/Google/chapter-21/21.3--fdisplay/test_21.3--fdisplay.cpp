@@ -249,7 +249,7 @@ TEST_F(FdisplayTest, FdVariableIsSignedInt) {
 TEST_F(FdisplayTest, FdVariableHasNoDeclarationTimeInitializer) {
   const hldb::Variable *const fd = getVariable("fd");
   ASSERT_NE(fd, nullptr);
-  EXPECT_EQ(fd->getValue(), nullptr) << "'int fd;' has no '= expression' initializer";
+  EXPECT_EQ(fd->getExpr(), nullptr) << "'int fd;' has no '= expression' initializer";
 }
 
 TEST_F(FdisplayTest, StrVariableIsString) {
@@ -263,7 +263,7 @@ TEST_F(FdisplayTest, StrVariableIsString) {
 TEST_F(FdisplayTest, StrVariableInitialValueIsAbc) {
   const hldb::Variable *const str = getVariable("str");
   ASSERT_NE(str, nullptr);
-  const hldb::Constant *const init = str->getValue<hldb::Constant>();
+  const hldb::Constant *const init = str->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'string str = \"abc\";' must carry a declaration-time initializer";
   EXPECT_EQ(init->getConstType(), vpiStringConst) << "IEEE 1800-2023 Sec 5.9: a string literal is vpiStringConst";
   EXPECT_EQ(init->getValue(), "abc");

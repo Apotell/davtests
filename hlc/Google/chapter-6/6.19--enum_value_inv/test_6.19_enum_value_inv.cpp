@@ -193,7 +193,7 @@ TEST_F(EnumValueInvTest, VariableMyenumHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const myenum = hldb::findByName<hldb::Variable>("myenum", top->getVariables());
   ASSERT_NE(myenum, nullptr);
-  EXPECT_EQ(myenum->getValue<hldb::Any>(), nullptr);
+  EXPECT_EQ(myenum->getExpr(), nullptr);
 }
 
 TEST_F(EnumValueInvTest, NoProcesses) {

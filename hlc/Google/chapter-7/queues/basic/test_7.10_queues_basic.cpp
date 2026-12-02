@@ -182,7 +182,7 @@ TEST_F(QueuesBasicTest, VariableQHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const q = hldb::findByName<hldb::Variable>("q", top->getVariables());
   ASSERT_NE(q, nullptr);
-  EXPECT_EQ(q->getValue(), nullptr) << "'int q[$]' has no initializer";
+  EXPECT_EQ(q->getExpr(), nullptr) << "'int q[$]' has no initializer";
 }
 
 // --- module structural completeness ----

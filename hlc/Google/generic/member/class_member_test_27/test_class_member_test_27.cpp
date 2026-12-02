@@ -177,8 +177,8 @@ TEST_F(ClassMemberTest27Test, LocalNewServerIsReportServerHandleInitializedByNew
   ASSERT_NE(classTs, nullptr) << "'new_server' should be a class handle";
   EXPECT_EQ(classTs->getClassDefn(), getClass("report_server")) << "'new_server' is a report_server handle";
 
-  ASSERT_NE(newServer->getValue(), nullptr) << "Sec 8.7: '= new' initializes the handle";
-  EXPECT_EQ(newServer->getValue()->getName(), "new") << "the initializer is the constructor call 'new'";
+  ASSERT_NE(newServer->getExpr(), nullptr) << "Sec 8.7: '= new' initializes the handle";
+  EXPECT_EQ(newServer->getExpr()->getName(), "new") << "the initializer is the constructor call 'new'";
 }
 
 TEST_F(ClassMemberTest27Test, ModuleTestExists) {

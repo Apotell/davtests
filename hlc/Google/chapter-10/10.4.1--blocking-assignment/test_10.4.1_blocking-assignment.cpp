@@ -107,11 +107,11 @@ TEST_F(BlockingAssignmentTest, ModuleHasTwoLogicVariablesWithInitializers) {
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
   EXPECT_NE(a->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "3");
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "3");
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
   EXPECT_NE(b->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>(), nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>()->getDecompile(), "2");
+  EXPECT_EQ(b->getExpr<hldb::Constant>()->getDecompile(), "2");
 }
 
 TEST_F(BlockingAssignmentTest, ModuleHasNoNets) {

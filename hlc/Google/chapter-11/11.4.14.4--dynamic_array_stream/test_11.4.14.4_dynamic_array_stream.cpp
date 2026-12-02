@@ -155,7 +155,7 @@ TEST_F(DynamicArrayStreamTest, ModuleHasEightVariablesNoneDeclAssigned) {
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>(name, top->getVariables());
     ASSERT_NE(var, nullptr) << "variable " << name;
     EXPECT_NE(var->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr) << "variable " << name;
-    EXPECT_EQ(var->getValue<hldb::Constant>(), nullptr) << "variable " << name;
+    EXPECT_EQ(var->getExpr<hldb::Constant>(), nullptr) << "variable " << name;
   }
 
   const char *const arrayNames[2] = {"i_data", "o_data"};
@@ -167,7 +167,7 @@ TEST_F(DynamicArrayStreamTest, ModuleHasEightVariablesNoneDeclAssigned) {
     EXPECT_EQ(arr->getArrayType(), vpiDynamicArray) << "variable " << name;
     ASSERT_NE(arr->getElemTypespec(), nullptr) << "variable " << name;
     EXPECT_NE(arr->getElemTypespec()->getActual<hldb::ByteTypespec>(), nullptr) << "variable " << name;
-    EXPECT_EQ(var->getValue<hldb::Constant>(), nullptr) << "variable " << name;
+    EXPECT_EQ(var->getExpr<hldb::Constant>(), nullptr) << "variable " << name;
   }
 }
 

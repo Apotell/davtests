@@ -120,7 +120,7 @@ TEST_F(ReplOpTest, VariableAHasNoDeclarationTimeInitializer) {
   ASSERT_NE(a, nullptr);
   // "a" is declared bare ("bit [15:0] a;"), with no decl-assignment --
   // its entire value must come from the "a = {8{b}};" assignment below.
-  EXPECT_EQ(a->getValue(), nullptr) << "'a' is declared without an initializer";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'a' is declared without an initializer";
 }
 
 TEST_F(ReplOpTest, VariableBHasBinaryInitializer) {
@@ -129,7 +129,7 @@ TEST_F(ReplOpTest, VariableBHasBinaryInitializer) {
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
   EXPECT_NE(b->getTypespec<hldb::RefTypespec>()->getActual<hldb::BitTypespec>(), nullptr);
-  const hldb::Constant *const init = b->getValue<hldb::Constant>();
+  const hldb::Constant *const init = b->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getConstType(), vpiBinaryConst);
   EXPECT_EQ(init->getDecompile(), "2'b10");

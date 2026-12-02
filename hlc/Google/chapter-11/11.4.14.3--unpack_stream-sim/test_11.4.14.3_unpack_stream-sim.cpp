@@ -113,8 +113,8 @@ TEST_F(UnpackStreamSimTest, ModuleHasThreeIntVariablesOneTwoThree) {
   for (uint32_t i = 0; i < 3u; ++i) {
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>(names[i], top->getVariables());
     ASSERT_NE(var, nullptr) << "variable " << names[i];
-    ASSERT_NE(var->getValue<hldb::Constant>(), nullptr);
-    EXPECT_EQ(var->getValue<hldb::Constant>()->getDecompile(), values[i]);
+    ASSERT_NE(var->getExpr<hldb::Constant>(), nullptr);
+    EXPECT_EQ(var->getExpr<hldb::Constant>()->getDecompile(), values[i]);
   }
 }
 
@@ -151,7 +151,7 @@ TEST_F(UnpackStreamSimTest, DValueIsStreamRLWithExplicitSliceSizeOfThirtyTwo) {
   const hldb::Variable *const d = hldb::findByName<hldb::Variable>("d", blk->getVariables());
   ASSERT_NE(d, nullptr);
 
-  const hldb::Operation *const stream = d->getValue<hldb::Operation>();
+  const hldb::Operation *const stream = d->getExpr<hldb::Operation>();
   ASSERT_NE(stream, nullptr);
   EXPECT_EQ(stream->getOpType(), vpiStreamRLOp);
   ASSERT_NE(stream->getOperands(), nullptr);
@@ -225,8 +225,8 @@ TEST_F(UnpackStreamSimTest, DEqualsCShiftedSixtyFourPlusBShiftedThirtyTwoPlusA) 
   // (the Operation checked above), not a computed post-execution value --
   // there is no separate field anywhere in the object model that holds
   // what "d" actually evaluates to at runtime.
-  ASSERT_NE(d->getValue(), nullptr);
-  EXPECT_EQ(d->getValue()->getAnyType(), hldb::AnyType::Operation)
+  ASSERT_NE(d->getExpr(), nullptr);
+  EXPECT_EQ(d->getExpr()->getAnyType(), hldb::AnyType::Operation)
       << "d's runtime value is not captured anywhere in the object model; only its initializer "
          "expression is";
 }

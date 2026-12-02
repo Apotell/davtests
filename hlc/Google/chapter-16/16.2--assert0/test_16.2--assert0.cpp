@@ -145,7 +145,7 @@ TEST_F(DeferredAssertTest, VariableA_InlineValue_Is1) {
   // SV source: 'logic a = 1' -- inline initializer literal 1.
   const hldb::Variable *const var = getVariableA(m_design);
   ASSERT_NE(var, nullptr);
-  const auto *c = var->getValue<hldb::Constant>();
+  const auto *c = var->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr) << "variable 'a' has no inline initializer value";
   EXPECT_EQ(std::string(c->getValue()), "1") << "'logic a = 1' -- inline initializer must be 1";
 }

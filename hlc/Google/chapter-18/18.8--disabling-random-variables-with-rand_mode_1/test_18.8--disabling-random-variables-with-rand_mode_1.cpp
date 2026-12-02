@@ -783,7 +783,7 @@ TEST_F(DisablingRandomVariablesWithRandMode1Test, ClassAHasOneRandcBit7To0Proper
   ExpectBit7To0(x->getTypespec(), "class a's 'x'");
   EXPECT_TRUE(x->getIsRandomized()) << "18.4: 'x' is declared with the 'randc' qualifier";
   EXPECT_EQ(x->getRandType(), vpiRandC) << "18.4.2: 'randc', not 'rand' (18.4.1)";
-  EXPECT_EQ(x->getValue(), nullptr) << "'randc bit [7:0] x;' has no initializer";
+  EXPECT_EQ(x->getExpr(), nullptr) << "'randc bit [7:0] x;' has no initializer";
   EXPECT_EQ(x->getVisibility(), vpiPublicVis) << "8.18: 'x' has no 'local'/'protected' qualifier";
   EXPECT_FALSE(x->getConstantVariable()) << "8.19: 'x' has no 'const' qualifier";
 }
@@ -885,7 +885,7 @@ TEST_F(DisablingRandomVariablesWithRandMode1Test, ObjIsHandleToAInitializedWithN
   const hldb::Variable *const obj = getEnvProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -896,7 +896,7 @@ TEST_F(DisablingRandomVariablesWithRandMode1Test, Ret1AndRet2AreUninitializedSig
     const hldb::Variable *const ret = getEnvProperty(name);
     ASSERT_NE(ret, nullptr) << "'" << name << "' not found";
     ExpectSignedInt(ret->getTypespec(), name);
-    EXPECT_EQ(ret->getValue(), nullptr) << "'int ret1, ret2;' has no initializer";
+    EXPECT_EQ(ret->getExpr(), nullptr) << "'int ret1, ret2;' has no initializer";
   }
 }
 
