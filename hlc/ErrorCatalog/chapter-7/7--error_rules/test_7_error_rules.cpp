@@ -142,9 +142,12 @@ TEST_F(Chapter7ErrorRulesTest, Row38_NonIntegralIndexIntoWildcardArrayIsRejected
   // fixture. Row 15's real-select-index check explicitly excludes this same
   // BitSelect shape (non-static-array prefixes), so the two checks are
   // mutually exclusive by construction -- verified no double-report.
-  EXPECT_NE(findEvent(EventType::CompIllegalIndexExpression, "r38_aa"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalIndexExpression, "r38_aa", 75, 19), nullptr)
       << "a wildcard-index associative array cannot be indexed with a nonintegral value "
          "(IEEE 1800-2023 7.8.1)";
+  // The model check reports the same rule on the real-typed index itself.
+  EXPECT_NE(findEvent(EventType::RealTypeAsSelect, "r38_r", 75, 26), nullptr)
+      << "the real-typed index into the wildcard-index array is reported (IEEE 1800-2023 7.8.1)";
 }
 
 // --- row 39: foreach over a wildcard-index associative array (7.8.1) ------

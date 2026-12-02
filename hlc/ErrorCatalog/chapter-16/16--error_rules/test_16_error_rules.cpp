@@ -177,7 +177,7 @@ TEST_F(Chapter16ErrorRulesTest, Row511_GlobalClockingSampledValueFunctionWithNoG
   // The global clocking past and future sampled value functions may be
   // used only if global clocking is defined by a global clocking
   // declaration; r511_m never declares one.
-  EXPECT_NE(findEvent(EventType::CompMissingDefaultClocking, "$rose_gclk"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompMissingDefaultClocking, "$rose_gclk", 105, 44), nullptr)
       << "a global clocking sampled value function requires a global clocking declaration "
          "(IEEE 1800-2023 16.9.4)";
 }

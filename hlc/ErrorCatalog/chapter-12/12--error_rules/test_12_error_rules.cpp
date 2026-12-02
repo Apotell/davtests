@@ -89,6 +89,10 @@ TEST_F(Chapter12ErrorRulesTest, Row385_ForeachArrayIdentifierCannotBeAFunctionCa
   // identifier must be a variable/array reference.
   EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r385_m", 50, 5), nullptr)
       << "a function call cannot serve as the foreach-loop array identifier (IEEE 1800-2023 12.7.3)";
+  // The array identifier of a foreach is ps_or_hierarchical_array_identifier
+  // (A.6.8), so a function call there has no production either.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 50, 20), nullptr)
+      << "a function call is not a foreach array identifier (IEEE 1800-2023 A.6.8)";
 }
 
 // --- row 392: a nonvoid function must return a value (12.8) -----------------

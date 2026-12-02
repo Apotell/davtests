@@ -180,8 +180,11 @@ TEST_F(Chapter6ErrorRulesTest, Row15_RealIndexExpressionInSelectIsRejected) {
   // wildcard-index associative array's key lookup (row 38, 7.8.1) shares the
   // same BitSelect model shape but is a different rule -- verified this does
   // not false-positive on chapter-7's 'r38_aa[r38_r]'.
-  EXPECT_NE(findEvent(EventType::CompIllegalRealSelectIndex, "r15_idx"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalRealSelectIndex, "r15_idx", 103, 19), nullptr)
       << "a real expression cannot index a bit-select (IEEE 1800-2023 6.12)";
+  // The model check reports the same rule on the index itself.
+  EXPECT_NE(findEvent(EventType::RealTypeAsSelect, "r15_idx", 103, 25), nullptr)
+      << "the real-typed index of the bit-select is reported (IEEE 1800-2023 6.12)";
 }
 
 // --- rows 16-17: chandle restrictions (6.14) --------------------------------
@@ -432,6 +435,10 @@ TEST_F(Chapter6ErrorRulesTest, Row18_HierarchicalTypeReferenceIsRejected) {
   EXPECT_NE(findEvent(EventType::PaSyntaxError, 134, 16), nullptr)
       << "a hierarchical reference to a type identifier is rejected (IEEE 1800-2023 6.18), "
          "currently as a syntax error rather than a dedicated diagnostic";
+  // A type identifier cannot be named through an instance, so u.r18_data_t
+  // names no visible type in r18_top.
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "r18_data_t", 134, 5), nullptr)
+      << "r18_data_t is not a type visible in r18_top (IEEE 1800-2023 6.18)";
 }
 
 // --- row 25: statement precedes its variable's declaration (6.21) ---------
