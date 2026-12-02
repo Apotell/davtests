@@ -120,12 +120,12 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
@@ -415,16 +415,13 @@ TEST_F(ParamNoSubstTest, AesCoreHasNoPort) {
 TEST_F(ParamNoSubstTest, AesCoreImportsAllOfAesPkg) {
   const hldb::Module *const m = getModule("aes_core");
   ASSERT_NE(m, nullptr);
-  std::vector<const hldb::ImportTypespec *> imports;
-  if (m->getTypespecs() != nullptr) {
-    for (const hldb::Typespec *const ts : *m->getTypespecs()) {
-      if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) imports.emplace_back(it);
-    }
+  std::vector<const hldb::PackageImport *> imports;
+  if (m->getPackageImports() != nullptr) {
+    for (const hldb::PackageImport *const imp : *m->getPackageImports()) imports.emplace_back(imp);
   }
   ASSERT_EQ(imports.size(), 1u) << "aes_core writes exactly one import";
   EXPECT_EQ(imports[0]->getName(), "aes_pkg");
-  ASSERT_NE(imports[0]->getItem(), nullptr);
-  EXPECT_EQ(imports[0]->getItem()->getDecompile(), "*") << "26.3: a wildcard import";
+  EXPECT_EQ(imports[0]->getItem(), std::string_view("*")) << "26.3: a wildcard import";
 }
 
 TEST_F(ParamNoSubstTest, CtrlQIsImportedCtrlRegT) {

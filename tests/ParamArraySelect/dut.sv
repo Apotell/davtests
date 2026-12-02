@@ -50,7 +50,7 @@ endmodule // otp_ctrl_lci
 
 module top ();
   import otp_ctrl_part_pkg::*;
-   
+  import otp_ctrl_pkg::*;
   otp_ctrl_lci #(
     .Info(PartInfo[LifeCycleIdx])
   ) u_otp_ctrl_lci ();

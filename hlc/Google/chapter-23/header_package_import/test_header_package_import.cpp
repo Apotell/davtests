@@ -44,9 +44,9 @@
 //   PackagePIsDeclared         exactly one package from this file, named p,
 //                              with parameter W
 //   ModuleMIsDeclared          exactly one module from this file, named m
-//   ModuleHeaderCarriesImportOfP   the module carries an import_typespec
-//                              naming package p (23.2.1's "package import
-//                              list of the module")
+//   ModuleHeaderCarriesImportOfP   the module carries a wildcard
+//                              PackageImport naming package p (23.2.1's
+//                              "package import list of the module")
 //   LocalparamW2ResolvesThroughTheImport   W2's vpiExpr (37.28 detail 3)
 //                              resolves W to the very Parameter object
 //                              declared inside package p, proving the
@@ -67,9 +67,9 @@
 
 #include <hldb/Utils.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/parameter.h>
 #include <hldb/ref_obj.h>
 #include <hldb/sv_vpi_user.h>
@@ -190,11 +190,13 @@ TEST_F(HeaderPackageImportTest, ModuleHeaderCarriesImportOfP) {
   const hldb::Module *const module = findModule();
   ASSERT_NE(module, nullptr);
 
-  // The module's own vpiTypespec relation (37.10), which HLDB uses to attach a
-  // package_import_declaration's ImportTypespec directly to the module header.
-  const hldb::ImportTypespec *const importTypespec =
-      hldb::findByName<hldb::ImportTypespec>("p", module->getTypespecs());
-  EXPECT_NE(importTypespec, nullptr);
+  // HLDB records each package_import_item of an import declaration as a
+  // PackageImport on the scope it is written in, named after the package
+  // imported from; "*" is the item of a wildcard import (26.3).
+  const hldb::PackageImport *const packageImport =
+      hldb::findByName<hldb::PackageImport>("p", module->getPackageImports());
+  ASSERT_NE(packageImport, nullptr);
+  EXPECT_EQ(packageImport->getItem(), std::string_view("*"));
 }
 
 TEST_F(HeaderPackageImportTest, LocalparamW2ResolvesThroughTheImport) {

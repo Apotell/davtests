@@ -157,13 +157,13 @@
 #include <hldb/enum.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
-#include <hldb/import_typespec.h>
 #include <hldb/int_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
@@ -231,16 +231,11 @@ class ParamArrayTest : public Test {
   // 'pkg'.
   static void ExpectOnlyWildcardImport(const hldb::Instance *scope, std::string_view pkg) {
     ASSERT_NE(scope, nullptr);
-    std::vector<const hldb::ImportTypespec *> imports;
-    if (scope->getTypespecs() != nullptr) {
-      for (const hldb::Typespec *const ts : *scope->getTypespecs()) {
-        if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) imports.emplace_back(it);
-      }
-    }
-    ASSERT_EQ(imports.size(), 1u) << "exactly one import is written";
-    EXPECT_EQ(imports[0]->getName(), pkg) << "26.3: the import names " << pkg;
-    ASSERT_NE(imports[0]->getItem(), nullptr);
-    EXPECT_EQ(imports[0]->getItem()->getDecompile(), "*") << "26.3: a wildcard import";
+    const hldb::PackageImportCollection *const imports = scope->getPackageImports();
+    ASSERT_NE(imports, nullptr) << "exactly one import is written";
+    ASSERT_EQ(imports->size(), 1u) << "exactly one import is written";
+    EXPECT_EQ(imports->at(0)->getName(), pkg) << "26.3: the import names " << pkg;
+    EXPECT_EQ(imports->at(0)->getItem(), std::string_view("*")) << "26.3: a wildcard import";
   }
 
   // The override expression for 'param' that the unelaborated instance

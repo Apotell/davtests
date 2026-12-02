@@ -65,12 +65,12 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/int_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/port.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -80,6 +80,8 @@
 #include <hldb/typedef_typespec.h>
 #include <hldb/typespec_member.h>
 #include <hldb/vpi_user.h>
+
+#include <string_view>
 
 namespace hlc {
 
@@ -182,18 +184,9 @@ TEST_F(MultiPortTest, VariableTypeIsUnpackedStructWithTwoMembers) {
 TEST_F(MultiPortTest, HeaderImportRecorded) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
-  ASSERT_NE(top->getTypespecs(), nullptr);
-  const hldb::ImportTypespec *imp = nullptr;
-  for (const hldb::Typespec *const ts : *top->getTypespecs()) {
-    if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) {
-      imp = it;
-      break;
-    }
-  }
+  const hldb::PackageImport *const imp = hldb::findByName<hldb::PackageImport>("my_pkg", top->getPackageImports());
   ASSERT_NE(imp, nullptr) << "'import my_pkg::variable_type;' in module header";
-  EXPECT_EQ(imp->getName(), "my_pkg");
-  ASSERT_NE(imp->getItem(), nullptr);
-  EXPECT_EQ(imp->getItem()->getDecompile(), "variable_type");
+  EXPECT_EQ(imp->getItem(), std::string_view("variable_type"));
 }
 
 // ===========================================================================

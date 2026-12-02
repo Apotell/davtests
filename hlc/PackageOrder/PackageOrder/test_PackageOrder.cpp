@@ -52,7 +52,7 @@
 //     - no parameters and no variables
 //   Package D
 //     - records exactly 1 import, the wildcard import of B: an
-//       ImportTypespec named "B" whose item is "*"
+//       PackageImport named "B" whose item is "*"
 //     - declares nothing of its own: no typedefs, parameters or variables.
 //       A wildcard import makes B's names potentially visible but declares
 //       nothing in D (26.3), and nothing in D references C
@@ -91,9 +91,9 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/typedef.h>
 
@@ -113,25 +113,22 @@ class PackageOrderTest : public Test {
   }
 
   // The imports a package records, in the order the model lists them.
-  static std::vector<const hldb::ImportTypespec *> getImports(std::string_view pkgName) {
-    std::vector<const hldb::ImportTypespec *> imports;
+  static std::vector<const hldb::PackageImport *> getImports(std::string_view pkgName) {
+    std::vector<const hldb::PackageImport *> imports;
     const hldb::Package *const pkg = getPkg(pkgName);
-    if (pkg == nullptr || pkg->getTypespecs() == nullptr) return imports;
-    for (const hldb::Typespec *const ts : *pkg->getTypespecs()) {
-      if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) imports.emplace_back(it);
-    }
+    if ((pkg == nullptr) || (pkg->getPackageImports() == nullptr)) return imports;
+    for (const hldb::PackageImport *const imp : *pkg->getPackageImports()) imports.emplace_back(imp);
     return imports;
   }
 
   // Verifies 'pkgName' records exactly one import, the wildcard import of
   // 'imported'.
   static void ExpectOnlyWildcardImportOf(std::string_view pkgName, std::string_view imported) {
-    const std::vector<const hldb::ImportTypespec *> imports = getImports(pkgName);
+    const std::vector<const hldb::PackageImport *> imports = getImports(pkgName);
     ASSERT_EQ(imports.size(), 1u) << "package " << pkgName << " writes exactly one import";
     EXPECT_EQ(imports[0]->getName(), imported) << "26.3: package " << pkgName << " imports from " << imported;
-    const hldb::Constant *const item = imports[0]->getItem();
-    ASSERT_NE(item, nullptr) << "the import names what it imports";
-    EXPECT_EQ(item->getDecompile(), "*") << "26.3: 'import " << imported << "::*;' is a wildcard import";
+    EXPECT_EQ(imports[0]->getItem(), std::string_view("*"))
+        << "26.3: 'import " << imported << "::*;' is a wildcard import";
   }
 
   // Verifies 'pkgName' declares no typedef, parameter or variable of its

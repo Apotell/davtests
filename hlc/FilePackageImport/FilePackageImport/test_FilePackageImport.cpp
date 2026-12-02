@@ -50,9 +50,9 @@
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/function.h>
-#include <hldb/import_typespec.h>
 #include <hldb/io_decl.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/return_stmt.h>
@@ -94,17 +94,9 @@ TEST_F(FilePackageImportTest, PkgBDeclaresDCacheWayPathTypedef) {
 // members reachable in the same compilation unit.
 TEST_F(FilePackageImportTest, WildcardImportOfPkgBExists) {
   ASSERT_NE(m_unit, nullptr);
-  ASSERT_NE(m_unit->getTypespecs(), nullptr) << "no compilation-unit-scope typespecs recorded";
-  const hldb::ImportTypespec *imp = nullptr;
-  for (const hldb::Typespec *const t : *m_unit->getTypespecs()) {
-    if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(t)) {
-      if (it->getName() == std::string_view{"pkg_b"}) {
-        imp = it;
-        break;
-      }
-    }
-  }
+  const hldb::PackageImport *const imp = hldb::findByName<hldb::PackageImport>("pkg_b", m_unit->getPackageImports());
   ASSERT_NE(imp, nullptr) << "'import pkg_b::*;' not found at compilation-unit scope";
+  EXPECT_EQ(imp->getItem(), std::string_view{"*"}) << "26.3: a wildcard import";
 }
 
 TEST_F(FilePackageImportTest, FunctionTreeLRU_CalcWriteEnableExists) {

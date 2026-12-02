@@ -164,7 +164,6 @@
 #include <hldb/constant.h>
 #include <hldb/cont_assign.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/int_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
@@ -173,6 +172,7 @@
 #include <hldb/net.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
@@ -450,16 +450,13 @@ TEST_F(ParamTypespec2Test, EscTxDefaultIsPatternOfZeroAndOne) {
 TEST_F(ParamTypespec2Test, NmiGenImportsAllOfPrimEscPkg) {
   const hldb::Module *const m = getModule("nmi_gen");
   ASSERT_NE(m, nullptr) << "module 'nmi_gen' not found";
-  std::vector<const hldb::ImportTypespec *> imports;
-  if (m->getTypespecs() != nullptr) {
-    for (const hldb::Typespec *const ts : *m->getTypespecs()) {
-      if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) imports.emplace_back(it);
-    }
+  std::vector<const hldb::PackageImport *> imports;
+  if (m->getPackageImports() != nullptr) {
+    for (const hldb::PackageImport *const imp : *m->getPackageImports()) imports.emplace_back(imp);
   }
   ASSERT_EQ(imports.size(), 1u) << "nmi_gen writes exactly one import";
   EXPECT_EQ(imports[0]->getName(), "prim_esc_pkg");
-  ASSERT_NE(imports[0]->getItem(), nullptr);
-  EXPECT_EQ(imports[0]->getItem()->getDecompile(), "*") << "26.3: a wildcard import";
+  EXPECT_EQ(imports[0]->getItem(), std::string_view("*")) << "26.3: a wildcard import";
   EXPECT_TRUE(m->getParameters() == nullptr || m->getParameters()->empty())
       << "26.3: the import makes ESC_TX_DEFAULT visible but does not declare it in nmi_gen";
 }
@@ -615,12 +612,7 @@ TEST_F(ParamTypespec2Test, PortAGetsThreeCopiesOfEscTxDefault) {
   EXPECT_EQ(ref->getActual(), getEscTxDefault()) << "26.3: prim_esc_pkg::ESC_TX_DEFAULT is the package's parameter";
   const hldb::Module *const top = getModule("top");
   ASSERT_NE(top, nullptr);
-  bool topImports = false;
-  if (top->getTypespecs() != nullptr) {
-    for (const hldb::Typespec *const ts : *top->getTypespecs()) {
-      if (any_cast<hldb::ImportTypespec>(ts) != nullptr) topImports = true;
-    }
-  }
+  const bool topImports = (top->getPackageImports() != nullptr) && !top->getPackageImports()->empty();
   EXPECT_FALSE(topImports) << "26.3: top writes no import, so the binding comes from the '::' operator alone";
 }
 

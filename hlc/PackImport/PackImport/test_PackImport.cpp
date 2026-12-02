@@ -47,7 +47,7 @@
 //       "7'h37"
 //   Package ibex_tracer_pkg
 //     - records exactly 1 import, the wildcard import of ibex_pkg: an
-//       ImportTypespec named "ibex_pkg" whose item is "*"
+//       PackageImport named "ibex_pkg" whose item is "*"
 //     - exactly 1 parameter, INSN_LUI, of type logic [31:0]; a local
 //       parameter, because in a package the keyword 'parameter' is a synonym
 //       for 'localparam' (6.20.4)
@@ -105,12 +105,12 @@
 #include <hldb/enum.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
-#include <hldb/import_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
@@ -155,13 +155,11 @@ class PackImportTest : public Test {
 
   static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
 
-  // The imports 'scope' records.
-  static std::vector<const hldb::ImportTypespec *> getImports(const hldb::Instance *scope) {
-    std::vector<const hldb::ImportTypespec *> imports;
-    if (scope == nullptr || scope->getTypespecs() == nullptr) return imports;
-    for (const hldb::Typespec *const ts : *scope->getTypespecs()) {
-      if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) imports.emplace_back(it);
-    }
+  // The package imports 'scope' records.
+  static std::vector<const hldb::PackageImport *> getImports(const hldb::Instance *scope) {
+    std::vector<const hldb::PackageImport *> imports;
+    if ((scope == nullptr) || (scope->getPackageImports() == nullptr)) return imports;
+    for (const hldb::PackageImport *const imp : *scope->getPackageImports()) imports.emplace_back(imp);
     return imports;
   }
 
@@ -169,12 +167,10 @@ class PackImportTest : public Test {
   // ibex_pkg.
   static void ExpectOnlyWildcardImportOfIbexPkg(const hldb::Instance *scope, std::string_view what) {
     ASSERT_NE(scope, nullptr) << what << " not found";
-    const std::vector<const hldb::ImportTypespec *> imports = getImports(scope);
+    const std::vector<const hldb::PackageImport *> imports = getImports(scope);
     ASSERT_EQ(imports.size(), 1u) << what << " writes exactly one import";
-    EXPECT_EQ(imports[0]->getName(), "ibex_pkg") << "26.3: " << what << " imports from ibex_pkg";
-    const hldb::Constant *const item = imports[0]->getItem();
-    ASSERT_NE(item, nullptr) << "the import names what it imports";
-    EXPECT_EQ(item->getDecompile(), "*") << "26.3: 'import ibex_pkg::*;' is a wildcard import";
+    EXPECT_EQ(imports[0]->getName(), std::string_view("ibex_pkg")) << "26.3: " << what << " imports from ibex_pkg";
+    EXPECT_EQ(imports[0]->getItem(), std::string_view("*")) << "26.3: 'import ibex_pkg::*;' is a wildcard import";
   }
 
   // The bits of a binary Constant, lowercased, with '?' read as 'z' (5.7.1);

@@ -66,9 +66,9 @@
 #include <hldb/design.h>
 #include <hldb/func_call.h>
 #include <hldb/function.h>
-#include <hldb/import_typespec.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/port.h>
 #include <hldb/ref_obj.h>
 #include <hldb/return_stmt.h>
@@ -115,10 +115,10 @@ TEST_F(PkgImportFuncTest, PrimUtilPkgDeclaresGet5) {
 TEST_F(PkgImportFuncTest, LcCtrlStatePkgImportsGet5ByName) {
   const hldb::Package *const p = getPkg("lc_ctrl_state_pkg");
   ASSERT_NE(p, nullptr);
-  const hldb::ImportTypespec *const imp = hldb::findByName<hldb::ImportTypespec>("prim_util_pkg", p->getTypespecs());
+  const hldb::PackageImport *const imp =
+      hldb::findByName<hldb::PackageImport>("prim_util_pkg", p->getPackageImports());
   ASSERT_NE(imp, nullptr) << "26.3: 'import prim_util_pkg::get_5'";
-  ASSERT_NE(imp->getItem(), nullptr);
-  EXPECT_EQ(imp->getItem()->getDecompile(), "get_5") << "26.3: an explicit import of one name";
+  EXPECT_EQ(imp->getItem(), std::string_view("get_5")) << "26.3: an explicit import of one name";
 }
 
 TEST_F(PkgImportFuncTest, OIsTheOnlyPortAnOutputVariable) {

@@ -83,12 +83,12 @@
 #include <hldb/constant.h>
 #include <hldb/cont_assign.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/net.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/part_select.h>
@@ -101,6 +101,7 @@
 #include <algorithm>
 #include <cctype>
 #include <string>
+#include <string_view>
 
 namespace hlc {
 
@@ -218,11 +219,9 @@ TEST_F(LongHexTest, LongHexLiteralValueIsNotTruncated) {
 TEST_F(LongHexTest, CipherCoreImportsPackageWildcard) {
   const hldb::Module *const core = getModule("aes_cipher_core");
   ASSERT_NE(core, nullptr);
-  const hldb::ImportTypespec *const imp = hldb::findByName<hldb::ImportTypespec>("aes_pkg", core->getTypespecs());
+  const hldb::PackageImport *const imp = hldb::findByName<hldb::PackageImport>("aes_pkg", core->getPackageImports());
   ASSERT_NE(imp, nullptr) << "26.4: 'import aes_pkg::*;' in the module header";
-  const hldb::Constant *const item = imp->getItem();
-  ASSERT_NE(item, nullptr);
-  EXPECT_EQ(item->getDecompile(), "*");
+  EXPECT_EQ(imp->getItem(), std::string_view("*"));
 }
 
 TEST_F(LongHexTest, CipherCoreParameterTypeAndDefault) {

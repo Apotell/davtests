@@ -82,13 +82,13 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/import_typespec.h>
 #include <hldb/int_typespec.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/range.h>
@@ -257,19 +257,9 @@ TEST_F(LargeValue2StructTest, AnchorFlopParameterPorts) {
 TEST_F(LargeValue2StructTest, TopImportsPack) {
   const hldb::Module *const top = getModuleDef("top");
   ASSERT_NE(top, nullptr);
-  const hldb::ImportTypespec *imp = nullptr;
-  if (top->getTypespecs() != nullptr) {
-    for (const hldb::Typespec *const ts : *top->getTypespecs()) {
-      if (const hldb::ImportTypespec *const it = any_cast<hldb::ImportTypespec>(ts)) {
-        imp = it;
-        break;
-      }
-    }
-  }
+  const hldb::PackageImport *const imp = hldb::findByName<hldb::PackageImport>("pack", top->getPackageImports());
   ASSERT_NE(imp, nullptr) << "26.3: 'import pack::*;'";
-  EXPECT_EQ(imp->getName(), "pack");
-  ASSERT_NE(imp->getItem(), nullptr);
-  EXPECT_EQ(imp->getItem()->getDecompile(), "*");
+  EXPECT_EQ(imp->getItem(), std::string_view("*"));
 }
 
 TEST_F(LargeValue2StructTest, TopBodyParametersAreOverridable) {
