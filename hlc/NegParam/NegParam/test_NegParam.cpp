@@ -417,11 +417,6 @@ TEST_F(NegParamTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 6.18: the type name must be declared";
 }
 
-TEST_F(NegParamTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "bp_proc_param_s", 4, 13), nullptr)
-      << "Sec 6.18: the type name must be declared";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

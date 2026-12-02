@@ -595,13 +595,6 @@ TEST_F(PackageHierRefTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
 }
 
-TEST_F(PackageHierRefTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "bug", 21, 8), nullptr)
-      << "Sec 26.3: the imported package must exist";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_module", 34, 5), nullptr)
-      << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

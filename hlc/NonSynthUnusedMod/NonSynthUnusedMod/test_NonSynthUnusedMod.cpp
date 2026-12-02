@@ -141,13 +141,6 @@ TEST_F(NonSynthUnusedModTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
 }
 
-TEST_F(NonSynthUnusedModTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "a", 4, 9), nullptr)
-      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 4, 13), nullptr)
-      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

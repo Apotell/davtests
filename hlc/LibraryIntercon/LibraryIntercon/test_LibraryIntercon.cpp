@@ -338,13 +338,6 @@ TEST_F(LibraryInterconTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 7.4.1: a real nettype cannot be a packed array element";
 }
 
-TEST_F(LibraryInterconTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPackedArrayType, "inA", 12, 2), nullptr)
-      << "Sec 7.4.1: a real nettype cannot be a packed array element";
-  EXPECT_NE(findEvent(EventType::CompIllegalPackedArrayType, "out", 5, 16), nullptr)
-      << "Sec 7.4.1: a real nettype cannot be a packed array element";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

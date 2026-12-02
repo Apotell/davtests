@@ -1,4 +1,4 @@
-﻿/*
+/*
  Copyright 2020 Apotell
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -437,15 +437,6 @@ TEST_F(InterfaceIdentifiers, SpecifyPathsModuleHasModPaths) {
   const hldb::Module *const m = hldb::findByDefName<hldb::Module>("mod_specify_paths", m_design->getAllModules());
   ASSERT_NE(m, nullptr);
   EXPECT_NE(m->getModPaths(), nullptr) << "mod_specify_paths has no mod paths (specify block)";
-}
-
-TEST_F(InterfaceIdentifiers, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "$root", 415, 13), nullptr)
-      << "Annex A.2.2.1: virtual takes an interface_identifier, not a $root path";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "$root::BusIf::master", 418, 13), nullptr)
-      << "Annex A.2.2.1: virtual takes an interface_identifier, not a $root path";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "bus_arr[0]", 425, 13), nullptr)
-      << "Annex A.2.2.1: virtual takes an interface_identifier, not an instance select";
 }
 
 TEST_F(InterfaceIdentifiers, ReportsDiagnosticsRequiredByStandard) {

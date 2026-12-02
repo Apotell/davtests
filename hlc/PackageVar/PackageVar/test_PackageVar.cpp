@@ -610,13 +610,6 @@ TEST_F(PackageVarTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
 }
 
-TEST_F(PackageVarTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "ovm_default_printer", 26, 15), nullptr)
-      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OVM_PRINT", 35, 30), nullptr)
-      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

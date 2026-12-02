@@ -258,11 +258,6 @@ TEST_F(LeftPaddingTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
 }
 
-TEST_F(LeftPaddingTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD", 8, 5), nullptr)
-      << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

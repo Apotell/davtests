@@ -1,4 +1,4 @@
-﻿/*
+/*
  Copyright 2020 Apotell
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -247,11 +247,6 @@ TEST_F(Instantiations, GenerateBlockInstantiations) {
 TEST_F(Instantiations, ProgramReportsObsoleteUsage) {
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "my_prog", 65, 9), nullptr)
       << "program my_prog (dut.sv:65)";
-}
-
-TEST_F(Instantiations, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "black_box", 124, 3), nullptr)
-      << "Sec 23.3.2: an instantiated module must have a definition";
 }
 
 TEST_F(Instantiations, ReportsDiagnosticsRequiredByStandard) {

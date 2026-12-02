@@ -576,13 +576,6 @@ TEST_F(PackageParamTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 26.3: the imported package must exist";
 }
 
-TEST_F(PackageParamTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "LcStateWidth", 10, 23), nullptr)
-      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "prim_util_pkg", 30, 10), nullptr)
-      << "Sec 26.3: the imported package must exist";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

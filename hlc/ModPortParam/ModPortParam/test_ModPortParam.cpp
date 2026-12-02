@@ -238,11 +238,6 @@ TEST_F(ModPortParamTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 25.5: a modport port must be declared in the interface";
 }
 
-TEST_F(ModPortParamTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "perfCounter", 4, 9), nullptr)
-      << "Sec 25.5: a modport port must be declared in the interface";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

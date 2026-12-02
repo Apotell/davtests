@@ -318,11 +318,6 @@ TEST_F(NetTypeTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 6.18: the type name must be declared";
 }
 
-TEST_F(NetTypeTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_other_type", 18, 9), nullptr)
-      << "Sec 6.18: the type name must be declared";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

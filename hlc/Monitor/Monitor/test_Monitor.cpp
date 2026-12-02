@@ -333,11 +333,6 @@ TEST_F(MonitorTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 3.12.1: with one compilation unit per file, a class in another file's $unit is not visible";
 }
 
-TEST_F(MonitorTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "my_monitor", 37, 3), nullptr)
-      << "Sec 3.12.1: with one compilation unit per file, a class in another file's $unit is not visible";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

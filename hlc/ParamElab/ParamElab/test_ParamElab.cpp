@@ -407,17 +407,6 @@ TEST_F(ParamElabTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 23.3.2: an instantiated module must have a definition";
 }
 
-TEST_F(ParamElabTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 15, 9), nullptr)
-      << "Sec 27.4: a loop generate index must be a declared genvar";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 15, 16), nullptr)
-      << "Sec 27.4: a loop generate index must be a declared genvar";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 15, 31), nullptr)
-      << "Sec 27.4: a loop generate index must be a declared genvar";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "G1", 16, 7), nullptr)
-      << "Sec 23.3.2: an instantiated module must have a definition";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

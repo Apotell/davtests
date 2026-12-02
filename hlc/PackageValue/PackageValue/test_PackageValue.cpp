@@ -741,17 +741,6 @@ TEST_F(PackageValueTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
 }
 
-TEST_F(PackageValueTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "state_q", 21, 20), nullptr)
-      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "IsSkewed", 24, 9), nullptr)
-      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "state_d", 25, 13), nullptr)
-      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "IsStd", 25, 23), nullptr)
-      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {
