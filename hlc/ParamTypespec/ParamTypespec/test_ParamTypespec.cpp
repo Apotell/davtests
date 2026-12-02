@@ -457,7 +457,7 @@ TEST_F(ParamTypespecTest, PartBufDataRangeIsBitsOfPartInvDefaultDiv1Minus1To0) {
 TEST_F(ParamTypespecTest, PartBufDataIsInitializedWithTick1) {
   const hldb::Variable *const v = getVar(getTop(), "part_buf_data");
   ASSERT_NE(v, nullptr);
-  const hldb::Constant *const init = v->getValue<hldb::Constant>();
+  const hldb::Constant *const init = v->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr)
       << "6.5: An assignment as part of the declaration of a variable is a variable initialization";
   EXPECT_EQ(init->getDecompile(), "'1")

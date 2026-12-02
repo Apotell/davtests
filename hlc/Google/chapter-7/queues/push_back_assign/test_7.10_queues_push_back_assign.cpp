@@ -216,7 +216,7 @@ TEST_F(QueuesPushBackAssignTest, NetQElemTypespecIsSignedIntTypespec) {
 TEST_F(QueuesPushBackAssignTest, NetQHasNoInitialValue) {
   const hldb::Variable *const q = getNetQ();
   ASSERT_NE(q, nullptr);
-  EXPECT_EQ(q->getValue(), nullptr);
+  EXPECT_EQ(q->getExpr(), nullptr);
 }
 
 // --- initial process structure ----

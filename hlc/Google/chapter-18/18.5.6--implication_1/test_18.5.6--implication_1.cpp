@@ -247,10 +247,10 @@ TEST_F(Implication1Test, RandomizedB1Is5AndB2Is10) {
   ASSERT_NE(b1, nullptr);
   ASSERT_NE(b2, nullptr);
   if (m_design->getElaborated()) {
-    ASSERT_NE(b1->getValue<hldb::Constant>(), nullptr) << "'b1' should hold its randomized value";
-    ASSERT_NE(b2->getValue<hldb::Constant>(), nullptr) << "'b2' should hold its randomized value";
-    EXPECT_EQ(b1->getValue<hldb::Constant>()->getDecompile(), "5");
-    EXPECT_EQ(b2->getValue<hldb::Constant>()->getDecompile(), "10");
+    ASSERT_NE(b1->getExpr<hldb::Constant>(), nullptr) << "'b1' should hold its randomized value";
+    ASSERT_NE(b2->getExpr<hldb::Constant>(), nullptr) << "'b2' should hold its randomized value";
+    EXPECT_EQ(b1->getExpr<hldb::Constant>()->getDecompile(), "5");
+    EXPECT_EQ(b2->getExpr<hldb::Constant>()->getDecompile(), "10");
   }
 }
 }  // namespace hlc

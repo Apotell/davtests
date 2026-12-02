@@ -231,7 +231,7 @@ TEST_F(CountbitsFunctionTest, ValIsLogicVector31To0) {
 TEST_F(CountbitsFunctionTest, ValInitializerIsHexConstant) {
   const hldb::Variable *const val = getVal();
   ASSERT_NE(val, nullptr);
-  const hldb::Constant *const init = val->getValue<hldb::Constant>();
+  const hldb::Constant *const init = val->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'= 32'h70008421' should be a Constant initializer";
   EXPECT_EQ(init->getConstType(), vpiHexConst);
   EXPECT_EQ(init->getSize(), 32);

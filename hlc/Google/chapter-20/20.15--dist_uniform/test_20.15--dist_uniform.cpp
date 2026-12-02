@@ -176,7 +176,7 @@ TEST_F(DistUniformFunctionTest, SeedIsSignedIntegerVariable) {
 TEST_F(DistUniformFunctionTest, SeedHasInitialValue1234) {
   const hldb::Variable *const seed = getSeedVariable();
   ASSERT_NE(seed, nullptr);
-  const hldb::Constant *const init = seed->getValue<hldb::Constant>();
+  const hldb::Constant *const init = seed->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'= 1234' should be a Constant";
   EXPECT_EQ(init->getDecompile(), "1234");
 }

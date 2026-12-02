@@ -858,7 +858,7 @@ TEST_F(InLineConstraintsRandomize6Test, ClassAXIsRandWithNoInitializer) {
   ASSERT_NE(x, nullptr);
   EXPECT_TRUE(x->getIsRandomized()) << "18.4: 'x' is declared with the 'rand' qualifier";
   EXPECT_EQ(x->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
-  EXPECT_EQ(x->getValue(), nullptr) << "'rand int x;' has no initializer";
+  EXPECT_EQ(x->getExpr(), nullptr) << "'rand int x;' has no initializer";
 }
 
 TEST_F(InLineConstraintsRandomize6Test, ClassAYIsNotRandAndInitializedToMinusOne) {
@@ -866,7 +866,7 @@ TEST_F(InLineConstraintsRandomize6Test, ClassAYIsNotRandAndInitializedToMinusOne
   ASSERT_NE(y, nullptr);
   EXPECT_FALSE(y->getIsRandomized()) << "18.4: 'y' has no 'rand'/'randc' qualifier";
   EXPECT_EQ(y->getRandType(), vpiNotRand) << "18.4: 'y' has no 'rand'/'randc' qualifier";
-  ExpectMinusOne(y->getValue());
+  ExpectMinusOne(y->getExpr());
 }
 
 // ---------------------------------------------------------------------------
@@ -1026,7 +1026,7 @@ TEST_F(InLineConstraintsRandomize6Test, ObjIsClassAHandleInitializedWithNew) {
   const hldb::Variable *const obj = getEnvProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -1036,7 +1036,7 @@ TEST_F(InLineConstraintsRandomize6Test, EnvYIsAnUninitializedSignedInt) {
   const hldb::Variable *const y = getEnvProperty("y");
   ASSERT_NE(y, nullptr);
   ExpectSignedInt(y->getTypespec(), "env's 'y'");
-  EXPECT_EQ(y->getValue(), nullptr) << "'int y;' has no initializer";
+  EXPECT_EQ(y->getExpr(), nullptr) << "'int y;' has no initializer";
 }
 
 TEST_F(InLineConstraintsRandomize6Test, ClassEnvHasMethodsNewAndRunPhase) {

@@ -96,7 +96,7 @@ TEST_F(StringAtorealTest, AVariableInitialValueIs4dot76) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getDecompile(), "\"4.76\"");
@@ -118,7 +118,7 @@ TEST_F(StringAtorealTest, BVariableHasValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_NE(b->getValue(), nullptr) << "variable 'b' should have a vpiValue set from real b = a.atoreal()";
+  EXPECT_NE(b->getExpr(), nullptr) << "variable 'b' should have a vpiValue set from real b = a.atoreal()";
 }
 
 TEST_F(StringAtorealTest, BVariableValueIsNotPreEvaluatedConstant) {
@@ -126,7 +126,7 @@ TEST_F(StringAtorealTest, BVariableValueIsNotPreEvaluatedConstant) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr)
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr)
       << "HLC does not pre-evaluate a.atoreal() to a constant; b holds only the call expression";
 }
 
@@ -135,7 +135,7 @@ TEST_F(StringAtorealTest, BVariableValueIsCall) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("atoreal"));
 }
@@ -145,7 +145,7 @@ TEST_F(StringAtorealTest, CallReceiverIsA) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(receiver, nullptr);
@@ -158,7 +158,7 @@ TEST_F(StringAtorealTest, CallMethodIsAtoreal) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), "atoreal");
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "atoreal() takes no arguments";

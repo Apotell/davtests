@@ -149,7 +149,7 @@ TEST_F(ArithShrAssignmentTest, VariableAIsSignedIntInitializedTo12) {
   ASSERT_NE(ts, nullptr) << "Sec 6.11: 'int a' should resolve to an IntTypespec";
   EXPECT_TRUE(ts->getSigned()) << "Sec 6.11: 'int' is signed";
 
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'int a = 12;' has a declaration initializer";
   EXPECT_EQ(init->getDecompile(), "12");
 }
@@ -163,7 +163,7 @@ TEST_F(ArithShrAssignmentTest, VariableBIsSignedIntInitializedTo5) {
   ASSERT_NE(ts, nullptr) << "Sec 6.11: 'int b' should resolve to an IntTypespec";
   EXPECT_TRUE(ts->getSigned()) << "Sec 6.11: 'int' is signed";
 
-  const hldb::Constant *const init = b->getValue<hldb::Constant>();
+  const hldb::Constant *const init = b->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'int b = 5;' has a declaration initializer";
   EXPECT_EQ(init->getDecompile(), "5");
 }
@@ -236,7 +236,7 @@ TEST_F(ArithShrAssignmentTest, AEqualsZeroAfterShrAssign) {
   // real check: a's only stored value is its declaration initializer 12.
   const hldb::Variable *const a = getVar("a");
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const value = a->getValue<hldb::Constant>();
+  const hldb::Constant *const value = a->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr);
   EXPECT_EQ(value->getDecompile(), "0");
 }

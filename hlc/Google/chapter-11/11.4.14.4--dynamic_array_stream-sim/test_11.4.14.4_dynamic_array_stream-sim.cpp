@@ -145,7 +145,7 @@ TEST_F(DynamicArrayStreamSimTest, ModuleHasEightVariablesNoneDeclAssigned) {
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>(name, top->getVariables());
     ASSERT_NE(var, nullptr) << "variable " << name;
     EXPECT_NE(var->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr) << "variable " << name;
-    EXPECT_EQ(var->getValue<hldb::Constant>(), nullptr) << "variable " << name;
+    EXPECT_EQ(var->getExpr<hldb::Constant>(), nullptr) << "variable " << name;
   }
 
   const char *const arrayNames[2] = {"i_data", "o_data"};
@@ -361,9 +361,9 @@ TEST_F(DynamicArrayStreamSimTest, HeaderLenAndCrcRoundTripAtRuntime) {
   ASSERT_NE(oHeader, nullptr);
   ASSERT_NE(oLen, nullptr);
   ASSERT_NE(oCrc, nullptr);
-  const hldb::Constant *const headerValue = oHeader->getValue<hldb::Constant>();
-  const hldb::Constant *const lenValue = oLen->getValue<hldb::Constant>();
-  const hldb::Constant *const crcValue = oCrc->getValue<hldb::Constant>();
+  const hldb::Constant *const headerValue = oHeader->getExpr<hldb::Constant>();
+  const hldb::Constant *const lenValue = oLen->getExpr<hldb::Constant>();
+  const hldb::Constant *const crcValue = oCrc->getExpr<hldb::Constant>();
   ASSERT_NE(headerValue, nullptr) << "no field captures o_header's post-unpack runtime value";
   ASSERT_NE(lenValue, nullptr) << "no field captures o_len's post-unpack runtime value";
   ASSERT_NE(crcValue, nullptr) << "no field captures o_crc's post-unpack runtime value";

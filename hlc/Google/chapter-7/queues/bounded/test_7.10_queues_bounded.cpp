@@ -194,7 +194,7 @@ TEST_F(QueuesBoundedTest, VariableQElemTypespecIsSignedIntTypespec) {
 TEST_F(QueuesBoundedTest, VariableQHasNoInitialValue) {
   const hldb::Variable *const q = getVariableQ();
   ASSERT_NE(q, nullptr);
-  EXPECT_EQ(q->getValue(), nullptr) << "'int q[$:2]' has no initializer";
+  EXPECT_EQ(q->getExpr(), nullptr) << "'int q[$:2]' has no initializer";
 }
 
 // --- initial process structure ----

@@ -428,7 +428,7 @@ TEST_F(UrandomRange0Test, ValIsAnUninitializedAutomaticUnsignedInt) {
   const hldb::IntTypespec *const ts = val->getTypespec()->getActual<hldb::IntTypespec>();
   ASSERT_NE(ts, nullptr) << "'val' is declared 'int unsigned'";
   EXPECT_FALSE(ts->getSigned()) << "6.11.3: the 'unsigned' keyword makes 'val' unsigned";
-  EXPECT_EQ(val->getValue(), nullptr) << "'int unsigned val;' has no initializer";
+  EXPECT_EQ(val->getExpr(), nullptr) << "'int unsigned val;' has no initializer";
   EXPECT_TRUE(val->getAutomatic()) << "6.21: a variable declared in an automatic method is automatic";
 }
 

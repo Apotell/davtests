@@ -105,8 +105,8 @@ TEST_F(IdxSelectTest, ModuleHasVectorVariableAAndScalarVariableBNeitherDeclAssig
   ASSERT_NE(bType, nullptr);
   EXPECT_EQ(bType->getRanges(), nullptr) << "'b' is declared as a bare scalar 'logic b;'";
 
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr) << "'a' has no decl-assignment";
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr) << "'b' is only ever assigned inside the initial block";
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr) << "'a' has no decl-assignment";
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr) << "'b' is only ever assigned inside the initial block";
 }
 
 TEST_F(IdxSelectTest, ModuleHasNoContinuousAssignments) {

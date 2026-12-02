@@ -220,7 +220,7 @@ TEST_F(ClassPropertiesTest, PropertyAIsPublicByDefault) {
 TEST_F(ClassPropertiesTest, PropertyAHasNoDefaultValue) {
   const hldb::Variable *const a = getPropertyA();
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue(), nullptr) << "8.5: 'int a;' inside test_cls has no '= expr' initializer";
+  EXPECT_EQ(a->getExpr(), nullptr) << "8.5: 'int a;' inside test_cls has no '= expr' initializer";
 }
 
 TEST_F(ClassPropertiesTest, PropertyAHasNoRandOrConstQualifier) {

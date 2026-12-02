@@ -198,7 +198,7 @@ TEST_F(PackedArrayStructTest, AIsTypedByStructArrayTAndSetToAllOnes) {
   const hldb::TypedefTypespec *const viaTypedef = any_cast<hldb::TypedefTypespec>(actual);
   EXPECT_TRUE(((viaTypedef != nullptr) && (viaTypedef->getTypedef() == td)) || (actual == td->getAlias()->getActual()))
       << "6.18: 'a' is declared with the type struct_array_t";
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'a' is initialized with a literal";
   EXPECT_EQ(init->getDecompile(), "'1") << "5.7.1: '1 is the unbased unsized literal that sets all bits to 1";
 }

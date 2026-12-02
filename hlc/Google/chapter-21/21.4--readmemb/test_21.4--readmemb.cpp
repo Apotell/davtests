@@ -324,7 +324,7 @@ TEST_F(ReadmembTest, Mem0IsAThousandTwentyFourDeepArrayOfThirtyTwoBitLogic) {
 
   const hldb::Variable *const mem0 = getVariable("mem0");
   ASSERT_NE(mem0, nullptr);
-  EXPECT_EQ(mem0->getValue(), nullptr) << "'logic [31:0] mem0 [1023:0];' is declared with no '=' initializer";
+  EXPECT_EQ(mem0->getExpr(), nullptr) << "'logic [31:0] mem0 [1023:0];' is declared with no '=' initializer";
 }
 
 // Sec 6.16 for the type, Sec 6.8 for the declaration assignment and Sec 5.9
@@ -341,7 +341,7 @@ TEST_F(ReadmembTest, StringVariableIsInitializedToTest0Mem) {
   EXPECT_EQ(fname0->getTypespec<hldb::RefTypespec>()->getActual<hldb::ArrayTypespec>(), nullptr)
       << "'fname0' is the string declaration, not the memory -- the two must not be transposed";
 
-  const hldb::Constant *const init = fname0->getValue<hldb::Constant>();
+  const hldb::Constant *const init = fname0->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'string fname0 = \"test0.mem\";' carries a declaration-time initializer";
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getValue(), "test0.mem");

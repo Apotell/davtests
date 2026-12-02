@@ -105,7 +105,7 @@ TEST_F(SignedFuncSimTest, ModuleHasOneSignedVectorVariableNotDeclAssigned) {
 
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr);
 
   const hldb::LogicTypespec *const aType = a->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>();
   ASSERT_NE(aType, nullptr);
@@ -197,7 +197,7 @@ TEST_F(SignedFuncSimTest, AEqualsNegativeEightAtRuntime) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const aValue = a->getValue<hldb::Constant>();
+  const hldb::Constant *const aValue = a->getExpr<hldb::Constant>();
   ASSERT_NE(aValue, nullptr) << "no field captures a's post-assignment runtime value";
   EXPECT_EQ(aValue->getDecompile(), "-8");
 }

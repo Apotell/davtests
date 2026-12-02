@@ -279,8 +279,8 @@ TEST_F(ForeachIterativeConstraints1Test, RandomizedElementsAreAll5) {
   const hldb::Variable *const b = findB();
   ASSERT_NE(b, nullptr);
   if (m_design->getElaborated()) {
-    ASSERT_NE(b->getValue(), nullptr) << "'B' should hold its randomized value '{5, 5, 5, 5, 5}";
-    const hldb::Operation *const pattern = b->getValue<hldb::Operation>();
+    ASSERT_NE(b->getExpr(), nullptr) << "'B' should hold its randomized value '{5, 5, 5, 5, 5}";
+    const hldb::Operation *const pattern = b->getExpr<hldb::Operation>();
     ASSERT_NE(pattern, nullptr);
     ASSERT_NE(pattern->getOperands(), nullptr);
     ASSERT_EQ(pattern->getOperands()->size(), 5u);

@@ -173,7 +173,7 @@ TEST_F(ArraysKeyIndex, InitializerIsAssignPatternWithTwoTaggedPatterns) {
   const hldb::Variable *const b = getVarB(m_design);
   ASSERT_NE(b, nullptr);
 
-  const hldb::Operation *const val = b->getValue<hldb::Operation>();
+  const hldb::Operation *const val = b->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr) << "variable 'b' value is not an Operation";
   EXPECT_EQ(val->getOpType(), vpiAssignmentPatternOp);
   ASSERT_NE(val->getOperands(), nullptr);
@@ -192,7 +192,7 @@ TEST_F(ArraysKeyIndex, FirstTagIsIntegerConstant) {
   const hldb::Variable *const b = getVarB(m_design);
   ASSERT_NE(b, nullptr);
 
-  const hldb::Operation *const val = b->getValue<hldb::Operation>();
+  const hldb::Operation *const val = b->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 
@@ -209,7 +209,7 @@ TEST_F(ArraysKeyIndex, FirstPatternValueIsOne) {
   const hldb::Variable *const b = getVarB(m_design);
   ASSERT_NE(b, nullptr);
 
-  const hldb::Operation *const val = b->getValue<hldb::Operation>();
+  const hldb::Operation *const val = b->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 
@@ -228,7 +228,7 @@ TEST_F(ArraysKeyIndex, SecondTagIsDefaultRefObj) {
   const hldb::Variable *const b = getVarB(m_design);
   ASSERT_NE(b, nullptr);
 
-  const hldb::Operation *const val = b->getValue<hldb::Operation>();
+  const hldb::Operation *const val = b->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 
@@ -245,7 +245,7 @@ TEST_F(ArraysKeyIndex, SecondPatternValueIsZero) {
   const hldb::Variable *const b = getVarB(m_design);
   ASSERT_NE(b, nullptr);
 
-  const hldb::Operation *const val = b->getValue<hldb::Operation>();
+  const hldb::Operation *const val = b->getExpr<hldb::Operation>();
   ASSERT_NE(val, nullptr);
   ASSERT_EQ(val->getOperands()->size(), 2u);
 

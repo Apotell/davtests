@@ -219,7 +219,7 @@ TEST_F(UniquenessConstraints1Test, RandAppliesToBothDeclarators) {
     const hldb::Variable *const v = findVariable(a, name);
     ASSERT_NE(v, nullptr) << "'" << name << "' not found";
     EXPECT_EQ(v->getRandType(), vpiRand) << name << " is rand (randc not allowed in unique group)";
-    EXPECT_EQ(v->getValue(), nullptr);
+    EXPECT_EQ(v->getExpr(), nullptr);
     ASSERT_NE(v->getTypespec(), nullptr);
     ASSERT_NE(v->getTypespec()->getActual(), nullptr);
     ASSERT_EQ(v->getTypespec()->getActual()->getAnyType(), hldb::AnyType::IntTypespec)
@@ -304,8 +304,8 @@ TEST_F(UniquenessConstraints1Test, RandomizedPairIs3And10) {
   ASSERT_NE(b1, nullptr);
   ASSERT_NE(b2, nullptr);
   if (m_design->getElaborated()) {
-    const hldb::Constant *const v1 = b1->getValue<hldb::Constant>();
-    const hldb::Constant *const v2 = b2->getValue<hldb::Constant>();
+    const hldb::Constant *const v1 = b1->getExpr<hldb::Constant>();
+    const hldb::Constant *const v2 = b2->getExpr<hldb::Constant>();
     ASSERT_NE(v1, nullptr) << "'b1' should hold its randomized value";
     ASSERT_NE(v2, nullptr) << "'b2' should hold its randomized value";
     const bool ok = (v1->getDecompile() == "3" && v2->getDecompile() == "10") ||

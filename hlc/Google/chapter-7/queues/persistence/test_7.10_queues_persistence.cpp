@@ -229,7 +229,7 @@ TEST_F(QueuesPersistenceTest, NetQElemTypespecIsSignedIntTypespec) {
 TEST_F(QueuesPersistenceTest, NetQHasNoInitialValue) {
   const hldb::Variable *const q = getNetQ();
   ASSERT_NE(q, nullptr);
-  EXPECT_EQ(q->getValue(), nullptr);
+  EXPECT_EQ(q->getExpr(), nullptr);
 }
 
 // --- task automatic fun(ref int e) ----

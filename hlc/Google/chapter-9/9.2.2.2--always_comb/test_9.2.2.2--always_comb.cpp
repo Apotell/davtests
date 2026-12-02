@@ -238,7 +238,7 @@ TEST_F(AlwaysCombTest, VariableBTypespecHasNoDeclaredRanges) {
 TEST_F(AlwaysCombTest, VariableBInitialValueIsConstantZero) {
   const hldb::Variable *const b = getVariableB();
   ASSERT_NE(b, nullptr);
-  const hldb::Constant *const val = b->getValue<hldb::Constant>();
+  const hldb::Constant *const val = b->getExpr<hldb::Constant>();
   ASSERT_NE(val, nullptr) << "'reg b = 0' must carry an initial value";
   EXPECT_EQ(val->getDecompile(), "0");
   EXPECT_EQ(val->getConstType(), vpiIntConst) << "bare decimal literal -> constType unsigned int";

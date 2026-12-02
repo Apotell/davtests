@@ -252,7 +252,7 @@ TEST_F(BehaviorOfRandomizationMethods0Test, BIsStaticRandSignedInt) {
   EXPECT_EQ(b->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
   EXPECT_FALSE(b->getAutomatic())
       << "8.9 / 18.6.3: 'static' makes b a single copy shared by all instances, so its lifetime is static";
-  EXPECT_EQ(b->getValue(), nullptr) << "'static rand int b;' has no initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'static rand int b;' has no initializer";
 }
 
 TEST_F(BehaviorOfRandomizationMethods0Test, BIsPublicAndNotConst) {

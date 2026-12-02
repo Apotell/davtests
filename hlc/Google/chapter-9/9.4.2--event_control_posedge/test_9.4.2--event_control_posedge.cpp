@@ -90,7 +90,7 @@ TEST_F(EventControlPosedgeTest, AIsVariableNotNet) {
   ASSERT_NE(a, nullptr) << "'a' is declared with the variable-type keyword 'reg' (IEEE 1800-2023 6.8), "
                            "so it must be a Variable regardless of module scope";
 
-  const hldb::Expr *const initExpr = a->getValue();
+  const hldb::Expr *const initExpr = a->getExpr();
   ASSERT_NE(initExpr, nullptr);
   const hldb::Constant *const initValue = any_cast<hldb::Constant>(initExpr);
   ASSERT_NE(initValue, nullptr);
@@ -182,7 +182,7 @@ TEST_F(EventControlPosedgeTest, RuntimeToggleShouldFlipAButHlcCannotSimulate) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const value = a->getValue<hldb::Constant>();
+  const hldb::Constant *const value = a->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr) << "post-simulation value of 'a' is never populated at compile time";
   EXPECT_NE(value->getDecompile(), "0") << "after one posedge 'a' should have toggled away from 0";
 }

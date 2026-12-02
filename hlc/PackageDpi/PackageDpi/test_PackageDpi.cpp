@@ -283,7 +283,7 @@ TEST_F(PackageDpiTest, StringUvmAaStringKeyHasNoInitializer) {
   ASSERT_NE(v, nullptr);
   ASSERT_NE(v->getTypespec(), nullptr);
   EXPECT_NE(v->getTypespec()->getActual<hldb::StringTypespec>(), nullptr) << "declared 'string'";
-  EXPECT_EQ(v->getValue(), nullptr) << "'string uvm_aa_string_key;' has no initializer";
+  EXPECT_EQ(v->getExpr(), nullptr) << "'string uvm_aa_string_key;' has no initializer";
 }
 
 TEST_F(PackageDpiTest, QueueUvmDeferredInitIsUnpackedQueue) {
@@ -294,7 +294,7 @@ TEST_F(PackageDpiTest, QueueUvmDeferredInitIsUnpackedQueue) {
   ASSERT_NE(at, nullptr) << "'uvm_deferred_init[$]' should resolve to an ArrayTypespec";
   EXPECT_EQ(at->getArrayType(), vpiQueueArray) << "7.10: '[$]' declares a queue";
   EXPECT_FALSE(at->getPacked()) << "a queue dimension is an unpacked dimension";
-  EXPECT_EQ(v->getValue(), nullptr) << "the queue has no initializer";
+  EXPECT_EQ(v->getExpr(), nullptr) << "the queue has no initializer";
 }
 
 TEST_F(PackageDpiTest, ConstStaticDoNotCatch2) {
@@ -306,7 +306,7 @@ TEST_F(PackageDpiTest, ConstStaticDoNotCatch2) {
   const hldb::IntTypespec *const ts = v->getTypespec()->getActual<hldb::IntTypespec>();
   ASSERT_NE(ts, nullptr) << "declared 'int'";
   EXPECT_TRUE(ts->getSigned());
-  const hldb::Constant *const init = v->getValue<hldb::Constant>();
+  const hldb::Constant *const init = v->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "1");
 }
@@ -358,17 +358,17 @@ TEST_F(PackageDpiTest, MUvmCoreStateIsTypedByUvmCoreState) {
 TEST_F(PackageDpiTest, MUvmCoreStateInitializerIsFirstEnumName) {
   const hldb::Variable *const v = getPkgVar("m_uvm_core_state");
   ASSERT_NE(v, nullptr);
-  ASSERT_NE(v->getValue(), nullptr) << "the declaration has an initializer";
+  ASSERT_NE(v->getExpr(), nullptr) << "the declaration has an initializer";
   const hldb::Enum *const decl = getEnumDecl();
   ASSERT_NE(decl, nullptr);
   ASSERT_NE(decl->getEnumConsts(), nullptr);
   ASSERT_EQ(decl->getEnumConsts()->size(), 2u);
-  if (const hldb::RefObj *const ref = v->getValue<hldb::RefObj>()) {
+  if (const hldb::RefObj *const ref = v->getExpr<hldb::RefObj>()) {
     EXPECT_EQ(ref->getName(), "UVM_CORE_UNINITIALIZED");
     EXPECT_EQ(ref->getActual<hldb::EnumConst>(), decl->getEnumConsts()->at(0))
         << "the initializer must bind to the first name of uvm_core_state";
   } else {
-    const hldb::Constant *const folded = v->getValue<hldb::Constant>();
+    const hldb::Constant *const folded = v->getExpr<hldb::Constant>();
     ASSERT_NE(folded, nullptr) << "initializer is neither a reference to the enum name nor a folded Constant";
     EXPECT_EQ(folded->getDecompile(), "0") << "6.19: the first enum name defaults to 0";
   }
@@ -403,7 +403,7 @@ TEST_F(PackageDpiTest, TotoHasOneConstStaticPropertyDoNotCatch) {
   const hldb::IntTypespec *const ts = v->getTypespec()->getActual<hldb::IntTypespec>();
   ASSERT_NE(ts, nullptr) << "declared 'int'";
   EXPECT_TRUE(ts->getSigned());
-  const hldb::Constant *const init = v->getValue<hldb::Constant>();
+  const hldb::Constant *const init = v->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "1");
 }

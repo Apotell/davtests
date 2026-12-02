@@ -129,7 +129,7 @@ TEST_F(ForeachIterativeConstraints0Test, BIsRandFixedSizeUnpackedIntArray) {
   const hldb::Variable *const b = findB();
   ASSERT_NE(b, nullptr) << "'B' not found in class 'a'";
   EXPECT_EQ(b->getRandType(), vpiRand) << "'B' is declared 'rand'";
-  EXPECT_EQ(b->getValue(), nullptr) << "'B' has no initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'B' has no initializer";
 
   const hldb::RefTypespec *const rt = b->getTypespec();
   ASSERT_NE(rt, nullptr);

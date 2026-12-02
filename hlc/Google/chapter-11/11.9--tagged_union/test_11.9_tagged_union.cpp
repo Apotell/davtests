@@ -171,8 +171,8 @@ TEST_F(TaggedUnionTest, ModuleHasTwoUIntVariablesNeitherDeclAssigned) {
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(a, nullptr);
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr);
 
   ASSERT_NE(a->getTypespec<hldb::RefTypespec>(), nullptr);
   EXPECT_EQ(a->getTypespec<hldb::RefTypespec>()->getName(), std::string_view("u_int"));

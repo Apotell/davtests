@@ -387,7 +387,7 @@ TEST_F(EnumConstElabTest, PrimSubregVariableAIsIntCastOfResval) {
   ASSERT_NE(mod->getVariables(), nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", mod->getVariables());
   ASSERT_NE(a, nullptr) << "'int a = int'(RESVAL);' variable 'a' not found";
-  const hldb::Operation *const castOp = a->getValue<hldb::Operation>();
+  const hldb::Operation *const castOp = a->getExpr<hldb::Operation>();
   ASSERT_NE(castOp, nullptr) << "Sec 6.24.1: 'int'(RESVAL)' initial value must be a cast Operation";
   EXPECT_EQ(castOp->getOpType(), vpiCastOp);
   ASSERT_NE(castOp->getOperands(), nullptr);

@@ -258,8 +258,7 @@ TEST_F(IfElseProductionStatements1Test, EnvExtendsUvmEnvAndDeclaresMembers) {
     ASSERT_NE(var, nullptr) << "member 'switch' not found";
     EXPECT_EQ(var->getRandType(), vpiNotRand) << "switch is not declared rand";
     EXPECT_EQ(typespecKind(var->getTypespec()), hldb::AnyType::IntTypespec) << "switch is 'int'";
-    const hldb::Any *const init = (var->getExpr() != nullptr) ? var->getExpr() : var->getValue();
-    const hldb::Constant *const value = any_cast<hldb::Constant>(init);
+    const hldb::Constant *const value = var->getExpr<hldb::Constant>();
     ASSERT_NE(value, nullptr) << "switch is initialized to the literal 1";
     EXPECT_EQ(value->getDecompile(), "1");
   }
@@ -323,8 +322,8 @@ TEST_F(IfElseProductionStatements1Test, RuntimeCodeBlockTakesTheTrueBranch) {
   ASSERT_NE(env, nullptr);
   const hldb::Variable *const x = hldb::findByName<hldb::Variable>("x", env->getVariables());
   ASSERT_NE(x, nullptr);
-  ASSERT_NE(x->getValue(), nullptr) << "x should hold its value after run_phase executed";
-  const hldb::Constant *const value = x->getValue<hldb::Constant>();
+  ASSERT_NE(x->getExpr(), nullptr) << "x should hold its value after run_phase executed";
+  const hldb::Constant *const value = x->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr);
   EXPECT_EQ(value->getDecompile(), "10");
 }

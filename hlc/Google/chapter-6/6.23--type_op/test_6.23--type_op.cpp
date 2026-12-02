@@ -152,13 +152,13 @@ TEST_F(TypeOpTest, A_Typespec_IsReal) {
 TEST_F(TypeOpTest, A_Value_IsConstant) {
   const hldb::Variable *v = getVar(m_design, "a");
   ASSERT_NE(v, nullptr);
-  EXPECT_NE(v->getValue<hldb::Constant>(), nullptr) << "'4.76' must be a Constant node";
+  EXPECT_NE(v->getExpr<hldb::Constant>(), nullptr) << "'4.76' must be a Constant node";
 }
 
 TEST_F(TypeOpTest, A_Value_ConstType_IsReal) {
   const hldb::Variable *v = getVar(m_design, "a");
   ASSERT_NE(v, nullptr);
-  const hldb::Constant *c = v->getValue<hldb::Constant>();
+  const hldb::Constant *c = v->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getConstType(), vpiRealConst) << "'4.76' must have constType vpiRealConst (2)";
 }
@@ -166,7 +166,7 @@ TEST_F(TypeOpTest, A_Value_ConstType_IsReal) {
 TEST_F(TypeOpTest, A_Value_Decompile_Is4_76) {
   const hldb::Variable *v = getVar(m_design, "a");
   ASSERT_NE(v, nullptr);
-  const hldb::Constant *c = v->getValue<hldb::Constant>();
+  const hldb::Constant *c = v->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::string(c->getDecompile()), "4.76") << "'real a = 4.76': value must decompile to \"4.76\"";
 }
@@ -190,13 +190,13 @@ TEST_F(TypeOpTest, B_Typespec_IsReal) {
 TEST_F(TypeOpTest, B_Value_IsConstant) {
   const hldb::Variable *v = getVar(m_design, "b");
   ASSERT_NE(v, nullptr);
-  EXPECT_NE(v->getValue<hldb::Constant>(), nullptr) << "'0.74' must be a Constant node";
+  EXPECT_NE(v->getExpr<hldb::Constant>(), nullptr) << "'0.74' must be a Constant node";
 }
 
 TEST_F(TypeOpTest, B_Value_ConstType_IsReal) {
   const hldb::Variable *v = getVar(m_design, "b");
   ASSERT_NE(v, nullptr);
-  const hldb::Constant *c = v->getValue<hldb::Constant>();
+  const hldb::Constant *c = v->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getConstType(), vpiRealConst) << "'0.74' must have constType vpiRealConst (2)";
 }
@@ -204,7 +204,7 @@ TEST_F(TypeOpTest, B_Value_ConstType_IsReal) {
 TEST_F(TypeOpTest, B_Value_Decompile_Is0_74) {
   const hldb::Variable *v = getVar(m_design, "b");
   ASSERT_NE(v, nullptr);
-  const hldb::Constant *c = v->getValue<hldb::Constant>();
+  const hldb::Constant *c = v->getExpr<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::string(c->getDecompile()), "0.74") << "'real b = 0.74': value must decompile to \"0.74\"";
 }
@@ -242,7 +242,7 @@ TEST_F(TypeOpTest, C_TypeExpression_ParsedAsType) {
 TEST_F(TypeOpTest, C_TypeExpression_NotEvaluatedAsValue) {
   const hldb::Variable *v = getVar(m_design, "c");
   ASSERT_NE(v, nullptr);
-  EXPECT_EQ(v->getValue<hldb::Constant>(), nullptr)
+  EXPECT_EQ(v->getExpr<hldb::Constant>(), nullptr)
       << "IEEE 1800-2023 6.23: the expression inside type() must NOT be evaluated as a value -- "
          "'c' has no initializer";
 }
@@ -270,7 +270,7 @@ TEST_F(TypeOpTest, C_Typespec_ResolvesToReal) {
 TEST_F(TypeOpTest, C_HasNoInitializer) {
   const hldb::Variable *v = getVar(m_design, "c");
   ASSERT_NE(v, nullptr);
-  EXPECT_EQ(v->getValue<hldb::Constant>(), nullptr)
+  EXPECT_EQ(v->getExpr<hldb::Constant>(), nullptr)
       << "'var type(a+b) c' has no explicit initializer -- getValue() is null";
 }
 

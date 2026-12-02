@@ -102,7 +102,7 @@ TEST_F(StringLenTest, AVariableInitialValueIsTest) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "variable 'a' has no initial value";
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getDecompile(), "\"Test\"");
@@ -126,7 +126,7 @@ TEST_F(StringLenTest, BVariableHasValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_NE(b->getValue(), nullptr) << "variable 'b' should have a vpiValue set from int b = a.len()";
+  EXPECT_NE(b->getExpr(), nullptr) << "variable 'b' should have a vpiValue set from int b = a.len()";
 }
 
 TEST_F(StringLenTest, BVariableValueIsNotPreEvaluatedConstant) {
@@ -134,7 +134,7 @@ TEST_F(StringLenTest, BVariableValueIsNotPreEvaluatedConstant) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr)
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr)
       << "HLC does not pre-evaluate a.len() to a constant; b holds only the call expression";
 }
 
@@ -143,7 +143,7 @@ TEST_F(StringLenTest, BVariableValueIsLenCall) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr) << "variable 'b' initial value is not a MethodFuncCall (IEEE 1800-2023 37.42)";
   EXPECT_EQ(call->getName(), std::string_view("len"));
 }
@@ -153,7 +153,7 @@ TEST_F(StringLenTest, CallReceiverIsA) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getPrefix(), nullptr) << "a.len() must have receiver 'a' as vpiPrefix (IEEE 1800-2023 37.42 detail 2)";
 
@@ -168,7 +168,7 @@ TEST_F(StringLenTest, CallMethodIsLen) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr) << "variable 'b' initial value is not a MethodFuncCall";
   EXPECT_EQ(call->getName(), std::string_view("len"));
 
@@ -187,7 +187,7 @@ TEST_F(StringLenTest, LenCallHasNoArguments) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "len() takes no arguments";
 }
@@ -201,7 +201,7 @@ TEST_F(StringLenTest, LenResultIsPreEvaluated) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::Constant *const value = b->getValue<hldb::Constant>();
+  const hldb::Constant *const value = b->getExpr<hldb::Constant>();
   if (m_design->getElaborated()) {
     ASSERT_NE(value, nullptr) << "variable 'b' should hold a pre-evaluated Constant";
     EXPECT_EQ(value->getDecompile(), "4") << "a.len() should evaluate to 4";

@@ -106,9 +106,9 @@ TEST_F(TaggedUnionMemberAccessTest, ModuleHasThreeVariablesNoneDeclAssigned) {
   ASSERT_NE(a, nullptr);
   ASSERT_NE(b, nullptr);
   ASSERT_NE(c, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(c->getValue<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(c->getExpr<hldb::Constant>(), nullptr);
 
   EXPECT_NE(a->getTypespec<hldb::RefTypespec>()->getActual<hldb::TypedefTypespec>(), nullptr);
   EXPECT_NE(b->getTypespec<hldb::RefTypespec>()->getActual<hldb::TypedefTypespec>(), nullptr);

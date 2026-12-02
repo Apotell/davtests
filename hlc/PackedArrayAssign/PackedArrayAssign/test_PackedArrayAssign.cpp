@@ -226,7 +226,7 @@ TEST_F(PackedArrayAssignTest, AIsPackedArray1To0OfFilterCtlT) {
 TEST_F(PackedArrayAssignTest, AIsInitializedWithTwoItemPattern) {
   const hldb::Variable *const a = getVar("a");
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const pattern = a->getValue<hldb::Operation>();
+  const hldb::Operation *const pattern = a->getExpr<hldb::Operation>();
   ASSERT_NE(pattern, nullptr) << "'{10'd15, 10'd0} is an Operation";
   EXPECT_EQ(pattern->getOpType(), vpiAssignmentPatternOp) << "10.9.1: an array assignment pattern";
   ASSERT_NE(pattern->getOperands(), nullptr);

@@ -264,7 +264,7 @@ TEST_F(FgetcTest, ModuleHasTwoDistinctSignedIntVariables) {
     const hldb::IntTypespec *const it = var->getTypespec()->getActual<hldb::IntTypespec>();
     ASSERT_NE(it, nullptr) << names[i] << " must resolve to an IntTypespec";
     EXPECT_TRUE(it->getSigned()) << "Table 6-8: 'int' is a 2-state 32-bit signed type";
-    EXPECT_EQ(var->getValue(), nullptr) << "'int " << names[i] << ";' has no '= expression' initializer";
+    EXPECT_EQ(var->getExpr(), nullptr) << "'int " << names[i] << ";' has no '= expression' initializer";
   }
 
   EXPECT_NE(getVariable("fd"), getVariable("c"))

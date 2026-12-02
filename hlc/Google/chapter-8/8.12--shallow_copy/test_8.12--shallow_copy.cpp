@@ -252,7 +252,7 @@ TEST_F(ClassShallowCopyTest, ClassHasOnePropertyA) {
 TEST_F(ClassShallowCopyTest, PropertyAHasNoInitializer) {
   const hldb::Variable *const a = getPropertyA();
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue(), nullptr) << "'int a;' declares no initializer";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'int a;' declares no initializer";
 }
 
 TEST_F(ClassShallowCopyTest, PropertyAIsPublicByDefault) {

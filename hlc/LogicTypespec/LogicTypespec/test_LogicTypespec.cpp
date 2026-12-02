@@ -212,7 +212,7 @@ TEST_F(LogicTypespecTest, InnermostElementIsPackageTypedef) {
 TEST_F(LogicTypespecTest, MyInstanceHasNoInitializer) {
   const hldb::Variable *const v = getMyInstance();
   ASSERT_NE(v, nullptr);
-  EXPECT_EQ(v->getValue(), nullptr);
+  EXPECT_EQ(v->getExpr(), nullptr);
 }
 
 // ---------------------------------------------------------------------------

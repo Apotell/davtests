@@ -126,7 +126,7 @@ TEST_F(UnpackedReverseTest, VarSInitialValueIsConcatenationOfThreeStrings) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const s = hldb::findByName<hldb::Variable>("s", top->getVariables());
   ASSERT_NE(s, nullptr);
-  const hldb::Operation *const init = s->getValue<hldb::Operation>();
+  const hldb::Operation *const init = s->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getOpType(), vpiConcatOp);
   ASSERT_NE(init->getOperands(), nullptr);

@@ -133,7 +133,7 @@ TEST_F(BreakTest, InitialBeginScopeHasVariableIWithNoInitialValue) {
   ASSERT_EQ(body->getVariables()->size(), 1u);
   const hldb::Variable *const i = hldb::findByName<hldb::Variable>("i", body->getVariables());
   ASSERT_NE(i, nullptr) << "Variable 'i' not found";
-  EXPECT_EQ(i->getValue<hldb::Any>(), nullptr) << "'int i;' has no initializer";
+  EXPECT_EQ(i->getExpr(), nullptr) << "'int i;' has no initializer";
 }
 
 TEST_F(BreakTest, FirstStmtInBeginIsForStmtWithNoLocalVariables) {

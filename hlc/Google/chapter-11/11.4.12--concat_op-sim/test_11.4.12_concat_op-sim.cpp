@@ -129,7 +129,7 @@ TEST_F(ConcatOpSimTest, VariableAHasNoDeclarationTimeInitializer) {
   ASSERT_NE(a, nullptr);
   // "a" is declared bare ("bit [15:0] a;"), with no decl-assignment --
   // its entire value must come from the "a = {b, c};" assignment below.
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr) << "'a' is declared without an initializer";
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr) << "'a' is declared without an initializer";
 }
 
 TEST_F(ConcatOpSimTest, VariablesBAndCAreEightBitWithHexInitializers) {
@@ -142,7 +142,7 @@ TEST_F(ConcatOpSimTest, VariablesBAndCAreEightBitWithHexInitializers) {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>(names[i], top->getVariables());
     ASSERT_NE(variable, nullptr) << "variable " << names[i];
     EXPECT_NE(variable->getTypespec<hldb::RefTypespec>()->getActual<hldb::BitTypespec>(), nullptr);
-    const hldb::Constant *const initVal = variable->getValue<hldb::Constant>();
+    const hldb::Constant *const initVal = variable->getExpr<hldb::Constant>();
     ASSERT_NE(initVal, nullptr);
     EXPECT_EQ(initVal->getConstType(), vpiHexConst);
     EXPECT_EQ(initVal->getDecompile(), decompiles[i]);
@@ -238,8 +238,8 @@ TEST_F(ConcatOpSimTest, AEndsUpEqualToHex8912) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr) << "a's post-assignment runtime value is "
-                                                        "not captured anywhere in the object model";
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr) << "a's post-assignment runtime value is "
+                                                      "not captured anywhere in the object model";
 }
 
 }  // namespace hlc

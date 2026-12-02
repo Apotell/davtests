@@ -257,7 +257,7 @@ TEST_F(ClassConstructorSuperTest, SuperClsHasOnePropertySWithInitializerTwo) {
   ASSERT_NE(elem, nullptr) << "property 's' should resolve to IntTypespec";
   EXPECT_TRUE(elem->getSigned());
 
-  const hldb::Constant *const init = s->getValue<hldb::Constant>();
+  const hldb::Constant *const init = s->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'int s = 2;' should attach '2' as the property's own initializer value";
   EXPECT_EQ(init->getDecompile(), "2");
 }
@@ -371,7 +371,7 @@ TEST_F(ClassConstructorSuperTest, TestClsHasOnePropertyA) {
   const hldb::IntTypespec *const elem = a->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>();
   ASSERT_NE(elem, nullptr) << "property 'a' should resolve to IntTypespec";
   EXPECT_TRUE(elem->getSigned());
-  EXPECT_EQ(a->getValue(), nullptr) << "'int a;' has no initializer, unlike 'int s = 2;' on super_cls";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'int a;' has no initializer, unlike 'int s = 2;' on super_cls";
 }
 
 TEST_F(ClassConstructorSuperTest, TestClsPropertyAIsPublicByDefault) {

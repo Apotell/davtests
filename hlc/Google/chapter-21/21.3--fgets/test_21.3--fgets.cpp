@@ -297,7 +297,7 @@ TEST_F(FgetsTest, VariableFdIsSignedIntAndNotAString) {
   EXPECT_TRUE(ts->getSigned()) << "IEEE 1800-2023 Sec 6.11.1: 'int' is a signed type";
   EXPECT_EQ(fd->getTypespec<hldb::RefTypespec>()->getActual<hldb::StringTypespec>(), nullptr)
       << "'int fd;' is not the string declaration -- the two declarations must not be transposed";
-  EXPECT_EQ(fd->getValue(), nullptr) << "'int fd;' is declared with no '=' initializer";
+  EXPECT_EQ(fd->getExpr(), nullptr) << "'int fd;' is declared with no '=' initializer";
 }
 
 // Sec 6.16: "string" is its own data type. The negative check against
@@ -311,7 +311,7 @@ TEST_F(FgetsTest, VariableTmpIsAStringAndNotAnInt) {
       << "'string tmp;' must resolve to a StringTypespec (IEEE 1800-2023 Sec 6.16)";
   EXPECT_EQ(tmp->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr)
       << "'string tmp;' is not the int declaration -- the two declarations must not be transposed";
-  EXPECT_EQ(tmp->getValue(), nullptr) << "'string tmp;' is declared with no '=' initializer";
+  EXPECT_EQ(tmp->getExpr(), nullptr) << "'string tmp;' is declared with no '=' initializer";
 }
 
 // --- the two procedures ------------------------------------------------------

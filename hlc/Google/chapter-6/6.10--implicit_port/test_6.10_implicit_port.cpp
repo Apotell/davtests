@@ -146,7 +146,7 @@ TEST_F(ImplicitPortTest, ANetHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Net *const a = hldb::findByName<hldb::Net>("a", top->getNets());
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Any>(), nullptr) << "port 'a' has no initializer";
+  EXPECT_EQ(a->getValue(), nullptr) << "port 'a' has no initializer";
 }
 
 TEST_F(ImplicitPortTest, BNetHasNoInitialValue) {
@@ -154,7 +154,7 @@ TEST_F(ImplicitPortTest, BNetHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Net *const b = hldb::findByName<hldb::Net>("b", top->getNets());
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(b->getValue<hldb::Any>(), nullptr) << "port 'b' has no initializer";
+  EXPECT_EQ(b->getValue(), nullptr) << "port 'b' has no initializer";
 }
 
 // ---------------------------------------------------------------------------
@@ -269,7 +269,7 @@ TEST_F(ImplicitPortTest, CNetHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Net *const c = hldb::findByName<hldb::Net>("c", top->getNets());
   ASSERT_NE(c, nullptr);
-  EXPECT_EQ(c->getValue<hldb::Any>(), nullptr)
+  EXPECT_EQ(c->getValue(), nullptr)
       << "internal wire 'c' has no initializer -- only gets a value from the assign";
 }
 

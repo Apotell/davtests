@@ -237,7 +237,7 @@ TEST_F(ClassTypedConstructorTest, SuperClsHasOnePropertySWithInitializerTwo) {
   const hldb::Variable *const s = getSuperPropertyS();
   ASSERT_NE(s, nullptr);
   EXPECT_EQ(s->getName(), "s");
-  const hldb::Constant *const init = s->getValue<hldb::Constant>();
+  const hldb::Constant *const init = s->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "2");
 }

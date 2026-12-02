@@ -121,9 +121,9 @@ TEST_F(TaggedUnionMemberAccessInvTest, ModuleHasThreeVariablesNoneDeclAssigned) 
   ASSERT_NE(a, nullptr);
   ASSERT_NE(b, nullptr);
   ASSERT_NE(c, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(c->getValue<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(c->getExpr<hldb::Constant>(), nullptr);
 }
 
 // --- initial block: assign a=Invalid, b=Valid(42), then misread a.Valid ----

@@ -796,7 +796,7 @@ TEST_F(DisablingRandomVariablesWithRandMode3Test, ClassAHasOneStaticRandIntPrope
   EXPECT_FALSE(x->getAutomatic()) << "8.9: 'x' is declared 'static', so it has static lifetime shared by all objects";
   EXPECT_TRUE(x->getIsRandomized()) << "18.4: 'x' is declared with the 'rand' qualifier";
   EXPECT_EQ(x->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
-  EXPECT_EQ(x->getValue(), nullptr) << "'static rand int x;' has no initializer";
+  EXPECT_EQ(x->getExpr(), nullptr) << "'static rand int x;' has no initializer";
   EXPECT_EQ(x->getVisibility(), vpiPublicVis) << "8.18: 'x' has no 'local'/'protected' qualifier";
   EXPECT_FALSE(x->getConstantVariable()) << "8.19: 'x' has no 'const' qualifier";
 }
@@ -899,7 +899,7 @@ TEST_F(DisablingRandomVariablesWithRandMode3Test, Obj1AndObj2AreHandlesToAInitia
     const hldb::Variable *const obj = getEnvProperty(name);
     ASSERT_NE(obj, nullptr) << "'" << name << "' not found";
     ExpectClassHandle(obj->getTypespec(), getClassA(), name);
-    const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+    const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
     ASSERT_NE(init, nullptr) << "8.7: 'a " << name << " = new;' initializes " << name << " with a constructor call";
     EXPECT_EQ(init->getName(), "new");
     EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty())
@@ -912,7 +912,7 @@ TEST_F(DisablingRandomVariablesWithRandMode3Test, Ret1AndRet2AreUninitializedSig
     const hldb::Variable *const ret = getEnvProperty(name);
     ASSERT_NE(ret, nullptr) << "'" << name << "' not found";
     ExpectSignedInt(ret->getTypespec(), name);
-    EXPECT_EQ(ret->getValue(), nullptr) << "'int ret1, ret2;' has no initializer";
+    EXPECT_EQ(ret->getExpr(), nullptr) << "'int ret1, ret2;' has no initializer";
   }
 }
 

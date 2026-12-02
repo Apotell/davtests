@@ -109,8 +109,8 @@ TEST_F(TaggedUnionMemberAccessSimTest, ModuleHasTwoVariablesNeitherDeclAssigned)
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(a, nullptr);
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr);
 
   EXPECT_NE(a->getTypespec<hldb::RefTypespec>()->getActual<hldb::TypedefTypespec>(), nullptr);
   EXPECT_NE(b->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr);
@@ -220,7 +220,7 @@ TEST_F(TaggedUnionMemberAccessSimTest, BEqualsFortyTwoAtRuntime) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::Constant *const bValue = b->getValue<hldb::Constant>();
+  const hldb::Constant *const bValue = b->getExpr<hldb::Constant>();
   ASSERT_NE(bValue, nullptr) << "no field captures b's post-assignment runtime value";
   EXPECT_EQ(bValue->getDecompile(), "42");
 }

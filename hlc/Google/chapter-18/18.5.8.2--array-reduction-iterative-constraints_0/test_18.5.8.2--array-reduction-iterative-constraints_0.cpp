@@ -124,7 +124,7 @@ TEST_F(ArrayReductionIterativeConstraints0Test, BIsRandFixedSizeUnpackedIntArray
   const hldb::Variable *const b = findB();
   ASSERT_NE(b, nullptr) << "'B' not found in class 'a'";
   EXPECT_EQ(b->getRandType(), vpiRand) << "'B' is declared 'rand'";
-  EXPECT_EQ(b->getValue(), nullptr) << "'B' has no initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'B' has no initializer";
   ASSERT_NE(b->getTypespec(), nullptr);
   ASSERT_NE(b->getTypespec()->getActual(), nullptr);
   ASSERT_EQ(b->getTypespec()->getActual()->getAnyType(), hldb::AnyType::ArrayTypespec);

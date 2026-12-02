@@ -135,7 +135,7 @@ TEST_F(EventControlSimTest, IIsVariableWithZeroInitializer) {
   const hldb::Variable *const i = hldb::findByName<hldb::Variable>("i", top->getVariables());
   ASSERT_NE(i, nullptr) << "'int i' is a variable-type keyword (IEEE 1800-2023 6.8 integer_atom_type)";
 
-  const hldb::Constant *const initValue = i->getValue<hldb::Constant>();
+  const hldb::Constant *const initValue = i->getExpr<hldb::Constant>();
   ASSERT_NE(initValue, nullptr);
   EXPECT_EQ(initValue->getDecompile(), std::string_view("0"));
 }
@@ -251,7 +251,7 @@ TEST_F(EventControlSimTest, IFinalValueShouldBeThreeButHlcCannotSimulate) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const i = hldb::findByName<hldb::Variable>("i", top->getVariables());
   ASSERT_NE(i, nullptr);
-  const hldb::Constant *const value = i->getValue<hldb::Constant>();
+  const hldb::Constant *const value = i->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr) << "post-simulation value of 'i' is never populated at compile time";
   EXPECT_EQ(value->getDecompile(), "3") << "final simulated value of 'i' per the source's own :assert: checks";
 }

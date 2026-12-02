@@ -342,7 +342,7 @@ TEST_F(FwriteBohTest, VariableFdIsSignedIntAndNotAString) {
   EXPECT_TRUE(ts->getSigned()) << "IEEE 1800-2023 Sec 6.11.1: 'int' is a signed type";
   EXPECT_EQ(fd->getTypespec<hldb::RefTypespec>()->getActual<hldb::StringTypespec>(), nullptr)
       << "'int fd;' is not the string declaration -- the two declarations must not be transposed";
-  EXPECT_EQ(fd->getValue(), nullptr) << "'int fd;' is declared with no '=' initializer";
+  EXPECT_EQ(fd->getExpr(), nullptr) << "'int fd;' is declared with no '=' initializer";
 }
 
 // Sec 6.16 for the type, Sec 6.8 for the declaration assignment and Sec 5.9
@@ -358,7 +358,7 @@ TEST_F(FwriteBohTest, VariableStrIsAStringInitializedToAbc) {
   EXPECT_EQ(str->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr)
       << "'string str' is not the int declaration -- the two declarations must not be transposed";
 
-  const hldb::Constant *const init = str->getValue<hldb::Constant>();
+  const hldb::Constant *const init = str->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'string str = \"abc\";' carries a declaration-time initializer";
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getValue(), "abc");

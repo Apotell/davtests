@@ -171,7 +171,7 @@ TEST_F(UniquenessConstraints0Test, RandAppliesToBothDeclarators) {
     const hldb::Variable *const v = findVariable(name);
     ASSERT_NE(v, nullptr) << "'" << name << "' not found";
     EXPECT_EQ(v->getRandType(), vpiRand) << "'rand' applies to " << name << " (not randc: Sec 18.5.4)";
-    EXPECT_EQ(v->getValue(), nullptr) << name << " has no initializer";
+    EXPECT_EQ(v->getExpr(), nullptr) << name << " has no initializer";
     const hldb::RefTypespec *const rt = v->getTypespec();
     ASSERT_NE(rt, nullptr);
     ASSERT_NE(rt->getActual(), nullptr);

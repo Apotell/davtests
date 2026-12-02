@@ -292,7 +292,7 @@ TEST_F(SscanfTest, VariableStrIsAStringInitializedTo1234) {
   EXPECT_EQ(str->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr)
       << "'string str' is not the int declaration -- the two declarations must not be transposed";
 
-  const hldb::Constant *const init = str->getValue<hldb::Constant>();
+  const hldb::Constant *const init = str->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'string str = \"1234\";' carries a declaration-time initializer";
   EXPECT_EQ(init->getConstType(), vpiStringConst)
       << "\"1234\" is written in double quotes, so it is a string literal, not a decimal number";
@@ -312,7 +312,7 @@ TEST_F(SscanfTest, VariableCIsSignedIntAndNotAString) {
   EXPECT_TRUE(ts->getSigned()) << "IEEE 1800-2023 Sec 6.11.1: 'int' is a signed type";
   EXPECT_EQ(c->getTypespec<hldb::RefTypespec>()->getActual<hldb::StringTypespec>(), nullptr)
       << "'int c;' is not the string declaration -- the two declarations must not be transposed";
-  EXPECT_EQ(c->getValue(), nullptr) << "'int c;' is declared with no '=' initializer";
+  EXPECT_EQ(c->getExpr(), nullptr) << "'int c;' is declared with no '=' initializer";
 }
 
 // --- the single procedure ----------------------------------------------------

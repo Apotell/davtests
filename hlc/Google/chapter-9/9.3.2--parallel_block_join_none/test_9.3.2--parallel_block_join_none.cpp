@@ -163,7 +163,7 @@ TEST_F(ParallelBlockJoinNoneTest, AllVariablesInitialValueIsConstantZero) {
   for (std::string_view name : {"a", "b", "c"}) {
     const hldb::Variable *const v = getVariable(name);
     ASSERT_NE(v, nullptr);
-    const hldb::Constant *const val = v->getValue<hldb::Constant>();
+    const hldb::Constant *const val = v->getExpr<hldb::Constant>();
     ASSERT_NE(val, nullptr) << "'reg " << name << " = 0' must carry an initial value";
     EXPECT_EQ(val->getDecompile(), "0");
     EXPECT_EQ(val->getConstType(), vpiIntConst) << "bare decimal literal -> constType int";

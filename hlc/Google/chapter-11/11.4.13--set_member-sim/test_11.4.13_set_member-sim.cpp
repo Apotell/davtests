@@ -108,8 +108,8 @@ TEST_F(SetMemberSimTest, VariableAIsIntInitializedToTwelve) {
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
   EXPECT_NE(a->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr);
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "12");
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "12");
 }
 
 // --- the point of the file: all six literal set members survive in order --
@@ -187,7 +187,7 @@ TEST_F(SetMemberSimTest, MembershipTestEvaluatesTrue) {
   // ("12"); it is not a boolean membership-test result. Re-asserting it
   // against the wrong type/shape below fails today, proving there is no
   // field anywhere that holds the actual evaluated (a inside {...}) result.
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "1")
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "1")
       << "getValue() holds a's own declared value (12), not the membership-test result";
 }
 

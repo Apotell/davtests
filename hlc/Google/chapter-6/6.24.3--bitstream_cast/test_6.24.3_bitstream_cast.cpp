@@ -176,7 +176,7 @@ TEST_F(BitstreamCastTest, AValueIsCastOperation) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const castOp = a->getValue<hldb::Operation>();
+  const hldb::Operation *const castOp = a->getExpr<hldb::Operation>();
   ASSERT_NE(castOp, nullptr);
   EXPECT_EQ(castOp->getOpType(), vpiCastOp);
 }
@@ -186,7 +186,7 @@ TEST_F(BitstreamCastTest, CastTypespecIsIntegerTypespec) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const castOp = a->getValue<hldb::Operation>();
+  const hldb::Operation *const castOp = a->getExpr<hldb::Operation>();
   ASSERT_NE(castOp, nullptr);
   ASSERT_NE(castOp->getOperands(), nullptr);
   ASSERT_EQ(castOp->getOperands()->size(), 2u);
@@ -200,7 +200,7 @@ TEST_F(BitstreamCastTest, CastOperandIsRefToVariableS) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const castOp = a->getValue<hldb::Operation>();
+  const hldb::Operation *const castOp = a->getExpr<hldb::Operation>();
   ASSERT_NE(castOp, nullptr);
   ASSERT_NE(castOp->getOperands(), nullptr);
   ASSERT_EQ(castOp->getOperands()->size(), 2u);
@@ -218,7 +218,7 @@ TEST_F(BitstreamCastTest, SHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const s = hldb::findByName<hldb::Variable>("s", top->getVariables());
   ASSERT_NE(s, nullptr);
-  EXPECT_EQ(s->getValue<hldb::Any>(), nullptr) << "struct 's' is declared without an initializer";
+  EXPECT_EQ(s->getExpr(), nullptr) << "struct 's' is declared without an initializer";
 }
 
 TEST_F(BitstreamCastTest, NoContAssigns) {

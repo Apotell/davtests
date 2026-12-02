@@ -388,7 +388,7 @@ TEST_F(ConstraintBlocks1Test, EnvObjIsClassAWithNew) {
   EXPECT_EQ(hldb::getReferenced<hldb::ClassDefn>(obj->getTypespec()), getClass("a"))
       << "'obj' should be typed by class 'a'";
 
-  const hldb::TFCall *const init = obj->getValue<hldb::TFCall>();
+  const hldb::TFCall *const init = obj->getExpr<hldb::TFCall>();
   ASSERT_NE(init, nullptr) << "8.7: '= new' should initialize 'obj' with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is called without arguments";

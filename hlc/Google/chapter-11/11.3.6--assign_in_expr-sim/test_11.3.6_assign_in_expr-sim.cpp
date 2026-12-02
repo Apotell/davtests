@@ -216,7 +216,7 @@ TEST_F(AssignInExprSimTest, AllThreeVariablesEndUpEqualToFive) {
     // initial block), so this is null today -- there is no field anywhere
     // that captures what the assignment chain actually produced at
     // runtime.
-    const hldb::Constant *const finalValue = var->getValue<hldb::Constant>();
+    const hldb::Constant *const finalValue = var->getExpr<hldb::Constant>();
     ASSERT_NE(finalValue, nullptr) << names[i] << "'s post-assignment runtime value is not captured anywhere";
     EXPECT_EQ(finalValue->getDecompile(), "5");
   }

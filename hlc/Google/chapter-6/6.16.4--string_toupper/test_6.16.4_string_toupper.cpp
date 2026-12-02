@@ -101,7 +101,7 @@ TEST_F(StringToupperTest, AVariableInitialValueIsTest) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getDecompile(), "\"Test\"");
@@ -126,7 +126,7 @@ TEST_F(StringToupperTest, BVariableHasValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_NE(b->getValue(), nullptr) << "variable 'b' should have a vpiValue set from string b = a.toupper()";
+  EXPECT_NE(b->getExpr(), nullptr) << "variable 'b' should have a vpiValue set from string b = a.toupper()";
 }
 
 TEST_F(StringToupperTest, BVariableValueIsNotPreEvaluatedConstant) {
@@ -134,7 +134,7 @@ TEST_F(StringToupperTest, BVariableValueIsNotPreEvaluatedConstant) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr)
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr)
       << "HLC does not pre-evaluate a.toupper() to a constant; b holds only the call expression";
 }
 
@@ -143,7 +143,7 @@ TEST_F(StringToupperTest, BVariableValueIsCall) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr) << "variable 'b' initial value is not a MethodFuncCall (IEEE 1800-2023 37.42)";
   EXPECT_EQ(call->getName(), std::string_view("toupper"));
 }
@@ -153,7 +153,7 @@ TEST_F(StringToupperTest, CallReceiverIsA) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
 
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
@@ -167,7 +167,7 @@ TEST_F(StringToupperTest, CallMethodIsToupper) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
 
   EXPECT_EQ(call->getName(), "toupper");
@@ -187,7 +187,7 @@ TEST_F(StringToupperTest, ToupperHasNoArguments) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "toupper() takes no arguments";
 }
@@ -200,7 +200,7 @@ TEST_F(StringToupperTest, ToupperResultIsPreEvaluated) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::Constant *const value = b->getValue<hldb::Constant>();
+  const hldb::Constant *const value = b->getExpr<hldb::Constant>();
   if (m_design->getElaborated()) {
     ASSERT_NE(value, nullptr) << "variable 'b' should hold a pre-evaluated Constant";
     EXPECT_EQ(value->getDecompile(), "\"TEST\"") << "a.toupper() should evaluate to \"TEST\"";

@@ -98,7 +98,7 @@ TEST_F(StringBintoaTest, AVariableHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Any>(), nullptr);
+  EXPECT_EQ(a->getExpr(), nullptr);
 }
 
 // ---------------------------------------------------------------------------

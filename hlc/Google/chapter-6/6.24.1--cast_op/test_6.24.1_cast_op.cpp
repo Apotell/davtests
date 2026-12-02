@@ -116,7 +116,7 @@ TEST_F(CastOpTest, AValueIsCastOperation) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const castOp = a->getValue<hldb::Operation>();
+  const hldb::Operation *const castOp = a->getExpr<hldb::Operation>();
   ASSERT_NE(castOp, nullptr) << "int'(...) stored as Operation in Variable's vpiValue";
   EXPECT_EQ(castOp->getOpType(), vpiCastOp);
 }
@@ -126,7 +126,7 @@ TEST_F(CastOpTest, CastTypespecIsInt) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const castOp = a->getValue<hldb::Operation>();
+  const hldb::Operation *const castOp = a->getExpr<hldb::Operation>();
   ASSERT_NE(castOp, nullptr);
   ASSERT_NE(castOp->getOperands(), nullptr);
   ASSERT_EQ(castOp->getOperands()->size(), 2u);
@@ -140,7 +140,7 @@ TEST_F(CastOpTest, CastHasOneOperand) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const castOp = a->getValue<hldb::Operation>();
+  const hldb::Operation *const castOp = a->getExpr<hldb::Operation>();
   ASSERT_NE(castOp, nullptr);
   ASSERT_NE(castOp->getOperands(), nullptr);
   EXPECT_EQ(castOp->getOperands()->size(), 2u);
@@ -154,7 +154,7 @@ TEST_F(CastOpTest, CastOperandIsMultiplyOperation) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const castOp = a->getValue<hldb::Operation>();
+  const hldb::Operation *const castOp = a->getExpr<hldb::Operation>();
   ASSERT_NE(castOp, nullptr);
   const hldb::Operation *const multOp = any_cast<hldb::Operation>(castOp->getOperands()->at(1));
   ASSERT_NE(multOp, nullptr);
@@ -166,7 +166,7 @@ TEST_F(CastOpTest, MultiplyOperandsAreRealConstants) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const castOp = a->getValue<hldb::Operation>();
+  const hldb::Operation *const castOp = a->getExpr<hldb::Operation>();
   ASSERT_NE(castOp, nullptr);
   const hldb::Operation *const multOp = any_cast<hldb::Operation>(castOp->getOperands()->at(1));
   ASSERT_NE(multOp, nullptr);
@@ -197,7 +197,7 @@ TEST_F(CastOpTest, AValueIsNotFoldedConstant) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr)
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr)
       << "int'(2.1 * 3.7) is stored as an Operation, not pre-evaluated to a Constant at compile time";
 }
 

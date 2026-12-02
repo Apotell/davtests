@@ -91,7 +91,7 @@ TEST_F(NonBlockingAssignmentTest, ModuleHasOneLogicVariableWithNoInitializer) {
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
   EXPECT_NE(a->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>(), nullptr);
-  EXPECT_EQ(a->getValue(), nullptr);
+  EXPECT_EQ(a->getExpr(), nullptr);
 }
 
 TEST_F(NonBlockingAssignmentTest, ModuleHasNoNets) {

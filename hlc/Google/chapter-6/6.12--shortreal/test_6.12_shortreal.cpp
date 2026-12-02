@@ -123,7 +123,7 @@ TEST_F(ShortrealTest, AInitialValueConstType) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'a' has no initial value Constant";
   EXPECT_EQ(init->getConstType(), vpiRealConst);
 }
@@ -133,7 +133,7 @@ TEST_F(ShortrealTest, AInitialValueIsHalf) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getDecompile(), "0.5");
 }
@@ -160,7 +160,7 @@ TEST_F(ShortrealTest, StorageWidthNotObservableStatically) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getSize(), 64)
       << "shortreal's 32-bit storage width is not reflected in the Constant's vpiSize (always 64, "

@@ -86,7 +86,7 @@ TEST_F(DynArrBasic, VariableHasNoInitialValue) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getVariables(), nullptr);
-  EXPECT_EQ(top->getVariables()->at(0)->getValue(), nullptr);
+  EXPECT_EQ(top->getVariables()->at(0)->getExpr(), nullptr);
 }
 
 // --- ArrayTypespec ----

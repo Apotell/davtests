@@ -262,7 +262,7 @@ TEST_F(ArithShiftAssignmentSignedTest, BEqualsSixtyFourAndCEqualsNegativeFifteen
     // initializer; neither b nor c has one (both are assigned inside the
     // initial block), so this is null today -- there is no field anywhere
     // that captures the compound shift-assign result at runtime.
-    ASSERT_NE(var->getValue<hldb::Constant>(), nullptr) << names[i] << "'s runtime value is not "
+    ASSERT_NE(var->getExpr<hldb::Constant>(), nullptr) << names[i] << "'s runtime value is not "
                                                              "captured anywhere in the object model";
   }
 }

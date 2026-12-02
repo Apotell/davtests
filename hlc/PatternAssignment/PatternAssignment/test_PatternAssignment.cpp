@@ -144,7 +144,7 @@ TEST_F(PatternAssignmentTest, CIsTypedefStructAndTestIsLogic) {
   ASSERT_NE(t, nullptr);
   ASSERT_NE(t->getTypespec(), nullptr);
   EXPECT_NE(t->getTypespec()->getActual<hldb::LogicTypespec>(), nullptr) << "6.11: logic";
-  ExpectConstant(t->getValue(), "1'b1", "6.8: test's initializer");
+  ExpectConstant(t->getExpr(), "1'b1", "6.8: test's initializer");
 }
 
 TEST_F(PatternAssignmentTest, ContAssignTargetsC) {

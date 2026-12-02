@@ -164,10 +164,7 @@ class ClassMemberTest31Test : public Test {
     if (var == nullptr) {
       return nullptr;
     }
-    if (var->getExpr() != nullptr) {
-      return any_cast<hldb::Constant>(var->getExpr());
-    }
-    return var->getValue<hldb::Constant>();
+    return var->getExpr<hldb::Constant>();
   }
 
   // The declaration a reference expression binds to.

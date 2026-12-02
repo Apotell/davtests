@@ -124,7 +124,7 @@ TEST_F(ConcatOpTest, VariableAIsSixteenBitBitTypespec) {
   // "a" is declared bare ("bit [15:0] a;"), with no decl-assignment --
   // unlike b/c below, its entire value must come from the "a = {b, c};"
   // assignment in the initial block.
-  EXPECT_EQ(a->getValue<hldb::Constant>(), nullptr) << "'a' is declared without an initializer";
+  EXPECT_EQ(a->getExpr<hldb::Constant>(), nullptr) << "'a' is declared without an initializer";
 }
 
 TEST_F(ConcatOpTest, VariablesBAndCAreEightBitWithBinaryInitializers) {
@@ -137,7 +137,7 @@ TEST_F(ConcatOpTest, VariablesBAndCAreEightBitWithBinaryInitializers) {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>(names[i], top->getVariables());
     ASSERT_NE(variable, nullptr) << "variable " << names[i];
     EXPECT_NE(variable->getTypespec<hldb::RefTypespec>()->getActual<hldb::BitTypespec>(), nullptr);
-    const hldb::Constant *const init = variable->getValue<hldb::Constant>();
+    const hldb::Constant *const init = variable->getExpr<hldb::Constant>();
     ASSERT_NE(init, nullptr);
     EXPECT_EQ(init->getConstType(), vpiBinaryConst);
     EXPECT_EQ(init->getDecompile(), decompiles[i]);

@@ -739,7 +739,7 @@ TEST_F(RandomizeMethod0Test, BIsRandSignedIntWithoutInitializer) {
   EXPECT_EQ(b->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
   EXPECT_EQ(b->getVisibility(), vpiPublicVis) << "8.18: 'b' has no 'local'/'protected' qualifier";
   EXPECT_FALSE(b->getConstantVariable()) << "8.19: 'b' has no 'const' qualifier";
-  EXPECT_EQ(b->getValue(), nullptr) << "'rand int b;' has no initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'rand int b;' has no initializer";
 }
 
 TEST_F(RandomizeMethod0Test, ClassAHasOneConstraintBlockC) {
@@ -818,7 +818,7 @@ TEST_F(RandomizeMethod0Test, ObjIsClassAHandleInitializedWithNew) {
   const hldb::Variable *const obj = getObj();
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -980,7 +980,7 @@ TEST_F(RandomizeMethod0Test, SuccessIsAutomaticSignedInt) {
 TEST_F(RandomizeMethod0Test, SuccessIsInitializedWithObjRandomize) {
   const hldb::Variable *const success = getSuccess();
   ASSERT_NE(success, nullptr);
-  const hldb::MethodFuncCall *const call = success->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const call = success->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(call, nullptr) << "18.6.1: randomize() is a function called through a handle, so a MethodFuncCall";
   EXPECT_EQ(call->getName(), "randomize");
   // 37.42 detail 2: the prefix is the object the method is applied to.

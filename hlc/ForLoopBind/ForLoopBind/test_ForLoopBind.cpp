@@ -233,8 +233,8 @@ TEST_F(ForLoopBindTest, ForeachBodyStartsWithShadowingCbsVariableDecl) {
   const hldb::Variable *const cbs = hldb::findByName<hldb::Variable>("cbs", body->getVariables());
   ASSERT_NE(cbs, nullptr) << "'uvm_vreg_field_cb_iter cbs = new(fields[i]);' should be a Variable declaration "
                               "statement, scoped to the foreach body, shadowing the outer 'cbs'";
-  ASSERT_NE(cbs->getValue(), nullptr);
-  EXPECT_EQ(cbs->getValue()->getName(), std::string_view{"new"});
+  ASSERT_NE(cbs->getExpr(), nullptr);
+  EXPECT_EQ(cbs->getExpr()->getName(), std::string_view{"new"});
 }
 
 // ===========================================================================

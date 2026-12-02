@@ -138,7 +138,7 @@ TEST_F(Literals, VariableHasAssignPatternValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const variable = top->getVariables()->at(0);
   ASSERT_NE(variable, nullptr);
-  const hldb::Operation *const op = variable->getValue<hldb::Operation>();
+  const hldb::Operation *const op = variable->getExpr<hldb::Operation>();
   ASSERT_NE(op, nullptr);
   EXPECT_EQ(op->getOpType(), vpiAssignmentPatternOp);
 }
@@ -146,7 +146,7 @@ TEST_F(Literals, VariableHasAssignPatternValue) {
 TEST_F(Literals, DefaultPatternHasOneOperand) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  const hldb::Operation *const op = top->getVariables()->at(0)->getValue<hldb::Operation>();
+  const hldb::Operation *const op = top->getVariables()->at(0)->getExpr<hldb::Operation>();
   ASSERT_NE(op, nullptr);
   ASSERT_NE(op->getOperands(), nullptr);
   EXPECT_EQ(op->getOperands()->size(), 1u);
@@ -156,7 +156,7 @@ TEST_F(Literals, DefaultPatternTagIsDefault) {
   // Tag is a RefObj with name "default", representing the `default:` key
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  const hldb::Operation *const op = top->getVariables()->at(0)->getValue<hldb::Operation>();
+  const hldb::Operation *const op = top->getVariables()->at(0)->getExpr<hldb::Operation>();
   ASSERT_NE(op, nullptr);
   ASSERT_NE(op->getOperands(), nullptr);
   const hldb::TaggedPattern *const tp = any_cast<hldb::TaggedPattern>(op->getOperands()->at(0));
@@ -170,7 +170,7 @@ TEST_F(Literals, DefaultPatternValueIsHello) {
   // Pattern is a Constant with vpiValue="hello" (the literal string "hello")
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  const hldb::Operation *const op = top->getVariables()->at(0)->getValue<hldb::Operation>();
+  const hldb::Operation *const op = top->getVariables()->at(0)->getExpr<hldb::Operation>();
   ASSERT_NE(op, nullptr);
   ASSERT_NE(op->getOperands(), nullptr);
   const hldb::TaggedPattern *const tp = any_cast<hldb::TaggedPattern>(op->getOperands()->at(0));

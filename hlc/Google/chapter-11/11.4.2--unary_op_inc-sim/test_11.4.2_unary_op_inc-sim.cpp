@@ -97,8 +97,8 @@ TEST_F(UnaryOpIncSimTest, VariableAIsIntInitializedToTwelve) {
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
   EXPECT_NE(a->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>(), nullptr);
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "12");
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "12");
 }
 
 TEST_F(UnaryOpIncSimTest, ModuleHasNoNets) {
@@ -175,7 +175,7 @@ TEST_F(UnaryOpIncSimTest, AEndsUpEqualToThirteen) {
   // declaration-time initializer ("int a = 12;") -- but that is the
   // pre-increment value, not the value after "a++;" runs. Asserting it
   // equals the post-increment expected value therefore fails today.
-  const hldb::Constant *const declaredValue = a->getValue<hldb::Constant>();
+  const hldb::Constant *const declaredValue = a->getExpr<hldb::Constant>();
   ASSERT_NE(declaredValue, nullptr);
   EXPECT_EQ(declaredValue->getDecompile(), "13") << "getValue() reflects the pre-increment "
                                                      "declaration-time initializer (12), not "

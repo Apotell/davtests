@@ -848,7 +848,7 @@ TEST_F(UrandomRange1Test, DoUrandomRangeDeclaresOnlyValAsAnAutomaticUnsignedInt)
   const hldb::Variable *const val = getVal();
   ASSERT_NE(val, nullptr);
   ExpectUnsignedInt(val->getTypespec(), "'val'");
-  EXPECT_EQ(val->getValue(), nullptr) << "'int unsigned val;' has no initializer";
+  EXPECT_EQ(val->getExpr(), nullptr) << "'int unsigned val;' has no initializer";
   EXPECT_TRUE(val->getAutomatic()) << "6.21: a variable declared in an automatic method is automatic";
 }
 
@@ -951,7 +951,7 @@ TEST_F(UrandomRange1Test, ObjIsClassAHandleInitializedWithNew) {
   const hldb::Variable *const obj = getProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -968,13 +968,13 @@ TEST_F(UrandomRange1Test, MaxMinRetAreUnsignedIntsWithTheirInitializers) {
   ExpectUnsignedInt(min->getTypespec(), "'min'");
   ExpectUnsignedInt(ret->getTypespec(), "'ret'");
 
-  const hldb::Constant *const maxInit = max->getValue<hldb::Constant>();
+  const hldb::Constant *const maxInit = max->getExpr<hldb::Constant>();
   ASSERT_NE(maxInit, nullptr) << "'max = 10'";
   EXPECT_EQ(maxInit->getDecompile(), "10");
-  const hldb::Constant *const minInit = min->getValue<hldb::Constant>();
+  const hldb::Constant *const minInit = min->getExpr<hldb::Constant>();
   ASSERT_NE(minInit, nullptr) << "'min = 1'";
   EXPECT_EQ(minInit->getDecompile(), "1");
-  EXPECT_EQ(ret->getValue(), nullptr) << "'ret' is declared with no initializer";
+  EXPECT_EQ(ret->getExpr(), nullptr) << "'ret' is declared with no initializer";
 }
 
 TEST_F(UrandomRange1Test, ClassEnvHasMethodsNewAndRunPhase) {

@@ -141,7 +141,7 @@ TEST_F(ConstraintInheritance0Test, BaseClassDeclaration) {
   const hldb::Variable *const b = findVariable(a, "b");
   ASSERT_NE(b, nullptr);
   expectRandInt(b);
-  EXPECT_EQ(b->getValue(), nullptr) << "'b' has no declaration initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'b' has no declaration initializer";
 
   ASSERT_NE(a->getConstraints(), nullptr);
   EXPECT_EQ(a->getConstraints()->size(), 1u) << "'a' declares only 'c'";
@@ -197,7 +197,7 @@ TEST_F(ConstraintInheritance0Test, DerivedClassDeclaration) {
   const hldb::Variable *const b2 = findVariable(a2, "b2");
   ASSERT_NE(b2, nullptr) << "'b2' not found in 'a2'";
   expectRandInt(b2);
-  EXPECT_EQ(b2->getValue(), nullptr) << "'b2' has no declaration initializer";
+  EXPECT_EQ(b2->getExpr(), nullptr) << "'b2' has no declaration initializer";
   EXPECT_EQ(findVariable(a2, "b"), nullptr) << "'b' is inherited, not redeclared in 'a2'";
 
   const hldb::Constraint *const c2 = findConstraint(a2, "c2");

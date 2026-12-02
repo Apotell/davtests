@@ -136,7 +136,7 @@ TEST_F(ArrayLocatorMaxTest, VariableSInitialValueIsFiveElemConcat) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const s = hldb::findByName<hldb::Variable>("s", top->getVariables());
   ASSERT_NE(s, nullptr);
-  const hldb::Operation *const concat = s->getValue<hldb::Operation>();
+  const hldb::Operation *const concat = s->getExpr<hldb::Operation>();
   ASSERT_NE(concat, nullptr);
   EXPECT_EQ(concat->getOpType(), vpiConcatOp);
   ASSERT_NE(concat->getOperands(), nullptr);
@@ -200,7 +200,7 @@ TEST_F(ArrayLocatorMaxTest, VariableQiHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const qi = hldb::findByName<hldb::Variable>("qi", top->getVariables());
   ASSERT_NE(qi, nullptr);
-  EXPECT_EQ(qi->getValue(), nullptr);
+  EXPECT_EQ(qi->getExpr(), nullptr);
 }
 
 // --- initial process: qi = s.max ----

@@ -143,9 +143,9 @@ TEST_F(StructureReplication, XYZInitializerIsAssignPattern) {
     }
   }
   ASSERT_NE(xyz, nullptr);
-  ASSERT_NE(xyz->getValue(), nullptr) << "XYZ has no initializer";
+  ASSERT_NE(xyz->getExpr(), nullptr) << "XYZ has no initializer";
 
-  const hldb::Operation *const init = xyz->getValue<hldb::Operation>();
+  const hldb::Operation *const init = xyz->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr) << "XYZ initializer is not an Operation";
   EXPECT_EQ(init->getOpType(), vpiMultiAssignmentPatternOp) << "XYZ initializer is not vpiMultiAssignmentPatternOp";
 }
@@ -164,7 +164,7 @@ TEST_F(StructureReplication, XYZInitializerHasReplicationCountAndValue) {
   }
   ASSERT_NE(xyz, nullptr);
 
-  const hldb::Operation *const init = xyz->getValue<hldb::Operation>();
+  const hldb::Operation *const init = xyz->getExpr<hldb::Operation>();
   ASSERT_NE(init, nullptr);
   ASSERT_NE(init->getOperands(), nullptr);
   // '{3{1}} -> [Constant "3" (count), Constant "1" (value)]

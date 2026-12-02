@@ -631,7 +631,7 @@ TEST_F(PackageFuncCallTest, SboxHasOneLocalVariableStateOut) {
   ASSERT_NE(lt->getRanges(), nullptr);
   ASSERT_EQ(lt->getRanges()->size(), 1u);
   ExpectConstRange(lt->getRanges()->at(0), "63", "0");
-  EXPECT_EQ(stateOut->getValue(), nullptr) << "'logic [63:0] state_out;' has no initializer";
+  EXPECT_EQ(stateOut->getExpr(), nullptr) << "'logic [63:0] state_out;' has no initializer";
 }
 
 TEST_F(PackageFuncCallTest, SboxExecutableStatementsAreForThenReturn) {

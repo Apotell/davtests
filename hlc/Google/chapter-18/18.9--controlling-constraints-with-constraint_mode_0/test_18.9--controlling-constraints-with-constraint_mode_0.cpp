@@ -820,7 +820,7 @@ TEST_F(ControllingConstraintsWithConstraintMode0Test, ClassAHasOneRandIntPropert
   ExpectSignedInt(x->getTypespec(), "class a's 'x'");
   EXPECT_TRUE(x->getIsRandomized()) << "18.4: 'x' is declared with the 'rand' qualifier";
   EXPECT_EQ(x->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
-  EXPECT_EQ(x->getValue(), nullptr) << "'rand int x;' has no initializer";
+  EXPECT_EQ(x->getExpr(), nullptr) << "'rand int x;' has no initializer";
   EXPECT_EQ(x->getVisibility(), vpiPublicVis) << "8.18: 'x' has no 'local'/'protected' qualifier";
   EXPECT_FALSE(x->getConstantVariable()) << "8.19: 'x' has no 'const' qualifier";
 }
@@ -905,7 +905,7 @@ TEST_F(ControllingConstraintsWithConstraintMode0Test, ObjIsHandleToAInitializedW
   const hldb::Variable *const obj = getEnvProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -916,7 +916,7 @@ TEST_F(ControllingConstraintsWithConstraintMode0Test, Ret1AndRet2AreUninitialize
     const hldb::Variable *const ret = getEnvProperty(name);
     ASSERT_NE(ret, nullptr) << "'" << name << "' not found";
     ExpectSignedInt(ret->getTypespec(), name);
-    EXPECT_EQ(ret->getValue(), nullptr) << "'int ret1, ret2;' has no initializer";
+    EXPECT_EQ(ret->getExpr(), nullptr) << "'int ret1, ret2;' has no initializer";
   }
 }
 

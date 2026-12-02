@@ -118,7 +118,7 @@ TEST_F(EventNonblockingAssignmentRepeatIntNegTest, AAndBAreVariablesClkIsNetIIsV
   // Tries getExpr() first (the declared variable_decl_assignment initializer
   // expression), then falls back to getValue() -- which of the two hldb
   // actually populates was not confirmed via a header or a .log.
-  const hldb::Expr *const iInit = (i->getExpr() != nullptr) ? i->getExpr() : i->getValue();
+  const hldb::Expr *const iInit = i->getExpr();
   ASSERT_NE(iInit, nullptr) << "'int i = -3' has a variable_decl_assignment initializer";
   if (const hldb::Constant *const asConstant = any_cast<hldb::Constant>(iInit)) {
     EXPECT_EQ(asConstant->getDecompile(), "-3");

@@ -250,7 +250,7 @@ TEST_F(AssignmentSimTest, AEndsUpTwelveThenFive) {
   // not at declaration), so this is null today -- there is no field
   // anywhere that captures what a blocking assignment actually produced at
   // runtime.
-  const hldb::Constant *const finalValue = a->getValue<hldb::Constant>();
+  const hldb::Constant *const finalValue = a->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "no field captures a's post-assignment runtime value";
   EXPECT_EQ(finalValue->getDecompile(), "4'd5");
 }

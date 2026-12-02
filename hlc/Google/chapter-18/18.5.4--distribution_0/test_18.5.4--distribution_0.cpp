@@ -115,7 +115,7 @@ TEST_F(Distribution0Test, ClassAndRandVariable) {
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", a->getVariables());
   ASSERT_NE(b, nullptr) << "'b' not found in 'a'";
   EXPECT_EQ(b->getRandType(), vpiRand) << "'b' is 'rand' (not randc), so dist is legal";
-  EXPECT_EQ(b->getValue(), nullptr) << "'b' has no declaration initializer";
+  EXPECT_EQ(b->getExpr(), nullptr) << "'b' has no declaration initializer";
   const hldb::RefTypespec *const rt = b->getTypespec();
   ASSERT_NE(rt, nullptr);
   ASSERT_NE(rt->getActual(), nullptr);

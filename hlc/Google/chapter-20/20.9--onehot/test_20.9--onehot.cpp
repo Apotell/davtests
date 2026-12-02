@@ -153,7 +153,7 @@ class OnehotFunctionTest : public Test {
     EXPECT_EQ(right->getSize(), 32);
     EXPECT_EQ(right->getDecompile(), "0");
 
-    const hldb::Constant *const init = var->getValue<hldb::Constant>();
+    const hldb::Constant *const init = var->getExpr<hldb::Constant>();
     ASSERT_NE(init, nullptr) << "'" << name << "' should have a Constant initializer";
     EXPECT_EQ(init->getConstType(), vpiHexConst);
     EXPECT_EQ(init->getSize(), 32);

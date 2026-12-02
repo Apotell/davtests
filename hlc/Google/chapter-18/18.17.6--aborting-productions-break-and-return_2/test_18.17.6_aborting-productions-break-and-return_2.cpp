@@ -201,8 +201,7 @@ TEST_F(AbortingProductionsBreakAndReturn2Test, FunctionFSignatureAndLocalVariabl
     const hldb::Variable *const var = hldb::findByName<hldb::Variable>("return_on", f->getVariables());
     ASSERT_NE(var, nullptr) << "local 'return_on' not found";
     EXPECT_EQ(typespecKind(var->getTypespec()), hldb::AnyType::IntTypespec) << "return_on is 'int'";
-    const hldb::Any *const init = (var->getExpr() != nullptr) ? var->getExpr() : var->getValue();
-    const hldb::Constant *const value = any_cast<hldb::Constant>(init);
+    const hldb::Constant *const value = var->getExpr<hldb::Constant>();
     ASSERT_NE(value, nullptr) << "return_on is initialized to the literal 1";
     EXPECT_EQ(value->getDecompile(), "1");
   }

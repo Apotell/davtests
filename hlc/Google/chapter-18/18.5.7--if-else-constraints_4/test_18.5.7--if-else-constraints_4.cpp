@@ -277,7 +277,7 @@ TEST_F(IfElseConstraints4Test, RandomizedB3Is10) {
   const hldb::Variable *const b3 = findVariable(a, "b3");
   ASSERT_NE(b3, nullptr);
   if (m_design->getElaborated()) {
-    const hldb::Constant *const value = b3->getValue<hldb::Constant>();
+    const hldb::Constant *const value = b3->getExpr<hldb::Constant>();
     ASSERT_NE(value, nullptr) << "'b3' should hold its randomized value";
     EXPECT_EQ(value->getDecompile(), "10");
   }

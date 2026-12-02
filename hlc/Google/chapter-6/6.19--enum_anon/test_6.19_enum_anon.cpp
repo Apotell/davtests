@@ -135,7 +135,7 @@ TEST_F(EnumAnonTest, VariableValHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const val = hldb::findByName<hldb::Variable>("val", top->getVariables());
   ASSERT_NE(val, nullptr);
-  EXPECT_EQ(val->getValue<hldb::Any>(), nullptr);
+  EXPECT_EQ(val->getExpr(), nullptr);
 }
 
 // ---------------------------------------------------------------------------
@@ -165,9 +165,9 @@ TEST_F(EnumAnonTest, EnumConstsHaveNoImplicitDefaultValue) {
   const auto *consts = e->getEnumConsts();
   ASSERT_NE(consts, nullptr);
   ASSERT_EQ(consts->size(), 3u);
-  EXPECT_EQ(consts->at(0)->getValue<hldb::Any>(), nullptr) << "'a' implicit default value 0 is not stored";
-  EXPECT_EQ(consts->at(1)->getValue<hldb::Any>(), nullptr) << "'b' implicit default value 1 is not stored";
-  EXPECT_EQ(consts->at(2)->getValue<hldb::Any>(), nullptr) << "'c' implicit default value 2 is not stored";
+  EXPECT_EQ(consts->at(0)->getValue(), nullptr) << "'a' implicit default value 0 is not stored";
+  EXPECT_EQ(consts->at(1)->getValue(), nullptr) << "'b' implicit default value 1 is not stored";
+  EXPECT_EQ(consts->at(2)->getValue(), nullptr) << "'c' implicit default value 2 is not stored";
 }
 
 TEST_F(EnumAnonTest, CompilerReportsZeroErrors) {

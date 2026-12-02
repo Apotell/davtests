@@ -774,7 +774,7 @@ TEST_F(GetRandstate0Test, XIsRandSignedIntWithoutInitializer) {
   EXPECT_EQ(x->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
   EXPECT_EQ(x->getVisibility(), vpiPublicVis) << "8.18: 'x' has no 'local'/'protected' qualifier";
   EXPECT_FALSE(x->getConstantVariable()) << "8.19: 'x' has no 'const' qualifier";
-  EXPECT_EQ(x->getValue(), nullptr) << "'rand int x;' has no initializer";
+  EXPECT_EQ(x->getExpr(), nullptr) << "'rand int x;' has no initializer";
 }
 
 // ---------------------------------------------------------------------------
@@ -834,7 +834,7 @@ TEST_F(GetRandstate0Test, ObjIsClassAHandleInitializedWithNew) {
   const hldb::Variable *const obj = getProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -846,14 +846,14 @@ TEST_F(GetRandstate0Test, RandstateIsAnUninitializedString) {
   ASSERT_NE(randstate->getTypespec(), nullptr);
   EXPECT_NE(randstate->getTypespec()->getActual<hldb::StringTypespec>(), nullptr)
       << "6.16: 'randstate' is declared 'string'";
-  EXPECT_EQ(randstate->getValue(), nullptr) << "'string randstate;' has no initializer";
+  EXPECT_EQ(randstate->getExpr(), nullptr) << "'string randstate;' has no initializer";
 }
 
 TEST_F(GetRandstate0Test, RetIsAnUninitializedSignedInt) {
   const hldb::Variable *const ret = getProperty("ret");
   ASSERT_NE(ret, nullptr);
   ExpectSignedInt(ret->getTypespec(), "'ret'");
-  EXPECT_EQ(ret->getValue(), nullptr) << "'int ret;' has no initializer";
+  EXPECT_EQ(ret->getExpr(), nullptr) << "'int ret;' has no initializer";
 }
 
 TEST_F(GetRandstate0Test, ClassEnvHasMethodsNewAndRunPhase) {

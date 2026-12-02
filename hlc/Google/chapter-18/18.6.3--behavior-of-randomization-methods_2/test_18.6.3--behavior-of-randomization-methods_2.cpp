@@ -767,8 +767,8 @@ TEST_F(BehaviorOfRandomizationMethods2Test, BIsPublicRandSignedInt) {
 TEST_F(BehaviorOfRandomizationMethods2Test, BHasInitializerOne) {
   const hldb::Variable *const b = getB();
   ASSERT_NE(b, nullptr);
-  ASSERT_NE(b->getValue(), nullptr) << "8.8: 'rand int b = 1;' gives b an initializer";
-  ExpectIntLiteral(b->getValue(), "1");
+  ASSERT_NE(b->getExpr(), nullptr) << "8.8: 'rand int b = 1;' gives b an initializer";
+  ExpectIntLiteral(b->getExpr(), "1");
 }
 
 TEST_F(BehaviorOfRandomizationMethods2Test, ClassAHasOneConstraintBlockC) {
@@ -858,7 +858,7 @@ TEST_F(BehaviorOfRandomizationMethods2Test, ObjIsClassAHandleInitializedWithNew)
   const hldb::Variable *const obj = getProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -869,7 +869,7 @@ TEST_F(BehaviorOfRandomizationMethods2Test, PrevValueAndStatusAreUninitializedSi
     const hldb::Variable *const prop = getProperty(name);
     ASSERT_NE(prop, nullptr) << "'" << name << "' not found";
     ExpectSignedInt(prop->getTypespec(), name);
-    EXPECT_EQ(prop->getValue(), nullptr) << "'int prev_value, status;' gives '" << name << "' no initializer";
+    EXPECT_EQ(prop->getExpr(), nullptr) << "'int prev_value, status;' gives '" << name << "' no initializer";
   }
 }
 

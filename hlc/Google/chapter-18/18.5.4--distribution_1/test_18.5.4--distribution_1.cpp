@@ -280,7 +280,7 @@ TEST_F(Distribution1Test, RandomizedBIs10) {
   const hldb::Variable *const b = findVariable(a, "b");
   ASSERT_NE(b, nullptr);
   if (m_design->getElaborated()) {
-    const hldb::Constant *const value = b->getValue<hldb::Constant>();
+    const hldb::Constant *const value = b->getExpr<hldb::Constant>();
     ASSERT_NE(value, nullptr) << "'b' should hold its randomized value";
     EXPECT_EQ(value->getDecompile(), "10");
   }

@@ -371,7 +371,7 @@ TEST_F(DumpportsTest, VariableIIsIntegerAndNotAString) {
          "IntTypespec";
   EXPECT_EQ(i->getTypespec<hldb::RefTypespec>()->getActual<hldb::StringTypespec>(), nullptr)
       << "'integer i;' is not the string declaration -- the two must not be transposed";
-  EXPECT_EQ(i->getValue(), nullptr) << "'integer i;' is declared with no '=' initializer";
+  EXPECT_EQ(i->getExpr(), nullptr) << "'integer i;' is declared with no '=' initializer";
 }
 
 // Sec 6.16 for the type, Sec 6.8 for the declaration assignment and Sec 5.9
@@ -387,7 +387,7 @@ TEST_F(DumpportsTest, StringVariableIsInitializedToOutVcd) {
   EXPECT_EQ(fname->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntegerTypespec>(), nullptr)
       << "'string fname' is not the integer declaration -- the two must not be transposed";
 
-  const hldb::Constant *const init = fname->getValue<hldb::Constant>();
+  const hldb::Constant *const init = fname->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'string fname = \"out.vcd\";' carries a declaration-time initializer";
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getValue(), "out.vcd");

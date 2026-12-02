@@ -119,7 +119,7 @@ TEST_F(BuiltinMethodsStrings, VariableAInitialValueIsStringConst) {
   const hldb::Variable *const n = getVariableA(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Constant *const val = n->getValue<hldb::Constant>();
+  const hldb::Constant *const val = n->getExpr<hldb::Constant>();
   ASSERT_NE(val, nullptr) << "variable 'a' should have a Constant initial value";
   // vpiStringConst = 6
   EXPECT_EQ(val->getConstType(), 6) << "initial value should have string const type";
@@ -129,7 +129,7 @@ TEST_F(BuiltinMethodsStrings, VariableAInitialValueIsTest) {
   const hldb::Variable *const n = getVariableA(m_design);
   ASSERT_NE(n, nullptr);
 
-  const hldb::Constant *const val = n->getValue<hldb::Constant>();
+  const hldb::Constant *const val = n->getExpr<hldb::Constant>();
   ASSERT_NE(val, nullptr);
   // getValue() returns the raw string without surrounding quotes
   EXPECT_EQ(val->getValue(), "test");

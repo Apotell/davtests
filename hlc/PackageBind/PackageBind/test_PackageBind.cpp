@@ -291,7 +291,7 @@ TEST_F(PackageBindTest, LocalResultIsTheOnlyLocalVariable) {
   EXPECT_EQ(result->getName(), "result");
   ASSERT_NE(result->getTypespec(), nullptr);
   EXPECT_NE(result->getTypespec()->getActual<hldb::IntegerTypespec>(), nullptr) << "'result' is declared 'integer'";
-  EXPECT_EQ(result->getValue(), nullptr) << "'integer result;' has no initializer";
+  EXPECT_EQ(result->getExpr(), nullptr) << "'integer result;' has no initializer";
 }
 
 TEST_F(PackageBindTest, Clog2ExecutableStatementsAreForThenReturn) {

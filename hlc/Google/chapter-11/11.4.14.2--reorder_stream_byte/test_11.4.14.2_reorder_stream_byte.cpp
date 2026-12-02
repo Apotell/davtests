@@ -109,7 +109,7 @@ TEST_F(ReorderStreamByteTest, VariableAPacksFourCharsABCD) {
   ASSERT_EQ(top->getVariables()->size(), 2u);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const pack = a->getValue<hldb::Operation>();
+  const hldb::Operation *const pack = a->getExpr<hldb::Operation>();
   ASSERT_NE(pack, nullptr);
   EXPECT_EQ(pack->getOpType(), vpiConcatOp);
   ASSERT_NE(pack->getOperands(), nullptr);
@@ -123,7 +123,7 @@ TEST_F(ReorderStreamByteTest, VariableBIsIntWithNoInitializer) {
   ASSERT_NE(b, nullptr);
   ASSERT_NE(b->getTypespec(), nullptr);
   EXPECT_NE(b->getTypespec()->getActual<hldb::IntTypespec>(), nullptr);
-  EXPECT_EQ(b->getValue(), nullptr);
+  EXPECT_EQ(b->getExpr(), nullptr);
 }
 
 // --- the point of the file: "byte" slice size is a typespec, not a Constant
@@ -204,7 +204,7 @@ TEST_F(ReorderStreamByteTest, BEndsUpByteReversedFromA) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  ASSERT_NE(b->getValue(), nullptr) << "b's runtime value is not captured anywhere in the object model";
+  ASSERT_NE(b->getExpr(), nullptr) << "b's runtime value is not captured anywhere in the object model";
 }
 
 }  // namespace hlc

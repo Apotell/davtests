@@ -132,7 +132,7 @@ TEST_F(RealBitSelectIdxTest, AInitialValueIsHalf) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
+  const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getConstType(), vpiRealConst);
   EXPECT_EQ(init->getDecompile(), "0.5");
@@ -159,7 +159,7 @@ TEST_F(RealBitSelectIdxTest, BNetHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Net *const b = hldb::findByName<hldb::Net>("b", top->getNets());
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(b->getValue<hldb::Any>(), nullptr) << "wire 'b' is declared without an initializer";
+  EXPECT_EQ(b->getValue(), nullptr) << "wire 'b' is declared without an initializer";
 }
 
 TEST_F(RealBitSelectIdxTest, CNetHasNoInitialValue) {
@@ -167,7 +167,7 @@ TEST_F(RealBitSelectIdxTest, CNetHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Net *const c = hldb::findByName<hldb::Net>("c", top->getNets());
   ASSERT_NE(c, nullptr);
-  EXPECT_EQ(c->getValue<hldb::Any>(), nullptr) << "wire 'c' is declared without an initializer";
+  EXPECT_EQ(c->getValue(), nullptr) << "wire 'c' is declared without an initializer";
 }
 
 // ---------------------------------------------------------------------------

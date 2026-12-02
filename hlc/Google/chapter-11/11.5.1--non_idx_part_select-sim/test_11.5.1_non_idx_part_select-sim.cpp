@@ -100,9 +100,9 @@ TEST_F(NonIdxPartSelectSimTest, ModuleHasTwoVariablesOnlyADeclAssigned) {
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(a, nullptr);
   ASSERT_NE(b, nullptr);
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "16'h1234");
-  EXPECT_EQ(b->getValue<hldb::Constant>(), nullptr) << "'b' has no decl-assignment";
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "16'h1234");
+  EXPECT_EQ(b->getExpr<hldb::Constant>(), nullptr) << "'b' has no decl-assignment";
 }
 
 // --- initial block: procedural constant-range part-select -------------------
@@ -192,7 +192,7 @@ TEST_F(NonIdxPartSelectSimTest, BEqualsTwoAtRuntime) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::Constant *const bValue = b->getValue<hldb::Constant>();
+  const hldb::Constant *const bValue = b->getExpr<hldb::Constant>();
   ASSERT_NE(bValue, nullptr) << "no field captures b's post-assignment runtime value";
   EXPECT_EQ(bValue->getDecompile(), "2");
 }

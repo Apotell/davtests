@@ -295,7 +295,7 @@ TEST_F(FscanfTest, VariablesFdAndCAreDistinctSignedInts) {
         declarations[i]->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>();
     ASSERT_NE(ts, nullptr) << "'int " << names[i] << ";' must resolve to an IntTypespec";
     EXPECT_TRUE(ts->getSigned()) << "IEEE 1800-2023 Sec 6.11.1: 'int' is a signed type (" << names[i] << ")";
-    EXPECT_EQ(declarations[i]->getValue(), nullptr) << "'int " << names[i] << ";' is declared with no '=' initializer";
+    EXPECT_EQ(declarations[i]->getExpr(), nullptr) << "'int " << names[i] << ";' is declared with no '=' initializer";
   }
 }
 

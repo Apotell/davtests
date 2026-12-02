@@ -752,7 +752,7 @@ TEST_F(InLineConstraintsRandomize0Test, ClassAHasRandBit7To0PropertiesXYZInOrder
     ExpectBit7To0(prop->getTypespec(), expected[i]);
     EXPECT_TRUE(prop->getIsRandomized()) << "18.4: '" << expected[i] << "' is declared with the 'rand' qualifier";
     EXPECT_EQ(prop->getRandType(), vpiRand) << "18.4.1: '" << expected[i] << "' is 'rand', not 'randc' (18.4.2)";
-    EXPECT_EQ(prop->getValue(), nullptr) << "'" << expected[i] << "' has no initializer";
+    EXPECT_EQ(prop->getExpr(), nullptr) << "'" << expected[i] << "' has no initializer";
     EXPECT_EQ(prop->getVisibility(), vpiPublicVis) << "8.18: '" << expected[i] << "' has no 'local'/'protected'";
     EXPECT_FALSE(prop->getConstantVariable()) << "8.19: '" << expected[i] << "' has no 'const' qualifier";
   }
@@ -840,7 +840,7 @@ TEST_F(InLineConstraintsRandomize0Test, ObjIsClassAHandleInitializedWithNew) {
   const hldb::Variable *const obj = getEnvObj();
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";

@@ -395,7 +395,7 @@ TEST_F(ProcessClsAwaitTest, JobTypespecIsDynamicArrayOfProcess) {
 TEST_F(ProcessClsAwaitTest, JobInitializerIsArrayExprOfN) {
   const hldb::Variable *const job = getJobVariable();
   ASSERT_NE(job, nullptr);
-  const hldb::ArrayExpr *const value = job->getValue<hldb::ArrayExpr>();
+  const hldb::ArrayExpr *const value = job->getExpr<hldb::ArrayExpr>();
   ASSERT_NE(value, nullptr) << "'= new [N]' should be an ArrayExpr";
 
   ASSERT_NE(value->getExprs(), nullptr);
@@ -462,7 +462,7 @@ TEST_F(ProcessClsAwaitTest, ForkScopeHasExactlyOneAutomaticVariableK) {
 TEST_F(ProcessClsAwaitTest, KInitializerIsRefObjResolvingToForeachVariableI) {
   const hldb::Variable *const k = getKVariable();
   ASSERT_NE(k, nullptr);
-  const hldb::RefObj *const init = k->getValue<hldb::RefObj>();
+  const hldb::RefObj *const init = k->getExpr<hldb::RefObj>();
   ASSERT_NE(init, nullptr) << "'= i' should be a RefObj";
   EXPECT_EQ(init->getName(), "i");
 

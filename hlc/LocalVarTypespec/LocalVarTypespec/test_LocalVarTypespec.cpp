@@ -227,7 +227,7 @@ TEST_F(LocalVarTypespecTest, LocalsHaveNoInitializer) {
   for (const std::string_view name : {"signed_result", "unsigned_result", "nosign_result"}) {
     const hldb::Variable *const v = findLocal(name);
     ASSERT_NE(v, nullptr) << name;
-    EXPECT_EQ(v->getValue(), nullptr) << name;
+    EXPECT_EQ(v->getExpr(), nullptr) << name;
   }
 }
 

@@ -126,7 +126,7 @@ TEST_F(EmptyStringTest, ModuleHasNoNetsAndOneVariableA) {
   ASSERT_EQ(top->getVariables()->size(), 1u);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr) << "Variable 'a' not found";
-  EXPECT_EQ(a->getValue(), nullptr) << "'a' is declared bare, no decl-time initializer";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'a' is declared bare, no decl-time initializer";
   const hldb::BitTypespec *const bt = a->getTypespec<hldb::RefTypespec>()->getActual<hldb::BitTypespec>();
   ASSERT_NE(bt, nullptr) << "'bit [8*14:1] a' must produce a BitTypespec";
 }
@@ -196,7 +196,7 @@ TEST_F(EmptyStringTest, AssertConditionActuallyHoldsAtRuntime) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const finalValue = a->getValue<hldb::Constant>();
+  const hldb::Constant *const finalValue = a->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "a's post-assignment runtime value is not captured anywhere";
   EXPECT_EQ(finalValue->getValue(), "");
 }

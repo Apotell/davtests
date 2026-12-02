@@ -214,7 +214,7 @@ TEST_F(AssignmentInExpressionSimTest, BEndsUpEqualToCPlusOne) {
   // initializer; 'b' has none (it is assigned inside the initial block), so
   // this is null today -- there is no field anywhere that captures what
   // '+=' actually produced at runtime.
-  const hldb::Constant *const finalValue = b->getValue<hldb::Constant>();
+  const hldb::Constant *const finalValue = b->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "no field captures b's post-assignment runtime value";
   EXPECT_EQ(finalValue->getDecompile(), "1") << "c is a's original value (default-initialized int, "
                                                  "IEEE 1800-2023 Sec 6.11, is 0), so b == c + 1 == 1";

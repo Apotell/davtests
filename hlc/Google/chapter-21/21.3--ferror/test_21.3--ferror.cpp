@@ -285,7 +285,7 @@ TEST_F(FerrorTest, InitialBeginDeclaresThreeLocalsWithNoInitializers) {
   for (uint32_t i = 0; i < 3u; ++i) {
     const hldb::Variable *const var = getLocal(names[i]);
     ASSERT_NE(var, nullptr) << "block-local variable " << names[i] << " not found";
-    EXPECT_EQ(var->getValue(), nullptr) << names[i] << " is declared without an '= expression' initializer";
+    EXPECT_EQ(var->getExpr(), nullptr) << names[i] << " is declared without an '= expression' initializer";
   }
 }
 

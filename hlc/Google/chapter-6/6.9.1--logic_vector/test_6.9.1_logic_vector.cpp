@@ -103,7 +103,7 @@ TEST_F(LogicVectorTest, VariableHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue(), nullptr);
+  EXPECT_EQ(a->getExpr(), nullptr);
 }
 
 TEST_F(LogicVectorTest, VariableHasLogicTypespec) {

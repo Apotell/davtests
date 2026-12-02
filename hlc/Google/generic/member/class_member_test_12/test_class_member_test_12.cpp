@@ -352,7 +352,7 @@ TEST_F(ClassMemberTest12Test, PHandleIsLocalChandleProperty) {
   EXPECT_EQ(pHandle->getRandType(), vpiNotRand) << "18.4: 'rand'/'randc' is not written";
   EXPECT_EQ(pHandle->getVisibility(), vpiLocalVis) << "8.18: p_handle is declared 'local'";
   EXPECT_FALSE(pHandle->getConstantVariable()) << "8.19: 'const' is not written";
-  EXPECT_EQ(pHandle->getValue(), nullptr) << "no initializer is written";
+  EXPECT_EQ(pHandle->getExpr(), nullptr) << "no initializer is written";
 }
 
 // Lines 19-20: 'module test; endmodule' has no port list and no module

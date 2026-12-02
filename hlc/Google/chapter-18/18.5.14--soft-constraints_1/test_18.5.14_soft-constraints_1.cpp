@@ -328,8 +328,8 @@ TEST_F(SoftConstraints1Test, RuntimeBRandomizesBetween4And12) {
   ASSERT_NE(cls, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", cls->getVariables());
   ASSERT_NE(b, nullptr);
-  ASSERT_NE(b->getValue(), nullptr) << "b should hold its randomized value";
-  const hldb::Constant *const value = b->getValue<hldb::Constant>();
+  ASSERT_NE(b->getExpr(), nullptr) << "b should hold its randomized value";
+  const hldb::Constant *const value = b->getExpr<hldb::Constant>();
   ASSERT_NE(value, nullptr);
   const int64_t randomized = std::stoll(std::string(value->getDecompile()));
   EXPECT_GT(randomized, 4);

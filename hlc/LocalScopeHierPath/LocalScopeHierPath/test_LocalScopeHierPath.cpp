@@ -297,7 +297,7 @@ TEST_F(LocalScopeHierPathTest, PathIsLocalOfOuterBodyInitializedFromPathsP) {
   const hldb::ClassTypespec *const cts = path->getTypespec()->getActual<hldb::ClassTypespec>();
   ASSERT_NE(cts, nullptr);
   EXPECT_EQ(cts->getClassDefn(), getClass("uvm_hdl_path_concat"));
-  const hldb::BitSelect *const init = path->getValue<hldb::BitSelect>();
+  const hldb::BitSelect *const init = path->getExpr<hldb::BitSelect>();
   ASSERT_NE(init, nullptr) << "'= paths[p]' initializer should be a BitSelect";
   const hldb::RefObj *const prefix = init->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
@@ -359,7 +359,7 @@ TEST_F(LocalScopeHierPathTest, PUnderscoreInitializerResolvesToSpathMember) {
   ASSERT_NE(body, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("p_", body->getVariables());
   ASSERT_NE(v, nullptr);
-  const hldb::RefObj *const init = v->getValue<hldb::RefObj>();
+  const hldb::RefObj *const init = v->getExpr<hldb::RefObj>();
   ASSERT_NE(init, nullptr) << "'path.slices[j].spath' should be a hierarchical reference";
   ASSERT_NE(init->getActual(), nullptr);
   EXPECT_EQ(init->getActual(), getSpathMember()) << "'.spath' selects the struct member (Sec 7.2)";

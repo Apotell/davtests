@@ -104,7 +104,7 @@ TEST_F(ReorderStreamByteSimTest, VariableAPacksFourCharsABCD) {
   ASSERT_EQ(top->getVariables()->size(), 2u);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const pack = a->getValue<hldb::Operation>();
+  const hldb::Operation *const pack = a->getExpr<hldb::Operation>();
   ASSERT_NE(pack, nullptr);
   EXPECT_EQ(pack->getOpType(), vpiConcatOp);
   ASSERT_NE(pack->getOperands(), nullptr);
@@ -192,7 +192,7 @@ TEST_F(ReorderStreamByteSimTest, BEqualsHexFourFourFourThreeFourTwoFourOne) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  ASSERT_NE(b->getValue<hldb::Constant>(), nullptr) << "b's runtime value is not captured anywhere in the object model";
+  ASSERT_NE(b->getExpr<hldb::Constant>(), nullptr) << "b's runtime value is not captured anywhere in the object model";
 }
 
 }  // namespace hlc

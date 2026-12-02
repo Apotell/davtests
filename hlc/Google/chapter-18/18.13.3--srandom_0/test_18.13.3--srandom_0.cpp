@@ -862,7 +862,7 @@ TEST_F(Srandom0Test, XIsRandSignedIntWithoutInitializer) {
   EXPECT_EQ(x->getRandType(), vpiRand) << "18.4.1: 'rand', not 'randc' (18.4.2)";
   EXPECT_EQ(x->getVisibility(), vpiPublicVis) << "8.18: 'x' has no 'local'/'protected' qualifier";
   EXPECT_FALSE(x->getConstantVariable()) << "8.19: 'x' has no 'const' qualifier";
-  EXPECT_EQ(x->getValue(), nullptr) << "'rand int x;' has no initializer";
+  EXPECT_EQ(x->getExpr(), nullptr) << "'rand int x;' has no initializer";
 }
 
 TEST_F(Srandom0Test, ClassAHasOneConstraintC) {
@@ -967,7 +967,7 @@ TEST_F(Srandom0Test, ObjIsClassAHandleInitializedWithNew) {
   const hldb::Variable *const obj = getProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getValue<hldb::MethodFuncCall>();
+  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -980,9 +980,9 @@ TEST_F(Srandom0Test, IntPropertiesAreSignedAndOnlySeedIsInitialized) {
     ExpectSignedInt(prop->getTypespec(), name);
   }
   for (std::string_view name : {"ret1", "ret2", "prev_x"}) {
-    EXPECT_EQ(getProperty(name)->getValue(), nullptr) << "'" << name << "' is declared with no initializer";
+    EXPECT_EQ(getProperty(name)->getExpr(), nullptr) << "'" << name << "' is declared with no initializer";
   }
-  const hldb::Constant *const seedInit = getProperty("seed")->getValue<hldb::Constant>();
+  const hldb::Constant *const seedInit = getProperty("seed")->getExpr<hldb::Constant>();
   ASSERT_NE(seedInit, nullptr) << "'seed = 20'";
   EXPECT_EQ(seedInit->getDecompile(), "20");
 }

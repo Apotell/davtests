@@ -110,11 +110,11 @@ TEST_F(CondOpSimTest, VariablesAAndBHaveDeclaredValuesCHasNone) {
   ASSERT_NE(a, nullptr);
   ASSERT_NE(b, nullptr);
   ASSERT_NE(c, nullptr);
-  ASSERT_NE(a->getValue<hldb::Constant>(), nullptr);
-  ASSERT_NE(b->getValue<hldb::Constant>(), nullptr);
-  EXPECT_EQ(a->getValue<hldb::Constant>()->getDecompile(), "12");
-  EXPECT_EQ(b->getValue<hldb::Constant>()->getDecompile(), "5");
-  EXPECT_EQ(c->getValue<hldb::Constant>(), nullptr);
+  ASSERT_NE(a->getExpr<hldb::Constant>(), nullptr);
+  ASSERT_NE(b->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(a->getExpr<hldb::Constant>()->getDecompile(), "12");
+  EXPECT_EQ(b->getExpr<hldb::Constant>()->getDecompile(), "5");
+  EXPECT_EQ(c->getExpr<hldb::Constant>(), nullptr);
 }
 
 // --- the ternary tree + its assertion --------------------------------------
@@ -201,8 +201,8 @@ TEST_F(CondOpSimTest, CEndsUpEqualToEleven) {
   // 'c' has none (it is assigned inside the initial block), so this is
   // null today -- there is no field anywhere that captures which branch
   // of the ternary was actually selected at runtime.
-  ASSERT_NE(c->getValue<hldb::Constant>(), nullptr) << "c's post-assignment runtime value is "
-                                                        "not captured anywhere in the object model";
+  ASSERT_NE(c->getExpr<hldb::Constant>(), nullptr) << "c's post-assignment runtime value is "
+                                                      "not captured anywhere in the object model";
 }
 
 }  // namespace hlc

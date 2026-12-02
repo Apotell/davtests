@@ -114,8 +114,8 @@ TEST_F(StringBitArraySimTest, ModuleHasNoNetsAndOneVariableA) {
   ASSERT_EQ(top->getVariables()->size(), 1u);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr) << "Variable 'a' not found";
-  EXPECT_EQ(a->getValue(), nullptr) << "'a' is declared bare; its value comes only from the "
-                                        "procedural assignment below";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'a' is declared bare; its value comes only from the "
+                                      "procedural assignment below";
 }
 
 TEST_F(StringBitArraySimTest, VariableAHasBitTypespecWithUnfoldedRangeEightTimesFourteenToOne) {
@@ -203,7 +203,7 @@ TEST_F(StringBitArraySimTest, AEndsUpEqualToTest) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const finalValue = a->getValue<hldb::Constant>();
+  const hldb::Constant *const finalValue = a->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "no field captures a's post-assignment runtime value";
   EXPECT_EQ(finalValue->getValue(), "Test");
 }

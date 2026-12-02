@@ -280,8 +280,8 @@ TEST_F(IfVirtualInterfaceTest, Declarations) {
 TEST_F(IfVirtualInterfaceTest, Initializer) {
   const hldb::Variable *const v2 = getVar(getTop(), "v2");
   ASSERT_NE(v2, nullptr);
-  ASSERT_NE(v2->getValue(), nullptr) << "v2 is initialized";
-  EXPECT_EQ(getBoundName(v2->getValue()), std::string_view("u_if"));
+  ASSERT_NE(v2->getExpr(), nullptr) << "v2 is initialized";
+  EXPECT_EQ(getBoundName(v2->getExpr()), std::string_view("u_if"));
 }
 
 // CHK1/CHK5: v1 = u_if; v1.a = 1'b1; vifs[0] = arr[0];

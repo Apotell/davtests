@@ -132,7 +132,7 @@ TEST_F(ArrayLocatorFindLastTest, VariableSInitialValueIsFourElemConcat) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const s = hldb::findByName<hldb::Variable>("s", top->getVariables());
   ASSERT_NE(s, nullptr);
-  const hldb::Operation *const concat = s->getValue<hldb::Operation>();
+  const hldb::Operation *const concat = s->getExpr<hldb::Operation>();
   ASSERT_NE(concat, nullptr);
   EXPECT_EQ(concat->getOpType(), vpiConcatOp);
   ASSERT_NE(concat->getOperands(), nullptr);
@@ -195,7 +195,7 @@ TEST_F(ArrayLocatorFindLastTest, VariableQsHasNoInitialValue) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const qs = hldb::findByName<hldb::Variable>("qs", top->getVariables());
   ASSERT_NE(qs, nullptr);
-  EXPECT_EQ(qs->getValue(), nullptr);
+  EXPECT_EQ(qs->getExpr(), nullptr);
 }
 
 // --- initial process: qs = s.find_last with (item == "hello") ----

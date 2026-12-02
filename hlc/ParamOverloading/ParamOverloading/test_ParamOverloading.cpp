@@ -350,8 +350,7 @@ TEST_F(ParamOverloadingTest, PrimSubregAIsIntCastOfResval) {
   EXPECT_NE(a->getTypespec()->getActual<hldb::IntTypespec>(), nullptr) << "'a' is declared 'int'";
   // Model convention: HLC keeps a variable's declaration initializer as its
   // value (vpiValue) rather than as vpiExpr, so both are read.
-  const hldb::Operation *const cast =
-      (a->getExpr() != nullptr) ? a->getExpr<hldb::Operation>() : any_cast<hldb::Operation>(a->getValue());
+  const hldb::Operation *const cast = a->getExpr<hldb::Operation>();
   ASSERT_NE(cast, nullptr) << "'a' is initialized with int'(RESVAL)";
   EXPECT_EQ(cast->getOpType(), vpiCastOp) << "6.24.1";
   ASSERT_NE(cast->getOperands(), nullptr);
@@ -428,8 +427,7 @@ TEST_F(ParamOverloadingTest, StagedRegInstantiatesSpecializationHoldingShadowDef
   // In the specialization, 'a' casts its own RESVAL.
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", staged->getVariables());
   ASSERT_NE(a, nullptr);
-  const hldb::Operation *const cast =
-      (a->getExpr() != nullptr) ? a->getExpr<hldb::Operation>() : any_cast<hldb::Operation>(a->getValue());
+  const hldb::Operation *const cast =a->getExpr<hldb::Operation>();
   ASSERT_NE(cast, nullptr);
   ASSERT_NE(cast->getOperands(), nullptr);
   ASSERT_EQ(cast->getOperands()->size(), 2u);

@@ -422,7 +422,7 @@ TEST_F(Arguments, ArrayaVariableHasNoInitialValue) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getVariables(), nullptr);
-  EXPECT_EQ(top->getVariables()->at(0)->getValue<hldb::Any>(), nullptr)
+  EXPECT_EQ(top->getVariables()->at(0)->getExpr(), nullptr)
       << "string arraya[int] is declared without an initializer";
 }
 

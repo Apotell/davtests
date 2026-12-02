@@ -307,7 +307,7 @@ TEST_F(FmonitorTest, VariableAIsUnsignedScalarLogic) {
   EXPECT_FALSE(ts->getSigned()) << "Sec 6.8: 'logic' with no 'signed' keyword defaults to unsigned";
   EXPECT_TRUE(ts->getRanges() == nullptr || ts->getRanges()->empty())
       << "'logic a;' declares no '[msb:lsb]' -- it is an implicit scalar bit";
-  EXPECT_EQ(a->getValue(), nullptr) << "'logic a;' is declared with no '=' initializer";
+  EXPECT_EQ(a->getExpr(), nullptr) << "'logic a;' is declared with no '=' initializer";
 }
 
 // Sec 6.11.1: "int" is a 2-state 32-bit signed integer type.
@@ -318,7 +318,7 @@ TEST_F(FmonitorTest, VariableFdIsSignedIntWithNoInitializer) {
   const hldb::IntTypespec *const ts = fd->getTypespec<hldb::RefTypespec>()->getActual<hldb::IntTypespec>();
   ASSERT_NE(ts, nullptr) << "'int fd;' must resolve to an IntTypespec";
   EXPECT_TRUE(ts->getSigned()) << "IEEE 1800-2023 Sec 6.11.1: 'int' is a signed type";
-  EXPECT_EQ(fd->getValue(), nullptr) << "'int fd;' is declared with no '=' initializer";
+  EXPECT_EQ(fd->getExpr(), nullptr) << "'int fd;' is declared with no '=' initializer";
 }
 
 // Sec 6.16 for the type, Sec 5.9 for the literal's width. "str" is the only
@@ -331,7 +331,7 @@ TEST_F(FmonitorTest, VariableStrIsStringInitializedToAbc) {
   EXPECT_NE(str->getTypespec<hldb::RefTypespec>()->getActual<hldb::StringTypespec>(), nullptr)
       << "'string str' must resolve to a StringTypespec (IEEE 1800-2023 Sec 6.16)";
 
-  const hldb::Constant *const init = str->getValue<hldb::Constant>();
+  const hldb::Constant *const init = str->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "'string str = \"abc\";' carries a declaration-time initializer";
   EXPECT_EQ(init->getConstType(), vpiStringConst);
   EXPECT_EQ(init->getValue(), "abc");

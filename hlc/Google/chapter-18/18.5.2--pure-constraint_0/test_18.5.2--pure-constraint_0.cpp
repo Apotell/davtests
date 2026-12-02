@@ -137,7 +137,7 @@ TEST_F(PureConstraint0Test, ConcreteDerivedClassExtendsAbstractBase) {
   const hldb::Variable *const b2 = findVariable(a2, "b2");
   ASSERT_NE(b2, nullptr) << "'b2' not found in 'a2'";
   EXPECT_EQ(b2->getRandType(), vpiRand) << "'b2' is declared 'rand'";
-  EXPECT_EQ(b2->getValue(), nullptr) << "'b2' has no declaration initializer";
+  EXPECT_EQ(b2->getExpr(), nullptr) << "'b2' has no declaration initializer";
   const hldb::RefTypespec *const rt = b2->getTypespec();
   ASSERT_NE(rt, nullptr);
   ASSERT_NE(rt->getActual(), nullptr);

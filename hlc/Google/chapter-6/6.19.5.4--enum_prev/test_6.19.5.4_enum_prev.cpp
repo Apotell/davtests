@@ -126,7 +126,7 @@ TEST_F(EnumPrevTest, ValVariableDeclaredWithInitB) {
   ASSERT_NE(val, nullptr);
   EXPECT_EQ(val->getName(), std::string_view("val"));
   EXPECT_NE(val->getTypespec()->getActual<hldb::TypedefTypespec>(), nullptr);
-  const hldb::RefObj *const initVal = val->getValue<hldb::RefObj>();
+  const hldb::RefObj *const initVal = val->getExpr<hldb::RefObj>();
   ASSERT_NE(initVal, nullptr) << "val inline initializer should be RefObj -> EnumConst";
   EXPECT_EQ(initVal->getName(), std::string_view("b")) << "prev() test uses 'b' as the initial value (not 'a')";
   EXPECT_NE(initVal->getActual<hldb::EnumConst>(), nullptr);
