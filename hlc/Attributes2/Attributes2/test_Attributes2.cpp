@@ -360,6 +360,14 @@ TEST_F(Attributes2, UnresolvedNamesAreReported) {
       << "the bind target scope must be a module or interface (IEEE 1800-2023 23.11, A.1.4)";
 }
 
+// HLC notes each design element it compiles: checkers, interfaces, programs and UDPs.
+TEST_F(Attributes2, ReportsCompileProgress) {
+  EXPECT_NE(findEvent(EventType::CompCompileChecker, "Attributes2_checker", 123, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::CompCompileInterface, "Attributes2_iface_nonansi", 87, 1), nullptr);
+  EXPECT_NE(findEvent(EventType::CompCompileProgram, "Attributes2_nested_program", 107, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::CompCompileUdp, "Attributes2_udp_nonansi", 62, 43), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

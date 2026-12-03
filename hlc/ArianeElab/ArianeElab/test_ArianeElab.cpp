@@ -383,6 +383,11 @@ TEST_F(ArianeElabTest, UnresolvedNamesAreReported) {
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
 }
 
+// HLC notes each generate block it compiles.
+TEST_F(ArianeElabTest, ReportsCompileProgress) {
+  EXPECT_NE(findEvent(EventType::CompCompileGenerateBlock, "gen_nanbox_check", 1971, 64), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {
