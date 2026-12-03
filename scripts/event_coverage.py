@@ -1049,6 +1049,24 @@ def _link_cpp(test_dirpath: Path, tests: dict[str, TestCase]):
   return links
 
 
+def _fixture_targets(cpp: Path, tests: dict[str, TestCase]) -> dict[str, str]:
+  """Fixture name -> test id, for a cpp that compiles several .hlc files from separate fixtures (one
+  fixture per test, as in CmdArgs/test_CmdArgs.cpp). Each .hlc literal belongs to the class declared
+  last before it. A fixture naming more than one .hlc is left out, so its assertions keep every target."""
+  by_hlc = {t.hlc_filepath.resolve(): t for t in tests.values()}
+  text = cpp.read_text(encoding='utf-8', errors='replace')
+  owners = defaultdict(set)
+  fixture = None
+  for m in re.finditer(r'\bclass\s+(\w+)\b|"([^"]+\.hlc)"', text):
+    if m.group(1):
+      fixture = m.group(1)
+    elif fixture:
+      test = by_hlc.get((cpp.parent / m.group(2)).resolve())
+      if test:
+        owners[fixture].add(test.test_id)
+  return {f: next(iter(ids)) for f, ids in owners.items() if len(ids) == 1}
+
+
 # --------------------------------------------------------------------------------------------------
 # Join
 # --------------------------------------------------------------------------------------------------
@@ -1618,6 +1636,10 @@ def _build_summary(mode, log_dirpath, codes, tests, stats, reports_by_test, asse
   assertions = [a for as_ in assertions_by_test.values() for a in as_]
   by_status = lambda items: defaultdict(int, ((st, sum(1 for x in items if x.status == st)) for st in {x.status for x in items}))
   ms, ns, ast = by_status(main), by_status(notes), by_status(assertions)
+  # The events a cpp can check: those of tests that have one. The overall row also counts tests
+  # without a cpp, which no assertion can reach.
+  main_with_cpp = [r for r in main if (r.test_id in tests) and tests[r.test_id].cpp_filepaths]
+  checked_with_cpp = sum(1 for r in main_with_cpp if r.status == 'Checked')
 
   with_cpp = sum(1 for t in tests.values() if t.cpp_filepaths)
   no_cpp_reporting = sum(1 for t in tests.values()
@@ -1680,6 +1702,7 @@ def _build_summary(mode, log_dirpath, codes, tests, stats, reports_by_test, asse
   for test in tests.values():
     statuses[_test_status(test, reports_by_test, assertions_by_test, missing_logs)[0]] += 1
   reporting = sum(statuses[s_] for s_ in ('All checked', 'Partly checked', 'Not checked', 'No cpp', 'Problem'))
+  reporting_with_cpp = reporting - statuses['No cpp']
   exercised = len(codes) - buckets['Dead']
 
   bucket_names = ['Checked', 'Not checked', 'Pending', 'Dead']
@@ -1723,8 +1746,12 @@ def _build_summary(mode, log_dirpath, codes, tests, stats, reports_by_test, asse
     '|---|---:|---:|',
     f'| Events reported across all HLC log files, checked by CPP | {num(ms["Checked"])} / {num(len(main))} | '
     f'{_pct(ms["Checked"], len(main))} |',
+    f'| Events of tests with a test_*.cpp, checked by that CPP | {num(checked_with_cpp)} / '
+    f'{num(len(main_with_cpp))} | {_pct(checked_with_cpp, len(main_with_cpp))} |',
     f'| Tests whose every logged event is confirmed by their CPP test | {num(statuses["All checked"])} / '
     f'{num(reporting)} | {_pct(statuses["All checked"], reporting)} |',
+    f'| Tests with a test_*.cpp whose every logged event it confirms | {num(statuses["All checked"])} / '
+    f'{num(reporting_with_cpp)} | {_pct(statuses["All checked"], reporting_with_cpp)} |',
     '',
   ] + _build_cpp_split(tests, reports_by_test, _shown_severities(codes)) + [
     '<details><summary><b>Event codes by compiler stage</b></summary>', '',
@@ -1906,9 +1933,11 @@ def _main():
   with multiprocessing.Pool(max(1, args.jobs)) as pool:
     for test_id, reports, coverage in pool.imap_unordered(_parse_log, log_jobs, chunksize=16):
       # A severity whose codes are all ignored (SNT) is dropped too, so an unknown code of that
-      # severity (an old-format log) does not slip through.
+      # severity (an old-format log) does not slip through. INF is kept only so an assertion on an
+      # INF event can match; no count includes it.
       reports_by_test[test_id] = [r for r in reports if r.code not in ignored
-                                  and (r.severity in shown_severities or r.severity in _note_severities)]
+                                  and (r.severity in shown_severities or r.severity in _note_severities
+                                       or r.severity in _info_severities)]
       if coverage is not None:
         coverage_by_test[test_id] = coverage
     print(f'Logs parsed: {len(reports_by_test)}', flush=True)
@@ -1916,8 +1945,10 @@ def _main():
     aid = 0
     for targets, cpp, items, bad in pool.imap_unordered(_scan_cpp, cpp_jobs, chunksize=8):
       unparsed.extend(bad)
+      owner_by_fixture = _fixture_targets(Path(cpp), tests) if len(targets) > 1 else {}
       for item in _drop_ignored(items, ignored):
-        for test_id in targets:
+        owner = owner_by_fixture.get(item['test_name'].split('.', 1)[0])
+        for test_id in ([owner] if owner in targets else targets):
           aid += 1
           assertions_by_test[test_id].append(Assertion(
             aid=aid, test_id=test_id, cpp_filepath=cpp, cpp_line=item['cpp_line'], test_name=item['test_name'],

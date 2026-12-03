@@ -235,7 +235,7 @@ TEST_F(CompilerDirectiveDefaultsTest, BeginKeywordsValue) {
   EXPECT_EQ(v->getValue(), "1800-2017");
 }
 
-// HLC warns on every program declaration (CompProgramObsoleteUsage). This is a tool message,
+// HLC reports a note on every program declaration (CompProgramObsoleteUsage). It is a tool message,
 // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
 TEST_F(CompilerDirectiveDefaultsTest, ProgramReportsObsoleteUsage) {
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "prg", 18, 9), nullptr)

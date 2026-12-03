@@ -315,6 +315,16 @@ TEST_F(ParamBitSelectTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
 }
 
+TEST_F(ParamBitSelectTest, UnelaboratedModelReportsEveryGenerateBranch) {
+  // Which generate branch is taken is decided at elaboration (IEEE 1800-2023 27.5). A design that
+  // is not elaborated holds every branch, so each one's names are looked up and reported. In an
+  // elaborated design only the selected branch is instantiated, and these reports are not expected.
+  if (!m_design->getElaborated()) {
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "BAD", 15, 8), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+  }
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

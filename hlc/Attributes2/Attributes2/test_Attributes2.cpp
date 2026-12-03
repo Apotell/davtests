@@ -344,7 +344,7 @@ TEST_F(Attributes2, ArrayManipulationCall) {
 // a FuncCall.
 TEST_F(Attributes2, SubroutineCall) { expectAttributeParentedTo<hldb::FuncCall>("a_subroutine_call"); }
 
-// HLC warns on every program declaration (CompProgramObsoleteUsage). This is a tool message,
+// HLC reports a note on every program declaration (CompProgramObsoleteUsage). It is a tool message,
 // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
 TEST_F(Attributes2, ProgramsReportObsoleteUsage) {
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "Attributes2_nested_program", 107, 11), nullptr)
