@@ -168,12 +168,7 @@ AST_DEBUG_END
 [INF:CP5804] $Source01/dut.sv:12:1: Compile module "top3".
 [WRN:PA5506] $Source01/dut.sv:12:1: No timescale set for "top3".
 [NTE:EL6904] $Source01/dut.sv:12:1: Top level module "top3".
-[WRN:DV8514] $Source01/dut.sv:21:42: Failed to bind "mie".
-[WRN:DV8514] $Source01/dut.sv:22:43: Failed to bind "mpie".
-[WRN:DV8514] $Source01/dut.sv:23:43: Failed to bind "mpp".
 [WRN:DV8514] $Source01/dut.sv:23:49: Failed to bind "PRIV_LVL_U".
-[WRN:DV8514] $Source01/dut.sv:24:43: Failed to bind "mprv".
-[WRN:DV8514] $Source01/dut.sv:25:43: Failed to bind "tw".
 [ERR:DL2510] $Source01/dut.sv:17:5: Unknown or undefined type "priv_lvl_e".
 [ERR:CP5828] $Source01/dut.sv:23:49: Undefined variable "PRIV_LVL_U".
 ====== HLDB =======
@@ -318,6 +313,7 @@ Design name:unnamed:
                   vpiParent: TaggedPattern
                   vpiName: mie
                   vpiFullName: top3.MSTATUS_RST_VAL.mie
+                  vpiActual: TypespecMember name:mie
                 vpiPattern Constant start:21:48 end:21:52:
                   vpiParent: TaggedPattern
                   vpiConstType: binary (3)
@@ -334,6 +330,7 @@ Design name:unnamed:
                   vpiParent: TaggedPattern
                   vpiName: mpie
                   vpiFullName: top3.MSTATUS_RST_VAL.mpie
+                  vpiActual: TypespecMember name:mpie
                 vpiPattern Constant start:22:49 end:22:53:
                   vpiParent: TaggedPattern
                   vpiConstType: binary (3)
@@ -350,6 +347,7 @@ Design name:unnamed:
                   vpiParent: TaggedPattern
                   vpiName: mpp
                   vpiFullName: top3.MSTATUS_RST_VAL.mpp
+                  vpiActual: TypespecMember name:mpp
                 vpiPattern RefObj name:PRIV_LVL_U start:23:49 end:23:59:
                   vpiParent: TaggedPattern
                   vpiName: PRIV_LVL_U
@@ -360,6 +358,7 @@ Design name:unnamed:
                   vpiParent: TaggedPattern
                   vpiName: mprv
                   vpiFullName: top3.MSTATUS_RST_VAL.mprv
+                  vpiActual: TypespecMember name:mprv
                 vpiPattern Constant start:24:49 end:24:53:
                   vpiParent: TaggedPattern
                   vpiConstType: binary (3)
@@ -376,6 +375,7 @@ Design name:unnamed:
                   vpiParent: TaggedPattern
                   vpiName: tw
                   vpiFullName: top3.MSTATUS_RST_VAL.tw
+                  vpiActual: TypespecMember name:tw
                 vpiPattern Constant start:25:49 end:25:53:
                   vpiParent: TaggedPattern
                   vpiConstType: binary (3)
@@ -386,20 +386,7 @@ Design name:unnamed:
                     vpiParent: Constant
                     vpiFullName: top3.MSTATUS_RST_VAL
                     vpiActual: BitTypespec
-      vpiTypespec (5 items):
-        ImportTypespec name:pack start:13:8 end:13:15:
-          vpiParent: Module name:top3
-          vpiName Identifier name:pack start:13:8 end:13:12:
-          vpiImportTypespecItem Constant start:13:14 end:13:15:
-            vpiParent: ImportTypespec name:pack
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: top3.pack
-              vpiActual: StringTypespec
+      vpiTypespec (4 items):
         LogicTypespec:
           vpiParent: Module name:top3
           vpiScalar: true
@@ -413,6 +400,11 @@ Design name:unnamed:
           vpiTypedef: Typedef name:status_t
         BitTypespec:
           vpiParent: Module name:top3
+      vpiPackageImport (1 items):
+        PackageImport name:pack start:13:8 end:13:15:
+          vpiParent: Module name:top3
+          vpiName Identifier name:pack start:13:8 end:13:12:
+          vpiImportItem Identifier name:* start:13:14 end:13:15:
       vpiDefName: top3
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -431,14 +423,12 @@ Design name:unnamed:
           vpiParent: Module name:top3
           vpiPortType: port (44)
           vpiDirection: no direction (5)
-  vpiTypespec (2 items):
+  vpiTypespec (1 items):
     ModuleTypespec name:top3:
       vpiParent: Design name:unnamed
       vpiName Identifier name:top3 start:12:8 end:12:12:
       vpiDefName: top3
       vpiModule: Module name:top3
-    StringTypespec:
-      vpiParent: Design name:unnamed
   vpiLibrary (1 items):
     Library name:work:
       vpiParent: Design name:unnamed
@@ -447,7 +437,7 @@ Design name:unnamed:
 [  FATAL] : 0
 [ SYNTAX] : 0
 [  ERROR] : 2
-[WARNING] : 8
+[WARNING] : 3
 [   NOTE] : 1
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
@@ -491,7 +481,7 @@ COMMAND: ${HLC_DIR}/regression/BadScope/BadScope/design.hldb ${HLC_DIR}/regressi
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                              71      71       0         0
+Others                              69      69       0         0
 ----------------------------------------------------------------
-                                    71      71       0         0
+                                    69      69       0         0
 ===================== END REDUCTION RESULT =====================

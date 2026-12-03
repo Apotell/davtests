@@ -462,20 +462,7 @@ Design name:unnamed:
                         vpiParent: Constant
                         vpiFullName: otp_ctrl_part_pkg::PartInfo
                         vpiActual: IntTypespec
-      vpiTypespec (4 items):
-        ImportTypespec name:otp_ctrl_pkg start:10:10 end:10:25:
-          vpiParent: Package name:otp_ctrl_part_pkg
-          vpiName Identifier name:otp_ctrl_pkg start:10:10 end:10:22:
-          vpiImportTypespecItem Constant start:10:24 end:10:25:
-            vpiParent: ImportTypespec name:otp_ctrl_pkg
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: otp_ctrl_part_pkg::otp_ctrl_pkg
-              vpiActual: StringTypespec
+      vpiTypespec (3 items):
         ArrayTypespec:
           vpiParent: Package name:otp_ctrl_part_pkg
           vpiArrayType: static (1)
@@ -503,6 +490,11 @@ Design name:unnamed:
           vpiName Identifier name:part_idx_e start:25:5 end:25:15:
           vpiTypedefKind: enum (2)
           vpiTypedef: Typedef name:part_idx_e
+      vpiPackageImport (1 items):
+        PackageImport name:otp_ctrl_pkg start:10:10 end:10:25:
+          vpiParent: Package name:otp_ctrl_part_pkg
+          vpiName Identifier name:otp_ctrl_pkg start:10:10 end:10:22:
+          vpiImportItem Identifier name:* start:10:24 end:10:25:
       vpiDefName: otp_ctrl_part_pkg
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -598,20 +590,7 @@ Design name:unnamed:
                   vpiParent: Constant
                   vpiFullName: otp_ctrl_lci #(.Info()).NumLcOtpWords
                   vpiActual: IntTypespec
-      vpiTypespec (2 items):
-        ImportTypespec name:otp_ctrl_pkg start:30:10 end:30:25:
-          vpiParent: Module name:otp_ctrl_lci #(.Info())
-          vpiName Identifier name:otp_ctrl_pkg start:30:10 end:30:22:
-          vpiImportTypespecItem Constant start:30:24 end:30:25:
-            vpiParent: ImportTypespec name:otp_ctrl_pkg
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: otp_ctrl_lci #(.Info()).otp_ctrl_pkg
-              vpiActual: StringTypespec
+      vpiTypespec (1 items):
         LogicTypespec:
           vpiParent: Module name:otp_ctrl_lci #(.Info())
           vpiRange (1 items):
@@ -647,6 +626,11 @@ Design name:unnamed:
                   vpiFullName: otp_ctrl_lci #(.Info())
                   vpiActual: IntTypespec
           vpiVector: true
+      vpiPackageImport (1 items):
+        PackageImport name:otp_ctrl_pkg start:30:10 end:30:25:
+          vpiParent: Module name:otp_ctrl_lci #(.Info())
+          vpiName Identifier name:otp_ctrl_pkg start:30:10 end:30:22:
+          vpiImportItem Identifier name:* start:30:24 end:30:25:
       vpiDefName: otp_ctrl_lci
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -669,21 +653,13 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:top start:43:8 end:43:11:
       vpiFullName: top
-      vpiTypespec (2 items):
-        ImportTypespec name:otp_ctrl_part_pkg start:44:10 end:44:30:
+      vpiTypespec (1 items):
+        ModuleTypespec name:otp_ctrl_lci #(.Info(PartInfo[LifeCycleIdx])):
+      vpiPackageImport (1 items):
+        PackageImport name:otp_ctrl_part_pkg start:44:10 end:44:30:
           vpiParent: Module name:top
           vpiName Identifier name:otp_ctrl_part_pkg start:44:10 end:44:27:
-          vpiImportTypespecItem Constant start:44:29 end:44:30:
-            vpiParent: ImportTypespec name:otp_ctrl_part_pkg
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: top.otp_ctrl_part_pkg
-              vpiActual: StringTypespec
-        ModuleTypespec name:otp_ctrl_lci #(.Info(PartInfo[LifeCycleIdx])):
+          vpiImportItem Identifier name:* start:44:29 end:44:30:
       vpiDefName: top
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -715,8 +691,6 @@ Design name:unnamed:
     IntTypespec:
       vpiParent: Design name:unnamed
       vpiSigned: true
-    StringTypespec:
-      vpiParent: Design name:unnamed
     ModuleTypespec name:otp_ctrl_lci:
       vpiParent: Design name:unnamed
       vpiName Identifier name:otp_ctrl_lci start:29:8 end:29:20:
@@ -728,6 +702,8 @@ Design name:unnamed:
       vpiDefName: top
       vpiModule: Module name:top
     VoidTypespec:
+      vpiParent: Design name:unnamed
+    StringTypespec:
       vpiParent: Design name:unnamed
     LongIntTypespec:
       vpiParent: Design name:unnamed
@@ -820,13 +796,13 @@ COMMAND: ${HLC_DIR}/regression/ParamArray/ParamArray/design.hldb ${HLC_DIR}/regr
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
-Constant                            26      27       1         0
+Constant                            23      24       1         0
 LongIntTypespec                      1       2       1         0
 Operation                            7       6       0         1
 RefObj                              14      13       0         1
-RefTypespec                        661     662       1         0
+RefTypespec                        658     659       1         0
 ----------------------------------------------------------------
-Others                            1348    1348       0         0
+Others                            1351    1351       0         0
 ----------------------------------------------------------------
-                                  2057    2058       3         2
+                                  2054    2055       3         2
 ===================== END REDUCTION RESULT =====================

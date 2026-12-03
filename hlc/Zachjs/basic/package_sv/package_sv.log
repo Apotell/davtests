@@ -1132,33 +1132,11 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:E start:18:9 end:18:10:
       vpiFullName: E
-      vpiTypespec (2 items):
-        ImportTypespec name:D start:19:12 end:19:16:
+      vpiPackageImport (1 items):
+        PackageImport name:D start:19:12 end:19:16:
           vpiParent: Package name:E
           vpiName Identifier name:D start:19:12 end:19:13:
-          vpiImportTypespecItem Constant start:19:15 end:19:16:
-            vpiParent: ImportTypespec name:D
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: E::D
-              vpiActual: StringTypespec
-        ImportTypespec name:D start:20:12 end:20:16:
-          vpiParent: Package name:E
-          vpiName Identifier name:D start:20:12 end:20:13:
-          vpiImportTypespecItem Constant start:20:15 end:20:16:
-            vpiParent: ImportTypespec name:D
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: E::D
-              vpiActual: StringTypespec
+          vpiImportItem Identifier name:* start:19:15 end:19:16:
       vpiDefName: E
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/basic/package.sv"
@@ -1172,6 +1150,11 @@ Design name:unnamed:
         vpiActual: Library name:work
       vpiCell: E
       vpiUnit: Unit
+      vpiPackageExport (1 items):
+        PackageExport name:D start:20:12 end:20:16:
+          vpiParent: Package name:E
+          vpiName Identifier name:D start:20:12 end:20:13:
+          vpiImportItem Identifier name:* start:20:15 end:20:16:
     Package name:F file:$Source01/basic/package.sv start:22:1 end:25:11:
       vpiParent: Design name:unnamed
       vpiName Identifier name:F start:22:9 end:22:10:
@@ -1269,49 +1252,23 @@ Design name:unnamed:
                   vpiParent: Constant
                   vpiFullName: top.PIZZAZZ
                   vpiActual: IntTypespec
-      vpiTypespec (4 items):
-        ImportTypespec name:A start:27:12 end:27:18:
-          vpiParent: Module name:top
-          vpiName Identifier name:A start:27:12 end:27:13:
-          vpiImportTypespecItem Constant start:27:15 end:27:18:
-            vpiParent: ImportTypespec name:A
-            vpiConstType: string (6)
-            vpiSize: 24
-            vpiDecompile: FOO
-            vpiValue: FOO
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: top.A
-              vpiActual: StringTypespec
-        ImportTypespec name:B start:28:12 end:28:18:
-          vpiParent: Module name:top
-          vpiName Identifier name:B start:28:12 end:28:13:
-          vpiImportTypespecItem Constant start:28:15 end:28:18:
-            vpiParent: ImportTypespec name:B
-            vpiConstType: string (6)
-            vpiSize: 24
-            vpiDecompile: BAR
-            vpiValue: BAR
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: top.B
-              vpiActual: StringTypespec
-        ImportTypespec name:F start:41:12 end:41:16:
-          vpiParent: Module name:top
-          vpiName Identifier name:F start:41:12 end:41:13:
-          vpiImportTypespecItem Constant start:41:15 end:41:16:
-            vpiParent: ImportTypespec name:F
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: top.F
-              vpiActual: StringTypespec
+      vpiTypespec (1 items):
         LogicTypespec:
           vpiParent: Module name:top
           vpiScalar: true
+      vpiPackageImport (3 items):
+        PackageImport name:A start:27:12 end:27:18:
+          vpiParent: Module name:top
+          vpiName Identifier name:A start:27:12 end:27:13:
+          vpiImportItem Identifier name:FOO start:27:15 end:27:18:
+        PackageImport name:B start:28:12 end:28:18:
+          vpiParent: Module name:top
+          vpiName Identifier name:B start:28:12 end:28:13:
+          vpiImportItem Identifier name:BAR start:28:15 end:28:18:
+        PackageImport name:F start:41:12 end:41:16:
+          vpiParent: Module name:top
+          vpiName Identifier name:F start:41:12 end:41:13:
+          vpiImportItem Identifier name:* start:41:15 end:41:16:
       vpiDefName: top
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/basic/package.sv"
@@ -2045,13 +2002,13 @@ Design name:unnamed:
     IntTypespec:
       vpiParent: Design name:unnamed
       vpiSigned: true
-    StringTypespec:
-      vpiParent: Design name:unnamed
     ModuleTypespec name:top:
       vpiParent: Design name:unnamed
       vpiName Identifier name:top start:26:8 end:26:11:
       vpiDefName: top
       vpiModule: Module name:top
+    StringTypespec:
+      vpiParent: Design name:unnamed
   vpiLibrary (1 items):
     Library name:work:
       vpiParent: Design name:unnamed
@@ -2103,11 +2060,11 @@ COMMAND: ${HLC_DIR}/regression/Zachjs/basic/package_sv/design.hldb ${HLC_DIR}/re
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
-Constant                            36      36       6         6
+Constant                            31      31       6         6
 Operation                            8       2       0         6
-RefTypespec                         52      52       6         6
+RefTypespec                         47      47       6         6
 ----------------------------------------------------------------
-Others                             221     221       0         0
+Others                             226     226       0         0
 ----------------------------------------------------------------
-                                   317     311      12        18
+                                   312     306      12        18
 ===================== END REDUCTION RESULT =====================

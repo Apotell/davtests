@@ -364,7 +364,7 @@ Design name:unnamed:
             vpiName: test_t
             vpiFullName: t.b.test_t
             vpiActual: TypedefTypespec name:test_t
-      vpiTypespec (3 items):
+      vpiTypespec (2 items):
         LogicTypespec:
           vpiParent: Module name:t
           vpiRange (1 items):
@@ -391,20 +391,12 @@ Design name:unnamed:
                   vpiFullName: t
                   vpiActual: IntTypespec
           vpiVector: true
-        ImportTypespec name:tt_pkg start:17:11 end:17:20:
+        ModuleTypespec name:tt_buf #(.T_t(test_t)):
+      vpiPackageImport (1 items):
+        PackageImport name:tt_pkg start:17:11 end:17:20:
           vpiParent: Module name:t
           vpiName Identifier name:tt_pkg start:17:11 end:17:17:
-          vpiImportTypespecItem Constant start:17:19 end:17:20:
-            vpiParent: ImportTypespec name:tt_pkg
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: t.tt_pkg
-              vpiActual: StringTypespec
-        ModuleTypespec name:tt_buf #(.T_t(test_t)):
+          vpiImportItem Identifier name:* start:17:19 end:17:20:
       vpiDefName: t
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/t_param_type2.v"
@@ -768,7 +760,7 @@ Design name:unnamed:
             vpiActual: Net name:i
       vpiIsSpecialization: true
       vpiSpecializedFrom: Module name:tt_buf #(.T_t(logic [0:0]))
-  vpiTypespec (5 items):
+  vpiTypespec (4 items):
     IntTypespec:
       vpiParent: Design name:unnamed
       vpiSigned: true
@@ -777,8 +769,6 @@ Design name:unnamed:
       vpiName Identifier name:t start:10:8 end:10:9:
       vpiDefName: t
       vpiModule: Module name:t
-    StringTypespec:
-      vpiParent: Design name:unnamed
     ModuleTypespec name:tt_buf:
       vpiParent: Design name:unnamed
       vpiName Identifier name:tt_buf start:31:8 end:31:14:
@@ -855,7 +845,7 @@ COMMAND: ${HLC_DIR}/regression/Verilator/t_param_type2/design.hldb ${HLC_DIR}/re
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                             124     124       0         0
+Others                             122     122       0         0
 ----------------------------------------------------------------
-                                   124     124       0         0
+                                   122     122       0         0
 ===================== END REDUCTION RESULT =====================
