@@ -768,20 +768,11 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:foo start:35:8 end:35:11:
       vpiFullName: foo
-      vpiTypespec (1 items):
-        ImportTypespec name:pkg start:36:8 end:36:14:
+      vpiPackageImport (1 items):
+        PackageImport name:pkg start:36:8 end:36:14:
           vpiParent: Module name:foo
           vpiName Identifier name:pkg start:36:8 end:36:11:
-          vpiImportTypespecItem Constant start:36:13 end:36:14:
-            vpiParent: ImportTypespec name:pkg
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: foo.pkg
-              vpiActual: StringTypespec
+          vpiImportItem Identifier name:* start:36:13 end:36:14:
       vpiDefName: foo
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -827,21 +818,13 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:top start:40:8 end:40:11:
       vpiFullName: top
-      vpiTypespec (2 items):
-        ImportTypespec name:pkg start:41:8 end:41:14:
+      vpiTypespec (1 items):
+        ModuleTypespec name:foo:
+      vpiPackageImport (1 items):
+        PackageImport name:pkg start:41:8 end:41:14:
           vpiParent: Module name:top
           vpiName Identifier name:pkg start:41:8 end:41:11:
-          vpiImportTypespecItem Constant start:41:13 end:41:14:
-            vpiParent: ImportTypespec name:pkg
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: top.pkg
-              vpiActual: StringTypespec
-        ModuleTypespec name:foo:
+          vpiImportItem Identifier name:* start:41:13 end:41:14:
       vpiDefName: top
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -883,7 +866,7 @@ Design name:unnamed:
                 vpiName: HwDataAttr
                 vpiFullName: top.f.HwDataAttr
                 vpiActual: Parameter name:HwDataAttr
-  vpiTypespec (5 items):
+  vpiTypespec (4 items):
     IntTypespec:
       vpiParent: Design name:unnamed
       vpiSigned: true
@@ -894,8 +877,6 @@ Design name:unnamed:
       vpiName Identifier name:foo start:35:8 end:35:11:
       vpiDefName: foo
       vpiModule: Module name:foo
-    StringTypespec:
-      vpiParent: Design name:unnamed
     ModuleTypespec name:top:
       vpiParent: Design name:unnamed
       vpiName Identifier name:top start:40:8 end:40:11:
@@ -952,12 +933,12 @@ COMMAND: ${HLC_DIR}/regression/AssignmentPatternInAssignmentPattern/AssignmentPa
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
-Constant                            12      12       1         1
+Constant                            10      10       1         1
 Operation                            3       2       0         1
 RefObj                              19      18       0         1
-RefTypespec                         31      31       1         1
+RefTypespec                         29      29       1         1
 ----------------------------------------------------------------
-Others                              81      81       0         0
+Others                              82      82       0         0
 ----------------------------------------------------------------
-                                   146     144       2         4
+                                   143     141       2         4
 ===================== END REDUCTION RESULT =====================

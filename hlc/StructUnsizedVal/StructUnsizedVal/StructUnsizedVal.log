@@ -576,21 +576,13 @@ Design name:unnamed:
             vpiName: InitDefault
             vpiFullName: dut #(.Init(InitDefault)).Init.InitDefault
             vpiActual: Parameter name:InitDefault
-      vpiTypespec (2 items):
-        ImportTypespec name:pkg start:17:19 end:17:25:
+      vpiTypespec (1 items):
+        ModuleTypespec name:foo #(.ResetValue(Init.key)):
+      vpiPackageImport (1 items):
+        PackageImport name:pkg start:17:19 end:17:25:
           vpiParent: Module name:dut #(.Init(InitDefault))
           vpiName Identifier name:pkg start:17:19 end:17:22:
-          vpiImportTypespecItem Constant start:17:24 end:17:25:
-            vpiParent: ImportTypespec name:pkg
-            vpiConstType: string (6)
-            vpiSize: 8
-            vpiDecompile: "*"
-            vpiValue: "*"
-            vpiTypespec RefTypespec:
-              vpiParent: Constant
-              vpiFullName: dut #(.Init(InitDefault)).pkg
-              vpiActual: StringTypespec
-        ModuleTypespec name:foo #(.ResetValue(Init.key)):
+          vpiImportItem Identifier name:* start:17:24 end:17:25:
       vpiDefName: dut
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -651,7 +643,7 @@ Design name:unnamed:
             vpiName: dut
             vpiFullName: top.d.dut
             vpiActual: ModuleTypespec name:dut
-  vpiTypespec (8 items):
+  vpiTypespec (7 items):
     IntTypespec:
       vpiParent: Design name:unnamed
       vpiSigned: true
@@ -670,8 +662,6 @@ Design name:unnamed:
       vpiName Identifier name:dut start:17:8 end:17:11:
       vpiDefName: dut
       vpiModule: Module name:dut #(.Init(InitDefault))
-    StringTypespec:
-      vpiParent: Design name:unnamed
     ModuleTypespec name:top:
       vpiParent: Design name:unnamed
       vpiName Identifier name:top start:21:8 end:21:11:
@@ -777,12 +767,12 @@ COMMAND: ${HLC_DIR}/regression/StructUnsizedVal/StructUnsizedVal/design.hldb ${H
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
-Constant                            11      11       1         1
+Constant                            10      10       1         1
 Operation                            1       0       0         1
 RefObj                              13      12       0         1
-RefTypespec                         22      22       1         1
+RefTypespec                         21      21       1         1
 ----------------------------------------------------------------
 Others                              64      64       0         0
 ----------------------------------------------------------------
-                                   111     109       2         4
+                                   109     107       2         4
 ===================== END REDUCTION RESULT =====================
