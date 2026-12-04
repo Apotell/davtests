@@ -119,10 +119,9 @@
 //     getMethod() check of MyClassHasOutOfBlockSubrBody fails.
 //   - Array size not computed: on both the prototype's and the body's
 //     argument x, the unpacked dimension '[N]' (N = 2) has
-//     Range::getSize() == 0 instead of 2 (7.4.2). The element type, bool,
-//     and N's own value (2) are modeled correctly. This model is not
-//     elaborated, and no other test in the suite asserts Range::getSize(),
-//     so the size may only be filled in at elaboration; the check is kept
+//     no size of 2 (7.4.2). The element type, bool, and N's own value (2)
+//     are modeled correctly. The size is checked through
+//     hldb::getExtents() on the elaborated model only; the check is kept
 //     because 6.20/7.4.2 fix N = 2 at compile time. The size checks of
 //     MyClassHasOneExternVoidFunctionPrototype and
 //     MyClassHasOutOfBlockSubrBody fail.
@@ -157,6 +156,7 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/array_typespec.h>
 #include <hldb/checker_decl.h>
@@ -196,7 +196,9 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <iterator>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -379,7 +381,7 @@ class ClassMemberTest19Test : public Test {
     EXPECT_FALSE(arrayType->getPacked()) << where << ": 7.4: a dimension after the name is unpacked";
     ASSERT_NE(arrayType->getRange(), nullptr) << where << ": 'x[N]' has one dimension";
     if (m_design->getElaborated()) {
-      EXPECT_EQ(arrayType->getRange()->getSize(), 2) << where << ": 7.4.2: '[N]' with N = 2 has 2 elements";
+      EXPECT_EQ(hldb::getExtents(arrayType->getRange()), std::optional<uint64_t>(2)) << where << ": 7.4.2: '[N]' with N = 2 has 2 elements";
     }
 
     const hldb::RefTypespec *const elemType = arrayType->getElemTypespec();

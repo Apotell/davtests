@@ -166,6 +166,7 @@
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/bit_select.h>
 #include <hldb/bit_typespec.h>
@@ -186,6 +187,7 @@
 #include <hldb/vpi_user.h>
 
 #include <cstdint>
+#include <optional>
 #include <string_view>
 
 namespace hlc {
@@ -424,16 +426,16 @@ TEST_F(PartSelect3Test, RangeSizesCountElements) {
     ASSERT_NE(lt, nullptr);
     ASSERT_NE(lt->getRanges(), nullptr);
     ASSERT_EQ(lt->getRanges()->size(), 3u);
-    const int32_t sizes[] = {4, 4, 8};
+    const uint64_t sizes[] = {4, 4, 8};
     for (size_t i = 0; i < 3; ++i) {
-      EXPECT_EQ(lt->getRanges()->at(i)->getSize(), sizes[i])
-          << "37.18 detail 2: the element count is \"the product of the vpiSize property for all of its packed "
+      EXPECT_EQ(hldb::getExtents(lt->getRanges()->at(i)), std::optional<uint64_t>(sizes[i]))
+          << "37.18 detail 2: the element count is \"the product of the sizes of all of its packed "
           << "ranges\"; dimension " << i;
     }
     const hldb::PartSelect *const ps = getLhs(t);
     ASSERT_NE(ps, nullptr);
     ASSERT_NE(ps->getRange(), nullptr);
-    EXPECT_EQ(ps->getRange()->getSize(), 8) << "[7:0] spans 8 bits";
+    EXPECT_EQ(hldb::getExtents(ps->getRange()), std::optional<uint64_t>(8)) << "[7:0] spans 8 bits";
   }
 }
 
