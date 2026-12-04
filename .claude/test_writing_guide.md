@@ -40,9 +40,15 @@ To check every event at one position -- e.g. the copies of one message reached t
 **Don't write checks that only assert a diagnostic is absent.** `EXPECT_EQ(findEvent(EventType::X), nullptr)` -- "HLC does not report X here" -- is not helpful, so don't add it, one code at a time or as a list of every diagnostic the file could conceivably trigger. Such a check passes when HLC never raises X at all, so it proves nothing about the construct under test, and it inflates the event coverage report with codes no test actually exercises. 107 such checks for 16 codes were removed from this suite (2026-10) for this reason; don't reintroduce them. Show that a legal construct is handled correctly through the model it builds (Steps 1-5 below). If a file must compile without errors, one coarse check covers it:
 ```cpp
 const EventListener::Stats stats = m_session->getEventListener()->getStats();
+EXPECT_EQ(stats.m_fatals, 0);
+EXPECT_EQ(stats.m_syntaxes, 0);
 EXPECT_EQ(stats.m_errors, 0);
 ```
-Beyond that coarse check, don't count errors/warnings: a count breaks the moment reporting improves elsewhere (a previously silent case starts correctly flagging something unrelated to this file), turning a genuine improvement into an apparent regression.
+All three counts are needed: syntax errors and fatals are counted separately from `m_errors`, so a check of `m_errors` alone passes on a file HLC failed to parse.
+
+**A file that is expected to have syntax errors:** assert each expected syntax error specifically, with `findEvent(EventType::PaSyntaxError, line, column)` (or the specific preprocessor/parser code), and do not assert any of the counts -- not `m_errors`, not `m_syntaxes`. How many follow-on errors a parser reports after a syntax error is not standard-mandated and changes with error recovery.
+
+Beyond those coarse checks, don't count errors/warnings: a count breaks the moment reporting improves elsewhere (a previously silent case starts correctly flagging something unrelated to this file), turning a genuine improvement into an apparent regression.
 
 **HLC's diagnostics themselves (when and whether an event is reported, and the event definitions) are a teammate's area -- don't add, extend, or "fix" them unprompted.** Writing a `findEvent()` assertion against an existing event is fine; changing when/whether HLC raises a given event is not your call to make unprompted. If you find a problem in the diagnostics themselves, flag it (as a finding/doc note) rather than fixing it; wait for explicit go-ahead, and check whether it's already being handled first.
 
