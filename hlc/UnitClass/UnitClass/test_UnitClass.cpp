@@ -34,6 +34,13 @@ TEST_F(UnitClassTest, ParameterDeclaredTwiceIsReported) {
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedParameter, "F00"), nullptr);
 }
 
+// A name shall be declared once in a scope (IEEE 1800-2023 3.13): typedef ClosedCurve, inner
+// class B and covergroup memory are each declared twice.
+TEST_F(UnitClassTest, OtherItemsDeclaredTwiceAreReported) {
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTypedef, "ClosedCurve", 12, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedInnerClass, "B", 19, 4), nullptr);
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedCovergroup, "memory", 35, 1), nullptr);
+}
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -33,6 +33,29 @@ TEST_F(SimpleClass1Test, ClassDefinedTwiceIsReported) {
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedClass, "c2", 131, 1), nullptr);
 }
 
+// top.v declares 'package uvm_pkg' although uvm_pkg is already compiled; a package name shall be
+// declared once (IEEE 1800-2023 3.13).
+TEST_F(SimpleClass1Test, PackageDefinedTwiceIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedPackage, "uvm_pkg"), nullptr);
+}
+
+// bits_t, uint64 and T name no type, and m_delay is declared neither in c2 nor in its base c3
+// (IEEE 1800-2023 6.18, 8.13).
+TEST_F(SimpleClass1Test, UndefinedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "bits_t", 100, 36), nullptr);
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "uint64", 101, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "T", 102, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m_delay", 103, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "foo", 144, 3), nullptr);
+}
+
+// "Calling a nonvoid function as if it has no return value shall be legal, but shall issue a
+// warning" (IEEE 1800-2023 13.4.1): get_current_item returns int and foo has an implicit 1-bit type.
+TEST_F(SimpleClass1Test, DiscardedReturnValuesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "get_current_item", 110, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "foo", 112, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "get_current_item", 113, 3), nullptr);
+}
 }  // namespace hlc
 
 int main(int argc, char **argv) {

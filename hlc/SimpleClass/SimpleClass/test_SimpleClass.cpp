@@ -33,6 +33,13 @@ TEST_F(SimpleClassTest, ConstraintDeclaredTwiceIsReported) {
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedConstraint, "legal2"), nullptr);
 }
 
+// Class A has no member named len, so each use of it in constraint legal is undefined
+// (IEEE 1800-2023 18.5, 23.9).
+TEST_F(SimpleClassTest, UndeclaredConstraintOperandIsReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "len", 10, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "len", 11, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "len", 12, 27), nullptr);
+}
 }  // namespace hlc
 
 int main(int argc, char **argv) {
