@@ -94,7 +94,7 @@ namespace {
 // The packed width in bits of an object or typespec, as HLDB's
 // expression evaluator computes it, or -1 when it cannot.
 int64_t widthOf(const hldb::Any *object) {
-  const hldb::ExprEval evaluator(nullptr, true);
+  hldb::ExprEval evaluator(nullptr, true);
   uint64_t bits = 0;
   if (!evaluator.getBitCount(object, object, true, &bits, true)) return -1;
   return static_cast<int64_t>(bits);

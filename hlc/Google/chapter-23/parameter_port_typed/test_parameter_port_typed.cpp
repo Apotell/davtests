@@ -125,7 +125,7 @@ const hldb::Range *firstRange(const hldb::Any *typespec) {
 // from the object's typespec, or -1 when it cannot.
 int64_t widthOf(const hldb::Any *object) {
   if (object == nullptr) return -1;
-  const hldb::ExprEval evaluator(nullptr, true);
+  hldb::ExprEval evaluator(nullptr, true);
   uint64_t bits = 0;
   if (!evaluator.getBitCount(object, object, true, &bits, true)) return -1;
   return static_cast<int64_t>(bits);
