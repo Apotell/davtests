@@ -36,9 +36,8 @@
 //   initialization ::= [ genvar ] genvar_identifier = constant_expression".
 //   Unlike a procedural for-loop (12.7.1), the genvar is NOT declared inline
 //   in the loop header here -- dut.sv declares "genvar i, j;" as a separate
-//   genvar_declaration at module scope, so both become ordinary Variables
-//   (27.5: "genvar ... shall be ... used ... as if it were a ... integer
-//   variable") parented directly to the enclosing module, not to the
+//   genvar_declaration at module scope, so both are genvars (GenVar, 37.12
+//   vpiGenVar) parented directly to the enclosing module, not to the
 //   for-loop's own scope.
 //
 //   "generate_block ::= generate_item | [ generate_block_identifier : ]
@@ -59,8 +58,8 @@
 // What is checked (per module, structural shape mirrors 12.7.1--for.sv's
 // ForStmt shape: getForInitStmts()/getCondition()/getForIncStmts()/getStmt()
 // -- GenFor for the generate-for construct):
-//   - all 5 modules exist and each has exactly the genvars "i" and "j" as
-//     Variables at module scope (27.5), never inside the GenFor's own scope
+//   - all 5 modules exist and each has the genvars "i" and "j" as GenVars
+//     at module scope (27.4), never inside the GenFor's own scope
 //   - constpower1: outer GenFor (i=0; i<2; i=i+1) has no begin-end, so its
 //     body is an implicit GenBlock whose single item is the inner GenFor
 //     (j=0; j<2; j=j+1); the inner body is the named GenBlock "W" holding
@@ -75,10 +74,10 @@
 //     unnamed begin-end blocks (GenBlocks)
 //   - constpower5: neither GenFor uses begin-end; each body is an implicit
 //     GenBlock holding the single item (inner GenFor / ContAssign)
-//   - for each module, the outer/inner GenFor's own scope (getVariables())
-//     is empty/null -- confirming i and j live at module scope, not in an
-//     implicit per-loop scope (contrast with 12.7.1--for.sv's ForStmt,
-//     where an inline "int i = 0" does create such an implicit scope)
+//   - for each module, the outer/inner GenFor's own genvars (getGenVars())
+//     are empty/null -- confirming i and j live at module scope, not in the
+//     loop (contrast with an inline "for (genvar i = 0; ...)", which the
+//     GenFor itself declares)
 //   - the innermost ContAssign is "ys = i + j": LHS RefObj "ys",
 //     RHS Operation(vpiAddOp) over RefObj "i" and RefObj "j"
 //
@@ -105,10 +104,10 @@
 #include <hldb/gen_block.h>
 #include <hldb/gen_for.h>
 #include <hldb/gen_region.h>
+#include <hldb/gen_var.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
-#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 namespace hlc {
@@ -163,7 +162,7 @@ class DoubleLoopTest : public Test {
     const hldb::RefObj *const initLhs = init->getLhs<hldb::RefObj>();
     ASSERT_NE(initLhs, nullptr) << "'" << var << "' is predeclared via 'genvar', so init LHS should be a RefObj";
     EXPECT_EQ(initLhs->getName(), var);
-    EXPECT_NE(initLhs->getActual<hldb::Variable>(), nullptr);
+    EXPECT_NE(initLhs->getActual<hldb::GenVar>(), nullptr);
     const hldb::Constant *const initRhs = init->getRhs<hldb::Constant>();
     ASSERT_NE(initRhs, nullptr);
     EXPECT_EQ(initRhs->getDecompile(), "0");
@@ -202,7 +201,7 @@ class DoubleLoopTest : public Test {
 
     // 27.5/27.4: the genvar lives at module scope (predeclared), not in an
     // implicit scope owned by this particular for-loop.
-    EXPECT_TRUE(loop->getVariables() == nullptr || loop->getVariables()->empty())
+    EXPECT_TRUE(loop->getGenVars() == nullptr || loop->getGenVars()->empty())
         << "no inline 'genvar' declaration in the loop header -- the GenFor should not own '" << var << "'";
   }
 
@@ -227,7 +226,7 @@ class DoubleLoopTest : public Test {
 };
 
 // ---------------------------------------------------------------------------
-// Module existence and genvar declarations (27.5: genvar -> Variable,
+// Module existence and genvar declarations (27.4: genvar -> GenVar,
 // declared at module scope for every one of the 5 variants)
 // ---------------------------------------------------------------------------
 TEST_F(DoubleLoopTest, AllFiveModulesExist) {
@@ -238,13 +237,13 @@ TEST_F(DoubleLoopTest, AllFiveModulesExist) {
   EXPECT_NE(getModule("constpower5"), nullptr);
 }
 
-TEST_F(DoubleLoopTest, EachModuleHasGenvarsIAndJAsVariables) {
+TEST_F(DoubleLoopTest, EachModuleHasGenvarsIAndJ) {
   for (std::string_view name : {"constpower1", "constpower2", "constpower3", "constpower4", "constpower5"}) {
     const hldb::Module *const m = getModule(name);
     ASSERT_NE(m, nullptr) << name;
-    ASSERT_NE(m->getVariables(), nullptr) << "'genvar i, j;' should produce 2 Variables in " << name;
-    EXPECT_NE(hldb::findByName<hldb::Variable>("i", m->getVariables()), nullptr) << name << ": genvar 'i' not found";
-    EXPECT_NE(hldb::findByName<hldb::Variable>("j", m->getVariables()), nullptr) << name << ": genvar 'j' not found";
+    ASSERT_NE(m->getGenVars(), nullptr) << "'genvar i, j;' should produce 2 GenVars in " << name;
+    EXPECT_NE(hldb::findByName<hldb::GenVar>("i", m->getGenVars()), nullptr) << name << ": genvar 'i' not found";
+    EXPECT_NE(hldb::findByName<hldb::GenVar>("j", m->getGenVars()), nullptr) << name << ": genvar 'j' not found";
   }
 }
 

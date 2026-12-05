@@ -93,6 +93,7 @@
 #include <hldb/design.h>
 #include <hldb/gen_for.h>
 #include <hldb/gen_if.h>
+#include <hldb/gen_var.h>
 #include <hldb/int_typespec.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
@@ -102,7 +103,6 @@
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/unsupported_typespec.h>
-#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 namespace hlc {
@@ -168,9 +168,9 @@ TEST_F(ArianeElab2Test, FormatLoopIsASolitaryGenForCastingNumFormatsToInt) {
   const hldb::GenFor *const genFor = getFormatLoop();
   ASSERT_NE(genFor, nullptr) << "should be a GenFor directly, with no GenRegion wrapper";
 
-  ASSERT_NE(genFor->getVariables(), nullptr);
-  ASSERT_EQ(genFor->getVariables()->size(), 1u);
-  const hldb::Variable *const fmt = genFor->getVariables()->at(0);
+  ASSERT_NE(genFor->getGenVars(), nullptr);
+  ASSERT_EQ(genFor->getGenVars()->size(), 1u);
+  const hldb::GenVar *const fmt = genFor->getGenVars()->at(0);
   ASSERT_NE(fmt, nullptr);
   EXPECT_EQ(fmt->getName(), "fmt");
 
@@ -178,7 +178,7 @@ TEST_F(ArianeElab2Test, FormatLoopIsASolitaryGenForCastingNumFormatsToInt) {
   ASSERT_EQ(genFor->getForInitStmts()->size(), 1u);
   const hldb::Assignment *const init = any_cast<hldb::Assignment>(genFor->getForInitStmts()->at(0));
   ASSERT_NE(init, nullptr);
-  EXPECT_EQ(init->getLhs<hldb::Variable>(), fmt) << "for-init's lhs is the genvar Variable directly, not a RefObj";
+  EXPECT_EQ(init->getLhs<hldb::GenVar>(), fmt) << "for-init's lhs is the GenVar it declares, not a RefObj";
   const hldb::Constant *const initVal = init->getRhs<hldb::Constant>();
   ASSERT_NE(initVal, nullptr);
   EXPECT_EQ(initVal->getDecompile(), "0");
@@ -190,7 +190,7 @@ TEST_F(ArianeElab2Test, FormatLoopIsASolitaryGenForCastingNumFormatsToInt) {
   ASSERT_EQ(condition->getOperands()->size(), 2u);
   const hldb::RefObj *const fmtRef = any_cast<hldb::RefObj>(condition->getOperands()->at(0));
   ASSERT_NE(fmtRef, nullptr);
-  EXPECT_EQ(fmtRef->getActual<hldb::Variable>(), fmt);
+  EXPECT_EQ(fmtRef->getActual<hldb::GenVar>(), fmt);
 
   const hldb::Operation *const cast = any_cast<hldb::Operation>(condition->getOperands()->at(1));
   ASSERT_NE(cast, nullptr) << "'int'(NUM_FORMATS)' should be a cast Operation";

@@ -33,6 +33,7 @@
 #include <hldb/distribution.h>
 #include <hldb/final_stmt.h>
 #include <hldb/function.h>
+#include <hldb/gen_var.h>
 #include <hldb/immediate_assert.h>
 #include <hldb/initial.h>
 #include <hldb/let_decl.h>
@@ -475,13 +476,13 @@ TEST_F(CheckerDeclTest, C10_PortCount) {
   EXPECT_EQ(c10->getPorts()->size(), 2u);  // clk, en
 }
 
-TEST_F(CheckerDeclTest, C10_GenvarVariable) {
+TEST_F(CheckerDeclTest, C10_Genvar) {
   ASSERT_NE(m_unit, nullptr);
   const hldb::CheckerDecl *const c10 = findChecker("C10_GenvarLoop");
   ASSERT_NE(c10, nullptr);
-  // genvar gi -> Variable model auto-parented via getModelOnStack
-  ASSERT_NE(c10->getVariables(), nullptr);
-  EXPECT_NE(hldb::findByName<hldb::Variable>("gi", c10->getVariables()), nullptr);
+  // 'genvar gi;' declared in the checker is a GenVar of the checker (37.12, vpiGenVar)
+  ASSERT_NE(c10->getGenVars(), nullptr);
+  EXPECT_NE(hldb::findByName<hldb::GenVar>("gi", c10->getGenVars()), nullptr);
 }
 
 // ============================================================================

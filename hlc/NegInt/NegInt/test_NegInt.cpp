@@ -36,8 +36,8 @@
 //   - 11.3.2: binary '-' is left-associative, so 'WIDTH-1-i' is
 //     '(WIDTH-1)-i': an outer vpiSubOp whose first operand is the inner
 //     vpiSubOp 'WIDTH-1' and whose second operand is 'i'.
-//   - the genvar 'i' references inside the generate block bind to the loop
-//     variable.
+//   - the 'i' references inside the generate block bind to the loop's genvar
+//     (a GenVar of the GenFor).
 //
 // What is NOT checked and why:
 //   - with the default WIDTH = -1, '0 < -1' is false, so the loop generates
@@ -61,6 +61,7 @@
 #include <hldb/cont_assign.h>
 #include <hldb/design.h>
 #include <hldb/gen_for.h>
+#include <hldb/gen_var.h>
 #include <hldb/int_typespec.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
@@ -69,7 +70,6 @@
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
-#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 namespace hlc {
@@ -103,9 +103,9 @@ class NegIntTest : public Test {
     return nullptr;
   }
 
-  static const hldb::Variable *getGenvar() {
+  static const hldb::GenVar *getGenvar() {
     const hldb::GenFor *const gf = getGenFor();
-    return (gf == nullptr) ? nullptr : hldb::findByName<hldb::Variable>("i", gf->getVariables());
+    return (gf == nullptr) ? nullptr : hldb::findByName<hldb::GenVar>("i", gf->getGenVars());
   }
 
   static const hldb::ContAssign *getAssign() {
