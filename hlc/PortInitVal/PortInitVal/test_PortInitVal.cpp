@@ -92,13 +92,13 @@ TEST_F(PortInitValTest, OutputPortBIsAVariable) {
   EXPECT_EQ(hldb::getActual(b->getLowConn()), var);
 }
 
-// The model may keep the initializer as the variable's expression or its value; it must keep it.
+// The model keeps the initializer as the variable's expression; it must keep it.
 TEST_F(PortInitValTest, BKeepsItsInitializer) {
   const hldb::Module *const m = getDut();
   ASSERT_NE(m, nullptr);
   const hldb::Variable *const var = hldb::findByName<hldb::Variable>("b", m->getVariables());
   ASSERT_NE(var, nullptr);
-  const hldb::Expr *const init = (var->getExpr() != nullptr) ? var->getExpr() : var->getValue();
+  const hldb::Expr *const init = var->getExpr();
   const hldb::Constant *const c = any_cast<hldb::Constant>(init);
   ASSERT_NE(c, nullptr) << "the initializer '= 0' of b is missing";
   EXPECT_EQ(c->getDecompile(), std::string_view("0"));
