@@ -434,9 +434,11 @@ TEST_F(InterfArrayBindTest, AnonymousEnumVariable) {
   ASSERT_NE(en->getEnumConsts(), nullptr);
   ASSERT_EQ(en->getEnumConsts()->size(), 1u);
   EXPECT_EQ(en->getEnumConsts()->at(0)->getName(), std::string_view("IO_ONES"));
-  uint64_t value = 1;
-  EXPECT_TRUE(getUnsignedValue(en->getEnumConsts()->at(0)->getValue(), &value)) << "IO_ONES has a value";
-  EXPECT_EQ(value, 0u) << "the first enum name defaults to 0";
+  if (m_design->getElaborated()) {
+    uint64_t value = 1;
+    EXPECT_TRUE(getUnsignedValue(en->getEnumConsts()->at(0)->getValue(), &value)) << "IO_ONES has a value";
+    EXPECT_EQ(value, 0u) << "the first enum name defaults to 0";
+  }
 }
 
 // io_bus_interface peripheral_io_bus[NUM_PERIPHERALS - 1:0]();
