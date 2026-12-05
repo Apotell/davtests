@@ -222,10 +222,9 @@ TEST_F(ForElabTest, GenTreeHasThreeIterations) {
                      "'gen_normal_case'). Per IEEE 1800-2023 Sec 27.4/20.8.1, N_LEVELS == $clog2(4) == 2, so this "
                      "loop must elaborate exactly N_LEVELS+1 == 3 iterations. Fix pending.";
   }
-  EXPECT_EQ(genTree->getSize(), 3) << "Sec 27.4/20.8.1: $clog2(4) == 2, so 'level < N_LEVELS+1' must iterate "
-                                       "levels 0, 1, 2 -- exactly 3 iterations";
   ASSERT_NE(genTree->getGenScopes(), nullptr);
-  EXPECT_EQ(genTree->getGenScopes()->size(), 3u);
+  EXPECT_EQ(genTree->getGenScopes()->size(), 3u) << "Sec 27.4/20.8.1: $clog2(4) == 2, so 'level < N_LEVELS+1' must "
+                                                 "iterate levels 0, 1, 2 -- exactly 3 iterations";
 }
 
 // ---------------------------------------------------------------------------

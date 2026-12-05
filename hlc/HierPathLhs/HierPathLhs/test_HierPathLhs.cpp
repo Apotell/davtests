@@ -82,12 +82,11 @@ TEST_F(HierPathLhsTest, ModulesExist) {
 TEST_F(HierPathLhsTest, GenAlertCauseIsAGenScopeArrayOfSizeOne) {
   const hldb::Module *const wrap = getModule("alert_handler_reg_wrap");
   ASSERT_NE(wrap, nullptr);
-  // Elaborated-model checks (GenScopeArray of size 1); this design is not elaborated:
+  // Elaborated-model checks (GenScopeArray with one generated scope); this design is not elaborated:
   // ASSERT_NE(wrap->getGenScopeArrays(), nullptr);
   // const hldb::GenScopeArray *const gen =
   //     hldb::findByName<hldb::GenScopeArray>("gen_alert_cause", wrap->getGenScopeArrays());
   // ASSERT_NE(gen, nullptr) << "'gen_alert_cause' generate-for block not found";
-  // EXPECT_EQ(gen->getSize(), 1);
   // ASSERT_NE(gen->getGenScopes(), nullptr);
   // EXPECT_EQ(gen->getGenScopes()->size(), 1u);
   // Unelaborated (no -d inst): the loop generate construct is a GenFor in getGenStmts() whose body

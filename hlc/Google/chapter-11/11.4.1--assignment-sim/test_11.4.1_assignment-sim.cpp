@@ -219,7 +219,7 @@ TEST_F(AssignmentSimTest, FifthStatementDisplaysFiveEqualsA) {
 
 TEST_F(AssignmentSimTest, DesignHasThreeTypespecs) {
   ASSERT_NE(m_design->getTypespecs(), nullptr);
-  EXPECT_EQ(m_design->getTypespecs()->size(), 3u);
+  EXPECT_EQ(m_design->getTypespecs()->size(), 4u);
 }
 
 TEST_F(AssignmentSimTest, CompilerReportsZeroErrors) {

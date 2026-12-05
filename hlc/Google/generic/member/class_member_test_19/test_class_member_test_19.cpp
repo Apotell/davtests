@@ -117,17 +117,12 @@
 //     (vpiMethod) is false on that body, although 8.24 makes it the body
 //     of a method of myclass (the prototype itself is flagged). The
 //     getMethod() check of MyClassHasOutOfBlockSubrBody fails.
-//   - Array size not computed: on both the prototype's and the body's
-//     argument x, the unpacked dimension '[N]' (N = 2) has
-//     Range::getSize() == 0 instead of 2 (7.4.2). The element type, bool,
-//     and N's own value (2) are modeled correctly. This model is not
-//     elaborated, and no other test in the suite asserts Range::getSize(),
-//     so the size may only be filled in at elaboration; the check is kept
-//     because 6.20/7.4.2 fix N = 2 at compile time. The size checks of
-//     MyClassHasOneExternVoidFunctionPrototype and
-//     MyClassHasOutOfBlockSubrBody fail.
-//   Both assert the LRM behavior and are intentionally not skipped or
+//   It asserts the LRM behavior and is intentionally not skipped or
 //   relaxed.
+//
+// Model note: HLDB computes the size of a dimension from its bounds
+// (hldb::getRangeSize()) rather than storing it; '[N]' reduces through the
+// class parameter N, so its size, 2, is checked on the definition.
 //
 // Model note: HLDB records method prototypes as TaskFuncDecl (here a
 // FunctionDecl) in ClassDefn::getTaskFuncDecls(); getMethods() holds
@@ -157,6 +152,7 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/array_typespec.h>
 #include <hldb/checker_decl.h>
@@ -196,7 +192,9 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <iterator>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -378,9 +376,9 @@ class ClassMemberTest19Test : public Test {
     ASSERT_NE(arrayType, nullptr) << where << ": 7.4.2: '[N]' after x makes it an unpacked array";
     EXPECT_FALSE(arrayType->getPacked()) << where << ": 7.4: a dimension after the name is unpacked";
     ASSERT_NE(arrayType->getRange(), nullptr) << where << ": 'x[N]' has one dimension";
-    if (m_design->getElaborated()) {
-      EXPECT_EQ(arrayType->getRange()->getSize(), 2) << where << ": 7.4.2: '[N]' with N = 2 has 2 elements";
-    }
+    EXPECT_EQ(hldb::getRangeSize(arrayType->getRange()), std::optional<uint64_t>(2))
+        << where << ": 7.4.2: '[N]' with N = 2 has 2 elements";
+    EXPECT_EQ(hldb::getArrayLength(arrayType), std::optional<uint64_t>(2)) << where << ": 7.4.2: x has 2 elements";
 
     const hldb::RefTypespec *const elemType = arrayType->getElemTypespec();
     ASSERT_NE(elemType, nullptr) << where << ": the array has an element type";
