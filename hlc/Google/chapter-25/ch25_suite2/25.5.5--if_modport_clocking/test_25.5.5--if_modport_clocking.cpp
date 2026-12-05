@@ -22,6 +22,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -140,6 +141,13 @@ TEST_F(IfModportClockingTest, ProgramTSelectsStb) {
   ASSERT_NE(its, nullptr);
   ASSERT_NE(getModport("STB"), nullptr);
   EXPECT_EQ(its->getModport(), getModport("STB"));
+}
+
+TEST_F(IfModportClockingTest, ProgramReportsObsoleteUsage) {
+  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "T", 39, 9), nullptr)
+      << "CompProgramObsoleteUsage for 'T' at 39:9 not found";
 }
 
 }  // namespace hlc

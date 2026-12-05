@@ -462,6 +462,13 @@ TEST_F(InterfacePortRules, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 25.5: a modport clocking item must name a clocking block of the interface";
 }
 
+TEST_F(InterfacePortRules, ProgramReportsObsoleteUsage) {
+  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "ipr_prog", 200, 9), nullptr)
+      << "CompProgramObsoleteUsage for 'ipr_prog' at 200:9 not found";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

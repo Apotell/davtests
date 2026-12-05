@@ -129,6 +129,13 @@ TEST_F(IllegalClockingDeclarationTest, SecondDefaultAndGlobalClockingInChecker) 
   EXPECT_EQ(k->getGlobalClocking()->getName(), std::string_view("kg1"));
 }
 
+TEST_F(IllegalClockingDeclarationTest, ProgramReportsObsoleteUsage) {
+  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "p_two_default", 50, 9), nullptr)
+      << "CompProgramObsoleteUsage for 'p_two_default' at 50:9 not found";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

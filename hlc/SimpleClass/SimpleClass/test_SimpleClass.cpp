@@ -40,6 +40,13 @@ TEST_F(SimpleClassTest, UndeclaredConstraintOperandIsReported) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "len", 11, 9), nullptr);
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "len", 12, 27), nullptr);
 }
+TEST_F(SimpleClassTest, ProgramReportsObsoleteUsage) {
+  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "class_t", 2, 9), nullptr)
+      << "CompProgramObsoleteUsage for 'class_t' at 2:9 not found";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

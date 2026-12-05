@@ -38,6 +38,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Database.h>
@@ -1781,6 +1782,13 @@ TEST_F(StaticElaborationTest, NoUnresolvedScopedTypespecsRemain) {
     }
   }
   EXPECT_EQ(stillLive, 0u);
+}
+
+TEST_F(StaticElaborationTest, ProgramReportsObsoleteUsage) {
+  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "param_prog", 52, 9), nullptr)
+      << "CompProgramObsoleteUsage for 'param_prog' at 52:9 not found";
 }
 
 }  // namespace hlc

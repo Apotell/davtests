@@ -111,7 +111,7 @@ TEST_F(NonAnsiInstantiationTest, TopNonansiHasCls0VariableNoNetDuplicate) {
       << "'cls0' is a class-handle variable -- it must not also appear in vpiNet";
 }
 
-// HLC reports a note on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+// HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
 // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
 TEST_F(NonAnsiInstantiationTest, ProgramReportsObsoleteUsage) {
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "nets_and_variables_program", 31, 9), nullptr)
