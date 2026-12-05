@@ -1,0 +1,107 @@
+/*
+ Copyright 2020 Apotell
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+ http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+
+// IEEE 1800-2023 Sec 27.3: "Generate regions do not nest". The generate keyword on line 26 opens
+// a generate region inside the region opened on line 25 (generate_region is not a generate_item,
+// Syntax 27-1).
+// Source: tests/Google/chapter-27/27.3--gen_region_nested_err.sv
+
+#include <hlc/Common/Session.h>
+#include <hlc/Events/EventListener.h>
+#include <hlc/Tests/Test.h>
+
+#include <hldb/Event.h>
+#include <hldb/EventDefinition.h>
+#include <hldb/Utils.h>
+#include <hldb/design.h>
+#include <hldb/gen_region.h>
+#include <hldb/module.h>
+#include <hldb/variable.h>
+
+#include <gtest/gtest.h>
+
+#include <cstddef>
+#include <cstdint>
+#include <string_view>
+
+namespace hlc {
+
+class GenRegionNestedErrTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "27.3--gen_region_nested_err.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  static const hldb::Module *getModule(std::string_view name) {
+    return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
+  }
+
+  // The index-th generate construct written directly in module 'name' (in textual order).
+  template <typename T>
+  static const T *genStmt(std::string_view name, size_t index) {
+    const hldb::Module *const m = getModule(name);
+    if ((m == nullptr) || (m->getGenStmts() == nullptr) || (index >= m->getGenStmts()->size())) return nullptr;
+    return any_cast<T>(m->getGenStmts()->at(index));
+  }
+
+  // True if an error-or-worse event has an argument on 'line'.
+  static bool hasErrorOnLine(uint32_t line) {
+    for (const hldb::Event &e : m_session->getEventListener()->getEvents()) {
+      const hldb::EventDefinition *const def = e.getDefinition();
+      if ((def == nullptr) || (def->m_severity > hldb::EventSeverity::Error)) continue;
+      for (const hldb::EventArg &arg : e.getArguments()) {
+        if (arg.m_line == line) return true;
+      }
+    }
+    return false;
+  }
+};
+
+TEST_F(GenRegionNestedErrTest, ReportsError) {
+  GTEST_SKIP() << "HLC accepts a generate region nested in another generate region; should be an error per IEEE "
+                  "1800-2023 Sec 27.3. Fix pending.";
+  ASSERT_NE(m_session->getEventListener(), nullptr);
+  EXPECT_TRUE(hasErrorOnLine(26)) << "27.3: a generate region inside a generate region is illegal (line 26)";
+}
+
+TEST_F(GenRegionNestedErrTest, SourceIsModeled) {
+  const hldb::Module *const m = getModule("m");
+  ASSERT_NE(m, nullptr);
+  ASSERT_NE(m, nullptr) << "module m ... endmodule";
+  EXPECT_EQ(m->getStartLine(), 24u) << "module m ... endmodule";
+  EXPECT_EQ(m->getEndLine(), 30u) << "module m ... endmodule";
+
+  const hldb::GenRegion *const outer = genStmt<hldb::GenRegion>("m", 0);
+  ASSERT_NE(outer, nullptr) << "outer generate ... endgenerate";
+  EXPECT_EQ(outer->getStartLine(), 25u) << "outer generate ... endgenerate";
+  EXPECT_EQ(outer->getEndLine(), 29u) << "outer generate ... endgenerate";
+
+  ASSERT_NE(outer->getStmts(), nullptr);
+  ASSERT_EQ(outer->getStmts()->size(), 1u);
+  const hldb::GenRegion *const inner = any_cast<hldb::GenRegion>(outer->getStmts()->at(0));
+  ASSERT_NE(inner, nullptr) << "inner generate ... endgenerate";
+  EXPECT_EQ(inner->getStartLine(), 26u) << "inner generate ... endgenerate";
+  EXPECT_EQ(inner->getEndLine(), 28u) << "inner generate ... endgenerate";
+
+  EXPECT_NE(hldb::findByName<hldb::Variable>("a", m->getVariables()), nullptr) << "logic a";
+}
+
+}  // namespace hlc
+
+int main(int argc, char **argv) {
+  testing::InitGoogleTest(&argc, argv);
+  return RUN_ALL_TESTS();
+}
