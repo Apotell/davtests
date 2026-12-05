@@ -83,7 +83,8 @@
 //       Operation vpiMultOp over the name i and 4, and whose width is the
 //       Constant 4 (11.5.1)
 //     - that i, being inside the loop generate block, is bound to the
-//       block's implicit localparam i (27.4)
+//       block's implicit localparam i (27.4) in the elaborated model, and
+//       to the genvar i in the definition (37.85 detail 3)
 //   Module xbar_main
 //     - has no port (A.1.2: no list_of_port_declarations)
 //     - holds exactly 1 instance, u_s1n_25 of tlul_socket_1n, with the 2
@@ -132,23 +133,24 @@
 // the declarations, bindings, overrides and unreduced expressions are
 // asserted on the definitions in every run.
 //
-// KNOWN COMPILER BUG (reference to genvar inside generate block), not a
-// defect in this test: HLC binds the name i in 'DReqDepth[i*4+:4]', which is
-// inside the loop generate block gen_dfifo, to the genvar i, and gen_dfifo
-// declares no parameter i, although 27.4 says "Within the generate block of a
-// loop generate construct, there is an implicit localparam declaration." and
-// "any reference to this name inside the loop generate block will be a
-// reference to the localparam, not to the genvar." GenDfifoIIsImplicitLocalparam
-// is expected to fail until HLC is fixed; it is intentionally not skipped or
-// relaxed.
+// The name i in 'DReqDepth[i*4+:4]', inside the loop generate block
+// gen_dfifo: 27.4 says "Within the generate block of a loop generate
+// construct, there is an implicit localparam declaration." and "any reference
+// to this name inside the loop generate block will be a reference to the
+// localparam, not to the genvar." That localparam exists once per generated
+// block, so only an elaborated model holds it. The definition holds the
+// generate block once, and there i binds to the genvar, which 37.85 detail 3
+// treats as a local parameter within the gen scope. GenDfifoIIsImplicitLocalparam
+// checks the localparam when the design is elaborated, the genvar otherwise.
 //
 // Model convention: HLDB holds the object a part-select applies to as the
 // Select's prefix (getPrefix()) rather than as its vpiParent (37.59 detail
 // 10); the tests read the prefix and assert what it is bound to.
 //
 // Model convention: the genvar i of the loop generate construct is held as a
-// Variable of the GenFor, and the overrides an instance writes are held on
-// the ModuleTypespec its RefInstance names; the tests read them there.
+// GenVar of the GenFor (getGenVars()), and the overrides an instance writes
+// are held on the ModuleTypespec its RefInstance names; the tests read them
+// there.
 //
 // What is NOT checked, and why:
 //   - vpiConstantSelect of either part-select. 37.59 detail 9 requires that
@@ -197,6 +199,7 @@
 #include <hldb/gen_for.h>
 #include <hldb/gen_scope.h>
 #include <hldb/gen_scope_array.h>
+#include <hldb/gen_var.h>
 #include <hldb/indexed_part_select.h>
 #include <hldb/indexed_range.h>
 #include <hldb/int_typespec.h>
@@ -214,7 +217,6 @@
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
-#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 #include <charconv>
@@ -275,10 +277,10 @@ class PartSelect4Test : public Test {
   }
 
   // The genvar i of the loop generate construct.
-  static const hldb::Variable *getGenvarI() {
+  static const hldb::GenVar *getGenvarI() {
     const hldb::GenFor *const gf = getGenFor();
     if (gf == nullptr) return nullptr;
-    return hldb::findByName<hldb::Variable>("i", gf->getVariables());
+    return hldb::findByName<hldb::GenVar>("i", gf->getGenVars());
   }
 
   static const hldb::RefInstance *getFifoD() {
@@ -492,10 +494,10 @@ TEST_F(PartSelect4Test, DReqDepthIsBitNTimes4Minus1To0) {
 TEST_F(PartSelect4Test, SocketHasOneLoopGenerateOverGenvarI) {
   const hldb::GenFor *const gf = getGenFor();
   ASSERT_NE(gf, nullptr) << "27.4: tlul_socket_1n holds exactly one loop generate construct";
-  const hldb::Variable *const i = getGenvarI();
+  const hldb::GenVar *const i = getGenvarI();
   ASSERT_NE(i, nullptr) << "27.4: the loop declares the genvar 'i'";
-  ASSERT_NE(gf->getVariables(), nullptr);
-  EXPECT_EQ(gf->getVariables()->size(), 1u);
+  ASSERT_NE(gf->getGenVars(), nullptr);
+  EXPECT_EQ(gf->getGenVars()->size(), 1u);
 }
 
 TEST_F(PartSelect4Test, LoopInitializesIToZero) {
@@ -602,21 +604,24 @@ TEST_F(PartSelect4Test, ReqDepthOverrideIsIndexedPartSelectOfDReqDepth) {
   ExpectDecimalLiteral(range->getWidthExpr(), "4", "11.5.1: the width");
 }
 
-// Expected to fail until HLC is fixed -- see KNOWN COMPILER BUG (reference to
-// genvar inside generate block) in the file header.
 TEST_F(PartSelect4Test, GenDfifoIIsImplicitLocalparam) {
-  GTEST_SKIP() << "HLC Gap: Needs support for Genvar";
   const hldb::GenBlock *const gb = getGenDfifo();
   ASSERT_NE(gb, nullptr);
   const hldb::RefObj *const i = getGenDfifoI();
   ASSERT_NE(i, nullptr) << "'DReqDepth[i*4+:4]' references the name i";
   ASSERT_NE(i->getActual(), nullptr) << "'i' is declared";
-  const hldb::Parameter *const lp = any_cast<hldb::Parameter>(i->getActual());
-  ASSERT_NE(lp, nullptr) << "27.4: a reference to i inside the loop generate block is a reference to the "
-                            "localparam, not to the genvar";
-  EXPECT_EQ(lp->getName(), "i") << "27.4: the localparam has the same name as the loop index";
-  EXPECT_TRUE(lp->getLocalParam()) << "27.4: an implicit localparam declaration";
-  EXPECT_EQ(getParameter(gb, "i"), lp) << "27.4: the localparam is declared within the generate block gen_dfifo";
+  if (m_design->getElaborated()) {
+    const hldb::Parameter *const lp = i->getActual<hldb::Parameter>();
+    ASSERT_NE(lp, nullptr) << "27.4: a reference to i inside the loop generate block is a reference to the "
+                              "localparam, not to the genvar";
+    EXPECT_EQ(lp->getName(), "i") << "27.4: the localparam has the same name as the loop index";
+    EXPECT_TRUE(lp->getLocalParam()) << "27.4: an implicit localparam declaration";
+    EXPECT_EQ(getParameter(gb, "i"), lp) << "27.4: the localparam is declared within the generate block gen_dfifo";
+  } else {
+    // The definition holds no per-block localparam; the name binds to the genvar (37.85 detail 3).
+    ASSERT_EQ(i->getActual()->getAnyType(), hldb::AnyType::GenVar) << "'i' is the loop's genvar in the definition";
+    EXPECT_EQ(i->getActual(), getGenvarI()) << "'i' is the genvar the loop declares";
+  }
 }
 
 // ---------------------------------------------------------------------------

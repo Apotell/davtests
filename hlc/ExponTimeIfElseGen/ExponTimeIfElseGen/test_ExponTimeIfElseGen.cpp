@@ -57,9 +57,8 @@
 //     genvar_expression ; genvar_iteration ) generate_block". Here the
 //     genvar is declared INLINE ("genvar i = 0"), which -- unlike a
 //     predeclared "genvar i;" at module scope (see test_DoubleLoop.cpp) --
-//     introduces an implicit local scope for "i" owned by the GenFor
-//     itself (mirroring 12.7.1--for.sv's ForStmt "int i = 0" inline
-//     declaration; see test_12.7.1_for.cpp). The step "i++" is a
+//     makes "i" a genvar (GenVar, 37.12 vpiGenVar) declared by the GenFor
+//     itself and visible only inside the loop (27.4). The step "i++" is a
 //     genvar_iteration using inc_or_dec_operator (A.4.2), producing a
 //     standalone Operation(vpiPostIncOp), not an Assignment (same shape as
 //     "i++" in test_12.7.4_while.cpp / test_12.7.1_for.cpp).
@@ -80,8 +79,8 @@
 // CHECKED (this file):
 //   - module "Foo" exists.
 //   - parameter "ADDR_OFFSET_PART_1" exists with default value "1".
-//   - the generate region wraps a GenFor whose own scope owns Variable
-//     "i" (inline genvar declaration).
+//   - the generate region wraps a GenFor that declares the GenVar "i"
+//     (inline genvar declaration).
 //   - GenFor header: init "i = 0", condition "i <= 17" (vpiLeOp), step
 //     "i++" (vpiPostIncOp).
 //   - GenFor's body is an (unnamed) generate block (GenBlock) holding
@@ -119,12 +118,12 @@
 #include <hldb/gen_for.h>
 #include <hldb/gen_if_else.h>
 #include <hldb/gen_region.h>
+#include <hldb/gen_var.h>
 #include <hldb/if_stmt.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/parameter.h>
 #include <hldb/ref_obj.h>
-#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 #include <hlc/Events/EventType.h>
@@ -214,24 +213,23 @@ TEST_F(ExponTimeIfElseGenTest, ParameterAddrOffsetPart1EqualsOne) {
 // ---------------------------------------------------------------------------
 TEST_F(ExponTimeIfElseGenTest, GenForExists) { EXPECT_NE(getGenFor(), nullptr); }
 
-TEST_F(ExponTimeIfElseGenTest, GenForOwnsInlineGenvarIAsVariable) {
+TEST_F(ExponTimeIfElseGenTest, GenForOwnsInlineGenvarI) {
   const hldb::GenFor *const loop = getGenFor();
   ASSERT_NE(loop, nullptr);
-  ASSERT_NE(loop->getVariables(), nullptr)
-      << "'genvar i' declared inline in the loop header should live in the GenFor's own local scope";
-  ASSERT_EQ(loop->getVariables()->size(), 1u);
-  EXPECT_NE(hldb::findByName<hldb::Variable>("i", loop->getVariables()), nullptr) << "Variable 'i' not found";
+  ASSERT_NE(loop->getGenVars(), nullptr) << "'genvar i' declared inline in the loop header belongs to the GenFor";
+  ASSERT_EQ(loop->getGenVars()->size(), 1u);
+  EXPECT_NE(hldb::findByName<hldb::GenVar>("i", loop->getGenVars()), nullptr) << "GenVar 'i' not found";
 }
 
-TEST_F(ExponTimeIfElseGenTest, GenForInitAssignsZeroToVariableI) {
+TEST_F(ExponTimeIfElseGenTest, GenForInitAssignsZeroToGenvarI) {
   const hldb::GenFor *const loop = getGenFor();
   ASSERT_NE(loop, nullptr);
   ASSERT_NE(loop->getForInitStmts(), nullptr);
   ASSERT_EQ(loop->getForInitStmts()->size(), 1u);
   const hldb::Assignment *const init = any_cast<hldb::Assignment>(loop->getForInitStmts()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::Variable *const lhs = init->getLhs<hldb::Variable>();
-  ASSERT_NE(lhs, nullptr) << "genvar_initialization LHS should be the Variable 'i' directly (its own declaration)";
+  const hldb::GenVar *const lhs = init->getLhs<hldb::GenVar>();
+  ASSERT_NE(lhs, nullptr) << "genvar_initialization LHS should be the GenVar 'i' directly (its own declaration)";
   EXPECT_EQ(lhs->getName(), "i");
   const hldb::Constant *const rhs = init->getRhs<hldb::Constant>();
   ASSERT_NE(rhs, nullptr);

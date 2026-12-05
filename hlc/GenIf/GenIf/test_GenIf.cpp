@@ -71,10 +71,10 @@
 #include <hldb/gen_for.h>
 #include <hldb/gen_if_else.h>
 #include <hldb/gen_region.h>
+#include <hldb/gen_var.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
-#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 namespace hlc {
@@ -124,8 +124,8 @@ TEST_F(GenIfTest, ModuleExists) { ASSERT_NE(getModule("gen_test4"), nullptr) << 
 TEST_F(GenIfTest, GenvarIExists) {
   const hldb::Module *const m = getModule("gen_test4");
   ASSERT_NE(m, nullptr);
-  ASSERT_NE(m->getVariables(), nullptr) << "'genvar i;' should produce a Variable at module scope";
-  EXPECT_NE(hldb::findByName<hldb::Variable>("i", m->getVariables()), nullptr) << "genvar 'i' not found";
+  ASSERT_NE(m->getGenVars(), nullptr) << "'genvar i;' should produce a GenVar at module scope";
+  EXPECT_NE(hldb::findByName<hldb::GenVar>("i", m->getGenVars()), nullptr) << "genvar 'i' not found";
 }
 
 TEST_F(GenIfTest, LoopExistsAndBodyIsNamedGenBlockFoo) {

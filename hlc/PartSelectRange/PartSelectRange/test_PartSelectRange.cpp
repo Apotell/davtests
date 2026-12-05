@@ -51,16 +51,18 @@
 //     with 2'b00 and 2'b01; the else branch is itself an 'if' (27.5)
 //   - the blocks foo and bar each hold the instance i0 of their module
 //   - inside 'loop', the references to i are the implicit localparam (27.4)
+//     in the elaborated model, and the genvar i in the definition
 //   - no fatal or syntax diagnostic
 //
-// KNOWN COMPILER BUG (reference to genvar inside generate block), not a
-// defect in this test: in MAP[i*2+1:i*2] inside 'begin: loop', HLC binds
-// each i to the genvar (the Variable i), although 27.4 says "Within the
-// generate block of a loop generate construct, there is an implicit
-// localparam declaration." and "any reference to this name inside the loop
-// generate block will be a reference to the localparam, not to the genvar."
-// LoopIndexInBlockIsNotTheGenvar is expected to fail until HLC is fixed; it
-// is intentionally not skipped or relaxed.
+// The references to i in MAP[i*2+1:i*2] inside 'begin: loop': 27.4 says
+// "Within the generate block of a loop generate construct, there is an
+// implicit localparam declaration." and "any reference to this name inside
+// the loop generate block will be a reference to the localparam, not to the
+// genvar." That localparam exists once per generated block, so only an
+// elaborated model holds it. The definition holds the block once, and there
+// each i binds to the genvar i (a GenVar of the module), which 37.85 detail 3
+// treats as a local parameter within the gen scope.
+// LoopIndexInBlockBinding checks both cases.
 //
 // What is NOT checked, and why:
 //   - Which block each iteration selects: that needs elaboration, and no
@@ -81,6 +83,7 @@
 #include <hldb/gen_for.h>
 #include <hldb/gen_if.h>
 #include <hldb/gen_if_else.h>
+#include <hldb/gen_var.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/param_assign.h>
@@ -90,7 +93,6 @@
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
-#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 #include <string_view>
@@ -260,23 +262,26 @@ TEST_F(PartSelectRangeTest, BranchesInstantiateFooAndBar) {
   ExpectBlockWithInstance(elseIf->getStmt(), "bar");
 }
 
-// Expected to fail until HLC is fixed -- see KNOWN COMPILER BUG (reference to
-// genvar inside generate block) in the file header.
-TEST_F(PartSelectRangeTest, LoopIndexInBlockIsNotTheGenvar) {
-  GTEST_SKIP() << "HLC Gap: Needs support for Genvar";
+TEST_F(PartSelectRangeTest, LoopIndexInBlockBinding) {
   const hldb::GenIfElse *const ie = getIfElse();
   ASSERT_NE(ie, nullptr);
-  const hldb::Variable *const genvar = hldb::findByName<hldb::Variable>("i", getTest()->getVariables());
+  const hldb::GenVar *const genvar = hldb::findByName<hldb::GenVar>("i", getTest()->getGenVars());
   ASSERT_NE(genvar, nullptr) << "27.4: 'genvar i'";
   const hldb::RefObj *left = nullptr;
   const hldb::RefObj *right = nullptr;
   checkCondition(ie->getCondition(), "2'b00", &left, &right);
   ASSERT_NE(left, nullptr);
   ASSERT_NE(right, nullptr);
-  EXPECT_NE(left->getActual(), genvar) << "27.4: a reference inside the loop block is to the localparam, not to "
-                                          "the genvar";
-  EXPECT_NE(right->getActual(), genvar) << "27.4: a reference inside the loop block is to the localparam, not to "
-                                           "the genvar";
+  if (m_design->getElaborated()) {
+    EXPECT_NE(left->getActual(), genvar)
+        << "27.4: a reference inside the loop block is to the localparam, not to the genvar";
+    EXPECT_NE(right->getActual(), genvar)
+        << "27.4: a reference inside the loop block is to the localparam, not to the genvar";
+  } else {
+    // The definition holds no per-block localparam; the name binds to the genvar (37.85 detail 3).
+    EXPECT_EQ(left->getActual(), genvar) << "in the definition, i is the module's genvar";
+    EXPECT_EQ(right->getActual(), genvar) << "in the definition, i is the module's genvar";
+  }
 }
 
 TEST_F(PartSelectRangeTest, NoFatalOrSyntaxDiagnostics) {

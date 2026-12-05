@@ -50,7 +50,7 @@
 //   ThreeGenerateConstructs    getGenStmts() holds three objects: one
 //                              GenRegion, one GenIf and one GenCase
 //   LoopGenerateGLoop          the GenFor in the region declares the genvar
-//                              i in its initialization; its condition and
+//                              i (a GenVar) in its initialization; its condition and
 //                              increment refer to i; its block g_loop
 //                              declares the net w
 //   IfGenerateGIf              condition 1; its block g_if declares x
@@ -67,8 +67,6 @@
 //
 // WHAT IS NOT CHECKED, AND WHY
 //
-//   - That i is a genvar (37.12, vpiGenVar). HLDB has no genvar class, so
-//     only i's name and the references to it are checked.
 //   - The order of getGenStmts(). The object model does not define one.
 
 #include <hlc/Common/Session.h>
@@ -88,11 +86,11 @@
 #include <hldb/gen_region.h>
 #include <hldb/gen_scope.h>
 #include <hldb/gen_scope_array.h>
+#include <hldb/gen_var.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
-#include <hldb/variable.h>
 
 #include <algorithm>
 #include <cstddef>
@@ -204,9 +202,9 @@ TEST_F(ItemsGenerateTest, ThreeGenerateConstructs) {
   EXPECT_EQ(countGenStmts(hldb::AnyType::GenCase), 1u) << "case (1)";
 }
 
-// "for (genvar i = 0; i < 2; i++) begin : g_loop" (27.4): the loop declares the genvar i, and its initialization,
-// condition and increment all refer to it. The genvar is reached through the initialization, so the check does
-// not depend on how the genvar is modeled: the object model has a genvar class of its own (37.12, vpiGenVar).
+// "for (genvar i = 0; i < 2; i++) begin : g_loop" (27.4): the loop declares the genvar i, an object of the genvar
+// class (37.12, vpiGenVar), and its initialization, condition and increment all refer to it. The initialization
+// declares i, so its lhs is the genvar itself.
 TEST_F(ItemsGenerateTest, LoopGenerateGLoop) {
   const hldb::GenFor *const loop = findLoop();
   ASSERT_NE(loop, nullptr);
@@ -214,10 +212,11 @@ TEST_F(ItemsGenerateTest, LoopGenerateGLoop) {
   ASSERT_EQ(loop->getForInitStmts()->size(), 1u);
   const hldb::Assignment *const init = any_cast<hldb::Assignment>(loop->getForInitStmts()->front());
   ASSERT_NE(init, nullptr);
-  const hldb::Any *genvar = init->getLhs();
-  if (const hldb::RefObj *const reference = any_cast<hldb::RefObj>(genvar)) genvar = reference->getActual();
-  ASSERT_NE(genvar, nullptr) << "the genvar i is missing";
+  ASSERT_NE(init->getLhs(), nullptr) << "the genvar i is missing";
+  ASSERT_EQ(init->getLhs()->getAnyType(), hldb::AnyType::GenVar) << "'genvar i = 0' declares a genvar";
+  const hldb::GenVar *const genvar = init->getLhs<hldb::GenVar>();
   EXPECT_EQ(genvar->getName(), std::string_view("i"));
+  EXPECT_EQ(hldb::findByName<hldb::GenVar>("i", loop->getGenVars()), genvar) << "the loop declares i";
   EXPECT_TRUE(refersTo(loop->getCondition(), genvar)) << "i < 2";
   ASSERT_NE(loop->getForIncStmts(), nullptr);
   ASSERT_EQ(loop->getForIncStmts()->size(), 1u);

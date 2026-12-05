@@ -110,6 +110,7 @@
 #include <hldb/enum_typespec.h>
 #include <hldb/gen_for.h>
 #include <hldb/gen_if.h>
+#include <hldb/gen_var.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
@@ -460,7 +461,7 @@ TEST_F(MultiConcatValueSizeTest, SubTopLoopOverrideBindsMemberSelect) {
   ASSERT_EQ(m->getGenStmts()->size(), 1u);
   const hldb::GenFor *const gf = any_cast<hldb::GenFor>(m->getGenStmts()->at(0));
   ASSERT_NE(gf, nullptr);
-  const hldb::Variable *const k = hldb::findByName<hldb::Variable>("k", gf->getVariables());
+  const hldb::GenVar *const k = hldb::findByName<hldb::GenVar>("k", gf->getGenVars());
   ASSERT_NE(k, nullptr);
   const hldb::Operation *const cond = any_cast<hldb::Operation>(gf->getCondition());
   ASSERT_NE(cond, nullptr);

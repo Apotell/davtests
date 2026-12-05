@@ -44,7 +44,8 @@
 // explicitly declared", detail 1) and task func. HLDB gives them as
 // getNets(), getVariables(), getParameters() (with
 // Parameter::getLocalParam()), getTypedefs() and getTaskFuncs(), whose
-// members are a Function and a Task.
+// members are a Function and a Task; the genvar (37.12, vpiGenVar) as
+// getGenVars().
 //
 // WHAT IS CHECKED (one fact per test, in source order)
 //
@@ -57,12 +58,6 @@
 //                              of the genvar class (37.12, vpiGenVar)
 //   FunctionFAndTaskT          getTaskFuncs() holds the function f and the
 //                              task t
-//
-// SKIPPED (GTEST_SKIP)
-//
-//   GenvarG: HLDB has no genvar class; HLC gives g as a Variable, which a
-//   genvar is not (27.4: a genvar exists only during elaboration). No
-//   assertion is written until HLDB provides the class to assert against.
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
@@ -72,6 +67,7 @@
 #include <hldb/Utils.h>
 #include <hldb/any_type.h>
 #include <hldb/design.h>
+#include <hldb/gen_var.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/parameter.h>
@@ -169,8 +165,9 @@ TEST_F(ItemsDeclarationsTest, TypedefNibble) {
 // "genvar g;" is a module_or_generate_item_declaration (Syntax 23-5); the definition keeps it as a genvar
 // (37.12, vpiGenVar).
 TEST_F(ItemsDeclarationsTest, GenvarG) {
-  GTEST_SKIP() << "HLDB has no genvar class: HLC gives the genvar g as a variable, which a genvar is not "
-                  "(IEEE 1800-2023 27.4, 37.12: vpiGenVar)";
+  const hldb::Module *const module = findModule("m");
+  ASSERT_NE(module, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::GenVar>("g", module->getGenVars()), nullptr);
 }
 
 TEST_F(ItemsDeclarationsTest, FunctionFAndTaskT) {
