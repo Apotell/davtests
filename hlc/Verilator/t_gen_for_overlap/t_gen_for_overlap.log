@@ -490,7 +490,6 @@ AST_DEBUG_END
 [NTE:EL6904] $Source01/t_gen_for_overlap.v:8:1: Top level module "t".
 [WRN:DV8514] $Source01/t_gen_for_overlap.v:16:18: Failed to bind "g".
 [ERR:CP5828] $Source01/t_gen_for_overlap.v:16:18: Undefined variable "g".
-[ERR:DL2516] $Source01/t_gen_for_overlap.v:16:18: Model property "ParamAssign/vpiRhs" has an invalid value of type "RefObj".
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -509,13 +508,6 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:t start:8:8 end:8:9:
       vpiFullName: t
-      vpiVariable (1 items):
-        Variable name:g start:14:11 end:14:12:
-          vpiParent: Module name:t
-          vpiName: g
-          vpiFullName: t.g
-          vpiRandType: (1)
-          vpiVisibility: public (1)
       vpiTypespec (2 items):
         LogicTypespec:
           vpiParent: Module name:t
@@ -953,7 +945,7 @@ Design name:unnamed:
                 vpiParent: Assignment
                 vpiName: g
                 vpiFullName: t.g
-                vpiActual: Variable name:g
+                vpiActual: GenVar name:g
               vpiRhs Constant start:15:11 end:15:12:
                 vpiParent: Assignment
                 vpiConstType: int (7)
@@ -973,7 +965,7 @@ Design name:unnamed:
                   vpiParent: Operation
                   vpiName: g
                   vpiFullName: t.g
-                  vpiActual: Variable name:g
+                  vpiActual: GenVar name:g
           vpiCondition Operation start:15:14 end:15:17:
             vpiParent: GenFor
             vpiOpType: less than (20)
@@ -982,7 +974,7 @@ Design name:unnamed:
                 vpiParent: Operation
                 vpiName: g
                 vpiFullName: t.g
-                vpiActual: Variable name:g
+                vpiActual: GenVar name:g
               Constant start:15:16 end:15:17:
                 vpiParent: Operation
                 vpiConstType: int (7)
@@ -1008,6 +1000,11 @@ Design name:unnamed:
                   vpiName: sub2
                   vpiFullName: t.gblk.u.sub2
                   vpiActual: ModuleTypespec name:sub2 #(.IN(g))
+      vpiGenVar (1 items):
+        GenVar name:g start:14:11 end:14:12:
+          vpiParent: Module name:t
+          vpiName: g
+          vpiFullName: t.g
     Module name:sub1 file:$Source01/t_gen_for_overlap.v start:35:1 end:41:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:sub1 start:35:8 end:35:12:
@@ -1432,7 +1429,7 @@ Design name:unnamed:
             vpiParent: ParamAssign
             vpiName: g
             vpiFullName: sub2 #(.IN(g)).g
-            vpiActual: Variable name:g
+            vpiActual: GenVar name:g
       vpiModule: Module name:sub2 #(.IN(g), .FLAVOR(2))
   vpiLibrary (1 items):
     Library name:work:
@@ -1441,7 +1438,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 2
+[  ERROR] : 1
 [WARNING] : 1
 [   NOTE] : 1
 ********************************************************************************
