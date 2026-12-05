@@ -41,6 +41,7 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/class_defn.h>
 #include <hldb/constant.h>
@@ -167,7 +168,7 @@ TEST_F(ClassTest51Test, MaxIntHasTypeOfValue) {
   const hldb::RangeCollection *const ranges = hldb::getRanges(ts);
   ASSERT_NE(ranges, nullptr) << "Max_int is a 31-bit vector";
   ASSERT_EQ(ranges->size(), 1u);
-  EXPECT_EQ(ranges->front()->getSize(), 31) << "$bits(int) - 1 = 31 replicated bits";
+  EXPECT_EQ(hldb::getRangeSize(ranges->front()), 31) << "$bits(int) - 1 = 31 replicated bits";
 }
 
 TEST_F(ClassTest51Test, CompilerReportsNoErrors) {
