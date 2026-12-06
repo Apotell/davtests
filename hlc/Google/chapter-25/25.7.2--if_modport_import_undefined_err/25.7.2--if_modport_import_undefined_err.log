@@ -1,0 +1,152 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../../tests/Google/chapter-25 -timescale=1ns/1ns -d ast -d db -nobuiltin 25.7.2--if_modport_import_undefined_err.sv -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/Google/chapter-25/25.7.2--if_modport_import_undefined_err
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/25.7.2--if_modport_import_undefined_err.sv".
+[INF:PA5502] Parsing source file "$Source01/25.7.2--if_modport_import_undefined_err.sv".
+AST_DEBUG_BEGIN
+Count: 23
+LIB: work
+FILE<0>:$Source01/25.7.2--if_modport_import_undefined_err.sv
+n<$Source01/25.7.2--if_modport_import_undefined_err.sv> u<22> t<Top_level_rule> c<1> l<24:1> el<27:1>
+  n<> u<1> t<Null_rule> p<22> s<2> l<24:1> el<24:1>
+  n</*\n Copyright 2020 Apotell\n\n Licensed under the Apache License, Version 2.0 (the "License");\n you may not use this file except in compliance with the License.\n You may obtain a copy of the License at\n\n http://www.apache.org/licenses/LICENSE-2.0\n\n Unless required by applicable law or agreed to in writing, software\n distributed under the License is distributed on an "AS IS" BASIS,\n WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n See the License for the specific language governing permissions and\n limitations under the License.\n*/> u<2> t<BLOCK_COMMENT> p<22> s<3> l<24:1> el<26:26>
+  n</*\n:name: if_modport_import_undefined_err\n:description: a modport imports a task that the interface does not define\n:should_fail_because: all names used in a modport declaration shall be declared by the same interface as the modport\n:tags: 25.7.2\n*/> u<3> t<BLOCK_COMMENT> p<22> s<21> l<24:1> el<26:26>
+  n<> u<21> t<Source_text> p<22> c<20> l<24:1> el<26:26>
+    n<> u<20> t<Description> p<21> c<19> l<24:1> el<26:26>
+      n<> u<19> t<Interface_declaration> p<20> c<7> l<24:1> el<26:26>
+        n<> u<7> t<Interface_ansi_header> p<19> c<4> s<16> l<24:1> el<24:22>
+          n<> u<4> t<INTERFACE> p<7> s<5> l<24:1> el<24:10>
+          n<simple_bus> u<5> t<SIMPLE_IDENTIFIER> p<7> s<6> l<24:11> el<24:21>
+          n<> u<6> t<Package_import_declaration_list> p<7> l<24:21> el<24:21>
+        n<> u<16> t<Non_port_interface_item> p<19> c<15> s<18> l<25:3> el<25:38>
+          n<> u<15> t<Interface_or_generate_item> p<16> c<14> l<25:3> el<25:38>
+            n<> u<14> t<Modport_item> p<15> c<8> l<25:11> el<25:37>
+              n<target> u<8> t<SIMPLE_IDENTIFIER> p<14> s<13> l<25:11> el<25:17>
+              n<> u<13> t<Modport_ports_declaration> p<14> c<12> l<25:19> el<25:36>
+                n<> u<12> t<Modport_tf_ports_declaration> p<13> c<11> l<25:19> el<25:36>
+                  n<> u<11> t<IMPORT> p<12> s<10> l<25:19> el<25:25>
+                  n<> u<10> t<Modport_tf_port> p<12> c<9> l<25:26> el<25:36>
+                    n<targetRead> u<9> t<SIMPLE_IDENTIFIER> p<10> l<25:26> el<25:36>
+        n<> u<18> t<ENDINTERFACE> p<19> s<17> l<26:1> el<26:13>
+        n<simple_bus> u<17> t<SIMPLE_IDENTIFIER> p<19> l<26:16> el<26:26>
+AST_DEBUG_END
+[INF:CP5805] $Source01/25.7.2--if_modport_import_undefined_err.sv:24:1: Compile interface "simple_bus".
+[INF:CM5028] Using global timescale: "1ns/1ns".
+[ERR:CP6002] $Source01/25.7.2--if_modport_import_undefined_err.sv:25:26: Modport "target" imports undeclared subroutine "targetRead".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:25.7.2--if_modport_import_undefined_err.sv file:$Source01/25.7.2--if_modport_import_undefined_err.sv:
+      vpiParent: Design name:unnamed
+      vpiName: "25.7.2--if_modport_import_undefined_err.sv"
+      vpiPreprocFile: "$Output/lib/work/25.7.2--if_modport_import_undefined_err.sv"
+  vpiUnit (1 items):
+    Unit:
+      vpiParent: Design name:unnamed
+      vpiSourceFile (1 items):
+        SourceFile name:25.7.2--if_modport_import_undefined_err.sv:
+  vpiAllInterfaces (1 items):
+    Interface name:simple_bus file:$Source01/25.7.2--if_modport_import_undefined_err.sv start:24:1 end:26:26:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:simple_bus start:24:11 end:24:21:
+      vpiFullName: simple_bus
+      vpiTypespec (1 items):
+        InterfaceTypespec name:target start:25:11 end:25:17:
+          vpiParent: Interface name:simple_bus
+          vpiName Identifier name:target start:25:11 end:25:17:
+          vpiDefName: simple_bus
+          vpiModport: Modport name:target
+          vpiInterface: Interface name:simple_bus
+      vpiDefName: simple_bus
+      vpiDefNetType: wire (1)
+      vpiDefFile: "$Source01/25.7.2--if_modport_import_undefined_err.sv"
+      vpiDefLineNo: 24
+      vpiTimePrecision: -9
+      vpiTimeUnit: -9
+      vpiUnconnDrive: highz (1)
+      vpiLibrary RefObj name:work start:24:11 end:24:21:
+        vpiParent: Interface name:simple_bus
+        vpiName: work
+        vpiFullName: simple_bus.work
+        vpiActual: Library name:work
+      vpiCell: simple_bus
+      vpiUnit: Unit
+      vpiModport (1 items):
+        Modport name:target start:25:11 end:25:17:
+          vpiParent: Interface name:simple_bus
+          vpiName Identifier name:target:
+          vpiIODecl (1 items):
+            IODecl name:targetRead start:25:26 end:25:36:
+              vpiParent: Modport name:target
+              vpiName: targetRead
+              vpiImportExport: imported (3150)
+          vpiInterface: Interface name:simple_bus
+      vpiEndLabel Identifier name:simple_bus start:26:16 end:26:26:
+  vpiTypespec (1 items):
+    InterfaceTypespec name:simple_bus:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:simple_bus start:24:11 end:24:21:
+      vpiDefName: simple_bus
+      vpiInterface: Interface name:simple_bus
+  vpiLibrary (1 items):
+    Library name:work:
+      vpiParent: Design name:unnamed
+      vpiName: work
+===================
+[  FATAL] : 0
+[ SYNTAX] : 0
+[  ERROR] : 1
+[WARNING] : 0
+[   NOTE] : 0
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: Google/chapter-25/25.7.2--if_modport_import_undefined_err
+   test-dirpath: ${HLC_DIR}/regression/Google/chapter-25/25.7.2--if_modport_import_undefined_err
+  hldb-filepath: ${HLC_DIR}/regression/Google/chapter-25/25.7.2--if_modport_import_undefined_err/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/Google/chapter-25/25.7.2--if_modport_import_undefined_err/mounts.json
+
+
+{'result': {'coverage': 100.0,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/25.7.2--if_modport_import_undefined_err.sv': {'post_len': 0,
+                                                                                      'pre_len': 81}},
+            'post_len': 0,
+            'pre_len': 81,
+            'test_name': 'Google/chapter-25/25.7.2--if_modport_import_undefined_err'}}
+
++-------------------------------------------------------------+----------+-----------+
+| INPUT                                                       |   PRELEN |   POSTLEN |
++=============================================================+==========+===========+
+| $Output/lib/work/25.7.2--if_modport_import_undefined_err.sv |       81 |         0 |
++=============================================================+==========+===========+
+|                                                             |       81 |         0 |
++-------------------------------------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 100.0
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/Google/chapter-25/25.7.2--if_modport_import_undefined_err/design.hldb ${HLC_DIR}/regression/Google/chapter-25/25.7.2--if_modport_import_undefined_err/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                              15      15       0         0
+----------------------------------------------------------------
+                                    15      15       0         0
+===================== END REDUCTION RESULT =====================
