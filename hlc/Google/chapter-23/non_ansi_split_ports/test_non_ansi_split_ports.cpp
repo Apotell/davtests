@@ -125,15 +125,13 @@ class NonAnsiSplitPortsTest : public Test {
 TEST_F(NonAnsiSplitPortsTest, CompilesWithoutErrors) { EXPECT_EQ(allEvents(), ""); }
 
 TEST_F(NonAnsiSplitPortsTest, TwoUnnamedPorts) {
-  GTEST_SKIP() << "An implicit non-ANSI port whose expression is a part-select (a[7:4]) is named after its "
-                  "identifier instead of having no name (IEEE 1800-2023 23.2.2.1, 37.14 detail 8)";
   const hldb::PortCollection *const ports = findPorts();
   ASSERT_NE(ports, nullptr);
   ASSERT_EQ(ports->size(), 2u);
   for (size_t index = 0; index < ports->size(); ++index) {
     const hldb::Port *const port = (*ports)[index];
     EXPECT_EQ(port->getPortIndex(), static_cast<int32_t>(index));
-    EXPECT_EQ(port->getName(), "") << index;
+    EXPECT_EQ(port->getName(), std::string_view("")) << index;
     EXPECT_FALSE(port->getExplicitName()) << index;
   }
 }
