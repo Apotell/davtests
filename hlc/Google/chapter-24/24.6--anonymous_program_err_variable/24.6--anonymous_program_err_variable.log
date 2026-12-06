@@ -1,0 +1,165 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../../tests/Google/chapter-24 -timescale=1ns/1ns -d ast -d db 24.6--anonymous_program_err_variable.sv -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_variable
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/24.6--anonymous_program_err_variable.sv".
+[INF:PP5223] Preprocessing source file "$Scratch/builtin.sv".
+[INF:PA5502] Parsing source file "$Source01/24.6--anonymous_program_err_variable.sv".
+[INF:PA5502] Parsing source file "$Scratch/builtin.sv".
+[INF:PA5519] Restored parser cache for $Scratch/builtin.sv.
+[SNT:PA5508] $Source01/24.6--anonymous_program_err_variable.sv:26:4: Syntax error: mismatched input 'int' expecting {';', 'endprogram', 'virtual', 'class', 'function', 'covergroup', 'task', HLC_MACRO_NOT_DEFINED},
+                 int count;  // ERR: data declaration is not an anonymous_program_item
+                 ^-- $Source01/24.6--anonymous_program_err_variable.sv:26:4:.
+[SNT:PA5508] $Source01/24.6--anonymous_program_err_variable.sv:27:2: Syntax error: extraneous input 'endprogram' expecting {';', 'interface', 'program', 'virtual', 'class', 'endpackage', 'timeunit', 'timeprecision', 'checker', 'type', 'bind', 'const', 'function', 'static', 'constraint', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'none', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', 'export', DOLLAR_UNIT, '(*', 'property', 'sequence', 'covergroup', 'let', 'this', 'randomize', 'task', 'sample', 'nettype', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER},
+               endprogram
+               ^-- $Source01/24.6--anonymous_program_err_variable.sv:27:2:.
+AST_DEBUG_BEGIN
+Count: 23
+LIB: work
+FILE<0>:$Source01/24.6--anonymous_program_err_variable.sv
+n<$Source01/24.6--anonymous_program_err_variable.sv> u<22> t<Top_level_rule> c<1> l<24:1> el<29:1>
+  n<> u<1> t<Null_rule> p<22> s<2> l<24:1> el<24:1>
+  n</*\n Copyright 2020 Apotell\n\n Licensed under the Apache License, Version 2.0 (the "License");\n you may not use this file except in compliance with the License.\n You may obtain a copy of the License at\n\n http://www.apache.org/licenses/LICENSE-2.0\n\n Unless required by applicable law or agreed to in writing, software\n distributed under the License is distributed on an "AS IS" BASIS,\n WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n See the License for the specific language governing permissions and\n limitations under the License.\n*/> u<2> t<BLOCK_COMMENT> p<22> s<3> l<24:1> el<28:11>
+  n</*\n:name: anonymous_program_err_variable\n:description: variable declaration inside an anonymous program\n:should_fail_because: an anonymous program may only contain tasks, functions, classes, interface classes, covergroups and class constructors (anonymous_program_item)\n:tags: 24.6\n*/> u<3> t<BLOCK_COMMENT> p<22> s<21> l<24:1> el<28:11>
+  n<> u<21> t<Source_text> p<22> c<20> l<24:1> el<28:11>
+    n<> u<20> t<Description> p<21> c<19> l<24:1> el<28:11>
+      n<> u<19> t<Package_declaration> p<20> c<4> l<24:1> el<28:11>
+        n<> u<4> t<PACKAGE> p<19> s<5> l<24:1> el<24:8>
+        n<pkg> u<5> t<SIMPLE_IDENTIFIER> p<19> s<7> l<24:9> el<24:12>
+        n<> u<7> t<Package_item> p<19> c<6> s<16> l<25:3> el<25:11>
+          n<> u<6> t<Anonymous_program> p<7> l<25:3> el<25:11>
+        n<> u<16> t<Package_item> p<19> c<15> s<17> l<26:5> el<26:15>
+          n<> u<15> t<Package_or_generate_item_declaration> p<16> c<14> l<26:5> el<26:15>
+            n<> u<14> t<Data_declaration> p<15> c<13> l<26:5> el<26:15>
+              n<> u<13> t<Variable_declaration> p<14> c<9> l<26:5> el<26:15>
+                n<> u<9> t<Data_type> p<13> c<8> s<12> l<26:5> el<26:8>
+                  n<> u<8> t<INT> p<9> l<26:5> el<26:8>
+                n<> u<12> t<Variable_decl_assignment_list> p<13> c<11> l<26:9> el<26:14>
+                  n<> u<11> t<Variable_decl_assignment> p<12> c<10> l<26:9> el<26:14>
+                    n<count> u<10> t<SIMPLE_IDENTIFIER> p<11> l<26:9> el<26:14>
+        n<// ERR: data declaration is not an anonymous_program_item> u<17> t<LINE_COMMENT> p<19> s<18> l<26:17> el<26:74>
+        n<> u<18> t<ENDPACKAGE> p<19> l<28:1> el<28:11>
+AST_DEBUG_END
+[INF:CP5802] $Source01/24.6--anonymous_program_err_variable.sv:24:1: Compile package "pkg".
+[INF:CM5028] Using global timescale: "1ns/1ns".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:24.6--anonymous_program_err_variable.sv file:$Source01/24.6--anonymous_program_err_variable.sv:
+      vpiParent: Design name:unnamed
+      vpiName: "24.6--anonymous_program_err_variable.sv"
+      vpiPreprocFile: "$Output/lib/work/24.6--anonymous_program_err_variable.sv"
+  vpiUnit (1 items):
+    Unit:
+      vpiParent: Design name:unnamed
+      vpiSourceFile (1 items):
+        SourceFile name:24.6--anonymous_program_err_variable.sv:
+  vpiAllPackages (1 items):
+    Package name:pkg file:$Source01/24.6--anonymous_program_err_variable.sv start:24:1 end:28:11:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:pkg start:24:9 end:24:12:
+      vpiFullName: pkg
+      vpiVariable (1 items):
+        Variable name:count start:26:9 end:26:14:
+          vpiParent: Package name:pkg
+          vpiName: count
+          vpiFullName: pkg::count
+          vpiRandType: (1)
+          vpiVisibility: public (1)
+          vpiTypespec RefTypespec start:26:5 end:26:8:
+            vpiParent: Variable name:count
+            vpiFullName: pkg::count
+            vpiActual: IntTypespec
+      vpiDefName: pkg
+      vpiDefNetType: wire (1)
+      vpiDefFile: "$Source01/24.6--anonymous_program_err_variable.sv"
+      vpiDefLineNo: 24
+      vpiTimePrecision: -9
+      vpiTimeUnit: -9
+      vpiLibrary RefObj name:work start:24:9 end:24:12:
+        vpiParent: Package name:pkg
+        vpiName: work
+        vpiFullName: pkg::work
+        vpiActual: Library name:work
+      vpiCell: pkg
+      vpiUnit: Unit
+  vpiTypespec (8 items):
+    IntTypespec:
+      vpiParent: Design name:unnamed
+      vpiSigned: true
+    VoidTypespec:
+      vpiParent: Design name:unnamed
+    StringTypespec:
+      vpiParent: Design name:unnamed
+    LongIntTypespec:
+      vpiParent: Design name:unnamed
+      vpiSigned: true
+    RealTypespec:
+      vpiParent: Design name:unnamed
+    ShortRealTypespec:
+      vpiParent: Design name:unnamed
+    TimeTypespec:
+      vpiParent: Design name:unnamed
+    IntTypespec:
+      vpiParent: Design name:unnamed
+  vpiLibrary (1 items):
+    Library name:work:
+      vpiParent: Design name:unnamed
+      vpiName: work
+===================
+[  FATAL] : 0
+[ SYNTAX] : 2
+[  ERROR] : 0
+[WARNING] : 0
+[   NOTE] : 0
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: Google/chapter-24/24.6--anonymous_program_err_variable
+   test-dirpath: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_variable
+  hldb-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_variable/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_variable/mounts.json
+
+
+{'result': {'coverage': 100.0,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/24.6--anonymous_program_err_variable.sv': {'post_len': 0,
+                                                                                   'pre_len': 50}},
+            'post_len': 0,
+            'pre_len': 50,
+            'test_name': 'Google/chapter-24/24.6--anonymous_program_err_variable'}}
+
++----------------------------------------------------------+----------+-----------+
+| INPUT                                                    |   PRELEN |   POSTLEN |
++==========================================================+==========+===========+
+| $Output/lib/work/24.6--anonymous_program_err_variable.sv |       50 |         0 |
++==========================================================+==========+===========+
+|                                                          |       50 |         0 |
++----------------------------------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 100.0
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_variable/design.hldb ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_variable/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                            1951    1951       0         0
+----------------------------------------------------------------
+                                  1951    1951       0         0
+===================== END REDUCTION RESULT =====================
