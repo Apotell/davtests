@@ -1,0 +1,166 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../../tests/Google/chapter-26 -timescale=1ns/1ns -d ast -d db 26.2--pkg_timeunit_mismatch_err.sv -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/Google/chapter-26/26.2--pkg_timeunit_mismatch_err
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/26.2--pkg_timeunit_mismatch_err.sv".
+[INF:PP5223] Preprocessing source file "$Scratch/builtin.sv".
+[INF:PA5502] Parsing source file "$Source01/26.2--pkg_timeunit_mismatch_err.sv".
+[INF:PA5502] Parsing source file "$Scratch/builtin.sv".
+[INF:PA5519] Restored parser cache for $Scratch/builtin.sv.
+AST_DEBUG_BEGIN
+Count: 29
+LIB: work
+FILE<0>:$Source01/26.2--pkg_timeunit_mismatch_err.sv
+n<$Source01/26.2--pkg_timeunit_mismatch_err.sv> u<28> t<Top_level_rule> c<1> l<24:1> el<29:1>
+  n<> u<1> t<Null_rule> p<28> s<2> l<24:1> el<24:1>
+  n</*\n Copyright 2020 Apotell\n\n Licensed under the Apache License, Version 2.0 (the "License");\n you may not use this file except in compliance with the License.\n You may obtain a copy of the License at\n\n http://www.apache.org/licenses/LICENSE-2.0\n\n Unless required by applicable law or agreed to in writing, software\n distributed under the License is distributed on an "AS IS" BASIS,\n WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n See the License for the specific language governing permissions and\n limitations under the License.\n*/> u<2> t<BLOCK_COMMENT> p<28> s<3> l<24:1> el<28:11>
+  n</*\n:name: pkg_timeunit_mismatch_err\n:description: a package repeats a timeunit declaration with a different value\n:should_fail_because: a timeunits_declaration as a package_item is legal only if it repeats and matches a previous one in the same time scope\n:tags: 26.2\n*/> u<3> t<BLOCK_COMMENT> p<28> s<27> l<24:1> el<28:11>
+  n<> u<27> t<Source_text> p<28> c<26> l<24:1> el<28:11>
+    n<> u<26> t<Description> p<27> c<25> l<24:1> el<28:11>
+      n<> u<25> t<Package_declaration> p<26> c<4> l<24:1> el<28:11>
+        n<> u<4> t<PACKAGE> p<25> s<5> l<24:1> el<24:8>
+        n<p> u<5> t<SIMPLE_IDENTIFIER> p<25> s<9> l<24:9> el<24:10>
+        n<> u<9> t<TimeUnitsDecl_TimeUnit> p<25> c<8> s<18> l<25:3> el<25:16>
+          n<1ns> u<8> t<Time_literal> p<9> c<6> l<25:12> el<25:15>
+            n<1> u<6> t<INTEGRAL_NUMBER> p<8> s<7> l<25:12> el<25:13>
+            n<ns> u<7> t<SIMPLE_IDENTIFIER> p<8> l<25:13> el<25:15>
+        n<> u<18> t<Package_item> p<25> c<17> s<23> l<26:3> el<26:9>
+          n<> u<17> t<Package_or_generate_item_declaration> p<18> c<16> l<26:3> el<26:9>
+            n<> u<16> t<Data_declaration> p<17> c<15> l<26:3> el<26:9>
+              n<> u<15> t<Variable_declaration> p<16> c<11> l<26:3> el<26:9>
+                n<> u<11> t<Data_type> p<15> c<10> s<14> l<26:3> el<26:6>
+                  n<> u<10> t<INT> p<11> l<26:3> el<26:6>
+                n<> u<14> t<Variable_decl_assignment_list> p<15> c<13> l<26:7> el<26:8>
+                  n<> u<13> t<Variable_decl_assignment> p<14> c<12> l<26:7> el<26:8>
+                    n<x> u<12> t<SIMPLE_IDENTIFIER> p<13> l<26:7> el<26:8>
+        n<> u<23> t<Package_item> p<25> c<22> s<24> l<27:3> el<27:16>
+          n<> u<22> t<TimeUnitsDecl_TimeUnit> p<23> c<21> l<27:3> el<27:16>
+            n<1us> u<21> t<Time_literal> p<22> c<19> l<27:12> el<27:15>
+              n<1> u<19> t<INTEGRAL_NUMBER> p<21> s<20> l<27:12> el<27:13>
+              n<us> u<20> t<SIMPLE_IDENTIFIER> p<21> l<27:13> el<27:15>
+        n<> u<24> t<ENDPACKAGE> p<25> l<28:1> el<28:11>
+AST_DEBUG_END
+[INF:CP5802] $Source01/26.2--pkg_timeunit_mismatch_err.sv:24:1: Compile package "p".
+[ERR:CP5840] $Source01/26.2--pkg_timeunit_mismatch_err.sv:27:3: Illegal timescale: p.
+[INF:CM5028] Using global timescale: "1ns/1ns".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:26.2--pkg_timeunit_mismatch_err.sv file:$Source01/26.2--pkg_timeunit_mismatch_err.sv:
+      vpiParent: Design name:unnamed
+      vpiName: "26.2--pkg_timeunit_mismatch_err.sv"
+      vpiPreprocFile: "$Output/lib/work/26.2--pkg_timeunit_mismatch_err.sv"
+  vpiUnit (1 items):
+    Unit:
+      vpiParent: Design name:unnamed
+      vpiSourceFile (1 items):
+        SourceFile name:26.2--pkg_timeunit_mismatch_err.sv:
+  vpiAllPackages (1 items):
+    Package name:p file:$Source01/26.2--pkg_timeunit_mismatch_err.sv start:24:1 end:28:11:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:p start:24:9 end:24:10:
+      vpiFullName: p
+      vpiVariable (1 items):
+        Variable name:x start:26:7 end:26:8:
+          vpiParent: Package name:p
+          vpiName: x
+          vpiFullName: p::x
+          vpiRandType: (1)
+          vpiVisibility: public (1)
+          vpiTypespec RefTypespec start:26:3 end:26:6:
+            vpiParent: Variable name:x
+            vpiFullName: p::x
+            vpiActual: IntTypespec
+      vpiDefName: p
+      vpiDefNetType: wire (1)
+      vpiDefFile: "$Source01/26.2--pkg_timeunit_mismatch_err.sv"
+      vpiDefLineNo: 24
+      vpiTimePrecision: -9
+      vpiTimeUnit: -6
+      vpiLibrary RefObj name:work start:24:9 end:24:10:
+        vpiParent: Package name:p
+        vpiName: work
+        vpiFullName: p::work
+        vpiActual: Library name:work
+      vpiCell: p
+      vpiUnit: Unit
+  vpiTypespec (8 items):
+    IntTypespec:
+      vpiParent: Design name:unnamed
+      vpiSigned: true
+    VoidTypespec:
+      vpiParent: Design name:unnamed
+    StringTypespec:
+      vpiParent: Design name:unnamed
+    LongIntTypespec:
+      vpiParent: Design name:unnamed
+      vpiSigned: true
+    RealTypespec:
+      vpiParent: Design name:unnamed
+    ShortRealTypespec:
+      vpiParent: Design name:unnamed
+    TimeTypespec:
+      vpiParent: Design name:unnamed
+    IntTypespec:
+      vpiParent: Design name:unnamed
+  vpiLibrary (1 items):
+    Library name:work:
+      vpiParent: Design name:unnamed
+      vpiName: work
+===================
+[  FATAL] : 0
+[ SYNTAX] : 0
+[  ERROR] : 1
+[WARNING] : 0
+[   NOTE] : 0
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: Google/chapter-26/26.2--pkg_timeunit_mismatch_err
+   test-dirpath: ${HLC_DIR}/regression/Google/chapter-26/26.2--pkg_timeunit_mismatch_err
+  hldb-filepath: ${HLC_DIR}/regression/Google/chapter-26/26.2--pkg_timeunit_mismatch_err/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/Google/chapter-26/26.2--pkg_timeunit_mismatch_err/mounts.json
+
+
+{'result': {'coverage': 88.46,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/26.2--pkg_timeunit_mismatch_err.sv': {'post_len': 6,
+                                                                              'pre_len': 52}},
+            'post_len': 6,
+            'pre_len': 52,
+            'test_name': 'Google/chapter-26/26.2--pkg_timeunit_mismatch_err'}}
+
++-----------------------------------------------------+----------+-----------+
+| INPUT                                               |   PRELEN |   POSTLEN |
++=====================================================+==========+===========+
+| $Output/lib/work/26.2--pkg_timeunit_mismatch_err.sv |       52 |         6 |
++=====================================================+==========+===========+
+|                                                     |       52 |         6 |
++-----------------------------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 88.46
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/Google/chapter-26/26.2--pkg_timeunit_mismatch_err/design.hldb ${HLC_DIR}/regression/Google/chapter-26/26.2--pkg_timeunit_mismatch_err/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                            1951    1951       0         0
+----------------------------------------------------------------
+                                  1951    1951       0         0
+===================== END REDUCTION RESULT =====================
