@@ -33,6 +33,7 @@
 #include <hldb/gen_block.h>
 #include <hldb/gen_for.h>
 #include <hldb/gen_if.h>
+#include <hldb/gen_var.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -98,7 +99,7 @@ class GenLoopNotDirectTest : public Test {
     if ((lhs != nullptr) && (lhs->getAnyType() == hldb::AnyType::RefObj)) {
       lhs = static_cast<const hldb::RefObj *>(lhs)->getActual();
     }
-    const hldb::Variable *const v = any_cast<hldb::Variable>(lhs);
+    const hldb::GenVar *const v = any_cast<hldb::GenVar>(lhs);
     ASSERT_NE(v, nullptr) << genvar;
     EXPECT_EQ(v->getName(), genvar);
     const hldb::Constant *const c = a->getRhs<hldb::Constant>();
