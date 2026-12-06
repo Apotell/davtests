@@ -1,0 +1,279 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../../tests/Google/chapter-24 -timescale=1ns/1ns -d ast -d db 24.3--program_err_always_ff.sv -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_always_ff
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/24.3--program_err_always_ff.sv".
+[INF:PP5223] Preprocessing source file "$Scratch/builtin.sv".
+[INF:PA5502] Parsing source file "$Source01/24.3--program_err_always_ff.sv".
+[INF:PA5502] Parsing source file "$Scratch/builtin.sv".
+[INF:PA5519] Restored parser cache for $Scratch/builtin.sv.
+[SNT:PA5508] $Source01/24.3--program_err_always_ff.sv:25:2: Syntax error: mismatched input 'always_ff' expecting {';', 'default', 'interface', 'endprogram', 'virtual', 'class', 'timeunit', 'timeprecision', 'checker', 'type', 'clocking', 'bind', 'const', 'function', 'static', 'constraint', 'if', 'automatic', 'localparam', 'parameter', 'specparam', 'import', 'genvar', 'typedef', 'enum', 'struct', 'union', 'string', 'chandle', 'event', '[', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', 'bit', 'logic', 'reg', 'shortreal', 'real', 'realtime', 'none', 'supply0', 'supply1', 'tri', 'triand', 'trior', 'tri0', 'tri1', 'wire', 'uwire', 'wand', 'wor', 'trireg', 'signed', 'unsigned', 'interconnect', 'var', '$', 'export', DOLLAR_UNIT, '(*', 'assert', 'property', 'assume', 'cover', 'sequence', 'covergroup', 'generate', 'case', 'for', 'global', 'initial', 'assign', 'restrict', 'let', 'this', 'randomize', 'final', 'task', 'sample', 'nettype', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER, HLC_MACRO_NOT_DEFINED},
+               always_ff @(posedge clk) q <= d;  // ERR: always_ff in a program
+               ^-- $Source01/24.3--program_err_always_ff.sv:25:2:.
+[SNT:PA5508] $Source01/24.3--program_err_always_ff.sv:26: Syntax error: extraneous input 'endprogram' expecting <EOF>,
+             endprogram
+             ^-- $Source01/24.3--program_err_always_ff.sv:26:0:.
+AST_DEBUG_BEGIN
+Count: 59
+LIB: work
+FILE<0>:$Source01/24.3--program_err_always_ff.sv
+n<$Source01/24.3--program_err_always_ff.sv> u<58> t<Top_level_rule> c<1> l<24:1> el<26:11>
+  n<> u<1> t<Null_rule> p<58> s<2> l<24:1> el<24:1>
+  n</*\n Copyright 2020 Apotell\n\n Licensed under the Apache License, Version 2.0 (the "License");\n you may not use this file except in compliance with the License.\n You may obtain a copy of the License at\n\n http://www.apache.org/licenses/LICENSE-2.0\n\n Unless required by applicable law or agreed to in writing, software\n distributed under the License is distributed on an "AS IS" BASIS,\n WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n See the License for the specific language governing permissions and\n limitations under the License.\n*/> u<2> t<BLOCK_COMMENT> p<58> s<3> l<24:1> el<25:35>
+  n</*\n:name: program_err_always_ff\n:description: always_ff procedure inside a program\n:should_fail_because: a program shall not contain always procedures (always_ff is an always procedure, 9.2.2)\n:tags: 24.3\n*/> u<3> t<BLOCK_COMMENT> p<58> s<56> l<24:1> el<25:35>
+  n<> u<56> t<Source_text> p<58> c<34> s<57> l<24:1> el<25:35>
+    n<> u<34> t<Description> p<56> c<33> s<37> l<24:1> el<25:22>
+      n<> u<33> t<Program_declaration> p<34> c<32> l<24:1> el<25:22>
+        n<> u<32> t<Program_ansi_header> p<33> c<4> l<24:1> el<24:63>
+          n<> u<4> t<PROGRAM> p<32> s<5> l<24:1> el<24:8>
+          n<test> u<5> t<SIMPLE_IDENTIFIER> p<32> s<6> l<24:9> el<24:13>
+          n<> u<6> t<Package_import_declaration_list> p<32> s<31> l<24:14> el<24:14>
+          n<> u<31> t<Port_declaration_list> p<32> c<14> l<24:14> el<24:62>
+            n<> u<14> t<Ansi_port_declaration> p<31> c<12> s<22> l<24:15> el<24:30>
+              n<> u<12> t<Net_port_header> p<14> c<7> s<13> l<24:15> el<24:26>
+                n<> u<7> t<INPUT> p<12> s<11> l<24:15> el<24:20>
+                n<> u<11> t<Net_port_type> p<12> c<10> l<24:21> el<24:26>
+                  n<> u<10> t<Data_type_or_implicit> p<11> c<9> l<24:21> el<24:26>
+                    n<> u<9> t<Data_type> p<10> c<8> l<24:21> el<24:26>
+                      n<> u<8> t<LOGIC> p<9> l<24:21> el<24:26>
+              n<clk> u<13> t<SIMPLE_IDENTIFIER> p<14> l<24:27> el<24:30>
+            n<> u<22> t<Ansi_port_declaration> p<31> c<20> s<30> l<24:32> el<24:45>
+              n<> u<20> t<Net_port_header> p<22> c<15> s<21> l<24:32> el<24:43>
+                n<> u<15> t<INPUT> p<20> s<19> l<24:32> el<24:37>
+                n<> u<19> t<Net_port_type> p<20> c<18> l<24:38> el<24:43>
+                  n<> u<18> t<Data_type_or_implicit> p<19> c<17> l<24:38> el<24:43>
+                    n<> u<17> t<Data_type> p<18> c<16> l<24:38> el<24:43>
+                      n<> u<16> t<LOGIC> p<17> l<24:38> el<24:43>
+              n<d> u<21> t<SIMPLE_IDENTIFIER> p<22> l<24:44> el<24:45>
+            n<> u<30> t<Ansi_port_declaration> p<31> c<28> l<24:47> el<24:61>
+              n<> u<28> t<Net_port_header> p<30> c<23> s<29> l<24:47> el<24:59>
+                n<> u<23> t<OUTPUT> p<28> s<27> l<24:47> el<24:53>
+                n<> u<27> t<Net_port_type> p<28> c<26> l<24:54> el<24:59>
+                  n<> u<26> t<Data_type_or_implicit> p<27> c<25> l<24:54> el<24:59>
+                    n<> u<25> t<Data_type> p<26> c<24> l<24:54> el<24:59>
+                      n<> u<24> t<LOGIC> p<25> l<24:54> el<24:59>
+              n<q> u<29> t<SIMPLE_IDENTIFIER> p<30> l<24:60> el<24:61>
+    n<> u<37> t<Description> p<56> c<36> s<40> l<25:23> el<25:23>
+      n<> u<36> t<Package_item> p<37> c<35> l<25:23> el<25:23>
+        n<> u<35> t<Package_or_generate_item_declaration> p<36> l<25:23> el<25:23>
+    n<> u<40> t<Description> p<56> c<39> s<43> l<25:23> el<25:27>
+      n<> u<39> t<Package_item> p<40> c<38> l<25:23> el<25:27>
+        n<> u<38> t<Package_or_generate_item_declaration> p<39> l<25:23> el<25:27>
+    n<> u<43> t<Description> p<56> c<42> s<46> l<25:28> el<25:28>
+      n<> u<42> t<Package_item> p<43> c<41> l<25:28> el<25:28>
+        n<> u<41> t<Package_or_generate_item_declaration> p<42> l<25:28> el<25:28>
+    n<> u<46> t<Description> p<56> c<45> s<49> l<25:28> el<25:32>
+      n<> u<45> t<Package_item> p<46> c<44> l<25:28> el<25:32>
+        n<> u<44> t<Package_or_generate_item_declaration> p<45> l<25:28> el<25:32>
+    n<> u<49> t<Description> p<56> c<48> s<52> l<25:33> el<25:33>
+      n<> u<48> t<Package_item> p<49> c<47> l<25:33> el<25:33>
+        n<> u<47> t<Package_or_generate_item_declaration> p<48> l<25:33> el<25:33>
+    n<> u<52> t<Description> p<56> c<51> s<55> l<25:33> el<25:34>
+      n<> u<51> t<Package_item> p<52> c<50> l<25:33> el<25:34>
+        n<> u<50> t<Package_or_generate_item_declaration> p<51> l<25:33> el<25:34>
+    n<> u<55> t<Description> p<56> c<54> l<25:34> el<25:35>
+      n<> u<54> t<Package_item> p<55> c<53> l<25:34> el<25:35>
+        n<> u<53> t<Package_or_generate_item_declaration> p<54> l<25:34> el<25:35>
+  n<// ERR: always_ff in a program> u<57> t<LINE_COMMENT> p<58> l<25:37> el<25:67>
+AST_DEBUG_END
+[INF:CP5807] $Source01/24.3--program_err_always_ff.sv:24:9: Compile program "test".
+[WRN:CP5815] $Source01/24.3--program_err_always_ff.sv:24:9: Using programs is discouraged "test", programs are obsoleted by UVM.
+[INF:CM5028] Using global timescale: "1ns/1ns".
+[NTE:EL6904] $Source01/24.3--program_err_always_ff.sv:24:1: Top level module "test".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:24.3--program_err_always_ff.sv file:$Source01/24.3--program_err_always_ff.sv:
+      vpiParent: Design name:unnamed
+      vpiName: "24.3--program_err_always_ff.sv"
+      vpiPreprocFile: "$Output/lib/work/24.3--program_err_always_ff.sv"
+  vpiUnit (1 items):
+    Unit:
+      vpiParent: Design name:unnamed
+      vpiSourceFile (1 items):
+        SourceFile name:24.3--program_err_always_ff.sv:
+  vpiAllPrograms (1 items):
+    Program name:test file:$Source01/24.3--program_err_always_ff.sv start:24:1 end:25:22:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:test start:24:9 end:24:13:
+      vpiFullName: test
+      vpiVariable (1 items):
+        Variable name:q start:24:60 end:24:61:
+          vpiParent: Program name:test
+          vpiName: q
+          vpiFullName: test.q
+          vpiRandType: (1)
+          vpiVisibility: public (1)
+          vpiTypespec RefTypespec start:24:54 end:24:59:
+            vpiParent: Variable name:q
+            vpiFullName: test.q
+            vpiActual: LogicTypespec
+      vpiTypespec (1 items):
+        LogicTypespec:
+          vpiParent: Program name:test
+          vpiScalar: true
+      vpiDefName: test
+      vpiDefNetType: wire (1)
+      vpiDefFile: "$Source01/24.3--program_err_always_ff.sv"
+      vpiDefLineNo: 24
+      vpiTimePrecision: -9
+      vpiTimeUnit: -9
+      vpiUnconnDrive: highz (1)
+      vpiLibrary RefObj name:work start:24:9 end:24:13:
+        vpiParent: Program name:test
+        vpiName: work
+        vpiFullName: test.work
+        vpiActual: Library name:work
+      vpiCell: test
+      vpiNet (2 items):
+        Net name:clk start:24:27 end:24:30:
+          vpiParent: Program name:test
+          vpiName: clk
+          vpiFullName: test.clk
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec start:24:21 end:24:26:
+            vpiParent: Net name:clk
+            vpiFullName: test.clk
+            vpiActual: LogicTypespec
+        Net name:d start:24:44 end:24:45:
+          vpiParent: Program name:test
+          vpiName: d
+          vpiFullName: test.d
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec start:24:38 end:24:43:
+            vpiParent: Net name:d
+            vpiFullName: test.d
+            vpiActual: LogicTypespec
+      vpiUnit: Unit
+      vpiPort (3 items):
+        Port name:clk start:24:27 end:24:30:
+          vpiParent: Program name:test
+          vpiName: clk
+          vpiPortType: port (44)
+          vpiDirection: input (1)
+          vpiLowConn RefObj name:clk start:24:27 end:24:30:
+            vpiParent: Port name:clk
+            vpiName: clk
+            vpiFullName: test.clk.clk
+            vpiActual: Net name:clk
+          vpiTypespec RefTypespec start:24:21 end:24:26:
+            vpiParent: Port name:clk
+            vpiFullName: test.clk
+            vpiActual: LogicTypespec
+        Port name:d start:24:44 end:24:45:
+          vpiParent: Program name:test
+          vpiName: d
+          vpiPortIndex: 1
+          vpiPortType: port (44)
+          vpiDirection: input (1)
+          vpiLowConn RefObj name:d start:24:44 end:24:45:
+            vpiParent: Port name:d
+            vpiName: d
+            vpiFullName: test.d.d
+            vpiActual: Net name:d
+          vpiTypespec RefTypespec start:24:38 end:24:43:
+            vpiParent: Port name:d
+            vpiFullName: test.d
+            vpiActual: LogicTypespec
+        Port name:q start:24:60 end:24:61:
+          vpiParent: Program name:test
+          vpiName: q
+          vpiPortIndex: 2
+          vpiPortType: port (44)
+          vpiDirection: output (2)
+          vpiLowConn RefObj name:q start:24:60 end:24:61:
+            vpiParent: Port name:q
+            vpiName: q
+            vpiFullName: test.q.q
+            vpiActual: Variable name:q
+          vpiTypespec RefTypespec start:24:54 end:24:59:
+            vpiParent: Port name:q
+            vpiFullName: test.q
+            vpiActual: LogicTypespec
+  vpiTypespec (9 items):
+    ProgramTypespec name:test:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:test start:24:9 end:24:13:
+      vpiDefName: test
+      vpiProgram: Program name:test
+    IntTypespec:
+      vpiParent: Design name:unnamed
+      vpiSigned: true
+    VoidTypespec:
+      vpiParent: Design name:unnamed
+    StringTypespec:
+      vpiParent: Design name:unnamed
+    LongIntTypespec:
+      vpiParent: Design name:unnamed
+      vpiSigned: true
+    RealTypespec:
+      vpiParent: Design name:unnamed
+    ShortRealTypespec:
+      vpiParent: Design name:unnamed
+    TimeTypespec:
+      vpiParent: Design name:unnamed
+    IntTypespec:
+      vpiParent: Design name:unnamed
+  vpiLibrary (1 items):
+    Library name:work:
+      vpiParent: Design name:unnamed
+      vpiName: work
+===================
+[  FATAL] : 0
+[ SYNTAX] : 2
+[  ERROR] : 0
+[WARNING] : 1
+[   NOTE] : 1
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: Google/chapter-24/24.3--program_err_always_ff
+   test-dirpath: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_always_ff
+  hldb-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_always_ff/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_always_ff/mounts.json
+
+
+{'result': {'coverage': 93.27,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/24.3--program_err_always_ff.sv': {'post_len': 7,
+                                                                          'pre_len': 104}},
+            'post_len': 7,
+            'pre_len': 104,
+            'test_name': 'Google/chapter-24/24.3--program_err_always_ff'}}
+
++-------------------------------------------------+----------+-----------+
+| INPUT                                           |   PRELEN |   POSTLEN |
++=================================================+==========+===========+
+| $Output/lib/work/24.3--program_err_always_ff.sv |      104 |         7 |
++=================================================+==========+===========+
+|                                                 |      104 |         7 |
++-------------------------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 93.27
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_always_ff/design.hldb ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_always_ff/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                            1967    1967       0         0
+----------------------------------------------------------------
+                                  1967    1967       0         0
+===================== END REDUCTION RESULT =====================
