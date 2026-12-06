@@ -39,6 +39,7 @@
 //   OneExplicitPortP           one port, p, vpiExplicitName TRUE
 //   PortPIsMixedIO             vpiDirection vpiMixedIO
 //   PortPExpressionIsLowConn   p has a vpiLowConn and no vpiHighConn
+//   PartsKeepTheirDirections   a is an input and e an output (skipped)
 //
 // WHAT IS NOT CHECKED, AND WHY
 //
@@ -128,25 +129,29 @@ TEST_F(NonAnsiMixedDirectionTest, CompilesWithoutErrors) { EXPECT_EQ(allEvents()
 TEST_F(NonAnsiMixedDirectionTest, OneExplicitPortP) {
   const hldb::Port *const port = findPortP();
   ASSERT_NE(port, nullptr);
-  EXPECT_EQ(port->getName(), "p");
+  EXPECT_EQ(port->getName(), std::string_view("p"));
   EXPECT_TRUE(port->getExplicitName());
 }
 
 TEST_F(NonAnsiMixedDirectionTest, PortPIsMixedIO) {
-  GTEST_SKIP() << "The direction of an explicit non-ANSI port is not derived from the declarations of the names "
-                  "in its expression ({a, e}: vpiMixedIO) (IEEE 1800-2023 23.2.2.1)";
   const hldb::Port *const port = findPortP();
   ASSERT_NE(port, nullptr);
   EXPECT_EQ(port->getDirection(), vpiMixedIO);
 }
 
 TEST_F(NonAnsiMixedDirectionTest, PortPExpressionIsLowConn) {
-  GTEST_SKIP() << "The port expression of an explicit non-ANSI port ({a, e}) is built as the high connection, "
-                  "not the low connection (IEEE 1800-2023 37.14 detail 4)";
   const hldb::Port *const port = findPortP();
   ASSERT_NE(port, nullptr);
   EXPECT_NE(port->getLowConn(), nullptr);
   EXPECT_EQ(port->getHighConn(), nullptr);
+}
+
+TEST_F(NonAnsiMixedDirectionTest, PartsKeepTheirDirections) {
+  // Expected: a keeps the direction of "input a;" and e that of "output e;". Rules that depend on
+  // the direction of one part apply to it, e.g. an assignment to a is illegal (IEEE 1800-2023 6.5)
+  // and e is not a legal specify path source (30.4.1).
+  GTEST_SKIP() << "HLDB keeps one vpiDirection per port (vpiMixedIO for p) and no direction for each "
+                  "identifier of its port expression {a, e} (IEEE 1800-2023 23.2.2.1 Example 7)";
 }
 }  // namespace hlc
 

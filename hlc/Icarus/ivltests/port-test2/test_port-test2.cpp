@@ -30,19 +30,17 @@
 //  1. Sec 23.2.2.2 "empty port": a bare comma with nothing between reserves a
 //     position in the port list that connects to nothing internally. Two of
 //     port_3's six ports are empty this way.
-//  2. A port_reference naming a bit-select of the internal signal it refers
+//  2. A port_reference naming a part-select of the internal signal it refers
 //     to ("in[7:0]", "out[7:0]") -- here the select happens to restate the
 //     full declared width of the underlying 8-bit signal, but it is still,
 //     per the grammar, a port_identifier plus a constant_select, not a bare
-//     identifier. HLC models this: the
-//     port's low-conn is a PartSelect(prefix=RefObj(actual=the Net),
-//     range=[7:0]), resolved once the companion net_declaration runs.
-//
-// Still a known gap (not exercised by this file, IEEE 1800-2023 A.1.3
-// "port_expression ::= { port_reference { , port_reference } }"):
-// a port_expression made of *multiple* concatenated port_references (e.g.
-// ".p({a[3:0], b[7:4]})") is not modeled -- only a single port_reference
-// becomes a port's low-conn, the case this file exercises.
+//     identifier. The port's low-conn is a PartSelect(prefix=RefObj(actual=
+//     the Net), range=[7:0]), resolved once the companion net_declaration
+//     runs. Such a port has no name: "Named port connections shall not be
+//     used for implicit ports unless the port_expression is a simple
+//     identifier or escaped identifier, which shall be used as the port name"
+//     (23.2.2.1), and "Otherwise, NULL shall be returned" (37.14 detail 8). So
+//     these two ports are found by position (2 and 4), not by name.
 //
 //   module port_test;
 //     ...
@@ -56,8 +54,8 @@
 // connection is made for that port position).
 //
 // Checked:
-//   - port_3 has exactly 6 formal ports, in declared order, with the two
-//     "empty" positions unnamed and the four named ones getting direction
+//   - port_3 has exactly 6 formal ports, in declared order; only dummy_1 and
+//     dummy_2 have a name, and the four connected ones get their direction
 //     from their companion declarations elsewhere in the body (bare
 //     "output dummy_1;"/"output dummy_2;" -> Sec 23.2.2.3: with neither an
 //     explicit net-type keyword nor an explicit data type, an output port
@@ -71,9 +69,6 @@
 //     Port3InAndOutPortReferenceSelectBecomesLowConn)
 //   - compiler emits zero errors
 //
-// Not checked (known gap -- this file has no "{ref1, ref2}" concatenated
-// port_expression to exercise it):
-//   - a port_expression made of multiple concatenated port_references.
 // Not checked (out of scope -- this file's own header comment says it is a
 // "compile time test for various port declaration syntax options", not a
 // simulation):
@@ -99,6 +94,10 @@
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/vpi_user.h>
+
+#include <cstddef>
+#include <string_view>
+#include <utility>
 
 namespace hlc {
 
@@ -126,11 +125,11 @@ TEST_F(PortTest2Test, Port3HasSixPortsInDeclaredOrder) {
   ASSERT_NE(port3->getPorts(), nullptr);
   ASSERT_EQ(port3->getPorts()->size(), 6u);
 
-  const char *const kExpectedNames[6] = {"dummy_1", "", "in", "dummy_2", "out", ""};
+  const char *const kExpectedNames[6] = {"dummy_1", "", "", "dummy_2", "", ""};
   for (size_t i = 0; i < 6; ++i) {
     const hldb::Port *const port = port3->getPorts()->at(i);
     ASSERT_NE(port, nullptr) << "port index " << i;
-    EXPECT_EQ(port->getName(), kExpectedNames[i]) << "port index " << i;
+    EXPECT_EQ(port->getName(), std::string_view(kExpectedNames[i])) << "port index " << i;
   }
 }
 
@@ -163,7 +162,7 @@ TEST_F(PortTest2Test, Port3EmptyPortsHaveNoDirection) {
   }
 }
 
-TEST_F(PortTest2Test, Port3NamedPortsGetDirectionFromCompanionDeclarations) {
+TEST_F(PortTest2Test, Port3ConnectedPortsGetDirectionFromCompanionDeclarations) {
   const hldb::Module *const port3 = getPort3();
   ASSERT_NE(port3, nullptr);
 
@@ -175,11 +174,12 @@ TEST_F(PortTest2Test, Port3NamedPortsGetDirectionFromCompanionDeclarations) {
   ASSERT_NE(dummy2, nullptr);
   EXPECT_EQ(dummy2->getDirection(), vpiOutput);
 
-  const hldb::Port *const in = hldb::findByName<hldb::Port>("in", port3->getPorts());
+  ASSERT_EQ(port3->getPorts()->size(), 6u);
+  const hldb::Port *const in = port3->getPorts()->at(2);  // in[7:0], unnamed
   ASSERT_NE(in, nullptr);
   EXPECT_EQ(in->getDirection(), vpiInput);
 
-  const hldb::Port *const out = hldb::findByName<hldb::Port>("out", port3->getPorts());
+  const hldb::Port *const out = port3->getPorts()->at(4);  // out[7:0], unnamed
   ASSERT_NE(out, nullptr);
   EXPECT_EQ(out->getDirection(), vpiOutput);
 }
@@ -188,8 +188,10 @@ TEST_F(PortTest2Test, Port3InAndOutAreEightBitWireNets) {
   const hldb::Module *const port3 = getPort3();
   ASSERT_NE(port3, nullptr);
 
-  for (const char *const name : {"in", "out"}) {
-    const hldb::Port *const port = hldb::findByName<hldb::Port>(name, port3->getPorts());
+  ASSERT_EQ(port3->getPorts()->size(), 6u);
+  // in[7:0] and out[7:0] have no name (23.2.2.1, 37.14 detail 8): ports 2 and 4.
+  for (const auto &[index, name] : {std::pair<size_t, std::string_view>{2, "in"}, {4, "out"}}) {
+    const hldb::Port *const port = port3->getPorts()->at(index);
     ASSERT_NE(port, nullptr) << name;
 
     // "in"/"out" are port_references with a constant_select ("in[7:0]",
@@ -243,8 +245,10 @@ TEST_F(PortTest2Test, Port3InAndOutPortReferenceSelectBecomesLowConn) {
   const hldb::Module *const port3 = getPort3();
   ASSERT_NE(port3, nullptr);
 
-  for (const char *const name : {"in", "out"}) {
-    const hldb::Port *const port = hldb::findByName<hldb::Port>(name, port3->getPorts());
+  ASSERT_EQ(port3->getPorts()->size(), 6u);
+  // in[7:0] and out[7:0] have no name (23.2.2.1, 37.14 detail 8): ports 2 and 4.
+  for (const auto &[index, name] : {std::pair<size_t, std::string_view>{2, "in"}, {4, "out"}}) {
+    const hldb::Port *const port = port3->getPorts()->at(index);
     ASSERT_NE(port, nullptr) << name;
 
     const hldb::PartSelect *const sel = port->getLowConn<hldb::PartSelect>();
