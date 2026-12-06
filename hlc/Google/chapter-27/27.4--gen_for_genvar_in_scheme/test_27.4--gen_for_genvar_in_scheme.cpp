@@ -98,7 +98,7 @@ class GenForGenvarInSchemeTest : public Test {
     if ((lhs != nullptr) && (lhs->getAnyType() == hldb::AnyType::RefObj)) {
       lhs = static_cast<const hldb::RefObj *>(lhs)->getActual();
     }
-    const hldb::Variable *const v = any_cast<hldb::Variable>(lhs);
+    const hldb::GenVar *const v = any_cast<hldb::GenVar>(lhs);
     ASSERT_NE(v, nullptr) << genvar;
     EXPECT_EQ(v->getName(), genvar);
     const hldb::Constant *const c = a->getRhs<hldb::Constant>();
@@ -134,7 +134,7 @@ TEST_F(GenForGenvarInSchemeTest, SchemeDeclaresAndUsesGenvar) {
   const hldb::Any *lhs = init->getLhs();
   ASSERT_NE(lhs, nullptr);
   if (lhs->getAnyType() == hldb::AnyType::RefObj) lhs = static_cast<const hldb::RefObj *>(lhs)->getActual();
-  const hldb::Variable *const j = any_cast<hldb::Variable>(lhs);
+  const hldb::GenVar *const j = any_cast<hldb::GenVar>(lhs);
   ASSERT_NE(j, nullptr) << "the initialization declares genvar j";
   EXPECT_EQ(j->getName(), std::string_view("j"));
   const hldb::Operation *const lt = gf->getCondition<hldb::Operation>();

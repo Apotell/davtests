@@ -86,7 +86,7 @@ class GenForGenvarSequentialReuseTest : public Test {
     if ((lhs != nullptr) && (lhs->getAnyType() == hldb::AnyType::RefObj)) {
       lhs = static_cast<const hldb::RefObj *>(lhs)->getActual();
     }
-    const hldb::Variable *const v = any_cast<hldb::Variable>(lhs);
+    const hldb::GenVar *const v = any_cast<hldb::GenVar>(lhs);
     ASSERT_NE(v, nullptr) << genvar;
     EXPECT_EQ(v->getName(), genvar);
     const hldb::Constant *const c = a->getRhs<hldb::Constant>();
@@ -119,7 +119,7 @@ TEST_F(GenForGenvarSequentialReuseTest, BothLoopsUseGenvarI) {
   EXPECT_EQ(m->getStartLine(), 23u) << "module m ... endmodule";
   EXPECT_EQ(m->getEndLine(), 31u) << "module m ... endmodule";
 
-  const hldb::Variable *const i = hldb::findByName<hldb::Variable>("i", m->getVariables());
+  const hldb::GenVar *const i = hldb::findByName<hldb::GenVar>("i", m->getGenVars());
   ASSERT_NE(i, nullptr) << "genvar i";
   const char *const bounds[] = {"2", "3"};
   const char *const blocks[] = {"a", "b"};

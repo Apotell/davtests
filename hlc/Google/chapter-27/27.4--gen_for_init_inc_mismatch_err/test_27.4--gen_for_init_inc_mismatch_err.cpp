@@ -87,7 +87,7 @@ class GenForInitIncMismatchErrTest : public Test {
     if ((lhs != nullptr) && (lhs->getAnyType() == hldb::AnyType::RefObj)) {
       lhs = static_cast<const hldb::RefObj *>(lhs)->getActual();
     }
-    const hldb::Variable *const v = any_cast<hldb::Variable>(lhs);
+    const hldb::GenVar *const v = any_cast<hldb::GenVar>(lhs);
     ASSERT_NE(v, nullptr) << genvar;
     EXPECT_EQ(v->getName(), genvar);
     const hldb::Constant *const c = a->getRhs<hldb::Constant>();
@@ -132,7 +132,7 @@ TEST_F(GenForInitIncMismatchErrTest, SourceIsModeled) {
   if (HasFatalFailure()) return;
   const hldb::Assignment *const inc = any_cast<hldb::Assignment>(gf->getForIncStmts()->at(0));
   ASSERT_NE(inc, nullptr);
-  EXPECT_EQ(rootActual(inc->getLhs()), hldb::findByName<hldb::Variable>("j", m->getVariables())) << "j = j + 1";
+  EXPECT_EQ(rootActual(inc->getLhs()), hldb::findByName<hldb::GenVar>("j", m->getGenVars())) << "j = j + 1";
   ASSERT_NE(gf->getStmt<hldb::GenBlock>(), nullptr);
   EXPECT_EQ(gf->getStmt<hldb::GenBlock>()->getName(), std::string_view("b"));
 }

@@ -97,7 +97,7 @@ TEST_F(GenForInitSelfRefErrTest, SourceIsModeled) {
   const hldb::Module *const m = getModule("m");
   ASSERT_NE(m, nullptr);
 
-  const hldb::Variable *const i = hldb::findByName<hldb::Variable>("i", m->getVariables());
+  const hldb::GenVar *const i = hldb::findByName<hldb::GenVar>("i", m->getGenVars());
   ASSERT_NE(i, nullptr);
   const hldb::GenFor *const gf = genStmt<hldb::GenFor>("m", 0);
   ASSERT_NE(gf, nullptr);

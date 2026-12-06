@@ -101,7 +101,7 @@ class GenForAdderLocalNetsTest : public Test {
     if ((lhs != nullptr) && (lhs->getAnyType() == hldb::AnyType::RefObj)) {
       lhs = static_cast<const hldb::RefObj *>(lhs)->getActual();
     }
-    const hldb::Variable *const v = any_cast<hldb::Variable>(lhs);
+    const hldb::GenVar *const v = any_cast<hldb::GenVar>(lhs);
     ASSERT_NE(v, nullptr) << genvar;
     EXPECT_EQ(v->getName(), genvar);
     const hldb::Constant *const c = a->getRhs<hldb::Constant>();
@@ -221,7 +221,7 @@ TEST_F(GenForAdderLocalNetsTest, PortsParameterAndNets) {
   expectPorts("addergen1", {{"co", vpiOutput}, {"sum", vpiOutput}, {"a", vpiInput}, {"b", vpiInput}, {"ci", vpiInput}});
   expectParam(m->getParameters(), "SIZE", "4", false);
   EXPECT_NE(moduleNet("c"), nullptr) << "wire [SIZE :0] c";
-  EXPECT_NE(hldb::findByName<hldb::Variable>("i", m->getVariables()), nullptr) << "genvar i";
+  EXPECT_NE(hldb::findByName<hldb::GenVar>("i", m->getGenVars()), nullptr) << "genvar i";
 }
 
 TEST_F(GenForAdderLocalNetsTest, ContinuousAssignsAndScheme) {

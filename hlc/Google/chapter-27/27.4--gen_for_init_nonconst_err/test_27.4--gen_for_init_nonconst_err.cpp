@@ -110,7 +110,7 @@ TEST_F(GenForInitNonconstErrTest, SourceIsModeled) {
   EXPECT_EQ(m->getStartLine(), 24u) << "module m ... endmodule";
   EXPECT_EQ(m->getEndLine(), 29u) << "module m ... endmodule";
 
-  const hldb::Variable *const i = hldb::findByName<hldb::Variable>("i", m->getVariables());
+  const hldb::GenVar *const i = hldb::findByName<hldb::GenVar>("i", m->getGenVars());
   ASSERT_NE(i, nullptr) << "genvar i";
   const hldb::Variable *const sv = hldb::findByName<hldb::Variable>("s", m->getVariables());
   ASSERT_NE(sv, nullptr) << "int s = 1";

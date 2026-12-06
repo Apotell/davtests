@@ -97,7 +97,7 @@ class GenForDependentBoundTest : public Test {
     if ((lhs != nullptr) && (lhs->getAnyType() == hldb::AnyType::RefObj)) {
       lhs = static_cast<const hldb::RefObj *>(lhs)->getActual();
     }
-    const hldb::Variable *const v = any_cast<hldb::Variable>(lhs);
+    const hldb::GenVar *const v = any_cast<hldb::GenVar>(lhs);
     ASSERT_NE(v, nullptr) << genvar;
     EXPECT_EQ(v->getName(), genvar);
     const hldb::Constant *const c = a->getRhs<hldb::Constant>();
@@ -130,8 +130,8 @@ TEST_F(GenForDependentBoundTest, OuterLoop) {
   EXPECT_EQ(m->getStartLine(), 23u) << "module m ... endmodule";
   EXPECT_EQ(m->getEndLine(), 30u) << "module m ... endmodule";
 
-  EXPECT_NE(hldb::findByName<hldb::Variable>("i", m->getVariables()), nullptr) << "genvar i";
-  EXPECT_NE(hldb::findByName<hldb::Variable>("j", m->getVariables()), nullptr) << "genvar j";
+  EXPECT_NE(hldb::findByName<hldb::GenVar>("i", m->getGenVars()), nullptr) << "genvar i";
+  EXPECT_NE(hldb::findByName<hldb::GenVar>("j", m->getGenVars()), nullptr) << "genvar j";
   const hldb::GenFor *const gf = genStmt<hldb::GenFor>("m", 0);
   expectScheme(gf, "i", "0", vpiLtOp);
   if (HasFatalFailure()) return;

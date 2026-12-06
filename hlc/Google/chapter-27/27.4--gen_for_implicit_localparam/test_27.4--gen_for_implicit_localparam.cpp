@@ -102,7 +102,7 @@ class GenForImplicitLocalparamTest : public Test {
     if ((lhs != nullptr) && (lhs->getAnyType() == hldb::AnyType::RefObj)) {
       lhs = static_cast<const hldb::RefObj *>(lhs)->getActual();
     }
-    const hldb::Variable *const v = any_cast<hldb::Variable>(lhs);
+    const hldb::GenVar *const v = any_cast<hldb::GenVar>(lhs);
     ASSERT_NE(v, nullptr) << genvar;
     EXPECT_EQ(v->getName(), genvar);
     const hldb::Constant *const c = a->getRhs<hldb::Constant>();
@@ -132,9 +132,9 @@ class GenForImplicitLocalparamTest : public Test {
     return (gf == nullptr) ? nullptr : gf->getStmt<hldb::GenBlock>();
   }
 
-  static const hldb::Variable *getGenvar() {
+  static const hldb::GenVar *getGenvar() {
     const hldb::Module *const m = getModule("m");
-    return (m == nullptr) ? nullptr : hldb::findByName<hldb::Variable>("i", m->getVariables());
+    return (m == nullptr) ? nullptr : hldb::findByName<hldb::GenVar>("i", m->getGenVars());
   }
 
   // 'ref' names the implicit localparam i of block blk: an integer localparam, not the genvar.
@@ -153,7 +153,7 @@ class GenForImplicitLocalparamTest : public Test {
 TEST_F(GenForImplicitLocalparamTest, SchemeReferencesBindToGenvar) {
   const hldb::GenFor *const gf = genStmt<hldb::GenFor>("m", 0);
   ASSERT_NE(gf, nullptr);
-  const hldb::Variable *const genvar = getGenvar();
+  const hldb::GenVar *const genvar = getGenvar();
   ASSERT_NE(genvar, nullptr);
   const hldb::Operation *const lt = gf->getCondition<hldb::Operation>();
   ASSERT_NE(lt, nullptr);

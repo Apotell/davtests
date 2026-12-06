@@ -97,7 +97,7 @@ class GenForGenvarInBlockTest : public Test {
     if ((lhs != nullptr) && (lhs->getAnyType() == hldb::AnyType::RefObj)) {
       lhs = static_cast<const hldb::RefObj *>(lhs)->getActual();
     }
-    const hldb::Variable *const v = any_cast<hldb::Variable>(lhs);
+    const hldb::GenVar *const v = any_cast<hldb::GenVar>(lhs);
     ASSERT_NE(v, nullptr) << genvar;
     EXPECT_EQ(v->getName(), genvar);
     const hldb::Constant *const c = a->getRhs<hldb::Constant>();
@@ -144,8 +144,8 @@ TEST_F(GenForGenvarInBlockTest, GenvarDeclaredInBlock) {
   ASSERT_NE(g, nullptr) << "g";
   EXPECT_EQ((g)->getName(), std::string_view("g"));
 
-  EXPECT_NE(hldb::findByName<hldb::Variable>("j", g->getVariables()), nullptr) << "genvar j in block g";
-  EXPECT_EQ(hldb::findByName<hldb::Variable>("j", m->getVariables()), nullptr) << "j belongs to block g";
+  EXPECT_NE(hldb::findByName<hldb::GenVar>("j", g->getGenVars()), nullptr) << "genvar j in block g";
+  EXPECT_EQ(hldb::findByName<hldb::GenVar>("j", m->getGenVars()), nullptr) << "j belongs to block g";
 }
 
 TEST_F(GenForGenvarInBlockTest, NestedLoopUsesBlockGenvar) {
@@ -157,7 +157,7 @@ TEST_F(GenForGenvarInBlockTest, NestedLoopUsesBlockGenvar) {
   expectScheme(gf, "j", "0", vpiLtOp);
   if (HasFatalFailure()) return;
   EXPECT_EQ(rootActual(gf->getCondition<hldb::Operation>()->getOperands()->at(0)),
-            hldb::findByName<hldb::Variable>("j", g->getVariables()));
+            hldb::findByName<hldb::GenVar>("j", g->getGenVars()));
   {
     const hldb::Constant *const c = any_cast<hldb::Constant>(condBound(gf));
     ASSERT_NE(c, nullptr) << "j < 3";
