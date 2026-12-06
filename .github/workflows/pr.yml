@@ -30,7 +30,8 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        changed=$(gh api /repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files \
+        # --paginate: the files endpoint returns 30 files per page by default.
+        changed=$(gh api --paginate "/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100" \
           --jq '.[].filename')
         echo "Changed files:"
         echo "$changed"
@@ -78,7 +79,7 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        gh api /repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files  \
+        gh api --paginate "/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100"  \
           --jq '.[].filename'                                                                       \
           | grep '^hlc/'                                                                            \
           | sed 's|^hlc/||'                                                                         \
@@ -178,7 +179,7 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        gh api /repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files  \
+        gh api --paginate "/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100"  \
           --jq '.[].filename'                                                                       \
           | grep '^hlc/'                                                                            \
           | sed 's|^hlc/||'                                                                         \
@@ -313,7 +314,7 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        gh api /repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files  \
+        gh api --paginate "/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100"  \
           --jq '.[].filename'                                                                       \
           | { grep '^hlc/' || true; }                                                               \
           | sed 's|^hlc/||'                                                                         \
