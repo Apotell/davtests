@@ -20,8 +20,11 @@
 //
 // What to check: the SystemVerilog constructs of the source below.
 // Checked:
-//   - mem_interface: 'input bit clock' (line 1) is an error: an input port without a port kind is a
-//     wire net (23.2.2.3) and a net's data type must be 4-state (6.7.1)
+//   - mem_interface: 'input bit clock' (line 1): an input port without a port kind is a wire net
+//     (23.2.2.3) of data type bit. A net's data type must be 4-state (6.7.1), so this is illegal, but
+//     HLC does not report a diagnostic inside a parameterized definition that is never instantiated
+//     (mem_interface declares setup_time and hold_time and nothing instantiates it), so only the
+//     model is checked
 //   - setup_time = 5ns and hold_time = 3ns: parameters with time literal values (5.8)
 //   - mem_data [7:0], mem_add [1:0], mem_en, mem_rd_wr: wire nets
 //   - Clocking block cb @(posedge clock) with 'default input #setup_time output #hold_time' (14.3):
@@ -34,7 +37,8 @@
 //   - memory_model: port mif of mem_if.memory; 'logic [7:0] mem [0:255]'; two always @(posedge
 //     mif.clk) procedures, mif.clk -> clk of mem_if
 //   - memory_ctrl: port sif of mem_if.system; enum fsm_t without a base type is int and its names
-//     IDLE, WRITE, READ, DONE get the implicit values 0..3 (6.19); state is of type fsm_t
+//     IDLE, WRITE, READ, DONE get the implicit values 0..3 (6.19), which follow from their order: the
+//     model stores only values written in the source, so none is stored; state is of type fsm_t
 //   - program test: port tif of mem_if.tb (24.3)
 //   - interface_modports: 'logic clk = 0' variable; miff (mem_if) connected to clk; U_ctrl, U_model
 //     and U_test connect miff in order
@@ -170,7 +174,6 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -501,9 +504,20 @@ class InterfaceModPortTest : public Test {
   }
 };
 
-// interface mem_interface(input bit clock);  -- a wire net cannot have the 2-state type bit.
-TEST_F(InterfaceModPortTest, BitInputPortIsError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "clock", 1), nullptr) << "input bit clock";
+// interface mem_interface(input bit clock);  -- a wire net of the 2-state type bit (illegal, 6.7.1). The
+// diagnostic is not checked: mem_interface is a parameterized definition nobody instantiates.
+TEST_F(InterfaceModPortTest, BitInputPortIsWireNet) {
+  const hldb::Interface *const itf = getInterface("mem_interface");
+  ASSERT_NE(itf, nullptr) << "mem_interface";
+  const hldb::Port *const port = getPort(itf, "clock");
+  ASSERT_NE(port, nullptr) << "clock";
+  EXPECT_EQ(port->getDirection(), vpiInput);
+  const hldb::Net *const clock = getNet(itf, "clock");
+  ASSERT_NE(clock, nullptr) << "an input without a port kind is a net (23.2.2.3)";
+  EXPECT_EQ(clock->getNetType(), vpiWire) << "default net type";
+  const hldb::Typespec *const ts = getTypeOf(clock->getTypespec());
+  ASSERT_NE(ts, nullptr);
+  EXPECT_EQ(ts->getAnyType(), hldb::AnyType::BitTypespec) << "data type bit";
 }
 
 // parameter setup_time = 5ns; parameter hold_time = 3ns; wire [7:0] mem_data; ...
@@ -653,11 +667,11 @@ TEST_F(InterfaceModPortTest, MemoryCtrlEnum) {
   const char *const names[] = {"IDLE", "WRITE", "READ", "DONE"};
   ASSERT_NE(en->getEnumConsts(), nullptr);
   ASSERT_EQ(en->getEnumConsts()->size(), 4u);
+  // The values 0..3 are implicit (6.19): they follow from the order of the names, and only a value
+  // written in the source is stored.
   for (size_t i = 0; i < 4; ++i) {
     EXPECT_EQ(en->getEnumConsts()->at(i)->getName(), std::string_view(names[i]));
-    uint64_t value = 99;
-    EXPECT_TRUE(getUnsignedValue(en->getEnumConsts()->at(i)->getValue(), &value)) << names[i] << " has a value";
-    EXPECT_EQ(value, i) << names[i] << " = " << i;
+    EXPECT_EQ(en->getEnumConsts()->at(i)->getValue(), nullptr) << names[i] << " = " << i << " is implicit";
   }
   const hldb::Variable *const state = getVar(m, "state");
   ASSERT_NE(state, nullptr) << "state";

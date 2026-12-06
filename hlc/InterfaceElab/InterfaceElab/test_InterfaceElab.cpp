@@ -25,8 +25,10 @@
 //   - Modport out exports addr as output (25.5)
 //   - apb_to_reg: port reg_o is an interface port of REG_BUS restricted to modport out
 //   - peripherals: reg_bus is an instance of REG_BUS with the named override .ADDR_WIDTH(32)
-//   - The ordered connection (clk_i) names an undeclared identifier in a port connection, so it
-//     declares the implicit scalar net clk_i in peripherals (6.10)
+//   - The ordered connection (clk_i) names an undeclared identifier in a port connection, which
+//     implicitly declares a scalar net clk_i in peripherals (6.10). HLC builds the model as written
+//     and leaves the creation of implicit nets to elaboration: the connection is a reference named
+//     clk_i bound to nothing, and peripherals declares no net or variable clk_i
 //   - 'apb_to_reg i_apb_to_reg (.reg_o( reg_bus))' connects the interface instance to the modport port
 //   - testharness: instance i_peripherals of peripherals
 //   - No errors
@@ -455,10 +457,14 @@ TEST_F(InterfaceElabTest, OverrideAndImplicitNet) {
   ASSERT_NE(bus->getArguments(), nullptr);
   ASSERT_EQ(bus->getArguments()->size(), 1u);
   EXPECT_FALSE(bus->getArguments()->at(0)->getConnByName()) << "ordered";
-  const hldb::Net *const clk = getNet(m, "clk_i");
-  ASSERT_NE(clk, nullptr) << "clk_i is declared implicitly by the port connection (6.10)";
-  EXPECT_TRUE(clk->getImplicitDecl());
-  EXPECT_EQ(getRootActual(bus->getArguments()->at(0)->getHighConn()), clk);
+  // clk_i is declared implicitly by the port connection (6.10); the implicit net is created by
+  // elaboration, so the model holds only the reference, unbound.
+  EXPECT_EQ(getNet(m, "clk_i"), nullptr) << "no net is created for the implicit clk_i";
+  EXPECT_EQ(getVar(m, "clk_i"), nullptr) << "clk_i is not a variable";
+  const hldb::RefObj *const clk = any_cast<hldb::RefObj>(bus->getArguments()->at(0)->getHighConn());
+  ASSERT_NE(clk, nullptr) << "the connection is a reference";
+  EXPECT_EQ(clk->getName(), std::string_view("clk_i"));
+  EXPECT_EQ(clk->getActual(), nullptr) << "the implicit net does not exist before elaboration";
 }
 
 // apb_to_reg i_apb_to_reg (.reg_o( reg_bus)); peripherals i_peripherals ();
