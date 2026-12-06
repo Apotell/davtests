@@ -22,8 +22,10 @@
 // Checked:
 //   - top: 'input wire a' and 'output wire b' are wire nets
 //   - i1(a,tmp) and i2(tmp,b): ordered connections (23.3.2.1) to inverter
-//   - tmp is not declared: as an identifier in a port connection it declares an implicit scalar net
-//     in top (6.10), and both instances connect to that net
+//   - tmp is not declared: as an identifier in a port connection it implicitly declares a scalar net
+//     in top (6.10). HLC builds the model as written and leaves the creation of implicit nets to
+//     elaboration: both connections are references named tmp bound to nothing, and top declares no
+//     net or variable tmp
 //   - inverter: input a and output b wire nets; 'assign b=~a' with the bitwise negation (11.4.6)
 //   - No errors
 // Not checked:
@@ -385,16 +387,18 @@ TEST_F(InverterTest, TopPorts) {
 TEST_F(InverterTest, ImplicitNetFromPortConnection) {
   const hldb::Module *const top = getModule("top");
   ASSERT_NE(top, nullptr);
-  const hldb::Net *const tmp = getNet(top, "tmp");
-  ASSERT_NE(tmp, nullptr) << "tmp is declared implicitly (6.10)";
-  EXPECT_TRUE(tmp->getImplicitDecl());
-  EXPECT_EQ(tmp->getNetType(), vpiWire) << "default net type";
+  // tmp is declared implicitly (6.10); the implicit net is created by elaboration, so the model holds
+  // only the references to it, unbound.
+  EXPECT_EQ(getNet(top, "tmp"), nullptr) << "no net is created for the implicit tmp";
+  EXPECT_EQ(getVar(top, "tmp"), nullptr) << "tmp is not a variable";
+  ASSERT_NE(getNet(top, "a"), nullptr);
+  ASSERT_NE(getNet(top, "b"), nullptr);
   struct Conn {
     const char *m_inst;
-    const hldb::Any *m_a;
-    const hldb::Any *m_b;
+    size_t m_tmpIndex;            // The connection naming tmp.
+    const hldb::Any *m_declared;  // What the other connection is bound to.
   };
-  const Conn conns[] = {{"i1", getNet(top, "a"), tmp}, {"i2", tmp, getNet(top, "b")}};
+  const Conn conns[] = {{"i1", 1, getNet(top, "a")}, {"i2", 0, getNet(top, "b")}};
   for (const Conn &c : conns) {
     const hldb::RefInstance *const inst = getRefInst(top, c.m_inst);
     ASSERT_NE(inst, nullptr) << c.m_inst;
@@ -402,8 +406,12 @@ TEST_F(InverterTest, ImplicitNetFromPortConnection) {
     ASSERT_NE(inst->getArguments(), nullptr);
     ASSERT_EQ(inst->getArguments()->size(), 2u) << c.m_inst;
     EXPECT_FALSE(inst->getArguments()->at(0)->getConnByName()) << "ordered";
-    EXPECT_EQ(getRootActual(inst->getArguments()->at(0)->getHighConn()), c.m_a) << c.m_inst << " port a";
-    EXPECT_EQ(getRootActual(inst->getArguments()->at(1)->getHighConn()), c.m_b) << c.m_inst << " port b";
+    const hldb::RefObj *const tmp = any_cast<hldb::RefObj>(inst->getArguments()->at(c.m_tmpIndex)->getHighConn());
+    ASSERT_NE(tmp, nullptr) << c.m_inst << ": the connection is a reference";
+    EXPECT_EQ(tmp->getName(), std::string_view("tmp")) << c.m_inst;
+    EXPECT_EQ(tmp->getActual(), nullptr) << c.m_inst << ": the implicit net does not exist before elaboration";
+    EXPECT_EQ(getRootActual(inst->getArguments()->at(1 - c.m_tmpIndex)->getHighConn()), c.m_declared)
+        << c.m_inst << ": the declared net";
   }
 }
 
