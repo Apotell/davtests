@@ -51,3 +51,14 @@ endprogram
 package d_pkg;                          // -4 / -6
   timeunit 100us / 1us;
 endpackage
+
+// No time information on any element kind (rule d). With -timescale=1ns/1ps the
+// default is -9 / -12.
+interface d_if_none;                    // 0 / 0
+endinterface
+
+program d_prog_none;                    // 0 / 0
+endprogram
+
+package d_pkg_none;                     // 0 / 0
+endpackage
