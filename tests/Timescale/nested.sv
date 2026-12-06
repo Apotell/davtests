@@ -43,3 +43,9 @@ module n_outer_none;                    // 0 / 0       (rule d)
   module n_inner_of_none;               // 0 / 0       (inherits the enclosing default)
   endmodule
 endmodule
+
+module n_outer_unit;                    // -6 / 0       (precision from rule d)
+  timeunit 1us;
+  module n_inner_of_unit;               // -6 / 0       (both inherited, rule a)
+  endmodule
+endmodule
