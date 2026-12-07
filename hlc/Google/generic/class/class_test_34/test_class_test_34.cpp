@@ -175,6 +175,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/checker_decl.h>
@@ -427,6 +428,10 @@ TEST_F(ClassTest34Test, NoDesignObjectsDeclared) {
 // particular code. HLC reports it as CompUndefinedVariable at the use.
 TEST_F(ClassTest34Test, ReportsUndefinedVariables) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 7, 58), nullptr);
+}
+
+TEST_F(ClassTest34Test, UndeclaredPackageTypeIsReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "dbg_pkg::analysis_port", 7, 31), nullptr) << "Sec 26.3: dbg_pkg::analysis_port names an undeclared package";
 }
 
 }  // namespace hlc

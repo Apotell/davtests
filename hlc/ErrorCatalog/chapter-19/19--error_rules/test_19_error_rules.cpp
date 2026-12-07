@@ -80,6 +80,15 @@ TEST_F(Chapter19ErrorRulesTest, Row680_CoverpointNameNotUsableForOptionAssignmen
       << "a coverpoint name has limited visibility and cannot be used this way (IEEE 1800-2023 19.5)";
 }
 
+TEST_F(Chapter19ErrorRulesTest, Row680_CoverpointPrefixedOptionIsASyntaxError) {
+  // coverage_option (A.2.11) is 'option.member = expression' or
+  // 'type_option.member = expression'; a coverpoint name prefix, as in
+  // 'r680_e.option.weight = 2;' on line 29, has no production in a
+  // covergroup body.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 29, 10), nullptr)
+      << "the construct has no production in the formal syntax (IEEE 1800-2023 Annex A)";
+}
+
 // --- row 682: covergroup_expression constants must be class members (19.5) -
 
 TEST_F(Chapter19ErrorRulesTest, Row682_CovergroupExpressionConstantMustBeEnclosingClassMember) {
@@ -212,6 +221,14 @@ TEST_F(Chapter19ErrorRulesTest, Row711_CrossNameNotUsableForOptionAssignment) {
                   "covergroup_item with a syntax error before reaching semantic analysis";
   EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r711_crs", 157, 5), nullptr)
       << "a cross name has limited visibility and cannot be used this way (IEEE 1800-2023 19.6)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, Row711_CrossPrefixedOptionIsASyntaxError) {
+  // coverage_option (A.2.11) has no cross-name prefix, so
+  // 'r711_crs.option.weight = 2;' on line 157 has no production in a
+  // covergroup body.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 157, 12), nullptr)
+      << "the construct has no production in the formal syntax (IEEE 1800-2023 Annex A)";
 }
 
 // --- row 713: only the enclosing cross's own identifier may be used as a select_expression (19.6.1.2) ---

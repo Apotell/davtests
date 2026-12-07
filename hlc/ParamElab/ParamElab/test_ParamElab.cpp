@@ -110,6 +110,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -393,6 +394,17 @@ TEST_F(ParamElabTest, UndeclaredLoopIndexIsAnError) {
   }
   EXPECT_TRUE(reported)
       << "27.4: The loop index shall be declared in a genvar declaration prior to its use in a loop generate scheme";
+}
+
+TEST_F(ParamElabTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 15, 9), nullptr)
+      << "Sec 27.4: a loop generate index must be a declared genvar";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 15, 16), nullptr)
+      << "Sec 27.4: a loop generate index must be a declared genvar";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 15, 31), nullptr)
+      << "Sec 27.4: a loop generate index must be a declared genvar";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "G1", 16, 7), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition";
 }
 
 }  // namespace hlc

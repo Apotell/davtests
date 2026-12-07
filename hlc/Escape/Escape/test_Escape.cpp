@@ -145,6 +145,23 @@ TEST_F(EscapeTest, WildcardConnectionOfUndeclaredNamesIsAnError) {
   }
 }
 
+TEST_F(EscapeTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "top", 15, 1), nullptr)
+      << "a module name is declared twice in the same name space (IEEE 1800-2023 3.13)";
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "bottom1", 21, 1), nullptr)
+      << "a module name is declared twice in the same name space (IEEE 1800-2023 3.13)";
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "bottom2", 26, 1), nullptr)
+      << "a module name is declared twice in the same name space (IEEE 1800-2023 3.13)";
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "bottom3", 46, 1), nullptr)
+      << "a module name is declared twice in the same name space (IEEE 1800-2023 3.13)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "uvm_phase", 11, 31), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "add_sub_if", 13, 37), nullptr)
+      << "the interface is declared nowhere in the compiled sources (IEEE 1800-2023 25.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "ddr", 62, 2), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -254,6 +254,19 @@ TEST_F(IcErrPortDeclarationsTest, PortsAreInterconnect) {
   expectInterconnectPort(getModule("m5"), "a", vpiInput);
 }
 
+TEST_F(IcErrPortDeclarationsTest, InterconnectPortErrorsAtTheirPositions) {
+  EXPECT_NE(findEvent(EventType::CompIllegalSignedInterconnectPort, "a", 32, 43), nullptr)
+      << "IEEE 1800-2023 23.2.2.1: signed shall not be specified for an interconnect port";
+  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectPortDefault, "b", 36, 34), nullptr)
+      << "IEEE 1800-2023 23.2.2.4: a default shall not be specified for an interconnect port";
+  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "y", 41, 10), nullptr)
+      << "IEEE 1800-2023 6.6.8: an interconnect is only legal in an all-interconnect net_lvalue";
+  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "a", 47, 19), nullptr)
+      << "IEEE 1800-2023 6.6.8: an interconnect is only legal in an all-interconnect net_lvalue";
+  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "a", 52, 26), nullptr)
+      << "IEEE 1800-2023 6.6.8: an interconnect is only legal in an all-interconnect net_lvalue";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

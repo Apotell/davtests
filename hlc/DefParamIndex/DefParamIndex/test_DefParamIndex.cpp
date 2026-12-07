@@ -68,6 +68,7 @@
 //     if (addvalue == 44) begin BAD bad(); end
 //   endmodule
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
@@ -283,6 +284,16 @@ TEST_F(DefParamIndexTest, GenIf2_ConditionComparesAddvalueTo44) {
   const hldb::Constant *const rhsConst = any_cast<const hldb::Constant *>((*cond->getOperands())[1]);
   ASSERT_NE(rhsConst, nullptr);
   EXPECT_EQ(std::string(rhsConst->getValue()), "44");
+}
+
+TEST_F(DefParamIndexTest, UnelaboratedModelReportsEveryGenerateBranch) {
+  // Which generate branch is taken is decided at elaboration (IEEE 1800-2023 27.5). A design that
+  // is not elaborated holds every branch, so each one's names are looked up and reported. In an
+  // elaborated design only the selected branch is instantiated, and these reports are not expected.
+  if (!m_design->getElaborated()) {
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "BAD", 31, 2), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+  }
 }
 
 }  // namespace hlc

@@ -219,9 +219,8 @@ TEST_F(IcErrExpressionsTest, ConditionalWithInterconnectIsRejected) {
 // ERR5: alias w5 = b; -- 6.6.8 allows an alias only when every net_lvalue is interconnect, and
 // 10.11 requires aliased nets to have the same net type, so either diagnostic names a real violation.
 TEST_F(IcErrExpressionsTest, AliasWithWireIsRejected) {
-  const bool asInterconnect = findEvent(EventType::CompIllegalInterconnectUse, "w5", 51) != nullptr;
-  const bool asAlias = !findEvents(EventType::CompIllegalAlias, 51).empty();
-  EXPECT_TRUE(asInterconnect || asAlias) << "alias w5 = b at line 51 must be reported";
+  // The alias is reported at the wire it joins to the interconnect.
+  EXPECT_NE(findEvent(EventType::CompIllegalAlias, "b", 51, 14), nullptr) << "alias w5 = b at line 51 must be reported";
 }
 
 // The illegal uses must not change how the declarations are modeled.

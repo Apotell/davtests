@@ -104,7 +104,7 @@ TEST_F(Chapter18ErrorRulesTest, Row614_SideEffectOperatorNotAllowedInConstraint)
   // catalog row 614 | 18.5 | PARSE
   // Operators with side effects, such as ++ and --, are not allowed in
   // constraint expressions. r614_c uses "r614_y++" inside its expression.
-  EXPECT_NE(findEvent(EventType::CompIllegalSideEffect, "r614_c"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalSideEffect, "r614_c", 29, 33), nullptr)
       << "a side-effect operator inside a constraint expression must be diagnosed (IEEE 1800-2023 18.5)";
 }
 
@@ -169,7 +169,7 @@ TEST_F(Chapter18ErrorRulesTest, Row632_DistCannotBeAppliedToRandcVariable) {
   // catalog row 632 | 18.5.3 | COMP
   // A dist operation shall not be applied to randc variables. r632_c applies
   // dist to r632_x, a randc variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r632_c"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r632_c", 71, 23), nullptr)
       << "a dist operation applied to a randc variable must be diagnosed (IEEE 1800-2023 18.5.3)";
 }
 
@@ -204,7 +204,7 @@ TEST_F(Chapter18ErrorRulesTest, Row636_NoRandcVariableInUniquenessConstraintGrou
   // catalog row 636 | 18.5.4 | COMP
   // No randc variable shall appear in the group of a uniqueness constraint.
   // r636_u's "unique { r636_a, r636_b }" includes r636_a, a randc variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r636_u"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r636_u", 96, 23), nullptr)
       << "a randc variable inside a unique{} group must be diagnosed (IEEE 1800-2023 18.5.4)";
 }
 
@@ -232,7 +232,7 @@ TEST_F(Chapter18ErrorRulesTest, Row640_OnlyRandVariablesAllowedInSolveBefore) {
   // Only rand random variables are allowed in a solve...before ordering
   // constraint; nonrandom (state) variables are not allowed. r640_o's
   // "solve r640_x before r640_y;" names r640_y, a plain (non-rand) int.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r640_o"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r640_o", 114, 23), nullptr)
       << "a non-random variable inside solve...before must be diagnosed (IEEE 1800-2023 18.5.9)";
 }
 
@@ -243,7 +243,7 @@ TEST_F(Chapter18ErrorRulesTest, Row641_RandcVariableNotAllowedInSolveBefore) {
   // randc variables are not allowed in a solve...before ordering constraint
   // (randc variables are always solved first). r641_o's "solve r641_x
   // before r641_y;" names r641_x, a randc variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r641_o"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r641_o", 123, 23), nullptr)
       << "a randc variable inside solve...before must be diagnosed (IEEE 1800-2023 18.5.9)";
 }
 
@@ -255,7 +255,7 @@ TEST_F(Chapter18ErrorRulesTest, Row645_ConstraintFunctionCannotHaveOutputArgumen
   // Functions that appear in constraint expressions shall not have output,
   // inout, or ref arguments (const ref is allowed). r645_f has an output
   // argument and is called from constraint r645_c.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r645_f"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r645_f", 133, 33), nullptr)
       << "a function with an output argument used in a constraint expression must be diagnosed "
          "(IEEE 1800-2023 18.5.11)";
 }
@@ -294,7 +294,7 @@ TEST_F(Chapter18ErrorRulesTest, Row650_SoftConstraintIllegalOnRandcVariable) {
   // Soft constraints can only be specified on rand random variables; they
   // may not be specified for randc variables. r650_c's "soft r650_x == 3;"
   // applies soft to r650_x, a randc variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r650_c"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r650_c", 160, 28), nullptr)
       << "a soft constraint on a randc variable must be diagnosed (IEEE 1800-2023 18.5.13.1)";
 }
 
@@ -327,7 +327,7 @@ TEST_F(Chapter18ErrorRulesTest, Row659_RandomizeArgumentMustBeAPropertyNameNotAn
   // Arguments to the randomize() method are limited to the names of
   // properties of the calling object; expressions are not allowed as
   // arguments. "r659_a.randomize(r659_x + r659_y)" passes an expression.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r659_a"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r659_a", 186, 11), nullptr)
       << "an expression passed as a randomize() argument must be diagnosed (IEEE 1800-2023 18.11)";
 }
 
@@ -371,6 +371,33 @@ TEST_F(Chapter18ErrorRulesTest, Row666_RandJoinWeightMustBeInZeroToOneRange) {
   // gives a weight of 1.5, outside that range.
   EXPECT_NE(findEvent(EventType::CompValueOutOfRange, "r666_TOP"), nullptr)
       << "a rand join weight outside 0.0..1.0 must be diagnosed (IEEE 1800-2023 18.17.5)";
+}
+
+// --- Rows 615, 630 and 637 violate the formal syntax itself ----------------
+// In each of these three rows, the syntax in IEEE 1800-2023 Annex A has no
+// production for the construct, so a syntax error at the offending token is
+// the diagnostic the standard requires:
+//   - A.1.10: dist appears only in expression_or_dist, as the whole
+//     constraint expression, never as the operand of another expression.
+//   - A.1.10: dist_item ::= value_range [dist_weight] | default :/ expression,
+//     so "default :=" has no production.
+//   - A.6.8: loop_variables lists identifiers only, so a function call
+//     cannot appear in the brackets of a foreach.
+// The rule-specific checks above (skipped) stay as the semantic diagnostic.
+
+TEST_F(Chapter18ErrorRulesTest, Row615_NestedDistIsASyntaxError) {
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 37, 30), nullptr)
+      << "a dist used as an operand of && has no production (IEEE 1800-2023 A.1.10)";
+}
+
+TEST_F(Chapter18ErrorRulesTest, Row630_DistDefaultWithColonEqualIsASyntaxError) {
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 64, 48), nullptr)
+      << "\"default :=\" in a dist has no production; default requires :/ (IEEE 1800-2023 A.1.10)";
+}
+
+TEST_F(Chapter18ErrorRulesTest, Row637_FunctionCallInForeachBracketsIsASyntaxError) {
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 105, 38), nullptr)
+      << "foreach loop variables are identifiers only (IEEE 1800-2023 A.6.8)";
 }
 
 }  // namespace hlc

@@ -1,4 +1,4 @@
-﻿/*
+/*
  Copyright 2020 Apotell
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -242,11 +242,16 @@ TEST_F(Instantiations, GenerateBlockInstantiations) {
   EXPECT_TRUE(found_mod) << "No ModuleTypespec RefInstance in generate body";
 }
 
-// HLC warns on every program declaration (CompProgramObsoleteUsage). This is a tool message,
+// HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
 // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
 TEST_F(Instantiations, ProgramReportsObsoleteUsage) {
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "my_prog", 65, 9), nullptr)
       << "program my_prog (dut.sv:65)";
+}
+
+TEST_F(Instantiations, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "black_box", 124, 3), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition";
 }
 
 }  // namespace hlc

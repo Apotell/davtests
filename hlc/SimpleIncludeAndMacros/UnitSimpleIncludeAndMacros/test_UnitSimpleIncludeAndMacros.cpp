@@ -209,6 +209,16 @@ TEST_F(UnitSimpleIncludeAndMacrosTest, DirectivesInsideModuleAreReported) {
   EXPECT_NE(findEvent(EventType::PpIllegalDirectiveInDesignElement, "`resetall", 39, 1), nullptr) << "top.v";
 }
 
+TEST_F(UnitSimpleIncludeAndMacrosTest, PastedNamesThatAreNotArgumentsAreReported) {
+  // `` may join any two tokens (IEEE 1800-2023 22.5.1); HLC warns when a pasted name is not a formal argument.
+  EXPECT_NE(findEvent(EventType::PpMacroUndefinedArgument, "g", 41, 9), nullptr)
+      << "PpMacroUndefinedArgument for 'g' at 41:9 not found";
+  EXPECT_NE(findEvent(EventType::PpMacroUndefinedArgument, "k", 43, 9), nullptr)
+      << "PpMacroUndefinedArgument for 'k' at 43:9 not found";
+  EXPECT_NE(findEvent(EventType::PpMacroUndefinedArgument, "z", 43, 9), nullptr)
+      << "PpMacroUndefinedArgument for 'z' at 43:9 not found";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

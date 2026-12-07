@@ -50,6 +50,7 @@
 //   - The empty body's statement representation.
 //   - vpiFullName on any object (never asserted per the test writing guide).
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hlc/Common/Session.h>
@@ -137,6 +138,10 @@ TEST_F(ClassMemberTest37Test, UndefinedInterfaceCmdArrayIfIsReported) {
   // "cmd_array_if" is never declared, so the type cannot resolve.
   EXPECT_TRUE(hasErrorAt(8, 5) || hasErrorAt(7, 18))
       << "'cmd_array_if' is not a declared interface; an error-level diagnostic at 8:5 (or 7:18) is expected";
+}
+
+TEST_F(ClassMemberTest37Test, UndefinedInterfaceEvent) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "cmd_array_if", 8, 5), nullptr) << "Sec 25.9: cmd_array_if is not a declared interface";
 }
 
 }  // namespace hlc

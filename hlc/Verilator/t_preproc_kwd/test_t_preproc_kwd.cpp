@@ -14,6 +14,7 @@
  limitations under the License.
 */
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
@@ -62,6 +63,11 @@ TEST_F(PreprocKwdTest, NoTopLevelMacros) {
   ASSERT_NE(sf, nullptr);
   EXPECT_EQ(sf->getPreprocMacroDefinitions(), nullptr)
       << "t_preproc_kwd.v must define no macros -- begin_keywords is not a macro directive";
+}
+
+// `begin_keywords names a keyword set HLC does not support (IEEE 1800-2023 22.14 lists the standard sets).
+TEST_F(PreprocKwdTest, ReportsUnsupportedKeywordList) {
+  EXPECT_NE(findEvent(EventType::PaUnsupportedKeywordList, 73, 1), nullptr);
 }
 
 }  // namespace hlc

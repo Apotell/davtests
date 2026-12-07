@@ -173,6 +173,13 @@ TEST_F(GenIfElseTest, ReportsUndefinedVariables) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 4, 16), nullptr);
 }
 
+TEST_F(GenIfElseTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 7, 16), nullptr)
+      << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "f", 8, 16), nullptr)
+      << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

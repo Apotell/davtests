@@ -522,6 +522,10 @@ TEST_F(IfaceClassTest11Test, NoTopLevelInstances) {
   ASSERT_NE(m_design, nullptr);
   EXPECT_EQ(countFromSourceFile(m_design->getTopModules()), 0u);
 }
+TEST_F(IfaceClassTest11Test, UndeclaredClassTypeIsReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_class", 8, 9), nullptr) << "Sec 8.25: some_class is never declared";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

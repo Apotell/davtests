@@ -280,6 +280,11 @@ TEST_F(ArianeElab2Test, ReportsUndefinedVariables) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "fu_data_i", 2089, 46), nullptr);
 }
 
+TEST_F(ArianeElab2Test, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "dm::hartinfo_t", 874, 16), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

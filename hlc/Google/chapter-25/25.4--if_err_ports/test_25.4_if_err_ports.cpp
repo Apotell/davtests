@@ -150,6 +150,10 @@ TEST_F(IfErrPortsTest, ConnectionToNonPortIsRejected) {
   EXPECT_NE(findEvent(EventType::CompUnknownPort, "internal_sig", 54, 24), nullptr) << "internal_sig is not a port";
 }
 
+TEST_F(IfErrPortsTest, AnsiPortRedeclaredInBodyIsReported) {
+  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "a", 36, 9), nullptr) << "Sec 23.2.2.2: an ANSI port shall not be redeclared in the body";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

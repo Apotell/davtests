@@ -113,6 +113,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/checker_decl.h>
@@ -350,6 +351,11 @@ TEST_F(LineIllegal1Test, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getTypedefs()), 0u);
 }
+TEST_F(LineIllegal1Test, IllegalLevelValueIsReportedAtTheLevel) {
+  EXPECT_NE(findEvent(EventType::PpIllegalTickLineValue, "3", 17, 20), nullptr)
+      << "IEEE 1800-2023 22.12: the `line level shall be 0, 1 or 2";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

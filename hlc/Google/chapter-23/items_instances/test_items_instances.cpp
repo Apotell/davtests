@@ -78,6 +78,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -216,6 +217,13 @@ TEST_F(ItemsInstancesTest, InstancesAfterElaboration) {
   ASSERT_NE(p1Instance, nullptr);
   EXPECT_EQ(p1Instance->getDefName(), std::string_view("prg"));
 }
+TEST_F(ItemsInstancesTest, ProgramReportsObsoleteUsage) {
+  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "prg", 30, 9), nullptr)
+      << "CompProgramObsoleteUsage for 'prg' at 30:9 not found";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

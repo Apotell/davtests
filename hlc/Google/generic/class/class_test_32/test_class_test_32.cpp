@@ -160,6 +160,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/checker_decl.h>
@@ -406,6 +407,10 @@ TEST_F(ClassTest32Test, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getCheckerDecls()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
 }
+TEST_F(ClassTest32Test, UndeclaredTypeIsReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "analysis_port", 7, 31), nullptr) << "Sec 6.18/8.27: analysis_port is never declared";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

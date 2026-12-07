@@ -53,6 +53,13 @@ TEST_F(ReachabilityTopMissingTest, ImplicitTopLevelIsNotUsed) {
   EXPECT_FALSE(isReachable(top));
 }
 
+TEST_F(ReachabilityTopMissingTest, ProgramReportsObsoleteUsage) {
+  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "prog", 107, 9), nullptr)
+      << "CompProgramObsoleteUsage for 'prog' at 107:9 not found";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -48,6 +48,7 @@
 //   - the HLDB Module::getName() of the definition (HLC decorates it with
 //     the default parameterization); the module is looked up by def name.
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/SourceCompile/Compiler.h>
@@ -291,6 +292,22 @@ TEST_F(NegIntTest, ElseBranchIsInIIndexedByGenvar) {
   const hldb::RefObj *const idx = any_cast<hldb::RefObj>(bs->getIndex());
   ASSERT_NE(idx, nullptr);
   EXPECT_EQ(idx->getActual(), getGenvar());
+}
+
+TEST_F(NegIntTest, UnelaboratedModelReportsEveryGenerateBranch) {
+  // Which generate branch is taken is decided at elaboration (IEEE 1800-2023 27.5). A design that
+  // is not elaborated holds every branch, so each one's names are looked up and reported. In an
+  // elaborated design only the selected branch is instantiated, and these reports are not expected.
+  if (!m_design->getElaborated()) {
+    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "in_tmp", 3, 16), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "FLIP", 3, 28), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "in_i", 3, 35), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "in_i", 3, 53), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+  }
 }
 
 }  // namespace hlc

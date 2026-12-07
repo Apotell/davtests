@@ -82,6 +82,7 @@
 //     system task calls) is walked; the remaining blocks repeat those shapes.
 //   - Runtime simulation behavior -- HLC is an elaborator, not a simulator.
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/SourceCompile/Compiler.h>
@@ -617,6 +618,11 @@ TEST_F(FSMBsp13Test, DumpBlockCallsSystemTasks) {
   ASSERT_NE(finish, nullptr);
   EXPECT_EQ(finish->getName(), std::string_view{"$finish"});
   EXPECT_EQ(finish->getArguments(), nullptr) << "'$finish' is called with no arguments";
+}
+
+TEST_F(FSMBsp13Test, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "vtDumpvars", 121, 3), nullptr)
+      << "no such system task is defined by the standard or registered (IEEE 1800-2023 20.1)";
 }
 
 }  // namespace hlc

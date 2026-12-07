@@ -1523,6 +1523,12 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, MissingLibraryPathIsReported) {
   EXPECT_EQ(value, std::string_view("blah")) << "the -y library directory 'blah' does not exist";
 }
 
+// A macro defined again replaces the earlier definition (IEEE 1800-2023 22.5.1), and a name pasted with `` need not be a formal argument; HLC reports both.
+TEST_F(DiffSimpleIncludeAndMacrosTest, NotesMacroRedefinitionAndPastedNames) {
+  EXPECT_NE(findEvent(EventType::PpMultiplyDefinedMacro, "N", 2, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::PpMacroUndefinedArgument, "g", 41, 9), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -408,6 +408,10 @@ TEST_F(ClassMemberTest1Test, NoOtherCompilationUnitDeclarations) {
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getTypedefs()), 0u);
 }
+TEST_F(ClassMemberTest1Test, UndeclaredPrefixIsReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedClass, "intf", 7, 8), nullptr) << "Sec 13.5/8.24: intf names no declaration";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

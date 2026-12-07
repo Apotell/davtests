@@ -66,6 +66,7 @@
 // "second function-definition corner case" test; FuncDef already covers
 // begin-block/for-loop body shape in depth.
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
@@ -144,6 +145,13 @@ TEST_F(FuncDef2Test, TnocClog2HasOneInputIODeclNAsBitVector) {
 }
 
 TEST_F(FuncDef2Test, ImportingModuleExists) { EXPECT_NE(getSplitter(), nullptr); }
+
+TEST_F(FuncDef2Test, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "tnoc_types", 411, 3), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "tnoc_flit_if::receiver", 412, 3), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+}
 
 }  // namespace hlc
 

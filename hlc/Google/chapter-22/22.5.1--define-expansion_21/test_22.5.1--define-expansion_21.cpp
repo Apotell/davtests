@@ -122,6 +122,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/checker_decl.h>
@@ -410,6 +411,11 @@ TEST_F(DefineExpansion21Test, NoOtherDesignObjectsDeclared) {
     EXPECT_EQ(topInstance->getDefName(), "top");
   }
 }
+TEST_F(DefineExpansion21Test, UnterminatedStringIsReported) {
+  EXPECT_NE(findEvent(EventType::PpUnterminatedString, 19, 43), nullptr)
+      << "IEEE 1800-2023 22.5.1: a string literal cannot be split across macro text; the rest is unterminated";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

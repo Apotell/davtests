@@ -218,6 +218,11 @@ TEST_F(AllPackageSignalTest, FirstFunctionResolvesPkgBParameterAcrossPackages) {
       << "'ParameterIntEqual4' should resolve to pkg_b's own Parameter object";
 }
 
+// HLC notes each package it compiles.
+TEST_F(AllPackageSignalTest, ReportsCompileProgress) {
+  EXPECT_NE(findEvent(EventType::CompCompilePackage, "pkg_b", 16, 1), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

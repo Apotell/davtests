@@ -84,6 +84,8 @@ TEST_F(Chapter29ErrorRulesTest, Row995_TwoEdgesInOneUdpTableRowAreRejected) {
   // specifiers being unsupported.
   EXPECT_NE(findEvent(EventType::PaSyntaxError, 40, 9), nullptr)
       << "a UDP table row may specify a transition on at most one input (IEEE 1800-2023 29.3.4)";
+  EXPECT_NE(findEvent(EventType::CompIllegalUdpTable, 40, 5), nullptr)
+      << "the table row with two edges is reported as an illegal table entry (IEEE 1800-2023 29.3.4)";
 }
 
 }  // namespace hlc
