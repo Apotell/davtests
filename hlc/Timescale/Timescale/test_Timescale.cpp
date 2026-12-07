@@ -57,6 +57,9 @@
 //   errors.sv                  illegal declarations and `timescale values
 //   errors_timescale_inside.sv `timescale inside a design element
 //   errors_cu_late.sv          compilation-unit timeunit after another item
+//
+// TimescaleTest compiles these files with no default; TimescaleDefaultTest compiles the same files
+// with -timescale=1ns/1ps, which sets the default of rule (d).
 
 namespace hlc {
 
@@ -237,6 +240,16 @@ TEST_F(TimescaleTest, TimescaleDoesNotCrossCompilationUnits) {
   expectAll({{"d_none", 0, 0}});
 }
 
+TEST_F(TimescaleTest, NoTimeInfoOnEveryElementKindGetsTheDefault) {
+  // Rule (d) for each element kind Sec 3.14.2.3 covers: "a module, program, package, or interface
+  // definition".
+  expectAll({
+      {"d_if_none", 0, 0},
+      {"d_prog_none", 0, 0},
+      {"d_pkg_none", 0, 0},
+  });
+}
+
 // ----
 // nested.sv -- rule (a): a nested module or interface without its own declaration
 // inherits from the enclosing module or interface.
@@ -269,6 +282,16 @@ TEST_F(TimescaleTest, NestedInsideDefaultElementGetsTheDefault) {
   expectAll({
       {"n_outer_none", 0, 0},
       {"n_inner_of_none", 0, 0},
+  });
+}
+
+TEST_F(TimescaleTest, NestedInsideUnitOnlyElementInheritsBoth) {
+  // n_outer_unit declares only its unit; its precision is the default (rule d). n_inner_of_unit
+  // inherits both from it (rule a; Sec 3.14.2.3: the time precision is determined "following the same
+  // precedence as with time units").
+  expectAll({
+      {"n_outer_unit", -6, 0},
+      {"n_inner_of_unit", -6, 0},
   });
 }
 
@@ -574,6 +597,99 @@ TEST_F(TimescaleTest, ProgramsReportObsoleteUsage) {
       << "program d_prog (decl.sv:47)";
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "t_prog", 39, 9), nullptr)
       << "program t_prog (timescale.sv:39)";
+}
+
+// ----
+// The same files compiled with -timescale=1ns/1ps: the command line sets the default time unit and
+// precision of Sec 3.14.2.3 rule (d), "The default time unit and precision are implementation-specific."
+// Only what rule (d) gives changes (1ns = -9, 1ps = -12); rules (a) to (c) and an element's own
+// declarations still win over it.
+// ----
+class TimescaleDefaultTest : public TimescaleTest {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "Timescale.hlc", "-timescale=1ns/1ps"}); }
+};
+
+TEST_F(TimescaleDefaultTest, ReportsUsingTheCommandLineDefault) {
+  EXPECT_NE(findEvent(EventType::CmdUsingGlobalTimescale, "1ns/1ps"), nullptr);
+}
+
+TEST_F(TimescaleDefaultTest, DefaultAppliesToEveryElementKind) {
+  expectAll({
+      {"d_none", -9, -12},       // module
+      {"d_if_none", -9, -12},    // interface
+      {"d_prog_none", -9, -12},  // program
+      {"d_pkg_none", -9, -12},   // package
+  });
+}
+
+TEST_F(TimescaleDefaultTest, NestedInsideDefaultElementGetsTheDefault) {
+  // Rule (a) inherits what the enclosing element got from rule (d).
+  expectAll({
+      {"n_outer_none", -9, -12},
+      {"n_inner_of_none", -9, -12},
+  });
+}
+
+TEST_F(TimescaleDefaultTest, DefaultGivesTheMissingPrecision) {
+  expectAll({
+      {"d_unit_only", -10, -12},     // timeunit 100ps;
+      {"n_outer_unit", -6, -12},     // timeunit 1us;
+      {"n_inner_of_unit", -6, -12},  // both inherited from n_outer_unit (rule a)
+  });
+}
+
+TEST_F(TimescaleDefaultTest, DefaultGivesTheMissingUnit) {
+  expectAll({{"d_prec_only", -9, -12}});  // timeprecision 1ps;
+}
+
+TEST_F(TimescaleDefaultTest, OwnDeclarationsBeatTheDefault) {
+  expectAll({
+      {"d_unit_slash", -10, -14},  // timeunit 100ps / 10fs;
+      {"d_if", -6, -9},            // interface: timeunit 1us / 1ns;
+      {"d_prog", -5, -7},          // program:   timeunit 10us / 100ns;
+      {"d_pkg", -4, -6},           // package:   timeunit 100us / 1us;
+  });
+}
+
+TEST_F(TimescaleDefaultTest, NestingBeatsTheDefault) {
+  expectAll({
+      {"n_inner_none", -8, -12},  // from n_outer, timeunit 10ns / 1ps
+      {"n_deep_own", -7, -8},     // from n_mid_own, timeunit 100ns / 10ns
+  });
+}
+
+TEST_F(TimescaleDefaultTest, TimescaleBeatsTheDefault) {
+  // Rule (b): `timescale 1ns / 10ps in timescale.sv, for every element kind.
+  expectAll({
+      {"t_a", -9, -11},
+      {"t_if", -9, -11},
+      {"t_prog", -9, -11},
+      {"t_pkg", -9, -11},
+  });
+}
+
+TEST_F(TimescaleDefaultTest, ElementBeforeTimescaleGetsTheDefault) {
+  // The `timescale written after it does not reach it: "all design elements that follow this
+  // directive" (Sec 3.14.2.1).
+  expectAll({{"t_before_timescale", -9, -12}});
+}
+
+TEST_F(TimescaleDefaultTest, ResetallRestoresTheDefault) {
+  // Sec 22.7: "If there is no `timescale specified or it has been reset by a `resetall directive, the
+  // default time unit and precision are tool-specific."
+  expectAll({{"t_after_resetall", -9, -12}});
+}
+
+TEST_F(TimescaleDefaultTest, CompilationUnitBeatsTheDefault) {
+  // Rule (c): timeunit 1us; timeprecision 1ns; in the compilation unit of cu_timeunit.sv.
+  expectAll({
+      {"c_none", -6, -9},
+      {"c_if", -6, -9},
+      {"c_prog", -6, -9},
+      {"c_pkg", -6, -9},
+      {"c_after_resetall", -6, -9},  // `resetall resets directives only
+  });
 }
 
 }  // namespace hlc
