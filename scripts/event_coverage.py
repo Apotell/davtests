@@ -1933,8 +1933,9 @@ def _main():
   with multiprocessing.Pool(max(1, args.jobs)) as pool:
     for test_id, reports, coverage in pool.imap_unordered(_parse_log, log_jobs, chunksize=16):
       # A severity whose codes are all ignored (SNT) is dropped too, so an unknown code of that
-      # severity (an old-format log) does not slip through. INF is kept only so an assertion on an
-      # INF event can match; no count includes it.
+      # severity (an old-format log) does not slip through. INF events are kept so that an INF code
+      # a log shows counts as logged (see _info_severities); the per-event tables count only
+      # _main_severities.
       reports_by_test[test_id] = [r for r in reports if r.code not in ignored
                                   and (r.severity in shown_severities or r.severity in _note_severities
                                        or r.severity in _info_severities)]

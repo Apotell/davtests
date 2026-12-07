@@ -306,16 +306,8 @@ TEST_F(Chapter6ErrorRulesTest, Row26_HierarchicalReferenceIntoUnnamedBlockIsReje
 
 TEST_F(Chapter6ErrorRulesTest, Row27_MissingLifetimeKeywordIsRejected) {
   // catalog row 27 | 6.21 | COMP
-  // EXPECTED TO FAIL, BLOCKED ON A MODEL GAP: hldb::Variable's only lifetime-related field
-  // ('automatic') records the resolved lifetime after defaults are applied, never whether the
-  // author wrote an explicit static/automatic keyword at all -- confirmed via hldb-dump that
-  // 'int r27_svar2 = 2;' inside an unnamed initial block carries no property distinguishing
-  // "lifetime left implicit" from "lifetime explicitly written" (no vpiAutomatic property appears
-  // at all). This is an HLDB model gap -- it needs a model change, not a post-pass fix.
-  GTEST_SKIP() << "no diagnostic implemented; hldb::Variable's 'automatic' field records only the "
-                  "resolved lifetime after defaults apply, never whether an explicit static/"
-                  "automatic keyword was written, so 'implicit' vs. 'explicit' cannot be "
-                  "distinguished (HLDB model gap #8)";
+  // 'int r27_svar2 = 2;' in an initial block: a static variable with an initializer in a procedural
+  // block needs an explicit static or automatic keyword.
   EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "r27_svar2"), nullptr)
       << "an initialized variable needs an explicit lifetime keyword here (IEEE 1800-2023 6.21)";
 }

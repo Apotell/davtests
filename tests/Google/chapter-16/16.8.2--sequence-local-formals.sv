@@ -1,0 +1,22 @@
+/*
+ Copyright 2020 Apotell
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+ http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+
+// IEEE 1800-2023 Sec 16.8.2: local variable formal arguments of a sequence.
+module m(input logic clk, input logic x, input int data);
+  sequence s(local inout int a, b, int c);
+    (x, a = a + 1) ##1 (x, b = b + c);
+  endsequence
+endmodule
