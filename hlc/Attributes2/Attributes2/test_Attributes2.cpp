@@ -344,7 +344,7 @@ TEST_F(Attributes2, ArrayManipulationCall) {
 // a FuncCall.
 TEST_F(Attributes2, SubroutineCall) { expectAttributeParentedTo<hldb::FuncCall>("a_subroutine_call"); }
 
-// HLC warns on every program declaration (CompProgramObsoleteUsage). This is a tool message,
+// HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
 // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
 TEST_F(Attributes2, ProgramsReportObsoleteUsage) {
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "Attributes2_nested_program", 107, 11), nullptr)
@@ -353,6 +353,19 @@ TEST_F(Attributes2, ProgramsReportObsoleteUsage) {
       << "program Attributes2_program_nonansi (dut.sv:117)";
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "Attributes2_program_ansi", 118, 37), nullptr)
       << "program Attributes2_program_ansi (dut.sv:123)";
+}
+
+TEST_F(Attributes2, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompIllegalBind, "Attributes2_checker", 150, 31), nullptr)
+      << "the bind target scope must be a module or interface (IEEE 1800-2023 23.11, A.1.4)";
+}
+
+// HLC notes each design element it compiles: checkers, interfaces, programs and UDPs.
+TEST_F(Attributes2, ReportsCompileProgress) {
+  EXPECT_NE(findEvent(EventType::CompCompileChecker, "Attributes2_checker", 123, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::CompCompileInterface, "Attributes2_iface_nonansi", 87, 1), nullptr);
+  EXPECT_NE(findEvent(EventType::CompCompileProgram, "Attributes2_nested_program", 107, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::CompCompileUdp, "Attributes2_udp_nonansi", 62, 43), nullptr);
 }
 
 }  // namespace hlc

@@ -185,6 +185,11 @@ TEST_F(FuncDefTest, ReportsUndefinedVariables) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "prodWidth", 13, 30), nullptr);
 }
 
+TEST_F(FuncDefTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "countLeadingZeros", 13, 5), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

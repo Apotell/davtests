@@ -120,6 +120,11 @@ TEST_F(DefaultValueNotConstantIllegalTest, IllegalCodeIsAnError) {
 TEST_F(DefaultValueNotConstantIllegalTest, NoErrorAfterTheIllegalCode) {
   EXPECT_EQ(errorsOnLines(kFirstLineAfter, std::numeric_limits<uint32_t>::max()), "");
 }
+TEST_F(DefaultValueNotConstantIllegalTest, NonConstantDefaultIsReportedAtTheName) {
+  EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, "g", 21, 32), nullptr)
+      << "IEEE 1800-2023 23.2.2.4: a port default shall be a constant expression";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

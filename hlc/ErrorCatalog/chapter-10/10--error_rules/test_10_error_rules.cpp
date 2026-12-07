@@ -134,6 +134,14 @@ TEST_F(Chapter10ErrorRulesTest, Row306_KeyedNotationOnAssignmentPatternLhsIsReje
          "(IEEE 1800-2023 10.9)";
 }
 
+TEST_F(Chapter10ErrorRulesTest, Row306_KeyedAssignmentPatternLhsIsASyntaxError) {
+  // An assignment pattern on the left-hand side is assignment_pattern_variable_lvalue
+  // (A.8.5), a positional list of variable_lvalues, so the keyed form
+  // '{x:a, y:b} on line 66 has no production.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 66, 13), nullptr)
+      << "the construct has no production in the formal syntax (IEEE 1800-2023 Annex A)";
+}
+
 // --- row 309: assignment patterns in port expressions (10.9) ----------------
 
 TEST_F(Chapter10ErrorRulesTest, Row309_AssignmentPatternInPortExpressionIsRejected) {

@@ -94,6 +94,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -307,6 +308,21 @@ TEST_F(ParamBitSelectTest, NoSyntaxOrFatalDiagnostics) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0) << "the file is syntactically well formed";
+}
+
+TEST_F(ParamBitSelectTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "MOD", 11, 5), nullptr)
+      << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
+}
+
+TEST_F(ParamBitSelectTest, UnelaboratedModelReportsEveryGenerateBranch) {
+  // Which generate branch is taken is decided at elaboration (IEEE 1800-2023 27.5). A design that
+  // is not elaborated holds every branch, so each one's names are looked up and reported. In an
+  // elaborated design only the selected branch is instantiated, and these reports are not expected.
+  if (!m_design->getElaborated()) {
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "BAD", 15, 8), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+  }
 }
 
 }  // namespace hlc

@@ -275,6 +275,11 @@ TEST_F(ForElabTest, ImplicitNamedConnectionsOfUndeclaredNamesAreErrors) {
   EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "rst_ni", 60, 8), nullptr);
 }
 
+TEST_F(ForElabTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "req_i", 30, 23), nullptr)
+      << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

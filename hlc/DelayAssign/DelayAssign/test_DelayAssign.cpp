@@ -53,6 +53,7 @@
 //   - DPI-C import/export binding of "debug_tick" -- unrelated to the
 //     delay constructs under test here.
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/SourceCompile/Compiler.h>
@@ -134,6 +135,11 @@ TEST_F(DelayAssignTest, CompilerReportsZeroFatalOrSyntaxErrors) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
+}
+
+// A port declared with a direction only is a wire (IEEE 1800-2023 23.2.2.3); HLC notes that it took the implicit type.
+TEST_F(DelayAssignTest, NotesImplicitPortType) {
+  EXPECT_NE(findEvent(EventType::CompPortMissingType, "debug_req_valid", 20, 17), nullptr);
 }
 
 }  // namespace hlc

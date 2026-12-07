@@ -117,6 +117,11 @@ TEST_F(NonAnsiDuplicatePortNameTest, IllegalCodeIsAnError) {
 TEST_F(NonAnsiDuplicatePortNameTest, NoErrorAfterTheIllegalCode) {
   EXPECT_EQ(eventsOnLines(kFirstLineAfter, std::numeric_limits<uint32_t>::max()), "");
 }
+TEST_F(NonAnsiDuplicatePortNameTest, DuplicatePortNameIsADuplicateDeclaration) {
+  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "p", 19, 18), nullptr)
+      << "IEEE 1800-2023 23.2.2.1: two ports shall not have the same name";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

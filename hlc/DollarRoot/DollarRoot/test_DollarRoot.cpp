@@ -47,6 +47,7 @@
 // '$root.tb.dut...' occurrence -- see the guide's "focus on a meaningful
 // subset" direction. It checks a representative sample instead.
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
@@ -196,6 +197,22 @@ TEST_F(DollarRootTest, ReportsEveryUseOfUndefinedReqWrite) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_WRITE", 460, 57), nullptr);
 }
 
+// The same holds for the other names the two missing packages would supply: REQ_READ from
+// avalon_mm_pkg, and VERBOSITY_INFO / VERBOSITY_ERROR from verbosity_pkg (IEEE 1800-2023 Sec 26.3).
+TEST_F(DollarRootTest, ReportsEveryUseOfOtherUndefinedPackageNames) {
+  // $root.tb.dut.master_0.set_command_request(REQ_READ);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_READ", 240, 52), nullptr);
+  // $root.tb.dut.slave_0.set_response_request(REQ_READ);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_READ", 346, 49), nullptr);
+  // $root.tb.dut.master_1.set_command_request(REQ_READ);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_READ", 383, 52), nullptr);
+  // $root.tb.dut.slave_1.set_response_request(REQ_READ);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_READ", 489, 49), nullptr);
+  // set_verbosity(VERBOSITY_INFO);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "VERBOSITY_INFO", 525, 21), nullptr);
+  // print(VERBOSITY_ERROR, data_comparison_msg);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "VERBOSITY_ERROR", 752, 19), nullptr);
+}
 // ---------------------------------------------------------------------------
 // Compiler diagnostics
 // ---------------------------------------------------------------------------
@@ -210,6 +227,11 @@ TEST_F(DollarRootTest, CompilerReportsAtLeastOneError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GT(stats.m_errors + stats.m_fatals + stats.m_syntaxes, 0u);
+}
+
+TEST_F(DollarRootTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "verbosity_pkg", 7, 11), nullptr)
+      << "the imported package is not defined (IEEE 1800-2023 26.3)";
 }
 
 }  // namespace hlc

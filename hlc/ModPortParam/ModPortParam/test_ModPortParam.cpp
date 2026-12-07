@@ -71,6 +71,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -230,6 +231,11 @@ TEST_F(ModPortParamTest, CsrUnitConnectionBindsInterfaceInstanceToPort) {
   const hldb::RefObj *const lo = conn->getLowConn<hldb::RefObj>();
   ASSERT_NE(lo, nullptr);
   EXPECT_EQ(lo->getActual(), getCsrUnitPort()) << "23.3.2.1: first ordered connection binds to the first port";
+}
+
+TEST_F(ModPortParamTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "perfCounter", 4, 9), nullptr)
+      << "Sec 25.5: a modport port must be declared in the interface";
 }
 
 }  // namespace hlc

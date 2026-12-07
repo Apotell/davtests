@@ -177,6 +177,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -727,6 +728,17 @@ TEST_F(PackageValueTest, NoSyntaxOrFatalDiagnostics) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0) << "the file is syntactically well formed";
+}
+
+TEST_F(PackageValueTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "state_q", 21, 20), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "IsSkewed", 24, 9), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "state_d", 25, 13), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "IsStd", 25, 23), nullptr)
+      << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
 }
 
 }  // namespace hlc

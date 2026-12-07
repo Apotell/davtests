@@ -588,7 +588,7 @@ TEST_F(TimescaleTest, ElementWithoutTimeInfoIsAnError) {
   EXPECT_EQ(it->m_severity, EventSeverity::Error);
 }
 
-// HLC warns on every program declaration (CompProgramObsoleteUsage). This is a tool message,
+// HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
 // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
 TEST_F(TimescaleTest, ProgramsReportObsoleteUsage) {
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "c_prog", 30, 9), nullptr)

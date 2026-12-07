@@ -104,6 +104,7 @@
 //   - Source line numbers encode nothing about SystemVerilog semantics and
 //     change whenever the fixture is reformatted, so none is asserted.
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/SourceCompile/Compiler.h>
@@ -288,6 +289,34 @@ TEST_F(ParamLinePpB1002Test, TopIsTheOnlyTopLevelInstance) {
     ASSERT_NE(m_design->getTopModules(), nullptr);
     ASSERT_EQ(m_design->getTopModules()->size(), 1u) << "23.3.1: top is the only module";
     EXPECT_EQ(m_design->getTopModules()->at(0)->getDefName(), "top");
+  }
+}
+
+TEST_F(ParamLinePpB1002Test, UnelaboratedModelReportsEveryGenerateBranch) {
+  // Which generate branch is taken is decided at elaboration (IEEE 1800-2023 27.5). A design that
+  // is not elaborated holds every branch, so each one's names are looked up and reported. In an
+  // elaborated design only the selected branch is instantiated, and these reports are not expected.
+  if (!m_design->getElaborated()) {
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_BLAH", 4, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_BIN1", 7, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_BIN2", 10, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_HEXA", 13, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_MINUS12", 16, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_12", 19, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_REAL12", 22, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_0", 25, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_STR_WITH_DOT", 28, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_MINUS_STR", 31, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
   }
 }
 

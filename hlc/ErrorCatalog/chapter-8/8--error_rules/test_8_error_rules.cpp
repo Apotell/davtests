@@ -73,6 +73,10 @@ TEST_F(Chapter8ErrorRulesTest, Row198_TimingControlInConstructorIsRejected) {
   // statement. The #10 is on line 21 of 8--error_rules.sv.
   EXPECT_NE(findEvent(EventType::CompIllegalTimingControlInFunction, "new", 21, 5), nullptr)
       << "a delay control inside a constructor is illegal (IEEE 1800-2023 8.7, 13.4)";
+  // The model check reports the same rule: a function body cannot hold a
+  // delay control statement.
+  EXPECT_NE(findEvent(EventType::IllegalPropertyValue, 21, 5), nullptr)
+      << "a delay control is not a legal statement of a function (IEEE 1800-2023 13.4)";
 }
 
 // --- row 201: static methods cannot touch non-static members (8.10) ---------

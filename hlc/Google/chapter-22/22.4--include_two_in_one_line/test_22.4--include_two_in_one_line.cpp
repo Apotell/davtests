@@ -113,6 +113,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
@@ -350,6 +351,15 @@ TEST_F(IncludeTwoInOneLineTest, TopIsTheOnlyTopLevelInstance) {
   }
 }
 
+// With angle brackets, include searches only the tool's location for files defined by the
+// standard (IEEE 1800-2023 22.4), not the directory of the including file, so <dummy_include.sv>
+// cannot be opened, at either directive on line 8.
+TEST_F(IncludeTwoInOneLineTest, AngleBracketIncludeIsNotFoundBesideTheSource) {
+  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, "dummy_include.sv", 8, 1), nullptr)
+      << "22.4: <file> is searched for only in the tool's own location";
+  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, "dummy_include.sv", 8, 29), nullptr)
+      << "22.4: <file> is searched for only in the tool's own location";
+}
 }  // namespace hlc
 
 int main(int argc, char **argv) {

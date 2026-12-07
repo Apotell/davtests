@@ -117,6 +117,11 @@ TEST_F(AnsiPortRedeclaredTest, BodyRedeclarationIsAnError) {
 TEST_F(AnsiPortRedeclaredTest, NoErrorAfterTheRedeclaration) {
   EXPECT_EQ(eventsOnLines(kRedeclarationLine + 1, std::numeric_limits<uint32_t>::max()), "");
 }
+TEST_F(AnsiPortRedeclaredTest, BodyRedeclarationIsADuplicate) {
+  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "a", 20, 14), nullptr)
+      << "IEEE 1800-2023 23.2.2.2: an ANSI port shall not be redeclared in the module body";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

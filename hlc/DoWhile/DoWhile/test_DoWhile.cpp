@@ -222,6 +222,11 @@ TEST_F(DoWhileTest, ConditionIsPresent) {
   EXPECT_NE(dw->getCondition(), nullptr) << "12.7.5: the do-while's trailing 'while(...)' test must be captured";
 }
 
+TEST_F(DoWhileTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedClass, "uvm_default_factory", 4, 15), nullptr)
+      << "the out-of-block declaration names a class that is not declared (IEEE 1800-2023 8.24)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -413,6 +413,11 @@ TEST_F(ClassTest36Test, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getCheckerDecls()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
 }
+TEST_F(ClassTest36Test, UndeclaredPackageIsReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "fedex_pkg", 7, 10), nullptr) << "Sec 26.3: fedex_pkg is never declared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "fedex_pkg", 8, 10), nullptr) << "Sec 26.3: fedex_pkg is never declared";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

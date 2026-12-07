@@ -263,6 +263,11 @@ TEST_F(PreprocUhdmCovTest, UnusedMacroArgumentsAreReported) {
       << "macro argument '__rst' (line 28) is not used in the macro body";
 }
 
+TEST_F(PreprocUhdmCovTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "prim_subreg", 30, 2), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

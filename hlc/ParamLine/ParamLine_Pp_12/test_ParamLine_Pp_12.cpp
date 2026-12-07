@@ -122,6 +122,7 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -356,6 +357,37 @@ TEST_F(ParamLinePp12Test, NoFatalOrSyntaxDiagnostics) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0) << "the file and the option value are syntactically well formed";
+}
+
+TEST_F(ParamLinePp12Test, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_12", 19, 7), nullptr)
+      << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";
+}
+
+TEST_F(ParamLinePp12Test, UnelaboratedModelReportsEveryGenerateBranch) {
+  // Which generate branch is taken is decided at elaboration (IEEE 1800-2023 27.5). A design that
+  // is not elaborated holds every branch, so each one's names are looked up and reported. In an
+  // elaborated design only the selected branch is instantiated, and these reports are not expected.
+  if (!m_design->getElaborated()) {
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_BLAH", 4, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_BIN1", 7, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_BIN2", 10, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_HEXA", 13, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_MINUS12", 16, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_REAL12", 22, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_0", 25, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_STR_WITH_DOT", 28, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+    EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "GOOD_MINUS_STR", 31, 7), nullptr)
+        << "every generate branch is compiled when the design is not elaborated";
+  }
 }
 
 }  // namespace hlc

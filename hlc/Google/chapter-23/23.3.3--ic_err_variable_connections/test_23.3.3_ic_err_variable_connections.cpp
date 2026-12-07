@@ -297,6 +297,19 @@ TEST_F(IcErrVariableConnectionsTest, DeclaredKinds) {
   expectInterconnectPort(getModule("ic_io"), "p", vpiInout);
 }
 
+TEST_F(IcErrVariableConnectionsTest, VariableInterconnectConnectionsAtTheirPositions) {
+  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "v", 53, 12), nullptr)
+      << "IEEE 1800-2023 23.3.3: a variable shall not connect to an interconnect port";
+  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInoutPort, "p", 55, 12), nullptr)
+      << "IEEE 1800-2023 23.3.3: an inout port shall be connected to a net, not a variable";
+  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "o", 57, 14), nullptr)
+      << "IEEE 1800-2023 23.3.3: a port variable shall not connect to an interconnect net";
+  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "o", 59, 15), nullptr)
+      << "IEEE 1800-2023 23.3.3: a port variable shall not connect to an interconnect net";
+  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "r", 61, 15), nullptr)
+      << "IEEE 1800-2023 23.3.3: a port variable shall not connect to an interconnect net";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

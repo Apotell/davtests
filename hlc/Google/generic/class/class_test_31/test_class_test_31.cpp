@@ -147,6 +147,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/checker_decl.h>
@@ -389,6 +390,10 @@ TEST_F(ClassTest31Test, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getCheckerDecls()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
 }
+TEST_F(ClassTest31Test, UnresolvedForwardTypedefIsReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "myclass_fwd", 6, 1), nullptr) << "Sec 6.18: a forward typedef shall be resolved in the same scope";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

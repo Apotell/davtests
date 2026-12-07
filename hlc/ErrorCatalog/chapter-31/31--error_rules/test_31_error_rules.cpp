@@ -70,11 +70,10 @@ TEST_F(Chapter31ErrorRulesTest, Row1033_HoldLimitMustBeNonNegative) {
 
 TEST_F(Chapter31ErrorRulesTest, Row1034_SetupholdNegativeLimitPairMustExceedPrecision) {
   // catalog row 1034 | 31.3.3 | ELAB
-  GTEST_SKIP() << "not yet implemented in HLC's Linter (IEEE 1800-2023 31.3.3)";
   // When either the setup limit or the hold limit of a $setuphold check is
   // negative, setup_limit + hold_limit shall exceed the simulation unit of
   // precision; here -10ns + 5ns = -5ns, not > 1ns.
-  EXPECT_NE(findEvent(EventType::CompValueOutOfRange, "r1034_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompInconsistentTimingCheck, 53, 5), nullptr)
       << "a negative $setuphold limit pair must sum to more than the time precision (IEEE 1800-2023 31.3.3)";
 }
 
@@ -102,11 +101,10 @@ TEST_F(Chapter31ErrorRulesTest, Row1036_RecoveryLimitMustBeNonNegative) {
 
 TEST_F(Chapter31ErrorRulesTest, Row1037_RecremNegativeLimitPairMustExceedPrecision) {
   // catalog row 1037 | 31.3.6 | ELAB
-  GTEST_SKIP() << "not yet implemented in HLC's Linter (IEEE 1800-2023 31.3.6)";
   // When either the removal limit or the recovery limit of a $recrem check
   // is negative, removal_limit + recovery_limit shall exceed the
   // simulation unit of precision; here -8ns + 4ns = -4ns, not > 1ns.
-  EXPECT_NE(findEvent(EventType::CompValueOutOfRange, "r1037_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompInconsistentTimingCheck, 81, 5), nullptr)
       << "a negative $recrem limit pair must sum to more than the time precision (IEEE 1800-2023 31.3.6)";
 }
 
@@ -183,6 +181,15 @@ TEST_F(Chapter31ErrorRulesTest, Row1052_AdjustedDelayedSignalLimitBelowZeroIsCla
   // to 0 and the simulator shall issue a warning.
   EXPECT_NE(findEvent(EventType::CompValueOutOfRange, "r1052_m"), nullptr)
       << "an adjusted delayed-signal timing check limit <= 0 must be clamped to 0 and warned about (IEEE 1800-2023 31.9.1)";
+}
+
+TEST_F(Chapter31ErrorRulesTest, Row1052_NegativeSetupholdPairAlsoBreaksTheLimitSumRule) {
+  // catalog row 1052 | 31.3.3
+  // The $setuphold on line 148 has limits -20 and 5: their sum, -15, is not
+  // greater than the time precision, so the 31.3.3 restriction is broken
+  // here too, independently of the delayed-signal clamp above.
+  EXPECT_NE(findEvent(EventType::CompInconsistentTimingCheck, 148, 5), nullptr)
+      << "a negative $setuphold limit pair must sum to more than the time precision (IEEE 1800-2023 31.3.3)";
 }
 
 }  // namespace hlc

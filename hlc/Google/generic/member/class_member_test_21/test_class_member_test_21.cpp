@@ -45,6 +45,7 @@
 //     does not make a never-defined extern prototype an explicit error.
 //   - vpiFullName on any object (never asserted per the test writing guide).
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hlc/Common/Session.h>
@@ -187,6 +188,11 @@ TEST_F(ClassMemberTest21Test, UndefinedIdentifierNIsReported) {
   // Sec 6.3: data shall be declared before use; "N" in "#(N+1)" names no
   // parameter, variable or net anywhere in the compilation unit.
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 7, 28), nullptr) << "'N' is never declared";
+}
+
+TEST_F(ClassMemberTest21Test, UndefinedTypeEvents) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "ducktype", 7, 38), nullptr) << "Sec 8.27: sometype and ducktype are never declared";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "sometype", 7, 17), nullptr) << "Sec 8.27: sometype and ducktype are never declared";
 }
 
 }  // namespace hlc

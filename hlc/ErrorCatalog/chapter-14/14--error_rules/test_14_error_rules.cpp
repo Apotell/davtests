@@ -74,9 +74,7 @@ TEST_F(Chapter14ErrorRulesTest, Row444_CycleDelayWithoutDefaultClockingIsRejecte
   // interface, checker, or program, use of the ## operator shall cause the
   // compiler to issue an error." r444_m declares cb on line 38 but never makes
   // it the default, and uses ##5 on line 41.
-  GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 14.11 requires an error when a ## "
-                  "cycle delay is used with no default clocking in scope";
-  EXPECT_NE(findEvent(EventType::CompMissingDefaultClocking, "r444_m", 41, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalDelay, "r444_m", 41, 5), nullptr)
       << "a ## cycle delay needs a default clocking in scope (IEEE 1800-2023 14.11)";
 }
 

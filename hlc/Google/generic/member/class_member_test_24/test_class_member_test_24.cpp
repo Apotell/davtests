@@ -49,6 +49,7 @@
 //     parameter value.
 //   - vpiFullName on any object (never asserted per the test writing guide).
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hlc/Common/Session.h>
@@ -195,6 +196,10 @@ TEST_F(ClassMemberTest24Test, UndefinedIdentifierNIsReported) {
   // Sec 6.3: data shall be declared before use; "N" in "[N]" names no
   // parameter, variable or net anywhere in the compilation unit.
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 7, 45), nullptr) << "'N' is never declared";
+}
+
+TEST_F(ClassMemberTest24Test, UndefinedPackageTypeEvent) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "mypkg::foo", 7, 27), nullptr) << "Sec 26.3: mypkg::foo names an undeclared package";
 }
 
 }  // namespace hlc

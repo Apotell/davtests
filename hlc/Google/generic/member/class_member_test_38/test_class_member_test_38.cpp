@@ -51,6 +51,7 @@
 //   - The empty body's statement representation.
 //   - vpiFullName on any object (never asserted per the test writing guide).
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hlc/Common/Session.h>
@@ -145,6 +146,10 @@ TEST_F(ClassMemberTest38Test, UndefinedInterfaceArrayIfIsReported) {
   // "modport_x" can resolve.
   EXPECT_TRUE(hasErrorAt(7, 26) || hasErrorAt(7, 35) || hasErrorAt(7, 18))
       << "'array_if' is not a declared interface; an error-level diagnostic at 7:26, 7:35 or 7:18 is expected";
+}
+
+TEST_F(ClassMemberTest38Test, UndefinedInterfaceEvent) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "array_if", 7, 26), nullptr) << "Sec 25.9: array_if is not a declared interface";
 }
 
 }  // namespace hlc

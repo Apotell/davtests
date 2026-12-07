@@ -379,6 +379,11 @@ TEST_F(ExtendClassMemberTest, CompilerReportsAtLeastOneError) {
   ASSERT_NE(findEvent(EventType::CompUndefinedBaseClass, "uvm_sequencer_base", 13), nullptr);
 }
 
+TEST_F(ExtendClassMemberTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "uvm_sequence_item", 15, 33), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

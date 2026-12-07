@@ -86,6 +86,13 @@ TEST_F(IllegalBindTest, BindIntoInterface) {
   EXPECT_EQ(scope->getActual()->getAnyType(), hldb::AnyType::Interface);
 }
 
+TEST_F(IllegalBindTest, ProgramReportsObsoleteUsage) {
+  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "prg", 26, 9), nullptr)
+      << "CompProgramObsoleteUsage for 'prg' at 26:9 not found";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

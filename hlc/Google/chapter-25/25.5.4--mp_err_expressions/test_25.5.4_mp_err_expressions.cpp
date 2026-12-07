@@ -129,6 +129,10 @@ TEST_F(MpErrExpressionsTest, WriteToInputExpressionIsRejected) {
       << "line 61: P is an input of modport mp";
 }
 
+TEST_F(MpErrExpressionsTest, UndeclaredNameInModportExpressionIsUndefined) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "missing", 45, 24), nullptr) << "Sec 25.5.4: a modport expression may only reference names declared in the interface";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

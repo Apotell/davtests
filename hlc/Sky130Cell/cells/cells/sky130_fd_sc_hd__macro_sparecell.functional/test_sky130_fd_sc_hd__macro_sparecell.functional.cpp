@@ -105,6 +105,23 @@ TEST_F(Sky130MacroSparecellFunctionalTest, ReportsIncludeOfMissingFile) {
   EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, "../nand2/sky130_fd_sc_hd__nand2.v", 38, 1), nullptr);
 }
 
+TEST_F(Sky130MacroSparecellFunctionalTest, ReportsDiagnosticsRequiredByStandard) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "sky130_fd_sc_hd__inv_2", 59, 5), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition (cell compiled alone)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "sky130_fd_sc_hd__inv_2", 60, 5), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition (cell compiled alone)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "sky130_fd_sc_hd__nor2_2", 61, 5), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition (cell compiled alone)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "sky130_fd_sc_hd__nor2_2", 62, 5), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition (cell compiled alone)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "sky130_fd_sc_hd__nand2_2", 63, 5), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition (cell compiled alone)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "sky130_fd_sc_hd__nand2_2", 64, 5), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition (cell compiled alone)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "sky130_fd_sc_hd__conb_1", 65, 5), nullptr)
+      << "Sec 23.3.2: an instantiated module must have a definition (cell compiled alone)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

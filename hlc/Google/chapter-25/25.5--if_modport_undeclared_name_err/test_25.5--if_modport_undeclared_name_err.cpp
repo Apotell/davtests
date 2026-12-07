@@ -69,6 +69,17 @@ TEST_F(IfModportUndeclaredNameErrTest, ModportDoesNotImplicitlyDeclareItems) {
   }
 }
 
+TEST_F(IfModportUndeclaredNameErrTest, ModportNamesAreReportedAsUndefined) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "a", 26, 28), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 26, 31), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "c", 26, 41), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 26, 44), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "a", 27, 26), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 27, 29), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "c", 27, 38), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 27, 41), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

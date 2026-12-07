@@ -79,6 +79,13 @@ TEST_F(Chapter11ErrorRulesTest, Row338_SelectOfConcatenationCannotBeAssignmentLh
          "variable_lvalue (IEEE 1800-2023 11.4.12)";
 }
 
+TEST_F(Chapter11ErrorRulesTest, Row338_SelectOfConcatenationLhsIsASyntaxError) {
+  // variable_lvalue (A.8.5) allows a concatenation of lvalues but no select
+  // applied to it, so '{a, b}[3:0] = ...' on line 25 has no production.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 16), nullptr)
+      << "the construct has no production in the formal syntax (IEEE 1800-2023 Annex A)";
+}
+
 // --- row 340: a replication cannot be an lvalue (11.4.12.1) -----------------
 
 TEST_F(Chapter11ErrorRulesTest, Row340_ReplicationCannotBeAssignmentLhs) {
@@ -90,6 +97,13 @@ TEST_F(Chapter11ErrorRulesTest, Row340_ReplicationCannotBeAssignmentLhs) {
   EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r340_m"), nullptr)
       << "an expression containing a replication shall not appear on the left-hand side of an "
          "assignment (IEEE 1800-2023 11.4.12.1)";
+}
+
+TEST_F(Chapter11ErrorRulesTest, Row340_ReplicationLhsIsASyntaxError) {
+  // variable_lvalue (A.8.5) has no replication form, so '{4{a}} = ...' on
+  // line 33 has no production.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 33, 11), nullptr)
+      << "the construct has no production in the formal syntax (IEEE 1800-2023 Annex A)";
 }
 
 // --- row 341: a replication cannot connect to an output/inout port (11.4.12.1) ---

@@ -374,6 +374,20 @@ TEST_F(ArianeElabTest, ReportsUndefinedVariables) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "fu_data_i", 2033, 46), nullptr);
 }
 
+TEST_F(ArianeElabTest, UnresolvedNamesAreReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "dm::hartinfo_t", 874, 16), nullptr)
+      << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "is_boxed", 1976, 16), nullptr)
+      << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "is_boxed", 1981, 14), nullptr)
+      << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
+}
+
+// HLC notes each generate block it compiles.
+TEST_F(ArianeElabTest, ReportsCompileProgress) {
+  EXPECT_NE(findEvent(EventType::CompCompileGenerateBlock, "gen_nanbox_check", 1971, 64), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

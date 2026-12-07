@@ -397,6 +397,10 @@ TEST_F(ClassTest16Test, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getCheckerDecls()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
 }
+TEST_F(ClassTest16Test, UndeclaredVirtualInterfaceIsReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "x_if", 6, 28), nullptr) << "Sec 25.9: x_if is not a declared interface";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {
