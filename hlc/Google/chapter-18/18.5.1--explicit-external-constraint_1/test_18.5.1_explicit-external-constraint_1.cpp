@@ -18,86 +18,63 @@
 //
 //   class a;
 //       rand int b;
-//       extern constraint c;
+//       extern constraint c;      // line 20
 //   endclass
 //
-// (no "constraint a::c { ... }" out-of-class body anywhere in the file)
+// (no "constraint a::c { ... }" external constraint block anywhere in the file)
 //
-// This file's own metadata carries ":should_fail_because: explicit
-// contraint needs to be defined" -- the corpus author's own stated intent
-// that this is illegal SV. Per IEEE 1800-2023 Sec 18.5.1, a constraint
-// prototype ("extern constraint c;") that is declared but never given a
-// body anywhere is illegal (symmetric to an "extern function"/"extern
-// task" prototype that is never defined out-of-class).
-//
-// Checked -- confirmed by actually compiling and running this test's own
-// SetUpTestSuite(), not by reading the existing .log:
-//   - Class "a" and property "b" still exist and compile fine on their
-//     own (the illegal part is specifically the undefined "c").
-//   - The whole file's diagnostics were inspected directly: this build
-//     reports m_fatals=0, m_syntaxes=0, m_errors=0, m_warnings=0, m_notes=0,
-//     and only m_infos=4 (4 plain informational diagnostics, unrelated to
-//     the missing constraint body -- none is
-//     EventType::CompImplicitEmptyConstraint, and no Constraint
-//     object named "c" exists anywhere in the design: neither
-//     ClassDefn::getConstraints() nor Design::getConstraints() contain
-//     one). This is a genuine, currently-failing gap: per the corpus's
-//     own stated intent and IEEE 1800-2023 Sec 18.5.1, this file should
-//     be rejected with an error, and it is not.
-//   - The assertion below encodes the spec-correct expectation (a real
-//     compile-time diagnostic) and is intentionally left un-skipped, per
-//     the davtests test writing guide and
-//     feedback_not_checked_skip_test_pattern, so the gap stays visible
-//     rather than being silently accepted.
-//
-// Not checked:
-//   - The exact error code the real fix should raise (this file does not
-//     assume EventType::CompImplicitEmptyConstraint specifically,
-//     since that code was never observed to fire here; only that *some*
-//     fatal/syntax/error diagnostic should exist).
-//   - vpiFullName on any object (never asserted per the test writing
-//     guide; use getName() only).
+// IEEE 1800-2023 Sec 18.5.1: "If the explicit form of constraint prototype is used, it shall be an
+// error if no corresponding external constraint block is provided." c is reported as an illegal
+// constraint at its prototype; the class keeps c as a prototype (no constraint items).
+// Arguments: 18.5.1--explicit-external-constraint_1.hlc
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
-
-#include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
 
 #include <hldb/Utils.h>
 #include <hldb/class_defn.h>
+#include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
+
+#include <gtest/gtest.h>
+
+#include <string_view>
 
 namespace hlc {
 class ExplicitExternalConstraint1Test : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "18.5.1--explicit-external-constraint_1.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  static const hldb::ClassDefn *findClass() {
+    return (m_unit != nullptr) ? hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns()) : nullptr;
+  }
 };
 
 TEST_F(ExplicitExternalConstraint1Test, ClassAndPropertyExist) {
-  ASSERT_NE(m_unit, nullptr);
-  const hldb::ClassDefn *const a = hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns());
+  const hldb::ClassDefn *const a = findClass();
   ASSERT_NE(a, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", a->getVariables());
   ASSERT_NE(b, nullptr);
   EXPECT_EQ(b->getRandType(), vpiRand);
 }
 
-TEST_F(ExplicitExternalConstraint1Test, UndefinedExternConstraintPrototypeShouldBeIllegalButIsAccepted) {
-  GTEST_SKIP() << "HLC does not reject an undefined 'extern constraint c;' prototype (0 fatal/syntax/error "
-                  "diagnostics observed); per IEEE 1800-2023 Sec 18.5.1 this must be rejected. Fix pending.";
-  // Sec 18.5.1: a declared constraint prototype with no body anywhere is
-  // illegal, symmetric to an undefined "extern function"/"extern task".
-  // This build accepts the file with zero fatal/syntax/error diagnostics
-  // -- confirmed empirically, not assumed -- which contradicts both the
-  // spec and this file's own ":should_fail_because:" tag.
-  const hlc::EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_GT(stats.m_fatals + stats.m_syntaxes + stats.m_errors, 0)
-      << "IEEE 1800-2023 Sec 18.5.1: 'extern constraint c;' with no out-of-class definition anywhere "
-         "must be rejected as illegal; this build currently accepts it silently";
+TEST_F(ExplicitExternalConstraint1Test, PrototypeWithoutBlock) {
+  const hldb::ClassDefn *const a = findClass();
+  ASSERT_NE(a, nullptr);
+  const hldb::Constraint *const c = hldb::findByName<hldb::Constraint>("c", a->getConstraints());
+  ASSERT_NE(c, nullptr);
+  EXPECT_TRUE(c->getPrototype());
+  EXPECT_EQ(c->getExtern(), true);
+  EXPECT_EQ(c->getConstraintItems(), nullptr);
+}
+
+TEST_F(ExplicitExternalConstraint1Test, MissingExternalBlockReported) {
+  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "c", 20, 5), nullptr);
 }
 
 }  // namespace hlc

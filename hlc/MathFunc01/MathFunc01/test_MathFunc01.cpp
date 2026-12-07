@@ -184,7 +184,6 @@ TEST_F(MathFunc01Test, BlockDeclaresRealRes) {
 // ---------------------------------------------------------------------------
 
 TEST_F(MathFunc01Test, InitializedStaticVariableRequiresLifetimeKeyword) {
-  GTEST_SKIP() << "HLC isn't reporting this diagnosis yet!";
   EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "res"), nullptr)
       << "Sec 6.21: 'real res = 0.0;' in an initial block needs an explicit 'static' or 'automatic'";
 }

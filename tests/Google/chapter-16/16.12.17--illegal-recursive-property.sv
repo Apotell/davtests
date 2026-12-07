@@ -62,4 +62,8 @@ module m(input logic clk, b, s1, s2, phase1_prop, phase2_prop);
 
   A1: assert property (@(posedge clk) prop_always(b));
   A2: assert property (@(posedge clk) not prop_always(b));
+
+  property illegal_recursion_1(p);
+    not prop_always(not p);
+  endproperty
 endmodule

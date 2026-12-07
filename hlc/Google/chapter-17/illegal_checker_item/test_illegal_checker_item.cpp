@@ -29,6 +29,8 @@
 #include <hldb/always.h>
 #include <hldb/checker_decl.h>
 #include <hldb/checker_port.h>
+#include <hldb/cont_assign.h>
+#include <hldb/ref_obj.h>
 #include <hldb/design.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/unit.h>
@@ -76,6 +78,20 @@ TEST_F(IllegalCheckerItemTest, FreeVariableIsRand) {
   const hldb::Variable *const fr = hldb::findByName<hldb::Variable>("fr", ck->getVariables());
   ASSERT_NE(fr, nullptr);
   EXPECT_EQ(fr->getRandType(), vpiRand);
+}
+
+TEST_F(IllegalCheckerItemTest, OutputFormalAssigned) {
+  // assign out1 = v (line 25): the left-hand side is the output formal out1.
+  const hldb::CheckerDecl *const ck = findChecker("ck");
+  ASSERT_NE(ck, nullptr);
+  ASSERT_NE(ck->getContAssigns(), nullptr);
+  ASSERT_EQ(ck->getContAssigns()->size(), 1u);
+  const hldb::RefObj *const lhs = ck->getContAssigns()->front()->getLhs<hldb::RefObj>();
+  ASSERT_NE(lhs, nullptr);
+  EXPECT_EQ(lhs->getName(), std::string_view("out1"));
+  ASSERT_NE(lhs->getActual(), nullptr);
+  ASSERT_EQ(lhs->getActual()->getAnyType(), hldb::AnyType::CheckerPort);
+  EXPECT_EQ(static_cast<const hldb::CheckerPort *>(lhs->getActual())->getDirection(), vpiOutput);
 }
 
 TEST_F(IllegalCheckerItemTest, FormalDirections) {
