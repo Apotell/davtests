@@ -70,9 +70,9 @@ n<$Source01/24.6--anonymous_program_err_name_clash.sv> u<53> t<Top_level_rule> c
         n<> u<49> t<ENDPACKAGE> p<50> l<33:1> el<33:11>
 AST_DEBUG_END
 [INF:CP5802] $Source01/24.6--anonymous_program_err_name_clash.sv:24:1: Compile package "pkg".
-[ERR:DV8512] $Source01/24.6--anonymous_program_err_name_clash.sv:1:1: Found 1 orphan node(s).
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 8 weak node(s).
+[ERR:CP5822] $Source01/24.6--anonymous_program_err_name_clash.sv:30:3: Multiply defined task or function "value",
+             $Source01/24.6--anonymous_program_err_name_clash.sv:26:5: previous definition.
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -103,7 +103,40 @@ Design name:unnamed:
         vpiFullName: pkg::work
         vpiActual: Library name:work
       vpiCell: pkg
-      vpiTaskFunc (1 items):
+      vpiTaskFunc (2 items):
+        Function name:value start:26:5 end:28:16:
+          vpiParent: Package name:pkg
+          vpiName Identifier name:value start:26:18 end:26:23:
+          vpiFullName: pkg::value
+          vpiVariable (1 items):
+            Variable name:value start:26:18 end:26:23:
+              vpiParent: Function name:value
+              vpiName: value
+              vpiFullName: pkg::value::value
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+              vpiTypespec RefTypespec start:26:14 end:26:17:
+                vpiParent: Variable name:value
+                vpiFullName: pkg::value::value
+                vpiActual: IntTypespec
+          vpiVisibility: public (1)
+          vpiAnonymousProgram: true
+          vpiStmt ReturnStmt start:27:7 end:27:16:
+            vpiParent: Function name:value
+            vpiCondition Constant start:27:14 end:27:15:
+              vpiParent: ReturnStmt
+              vpiConstType: int (7)
+              vpiSize: 32
+              vpiDecompile: "1"
+              vpiValue: 1
+              vpiTypespec RefTypespec:
+                vpiParent: Constant
+                vpiFullName: pkg::value
+                vpiActual: IntTypespec
+          vpiReturn RefTypespec start:26:14 end:26:17:
+            vpiParent: Function name:value
+            vpiFullName: pkg::value
+            vpiActual: IntTypespec
         Function name:value start:30:3 end:32:14:
           vpiParent: Package name:pkg
           vpiName Identifier name:value start:30:16 end:30:21:
@@ -163,7 +196,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 2
+[  ERROR] : 1
 [WARNING] : 0
 [   NOTE] : 0
 ********************************************************************************
@@ -179,25 +212,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_name_clash/mounts.json
 
 
-{'result': {'coverage': 95.08,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.6--anonymous_program_err_name_clash.sv': {'post_len': 6,
+            'files': {'$Output/lib/work/24.6--anonymous_program_err_name_clash.sv': {'post_len': 0,
                                                                                      'pre_len': 122}},
-            'post_len': 6,
+            'post_len': 0,
             'pre_len': 122,
             'test_name': 'Google/chapter-24/24.6--anonymous_program_err_name_clash'}}
 
 +------------------------------------------------------------+----------+-----------+
 | INPUT                                                      |   PRELEN |   POSTLEN |
 +============================================================+==========+===========+
-| $Output/lib/work/24.6--anonymous_program_err_name_clash.sv |      122 |         6 |
+| $Output/lib/work/24.6--anonymous_program_err_name_clash.sv |      122 |         0 |
 +============================================================+==========+===========+
-|                                                            |      122 |         6 |
+|                                                            |      122 |         0 |
 +------------------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 95.08
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -208,7 +241,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_nam
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1957    1957       0         0
+Others                            1965    1965       0         0
 ----------------------------------------------------------------
-                                  1957    1957       0         0
+                                  1965    1965       0         0
 ===================== END REDUCTION RESULT =====================

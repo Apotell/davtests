@@ -78,12 +78,9 @@ n<$Source01/26.2--pkg_anonymous_program_from_module_err.sv> u<60> t<Top_level_ru
 AST_DEBUG_END
 [INF:CP5802] $Source01/26.2--pkg_anonymous_program_from_module_err.sv:24:1: Compile package "p".
 [INF:CP5804] $Source01/26.2--pkg_anonymous_program_from_module_err.sv:32:1: Compile module "top".
-[ERR:DV8512] $Source01/26.2--pkg_anonymous_program_from_module_err.sv:1:1: Found 1 orphan node(s).
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 8 weak node(s).
 [NTE:EL6904] $Source01/26.2--pkg_anonymous_program_from_module_err.sv:32:1: Top level module "top".
-[WRN:DV8514] $Source01/26.2--pkg_anonymous_program_from_module_err.sv:33:14: Failed to bind "f".
-[ERR:DV8504] $Source01/26.2--pkg_anonymous_program_from_module_err.sv:33:14: Null Actual: id:58, type:SubroutineCall, name:f, relation:vpiPathElem.
+[ERR:CP6016] $Source01/26.2--pkg_anonymous_program_from_module_err.sv:33:11: "f" is declared in an anonymous program and cannot be referenced outside a program.
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -114,6 +111,40 @@ Design name:unnamed:
         vpiFullName: p::work
         vpiActual: Library name:work
       vpiCell: p
+      vpiTaskFunc (1 items):
+        Function name:f start:26:5 end:28:16:
+          vpiParent: Package name:p
+          vpiName Identifier name:f start:26:18 end:26:19:
+          vpiFullName: p::f
+          vpiVariable (1 items):
+            Variable name:f start:26:18 end:26:19:
+              vpiParent: Function name:f
+              vpiName: f
+              vpiFullName: p::f::f
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+              vpiTypespec RefTypespec start:26:14 end:26:17:
+                vpiParent: Variable name:f
+                vpiFullName: p::f::f
+                vpiActual: IntTypespec
+          vpiVisibility: public (1)
+          vpiAnonymousProgram: true
+          vpiStmt ReturnStmt start:27:7 end:27:16:
+            vpiParent: Function name:f
+            vpiCondition Constant start:27:14 end:27:15:
+              vpiParent: ReturnStmt
+              vpiConstType: int (7)
+              vpiSize: 32
+              vpiDecompile: "1"
+              vpiValue: 1
+              vpiTypespec RefTypespec:
+                vpiParent: Constant
+                vpiFullName: p::f
+                vpiActual: IntTypespec
+          vpiReturn RefTypespec start:26:14 end:26:17:
+            vpiParent: Function name:f
+            vpiFullName: p::f
+            vpiActual: IntTypespec
       vpiUnit: Unit
   vpiAllModules (1 items):
     Module name:top file:$Source01/26.2--pkg_anonymous_program_from_module_err.sv start:32:1 end:34:10:
@@ -127,19 +158,15 @@ Design name:unnamed:
           vpiFullName: top.x
           vpiRandType: (1)
           vpiVisibility: public (1)
-          vpiExpr RefObj name:p::f() start:33:11 end:33:17:
+          vpiExpr FuncCall name:f start:33:11 end:33:17:
             vpiParent: Variable name:x
-            vpiName: p::f()
-            vpiFullName: top.x.p::f()
-            vpiPathElem (2 items):
-              RefObj name:p start:33:11 end:33:12:
-                vpiParent: RefObj name:p::f()
-                vpiName: p
-                vpiFullName: top.x.p
-                vpiActual: Package name:p
-              SubroutineCall name:f start:33:14 end:33:17:
-                vpiParent: RefObj name:p::f()
-                vpiName Identifier name:f start:33:14 end:33:15:
+            vpiName Identifier name:f start:33:14 end:33:15:
+            vpiTaskFunc: Function name:f
+            vpiNameQualifier RefObj name:p start:33:11 end:33:12:
+              vpiParent: FuncCall name:f
+              vpiName: p
+              vpiFullName: top.x.p
+              vpiActual: Package name:p
           vpiTypespec RefTypespec start:33:3 end:33:6:
             vpiParent: Variable name:x
             vpiFullName: top.x
@@ -190,8 +217,8 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 3
-[WARNING] : 1
+[  ERROR] : 1
+[WARNING] : 0
 [   NOTE] : 1
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
@@ -206,25 +233,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-26/26.2--pkg_anonymous_program_from_module_err/mounts.json
 
 
-{'result': {'coverage': 98.18,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/26.2--pkg_anonymous_program_from_module_err.sv': {'post_len': 2,
+            'files': {'$Output/lib/work/26.2--pkg_anonymous_program_from_module_err.sv': {'post_len': 0,
                                                                                           'pre_len': 110}},
-            'post_len': 2,
+            'post_len': 0,
             'pre_len': 110,
             'test_name': 'Google/chapter-26/26.2--pkg_anonymous_program_from_module_err'}}
 
 +-----------------------------------------------------------------+----------+-----------+
 | INPUT                                                           |   PRELEN |   POSTLEN |
 +=================================================================+==========+===========+
-| $Output/lib/work/26.2--pkg_anonymous_program_from_module_err.sv |      110 |         2 |
+| $Output/lib/work/26.2--pkg_anonymous_program_from_module_err.sv |      110 |         0 |
 +=================================================================+==========+===========+
-|                                                                 |      110 |         2 |
+|                                                                 |      110 |         0 |
 +-----------------------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 98.18
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -235,7 +262,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-26/26.2--pkg_anonymous_program_fro
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1960    1960       0         0
+Others                            1967    1967       0         0
 ----------------------------------------------------------------
-                                  1960    1960       0         0
+                                  1967    1967       0         0
 ===================== END REDUCTION RESULT =====================

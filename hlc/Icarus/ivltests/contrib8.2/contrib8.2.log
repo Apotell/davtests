@@ -907,11 +907,10 @@ Design name:unnamed:
           vpiArgument (1 items):
             NamedArgument start:32:11 end:32:12:
               vpiParent: RefInstance name:f
-              vpiLowConn RefObj name:a:
+              vpiLowConn RefObj:
                 vpiParent: NamedArgument
-                vpiName: a
-                vpiFullName: test.f.a
-                vpiActual: Port name:a
+                vpiFullName: test.f
+                vpiActual: Port
               vpiHighConn RefObj name:a start:32:11 end:32:12:
                 vpiParent: NamedArgument
                 vpiName: a
@@ -1084,6 +1083,10 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:b start:47:8 end:47:9:
       vpiFullName: b
+      vpiTypespec (1 items):
+        LogicTypespec:
+          vpiParent: Module name:b
+          vpiScalar: true
       vpiDefName: b
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/contrib8.2.v"
@@ -1098,6 +1101,17 @@ Design name:unnamed:
         vpiFullName: b.work
         vpiActual: Library name:work
       vpiCell: b
+      vpiNet (1 items):
+        Net name:b start:48:7 end:48:8:
+          vpiParent: Module name:b
+          vpiName: b
+          vpiFullName: b.b
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec:
+            vpiParent: Net name:b
+            vpiFullName: b.b
+            vpiActual: LogicTypespec
       vpiUnit: Unit
       vpiPort (1 items):
         Port name:a start:47:11 end:47:12:
@@ -1105,16 +1119,50 @@ Design name:unnamed:
           vpiName: a
           vpiExplicitName: true
           vpiPortType: port (44)
-          vpiDirection: no direction (5)
-          vpiHighConn RefObj name:b start:47:13 end:47:14:
+          vpiDirection: input (1)
+          vpiLowConn RefObj name:b start:47:13 end:47:14:
             vpiParent: Port name:a
             vpiName: b
             vpiFullName: b.a.b
-            vpiActual: Module name:b
+            vpiActual: Net name:b
+          vpiTypespec RefTypespec start:47:13 end:47:14:
+            vpiParent: Port name:a
+            vpiFullName: b.a
+            vpiActual: LogicTypespec
     Module name:c file:$Source01/contrib8.2.v start:51:1 end:54:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:c start:51:8 end:51:9:
       vpiFullName: c
+      vpiTypespec (2 items):
+        LogicTypespec:
+          vpiParent: Module name:c
+          vpiRange (1 items):
+            Range start:52:7 end:52:13:
+              vpiParent: LogicTypespec
+              vpiLeftRange Constant start:52:8 end:52:10:
+                vpiParent: Range
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "10"
+                vpiValue: 10
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: c
+                  vpiActual: IntTypespec
+              vpiRightRange Constant start:52:11 end:52:12:
+                vpiParent: Range
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "0"
+                vpiValue: 0
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: c
+                  vpiActual: IntTypespec
+          vpiVector: true
+        LogicTypespec:
+          vpiParent: Module name:c
+          vpiScalar: true
       vpiDefName: c
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/contrib8.2.v"
@@ -1129,6 +1177,27 @@ Design name:unnamed:
         vpiFullName: c.work
         vpiActual: Library name:work
       vpiCell: c
+      vpiNet (2 items):
+        Net name:b start:52:14 end:52:15:
+          vpiParent: Module name:c
+          vpiName: b
+          vpiFullName: c.b
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec start:52:7 end:52:13:
+            vpiParent: Net name:b
+            vpiFullName: c.b
+            vpiActual: LogicTypespec
+        Net name:c start:53:7 end:53:8:
+          vpiParent: Module name:c
+          vpiName: c
+          vpiFullName: c.c
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec:
+            vpiParent: Net name:c
+            vpiFullName: c.c
+            vpiActual: LogicTypespec
       vpiUnit: Unit
       vpiPort (2 items):
         Port name:a start:51:11 end:51:12:
@@ -1136,12 +1205,21 @@ Design name:unnamed:
           vpiName: a
           vpiExplicitName: true
           vpiPortType: port (44)
-          vpiDirection: no direction (5)
-          vpiHighConn RefObj name:b start:51:14 end:51:15:
+          vpiDirection: input (1)
+          vpiLowConn Operation start:51:13 end:51:19:
             vpiParent: Port name:a
-            vpiName: b
-            vpiFullName: c.a.b
-            vpiActual: Module name:b
+            vpiOpType: concatenation (33)
+            vpiOperand (2 items):
+              RefObj name:b start:51:14 end:51:15:
+                vpiParent: Operation
+                vpiName: b
+                vpiFullName: c.a.b
+                vpiActual: Net name:b
+              RefObj name:c start:51:17 end:51:18:
+                vpiParent: Operation
+                vpiName: c
+                vpiFullName: c.a.c
+                vpiActual: Net name:c
         Port:
           vpiParent: Module name:c
           vpiPortIndex: 1
@@ -1151,7 +1229,33 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:d start:56:8 end:56:9:
       vpiFullName: d
-      vpiTypespec (1 items):
+      vpiTypespec (2 items):
+        LogicTypespec:
+          vpiParent: Module name:d
+          vpiRange (1 items):
+            Range start:57:7 end:57:13:
+              vpiParent: LogicTypespec
+              vpiLeftRange Constant start:57:8 end:57:10:
+                vpiParent: Range
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "10"
+                vpiValue: 10
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: d
+                  vpiActual: IntTypespec
+              vpiRightRange Constant start:57:11 end:57:12:
+                vpiParent: Range
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "0"
+                vpiValue: 0
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: d
+                  vpiActual: IntTypespec
+          vpiVector: true
         LogicTypespec:
           vpiParent: Module name:d
           vpiScalar: true
@@ -1169,7 +1273,27 @@ Design name:unnamed:
         vpiFullName: d.work
         vpiActual: Library name:work
       vpiCell: d
-      vpiNet (1 items):
+      vpiNet (3 items):
+        Net name:b start:57:14 end:57:15:
+          vpiParent: Module name:d
+          vpiName: b
+          vpiFullName: d.b
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec start:57:7 end:57:13:
+            vpiParent: Net name:b
+            vpiFullName: d.b
+            vpiActual: LogicTypespec
+        Net name:c start:58:7 end:58:8:
+          vpiParent: Module name:d
+          vpiName: c
+          vpiFullName: d.c
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec:
+            vpiParent: Net name:c
+            vpiFullName: d.c
+            vpiActual: LogicTypespec
         Net name:d start:58:10 end:58:11:
           vpiParent: Module name:d
           vpiName: d
@@ -1187,12 +1311,21 @@ Design name:unnamed:
           vpiName: a
           vpiExplicitName: true
           vpiPortType: port (44)
-          vpiDirection: no direction (5)
-          vpiHighConn RefObj name:b start:56:14 end:56:15:
+          vpiDirection: input (1)
+          vpiLowConn Operation start:56:13 end:56:19:
             vpiParent: Port name:a
-            vpiName: b
-            vpiFullName: d.a.b
-            vpiActual: Module name:b
+            vpiOpType: concatenation (33)
+            vpiOperand (2 items):
+              RefObj name:b start:56:14 end:56:15:
+                vpiParent: Operation
+                vpiName: b
+                vpiFullName: d.a.b
+                vpiActual: Net name:b
+              RefObj name:c start:56:17 end:56:18:
+                vpiParent: Operation
+                vpiName: c
+                vpiFullName: d.a.c
+                vpiActual: Net name:c
         Port name:d start:56:22 end:56:23:
           vpiParent: Module name:d
           vpiName: d
@@ -1254,7 +1387,7 @@ Design name:unnamed:
         vpiFullName: f.work
         vpiActual: Library name:work
       vpiCell: f
-      vpiNet (1 items):
+      vpiNet (2 items):
         Net name:a start:65:7 end:65:8:
           vpiParent: Module name:f
           vpiName: a
@@ -1265,22 +1398,36 @@ Design name:unnamed:
             vpiParent: Net name:a
             vpiFullName: f.a
             vpiActual: LogicTypespec
+        Net name:b start:65:10 end:65:11:
+          vpiParent: Module name:f
+          vpiName: b
+          vpiFullName: f.b
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec:
+            vpiParent: Net name:b
+            vpiFullName: f.b
+            vpiActual: LogicTypespec
       vpiUnit: Unit
       vpiPort (1 items):
-        Port name:a start:64:11 end:64:12:
+        Port start:64:11 end:64:12:
           vpiParent: Module name:f
-          vpiName: a
           vpiPortType: port (44)
           vpiDirection: input (1)
-          vpiLowConn RefObj name:a start:65:7 end:65:8:
-            vpiParent: Port name:a
-            vpiName: a
-            vpiFullName: f.a.a
-            vpiActual: Net name:a
-          vpiTypespec RefTypespec:
-            vpiParent: Port name:a
-            vpiFullName: f.a
-            vpiActual: LogicTypespec
+          vpiLowConn Operation start:64:10 end:64:16:
+            vpiParent: Port
+            vpiOpType: concatenation (33)
+            vpiOperand (2 items):
+              RefObj name:a start:64:11 end:64:12:
+                vpiParent: Operation
+                vpiName: a
+                vpiFullName: f.a
+                vpiActual: Net name:a
+              RefObj name:b start:64:14 end:64:15:
+                vpiParent: Operation
+                vpiName: b
+                vpiFullName: f.b
+                vpiActual: Net name:b
     Module name:g file:$Source01/contrib8.2.v start:67:1 end:69:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:g start:67:8 end:67:9:
@@ -1422,25 +1569,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Icarus/ivltests/contrib8.2/mounts.json
 
 
-{'result': {'coverage': 96.46,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/contrib8.2.v': {'post_len': 19,
+            'files': {'$Output/lib/work/contrib8.2.v': {'post_len': 0,
                                                         'pre_len': 537}},
-            'post_len': 19,
+            'post_len': 0,
             'pre_len': 537,
             'test_name': 'Icarus/ivltests/contrib8.2'}}
 
 +-------------------------------+----------+-----------+
 | INPUT                         |   PRELEN |   POSTLEN |
 +===============================+==========+===========+
-| $Output/lib/work/contrib8.2.v |      537 |        19 |
+| $Output/lib/work/contrib8.2.v |      537 |         0 |
 +===============================+==========+===========+
-|                               |      537 |        19 |
+|                               |      537 |         0 |
 +-------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 96.46
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -1451,7 +1598,7 @@ COMMAND: ${HLC_DIR}/regression/Icarus/ivltests/contrib8.2/design.hldb ${HLC_DIR}
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                             187     187       0         0
+Others                             219     219       0         0
 ----------------------------------------------------------------
-                                   187     187       0         0
+                                   219     219       0         0
 ===================== END REDUCTION RESULT =====================
