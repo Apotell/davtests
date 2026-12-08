@@ -79,9 +79,7 @@ n<$Source01/24.6--anonymous_program_in_package.sv> u<62> t<Top_level_rule> c<1> 
         n<> u<58> t<ENDPACKAGE> p<59> l<32:1> el<32:11>
 AST_DEBUG_END
 [INF:CP5802] $Source01/24.6--anonymous_program_in_package.sv:23:1: Compile package "pkg".
-[ERR:DV8512] $Source01/24.6--anonymous_program_in_package.sv:1:1: Found 2 orphan node(s).
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 18 weak node(s).
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -105,6 +103,7 @@ Design name:unnamed:
           vpiParent: Package name:pkg
           vpiName Identifier name:item:
           vpiDefName: item
+          vpiClassDefn: ClassDefn name:item
       vpiDefName: pkg
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/24.6--anonymous_program_in_package.sv"
@@ -117,6 +116,108 @@ Design name:unnamed:
         vpiFullName: pkg::work
         vpiActual: Library name:work
       vpiCell: pkg
+      vpiClassDefn (1 items):
+        ClassDefn name:item file:$Source01/24.6--anonymous_program_in_package.sv start:28:5 end:30:13:
+          vpiParent: Package name:pkg
+          vpiName Identifier name:item start:28:11 end:28:15:
+          vpiFullName: pkg::item
+          vpiVariable (1 items):
+            Variable name:id start:29:11 end:29:13:
+              vpiParent: ClassDefn name:item
+              vpiName: id
+              vpiFullName: pkg::item::id
+              vpiAutomatic: true
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+              vpiTypespec RefTypespec start:29:7 end:29:10:
+                vpiParent: Variable name:id
+                vpiFullName: pkg::item::id
+                vpiActual: IntTypespec
+          vpiDefName: item
+          vpiAnonymousProgram: true
+          vpiAutomatic: true
+          vpiClassType: userdefined class (3)
+          vpiLibrary RefObj name:work start:28:11 end:28:15:
+            vpiParent: ClassDefn name:item
+            vpiName: work
+            vpiFullName: pkg::item::work
+            vpiActual: Library name:work
+          vpiCell: item
+      vpiTaskFunc (1 items):
+        Function name:add start:25:5 end:27:16:
+          vpiParent: Package name:pkg
+          vpiName Identifier name:add start:25:18 end:25:21:
+          vpiFullName: pkg::add
+          vpiVariable (3 items):
+            Variable name:a start:25:26 end:25:27:
+              vpiParent: Function name:add
+              vpiName: a
+              vpiFullName: pkg::add::a
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+              vpiTypespec RefTypespec start:25:22 end:25:25:
+                vpiParent: Variable name:a
+                vpiFullName: pkg::add::a
+                vpiActual: IntTypespec
+            Variable name:b start:25:33 end:25:34:
+              vpiParent: Function name:add
+              vpiName: b
+              vpiFullName: pkg::add::b
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+              vpiTypespec RefTypespec start:25:29 end:25:32:
+                vpiParent: Variable name:b
+                vpiFullName: pkg::add::b
+                vpiActual: IntTypespec
+            Variable name:add start:25:18 end:25:21:
+              vpiParent: Function name:add
+              vpiName: add
+              vpiFullName: pkg::add::add
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+              vpiTypespec RefTypespec start:25:14 end:25:17:
+                vpiParent: Variable name:add
+                vpiFullName: pkg::add::add
+                vpiActual: IntTypespec
+          vpiVisibility: public (1)
+          vpiAnonymousProgram: true
+          vpiIODecl (2 items):
+            IODecl name:a start:25:26 end:25:27:
+              vpiParent: Function name:add
+              vpiName: a
+              vpiDirection: input (1)
+              vpiTypespec RefTypespec start:25:22 end:25:25:
+                vpiParent: IODecl name:a
+                vpiFullName: pkg::add::a
+                vpiActual: IntTypespec
+            IODecl name:b start:25:33 end:25:34:
+              vpiParent: Function name:add
+              vpiName: b
+              vpiDirection: input (1)
+              vpiTypespec RefTypespec start:25:29 end:25:32:
+                vpiParent: IODecl name:b
+                vpiFullName: pkg::add::b
+                vpiActual: IntTypespec
+          vpiStmt ReturnStmt start:26:7 end:26:20:
+            vpiParent: Function name:add
+            vpiCondition Operation start:26:14 end:26:19:
+              vpiParent: ReturnStmt
+              vpiOpType: add (24)
+              vpiOperand (2 items):
+                RefObj name:a start:26:14 end:26:15:
+                  vpiParent: Operation
+                  vpiName: a
+                  vpiFullName: pkg::add::a
+                  vpiActual: Variable name:a
+                RefObj name:b start:26:18 end:26:19:
+                  vpiParent: Operation
+                  vpiName: b
+                  vpiFullName: pkg::add::b
+                  vpiActual: Variable name:b
+          vpiReturn RefTypespec start:25:14 end:25:17:
+            vpiParent: Function name:add
+            vpiFullName: pkg::add
+            vpiActual: IntTypespec
       vpiUnit: Unit
   vpiTypespec (8 items):
     IntTypespec:
@@ -144,7 +245,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 2
+[  ERROR] : 0
 [WARNING] : 0
 [   NOTE] : 0
 ********************************************************************************
@@ -160,25 +261,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_in_package/mounts.json
 
 
-{'result': {'coverage': 90.08,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.6--anonymous_program_in_package.sv': {'post_len': 12,
+            'files': {'$Output/lib/work/24.6--anonymous_program_in_package.sv': {'post_len': 0,
                                                                                  'pre_len': 121}},
-            'post_len': 12,
+            'post_len': 0,
             'pre_len': 121,
             'test_name': 'Google/chapter-24/24.6--anonymous_program_in_package'}}
 
 +--------------------------------------------------------+----------+-----------+
 | INPUT                                                  |   PRELEN |   POSTLEN |
 +========================================================+==========+===========+
-| $Output/lib/work/24.6--anonymous_program_in_package.sv |      121 |        12 |
+| $Output/lib/work/24.6--anonymous_program_in_package.sv |      121 |         0 |
 +========================================================+==========+===========+
-|                                                        |      121 |        12 |
+|                                                        |      121 |         0 |
 +--------------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 90.08
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -189,7 +290,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_in_pack
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1951    1951       0         0
+Others                            1973    1973       0         0
 ----------------------------------------------------------------
-                                  1951    1951       0         0
+                                  1973    1973       0         0
 ===================== END REDUCTION RESULT =====================

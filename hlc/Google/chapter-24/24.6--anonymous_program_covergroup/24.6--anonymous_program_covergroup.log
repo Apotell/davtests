@@ -59,9 +59,8 @@ n<$Source01/24.6--anonymous_program_covergroup.sv> u<42> t<Top_level_rule> c<1> 
         n<> u<38> t<ENDPACKAGE> p<39> l<29:1> el<29:11>
 AST_DEBUG_END
 [INF:CP5802] $Source01/24.6--anonymous_program_covergroup.sv:23:1: Compile package "pkg".
-[ERR:DV8512] $Source01/24.6--anonymous_program_covergroup.sv:1:1: Found 1 orphan node(s).
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 1 weak node(s).
+[WRN:DV8514] $Source01/24.6--anonymous_program_covergroup.sv:26:18: Failed to bind "v".
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -80,6 +79,33 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:pkg start:23:9 end:23:12:
       vpiFullName: pkg
+      vpiCoverGroup (1 items):
+        CoverGroup name:cg start:25:5 end:27:13:
+          vpiParent: Package name:pkg
+          vpiName Identifier name:cg start:25:16 end:25:18:
+          vpiFullName: pkg::cg
+          vpiCoverageEvent Function name:sample start:25:19 end:25:52:
+            vpiParent: CoverGroup name:cg
+            vpiName Identifier name:sample:
+            vpiFullName: pkg::cg::sample
+            vpiMethod: true
+            vpiIODecl (1 items):
+              IODecl name:v start:25:50 end:25:51:
+                vpiParent: Function name:sample
+                vpiName: v
+                vpiDirection: input (1)
+                vpiTypespec RefTypespec start:25:40 end:25:49:
+                  vpiParent: IODecl name:v
+                  vpiFullName: pkg::cg::sample::v
+                  vpiActual: BitTypespec
+          vpiStmt (1 items):
+            CoverPoint start:26:7 end:26:20:
+              vpiParent: CoverGroup name:cg
+              vpiFullName: pkg::cg
+              vpiExpr RefObj name:v start:26:18 end:26:19:
+                vpiParent: CoverPoint
+                vpiName: v
+                vpiFullName: pkg::cg::v
       vpiTypespec (2 items):
         BitTypespec:
           vpiParent: Package name:pkg
@@ -110,6 +136,7 @@ Design name:unnamed:
         CoverGroupTypespec name:cg:
           vpiParent: Package name:pkg
           vpiName: cg
+          vpiCoverGroup: CoverGroup name:cg
       vpiDefName: pkg
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/24.6--anonymous_program_covergroup.sv"
@@ -149,8 +176,8 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 2
-[WARNING] : 0
+[  ERROR] : 0
+[WARNING] : 1
 [   NOTE] : 0
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
@@ -165,25 +192,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_covergroup/mounts.json
 
 
-{'result': {'coverage': 88.99,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.6--anonymous_program_covergroup.sv': {'post_len': 12,
+            'files': {'$Output/lib/work/24.6--anonymous_program_covergroup.sv': {'post_len': 0,
                                                                                  'pre_len': 109}},
-            'post_len': 12,
+            'post_len': 0,
             'pre_len': 109,
             'test_name': 'Google/chapter-24/24.6--anonymous_program_covergroup'}}
 
 +--------------------------------------------------------+----------+-----------+
 | INPUT                                                  |   PRELEN |   POSTLEN |
 +========================================================+==========+===========+
-| $Output/lib/work/24.6--anonymous_program_covergroup.sv |      109 |        12 |
+| $Output/lib/work/24.6--anonymous_program_covergroup.sv |      109 |         0 |
 +========================================================+==========+===========+
-|                                                        |      109 |        12 |
+|                                                        |      109 |         0 |
 +--------------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 88.99
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -194,7 +221,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_covergr
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1956    1956       0         0
+Others                            1964    1964       0         0
 ----------------------------------------------------------------
-                                  1956    1956       0         0
+                                  1964    1964       0         0
 ===================== END REDUCTION RESULT =====================

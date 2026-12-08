@@ -80,11 +80,8 @@ n<$Source01/24.6--anonymous_program_in_unit.sv> u<62> t<Top_level_rule> c<1> l<2
 AST_DEBUG_END
 [INF:CP5807] $Source01/24.6--anonymous_program_in_unit.sv:29:9: Compile program "test".
 [WRN:CP5815] $Source01/24.6--anonymous_program_in_unit.sv:29:9: Using programs is discouraged "test", programs are obsoleted by UVM.
-[ERR:DV8512] $Source01/24.6--anonymous_program_in_unit.sv:1:1: Found 1 orphan node(s).
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 12 weak node(s).
 [NTE:EL6904] $Source01/24.6--anonymous_program_in_unit.sv:29:1: Top level module "test".
-[WRN:DV8514] $Source01/24.6--anonymous_program_in_unit.sv:30:11: Failed to bind "pause".
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -98,6 +95,56 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiSourceFile (1 items):
         SourceFile name:24.6--anonymous_program_in_unit.sv:
+      vpiTaskFunc (1 items):
+        Task name:pause start:24:3 end:26:10:
+          vpiParent: Unit
+          vpiName Identifier name:pause start:24:18 end:24:23:
+          vpiFullName: pause
+          vpiVariable (1 items):
+            Variable name:n start:24:28 end:24:29:
+              vpiParent: Task name:pause
+              vpiName: n
+              vpiFullName: pause.n
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+              vpiTypespec RefTypespec start:24:24 end:24:27:
+                vpiParent: Variable name:n
+                vpiFullName: pause.n
+                vpiActual: IntTypespec
+          vpiVisibility: public (1)
+          vpiAutomatic: true
+          vpiAnonymousProgram: true
+          vpiIODecl (1 items):
+            IODecl name:n start:24:28 end:24:29:
+              vpiParent: Task name:pause
+              vpiName: n
+              vpiDirection: input (1)
+              vpiTypespec RefTypespec start:24:24 end:24:27:
+                vpiParent: IODecl name:n
+                vpiFullName: pause.n
+                vpiActual: IntTypespec
+          vpiStmt Repeat start:25:5 end:25:19:
+            vpiParent: Task name:pause
+            vpiCondition RefObj name:n start:25:13 end:25:14:
+              vpiParent: Repeat
+              vpiName: n
+              vpiFullName: pause.n
+              vpiActual: Variable name:n
+            vpiStmt DelayControl start:25:16 end:25:19:
+              vpiParent: Repeat
+              vpiDelay: 1
+              vpiStmt NullStmt:
+                vpiParent: DelayControl
+              vpiDelay Constant start:25:17 end:25:18:
+                vpiParent: DelayControl
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "1"
+                vpiValue: 1
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: pause
+                  vpiActual: IntTypespec
   vpiAllPrograms (1 items):
     Program name:test file:$Source01/24.6--anonymous_program_in_unit.sv start:29:1 end:31:11:
       vpiParent: Design name:unnamed
@@ -120,12 +167,13 @@ Design name:unnamed:
       vpiProcess (1 items):
         Initial start:30:3 end:30:20:
           vpiParent: Program name:test
-          vpiStmt SubroutineCall name:pause start:30:11 end:30:19:
+          vpiStmt TaskCall name:pause start:30:11 end:30:19:
             vpiParent: Initial
             vpiName Identifier name:pause start:30:11 end:30:16:
+            vpiTaskFunc: Task name:pause
             vpiArgument (1 items):
               NamedArgument start:30:17 end:30:18:
-                vpiParent: SubroutineCall name:pause
+                vpiParent: TaskCall name:pause
                 vpiHighConn Constant start:30:17 end:30:18:
                   vpiParent: NamedArgument
                   vpiConstType: int (7)
@@ -167,8 +215,8 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 2
-[WARNING] : 2
+[  ERROR] : 0
+[WARNING] : 1
 [   NOTE] : 1
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
@@ -183,25 +231,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_in_unit/mounts.json
 
 
-{'result': {'coverage': 90.65,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.6--anonymous_program_in_unit.sv': {'post_len': 10,
+            'files': {'$Output/lib/work/24.6--anonymous_program_in_unit.sv': {'post_len': 0,
                                                                               'pre_len': 107}},
-            'post_len': 10,
+            'post_len': 0,
             'pre_len': 107,
             'test_name': 'Google/chapter-24/24.6--anonymous_program_in_unit'}}
 
 +-----------------------------------------------------+----------+-----------+
 | INPUT                                               |   PRELEN |   POSTLEN |
 +=====================================================+==========+===========+
-| $Output/lib/work/24.6--anonymous_program_in_unit.sv |      107 |        10 |
+| $Output/lib/work/24.6--anonymous_program_in_unit.sv |      107 |         0 |
 +=====================================================+==========+===========+
-|                                                     |      107 |        10 |
+|                                                     |      107 |         0 |
 +-----------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 90.65
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -212,7 +260,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_in_unit
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1957    1957       0         0
+Others                            1969    1969       0         0
 ----------------------------------------------------------------
-                                  1957    1957       0         0
+                                  1969    1969       0         0
 ===================== END REDUCTION RESULT =====================

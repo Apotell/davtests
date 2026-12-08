@@ -70,6 +70,10 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:top start:1:8 end:1:11:
       vpiFullName: top
+      vpiTypespec (1 items):
+        LogicTypespec:
+          vpiParent: Module name:top
+          vpiScalar: true
       vpiDefName: top
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -82,6 +86,27 @@ Design name:unnamed:
         vpiFullName: top.work
         vpiActual: Library name:work
       vpiCell: top
+      vpiNet (2 items):
+        Net name:op[79] start:4:11 end:4:25:
+          vpiParent: Module name:top
+          vpiName: op[79]
+          vpiFullName: top.op[79]
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec:
+            vpiParent: Net name:op[79]
+            vpiFullName: top.op[79]
+            vpiActual: LogicTypespec
+        Net name:op[78] start:5:11 end:5:25:
+          vpiParent: Module name:top
+          vpiName: op[78]
+          vpiFullName: top.op[78]
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec:
+            vpiParent: Net name:op[78]
+            vpiFullName: top.op[78]
+            vpiActual: LogicTypespec
       vpiUnit: Unit
       vpiPort (1 items):
         Port name:op start:2:5 end:2:7:
@@ -89,11 +114,21 @@ Design name:unnamed:
           vpiName: op
           vpiExplicitName: true
           vpiPortType: port (44)
-          vpiDirection: no direction (5)
-          vpiHighConn RefObj name:op[79] start:2:9 end:2:23:
+          vpiDirection: output (2)
+          vpiLowConn Operation start:2:8 end:2:39:
             vpiParent: Port name:op
-            vpiName: op[79]
-            vpiFullName: top.op.op[79]
+            vpiOpType: concatenation (33)
+            vpiOperand (2 items):
+              RefObj name:op[79] start:2:9 end:2:23:
+                vpiParent: Operation
+                vpiName: op[79]
+                vpiFullName: top.op.op[79]
+                vpiActual: Net name:op[79]
+              RefObj name:op[78] start:2:24 end:2:38:
+                vpiParent: Operation
+                vpiName: op[78]
+                vpiFullName: top.op.op[78]
+                vpiActual: Net name:op[78]
   vpiTypespec (1 items):
     ModuleTypespec name:top:
       vpiParent: Design name:unnamed
@@ -123,25 +158,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/PortExpr/PortExpr/mounts.json
 
 
-{'result': {'coverage': 70.59,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/dut.sv': {'post_len': 30,
+            'files': {'$Output/lib/work/dut.sv': {'post_len': 0,
                                                   'pre_len': 102}},
-            'post_len': 30,
+            'post_len': 0,
             'pre_len': 102,
             'test_name': 'PortExpr/PortExpr'}}
 
 +-------------------------+----------+-----------+
 | INPUT                   |   PRELEN |   POSTLEN |
 +=========================+==========+===========+
-| $Output/lib/work/dut.sv |      102 |        30 |
+| $Output/lib/work/dut.sv |      102 |         0 |
 +=========================+==========+===========+
-|                         |      102 |        30 |
+|                         |      102 |         0 |
 +-------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 70.59
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -152,7 +187,7 @@ COMMAND: ${HLC_DIR}/regression/PortExpr/PortExpr/design.hldb ${HLC_DIR}/regressi
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                              11      11       0         0
+Others                              18      18       0         0
 ----------------------------------------------------------------
-                                    11      11       0         0
+                                    18      18       0         0
 ===================== END REDUCTION RESULT =====================

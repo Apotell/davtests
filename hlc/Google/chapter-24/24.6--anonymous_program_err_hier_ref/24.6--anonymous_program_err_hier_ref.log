@@ -73,9 +73,7 @@ AST_DEBUG_END
 [INF:CP5807] $Source01/24.6--anonymous_program_err_hier_ref.sv:24:9: Compile program "other".
 [WRN:CP5815] $Source01/24.6--anonymous_program_err_hier_ref.sv:24:9: Using programs is discouraged "other", programs are obsoleted by UVM.
 [INF:CP5802] $Source01/24.6--anonymous_program_err_hier_ref.sv:28:1: Compile package "pkg".
-[ERR:DV8512] $Source01/24.6--anonymous_program_err_hier_ref.sv:1:1: Found 1 orphan node(s).
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 9 weak node(s).
 [NTE:EL6904] $Source01/24.6--anonymous_program_err_hier_ref.sv:24:1: Top level module "other".
 ====== HLDB =======
 Design name:unnamed:
@@ -107,6 +105,46 @@ Design name:unnamed:
         vpiFullName: pkg::work
         vpiActual: Library name:work
       vpiCell: pkg
+      vpiTaskFunc (1 items):
+        Function name:peek start:30:5 end:32:16:
+          vpiParent: Package name:pkg
+          vpiName Identifier name:peek start:30:18 end:30:22:
+          vpiFullName: pkg::peek
+          vpiVariable (1 items):
+            Variable name:peek start:30:18 end:30:22:
+              vpiParent: Function name:peek
+              vpiName: peek
+              vpiFullName: pkg::peek::peek
+              vpiRandType: (1)
+              vpiVisibility: public (1)
+              vpiTypespec RefTypespec start:30:14 end:30:17:
+                vpiParent: Variable name:peek
+                vpiFullName: pkg::peek::peek
+                vpiActual: IntTypespec
+          vpiVisibility: public (1)
+          vpiAnonymousProgram: true
+          vpiStmt ReturnStmt start:31:7 end:31:26:
+            vpiParent: Function name:peek
+            vpiCondition RefObj name:other.value start:31:14 end:31:25:
+              vpiParent: ReturnStmt
+              vpiName: other.value
+              vpiFullName: pkg::peek::other.value
+              vpiPathElem (2 items):
+                RefObj name:other start:31:14 end:31:19:
+                  vpiParent: RefObj name:other.value
+                  vpiName: other
+                  vpiFullName: pkg::peek::other
+                  vpiActual: Program name:other
+                RefObj name:value start:31:20 end:31:25:
+                  vpiParent: RefObj name:other.value
+                  vpiName: value
+                  vpiFullName: pkg::peek::value
+                  vpiActual: Variable name:value
+              vpiActual: Variable name:value
+          vpiReturn RefTypespec start:30:14 end:30:17:
+            vpiParent: Function name:peek
+            vpiFullName: pkg::peek
+            vpiActual: IntTypespec
       vpiUnit: Unit
   vpiAllPrograms (1 items):
     Program name:other file:$Source01/24.6--anonymous_program_err_hier_ref.sv start:24:1 end:26:11:
@@ -169,7 +207,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 2
+[  ERROR] : 0
 [WARNING] : 1
 [   NOTE] : 1
 ********************************************************************************
@@ -185,25 +223,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_hier_ref/mounts.json
 
 
-{'result': {'coverage': 87.9,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.6--anonymous_program_err_hier_ref.sv': {'post_len': 15,
+            'files': {'$Output/lib/work/24.6--anonymous_program_err_hier_ref.sv': {'post_len': 0,
                                                                                    'pre_len': 124}},
-            'post_len': 15,
+            'post_len': 0,
             'pre_len': 124,
             'test_name': 'Google/chapter-24/24.6--anonymous_program_err_hier_ref'}}
 
 +----------------------------------------------------------+----------+-----------+
 | INPUT                                                    |   PRELEN |   POSTLEN |
 +==========================================================+==========+===========+
-| $Output/lib/work/24.6--anonymous_program_err_hier_ref.sv |      124 |        15 |
+| $Output/lib/work/24.6--anonymous_program_err_hier_ref.sv |      124 |         0 |
 +==========================================================+==========+===========+
-|                                                          |      124 |        15 |
+|                                                          |      124 |         0 |
 +----------------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 87.9
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -214,7 +252,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.6--anonymous_program_err_hie
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1956    1956       0         0
+Others                            1965    1965       0         0
 ----------------------------------------------------------------
-                                  1956    1956       0         0
+                                  1965    1965       0         0
 ===================== END REDUCTION RESULT =====================
