@@ -82,17 +82,23 @@ class SequenceMethodCallTest : public Test {
 
   // Checks that 'subject' denotes the method 'method' of the sequence declared as 's1': a
   // MethodFuncCall of that name whose receiver -- its vpiPrefix, IEEE 1800-2023 Sec 37.42
-  // detail 2 -- is a reference bound to s1.
+  // detail 2 -- is a sequence instance of s1. The sequence a method is applied to is a sequence
+  // instance (Sec 16.13.6, "sequence_instance.sequence_method"; 37.51), owned by the call, and it
+  // names the declaration of s1.
   void expectMethodOfS1(const hldb::Any *subject, std::string_view method) const {
     const hldb::MethodFuncCall *call = any_cast<hldb::MethodFuncCall>(subject);
     ASSERT_NE(call, nullptr) << "the repeated subject must be the method call '" << method << "'";
     EXPECT_EQ(call->getName(), method);
     EXPECT_TRUE(call->getIsProperty()) << "'s1." << method << "' is written without parentheses";
 
-    const hldb::RefObj *receiver = call->getPrefix<hldb::RefObj>();
-    ASSERT_NE(receiver, nullptr) << "the method receiver must be the call's vpiPrefix (Sec 37.42)";
-    EXPECT_EQ(receiver->getName(), std::string_view("s1"));
-    EXPECT_EQ(receiver->getActual<hldb::SequenceDecl>(), findSeq("s1")) << "the receiver must be bound to sequence s1";
+    ASSERT_NE(call->getPrefix(), nullptr) << "the method receiver must be the call's vpiPrefix (Sec 37.42)";
+    ASSERT_EQ(call->getPrefix()->getAnyType(), hldb::AnyType::SequenceInst)
+        << "the receiver is a sequence instance (Sec 16.13.6)";
+    const hldb::SequenceInst *const inst = static_cast<const hldb::SequenceInst *>(call->getPrefix());
+    EXPECT_EQ(inst->getParent(), call);
+    EXPECT_EQ(inst->getName(), std::string_view("s1"));
+    EXPECT_EQ(inst->getPrefix(), nullptr) << "'s1' is a plain name";
+    EXPECT_EQ(inst->getSequenceDecl(), findSeq("s1")) << "the instance must name sequence s1";
   }
 };
 

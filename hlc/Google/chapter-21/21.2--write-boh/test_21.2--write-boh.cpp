@@ -107,9 +107,10 @@
 //     the signed IntTypespec -- no StringTypespec, since the file contains
 //     no string literal at all (this is the model-level counterpart of "the
 //     $write calls have no format string").
-//   - the compiler emits zero fatals, syntax errors, errors and warnings:
+//   - the only error is that "val" is declared with an initializer but no
+//     lifetime keyword in a static block (6.21, CompMissingLifetimeKeyword);
 //     $writeb/$writeo/$writeh are standard IEEE 1800-2017 Sec 21.2.1 system
-//     tasks, so a correct front end has nothing to complain about.
+//     tasks.
 //
 // ----------------------------------------------------------------------------
 // WHAT IS NOT CHECKED, AND WHY (permanently out of scope -- HLC is a static
@@ -139,7 +140,7 @@
 // ============================================================================
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -327,13 +328,12 @@ TEST_F(WriteBohTest, DesignHasTwoTypespecsModuleAndSignedInt) {
   EXPECT_TRUE(it->getSigned()) << "IEEE 1800-2017 Sec 6.11.1: 'int' is signed";
 }
 
-TEST_F(WriteBohTest, CompilerReportsZeroErrors) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_fatals, 0);
-  EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0) << "$writeb/$writeo/$writeh are standard IEEE 1800-2017 Sec 21.2.1 system tasks";
-  EXPECT_EQ(stats.m_warnings, 0);
+// IEEE 1800-2023 6.21: a variable declared in a static procedural block (here an initial block of a module) is
+// static by default, and an explicit static keyword is required when its declaration has an initialization value.
+// "int val = 1234;" has neither "static" nor "automatic", so it is an error as written. The $writeb/$writeo/$writeh
+// calls themselves are standard (21.2.1).
+TEST_F(WriteBohTest, LocalValInitializerWithoutLifetimeIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 19, 6), nullptr);
 }
 
 }  // namespace hlc

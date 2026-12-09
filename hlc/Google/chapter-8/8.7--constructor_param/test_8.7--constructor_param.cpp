@@ -72,6 +72,8 @@
 //     (RefObj "test_obj" resolved to the local Variable; RefObj "a"
 //     resolved to the class's property Variable)
 //   - design-level: exactly 1 class (test_cls)
+//   - "test_obj" is declared with an initializer but no lifetime keyword
+//     in a static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
 //
 // FIXED COMPILER BUG #1 (class lifetime defaulting, not a defect in this
 // file): IEEE 1800-2017 8.3 says a class declared with no lifetime
@@ -102,8 +104,7 @@
 // now passes too.
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventDefinition.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -431,10 +432,12 @@ TEST_F(ClassConstructorParamTest, DisplaySecondArgIsTestObjDotA) {
 
 // --- compiler diagnostics ---------------------------------------------------------
 
-TEST_F(ClassConstructorParamTest, CompilerReportsNoErrors) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_errors, 0);
+// IEEE 1800-2023 6.21: a variable declared in a static procedural block (here an initial block of a module) is
+// static by default, and an explicit static keyword is required when its declaration has an initialization value.
+// The keyword is optional only where the variable could not legally be automatic; a class handle can be, so
+// "test_cls test_obj = new(37);" needs "static" or "automatic" and is an error as written.
+TEST_F(ClassConstructorParamTest, LocalTestObjInitializerWithoutLifetimeIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "test_obj", 25, 12), nullptr);
 }
 
 }  // namespace hlc

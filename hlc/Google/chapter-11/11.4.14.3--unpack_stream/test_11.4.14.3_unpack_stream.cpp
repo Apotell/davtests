@@ -61,7 +61,8 @@
 //     variable)
 //   - design-level typespecs (2): ModuleTypespec, IntTypespec (signed)
 //     -- no StringTypespec, since this file has no $display
-//   - compiler emits zero errors
+//   - "d" is declared with an initializer but no lifetime keyword in a
+//     static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
 //
 // Not checked:
 //   - the actual runtime value packed into "d". This file carries no
@@ -71,7 +72,7 @@
 //     check even in principle.
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -193,13 +194,12 @@ TEST_F(UnpackStreamTest, DesignHasTwoTypespecs) {
   EXPECT_EQ(m_design->getTypespecs()->size(), 2u);
 }
 
-TEST_F(UnpackStreamTest, CompilerReportsZeroErrors) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_fatals, 0);
-  EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0);
-  EXPECT_EQ(stats.m_warnings, 0);
+// IEEE 1800-2023 6.21: a variable declared in a static procedural block (here an initial block of a module) is
+// static by default, and an explicit static keyword is required when its declaration has an initialization value
+// (the keyword is optional only where the variable could not legally be automatic). "bit [95:0] d = {<<{a, b, c}};"
+// has neither "static" nor "automatic", so it is an error as written.
+TEST_F(UnpackStreamTest, LocalDInitializerWithoutLifetimeIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "d", 22, 13), nullptr);
 }
 
 }  // namespace hlc

@@ -164,8 +164,9 @@ class CountbitsFunctionTest : public Test {
     EXPECT_EQ(ref->getActual<hldb::Variable>(), getVal()) << "'val' should bind to the Begin's Variable 'val'";
   }
 
-  // A control bit ('0, '1, 'x or 'z) is a 1-bit binary Constant. TypespecT is
-  // BitTypespec for '0 / '1 and LogicTypespec for 'x / 'z.
+  // A control bit ('0, '1, 'x or 'z) is a 1-bit binary Constant. An unbased unsized
+  // literal is a 4-state literal number (IEEE 1800-2023 5.7.1), so TypespecT is
+  // LogicTypespec for all four.
   template <typename TypespecT>
   static void expectControlBit(const hldb::NamedArgument *arg, std::string_view decompile) {
     const hldb::Constant *const bit = arg->getHighConn<hldb::Constant>();
@@ -261,7 +262,7 @@ TEST_F(CountbitsFunctionTest, CountbitsOfOnes) {
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 2u);
   expectValReference(call->getArguments()->at(0));
-  expectControlBit<hldb::BitTypespec>(call->getArguments()->at(1), "'1");
+  expectControlBit<hldb::LogicTypespec>(call->getArguments()->at(1), "'1");
 }
 
 // --- $countones(val) ----------------------------------------------------------
@@ -284,7 +285,7 @@ TEST_F(CountbitsFunctionTest, CountbitsOfZeros) {
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 2u);
   expectValReference(call->getArguments()->at(0));
-  expectControlBit<hldb::BitTypespec>(call->getArguments()->at(1), "'0");
+  expectControlBit<hldb::LogicTypespec>(call->getArguments()->at(1), "'0");
 }
 
 // --- $countbits(val, '0, '1) --------------------------------------------------
@@ -296,8 +297,8 @@ TEST_F(CountbitsFunctionTest, CountbitsOfZerosAndOnes) {
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 3u) << "20.9: each control bit is a separate argument";
   expectValReference(call->getArguments()->at(0));
-  expectControlBit<hldb::BitTypespec>(call->getArguments()->at(1), "'0");
-  expectControlBit<hldb::BitTypespec>(call->getArguments()->at(2), "'1");
+  expectControlBit<hldb::LogicTypespec>(call->getArguments()->at(1), "'0");
+  expectControlBit<hldb::LogicTypespec>(call->getArguments()->at(2), "'1");
 }
 
 // --- $countbits(val, 'x, 'z) --------------------------------------------------

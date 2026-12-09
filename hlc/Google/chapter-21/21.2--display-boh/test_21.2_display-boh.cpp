@@ -73,7 +73,8 @@
 //     anywhere in this file -- none of the three calls passes a format
 //     string -- so no StringTypespec is created, unlike the sibling tests
 //     that $display a literal
-//   - compiler emits zero fatals, syntax errors, errors and warnings
+//   - "val" is declared with an initializer but no lifetime keyword in a
+//     static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
 //
 // What is NOT checked and why:
 //   - the actual binary / octal / hexadecimal rendering of 1234 (that is,
@@ -90,7 +91,7 @@
 //     static evidence that the three variants stayed distinct.
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -320,16 +321,12 @@ TEST_F(DisplayBohTest, DesignHasModuleAndIntTypespecsOnly) {
   EXPECT_TRUE(it->getSigned());
 }
 
-TEST_F(DisplayBohTest, CompilerReportsZeroErrors) {
-  // Nothing in this fixture is questionable: three well-formed calls to
-  // three standard system tasks, each with a legal single argument.
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_fatals, 0);
-  EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0);
-  EXPECT_EQ(stats.m_warnings, 0);
+// IEEE 1800-2023 6.21: a variable declared in a static procedural block (here an initial block of a module) is
+// static by default, and an explicit static keyword is required when its declaration has an initialization value.
+// "int val = 1234;" has neither "static" nor "automatic", so it is an error as written. The three calls themselves
+// are well-formed calls to standard system tasks.
+TEST_F(DisplayBohTest, LocalValInitializerWithoutLifetimeIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 19, 6), nullptr);
 }
 
 }  // namespace hlc

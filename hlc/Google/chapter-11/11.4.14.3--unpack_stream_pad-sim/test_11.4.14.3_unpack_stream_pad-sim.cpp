@@ -59,7 +59,8 @@
 //     format string's (c<<64)+(b<<32)+a == d formula
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec (signed),
 //     StringTypespec
-//   - compiler emits zero errors
+//   - "d" is declared with an initializer but no lifetime keyword in a
+//     static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
 //
 // Not checked (GTEST_SKIP, with a real reason):
 //   - Whether d's low 96 bits actually equal (c<<64)+(b<<32)+a at
@@ -68,7 +69,7 @@
 //     a shortcut.
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -203,13 +204,12 @@ TEST_F(UnpackStreamPadSimTest, DesignHasThreeTypespecs) {
   EXPECT_EQ(m_design->getTypespecs()->size(), 3u);
 }
 
-TEST_F(UnpackStreamPadSimTest, CompilerReportsZeroErrors) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_fatals, 0);
-  EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0);
-  EXPECT_EQ(stats.m_warnings, 0);
+// IEEE 1800-2023 6.21: a variable declared in a static procedural block (here an initial block of a module) is
+// static by default, and an explicit static keyword is required when its declaration has an initialization value
+// (the keyword is optional only where the variable could not legally be automatic). "bit [127:0] d = {<< 32 {a, b,
+// c}};" has neither "static" nor "automatic", so it is an error as written.
+TEST_F(UnpackStreamPadSimTest, LocalDInitializerWithoutLifetimeIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "d", 23, 14), nullptr);
 }
 
 // --- the actual point of the file: does d hold the packed value ----------

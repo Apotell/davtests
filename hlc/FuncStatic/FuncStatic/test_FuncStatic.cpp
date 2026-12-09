@@ -55,10 +55,7 @@
 //   module's default lifetime -- since "test" is declared "module
 //   automatic", accumulate2 should default to automatic (getAutomatic()
 //   == true). Its local "int acc = 1;" (also no lifetime keyword) should
-//   likewise default to automatic within an automatic function. If HLC
-//   does not propagate the module's "automatic" default down to a
-//   lifetime-unspecified subroutine or its locals, that is flagged with
-//   GTEST_SKIP() rather than asserted as correct.
+//   likewise default to automatic within an automatic function.
 //
 //   Sec 6.11: "integer" is a 4-state, non-net, 32-bit type, so both
 //   functions' return typespecs and "value"/"acc" should resolve to
@@ -211,23 +208,28 @@ TEST_F(FuncStaticTest, Accumulate1IsExplicitlyStaticWithStaticLocalAcc) {
 TEST_F(FuncStaticTest, Accumulate2InheritsAutomaticFromModuleDefault) {
   const hldb::Function *const accumulate2 = getFunc("accumulate2");
   ASSERT_NE(accumulate2, nullptr);
-  if (!accumulate2->getAutomatic()) {
-    GTEST_SKIP() << "HLC defaults a lifetime-unspecified function to static even inside an explicitly "
-                     "'module automatic' scope; per IEEE 1800-2023 Sec 13.4.2/6.21, a subroutine with no "
-                     "lifetime keyword should inherit the enclosing module's default lifetime, here 'automatic'. "
-                     "Fix pending.";
-  }
+  EXPECT_TRUE(accumulate2->getAutomatic())
+      << "a function with no lifetime keyword takes the default lifetime of 'module automatic test'";
 
+  // As for accumulate1: the scope also holds a Variable per formal argument (37.13) and the
+  // implicit return variable (13.4.1); 'acc' is the only local.
   ASSERT_NE(accumulate2->getVariables(), nullptr);
-  ASSERT_EQ(accumulate2->getVariables()->size(), 1u);
+  const hldb::Variable *const retVar = hldb::findByName<hldb::Variable>("accumulate2", accumulate2->getVariables());
+  ASSERT_NE(retVar, nullptr) << "implicit return variable 'accumulate2' (13.4.1)";
+  EXPECT_TRUE(retVar->getAutomatic()) << "the return variable of an automatic function is automatic";
+
+  uint32_t localCount = 0;
+  for (const hldb::Variable *const var : *accumulate2->getVariables()) {
+    if ((hldb::findByName<hldb::IODecl>(var->getName(), accumulate2->getIODecls()) == nullptr) && (var != retVar)) {
+      ++localCount;
+    }
+  }
+  ASSERT_EQ(localCount, 1u)
+      << "the body declares exactly one local ('acc'), excluding the formals' Variables and the return variable";
   const hldb::Variable *const acc = hldb::findByName<hldb::Variable>("acc", accumulate2->getVariables());
   ASSERT_NE(acc, nullptr);
-  if (!acc->getAutomatic()) {
-    GTEST_SKIP() << "HLC does not default a lifetime-unspecified local variable ('int acc') to automatic inside "
-                     "an automatic function; per IEEE 1800-2023 Sec 13.4.2, items declared within an automatic "
-                     "subroutine without their own lifetime keyword should themselves default to automatic. "
-                     "Fix pending.";
-  }
+  EXPECT_TRUE(acc->getAutomatic())
+      << "Sec 6.21: 'int acc' with no lifetime keyword takes the lifetime of its automatic function";
 }
 
 // localparam value1 = accumulate1(2); ... value4 = accumulate2(3);

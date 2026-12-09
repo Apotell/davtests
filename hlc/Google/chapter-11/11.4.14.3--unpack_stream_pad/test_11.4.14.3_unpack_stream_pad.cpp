@@ -55,9 +55,11 @@
 //     explicit slice size): Operation (vpiConcatOp, 3 operands: RefObj
 //     "a", "b", "c")
 //   - design-level typespecs (2): ModuleTypespec, IntTypespec (signed)
-//   - compiler emits zero errors -- and here that IS the IEEE-correct
-//     outcome, since a wider-than-needed fixed-size destination is
-//     legal (unlike the narrower-than-needed unpack_stream_inv.sv case)
+//   - the only error is that "d" is declared with an initializer but no
+//     lifetime keyword in a static block (6.21,
+//     CompMissingLifetimeKeyword); the wider-than-needed fixed-size
+//     destination itself is legal (unlike the narrower-than-needed
+//     unpack_stream_inv.sv case)
 //
 // Not checked:
 //   - the actual runtime value packed into "d" (that a,b,c occupy 96 of
@@ -68,7 +70,7 @@
 //     to check even in principle.
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -183,13 +185,12 @@ TEST_F(UnpackStreamPadTest, DesignHasTwoTypespecs) {
   EXPECT_EQ(m_design->getTypespecs()->size(), 2u);
 }
 
-TEST_F(UnpackStreamPadTest, CompilerReportsZeroErrors) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_fatals, 0);
-  EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0);
-  EXPECT_EQ(stats.m_warnings, 0);
+// IEEE 1800-2023 6.21: a variable declared in a static procedural block (here an initial block of a module) is
+// static by default, and an explicit static keyword is required when its declaration has an initialization value
+// (the keyword is optional only where the variable could not legally be automatic). "bit [127:0] d = {<<{a, b, c}};"
+// has neither "static" nor "automatic", so it is an error as written. The padding itself is legal (11.4.14).
+TEST_F(UnpackStreamPadTest, LocalDInitializerWithoutLifetimeIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "d", 22, 14), nullptr);
 }
 
 }  // namespace hlc

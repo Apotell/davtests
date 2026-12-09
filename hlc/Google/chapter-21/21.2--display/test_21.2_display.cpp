@@ -120,8 +120,7 @@
 //     the one the source wrote.
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventDefinition.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -318,13 +317,11 @@ TEST_F(DisplayTest, DisplayArgumentIsRefObjValBoundToTheBlockLocalDeclaration) {
 
 // --- compiler diagnostics ----------------------------------------------------
 
-TEST_F(DisplayTest, CompilerReportsZeroErrors) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_fatals, 0);
-  EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0);
-  EXPECT_EQ(stats.m_warnings, 0) << "21.2.1: $display is a standard system task, not an unknown one";
+// IEEE 1800-2023 6.21: a variable declared in a static procedural block (here an initial block of a module) is
+// static by default, and an explicit static keyword is required when its declaration has an initialization value.
+// "int val = 1234;" has neither "static" nor "automatic", so it is an error as written.
+TEST_F(DisplayTest, LocalValInitializerWithoutLifetimeIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 19, 6), nullptr);
 }
 
 }  // namespace hlc
