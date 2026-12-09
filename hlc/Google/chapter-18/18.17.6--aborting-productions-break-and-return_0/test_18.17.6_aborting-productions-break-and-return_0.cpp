@@ -40,8 +40,9 @@
 //
 // ---------------------------------------------------------------------------
 // WHAT WE HAVE TO CHECK (derived from the SV text + IEEE 1800-2023 only):
-//   1. The file is legal -> no fatal/syntax/error (18.17.6: break may appear in any code block; 'second : { if
-//   (break_on == 1) break; } fourth;' mixes a code block and a production item in one production list).
+//   1. The randsequence is legal -> no fatal/syntax error (18.17.6: break may appear in any code block; 'second : {
+//   if (break_on == 1) break; } fourth;' mixes a code block and a production item in one production list). The
+//   one error is 'int break_on = 1;' in the static function F without a lifetime keyword (6.21).
 //   2. Function 'F' at compilation-unit scope: not a class method, returns
 //      int, no argument, and its variables are the locals 'int x', 'int break_on = 1'
 //      and the implicit return variable 'F' (Sec 13.4.1).
@@ -73,7 +74,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/Events/EventDefinition.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -160,12 +161,14 @@ class AbortingProductionsBreakAndReturn0Test : public Test {
   const hldb::Function *getF() const { return any_cast<hldb::Function>(findUnitSubroutine("F")); }
 };
 
-// Check: legal file.
-TEST_F(AbortingProductionsBreakAndReturn0Test, CompilerReportsNoErrors) {
+// Check: the randsequence is legal (18.17.6), but 'F' is a compilation-unit function, so it and its locals are
+// static by default (6.21), and "int break_on = 1;" needs an explicit static keyword because it has an
+// initialization value. It has neither "static" nor "automatic", so it is an error as written.
+TEST_F(AbortingProductionsBreakAndReturn0Test, LocalBreakOnInitializerWithoutLifetimeIsReported) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
-  EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0) << "this randsequence is legal (IEEE 1800-2023 Sec 18.17.6)";
+  EXPECT_EQ(stats.m_syntaxes, 0) << "this randsequence is legal (IEEE 1800-2023 Sec 18.17.6)";
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "break_on", 18, 9), nullptr);
 }
 
 // Check: compilation-unit function 'F' -- int return, no arguments, locals x, break_on.

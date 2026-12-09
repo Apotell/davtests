@@ -46,6 +46,7 @@
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/sequence_decl.h>
+#include <hldb/sequence_inst.h>
 #include <hldb/task_func.h>
 
 #include <string_view>
@@ -71,7 +72,7 @@ class SequenceMethodsTest : public Test {
     for (const hldb::Any *const any : m_session->getDatabase().getObjects()) {
       const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(any);
       if ((call == nullptr) || (call->getName() != method) || (call->getParent() == nullptr)) continue;
-      const hldb::RefObj *const prefix = call->getPrefix<hldb::RefObj>();
+      const hldb::Any *const prefix = call->getPrefix();
       if ((prefix != nullptr) && (prefix->getName() == receiver)) found.emplace_back(call);
     }
     return found;
@@ -87,6 +88,22 @@ class SequenceMethodsTest : public Test {
 
     const hldb::ClassDefn *const owner = any_cast<hldb::ClassDefn>(tf->getParent());
     return (owner == nullptr) ? "<no owner>" : owner->getName();
+  }
+
+  // The sequence a method is applied to is a sequence instance (IEEE 1800-2023 16.13.6,
+  // "sequence_instance.sequence_method"; 37.51). It is the call's vpiPrefix (37.42 detail 2), owned
+  // by the call, and names the declaration of 's1'.
+  static void expectReceiverIsSequenceInstanceOfS1(const hldb::MethodFuncCall *call) {
+    ASSERT_NE(call, nullptr);
+    ASSERT_NE(call->getPrefix(), nullptr) << "the receiver should be the call's vpiPrefix (IEEE 1800-2023 37.42)";
+    ASSERT_EQ(call->getPrefix()->getAnyType(), hldb::AnyType::SequenceInst)
+        << "16.13.6: the receiver is a sequence instance";
+    const hldb::SequenceInst *const inst = static_cast<const hldb::SequenceInst *>(call->getPrefix());
+    EXPECT_EQ(inst->getParent(), call);
+    EXPECT_EQ(inst->getName(), std::string_view("s1"));
+    EXPECT_EQ(inst->getPrefix(), nullptr) << "'s1' is a plain name";
+    ASSERT_NE(inst->getSequenceDecl(), nullptr);
+    EXPECT_EQ(inst->getSequenceDecl()->getName(), std::string_view("s1"));
   }
 };
 
@@ -114,15 +131,10 @@ TEST_F(SequenceMethodsTest, MatchedBindsToSequenceDecl) {
 
 // The same receiver shape as triggered: the sequence is the call's vpiPrefix (37.42 detail 2),
 // not the head of a path the call still sits in.
-TEST_F(SequenceMethodsTest, MatchedReceiverIsTheSequenceDecl) {
+TEST_F(SequenceMethodsTest, MatchedReceiverIsASequenceInstance) {
   const std::vector<const hldb::MethodFuncCall *> calls = findCalls("s1", "matched");
   ASSERT_EQ(calls.size(), 1u);
-
-  const hldb::RefObj *const receiver = calls.front()->getPrefix<hldb::RefObj>();
-  ASSERT_NE(receiver, nullptr) << "the receiver should be the call's vpiPrefix (IEEE 1800-2023 37.42)";
-  EXPECT_EQ(receiver->getName(), std::string_view("s1"));
-  EXPECT_NE(receiver->getActual<hldb::SequenceDecl>(), nullptr)
-      << "receiver 's1' should resolve to the SequenceDecl";
+  expectReceiverIsSequenceInstanceOfS1(calls.front());
   EXPECT_EQ(calls.front()->getParent<hldb::RefObj>(), nullptr) << "'s1.matched' should not remain a path";
 }
 
@@ -139,17 +151,12 @@ TEST_F(SequenceMethodsTest, TriggeredBindsToSequenceDeclAtEverySite) {
   }
 }
 
-// The receiver is the sequence declaration itself, not a variable with a typespec, so
-// this is the check that HLC resolves a receiver of that shape.
-TEST_F(SequenceMethodsTest, ReceiverIsTheSequenceDecl) {
+// The receiver is a sequence instance, not a variable with a typespec, so this is the check
+// that HLC resolves a receiver of that shape, at both triggered sites.
+TEST_F(SequenceMethodsTest, TriggeredReceiverIsASequenceInstance) {
   const std::vector<const hldb::MethodFuncCall *> calls = findCalls("s1", "triggered");
-  ASSERT_FALSE(calls.empty());
-
-  const hldb::RefObj *const receiver = calls.front()->getPrefix<hldb::RefObj>();
-  ASSERT_NE(receiver, nullptr) << "the receiver should be the call's vpiPrefix (IEEE 1800-2023 37.42)";
-  EXPECT_EQ(receiver->getName(), std::string_view("s1"));
-  EXPECT_NE(receiver->getActual<hldb::SequenceDecl>(), nullptr)
-      << "receiver 's1' should resolve to the SequenceDecl";
+  ASSERT_EQ(calls.size(), 2u);
+  for (const hldb::MethodFuncCall *const call : calls) expectReceiverIsSequenceInstanceOfS1(call);
 }
 
 // triggered is also a named-event method (Sec 15.5.3). The two share a name and are told

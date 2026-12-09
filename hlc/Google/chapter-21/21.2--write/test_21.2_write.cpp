@@ -36,8 +36,9 @@
 //
 // Behaviour observed while writing this file (hlc.exe -d ast -d db over the
 // fixture, run directly and independently of any previously recorded
-// golden log): the file compiles with zero errors, zero warnings, zero
-// syntax errors. "val" is declared inside the initial block's begin-end,
+// golden log): the file compiles with one error and no syntax errors: "val"
+// has an initializer but no lifetime keyword in a static block (6.21).
+// "val" is declared inside the initial block's begin-end,
 // so it belongs to that Begin scope, not to the module: "top" itself has
 // no variables and no nets at all.
 //
@@ -55,7 +56,8 @@
 //     signed IntTypespec used by "val"'s declaration -- there is no
 //     string literal anywhere in this file, so no StringTypespec, unlike
 //     the sibling tests that $display/$write a format string
-//   - compiler emits zero errors
+//   - "val" is declared with an initializer but no lifetime keyword in a
+//     static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
 //
 // What is NOT checked and why:
 //   - that "$write" omits the trailing newline "$display" would add. That
@@ -66,7 +68,7 @@
 //     instead of being silently skipped.
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -178,13 +180,11 @@ TEST_F(WriteTaskTest, DesignHasModuleAndIntTypespecsOnly) {
   EXPECT_TRUE(it->getSigned());
 }
 
-TEST_F(WriteTaskTest, CompilerReportsZeroErrors) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_fatals, 0);
-  EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0);
-  EXPECT_EQ(stats.m_warnings, 0);
+// IEEE 1800-2023 6.21: a variable declared in a static procedural block (here an initial block of a module) is
+// static by default, and an explicit static keyword is required when its declaration has an initialization value.
+// "int val = 1234;" has neither "static" nor "automatic", so it is an error as written.
+TEST_F(WriteTaskTest, LocalValInitializerWithoutLifetimeIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 19, 6), nullptr);
 }
 
 // --- known gap: $write's missing trailing newline is runtime-only ----

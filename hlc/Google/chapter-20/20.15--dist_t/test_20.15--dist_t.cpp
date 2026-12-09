@@ -38,7 +38,9 @@
 //   - the "$dist_t" SysFuncCall has exactly 2 arguments: a RefObj "seed"
 //     resolving to the Variable "seed" (the inout seed), and a Constant "3"
 //     (the degree of freedom)
-//   - compiler reports zero fatal, syntax and error diagnostics
+//   - compiler reports no fatal or syntax diagnostics; the one error is "seed"
+//     declared with an initializer but no lifetime keyword in a static block
+//     (6.21, CompMissingLifetimeKeyword)
 //
 // Call arguments are read through NamedArgument::getHighConn(): this HLDB
 // wraps every tf_call argument, positional ones included, in a NamedArgument.
@@ -52,6 +54,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -225,11 +228,14 @@ TEST_F(DistTFunctionTest, DistTCallHasSeedAndDfArguments) {
 
 // --- compiler diagnostics -----------------------------------------------------
 
-TEST_F(DistTFunctionTest, CompilesWithNoErrors) {
+// IEEE 1800-2023 6.21: a variable declared in a static procedural block (here an initial block of a module) is
+// static by default, and an explicit static keyword is required when its declaration has an initialization value.
+// "integer seed = 1234;" has neither "static" nor "automatic", so it is the one error in the file.
+TEST_F(DistTFunctionTest, LocalSeedInitializerWithoutLifetimeIsReported) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0) << "the source is legal SystemVerilog and should compile without errors";
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "seed", 20, 10), nullptr);
 }
 
 }  // namespace hlc
