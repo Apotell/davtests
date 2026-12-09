@@ -83,16 +83,12 @@ TEST_F(PortExprTest, OneExplicitPortNamedOp) {
 }
 
 TEST_F(PortExprTest, PortOpIsAnOutput) {
-  GTEST_SKIP() << "HLC gives the explicit port .op({\\op[79] ,\\op[78] }) no direction; it should be an output, "
-                  "since both parts of its expression are declared output (IEEE 1800-2023 Sec 23.2.2.1). Fix pending.";
   const hldb::Port *const op = getOp();
   ASSERT_NE(op, nullptr);
   EXPECT_EQ(op->getDirection(), vpiOutput) << "both parts of the port expression are outputs";
 }
 
 TEST_F(PortExprTest, EscapedOutputsAreWireNets) {
-  GTEST_SKIP() << "HLC creates no net for 'output \\op[79] ;' and 'output \\op[78] ;'; each should be a wire net "
-                  "named op[79] / op[78] (IEEE 1800-2023 Sec 5.6.1, 23.2.2.3). Fix pending.";
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   for (std::string_view name : {"op[79]", "op[78]"}) {
@@ -103,9 +99,6 @@ TEST_F(PortExprTest, EscapedOutputsAreWireNets) {
 }
 
 TEST_F(PortExprTest, PortExpressionIsConcatOfEscapedNets) {
-  GTEST_SKIP() << "HLC keeps only the first element of the port expression in .op({\\op[79] ,\\op[78] }), as the "
-                  "port's high connection; the low connection should be the whole concatenation (IEEE 1800-2023 "
-                  "Sec 23.2.2.1, 37.14 detail 4). Fix pending.";
   const hldb::Port *const op = getOp();
   ASSERT_NE(op, nullptr);
   const hldb::Operation *const concat = any_cast<hldb::Operation>(op->getLowConn());
