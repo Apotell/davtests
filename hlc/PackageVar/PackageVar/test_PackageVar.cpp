@@ -299,7 +299,7 @@ class PackageVarTest : public Test {
   }
 
   // The receiver of a call (its vpiPrefix, 37.42 detail 2), or nullptr.
-  static const hldb::Expr *getCallPrefix(const hldb::TFCall *call) {
+  static const hldb::Any *getCallPrefix(const hldb::TFCall *call) {
     if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(call)) return mfc->getPrefix();
     if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(call)) return mtc->getPrefix();
     if (const hldb::SubroutineCall *const sc = any_cast<hldb::SubroutineCall>(call)) return sc->getPrefix();
@@ -314,7 +314,7 @@ class PackageVarTest : public Test {
     const hldb::TFCall *found = nullptr;
     ExpectUnboundCall(expr, method, &found);
     ASSERT_NE(found, nullptr) << "'printer." << method << "(...)' should be a call";
-    const hldb::Expr *const prefix = getCallPrefix(found);
+    const hldb::Any *const prefix = getCallPrefix(found);
     ASSERT_NE(prefix, nullptr) << "37.42: the receiver 'printer' should be the call's prefix";
     ExpectFormalRef(prefix);
     *call = found;

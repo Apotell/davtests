@@ -95,7 +95,7 @@ class StringMethodReceiversTest : public Test {
     std::string_view receiver;
     std::string_view method;
     if ((call == nullptr) || !splitCall(text, receiver, method) || (call->getName() != method)) return false;
-    const hldb::Expr *const prefix = call->getPrefix();
+    const hldb::Any *const prefix = call->getPrefix();
     if (prefix == nullptr) return false;
     if (!receiver.empty() && (receiver.back() == ')')) {
       return callMatches(any_cast<hldb::MethodFuncCall>(prefix), receiver);
