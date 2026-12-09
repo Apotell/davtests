@@ -17,21 +17,14 @@
 // IEEE 1800-2023 Sec 24.6: the items of an anonymous program are part of the program-wide space, and
 // "identifiers declared inside an anonymous program cannot be referenced outside any program block".
 // Line 33, "int x = p::f();", calls such a function from module top.
-// Note: HLC reports an error on line 33, but only because it cannot bind f at all ("Null Actual");
-// it reports the same error for the legal call from a program. The error should say that f of an
-// anonymous program cannot be referenced outside a program.
 // Source: tests/Google/chapter-26/26.2--pkg_anonymous_program_from_module_err.sv
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
-#include <hldb/Event.h>
-#include <hldb/EventDefinition.h>
-
 #include <gtest/gtest.h>
-
-#include <cstdint>
 
 namespace hlc {
 
@@ -39,24 +32,11 @@ class PkgAnonymousProgramFromModuleErrTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "26.2--pkg_anonymous_program_from_module_err.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
-
- protected:
-  // True if an error-or-worse event (syntax and fatal included) has an argument on 'line'.
-  static bool hasErrorOnLine(uint32_t line) {
-    for (const hldb::Event &e : m_session->getEventListener()->getEvents()) {
-      const hldb::EventDefinition *const def = e.getDefinition();
-      if ((def == nullptr) || (def->m_severity > hldb::EventSeverity::Error)) continue;
-      for (const hldb::EventArg &arg : e.getArguments()) {
-        if (arg.m_line == line) return true;
-      }
-    }
-    return false;
-  }
 };
 
 TEST_F(PkgAnonymousProgramFromModuleErrTest, ReportsErrorOnLine33) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_TRUE(hasErrorOnLine(33)) << "24.6: f of an anonymous program cannot be referenced from a module";
+  EXPECT_NE(findEvent(EventType::CompAnonymousProgramItemOutsideProgram, "f", 33, 11), nullptr)
+      << "24.6: f of an anonymous program cannot be referenced from a module";
 }
 
 TEST_F(PkgAnonymousProgramFromModuleErrTest, CompilerReportsAnError) {
