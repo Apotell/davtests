@@ -63,7 +63,7 @@ class BuiltinClassMethodsTest : public Test {
 
  protected:
   // The receiver of a method call (IEEE 1800-2023 37.42 detail 2: vpiPrefix), or nullptr.
-  static const hldb::Expr *callPrefix(const hldb::Any *any) {
+  static const hldb::Any *callPrefix(const hldb::Any *any) {
     if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(any)) return mfc->getPrefix();
     if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(any)) return mtc->getPrefix();
     if (const hldb::SubroutineCall *const sc = any_cast<hldb::SubroutineCall>(any)) return sc->getPrefix();

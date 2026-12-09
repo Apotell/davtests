@@ -114,7 +114,7 @@ class HierPathTfArgTest : public Test {
   }
 
   // The hierarchical scope a call is made through (its vpiPrefix), or nullptr.
-  static const hldb::Expr *getCallPrefix(const hldb::TFCall *call) {
+  static const hldb::Any *getCallPrefix(const hldb::TFCall *call) {
     if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(call)) return mfc->getPrefix();
     if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(call)) return mtc->getPrefix();
     if (const hldb::SubroutineCall *const sc = any_cast<hldb::SubroutineCall>(call)) return sc->getPrefix();
@@ -122,7 +122,7 @@ class HierPathTfArgTest : public Test {
   }
 
   // The names of a prefix's elements: "blk" -> {blk}, "i.blk" -> {i, blk}.
-  static std::vector<std::string_view> getPrefixNames(const hldb::Expr *prefix) {
+  static std::vector<std::string_view> getPrefixNames(const hldb::Any *prefix) {
     std::vector<std::string_view> names;
     const hldb::RefObj *const ref = any_cast<hldb::RefObj>(prefix);
     if (ref == nullptr) return names;
@@ -196,7 +196,7 @@ TEST_F(HierPathTfArgTest, SecondDisplayArgIsHierPathBlkDotF) {
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 1u);
 
-  const hldb::Expr *const prefix = getCallPrefix(call);
+  const hldb::Any *const prefix = getCallPrefix(call);
   ASSERT_NE(prefix, nullptr) << "the scope 'blk' the call is made through should be the call's prefix";
   const std::vector<std::string_view> names = getPrefixNames(prefix);
   ASSERT_EQ(names.size(), 1u);
@@ -214,7 +214,7 @@ TEST_F(HierPathTfArgTest, FourthDisplayArgIsHierPathIDotBlkDotF) {
   ASSERT_NE(call, nullptr) << "expected the call 'f(0)' as the argument of $display(i.blk.f(0))";
   EXPECT_EQ(call->getName(), std::string_view("f"));
 
-  const hldb::Expr *const prefix = getCallPrefix(call);
+  const hldb::Any *const prefix = getCallPrefix(call);
   ASSERT_NE(prefix, nullptr) << "the scope 'i.blk' the call is made through should be the call's prefix";
   const std::vector<std::string_view> names = getPrefixNames(prefix);
   ASSERT_EQ(names.size(), 2u) << "expected i -> blk";
@@ -234,7 +234,7 @@ TEST_F(HierPathTfArgTest, EighthDisplayArgIsHierPathTopDotIDotBlkDotF) {
   ASSERT_NE(call, nullptr) << "expected the call 'f(0)' as the argument of $display(top.i.blk.f(0))";
   EXPECT_EQ(call->getName(), std::string_view("f"));
 
-  const hldb::Expr *const prefix = getCallPrefix(call);
+  const hldb::Any *const prefix = getCallPrefix(call);
   ASSERT_NE(prefix, nullptr) << "the scope 'top.i.blk' the call is made through should be the call's prefix";
   const std::vector<std::string_view> names = getPrefixNames(prefix);
   ASSERT_EQ(names.size(), 3u) << "expected top -> i -> blk";

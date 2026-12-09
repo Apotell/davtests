@@ -591,7 +591,7 @@ class DisablingRandomVariablesWithRandMode3Test : public Test {
   // The prefix (37.42 detail 2: the object the method is applied to) of a
   // method call, whichever of MethodFuncCall/MethodTaskCall 'stmt' is;
   // nullptr when 'stmt' is neither.
-  static const hldb::Expr *getCallPrefix(const hldb::Any *stmt) {
+  static const hldb::Any *getCallPrefix(const hldb::Any *stmt) {
     if (const hldb::MethodTaskCall *const task = any_cast<hldb::MethodTaskCall>(stmt)) {
       return task->getPrefix();
     }

@@ -164,7 +164,7 @@ struct CallSite {
 };
 
 // The object a method call is applied to -- its vpiPrefix (IEEE 1800-2023 37.42 detail 2) -- or nullptr.
-const hldb::Expr *callPrefix(const hldb::TFCall *call) {
+const hldb::Any *callPrefix(const hldb::TFCall *call) {
   if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(call)) return mfc->getPrefix();
   if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(call)) return mtc->getPrefix();
   if (const hldb::SubroutineCall *const sc = any_cast<hldb::SubroutineCall>(call)) return sc->getPrefix();
@@ -176,7 +176,7 @@ const hldb::Expr *callPrefix(const hldb::TFCall *call) {
 void collectCalls(const hldb::Any *node, std::vector<CallSite> *out) {
   if (node == nullptr) return;
   if (const hldb::TFCall *const call = any_cast<hldb::TFCall>(node)) {
-    const hldb::Expr *const prefix = callPrefix(call);
+    const hldb::Any *const prefix = callPrefix(call);
     collectCalls(prefix, out);
     out->emplace_back(CallSite{call, any_cast<hldb::RefObj>(prefix)});
   } else if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(node)) {
