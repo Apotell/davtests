@@ -92,9 +92,6 @@ class PkgAnonymousProgramTest : public Test {
 };
 
 TEST_F(PkgAnonymousProgramTest, CallFromProgramBindsToAnonymousProgramFunction) {
-  GTEST_SKIP()
-      << "HLC does not bind p::f() to the function f declared in an anonymous program of package p (it reports 'Failed "
-         "to bind' and a null actual); should bind per IEEE 1800-2023 Sec 24.6 and 26.2. Fix pending.";
   const hldb::FuncCall *const call = findOnLine<hldb::FuncCall>(32);
   ASSERT_NE(call, nullptr) << "call p::f() on line 32 not found";
   const hldb::TaskFunc *const f = call->getTaskFunc();
@@ -105,8 +102,6 @@ TEST_F(PkgAnonymousProgramTest, CallFromProgramBindsToAnonymousProgramFunction) 
 }
 
 TEST_F(PkgAnonymousProgramTest, NoErrors) {
-  GTEST_SKIP() << "HLC does not bind p::f() to the function f declared in an anonymous program of package p and "
-                  "reports errors for it; the source is legal per IEEE 1800-2023 Sec 24.6 and 26.2. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
