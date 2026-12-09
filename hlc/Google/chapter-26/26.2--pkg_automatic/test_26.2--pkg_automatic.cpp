@@ -53,9 +53,6 @@ class PkgAutomaticTest : public Test {
 };
 
 TEST_F(PkgAutomaticTest, AutomaticPackageMakesFunctionAutomatic) {
-  GTEST_SKIP()
-      << "HLC rejects 'package automatic p;' with a syntax error on the lifetime keyword; a package lifetime is legal "
-         "per IEEE 1800-2023 Sec 26.2 (Syntax 26-1) and applies to its functions per Sec 6.21. Fix pending.";
   const hldb::Package *const p = getPkg("p");
   ASSERT_NE(p, nullptr) << "package p not found";
   EXPECT_TRUE(p->getAutomatic()) << "'package automatic p'";
@@ -77,8 +74,6 @@ TEST_F(PkgAutomaticTest, StaticPackageFunctionIsStatic) {
 }
 
 TEST_F(PkgAutomaticTest, NoErrors) {
-  GTEST_SKIP() << "HLC rejects 'package automatic p;' with a syntax error on the lifetime keyword; a package lifetime "
-                  "is legal per IEEE 1800-2023 Sec 26.2 (Syntax 26-1). Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
