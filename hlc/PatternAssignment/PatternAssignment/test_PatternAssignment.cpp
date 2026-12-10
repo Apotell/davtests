@@ -30,18 +30,37 @@
 //     b : 1'b1 ? 1'b1 : 1'b0
 //   };
 //
+//   typedef struct packed {
+//     logic b;
+//     typedef_struct inner;
+//   } outer_struct;
+//
+//   outer_struct o;
+//   assign o = '{b : 1'b0, inner : '{a : 1'b1, b : 1'b0}};
+//
+//   typedef_struct arr [2];
+//   assign arr[1] = '{a : 1'b1, b : 1'b1};
+//
 //   endmodule
 //
 // The fixture assigns a structure assignment pattern with member keys
-// (10.9.2) whose values are conditional operators (11.4.11). The .hlc also
+// (10.9.2) whose values are conditional operators (11.4.11), a pattern nested
+// in another one, and a pattern to one element of an array. The .hlc also
 // passes -synth.
 //
 // What is checked, and why:
 //   - c is a variable of the packed structure typedef typedef_struct
 //     (6.18, 7.2.1); test is a logic variable initialized to 1'b1 (6.8)
-//   - the continuous assignment (10.3) targets c
+//   - there are three continuous assignments (10.3); the first targets c
 //   - its RHS is an assignment pattern of 2 items; the keys a and b bind to
 //     the structure members a and b (10.9.2)
+//   - the keys of o's pattern bind to members of outer_struct; the pattern
+//     given to member inner is nested, and its keys a and b bind to the
+//     members of typedef_struct, inner's type (10.9: a nested pattern takes
+//     the type of the member it gives a value to). Its b is not
+//     outer_struct's b, though both are visible from the pattern
+//   - arr[1]'s pattern has the type of an element of arr, typedef_struct, so
+//     its keys bind to typedef_struct's members (7.4.5, 10.9.2)
 //   - a's value is 'test == 1'b1 ? 1'b0 : 1'b1': a conditional operator
 //     (11.4.11) whose condition is an equality (11.4.5) of the variable test
 //     and 1'b1
@@ -70,6 +89,7 @@
 #include <hldb/port.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
+#include <hldb/struct.h>
 #include <hldb/tagged_pattern.h>
 #include <hldb/typedef_typespec.h>
 #include <hldb/typespec_member.h>
@@ -92,16 +112,31 @@ class PatternAssignmentTest : public Test {
     return hldb::findByName<hldb::Variable>(name, getDut()->getVariables());
   }
 
-  static const hldb::Operation *getPattern() {
+  // The continuous assignment whose target is the variable 'name', or an element of it.
+  static const hldb::ContAssign *getAssign(std::string_view name) {
     const hldb::Module *const m = getDut();
-    if ((m == nullptr) || (m->getContAssigns() == nullptr) || (m->getContAssigns()->size() != 1)) return nullptr;
-    return m->getContAssigns()->at(0)->getRhs<hldb::Operation>();
+    const hldb::Variable *const v = getVar(name);
+    if ((m == nullptr) || (v == nullptr) || (m->getContAssigns() == nullptr)) return nullptr;
+    for (const hldb::ContAssign *const ca : *m->getContAssigns()) {
+      if (hldb::getReferenced(ca->getLhs()) == v) return ca;
+    }
+    return nullptr;
   }
 
-  static const hldb::TaggedPattern *getItem(size_t i) {
-    const hldb::Operation *const pat = getPattern();
-    if ((pat == nullptr) || (pat->getOperands() == nullptr) || (pat->getOperands()->size() != 2)) return nullptr;
+  static const hldb::Operation *getPattern(std::string_view name) {
+    const hldb::ContAssign *const ca = getAssign(name);
+    return (ca != nullptr) ? ca->getRhs<hldb::Operation>() : nullptr;
+  }
+
+  static const hldb::TaggedPattern *getItem(const hldb::Operation *pat, size_t i) {
+    if ((pat == nullptr) || (pat->getOperands() == nullptr) || (i >= pat->getOperands()->size())) return nullptr;
     return any_cast<hldb::TaggedPattern>(pat->getOperands()->at(i));
+  }
+
+  // The structure of the variable 'name''s type, or of its element type for an array.
+  static const hldb::Struct *getStruct(std::string_view name) {
+    const hldb::Variable *const v = getVar(name);
+    return (v != nullptr) ? hldb::getReferenced<hldb::Struct>(v->getTypespec()) : nullptr;
   }
 
   static void ExpectConstant(const hldb::Any *e, std::string_view text, std::string_view why) {
@@ -110,15 +145,21 @@ class PatternAssignmentTest : public Test {
     EXPECT_EQ(c->getDecompile(), text) << why;
   }
 
-  static void ExpectKey(const hldb::TaggedPattern *tp, std::string_view member) {
+  // 'owner', when given, is the structure the key's member must belong to.
+  static void ExpectKey(const hldb::TaggedPattern *tp, std::string_view member, const hldb::Struct *owner = nullptr,
+                        std::string_view why = "") {
     ASSERT_NE(tp, nullptr) << "10.9.2: a member:value item";
     const hldb::RefObj *const key = tp->getTag<hldb::RefObj>();
     ASSERT_NE(key, nullptr);
     EXPECT_EQ(key->getName(), member);
+    ASSERT_NE(key->getActual(), nullptr) << "key " << member << " is bound";
     const hldb::TypespecMember *const tm = key->getActual<hldb::TypespecMember>();
     ASSERT_NE(tm, nullptr) << "10.9.2: \"A member:value specifies an explicit value for a named member of the "
                               "structure.\"";
     EXPECT_EQ(tm->getName(), member);
+    if (owner != nullptr) {
+      EXPECT_EQ(tm, hldb::findByName<hldb::TypespecMember>(member, owner->getMembers())) << why;
+    }
   }
 
   // Verifies 'e' is a conditional operator and returns its operands.
@@ -151,24 +192,71 @@ TEST_F(PatternAssignmentTest, ContAssignTargetsC) {
   const hldb::Module *const m = getDut();
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->getContAssigns(), nullptr);
-  ASSERT_EQ(m->getContAssigns()->size(), 1u) << "10.3: one continuous assignment";
-  const hldb::RefObj *const lhs = m->getContAssigns()->at(0)->getLhs<hldb::RefObj>();
-  ASSERT_NE(lhs, nullptr);
+  ASSERT_EQ(m->getContAssigns()->size(), 3u) << "10.3: three continuous assignments";
+  const hldb::ContAssign *const ca = getAssign("c");
+  ASSERT_NE(ca, nullptr);
+  const hldb::RefObj *const lhs = ca->getLhs<hldb::RefObj>();
+  ASSERT_NE(lhs, nullptr) << "c is assigned as a whole";
   EXPECT_EQ(lhs->getActual(), getVar("c"));
 }
 
 TEST_F(PatternAssignmentTest, PatternKeysBindToMembersAAndB) {
-  const hldb::Operation *const pat = getPattern();
+  const hldb::Operation *const pat = getPattern("c");
   ASSERT_NE(pat, nullptr);
   EXPECT_EQ(pat->getOpType(), vpiAssignmentPatternOp) << "10.9.2: an assignment pattern";
   ASSERT_NE(pat->getOperands(), nullptr);
   ASSERT_EQ(pat->getOperands()->size(), 2u);
-  ExpectKey(getItem(0), "a");
-  ExpectKey(getItem(1), "b");
+  ExpectKey(getItem(pat, 0), "a", getStruct("c"));
+  ExpectKey(getItem(pat, 1), "b", getStruct("c"));
+}
+
+TEST_F(PatternAssignmentTest, NestedPatternKeysBindToMembersOfTheMemberType) {
+  const hldb::Struct *const outer = getStruct("o");
+  const hldb::Struct *const inner = getStruct("c");
+  ASSERT_NE(outer, nullptr) << "o's type is outer_struct";
+  ASSERT_NE(inner, nullptr) << "c's type is typedef_struct";
+  ASSERT_NE(outer, inner);
+
+  const hldb::Operation *const pat = getPattern("o");
+  ASSERT_NE(pat, nullptr);
+  EXPECT_EQ(pat->getOpType(), vpiAssignmentPatternOp) << "10.9.2: an assignment pattern";
+  ASSERT_NE(pat->getOperands(), nullptr);
+  ASSERT_EQ(pat->getOperands()->size(), 2u);
+  ExpectKey(getItem(pat, 0), "b", outer, "10.9.2: o's key b names outer_struct's member b");
+  ExpectKey(getItem(pat, 1), "inner", outer, "10.9.2: o's key inner names outer_struct's member inner");
+
+  const hldb::TaggedPattern *const innerItem = getItem(pat, 1);
+  ASSERT_NE(innerItem, nullptr);
+  const hldb::Operation *const nested = any_cast<hldb::Operation>(innerItem->getPattern());
+  ASSERT_NE(nested, nullptr) << "10.9: the value of inner is an assignment pattern";
+  EXPECT_EQ(nested->getOpType(), vpiAssignmentPatternOp);
+  ASSERT_NE(nested->getOperands(), nullptr);
+  ASSERT_EQ(nested->getOperands()->size(), 2u);
+  ExpectKey(getItem(nested, 0), "a", inner, "10.9: the nested pattern has inner's type, typedef_struct");
+  ExpectKey(getItem(nested, 1), "b", inner,
+            "10.9: the nested key b names typedef_struct's b, not outer_struct's b");
+}
+
+TEST_F(PatternAssignmentTest, ElementPatternKeysBindToMembersOfTheElementType) {
+  const hldb::Struct *const element = getStruct("c");
+  ASSERT_NE(element, nullptr) << "c's type is typedef_struct";
+  EXPECT_EQ(getStruct("arr"), element) << "7.4: arr is an array of typedef_struct";
+
+  const hldb::ContAssign *const ca = getAssign("arr");
+  ASSERT_NE(ca, nullptr) << "10.3: assign arr[1]";
+  EXPECT_EQ(ca->getLhs<hldb::RefObj>(), nullptr) << "11.5.1: the target is one element of arr, not arr";
+
+  const hldb::Operation *const pat = getPattern("arr");
+  ASSERT_NE(pat, nullptr);
+  EXPECT_EQ(pat->getOpType(), vpiAssignmentPatternOp) << "10.9.2: an assignment pattern";
+  ASSERT_NE(pat->getOperands(), nullptr);
+  ASSERT_EQ(pat->getOperands()->size(), 2u);
+  ExpectKey(getItem(pat, 0), "a", element, "10.9.2: the pattern has the element type, typedef_struct");
+  ExpectKey(getItem(pat, 1), "b", element, "10.9.2: the pattern has the element type, typedef_struct");
 }
 
 TEST_F(PatternAssignmentTest, ValueOfAIsConditionalOnTest) {
-  const hldb::TaggedPattern *const tp = getItem(0);
+  const hldb::TaggedPattern *const tp = getItem(getPattern("c"), 0);
   ASSERT_NE(tp, nullptr);
   const hldb::Operation *const cond = checkConditional(tp->getPattern());
   ASSERT_NE(cond, nullptr);
@@ -186,7 +274,7 @@ TEST_F(PatternAssignmentTest, ValueOfAIsConditionalOnTest) {
 }
 
 TEST_F(PatternAssignmentTest, ValueOfBIsConstantConditional) {
-  const hldb::TaggedPattern *const tp = getItem(1);
+  const hldb::TaggedPattern *const tp = getItem(getPattern("c"), 1);
   ASSERT_NE(tp, nullptr);
   const hldb::Operation *const cond = checkConditional(tp->getPattern());
   ASSERT_NE(cond, nullptr);
