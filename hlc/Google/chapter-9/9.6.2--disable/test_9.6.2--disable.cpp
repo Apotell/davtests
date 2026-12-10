@@ -67,7 +67,7 @@
 //     "disable block;", "b = 1;"
 //   - the first and third statements are plain blocking Assignments to "a"
 //     and "b" respectively, each with a Constant "1" (vpiIntConst) rhs
-//   - the second statement is a Disable with getVpiType() == vpiDisable;
+//   - the second statement is a Disable (AnyType::Disable);
 //     its expr resolves to a RefObj named "block" whose actual binds back
 //     to the enclosing Begin itself (the self-referential disable target)
 //
@@ -258,7 +258,7 @@ TEST_F(DisableTest, SecondStmtIsDisable) {
 TEST_F(DisableTest, DisableHasVpiDisableType) {
   const hldb::Disable *const disable = getDisableStmt();
   ASSERT_NE(disable, nullptr);
-  EXPECT_EQ(disable->getVpiType(), vpiDisable);
+  EXPECT_EQ(disable->getAnyType(), hldb::AnyType::Disable);
 }
 
 TEST_F(DisableTest, DisableTargetsTheEnclosingNamedBlock) {

@@ -134,6 +134,7 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/checker_decl.h>
 #include <hldb/class_defn.h>
 #include <hldb/config_decl.h>
@@ -167,7 +168,6 @@
 #include <sstream>
 #include <string>
 #include <string_view>
-#include <variant>
 #include <vector>
 
 namespace hlc {
@@ -454,9 +454,8 @@ TEST_F(DefineExpansion19Test, TopHasOneNullPort) {
   EXPECT_EQ(port->getPortIndex(), 0);
   EXPECT_EQ(port->getLowConn(), nullptr);
 
-  const hldb::Any::vpi_property_value_t size = port->getVpiPropertyValue(vpiSize);
-  ASSERT_TRUE(std::holds_alternative<int64_t>(size));
-  EXPECT_EQ(std::get<int64_t>(size), 0);
+  // A null port has no port expression, so no width: its vpiSize is 0 (37.14 detail 11).
+  EXPECT_EQ(hldb::getBitWidth(port).value_or(0), 0u);
 }
 
 // logic [1:8] data; declares the variable data (6.8) of type logic, which is
@@ -556,9 +555,7 @@ TEST_F(DefineExpansion19Test, NoOtherDesignObjectsDeclared) {
 
     const hldb::Variable *const data = findVariable(topInstance->getVariables(), "data");
     ASSERT_NE(data, nullptr) << "no variable data in the top instance";
-    const hldb::Any::vpi_property_value_t size = data->getVpiPropertyValue(vpiSize);
-    ASSERT_TRUE(std::holds_alternative<int64_t>(size));
-    EXPECT_EQ(std::get<int64_t>(size), 8);
+    EXPECT_EQ(hldb::getBitWidth(data).value_or(0), 8u);
   }
 }
 }  // namespace hlc

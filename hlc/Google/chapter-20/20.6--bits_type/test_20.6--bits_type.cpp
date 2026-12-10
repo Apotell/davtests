@@ -320,11 +320,11 @@ TEST_F(BitsTypeFunctionTest, BitsArgumentResolvesToTypedefTypespec) {
   EXPECT_TRUE(arg->getAnyType() == hldb::AnyType::RefObj || arg->getAnyType() == hldb::AnyType::RefTypespec);
   if (const hldb::RefObj *const ro = any_cast<hldb::RefObj>(arg)) {
     ASSERT_NE(ro->getActual(), nullptr);
-    EXPECT_EQ(ro->getActual()->getVpiType(), vpiTypedef);
+    EXPECT_EQ(ro->getActual()->getAnyType(), hldb::AnyType::Typedef);
     EXPECT_EQ(ro->getActual<hldb::Typedef>(), getTypedef());
   } else if (const hldb::RefTypespec *const rt = any_cast<hldb::RefTypespec>(arg)) {
     ASSERT_NE(rt->getActual(), nullptr);
-    EXPECT_EQ(rt->getActual()->getVpiType(), vpiTypedefTypespec);
+    EXPECT_EQ(rt->getActual()->getAnyType(), hldb::AnyType::TypedefTypespec);
     EXPECT_EQ(rt->getActual<hldb::TypedefTypespec>(), getTypedefTypespec());
   }
 }

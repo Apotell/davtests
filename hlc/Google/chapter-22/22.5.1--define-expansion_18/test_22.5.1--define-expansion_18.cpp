@@ -142,6 +142,7 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/checker_decl.h>
 #include <hldb/class_defn.h>
 #include <hldb/config_decl.h>
@@ -170,7 +171,6 @@
 #include <sstream>
 #include <string>
 #include <string_view>
-#include <variant>
 #include <vector>
 
 namespace hlc {
@@ -476,9 +476,8 @@ TEST_F(DefineExpansion18Test, TopHasOneNullPort) {
   EXPECT_EQ(port->getPortIndex(), 0);
   EXPECT_EQ(port->getLowConn(), nullptr);
 
-  const hldb::Any::vpi_property_value_t size = port->getVpiPropertyValue(vpiSize);
-  ASSERT_TRUE(std::holds_alternative<int64_t>(size));
-  EXPECT_EQ(std::get<int64_t>(size), 0);
+  // A null port has no port expression, so no width: its vpiSize is 0 (37.14 detail 11).
+  EXPECT_EQ(hldb::getBitWidth(port).value_or(0), 0u);
 }
 
 // top is the only module and is never instantiated, so nothing else is

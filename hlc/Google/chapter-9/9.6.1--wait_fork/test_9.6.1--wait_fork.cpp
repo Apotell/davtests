@@ -318,7 +318,7 @@ TEST_F(WaitForkTest, SecondStmtIsWaitFork) {
 TEST_F(WaitForkTest, WaitForkHasVpiWaitForkType) {
   const hldb::WaitFork *const waitFork = getWaitFork();
   ASSERT_NE(waitFork, nullptr);
-  EXPECT_EQ(waitFork->getVpiType(), vpiWaitFork);
+  EXPECT_EQ(waitFork->getAnyType(), hldb::AnyType::WaitFork);
 }
 
 TEST_F(WaitForkTest, WaitForkHasNoControlledStmt) {

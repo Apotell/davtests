@@ -36,7 +36,7 @@
 //   identifies what KIND of node something is, it is never a value
 //   stored in a Net's vpiNetType field (which only ever holds net_type
 //   keyword values like vpiWire, vpiTri, etc). hldb's Variable class
-//   reports getVpiType() == vpiVariable uniformly and distinguishes
+//   is one class (AnyType::Variable) for every kind and distinguishes
 //   real vs int vs logic purely via its RefTypespec -- there is no
 //   "netType" concept on a Variable, so this test is removed rather than
 //   replaced now that "a" is correctly modeled as a Variable.

@@ -69,8 +69,6 @@
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
-#include <variant>
-
 namespace hlc {
 
 class DivAssignmentTest : public Test {
@@ -107,16 +105,6 @@ class DivAssignmentTest : public Test {
       return nullptr;
     }
     return any_cast<hldb::Assignment>(blk->getStmts()->at(0));
-  }
-
-  // vpi_get(vpiOpType, object) through HLDB's generic VPI property query
-  // (hldb::Assignment has no getOpType() accessor); -1 if no integer.
-  static int64_t vpiOpTypeOf(const hldb::Any *object) {
-    const hldb::Any::vpi_property_value_t value = object->getVpiPropertyValue(vpiOpType);
-    if (!std::holds_alternative<int64_t>(value)) {
-      return -1;
-    }
-    return std::get<int64_t>(value);
   }
 };
 
@@ -196,8 +184,8 @@ TEST_F(DivAssignmentTest, DivAssignIsBlockingAssignment) {
 TEST_F(DivAssignmentTest, DivAssignOpTypeIsDiv) {
   const hldb::Assignment *const asgn = getDivAssign();
   ASSERT_NE(asgn, nullptr);
-  EXPECT_EQ(vpiOpTypeOf(asgn), vpiDivOp) << "Sec 37: '/=' must report vpiOpType == vpiDivOp";
-  EXPECT_NE(vpiOpTypeOf(asgn), vpiAssignmentOp) << "vpiAssignmentOp is only for plain '='";
+  EXPECT_EQ(asgn->getOpType(), vpiDivOp) << "Sec 37: '/=' must report vpiOpType == vpiDivOp";
+  EXPECT_NE(asgn->getOpType(), vpiAssignmentOp) << "vpiAssignmentOp is only for plain '='";
 }
 
 TEST_F(DivAssignmentTest, DivAssignLhsIsVariableA) {

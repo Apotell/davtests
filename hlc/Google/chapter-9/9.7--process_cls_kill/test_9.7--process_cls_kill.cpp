@@ -63,7 +63,7 @@
 //     instead of TaskDecl/getTaskFuncDecls()), not repeated here.
 //   - the task body's FOURTH top-level statement is a ForeachStmt over
 //     "job"/"i" whose getStmt() is an IfStmt (a plain "if" with no
-//     "else", getVpiType() == vpiIf) with a non-null getCondition() (not
+//     "else", AnyType::IfStmt) with a non-null getCondition() (not
 //     asserting the exact shape of "job[i].status != process::FINISHED",
 //     which involves a property access and a class-scoped enum constant
 //     -- see Not checked) and whose getStmt() is a MethodTaskCall named

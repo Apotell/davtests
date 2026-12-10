@@ -68,8 +68,6 @@
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
-#include <variant>
-
 namespace hlc {
 
 class XorAssignmentTest : public Test {
@@ -106,16 +104,6 @@ class XorAssignmentTest : public Test {
       return nullptr;
     }
     return any_cast<hldb::Assignment>(blk->getStmts()->at(0));
-  }
-
-  // vpi_get(vpiOpType, object) through HLDB's generic VPI property query
-  // (hldb::Assignment has no getOpType() accessor); -1 if no integer.
-  static int64_t vpiOpTypeOf(const hldb::Any *object) {
-    const hldb::Any::vpi_property_value_t value = object->getVpiPropertyValue(vpiOpType);
-    if (!std::holds_alternative<int64_t>(value)) {
-      return -1;
-    }
-    return std::get<int64_t>(value);
   }
 };
 
@@ -195,8 +183,8 @@ TEST_F(XorAssignmentTest, XorAssignIsBlockingAssignment) {
 TEST_F(XorAssignmentTest, XorAssignOpTypeIsBitXor) {
   const hldb::Assignment *const asgn = getXorAssign();
   ASSERT_NE(asgn, nullptr);
-  EXPECT_EQ(vpiOpTypeOf(asgn), vpiBitXorOp) << "Sec 37: '^=' must report vpiOpType == vpiBitXorOp";
-  EXPECT_NE(vpiOpTypeOf(asgn), vpiAssignmentOp) << "vpiAssignmentOp is only for plain '='";
+  EXPECT_EQ(asgn->getOpType(), vpiBitXorOp) << "Sec 37: '^=' must report vpiOpType == vpiBitXorOp";
+  EXPECT_NE(asgn->getOpType(), vpiAssignmentOp) << "vpiAssignmentOp is only for plain '='";
 }
 
 TEST_F(XorAssignmentTest, XorAssignLhsIsVariableA) {

@@ -477,7 +477,7 @@ TEST_F(PragmaNumberTest, PragmaHasOnePragmaExpression) {
 TEST_F(PragmaNumberTest, PragmaValueIsAnIntegerLiteral) {
   const hldb::Any *const expression = findPragmaExpression();
   ASSERT_NE(expression, nullptr);
-  ASSERT_EQ(expression->getAnyType(), hldb::AnyType::Constant) << "vpiType " << expression->getVpiType();
+  ASSERT_EQ(expression->getAnyType(), hldb::AnyType::Constant) << "class " << expression->getAnyType();
   const hldb::Constant *const value = any_cast<hldb::Constant>(expression);
   ASSERT_NE(value, nullptr);
 

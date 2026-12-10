@@ -134,7 +134,7 @@ class GateLevelTest : public Test {
     ASSERT_NE(delays, nullptr);
     ASSERT_LT(index, delays->size());
     const hldb::Constant *const c =
-        delays->at(index)->getVpiType() == vpiConstant ? any_cast<hldb::Constant>(delays->at(index)) : nullptr;
+        delays->at(index)->getAnyType() == hldb::AnyType::Constant ? any_cast<hldb::Constant>(delays->at(index)) : nullptr;
     ASSERT_NE(c, nullptr) << "delay[" << index << "] is not a plain Constant";
     EXPECT_EQ(c->getDecompile(), value);
   }

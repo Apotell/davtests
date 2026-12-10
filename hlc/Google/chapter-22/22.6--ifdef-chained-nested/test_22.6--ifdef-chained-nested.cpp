@@ -405,12 +405,12 @@ TEST_F(IfdefChainedNestedTest, OnlyLine27IsCompiled) {
   const hldb::ProcessCollection *const processes = test->getProcesses();
   ASSERT_EQ(sizeOf(processes), 1u);
   const hldb::Process *const process = processes->front();
-  EXPECT_EQ(process->getVpiType(), static_cast<uint32_t>(vpiInitial));
+  EXPECT_EQ(process->getAnyType(), hldb::AnyType::Initial);
   EXPECT_EQ(process->getStartLine(), 27u) << "lines 19, 21, 24, 29 and 31 are in ignored blocks of text";
 
   const hldb::Any *const stmt = getInitialStatement();
   ASSERT_NE(stmt, nullptr);
-  EXPECT_EQ(stmt->getVpiType(), static_cast<uint32_t>(vpiSysTaskCall));
+  EXPECT_EQ(stmt->getAnyType(), hldb::AnyType::SysTaskCall);
 
   const hldb::TFCall *const call = getDisplayCall();
   ASSERT_NE(call, nullptr);

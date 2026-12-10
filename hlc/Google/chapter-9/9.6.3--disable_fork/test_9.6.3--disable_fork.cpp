@@ -73,7 +73,7 @@
 //     (no wrapping Begin, since each fork branch is a single statement):
 //     "#50 a = 1;", "#100 b = 1;", "#150 c = 1;"
 //   - the second statement of the Initial's Begin is a DisableFork with
-//     getVpiType() == vpiDisableFork
+//     (AnyType::DisableFork)
 //
 // NOT CHECKED (out of scope; every assertion below states only what IEEE
 // 1800-2023 requires -- none of it is based on reading a .log file or any
@@ -330,7 +330,7 @@ TEST_F(DisableForkTest, SecondStmtIsDisableFork) {
 TEST_F(DisableForkTest, DisableForkHasVpiDisableForkType) {
   const hldb::DisableFork *const disableFork = getDisableFork();
   ASSERT_NE(disableFork, nullptr);
-  EXPECT_EQ(disableFork->getVpiType(), vpiDisableFork);
+  EXPECT_EQ(disableFork->getAnyType(), hldb::AnyType::DisableFork);
 }
 
 }  // namespace hlc

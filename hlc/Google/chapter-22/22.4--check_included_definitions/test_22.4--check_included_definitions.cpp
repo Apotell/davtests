@@ -402,12 +402,12 @@ TEST_F(CheckIncludedDefinitionsTest, InitialBlockHoldsTwoDisplayCalls) {
   ASSERT_EQ(countOf(top->getProcesses()), 1u);
   const hldb::Initial *const initial = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(initial, nullptr) << "the only process is not an initial procedure";
-  EXPECT_EQ(initial->getVpiType(), static_cast<uint32_t>(vpiInitial));
+  EXPECT_EQ(initial->getAnyType(), hldb::AnyType::Initial);
   EXPECT_EQ(initial->getStartLine(), 18u);
 
   const hldb::Begin *const block = getInitialBlock();
   ASSERT_NE(block, nullptr) << "the initial procedure's statement is not a begin-end block";
-  EXPECT_EQ(block->getVpiType(), static_cast<uint32_t>(vpiBegin)) << "the block has no label, so it is unnamed";
+  EXPECT_EQ(block->getAnyType(), hldb::AnyType::Begin) << "the block has no label, so it is unnamed";
   EXPECT_EQ(block->getStartLine(), 18u);
   EXPECT_EQ(block->getEndLine(), 21u);
   ASSERT_EQ(countOf(block->getStmts()), 2u);

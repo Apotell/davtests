@@ -162,6 +162,7 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/checker_decl.h>
 #include <hldb/class_defn.h>
@@ -198,7 +199,6 @@
 #include <sstream>
 #include <string>
 #include <string_view>
-#include <variant>
 #include <vector>
 
 namespace hlc {
@@ -315,11 +315,7 @@ void expectImplicitWires(const hldb::NetCollection *nets) {
     EXPECT_TRUE(net->getImplicitDecl()) << name << " is declared nowhere (6.10)";
     EXPECT_EQ(net->getNetType(), vpiWire) << name << " has the default net type wire (22.8)";
 
-    const hldb::Any::vpi_property_value_t lineNo = net->getVpiPropertyValue(vpiLineNo);
-    EXPECT_TRUE(std::holds_alternative<int64_t>(lineNo)) << name;
-    if (std::holds_alternative<int64_t>(lineNo)) {
-      EXPECT_EQ(std::get<int64_t>(lineNo), 0) << name << ": an implicit net has vpiLineNo 0 (37.16 detail 9)";
-    }
+    EXPECT_EQ(net->getStartLine(), 0u) << name << ": an implicit net has vpiLineNo 0 (37.16 detail 9)";
     EXPECT_TRUE(endsWith(net->getFile(), kSourceFileName))
         << name << " is first referenced in the file under test (37.16 detail 9): " << net->getFile();
   }
@@ -529,9 +525,8 @@ TEST_F(DefineExpansion20Test, TopHasOneNullPort) {
   EXPECT_EQ(port->getPortIndex(), 0);
   EXPECT_EQ(port->getLowConn(), nullptr);
 
-  const hldb::Any::vpi_property_value_t size = port->getVpiPropertyValue(vpiSize);
-  ASSERT_TRUE(std::holds_alternative<int64_t>(size));
-  EXPECT_EQ(std::get<int64_t>(size), 0);
+  // A null port has no port expression, so no width: its vpiSize is 0 (37.14 detail 11).
+  EXPECT_EQ(hldb::getBitWidth(port).value_or(0), 0u);
 }
 
 // Both lines expand to a nand gate instantiation (28.3, 28.4): a vpiGate
@@ -547,7 +542,7 @@ TEST_F(DefineExpansion20Test, TopHasTwoNandGates) {
     EXPECT_NE(gate, nullptr) << "no gate " << name;
     if (gate == nullptr) continue;
     EXPECT_NE(::any_cast<hldb::Gate>(gate), nullptr) << name << " is a gate, not a UDP or switch";
-    EXPECT_EQ(gate->getVpiType(), static_cast<uint32_t>(vpiGate)) << name;
+    EXPECT_EQ(gate->getAnyType(), hldb::AnyType::Gate) << name;
     EXPECT_EQ(gate->getPrimType(), vpiNandPrim) << name;
   }
 }
@@ -587,9 +582,13 @@ TEST_F(DefineExpansion20Test, GatesReportTwoInputs) {
     const hldb::Primitive *const gate = getGate(name);
     EXPECT_NE(gate, nullptr) << "no gate " << name;
     if (gate == nullptr) continue;
-    const hldb::Any::vpi_property_value_t size = gate->getVpiPropertyValue(vpiSize);
-    EXPECT_TRUE(std::holds_alternative<int64_t>(size)) << name;
-    if (std::holds_alternative<int64_t>(size)) EXPECT_EQ(std::get<int64_t>(size), 2) << name;
+    size_t inputs = 0;
+    if (gate->getPrimTerms() != nullptr) {
+      for (const hldb::PrimTerm *term : *gate->getPrimTerms()) {
+        if (term->getDirection() == vpiInput) ++inputs;
+      }
+    }
+    EXPECT_EQ(inputs, 2u) << name;
   }
 }
 
@@ -673,9 +672,7 @@ TEST_F(DefineExpansion20Test, NoOtherDesignObjectsDeclared) {
     for (std::string_view name : kImplicitNetNames) {
       const hldb::Net *const net = hldb::findByName<hldb::Net>(name, topInstance->getNets());
       if (net == nullptr) continue;
-      const hldb::Any::vpi_property_value_t size = net->getVpiPropertyValue(vpiSize);
-      EXPECT_TRUE(std::holds_alternative<int64_t>(size)) << name;
-      if (std::holds_alternative<int64_t>(size)) EXPECT_EQ(std::get<int64_t>(size), 1) << name << " is scalar";
+      EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << name << " is scalar";
     }
 
     const hldb::Primitive *const g121 = hldb::findByName<hldb::Primitive>("g121", topInstance->getPrimitives());

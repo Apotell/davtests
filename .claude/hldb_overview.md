@@ -40,8 +40,9 @@ sources, generators, templates or private implementation functions -- they are n
 - A reference (`RefObj`, `RefTypespec`) points at what it names through `getActual()`; follow it
   with `hldb::getActual<T>()`.
 - A class's type is `getAnyType()` (`hldb::AnyType::Module`, ...); use it to check a type.
-- Use the typed accessors, never the VPI layer (`getVpiPropertyValue()`, `getByVpiType()`), except
-  in tests of the VPI API itself. VPI constants are the right way to spell expected values
+- Use the typed accessors, never the VPI layer (`hldb::VpiDirector`, reached through
+  `Database::getVpiDirector()`: `getVpiType()`, `getVpiPropertyValue()`, `getByVpiType()`), except
+  in tests of the VPI API itself. A width is `hldb::getBitWidth()` (`hldb/ExprEval.h`). VPI constants are the right way to spell expected values
   (`EXPECT_EQ(port->getDirection(), vpiInput)`).
 - Use `getName()`, never `getFullName()`/`vpiFullName`. Definitions, instances and
   module/interface/program/class typespecs carry a decorated name (`C#(.W(8))`); look them up

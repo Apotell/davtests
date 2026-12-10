@@ -180,7 +180,6 @@
 #include <sstream>
 #include <string>
 #include <string_view>
-#include <variant>
 #include <vector>
 
 namespace hlc {
@@ -373,7 +372,7 @@ TEST_F(IfdefBehavioralTest, ElseBlockIsCompiled) {
   const hldb::Primitive *const gate = andOp->getPrimitives()->front();
 
   EXPECT_EQ(gate->getName(), "a1");
-  EXPECT_EQ(gate->getVpiType(), static_cast<uint32_t>(vpiGate)) << "a1 is a gate, not a UDP or a switch";
+  EXPECT_EQ(gate->getAnyType(), hldb::AnyType::Gate) << "a1 is a gate, not a UDP or a switch";
   EXPECT_EQ(gate->getPrimType(), vpiAndPrim);
   EXPECT_EQ(gate->getStartLine(), 22u);
   EXPECT_EQ(sizeOf(gate->getDelays()), 0u) << "and a1 (a,b,c); has no delay";
@@ -396,9 +395,12 @@ TEST_F(IfdefBehavioralTest, GateReportsTwoInputs) {
   ASSERT_NE(andOp, nullptr);
   const hldb::Primitive *const gate = hldb::findByName<hldb::Primitive>("a1", andOp->getPrimitives());
   ASSERT_NE(gate, nullptr);
-  const hldb::Any::vpi_property_value_t size = gate->getVpiPropertyValue(vpiSize);
-  ASSERT_TRUE(std::holds_alternative<int64_t>(size));
-  EXPECT_EQ(std::get<int64_t>(size), 2);
+  ASSERT_NE(gate->getPrimTerms(), nullptr);
+  size_t inputs = 0;
+  for (const hldb::PrimTerm *term : *gate->getPrimTerms()) {
+    if (term->getDirection() == vpiInput) ++inputs;
+  }
+  EXPECT_EQ(inputs, 2u);
 }
 
 // 22.6: the `ifdef block, wire a = b & c;, "is ignored". So and_op holds no

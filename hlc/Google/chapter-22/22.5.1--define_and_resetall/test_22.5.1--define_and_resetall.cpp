@@ -126,6 +126,7 @@
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/begin.h>
 #include <hldb/constant.h>
@@ -143,7 +144,6 @@
 #include <algorithm>
 #include <string>
 #include <string_view>
-#include <variant>
 #include <vector>
 
 namespace hlc {
@@ -168,13 +168,6 @@ class DefineAndResetallTest : public Test {
   template <typename T>
   static size_t countOf(const std::vector<T *> *collection) {
     return (collection == nullptr) ? 0u : collection->size();
-  }
-
-  // vpi_get(vpiSize, object) through HLDB's generic VPI property query
-  // (HLDB has no Ports::getSize() accessor); -1 if HLDB returns no integer.
-  static int64_t vpiSizeOf(const hldb::Any *object) {
-    const hldb::Any::vpi_property_value_t value = object->getVpiPropertyValue(vpiSize);
-    return std::holds_alternative<int64_t>(value) ? std::get<int64_t>(value) : -1;
   }
 
   // Every source file of the design plus every file reachable through
@@ -366,7 +359,7 @@ TEST_F(DefineAndResetallTest, ModuleTopHasOneNullPort) {
   EXPECT_EQ(port->getPortType(), vpiPort) << "Sec 37.14 detail 1";
   EXPECT_EQ(port->getLowConn(), nullptr) << "Sec 37.14 detail 10: a null port has no low connection";
   EXPECT_EQ(port->getHighConn(), nullptr) << "Sec 37.14 detail 10: 'top' is never instantiated";
-  EXPECT_EQ(vpiSizeOf(port), 0) << "Sec 37.14 detail 11: vpiSize of a null port is 0";
+  EXPECT_EQ(hldb::getBitWidth(port).value_or(0), 0u) << "Sec 37.14 detail 11: vpiSize of a null port is 0";
 }
 
 TEST_F(DefineAndResetallTest, ModuleTopHoldsOnlyOneProcess) {
@@ -392,12 +385,12 @@ TEST_F(DefineAndResetallTest, InitialBlockHoldsOneDisplayCall) {
   ASSERT_EQ(countOf(top->getProcesses()), 1u);
   const hldb::Initial *const initial = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(initial, nullptr) << "the only process is not an initial procedure";
-  EXPECT_EQ(initial->getVpiType(), static_cast<uint32_t>(vpiInitial));
+  EXPECT_EQ(initial->getAnyType(), hldb::AnyType::Initial);
   EXPECT_EQ(initial->getStartLine(), 20u);
 
   const hldb::Begin *const block = getInitialBlock();
   ASSERT_NE(block, nullptr) << "the initial procedure's statement is not a begin-end block";
-  EXPECT_EQ(block->getVpiType(), static_cast<uint32_t>(vpiBegin)) << "the block has no label, so it is unnamed";
+  EXPECT_EQ(block->getAnyType(), hldb::AnyType::Begin) << "the block has no label, so it is unnamed";
   EXPECT_EQ(block->getStartLine(), 20u);
   EXPECT_EQ(block->getEndLine(), 22u);
   ASSERT_EQ(countOf(block->getStmts()), 1u);
@@ -460,7 +453,7 @@ TEST_F(DefineAndResetallTest, TopIsTheOnlyTopLevelInstance) {
     EXPECT_EQ(port->getName(), "") << "Sec 37.14 detail 8";
     EXPECT_EQ(port->getLowConn(), nullptr) << "Sec 37.14 detail 10";
     EXPECT_EQ(port->getHighConn(), nullptr) << "Sec 37.14 detail 10";
-    EXPECT_EQ(vpiSizeOf(port), 0) << "Sec 37.14 detail 11";
+    EXPECT_EQ(hldb::getBitWidth(port).value_or(0), 0u) << "Sec 37.14 detail 11";
   } else {
     // Sec 3.12: the instance tree is built by elaboration; before it there
     // are no top-level instances.

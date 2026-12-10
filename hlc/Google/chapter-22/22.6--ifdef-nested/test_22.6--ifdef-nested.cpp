@@ -574,12 +574,12 @@ TEST_F(IfdefNestedTest, ProcessedBlocksAreCompiled) {
     const hldb::Process *const process = findOnLine(processes, expected.m_line);
     EXPECT_NE(process, nullptr) << "one initial procedure on line " << expected.m_line;
     if (process == nullptr) continue;
-    EXPECT_EQ(process->getVpiType(), static_cast<uint32_t>(vpiInitial)) << "line " << expected.m_line;
+    EXPECT_EQ(process->getAnyType(), hldb::AnyType::Initial) << "line " << expected.m_line;
 
     const hldb::Any *const stmt = process->getStmt();
     EXPECT_NE(stmt, nullptr) << "line " << expected.m_line;
     if (stmt == nullptr) continue;
-    EXPECT_EQ(stmt->getVpiType(), static_cast<uint32_t>(vpiSysTaskCall)) << "line " << expected.m_line;
+    EXPECT_EQ(stmt->getAnyType(), hldb::AnyType::SysTaskCall) << "line " << expected.m_line;
 
     const hldb::TFCall *const call = getDisplayCall(expected.m_line);
     EXPECT_NE(call, nullptr) << "line " << expected.m_line;

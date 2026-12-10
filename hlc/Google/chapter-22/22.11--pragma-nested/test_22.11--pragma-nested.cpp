@@ -541,7 +541,7 @@ TEST_F(PragmaNestedTest, PragmaExpressionsAreOnLine16) {
 TEST_F(PragmaNestedTest, FirstExpressionIsTheIdentifierSomething) {
   const hldb::Any *const expression = findPragmaExpression(0);
   ASSERT_NE(expression, nullptr);
-  EXPECT_EQ(expression->getName(), "something") << "vpiType " << expression->getVpiType();
+  EXPECT_EQ(expression->getName(), "something") << "class " << expression->getAnyType();
 }
 
 // The second pragma_expression is the pair somethingelse = 7 (Syntax 22-8).
@@ -550,7 +550,7 @@ TEST_F(PragmaNestedTest, FirstExpressionIsTheIdentifierSomething) {
 TEST_F(PragmaNestedTest, SecondExpressionIsAKeywordValuePair) {
   const hldb::Any *const expression = findPragmaExpression(1);
   ASSERT_NE(expression, nullptr);
-  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "vpiType " << expression->getVpiType();
+  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "class " << expression->getAnyType();
 }
 
 // The third pragma_expression is a pragma_value of the string kind (Syntax
@@ -561,7 +561,7 @@ TEST_F(PragmaNestedTest, SecondExpressionIsAKeywordValuePair) {
 TEST_F(PragmaNestedTest, ThirdExpressionIsTheStringLiteralAbcdef) {
   const hldb::Any *const expression = findPragmaExpression(2);
   ASSERT_NE(expression, nullptr);
-  ASSERT_EQ(expression->getAnyType(), hldb::AnyType::Constant) << "vpiType " << expression->getVpiType();
+  ASSERT_EQ(expression->getAnyType(), hldb::AnyType::Constant) << "class " << expression->getAnyType();
   const hldb::Constant *const value = any_cast<hldb::Constant>(expression);
   ASSERT_NE(value, nullptr);
 
@@ -578,7 +578,7 @@ TEST_F(PragmaNestedTest, ThirdExpressionIsTheStringLiteralAbcdef) {
 TEST_F(PragmaNestedTest, FourthExpressionIsAParenthesizedValue) {
   const hldb::Any *const expression = findPragmaExpression(3);
   ASSERT_NE(expression, nullptr);
-  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "vpiType " << expression->getVpiType();
+  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "class " << expression->getAnyType();
 }
 
 // The fifth pragma_expression is the simple_identifier a, whether it is read
@@ -587,7 +587,7 @@ TEST_F(PragmaNestedTest, FourthExpressionIsAParenthesizedValue) {
 TEST_F(PragmaNestedTest, FifthExpressionIsTheIdentifierA) {
   const hldb::Any *const expression = findPragmaExpression(4);
   ASSERT_NE(expression, nullptr);
-  EXPECT_EQ(expression->getName(), "a") << "vpiType " << expression->getVpiType();
+  EXPECT_EQ(expression->getName(), "a") << "class " << expression->getAnyType();
 }
 
 // ---------------------------------------------------------------------------

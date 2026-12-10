@@ -165,7 +165,6 @@ TEST_F(StrobeTaskTest, TopModuleIsTop) {
   EXPECT_EQ(top->getName(), "top");
   EXPECT_EQ(top->getDefName(), "top");
   EXPECT_EQ(top->getAnyType(), hldb::AnyType::Module);
-  EXPECT_EQ(top->getVpiType(), static_cast<uint32_t>(vpiModule));
 
   ASSERT_NE(top->getPorts(), nullptr);
   EXPECT_EQ(top->getPorts()->size(), 1u);
@@ -244,7 +243,6 @@ TEST_F(StrobeTaskTest, ClkIsAnUnsignedScalarLogic) {
   const hldb::LogicTypespec *const typespec = hldb::getResolvedTypespec<hldb::LogicTypespec>(clk);
   ASSERT_NE(typespec, nullptr);
   EXPECT_EQ(typespec->getAnyType(), hldb::AnyType::LogicTypespec);
-  EXPECT_EQ(typespec->getVpiType(), static_cast<uint32_t>(vpiLogicTypespec));
 
   // IEEE 1800 6.8: 'logic' is a 4-state *unsigned* type. Written without a
   // packed dimension it is a single bit, so it is not a vector and carries no
@@ -264,7 +262,6 @@ TEST_F(StrobeTaskTest, AIsASignedInt) {
   const hldb::IntTypespec *const typespec = hldb::getResolvedTypespec<hldb::IntTypespec>(a);
   ASSERT_NE(typespec, nullptr);
   EXPECT_EQ(typespec->getAnyType(), hldb::AnyType::IntTypespec);
-  EXPECT_EQ(typespec->getVpiType(), static_cast<uint32_t>(vpiIntTypespec));
 
   // IEEE 1800 6.11.1: 'int' is the 2-state 32-bit *signed* integer type, and
   // it takes no packed dimensions.
@@ -278,7 +275,6 @@ TEST_F(StrobeTaskTest, AlwaysIsEdgeTriggeredOnPosedgeClk) {
   const hldb::Always *const always = alwaysProcedure(top);
   ASSERT_NE(always, nullptr);
   EXPECT_EQ(always->getAnyType(), hldb::AnyType::Always);
-  EXPECT_EQ(always->getVpiType(), static_cast<uint32_t>(vpiAlways));
 
   // The source writes the general-purpose 'always', not always_comb /
   // always_ff / always_latch.
@@ -288,7 +284,6 @@ TEST_F(StrobeTaskTest, AlwaysIsEdgeTriggeredOnPosedgeClk) {
   const hldb::EventControl *const eventControl = always->getStmt<hldb::EventControl>();
   ASSERT_NE(eventControl, nullptr);
   EXPECT_EQ(eventControl->getAnyType(), hldb::AnyType::EventControl);
-  EXPECT_EQ(eventControl->getVpiType(), static_cast<uint32_t>(vpiEventControl));
 
   // A single edge-qualified event: 'posedge clk'.
   const hldb::Operation *const posedge = eventControl->getCondition<hldb::Operation>();
@@ -319,7 +314,6 @@ TEST_F(StrobeTaskTest, BodyIsAnUnnamedBeginWithFourStatements) {
   const hldb::Begin *const body = eventControl->getStmt<hldb::Begin>();
   ASSERT_NE(body, nullptr);
   EXPECT_EQ(body->getAnyType(), hldb::AnyType::Begin);
-  EXPECT_EQ(body->getVpiType(), static_cast<uint32_t>(vpiBegin));
 
   // 'begin' carries no ': label', so 'end' carries no end label either.
   EXPECT_EQ(body->getEndLabel(), "");
@@ -355,7 +349,6 @@ TEST_F(StrobeTaskTest, FourStrobeVariantsCalledInSourceOrder) {
     const hldb::SysTaskCall *const call = any_cast<hldb::SysTaskCall>(body->getStmts()->at(i));
     ASSERT_NE(call, nullptr);
     EXPECT_EQ(call->getAnyType(), hldb::AnyType::SysTaskCall);
-    EXPECT_EQ(call->getVpiType(), static_cast<uint32_t>(vpiSysTaskCall));
     EXPECT_EQ(call->getName(), expectedNames[i]);
 
     // All four are built-in display tasks, so none is a user-defined systf and

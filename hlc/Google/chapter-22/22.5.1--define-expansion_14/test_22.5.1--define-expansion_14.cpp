@@ -170,6 +170,7 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/checker_decl.h>
 #include <hldb/class_defn.h>
 #include <hldb/config_decl.h>
@@ -207,7 +208,6 @@
 #include <sstream>
 #include <string>
 #include <string_view>
-#include <variant>
 #include <vector>
 
 namespace hlc {
@@ -548,9 +548,8 @@ TEST_F(DefineExpansion14Test, TopHasOneNullPort) {
   EXPECT_EQ(port->getPortIndex(), 0);
   EXPECT_EQ(port->getLowConn(), nullptr);
 
-  const hldb::Any::vpi_property_value_t size = port->getVpiPropertyValue(vpiSize);
-  ASSERT_TRUE(std::holds_alternative<int64_t>(size));
-  EXPECT_EQ(std::get<int64_t>(size), 0);
+  // A null port has no port expression, so no width: its vpiSize is 0 (37.14 detail 11).
+  EXPECT_EQ(hldb::getBitWidth(port).value_or(0), 0u);
 }
 
 // Line 18 expands to: initial $display(5,,2,,"C");
@@ -562,11 +561,11 @@ TEST_F(DefineExpansion14Test, TopInitialIsADisplaySystemTaskCall) {
   ASSERT_NE(top, nullptr);
   const hldb::ProcessCollection *const processes = top->getProcesses();
   ASSERT_EQ(sizeOf(processes), 1u);
-  EXPECT_EQ(processes->front()->getVpiType(), static_cast<uint32_t>(vpiInitial));
+  EXPECT_EQ(processes->front()->getAnyType(), hldb::AnyType::Initial);
 
   const hldb::Any *const stmt = getInitialStatement();
   ASSERT_NE(stmt, nullptr);
-  EXPECT_EQ(stmt->getVpiType(), static_cast<uint32_t>(vpiSysTaskCall));
+  EXPECT_EQ(stmt->getAnyType(), hldb::AnyType::SysTaskCall);
 
   const hldb::TFCall *const call = getDisplayCall();
   ASSERT_NE(call, nullptr);

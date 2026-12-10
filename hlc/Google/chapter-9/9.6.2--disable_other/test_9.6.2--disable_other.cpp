@@ -74,7 +74,7 @@
 //     DelayControl ("#10") controlling a blocking Assignment: the first to
 //     "a" (value 1), the second to "b" (value 1)
 //   - the ForkStmt's second statement is a DelayControl ("#15") controlling
-//     a Disable with getVpiType() == vpiDisable, carrying a RefObj named
+//     a Disable (AnyType::Disable), carrying a RefObj named
 //     "block"
 //
 // NOT CHECKED (out of scope; every assertion below states only what IEEE
@@ -331,7 +331,7 @@ TEST_F(DisableOtherTest, DelayControlControlsDisable) {
 TEST_F(DisableOtherTest, DisableHasVpiDisableType) {
   const hldb::Disable *const disable = getDisableStmt();
   ASSERT_NE(disable, nullptr);
-  EXPECT_EQ(disable->getVpiType(), vpiDisable);
+  EXPECT_EQ(disable->getAnyType(), hldb::AnyType::Disable);
 }
 
 TEST_F(DisableOtherTest, DisableTargetsTheSiblingNamedBlock) {

@@ -31,7 +31,7 @@
 //
 // hldb object model used (from headers read in full, not any .log file):
 //   - default/global status is NOT a flag on ClockingBlock itself
-//     (ClockingBlock::getVpiType() always returns vpiClockingBlock); instead
+//     (every ClockingBlock has the same class, AnyType::ClockingBlock); instead
 //     Module::getDefaultClocking() is a SEPARATE single-pointer accessor
 //     that identifies which entry of Module::getClockingBlocks() (if any)
 //     is the module's default. Module::getGlobalClocking() is the analogous

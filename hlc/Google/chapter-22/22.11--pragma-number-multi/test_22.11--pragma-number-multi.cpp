@@ -467,7 +467,7 @@ TEST_F(PragmaNumberMultiTest, PragmaExpressionsAreOnLine16) {
 TEST_F(PragmaNumberMultiTest, FirstExpressionIsAKeywordValuePair) {
   const hldb::Any *const expression = findPragmaExpression(0);
   ASSERT_NE(expression, nullptr);
-  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "vpiType " << expression->getVpiType();
+  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "class " << expression->getAnyType();
 }
 
 // The second pragma_expression is the pair b = 4 (Syntax 22-8), not one
@@ -476,7 +476,7 @@ TEST_F(PragmaNumberMultiTest, FirstExpressionIsAKeywordValuePair) {
 TEST_F(PragmaNumberMultiTest, SecondExpressionIsAKeywordValuePair) {
   const hldb::Any *const expression = findPragmaExpression(1);
   ASSERT_NE(expression, nullptr);
-  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "vpiType " << expression->getVpiType();
+  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "class " << expression->getAnyType();
 }
 
 // ---------------------------------------------------------------------------

@@ -516,7 +516,7 @@ TEST_F(PragmaComplexTest, PragmaExpressionsAreOnLine16) {
 TEST_F(PragmaComplexTest, FirstExpressionIsTheIdentifierSomething) {
   const hldb::Any *const expression = findPragmaExpression(0);
   ASSERT_NE(expression, nullptr);
-  EXPECT_EQ(expression->getName(), "something") << "vpiType " << expression->getVpiType();
+  EXPECT_EQ(expression->getName(), "something") << "class " << expression->getAnyType();
 }
 
 // The second pragma_expression is the pair somethingelse = 7 (Syntax 22-8).
@@ -525,7 +525,7 @@ TEST_F(PragmaComplexTest, FirstExpressionIsTheIdentifierSomething) {
 TEST_F(PragmaComplexTest, SecondExpressionIsAKeywordValuePair) {
   const hldb::Any *const expression = findPragmaExpression(1);
   ASSERT_NE(expression, nullptr);
-  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "vpiType " << expression->getVpiType();
+  EXPECT_NE(expression->getAnyType(), hldb::AnyType::Constant) << "class " << expression->getAnyType();
 }
 
 // The third pragma_expression is a pragma_value of the string kind (Syntax
@@ -536,7 +536,7 @@ TEST_F(PragmaComplexTest, SecondExpressionIsAKeywordValuePair) {
 TEST_F(PragmaComplexTest, ThirdExpressionIsTheStringLiteralAbcdef) {
   const hldb::Any *const expression = findPragmaExpression(2);
   ASSERT_NE(expression, nullptr);
-  ASSERT_EQ(expression->getAnyType(), hldb::AnyType::Constant) << "vpiType " << expression->getVpiType();
+  ASSERT_EQ(expression->getAnyType(), hldb::AnyType::Constant) << "class " << expression->getAnyType();
   const hldb::Constant *const value = any_cast<hldb::Constant>(expression);
   ASSERT_NE(value, nullptr);
 

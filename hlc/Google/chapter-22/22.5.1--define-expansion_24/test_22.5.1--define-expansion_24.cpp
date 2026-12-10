@@ -165,6 +165,7 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/begin.h>
 #include <hldb/checker_decl.h>
@@ -203,7 +204,6 @@
 #include <sstream>
 #include <string>
 #include <string_view>
-#include <variant>
 #include <vector>
 
 namespace hlc {
@@ -542,9 +542,8 @@ TEST_F(DefineExpansion24Test, TopHasOneNullPort) {
   EXPECT_EQ(port->getPortIndex(), 0);
   EXPECT_EQ(port->getLowConn(), nullptr);
 
-  const hldb::Any::vpi_property_value_t size = port->getVpiPropertyValue(vpiSize);
-  ASSERT_TRUE(std::holds_alternative<int64_t>(size));
-  EXPECT_EQ(std::get<int64_t>(size), 0);
+  // A null port has no port expression, so no width: its vpiSize is 0 (37.14 detail 11).
+  EXPECT_EQ(hldb::getBitWidth(port).value_or(0), 0u);
 }
 
 // initial begin ... end (9.2.1, 9.3.1): an initial procedure whose statement
@@ -556,9 +555,9 @@ TEST_F(DefineExpansion24Test, InitialBlockHasThreeDisplayCalls) {
   ASSERT_NE(top, nullptr);
   ASSERT_EQ(sizeOf(top->getProcesses()), 1u);
   const hldb::Process *const process = top->getProcesses()->front();
-  EXPECT_EQ(process->getVpiType(), static_cast<uint32_t>(vpiInitial));
+  EXPECT_EQ(process->getAnyType(), hldb::AnyType::Initial);
   ASSERT_NE(process->getStmt(), nullptr);
-  EXPECT_EQ(process->getStmt()->getVpiType(), static_cast<uint32_t>(vpiBegin));
+  EXPECT_EQ(process->getStmt()->getAnyType(), hldb::AnyType::Begin);
 
   const hldb::Begin *const block = getInitialBlock();
   ASSERT_NE(block, nullptr);
@@ -567,7 +566,7 @@ TEST_F(DefineExpansion24Test, InitialBlockHasThreeDisplayCalls) {
   const std::vector<uint32_t> lines = {21, 22, 23};
   for (size_t index = 0; index < lines.size(); ++index) {
     const hldb::Any *const stmt = block->getStmts()->at(index);
-    EXPECT_EQ(stmt->getVpiType(), static_cast<uint32_t>(vpiSysTaskCall)) << "statement " << (index + 1);
+    EXPECT_EQ(stmt->getAnyType(), hldb::AnyType::SysTaskCall) << "statement " << (index + 1);
     const hldb::TFCall *const call = getDisplayCall(index);
     EXPECT_NE(call, nullptr) << "statement " << (index + 1);
     if (call == nullptr) continue;

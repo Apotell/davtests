@@ -216,7 +216,6 @@
 #include <sstream>
 #include <string>
 #include <string_view>
-#include <variant>
 #include <vector>
 
 namespace hlc {
@@ -570,11 +569,11 @@ TEST_F(TimescaleModuleTest, ParameterDIsReal) {
   if (m_design->getElaborated()) {
     const hldb::Module *const topInstance = getTopInstance();
     ASSERT_NE(topInstance, nullptr);
-    const hldb::Any *const d = findParameter(topInstance, "d");
+    const hldb::Parameter *const d = findParameter(topInstance, "d");
     ASSERT_NE(d, nullptr) << "d is a parameter of the top-level instance";
-    const hldb::Any::vpi_property_value_t constType = d->getVpiPropertyValue(vpiConstType);
-    ASSERT_TRUE(std::holds_alternative<int64_t>(constType));
-    EXPECT_EQ(std::get<int64_t>(constType), vpiRealConst);
+    const hldb::Constant *const finalValue = d->getExpr<hldb::Constant>();
+    ASSERT_NE(finalValue, nullptr) << "the final value of d is a constant";
+    EXPECT_EQ(finalValue->getConstType(), vpiRealConst);
   }
 }
 
@@ -612,7 +611,7 @@ TEST_F(TimescaleModuleTest, ParameterDKeepsTheValue1_55) {
 TEST_F(TimescaleModuleTest, InitialProcedureHoldsABeginEndBlock) {
   const hldb::Process *const process = getInitialProcedure();
   ASSERT_NE(process, nullptr) << "a process starts on line 20";
-  EXPECT_EQ(process->getVpiType(), static_cast<uint32_t>(vpiInitial));
+  EXPECT_EQ(process->getAnyType(), hldb::AnyType::Initial);
 
   const hldb::Begin *const block = getBlock();
   ASSERT_NE(block, nullptr) << "the statement of the initial procedure is begin ... end";

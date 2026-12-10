@@ -67,8 +67,6 @@
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
-#include <variant>
-
 namespace hlc {
 
 class NormalAssignmentTest : public Test {
@@ -105,16 +103,6 @@ class NormalAssignmentTest : public Test {
       return nullptr;
     }
     return any_cast<hldb::Assignment>(blk->getStmts()->at(0));
-  }
-
-  // vpi_get(vpiOpType, object) through HLDB's generic VPI property query
-  // (hldb::Assignment has no getOpType() accessor); -1 if no integer.
-  static int64_t vpiOpTypeOf(const hldb::Any *object) {
-    const hldb::Any::vpi_property_value_t value = object->getVpiPropertyValue(vpiOpType);
-    if (!std::holds_alternative<int64_t>(value)) {
-      return -1;
-    }
-    return std::get<int64_t>(value);
   }
 };
 
@@ -194,7 +182,7 @@ TEST_F(NormalAssignmentTest, NormalAssignIsBlockingAssignment) {
 TEST_F(NormalAssignmentTest, NormalAssignOpTypeIsAssignmentOp) {
   const hldb::Assignment *const asgn = getNormalAssign();
   ASSERT_NE(asgn, nullptr);
-  EXPECT_EQ(vpiOpTypeOf(asgn), vpiAssignmentOp) << "Sec 37: plain '=' must report vpiOpType == vpiAssignmentOp";
+  EXPECT_EQ(asgn->getOpType(), vpiAssignmentOp) << "Sec 37: plain '=' must report vpiOpType == vpiAssignmentOp";
 }
 
 TEST_F(NormalAssignmentTest, NormalAssignLhsIsVariableA) {
