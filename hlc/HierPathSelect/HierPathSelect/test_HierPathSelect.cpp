@@ -19,10 +19,14 @@
 //   module dut2 #() ();
 //   typedef struct packed {
 //     logic [5:0] q;
+//     logic [2:0] size;
 //   } struct_typedef;
 //   struct_typedef read_buf;
 //
 //   assign read_buf.q[1] = 1'b1;
+//
+//   wire [1:0] sz;
+//   assign sz = read_buf.size[1:0];
 //   endmodule
 //
 // "read_buf.q[1]" reaches the packed field "q" of "read_buf" via a
@@ -34,19 +38,24 @@
 // descent).
 //
 // Note: "read_buf" carries no net-type keyword, so per IEEE 1800-2023
-// Sec 6.7/6.8 it must be modeled as a Variable. A continuous assignment's
-// LHS must be a net (or a select/concatenation of nets) per Sec 10.3.2 --
-// assigning to a Variable via "assign" is therefore illegal even though it
-// parses; this test does not assert anything about whether the assignment
-// is flagged as an error, only the parse-time hierarchical-path/select
-// shape, which the grammar guarantees regardless.
+// Sec 6.7/6.8 it must be modeled as a Variable. A variable may be written by
+// one continuous assignment (Sec 6.5), so the assignment to read_buf.q[1] is
+// legal.
+//
+// "read_buf.size[1:0]" selects bits of the member "size". size is also the
+// name of a built-in array method (Sec 7.5.1), which may be called without
+// parentheses, but a method call is never followed by a select (Annex A.8.4:
+// a function call is a primary with no select), so this is a member followed
+// by a part-select, not a call of size.
 //
 // Checked:
-//   - module "dut2" exists, has one Variable "read_buf" (not a Net) typed
-//     via a packed struct typespec with a single 6-bit field "q"
-//   - module has exactly one ContAssign whose LHS is
-//     BitSelect{ prefix: hierarchical RefObj "read_buf.q" with path
-//     elements ["read_buf", "q"], index: 1 }, RHS is Constant "1"
+//   - module "dut2" exists, has a Variable "read_buf" (not a Net) typed
+//     via a packed struct typespec with the fields "q" and "size"
+//   - module has two ContAssigns: one whose LHS is the path
+//     ["read_buf", BitSelect{ prefix: "q", index: 1 }] and whose RHS is
+//     Constant "1"; one whose LHS is the net "sz" and whose RHS is the path
+//     ["read_buf", PartSelect{ prefix: "size", range: 1:0 }], "size" bound
+//     to the struct member
 
 #include <hlc/Common/Session.h>
 #include <hlc/SourceCompile/Compiler.h>
@@ -59,7 +68,10 @@
 #include <hldb/design.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
+#include <hldb/part_select.h>
+#include <hldb/range.h>
 #include <hldb/ref_obj.h>
+#include <hldb/struct.h>
 #include <hldb/typespec_member.h>
 #include <hldb/variable.h>
 
@@ -77,6 +89,22 @@ class HierPathSelectTest : public Test {
 
  protected:
   static const hldb::Module *getDut2() { return hldb::findByDefName<hldb::Module>("dut2", m_design->getAllModules()); }
+
+  // The continuous assignment whose target is the declaration `target`: the LHS reference, or
+  // the head of the LHS path (read_buf in read_buf.q[1]), is bound to it.
+  static const hldb::ContAssign *getAssignTo(std::string_view target) {
+    const hldb::Module *const mod = getDut2();
+    if ((mod == nullptr) || (mod->getContAssigns() == nullptr)) return nullptr;
+    for (const hldb::ContAssign *const ca : *mod->getContAssigns()) {
+      const hldb::RefObj *lhs = ca->getLhs<hldb::RefObj>();
+      if ((lhs != nullptr) && (lhs->getPathElems() != nullptr) && !lhs->getPathElems()->empty()) {
+        lhs = any_cast<hldb::RefObj>(lhs->getPathElems()->front());
+      }
+      const hldb::Any *const actual = (lhs != nullptr) ? lhs->getActual() : nullptr;
+      if ((actual != nullptr) && (actual->getName() == target)) return ca;
+    }
+    return nullptr;
+  }
 };
 
 TEST_F(HierPathSelectTest, ModuleExists) { EXPECT_NE(getDut2(), nullptr); }
@@ -92,20 +120,16 @@ TEST_F(HierPathSelectTest, ReadBufIsVariableNotNet) {
   EXPECT_EQ(asNet, nullptr) << "'read_buf' must not be modeled as a Net (no net-type keyword given)";
 }
 
-TEST_F(HierPathSelectTest, HasOneContAssign) {
+TEST_F(HierPathSelectTest, HasTwoContAssigns) {
   const hldb::Module *const mod = getDut2();
   ASSERT_NE(mod, nullptr);
   ASSERT_NE(mod->getContAssigns(), nullptr);
-  EXPECT_EQ(mod->getContAssigns()->size(), 1u);
+  EXPECT_EQ(mod->getContAssigns()->size(), 2u);
 }
 
 TEST_F(HierPathSelectTest, LhsIsHierPathThenBitSelect) {
-  const hldb::Module *const mod = getDut2();
-  ASSERT_NE(mod, nullptr);
-  ASSERT_NE(mod->getContAssigns(), nullptr);
-  ASSERT_EQ(mod->getContAssigns()->size(), 1u);
-  const hldb::ContAssign *const ca = mod->getContAssigns()->at(0);
-  ASSERT_NE(ca, nullptr);
+  const hldb::ContAssign *const ca = getAssignTo("read_buf");
+  ASSERT_NE(ca, nullptr) << "no continuous assignment to read_buf.q[1]";
 
   ASSERT_NE(ca->getLhs(), nullptr);
   // 'read_buf.q[1]' is a hierarchical path whose last element is the bit-select (HLDB's
@@ -156,6 +180,53 @@ TEST_F(HierPathSelectTest, LhsIsHierPathThenBitSelect) {
   const hldb::Constant *const rhs = ca->getRhs<hldb::Constant>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(std::string(rhs->getValue()), "1");
+}
+
+TEST_F(HierPathSelectTest, MemberNamedSizeFollowedBySelectIsNotAMethodCall) {
+  // read_buf.size[1:0]: size is the member of read_buf's struct, and [1:0] a part-select of it.
+  // A built-in method call (size is one, Sec 7.5.1) is never followed by a select (Annex A.8.4).
+  const hldb::Module *const mod = getDut2();
+  ASSERT_NE(mod, nullptr);
+  const hldb::Variable *const readBuf = hldb::findByName<hldb::Variable>("read_buf", mod->getVariables());
+  ASSERT_NE(readBuf, nullptr);
+  const hldb::Struct *const st = hldb::getReferenced<hldb::Struct>(readBuf->getTypespec());
+  ASSERT_NE(st, nullptr) << "read_buf's type should be the packed struct";
+  const hldb::TypespecMember *const sizeMember = hldb::findByName<hldb::TypespecMember>("size", st->getMembers());
+  ASSERT_NE(sizeMember, nullptr) << "the struct should have the member 'size'";
+
+  const hldb::ContAssign *const ca = getAssignTo("sz");
+  ASSERT_NE(ca, nullptr) << "no continuous assignment to sz";
+  const hldb::Net *const sz = hldb::findByName<hldb::Net>("sz", mod->getNets());
+  ASSERT_NE(sz, nullptr);
+  ASSERT_NE(ca->getLhs<hldb::RefObj>(), nullptr);
+  EXPECT_EQ(ca->getLhs<hldb::RefObj>()->getActual(), sz);
+
+  // The RHS is the path read_buf -> size[1:0], as for read_buf.q[1] above.
+  ASSERT_NE(ca->getRhs(), nullptr);
+  const hldb::RefObj *const path = ca->getRhs<hldb::RefObj>();
+  ASSERT_NE(path, nullptr) << "'read_buf.size[1:0]' should be a hierarchical path RefObj, not a call";
+  ASSERT_NE(path->getPathElems(), nullptr);
+  ASSERT_EQ(path->getPathElems()->size(), 2u);
+
+  const hldb::RefObj *const head = any_cast<hldb::RefObj>(path->getPathElems()->at(0));
+  ASSERT_NE(head, nullptr);
+  EXPECT_EQ(head->getName(), std::string_view{"read_buf"});
+  EXPECT_EQ(head->getActual(), readBuf);
+
+  const hldb::PartSelect *const psel = any_cast<hldb::PartSelect>(path->getPathElems()->at(1));
+  ASSERT_NE(psel, nullptr) << "'size[1:0]' should be a PartSelect of the member size";
+  const hldb::RefObj *const member = psel->getPrefix<hldb::RefObj>();
+  ASSERT_NE(member, nullptr);
+  EXPECT_EQ(member->getName(), std::string_view{"size"});
+  EXPECT_EQ(member->getActual(), sizeMember) << "'size' should resolve to the struct member";
+
+  ASSERT_NE(psel->getRange(), nullptr);
+  const hldb::Constant *const left = psel->getRange()->getLeftExpr<hldb::Constant>();
+  const hldb::Constant *const right = psel->getRange()->getRightExpr<hldb::Constant>();
+  ASSERT_NE(left, nullptr);
+  ASSERT_NE(right, nullptr);
+  EXPECT_EQ(left->getDecompile(), std::string_view{"1"});
+  EXPECT_EQ(right->getDecompile(), std::string_view{"0"});
 }
 
 }  // namespace hlc
