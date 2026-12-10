@@ -5,9 +5,6 @@ import platform
 # explaining why the specific test is blacklisted.
 
 _unix_black_list = set([name.lower() for name in [
-  'black-parrot/bp_top/syn/BlackParrot',
-  'black-parrot/bp_top/syn/BlackUcode',
-  'black-parrot/bp_top/syn/BlackUnicore',
   'Earlgrey_nexysvideo/synth/Earlgrey_nexysvideo',    # ram size in ci machines
   'wav-lpddr-hw/verif/run/Lpddr',
   'Rsd/Processor/Src/Rsd',                            # Out of memory on CI machines
