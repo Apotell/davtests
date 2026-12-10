@@ -318,6 +318,13 @@ TEST_F(MailboxNonBlockingTest, NumShouldBeMethodFuncCallUsedAsDisplayArgumentBut
   EXPECT_TRUE(num->getArguments() == nullptr || num->getArguments()->empty()) << "num() takes no arguments";
 }
 
+// IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or
+// procedural block needs an explicit static (or automatic) keyword, to show whether the
+// initialization runs once or on every entry.
+TEST_F(MailboxNonBlockingTest, StaticInitializerNeedsExplicitLifetime) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "msg", 21, 9), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

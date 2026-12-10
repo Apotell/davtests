@@ -185,6 +185,13 @@ TEST_F(UnpackStreamInvTest, CompilerShouldRejectOversizedStreamUnpackButDoesNot)
          "int, and unpacking shall be an error when the source is wider than the target.";
 }
 
+// IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or
+// procedural block needs an explicit static (or automatic) keyword, to show whether the
+// initialization runs once or on every entry.
+TEST_F(UnpackStreamInvTest, StaticInitializerNeedsExplicitLifetime) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "d", 24, 6), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -443,6 +443,13 @@ TEST_F(Chapter6ErrorRulesTest, Row25_StatementBeforeDeclarationIsRejected) {
       << "a variable declaration must precede any statement in its block (IEEE 1800-2023 6.21)";
 }
 
+// IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or
+// procedural block needs an explicit static (or automatic) keyword, to show whether the
+// initialization runs once or on every entry.
+TEST_F(Chapter6ErrorRulesTest, StaticInitializerNeedsExplicitLifetime) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "r31_d", 279, 14), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

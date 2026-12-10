@@ -52,6 +52,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -232,6 +233,15 @@ TEST_F(Onehot0FunctionTest, DisplayOnehot0OfVal0) { expectDisplayOfOnehot0(0, ":
 TEST_F(Onehot0FunctionTest, DisplayOnehot0OfVal1) { expectDisplayOfOnehot0(1, ":assert: (%d == 0)", "val1"); }
 
 TEST_F(Onehot0FunctionTest, DisplayOnehot0OfVal2) { expectDisplayOfOnehot0(2, ":assert: (%d == 1)", "val2"); }
+
+// IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or
+// procedural block needs an explicit static (or automatic) keyword, to show whether the
+// initialization runs once or on every entry.
+TEST_F(Onehot0FunctionTest, StaticInitializerNeedsExplicitLifetime) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val0", 20, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val1", 21, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val2", 22, 15), nullptr);
+}
 
 }  // namespace hlc
 
