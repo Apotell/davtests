@@ -5,7 +5,6 @@ import platform
 # explaining why the specific test is blacklisted.
 
 _unix_black_list = set([name.lower() for name in [
-  'ariane/Ariane',                                    # Uses shell script with make command
   'black-parrot/bp_top/syn/BlackParrot',
   'black-parrot/bp_top/syn/BlackUcode',
   'black-parrot/bp_top/syn/BlackUnicore',
