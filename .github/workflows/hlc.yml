@@ -302,6 +302,9 @@ jobs:
     env:
       regression-artifact-pattern: 'Regression_${{ matrix.config.tag }}_${{ matrix.config.build-type }}_${{ github.run_number }}_*'
       summary-artifact-name: Summary_${{ matrix.config.tag }}_${{ matrix.config.build-type }}_${{ github.run_number }}
+      # Starts with "Regression_" so extract_all.py picks it up, but must not match
+      # regression-artifact-pattern, or a re-run of this job would download it as a shard.
+      modified-artifact-name: Regression_Modified_${{ matrix.config.tag }}_${{ matrix.config.build-type }}_${{ github.run_number }}
       build-artifact-name: hlc_${{ matrix.config.tag }}_${{ matrix.config.build-type }}_${{ needs.preflight.outputs.hlc_run_number }}
       # The hlc build run under test (see preflight). ci_context.py records these in env.json,
       # event_coverage.py reads HLC_SHA, and the bucket upload attaches them as metadata.
@@ -320,7 +323,9 @@ jobs:
 
     steps:
     # The .hlc and test_*.cpp files are for the event coverage report; the golden logs under
-    # hlc/ (~3 GB) are not needed, the report reads this run's regression logs instead.
+    # hlc/ (~3 GB) are not needed, the report reads this run's regression logs instead. A sparse
+    # checkout is also blobless, but keeps the trees, so collect_modified.py still has every golden
+    # log's blob id.
     - name: Git Pull
       uses: actions/checkout@v6
       with:
@@ -375,13 +380,38 @@ jobs:
     - name: Run scanner
       timeout-minutes: 15
       run: |
-        ls -lR
-        python3 scripts/summarize.py                                              \
-          ${{ github.workspace }}                                                 \
-          Regression_ubuntu_release_${{ github.run_number }}_{index}              \
-          --events-json ${{ env.build-artifact-name }}/share/hldb/events.json     \
-                        ${{ env.build-artifact-name }}/share/hlc/events.json      \
+        python3 scripts/summarize.py                                          \
+          ${{ github.workspace }}                                             \
+          Regression_ubuntu_release_${{ github.run_number }}_{index}          \
+          --events-json ${{ env.build-artifact-name }}/share/hldb/events.json \
+                        ${{ env.build-artifact-name }}/share/hlc/events.json  \
           --jobs $(nproc)
+
+    # Picks, from all shard artifacts, only the tests whose logs differ from (or have no) golden log in
+    # HEAD -- what git would report as modified after extracting every shard -- into one archive laid
+    # out like a shard artifact, so extract.py/extract_all.py read it unchanged. Saves downloading every
+    # shard (GBs) when only a handful of goldens changed. The goldens are compared by blob id from
+    # HEAD's tree, so the sparse (blobless) checkout above is enough.
+    - name: Collect modified logs
+      id: modified
+      if: ${{ !cancelled() }}
+      timeout-minutes: 15
+      run: |
+        python3 scripts/collect_modified.py                                   \
+          ${{ github.workspace }}                                             \
+          Regression_ubuntu_release_${{ github.run_number }}_{index}          \
+          --output-name ${{ env.modified-artifact-name }}                     \
+          --output-dirpath ${{ github.workspace }}/modified                   \
+          --jobs $(nproc)
+
+    - name: Archive modified logs
+      if: ${{ !cancelled() && steps.modified.outcome == 'success' && steps.modified.outputs.count != '0' }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ env.modified-artifact-name }}
+        path: |
+          modified/${{ env.modified-artifact-name }}.tar.gz
+          modified/modified.txt
 
     # Joins the diagnostics in this run's regression logs with the findEvent() checks in
     # hlc/**/test_*.cpp; writes report.xlsx and event_coverage.json, and appends summary.md to the job summary.
@@ -392,11 +422,11 @@ jobs:
         HLC_BUILD_NUMBER: ${{ env.HLC_RUN_NUMBER }}
         DAVTESTS_BRANCH: ${{ github.ref_name }}
       run: |
-        python3 scripts/event_coverage.py                                         \
-          --events-json ${{ env.build-artifact-name }}/share/hldb/events.json     \
-                        ${{ env.build-artifact-name }}/share/hlc/events.json      \
-          --test-dirpath hlc                                                      \
-          --regression-archives "Regression_ubuntu_release_${{ github.run_number }}_*.zip" \
+        python3 scripts/event_coverage.py                                                   \
+          --events-json ${{ env.build-artifact-name }}/share/hldb/events.json               \
+                        ${{ env.build-artifact-name }}/share/hlc/events.json                \
+          --test-dirpath hlc                                                                \
+          --regression-archives "Regression_ubuntu_release_${{ github.run_number }}_*.zip"  \
           --jobs $(nproc)
 
     - name: Archive artifacts
