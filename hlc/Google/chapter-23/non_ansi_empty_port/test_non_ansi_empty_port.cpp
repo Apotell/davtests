@@ -44,7 +44,7 @@
 //   ThreePortsInOrder           three ports, vpiPortIndex 0, 1, 2
 //   PortAIsAnInput              port 0 is a, vpiInput, with a vpiLowConn
 //   EmptyPortIsANullPort        port 1: no name, no vpiLowConn
-//   EmptyPortHasSizeZero        port 1: vpiSize 0 (skipped, model gap)
+//   EmptyPortHasSizeZero        port 1: vpiSize 0
 //   PortCConnectsToNothing      port 2: named c, explicitly named, no
 //                               vpiLowConn
 //
@@ -58,8 +58,10 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/part_select.h>
 #include <hldb/port.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/vpi_user.h>
@@ -67,6 +69,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <iterator>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -78,6 +81,19 @@ constexpr std::string_view kSourceFileName = "23.2.2.1--non-ansi-empty-port.sv";
 
 bool endsWith(std::string_view text, std::string_view suffix) {
   return (text.size() >= suffix.size()) && (text.substr(text.size() - suffix.size()) == suffix);
+}
+
+// The size of a port (vpiSize, IEEE 1800-2023 37.14): the width of its port
+// expression, the low connection, and 0 for a null port (detail 11). A
+// part-select is as wide as its range; any other expression as wide as its
+// type.
+std::optional<uint64_t> getPortSize(const hldb::Port *port) {
+  const hldb::Any *const lowConn = port->getLowConn();
+  if (lowConn == nullptr) return 0;
+  if (const hldb::PartSelect *const ps = hldb::any_cast<hldb::PartSelect>(lowConn); ps != nullptr) {
+    return hldb::getRangeSize(ps->getRange());
+  }
+  return hldb::getBitWidth(lowConn);
 }
 
 // True for an error-class event: one whose severity is fatal, syntax or error.
@@ -154,8 +170,11 @@ TEST_F(NonAnsiEmptyPortTest, EmptyPortIsANullPort) {
 }
 
 TEST_F(NonAnsiEmptyPortTest, EmptyPortHasSizeZero) {
-  // Expected (37.14 detail 11): the size of port 1 is 0.
-  GTEST_SKIP() << "hldb::Port has no size (vpiSize, IEEE 1800-2023 37.14)";
+  const hldb::Port *const port = findPort(1);
+  ASSERT_NE(port, nullptr);
+  const std::optional<uint64_t> size = getPortSize(port);
+  ASSERT_TRUE(size.has_value());
+  EXPECT_EQ(*size, 0u);
 }
 
 TEST_F(NonAnsiEmptyPortTest, PortCConnectsToNothing) {
