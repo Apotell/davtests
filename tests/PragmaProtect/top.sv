@@ -100,3 +100,10 @@ M6sxuyIlXqvHkcZROqkyg52e/pq6yaVd0JvXkQBlaIdaa5Ebu4WkBWkPtk368KIc
 `pragma protect end_protected
 `pragma reset protect
 endmodule
+
+// 22.11: a pragma_keyword is a word of the tool named in the pragma, not a
+// reference, even when a name in scope matches it (the port opt).
+module pragma_words(input opt);
+`pragma my_tool begin, end, opt
+`pragma my_tool opt = opt
+endmodule

@@ -44,13 +44,20 @@
 //  100  `pragma protect end_protected
 //  101  `pragma reset protect
 //  102  endmodule
+//  106  module pragma_words(input opt);
+//  107  `pragma my_tool begin, end, opt
+//  108  `pragma my_tool opt = opt
+//  109  endmodule
 //
 // What the standard (IEEE 1800-2023) requires:
 //   - 34.4 / 22.11: "`pragma protect begin" / "`pragma protect end" only mark the text to encrypt;
 //     unencrypted, that text is ordinary source and the first sram keeps all of it: DBUS_driver,
 //     ram, i, the initial and always procedures and the specify block. DBUS stays an inout port
 //     whose net is declared with the assignment "= DBUS_driver" (6.7).
-//   - 22.11: every `pragma directive is kept with its name and its pragma expressions.
+//   - 22.11: every `pragma directive is kept with its name and its pragma expressions, in
+//     source order, keywords (begin, end) included. A pragma_keyword, and an identifier
+//     pragma_value, is a word whose meaning the tool named in the pragma defines: it does not
+//     refer to a declaration of the design, even one of the same name in scope (the port opt).
 //   - 3.13: modules share one definitions name space; a second definition of sram is an error.
 //   - -filterprotected (an HLC option) drops the `protected ... `endprotected region and the
 //     encrypted envelope, so the design has no module secret and the second sram has only its
@@ -59,7 +66,7 @@
 // Checked (definition model, getAllModules()):
 //   - SecondSramIsReported, FirstSramKeepsItsPorts, FirstSramKeepsTheProtectedText,
 //     SecretIsFilteredOut, SecondSramHasOnlyPorts, PragmaDirectivesAreKept,
-//     PragmaExpressionsAreKept.
+//     PragmaExpressionsAreKept, PragmaWordsKeepTheirOrder, PragmaWordsAreNotReferences.
 // Not checked:
 //   - tests/PragmaProtect/pp.top.sv and tests/PragmaProtect/svpp_all/top.sv. They are saved
 //     preprocessor output (-writepp), not inputs of this test, and they differ from what top.sv
@@ -72,6 +79,7 @@
 
 #include <hldb/Utils.h>
 #include <hldb/always.h>
+#include <hldb/assignment.h>
 #include <hldb/design.h>
 #include <hldb/directive.h>
 #include <hldb/generic_directive.h>
@@ -80,6 +88,7 @@
 #include <hldb/net.h>
 #include <hldb/port.h>
 #include <hldb/pragma_directive.h>
+#include <hldb/ref_obj.h>
 #include <hldb/source_file.h>
 #include <hldb/specify_block.h>
 #include <hldb/variable.h>
@@ -178,9 +187,6 @@ TEST_F(PragmaProtectTest, PragmaDirectivesAreKept) {
 }
 
 TEST_F(PragmaProtectTest, PragmaExpressionsAreKept) {
-  GTEST_SKIP() << "HLC drops the pragma expression when it is a keyword: '`pragma protect begin' and '`pragma "
-                  "protect end' keep no expression, while '`pragma protect end_protected' keeps one. Every "
-                  "pragma_expression should be kept (IEEE 1800-2023 Sec 22.11, 34.4). Fix pending.";
   const std::pair<uint32_t, std::string_view> pragmas[] = {
       {9, "begin"}, {49, "end"}, {100, "end_protected"}, {101, "protect"}};
   for (const std::pair<uint32_t, std::string_view> &p : pragmas) {
@@ -190,6 +196,49 @@ TEST_F(PragmaProtectTest, PragmaExpressionsAreKept) {
     ASSERT_EQ(d->getExprs()->size(), 1u) << "line " << p.first;
     EXPECT_EQ(d->getExprs()->at(0)->getName(), p.second) << "line " << p.first;
   }
+}
+
+// 22.11: `pragma my_tool begin, end, opt (line 107) keeps its three pragma_expressions in source
+// order; the keywords begin and end are pragma_keywords like any other.
+TEST_F(PragmaProtectTest, PragmaWordsKeepTheirOrder) {
+  const hldb::PragmaDirective *const d = getPragma(107);
+  ASSERT_NE(d, nullptr);
+  EXPECT_EQ(d->getName(), std::string_view("my_tool"));
+  ASSERT_NE(d->getExprs(), nullptr);
+  ASSERT_EQ(d->getExprs()->size(), 3u);
+  const std::string_view expected[] = {"begin", "end", "opt"};
+  for (size_t i = 0; i < 3; ++i) {
+    EXPECT_EQ(d->getExprs()->at(i)->getName(), expected[i]) << i;
+  }
+}
+
+// 22.11: a pragma_keyword, and an identifier pragma_value, is a word the tool named in the pragma
+// gives its meaning, not a reference to the design. opt on lines 107 and 108 does not refer to the
+// port opt of pragma_words, though that port is in scope.
+TEST_F(PragmaProtectTest, PragmaWordsAreNotReferences) {
+  const hldb::PragmaDirective *const list = getPragma(107);
+  ASSERT_NE(list, nullptr);
+  ASSERT_NE(list->getExprs(), nullptr);
+  ASSERT_EQ(list->getExprs()->size(), 3u);
+  const hldb::RefObj *const word = any_cast<hldb::RefObj>(list->getExprs()->at(2));
+  ASSERT_NE(word, nullptr) << "line 107: opt";
+  EXPECT_EQ(word->getActual(), nullptr) << "line 107: opt is a pragma word";
+
+  // `pragma my_tool opt = opt: a pragma_keyword = pragma_value pair.
+  const hldb::PragmaDirective *const pair = getPragma(108);
+  ASSERT_NE(pair, nullptr);
+  ASSERT_NE(pair->getExprs(), nullptr);
+  ASSERT_EQ(pair->getExprs()->size(), 1u);
+  const hldb::Assignment *const a = any_cast<hldb::Assignment>(pair->getExprs()->at(0));
+  ASSERT_NE(a, nullptr) << "line 108: opt = opt";
+  const hldb::RefObj *const keyword = any_cast<hldb::RefObj>(a->getLhs());
+  ASSERT_NE(keyword, nullptr);
+  EXPECT_EQ(keyword->getName(), std::string_view("opt"));
+  EXPECT_EQ(keyword->getActual(), nullptr) << "line 108: the pragma_keyword opt";
+  const hldb::RefObj *const value = any_cast<hldb::RefObj>(a->getRhs());
+  ASSERT_NE(value, nullptr);
+  EXPECT_EQ(value->getName(), std::string_view("opt"));
+  EXPECT_EQ(value->getActual(), nullptr) << "line 108: the pragma_value opt";
 }
 
 }  // namespace hlc
