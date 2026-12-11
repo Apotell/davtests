@@ -312,17 +312,49 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName: t_initial.v
       vpiPreprocFile: "$Output/lib/work/t_initial.v"
+      vpiPreprocTaken: true
       vpiIncludes (1 items):
         SourceFile name:t_initial_inc.vh file:$Source01/t_initial_inc.vh start:13:4 end:13:31:
           vpiParent: SourceFile name:t_initial.v
           vpiName: t_initial_inc.vh
+          vpiPreprocTaken: true
           vpiPreprocMacroDefinition (1 items):
             PreprocMacroDefinition name:foo start:6:1 end:6:16:
               vpiParent: SourceFile name:t_initial_inc.vh
               vpiName Identifier name:foo start:6:9 end:6:12:
               vpiPMDType: define (1)
+              vpiPreprocTaken: true
               vpiPMDToken (1 items):
                 Identifier name:bar start:6:13 end:6:16:
+          vpiPreprocMacroCondition (2 items):
+            PreprocMacroCondition name:foo start:7:1 end:7:11:
+              vpiParent: SourceFile name:t_initial_inc.vh
+              vpiName Identifier name:foo start:7:8 end:7:11:
+              vpiPMCType: ifdef (1)
+              vpiPreprocTaken: true
+              vpiPreprocMacroCondition (3 items):
+                PreprocMacroCondition name:baz start:8:2 end:8:12:
+                  vpiParent: PreprocMacroCondition name:foo
+                  vpiName Identifier name:baz start:8:9 end:8:12:
+                  vpiPMCType: ifdef (1)
+                PreprocMacroCondition start:8:13 end:8:18:
+                  vpiParent: PreprocMacroCondition name:foo
+                  vpiPMCType: else (4)
+                  vpiPreprocTaken: true
+                PreprocMacroCondition start:11:2 end:11:8:
+                  vpiParent: PreprocMacroCondition name:foo
+                  vpiPMCType: endif (5)
+            PreprocMacroCondition start:12:1 end:12:7:
+              vpiParent: SourceFile name:t_initial_inc.vh
+              vpiPMCType: endif (5)
+      vpiPreprocMacroCondition (2 items):
+        PreprocMacroCondition name:VERILATOR start:35:1 end:35:17:
+          vpiParent: SourceFile name:t_initial.v
+          vpiName Identifier name:VERILATOR start:35:8 end:35:17:
+          vpiPMCType: ifdef (1)
+        PreprocMacroCondition start:37:1 end:37:7:
+          vpiParent: SourceFile name:t_initial.v
+          vpiPMCType: endif (5)
   vpiUnit (1 items):
     Unit:
       vpiParent: Design name:unnamed
@@ -718,7 +750,7 @@ COMMAND: ${HLC_DIR}/regression/Verilator/t_initial/design.hldb ${HLC_DIR}/regres
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                              95      95       0         0
+Others                             105     105       0         0
 ----------------------------------------------------------------
-                                    95      95       0         0
+                                   105     105       0         0
 ===================== END REDUCTION RESULT =====================

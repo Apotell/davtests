@@ -105,23 +105,75 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName: ifdef-1.v
       vpiPreprocFile: "$Output/lib/work/ifdef-1.v"
+      vpiPreprocTaken: true
       vpiPreprocMacroDefinition (4 items):
         PreprocMacroDefinition name:wow start:5:1 end:6:1:
           vpiParent: SourceFile name:ifdef-1.v
           vpiName Identifier name:wow start:5:9 end:5:12:
           vpiPMDType: define (1)
+          vpiPreprocTaken: true
         PreprocMacroDefinition name:nest_one start:6:1 end:7:1:
           vpiParent: SourceFile name:ifdef-1.v
           vpiName Identifier name:nest_one start:6:9 end:6:17:
           vpiPMDType: define (1)
+          vpiPreprocTaken: true
         PreprocMacroDefinition name:second_nest start:7:1 end:8:1:
           vpiParent: SourceFile name:ifdef-1.v
           vpiName Identifier name:second_nest start:7:9 end:7:20:
           vpiPMDType: define (1)
+          vpiPreprocTaken: true
         PreprocMacroDefinition name:nest_two start:8:1 end:9:1:
           vpiParent: SourceFile name:ifdef-1.v
           vpiName Identifier name:nest_two start:8:9 end:8:17:
           vpiPMDType: define (1)
+          vpiPreprocTaken: true
+      vpiPreprocMacroCondition (3 items):
+        PreprocMacroCondition name:wow start:10:1 end:10:11:
+          vpiParent: SourceFile name:ifdef-1.v
+          vpiName Identifier name:wow start:10:8 end:10:11:
+          vpiPMCType: ifdef (1)
+          vpiPreprocTaken: true
+          vpiPreprocMacroCondition (3 items):
+            PreprocMacroCondition name:nest_one start:12:5 end:12:20:
+              vpiParent: PreprocMacroCondition name:wow
+              vpiName Identifier name:nest_one start:12:12 end:12:20:
+              vpiPMCType: ifdef (1)
+              vpiPreprocTaken: true
+              vpiPreprocMacroCondition (3 items):
+                PreprocMacroCondition name:nest_two start:14:9 end:14:24:
+                  vpiParent: PreprocMacroCondition name:nest_one
+                  vpiName Identifier name:nest_two start:14:16 end:14:24:
+                  vpiPMCType: ifdef (1)
+                  vpiPreprocTaken: true
+                PreprocMacroCondition start:16:9 end:16:14:
+                  vpiParent: PreprocMacroCondition name:nest_one
+                  vpiPMCType: else (4)
+                PreprocMacroCondition start:18:9 end:18:15:
+                  vpiParent: PreprocMacroCondition name:nest_one
+                  vpiPMCType: endif (5)
+            PreprocMacroCondition start:19:5 end:19:10:
+              vpiParent: PreprocMacroCondition name:wow
+              vpiPMCType: else (4)
+            PreprocMacroCondition start:21:5 end:21:11:
+              vpiParent: PreprocMacroCondition name:wow
+              vpiPMCType: endif (5)
+        PreprocMacroCondition start:22:1 end:22:6:
+          vpiParent: SourceFile name:ifdef-1.v
+          vpiPMCType: else (4)
+          vpiPreprocMacroCondition (3 items):
+            PreprocMacroCondition name:second_nest start:24:5 end:24:23:
+              vpiParent: PreprocMacroCondition
+              vpiName Identifier name:second_nest start:24:12 end:24:23:
+              vpiPMCType: ifdef (1)
+            PreprocMacroCondition start:26:6 end:26:11:
+              vpiParent: PreprocMacroCondition
+              vpiPMCType: else (4)
+            PreprocMacroCondition start:28:6 end:28:12:
+              vpiParent: PreprocMacroCondition
+              vpiPMCType: endif (5)
+        PreprocMacroCondition start:29:1 end:29:7:
+          vpiParent: SourceFile name:ifdef-1.v
+          vpiPMCType: endif (5)
   vpiUnit (1 items):
     Unit:
       vpiParent: Design name:unnamed
@@ -306,7 +358,7 @@ COMMAND: ${HLC_DIR}/regression/UtdSV/ifdef-1.v/design.hldb ${HLC_DIR}/regression
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                              44      44       0         0
+Others                              60      60       0         0
 ----------------------------------------------------------------
-                                    44      44       0         0
+                                    60      60       0         0
 ===================== END REDUCTION RESULT =====================
