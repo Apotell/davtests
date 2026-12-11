@@ -45,7 +45,6 @@ _default_workspace_dirpath = _this_filepath.parent.parent
 
 _platform_ids = ['.linux', '.osx', '.msys', '.win', '']
 _max_input_file_count = 8
-_max_summary_lines = 100
 
 
 def _git_blob_id(data: bytes) -> str:
@@ -315,14 +314,8 @@ def _main():
     with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as strm:
       strm.write(f'### Modified logs\n\n{test_count} test(s), {len(changes)} log(s) modified or new')
       if test_count > 0:
-        strm.write(f'; artifact `{args.output_name}`')
+        strm.write(f'; artifact `{args.output_name}` (the list is in its modified.txt)')
       strm.write('.\n\n')
-      if changes:
-        strm.write('```\n')
-        strm.writelines(f'{change}\n' for change in changes[:_max_summary_lines])
-        if len(changes) > _max_summary_lines:
-          strm.write(f'... and {len(changes) - _max_summary_lines} more (see modified.txt)\n')
-        strm.write('```\n\n')
 
   return 0
 
