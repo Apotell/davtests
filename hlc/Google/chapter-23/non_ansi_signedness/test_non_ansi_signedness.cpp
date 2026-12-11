@@ -55,6 +55,8 @@
 //   NetBIsSigned               vpiSigned TRUE (from its net declaration)
 //   NetCIsSigned               vpiSigned TRUE (from its port declaration)
 //   NetDIsSigned               vpiSigned TRUE (from its port declaration)
+//   IODeclsHaveTheTypeOfTheirNet  each io decl: vpiInput, its net as vpiExpr, a type signed as the net
+//                                 (the io decl's typespec stands in for its vpiSigned, 37.13)
 //
 // WHAT IS NOT CHECKED, AND WHY
 //
@@ -70,6 +72,7 @@
 
 #include <hldb/Utils.h>
 #include <hldb/design.h>
+#include <hldb/io_decl.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/port.h>
@@ -81,6 +84,7 @@
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace hlc {
@@ -190,6 +194,24 @@ TEST_F(NonAnsiSignednessTest, NetDIsSigned) {
   const hldb::Typespec *const ts = hldb::getTypespec(net);
   ASSERT_NE(ts, nullptr);
   EXPECT_TRUE(hldb::getSigned(ts));
+}
+
+// 37.13: each port declaration is an io decl with its direction and its net as vpiExpr (detail 2);
+// its ranges are those of its typespec (detail 4), and with the signed attribute shared between the
+// port and its net (23.2.2.1) its type is signed exactly when the net's is.
+TEST_F(NonAnsiSignednessTest, IODeclsHaveTheTypeOfTheirNet) {
+  const hldb::Module *const module = findModule();
+  ASSERT_NE(module, nullptr);
+  const std::pair<std::string_view, bool> expected[] = {{"a", false}, {"b", true}, {"c", true}, {"d", true}};
+  for (const std::pair<std::string_view, bool> &e : expected) {
+    const hldb::IODecl *const iodecl = hldb::findByName<hldb::IODecl>(e.first, module->getIODecls());
+    ASSERT_NE(iodecl, nullptr) << e.first;
+    EXPECT_EQ(iodecl->getDirection(), vpiInput) << e.first;
+    EXPECT_EQ(iodecl->getExpr(), findNet(e.first)) << e.first << ": vpiExpr is the port's net";
+    const hldb::Typespec *const ts = hldb::getTypespec(iodecl);
+    ASSERT_NE(ts, nullptr) << e.first << " has a type";
+    EXPECT_EQ(hldb::getSigned(ts), e.second) << e.first;
+  }
 }
 }  // namespace hlc
 

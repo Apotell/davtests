@@ -108,7 +108,6 @@ class FuncBinding2Test : public Test {
 TEST_F(FuncBinding2Test, ModuleExists) { ASSERT_NE(getTop(), nullptr); }
 
 TEST_F(FuncBinding2Test, NewspaperIsAWireAndClockIsAnInputPort) {
-  GTEST_SKIP() << "HLC currently doesn't model IODecl for Modules.";
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getNets(), nullptr);
@@ -116,11 +115,7 @@ TEST_F(FuncBinding2Test, NewspaperIsAWireAndClockIsAnInputPort) {
   ASSERT_NE(newspaper, nullptr) << "'wire newspaper;' not found";
   EXPECT_EQ(newspaper->getNetType(), vpiWire);
 
-  ASSERT_NE(top->getIODecls(), nullptr);
-  const hldb::IODecl *clock = nullptr;
-  for (const hldb::IODecl *const io : *top->getIODecls()) {
-    if (io->getName() == "clock") clock = io;
-  }
+  const hldb::IODecl *const clock = hldb::findByName<hldb::IODecl>("clock", top->getIODecls());
   ASSERT_NE(clock, nullptr) << "'input clock;' not found";
   EXPECT_EQ(clock->getDirection(), vpiInput);
 }

@@ -31,7 +31,11 @@
 // case, vpiMixedIO ("mixed input-output", vpi_user.h, Annex K). p is an
 // explicit port (vpiExplicitName, 37.14), its port expression {a, e} is its
 // low connection (37.14 detail 4), and as mixed_direction is never
-// instantiated it has no high connection (37.14 detail 10).
+// instantiated it has no high connection (37.14 detail 10). Each identifier
+// of the expression keeps the direction of its own port declaration: every
+// port declaration is reached through the module's vpiIODecl (37.13), so a
+// has an input io decl and e an output one, each with its net as vpiExpr
+// (37.13 detail 2).
 //
 // WHAT IS CHECKED (one fact per test, in source order)
 //
@@ -39,7 +43,7 @@
 //   OneExplicitPortP           one port, p, vpiExplicitName TRUE
 //   PortPIsMixedIO             vpiDirection vpiMixedIO
 //   PortPExpressionIsLowConn   p has a vpiLowConn and no vpiHighConn
-//   PartsKeepTheirDirections   a is an input and e an output (skipped)
+//   PartsKeepTheirDirections   io decl a is an input, e an output, each naming its net
 //
 // WHAT IS NOT CHECKED, AND WHY
 //
@@ -51,8 +55,11 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
 #include <hldb/design.h>
+#include <hldb/io_decl.h>
 #include <hldb/module.h>
+#include <hldb/net.h>
 #include <hldb/port.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/vpi_user.h>
@@ -62,6 +69,7 @@
 #include <sstream>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace hlc {
@@ -116,9 +124,12 @@ class NonAnsiMixedDirectionTest : public Test {
     return oss.str();
   }
 
+  static const hldb::Module *findModule() {
+    return (m_design == nullptr) ? nullptr : findFromSourceFile(m_design->getAllModules());
+  }
+
   static const hldb::Port *findPortP() {
-    if (m_design == nullptr) return nullptr;
-    const hldb::Module *const module = findFromSourceFile(m_design->getAllModules());
+    const hldb::Module *const module = findModule();
     if ((module == nullptr) || (module->getPorts() == nullptr) || (module->getPorts()->size() != 1)) return nullptr;
     return module->getPorts()->front();
   }
@@ -147,11 +158,19 @@ TEST_F(NonAnsiMixedDirectionTest, PortPExpressionIsLowConn) {
 }
 
 TEST_F(NonAnsiMixedDirectionTest, PartsKeepTheirDirections) {
-  // Expected: a keeps the direction of "input a;" and e that of "output e;". Rules that depend on
-  // the direction of one part apply to it, e.g. an assignment to a is illegal (IEEE 1800-2023 6.5)
-  // and e is not a legal specify path source (30.4.1).
-  GTEST_SKIP() << "HLDB keeps one vpiDirection per port (vpiMixedIO for p) and no direction for each "
-                  "identifier of its port expression {a, e} (IEEE 1800-2023 23.2.2.1 Example 7)";
+  // a keeps the direction of "input a;" and e that of "output e;" (23.2.2.1 Example 7), each through
+  // its own io decl (37.13). Its vpiExpr is the net it declares: a ref obj is returned only for a
+  // ref, interface or modport port (37.13 detail 2).
+  const hldb::Module *const module = findModule();
+  ASSERT_NE(module, nullptr);
+  const std::pair<std::string_view, int32_t> expected[] = {{"a", vpiInput}, {"e", vpiOutput}};
+  for (const auto &[name, direction] : expected) {
+    const hldb::IODecl *const iodecl = hldb::findByName<hldb::IODecl>(name, module->getIODecls());
+    ASSERT_NE(iodecl, nullptr) << name;
+    EXPECT_EQ(iodecl->getDirection(), direction) << name;
+    ASSERT_NE(iodecl->getExpr(), nullptr) << name;
+    EXPECT_EQ(iodecl->getExpr(), hldb::findByName<hldb::Net>(name, module->getNets())) << name;
+  }
 }
 }  // namespace hlc
 

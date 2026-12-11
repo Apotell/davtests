@@ -29,9 +29,7 @@
 //     7.4.2); vifs[0] = arr[0] (line 68)
 //   - No errors: the whole file is legal
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - Declarations: HLC leaves InterfaceTypespec::getVirtual() false on virtual interface declarations, and models
-//     vifs[2] with no left bound.
-//   - ClassMember: HLC leaves InterfaceTypespec::getVirtual() false on virtual interface declarations.
+//   - ArrayBounds: HLC models vifs[2] with no left bound.
 // Not checked:
 //   - Run-time values (which instance a virtual interface refers to while simulating)
 //
@@ -250,13 +248,17 @@ class IfVirtualInterfaceTest : public Test {
   }
 };
 
+// IEEE 1800-2023 Sec 25.9, 37.29: v1, v2, v4 and the elements of vifs are virtual interfaces of bus_if.
 TEST_F(IfVirtualInterfaceTest, Declarations) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.9 and 37.29: the HLDB model marks a virtual interface declaration's"
-                  " typespec with InterfaceTypespec::getVirtual(), which HLC leaves false. Sec 7.4.2: [2] means"
-                  " [0:1]; HLC models vifs[2] with no left bound.";
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr) << "module top not found";
   for (const char *const name : {"v1", "v2", "v4", "vifs"}) expectVirtual(top, name, "bus_if", "");
+}
+
+TEST_F(IfVirtualInterfaceTest, ArrayBounds) {
+  GTEST_SKIP() << "IEEE 1800-2023 Sec 7.4.2: [2] means [0:1]; HLC models vifs[2] with no left bound.";
+  const hldb::Module *const top = getTop();
+  ASSERT_NE(top, nullptr) << "module top not found";
   const hldb::Variable *const vifs = getVar(top, "vifs");
   ASSERT_NE(vifs, nullptr);
   ASSERT_NE(vifs->getTypespec(), nullptr);

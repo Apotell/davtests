@@ -27,10 +27,6 @@
 //   - CHK4: task show has the argument v of type 'virtual w_if #(16)'
 //   - The initial block assigns v16 = u16, v8 = u8, v4 = u4 (lines 48-50)
 //   - No errors: the whole file is legal
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - VirtualTypes: HLC leaves InterfaceTypespec::getVirtual() false, and binds v8 (no override, so W = 8) to
-//     the type of w_if with W = 16.
-//   - TaskArgument: HLC leaves InterfaceTypespec::getVirtual() false on virtual interface declarations.
 // Not checked:
 //   - Run-time values
 //

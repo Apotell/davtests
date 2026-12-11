@@ -67,7 +67,6 @@ TEST_F(IfNonAnsiPortTest, ClkIsInputPort) {
 }
 
 TEST_F(IfNonAnsiPortTest, ClkHasInputIODecl) {
-  GTEST_SKIP() << "HLC Gap. Interface ports get no vpiIODecl (Sec 37.6, 37.13); Interface::getIODecls() is null.";
   const hldb::Interface *const iface = getInterface();
   ASSERT_NE(iface, nullptr);
   const hldb::IODecl *const io = hldb::findByName<hldb::IODecl>("clk", iface->getIODecls());
