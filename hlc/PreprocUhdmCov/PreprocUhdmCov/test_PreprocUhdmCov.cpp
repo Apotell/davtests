@@ -1,4 +1,4 @@
-﻿/*
+/*
  Copyright 2020 Apotell
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -28,6 +28,8 @@
 #include <hldb/preproc_macro_definition.h>
 #include <hldb/source_file.h>
 
+#include <string_view>
+
 namespace hlc {
 class PreprocUhdmCovTest : public Test {
  public:
@@ -55,7 +57,7 @@ TEST_F(PreprocUhdmCovTest, PrimAssertSvFlagMacroDefined) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("prim_assert.sv", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("PRIM_ASSERT_SV", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "PRIM_ASSERT_SV", true);
   ASSERT_NE(macro, nullptr) << "PRIM_ASSERT_SV flag macro must be defined in prim_assert.sv";
   EXPECT_TRUE(macro->getTokens() == nullptr || macro->getTokens()->empty())
       << "PRIM_ASSERT_SV is a flag macro; tokens must be null or empty";
@@ -70,7 +72,7 @@ TEST_F(PreprocUhdmCovTest, IncAssertFlagMacroDefined) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("prim_assert.sv", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("INC_ASSERT", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "INC_ASSERT", true);
   ASSERT_NE(macro, nullptr) << "INC_ASSERT flag macro must be defined in prim_assert.sv";
   EXPECT_TRUE(macro->getTokens() == nullptr || macro->getTokens()->empty())
       << "INC_ASSERT is a flag macro; tokens must be null or empty";
@@ -86,7 +88,7 @@ TEST_F(PreprocUhdmCovTest, AssertFunctionLikeMacroDefined) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("prim_assert.sv", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("ASSERT", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "ASSERT", true);
   ASSERT_NE(macro, nullptr) << "ASSERT macro must be defined in prim_assert.sv";
 }
 
@@ -98,7 +100,7 @@ TEST_F(PreprocUhdmCovTest, AssertMacroBodyColumn) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("prim_assert.sv", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("ASSERT", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "ASSERT", true);
   ASSERT_NE(macro, nullptr);
   ASSERT_NE(macro->getTokens(), nullptr);
   ASSERT_FALSE(macro->getTokens()->empty());
@@ -113,7 +115,7 @@ TEST_F(PreprocUhdmCovTest, NMacroDefinedInDut) {
   const hldb::SourceFile *const sf = hldb::findByName<hldb::SourceFile>("dut.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("_N", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "_N", true);
   ASSERT_NE(macro, nullptr) << "_N macro must be defined in dut.sv";
 }
 
@@ -125,10 +127,10 @@ TEST_F(PreprocUhdmCovTest, NMacroDefinedTwiceInDut) {
   ASSERT_NE(m_design->getSourceFiles(), nullptr);
   const hldb::SourceFile *const sf = hldb::findByName<hldb::SourceFile>("dut.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
-  ASSERT_NE(sf->getPreprocMacroDefinitions(), nullptr);
   size_t count = 0;
-  for (const hldb::PreprocMacroDefinition *const md : *sf->getPreprocMacroDefinitions()) {
-    if (md != nullptr && md->getName() == "_N") ++count;
+  for (const hldb::PreprocMacroDefinition *const md :
+       hldb::getPreprocDirectives<hldb::PreprocMacroDefinition>(sf, true)) {
+    if (md->getName() == std::string_view("_N")) ++count;
   }
   EXPECT_EQ(count, 2u) << "_N is legally redefined once (no `undef); both definitions must be recorded";
 }
@@ -142,7 +144,7 @@ TEST_F(PreprocUhdmCovTest, PrimAssertSvHasNoArguments) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("prim_assert.sv", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("PRIM_ASSERT_SV", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "PRIM_ASSERT_SV", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getArguments() == nullptr || macro->getArguments()->empty())
       << "PRIM_ASSERT_SV is a flag macro; getArguments() must be null or empty";
@@ -156,7 +158,7 @@ TEST_F(PreprocUhdmCovTest, IncAssertHasNoArguments) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("prim_assert.sv", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("INC_ASSERT", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "INC_ASSERT", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getArguments() == nullptr || macro->getArguments()->empty())
       << "INC_ASSERT is a flag macro; getArguments() must be null or empty";
@@ -172,7 +174,7 @@ TEST_F(PreprocUhdmCovTest, AssertMacroHasFourArguments) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("prim_assert.sv", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("ASSERT", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "ASSERT", true);
   ASSERT_NE(macro, nullptr);
   ASSERT_NE(macro->getArguments(), nullptr);
   EXPECT_EQ(macro->getArguments()->size(), 4u) << "ASSERT has four formal parameters: __name, __prop, __clk, __rst";
@@ -186,7 +188,7 @@ TEST_F(PreprocUhdmCovTest, AssertMacroHasTokens) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("prim_assert.sv", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("ASSERT", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "ASSERT", true);
   ASSERT_NE(macro, nullptr);
   ASSERT_NE(macro->getTokens(), nullptr);
   EXPECT_FALSE(macro->getTokens()->empty()) << "ASSERT body must have tokens";

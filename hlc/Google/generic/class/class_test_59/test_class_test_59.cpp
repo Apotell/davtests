@@ -45,6 +45,9 @@
 //     extends clause, on lines 15-18;
 //   - it has no property;
 //   - the source file has no `define, no macro usage and no `include;
+//   - the source file records both conditional directives, in source order:
+//     the `ifdef on line 16 testing DEBUGGER, its branch not taken and holding
+//     no nested directive, then the `endif on line 17;
 //   - module test is the only top-level module and declares no class.
 
 #include <hlc/Common/Session.h>
@@ -54,7 +57,9 @@
 #include <hldb/Utils.h>
 #include <hldb/class_defn.h>
 #include <hldb/design.h>
+#include <hldb/hldb_vpi_user.h>
 #include <hldb/module.h>
+#include <hldb/preproc_macro_condition.h>
 #include <hldb/source_file.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/unit.h>
@@ -130,6 +135,29 @@ TEST_F(ClassTest59Test, SourceFileHasNoMacroDefinitionOrUse) {
   EXPECT_TRUE(isEmpty(sourceFile->getPreprocMacroInstances()))
       << "Sec 22.6: the identifier after `ifdef is tested, not substituted";
   EXPECT_TRUE(isEmpty(sourceFile->getIncludes()));
+}
+
+// Sec 22.6: the conditional directives themselves, in source order. Their
+// order is what the standard defines, so they are checked by position.
+TEST_F(ClassTest59Test, SourceFileRecordsConditionalDirectives) {
+  const hldb::SourceFile *const sourceFile = getSourceFile();
+  ASSERT_NE(sourceFile, nullptr);
+  const hldb::PreprocMacroConditionCollection *const conditions = sourceFile->getPreprocMacroConditions();
+  ASSERT_NE(conditions, nullptr);
+  ASSERT_EQ(conditions->size(), 2u) << "one `ifdef and one `endif";
+
+  const hldb::PreprocMacroCondition *const ifdef = conditions->at(0);
+  EXPECT_EQ(ifdef->getType(), vpiPMCIfdef);
+  EXPECT_EQ(ifdef->getName(), std::string_view("DEBUGGER"));
+  EXPECT_EQ(ifdef->getStartLine(), 16u);
+  EXPECT_FALSE(ifdef->getTaken()) << "DEBUGGER is not defined";
+  EXPECT_TRUE(isEmpty(ifdef->getPreprocMacroConditions())) << "the `ifdef group is empty";
+
+  const hldb::PreprocMacroCondition *const endif = conditions->at(1);
+  EXPECT_EQ(endif->getType(), vpiPMCEndif);
+  EXPECT_TRUE(endif->getName().empty()) << "`endif tests no identifier";
+  EXPECT_EQ(endif->getStartLine(), 17u);
+  EXPECT_FALSE(endif->getTaken()) << "`endif opens no text";
 }
 
 TEST_F(ClassTest59Test, ModuleTestIsTopLevel) {

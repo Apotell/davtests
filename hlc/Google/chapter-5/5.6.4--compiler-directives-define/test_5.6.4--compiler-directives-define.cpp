@@ -34,12 +34,16 @@
 //   module d();
 //   endmodule
 //
-// UHDM: SourceFile records exactly 4 PreprocMacroDefinition entries, in the
-// order the preprocessor encountered them:
-//   [0] name:"XXX", has body tokens  (`define XXX 1)
-//   [1] name:"XXX", no body tokens   (`undef XXX -- no body)
-//   [2] name:"YYY", has body tokens  (`define YYY 0)
-//   [3] name:""  , no body tokens    (`undefineall -- no name)
+// HLDB: every macro directive of the file is recorded, taken or not, in the
+// branch it is written in: a directive written in a conditional branch is held
+// by the PreprocMacroCondition opening that branch, one written outside any
+// branch by the SourceFile. Each carries whether it is in compiled text
+// (getTaken()). The source has 6 (lines 16, 19, 21, 25, 27, 30); 4 of them are
+// in compiled text, in this order:
+//   [0] name:"XXX", has body tokens  (`define XXX 1, line 16)
+//   [1] name:"XXX", no body tokens   (`undef XXX, line 19 -- no body)
+//   [2] name:"YYY", has body tokens  (`define YYY 0, line 25)
+//   [3] name:""  , no body tokens    (`undefineall, line 30 -- no name)
 //
 // Distinguishing the three directive kinds via getTokens():
 //   `define      -- name is non-empty AND getTokens() != nullptr
@@ -52,9 +56,14 @@
 
 #include <hldb/Utils.h>
 #include <hldb/design.h>
+#include <hldb/hldb_vpi_user.h>
 #include <hldb/module.h>
+#include <hldb/preproc_macro_condition.h>
 #include <hldb/preproc_macro_definition.h>
 #include <hldb/source_file.h>
+
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -65,15 +74,17 @@ class CompilerDirectivesDefine : public Test {
 };
 
 static const hldb::SourceFile *getSourceFile(const hldb::Design *d) {
-  if (!d->getSourceFiles() || d->getSourceFiles()->empty()) return nullptr;
-  return (*d->getSourceFiles())[0];
+  return hldb::findByName<hldb::SourceFile>("5.6.4--compiler-directives-define.sv", d->getSourceFiles());
+}
+
+// The macro directives in compiled text, in source order (Sec 22.6).
+static std::vector<const hldb::PreprocMacroDefinition *> getTakenMacros(const hldb::Design *d) {
+  return hldb::getPreprocDirectives<hldb::PreprocMacroDefinition>(getSourceFile(d), true);
 }
 
 static const hldb::PreprocMacroDefinition *getMacro(const hldb::Design *d, std::size_t idx) {
-  const hldb::SourceFile *const sf = getSourceFile(d);
-  if (!sf || !sf->getPreprocMacroDefinitions()) return nullptr;
-  if (sf->getPreprocMacroDefinitions()->size() <= idx) return nullptr;
-  return (*sf->getPreprocMacroDefinitions())[idx];
+  const std::vector<const hldb::PreprocMacroDefinition *> macros = getTakenMacros(d);
+  return (idx < macros.size()) ? macros[idx] : nullptr;
 }
 
 // ---------------------------------------------------------------------------
@@ -84,15 +95,66 @@ TEST_F(CompilerDirectivesDefine, ModuleExists) {
 }
 
 // ---------------------------------------------------------------------------
-// SourceFile records exactly 4 preprocessor macro events
+// 4 of the 6 macro directives are in compiled text
 // ---------------------------------------------------------------------------
 TEST_F(CompilerDirectivesDefine, FourMacroEventsRecorded) {
   const hldb::SourceFile *const sf = getSourceFile(m_design);
   ASSERT_NE(sf, nullptr);
-  ASSERT_NE(sf->getPreprocMacroDefinitions(), nullptr);
-  EXPECT_EQ(sf->getPreprocMacroDefinitions()->size(), 4u)
-      << "expected 4 macro events (`define XXX, `undef XXX, `define YYY, "
-         "`undefineall); skipped branches should not appear";
+  EXPECT_EQ(getTakenMacros(m_design).size(), 4u)
+      << "expected 4 macro events in compiled text (`define XXX, `undef XXX, `define YYY, `undefineall)";
+  EXPECT_EQ(hldb::getPreprocDirectives<hldb::PreprocMacroDefinition>(sf).size(), 6u)
+      << "the 2 `define XXX 0 of the skipped branches are recorded too, untaken";
+}
+
+// Sec 22.6: the directives outside any branch are the file's; those written in
+// a branch are held by the condition opening it.
+TEST_F(CompilerDirectivesDefine, MacroDirectivesAreNestedInTheirBranch) {
+  const hldb::SourceFile *const sf = getSourceFile(m_design);
+  ASSERT_NE(sf, nullptr);
+
+  const hldb::PreprocMacroDefinitionCollection *const outer = sf->getPreprocMacroDefinitions();
+  ASSERT_NE(outer, nullptr);
+  ASSERT_EQ(outer->size(), 2u) << "`define XXX 1 (line 16) and `undefineall (line 30)";
+  EXPECT_EQ(outer->at(0)->getStartLine(), 16u);
+  EXPECT_TRUE(outer->at(0)->getTaken());
+  EXPECT_EQ(outer->at(1)->getStartLine(), 30u);
+  EXPECT_TRUE(outer->at(1)->getTaken());
+
+  // Conditions in source order: `ifdef XXX, `elsif YYY, `endif, `ifndef YYY, `else, `endif.
+  const hldb::PreprocMacroConditionCollection *const conditions = sf->getPreprocMacroConditions();
+  ASSERT_NE(conditions, nullptr);
+  ASSERT_EQ(conditions->size(), 6u);
+
+  struct Expected final {
+    int32_t m_type;
+    uint32_t m_line;
+    bool m_taken;
+    uint32_t m_macroLine;  // the one macro directive in the branch, 0 for none
+    bool m_macroTaken;
+  };
+  const Expected expected[] = {
+      {vpiPMCIfdef, 18, true, 19, true},     // `ifdef XXX: XXX is defined
+      {vpiPMCElsif, 20, false, 21, false},   // `elsif YYY: a previous branch was taken
+      {vpiPMCEndif, 22, false, 0, false},
+      {vpiPMCIfndef, 24, true, 25, true},    // `ifndef YYY: YYY is not defined
+      {vpiPMCElse, 26, false, 27, false},    // `else: the `ifndef branch was taken
+      {vpiPMCEndif, 28, false, 0, false},
+  };
+  for (size_t i = 0; i < 6; ++i) {
+    const hldb::PreprocMacroCondition *const condition = conditions->at(i);
+    EXPECT_EQ(condition->getType(), expected[i].m_type) << "condition " << i;
+    EXPECT_EQ(condition->getStartLine(), expected[i].m_line) << "condition " << i;
+    EXPECT_EQ(condition->getTaken(), expected[i].m_taken) << "condition " << i;
+    const hldb::PreprocMacroDefinitionCollection *const macros = condition->getPreprocMacroDefinitions();
+    if (expected[i].m_macroLine == 0) {
+      EXPECT_TRUE((macros == nullptr) || macros->empty()) << "condition " << i;
+      continue;
+    }
+    ASSERT_NE(macros, nullptr) << "condition " << i;
+    ASSERT_EQ(macros->size(), 1u) << "condition " << i;
+    EXPECT_EQ(macros->at(0)->getStartLine(), expected[i].m_macroLine) << "condition " << i;
+    EXPECT_EQ(macros->at(0)->getTaken(), expected[i].m_macroTaken) << "condition " << i;
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -101,7 +163,7 @@ TEST_F(CompilerDirectivesDefine, FourMacroEventsRecorded) {
 TEST_F(CompilerDirectivesDefine, FirstEventIsDefineXXX) {
   const hldb::PreprocMacroDefinition *const m = getMacro(m_design, 0);
   ASSERT_NE(m, nullptr);
-  EXPECT_EQ(m->getName(), "XXX");
+  EXPECT_EQ(m->getName(), std::string_view("XXX"));
   EXPECT_NE(m->getTokens(), nullptr) << "`define has a body, so getTokens() should be non-null";
 }
 
@@ -111,7 +173,7 @@ TEST_F(CompilerDirectivesDefine, FirstEventIsDefineXXX) {
 TEST_F(CompilerDirectivesDefine, SecondEventIsUndefXXX) {
   const hldb::PreprocMacroDefinition *const m = getMacro(m_design, 1);
   ASSERT_NE(m, nullptr);
-  EXPECT_EQ(m->getName(), "XXX");
+  EXPECT_EQ(m->getName(), std::string_view("XXX"));
   EXPECT_TRUE(m->getTokens() == nullptr || m->getTokens()->empty())
       << "`undef has no body, so getTokens() should be null or empty";
 }
@@ -124,7 +186,7 @@ TEST_F(CompilerDirectivesDefine, SecondEventIsUndefXXX) {
 TEST_F(CompilerDirectivesDefine, ThirdEventIsDefineYYY) {
   const hldb::PreprocMacroDefinition *const m = getMacro(m_design, 2);
   ASSERT_NE(m, nullptr);
-  EXPECT_EQ(m->getName(), "YYY");
+  EXPECT_EQ(m->getName(), std::string_view("YYY"));
   EXPECT_NE(m->getTokens(), nullptr) << "`define has a body, so getTokens() should be non-null";
 }
 

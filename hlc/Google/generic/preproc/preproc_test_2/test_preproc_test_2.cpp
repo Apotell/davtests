@@ -59,19 +59,20 @@ TEST_F(PreprocIncludeTest, SuccessMacroDefinedInInclude) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("preproc_test_2.svh", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SUCCESS", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "SUCCESS", true);
   ASSERT_NE(macro, nullptr) << "SUCCESS must be defined inside preproc_test_2.svh";
 }
 
 // LRM 22.6: `ifndef SANITY -- SANITY is not yet defined, so it gets defined
-// here as a flag macro on the main source file.
+// here as a flag macro of the main source file. The `define is written in the
+// branch `ifndef SANITY opens, so that condition holds it; it is in compiled text.
 TEST_F(PreprocIncludeTest, SanityMacroDefinedInMainFile) {
   ASSERT_NE(m_design->getSourceFiles(), nullptr);
   const hldb::SourceFile *const sf =
       hldb::findByName<hldb::SourceFile>("preproc_test_2.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SANITY", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SANITY", true);
   ASSERT_NE(macro, nullptr) << "SANITY must be defined in the main source file";
 }
 
@@ -83,7 +84,7 @@ TEST_F(PreprocIncludeTest, SuccessNotRedefinedInMainFile) {
       hldb::findByName<hldb::SourceFile>("preproc_test_2.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SUCCESS", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SUCCESS", true);
   EXPECT_EQ(macro, nullptr) << "SUCCESS belongs to the included file, not to the main source file";
 }
 
@@ -102,7 +103,7 @@ TEST_F(PreprocIncludeTest, SuccessMacroHasNoArguments) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("preproc_test_2.svh", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SUCCESS", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "SUCCESS", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_EQ(macro->getArguments(), nullptr) << "SUCCESS is a flag macro with no argument list";
 }
@@ -115,7 +116,7 @@ TEST_F(PreprocIncludeTest, SuccessMacroHasNoTokens) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("preproc_test_2.svh", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SUCCESS", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "SUCCESS", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getTokens() == nullptr || macro->getTokens()->empty())
       << "SUCCESS is a flag macro with no replacement body";
@@ -129,7 +130,7 @@ TEST_F(PreprocIncludeTest, SanityMacroHasNoArguments) {
       hldb::findByName<hldb::SourceFile>("preproc_test_2.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SANITY", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SANITY", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_EQ(macro->getArguments(), nullptr) << "SANITY is a flag macro with no argument list";
 }
@@ -140,7 +141,7 @@ TEST_F(PreprocIncludeTest, SanityMacroHasNoTokens) {
       hldb::findByName<hldb::SourceFile>("preproc_test_2.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SANITY", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SANITY", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getTokens() == nullptr || macro->getTokens()->empty())
       << "SANITY is a flag macro with no replacement body";

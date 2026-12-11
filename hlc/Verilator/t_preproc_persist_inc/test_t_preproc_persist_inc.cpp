@@ -45,7 +45,7 @@ TEST_F(PreprocPersistIncTest, CommonGuardDefined) {
       hldb::findByName<hldb::SourceFile>("t_preproc_persist_inc.v", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("COMMON_GUARD", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "COMMON_GUARD", true);
   ASSERT_NE(macro, nullptr) << "COMMON_GUARD include-guard macro must be defined";
 }
 
@@ -61,7 +61,7 @@ TEST_F(PreprocPersistIncTest, CommonGuardHasNoArguments) {
       hldb::findByName<hldb::SourceFile>("t_preproc_persist_inc.v", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("COMMON_GUARD", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "COMMON_GUARD", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_EQ(macro->getArguments(), nullptr) << "COMMON_GUARD is an object-like macro with no argument list";
 }
@@ -72,7 +72,7 @@ TEST_F(PreprocPersistIncTest, CommonGuardHasTokens) {
       hldb::findByName<hldb::SourceFile>("t_preproc_persist_inc.v", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("COMMON_GUARD", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "COMMON_GUARD", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_NE(macro->getTokens(), nullptr) << "COMMON_GUARD has a body token (1)";
 }

@@ -45,7 +45,7 @@ TEST_F(PreprocConditionalTest, SanityMacroDefined) {
       hldb::findByName<hldb::SourceFile>("preproc_test_4.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SANITY", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SANITY", true);
   ASSERT_NE(macro, nullptr) << "SANITY must be defined (else branch of `ifdef INSANITY)";
 }
 
@@ -56,7 +56,7 @@ TEST_F(PreprocConditionalTest, SanityMacroHasReplacementText) {
       hldb::findByName<hldb::SourceFile>("preproc_test_4.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SANITY", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SANITY", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_NE(macro->getTokens(), nullptr) << "macro must have non-null body tokens";
 }
@@ -69,7 +69,7 @@ TEST_F(PreprocConditionalTest, InsanityNotDefined) {
       hldb::findByName<hldb::SourceFile>("preproc_test_4.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("INSANITY", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "INSANITY", true);
   EXPECT_EQ(macro, nullptr) << "INSANITY must not be defined; the ifdef branch was not taken";
 }
 
@@ -80,7 +80,7 @@ TEST_F(PreprocConditionalTest, SanityMacroHasNoArguments) {
       hldb::findByName<hldb::SourceFile>("preproc_test_4.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SANITY", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SANITY", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getArguments() == nullptr || macro->getArguments()->empty());
 }
@@ -92,7 +92,7 @@ TEST_F(PreprocConditionalTest, SanityMacroHasTokens) {
       hldb::findByName<hldb::SourceFile>("preproc_test_4.sv", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("SANITY", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SANITY", true);
   ASSERT_NE(macro, nullptr);
   ASSERT_NE(macro->getTokens(), nullptr);
   EXPECT_GT(macro->getTokens()->size(), 0u);

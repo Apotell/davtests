@@ -30,8 +30,10 @@
 // Key behaviors tested:
 //   1. Design carries at least 5 top-level SourceFile entries.
 //   2. top.v direct macro definitions and includes.
-//   3. my_incl.vh records `line 200 "fake.sv" 0 as a directive; no SourceFile is created
-//      for fake.sv (22.12: `line includes nothing).
+//   3. my_incl.vh records `line 200 "fake.sv" 0 as a directive, held by the `ifndef guard
+//      whose branch it is written in; no SourceFile is created for fake.sv (22.12: `line
+//      includes nothing). A directive written in a conditional branch is held by the
+//      PreprocMacroCondition opening that branch (22.6), at any depth.
 //   4. my_incl.vh carries the guard _my_incl_vh_ plus 8 macro definitions reported as
 //      fake.sv at the remapped lines: M, INCLUSION_FILES, xyz, single, MACRO1, msg,
 //      WB_DUT_U_ASSIGN, DUT_PATH.
@@ -55,6 +57,7 @@
 #include <hldb/source_file.h>
 
 #include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -77,129 +80,113 @@ static const hldb::SourceFile *findTopLevelSF(const hldb::Design *d, std::string
   return nullptr;
 }
 
-// Forward declarations for helpers used by findChildSF below.
-static const hldb::SourceFile *findSFInMacroItemsDirect(const hldb::AnyCollection *items, std::string_view needle);
+// A directive written in a conditional branch is held by the PreprocMacroCondition opening that
+// branch, not by the file (22.6); hldb::getPreprocDirectives() collects them at any depth. The
+// helpers below that look for definitions and instances keep those in compiled text only
+// (taken); the conditions themselves are found whether their branch is taken or not.
 
-// Find a direct child SourceFile (one level deep) whose name contains needle.
-// Searches both direct includes and SourceFiles that appear as items inside
-// macro instance expansions (including those nested inside other macro instances).
-static const hldb::SourceFile *findChildSF(const hldb::SourceFile *sf, std::string_view needle) {
-  if (sf == nullptr) return nullptr;
-  if (sf->getIncludes() != nullptr) {
-    for (const hldb::SourceFile *const inc : *sf->getIncludes()) {
-      if (inc != nullptr && inc->getName().find(needle) != std::string_view::npos) return inc;
-    }
-  }
-  if (sf->getPreprocMacroInstances() != nullptr) {
-    for (const hldb::PreprocMacroInstance *const mi : *sf->getPreprocMacroInstances()) {
-      const hldb::SourceFile *const found = findSFInMacroItemsDirect(mi->getItems(), needle);
+static const hldb::SourceFile *findSFInMacroItems(const hldb::AnyCollection *items, std::string_view needle,
+                                                  bool recursive);
+
+// Search the files included by a scope (a SourceFile or a PreprocMacroCondition), at any depth of
+// conditional compilation, then the expansions of its macro instances. With recursive, also
+// search inside each included file.
+template <typename S>
+static const hldb::SourceFile *findSFInScope(const S *scope, std::string_view needle, bool recursive) {
+  if (scope == nullptr) return nullptr;
+  for (const hldb::SourceFile *const inc : hldb::getPreprocDirectives<hldb::SourceFile>(scope)) {
+    if (inc->getName().find(needle) != std::string_view::npos) return inc;
+    if (recursive) {
+      const hldb::SourceFile *const found = findSFInScope(inc, needle, recursive);
       if (found != nullptr) return found;
     }
+  }
+  for (const hldb::PreprocMacroInstance *const mi : hldb::getPreprocDirectives<hldb::PreprocMacroInstance>(scope)) {
+    const hldb::SourceFile *const found = findSFInMacroItems(mi->getItems(), needle, recursive);
+    if (found != nullptr) return found;
   }
   return nullptr;
 }
 
-// Forward declaration: findSFRecursive and findSFInMacroItems are mutually recursive.
-static const hldb::SourceFile *findSFRecursive(const hldb::SourceFile *sf, std::string_view needle);
-
-// Search items for a SourceFile whose name contains needle, without descending into the
-// found SourceFile's own children. Recurses through nested PreprocMacroInstance items.
-// Used by findChildSF to preserve its one-level-deep semantics.
-static const hldb::SourceFile *findSFInMacroItemsDirect(const hldb::AnyCollection *items, std::string_view needle) {
+// Search the items of a macro expansion for a SourceFile whose name contains needle, through
+// nested macro instances and conditions.
+static const hldb::SourceFile *findSFInMacroItems(const hldb::AnyCollection *items, std::string_view needle,
+                                                  bool recursive) {
   if (items == nullptr) return nullptr;
   for (const hldb::Any *const item : *items) {
     if (item == nullptr) continue;
+    const hldb::SourceFile *found = nullptr;
     const hldb::SourceFile *const sf = any_cast<hldb::SourceFile>(item);
-    if (sf != nullptr && sf->getName().find(needle) != std::string_view::npos) return sf;
     const hldb::PreprocMacroInstance *const mi = any_cast<hldb::PreprocMacroInstance>(item);
-    if (mi != nullptr) {
-      const hldb::SourceFile *const found = findSFInMacroItemsDirect(mi->getItems(), needle);
-      if (found != nullptr) return found;
-    }
-  }
-  return nullptr;
-}
-
-// Search an AnyCollection of macro instance items for a SourceFile matching needle.
-// Descends into nested PreprocMacroInstance items as well.
-static const hldb::SourceFile *findSFInMacroItems(const hldb::AnyCollection *items, std::string_view needle) {
-  if (items == nullptr) return nullptr;
-  for (const hldb::Any *const item : *items) {
-    if (item == nullptr) continue;
-    const hldb::SourceFile *const sf = any_cast<hldb::SourceFile>(item);
+    const hldb::PreprocMacroCondition *const cond = any_cast<hldb::PreprocMacroCondition>(item);
     if (sf != nullptr) {
-      const hldb::SourceFile *const found = findSFRecursive(sf, needle);
-      if (found != nullptr) return found;
+      if (sf->getName().find(needle) != std::string_view::npos) return sf;
+      if (recursive) found = findSFInScope(sf, needle, recursive);
+    } else if (mi != nullptr) {
+      found = findSFInMacroItems(mi->getItems(), needle, recursive);
+    } else if (cond != nullptr) {
+      found = findSFInScope(cond, needle, recursive);
     }
-    const hldb::PreprocMacroInstance *const mi = any_cast<hldb::PreprocMacroInstance>(item);
-    if (mi != nullptr) {
-      const hldb::SourceFile *const found = findSFInMacroItems(mi->getItems(), needle);
-      if (found != nullptr) return found;
-    }
+    if (found != nullptr) return found;
   }
   return nullptr;
 }
 
-// Recursively search the include tree rooted at sf for a SourceFile whose name contains needle.
-// Also walks the items of each PreprocMacroInstance to find includes inside macro expansions.
+// Find a SourceFile included by sf (directly, or through a macro expansion) whose name contains
+// needle, without descending into the included files.
+static const hldb::SourceFile *findChildSF(const hldb::SourceFile *sf, std::string_view needle) {
+  return findSFInScope(sf, needle, false);
+}
+
+// Search the include tree rooted at sf (sf included) for a SourceFile whose name contains needle.
 static const hldb::SourceFile *findSFRecursive(const hldb::SourceFile *sf, std::string_view needle) {
   if (sf == nullptr) return nullptr;
   if (sf->getName().find(needle) != std::string_view::npos) return sf;
-  if (sf->getIncludes() != nullptr) {
-    for (const hldb::SourceFile *const inc : *sf->getIncludes()) {
-      const hldb::SourceFile *const found = findSFRecursive(inc, needle);
-      if (found != nullptr) return found;
-    }
-  }
-  if (sf->getPreprocMacroInstances() != nullptr) {
-    for (const hldb::PreprocMacroInstance *const mi : *sf->getPreprocMacroInstances()) {
-      const hldb::SourceFile *const found = findSFInMacroItems(mi->getItems(), needle);
-      if (found != nullptr) return found;
-    }
-  }
-  return nullptr;
+  return findSFInScope(sf, needle, true);
 }
 
-// Find a PreprocMacroDefinition by exact name within a SourceFile.
+// Find a PreprocMacroDefinition in compiled text by exact name within a SourceFile.
 static const hldb::PreprocMacroDefinition *findMacroDef(const hldb::SourceFile *sf, std::string_view name) {
-  if (sf == nullptr || sf->getPreprocMacroDefinitions() == nullptr) return nullptr;
-  for (const hldb::PreprocMacroDefinition *const md : *sf->getPreprocMacroDefinitions()) {
-    if (md != nullptr && md->getName() == name) return md;
+  if (sf == nullptr) return nullptr;
+  for (const hldb::PreprocMacroDefinition *const md :
+       hldb::getPreprocDirectives<hldb::PreprocMacroDefinition>(sf, true)) {
+    if (md->getName() == name) return md;
   }
   return nullptr;
 }
 
-// Count PreprocMacroDefinition entries with a given exact name in a SourceFile.
+// Count the PreprocMacroDefinition entries in compiled text with a given exact name in a SourceFile.
 static size_t countMacroDefs(const hldb::SourceFile *sf, std::string_view name) {
-  if (sf == nullptr || sf->getPreprocMacroDefinitions() == nullptr) return 0u;
+  if (sf == nullptr) return 0u;
   size_t n = 0u;
-  for (const hldb::PreprocMacroDefinition *const md : *sf->getPreprocMacroDefinitions()) {
-    if (md != nullptr && md->getName() == name) ++n;
+  for (const hldb::PreprocMacroDefinition *const md :
+       hldb::getPreprocDirectives<hldb::PreprocMacroDefinition>(sf, true)) {
+    if (md->getName() == name) ++n;
   }
   return n;
 }
 
-// Total PreprocMacroDefinition entry count in a SourceFile.
+// Count the PreprocMacroDefinition entries in compiled text in a SourceFile.
 static size_t macroDefCount(const hldb::SourceFile *sf) {
-  if (sf == nullptr || sf->getPreprocMacroDefinitions() == nullptr) return 0u;
-  return sf->getPreprocMacroDefinitions()->size();
+  if (sf == nullptr) return 0u;
+  return hldb::getPreprocDirectives<hldb::PreprocMacroDefinition>(sf, true).size();
 }
 
-// Find a PreprocMacroInstance by exact name within a SourceFile.
+// Find a PreprocMacroInstance in compiled text by exact name within a SourceFile.
 static const hldb::PreprocMacroInstance *findMacroInst(const hldb::SourceFile *sf, std::string_view name) {
-  if (sf == nullptr || sf->getPreprocMacroInstances() == nullptr) return nullptr;
-  for (const hldb::PreprocMacroInstance *const mi : *sf->getPreprocMacroInstances()) {
-    if (mi != nullptr && mi->getName() == name) return mi;
+  if (sf == nullptr) return nullptr;
+  for (const hldb::PreprocMacroInstance *const mi : hldb::getPreprocDirectives<hldb::PreprocMacroInstance>(sf, true)) {
+    if (mi->getName() == name) return mi;
   }
   return nullptr;
 }
 
-// Count PreprocMacroInstance entries with a given exact name in a SourceFile.
+// Count the PreprocMacroInstance entries in compiled text with a given exact name in a SourceFile.
 static size_t countMacroInsts(const hldb::SourceFile *sf, std::string_view name) {
-  if (sf == nullptr || sf->getPreprocMacroInstances() == nullptr) return 0u;
+  if (sf == nullptr) return 0u;
   size_t n = 0u;
-  for (const hldb::PreprocMacroInstance *const mi : *sf->getPreprocMacroInstances()) {
-    if (mi != nullptr && mi->getName() == name) ++n;
+  for (const hldb::PreprocMacroInstance *const mi : hldb::getPreprocDirectives<hldb::PreprocMacroInstance>(sf, true)) {
+    if (mi->getName() == name) ++n;
   }
   return n;
 }
@@ -219,26 +206,31 @@ static const hldb::SourceFile *getModeVh(const hldb::Design *d) {
   return findSFRecursive(sf, "mode.vh");
 }
 
-// Count PreprocMacroCondition items inside a PreprocMacroInstance's item collection.
-static size_t countConditions(const hldb::PreprocMacroInstance *mi) {
-  if (mi == nullptr) return 0u;
-  const hldb::AnyCollection *const items = mi->getItems();
-  if (items == nullptr) return 0u;
-  size_t n = 0u;
-  for (const hldb::Any *const item : *items) {
-    if (any_cast<hldb::PreprocMacroCondition>(item) != nullptr) ++n;
+// The PreprocMacroConditions of a macro expansion, at any depth of conditional compilation: an
+// item of the expansion, or held by one (a condition nested in the branch another one opens),
+// taken or not.
+static std::vector<const hldb::PreprocMacroCondition *> getConditions(const hldb::PreprocMacroInstance *mi) {
+  std::vector<const hldb::PreprocMacroCondition *> result;
+  if ((mi == nullptr) || (mi->getItems() == nullptr)) return result;
+  for (const hldb::Any *const item : *mi->getItems()) {
+    const hldb::PreprocMacroCondition *const cond = any_cast<hldb::PreprocMacroCondition>(item);
+    if (cond == nullptr) continue;
+    result.emplace_back(cond);
+    for (const hldb::PreprocMacroCondition *const nested :
+         hldb::getPreprocDirectives<hldb::PreprocMacroCondition>(cond)) {
+      result.emplace_back(nested);
+    }
   }
-  return n;
+  return result;
 }
 
-// Find a PreprocMacroCondition by exact macro name inside a PreprocMacroInstance.
+// Count the PreprocMacroConditions of a macro expansion (see getConditions()).
+static size_t countConditions(const hldb::PreprocMacroInstance *mi) { return getConditions(mi).size(); }
+
+// Find a PreprocMacroCondition of a macro expansion by exact macro name (see getConditions()).
 static const hldb::PreprocMacroCondition *findCondition(const hldb::PreprocMacroInstance *mi, std::string_view name) {
-  if (mi == nullptr) return nullptr;
-  const hldb::AnyCollection *const items = mi->getItems();
-  if (items == nullptr) return nullptr;
-  for (const hldb::Any *const item : *items) {
-    const hldb::PreprocMacroCondition *const cond = any_cast<hldb::PreprocMacroCondition>(item);
-    if (cond != nullptr && cond->getName() == name) return cond;
+  for (const hldb::PreprocMacroCondition *const cond : getConditions(mi)) {
+    if (cond->getName() == name) return cond;
   }
   return nullptr;
 }
@@ -258,12 +250,13 @@ static const hldb::Identifier *findArg(const hldb::IdentifierCollection *args, s
   return nullptr;
 }
 
-// Return the n-th PreprocMacroInstance (0-based) with the given name in a SourceFile.
+// Return the n-th PreprocMacroInstance (0-based) in compiled text with the given name in a
+// SourceFile, in source order.
 static const hldb::PreprocMacroInstance *nthMacroInst(const hldb::SourceFile *sf, std::string_view name, size_t n) {
-  if (sf == nullptr || sf->getPreprocMacroInstances() == nullptr) return nullptr;
+  if (sf == nullptr) return nullptr;
   size_t idx = 0u;
-  for (const hldb::PreprocMacroInstance *const mi : *sf->getPreprocMacroInstances()) {
-    if (mi != nullptr && mi->getName() == name) {
+  for (const hldb::PreprocMacroInstance *const mi : hldb::getPreprocDirectives<hldb::PreprocMacroInstance>(sf, true)) {
+    if (mi->getName() == name) {
       if (idx == n) return mi;
       ++idx;
     }
@@ -474,13 +467,23 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, MyInclVhDefinesGuard) {
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, MyInclVhRecordsLineDirective) {
   // 22.12: `line 200 "fake.sv" 0 (my_incl.vh line 6) is recorded as a directive
-  // of my_incl.vh; no SourceFile is created for fake.sv.
+  // of my_incl.vh; no SourceFile is created for fake.sv. It is written in the
+  // branch `ifndef _my_incl_vh_ (line 4) opens, so that condition holds it (22.6).
   const hldb::SourceFile *const myIncl = getMyInclVh(m_design);
   ASSERT_NE(myIncl, nullptr);
   EXPECT_EQ(findSFRecursive(myIncl, "fake.sv"), nullptr) << "`line must not create a SourceFile";
-  ASSERT_NE(myIncl->getDirectives(), nullptr);
-  ASSERT_EQ(myIncl->getDirectives()->size(), 1u);
-  const hldb::GenericDirective *const gd = any_cast<hldb::GenericDirective>(myIncl->getDirectives()->front());
+  EXPECT_TRUE((myIncl->getDirectives() == nullptr) || myIncl->getDirectives()->empty())
+      << "no directive is written outside the guard";
+  const hldb::PreprocMacroConditionCollection *const conditions = myIncl->getPreprocMacroConditions();
+  ASSERT_NE(conditions, nullptr);
+  ASSERT_EQ(conditions->size(), 2u) << "`ifndef _my_incl_vh_ (line 4) and its `endif (line 30)";
+  const hldb::PreprocMacroCondition *const guard = conditions->front();
+  EXPECT_EQ(guard->getType(), vpiPMCIfndef);
+  EXPECT_EQ(guard->getName(), std::string_view("_my_incl_vh_"));
+  EXPECT_TRUE(guard->getTaken()) << "_my_incl_vh_ is not defined when top.v includes my_incl.vh";
+  ASSERT_NE(guard->getDirectives(), nullptr);
+  ASSERT_EQ(guard->getDirectives()->size(), 1u);
+  const hldb::GenericDirective *const gd = any_cast<hldb::GenericDirective>(guard->getDirectives()->front());
   ASSERT_NE(gd, nullptr);
   EXPECT_EQ(gd->getDirectiveType(), vpiDirectiveTypeLine);
   EXPECT_EQ(gd->getStartLine(), 6u);
@@ -955,10 +958,10 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, WB_DUT_U_ASSIGNInstDefinitionStartLineIs2
 //     `endif
 //   `endif
 //
-// When BLOB is expanded in top.v (line 22) three PreprocMacroCondition
-// objects are created: one for `ifdef N, one for `ifdef M1, one for
-// `elsif M2. The `else and `endif directives produce no condition objects
-// because they carry no macro name.
+// When BLOB is expanded in top.v (line 22) each of the six conditional
+// directives is a PreprocMacroCondition, taken or not. The outer `ifdef N and
+// its `endif are items of the expansion; the four inner ones are held by the
+// `ifdef N condition, since they are written in the branch it opens.
 // ---------------------------------------------------------------------------
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, BlobInstHasItems) {

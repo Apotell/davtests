@@ -127,7 +127,7 @@ TEST_F(UnitSimpleIncludeAndMacrosTest, MyInclVhGuardDefined) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("my_incl.vh", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("_my_incl_vh_", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "_my_incl_vh_", true);
   EXPECT_NE(macro, nullptr) << "_my_incl_vh_ include guard must be defined in my_incl.vh";
 }
 
@@ -137,7 +137,7 @@ TEST_F(UnitSimpleIncludeAndMacrosTest, NMacroDefinedInTopV) {
   const hldb::SourceFile *const sf = hldb::findByName<hldb::SourceFile>("top.v", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("N", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "N", true);
   ASSERT_NE(macro, nullptr) << "N must be defined in top.v";
   ASSERT_NE(macro->getTokens(), nullptr);
   ASSERT_FALSE(macro->getTokens()->empty());
@@ -151,7 +151,7 @@ TEST_F(UnitSimpleIncludeAndMacrosTest, NMacroHasNoArguments) {
   const hldb::SourceFile *const sf = hldb::findByName<hldb::SourceFile>("top.v", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("N", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "N", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getArguments() == nullptr || macro->getArguments()->empty())
       << "N is object-like; getArguments() must be null or empty";
@@ -162,7 +162,7 @@ TEST_F(UnitSimpleIncludeAndMacrosTest, NMacroHasOneToken) {
   const hldb::SourceFile *const sf = hldb::findByName<hldb::SourceFile>("top.v", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("N", sf->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "N", true);
   ASSERT_NE(macro, nullptr);
   ASSERT_NE(macro->getTokens(), nullptr);
   EXPECT_FALSE(macro->getTokens()->empty()) << "N body must have at least one token (4)";

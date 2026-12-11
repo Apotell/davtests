@@ -1,4 +1,4 @@
-﻿/*
+/*
  Copyright 2020 Apotell
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -60,7 +60,7 @@ TEST_F(PreprocTestTest, BpCommonMeIfGuardDefined) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("bp_common_me_if.vh", sf->getIncludes());
   ASSERT_NE(inc, nullptr) << "bp_common_me_if.vh not found in bp_common_pkg.vh's includes";
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("BP_COMMON_ME_IF_VH", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "BP_COMMON_ME_IF_VH", true);
   EXPECT_NE(macro, nullptr) << "BP_COMMON_ME_IF_VH include guard must be recorded in bp_common_me_if.vh";
 }
 
@@ -76,7 +76,7 @@ TEST_F(PreprocTestTest, BpFeIcacheGuardDefined) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("bp_fe_icache.vh", sf->getIncludes());
   ASSERT_NE(inc, nullptr) << "bp_fe_icache.vh not found in bp_fe_icache_pkg.vh's includes";
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("BP_FE_ICACHE_VH", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "BP_FE_ICACHE_VH", true);
   EXPECT_NE(macro, nullptr) << "BP_FE_ICACHE_VH include guard must be recorded in bp_fe_icache.vh";
 }
 
@@ -94,7 +94,7 @@ TEST_F(PreprocTestTest, BpCommonMeIfGuardHasNoArguments) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("bp_common_me_if.vh", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("BP_COMMON_ME_IF_VH", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "BP_COMMON_ME_IF_VH", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getArguments() == nullptr || macro->getArguments()->empty())
       << "BP_COMMON_ME_IF_VH is a flag macro with no argument list";
@@ -108,7 +108,7 @@ TEST_F(PreprocTestTest, BpCommonMeIfGuardHasNoTokens) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("bp_common_me_if.vh", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("BP_COMMON_ME_IF_VH", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "BP_COMMON_ME_IF_VH", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getTokens() == nullptr || macro->getTokens()->empty())
       << "BP_COMMON_ME_IF_VH is a flag macro with no replacement body";
@@ -125,7 +125,7 @@ TEST_F(PreprocTestTest, BpFeIcacheGuardHasNoArguments) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("bp_fe_icache.vh", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("BP_FE_ICACHE_VH", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "BP_FE_ICACHE_VH", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getArguments() == nullptr || macro->getArguments()->empty())
       << "BP_FE_ICACHE_VH is a flag macro with no argument list";
@@ -140,7 +140,7 @@ TEST_F(PreprocTestTest, BpFeIcacheGuardHasNoTokens) {
   const hldb::SourceFile *const inc = hldb::findByName<hldb::SourceFile>("bp_fe_icache.vh", sf->getIncludes());
   ASSERT_NE(inc, nullptr);
   const hldb::PreprocMacroDefinition *const macro =
-      hldb::findByName<hldb::PreprocMacroDefinition>("BP_FE_ICACHE_VH", inc->getPreprocMacroDefinitions());
+      hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(inc, "BP_FE_ICACHE_VH", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getTokens() == nullptr || macro->getTokens()->empty())
       << "BP_FE_ICACHE_VH is a flag macro with no replacement body";

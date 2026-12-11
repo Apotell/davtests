@@ -64,8 +64,7 @@ TEST_F(Sky130MacroSparecellFunctionalTest, IncludeGuardDefined) {
   const hldb::SourceFile *const sf =
       hldb::findByName<hldb::SourceFile>("sky130_fd_sc_hd__macro_sparecell.functional.v", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
-  const hldb::PreprocMacroDefinition *const macro = hldb::findByName<hldb::PreprocMacroDefinition>(
-      "SKY130_FD_SC_HD__MACRO_SPARECELL_FUNCTIONAL_V", sf->getPreprocMacroDefinitions());
+  const hldb::PreprocMacroDefinition *const macro = hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SKY130_FD_SC_HD__MACRO_SPARECELL_FUNCTIONAL_V", true);
   ASSERT_NE(macro, nullptr) << "SKY130_FD_SC_HD__MACRO_SPARECELL_FUNCTIONAL_V include guard must be defined";
 }
 
@@ -74,8 +73,7 @@ TEST_F(Sky130MacroSparecellFunctionalTest, IncludeGuardIsFlag) {
   const hldb::SourceFile *const sf =
       hldb::findByName<hldb::SourceFile>("sky130_fd_sc_hd__macro_sparecell.functional.v", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
-  const hldb::PreprocMacroDefinition *const macro = hldb::findByName<hldb::PreprocMacroDefinition>(
-      "SKY130_FD_SC_HD__MACRO_SPARECELL_FUNCTIONAL_V", sf->getPreprocMacroDefinitions());
+  const hldb::PreprocMacroDefinition *const macro = hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SKY130_FD_SC_HD__MACRO_SPARECELL_FUNCTIONAL_V", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_TRUE(macro->getTokens() == nullptr || macro->getTokens()->empty())
       << "include guard must be a flag macro (no body tokens)";
@@ -91,8 +89,7 @@ TEST_F(Sky130MacroSparecellFunctionalTest, IncludeGuardHasNoArguments) {
   const hldb::SourceFile *const sf =
       hldb::findByName<hldb::SourceFile>("sky130_fd_sc_hd__macro_sparecell.functional.v", m_design->getSourceFiles());
   ASSERT_NE(sf, nullptr);
-  const hldb::PreprocMacroDefinition *const macro = hldb::findByName<hldb::PreprocMacroDefinition>(
-      "SKY130_FD_SC_HD__MACRO_SPARECELL_FUNCTIONAL_V", sf->getPreprocMacroDefinitions());
+  const hldb::PreprocMacroDefinition *const macro = hldb::findPreprocDirective<hldb::PreprocMacroDefinition>(sf, "SKY130_FD_SC_HD__MACRO_SPARECELL_FUNCTIONAL_V", true);
   ASSERT_NE(macro, nullptr);
   EXPECT_EQ(macro->getArguments(), nullptr) << "include guard is a flag macro with no argument list";
 }
