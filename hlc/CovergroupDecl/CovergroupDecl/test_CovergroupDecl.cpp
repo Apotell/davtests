@@ -30,10 +30,8 @@
 // getStmts() (bins_body_group, mirrors the covergroup_declaration stmt pattern).
 // All bins and options are accessible at parse time.
 //
-// NOTE: cross_item_list stores RefObj placeholders when first built.
-// CoverCross::getCrossItems() is only populated after elaboration (when RefObjs
-// are resolved to actual CoverPoint objects). Tests with -parse only cannot
-// verify cross item count; they verify cross existence/name instead.
+// CoverCross::getCrossItems() holds one RefObj per cross item, bound to the
+// coverpoint it names, or to a variable crossed directly (IEEE 1800-2023 19.6).
 
 #include <hlc/Common/Session.h>
 #include <hlc/SourceCompile/Compiler.h>
@@ -242,8 +240,7 @@ TEST_F(CovergroupDeclTest, TwoWayCrossFound) {
 // --- cross_item_list: 3-way cross ----
 // cross_item_list grammar: cross_item COMMA cross_item (COMMA cross_item)*
 // A 3-way cross exercises the repeating (COMMA cross_item)* portion.
-// Each cross_item is a plain identifier naming a coverpoint (resolved at
-// elaboration; getCrossItems() is empty at -parse-only time).
+// Each cross_item is a plain identifier naming a coverpoint of the covergroup.
 
 TEST_F(CovergroupDeclTest, ThreeWayCrossFound) {
   const hldb::Module *mod = hldb::findByDefName<hldb::Module>("covergroup_dut", m_design->getAllModules());
@@ -310,9 +307,13 @@ TEST_F(CovergroupDeclTest, ThreeWayCrossStmtNames) {
   const auto *items = cx->getCrossItems();
   ASSERT_NE(items, nullptr);
   ASSERT_EQ(items->size(), 3u);
-  EXPECT_EQ((*items)[0]->getName(), "cp_op") << "first cross item should be cp_op";
-  EXPECT_EQ((*items)[1]->getName(), "cp_addr") << "second cross item should be cp_addr";
-  EXPECT_EQ((*items)[2]->getName(), "cp_valid") << "third cross item should be cp_valid";
+  EXPECT_EQ((*items)[0]->getName(), std::string_view("cp_op")) << "first cross item should be cp_op";
+  EXPECT_EQ((*items)[1]->getName(), std::string_view("cp_addr")) << "second cross item should be cp_addr";
+  EXPECT_EQ((*items)[2]->getName(), std::string_view("cp_valid")) << "third cross item should be cp_valid";
+  // IEEE 1800-2023 19.6: each cross item names a coverpoint of the covergroup.
+  for (const hldb::RefObj *const item : *items) {
+    EXPECT_EQ(item->getActual(), findCP(cg->getStmts(), item->getName())) << item->getName();
+  }
 }
 
 // --- cp_op coverpoint ----
@@ -925,6 +926,108 @@ TEST_F(CovergroupDeclTest, CgSampledEventIsSampleFunctionWithArguments) {
   EXPECT_EQ(sample->getIODecls()->at(0)->getDirection(), vpiInput);
   EXPECT_EQ(sample->getIODecls()->at(1)->getName(), std::string_view("v_o"));
   EXPECT_EQ(sample->getIODecls()->at(1)->getDirection(), vpiInput);
+}
+
+// IEEE 1800-2023 19.8.1: the formals of 'with function sample' are visible in the covergroup, "in
+// coverpoint and cross expressions, guards, and bins". Each use of v_a / v_o in cg_sampled refers to
+// the argument declaration of sample().
+static const hldb::CoverGroup *getSampled(const hldb::Design *design) {
+  const hldb::Module *mod = hldb::findByDefName<hldb::Module>("cg_extra", design->getAllModules());
+  if ((mod == nullptr) || (mod->getCoverGroups() == nullptr)) return nullptr;
+  for (const hldb::CoverGroup *const cg : *mod->getCoverGroups()) {
+    if (cg->getName() == "cg_sampled") return cg;
+  }
+  return nullptr;
+}
+
+static const hldb::IODecl *getSampleFormal(const hldb::Design *design, std::string_view name) {
+  const hldb::CoverGroup *const cg = getSampled(design);
+  const hldb::Function *const sample = (cg == nullptr) ? nullptr : cg->getCoverageEvent<hldb::Function>();
+  return (sample == nullptr) ? nullptr : hldb::findByName<hldb::IODecl>(name, sample->getIODecls());
+}
+
+// 'cp_sa : coverpoint v_a'
+TEST_F(CovergroupDeclTest, SampledCoverpointExpressionRefersToFormal) {
+  ASSERT_NE(getSampled(m_design), nullptr);
+  const hldb::CoverPoint *const cp = findCP(getSampled(m_design)->getStmts(), "cp_sa");
+  ASSERT_NE(cp, nullptr);
+  const hldb::RefObj *const expr = cp->getExpr<hldb::RefObj>();
+  ASSERT_NE(expr, nullptr);
+  ASSERT_NE(getSampleFormal(m_design, "v_a"), nullptr);
+  EXPECT_EQ(expr->getActual(), getSampleFormal(m_design, "v_a"));
+}
+
+// 'cp_so : coverpoint v_o iff (v_a);'
+TEST_F(CovergroupDeclTest, SampledCoverpointGuardRefersToFormal) {
+  ASSERT_NE(getSampled(m_design), nullptr);
+  const hldb::CoverPoint *const cp = findCP(getSampled(m_design)->getStmts(), "cp_so");
+  ASSERT_NE(cp, nullptr);
+  const hldb::RefObj *const expr = cp->getExpr<hldb::RefObj>();
+  ASSERT_NE(expr, nullptr);
+  ASSERT_NE(getSampleFormal(m_design, "v_o"), nullptr);
+  EXPECT_EQ(expr->getActual(), getSampleFormal(m_design, "v_o"));
+  const hldb::RefObj *const guard = cp->getCondition<hldb::RefObj>();
+  ASSERT_NE(guard, nullptr);
+  EXPECT_EQ(guard->getName(), std::string_view("v_a"));
+  ASSERT_NE(getSampleFormal(m_design, "v_a"), nullptr);
+  EXPECT_EQ(guard->getActual(), getSampleFormal(m_design, "v_a"));
+}
+
+// 'bins hi = {[4'h8:4'hF]} iff (v_o);'
+TEST_F(CovergroupDeclTest, SampledBinGuardRefersToFormal) {
+  ASSERT_NE(getSampled(m_design), nullptr);
+  const hldb::CoverPoint *const cp = findCP(getSampled(m_design)->getStmts(), "cp_sa");
+  ASSERT_NE(cp, nullptr);
+  const hldb::CoverBin *const bin = getBinAt(cp, 1);
+  ASSERT_NE(bin, nullptr);
+  EXPECT_EQ(bin->getName(), std::string_view("hi"));
+  const hldb::RefObj *const guard = bin->getCondition<hldb::RefObj>();
+  ASSERT_NE(guard, nullptr);
+  ASSERT_NE(getSampleFormal(m_design, "v_o"), nullptr);
+  EXPECT_EQ(guard->getActual(), getSampleFormal(m_design, "v_o"));
+}
+
+// 'cx_s : cross cp_sa, v_o iff (v_o);' -- cross item v_o (19.6: a variable crossed directly) and
+// the cross guard.
+TEST_F(CovergroupDeclTest, SampledCrossItemAndGuardReferToFormal) {
+  ASSERT_NE(getSampled(m_design), nullptr);
+  const hldb::CoverCross *const cx = findCX(getSampled(m_design)->getStmts(), "cx_s");
+  ASSERT_NE(cx, nullptr);
+  ASSERT_NE(getSampleFormal(m_design, "v_o"), nullptr);
+  const hldb::RefObj *const item = hldb::findByName<hldb::RefObj>("v_o", cx->getCrossItems());
+  ASSERT_NE(item, nullptr);
+  EXPECT_EQ(item->getActual(), getSampleFormal(m_design, "v_o"));
+  const hldb::RefObj *const cpItem = hldb::findByName<hldb::RefObj>("cp_sa", cx->getCrossItems());
+  ASSERT_NE(cpItem, nullptr);
+  EXPECT_EQ(cpItem->getActual(), findCP(getSampled(m_design)->getStmts(), "cp_sa"));
+  const hldb::RefObj *const guard = cx->getCondition<hldb::RefObj>();
+  ASSERT_NE(guard, nullptr);
+  EXPECT_EQ(guard->getActual(), getSampleFormal(m_design, "v_o"));
+}
+
+// IEEE 1800-2023 19.3: the formal arguments of a covergroup (passed to new()) are visible in its
+// body. 'bins above_lo = {[4'h0:4'hF]} with (item > lo);' in cg_params(input int lo = 0, ...).
+TEST_F(CovergroupDeclTest, CgParamsBinRefersToCovergroupFormal) {
+  const hldb::Module *mod = hldb::findByDefName<hldb::Module>("cg_extra", m_design->getAllModules());
+  ASSERT_NE(mod, nullptr);
+  const auto *cg = findCG(mod->getCoverGroups(), "cg_params");
+  ASSERT_NE(cg, nullptr);
+  const hldb::IODecl *const lo = hldb::findByName<hldb::IODecl>("lo", cg->getIODecls());
+  ASSERT_NE(lo, nullptr);
+  const auto *cp = findCP(cg->getStmts(), "cp_pp");
+  ASSERT_NE(cp, nullptr);
+  const hldb::CoverBin *const bin = getBinAt(cp, 1);
+  ASSERT_NE(bin, nullptr);
+  EXPECT_EQ(bin->getName(), std::string_view("above_lo"));
+  const hldb::Operation *const with = bin->getWith<hldb::Operation>();
+  ASSERT_NE(with, nullptr);
+  EXPECT_EQ(with->getOpType(), vpiGtOp);
+  ASSERT_NE(with->getOperands(), nullptr);
+  ASSERT_EQ(with->getOperands()->size(), 2u);
+  const hldb::RefObj *const ref = any_cast<hldb::RefObj>(with->getOperands()->at(1));
+  ASSERT_NE(ref, nullptr);
+  EXPECT_EQ(ref->getName(), std::string_view("lo"));
+  EXPECT_EQ(ref->getActual(), lo);
 }
 
 }  // namespace hlc

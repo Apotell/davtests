@@ -28,6 +28,7 @@
 #include <hldb/cover_group.h>
 #include <hldb/cover_point.h>
 #include <hldb/design.h>
+#include <hldb/function.h>
 #include <hldb/package.h>
 #include <hldb/ref_obj.h>
 
@@ -58,9 +59,6 @@ TEST_F(AnonymousProgramCovergroupTest, CovergroupBelongsToPackage) {
 }
 
 TEST_F(AnonymousProgramCovergroupTest, CoverpointRefersToSampleFormal) {
-  GTEST_SKIP() << "HLC does not bind a coverpoint expression to a formal of the covergroup's "
-                  "'with function sample' (here, coverpoint v stays unbound); IEEE 1800-2023 Sec 19.8.1 "
-                  "makes the formal visible in the covergroup.";
   const hldb::CoverGroup *const cg = getCg();
   ASSERT_NE(cg, nullptr) << "covergroup cg not found";
   ASSERT_NE(cg->getStmts(), nullptr);
@@ -73,7 +71,11 @@ TEST_F(AnonymousProgramCovergroupTest, CoverpointRefersToSampleFormal) {
   ASSERT_NE(ref, nullptr) << "coverpoint v is a reference";
   EXPECT_EQ(ref->getName(), std::string_view("v"));
   ASSERT_NE(ref->getActual(), nullptr) << "19.8.1: v refers to the sample formal";
+  EXPECT_EQ(ref->getActual()->getAnyType(), hldb::AnyType::IODecl) << "the formal v is an io declaration";
   EXPECT_EQ(ref->getActual()->getStartLine(), 25u) << "the formal v of sample, line 25";
+  const hldb::Function *const sample = cg->getCoverageEvent<hldb::Function>();
+  ASSERT_NE(sample, nullptr) << "19.8.1: 'with function sample' declares the sample method";
+  EXPECT_EQ(ref->getActual()->getParent(), sample) << "v is a formal of sample, not of the covergroup";
 }
 
 TEST_F(AnonymousProgramCovergroupTest, NoErrors) {

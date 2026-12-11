@@ -137,6 +137,7 @@ module cg_extra (
   covergroup cg_params(input int lo = 0, input int hi = 15) @(posedge clk);
     cp_pp : coverpoint addr {
       bins all = {[4'h0:4'hF]};
+      bins above_lo = {[4'h0:4'hF]} with (item > lo); // covergroup formal in a bin
     }
   endgroup : cg_params
 
@@ -187,13 +188,16 @@ module cg_extra (
     }
   endgroup : cg_bins
 
-  // cg_sampled: WITH FUNCTION SAMPLE coverage_event
+  // cg_sampled: WITH FUNCTION SAMPLE coverage_event; the formals of sample are
+  // used in coverpoint and cross expressions, guards and bins (19.8.1)
   covergroup cg_sampled with function sample(
       input logic [3:0] v_a, input logic [1:0] v_o);
     cp_sa : coverpoint v_a {
       bins lo = {[4'h0:4'h7]};
-      bins hi = {[4'h8:4'hF]};
+      bins hi = {[4'h8:4'hF]} iff (v_o);      // bin guard
     }
+    cp_so : coverpoint v_o iff (v_a);         // coverpoint guard
+    cx_s : cross cp_sa, v_o iff (v_o);        // cross item and cross guard
   endgroup : cg_sampled
 
   cg_params  cg_p_inst;
