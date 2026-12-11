@@ -224,10 +224,19 @@ Design name:unnamed:
             Typedef name:foo_if start:12:1 end:12:47:
               vpiParent: ClassDefn name:fun_with_typedef_members
               vpiName Identifier name:foo_if start:12:40 end:12:46:
-              vpiTypedefAlias RefTypespec name:blah_if start:12:17 end:12:24:
+              vpiTypedefAlias RefTypespec name:blah_if::modport_id start:12:17 end:12:24:
                 vpiParent: Typedef name:foo_if
-                vpiName: blah_if
-                vpiFullName: fun_with_typedef_members::foo_if::blah_if
+                vpiName: blah_if::modport_id
+                vpiFullName: fun_with_typedef_members::foo_if::blah_if::modport_id
+                vpiPathElem (2 items):
+                  RefObj name:blah_if start:12:17 end:12:24:
+                    vpiParent: RefTypespec name:blah_if::modport_id
+                    vpiName: blah_if
+                    vpiFullName: fun_with_typedef_members::foo_if::blah_if
+                  RefTypespec name:modport_id start:12:29 end:12:39:
+                    vpiParent: RefTypespec name:blah_if::modport_id
+                    vpiName: modport_id
+                    vpiFullName: fun_with_typedef_members::foo_if::blah_if::modport_id::modport_id
                 vpiActual: InterfaceTypespec name:blah_if
           vpiTypespec (12 items):
             StructTypespec start:7:9 end:7:34:
@@ -361,7 +370,7 @@ COMMAND: ${HLC_DIR}/regression/Google/generic/member/class_member_test_47/design
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                              66      66       0         0
+Others                              68      68       0         0
 ----------------------------------------------------------------
-                                    66      66       0         0
+                                    68      68       0         0
 ===================== END REDUCTION RESULT =====================

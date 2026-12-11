@@ -2298,6 +2298,16 @@ Design name:unnamed:
                               vpiName Identifier name:$finish start:58:3 end:58:10:
                               vpiIsProperty: true
           vpiAlwaysType: always (1)
+      vpiIODecl (1 items):
+        IODecl name:clk start:10:10 end:10:13:
+          vpiParent: Module name:t
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:clk
+            vpiFullName: t.clk
+            vpiActual: LogicTypespec
       vpiSysTaskCall (6 items):
         SysFuncCall name:$time:
         SysTaskCall name:$write:
@@ -2727,6 +2737,26 @@ Design name:unnamed:
                         vpiParent: Constant
                         vpiFullName: callee.port[7]
                         vpiActual: IntTypespec
+      vpiIODecl (2 items):
+        IODecl name:port start:64:28 end:64:32:
+          vpiParent: Module name:callee
+          vpiName: port
+          vpiDirection: input (1)
+          vpiExpr: Net name:port
+          vpiTypespec RefTypespec name:logic [7:0] [7:0] start:64:22 end:64:27:
+            vpiParent: IODecl name:port
+            vpiName: logic [7:0] [7:0]
+            vpiFullName: callee.port.logic [7:0] [7:0]
+            vpiActual: ArrayTypespec
+        IODecl name:o start:64:53 end:64:54:
+          vpiParent: Module name:callee
+          vpiName: o
+          vpiDirection: output (2)
+          vpiExpr: Net name:o
+          vpiTypespec RefTypespec start:64:47 end:64:52:
+            vpiParent: IODecl name:o
+            vpiFullName: callee.o
+            vpiActual: LogicTypespec
     Module name:Test file:$Source01/t_inst_aport.v start:69:1 end:109:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:Test start:69:8 end:69:12:
@@ -3745,6 +3775,25 @@ Design name:unnamed:
                     vpiFullName: Test
                     vpiActual: LogicTypespec
           vpiAlwaysType: comb (2)
+      vpiIODecl (2 items):
+        IODecl name:in start:76:17 end:76:19:
+          vpiParent: Module name:Test
+          vpiName: in
+          vpiDirection: input (1)
+          vpiExpr: Net name:in
+          vpiTypespec RefTypespec start:76:10 end:76:16:
+            vpiParent: IODecl name:in
+            vpiFullName: Test.in
+            vpiActual: LogicTypespec
+        IODecl name:out start:77:22 end:77:25:
+          vpiParent: Module name:Test
+          vpiName: out
+          vpiDirection: output (2)
+          vpiExpr: Variable name:out
+          vpiTypespec RefTypespec start:77:11 end:77:21:
+            vpiParent: IODecl name:out
+            vpiFullName: Test.out
+            vpiActual: LogicTypespec
       vpiRefInstance (2 items):
         RefInstance name:good start:104:11 end:104:15:
           vpiParent: Module name:Test
@@ -3976,9 +4025,9 @@ Name                            Before   After   Added   Removed
 Constant                           116     116       5         5
 Operation                           18      13       0         5
 RefObj                              77      72       0         5
-RefTypespec                        140     140       5         5
+RefTypespec                        145     145       5         5
 ----------------------------------------------------------------
-Others                             205     205       0         0
+Others                             210     210       0         0
 ----------------------------------------------------------------
-                                   556     546      10        20
+                                   566     556      10        20
 ===================== END REDUCTION RESULT =====================

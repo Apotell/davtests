@@ -362,10 +362,7 @@ AST_DEBUG_END
 [INF:CP5804] $Source01/t_interface_modport_export.v:58:1: Compile module "testmod_caller".
 [INF:CM5028] Using global timescale: "1ns/1ns".
 [NTE:EL6904] $Source01/t_interface_modport_export.v:31:1: Top level module "t".
-[WRN:DV8514] $Source01/t_interface_modport_export.v:11:11: Failed to bind "myfunc".
-[WRN:DV8514] $Source01/t_interface_modport_export.v:66:14: Failed to bind "myfunc".
 [ERR:CP6001] $Source01/t_interface_modport_export.v:24:23: Import of "myfunc" through a modport needs a full prototype.
-[ERR:DV8504] $Source01/t_interface_modport_export.v:66:11: Null Actual: id:161, type:MethodFuncCall, name:myfunc, relation:vpiCondition.
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -537,6 +534,16 @@ Design name:unnamed:
             vpiParent: Port name:clk
             vpiFullName: t.clk
             vpiActual: LogicTypespec
+      vpiIODecl (1 items):
+        IODecl name:clk start:35:10 end:35:13:
+          vpiParent: Module name:t
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:clk
+            vpiFullName: t.clk
+            vpiActual: LogicTypespec
       vpiRefInstance (3 items):
         RefInstance name:i start:37:12 end:37:13:
           vpiParent: Module name:t
@@ -682,6 +689,8 @@ Design name:unnamed:
             vpiName: ie
             vpiFullName: testmod_callee.myfunc.ie
             vpiActual: Modport name:mp_e
+          vpiTaskFuncDecl (1 items):
+            FunctionDecl name:myfunc:
           vpiIODecl (1 items):
             IODecl name:val start:50:52 end:50:55:
               vpiParent: Function name:myfunc
@@ -968,7 +977,7 @@ Design name:unnamed:
                         vpiName Identifier name:$stop start:71:3 end:71:8:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
-      vpiIODecl (1 items):
+      vpiIODecl (2 items):
         IODecl name:ii start:61:18 end:61:20:
           vpiParent: Module name:testmod_caller
           vpiName: ii
@@ -994,6 +1003,15 @@ Design name:unnamed:
                 vpiFullName: testmod_caller.ii.test_if::mp_i.mp_i
                 vpiActual: InterfaceTypespec name:mp_i
             vpiActual: InterfaceTypespec name:mp_i
+        IODecl name:clk start:60:10 end:60:13:
+          vpiParent: Module name:testmod_caller
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:clk
+            vpiFullName: testmod_caller.clk
+            vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
         SysTaskCall name:$write:
         SysTaskCall name:$finish:
@@ -1028,8 +1046,8 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 2
-[WARNING] : 2
+[  ERROR] : 1
+[WARNING] : 0
 [   NOTE] : 1
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
@@ -1073,7 +1091,7 @@ COMMAND: ${HLC_DIR}/regression/Verilator/t_interface_modport_export/design.hldb 
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                             148     148       0         0
+Others                             152     152       0         0
 ----------------------------------------------------------------
-                                   148     148       0         0
+                                   152     152       0         0
 ===================== END REDUCTION RESULT =====================

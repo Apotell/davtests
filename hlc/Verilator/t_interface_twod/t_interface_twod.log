@@ -386,6 +386,7 @@ AST_DEBUG_END
 [ERR:DL2510] Unknown or undefined type "ifc::i".
 [ERR:CP5861] $Source01/t_interface_twod.v:40:17: Illegal variable connected to inout port isubb.
 [ERR:DL2510] Unknown or undefined type "ifc::i".
+[ERR:DL2510] $Source01/t_interface_twod.v:40:17: Unknown or undefined type "ifc::i".
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -712,6 +713,16 @@ Design name:unnamed:
                         vpiName Identifier name:$finish start:33:3 end:33:10:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
+      vpiIODecl (1 items):
+        IODecl name:clk start:16:10 end:16:13:
+          vpiParent: Module name:t
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:clk
+            vpiFullName: t.clk
+            vpiActual: LogicTypespec
       vpiSysTaskCall (4 items):
         SysTaskCall name:$stop:
         SysTaskCall name:$stop:
@@ -991,7 +1002,7 @@ Design name:unnamed:
                     vpiActual: Net name:i_valueb
             vpiIsImplicitControl: true
           vpiAlwaysType: always (1)
-      vpiIODecl (1 items):
+      vpiIODecl (4 items):
         IODecl name:isuba start:40:10 end:40:15:
           vpiParent: Module name:wrapper
           vpiName: isuba
@@ -1017,6 +1028,33 @@ Design name:unnamed:
                 vpiFullName: wrapper.isuba.ifc::i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
+        IODecl name:isubb start:40:17 end:40:22:
+          vpiParent: Module name:wrapper
+          vpiName: isubb
+          vpiDirection: inout (3)
+          vpiExpr: Variable name:isubb
+          vpiTypespec RefTypespec name:ifc::i start:40:17 end:40:22:
+            vpiParent: IODecl name:isubb
+            vpiName: ifc::i
+            vpiFullName: wrapper.isubb.ifc::i
+        IODecl name:i_valuea start:41:18 end:41:26:
+          vpiParent: Module name:wrapper
+          vpiName: i_valuea
+          vpiDirection: input (1)
+          vpiExpr: Net name:i_valuea
+          vpiTypespec RefTypespec start:41:10 end:41:17:
+            vpiParent: IODecl name:i_valuea
+            vpiFullName: wrapper.i_valuea
+            vpiActual: IntegerTypespec
+        IODecl name:i_valueb start:41:28 end:41:36:
+          vpiParent: Module name:wrapper
+          vpiName: i_valueb
+          vpiDirection: input (1)
+          vpiExpr: Net name:i_valueb
+          vpiTypespec RefTypespec start:41:28 end:41:36:
+            vpiParent: IODecl name:i_valueb
+            vpiFullName: wrapper.i_valueb
+            vpiActual: IntegerTypespec
   vpiTypespec (5 items):
     InterfaceTypespec name:ifc:
       vpiParent: Design name:unnamed
@@ -1045,7 +1083,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
+[  ERROR] : 2
 [WARNING] : 1
 [   NOTE] : 2
 ********************************************************************************
@@ -1092,9 +1130,9 @@ Name                            Before   After   Added   Removed
 Constant                             8       8       2         2
 Operation                            5       3       0         2
 RefObj                              37      35       0         2
-RefTypespec                         25      25       2         2
+RefTypespec                         29      29       2         2
 ----------------------------------------------------------------
-Others                              73      73       0         0
+Others                              77      77       0         0
 ----------------------------------------------------------------
-                                   148     144       4         8
+                                   156     152       4         8
 ===================== END REDUCTION RESULT =====================

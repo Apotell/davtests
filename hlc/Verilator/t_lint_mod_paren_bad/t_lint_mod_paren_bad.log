@@ -73,6 +73,7 @@ AST_DEBUG_END
 [NTE:EL6904] $Source01/t_lint_mod_paren_bad.v:9:1: Top level module "t".
 [ERR:DV8501] Invalid name: id:16, type:RefTypespec, name:, relation:vpiTypespec.
 [ERR:DV8501] Invalid name: id:17, type:RefTypespec, name:, relation:vpiTypespec.
+[ERR:DV8501] $Source01/t_lint_mod_paren_bad.v:11:4: Invalid name: id:19, type:RefTypespec, name:, relation:vpiTypespec.
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -154,6 +155,15 @@ Design name:unnamed:
             vpiName: FOO
             vpiFullName: t.FOO
             vpiActual: Net name:FOO
+      vpiIODecl (1 items):
+        IODecl name:FOO start:11:4 end:11:7:
+          vpiParent: Module name:t
+          vpiName: FOO
+          vpiDirection: inout (3)
+          vpiExpr: Net name:FOO
+          vpiTypespec RefTypespec start:11:4 end:11:7:
+            vpiParent: IODecl name:FOO
+            vpiFullName: t.FOO
   vpiTypespec (2 items):
     ModuleTypespec name:t:
       vpiParent: Design name:unnamed
@@ -170,7 +180,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 1
-[  ERROR] : 3
+[  ERROR] : 4
 [WARNING] : 0
 [   NOTE] : 2
 ********************************************************************************
@@ -215,7 +225,7 @@ COMMAND: ${HLC_DIR}/regression/Verilator/t_lint_mod_paren_bad/design.hldb ${HLC_
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                              20      20       0         0
+Others                              22      22       0         0
 ----------------------------------------------------------------
-                                    20      20       0         0
+                                    22      22       0         0
 ===================== END REDUCTION RESULT =====================

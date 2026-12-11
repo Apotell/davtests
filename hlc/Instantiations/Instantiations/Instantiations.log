@@ -1676,6 +1676,16 @@ Design name:unnamed:
             vpiParent: Port name:clk
             vpiFullName: my_prog.clk
             vpiActual: LogicTypespec
+      vpiIODecl (1 items):
+        IODecl name:clk start:65:30 end:65:33:
+          vpiParent: Program name:my_prog
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec start:65:24 end:65:29:
+            vpiParent: IODecl name:clk
+            vpiFullName: my_prog.clk
+            vpiActual: LogicTypespec
   vpiAllModules (5 items):
     Module name:macro_mod file:$Source01/dut.sv start:40:23 end:40:52:
       vpiParent: Design name:unnamed
@@ -1812,6 +1822,34 @@ Design name:unnamed:
             vpiName: in_data
             vpiFullName: passthru.in_data
             vpiActual: Net name:in_data
+      vpiIODecl (3 items):
+        IODecl name:in_clk start:47:16 end:47:22:
+          vpiParent: Module name:passthru
+          vpiName: in_clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:in_clk
+          vpiTypespec RefTypespec start:47:10 end:47:15:
+            vpiParent: IODecl name:in_clk
+            vpiFullName: passthru.in_clk
+            vpiActual: LogicTypespec
+        IODecl name:in_data start:48:16 end:48:23:
+          vpiParent: Module name:passthru
+          vpiName: in_data
+          vpiDirection: input (1)
+          vpiExpr: Net name:in_data
+          vpiTypespec RefTypespec start:48:10 end:48:15:
+            vpiParent: IODecl name:in_data
+            vpiFullName: passthru.in_data
+            vpiActual: LogicTypespec
+        IODecl name:out_data start:49:16 end:49:24:
+          vpiParent: Module name:passthru
+          vpiName: out_data
+          vpiDirection: output (2)
+          vpiExpr: Variable name:out_data
+          vpiTypespec RefTypespec start:49:10 end:49:15:
+            vpiParent: IODecl name:out_data
+            vpiFullName: passthru.out_data
+            vpiActual: LogicTypespec
     Module name:adder #(.W(8)) file:$Source01/dut.sv start:54:1 end:60:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:adder #(.W(8)) start:54:8 end:54:13:
@@ -2055,6 +2093,34 @@ Design name:unnamed:
                 vpiName: b
                 vpiFullName: adder #(.W(8)).b
                 vpiActual: Net name:b
+      vpiIODecl (3 items):
+        IODecl name:a start:55:24 end:55:25:
+          vpiParent: Module name:adder #(.W(8))
+          vpiName: a
+          vpiDirection: input (1)
+          vpiExpr: Net name:a
+          vpiTypespec RefTypespec start:55:10 end:55:23:
+            vpiParent: IODecl name:a
+            vpiFullName: adder #(.W(8)).a
+            vpiActual: LogicTypespec
+        IODecl name:b start:56:24 end:56:25:
+          vpiParent: Module name:adder #(.W(8))
+          vpiName: b
+          vpiDirection: input (1)
+          vpiExpr: Net name:b
+          vpiTypespec RefTypespec start:56:10 end:56:23:
+            vpiParent: IODecl name:b
+            vpiFullName: adder #(.W(8)).b
+            vpiActual: LogicTypespec
+        IODecl name:sum start:57:24 end:57:27:
+          vpiParent: Module name:adder #(.W(8))
+          vpiName: sum
+          vpiDirection: output (2)
+          vpiExpr: Variable name:sum
+          vpiTypespec RefTypespec start:57:10 end:57:23:
+            vpiParent: IODecl name:sum
+            vpiFullName: adder #(.W(8)).sum
+            vpiActual: LogicTypespec
     Module name:top file:$Source01/dut.sv start:94:1 end:137:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:top start:94:8 end:94:11:
@@ -2222,7 +2288,7 @@ Design name:unnamed:
           vpiParent: Module name:top
           vpiName: g_and
           vpiFullName: top.g_and
-          vpiDefName Identifier name:work@and start:130:3 end:130:6:
+          vpiDefName Identifier name:and start:130:3 end:130:6:
           vpiPrimType: and (1)
           vpiStrength0: strong (64)
           vpiStrength1: strong (64)
@@ -2257,7 +2323,7 @@ Design name:unnamed:
           vpiParent: Module name:top
           vpiName: g_or
           vpiFullName: top.g_or
-          vpiDefName Identifier name:work@or start:131:3 end:131:5:
+          vpiDefName Identifier name:or start:131:3 end:131:5:
           vpiPrimType: or (4)
           vpiStrength0: strong (64)
           vpiStrength1: strong (64)
@@ -2292,7 +2358,7 @@ Design name:unnamed:
           vpiParent: Module name:top
           vpiName: g_not
           vpiFullName: top.g_not
-          vpiDefName Identifier name:work@not start:132:3 end:132:6:
+          vpiDefName Identifier name:not start:132:3 end:132:6:
           vpiPrimType: not (8)
           vpiStrength0: strong (64)
           vpiStrength1: strong (64)
@@ -2318,7 +2384,7 @@ Design name:unnamed:
           vpiParent: Module name:top
           vpiName: g_tran
           vpiFullName: top.g_tran
-          vpiDefName Identifier name:work@tran start:135:3 end:135:7:
+          vpiDefName Identifier name:tran start:135:3 end:135:7:
           vpiPrimType: tran (22)
           vpiPrimTerm (2 items):
             PrimTerm start:135:15 end:135:16:
@@ -2917,9 +2983,9 @@ Name                            Before   After   Added   Removed
 Constant                            25      25       5         5
 Operation                           13       8       0         5
 RefObj                              94      89       0         5
-RefTypespec                         68      68       5         5
+RefTypespec                         75      75       5         5
 ----------------------------------------------------------------
-Others                             244     244       0         0
+Others                             251     251       0         0
 ----------------------------------------------------------------
-                                   444     434      10        20
+                                   458     448      10        20
 ===================== END REDUCTION RESULT =====================

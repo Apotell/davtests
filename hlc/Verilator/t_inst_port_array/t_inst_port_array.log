@@ -564,6 +564,16 @@ Design name:unnamed:
             vpiParent: Port name:clk
             vpiFullName: t.clk
             vpiActual: LogicTypespec
+      vpiIODecl (1 items):
+        IODecl name:clk start:10:10 end:10:13:
+          vpiParent: Module name:t
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:clk
+            vpiFullName: t.clk
+            vpiActual: LogicTypespec
       vpiRefInstance (1 items):
         RefInstance name:udut start:20:17 end:20:21:
           vpiParent: Module name:t
@@ -824,6 +834,26 @@ Design name:unnamed:
             vpiActual: Net name:foo
           vpiTypespec RefTypespec name:logic [W-1:0] [D-1:0] start:28:12 end:28:25:
             vpiParent: Port name:foo
+            vpiName: logic [W-1:0] [D-1:0]
+            vpiFullName: dut #(.W(1), .D(1)).foo.logic [W-1:0] [D-1:0]
+            vpiActual: ArrayTypespec
+      vpiIODecl (2 items):
+        IODecl name:clk start:27:18 end:27:21:
+          vpiParent: Module name:dut #(.W(1), .D(1))
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec start:27:12 end:27:17:
+            vpiParent: IODecl name:clk
+            vpiFullName: dut #(.W(1), .D(1)).clk
+            vpiActual: LogicTypespec
+        IODecl name:foo start:28:26 end:28:29:
+          vpiParent: Module name:dut #(.W(1), .D(1))
+          vpiName: foo
+          vpiDirection: input (1)
+          vpiExpr: Net name:foo
+          vpiTypespec RefTypespec name:logic [W-1:0] [D-1:0] start:28:12 end:28:25:
+            vpiParent: IODecl name:foo
             vpiName: logic [W-1:0] [D-1:0]
             vpiFullName: dut #(.W(1), .D(1)).foo.logic [W-1:0] [D-1:0]
             vpiActual: ArrayTypespec
@@ -1112,6 +1142,25 @@ Design name:unnamed:
                   vpiName Identifier name:$finish start:46:7 end:46:14:
                   vpiIsProperty: true
           vpiAlwaysType: always (1)
+      vpiIODecl (2 items):
+        IODecl name:clk start:41:16 end:41:19:
+          vpiParent: Module name:suba
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec start:41:10 end:41:15:
+            vpiParent: IODecl name:clk
+            vpiFullName: suba.clk
+            vpiActual: LogicTypespec
+        IODecl name:foo start:42:16 end:42:19:
+          vpiParent: Module name:suba
+          vpiName: foo
+          vpiDirection: input (1)
+          vpiExpr: Net name:foo
+          vpiTypespec RefTypespec start:42:10 end:42:15:
+            vpiParent: IODecl name:foo
+            vpiFullName: suba.foo
+            vpiActual: LogicTypespec
       vpiSysTaskCall (2 items):
         SysTaskCall name:$write:
         SysTaskCall name:$finish:
@@ -1298,6 +1347,26 @@ Design name:unnamed:
             vpiActual: Net name:foo
           vpiTypespec RefTypespec name:logic [W-1:0] [D-1:0] start:28:12 end:28:25:
             vpiParent: Port name:foo
+            vpiName: logic [W-1:0] [D-1:0]
+            vpiFullName: dut #(.W(6), .D(4)).foo.logic [W-1:0] [D-1:0]
+            vpiActual: ArrayTypespec
+      vpiIODecl (2 items):
+        IODecl name:clk start:27:18 end:27:21:
+          vpiParent: Module name:dut #(.W(6), .D(4))
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec start:27:12 end:27:17:
+            vpiParent: IODecl name:clk
+            vpiFullName: dut #(.W(6), .D(4)).clk
+            vpiActual: LogicTypespec
+        IODecl name:foo start:28:26 end:28:29:
+          vpiParent: Module name:dut #(.W(6), .D(4))
+          vpiName: foo
+          vpiDirection: input (1)
+          vpiExpr: Net name:foo
+          vpiTypespec RefTypespec name:logic [W-1:0] [D-1:0] start:28:12 end:28:25:
+            vpiParent: IODecl name:foo
             vpiName: logic [W-1:0] [D-1:0]
             vpiFullName: dut #(.W(6), .D(4)).foo.logic [W-1:0] [D-1:0]
             vpiActual: ArrayTypespec
@@ -1592,9 +1661,9 @@ Name                            Before   After   Added   Removed
 Constant                            28      25       7        10
 Operation                           16       9       0         7
 RefObj                              50      46       0         4
-RefTypespec                         53      50       7        10
+RefTypespec                         60      57       7        10
 ----------------------------------------------------------------
-Others                             100     100       0         0
+Others                             107     107       0         0
 ----------------------------------------------------------------
-                                   247     230      14        31
+                                   261     244      14        31
 ===================== END REDUCTION RESULT =====================

@@ -190,9 +190,6 @@ AST_DEBUG_END
 [INF:CP5804] $Source01/25.7.3--if_modport_import_exported_task.sv:37:1: Compile module "top".
 [INF:CM5028] Using global timescale: "1ns/1ns".
 [NTE:EL6904] $Source01/25.7.3--if_modport_import_exported_task.sv:37:1: Top level module "top".
-[WRN:DV8514] $Source01/25.7.3--if_modport_import_exported_task.sv:25:29: Failed to bind "Read".
-[WRN:DV8514] $Source01/25.7.3--if_modport_import_exported_task.sv:34:13: Failed to bind "Read".
-[ERR:DV8504] $Source01/25.7.3--if_modport_import_exported_task.sv:34:11: Null Actual: id:96, type:SubroutineCall, name:Read, relation:vpiStmt.
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -479,12 +476,13 @@ Design name:unnamed:
       vpiProcess (1 items):
         Initial start:34:3 end:34:25:
           vpiParent: Module name:cpuMod
-          vpiStmt SubroutineCall name:Read start:34:11 end:34:24:
+          vpiStmt MethodTaskCall name:Read start:34:11 end:34:24:
             vpiParent: Initial
             vpiName Identifier name:Read start:34:13 end:34:17:
+            vpiTaskFuncDecl: TaskDecl name:Read
             vpiArgument (1 items):
               NamedArgument start:34:18 end:34:23:
-                vpiParent: SubroutineCall name:Read
+                vpiParent: MethodTaskCall name:Read
                 vpiHighConn Constant start:34:18 end:34:23:
                   vpiParent: NamedArgument
                   vpiConstType: hexadecimal (5)
@@ -496,7 +494,7 @@ Design name:unnamed:
                     vpiFullName: cpuMod
                     vpiActual: IntTypespec
             vpiPrefix RefObj name:b start:34:11 end:34:12:
-              vpiParent: SubroutineCall name:Read
+              vpiParent: MethodTaskCall name:Read
               vpiName: b
               vpiFullName: cpuMod.b
               vpiActual: Modport name:initiator
@@ -632,8 +630,8 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
-[WARNING] : 2
+[  ERROR] : 0
+[WARNING] : 0
 [   NOTE] : 1
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *

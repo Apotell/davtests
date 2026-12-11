@@ -576,7 +576,7 @@ AST_DEBUG_END
 [WRN:DV8514] $Source01/top.v:94:13: Failed to bind "clk".
 [ERR:CP5983] $Source01/top.v:12:20: Port connection of instance "u2" has no matching port in "bottom3".
 [ERR:DL2510] $Source01/top.v:28:2: Unknown or undefined type "ddr".
-[ERR:DV8501] Invalid name: id:166, type:RefObj, name:, relation:vpiLowConn.
+[ERR:DV8501] Invalid name: id:172, type:RefObj, name:, relation:vpiLowConn.
 [ERR:CP6007] $Source01/top.v:14:28: Implicit connection of port "clock" names no declaration made before the instance.
 [ERR:CP6007] $Source01/top.v:14:28: Implicit connection of port "select" names no declaration made before the instance.
 [ERR:CP6007] $Source01/top.v:14:28: Implicit connection of port "data" names no declaration made before the instance.
@@ -1039,6 +1039,34 @@ Design name:unnamed:
             vpiParent: Port name:data
             vpiFullName: my_interface.data
             vpiActual: LogicTypespec
+      vpiIODecl (3 items):
+        IODecl name:clock start:3:9 end:3:14:
+          vpiParent: Interface name:my_interface
+          vpiName: clock
+          vpiDirection: input (1)
+          vpiExpr: Net name:clock
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:clock
+            vpiFullName: my_interface.clock
+            vpiActual: LogicTypespec
+        IODecl name:select start:4:9 end:4:15:
+          vpiParent: Interface name:my_interface
+          vpiName: select
+          vpiDirection: input (1)
+          vpiExpr: Net name:select
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:select
+            vpiFullName: my_interface.select
+            vpiActual: LogicTypespec
+        IODecl name:data start:5:15 end:5:19:
+          vpiParent: Interface name:my_interface
+          vpiName: data
+          vpiDirection: input (1)
+          vpiExpr: Net name:data
+          vpiTypespec RefTypespec start:5:9 end:5:14:
+            vpiParent: IODecl name:data
+            vpiFullName: my_interface.data
+            vpiActual: LogicTypespec
   vpiAllModules (13 items):
     Module name:bottom1 file:$Source01/top.v start:8:1 end:16:10:
       vpiParent: Design name:unnamed
@@ -1115,6 +1143,25 @@ Design name:unnamed:
             vpiActual: Net name:b
           vpiTypespec RefTypespec:
             vpiParent: Port name:b
+            vpiFullName: bottom1.b
+            vpiActual: LogicTypespec
+      vpiIODecl (2 items):
+        IODecl name:a start:8:23 end:8:24:
+          vpiParent: Module name:bottom1
+          vpiName: a
+          vpiDirection: input (1)
+          vpiExpr: Net name:a
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:a
+            vpiFullName: bottom1.a
+            vpiActual: LogicTypespec
+        IODecl name:b start:8:32 end:8:33:
+          vpiParent: Module name:bottom1
+          vpiName: b
+          vpiDirection: input (1)
+          vpiExpr: Net name:b
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:b
             vpiFullName: bottom1.b
             vpiActual: LogicTypespec
       vpiRefInstance (3 items):
@@ -1341,7 +1388,7 @@ Design name:unnamed:
         Gate:
           vpiParent: Module name:bottom2
           vpiFullName: bottom2
-          vpiDefName Identifier name:work@not start:19:1 end:19:4:
+          vpiDefName Identifier name:not start:19:1 end:19:4:
           vpiPrimType: not (8)
           vpiStrength0: strong (64)
           vpiStrength1: strong (64)
@@ -1363,6 +1410,25 @@ Design name:unnamed:
                 vpiName: a
                 vpiFullName: bottom2.a
                 vpiActual: Net name:a
+      vpiIODecl (2 items):
+        IODecl name:a start:18:23 end:18:24:
+          vpiParent: Module name:bottom2
+          vpiName: a
+          vpiDirection: input (1)
+          vpiExpr: Net name:a
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:a
+            vpiFullName: bottom2.a
+            vpiActual: LogicTypespec
+        IODecl name:b start:18:32 end:18:33:
+          vpiParent: Module name:bottom2
+          vpiName: b
+          vpiDirection: input (1)
+          vpiExpr: Net name:b
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:b
+            vpiFullName: bottom2.b
+            vpiActual: LogicTypespec
     Module name:bottom3 file:$Source01/top.v start:26:1 end:36:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:bottom3 start:26:8 end:26:15:
@@ -1919,7 +1985,7 @@ COMMAND: ${HLC_DIR}/regression/SplitFile/SplitFile/design.hldb ${HLC_DIR}/regres
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            2229    2229       0         0
+Others                            2243    2243       0         0
 ----------------------------------------------------------------
-                                  2229    2229       0         0
+                                  2243    2243       0         0
 ===================== END REDUCTION RESULT =====================

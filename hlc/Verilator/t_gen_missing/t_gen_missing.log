@@ -609,6 +609,25 @@ Design name:unnamed:
             vpiParent: Port name:bar
             vpiFullName: foobar #(.FOO_START(0), .FOO_NUM(2), .FOO_TYPE(1)).bar
             vpiActual: LogicTypespec
+      vpiIODecl (2 items):
+        IODecl name:foo start:25:29 end:25:32:
+          vpiParent: Module name:foobar #(.FOO_START(0), .FOO_NUM(2), .FOO_TYPE(1))
+          vpiName: foo
+          vpiDirection: input (1)
+          vpiExpr: Net name:foo
+          vpiTypespec RefTypespec start:25:15 end:25:28:
+            vpiParent: IODecl name:foo
+            vpiFullName: foobar #(.FOO_START(0), .FOO_NUM(2), .FOO_TYPE(1)).foo
+            vpiActual: LogicTypespec
+        IODecl name:bar start:26:30 end:26:33:
+          vpiParent: Module name:foobar #(.FOO_START(0), .FOO_NUM(2), .FOO_TYPE(1))
+          vpiName: bar
+          vpiDirection: output (2)
+          vpiExpr: Net name:bar
+          vpiTypespec RefTypespec start:26:16 end:26:29:
+            vpiParent: IODecl name:bar
+            vpiFullName: foobar #(.FOO_START(0), .FOO_NUM(2), .FOO_TYPE(1)).bar
+            vpiActual: LogicTypespec
       vpiGenStmt (1 items):
         GenRegion start:29:4 end:46:15:
           vpiParent: Module name:foobar #(.FOO_START(0), .FOO_NUM(2), .FOO_TYPE(1))
@@ -983,6 +1002,25 @@ Design name:unnamed:
                 vpiName: x
                 vpiFullName: foo0.x
                 vpiActual: Net name:x
+      vpiIODecl (2 items):
+        IODecl name:x start:51:24 end:51:25:
+          vpiParent: Module name:foo0
+          vpiName: x
+          vpiDirection: input (1)
+          vpiExpr: Net name:x
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:x
+            vpiFullName: foo0.x
+            vpiActual: LogicTypespec
+        IODecl name:y start:51:39 end:51:40:
+          vpiParent: Module name:foo0
+          vpiName: y
+          vpiDirection: output (2)
+          vpiExpr: Net name:y
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:y
+            vpiFullName: foo0.y
+            vpiActual: LogicTypespec
       vpiSysTaskCall (2 items):
         SysTaskCall name:$write:
         SysTaskCall name:$finish:
@@ -1061,9 +1099,9 @@ Name                            Before   After   Added   Removed
 Constant                            11      12       5         4
 Operation                            8       3       0         5
 RefObj                              32      26       0         6
-RefTypespec                         24      25       5         4
+RefTypespec                         28      29       5         4
 ----------------------------------------------------------------
-Others                              70      70       0         0
+Others                              74      74       0         0
 ----------------------------------------------------------------
-                                   145     136      10        19
+                                   153     144      10        19
 ===================== END REDUCTION RESULT =====================

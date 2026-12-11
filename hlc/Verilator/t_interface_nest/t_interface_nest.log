@@ -1016,7 +1016,7 @@ Design name:unnamed:
                           vpiName Identifier name:$stop start:31:29 end:31:34:
                           vpiIsProperty: true
           vpiAlwaysType: ff (3)
-      vpiIODecl (1 items):
+      vpiIODecl (3 items):
         IODecl name:foo start:19:8 end:19:11:
           vpiParent: Module name:mod1
           vpiName: foo
@@ -1031,6 +1031,24 @@ Design name:unnamed:
             vpiName: if2
             vpiFullName: mod1.foo.if2
             vpiActual: InterfaceTypespec name:if2
+        IODecl name:clk start:17:10 end:17:13:
+          vpiParent: Module name:mod1
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:clk
+            vpiFullName: mod1.clk
+            vpiActual: LogicTypespec
+        IODecl name:modnum start:18:18 end:18:24:
+          vpiParent: Module name:mod1
+          vpiName: modnum
+          vpiDirection: input (1)
+          vpiExpr: Net name:modnum
+          vpiTypespec RefTypespec start:18:10 end:18:17:
+            vpiParent: IODecl name:modnum
+            vpiFullName: mod1.modnum
+            vpiActual: IntegerTypespec
       vpiSysTaskCall (4 items):
         SysTaskCall name:$stop:
         SysTaskCall name:$stop:
@@ -1332,6 +1350,16 @@ Design name:unnamed:
               vpiParent: Constant
               vpiFullName: t
               vpiActual: IntTypespec
+      vpiIODecl (1 items):
+        IODecl name:clk start:41:10 end:41:13:
+          vpiParent: Module name:t
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:clk
+            vpiFullName: t.clk
+            vpiActual: LogicTypespec
       vpiSysTaskCall (2 items):
         SysTaskCall name:$write:
         SysTaskCall name:$finish:
@@ -1538,9 +1566,9 @@ Name                            Before   After   Added   Removed
 Constant                            16      16       2         2
 Operation                           10       8       0         2
 RefObj                              54      52       0         2
-RefTypespec                         34      34       2         2
+RefTypespec                         37      37       2         2
 ----------------------------------------------------------------
-Others                              86      86       0         0
+Others                              89      89       0         0
 ----------------------------------------------------------------
-                                   200     196       4         8
+                                   206     202       4         8
 ===================== END REDUCTION RESULT =====================

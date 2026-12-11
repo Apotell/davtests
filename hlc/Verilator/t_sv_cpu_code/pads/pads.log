@@ -664,7 +664,7 @@ Design name:unnamed:
             vpiParent: Port name:rst
             vpiFullName: pads #(.NUMPADS($size(pinout))).rst
             vpiActual: LogicTypespec
-      vpiIODecl (1 items):
+      vpiIODecl (4 items):
         IODecl name:padsif start:18:19 end:18:25:
           vpiParent: Module name:pads #(.NUMPADS($size(pinout)))
           vpiName: padsif
@@ -686,6 +686,34 @@ Design name:unnamed:
                 vpiParent: RefTypespec name:pads_if::mp_pads
                 vpiName: mp_pads
                 vpiFullName: pads #(.NUMPADS($size(pinout))).padsif.pads_if::mp_pads.mp_pads
+        IODecl name:pad start:25:14 end:25:17:
+          vpiParent: Module name:pads #(.NUMPADS($size(pinout)))
+          vpiName: pad
+          vpiDirection: inout (3)
+          vpiExpr: Net name:pad
+          vpiTypespec RefTypespec name:logic [1:NUMPADS]:
+            vpiParent: IODecl name:pad
+            vpiName: logic [1:NUMPADS]
+            vpiFullName: pads #(.NUMPADS($size(pinout))).pad.logic [1:NUMPADS]
+            vpiActual: ArrayTypespec
+        IODecl name:clk start:29:21 end:29:24:
+          vpiParent: Module name:pads #(.NUMPADS($size(pinout)))
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec start:29:9 end:29:14:
+            vpiParent: IODecl name:clk
+            vpiFullName: pads #(.NUMPADS($size(pinout))).clk
+            vpiActual: LogicTypespec
+        IODecl name:rst start:30:21 end:30:24:
+          vpiParent: Module name:pads #(.NUMPADS($size(pinout)))
+          vpiName: rst
+          vpiDirection: input (1)
+          vpiExpr: Net name:rst
+          vpiTypespec RefTypespec start:30:9 end:30:14:
+            vpiParent: IODecl name:rst
+            vpiFullName: pads #(.NUMPADS($size(pinout))).rst
+            vpiActual: LogicTypespec
       vpiSysTaskCall (1 items):
         SysFuncCall name:$size:
       vpiGenStmt (1 items):
@@ -1297,7 +1325,7 @@ COMMAND: ${HLC_DIR}/regression/Verilator/t_sv_cpu_code/pads/design.hldb ${HLC_DI
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                             177     177       0         0
+Others                             183     183       0         0
 ----------------------------------------------------------------
-                                   177     177       0         0
+                                   183     183       0         0
 ===================== END REDUCTION RESULT =====================

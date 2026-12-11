@@ -462,6 +462,16 @@ Design name:unnamed:
                 vpiParent: Constant
                 vpiFullName: t
                 vpiActual: IntTypespec
+      vpiIODecl (1 items):
+        IODecl name:clk start:12:10 end:12:13:
+          vpiParent: Module name:t
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec:
+            vpiParent: IODecl name:clk
+            vpiFullName: t.clk
+            vpiActual: LogicTypespec
       vpiRefInstance (1 items):
         RefInstance name:udut start:16:17 end:16:21:
           vpiParent: Module name:t
@@ -638,6 +648,25 @@ Design name:unnamed:
             vpiActual: Net name:foo
           vpiTypespec RefTypespec start:23:12 end:23:25:
             vpiParent: Port name:foo
+            vpiFullName: dut #(.W(1)).foo
+            vpiActual: LogicTypespec
+      vpiIODecl (2 items):
+        IODecl name:clk start:22:18 end:22:21:
+          vpiParent: Module name:dut #(.W(1))
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec start:22:12 end:22:17:
+            vpiParent: IODecl name:clk
+            vpiFullName: dut #(.W(1)).clk
+            vpiActual: LogicTypespec
+        IODecl name:foo start:23:26 end:23:29:
+          vpiParent: Module name:dut #(.W(1))
+          vpiName: foo
+          vpiDirection: input (1)
+          vpiExpr: Net name:foo
+          vpiTypespec RefTypespec start:23:12 end:23:25:
+            vpiParent: IODecl name:foo
             vpiFullName: dut #(.W(1)).foo
             vpiActual: LogicTypespec
       vpiGenStmt (1 items):
@@ -860,6 +889,25 @@ Design name:unnamed:
                   vpiName Identifier name:$finish start:39:7 end:39:14:
                   vpiIsProperty: true
           vpiAlwaysType: always (1)
+      vpiIODecl (2 items):
+        IODecl name:clk start:34:16 end:34:19:
+          vpiParent: Module name:suba
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec start:34:10 end:34:15:
+            vpiParent: IODecl name:clk
+            vpiFullName: suba.clk
+            vpiActual: LogicTypespec
+        IODecl name:foo start:35:16 end:35:19:
+          vpiParent: Module name:suba
+          vpiName: foo
+          vpiDirection: input (1)
+          vpiExpr: Net name:foo
+          vpiTypespec RefTypespec start:35:10 end:35:15:
+            vpiParent: IODecl name:foo
+            vpiFullName: suba.foo
+            vpiActual: LogicTypespec
       vpiSysTaskCall (2 items):
         SysTaskCall name:$write:
         SysTaskCall name:$finish:
@@ -989,6 +1037,25 @@ Design name:unnamed:
             vpiActual: Net name:foo
           vpiTypespec RefTypespec start:23:12 end:23:25:
             vpiParent: Port name:foo
+            vpiFullName: dut #(.W(6)).foo
+            vpiActual: LogicTypespec
+      vpiIODecl (2 items):
+        IODecl name:clk start:22:18 end:22:21:
+          vpiParent: Module name:dut #(.W(6))
+          vpiName: clk
+          vpiDirection: input (1)
+          vpiExpr: Net name:clk
+          vpiTypespec RefTypespec start:22:12 end:22:17:
+            vpiParent: IODecl name:clk
+            vpiFullName: dut #(.W(6)).clk
+            vpiActual: LogicTypespec
+        IODecl name:foo start:23:26 end:23:29:
+          vpiParent: Module name:dut #(.W(6))
+          vpiName: foo
+          vpiDirection: input (1)
+          vpiExpr: Net name:foo
+          vpiTypespec RefTypespec start:23:12 end:23:25:
+            vpiParent: IODecl name:foo
             vpiFullName: dut #(.W(6)).foo
             vpiActual: LogicTypespec
       vpiGenStmt (1 items):
@@ -1199,9 +1266,9 @@ Name                            Before   After   Added   Removed
 Constant                            15      14       3         4
 Operation                            9       6       0         3
 RefObj                              38      36       0         2
-RefTypespec                         35      34       3         4
+RefTypespec                         42      41       3         4
 ----------------------------------------------------------------
-Others                              81      81       0         0
+Others                              88      88       0         0
 ----------------------------------------------------------------
-                                   178     171       6        13
+                                   192     185       6        13
 ===================== END REDUCTION RESULT =====================
