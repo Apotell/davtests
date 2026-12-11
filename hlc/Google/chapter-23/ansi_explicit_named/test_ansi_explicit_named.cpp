@@ -65,10 +65,12 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
+#include <hldb/part_select.h>
 #include <hldb/port.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/variable.h>
@@ -77,6 +79,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <iterator>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -112,6 +115,18 @@ const T *findFromSourceFile(const std::vector<T *> *collection) {
     }
   }
   return nullptr;
+}
+
+// The size of a port (vpiSize, IEEE 1800-2023 37.14): the width of its port
+// expression, the low connection. A part-select is as wide as its range; any
+// other expression as wide as its type.
+std::optional<uint64_t> getPortSize(const hldb::Port *port) {
+  const hldb::Any *const lowConn = port->getLowConn();
+  if (lowConn == nullptr) return std::nullopt;
+  if (const hldb::PartSelect *const ps = hldb::any_cast<hldb::PartSelect>(lowConn); ps != nullptr) {
+    return hldb::getRangeSize(ps->getRange());
+  }
+  return hldb::getBitWidth(lowConn);
 }
 
 // True for an error-class event: one whose severity is fatal, syntax or error.
@@ -191,8 +206,13 @@ TEST_F(AnsiExplicitNamedTest, DirectionsAreAsDeclared) {
 }
 
 TEST_F(AnsiExplicitNamedTest, PortSizesFollowTheirExpressions) {
-  // Expected: the size of P1, P2, Y and R is kExpectedPorts[i].m_size (4, 4, 32, 1).
-  GTEST_SKIP() << "hldb::Port has no size (vpiSize, IEEE 1800-2023 37.14)";
+  for (const ExpectedPort &expected : kExpectedPorts) {
+    const hldb::Port *const port = findPort(expected.m_name);
+    ASSERT_NE(port, nullptr) << expected.m_name;
+    const std::optional<uint64_t> size = getPortSize(port);
+    ASSERT_TRUE(size.has_value()) << expected.m_name;
+    EXPECT_EQ(*size, static_cast<uint64_t>(expected.m_size)) << expected.m_name;
+  }
 }
 
 TEST_F(AnsiExplicitNamedTest, PortIdentifiersDeclareNoObjects) {

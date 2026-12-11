@@ -55,8 +55,10 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/part_select.h>
 #include <hldb/port.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/vpi_user.h>
@@ -64,6 +66,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <iterator>
+#include <optional>
 #include <sstream>
 #include <string>
 #include <string_view>
@@ -75,6 +78,18 @@ constexpr std::string_view kSourceFileName = "23.2.2.1--non-ansi-split-ports.sv"
 
 bool endsWith(std::string_view text, std::string_view suffix) {
   return (text.size() >= suffix.size()) && (text.substr(text.size() - suffix.size()) == suffix);
+}
+
+// The size of a port (vpiSize, IEEE 1800-2023 37.14): the width of its port
+// expression, the low connection. A part-select is as wide as its range; any
+// other expression as wide as its type.
+std::optional<uint64_t> getPortSize(const hldb::Port *port) {
+  const hldb::Any *const lowConn = port->getLowConn();
+  if (lowConn == nullptr) return std::nullopt;
+  if (const hldb::PartSelect *const ps = hldb::any_cast<hldb::PartSelect>(lowConn); ps != nullptr) {
+    return hldb::getRangeSize(ps->getRange());
+  }
+  return hldb::getBitWidth(lowConn);
 }
 
 // True for an error-class event: fatal, syntax or error severity.
@@ -146,8 +161,14 @@ TEST_F(NonAnsiSplitPortsTest, BothPortsAreInputs) {
 }
 
 TEST_F(NonAnsiSplitPortsTest, BothPortsAreFourBits) {
-  // Expected: the size of both ports is 4.
-  GTEST_SKIP() << "hldb::Port has no size (vpiSize, IEEE 1800-2023 37.14)";
+  const hldb::PortCollection *const ports = findPorts();
+  ASSERT_NE(ports, nullptr);
+  ASSERT_EQ(ports->size(), 2u);
+  for (size_t index = 0; index < ports->size(); ++index) {
+    const std::optional<uint64_t> size = getPortSize((*ports)[index]);
+    ASSERT_TRUE(size.has_value()) << index;
+    EXPECT_EQ(*size, 4u) << index;
+  }
 }
 
 TEST_F(NonAnsiSplitPortsTest, PortExpressionsAreLowConns) {
