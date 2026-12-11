@@ -17,6 +17,10 @@
 // IEEE 1800-2023 Sec 25.7.3: a task can be defined in a module and exported through a modport.
 // Modport target exports Read (line 24); memMod, connected through target, defines it with the
 // interface port name, "task a.Read;" (line 28).
+// The body a module defines is the implementation of the prototype it is declared against: the export
+// prototype of modport proto_bus.target (lines 34, 38), or the extern declaration of interface
+// extern_bus (lines 44, 49), exported by name (line 45). HLDB links a body to the prototypes it
+// implements through its vpiTaskFuncDecl relation.
 // Source: tests/Google/chapter-25/25.7.3--if_modport_export_task.sv
 
 #include <hlc/Common/Session.h>
@@ -26,6 +30,8 @@
 
 #include <hldb/Utils.h>
 #include <hldb/design.h>
+#include <hldb/function.h>
+#include <hldb/function_decl.h>
 #include <hldb/hldb_vpi_user.h>
 #include <hldb/interface.h>
 #include <hldb/io_decl.h>
@@ -33,6 +39,7 @@
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/task.h>
+#include <hldb/task_decl.h>
 
 #include <string_view>
 
@@ -78,6 +85,46 @@ TEST_F(IfModportExportTaskTest, MemModDefinesReadThroughPortA) {
   EXPECT_EQ(qualifier->getName(), std::string_view("a"));
   ASSERT_NE(getTarget(), nullptr);
   EXPECT_EQ(qualifier->getActual(), getTarget());
+}
+
+TEST_F(IfModportExportTaskTest, MemMod2WriteImplementsExportPrototype) {
+  // Line 34: "modport target (export task Write(input logic [7:0] waddr));"
+  // Line 38: "task a.Write(input logic [7:0] waddr);" implements that prototype.
+  const hldb::Interface *const bus = hldb::findByDefName<hldb::Interface>("proto_bus", m_design->getAllInterfaces());
+  ASSERT_NE(bus, nullptr);
+  const hldb::Modport *const mp = hldb::findByName<hldb::Modport>("target", bus->getModports());
+  ASSERT_NE(mp, nullptr);
+  const hldb::IODecl *const io = hldb::findByName<hldb::IODecl>("Write", mp->getIODecls());
+  ASSERT_NE(io, nullptr);
+  EXPECT_EQ(io->getImportExport(), vpiExported);
+  const hldb::TaskDecl *const proto = io->getExpr<hldb::TaskDecl>();
+  ASSERT_NE(proto, nullptr) << "the export is not a task prototype";
+
+  const hldb::Module *const mem = hldb::findByDefName<hldb::Module>("memMod2", m_design->getAllModules());
+  ASSERT_NE(mem, nullptr);
+  const hldb::Task *const task = hldb::findByName<hldb::Task>("Write", mem->getTaskFuncs());
+  ASSERT_NE(task, nullptr);
+  ASSERT_NE(task->getTaskFuncDecls(), nullptr) << "a.Write is not linked to the prototype it implements";
+  ASSERT_EQ(task->getTaskFuncDecls()->size(), 1u);
+  EXPECT_EQ(task->getTaskFuncDecls()->at(0), proto);
+}
+
+TEST_F(IfModportExportTaskTest, MemMod3FetchImplementsExternDeclaration) {
+  // Line 44: "extern function int Fetch(input int addr);" exported by name (line 45).
+  // Line 49: "function int a.Fetch(input int addr);" implements that declaration.
+  const hldb::Interface *const bus = hldb::findByDefName<hldb::Interface>("extern_bus", m_design->getAllInterfaces());
+  ASSERT_NE(bus, nullptr);
+  const hldb::FunctionDecl *const proto = hldb::findByName<hldb::FunctionDecl>("Fetch", bus->getTaskFuncDecls());
+  ASSERT_NE(proto, nullptr);
+  EXPECT_EQ(proto->getAccessType(), vpiExternAcc);
+
+  const hldb::Module *const mem = hldb::findByDefName<hldb::Module>("memMod3", m_design->getAllModules());
+  ASSERT_NE(mem, nullptr);
+  const hldb::Function *const func = hldb::findByName<hldb::Function>("Fetch", mem->getTaskFuncs());
+  ASSERT_NE(func, nullptr);
+  ASSERT_NE(func->getTaskFuncDecls(), nullptr) << "a.Fetch is not linked to the declaration it implements";
+  ASSERT_EQ(func->getTaskFuncDecls()->size(), 1u);
+  EXPECT_EQ(func->getTaskFuncDecls()->at(0), proto);
 }
 
 }  // namespace hlc

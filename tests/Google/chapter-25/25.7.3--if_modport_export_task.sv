@@ -29,7 +29,33 @@ module memMod (simple_bus.target a);
   endtask
 endmodule
 
+// The modport exports Write with a full prototype, which memMod2 implements.
+interface proto_bus;
+  modport target (export task Write(input logic [7:0] waddr));
+endinterface : proto_bus
+
+module memMod2 (proto_bus.target a);
+  task a.Write(input logic [7:0] waddr);
+  endtask
+endmodule
+
+// The interface declares Fetch extern and the modport exports it by name; memMod3 implements it.
+interface extern_bus;
+  extern function int Fetch(input int addr);
+  modport target (export Fetch);
+endinterface : extern_bus
+
+module memMod3 (extern_bus.target a);
+  function int a.Fetch(input int addr);
+    return addr;
+  endfunction
+endmodule
+
 module top;
   simple_bus sb_intf();
   memMod mem(sb_intf);
+  proto_bus pb_intf();
+  memMod2 mem2(pb_intf);
+  extern_bus eb_intf();
+  memMod3 mem3(eb_intf);
 endmodule

@@ -48,8 +48,6 @@ class IfModportImportExportedTaskTest : public Test {
 };
 
 TEST_F(IfModportImportExportedTaskTest, CompilerReportsZeroErrors) {
-  GTEST_SKIP() << "HLC reports a 'Null Actual' error on 'b.Read(8'h12);', a call to a task that another module "
-                  "exports through the interface; this is legal per IEEE 1800-2023 Sec 25.7.3. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
@@ -91,6 +89,15 @@ TEST_F(IfModportImportExportedTaskTest, CpuModCallRunsMemModRead) {
     EXPECT_EQ(call->getTaskFunc(), task);
   } else {
     EXPECT_EQ(call->getTaskFunc(), nullptr) << "the exporting module is known only from the elaborated connections";
+    // Sec 25.7.2, 25.7.3: through modport initiator, b.Read is the task that modport imports (line 25).
+    const hldb::Interface *const bus = hldb::findByDefName<hldb::Interface>("simple_bus", m_design->getAllInterfaces());
+    ASSERT_NE(bus, nullptr);
+    const hldb::Modport *const mp = hldb::findByName<hldb::Modport>("initiator", bus->getModports());
+    ASSERT_NE(mp, nullptr);
+    const hldb::IODecl *const io = hldb::findByName<hldb::IODecl>("Read", mp->getIODecls());
+    ASSERT_NE(io, nullptr);
+    ASSERT_NE(call->getTaskFuncDecl(), nullptr) << "b.Read refers to the prototype modport initiator imports";
+    EXPECT_EQ(call->getTaskFuncDecl(), io->getExpr());
   }
 }
 
