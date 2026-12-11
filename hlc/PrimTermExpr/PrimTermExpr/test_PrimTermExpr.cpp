@@ -119,9 +119,6 @@ TEST_F(PrimTermExprTest, TwoOrGates) {
 }
 
 TEST_F(PrimTermExprTest, GateDefNameIsOr) {
-  GTEST_SKIP() << "HLC names the definition of the built-in gate 'or o1 (...)' \"work@or\", as if it were a "
-                  "library cell; the definition name of a built-in gate is its gate type, \"or\" (IEEE 1800-2023 "
-                  "Sec 28.3, 37.31). Fix pending.";
   for (std::string_view name : {"o1", "o2"}) {
     const hldb::Gate *const g = getGate(name);
     ASSERT_NE(g, nullptr) << name;
