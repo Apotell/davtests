@@ -125,11 +125,34 @@ TEST_F(PkgEnumLiteralImportTest, ImportsAreRecorded) {
   EXPECT_NE(findImport(top2->getPackageImports(), "q", "teeth_t"), nullptr) << "q::teeth_t";
   EXPECT_NE(findImport(top2->getPackageImports(), "q", "ORIGINAL"), nullptr) << "q::ORIGINAL";
   EXPECT_NE(findImport(top2->getPackageImports(), "q", "FALSE"), nullptr) << "q::FALSE";
+
+  // Sec 26.3, 37.12 detail 4: an import lists only what a reference actually imported through it.
+  const auto isEmpty = [](const hldb::PackageImport *import) {
+    return (import->getImportedItems() == nullptr) || import->getImportedItems()->empty();
+  };
+
+  const hldb::PackageImport *const teeth = findImport(top2->getPackageImports(), "q", "teeth_t");
+  ASSERT_NE(teeth, nullptr) << "q::teeth_t";
+  ASSERT_NE(teeth->getImportedItems(), nullptr) << "26.3: 'teeth_t myteeth;' (line 35) imports q's teeth_t";
+  ASSERT_EQ(teeth->getImportedItems()->size(), 1u);
+  EXPECT_EQ(teeth->getImportedItems()->at(0)->getName(), std::string_view("teeth_t"));
+
+  const hldb::PackageImport *const literal = findImport(top2->getPackageImports(), "q", "FALSE");
+  ASSERT_NE(literal, nullptr) << "q::FALSE";
+  ASSERT_NE(literal->getImportedItems(), nullptr) << "26.3: FALSE (line 38) imports q's FALSE";
+  ASSERT_EQ(literal->getImportedItems()->size(), 1u);
+  EXPECT_EQ(literal->getImportedItems()->at(0), getLiteral("q", "teeth_t", "FALSE"));
+
+  const hldb::PackageImport *const original = findImport(top2->getPackageImports(), "q", "ORIGINAL");
+  ASSERT_NE(original, nullptr) << "q::ORIGINAL";
+  EXPECT_TRUE(isEmpty(original)) << "26.3: ORIGINAL is never referenced";
+
+  const hldb::PackageImport *const wildcard = findImport(top2->getPackageImports(), "p", "*");
+  ASSERT_NE(wildcard, nullptr) << "import p::*;";
+  EXPECT_TRUE(isEmpty(wildcard)) << "26.3: nothing of p is referenced; FALSE is q's";
 }
 
 TEST_F(PkgEnumLiteralImportTest, FalseBindsToQLiteral) {
-  GTEST_SKIP() << "HLC binds FALSE to the literal offered by 'import p::*;' instead of the explicitly imported "
-                  "q::FALSE; an explicit import is locally visible and wins per IEEE 1800-2023 Sec 26.3. Fix pending.";
   const hldb::EnumConst *const expected = getLiteral("q", "teeth_t", "FALSE");
   ASSERT_NE(expected, nullptr) << "literal FALSE of q::teeth_t not found";
   const hldb::Assignment *const assign = findOnLine<hldb::Assignment>(38);

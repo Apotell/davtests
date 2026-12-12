@@ -52,15 +52,11 @@ class PkgExportDeclAfterErrTest : public Test {
 };
 
 TEST_F(PkgExportDeclAfterErrTest, ReportsErrorOnLine31) {
-  GTEST_SKIP() << "HLC accepts 'int x;' after 'export p1::x;' in the same package; the export is a reference that "
-                  "imports x, so the declaration is an error per IEEE 1800-2023 Sec 26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(31)) << "26.6: x is declared after 'export p1::x;' imported it";
 }
 
 TEST_F(PkgExportDeclAfterErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts 'int x;' after 'export p1::x;' in the same package; the export is a reference that "
-                  "imports x, so the declaration is an error per IEEE 1800-2023 Sec 26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);

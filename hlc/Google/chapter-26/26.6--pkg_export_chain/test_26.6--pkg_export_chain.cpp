@@ -28,6 +28,7 @@
 #include <hldb/module.h>
 #include <hldb/package.h>
 #include <hldb/package_export.h>
+#include <hldb/package_import.h>
 #include <hldb/ref_obj.h>
 #include <hldb/variable.h>
 
@@ -87,6 +88,16 @@ TEST_F(PkgExportChainTest, XBindsToP1X) {
   ASSERT_NE(ref, nullptr) << "a is initialized with a reference";
   ASSERT_NE(ref->getActual(), nullptr) << "26.6: the reference resolves";
   EXPECT_EQ(ref->getActual(), expected) << "26.6: x reaches m through p3 and p2 and is p1's x";
+
+  // Sec 26.3, 37.12 detail 4: what m imports through 'import p3::*;' is p1's x itself, the declaration
+  // the export chain makes visible.
+  ASSERT_NE(scope->getPackageImports(), nullptr);
+  ASSERT_EQ(scope->getPackageImports()->size(), 1u);
+  const hldb::PackageImport *const import = scope->getPackageImports()->at(0);
+  EXPECT_EQ(import->getName(), std::string_view("p3"));
+  ASSERT_NE(import->getImportedItems(), nullptr) << "26.3: the reference to x imports it through 'import p3::*;'";
+  ASSERT_EQ(import->getImportedItems()->size(), 1u);
+  EXPECT_EQ(import->getImportedItems()->at(0), expected) << "26.6: the imported declaration is p1's x";
 }
 
 TEST_F(PkgExportChainTest, NoErrors) {
