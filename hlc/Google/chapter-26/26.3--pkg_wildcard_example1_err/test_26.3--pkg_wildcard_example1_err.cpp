@@ -20,7 +20,9 @@
 // Source: tests/Google/chapter-26/26.3--pkg_wildcard_example1_err.sv
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -106,8 +108,6 @@ class PkgWildcardExample1ErrTest : public Test {
 };
 
 TEST_F(PkgWildcardExample1ErrTest, ReferenceBindsToPackageX) {
-  GTEST_SKIP() << "HLC binds x on line 32 to the x declared after it in top (line 34); a non-call reference only sees "
-                  "identifiers declared before it, so it binds to p::x per IEEE 1800-2023 Sec 26.3. Fix pending.";
   const hldb::Package *const pkg = getPkg("p");
   ASSERT_NE(pkg, nullptr);
   const hldb::Variable *const expected = hldb::findByName<hldb::Variable>("x", pkg->getVariables());
@@ -119,15 +119,22 @@ TEST_F(PkgWildcardExample1ErrTest, ReferenceBindsToPackageX) {
 }
 
 TEST_F(PkgWildcardExample1ErrTest, ReportsErrorOnLine34) {
-  GTEST_SKIP() << "HLC accepts 'int x;' in top after a reference made the wildcard-imported p::x locally visible "
-                  "there; should be an error per IEEE 1800-2023 Sec 26.3. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(34)) << "26.3: x is declared after p::x became locally visible in top";
 }
 
+TEST_F(PkgWildcardExample1ErrTest, ReportsLateDeclarationOfX) {
+  const Event *const event = findEvent(EventType::CompDeclaredAfterImport, "x");
+  ASSERT_NE(event, nullptr) << "26.3: 'int x;' follows a reference that imported p::x into top";
+  const std::vector<hldb::EventArg> &args = event->getArguments();
+  ASSERT_FALSE(args.empty());
+  EXPECT_EQ(args.front().m_line, 34u) << "reported on the declaration";
+  bool referenceNoted = false;
+  for (const hldb::EventArg &arg : args) referenceNoted = referenceNoted || (arg.m_line == 32);
+  EXPECT_TRUE(referenceNoted) << "the reference on line 32 that imported x is named";
+}
+
 TEST_F(PkgWildcardExample1ErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts 'int x;' in top after a reference made the wildcard-imported p::x locally visible "
-                  "there; should be an error per IEEE 1800-2023 Sec 26.3. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);

@@ -98,16 +98,12 @@ TEST_F(PkgExportWildcardUnreferencedErrTest, ExportedXBindsToP1X) {
 }
 
 TEST_F(PkgExportWildcardUnreferencedErrTest, ReportsYUndefined) {
-  GTEST_SKIP() << "HLC makes p1's y visible through 'export p1::*;' of a package that never imported y; y should be "
-                  "undefined in m per IEEE 1800-2023 Sec 26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "y", 37, 11), nullptr)
       << "26.6: y was never imported into p3, so 'export p1::*;' does not make it available";
 }
 
 TEST_F(PkgExportWildcardUnreferencedErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC makes p1's y visible through 'export p1::*;' of a package that never imported y; y should be "
-                  "undefined in m per IEEE 1800-2023 Sec 26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
