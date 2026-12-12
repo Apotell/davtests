@@ -32,6 +32,10 @@
 #include <hldb/gen_block.h>
 #include <hldb/gen_if.h>
 #include <hldb/module.h>
+#include <hldb/named_argument.h>
+#include <hldb/net.h>
+#include <hldb/part_select.h>
+#include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/unit.h>
 
@@ -79,6 +83,29 @@ class BindTest : public Test {
       }
     }
     return result;
+  }
+
+  // The object the expression connected to port `port` of the bind instantiation refers to: the
+  // actual of the connection's reference, or of a select's prefix (".rxd(rxd[3:0])").
+  static const hldb::Any *connectionActual(const hldb::BindDirective *bd, std::string_view port) {
+    const hldb::RefInstance *const src =
+        (bd != nullptr) ? any_cast<hldb::RefInstance>(bd->getBindSourceInstance()) : nullptr;
+    if ((src == nullptr) || (src->getArguments() == nullptr)) return nullptr;
+    for (const hldb::NamedArgument *const arg : *src->getArguments()) {
+      if ((arg->getLowConn() == nullptr) || (arg->getLowConn()->getName() != port)) continue;
+      if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(arg->getHighConn())) return ref->getActual();
+      if (const hldb::PartSelect *const ps = any_cast<hldb::PartSelect>(arg->getHighConn())) {
+        if (const hldb::RefObj *const prefix = any_cast<hldb::RefObj>(ps->getPrefix())) return prefix->getActual();
+      }
+      return nullptr;
+    }
+    return nullptr;
+  }
+
+  // TargetMod's own net `name` (its port nets clk and rxd).
+  const hldb::Net *targetNet(std::string_view name) const {
+    const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("TargetMod", m_design->getAllModules());
+    return (mod != nullptr) ? hldb::findByName<hldb::Net>(name, mod->getNets()) : nullptr;
   }
 };
 
@@ -503,6 +530,65 @@ TEST_F(BindTest, G3_CheckerInGenerateIf) {
   EXPECT_EQ(scope->getName(), "TargetMod");
   EXPECT_TRUE((*it)->getBindTargetInstances() == nullptr);
   EXPECT_EQ((*it)->getBindSourceInstance()->getName(), "bd_g3");
+}
+
+// --- Port connections of a bound instance (IEEE 1800-2023 23.11) ---
+// "All actual ports and parameters in the bind_instantiation refer to objects from the viewpoint of the
+// bind_target_instance": they are TargetMod's clk and rxd, "completely distinct from any objects ...
+// visible in the scope that contains the bind directive".
+
+TEST_F(BindTest, PortConnections_ResolveInTargetModule) {
+  const hldb::Net *const clk = targetNet("clk");
+  const hldb::Net *const rxd = targetNet("rxd");
+  ASSERT_NE(clk, nullptr);
+  ASSERT_NE(rxd, nullptr);
+  ASSERT_NE(m_unit, nullptr);
+  // T1 named, T2 ordered, T7 with an instance list (a list makes TargetMod the target scope).
+  for (std::string_view src : {"bd_t1", "bd_t2", "bd_t7"}) {
+    const hldb::BindDirective *const bd = findBD(m_unit->getBindDirectives(), src);
+    ASSERT_NE(bd, nullptr) << src;
+    EXPECT_EQ(connectionActual(bd, "clk"), clk) << src;
+    EXPECT_EQ(connectionActual(bd, "rxd"), rxd) << src;
+  }
+}
+
+TEST_F(BindTest, PortConnections_NotFromDirectiveScope) {
+  // top_module_binds declares its own clk and rxd (variables); the bound instance does not see them.
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("top_module_binds", m_design->getAllModules());
+  ASSERT_NE(mod, nullptr);
+  for (std::string_view src : {"bd_m1", "bd_m5"}) {
+    const hldb::BindDirective *const bd = findBD(mod->getBindDirectives(), src);
+    ASSERT_NE(bd, nullptr) << src;
+    EXPECT_EQ(connectionActual(bd, "clk"), targetNet("clk")) << src;
+    EXPECT_EQ(connectionActual(bd, "rxd"), targetNet("rxd")) << src << ": rxd[3:0] selects TargetMod's rxd";
+  }
+}
+
+TEST_F(BindTest, PortConnections_HierarchicalTarget) {
+  GTEST_SKIP() << "HLC gap: a bind target written as an instance path is not followed to its definition, "
+                  "so the connections of 'bind top_instances.u0 AsrtMod bd_t16(...)' are left unresolved.";
+  ASSERT_NE(m_unit, nullptr);
+  const hldb::BindDirective *const bd = findBD(m_unit->getBindDirectives(), "bd_t16");
+  ASSERT_NE(bd, nullptr);
+  // top_instances.u0 is a TargetMod (23.11: names refer to objects of the bind target instance).
+  EXPECT_EQ(connectionActual(bd, "clk"), targetNet("clk"));
+  EXPECT_EQ(connectionActual(bd, "rxd"), targetNet("rxd"));
+}
+
+TEST_F(BindTest, PortConnections_InGenerateBlock) {
+  GTEST_SKIP() << "HLC gap: the target of a bind written in a generate block is not classified as a module "
+                  "or an instance, so the connections of 'bind TargetMod AsrtMod bd_g1(...)' are left unresolved.";
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("top_generate_binds", m_design->getAllModules());
+  ASSERT_NE(mod, nullptr);
+  const std::vector<const hldb::BindDirective *> bds = genScopeBinds(mod);
+  const auto it = std::find_if(bds.begin(), bds.end(), [](const hldb::BindDirective *bd) {
+    const hldb::Any *const src = bd->getBindSourceInstance();
+    return (src != nullptr) && (src->getName() == "bd_g1");
+  });
+  ASSERT_NE(it, bds.end());
+  // top_generate_binds has no instance named TargetMod, so the target is the module (23.11).
+  EXPECT_EQ(connectionActual(*it, "clk"), targetNet("clk"));
+  EXPECT_EQ(connectionActual(*it, "rxd"), targetNet("rxd"));
 }
 
 }  // namespace hlc
