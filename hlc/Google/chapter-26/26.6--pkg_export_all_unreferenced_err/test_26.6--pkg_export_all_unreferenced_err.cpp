@@ -36,16 +36,12 @@ class PkgExportAllUnreferencedErrTest : public Test {
 };
 
 TEST_F(PkgExportAllUnreferencedErrTest, ReportsXUndefined) {
-  GTEST_SKIP() << "HLC makes p1's x visible through 'export *::*;' of a package that never imported x; x should be "
-                  "undefined in m per IEEE 1800-2023 Sec 26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "x", 35, 11), nullptr)
       << "26.6: x was never imported into p2, so 'export *::*;' does not make it available";
 }
 
 TEST_F(PkgExportAllUnreferencedErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC makes p1's x visible through 'export *::*;' of a package that never imported x; x should be "
-                  "undefined in m per IEEE 1800-2023 Sec 26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
