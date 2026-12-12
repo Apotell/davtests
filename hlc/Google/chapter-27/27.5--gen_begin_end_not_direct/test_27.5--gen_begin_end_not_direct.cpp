@@ -20,7 +20,7 @@
 // belongs to the scope of outer, and does not conflict with variable u1 of module m.
 // Source: tests/Google/chapter-27/27.5--gen_begin_end_not_direct.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -19,9 +19,8 @@
 // (line 25), and memMod, connected through that modport, calls it (line 33).
 // Source: tests/Google/chapter-25/25.7.2--if_modport_import_function.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

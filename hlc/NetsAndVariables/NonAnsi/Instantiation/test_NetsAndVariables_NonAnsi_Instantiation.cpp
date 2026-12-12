@@ -26,9 +26,8 @@
 //   - top_nonansi instantiates the module, the program, and the interface
 //   - top_nonansi declares a class-handle variable 'cls0'
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

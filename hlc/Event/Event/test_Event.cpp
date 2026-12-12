@@ -55,8 +55,7 @@
 //     constructs are not present in this .sv file, so there is nothing to
 //     assert about event_stmt.h / event_control.h here.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

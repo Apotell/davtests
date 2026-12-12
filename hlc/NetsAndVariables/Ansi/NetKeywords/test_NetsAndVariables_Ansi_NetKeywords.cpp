@@ -31,8 +31,7 @@
 //   - w_bus ([7:0]) and tri_bus ([3:0]) are vector nets with the expected
 //     range bounds
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

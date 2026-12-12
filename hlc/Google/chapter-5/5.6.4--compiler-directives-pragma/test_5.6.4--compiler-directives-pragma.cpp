@@ -31,8 +31,7 @@
 // Key assertion: `pragma protect / `pragma protect end produce no UHDM nodes
 // of their own; the wire declaration inside the region is compiled as normal.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -45,8 +45,7 @@
 //   The two size and value tests below (Argument_SizePerSpec,
 //   Argument_ValuePerSpec) FAIL until Surelog implements Sec 5.9 line continuation.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

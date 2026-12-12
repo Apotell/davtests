@@ -33,8 +33,7 @@
 //   - Variable port (y): in getVariables(), absent from getNets(); lowConn
 //     RefObj resolves to a Variable (getActual<Variable>()).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

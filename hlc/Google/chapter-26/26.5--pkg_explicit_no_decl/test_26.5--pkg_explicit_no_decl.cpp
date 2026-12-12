@@ -20,7 +20,7 @@
 // local declaration of c": "Direct reference to c refers to the c imported from package p."
 // Source: tests/Google/chapter-26/26.5--pkg_explicit_no_decl.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

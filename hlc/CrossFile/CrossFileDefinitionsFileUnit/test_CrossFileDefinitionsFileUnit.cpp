@@ -25,7 +25,7 @@
 //   - sub u_sub, ifc u_ifc, prg u_prg:          module, interface and program instances
 // Sources: tests/CrossFile/use_definitions.sv, tests/CrossFile/definitions.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

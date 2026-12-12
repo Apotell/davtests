@@ -36,8 +36,7 @@
 // references 'P2' in its own value expression, all resolved purely from
 // compilation-unit scope, without qualification, from inside 'module top'.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -21,7 +21,7 @@
 // and 4; line 29 reads 'blk[4].v', variable v of block blk.
 // Source: tests/Google/chapter-27/27.4--gen_for_hier_ref.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -59,7 +59,7 @@
 //   - ".*" without an extern declaration. 23.5 only defines the form when
 //     an extern declaration exists and does not say what happens otherwise.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

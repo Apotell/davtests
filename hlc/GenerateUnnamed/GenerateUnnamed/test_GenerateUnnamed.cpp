@@ -57,8 +57,7 @@
 // test_DoubleLoop.cpp's comment on genblk numbering -- only the "genblk"
 // prefix is asserted, not a specific number.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

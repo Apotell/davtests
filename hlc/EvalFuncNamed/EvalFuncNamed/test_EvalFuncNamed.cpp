@@ -87,8 +87,7 @@
 //     static/structural compile-time property (except where Sec 13.4.3
 //     specifically mandates a constant-expression fold, handled above).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

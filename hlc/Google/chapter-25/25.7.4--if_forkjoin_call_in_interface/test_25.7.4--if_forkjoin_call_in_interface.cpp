@@ -18,7 +18,7 @@
 // exported by several module instances (mem1, mem2); the interface itself calls it (line 27).
 // Source: tests/Google/chapter-25/25.7.4--if_forkjoin_call_in_interface.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

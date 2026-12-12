@@ -70,9 +70,8 @@
 //     Design::getAllPackages() is a tool convention, so the package count is
 //     not asserted; both user packages are looked up by name instead.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

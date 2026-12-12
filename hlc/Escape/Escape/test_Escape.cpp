@@ -47,9 +47,8 @@
 // No .log file was consulted to write this file's expectations -- only the
 // standard text above and the real hldb API headers.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

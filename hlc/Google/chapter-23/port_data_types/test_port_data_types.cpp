@@ -55,7 +55,7 @@
 //   - The members of tagged_st and of its union. They belong to the data
 //     type clauses (7.2, 7.3), not to the port declaration.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

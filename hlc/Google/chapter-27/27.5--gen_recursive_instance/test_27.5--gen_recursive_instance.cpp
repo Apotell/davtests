@@ -21,7 +21,7 @@
 // itself with N - 1 inside 'if (N > 0) begin : sub', so the recursion stops at N == 0.
 // Source: tests/Google/chapter-27/27.5--gen_recursive_instance.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

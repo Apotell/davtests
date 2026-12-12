@@ -74,9 +74,8 @@
 //     of arr; each 'arr[i].print()' is a method call on element i of arr naming base_cls::print
 //   - the file compiles without errors
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

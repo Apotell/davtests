@@ -19,7 +19,7 @@
 // 'same = (v1 == v2);' (line 32).
 // Source: tests/Google/chapter-25/25.9--if_virtual_eq_virtual.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

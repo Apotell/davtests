@@ -59,9 +59,8 @@
 // in this file's own AST_DEBUG dump) already has a TAGGED node with "valid"
 // right there in the source.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

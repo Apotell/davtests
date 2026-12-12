@@ -50,10 +50,9 @@
 //   parenthesis-less form is a FuncCall with vpiIsProperty set
 //   (13.5.5) and its getTaskFunc() is checked.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

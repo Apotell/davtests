@@ -34,8 +34,7 @@
 // Compile-stage: 'seq_open' in 'assert property(...)' resolves correctly
 // to SequenceDecl seq_open.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

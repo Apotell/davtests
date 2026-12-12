@@ -23,7 +23,7 @@
 //   - pr(a), sq(a) in the assertions: instances of property pr and sequence sq (Sec 16.12, 16.8)
 // Sources: tests/CrossFile/unit_items.sv, tests/CrossFile/use_unit_items.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

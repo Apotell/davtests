@@ -21,7 +21,7 @@
 // m, x (line 36) binds to p1's x, and y (line 37) is undefined.
 // Source: tests/Google/chapter-26/26.6--pkg_export_wildcard_unreferenced_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

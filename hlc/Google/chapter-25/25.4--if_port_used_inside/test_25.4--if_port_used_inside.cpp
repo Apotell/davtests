@@ -18,9 +18,8 @@
 // "always_ff @(posedge clk) count <= count + 4'd1;" clocks on the port clk.
 // Source: tests/Google/chapter-25/25.4--if_port_used_inside.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -19,7 +19,7 @@
 // built-in class.
 // Source: tests/Google/chapter-26/26.7--pkg_std_explicit_import.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

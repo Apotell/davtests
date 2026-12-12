@@ -74,7 +74,7 @@
 //   - The evaluated value of N + M (3) and the parameter A's own type: the
 //     class ModuleType is never instantiated and nothing here evaluates A.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -19,7 +19,7 @@
 // output b (line 26) of clocking block sb.
 // Source: tests/Google/chapter-25/25.9.1--if_virtual_clocking_drive.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

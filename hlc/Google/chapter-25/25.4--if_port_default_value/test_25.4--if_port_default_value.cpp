@@ -19,10 +19,9 @@
 // "en_if u_if(.clk(clk));" omits en, which defaults to 1'b1.
 // Source: tests/Google/chapter-25/25.4--if_port_default_value.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

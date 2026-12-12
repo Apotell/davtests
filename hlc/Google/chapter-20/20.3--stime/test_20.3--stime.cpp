@@ -44,9 +44,8 @@
 //   - vpiIsProperty on "$stime" -- that is an HLDB encoding, not something
 //     Sec 20.3 dictates.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -43,7 +43,7 @@
 //  29    interconnect #(1,2,3) w5;
 //  30  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

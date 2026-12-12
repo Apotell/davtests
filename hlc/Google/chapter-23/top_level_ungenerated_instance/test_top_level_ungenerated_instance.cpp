@@ -72,7 +72,7 @@
 //   - Whether g is generated. Conditional generate constructs are 27.5, and
 //     only an elaborated model generates them.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

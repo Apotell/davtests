@@ -37,8 +37,7 @@
 // about what graph shape (if any) results from it -- see
 // CkWireIsIllegalInsideChecker below. Matches the ANSI suite's Checker test.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -79,7 +79,7 @@
 //   HLC builds a definition model only, so there are no instances whose
 //   parameters hold the final values.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

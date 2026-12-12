@@ -19,7 +19,7 @@
 // that memMod defines (line 29) for the extern forkjoin prototype of line 24.
 // Source: tests/Google/chapter-25/25.7.4--if_disable_forkjoin_via_module.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

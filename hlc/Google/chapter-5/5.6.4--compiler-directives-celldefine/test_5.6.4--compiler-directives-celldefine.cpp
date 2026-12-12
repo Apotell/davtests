@@ -35,8 +35,7 @@
 // it without error but the cell-flag distinction is not surfaced in UHDM.
 // Both modules appear as structurally identical empty Module nodes.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

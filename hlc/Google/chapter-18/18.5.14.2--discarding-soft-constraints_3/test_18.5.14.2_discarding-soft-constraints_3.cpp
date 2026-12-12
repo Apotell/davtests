@@ -98,8 +98,7 @@
 //     plumbing, not part of 18.5.13.2.
 // ---------------------------------------------------------------------------
 
-#include <hlc/Common/FileSystem.h>
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

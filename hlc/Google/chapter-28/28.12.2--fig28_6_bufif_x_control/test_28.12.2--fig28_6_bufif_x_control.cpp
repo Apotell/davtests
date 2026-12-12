@@ -21,7 +21,7 @@
 // ctl, and ctl initialized to 1'bx, as written.
 // Source: tests/Google/chapter-28/28.12.2--fig28_6_bufif_x_control.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

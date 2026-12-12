@@ -51,8 +51,7 @@
 //   - Assignment LHS (vpiLhs not in UHDM dump)
 //   - variable boolean flags (same as basic.sv -- all false; see 7.5_test_basic.cpp)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

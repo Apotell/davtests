@@ -54,8 +54,8 @@
 // parameters 'x' and 'y' still resolve to their SeqFormalDecl nodes, and
 // 'seq_named' in 'assert property(...)' still resolves to its SequenceDecl.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -554,7 +554,7 @@ TEST_F(Sequence22Test, Compiler_NoSyntaxErrors) {
                   "(sequence_formal_type / data_type_or_implicit) and "
                   "ss.16.8 permit 'input', 'output', and 'inout' directions "
                   "on sequence formal arguments. Grammar fix pending.";
-  EXPECT_EQ(m_compiler->getEventStats().m_syntaxes, 0)
+  EXPECT_EQ(m_session->getEventListener()->getStats().m_syntaxes, 0)
       << "'sequence my_seq(input bit x, input bit y)' is legal per ss.16.8 "
          "and must not produce any syntax error";
 }

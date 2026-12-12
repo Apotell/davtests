@@ -25,8 +25,7 @@
 //   - each port's lowConn resolves to a Net, and no Variable of the same
 //     name exists (no duplicate across the net/variable containers)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

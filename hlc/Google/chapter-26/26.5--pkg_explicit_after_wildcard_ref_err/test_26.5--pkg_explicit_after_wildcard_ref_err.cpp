@@ -22,7 +22,7 @@
 // illegal."
 // Source: tests/Google/chapter-26/26.5--pkg_explicit_after_wildcard_ref_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

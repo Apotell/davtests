@@ -46,8 +46,7 @@
 //   - processes -- always_comb(x2), always_ff(x2), always_latch, initial,
 //     always = 7 total
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

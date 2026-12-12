@@ -135,11 +135,9 @@
 //   - The warning count, source line numbers, and the license/metadata
 //     comments.
 
-#include <hlc/Common/FileSystem.h>
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

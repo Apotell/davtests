@@ -44,8 +44,7 @@
 // every parsed Any node (Sec "getFile()"/"getStartLine()" accessors),
 // which is the general mechanism the test name refers to.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

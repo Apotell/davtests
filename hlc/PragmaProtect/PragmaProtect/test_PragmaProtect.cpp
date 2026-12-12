@@ -72,7 +72,7 @@
 //     preprocessor output (-writepp), not inputs of this test, and they differ from what top.sv
 //     preprocesses to today (their $display calls have no format strings).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

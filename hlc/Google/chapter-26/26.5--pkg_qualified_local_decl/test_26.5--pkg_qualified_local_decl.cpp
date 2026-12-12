@@ -21,7 +21,7 @@
 // in package p." Module m declares c (line 33).
 // Source: tests/Google/chapter-26/26.5--pkg_qualified_local_decl.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

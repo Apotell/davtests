@@ -45,8 +45,7 @@
 //   the value as 0. The spec-correct value is 236.123763e-12 = 2.36123763e-10.
 //   Test AssignmentI_UnderscoresIgnoredPerSpec will FAIL until this is fixed.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

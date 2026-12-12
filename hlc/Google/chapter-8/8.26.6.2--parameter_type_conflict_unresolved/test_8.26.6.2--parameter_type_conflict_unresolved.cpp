@@ -39,11 +39,10 @@
 //     no typedef, and its only parameter is TYPE.
 //   - HLC reports the unresolved inherited name T at ic3 (line 26).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -47,7 +47,7 @@
 //   - The vpiLowConn relation from each port to its net: see
 //     23.2.1--header-non-ansi-basic.sv.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

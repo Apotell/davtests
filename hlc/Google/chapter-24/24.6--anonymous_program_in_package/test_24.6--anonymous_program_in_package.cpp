@@ -21,7 +21,7 @@
 // program (HLDB vpiAnonymousProgram).
 // Source: tests/Google/chapter-24/24.6--anonymous_program_in_package.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

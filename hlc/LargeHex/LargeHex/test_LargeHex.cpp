@@ -57,9 +57,8 @@
 //   - Module::getName(): HLC decorates definition names with their
 //     parameter defaults; the definition name is looked up via getDefName().
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

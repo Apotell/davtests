@@ -100,10 +100,9 @@
 //     [-2:0] of id_t: legal (a range may be descending through negative
 //     indexes), and the parameter is never overridden.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

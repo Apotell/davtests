@@ -75,7 +75,7 @@
 //   - The exact error wording/location: not defined by the standard.
 // ---------------------------------------------------------------------------
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

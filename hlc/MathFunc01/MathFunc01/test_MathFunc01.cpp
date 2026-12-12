@@ -68,9 +68,8 @@
 //     (on the Variable or as a separate statement) is a modeling choice;
 //     the lifetime diagnostic above covers what the standard requires.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

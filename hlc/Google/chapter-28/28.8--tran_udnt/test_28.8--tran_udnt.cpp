@@ -19,7 +19,7 @@
 // a and b of nettype rNet (Sec 6.6.7), with the control on a built-in net.
 // Source: tests/Google/chapter-28/28.8--tran_udnt.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -20,7 +20,7 @@
 // Block array a (line 28, no instances since 1<0 is false) conflicts with variable a (line 26).
 // Source: tests/Google/chapter-27/27.4--gen_for_name_conflict_var_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

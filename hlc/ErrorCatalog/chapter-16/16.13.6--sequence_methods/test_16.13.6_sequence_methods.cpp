@@ -33,10 +33,9 @@
 // parentheses is still a call: each is a FuncCall with getIsProperty() set, and the
 // receiver is its vpiPrefix (Sec 37.42 detail 2).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

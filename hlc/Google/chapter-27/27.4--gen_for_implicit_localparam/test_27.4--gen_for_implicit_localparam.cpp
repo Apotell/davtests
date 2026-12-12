@@ -23,7 +23,7 @@
 // 'w[i]' (line 28); line 31 reads 'blk[2].i'.
 // Source: tests/Google/chapter-27/27.4--gen_for_implicit_localparam.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

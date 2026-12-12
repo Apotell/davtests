@@ -22,7 +22,7 @@
 // task $info (Sec 20.11), kept as its system task call as in a module.
 // Source: tests/Google/chapter-27/27.2--gen_in_program.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

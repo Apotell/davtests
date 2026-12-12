@@ -50,7 +50,7 @@
 //   - The interface port declaration. 23.2.2.1--non-ansi-interface-port.sv
 //     covers it, since an interface port must be connected (23.3.3.4).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

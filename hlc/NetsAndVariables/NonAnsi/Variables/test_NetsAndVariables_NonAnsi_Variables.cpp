@@ -24,8 +24,7 @@
 //     each must be a hldb::Variable resolving to a LogicTypespec, and must
 //     NOT also appear as a hldb::Net (no duplicate)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

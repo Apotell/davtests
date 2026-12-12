@@ -55,8 +55,7 @@
 // vpiStmt list, so this file looks inside any GenRegion it encounters to find
 // the underlying GenIf/GenFor.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -33,9 +33,8 @@
 // catalog-row order) specifically to keep row 995's deliberately-last,
 // parser-recovery-sensitive fixture last in the file.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

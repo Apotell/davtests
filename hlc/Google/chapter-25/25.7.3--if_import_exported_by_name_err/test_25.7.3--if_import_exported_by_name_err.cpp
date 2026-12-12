@@ -20,7 +20,7 @@
 // through modport target.
 // Source: tests/Google/chapter-25/25.7.3--if_import_exported_by_name_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

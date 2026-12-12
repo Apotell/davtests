@@ -19,9 +19,8 @@
 // net nor a variable (Sec 23.2.2.3).
 // Source: tests/Google/chapter-25/25.3.2--if_named_bundle_port.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

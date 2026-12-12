@@ -18,9 +18,8 @@
 // ("typedef logic [7:0] byte_t; byte_t data;" inside td_if).
 // Source: tests/Google/chapter-25/25.3--if_typedef_item.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

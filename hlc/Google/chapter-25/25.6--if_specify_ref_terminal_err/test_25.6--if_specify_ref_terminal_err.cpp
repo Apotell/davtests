@@ -18,7 +18,7 @@
 // makes r a ref port (line 25), and "(ch.r => ch.q) = 3;" uses it as a path source (line 31).
 // Source: tests/Google/chapter-25/25.6--if_specify_ref_terminal_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

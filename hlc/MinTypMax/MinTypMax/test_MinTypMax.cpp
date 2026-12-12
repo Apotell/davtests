@@ -43,9 +43,8 @@
 //   - The parameter's resulting implicit type (Sec 6.20.2: takes the type
 //     of the final value): also an elaboration result.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -22,7 +22,7 @@
 // vpiGenStmt as in a module). Each item is listed once, in the relation of its kind.
 // Source: tests/Google/chapter-27/27.2--gen_block_item_relations.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -21,7 +21,7 @@
 // port net types, the switch terminals and the connections, as written.
 // Source: tests/Google/chapter-28/28.15.3--supply_net_ports.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

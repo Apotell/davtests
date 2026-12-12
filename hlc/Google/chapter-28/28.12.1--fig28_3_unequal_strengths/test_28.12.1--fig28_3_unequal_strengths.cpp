@@ -26,7 +26,7 @@
 // in simulation): the strengths of each driver and the charge strength of y2, as written.
 // Source: tests/Google/chapter-28/28.12.1--fig28_3_unequal_strengths.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

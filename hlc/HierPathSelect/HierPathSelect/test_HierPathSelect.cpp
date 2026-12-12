@@ -57,8 +57,7 @@
 //     ["read_buf", PartSelect{ prefix: "size", range: 1:0 }], "size" bound
 //     to the struct member
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -55,9 +55,8 @@
 // constructs have no production in the formal syntax (Annex A), so the syntax
 // error at the offending token is the diagnostic the standard requires.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

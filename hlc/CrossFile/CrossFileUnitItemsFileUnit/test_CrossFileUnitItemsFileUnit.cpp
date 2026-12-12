@@ -20,7 +20,7 @@
 // ck, pr and sq name nothing there, and none of them may resolve to unit_items.sv's declarations.
 // Sources: tests/CrossFile/unit_items.sv, tests/CrossFile/use_unit_items.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

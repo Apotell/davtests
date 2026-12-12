@@ -27,8 +27,7 @@
 // Comments leave no trace in the UHDM tree; this test verifies compilation
 // succeeds and the resulting module is empty.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

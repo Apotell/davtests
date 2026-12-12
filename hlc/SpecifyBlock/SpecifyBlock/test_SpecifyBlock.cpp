@@ -37,9 +37,8 @@
 // how many SpecParam/ModPath/PulseStyle/ShowCancelled objects precede them
 // in stmts.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

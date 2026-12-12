@@ -46,9 +46,8 @@
 // HLC is a compiler/elaborator with no simulation capability, so no
 // execution ever happens for this test to check.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

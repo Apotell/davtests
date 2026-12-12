@@ -36,8 +36,7 @@
 // is the classic C-style include-guard idiom applied to conditional
 // compilation, and it must prevent a duplicate declaration of 'ast_pkg'.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

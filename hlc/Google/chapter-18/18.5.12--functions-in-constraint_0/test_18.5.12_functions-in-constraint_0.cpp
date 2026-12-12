@@ -69,7 +69,7 @@
 //     the legal-file check (item 1) covers it.
 // ---------------------------------------------------------------------------
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

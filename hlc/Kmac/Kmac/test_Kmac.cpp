@@ -90,10 +90,9 @@
 //   - Module::getName(): HLC decorates parameterized definition names;
 //     definitions are looked up by getDefName().
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

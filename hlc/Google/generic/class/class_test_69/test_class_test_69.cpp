@@ -58,7 +58,7 @@
 //   - the source file has no `define, no macro usage and no `include;
 //   - module test is the only top-level module and declares no class.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

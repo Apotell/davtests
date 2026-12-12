@@ -19,10 +19,9 @@
 // modports list a, b, c, d (lines 26-27).
 // Source: tests/Google/chapter-25/25.5--if_modport_undeclared_name_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -67,7 +67,7 @@
 //   - The reduced bounds 1 and 255: no .hlc in this suite elaborates, and
 //     the unreduced subtractions are asserted instead.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

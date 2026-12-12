@@ -55,9 +55,8 @@
 //     type keyword -- existence only, same reasoning as $bits(real))
 //   - compiler reports zero errors (this is a straightforwardly legal file)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

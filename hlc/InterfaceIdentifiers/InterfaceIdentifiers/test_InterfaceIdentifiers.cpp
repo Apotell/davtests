@@ -24,9 +24,8 @@
 //   6  interface_instantiation      (module-level instantiation)
 //   7  specify_terminal_descriptor  (specify path endpoints)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -19,7 +19,7 @@
 // (line 33) and exports p2::x (line 34). In m, x (line 39) is p1's x.
 // Source: tests/Google/chapter-26/26.6--pkg_export_chain.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

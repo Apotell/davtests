@@ -45,9 +45,8 @@
 // itself ("get_adjacent_predecessor_nodes") is defined out-of-block
 // (8.24) via "uvm_phase::get_adjacent_predecessor_nodes()".
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

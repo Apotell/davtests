@@ -33,10 +33,9 @@
 //   - event triggered binds to EventTypespec, in both the bare and the wait() spelling
 //     (15.5.3 -- the standard writes it without parentheses inside a wait)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

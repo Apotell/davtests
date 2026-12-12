@@ -27,8 +27,7 @@
 //     appear in getNets() (no duplicate) -- a class handle is never subject
 //     to the net/variable ambiguity ports and net_declaration face
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

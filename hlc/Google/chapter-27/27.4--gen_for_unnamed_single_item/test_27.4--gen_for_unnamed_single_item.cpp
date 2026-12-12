@@ -21,7 +21,7 @@
 // its generate construct in the scope (here 1).
 // Source: tests/Google/chapter-27/27.4--gen_for_unnamed_single_item.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

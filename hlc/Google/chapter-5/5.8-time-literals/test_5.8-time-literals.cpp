@@ -49,8 +49,7 @@
 //   real time literal produces "2.1". The scaling tests (Assignment*_ScaledPerSpec)
 //   will FAIL until Surelog implements Sec 5.8 scaling.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

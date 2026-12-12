@@ -27,7 +27,7 @@
 // outputs first, bidirectional terminals of tran devices are inout.
 // Source: tests/Google/chapter-28/28.3.1--gate_all_types.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

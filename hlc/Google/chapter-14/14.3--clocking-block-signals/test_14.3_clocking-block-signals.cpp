@@ -76,9 +76,8 @@
 //     so there is no source text to ground an expected non-default value;
 //     left unchecked rather than guessed.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -24,7 +24,7 @@
 // strengths, the delays, the drivers and the stimulus, as written.
 // Source: tests/Google/chapter-28/28.16.2--trireg_drivers_off.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

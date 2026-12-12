@@ -32,8 +32,7 @@
 //   - `__FILE__ expands to a string constant containing the source filename.
 //   - `__LINE__ expands to the integer constant at the line of the directive.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

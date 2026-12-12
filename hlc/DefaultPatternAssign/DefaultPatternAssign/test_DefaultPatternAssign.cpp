@@ -51,8 +51,7 @@
 //     (vpiAddOp) whose operands are a RefObj to the imported package
 //     parameter VALUE_TEMP and a Constant "2".
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

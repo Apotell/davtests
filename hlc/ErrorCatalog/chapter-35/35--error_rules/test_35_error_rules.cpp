@@ -29,9 +29,8 @@
 // HLC simply cannot parse an escaped identifier in the linkage-name position,
 // legal or not, so the syntax errors are asserted nowhere below.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

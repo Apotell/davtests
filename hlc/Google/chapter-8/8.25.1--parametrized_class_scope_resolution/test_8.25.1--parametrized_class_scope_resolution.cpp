@@ -45,9 +45,8 @@
 //     default specialization (the par_cls class with a = 25), whose scope prefix names that class
 //   - the file compiles without errors
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

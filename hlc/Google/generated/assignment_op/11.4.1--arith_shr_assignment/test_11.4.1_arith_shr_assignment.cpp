@@ -51,7 +51,7 @@
 //     so Sec 11.4.10 fills with 0). HLC is a static compiler/elaborator,
 //     not a simulator.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -19,7 +19,7 @@
 // import of p2 in block b (line 35) comes after the reference (line 34) and is not considered.
 // Source: tests/Google/chapter-26/26.3--pkg_wildcard_example2.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

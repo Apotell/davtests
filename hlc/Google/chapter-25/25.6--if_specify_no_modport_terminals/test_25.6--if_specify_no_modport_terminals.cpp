@@ -19,9 +19,8 @@
 // inout, so they may be path sources and destinations). "(ch.a => ch.y) = 2;" in buf_m (itf ch).
 // Source: tests/Google/chapter-25/25.6--if_specify_no_modport_terminals.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

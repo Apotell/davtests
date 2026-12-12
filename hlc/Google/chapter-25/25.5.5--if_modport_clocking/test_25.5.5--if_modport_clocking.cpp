@@ -19,9 +19,8 @@
 // signals (asynchronous ports). dev1 selects DUT and program T selects STB in their headers.
 // Source: tests/Google/chapter-25/25.5.5--if_modport_clocking.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 

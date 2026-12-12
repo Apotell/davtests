@@ -18,7 +18,7 @@
 // (line 23) sizes the argument of the modport import prototype (line 24) and of the task (line 25).
 // Source: tests/Google/chapter-25/25.8--if_param_modport_prototype.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

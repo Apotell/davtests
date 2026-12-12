@@ -68,7 +68,7 @@
 //  51    buf i_arr [3:0] (i_out, imp);
 //  52  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -19,9 +19,8 @@
 // 30), which modport target imports.
 // Source: tests/Google/chapter-25/25.7.2--if_modport_conn_import_task.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

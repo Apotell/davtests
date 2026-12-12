@@ -51,7 +51,7 @@
 //     index; its prefix refers to the array.
 //   - The file is legal: it compiles without errors.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

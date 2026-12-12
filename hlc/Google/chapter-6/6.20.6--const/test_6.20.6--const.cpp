@@ -75,8 +75,7 @@
 // equivalent method. The const qualifier is not directly testable through
 // the public HLDB API in this respect.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

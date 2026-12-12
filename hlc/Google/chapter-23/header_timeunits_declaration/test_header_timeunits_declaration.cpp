@@ -51,7 +51,7 @@
 //     suite). It is a warning, not an error-class diagnostic, and this
 //     file's whole point is that m does carry one.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

@@ -28,8 +28,7 @@
 // there is no "no Net duplicate" check to write here: the object model
 // itself makes a class-scoped Net impossible to represent.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

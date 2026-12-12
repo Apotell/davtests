@@ -25,7 +25,7 @@
 // integer nets as written.
 // Source: tests/Google/chapter-28/28.15.1--tri_pull_data_type_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

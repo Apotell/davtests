@@ -47,8 +47,7 @@
 //   - per Sec 23.8 the upward reference resolves: path element "medium" binds
 //     to module "medium", and the RefObj's getActual() is medium's Net "c"
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -65,7 +65,7 @@
 //   - obj is a Hello handle; the initial block is 'obj = new', 'obj.hello()',
 //     'obj.test()' in order, each call on prefix obj bound to Hello's method.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

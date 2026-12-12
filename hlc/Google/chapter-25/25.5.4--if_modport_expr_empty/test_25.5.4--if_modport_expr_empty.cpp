@@ -18,9 +18,8 @@
 // not connect to anything internal to the port." ".N()" defines port N with no expression.
 // Source: tests/Google/chapter-25/25.5.4--if_modport_expr_empty.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

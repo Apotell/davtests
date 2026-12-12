@@ -21,7 +21,7 @@
 // "process::self()" (line 25) calls the self of that class.
 // Source: tests/Google/chapter-26/26.7--pkg_std_process_self.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

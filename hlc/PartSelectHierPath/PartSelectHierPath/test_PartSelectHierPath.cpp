@@ -66,7 +66,7 @@
 //   - The value assigned is a runtime property; HLC is not a simulator, so
 //     this is out of scope permanently.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

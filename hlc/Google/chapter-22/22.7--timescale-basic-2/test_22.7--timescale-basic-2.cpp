@@ -94,7 +94,7 @@
 //   - No check is gated on Design::getElaborated(). The 23.3.1 error an
 //     elaborating run may report is excluded, not asserted.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

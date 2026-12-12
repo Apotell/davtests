@@ -18,9 +18,8 @@
 // interface can take another interface ("interface outer_if(inner_if i);").
 // Source: tests/Google/chapter-25/25.4--if_interface_port_on_interface.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

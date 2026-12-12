@@ -21,7 +21,7 @@
 // errors. Checked: an error on each declaration, and the legal lines as written.
 // Source: tests/Google/chapter-28/28.12.4--wired_charge_strength_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

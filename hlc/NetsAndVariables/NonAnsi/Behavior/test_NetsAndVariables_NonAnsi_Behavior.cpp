@@ -31,8 +31,7 @@
 //     implicit_net_nonansi = a & b; w0 = a | b; w_bus[0] = a; y = w0
 //   - one always_comb process
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

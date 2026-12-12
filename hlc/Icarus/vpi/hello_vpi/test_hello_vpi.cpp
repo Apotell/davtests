@@ -16,9 +16,8 @@
 
 // Diagnostics of hello_vpi.v (Icarus/vpi/hello_vpi): each event HLC logs for this file and the rule behind it.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

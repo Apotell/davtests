@@ -62,9 +62,8 @@
 //   - HLC reports no compile errors for `int arr[Unpkt]` (legal per 7.8.5;
 //     also true of the current buggy misparse, which is silent)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -266,7 +265,7 @@ TEST_F(ArrayAssociativeOtherTest, CompilerHasNoErrors) {
   // without diagnostics. (Verified true today, though for the wrong reason --
   // see header comment: the compiler silently misparses the construct
   // instead of rejecting or correctly elaborating it.)
-  const hlc::EventListener::Stats stats = m_compiler->getEventStats();
+  const hlc::EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0) << "typedef-indexed associative array declaration must not produce compile errors";
 }
 }  // namespace hlc

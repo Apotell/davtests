@@ -20,7 +20,7 @@
 // Checked: type, switch class, terminals and delays.
 // Source: tests/Google/chapter-28/28.7--mos_switches.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

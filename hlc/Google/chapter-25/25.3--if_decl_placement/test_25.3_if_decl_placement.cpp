@@ -85,7 +85,7 @@
 //  65    assign y = u_inner.x;
 //  66  endinterface
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

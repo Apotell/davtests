@@ -33,9 +33,8 @@
 // states the diagnostic IEEE 1800-2023 requires. No test here asserts the
 // absence of a diagnostic.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

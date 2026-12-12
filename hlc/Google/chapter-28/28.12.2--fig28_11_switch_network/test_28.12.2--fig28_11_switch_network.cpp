@@ -25,7 +25,7 @@
 // behind the pmos, and the variables with their values, as written.
 // Source: tests/Google/chapter-28/28.12.2--fig28_11_switch_network.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

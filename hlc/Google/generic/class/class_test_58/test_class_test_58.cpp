@@ -53,7 +53,7 @@
 //   - foo1, foo3 and foo4 are initialized with 4'hf, 1 and 2 as written.
 //   - The file is legal: it compiles without errors.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

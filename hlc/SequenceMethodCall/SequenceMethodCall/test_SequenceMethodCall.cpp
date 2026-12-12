@@ -34,9 +34,8 @@
 // through what it must denote -- the 'triggered'/'matched' method of the
 // sequence s1 -- rather than through its exact container shape.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

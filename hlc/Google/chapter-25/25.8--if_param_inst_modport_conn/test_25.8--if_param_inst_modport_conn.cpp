@@ -18,7 +18,7 @@
 // and memW is connected to its modport target (line 33).
 // Source: tests/Google/chapter-25/25.8--if_param_inst_modport_conn.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -72,9 +72,8 @@
 //     of 3.14.2.3 cannot even arise. That is a separate `resetall defect
 //     (IEEE 1800-2023 22.3), noted in row 12's skip message.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

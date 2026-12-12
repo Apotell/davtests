@@ -35,8 +35,7 @@
 // and getResolutionFunc() populated with a RefObj to the resolution
 // function (hldb/typedef.h), rather than as a dedicated "Nettype" class.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

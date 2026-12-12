@@ -21,7 +21,7 @@
 // unchanged): the driver strengths, the switch terminals and the charge strength, as written.
 // Source: tests/Google/chapter-28/28.13--mos_pass_strengths.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

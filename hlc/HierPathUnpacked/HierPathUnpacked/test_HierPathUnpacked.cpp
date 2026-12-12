@@ -41,9 +41,8 @@
 // no 'packed' keyword, so per Sec 7.2.1 an unpacked-array member is legal
 // inside it.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -67,7 +67,7 @@
 //     checks the condition/consequent contents strictly.
 // ---------------------------------------------------------------------------
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

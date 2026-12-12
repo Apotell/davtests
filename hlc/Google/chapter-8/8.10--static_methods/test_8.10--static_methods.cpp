@@ -106,10 +106,9 @@
 // automatic (8.6) whether or not the method is static.
 // NextIdFunctionIsStaticMethod below checks both.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

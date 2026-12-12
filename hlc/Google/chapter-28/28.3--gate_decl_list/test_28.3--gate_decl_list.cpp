@@ -23,7 +23,7 @@
 // instance has no name; the same holds for a switch list (nmos) and a pullup list.
 // Source: tests/Google/chapter-28/28.3--gate_decl_list.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

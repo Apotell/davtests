@@ -24,7 +24,7 @@
 // nets of each switch, and that the switches carry no strength or delay of their own, as written.
 // Source: tests/Google/chapter-28/28.14--rtran_chain.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

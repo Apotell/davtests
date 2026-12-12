@@ -35,10 +35,9 @@
 //   - calling one on a non-covergroup receiver does not bind
 //   - the coverpoint/cross receiver form is a KNOWN GAP (skipped, see that test)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

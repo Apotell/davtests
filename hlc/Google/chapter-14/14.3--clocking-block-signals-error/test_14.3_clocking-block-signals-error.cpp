@@ -66,10 +66,9 @@
 //     CompilerRejectsProceduralAssignmentToNets; the sibling checks for port classification
 //     and always_ff body shape confirm "b"/"c" really are Nets driven procedurally.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

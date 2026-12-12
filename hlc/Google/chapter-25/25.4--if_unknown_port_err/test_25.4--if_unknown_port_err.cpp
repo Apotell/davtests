@@ -19,7 +19,7 @@
 // violation; ".clk(c)" on the same line is legal.
 // Source: tests/Google/chapter-25/25.4--if_unknown_port_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

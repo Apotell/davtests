@@ -20,7 +20,7 @@
 // strong 1, on each of the four wired net types, as written.
 // Source: tests/Google/chapter-28/28.12.4--fig28_24_wired_assigns.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

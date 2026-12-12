@@ -66,9 +66,8 @@
 //     executes at least once" behavior is a simulation-time concept,
 //     not a static/structural compile-time property
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

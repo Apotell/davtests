@@ -30,7 +30,7 @@
 // instance of the right-hand index).
 // Source: tests/Google/chapter-28/28.3.6--gate_array_connections.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

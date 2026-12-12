@@ -21,7 +21,7 @@
 // FALSE still comes from p.
 // Source: tests/Google/chapter-26/26.5--pkg_wildcard_explicit_import.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

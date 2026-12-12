@@ -18,7 +18,7 @@
 // module item allows it. Line 30 is "export p1::*;" inside module m.
 // Source: tests/Google/chapter-26/26.6--pkg_export_in_module_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

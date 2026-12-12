@@ -42,7 +42,7 @@
 //    7  assign {notworking_indexed_part_select[50-:16]} = hw2reg_wrap[203-:16];
 //    8  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

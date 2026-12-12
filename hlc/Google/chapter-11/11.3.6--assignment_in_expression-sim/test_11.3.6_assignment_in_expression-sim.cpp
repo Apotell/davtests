@@ -62,9 +62,8 @@
 //     value (preserved in c). HLC does not execute statements or track a
 //     Net's post-execution value. Genuine simulation-only gap.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

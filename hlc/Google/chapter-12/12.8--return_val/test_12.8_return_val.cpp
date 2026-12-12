@@ -81,8 +81,7 @@
 //     guess" -- getReturn()'s IntTypespec already establishes the
 //     function is non-void and returns int
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

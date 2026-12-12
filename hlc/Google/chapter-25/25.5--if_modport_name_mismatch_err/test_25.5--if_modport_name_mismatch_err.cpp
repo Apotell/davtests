@@ -19,7 +19,7 @@
 // The header names i2.initiator (line 30) but the connection passes i.target (line 35).
 // Source: tests/Google/chapter-25/25.5--if_modport_name_mismatch_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

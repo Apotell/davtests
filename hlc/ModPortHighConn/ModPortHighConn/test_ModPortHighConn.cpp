@@ -64,8 +64,7 @@
 //     instances; multiple connections of the same net to inout ports is
 //     legal (nets may have multiple drivers, 6.5), so nothing is asserted.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

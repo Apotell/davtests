@@ -51,9 +51,8 @@
 // Not checked: how the size '32' of the size cast is represented in the
 // model (operand vs. typespec), which the standard does not prescribe.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

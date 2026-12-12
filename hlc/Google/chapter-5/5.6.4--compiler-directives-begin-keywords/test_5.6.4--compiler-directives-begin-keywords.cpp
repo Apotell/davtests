@@ -31,8 +31,7 @@
 // Key assertion: the compiler accepted "logic" as a plain identifier name
 // (not a type keyword), confirming that `begin_keywords switched the ruleset.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

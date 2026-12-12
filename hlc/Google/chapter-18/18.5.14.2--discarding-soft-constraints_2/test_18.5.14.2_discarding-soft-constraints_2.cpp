@@ -60,7 +60,7 @@
 //     run-time only, and this file has no randomize() call.
 // ---------------------------------------------------------------------------
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 #include <hldb/Utils.h>

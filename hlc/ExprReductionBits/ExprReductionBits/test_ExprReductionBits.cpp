@@ -55,9 +55,8 @@
 //   - the enum declares 2 EnumConsts with values "0" and "1"
 //   - compiler reports zero errors
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

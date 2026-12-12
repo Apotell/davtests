@@ -19,8 +19,7 @@
 // connections"). Here .a names the generic port and .* connects clk.
 // Source: tests/Google/chapter-25/25.3.3--if_generic_partial_implicit.sv
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

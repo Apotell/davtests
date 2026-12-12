@@ -21,7 +21,7 @@
 // Checked: type, terminals (last one input, all others outputs) and delays.
 // Source: tests/Google/chapter-28/28.5--gate_buf_not.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -22,7 +22,7 @@
 // also directly nested.
 // Source: tests/Google/chapter-27/27.5--gen_case_in_case.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

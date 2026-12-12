@@ -25,7 +25,7 @@
 // assign of default strength to a supply1 net) as written.
 // Source: tests/Google/chapter-28/28.15.3--supply_drive_strength_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>

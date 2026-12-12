@@ -53,7 +53,7 @@
 // What is NOT checked, and why:
 //   - The value 5 the call returns is a runtime/elaboration property.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -22,7 +22,7 @@
 // the delay values in order and the charge strengths, as written.
 // Source: tests/Google/chapter-28/28.16.2.2--decay_delay_forms.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

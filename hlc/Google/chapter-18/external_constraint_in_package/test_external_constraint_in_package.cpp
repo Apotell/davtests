@@ -20,7 +20,7 @@
 // constraint c, marked extern, holding the body's item x > 0.
 // Arguments: external_constraint_in_package.hlc
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

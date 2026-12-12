@@ -74,8 +74,7 @@
 //     size() method's return value cannot be observed here.
 //     op-size.sv's own $display format strings document the expected sizes.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

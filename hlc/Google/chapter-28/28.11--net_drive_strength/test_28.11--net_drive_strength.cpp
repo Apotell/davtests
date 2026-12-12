@@ -24,7 +24,7 @@
 // constants, vpiHiZ for highz), that w1..w3 are net declaration assignments, and the default.
 // Source: tests/Google/chapter-28/28.11--net_drive_strength.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

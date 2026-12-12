@@ -20,8 +20,7 @@
 //   ab_t v1[1:0][2:0]; v1 = '{2{'{3{'{a,'{2{b,c}}}}}}};
 // Grammar: assignment_pattern -> constant_expression { expression } (multi-replication)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

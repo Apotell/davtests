@@ -19,7 +19,7 @@
 // are errors. The import on line 28 is legal there (Sec 26.3), and makes x visible in m (line 33).
 // Source: tests/Google/chapter-26/26.6--pkg_export_in_unit_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

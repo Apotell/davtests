@@ -23,7 +23,7 @@
 // built-in package.
 // Source: tests/Google/chapter-26/26.7--pkg_std_qualified_types.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -33,8 +33,7 @@
 // CoverCross::getCrossItems() holds one RefObj per cross item, bound to the
 // coverpoint it names, or to a variable crossed directly (IEEE 1800-2023 19.6).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

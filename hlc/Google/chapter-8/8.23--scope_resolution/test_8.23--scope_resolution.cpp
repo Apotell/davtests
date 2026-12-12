@@ -54,7 +54,7 @@
 //     call resolves to test_cls's next_id.
 //   - The file is legal: it compiles without errors.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

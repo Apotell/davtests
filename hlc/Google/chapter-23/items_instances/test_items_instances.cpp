@@ -75,7 +75,7 @@
 //
 //   - The warning that discourages programs. It is a warning, not an error.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>

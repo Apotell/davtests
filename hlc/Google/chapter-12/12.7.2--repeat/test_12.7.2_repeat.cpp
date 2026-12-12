@@ -53,8 +53,7 @@
 //     unknown/high-impedance treated as zero" behaviors are simulation-
 //     time concepts, not static/structural compile-time properties
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

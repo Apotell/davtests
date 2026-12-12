@@ -26,8 +26,7 @@
 // Not checked: the internal PropertySpec/ClockedProperty expression tree of
 // the property body; see the ANSI suite's Assertion test for rationale.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

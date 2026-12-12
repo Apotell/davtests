@@ -34,8 +34,7 @@
 // Compile-stage: 'seq_range' in 'assert property(...)' resolves correctly
 // to SequenceDecl seq_range.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

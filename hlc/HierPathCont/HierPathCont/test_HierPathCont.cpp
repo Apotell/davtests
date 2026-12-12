@@ -39,9 +39,8 @@
 //   - the non-hierarchical rhs of "out4 = (out3 == '1)" still resolves "out3"
 //     (whole struct) as a plain (non-hierarchical, single-segment) RefObj
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

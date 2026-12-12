@@ -39,7 +39,7 @@
 // Checked only in an elaborated design (m_design->getElaborated()):
 //   - inside U1LeavesDatainUnconnected: u1.datain takes the default 8'hFF.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -18,7 +18,7 @@
 // exports p1::x (line 28) before importing it (line 29); x (line 34) is visible in m and is p1's x.
 // Source: tests/Google/chapter-26/26.6--pkg_export_before_import.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

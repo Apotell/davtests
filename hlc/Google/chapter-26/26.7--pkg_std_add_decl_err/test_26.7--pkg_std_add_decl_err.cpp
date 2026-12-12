@@ -18,7 +18,7 @@
 // Lines 24-26 declare a package std with a variable extra. Either line may carry the error.
 // Source: tests/Google/chapter-26/26.7--pkg_std_add_decl_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

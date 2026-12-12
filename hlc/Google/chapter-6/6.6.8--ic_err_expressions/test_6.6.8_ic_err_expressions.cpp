@@ -45,7 +45,7 @@
 //  leaf1 u1(.p(~w1)); 44    // ERR2 45    leaf2 u2(.p(w2 + 1)); 46    // ERR3 47    leaf2 u3(.p({w3, wr})); 48    //
 //  ERR4 49    leaf1 u4(.p(s ? w4 : a)); 50    // ERR5 51    alias w5 = b; 52  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

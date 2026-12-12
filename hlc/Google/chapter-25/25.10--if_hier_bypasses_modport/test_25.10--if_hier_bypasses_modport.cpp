@@ -20,7 +20,7 @@
 // hierarchical name.
 // Source: tests/Google/chapter-25/25.10--if_hier_bypasses_modport.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

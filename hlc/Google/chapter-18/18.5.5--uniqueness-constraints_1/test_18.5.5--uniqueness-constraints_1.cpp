@@ -86,10 +86,9 @@
 //   - The body of run_phase (UVM reporting, not a constraint corner).
 //   - Exact vpiConstType of the literals.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -50,10 +50,9 @@
 //   - The actual 1:2 probability of 3 vs 10: needs the solver at runtime.
 //   - Exact vpiConstType of the literals (tool-representation detail).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

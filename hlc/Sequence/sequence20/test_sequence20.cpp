@@ -38,8 +38,8 @@
 // Compile-stage: both sequence names in 'assert property' resolve correctly
 // to their SequenceDecl nodes.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -397,7 +397,7 @@ TEST_F(Sequence20Test, Assert1_PropertyExpr_ResolvedToSeqDelayPlusDecl) {
 }
 
 TEST_F(Sequence20Test, Compiler_NoErrors) {
-  EXPECT_EQ(m_compiler->getEventStats().m_errors, 0)
+  EXPECT_EQ(m_session->getEventListener()->getStats().m_errors, 0)
       << "Compiler must not emit any error for legal use of 'a ##[*] b' / "
          "'a ##[+] b'";
 }

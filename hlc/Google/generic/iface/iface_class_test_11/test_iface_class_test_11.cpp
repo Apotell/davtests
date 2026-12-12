@@ -139,7 +139,7 @@
 //     default is implementation-specific (3.14.2.3).
 //   - The warning count. The LRM neither requires nor forbids warnings here.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>

@@ -57,9 +57,8 @@
 //     a GTEST_SKIP with real, currently-failing assertion code beneath
 //     it -- HLC does not yet populate this field correctly (see below)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

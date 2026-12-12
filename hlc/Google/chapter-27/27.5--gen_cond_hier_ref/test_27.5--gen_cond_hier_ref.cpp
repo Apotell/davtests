@@ -20,7 +20,7 @@
 // (line 31) names r of whichever block is selected: the then-block when FAST is 1.
 // Source: tests/Google/chapter-27/27.5--gen_cond_hier_ref.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

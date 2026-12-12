@@ -34,8 +34,7 @@
 //     Variable a -> RefTypespec -> RealTypespec
 //   RealTypespec has no packed dimension ranges (real is a scalar type).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

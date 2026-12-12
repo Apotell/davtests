@@ -37,9 +37,8 @@
 //  checked:
 //   - actual runtime value returned by $increment(arr) -- simulation-only
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

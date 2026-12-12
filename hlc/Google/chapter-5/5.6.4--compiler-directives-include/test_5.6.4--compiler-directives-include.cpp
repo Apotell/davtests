@@ -31,8 +31,7 @@
 // SourceFile's vpiIncludes list.  The included file contributes no nodes
 // to the design since /dev/null is empty.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

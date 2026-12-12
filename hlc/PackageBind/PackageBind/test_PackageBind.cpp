@@ -96,9 +96,8 @@
 //   - This fixture has nothing that must reduce or elaborate, so no check
 //     is gated on Design::getElaborated().
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

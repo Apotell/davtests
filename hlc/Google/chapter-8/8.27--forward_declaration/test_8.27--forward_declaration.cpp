@@ -40,7 +40,7 @@
 //   - C1's property c is typed by the class C2 itself, not by the forward typedef;
 //   - C1's property c is typed by C2 and C2's property c is typed by C1 (mutual references).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

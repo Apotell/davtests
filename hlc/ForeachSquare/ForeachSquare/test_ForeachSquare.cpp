@@ -56,8 +56,7 @@
 //     "array[i][j] = i * j": LHS RefObj "array[i][j]", RHS
 //     Operation(vpiMultOp) over RefObj "i" and RefObj "j"
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

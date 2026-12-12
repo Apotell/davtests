@@ -21,7 +21,7 @@
 // c in package p." Line 40 is "v = c;".
 // Source: tests/Google/chapter-26/26.5--pkg_qualified_no_decl_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

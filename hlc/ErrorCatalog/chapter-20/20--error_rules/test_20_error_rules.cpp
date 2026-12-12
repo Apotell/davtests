@@ -38,9 +38,8 @@
 // implemented -- per project convention this is written as the real
 // assertion, never as an assertion that the diagnostic is absent.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

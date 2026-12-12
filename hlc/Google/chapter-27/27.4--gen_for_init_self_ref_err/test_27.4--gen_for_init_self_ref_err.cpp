@@ -18,7 +18,7 @@
 // the right-hand side." On line 26 the initialization is 'i = i + 1'.
 // Source: tests/Google/chapter-27/27.4--gen_for_init_self_ref_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

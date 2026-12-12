@@ -22,7 +22,7 @@
 // imports p::* (line 33) and declares c (line 34).
 // Source: tests/Google/chapter-26/26.5--pkg_wildcard_local_decl.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

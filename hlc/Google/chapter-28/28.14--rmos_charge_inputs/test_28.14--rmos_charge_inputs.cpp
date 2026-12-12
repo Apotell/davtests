@@ -23,7 +23,7 @@
 // small charge, as written.
 // Source: tests/Google/chapter-28/28.14--rmos_charge_inputs.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -57,9 +57,8 @@
 //     field anywhere in the object model (BitSelect/Constant/etc.) that
 //     stores a computed/executed value, only source-level structure.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

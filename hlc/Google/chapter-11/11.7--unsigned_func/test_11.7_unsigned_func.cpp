@@ -64,9 +64,8 @@
 //   - this file carries no $display, so there is no runtime value to check
 //     even in principle (see the "-sim" sibling for that).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

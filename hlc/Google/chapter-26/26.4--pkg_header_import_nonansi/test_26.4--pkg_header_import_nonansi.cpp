@@ -20,7 +20,7 @@
 // module_nonansi_header); the port declaration "input byte_t d;" (line 28) uses it.
 // Source: tests/Google/chapter-26/26.4--pkg_header_import_nonansi.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

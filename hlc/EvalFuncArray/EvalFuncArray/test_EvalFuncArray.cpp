@@ -41,8 +41,7 @@
 // "integer" typespec (IntTypespec in this object model, as used by
 // 13.4.3--const-function).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

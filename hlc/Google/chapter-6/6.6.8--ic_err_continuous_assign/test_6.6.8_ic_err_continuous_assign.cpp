@@ -46,7 +46,7 @@
 //  force w4 = 1'b1; 51    m5 u5(y); 52    leaf l1(w1); 53    leaf l2(w2); 54    leaf l3(w3); 55    leaf l4(w4); 56
 //  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

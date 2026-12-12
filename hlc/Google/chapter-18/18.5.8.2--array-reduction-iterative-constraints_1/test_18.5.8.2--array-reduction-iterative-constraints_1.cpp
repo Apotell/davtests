@@ -82,10 +82,9 @@
 // is the RefObj 'B' (IEEE 1800-2023 37.42 detail 2: the prefix of a method
 // call is the object the method is applied to).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

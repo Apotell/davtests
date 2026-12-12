@@ -21,7 +21,7 @@
 // array instances and their connections, as written.
 // Source: tests/Google/chapter-28/28.16--gate_array_delays.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

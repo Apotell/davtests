@@ -21,7 +21,7 @@
 // does not conflict with variable b.
 // Source: tests/Google/chapter-27/27.5--gen_loop_not_direct.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

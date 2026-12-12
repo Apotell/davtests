@@ -160,9 +160,8 @@
 //   - Whether the implicit net records a typespec, and which, is a tool
 //     convention; the net's kind, net type and scalar-ness are asserted.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -77,7 +77,7 @@
 //   - The reduced value each instance receives (32'h0): no .hlc in this
 //     suite elaborates.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -22,7 +22,7 @@
 // first, all others inputs) and delays of each gate.
 // Source: tests/Google/chapter-28/28.4--gate_n_input.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

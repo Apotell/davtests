@@ -30,8 +30,7 @@
 // Key assertion: the RHS of the ContAssign carries name "cpu3", confirming
 // that the non-escaped form is treated as identical to the escaped form.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

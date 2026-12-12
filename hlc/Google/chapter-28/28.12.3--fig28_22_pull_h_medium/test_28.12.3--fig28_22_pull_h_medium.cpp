@@ -22,7 +22,7 @@
 // ctl to x (a pull H), as written.
 // Source: tests/Google/chapter-28/28.12.3--fig28_22_pull_h_medium.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

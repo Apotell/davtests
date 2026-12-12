@@ -60,10 +60,9 @@
 // where a `:should_fail_because:` tag does NOT match the compiler's actual
 // (0-error) output -- this is the opposite, confirmed-correct case).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

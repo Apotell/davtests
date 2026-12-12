@@ -39,9 +39,8 @@
 // inside the outer ForeachStmt's body, and that the inner loop's array
 // expression can reference the outer loop's iterator.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

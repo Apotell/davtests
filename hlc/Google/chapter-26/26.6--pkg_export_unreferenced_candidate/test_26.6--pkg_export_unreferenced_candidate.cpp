@@ -21,7 +21,7 @@
 // y.
 // Source: tests/Google/chapter-26/26.6--pkg_export_unreferenced_candidate.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

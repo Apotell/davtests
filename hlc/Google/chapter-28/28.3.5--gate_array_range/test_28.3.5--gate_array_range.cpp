@@ -23,7 +23,7 @@
 // elaborated model, the number of instances.
 // Source: tests/Google/chapter-28/28.3.5--gate_array_range.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

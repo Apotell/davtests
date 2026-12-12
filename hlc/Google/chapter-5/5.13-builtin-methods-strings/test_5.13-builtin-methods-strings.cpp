@@ -31,8 +31,7 @@
 // Contrast with builtin-methods-arrays: same method-call pattern but the
 // receiver is a StringTypespec variable instead of an ArrayTypespec.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

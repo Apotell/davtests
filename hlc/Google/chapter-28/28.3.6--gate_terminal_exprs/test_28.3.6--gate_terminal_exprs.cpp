@@ -21,7 +21,7 @@
 // inputs, a variable on an input and on an enable, and an expression on an enable.
 // Source: tests/Google/chapter-28/28.3.6--gate_terminal_exprs.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

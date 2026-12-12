@@ -35,8 +35,7 @@
 // The space in 'h 837FF is stripped; getValue() and getDecompile() both show
 // the compact form without whitespace.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

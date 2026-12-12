@@ -18,7 +18,7 @@
 // '.P(r[W-1:0])' of modport lo (line 25).
 // Source: tests/Google/chapter-25/25.8--if_param_modport_expr.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

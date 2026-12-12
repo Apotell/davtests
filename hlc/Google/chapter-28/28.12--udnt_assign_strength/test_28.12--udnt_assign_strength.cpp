@@ -24,7 +24,7 @@
 // their resolution function rsum, and a wire w whose driver keeps its strength for comparison.
 // Source: tests/Google/chapter-28/28.12--udnt_assign_strength.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

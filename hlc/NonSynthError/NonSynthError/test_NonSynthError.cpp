@@ -48,9 +48,8 @@
 //   - The value of S ($size(int) == 32 per Sec 20.7/6.11.1): the .hlc does
 //     not request elaboration, so the parameter is not reduced.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

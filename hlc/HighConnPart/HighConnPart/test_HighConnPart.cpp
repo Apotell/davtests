@@ -53,8 +53,7 @@
 // (instance2). A part-select is a PartSelect whose getPrefix() is a RefObj
 // to the base signal and whose getRange() carries the constant bit bounds.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

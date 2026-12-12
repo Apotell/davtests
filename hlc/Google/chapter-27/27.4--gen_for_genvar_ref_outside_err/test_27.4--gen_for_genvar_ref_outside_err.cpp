@@ -18,7 +18,7 @@
 // generate scheme." Line 29, 'assign w = i;', reads genvar i outside any loop generate scheme.
 // Source: tests/Google/chapter-27/27.4--gen_for_genvar_ref_outside_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

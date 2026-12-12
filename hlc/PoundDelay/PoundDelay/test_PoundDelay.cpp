@@ -39,7 +39,7 @@
 //   - The order of the operands inside a cycle delay operation beyond what the tests name: the
 //     standard defines no operand order for it.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

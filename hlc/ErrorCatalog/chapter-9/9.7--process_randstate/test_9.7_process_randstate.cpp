@@ -34,10 +34,9 @@
 //   - their kinds match the prototype: srandom and set_randstate are void functions,
 //     get_randstate returns a string
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

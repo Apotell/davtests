@@ -19,7 +19,7 @@
 // no ambiguity): y (line 39) is p4's y, imported through "import p4::*".
 // Source: tests/Google/chapter-26/26.6--pkg_export_unreferenced_rebind.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

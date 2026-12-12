@@ -21,8 +21,7 @@
 //                          variable that is the low conn of the ref port
 //   Sec 37.15 detail 2  -- that ref obj is reached through the io decl of the instance
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

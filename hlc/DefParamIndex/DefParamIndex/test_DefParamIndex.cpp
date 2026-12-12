@@ -68,9 +68,8 @@
 //     if (addvalue == 44) begin BAD bad(); end
 //   endmodule
 
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

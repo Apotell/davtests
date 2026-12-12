@@ -95,8 +95,7 @@
 //     text); here only the 18.5.11 signature restrictions are re-checked.
 // ---------------------------------------------------------------------------
 
-#include <hlc/Common/FileSystem.h>
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

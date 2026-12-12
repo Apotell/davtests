@@ -19,7 +19,7 @@
 // scope." Line 27, "timeunit 1us;", does not match "timeunit 1ns;" on line 25.
 // Source: tests/Google/chapter-26/26.2--pkg_timeunit_mismatch_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

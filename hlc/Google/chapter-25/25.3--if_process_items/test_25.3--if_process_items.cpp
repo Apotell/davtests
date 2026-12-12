@@ -18,9 +18,8 @@
 // ("initial q = 1'b0;" and "always @(posedge clk) q <= d;" inside proc_if).
 // Source: tests/Google/chapter-25/25.3--if_process_items.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

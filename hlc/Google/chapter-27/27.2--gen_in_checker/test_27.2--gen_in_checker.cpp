@@ -20,7 +20,7 @@
 // l holds cover c1. Module m instantiates the checker.
 // Source: tests/Google/chapter-27/27.2--gen_in_checker.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

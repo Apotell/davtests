@@ -23,7 +23,7 @@
 // each trireg (VPI charge constants). The driven strengths need simulation and are not checked.
 // Source: tests/Google/chapter-28/28.15--net_type_strengths.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

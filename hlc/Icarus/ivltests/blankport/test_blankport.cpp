@@ -93,9 +93,8 @@
 //     be non-null for a non-null port, which is asserted; binding it to the
 //     formal is elaboration's job and this model is non-elaborated.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

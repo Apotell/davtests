@@ -21,8 +21,7 @@
 //   integer index key  (1:1)       -> TaggedPattern.getTag<Constant>()
 //   default key        (default:0) -> TaggedPattern.getTag<RefObj>("default")
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

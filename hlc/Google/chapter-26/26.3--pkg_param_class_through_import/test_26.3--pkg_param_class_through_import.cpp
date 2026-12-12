@@ -20,7 +20,7 @@
 // delay, which is what the same text means where C names no class.
 // Source: tests/Google/chapter-26/26.3--pkg_param_class_through_import.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

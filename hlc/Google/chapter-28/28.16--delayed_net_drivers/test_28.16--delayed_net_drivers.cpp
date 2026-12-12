@@ -23,7 +23,7 @@
 // delay, each driver delay and the driver connections, as written.
 // Source: tests/Google/chapter-28/28.16--delayed_net_drivers.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

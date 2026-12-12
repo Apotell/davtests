@@ -18,9 +18,8 @@
 // ("interface nansi_if(clk); input clk;"); the body declaration gives clk its direction.
 // Source: tests/Google/chapter-25/25.4--if_non_ansi_port.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

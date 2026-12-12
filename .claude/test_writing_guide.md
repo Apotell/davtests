@@ -159,7 +159,8 @@ int main(int argc, char **argv) {
 }
 ```
 
-`m_session`, `m_compiler`, and `m_design` are static members inherited from `Test`.
+`m_session`, `m_unit` and `m_design` are static members inherited from `Test`. The session is
+the only entry point into hlc: diagnostics come from `m_session->getEventListener()`.
 
 ## Step 5 -- Write the test cases
 

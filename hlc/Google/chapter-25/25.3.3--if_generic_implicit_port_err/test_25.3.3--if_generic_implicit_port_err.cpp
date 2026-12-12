@@ -19,7 +19,7 @@
 // the generic port sb_intf to the wildcard, even though top has an instance named sb_intf.
 // Source: tests/Google/chapter-25/25.3.3--if_generic_implicit_port_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

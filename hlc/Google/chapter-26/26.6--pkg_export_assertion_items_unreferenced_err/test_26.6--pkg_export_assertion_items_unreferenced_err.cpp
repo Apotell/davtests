@@ -20,7 +20,7 @@
 // (line 45), le (line 46) and ck (line 47) are undefined.
 // Source: tests/Google/chapter-26/26.6--pkg_export_assertion_items_unreferenced_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

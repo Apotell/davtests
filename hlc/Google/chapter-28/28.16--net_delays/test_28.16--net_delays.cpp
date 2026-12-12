@@ -21,7 +21,7 @@
 // and assignment, no delay on w0; in tri_latch, the tri nets, every gate's delays and terminals.
 // Source: tests/Google/chapter-28/28.16--net_delays.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -19,17 +19,17 @@ files -- they are not public. Describe what HLC does in terms of its observable 
 | `lib/` | `hlc` (and `hlc_test`) libraries, with the libraries they need |
 | `lib/cmake/HLC/` | `HLCConfig.cmake` for `find_package(HLC)`; target `hlc::hlc` |
 | `include/hlc/hlc.h`, `config.h`, `version.h` | Top-level include, build configuration, version |
-| `include/hlc/Common/` | `Session`, `FileSystem`, `PathId`, `SymbolId`, `NodeId`, `Logger`, `Profile`, `RTTI`, `HLCConfig` |
-| `include/hlc/Events/` | `EventType.h` (event codes), `EventDefinition.h`, `EventListener.h`, `EventContext.h`, `Waiver.h` |
-| `include/hlc/SourceCompile/` | `Compiler`, `CompileAction`, `AstNode`, `AstListener` (one `enter*`/`leave*` callback per grammar rule), `VObjectTypes.h` (AST node types) |
+| `include/hlc/Common/` | `ISession` (create with `ISession::create()`; set up, `compile()`, read the design), `NodeId` |
+| `include/hlc/Events/` | `EventType.h` (event codes), `EventDefinition.h`, `EventListener.h` |
+| `include/hlc/SourceCompile/` | `AstNode`, `IAstListener` (walks a compiled session; one `enter*`/`leave*` callback per grammar rule), `AstNodeTypes.h` (AST node types) |
 | `include/hlc/Tests/Test.h` | The gtest fixture davtests derives from |
 | `share/hlc/events.json` | Every HLC event: code, name, severity, parameters, message |
 
 ## Using it from a test
 
 - Derive from the `Test` fixture and call `Compile(__FILE__, {"-f", "<name>.hlc"})` in
-  `SetUpTestSuite()`. The fixture owns the `Compiler` and its `Session`; the compiled design is
-  `hldb::Design`, reached from the compiler.
+  `SetUpTestSuite()`. The fixture owns the `ISession` (`m_session`); the compiled design is
+  `hldb::Design` (`m_design`, also `m_session->getDesign()`).
 - Check diagnostics with `findEvent(EventType::X, ...)` / `findEvents(...)`; event codes come from
   `hlc/Events/EventType.h`.
 - The fixture also reports which design elements the compiled design reaches from its top-level

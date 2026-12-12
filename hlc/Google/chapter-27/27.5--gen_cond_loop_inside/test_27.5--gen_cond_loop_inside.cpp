@@ -20,7 +20,7 @@
 // from N.
 // Source: tests/Google/chapter-27/27.5--gen_cond_loop_inside.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

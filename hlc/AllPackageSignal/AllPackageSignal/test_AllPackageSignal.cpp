@@ -57,9 +57,8 @@
 // All 3 functions compile and bind identically as far as HLC is concerned
 // (0 errors for the whole design).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

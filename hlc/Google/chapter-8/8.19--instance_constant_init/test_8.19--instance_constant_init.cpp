@@ -33,7 +33,7 @@
 //     statement assigns c_extern's ic.
 //   - The file is legal, so it compiles without errors.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

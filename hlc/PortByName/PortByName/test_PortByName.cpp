@@ -54,7 +54,7 @@
 //   - Whether top_third is driven through id_stage_i: that is a connection, and connections only
 //     exist once the design is elaborated.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

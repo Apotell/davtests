@@ -61,9 +61,8 @@
 //   - the vpiConstType of the unsized literals 9, 5 and 10, and
 //     vpiIsProperty on "$realtime" -- HLDB encodings, not LRM.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -51,10 +51,9 @@
 //   - whether a missing definition for module 'GOOD' is diagnosed: that is
 //     an elaboration-time check (23.3.1) and elaboration is not requested.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

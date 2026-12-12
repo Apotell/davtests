@@ -29,8 +29,7 @@
 // UHDM: Module name:identifiers with 6 Variable nodes, all LogicTypespec.
 // No syntax errors -- escaped identifiers may contain any printable character.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -42,7 +42,7 @@
 //    8     sw_test_status_if u_sw(.x(o));
 //    9  endmodule // top
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

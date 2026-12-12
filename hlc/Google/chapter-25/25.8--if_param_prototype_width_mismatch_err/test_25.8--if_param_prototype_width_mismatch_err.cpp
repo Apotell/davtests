@@ -19,7 +19,7 @@
 // 'input logic [3:0] raddr' (line 26); the argument types do not match.
 // Source: tests/Google/chapter-25/25.8--if_param_prototype_width_mismatch_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

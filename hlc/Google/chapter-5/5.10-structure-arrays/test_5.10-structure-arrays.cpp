@@ -21,8 +21,7 @@
 // is a variable_declaration, not a net_declaration.
 // Maps to: Variable -> ArrayTypespec(elem=ms_t), vpiValue = AssignPatternOp(2 x AssignPatternOp)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

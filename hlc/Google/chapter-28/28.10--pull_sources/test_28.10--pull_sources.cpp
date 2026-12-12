@@ -24,7 +24,7 @@
 // strength of the value each source drives (strength1 of pullups, strength0 of pulldowns).
 // Source: tests/Google/chapter-28/28.10--pull_sources.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

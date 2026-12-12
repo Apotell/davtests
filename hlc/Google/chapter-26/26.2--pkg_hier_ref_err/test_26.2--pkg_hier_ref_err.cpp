@@ -19,7 +19,7 @@
 // package." Line 30, "return top.s;", is a hierarchical reference from package p into module top.
 // Source: tests/Google/chapter-26/26.2--pkg_hier_ref_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

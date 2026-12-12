@@ -20,7 +20,7 @@
 // coverpoint v (line 26) refers to it.
 // Source: tests/Google/chapter-24/24.6--anonymous_program_covergroup.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -19,7 +19,7 @@
 // only initiatorRead, so the call cannot be resolved.
 // Source: tests/Google/chapter-25/25.7.1--if_task_undefined_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

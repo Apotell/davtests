@@ -31,9 +31,8 @@
 //     declaration (structural proxy for "this construct is legal"; full
 //     runtime behavior requires simulation, out of scope for this frontend)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -131,7 +130,7 @@ TEST_F(Integral, NoContAssigns) {
 
 TEST_F(Integral, CompilerHasNoErrors) {
   // int arr[integer] is legal SystemVerilog; HLC must accept it without diagnostics.
-  const hlc::EventListener::Stats stats = m_compiler->getEventStats();
+  const hlc::EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0) << "integer-keyed associative array declaration must not produce compile errors";
 }
 }  // namespace hlc

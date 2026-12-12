@@ -94,7 +94,7 @@
 //  75    cpuMod cpu(sb_intf.initiator);
 //  76  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

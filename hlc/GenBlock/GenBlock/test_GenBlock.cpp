@@ -50,8 +50,7 @@
 // and the unnamed 'else' branch, containing instance 'good' of module
 // 'GOOD', must be the one elaborated.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

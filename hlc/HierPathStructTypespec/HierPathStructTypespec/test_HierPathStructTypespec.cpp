@@ -38,9 +38,8 @@
 // member) -> d (a 5-bit logic member, distinct from sha3_idle's 1-bit d).
 // IEEE 1800-2023 Sec 23.6 (hierarchical names) / Sec 7.2.1 (structures).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

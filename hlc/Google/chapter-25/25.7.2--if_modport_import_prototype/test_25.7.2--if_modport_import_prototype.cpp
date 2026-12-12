@@ -20,9 +20,8 @@
 // connected through the modport, calls it (line 35).
 // Source: tests/Google/chapter-25/25.7.2--if_modport_import_prototype.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

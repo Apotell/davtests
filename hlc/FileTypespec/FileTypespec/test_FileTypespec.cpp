@@ -46,8 +46,7 @@
 // compilation-unit scope typedefs directly under Design
 // (Design::getTypedefs()), not under any Module or Package.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

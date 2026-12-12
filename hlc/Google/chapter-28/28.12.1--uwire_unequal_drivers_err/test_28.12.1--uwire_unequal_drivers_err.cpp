@@ -22,7 +22,7 @@
 // (two buf gates), on the net or one of its drivers, and the legal lines as written.
 // Source: tests/Google/chapter-28/28.12.1--uwire_unequal_drivers_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>

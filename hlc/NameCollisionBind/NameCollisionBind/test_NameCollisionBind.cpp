@@ -65,10 +65,9 @@
 //   - the width truncation of a 32-bit value into the 1-bit implicit net
 //     (10.3 / 11.6 assignment semantics; no diagnostic is required).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

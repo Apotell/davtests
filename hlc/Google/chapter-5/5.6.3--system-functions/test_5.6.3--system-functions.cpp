@@ -26,8 +26,7 @@
 // Notable difference from the builtin-methods tests: the SysTaskCall is the
 // direct statement of the Initial block, not wrapped in a Begin.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

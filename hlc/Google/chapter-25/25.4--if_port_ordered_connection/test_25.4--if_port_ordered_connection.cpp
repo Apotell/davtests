@@ -18,9 +18,8 @@
 // "clk_if u_if(c, r);" -- c goes to the first port (clk), r to the second (rst).
 // Source: tests/Google/chapter-25/25.4--if_port_ordered_connection.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

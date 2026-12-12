@@ -19,9 +19,8 @@
 // the plain interface instance i ("m u1(.i(i));").
 // Source: tests/Google/chapter-25/25.5--if_modport_in_header.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

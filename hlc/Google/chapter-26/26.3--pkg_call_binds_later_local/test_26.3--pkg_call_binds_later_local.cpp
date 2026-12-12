@@ -20,7 +20,7 @@
 // top's f declared later (line 33), not to p::f offered by "import p::*;" (line 30).
 // Source: tests/Google/chapter-26/26.3--pkg_call_binds_later_local.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

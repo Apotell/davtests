@@ -113,9 +113,8 @@
 //     ModuleTopUnconnDriveIsHighZ. How delays scale under the tool's default
 //     timescale is likewise runtime-only and, per Sec 22.7, tool-specific.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

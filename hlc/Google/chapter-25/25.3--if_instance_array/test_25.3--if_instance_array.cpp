@@ -18,9 +18,8 @@
 // arrays of instances ("bus_if u_bus[3:0]();" -- four bus_if instances, range [3:0]).
 // Source: tests/Google/chapter-25/25.3--if_instance_array.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -19,8 +19,7 @@
 // Grammar: sequence_expr -> expression_or_dist boolean_abbrev (consecutive_repetition)
 // maps to Operation with vpiConsecutiveRepeatOp (77).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

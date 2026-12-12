@@ -24,7 +24,7 @@
 // delays mix subtractions and a parameter: the operations and values of each part, as written.
 // Source: tests/Google/chapter-28/28.16.1--mintypmax_expressions.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

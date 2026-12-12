@@ -38,8 +38,7 @@
 // UHDM represents compilation-unit scope items directly under Design
 // (Design::getParameters()), not under any Module.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -128,7 +128,7 @@
 //   - Warnings and informational diagnostics. The LRM neither requires nor
 //     forbids them. Nearest assertion: ReportsAnErrorForTheUndeclaredNames.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>

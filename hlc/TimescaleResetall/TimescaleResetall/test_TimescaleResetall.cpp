@@ -32,8 +32,7 @@
 // Values are vpiTimeUnit/vpiTimePrecision encodings: 10us = -5, 1us = -6, 1ns = -9,
 // 100ps = -10, 1ps = -12.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

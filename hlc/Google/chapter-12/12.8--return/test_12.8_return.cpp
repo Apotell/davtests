@@ -80,8 +80,7 @@
 //     to the return statement itself are out of scope for this chapter-
 //     12.8 file
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -24,7 +24,7 @@
 // terminals (inout, inout, input), the three control kinds, bit-selects on rtran, and delays.
 // Source: tests/Google/chapter-28/28.8--bidir_switches.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

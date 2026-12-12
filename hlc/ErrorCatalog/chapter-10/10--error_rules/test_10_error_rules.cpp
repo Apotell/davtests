@@ -36,9 +36,8 @@
 // fixture still compiles -- so it stays in this shared file rather than
 // moving to a sibling _inv*.sv.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

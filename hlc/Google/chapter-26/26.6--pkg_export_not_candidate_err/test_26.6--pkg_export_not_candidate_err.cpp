@@ -19,7 +19,7 @@
 // declares no z, so "export p1::z;" (line 30) names nothing that can be imported.
 // Source: tests/Google/chapter-26/26.6--pkg_export_not_candidate_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

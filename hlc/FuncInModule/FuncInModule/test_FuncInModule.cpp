@@ -60,8 +60,7 @@
 // area with no existing precedent test in this suite to cross-check
 // against; no .log file was consulted to decide this file's shape.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

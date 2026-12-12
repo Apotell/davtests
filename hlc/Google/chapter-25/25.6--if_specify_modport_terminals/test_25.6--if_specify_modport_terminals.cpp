@@ -20,9 +20,8 @@
 // ch.c, 1);" use the modport signals c, d (input) and q (output) as terminals.
 // Source: tests/Google/chapter-25/25.6--if_specify_modport_terminals.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

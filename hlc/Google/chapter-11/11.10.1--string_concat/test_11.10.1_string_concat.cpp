@@ -73,9 +73,8 @@
 //     model. Genuine simulation-only gap (see the GTEST_SKIP() canary
 //     below), not a shortcut.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

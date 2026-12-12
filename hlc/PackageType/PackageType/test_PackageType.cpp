@@ -105,9 +105,8 @@
 //   - The comments, including the 'verilator lint_off/lint_on' block
 //     comments, are not design objects (5.4).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

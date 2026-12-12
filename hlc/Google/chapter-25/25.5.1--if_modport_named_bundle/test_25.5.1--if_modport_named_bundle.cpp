@@ -19,9 +19,8 @@
 // modport in their headers and are connected to the plain interface instance.
 // Source: tests/Google/chapter-25/25.5.1--if_modport_named_bundle.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

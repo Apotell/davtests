@@ -24,8 +24,7 @@
 //     assertion is made here either (matching the conservative precedent
 //     NetKeywords.cpp established for this exact net kind)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

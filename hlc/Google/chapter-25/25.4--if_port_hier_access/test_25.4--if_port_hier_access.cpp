@@ -18,9 +18,8 @@
 // instance and can be named hierarchically from the instantiating scope ("u_if.clk").
 // Source: tests/Google/chapter-25/25.4--if_port_hier_access.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -55,9 +55,8 @@
 //   - the exact width chosen for each unsized literal: 5.7.1 only demands
 //     "at least" the minimum width, so a lower bound is asserted.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

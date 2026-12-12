@@ -20,7 +20,7 @@
 // nested in the previous else, so all four blocks named impl belong to one construct.
 // Source: tests/Google/chapter-27/27.5--gen_else_if_chain.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

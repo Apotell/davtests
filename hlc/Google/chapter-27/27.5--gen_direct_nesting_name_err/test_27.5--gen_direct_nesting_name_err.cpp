@@ -21,7 +21,7 @@
 // module m (line 25).
 // Source: tests/Google/chapter-27/27.5--gen_direct_nesting_name_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -59,7 +59,7 @@
 //     not asserted either way.
 //   - The connections made by u. They are 23.3.2.2 (connection by name).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

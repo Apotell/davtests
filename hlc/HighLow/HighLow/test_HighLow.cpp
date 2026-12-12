@@ -64,8 +64,7 @@
 // 'if (cond) begin GOOD goodN(); end' with no 'else' is its own GenIf.
 // IEEE 1800-2023 Sec 11.4.5 "Equality operators": '==' is vpiEqOp.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

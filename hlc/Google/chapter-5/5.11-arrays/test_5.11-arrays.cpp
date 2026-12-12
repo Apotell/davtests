@@ -26,8 +26,7 @@
 //             [0] AssignPatternOp(3 Constants: 0,1,2)   <- '{0,1,2}
 //             [1] AssignPatternOp(2 operands: Constant 3, Constant 4) <- '{3{4}}
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

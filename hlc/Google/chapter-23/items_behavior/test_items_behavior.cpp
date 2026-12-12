@@ -61,7 +61,7 @@
 //   - What the processes do. Their statements belong to Clauses 9 and 10.
 //   - The order of getProcesses(). The object model does not define one.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

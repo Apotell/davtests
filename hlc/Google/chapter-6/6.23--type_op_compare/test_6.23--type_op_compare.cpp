@@ -69,9 +69,8 @@
 //   |           expr: RefTypespec -> LogicTypespec { range [11:0] }
 //   +-- (initial block with case stmt and comparison expressions)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -112,14 +111,14 @@ static const hldb::TypeParameter *getTypeParameter(const hldb::Design *d, std::s
 // must produce no syntax errors.
 // NOTE: if this test fails, Surelog rejects valid ss.6.23 syntax.
 TEST_F(TypeOpCompareTest, Compiler_NoSyntaxErrors) {
-  EventListener::Stats stats = m_compiler->getEventStats();
+  EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_syntaxes, 0) << "ss.6.23: this SV file is valid -- 'case (type(T))', "
                                   "'parameter type T = type(...)', and type comparison operators "
                                   "are all permitted by the spec; zero syntax errors expected";
 }
 
 TEST_F(TypeOpCompareTest, Compiler_NoErrors) {
-  EventListener::Stats stats = m_compiler->getEventStats();
+  EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0) << "ss.6.23: valid type() file must produce no compilation errors";
 }
 
@@ -140,7 +139,7 @@ TEST_F(TypeOpCompareTest, Compiler_NoErrors) {
 // 'vpiPathElem' property value has invalid objects.
 //
 TEST_F(TypeOpCompareTest, KnownGap_TypeOperatorPathElemReportedAsInvalid) {
-  EventListener::Stats stats = m_compiler->getEventStats();
+  EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0);
 }
 

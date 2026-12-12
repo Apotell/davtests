@@ -30,8 +30,7 @@
 //     getVariables(); each appears only as a RefObj on the LHS of a blocking
 //     Assignment inside the always block, with getActual() == nullptr.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

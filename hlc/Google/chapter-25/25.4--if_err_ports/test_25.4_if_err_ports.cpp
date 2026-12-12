@@ -73,7 +73,7 @@
 //  54    e4_if u4(.clk(clk), .internal_sig(x));
 //  55  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -22,8 +22,7 @@
 // Module attributes are accessible via Scope::getAttributes() on the Module
 // node itself -- they are NOT inside any process or statement.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

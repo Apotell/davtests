@@ -20,7 +20,7 @@
 // buf gates that drive the net y from the variables one and zero, as written.
 // Source: tests/Google/chapter-28/28.12.2--fig28_4_weak_x.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

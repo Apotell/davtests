@@ -20,7 +20,7 @@
 // "(ch.c => ch.d) = 3;" (line 31) is illegal.
 // Source: tests/Google/chapter-25/25.6--if_specify_input_dest_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

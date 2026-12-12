@@ -20,7 +20,7 @@
 // by illegal_i, yet both modports of illegal_i list them (lines 29-30).
 // Source: tests/Google/chapter-25/25.5--if_modport_enclosing_name_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

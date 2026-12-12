@@ -51,7 +51,7 @@
 //   - PortDeclarationOutsidePortListIsReported: "input logic rst_l;" in "module dut();" is a port
 //     declaration of a name that is not in dut's (empty) list of ports (23.2.2.1).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

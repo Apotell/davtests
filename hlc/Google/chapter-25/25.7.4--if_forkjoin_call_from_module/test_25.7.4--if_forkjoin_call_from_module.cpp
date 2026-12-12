@@ -19,7 +19,7 @@
 // (line 35).
 // Source: tests/Google/chapter-25/25.7.4--if_forkjoin_call_from_module.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

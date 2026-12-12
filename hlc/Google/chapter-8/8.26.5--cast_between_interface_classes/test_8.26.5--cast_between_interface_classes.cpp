@@ -67,7 +67,7 @@
 // (Sec 8.16 allows either use); the call is checked through its common base, a call with a name and
 // arguments.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

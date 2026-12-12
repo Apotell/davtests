@@ -59,9 +59,8 @@
 //     boolean result -- there is no such field anywhere in the object
 //     model. Genuine simulation-only gap, not a shortcut.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

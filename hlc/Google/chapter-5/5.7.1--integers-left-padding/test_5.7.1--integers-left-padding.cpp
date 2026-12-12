@@ -39,8 +39,7 @@
 // getValue() returns the hex digits only (e.g. "x", "3x", "z3", "5").
 // getDecompile() returns the full unsized form (e.g. "'hx", "'h3x", "'hz3").
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

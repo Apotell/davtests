@@ -19,7 +19,7 @@
 // with s (line 33).
 // Source: tests/Google/chapter-25/25.9--if_virtual_eq_instance.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

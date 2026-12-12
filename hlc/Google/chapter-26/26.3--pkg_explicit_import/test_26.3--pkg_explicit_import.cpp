@@ -22,7 +22,7 @@
 // 42), and through a wildcard import by top2, where $bits(Scalar) names it (line 47).
 // Source: tests/Google/chapter-26/26.3--pkg_explicit_import.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

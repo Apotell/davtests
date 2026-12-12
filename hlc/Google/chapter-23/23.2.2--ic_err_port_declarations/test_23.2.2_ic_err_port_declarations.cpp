@@ -47,7 +47,7 @@
 //  interconnect a); 52    initial $display("%b", a); 53  endmodule 54 55  module top; 56    wire [3:0] w4; 57    wire
 //  w; 58    m1 u1(w4); 59    m2 u2(w); 60    m3 u3(w); 61    m4 u4(w); 62    m5 u5(w); 63  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

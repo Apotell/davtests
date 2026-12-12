@@ -69,9 +69,8 @@
 //     Variable "b"; rhs is an Operation(vpiBitNegOp) with 1 operand, a
 //     RefObj resolving to Net "a"
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -55,9 +55,8 @@
 // 1-bit logic) since this compile does not elaborate; the bit width of the
 // unsized literal '0' (Sec 5.7.1 only requires "at least 32 bits").
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
