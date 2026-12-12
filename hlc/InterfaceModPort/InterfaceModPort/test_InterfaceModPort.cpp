@@ -174,6 +174,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -715,6 +716,12 @@ TEST_F(InterfaceModPortTest, TestbenchInstances) {
     EXPECT_FALSE(inst->getArguments()->at(0)->getConnByName()) << u.first;
     EXPECT_EQ(getRootActual(inst->getArguments()->at(0)->getHighConn()), miff) << u.first << "(miff)";
   }
+}
+
+// HLC warns on every program block that programs are discouraged in favor of UVM; the warning
+// names the program at its declaration.
+TEST_F(InterfaceModPortTest, ProgramUsageWarning) {
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "test", 99, 9), nullptr);
 }
 
 }  // namespace hlc

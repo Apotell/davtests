@@ -67,6 +67,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -485,6 +486,12 @@ TEST_F(InterfArrayBindTest, AssignInLoopGenerate) {
   ASSERT_EQ(assigns.size(), 1u);
   EXPECT_EQ(getRootActual(assigns[0]->getLhs()), getVar(getInterface("io_bus_interface"), "write_en"));
   expectConstant(assigns[0]->getRhs(), "1", "RHS");
+}
+
+// IEEE 1800-2023 Sec 10.7: assigning 32'hffffffff to the 1-bit write_en truncates the right-hand
+// side; HLC warns about it.
+TEST_F(InterfArrayBindTest, TruncatedAssignmentIsReported) {
+  EXPECT_NE(findEvent(EventType::CompAssignmentTruncation, "write_en", 16, 50), nullptr);
 }
 
 }  // namespace hlc

@@ -20,6 +20,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -59,6 +60,12 @@ TEST_F(PkgStdUndefinedMemberErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
+}
+
+// IEEE 1800-2023 Sec 26.7: the std package declares no type no_such_t, so "std::no_such_t x;" names
+// an undefined type.
+TEST_F(PkgStdUndefinedMemberErrTest, UndefinedStdMemberIsReported) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "std::no_such_t", 25, 3), nullptr);
 }
 
 }  // namespace hlc

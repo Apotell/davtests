@@ -22,6 +22,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -91,6 +92,12 @@ TEST_F(PkgExplicitImportOnlyNamedErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
+}
+
+// IEEE 1800-2023 Sec 26.3: an explicit import makes only the named item visible, so y is not
+// visible in "int b = y;".
+TEST_F(PkgExplicitImportOnlyNamedErrTest, NameNotImportedIsReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "y", 32, 11), nullptr);
 }
 
 }  // namespace hlc

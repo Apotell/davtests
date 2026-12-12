@@ -52,6 +52,13 @@ TEST_F(MissingWithClauseTest, ReportsIteratorArgumentWithoutWith) {
       << "an iterator argument needs a with clause";
 }
 
+// x and z are not declared anywhere, so "IA.find(x)" and "A.sum(z)" each name an undefined
+// variable, in addition to the missing with clause.
+TEST_F(MissingWithClauseTest, UndeclaredArgumentsAreReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "x", 23, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "z", 26, 15), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

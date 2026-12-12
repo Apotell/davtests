@@ -136,6 +136,12 @@ TEST_F(IllegalForwardDefImplementsTest, HelloImplementsListNamesIhello) {
   EXPECT_EQ(ref->getName(), std::string_view("ihello"));
 }
 
+// IEEE 1800-2023 Sec 8.26.4, 6.18: ihello is only forward declared at "ihello::int_t", so its
+// members are not known there and the class scope prefix is reported.
+TEST_F(IllegalForwardDefImplementsTest, ScopeResolutionOnForwardDeclaredClassIsReported) {
+  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "ihello", 21, 31), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

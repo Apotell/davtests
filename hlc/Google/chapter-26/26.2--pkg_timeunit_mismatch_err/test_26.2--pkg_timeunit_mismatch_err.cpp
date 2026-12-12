@@ -21,6 +21,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -60,6 +61,12 @@ TEST_F(PkgTimeunitMismatchErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
+}
+
+// IEEE 1800-2023 Sec 26.2: a second timeunit in package p shall repeat and match the first one;
+// "timeunit 1us;" is reported.
+TEST_F(PkgTimeunitMismatchErrTest, TimeunitMismatchIsReported) {
+  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "p", 27, 3), nullptr);
 }
 
 }  // namespace hlc

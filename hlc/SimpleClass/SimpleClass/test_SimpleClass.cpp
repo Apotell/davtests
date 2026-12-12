@@ -47,6 +47,13 @@ TEST_F(SimpleClassTest, ProgramReportsObsoleteUsage) {
       << "CompProgramObsoleteUsage for 'class_t' at 2:9 not found";
 }
 
+// IEEE 1800-2023 Sec 18.5.1: an explicit (extern) constraint prototype without a corresponding
+// external constraint block is an error; both prototypes of legal2 are reported.
+TEST_F(SimpleClassTest, ExternConstraintWithoutBlockIsReported) {
+  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "legal2", 15, 4), nullptr);
+  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "legal2", 17, 4), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

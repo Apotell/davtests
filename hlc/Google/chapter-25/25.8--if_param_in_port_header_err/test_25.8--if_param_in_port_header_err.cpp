@@ -24,6 +24,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <gtest/gtest.h>
@@ -59,6 +60,12 @@ TEST_F(IfParamInPortHeaderErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_errors + stats.m_syntaxes, 1);
+}
+
+// IEEE 1800-2023 Sec 25.8, A.2.1.2: an interface port header names the interface and an optional
+// modport only. HLC reports "w_if #(16) b" as an illegal interface use on port b.
+TEST_F(IfParamInPortHeaderErrTest, ParameterizedInterfacePortIsReported) {
+  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "b", 27, 22), nullptr);
 }
 
 }  // namespace hlc

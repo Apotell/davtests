@@ -20,6 +20,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -59,6 +60,12 @@ TEST_F(PkgStdAddDeclErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
+}
+
+// IEEE 1800-2023 Sec 26.7: the std package is built in and no declaration may be added to it, so
+// a package named std is reported as defined twice.
+TEST_F(PkgStdAddDeclErrTest, RedeclaredStdPackageIsReported) {
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedPackage, "std"), nullptr);
 }
 
 }  // namespace hlc

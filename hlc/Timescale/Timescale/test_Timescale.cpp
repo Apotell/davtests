@@ -692,6 +692,12 @@ TEST_F(TimescaleDefaultTest, CompilationUnitBeatsTheDefault) {
   });
 }
 
+// HLC warns on every program block that programs are discouraged in favor of UVM; the warning
+// names the program at its declaration.
+TEST_F(TimescaleTest, ProgramUsageWarning) {
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "d_prog_none", 60, 9), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

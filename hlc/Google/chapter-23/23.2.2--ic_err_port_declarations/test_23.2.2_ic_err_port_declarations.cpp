@@ -267,6 +267,12 @@ TEST_F(IcErrPortDeclarationsTest, InterconnectPortErrorsAtTheirPositions) {
       << "IEEE 1800-2023 6.6.8: an interconnect is only legal in an all-interconnect net_lvalue";
 }
 
+// The signed port a of m1 is connected to the unsigned wire w4 in "m1 u1(w4);"; HLC warns about
+// the signed/unsigned port connection.
+TEST_F(IcErrPortDeclarationsTest, SignedPortUnsignedConnectionIsReported) {
+  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, "w4", 58, 9), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {
