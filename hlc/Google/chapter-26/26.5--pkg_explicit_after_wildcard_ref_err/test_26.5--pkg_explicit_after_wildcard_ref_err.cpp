@@ -145,16 +145,12 @@ TEST_F(PkgExplicitAfterWildcardRefErrTest, ReferenceBindsToWildcardImportedQC) {
 }
 
 TEST_F(PkgExplicitAfterWildcardRefErrTest, ReportsError) {
-  GTEST_SKIP() << "HLC accepts 'import p::c;' after a reference has imported c from q; should be an error per IEEE "
-                  "1800-2023 Sec 26.5. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(35) || hasErrorOnLine(36))
       << "26.5: 'import p::c;' conflicts with the c already imported from q";
 }
 
 TEST_F(PkgExplicitAfterWildcardRefErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts 'import p::c;' after a reference has imported c from q; should be an error per IEEE "
-                  "1800-2023 Sec 26.5. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);

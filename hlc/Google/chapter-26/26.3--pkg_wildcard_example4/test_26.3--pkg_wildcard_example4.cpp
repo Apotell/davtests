@@ -31,6 +31,7 @@
 #include <hldb/function.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/ref_obj.h>
 
 #include <gtest/gtest.h>
@@ -100,6 +101,25 @@ TEST_F(PkgWildcardExample4Test, CallBindsToPF) {
   ASSERT_NE(call, nullptr) << "call f() on line 39 not found";
   ASSERT_NE(call->getTaskFunc(), nullptr) << "26.3: f() on line 39 resolves";
   EXPECT_EQ(call->getTaskFunc(), expected) << "26.3: f() on line 39 binds to p's f";
+
+  // Sec 26.3, 37.12 detail 4: the call, in block b, imports f into top through top's 'import p::*;';
+  // nothing is imported through 'import p2::*;'.
+  const hldb::Module *const top = getModule("top");
+  ASSERT_NE(top, nullptr) << "module top not found";
+  ASSERT_NE(top->getPackageImports(), nullptr);
+  const hldb::PackageImport *fromP = nullptr;
+  const hldb::PackageImport *fromP2 = nullptr;
+  for (const hldb::PackageImport *const import : *top->getPackageImports()) {
+    if (import->getName() == "p") fromP = import;
+    if (import->getName() == "p2") fromP2 = import;
+  }
+  ASSERT_NE(fromP, nullptr) << "'import p::*;' not found";
+  ASSERT_NE(fromP->getImportedItems(), nullptr) << "26.3: the call imports f through 'import p::*;'";
+  ASSERT_EQ(fromP->getImportedItems()->size(), 1u);
+  EXPECT_EQ(fromP->getImportedItems()->at(0), expected) << "26.3: 'import p::*;' imports p's f";
+  ASSERT_NE(fromP2, nullptr) << "'import p2::*;' not found";
+  EXPECT_TRUE((fromP2->getImportedItems() == nullptr) || fromP2->getImportedItems()->empty())
+      << "26.3: 'import p2::*;' comes after the call and imports nothing";
 }
 
 TEST_F(PkgWildcardExample4Test, NoErrors) {

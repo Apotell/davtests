@@ -51,15 +51,11 @@ class PkgImportLocalConflictErrTest : public Test {
 };
 
 TEST_F(PkgImportLocalConflictErrTest, ReportsErrorOnLine30) {
-  GTEST_SKIP() << "HLC accepts 'import q::c;' in a module that declares c; should be an error per IEEE 1800-2023 Sec "
-                  "26.3. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(30)) << "26.3: 'import q::c;' conflicts with the local declaration of c";
 }
 
 TEST_F(PkgImportLocalConflictErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts 'import q::c;' in a module that declares c; should be an error per IEEE 1800-2023 Sec "
-                  "26.3. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);

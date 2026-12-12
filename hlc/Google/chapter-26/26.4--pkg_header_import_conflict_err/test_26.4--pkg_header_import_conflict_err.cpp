@@ -53,15 +53,11 @@ class PkgHeaderImportConflictErrTest : public Test {
 };
 
 TEST_F(PkgHeaderImportConflictErrTest, ReportsErrorOnImportOrDeclaration) {
-  GTEST_SKIP() << "HLC accepts a module that imports p::c in its header and declares c in its body; should be an error "
-                  "per IEEE 1800-2023 Sec 26.3 and 26.4. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(28) || hasErrorOnLine(29)) << "26.3: 'int c;' conflicts with the header import of p::c";
 }
 
 TEST_F(PkgHeaderImportConflictErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts a module that imports p::c in its header and declares c in its body; should be an error "
-                  "per IEEE 1800-2023 Sec 26.3 and 26.4. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);

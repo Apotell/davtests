@@ -67,15 +67,11 @@ class PkgExplicitLocalDeclErrTest : public Test {
 };
 
 TEST_F(PkgExplicitLocalDeclErrTest, ReportsError) {
-  GTEST_SKIP() << "HLC accepts 'import p::c;' in a module that declares c; should be an error per IEEE 1800-2023 Sec "
-                  "26.5 (Table 26-1). Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(34) || hasErrorOnLine(35)) << "26.5: m imports p::c and declares c";
 }
 
 TEST_F(PkgExplicitLocalDeclErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts 'import p::c;' in a module that declares c; should be an error per IEEE 1800-2023 Sec "
-                  "26.5 (Table 26-1). Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);

@@ -34,8 +34,10 @@
 #include <hldb/func_call.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/ref_obj.h>
 #include <hldb/typedef.h>
+#include <hldb/typespec.h>
 #include <hldb/variable.h>
 
 #include <gtest/gtest.h>
@@ -88,6 +90,16 @@ class PkgWildcardExplicitImportTest : public Test {
     return (p == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, p->getVariables());
   }
 
+  // The import declaration of module m importing 'item' (or "*") from package 'pkg', or nullptr.
+  static const hldb::PackageImport *getImport(std::string_view pkg, std::string_view item) {
+    const hldb::Module *const m = getModule("m");
+    if ((m == nullptr) || (m->getPackageImports() == nullptr)) return nullptr;
+    for (const hldb::PackageImport *const import : *m->getPackageImports()) {
+      if ((import->getName() == pkg) && (import->getItem() == item)) return import;
+    }
+    return nullptr;
+  }
+
   // The variable c declared in module m, or nullptr.
   static const hldb::Variable *getLocalC() {
     const hldb::Module *const m = getModule("m");
@@ -127,11 +139,19 @@ TEST_F(PkgWildcardExplicitImportTest, FalseIsPackageLiteral) {
   const hldb::Any *const actual = hldb::getActual(assign->getRhs());
   ASSERT_NE(actual, nullptr) << "26.5: the right-hand side on line 38 resolves";
   EXPECT_EQ(actual, expected) << "26.5 Table 26-1 (import p::*, import q::c): line 38 refers to p's FALSE";
+
+  // Sec 26.3, 37.12 detail 4: the wildcard import imports what m references through it, the type BOOL
+  // (line 35) and the literal FALSE, and nothing else of p (c is imported explicitly from q).
+  const hldb::PackageImport *const wildcardImport = getImport("p", "*");
+  ASSERT_NE(wildcardImport, nullptr) << "'import p::*;' not found";
+  const hldb::AnyCollection *const items = wildcardImport->getImportedItems();
+  ASSERT_NE(items, nullptr) << "26.3: m's references import BOOL and FALSE through 'import p::*;'";
+  EXPECT_EQ(items->size(), 2u) << "26.3: only BOOL and FALSE are imported from p";
+  EXPECT_EQ(hldb::findByName<hldb::EnumConst>("FALSE", items), expected) << "26.3: p's FALSE is imported";
+  EXPECT_NE(hldb::findByName<hldb::Typespec>("BOOL", items), nullptr) << "26.3: p's type BOOL is imported";
 }
 
 TEST_F(PkgWildcardExplicitImportTest, DirectCIsImportedQC) {
-  GTEST_SKIP() << "HLC binds c to the c offered by a wildcard import instead of the explicitly imported c; an explicit "
-                  "import is locally visible and wins per IEEE 1800-2023 Sec 26.3 and 26.5 (Table 26-1). Fix pending.";
   const hldb::Any *const expected = getPkgVar("q", "c");
   ASSERT_NE(expected, nullptr) << "q's c not found";
   const hldb::Assignment *const assign = findOnLine<hldb::Assignment>(39);
@@ -139,6 +159,13 @@ TEST_F(PkgWildcardExplicitImportTest, DirectCIsImportedQC) {
   const hldb::Any *const actual = hldb::getActual(assign->getRhs());
   ASSERT_NE(actual, nullptr) << "26.5: the right-hand side on line 39 resolves";
   EXPECT_EQ(actual, expected) << "26.5 Table 26-1 (import p::*, import q::c): line 39 refers to q's c";
+
+  // Sec 26.3, 37.12 detail 4: the explicit import imports q's c once it is referenced.
+  const hldb::PackageImport *const explicitImport = getImport("q", "c");
+  ASSERT_NE(explicitImport, nullptr) << "'import q::c;' not found";
+  ASSERT_NE(explicitImport->getImportedItems(), nullptr) << "26.3: the reference to c imports q's c";
+  ASSERT_EQ(explicitImport->getImportedItems()->size(), 1u);
+  EXPECT_EQ(explicitImport->getImportedItems()->at(0), expected) << "26.3: 'import q::c;' imports q's c";
 }
 
 TEST_F(PkgWildcardExplicitImportTest, NoErrors) {

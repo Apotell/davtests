@@ -146,8 +146,6 @@ TEST_F(PkgWildcardTwoWildcardsErrTest, FalseIsPackageLiteral) {
 }
 
 TEST_F(PkgWildcardTwoWildcardsErrTest, ReportsAmbiguousReference) {
-  GTEST_SKIP() << "HLC does not report a reference to c that both 'import p::*;' and 'import q::*;' offer; should be "
-                  "an error per IEEE 1800-2023 Sec 26.3 and 26.5 (Table 26-1). Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   // Line 40: "    v = c;" -- c starts at column 9.
   EXPECT_NE(findEvent(EventType::CompAmbiguousReference, "c", 40, 9), nullptr)
@@ -155,8 +153,6 @@ TEST_F(PkgWildcardTwoWildcardsErrTest, ReportsAmbiguousReference) {
 }
 
 TEST_F(PkgWildcardTwoWildcardsErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC does not report a reference to c that both 'import p::*;' and 'import q::*;' offer; should be "
-                  "an error per IEEE 1800-2023 Sec 26.3 and 26.5 (Table 26-1). Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);

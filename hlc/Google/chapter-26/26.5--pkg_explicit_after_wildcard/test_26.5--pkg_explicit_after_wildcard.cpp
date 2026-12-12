@@ -35,6 +35,7 @@
 #include <hldb/func_call.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
+#include <hldb/package_import.h>
 #include <hldb/ref_obj.h>
 #include <hldb/typedef.h>
 #include <hldb/variable.h>
@@ -89,6 +90,16 @@ class PkgExplicitAfterWildcardTest : public Test {
     return (p == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, p->getVariables());
   }
 
+  // The import declaration of 'scope' importing 'item' (or "*") from package 'pkg', or nullptr.
+  static const hldb::PackageImport *getImport(const hldb::Module *scope, std::string_view pkg,
+                                              std::string_view item) {
+    if ((scope == nullptr) || (scope->getPackageImports() == nullptr)) return nullptr;
+    for (const hldb::PackageImport *const import : *scope->getPackageImports()) {
+      if ((import->getName() == pkg) && (import->getItem() == item)) return import;
+    }
+    return nullptr;
+  }
+
   // The variable c declared in module m, or nullptr.
   static const hldb::Variable *getLocalC() {
     const hldb::Module *const m = getModule("m");
@@ -121,14 +132,25 @@ class PkgExplicitAfterWildcardTest : public Test {
 };
 
 TEST_F(PkgExplicitAfterWildcardTest, DirectCIsPackageC) {
-  GTEST_SKIP() << "HLC binds c to the c offered by a wildcard import instead of the explicitly imported c; an explicit "
-                  "import is locally visible and wins per IEEE 1800-2023 Sec 26.3 and 26.5 (Table 26-1). Fix pending.";
   const hldb::Any *const expected = getPkgVar("p", "c");
   ASSERT_NE(expected, nullptr) << "p's c not found";
   const hldb::RefObj *const r = findRef("c", 37);
   ASSERT_NE(r, nullptr) << "reference to c on line 37 not found";
   ASSERT_NE(r->getActual(), nullptr) << "26.5: c on line 37 resolves";
   EXPECT_EQ(r->getActual(), expected) << "26.5 Table 26-1 (import q::*, import p::c): c on line 37 refers to p's c";
+
+  // Sec 37.12 detail 4: only what a reference actually imported through an import is listed for it.
+  const hldb::Module *const m = getModule("m");
+  ASSERT_NE(m, nullptr) << "module m not found";
+  const hldb::PackageImport *const explicitImport = getImport(m, "p", "c");
+  ASSERT_NE(explicitImport, nullptr) << "'import p::c;' not found";
+  ASSERT_NE(explicitImport->getImportedItems(), nullptr) << "26.3: the reference to c imports p's c";
+  ASSERT_EQ(explicitImport->getImportedItems()->size(), 1u);
+  EXPECT_EQ(explicitImport->getImportedItems()->at(0), expected) << "26.3: 'import p::c;' imports p's c";
+  const hldb::PackageImport *const wildcardImport = getImport(m, "q", "*");
+  ASSERT_NE(wildcardImport, nullptr) << "'import q::*;' not found";
+  EXPECT_TRUE((wildcardImport->getImportedItems() == nullptr) || wildcardImport->getImportedItems()->empty())
+      << "26.3: nothing is imported through 'import q::*;'";
 }
 
 TEST_F(PkgExplicitAfterWildcardTest, NoErrors) {

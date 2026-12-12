@@ -52,15 +52,11 @@ class PkgExportOtherPackageErrTest : public Test {
 };
 
 TEST_F(PkgExportOtherPackageErrTest, ReportsErrorOnLine34) {
-  GTEST_SKIP() << "HLC accepts 'export p7::x;' in a package that imports nothing from p7; should be an error per IEEE "
-                  "1800-2023 Sec 26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(34)) << "26.6: p7::x is not imported in p2";
 }
 
 TEST_F(PkgExportOtherPackageErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts 'export p7::x;' in a package that imports nothing from p7; should be an error per IEEE "
-                  "1800-2023 Sec 26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);

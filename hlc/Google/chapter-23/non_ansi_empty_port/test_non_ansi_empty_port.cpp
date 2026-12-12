@@ -90,7 +90,7 @@ bool endsWith(std::string_view text, std::string_view suffix) {
 std::optional<uint64_t> getPortSize(const hldb::Port *port) {
   const hldb::Any *const lowConn = port->getLowConn();
   if (lowConn == nullptr) return 0;
-  if (const hldb::PartSelect *const ps = hldb::any_cast<hldb::PartSelect>(lowConn); ps != nullptr) {
+  if (const hldb::PartSelect *const ps = any_cast<hldb::PartSelect>(lowConn); ps != nullptr) {
     return hldb::getRangeSize(ps->getRange());
   }
   return hldb::getBitWidth(lowConn);

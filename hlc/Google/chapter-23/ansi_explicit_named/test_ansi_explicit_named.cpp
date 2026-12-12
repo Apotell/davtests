@@ -123,7 +123,7 @@ const T *findFromSourceFile(const std::vector<T *> *collection) {
 std::optional<uint64_t> getPortSize(const hldb::Port *port) {
   const hldb::Any *const lowConn = port->getLowConn();
   if (lowConn == nullptr) return std::nullopt;
-  if (const hldb::PartSelect *const ps = hldb::any_cast<hldb::PartSelect>(lowConn); ps != nullptr) {
+  if (const hldb::PartSelect *const ps = any_cast<hldb::PartSelect>(lowConn); ps != nullptr) {
     return hldb::getRangeSize(ps->getRange());
   }
   return hldb::getBitWidth(lowConn);

@@ -16,7 +16,7 @@
 
 /*
 :name: pkg_explicit_import
-:description: a module explicitly imports a package type and a package function and uses them unqualified
+:description: a module explicitly imports a package type, a package type parameter and a package function and uses them unqualified
 :tags: 26.3
 */
 
@@ -24,6 +24,8 @@ package ComplexPkg;
   typedef struct {
     shortreal i, r;
   } Complex;
+
+  parameter type Scalar = shortreal;
 
   function Complex add(Complex a, b);
     add.r = a.r + b.r;
@@ -34,6 +36,13 @@ endpackage
 module top;
   import ComplexPkg::Complex;
   import ComplexPkg::add;
+  import ComplexPkg::Scalar;
   Complex a, b;
   Complex s = add(a, b);
+  Scalar m;
+endmodule
+
+module top2;
+  import ComplexPkg::*;
+  localparam int W = $bits(Scalar);
 endmodule

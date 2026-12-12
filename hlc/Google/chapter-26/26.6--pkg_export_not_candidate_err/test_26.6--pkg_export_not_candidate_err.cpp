@@ -52,15 +52,11 @@ class PkgExportNotCandidateErrTest : public Test {
 };
 
 TEST_F(PkgExportNotCandidateErrTest, ReportsErrorOnLine30) {
-  GTEST_SKIP() << "HLC accepts 'export p1::z;' although p1 declares no z; should be an error per IEEE 1800-2023 Sec "
-                  "26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(30)) << "26.6: p1 has no z to export";
 }
 
 TEST_F(PkgExportNotCandidateErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts 'export p1::z;' although p1 declares no z; should be an error per IEEE 1800-2023 Sec "
-                  "26.6. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
