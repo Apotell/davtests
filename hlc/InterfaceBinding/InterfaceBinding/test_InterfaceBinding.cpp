@@ -517,10 +517,6 @@ TEST_F(InterfaceBindingTest, BindDirective) {
 
 // .clk(clk), .a(a0), .b(b0), .doAdd(doAdd0), .result(result0) are resolved in ADD_SUB (23.11).
 TEST_F(InterfaceBindingTest, BindConnectionsResolveInTargetScope) {
-  GTEST_SKIP() << "Known HLC gap: the port connections of a bind instantiation refer to objects as seen "
-                  "from the bind target (IEEE 1800-2023 23.11), but HLC does not yet decide whether a target "
-                  "such as 'bind ADD_SUB ...' names a definition or an instance, so it leaves these "
-                  "connections unbound instead of resolving them in ADD_SUB.";
   const hldb::Module *const m = getModule("ADD_SUB");
   ASSERT_NE(m, nullptr);
   const hldb::RefInstance *src = nullptr;
