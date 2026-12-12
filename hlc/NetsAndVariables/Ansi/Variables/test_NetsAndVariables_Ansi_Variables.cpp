@@ -265,7 +265,7 @@ TEST_F(AnsiVariablesTest, VarEnumHasIdleAndBusyConsts) {
 
 TEST_F(AnsiVariablesTest, VarEnumHasExplicitBaseTypespec) {
   // Contrast with 6.19--enum_anon: our enum has an explicit "logic [1:0]"
-  // base type, so getBaseTypespec() should be set (unlike the anonymous case).
+  // base type, so its base typespec is that type, not the default int.
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("var_enum", top->getVariables());
