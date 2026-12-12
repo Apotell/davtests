@@ -17,7 +17,8 @@
 // IEEE 1800-2023 A.1.7: non_port_program_item includes program_generate_item ::=
 // loop_generate_construct | conditional_generate_construct | generate_region |
 // elaboration_severity_system_task, so a program may hold generate constructs (Sec 27). Program
-// prg holds an if-generate (block two) and a loop generate (block each).
+// prg holds an if-generate (block two) and a loop generate (block each), kept as its generate
+// statements as in a module, and an initial procedure that writes two.cnt.
 // Source: tests/Google/chapter-27/27.2--gen_in_program.sv
 
 #include <hlc/Common/Session.h>
@@ -25,12 +26,19 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/assignment.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/gen_block.h>
+#include <hldb/gen_for.h>
+#include <hldb/gen_if.h>
+#include <hldb/initial.h>
+#include <hldb/operation.h>
 #include <hldb/parameter.h>
 #include <hldb/program.h>
+#include <hldb/ref_obj.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
@@ -53,7 +61,7 @@ TEST_F(GenInProgramTest, ProgramHeader) {
   const hldb::Program *const prg = getProgram();
   ASSERT_NE(prg, nullptr) << "program prg ... endprogram";
   EXPECT_EQ(prg->getStartLine(), 23u) << "program prg ... endprogram";
-  EXPECT_EQ(prg->getEndLine(), 30u) << "program prg ... endprogram";
+  EXPECT_EQ(prg->getEndLine(), 31u) << "program prg ... endprogram";
 
   const hldb::Parameter *const n = hldb::findByName<hldb::Parameter>("N", prg->getParameters());
   ASSERT_NE(n, nullptr);
@@ -65,29 +73,73 @@ TEST_F(GenInProgramTest, ProgramHeader) {
 }
 
 TEST_F(GenInProgramTest, IfGenerateBlockTwo) {
-  GTEST_SKIP() << "HLC keeps no generate constructs for a program (the program definition holds none of its "
-                  "if-generate or loop generate blocks); per IEEE 1800-2023 Sec 24.3 / A.1.7 a program may contain "
-                  "generate constructs (program_generate_item). Fix pending.";
   const hldb::Program *const prg = getProgram();
   ASSERT_NE(prg, nullptr);
-  const hldb::GenBlock *const two = hldb::findByName<hldb::GenBlock>("two", prg->getInternalScopes());
-  ASSERT_NE(two, nullptr) << "if (N == 2) begin : two";
+  ASSERT_NE(prg->getGenStmts(), nullptr);
+  ASSERT_EQ(prg->getGenStmts()->size(), 2u);
+  const hldb::GenIf *const gi = any_cast<hldb::GenIf>(prg->getGenStmts()->at(0));
+  ASSERT_NE(gi, nullptr) << "if (N == 2)";
+  const hldb::Operation *const eq = gi->getCondition<hldb::Operation>();
+  ASSERT_NE(eq, nullptr) << "N == 2";
+  EXPECT_EQ(eq->getOpType(), vpiEqOp);
+  ASSERT_NE(eq->getOperands(), nullptr);
+  ASSERT_EQ(eq->getOperands()->size(), 2u);
+  const hldb::Parameter *const n = hldb::findByName<hldb::Parameter>("N", prg->getParameters());
+  ASSERT_NE(n, nullptr) << "parameter int N = 2";
+  EXPECT_EQ(hldb::getActual(eq->getOperands()->at(0)), n) << "N";
+
+  const hldb::GenBlock *const two = gi->getStmt<hldb::GenBlock>();
+  ASSERT_NE(two, nullptr) << "begin : two ... end";
+  EXPECT_EQ(two->getName(), std::string_view("two"));
   EXPECT_EQ(two->getStartLine(), 24u);
   EXPECT_EQ(two->getEndLine(), 26u);
   EXPECT_NE(hldb::findByName<hldb::Variable>("cnt", two->getVariables()), nullptr) << "cnt";
 }
 
 TEST_F(GenInProgramTest, LoopGenerateBlockEach) {
-  GTEST_SKIP() << "HLC keeps no generate constructs for a program (the program definition holds none of its "
-                  "if-generate or loop generate blocks); per IEEE 1800-2023 Sec 24.3 / A.1.7 a program may contain "
-                  "generate constructs (program_generate_item). Fix pending.";
   const hldb::Program *const prg = getProgram();
   ASSERT_NE(prg, nullptr);
-  const hldb::GenBlock *const each = hldb::findByName<hldb::GenBlock>("each", prg->getInternalScopes());
-  ASSERT_NE(each, nullptr) << "for (genvar i = 0; i < N; i++) begin : each";
+  ASSERT_NE(prg->getGenStmts(), nullptr);
+  ASSERT_EQ(prg->getGenStmts()->size(), 2u);
+  const hldb::GenFor *const gf = any_cast<hldb::GenFor>(prg->getGenStmts()->at(1));
+  ASSERT_NE(gf, nullptr) << "for (genvar i = 0; i < N; i++)";
+
+  const hldb::GenBlock *const each = gf->getStmt<hldb::GenBlock>();
+  ASSERT_NE(each, nullptr) << "begin : each ... end";
+  EXPECT_EQ(each->getName(), std::string_view("each"));
   EXPECT_EQ(each->getStartLine(), 27u);
   EXPECT_EQ(each->getEndLine(), 29u);
   EXPECT_NE(hldb::findByName<hldb::Variable>("v", each->getVariables()), nullptr) << "v";
+}
+
+// IEEE 1800-2023 Sec 27.6: a named generate block is a scope, so its names are reachable by a hierarchical
+// reference through the block name.
+TEST_F(GenInProgramTest, HierarchicalReferenceIntoBlockTwo) {
+  const hldb::Program *const prg = getProgram();
+  ASSERT_NE(prg, nullptr);
+  ASSERT_NE(prg->getGenStmts(), nullptr);
+  ASSERT_EQ(prg->getGenStmts()->size(), 2u);
+  const hldb::GenIf *const gi = any_cast<hldb::GenIf>(prg->getGenStmts()->at(0));
+  ASSERT_NE(gi, nullptr);
+  const hldb::GenBlock *const two = gi->getStmt<hldb::GenBlock>();
+  ASSERT_NE(two, nullptr);
+  const hldb::Variable *const cnt = hldb::findByName<hldb::Variable>("cnt", two->getVariables());
+  ASSERT_NE(cnt, nullptr);
+
+  ASSERT_NE(prg->getProcesses(), nullptr);
+  ASSERT_EQ(prg->getProcesses()->size(), 1u);
+  const hldb::Initial *const init = any_cast<hldb::Initial>(prg->getProcesses()->at(0));
+  ASSERT_NE(init, nullptr) << "initial two.cnt = 0;";
+  EXPECT_EQ(init->getStartLine(), 30u);
+  const hldb::Assignment *const asgn = init->getStmt<hldb::Assignment>();
+  ASSERT_NE(asgn, nullptr) << "two.cnt = 0";
+  const hldb::RefObj *const lhs = asgn->getLhs<hldb::RefObj>();
+  ASSERT_NE(lhs, nullptr) << "two.cnt";
+  ASSERT_NE(lhs->getPathElems(), nullptr);
+  ASSERT_EQ(lhs->getPathElems()->size(), 2u);
+  EXPECT_EQ(hldb::getActual(lhs->getPathElems()->at(0)), two) << "two";
+  EXPECT_EQ(hldb::getActual(lhs->getPathElems()->at(1)), cnt) << "cnt";
+  EXPECT_EQ(hldb::getActual(lhs), cnt) << "two.cnt";
 }
 
 TEST_F(GenInProgramTest, NoSyntaxErrors) {
@@ -98,8 +150,6 @@ TEST_F(GenInProgramTest, NoSyntaxErrors) {
 }
 
 TEST_F(GenInProgramTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "HLC reports an error for this legal program; it should compile without errors per IEEE 1800-2023 "
-                  "Sec 27 / A.1.7. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
