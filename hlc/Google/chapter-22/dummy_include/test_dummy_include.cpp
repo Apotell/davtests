@@ -44,9 +44,8 @@
 //   - the file belongs to a compilation unit, and that unit declares nothing;
 //   - the design has no design element and no top-level module or program.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

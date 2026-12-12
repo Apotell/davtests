@@ -48,10 +48,9 @@
 //   - the HLDB Module::getName() of the definition (HLC decorates it with
 //     the default parameterization); the module is looked up by def name.
 
-#include <hlc/Events/EventType.h>
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

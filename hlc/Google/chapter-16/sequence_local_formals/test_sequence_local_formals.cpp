@@ -20,7 +20,7 @@
 // Sec 16.10: the match items a = a + 1 and b = b + c assign the local formals (line 20).
 // Arguments: sequence_local_formals.hlc
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

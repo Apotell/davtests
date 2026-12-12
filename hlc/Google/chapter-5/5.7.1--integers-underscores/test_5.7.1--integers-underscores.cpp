@@ -37,8 +37,7 @@
 // Note: unsized decimal constants are stored with size 64 (Surelog's default
 // integer width), NOT -1 like unsized hex/binary literals.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

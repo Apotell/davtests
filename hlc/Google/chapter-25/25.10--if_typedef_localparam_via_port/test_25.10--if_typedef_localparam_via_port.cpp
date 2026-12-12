@@ -20,7 +20,7 @@
 // 't = i.True;' (line 35).
 // Source: tests/Google/chapter-25/25.10--if_typedef_localparam_via_port.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

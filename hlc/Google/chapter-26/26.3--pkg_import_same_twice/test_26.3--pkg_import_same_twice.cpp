@@ -18,7 +18,7 @@
 // Module m imports q::c twice (lines 28-29); c on line 30 binds to q's c.
 // Source: tests/Google/chapter-26/26.3--pkg_import_same_twice.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -40,7 +40,7 @@
 //   - CompilesWithoutErrors, OutputPortBIsAVariable, BKeepsItsInitializer,
 //     AIsWireWithDeclarationAssignment, AlwaysStarAssignsBWhenA, CIsAnImplicitWire.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

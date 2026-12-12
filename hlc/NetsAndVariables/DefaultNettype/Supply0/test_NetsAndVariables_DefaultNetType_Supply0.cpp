@@ -27,8 +27,7 @@
 //     triand, wor, trior, trireg, uwire, none), so the directive is reported (PpIllegalDirectiveValue), whatever
 //     the fixture comments say about it being legal
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 

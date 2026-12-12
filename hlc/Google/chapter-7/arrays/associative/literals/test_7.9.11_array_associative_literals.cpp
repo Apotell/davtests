@@ -41,9 +41,8 @@
 //     default-value read for unset keys is runtime-only, out of scope here)
 //   - format string in stmt[2] verified
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -280,7 +279,7 @@ TEST_F(Literals, NoContAssigns) {
 
 TEST_F(Literals, CompilerHasNoErrors) {
   // '{default: "hello"} is a legal assignment pattern; HLC must accept it without diagnostics.
-  const hlc::EventListener::Stats stats = m_compiler->getEventStats();
+  const hlc::EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0) << "default-value assignment pattern must not produce compile errors";
 }
 }  // namespace hlc

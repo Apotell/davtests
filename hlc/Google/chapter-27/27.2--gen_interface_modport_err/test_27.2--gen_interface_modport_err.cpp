@@ -20,7 +20,7 @@
 // req);' on line 27 inside generate block g is illegal.
 // Source: tests/Google/chapter-27/27.2--gen_interface_modport_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

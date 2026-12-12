@@ -23,8 +23,7 @@
 //     established getNetType() precedent anywhere in this suite (see
 //     NetKeywords.cpp / 6.9.2--vector_scalared / 6.9.2--vector_vectored)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

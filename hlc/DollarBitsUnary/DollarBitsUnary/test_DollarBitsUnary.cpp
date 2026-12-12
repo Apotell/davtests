@@ -60,10 +60,9 @@
 //     does not run a simulator, and dut.sv has no runtime $display to pin
 //     the folded value against.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

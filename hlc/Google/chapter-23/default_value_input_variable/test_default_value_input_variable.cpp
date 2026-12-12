@@ -70,7 +70,7 @@
 //
 //   - The type of the constant 8'h5A itself; 5.7.1 is not under test here.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

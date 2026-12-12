@@ -113,10 +113,9 @@
 // must be the same object as anything in the callee's declaration, so this
 // alone is not solid evidence of a defect.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

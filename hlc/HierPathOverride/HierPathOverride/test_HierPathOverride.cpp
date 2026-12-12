@@ -40,8 +40,7 @@
 //     The design is unelaborated, so the instance is a RefInstance and the
 //     override is a ParamAssign on its ModuleTypespec.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

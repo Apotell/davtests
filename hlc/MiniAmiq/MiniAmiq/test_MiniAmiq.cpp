@@ -93,9 +93,8 @@
 //     no elaboration.
 //   - Exhaustive coverage of UVM: out of scope for a focused test.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

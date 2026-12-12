@@ -333,10 +333,9 @@
 //     reformatted or a comment is added, so no node's location is asserted.
 //   - The license and metadata comments are comments, not design objects.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

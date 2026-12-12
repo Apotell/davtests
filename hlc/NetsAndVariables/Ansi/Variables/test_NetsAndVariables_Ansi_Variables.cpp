@@ -38,8 +38,7 @@
 //   - shortint is checked for existence only: no test anywhere in this suite
 //     exercises a dedicated typespec for it
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

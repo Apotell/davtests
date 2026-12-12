@@ -47,8 +47,8 @@
 //                                          elaboration converts dist to inside.
 //   Seq15_InsideOp_Has/FirstOperand/ValueSet* -- InsideOp subtree structure.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -425,8 +425,8 @@ TEST_F(Sequence15Test, Seq15_InsideOp_ValueSetContainsTwo) {
 // SequenceDecl and there is no legitimate error condition here.
 // ----
 TEST_F(Sequence15Test, Compiler_NoErrors) {
-  EXPECT_EQ(m_compiler->getEventStats().m_errors, 0)
-      << "Compiler emitted " << m_compiler->getEventStats().m_errors
+  EXPECT_EQ(m_session->getEventListener()->getStats().m_errors, 0)
+      << "Compiler emitted " << m_session->getEventListener()->getStats().m_errors
       << " error(s) -- expected 0 for legal use of 'seq15' in "
          "assert property(@(posedge clk) seq15)";
 }

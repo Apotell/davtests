@@ -56,7 +56,7 @@
 //     a human to decide; RhsCallsGet5ThroughLcCtrlStatePkg pins the rest.
 //   - The value 5 the call returns is a runtime/elaboration property.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -46,8 +46,7 @@
 //   The LHS variables carry their declared typespecs (ByteTypespec, BitTypespec,
 //   LogicTypespec), which Surelog correctly distinguishes.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

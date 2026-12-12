@@ -46,9 +46,8 @@
 //   '`default_nettype none' forbids even that -- so the reference to 'v2'
 //   is an error and no net 'v2' may be created.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

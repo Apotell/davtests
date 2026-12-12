@@ -49,9 +49,8 @@
 //     this typespec at all, so there is nothing to compare against the
 //     spec beyond "it should eventually be non-null and a TimeTypespec".
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

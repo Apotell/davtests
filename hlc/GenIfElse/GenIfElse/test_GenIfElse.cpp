@@ -51,9 +51,8 @@
 // GenIfElse.hlc uses "-d db -d ast" (no "-d inst"), so no elaboration/
 // unrolling is checked here.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

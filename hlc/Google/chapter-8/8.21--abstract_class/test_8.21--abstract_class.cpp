@@ -52,9 +52,8 @@
 //     method call naming test_cls::print
 //   - the file compiles without errors (constructing the non-abstract test_cls is legal)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

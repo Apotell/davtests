@@ -40,7 +40,7 @@
 //   file has no :should_fail_because: tag -- it is legal per spec.
 //
 //   HLC's grammar recognizes the "interconnect" keyword (VObjectTypes.h:
-//   INTERCONNECT, AstListener::visit_INTERCONNECT), but there is no
+//   INTERCONNECT, IAstListener::visit_INTERCONNECT), but there is no
 //   dedicated hldb net-type constant for it (only vpiNet=36, the plain
 //   scalar/vector net enum) -- elaboration appears to fall through to
 //   implicit-net error recovery instead, reporting EL0535 "Illegal
@@ -75,9 +75,8 @@
 //   - none: every corner above is fully structural and checkable without
 //     simulation.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

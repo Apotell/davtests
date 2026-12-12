@@ -93,10 +93,9 @@
 //     settled by 27.5 for a non-elaborated model.
 //   - the $display string in top2: unrelated to continuous assignments.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

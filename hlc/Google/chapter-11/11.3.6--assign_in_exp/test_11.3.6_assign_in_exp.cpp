@@ -59,9 +59,8 @@
 //     check even in principle -- unlike 11.3.6--assign_in_exp-sim.sv,
 //     which does carry $display assertions and is tested separately.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

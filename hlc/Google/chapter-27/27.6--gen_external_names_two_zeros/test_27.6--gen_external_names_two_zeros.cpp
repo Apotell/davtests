@@ -20,7 +20,7 @@
 // genblk001. The name belongs to the elaborated generate block instance.
 // Source: tests/Google/chapter-27/27.6--gen_external_names_two_zeros.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

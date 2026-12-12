@@ -39,9 +39,8 @@
 //     $display assertions at all, so there is no runtime value to check
 //     even in principle -- purely a parsing/elaboration structure test.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

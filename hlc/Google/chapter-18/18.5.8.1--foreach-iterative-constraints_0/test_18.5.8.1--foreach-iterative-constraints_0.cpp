@@ -66,10 +66,9 @@
 // the Operation B[i] == 5) in it. If HLC cannot store it there, the body
 // check fails; that is an HLDB model gap, not a test error.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

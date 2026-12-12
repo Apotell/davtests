@@ -34,10 +34,9 @@
 // a PartSelect whose prefix resolves to the "significand" member access on
 // "fp_operand", with constant bounds 22 and 17.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

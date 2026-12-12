@@ -80,9 +80,8 @@
 //     only the array's shape (range, template gate type/name) is checked
 //     here; see below for why per-instance elaboration is skipped.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

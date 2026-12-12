@@ -72,8 +72,7 @@
 //   - the "if (VADDR[0] != 5) $info(...)" diagnostic statements are
 //     unrelated to the function-returns-array construct under test.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

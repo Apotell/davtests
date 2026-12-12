@@ -35,7 +35,7 @@
 //   3     localparam signed [63:0] n = 32'h8000_0000;
 //   4  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

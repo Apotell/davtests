@@ -87,7 +87,7 @@
 //  64    c4_outer_if u4(b4);
 //  65  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

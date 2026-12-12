@@ -66,8 +66,7 @@
 // an I/O-typespec test). No .log file was consulted to decide this file's
 // shape.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

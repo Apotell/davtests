@@ -56,8 +56,7 @@
 // IEEE 1800-2023 11.5.1 "Vector bit-select and part-select addressing":
 // 'DReqDepth[1*4+:4]' is an indexed part-select (IndexedPartSelect).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

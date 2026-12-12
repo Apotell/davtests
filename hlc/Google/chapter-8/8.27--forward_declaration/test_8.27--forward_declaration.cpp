@@ -39,7 +39,7 @@
 //   - the forward typedef C2 is recorded as a 'class' forward typedef and resolves to the class C2;
 //   - C1's property c is typed by C2 and C2's property c is typed by C1 (mutual references).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

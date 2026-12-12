@@ -19,7 +19,7 @@
 // for instantiation." Block g (line 26, under 'if (0)') has the name of variable g (line 25).
 // Source: tests/Google/chapter-27/27.5--gen_cond_name_vs_decl_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

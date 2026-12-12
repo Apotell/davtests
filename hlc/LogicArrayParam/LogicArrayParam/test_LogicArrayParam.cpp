@@ -70,9 +70,8 @@
 // implicit type of the untyped 'localparam debug' (Sec 6.20.2 takes it from
 // the final value, which needs elaboration).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

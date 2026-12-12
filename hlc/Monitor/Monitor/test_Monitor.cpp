@@ -81,10 +81,9 @@
 //   - the exact HLDB shape of the ".*" implicit port connections (23.3.2.4):
 //     the HLDB model for wildcard connections is not fixed by the standard.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

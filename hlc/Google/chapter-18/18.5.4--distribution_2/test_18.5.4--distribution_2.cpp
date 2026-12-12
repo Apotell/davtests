@@ -46,10 +46,9 @@
 //     here. If HLC adds a dedicated code, update the last test.
 //   - The exact line/column of the diagnostic (not mandated by IEEE).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

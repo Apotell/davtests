@@ -20,7 +20,7 @@
 // (genblk3, holding e). The names belong to the elaborated generate block instances.
 // Source: tests/Google/chapter-27/27.6--gen_external_names_case.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

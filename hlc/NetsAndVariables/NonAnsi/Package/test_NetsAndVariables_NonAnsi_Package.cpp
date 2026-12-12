@@ -35,8 +35,7 @@
 // it -- see ContAssignIsIllegalInsidePackage below. Matches the ANSI suite's
 // Package test.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -77,7 +77,7 @@
 //     the calls method, hello, test on prefix obj, bound respectively to
 //     base's method (inherited) and Hello's hello and test.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

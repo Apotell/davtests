@@ -20,7 +20,7 @@
 // QUOTED_STRING at 'p1'"); the error should say that a package export is only allowed in a package.
 // Source: tests/Google/chapter-26/26.6--pkg_export_in_module_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

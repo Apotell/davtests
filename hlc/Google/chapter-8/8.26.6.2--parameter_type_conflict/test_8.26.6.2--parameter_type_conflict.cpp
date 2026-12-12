@@ -42,10 +42,9 @@
 //   - ic3 declares the typedef T, an alias of its own parameter TYPE.
 //   - The file compiles without errors.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

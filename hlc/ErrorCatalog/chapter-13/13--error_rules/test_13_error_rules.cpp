@@ -34,9 +34,8 @@
 // davtests.md warns against. When the diagnostic is implemented, the
 // void-cast half needs adding at the same time.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

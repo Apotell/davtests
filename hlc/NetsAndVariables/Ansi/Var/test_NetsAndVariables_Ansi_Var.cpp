@@ -40,8 +40,7 @@
 // var-declared identifier with a net type) are not compiled and so are not
 // exercised here; see VarNetTypeCombinationsAreIllegalNotCompiled below.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

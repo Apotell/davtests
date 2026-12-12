@@ -40,7 +40,7 @@
 //   7
 //   8  endmodule // fsm_2_always_block
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

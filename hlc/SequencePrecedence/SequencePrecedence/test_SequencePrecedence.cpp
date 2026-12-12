@@ -26,8 +26,7 @@
 //   and / or / intersect / within / throughout operands: lhs, rhs
 //   (sequence 'and' / 'or' are vpiCompAndOp / vpiCompOrOp, Sec 37.54 detail 2)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

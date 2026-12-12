@@ -79,9 +79,8 @@
 //   - the runtime-evaluated numeric values of pow_a(inp, 3) / pow_b(2, 2)
 //     are simulation-time concepts.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

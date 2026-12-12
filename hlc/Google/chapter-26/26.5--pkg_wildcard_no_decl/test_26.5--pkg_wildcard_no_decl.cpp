@@ -21,7 +21,7 @@
 // imported from p as well.
 // Source: tests/Google/chapter-26/26.5--pkg_wildcard_no_decl.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

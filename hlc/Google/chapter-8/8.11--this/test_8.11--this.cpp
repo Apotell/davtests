@@ -97,10 +97,9 @@
 // reflects 8.4's invariant that class objects are always created/destroyed
 // dynamically, independent of which revision's grammar is in play.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -63,11 +63,10 @@
 // Also checked (command line, not IEEE 1800): the .hlc passes "-ast", which
 // HLC does not know, so it warns that the argument is ignored (CM5010).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

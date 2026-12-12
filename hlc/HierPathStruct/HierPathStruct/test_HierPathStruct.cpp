@@ -32,9 +32,8 @@
 // `gpio_hw2reg_t hw2reg;` has no net-type keyword, so per IEEE 1800-2023
 // Sec 6.7/6.8 it is a variable_declaration, not a net_declaration.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

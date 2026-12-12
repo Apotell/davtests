@@ -61,7 +61,7 @@
 //
 //   - The property p_req_gnt itself. Properties are Clause 16.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

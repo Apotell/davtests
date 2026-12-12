@@ -113,9 +113,8 @@
 // check against. LocalTestObjNewCallResolvesToConstructor below asserts the
 // IEEE-mandated resolution and now passes.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

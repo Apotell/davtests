@@ -63,9 +63,8 @@
 //   - the second statement of the Initial's Begin is a WaitFork with a
 //     null controlled statement ("wait fork;" has no condition/body)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

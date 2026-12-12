@@ -41,8 +41,7 @@
 //   correctly. "one line" has 8 characters so size=64 is the spec-correct
 //   value. All tests below PASS.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -44,9 +44,8 @@
 //   - none -- every write/read in this file is a plain whole-variable
 //     Assignment/RefObj with no runtime-only computation to defer
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

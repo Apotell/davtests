@@ -50,7 +50,7 @@
 //     elaboration, and no .hlc in this suite elaborates; the bounds are
 //     asserted instead.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

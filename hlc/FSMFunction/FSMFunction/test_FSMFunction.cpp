@@ -77,9 +77,8 @@
 //   - Runtime FSM transition behavior -- HLC is an elaborator with no
 //     simulator.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

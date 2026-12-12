@@ -35,9 +35,8 @@
 // its own copy. RefInstance is only ever used below as a private lookup step (find the named
 // instance, then its typespec) -- never as the place override data is asserted against.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 

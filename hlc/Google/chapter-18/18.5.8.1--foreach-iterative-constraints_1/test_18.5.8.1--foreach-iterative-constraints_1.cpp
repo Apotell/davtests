@@ -84,10 +84,9 @@
 // ConstraintExpr collection, but IEEE Sec 37.38 allows a plain expr in it.
 // If HLC cannot store 'B[i] == 5' there, the body check fails (HLDB gap).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

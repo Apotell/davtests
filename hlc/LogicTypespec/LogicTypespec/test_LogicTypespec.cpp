@@ -47,9 +47,8 @@
 // IEEE 1800-2023 Sec 26.2 / 23.2: the optional end labels ': my_package'
 //   and ': logic_typespec' must match the declared names.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

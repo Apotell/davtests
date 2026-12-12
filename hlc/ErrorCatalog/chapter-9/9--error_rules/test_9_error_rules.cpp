@@ -29,9 +29,8 @@
 // syntax errors at all. All four modules are built. None of these four rules
 // is checked anywhere in HLC today, so all four tests below are skipped.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

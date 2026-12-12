@@ -30,8 +30,7 @@
 // does not differ between ANSI and non-ANSI style, so this mirrors the ANSI
 // suite's Class test exactly.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

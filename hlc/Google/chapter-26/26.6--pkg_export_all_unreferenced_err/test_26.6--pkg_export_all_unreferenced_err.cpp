@@ -20,7 +20,7 @@
 // imported into p2 and is not exported: x on line 35 is undefined in m.
 // Source: tests/Google/chapter-26/26.6--pkg_export_all_unreferenced_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

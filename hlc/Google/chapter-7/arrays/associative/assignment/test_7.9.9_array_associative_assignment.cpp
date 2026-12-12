@@ -46,9 +46,8 @@
 //     runtime semantics require simulation, out of scope for this frontend)
 //   - stmt[7] w[1], w[2] argument BitSelects (previously only w[0] checked)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -297,7 +296,7 @@ TEST_F(Assignment, NoContAssigns) {
 
 TEST_F(Assignment, CompilerHasNoErrors) {
   // w = words (whole-array copy) is legal SystemVerilog; HLC must accept it without diagnostics.
-  const hlc::EventListener::Stats stats = m_compiler->getEventStats();
+  const hlc::EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0) << "whole-array associative copy must not produce compile errors";
 }
 }  // namespace hlc

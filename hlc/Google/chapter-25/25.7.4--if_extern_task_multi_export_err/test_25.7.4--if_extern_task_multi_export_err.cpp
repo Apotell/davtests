@@ -19,7 +19,7 @@
 // (lines 36-37) both define it through modport target (line 26).
 // Source: tests/Google/chapter-25/25.7.4--if_extern_task_multi_export_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

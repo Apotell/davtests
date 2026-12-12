@@ -30,7 +30,7 @@
 //   - cb.s2.triggered (line 46): the receiver of a method, named hierarchically
 //   - No errors: the whole file is legal
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

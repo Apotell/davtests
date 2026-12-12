@@ -63,8 +63,7 @@
 //     resolution behavior exists to check; this file's scope is limited to
 //     the shape of the two in-function parameter declarations themselves.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

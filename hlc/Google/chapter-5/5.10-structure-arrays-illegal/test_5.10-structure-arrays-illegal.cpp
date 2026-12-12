@@ -23,9 +23,8 @@
 // at compile time.
 // Grammar: assignment_pattern with expression_list (4 items) -- no inner '{} per element.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

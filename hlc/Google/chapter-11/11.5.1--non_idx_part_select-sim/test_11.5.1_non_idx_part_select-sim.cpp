@@ -52,9 +52,8 @@
 //     is no field capturing the post-assignment value the ":assert:" tag
 //     is asking a simulator to check.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -35,8 +35,7 @@
 // form a single compilation, so a package declared in pack.sv is visible in
 // dut.sv via an explicit 'import' (Sec 26.3 "Package import declaration").
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

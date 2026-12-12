@@ -44,10 +44,9 @@
 //   - the RefObj::getActual() of "P2" on line 4: per 6.5 the reference is
 //     illegal, so there is no standard-correct binding target to assert.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

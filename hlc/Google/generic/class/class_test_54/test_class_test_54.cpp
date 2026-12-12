@@ -50,7 +50,7 @@
 //     HLDB named event array object exposes no name, range or element
 //     accessor to check them with.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

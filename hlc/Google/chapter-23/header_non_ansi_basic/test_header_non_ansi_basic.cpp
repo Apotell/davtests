@@ -50,7 +50,7 @@
 //     (23.2.1); the port-to-net connection itself is common to both and is
 //     exercised equivalently by 23.2.1--header-ansi-basic.sv.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

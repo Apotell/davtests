@@ -73,10 +73,9 @@
 //   - my_function2's illegality is not considered: real/real[] matches.
 //   - Body of Tsum beyond its signature: covered by 6.6.7 chapter tests.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

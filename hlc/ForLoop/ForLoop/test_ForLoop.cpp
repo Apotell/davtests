@@ -75,8 +75,7 @@
 //     shape, this file's actual focus
 //   - the exact vpiSigned/width modeling of "integer" -- out of scope
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -34,8 +34,7 @@
 //   b: (* fsm_state=1 *) -> Constant, getDecompile() == "1"
 //   c: (* fsm_state=0 *) -> Constant, getDecompile() == "0"
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

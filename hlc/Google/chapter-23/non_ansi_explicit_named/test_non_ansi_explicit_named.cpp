@@ -59,7 +59,7 @@
 //     the presence of a low connection and the absence of a high one are
 //     enough to show where the port expression went.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

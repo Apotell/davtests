@@ -42,10 +42,9 @@
 //   - argument to octtoa is stored as vpiIntConst (unsized integer literals
 //     are signed in HLC -- same as established in the itoa test)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

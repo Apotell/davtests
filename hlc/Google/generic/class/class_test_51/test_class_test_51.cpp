@@ -37,7 +37,7 @@
 //   - Max_int has the type of its value: unsigned, 31 bits wide
 //   - the file compiles without errors
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

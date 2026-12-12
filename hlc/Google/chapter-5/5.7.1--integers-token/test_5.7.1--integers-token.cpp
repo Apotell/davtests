@@ -27,8 +27,7 @@
 // IntegerTypespec with vpiSigned: true.  This is distinct from 'logic' which
 // produces a LogicTypespec, and from 'int' (SystemVerilog 2-state type).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

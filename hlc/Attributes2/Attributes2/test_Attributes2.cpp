@@ -29,9 +29,8 @@
 // encodes the construct under test). Each TEST_F then looks up its attribute by name and checks
 // (a) exactly one was captured, and (b) its immediate parent is the expected specific model type.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

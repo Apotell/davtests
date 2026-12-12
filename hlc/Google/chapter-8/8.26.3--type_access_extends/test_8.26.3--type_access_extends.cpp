@@ -50,7 +50,7 @@
 //     with two input arguments, v1 then v2, both of type int_t resolving to
 //     ihello's typedef.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

@@ -60,7 +60,7 @@
 //     identity check on the resolved Parameter is the stronger and more
 //     directly relevant assertion.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

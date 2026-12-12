@@ -19,7 +19,7 @@
 // interface v (line 31), which selects no modport.
 // Source: tests/Google/chapter-25/25.9--if_virtual_from_inst_modport_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

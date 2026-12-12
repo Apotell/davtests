@@ -88,7 +88,7 @@
 //  67    c5_if u5(a, b, y5);
 //  68  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -21,7 +21,7 @@
 // without_region writes the same two constructs without one.
 // Source: tests/Google/chapter-27/27.3--gen_region_optional.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

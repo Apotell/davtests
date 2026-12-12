@@ -76,8 +76,7 @@
 //     value resolves back to the right function via a FuncCall (or, if
 //     folded, is documented leniently) is checked.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

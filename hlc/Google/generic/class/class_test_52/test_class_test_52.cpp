@@ -43,7 +43,7 @@
 //   - Min_int is a localparam replicating 1'b1 '$bits(int) - $bits(DT)' times, in that operand order
 //   - the file compiles without errors
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

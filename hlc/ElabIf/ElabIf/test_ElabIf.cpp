@@ -47,9 +47,8 @@
 // by name into 'assigner's 'invert', and top's two 'middleman' instances
 // each override 'invert' with a distinct Constant (1 and 0).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

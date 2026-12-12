@@ -78,8 +78,7 @@
 //     "else if" is directly nested: the else branch is the inner GenIfElse
 //     itself, with no GenBlock between them.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

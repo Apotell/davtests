@@ -32,8 +32,7 @@
 //   - String-valued attributes: getConstType() == 6 (vpiStringConst),
 //     getValue() returns the raw string without surrounding quotes.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

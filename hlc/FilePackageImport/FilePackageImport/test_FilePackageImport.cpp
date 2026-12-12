@@ -43,8 +43,7 @@
 // declaration is illegal and must be diagnosed; it is NOT implicitly
 // declared. So a binding failure for 'we' is expected here.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

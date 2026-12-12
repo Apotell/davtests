@@ -34,8 +34,7 @@
 // package; since this is not a legal construct, no assertion is made about
 // it -- see ContAssignIsIllegalInsidePackage below.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

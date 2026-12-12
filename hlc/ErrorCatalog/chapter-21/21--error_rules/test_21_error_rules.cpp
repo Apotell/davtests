@@ -36,9 +36,8 @@
 // Linter and are marked GTEST_SKIP() accordingly -- see each test's own
 // comment.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

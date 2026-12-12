@@ -17,8 +17,7 @@
 // Validates that a module-level sequence declaration, property declaration,
 // and concurrent assert property are captured correctly in the HLDB graph.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

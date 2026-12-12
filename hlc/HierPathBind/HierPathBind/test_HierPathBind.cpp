@@ -42,9 +42,8 @@
 //   - "alert_rx_i" itself is a Variable (never a net, per Sec 6.8) of struct
 //     type
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

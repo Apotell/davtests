@@ -48,8 +48,7 @@
 // IEEE 1800-2023 11.4.7 "Bitwise operators": '|' is vpiBitOrOp.
 // IEEE 1800-2023 11.4.5 "Equality operators": '==' is vpiEqOp.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

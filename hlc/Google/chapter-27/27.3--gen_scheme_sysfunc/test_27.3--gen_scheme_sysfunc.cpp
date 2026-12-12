@@ -19,7 +19,7 @@
 // them. The if-generate tests $clog2(DEPTH) == 3 and the loop runs to $bits(bus).
 // Source: tests/Google/chapter-27/27.3--gen_scheme_sysfunc.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

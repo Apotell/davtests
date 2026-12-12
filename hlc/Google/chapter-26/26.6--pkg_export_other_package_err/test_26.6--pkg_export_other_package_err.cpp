@@ -19,7 +19,7 @@
 // nothing is imported from p7, so p7's x is neither a candidate for import nor imported in p2.
 // Source: tests/Google/chapter-26/26.6--pkg_export_other_package_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

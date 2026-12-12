@@ -18,7 +18,7 @@
 // "leaf u_leaf();" inside holder_if is the violation (line 28).
 // Source: tests/Google/chapter-25/25.3--if_module_instance_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

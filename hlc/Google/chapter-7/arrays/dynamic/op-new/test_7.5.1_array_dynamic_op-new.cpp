@@ -71,8 +71,7 @@
 //     the array-element writes/reads can only be checked structurally here.
 //     op-new.sv's own $display format string documents the expected values.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

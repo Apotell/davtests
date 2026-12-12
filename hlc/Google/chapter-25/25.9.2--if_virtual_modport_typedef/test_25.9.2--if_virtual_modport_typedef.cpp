@@ -18,7 +18,7 @@
 // is the virtual interface type A_Bus with modport STB selected; the modport is part of the type.
 // Source: tests/Google/chapter-25/25.9.2--if_virtual_modport_typedef.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

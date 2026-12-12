@@ -19,7 +19,7 @@
 // x on line 32 makes p::x locally visible in top; "int x;" on line 34 then declares x in top.
 // Source: tests/Google/chapter-26/26.3--pkg_wildcard_example1_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

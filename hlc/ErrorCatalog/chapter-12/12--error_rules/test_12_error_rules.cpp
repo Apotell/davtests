@@ -28,9 +28,8 @@
 // Linter's single orphan-node complaint is a consequence of the row 384
 // recovery, not a diagnostic for any of these rules, and is not asserted.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

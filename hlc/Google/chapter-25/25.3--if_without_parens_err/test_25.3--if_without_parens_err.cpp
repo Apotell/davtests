@@ -19,7 +19,7 @@
 // "simple_if u;" (line 29) is the single violation.
 // Source: tests/Google/chapter-25/25.3--if_without_parens_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

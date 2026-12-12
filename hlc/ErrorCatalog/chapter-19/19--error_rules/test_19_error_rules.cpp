@@ -37,9 +37,8 @@
 // all, so those rows are asserted (and skipped) against their own catalogued
 // COMP/LINT event code, not against the parser gap.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

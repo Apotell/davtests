@@ -73,9 +73,8 @@
 //     stated purpose for global clocking is not itself a structural fact
 //     this object model can assert on without a $global_clock call site.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -52,8 +52,7 @@
 //     distinct from a plain default value (VADDR's initializer is a
 //     function call, not an assignment pattern).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

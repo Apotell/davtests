@@ -39,7 +39,7 @@
 //   - the base class of Foo is the Bar specialization with X = 3, Y = 4, Z = 5
 //   - the file compiles without errors
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

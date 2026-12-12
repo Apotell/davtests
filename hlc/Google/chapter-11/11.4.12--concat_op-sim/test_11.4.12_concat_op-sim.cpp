@@ -65,9 +65,8 @@
 //     block) and an Operation has no computed-value field. Genuine
 //     simulation-only gap, not a shortcut.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

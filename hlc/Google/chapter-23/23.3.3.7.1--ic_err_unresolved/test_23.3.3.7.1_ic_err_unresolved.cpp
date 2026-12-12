@@ -46,7 +46,7 @@
 //  a, b; 40    interconnect arr [0:1]; 41    // ERR1 42    ic_leaf u1(n1); 43    // ERR2 44    ic_mid u2(n2); 45    //
 //  ERR3 46    ic_leaf u3(arr[0]); 47    ic_leaf u4(arr[1]); 48    // ERR4 49    alias a = b; 50  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

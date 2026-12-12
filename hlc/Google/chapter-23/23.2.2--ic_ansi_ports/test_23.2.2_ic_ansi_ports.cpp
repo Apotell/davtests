@@ -99,7 +99,7 @@
 //  74    m3 u3(.v(v), .u(u));
 //  75  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

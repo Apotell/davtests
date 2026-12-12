@@ -41,7 +41,7 @@
 // What is NOT checked, and why:
 //   - The reduced value 8'hFF: no .hlc in this suite elaborates.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

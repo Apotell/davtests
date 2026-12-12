@@ -85,7 +85,7 @@
 //  64    (input realNet in);
 //  65  endmodule : rMod
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

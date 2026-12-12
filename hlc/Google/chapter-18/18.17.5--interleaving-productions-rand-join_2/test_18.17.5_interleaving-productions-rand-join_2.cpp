@@ -68,9 +68,9 @@
 //     whatever the interleaving, so F returns 10; F is never called here.
 // ---------------------------------------------------------------------------
 
-#include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

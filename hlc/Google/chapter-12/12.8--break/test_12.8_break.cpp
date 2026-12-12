@@ -71,8 +71,7 @@
 //   - the "break jumps out of the entire loop" runtime control-flow
 //     behavior itself is likewise a simulation-time concept
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

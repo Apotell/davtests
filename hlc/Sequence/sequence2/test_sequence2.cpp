@@ -19,8 +19,7 @@
 // Unlike sequence1, there is no separate property declaration -- the clocking
 // event is embedded directly in the assert property statement.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -50,7 +50,7 @@
 //     is nothing in the file for that default to apply to; this test only
 //     asserts that the module itself is not flagged automatic.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

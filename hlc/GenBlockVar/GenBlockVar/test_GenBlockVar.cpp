@@ -47,8 +47,7 @@
 // declares two 4-state, unsigned 'logic' variables, local to the enclosing
 // generate scope (Sec 23.9 "Scope rules").
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

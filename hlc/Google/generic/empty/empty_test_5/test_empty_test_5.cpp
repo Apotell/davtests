@@ -101,7 +101,7 @@
 //     an empty compilation unit (a tool may warn that there is no top
 //     module). Nearest assertion: CompilesWithoutErrors.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

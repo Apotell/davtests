@@ -20,7 +20,7 @@
 // line 31, the block's own x is declared on line 32 and line 4 of the example is line 33.
 // Source: tests/Google/chapter-26/26.3--pkg_wildcard_example1.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

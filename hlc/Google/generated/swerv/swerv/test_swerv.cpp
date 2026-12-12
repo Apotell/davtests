@@ -51,7 +51,7 @@
 //     are not compiled by swerv.hlc, so there is nothing to validate here.
 //   - vpiFullName on any object.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

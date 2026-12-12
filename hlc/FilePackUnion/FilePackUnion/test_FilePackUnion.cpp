@@ -54,8 +54,7 @@
 // reported as a binding failure -- unlike an undeclared identifier used in
 // an ordinary expression context (see FilePackageImportTest for that case).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

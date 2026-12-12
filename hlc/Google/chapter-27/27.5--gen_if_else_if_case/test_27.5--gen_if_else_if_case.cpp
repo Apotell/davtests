@@ -23,7 +23,7 @@
 // following else belong to the outer if ("the else always belongs to the nearest if construct").
 // Source: tests/Google/chapter-27/27.5--gen_if_else_if_case.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

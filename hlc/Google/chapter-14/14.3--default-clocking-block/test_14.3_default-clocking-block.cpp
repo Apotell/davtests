@@ -73,9 +73,8 @@
 //     "default clocking" blocks would be needed to test it, which is out of
 //     scope for this .sv file.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

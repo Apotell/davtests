@@ -65,9 +65,8 @@
 // case_generate_item, Sec 27.5's item comparison always uses plain
 // identity equality, Sec 11.4.5 "===").
 
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

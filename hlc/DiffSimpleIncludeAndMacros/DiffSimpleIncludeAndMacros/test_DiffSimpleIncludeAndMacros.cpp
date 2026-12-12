@@ -41,9 +41,8 @@
 //   6. Macro instances resolve to their correct definitions via getPreprocMacroDefinition().
 //   7. The `ifndef guard prevents _my_incl_vh_ from being defined more than once.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

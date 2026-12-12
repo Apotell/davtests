@@ -47,7 +47,7 @@
 //     The LRM leaves that choice to the implementation (23.2) and does not
 //     require the object model to expose it.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

@@ -71,7 +71,7 @@
 //     calls the out-of-block body through the object handle test_obj.
 //   - The file is legal: it compiles without errors.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

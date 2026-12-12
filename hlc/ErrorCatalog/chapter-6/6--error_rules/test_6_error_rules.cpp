@@ -49,9 +49,8 @@
 // simple post-pass omissions -- see each row's own comment. Row 20 remains
 // blocked on the separate, pre-existing CompMultiplyDefinedTypedef defect.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

@@ -45,9 +45,8 @@
 // reverse() at all (see its own comment for the "Null Actual" linter report
 // this produces instead).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

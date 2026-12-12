@@ -21,7 +21,7 @@
 // Module m imports q::c (line 34) and p::c (line 35). Either line may carry the error.
 // Source: tests/Google/chapter-26/26.5--pkg_explicit_two_explicit_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

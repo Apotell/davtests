@@ -40,8 +40,7 @@
 // attribute-attachment assertions below are marked GTEST_SKIP() until
 // that's fixed -- do not "fix" them to match current (wrong) output.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

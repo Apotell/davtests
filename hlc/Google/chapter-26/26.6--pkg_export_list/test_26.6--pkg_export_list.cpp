@@ -18,7 +18,7 @@
 // p2 exports p1::x and p1::y in one declaration (line 29); both are visible in m (lines 34-35).
 // Source: tests/Google/chapter-26/26.6--pkg_export_list.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

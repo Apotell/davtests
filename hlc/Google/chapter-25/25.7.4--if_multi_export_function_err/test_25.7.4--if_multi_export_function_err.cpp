@@ -18,7 +18,7 @@
 // mem2 (lines 37-38) both export function Get through modport target (line 26).
 // Source: tests/Google/chapter-25/25.7.4--if_multi_export_function_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

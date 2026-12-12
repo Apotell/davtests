@@ -76,10 +76,9 @@
 //     request elaboration, so only the declared expressions are available.
 //   - Timescale warnings: tool-specific, not mandated by the standard.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -43,9 +43,8 @@
 //     applied", which needs elaboration; this .hlc does not elaborate.
 //   - the HLDB encoding of Constant::getValue(): not standard-defined.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

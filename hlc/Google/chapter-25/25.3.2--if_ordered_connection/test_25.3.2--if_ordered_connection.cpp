@@ -18,9 +18,8 @@
 // "sink u_sink(sb);" binds the interface instance sb to sink's first (only) port b.
 // Source: tests/Google/chapter-25/25.3.2--if_ordered_connection.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -50,7 +50,7 @@
 //   - the initial block holds two statements in order: 'obj = new' and 'iobj = obj', the latter
 //     referencing the variables iobj and obj.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

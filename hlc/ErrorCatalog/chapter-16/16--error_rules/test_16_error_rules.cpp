@@ -27,9 +27,8 @@
 // is legal (IEEE 1800-2023 23.2.2.3: each inherits the previous port's
 // direction, input) and has nothing to do with any of these rules.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

@@ -21,7 +21,7 @@
 // checked only on an elaborated model.
 // Source: tests/Google/chapter-27/27.6--gen_external_names_conflict.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

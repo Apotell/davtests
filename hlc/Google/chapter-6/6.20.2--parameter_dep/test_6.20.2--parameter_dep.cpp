@@ -81,8 +81,7 @@
 //   vpiMultOp    = 25   (binary multiplication, vpi_user.h)
 //   vpiIntConst  = 7    (int constant, vpi_user.h)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

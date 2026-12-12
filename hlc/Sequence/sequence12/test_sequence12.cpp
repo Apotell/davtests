@@ -70,9 +70,8 @@
 //             PropertySpec  (no clocking event -- clock is inside seq12)
 //               propertyExpr: RefObj name:"seq12" -> SequenceDecl name:"seq12"
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -144,7 +143,7 @@ TEST_F(Sequence12Test, Compiler_NoErrors) {
 }
 
 TEST_F(Sequence12Test, Compiler_NoSyntaxErrors) {
-  EventListener::Stats stats = m_compiler->getEventStats();
+  EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_syntaxes, 0) << "sequence12.sv is syntactically valid -- no syntax errors expected";
 }
 

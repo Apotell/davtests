@@ -137,7 +137,7 @@
 //     forbids them. Nearest assertion:
 //     ReportsAnErrorForTheUndeclaredInterfaceClass.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>

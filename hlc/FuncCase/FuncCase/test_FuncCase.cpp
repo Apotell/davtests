@@ -53,8 +53,7 @@
 // No .log file was consulted; accessor names were confirmed against the
 // installed hldb headers (include/hldb).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -61,7 +61,7 @@
 //     blocking assignment to obj) and 'obj.hello()', a method call on the
 //     prefix obj bound to Hello's hello.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

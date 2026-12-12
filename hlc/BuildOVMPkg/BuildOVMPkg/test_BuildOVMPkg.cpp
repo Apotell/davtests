@@ -37,9 +37,8 @@
 // real use sites, sharing one base class but differing in both the class-typed parameter T and
 // the string-typed parameter Tname, are an end-to-end check of exactly that requirement.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

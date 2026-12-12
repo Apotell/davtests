@@ -45,10 +45,9 @@
 //     exists() takes an explicit argument and is not flagged as implicit variable
 //     (confirmed directly below by NoImplicitVariableErrorsUnlikeNoParensSizeDeleteNum)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

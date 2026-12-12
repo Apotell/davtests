@@ -18,9 +18,8 @@
 // connected module relative to the interface port ("b.initiatorRead(raddr);").
 // Source: tests/Google/chapter-25/25.7.1--if_task_in_interface.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

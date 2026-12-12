@@ -255,7 +255,7 @@
 //     assertions: the line checks, which hold only if lines 1-14 were read as
 //     whole lines.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

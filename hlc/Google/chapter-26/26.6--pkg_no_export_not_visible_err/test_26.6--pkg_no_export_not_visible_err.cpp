@@ -19,7 +19,7 @@
 // nothing. In m, p2's own q (line 35) is visible, while x (line 36) is undefined.
 // Source: tests/Google/chapter-26/26.6--pkg_no_export_not_visible_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

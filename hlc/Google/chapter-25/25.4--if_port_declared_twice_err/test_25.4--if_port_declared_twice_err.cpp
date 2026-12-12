@@ -19,7 +19,7 @@
 // single violation; the first (line 25) is legal.
 // Source: tests/Google/chapter-25/25.4--if_port_declared_twice_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

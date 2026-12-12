@@ -82,10 +82,9 @@
 //     orthogonal to the do-while construct under test here, so it is
 //     flagged in this comment rather than asserted on with GTEST_SKIP.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

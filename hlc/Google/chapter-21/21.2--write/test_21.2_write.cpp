@@ -67,9 +67,8 @@
 //     this genuine simulation-only gap is called out explicitly below
 //     instead of being silently skipped.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

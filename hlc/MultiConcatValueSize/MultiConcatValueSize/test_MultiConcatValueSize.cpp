@@ -92,10 +92,9 @@
 //     this flow does not elaborate (no parameter propagation through the
 //     hierarchy), so no evaluated values exist to assert against.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

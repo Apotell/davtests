@@ -75,10 +75,9 @@
 //   failure the .sv file's tag describes -- verifying that failure would
 //   require a simulator, which is out of scope for this harness.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

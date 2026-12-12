@@ -20,7 +20,7 @@
 // function with m's variable x as its argument.
 // Source: tests/Google/chapter-26/26.7--pkg_std_randomize_call.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

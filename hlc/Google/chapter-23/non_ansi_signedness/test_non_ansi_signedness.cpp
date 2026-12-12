@@ -65,7 +65,7 @@
 //   - The ranges. Every declaration uses [7:0], so they agree, as 23.2.2.1
 //     requires.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

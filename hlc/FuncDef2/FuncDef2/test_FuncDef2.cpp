@@ -66,9 +66,8 @@
 // "second function-definition corner case" test; FuncDef already covers
 // begin-block/for-loop body shape in depth.
 
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

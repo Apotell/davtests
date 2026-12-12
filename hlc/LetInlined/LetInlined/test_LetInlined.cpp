@@ -15,7 +15,7 @@
 */
 
 // Tests for dut.sv (tags: LetInlined), compiled with the default
-// letexprsubstitution feature ON (see hlc/Common/Session.h: "whether `let`
+// letexprsubstitution feature ON (see hlc/Common/ISession.h: "whether `let`
 // expressions are inlined at their use sites. Default: on.").
 //   module m(/*input clock*/);
 //   logic a;
@@ -67,10 +67,9 @@
 //     represented (empty slots vs. dropped) -- not specified by the
 //     standard's object model.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

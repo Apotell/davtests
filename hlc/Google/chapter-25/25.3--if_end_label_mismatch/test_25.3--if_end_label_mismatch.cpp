@@ -18,7 +18,7 @@
 // "interface good_if; ... endinterface : other_if" is the single violation in the file.
 // Source: tests/Google/chapter-25/25.3--if_end_label_mismatch.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

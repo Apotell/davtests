@@ -32,9 +32,8 @@
 // not a bug for this file to work around. No test asserts the absence of a
 // diagnostic, which would lock the gap in.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

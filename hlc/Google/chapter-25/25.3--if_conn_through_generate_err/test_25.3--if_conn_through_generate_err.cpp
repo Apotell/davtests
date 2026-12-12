@@ -20,7 +20,7 @@
 // or a generate block." ".p(g.u_if)" (line 36) resolves through generate block g (lines 33-35).
 // Source: tests/Google/chapter-25/25.3--if_conn_through_generate_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

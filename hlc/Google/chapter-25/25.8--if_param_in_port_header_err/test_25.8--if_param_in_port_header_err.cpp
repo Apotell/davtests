@@ -21,7 +21,7 @@
 // interface; the error should say that an interface port cannot take a parameter value assignment.
 // Source: tests/Google/chapter-25/25.8--if_param_in_port_header_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

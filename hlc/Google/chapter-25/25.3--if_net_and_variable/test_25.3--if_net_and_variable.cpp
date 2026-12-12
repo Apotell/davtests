@@ -18,9 +18,8 @@
 // "wire w;" is a net of type wire, "logic v;" is a variable (Sec 6.5, 6.7, 6.8).
 // Source: tests/Google/chapter-25/25.3--if_net_and_variable.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

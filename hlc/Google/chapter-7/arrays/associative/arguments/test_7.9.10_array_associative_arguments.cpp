@@ -46,8 +46,7 @@
 //   - FuncCall arg RefObj "arraya" resolves to the variable node via getActual()
 //   - IODecl 'arrayb' idx/elem typespec details (idx=IntTypespec, elem=StringTypespec)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -18,7 +18,7 @@
 // names the virtual interface type SyncBus, and the task argument v (line 30) has type VI.
 // Source: tests/Google/chapter-25/25.9.1--if_virtual_typedef.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

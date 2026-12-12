@@ -88,8 +88,7 @@
 //     representation for the 'null' keyword, so only the Operation shape
 //     (vpiNeqOp, 2 operands, LHS is RefObj "cb") is asserted
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -20,7 +20,7 @@
 // type bool_t cannot be assigned to the teeth_t variable myteeth (Sec 6.19.3): an error.
 // Source: tests/Google/chapter-26/26.3--pkg_enum_type_import_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

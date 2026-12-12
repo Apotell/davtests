@@ -28,8 +28,7 @@
 // UHDM structure:
 //   Module name:directives  -- one empty module, no nets, no processes
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

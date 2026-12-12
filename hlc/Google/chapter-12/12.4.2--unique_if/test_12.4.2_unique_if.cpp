@@ -82,8 +82,7 @@
 //     not a static/structural compile-time property
 //   - the "always @*" implicit sensitivity list is a chapter-9 concept
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

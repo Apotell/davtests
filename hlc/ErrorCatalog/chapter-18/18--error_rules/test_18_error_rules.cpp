@@ -54,9 +54,8 @@
 // fire today for those five rows), since that is the diagnostic IEEE
 // 1800-2023 actually requires for the rule being tested.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

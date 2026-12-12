@@ -28,9 +28,8 @@
 // wrong reason and would keep passing after cb.b starts binding correctly, at
 // which point the real rule would be silently unchecked.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

@@ -40,8 +40,7 @@
 //   * Source order is preserved: operand[0] = b:10, operand[1] = d:20,
 //     operand[2] = default:15.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

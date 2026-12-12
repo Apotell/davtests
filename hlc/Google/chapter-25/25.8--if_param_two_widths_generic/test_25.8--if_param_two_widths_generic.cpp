@@ -18,7 +18,7 @@
 // connected to the default instance sb_intf (line 33) and to wide_intf with DWIDTH = 16 (line 34).
 // Source: tests/Google/chapter-25/25.8--if_param_two_widths_generic.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

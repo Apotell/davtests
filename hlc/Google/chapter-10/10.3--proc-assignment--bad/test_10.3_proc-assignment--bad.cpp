@@ -40,10 +40,9 @@
 // procedural 'w = #10 a & b;' is illegal. HLC reports EventType::IllegalWireLhs at 23:2, which
 // CompilerRejectsProceduralAssignmentToWire asserts.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

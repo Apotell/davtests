@@ -40,7 +40,7 @@
 //   - CompilesWithoutErrors, NonAnsiPortsInListOrder, AnsiPortsInListOrder,
 //     RegPortsAreVariables, OtherPortsAreWireNets, EveryPortIs7To0.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

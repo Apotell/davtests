@@ -63,7 +63,7 @@
 //   - The width of the ports: the bound NrHarts-1 has a value only once parameters are resolved for
 //     an instance, and dut2 is never instantiated.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

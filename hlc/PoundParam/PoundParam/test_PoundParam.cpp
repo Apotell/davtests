@@ -67,7 +67,7 @@
 //     "#( list_of_parameter_value_assignments )" (A.4.1.1); "#4" without parentheses is a legacy form.
 //     The test only checks that the model keeps the 4, as a delay or as a parameter value.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

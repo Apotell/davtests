@@ -41,9 +41,8 @@
 //   - multiply constant 4 is stored as vpiIntConst
 //   - multiply Operation carries no static result typespec
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

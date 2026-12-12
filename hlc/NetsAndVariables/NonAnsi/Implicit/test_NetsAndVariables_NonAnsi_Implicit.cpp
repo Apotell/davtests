@@ -25,8 +25,7 @@
 //     compiler, not an elaborator, so an implicit net is represented only
 //     by the RefObj (with a null actual), never by a backing declaration
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

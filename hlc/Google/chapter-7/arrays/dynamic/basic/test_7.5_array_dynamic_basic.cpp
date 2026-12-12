@@ -34,8 +34,7 @@
 //   - vpiVariableType (not set for bit-type variables -- getVariableType() returns 0)
 //   - vpiScalar/vpiVector on the Variable (these live on the BitTypespec only)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

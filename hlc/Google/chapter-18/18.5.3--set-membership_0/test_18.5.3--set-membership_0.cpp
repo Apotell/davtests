@@ -53,10 +53,9 @@
 //   - The randomized value of b (3 or 10): runtime only.
 //   - Exact vpiConstType of the literals 3/10 (tool-representation detail).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -30,9 +30,8 @@
 // SourceFile's directive list. (`protected/`endprotected and `line are consumed by the
 // preprocessor and never reach the design model, so they are not part of this fixture.)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

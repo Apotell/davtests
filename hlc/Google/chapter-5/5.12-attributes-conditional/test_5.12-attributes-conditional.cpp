@@ -29,8 +29,7 @@
 // Key fact: the (* ... *) attribute is attached to the branch Expr node,
 // not to the ternary Operation itself.  Access via Expr::getAttributes().
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

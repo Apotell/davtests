@@ -66,7 +66,7 @@
 //   - F's lifetime: compilation-unit scope is not covered by 6.21's default.
 // ---------------------------------------------------------------------------
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 #include <hldb/Utils.h>

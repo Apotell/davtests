@@ -20,7 +20,7 @@
 // connect to these block nets and to the module's a, b, c and sum.
 // Source: tests/Google/chapter-27/27.4--gen_for_adder_local_nets.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

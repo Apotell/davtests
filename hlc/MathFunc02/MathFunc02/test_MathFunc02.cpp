@@ -57,9 +57,8 @@
 //   - The shape of the module-level "= 0.0" initializer node: a modeling
 //     choice not mandated by the standard.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

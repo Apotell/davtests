@@ -20,7 +20,7 @@
 // 's.sb.req <= 1;' accesses it through 'virtual A_Bus.TB s' (line 33).
 // Source: tests/Google/chapter-25/25.9.2--if_virtual_clocking_not_in_modport_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

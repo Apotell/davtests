@@ -53,9 +53,8 @@
 //   - actual runtime value read back from arr_a[1]/arr_b[2] -- simulation-only
 //     (see the skipped canary RuntimeValuesRequireSimulation below)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

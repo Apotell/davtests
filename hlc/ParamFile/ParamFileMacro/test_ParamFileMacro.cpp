@@ -14,8 +14,7 @@
  limitations under the License.
 */
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hlc/Events/EventListener.h>

@@ -29,9 +29,8 @@
 // TO FAIL" above its assertion rather than skipped. All three rows are now
 // implemented in HLC and pass.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

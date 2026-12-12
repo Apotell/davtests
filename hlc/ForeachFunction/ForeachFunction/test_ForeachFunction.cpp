@@ -43,10 +43,9 @@
 // shadows the outer "slave_id" input argument within the foreach body's
 // scope -- it does not refer back to the port.
 
-#include <hlc/Events/EventType.h>
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

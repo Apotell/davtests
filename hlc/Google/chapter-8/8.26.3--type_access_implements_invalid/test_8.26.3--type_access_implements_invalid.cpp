@@ -59,7 +59,7 @@
 //   - The call 'obj.hello()' is a method call on obj bound to Hello's hello,
 //     with no argument written.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -78,8 +78,7 @@
 //   - the runtime value of "func1(inp)" / "func1(0)" (whether the bitwise
 //     inversion actually computes correctly) is a simulation-time concept.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

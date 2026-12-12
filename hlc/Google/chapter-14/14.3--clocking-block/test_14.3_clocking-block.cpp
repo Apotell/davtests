@@ -88,9 +88,8 @@
 //     consistency; getVpiDelay()'s exact formatting is not independently
 //     established and is left unchecked.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

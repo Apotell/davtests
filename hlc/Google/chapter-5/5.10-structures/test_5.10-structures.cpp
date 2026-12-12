@@ -20,8 +20,7 @@
 //   ms = '{int:0, int:1}          -> keyed: 2 TaggedPatterns with RefTypespec int tags
 // Grammar: assignment_pattern -> positional | structure_pattern_key:expression
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

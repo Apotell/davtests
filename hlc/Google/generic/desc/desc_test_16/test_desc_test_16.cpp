@@ -53,7 +53,7 @@
 // Not checked: the conditional directives themselves. Neither the SourceFile
 // nor the design exposes them, so only their effect is checked.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

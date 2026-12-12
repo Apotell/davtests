@@ -18,7 +18,7 @@
 // interface instance of the identical type. "sink u_sink(.p(u_b));" passes a b_if (line 37).
 // Source: tests/Google/chapter-25/25.3.2--if_wrong_bundle_type_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

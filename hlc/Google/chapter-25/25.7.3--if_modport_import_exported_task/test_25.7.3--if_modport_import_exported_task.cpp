@@ -20,9 +20,8 @@
 // connections in top, so the call is checked in the elaborated model.
 // Source: tests/Google/chapter-25/25.7.3--if_modport_import_exported_task.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

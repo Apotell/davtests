@@ -25,9 +25,8 @@
 //   - it has one process, modeled as an Initial process (a program cannot
 //     contain always procedures -- IEEE 1800 clause 24.3)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

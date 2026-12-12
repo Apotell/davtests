@@ -42,8 +42,7 @@
 // constant-function-call context as EvalFunc/EvalFuncArray. This file has
 // no :should_fail_because: tag and is expected to compile cleanly.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

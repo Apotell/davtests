@@ -25,9 +25,8 @@
 // implicit wire type, which is unrelated to the rule and not asserted. Row
 // 1013's r1013_m also compiles with no diagnostic naming the rule.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

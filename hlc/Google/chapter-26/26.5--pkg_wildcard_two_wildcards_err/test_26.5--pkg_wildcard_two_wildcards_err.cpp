@@ -22,7 +22,7 @@
 // is p's FALSE, and "v = c;" (line 40) is an error (Sec 26.3: both wildcard imports offer c).
 // Source: tests/Google/chapter-26/26.5--pkg_wildcard_two_wildcards_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

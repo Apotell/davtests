@@ -50,9 +50,8 @@
 //     Linter null-actual error at 82:15; that is a binding gap for the new
 //     call itself, not the abstract-class rule, so it is not asserted here.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

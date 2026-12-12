@@ -16,9 +16,8 @@
 
 // Diagnostics of hello_poke.v (Icarus/vpi/hello_poke): each event HLC logs for this file and the rule behind it.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {

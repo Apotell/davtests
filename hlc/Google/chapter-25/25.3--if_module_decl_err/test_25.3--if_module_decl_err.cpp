@@ -19,7 +19,7 @@
 // outer_if (line 26) is a syntax error.
 // Source: tests/Google/chapter-25/25.3--if_module_decl_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

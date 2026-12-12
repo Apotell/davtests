@@ -64,8 +64,7 @@
 //     compile-time property of the un-elaborated parse/typespec tree this
 //     test inspects.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

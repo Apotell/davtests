@@ -43,9 +43,8 @@
 //   - the actual "returns default value 0" semantics of reading a
 //     nonexistent key (arr[9]) is runtime-only, out of scope here
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -53,9 +53,8 @@
 //     Google/chapter-7/structures/packed/default-value precedent for
 //     structurally-provable-but-currently-unflagged illegal constructs)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

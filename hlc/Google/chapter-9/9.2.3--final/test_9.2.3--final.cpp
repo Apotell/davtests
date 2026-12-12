@@ -48,9 +48,8 @@
 //   - that Assignment is blocking ("="); lhs is a RefObj resolving to
 //     Variable "a"; rhs is Constant "1" (vpiIntConst)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -49,8 +49,7 @@
 // would require guessing rather than reading the standard or the headers,
 // which the guide directs against.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

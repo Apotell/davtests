@@ -83,8 +83,7 @@
 // property_expr. Here the operand is the same RefObj("seq") pattern as
 // Assert[0], one level down inside the 'not' Operation.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

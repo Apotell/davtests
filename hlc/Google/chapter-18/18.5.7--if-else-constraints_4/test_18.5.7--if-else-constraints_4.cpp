@@ -93,10 +93,9 @@
 // allows a plain expr). If HLC cannot store them, the leaf checks fail
 // (HLDB model gap). The dangling-else structure checks do not depend on it.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

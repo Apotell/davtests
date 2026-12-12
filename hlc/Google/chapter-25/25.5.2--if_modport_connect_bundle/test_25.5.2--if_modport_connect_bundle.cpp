@@ -19,9 +19,8 @@
 // instance ("memMod mem(sb_intf.target);").
 // Source: tests/Google/chapter-25/25.5.2--if_modport_connect_bundle.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

@@ -90,9 +90,8 @@
 //     change whenever the fixture is reformatted, so none is asserted.
 //   - The '// my_pkg' and '// top' comments are not end labels (5.4).
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

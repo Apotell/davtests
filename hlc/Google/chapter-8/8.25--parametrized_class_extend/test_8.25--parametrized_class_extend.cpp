@@ -47,9 +47,8 @@
 //   - the base class of the ext_cls definition is that same base_cls specialization with b = 5
 //   - 'inst = new;' assigns to inst; the file compiles without errors
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

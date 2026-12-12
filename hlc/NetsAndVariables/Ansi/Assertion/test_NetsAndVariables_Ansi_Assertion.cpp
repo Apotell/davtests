@@ -29,8 +29,7 @@
 // exercises a named property declaration with a local variable, so that
 // deeper shape is left undocumented rather than guessed.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

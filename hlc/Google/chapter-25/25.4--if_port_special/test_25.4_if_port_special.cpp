@@ -91,7 +91,7 @@
 //  72    simple_bus sb_intf2(clk);
 //  73  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

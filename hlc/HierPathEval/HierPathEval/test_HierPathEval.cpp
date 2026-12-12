@@ -61,9 +61,8 @@
 // GenBlock "gen_outer_if" inside the GenIf of "prim_pad_attr"); each instance's
 // parameter overrides are the ParamAssigns of its typespec's ModuleTypespec.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

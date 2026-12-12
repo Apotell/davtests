@@ -60,9 +60,8 @@
 //   - the exact kind of typespec produced by the size cast: 6.24.1 only says
 //     the operand is padded/truncated to 96 bits with signedness unchanged.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

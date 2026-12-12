@@ -85,9 +85,8 @@
 //     qualifies it with, flash_ctrl_pkg. That is not a package/function
 //     question and is out of scope for this file.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

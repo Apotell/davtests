@@ -18,7 +18,7 @@
 // in the same scope". Module m declares c (line 29) and imports q::c (line 30).
 // Source: tests/Google/chapter-26/26.3--pkg_import_local_conflict_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

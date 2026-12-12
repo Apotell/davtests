@@ -19,7 +19,7 @@
 // (line 25), but modport STB of a_if lists it (line 30).
 // Source: tests/Google/chapter-25/25.5.5--if_modport_clocking_foreign_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

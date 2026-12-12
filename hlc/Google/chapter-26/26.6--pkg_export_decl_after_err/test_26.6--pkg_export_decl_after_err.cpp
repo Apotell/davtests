@@ -19,7 +19,7 @@
 // export is on line 30 and "int x;" on line 31.
 // Source: tests/Google/chapter-26/26.6--pkg_export_decl_after_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

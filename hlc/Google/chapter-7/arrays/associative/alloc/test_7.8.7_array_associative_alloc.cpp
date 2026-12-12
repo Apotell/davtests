@@ -38,8 +38,7 @@
 //   - 'arr' variable has no initial value
 //   - runtime behavior (arr.size returns 0 then 1 after allocation)
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

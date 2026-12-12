@@ -43,9 +43,8 @@
 //   - enum consts a, b, c have no stored implicit default value (HLC does not
 //     materialize the implicit values 0, 1, 2)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

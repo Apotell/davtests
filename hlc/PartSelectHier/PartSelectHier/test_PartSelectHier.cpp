@@ -52,7 +52,7 @@
 //     compiler/elaborator and not a simulator, so this is out of scope
 //     permanently. RhsIsPartSelectOfMemberDSource is the static evidence.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

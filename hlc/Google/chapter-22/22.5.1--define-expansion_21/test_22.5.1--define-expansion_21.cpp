@@ -119,7 +119,7 @@
 //     top exists and so a design with a top-level module (23.3.1) gives an
 //     elaborating run nothing legitimate to report off lines 17 and 19.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>

@@ -71,7 +71,7 @@
 //     "Unsupported typespec" errors; whether an error is required for a
 //     block that elaboration may never select is not pinned by this file.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

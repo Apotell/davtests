@@ -20,7 +20,7 @@
 // end label ": ComplexPkg".
 // Source: tests/Google/chapter-26/26.2--pkg_complex_example.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

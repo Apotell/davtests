@@ -59,10 +59,9 @@
 //   - Whether a2's own constraint collection also lists the inherited 'c':
 //     the IEEE VPI model does not fix this, so it is not asserted.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

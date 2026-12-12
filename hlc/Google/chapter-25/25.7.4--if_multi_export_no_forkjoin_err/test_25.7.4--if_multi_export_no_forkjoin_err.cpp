@@ -19,7 +19,7 @@
 // and the interface does not declare the task 'extern forkjoin'.
 // Source: tests/Google/chapter-25/25.7.4--if_multi_export_no_forkjoin_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

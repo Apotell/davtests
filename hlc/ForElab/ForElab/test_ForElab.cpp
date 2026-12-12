@@ -91,10 +91,9 @@
 //     decimal literal or left as source text, so pinning an exact string
 //     here would risk locking in a guess rather than the standard.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

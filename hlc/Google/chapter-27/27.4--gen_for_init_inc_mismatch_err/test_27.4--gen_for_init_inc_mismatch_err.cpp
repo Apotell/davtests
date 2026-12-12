@@ -19,7 +19,7 @@
 // the iteration assigns j.
 // Source: tests/Google/chapter-27/27.4--gen_for_init_inc_mismatch_err.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

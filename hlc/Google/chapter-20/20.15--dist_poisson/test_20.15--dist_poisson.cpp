@@ -54,10 +54,9 @@
 //   - the vpiConstType of the unsized literals 1234 and 100 -- that is a
 //     compiler encoding, not something Sec 20.15 dictates.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

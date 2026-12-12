@@ -21,7 +21,7 @@
 // type p::word_t.
 // Source: tests/Google/chapter-26/26.4--pkg_header_import_param.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

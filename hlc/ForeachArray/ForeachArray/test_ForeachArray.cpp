@@ -45,8 +45,7 @@
 //     begin-end wraps a single foreach body statement): LHS is a RefObj
 //     whose flattened name is "array[i]" and RHS is a RefObj "i"
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

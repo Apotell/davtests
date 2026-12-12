@@ -47,11 +47,10 @@
 //   - Hello implements ihello then itest (Sec 8.26.2) and implements hello once, returning void.
 //   - HLC reports that Hello's hello (line 27) does not match itest's prototype.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

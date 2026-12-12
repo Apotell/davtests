@@ -59,10 +59,9 @@
 // Sec 37.38 allows a plain expr in them. If HLC cannot store 'b2 == 10' /
 // 'b2 == 15' there, those checks fail; that is an HLDB model gap.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

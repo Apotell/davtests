@@ -63,9 +63,8 @@
 //   - none of the 8 hierarchical function calls produce a CompFailedToBind
 //     diagnostic for "f"
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

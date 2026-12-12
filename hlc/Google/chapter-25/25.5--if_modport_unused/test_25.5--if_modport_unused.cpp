@@ -19,9 +19,8 @@
 // (".i(i)"), all nets of i2 are accessible, so "assign i.c = i.a;" is legal.
 // Source: tests/Google/chapter-25/25.5--if_modport_unused.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

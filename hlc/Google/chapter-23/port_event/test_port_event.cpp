@@ -40,7 +40,7 @@
 //   - Triggering or waiting on e. Events are Clause 15; this file is only
 //     about declaring an event as a port.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

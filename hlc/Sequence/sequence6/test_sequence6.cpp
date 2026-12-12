@@ -68,9 +68,8 @@
 //               clocking: Operation posedge(clk)
 //               propertyExpr: RefObj name:"seq6" -> SequenceDecl name:"seq6"
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -134,7 +133,7 @@ TEST_F(Sequence6Test, Compiler_NoErrors) {
 }
 
 TEST_F(Sequence6Test, Compiler_NoSyntaxErrors) {
-  EventListener::Stats stats = m_compiler->getEventStats();
+  EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_syntaxes, 0) << "sequence6.sv is syntactically valid -- no syntax errors expected";
 }
 

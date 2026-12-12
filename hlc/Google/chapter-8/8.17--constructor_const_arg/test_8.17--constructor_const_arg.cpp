@@ -62,7 +62,7 @@
 //     to the inherited property s of super_cls.
 //   - The file is legal: it compiles without errors.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

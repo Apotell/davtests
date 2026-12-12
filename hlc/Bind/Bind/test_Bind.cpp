@@ -18,8 +18,7 @@
 // permutations defined in dut.sv (T1-T16 top-level, M1-M5 module-level,
 // G1-G3 generate-level).
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

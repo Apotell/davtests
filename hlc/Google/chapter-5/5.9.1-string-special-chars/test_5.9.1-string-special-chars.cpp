@@ -56,8 +56,7 @@
 //   Additionally, Surelog emits WRN:PP0118 for \123, confirming it does not
 //   recognize the octal escape format defined in sec. 5.9.1.
 
-#include <hlc/Common/Session.h>
-#include <hlc/SourceCompile/Compiler.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

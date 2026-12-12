@@ -38,9 +38,8 @@
 //   - "stop" const has no explicit value stored (HLC normalizes stop[11:13] to
 //     a single "stop" EnumConst with no explicit value for the range base)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

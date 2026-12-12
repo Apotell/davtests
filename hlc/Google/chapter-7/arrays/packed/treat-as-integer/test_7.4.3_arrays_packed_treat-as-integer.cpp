@@ -48,9 +48,8 @@
 //   - actual runtime arithmetic result of arr_a + 29 -- simulation-only (see
 //     the skipped canary RuntimeArithmeticResultRequiresSimulation below)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

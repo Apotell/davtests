@@ -97,10 +97,9 @@
 // #1/#2's pattern), then both files' "false" results are coincidental,
 // not evidence the qualifier is tracked at all.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

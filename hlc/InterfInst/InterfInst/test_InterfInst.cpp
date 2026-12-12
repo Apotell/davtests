@@ -48,7 +48,7 @@
 //   13     dut u_dut(.ss_if(u_sim_sram_if), .a(o));
 //   14  endmodule // top
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 

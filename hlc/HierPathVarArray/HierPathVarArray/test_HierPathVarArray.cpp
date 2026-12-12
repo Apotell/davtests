@@ -32,9 +32,8 @@
 // path into that variable array: c[1] selects an 'a'-typed unpacked-array
 // element, and '.x' then selects its packed member.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

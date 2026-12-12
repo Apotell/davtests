@@ -80,7 +80,7 @@
 //  58    m u_named(.e(e), .d(d), .c(c), .b(b), .a(a));
 //  59  endmodule
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -35,9 +35,8 @@
 //   - "step" const has no explicit value stored (HLC normalizes step[10] to a
 //     single "step" EnumConst with no explicit value for the sequence base)
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>

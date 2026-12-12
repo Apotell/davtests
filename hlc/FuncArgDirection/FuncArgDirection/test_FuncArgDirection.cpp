@@ -58,9 +58,8 @@
 //   - the runtime-evaluated value of aes_rev_order_bit(...) is a
 //     simulation-time concept.
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
-#include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
