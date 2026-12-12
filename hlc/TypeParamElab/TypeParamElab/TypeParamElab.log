@@ -493,7 +493,7 @@ Design name:unnamed:
         IntegerTypespec:
           vpiParent: "Module name:stream_arbiter #(.DATA_T(logic), .N_INP(-1), .ARBITER(\"rr\"))"
           vpiSigned: true
-        ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER)):
+        ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)):
       vpiDefName: stream_arbiter
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -520,7 +520,7 @@ Design name:unnamed:
             vpiParent: RefInstance name:i_arb
             vpiName: stream_arbiter_flushable
             vpiFullName: stream_arbiter #(.DATA_T(logic), .N_INP(-1), .ARBITER("rr")).i_arb.stream_arbiter_flushable
-            vpiActual: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER))
+            vpiActual: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER))
     Module name:axi_node_arbiter #(.AUX_WIDTH(5), .ID_WIDTH(5), .N_MASTER(10)) file:$Source01/dut.sv start:22:1 end:37:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:axi_node_arbiter #(.AUX_WIDTH(5), .ID_WIDTH(5), .N_MASTER(10)) start:22:8 end:22:24:
@@ -770,7 +770,7 @@ Design name:unnamed:
           vpiScalar: true
         TypeParameter name:DATA_T:
         IntegerTypespec:
-        ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER)):
+        ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)):
       vpiDefName: stream_arbiter
       vpiDefNetType: wire (1)
       vpiDefFile: "$Source01/dut.sv"
@@ -797,7 +797,7 @@ Design name:unnamed:
             vpiParent: RefInstance name:i_arb
             vpiName: stream_arbiter_flushable
             vpiFullName: stream_arbiter #(.DATA_T(axi_meta_t), .N_INP(10), .ARBITER("rr")).i_arb.stream_arbiter_flushable
-            vpiActual: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER))
+            vpiActual: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER))
       vpiIsSpecialization: true
       vpiSpecializedFrom: "Module name:stream_arbiter #(.DATA_T(logic), .N_INP(-1), .ARBITER(\"rr\"))"
     "Module name:stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(10), .ARBITER(\"rr\")) file:$Source01/dut.sv start:1:1 end:7:10":
@@ -965,93 +965,94 @@ Design name:unnamed:
             vpiFullName: stream_arbiter #(.DATA_T(axi_meta_t), .N_INP(N_MASTER)).N_MASTER
             vpiActual: Parameter name:N_MASTER
       vpiModule: "Module name:stream_arbiter #(.DATA_T(axi_meta_t), .N_INP(10), .ARBITER(\"rr\"))"
-    ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER)) start:14:3 end:14:27:
+    ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)) start:14:3 end:14:27:
       vpiParent: Design name:unnamed
-      vpiName Identifier name:stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER)) start:14:3 end:14:27:
+      vpiName Identifier name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)) start:14:3 end:14:27:
       vpiDefName: stream_arbiter_flushable
       vpiParamAssign (3 items):
         ParamAssign start:15:5 end:15:23:
-          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER))
+          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER))
           vpiConnByName: true
           vpiLhs RefTypespec name:DATA_T start:15:6 end:15:12:
             vpiParent: ParamAssign
             vpiName: DATA_T
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER)).DATA_T
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).DATA_T
             vpiActual: TypeParameter name:DATA_T
-          vpiRhs RefTypespec name:axi_meta_t start:15:16 end:15:22:
+          vpiRhs RefTypespec name:DATA_T start:15:16 end:15:22:
             vpiParent: ParamAssign
-            vpiName: axi_meta_t
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER)).axi_meta_t
-            vpiActual: TypedefTypespec name:axi_meta_t
+            vpiName: DATA_T
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).DATA_T
+            vpiActual: TypeParameter name:DATA_T
         ParamAssign start:16:5 end:16:22:
-          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER))
+          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER))
           vpiConnByName: true
           vpiLhs RefObj name:N_INP start:16:6 end:16:11:
             vpiParent: ParamAssign
             vpiName: N_INP
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER)).N_INP
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).N_INP
             vpiActual: Parameter name:N_INP
           vpiRhs RefObj name:N_INP start:16:16 end:16:21:
             vpiParent: ParamAssign
             vpiName: N_INP
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER)).N_INP
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).N_INP
             vpiActual: Parameter name:N_INP
         ParamAssign start:17:5 end:17:24:
-          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER))
+          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER))
           vpiConnByName: true
           vpiLhs RefObj name:ARBITER start:17:6 end:17:13:
             vpiParent: ParamAssign
             vpiName: ARBITER
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER)).ARBITER
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).ARBITER
             vpiActual: Parameter name:ARBITER
           vpiRhs RefObj name:ARBITER start:17:16 end:17:23:
             vpiParent: ParamAssign
             vpiName: ARBITER
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(N_INP), .ARBITER(ARBITER)).ARBITER
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).ARBITER
             vpiActual: Parameter name:ARBITER
       vpiModule: "Module name:stream_arbiter_flushable #(.DATA_T(axi_meta_t), .N_INP(10), .ARBITER(\"rr\"))"
-    ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER)) start:14:3 end:14:27:
+    ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)) start:14:3 end:14:27:
       vpiParent: Design name:unnamed
-      vpiName Identifier name:stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER)) start:14:3 end:14:27:
+      vpiName Identifier name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)) start:14:3 end:14:27:
       vpiDefName: stream_arbiter_flushable
       vpiParamAssign (3 items):
         ParamAssign start:15:5 end:15:23:
-          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER))
+          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER))
           vpiConnByName: true
           vpiLhs RefTypespec name:DATA_T start:15:6 end:15:12:
             vpiParent: ParamAssign
             vpiName: DATA_T
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER)).DATA_T
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).DATA_T
             vpiActual: TypeParameter name:DATA_T
-          vpiRhs RefTypespec start:15:16 end:15:22:
+          vpiRhs RefTypespec name:DATA_T start:15:16 end:15:22:
             vpiParent: ParamAssign
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER))
-            vpiActual: LogicTypespec
+            vpiName: DATA_T
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).DATA_T
+            vpiActual: TypeParameter name:DATA_T
         ParamAssign start:16:5 end:16:22:
-          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER))
+          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER))
           vpiConnByName: true
           vpiLhs RefObj name:N_INP start:16:6 end:16:11:
             vpiParent: ParamAssign
             vpiName: N_INP
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER)).N_INP
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).N_INP
             vpiActual: Parameter name:N_INP
           vpiRhs RefObj name:N_INP start:16:16 end:16:21:
             vpiParent: ParamAssign
             vpiName: N_INP
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER)).N_INP
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).N_INP
             vpiActual: Parameter name:N_INP
         ParamAssign start:17:5 end:17:24:
-          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER))
+          vpiParent: ModuleTypespec name:stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER))
           vpiConnByName: true
           vpiLhs RefObj name:ARBITER start:17:6 end:17:13:
             vpiParent: ParamAssign
             vpiName: ARBITER
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER)).ARBITER
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).ARBITER
             vpiActual: Parameter name:ARBITER
           vpiRhs RefObj name:ARBITER start:17:16 end:17:23:
             vpiParent: ParamAssign
             vpiName: ARBITER
-            vpiFullName: stream_arbiter_flushable #(.DATA_T(logic), .N_INP(N_INP), .ARBITER(ARBITER)).ARBITER
+            vpiFullName: stream_arbiter_flushable #(.DATA_T(DATA_T), .N_INP(N_INP), .ARBITER(ARBITER)).ARBITER
             vpiActual: Parameter name:ARBITER
       vpiModule: "Module name:stream_arbiter_flushable #(.DATA_T(logic), .N_INP(-1), .ARBITER(\"rr\"))"
   vpiLibrary (1 items):
