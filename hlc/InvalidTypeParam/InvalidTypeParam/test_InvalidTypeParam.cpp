@@ -21,8 +21,8 @@
 // What to check: the SystemVerilog constructs of the source below.
 // Checked:
 //   - 'parameter type P;' (line 2) in the interface body has no default type: a parameter without a
-//     default is allowed only in a parameter port list (6.20.1, A.2.1.1), so this is an error
-//     (skipped: HLC does not report it yet)
+//     default is allowed only in a parameter port list (6.20.1, A.10 footnote 22), so this is an
+//     error
 //   - 'Interface #(1) intf()' (line 6) overrides the type parameter P with the value 1: a type
 //     parameter can only be set to a data type (6.20.3), so this is an error
 //   - The model: P is a type parameter of Interface; 'P x' declares variable x of type P; intf is an
@@ -41,6 +41,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -365,10 +366,7 @@ class InvalidTypeParamTest : public Test {
 
 // parameter type P;  -- no default outside a parameter port list (line 2).
 TEST_F(InvalidTypeParamTest, TypeParameterWithoutDefaultIsError) {
-  GTEST_SKIP() << "Known HLC gap: a parameter may omit its default only in a parameter port list (IEEE "
-                  "1800-2023 A.2.1.1, 6.20.1), but HLC reports nothing for 'parameter type P;' in an "
-                  "interface body.";
-  EXPECT_TRUE(errorOnLine(2)) << "parameter type P has no default";
+  EXPECT_NE(findEvent(EventType::CompParameterNoDefault, "P", 2, 20), nullptr) << "parameter type P has no default";
 }
 
 // Interface #(1) intf();  -- 1 is not a data type (line 6).
