@@ -23,3 +23,11 @@ endmodule
 
 module automatic mh_auto;
 endmodule
+
+program automatic ph_auto;
+endprogram
+
+module mh_top;
+  mh_auto u_auto();
+  ph_auto u_prog();
+endmodule

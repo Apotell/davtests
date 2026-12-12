@@ -16,7 +16,7 @@
 
 /*
 :name: pkg_automatic
-:description: an automatic package and a static package each declare a function without an explicit lifetime
+:description: an automatic package, a package without a lifetime and an explicitly static package each declare a function without an explicit lifetime
 :tags: 26.2 6.21
 */
 
@@ -31,5 +31,13 @@ endpackage
 package q;
   function int g(int a);
     return a;
+  endfunction
+endpackage
+
+package static s;
+  function int h(int a);
+    int u;
+    u = a;
+    return u;
   endfunction
 endpackage

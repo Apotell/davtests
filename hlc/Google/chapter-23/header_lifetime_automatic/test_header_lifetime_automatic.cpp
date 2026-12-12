@@ -25,12 +25,23 @@
 //   24: module automatic mh_auto;
 //   25: endmodule
 //
+//   27: program automatic ph_auto;
+//   28: endprogram
+//
+//   30: module mh_top;
+//   31:   mh_auto u_auto();
+//   32:   ph_auto u_prog();
+//   33: endmodule
+//
 // WHAT THE LRM (IEEE 1800-2023) SAYS ABOUT IT
 //
 // "The module header defines ... The default lifetime (static or automatic)
 // of subroutines defined within the module" (23.2.1), and Syntax 23-1 places
 // an optional [lifetime] right after module_keyword. mh_auto carries the
-// "automatic" lifetime keyword; mh_default carries none.
+// "automatic" lifetime keyword; mh_default carries none. A program header
+// takes the same optional [lifetime] after program (A.1.2). The lifetime
+// keyword is not part of the name: mh_auto and ph_auto are named by their
+// identifiers, so mh_top instantiates them by those names.
 //
 // WHAT IS CHECKED (one fact per test, in source order)
 //
@@ -42,6 +53,8 @@
 //   ModuleMhAutoIsDeclared        exactly one module named mh_auto
 //   ModuleMhAutoIsOnLines24To25
 //   ModuleMhAutoIsAutomatic       "automatic" keyword: automatic lifetime
+//   ProgramPhAutoIsAutomatic      program ph_auto, lines 27-28, automatic
+//   InstancesBindToDefinitions    u_auto binds to mh_auto, u_prog to ph_auto
 //
 // WHAT IS NOT CHECKED, AND WHY
 //
@@ -55,8 +68,14 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
+#include <hldb/program.h>
+#include <hldb/program_typespec.h>
+#include <hldb/ref_instance.h>
+#include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/vpi_user.h>
 
@@ -137,6 +156,9 @@ class HeaderLifetimeAutomaticTest : public Test {
   static const hldb::Module *findMhAuto() {
     return (m_design == nullptr) ? nullptr : findModuleByName(m_design->getAllModules(), "mh_auto", kSourceFileName);
   }
+  static const hldb::Program *findPhAuto() {
+    return (m_design == nullptr) ? nullptr : hldb::findByDefName<hldb::Program>("ph_auto", m_design->getAllPrograms());
+  }
 };
 
 TEST_F(HeaderLifetimeAutomaticTest, CompilesWithoutErrors) { EXPECT_EQ(allEvents(), ""); }
@@ -181,6 +203,34 @@ TEST_F(HeaderLifetimeAutomaticTest, ModuleMhAutoIsAutomatic) {
   const hldb::Module *const module = findMhAuto();
   ASSERT_NE(module, nullptr);
   EXPECT_TRUE(module->getAutomatic());
+}
+
+TEST_F(HeaderLifetimeAutomaticTest, ProgramPhAutoIsAutomatic) {
+  const hldb::Program *const program = findPhAuto();
+  ASSERT_NE(program, nullptr) << "program automatic ph_auto";
+  EXPECT_EQ(program->getDefName(), std::string_view("ph_auto"));
+  EXPECT_EQ(program->getStartLine(), 27u);
+  EXPECT_EQ(program->getEndLine(), 28u);
+  EXPECT_TRUE(program->getAutomatic());
+}
+
+TEST_F(HeaderLifetimeAutomaticTest, InstancesBindToDefinitions) {
+  const hldb::Module *const top = findModuleByName(m_design->getAllModules(), "mh_top", kSourceFileName);
+  ASSERT_NE(top, nullptr) << "module mh_top";
+
+  const hldb::RefInstance *const uAuto = hldb::findByName<hldb::RefInstance>("u_auto", top->getRefInstances());
+  ASSERT_NE(uAuto, nullptr) << "mh_auto u_auto()";
+  const hldb::ModuleTypespec *const moduleTs = hldb::getActual<hldb::ModuleTypespec>(uAuto->getTypespec());
+  ASSERT_NE(moduleTs, nullptr) << "mh_auto u_auto()";
+  ASSERT_NE(findMhAuto(), nullptr);
+  EXPECT_EQ(moduleTs->getModule(), findMhAuto()) << "u_auto is an instance of mh_auto";
+
+  const hldb::RefInstance *const uProg = hldb::findByName<hldb::RefInstance>("u_prog", top->getRefInstances());
+  ASSERT_NE(uProg, nullptr) << "ph_auto u_prog()";
+  const hldb::ProgramTypespec *const programTs = hldb::getActual<hldb::ProgramTypespec>(uProg->getTypespec());
+  ASSERT_NE(programTs, nullptr) << "ph_auto u_prog()";
+  ASSERT_NE(findPhAuto(), nullptr);
+  EXPECT_EQ(programTs->getProgram(), findPhAuto()) << "u_prog is an instance of ph_auto";
 }
 }  // namespace hlc
 

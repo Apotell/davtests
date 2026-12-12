@@ -17,7 +17,8 @@
 // IEEE 1800-2023 Sec 26.2 (Syntax 26-1) allows a lifetime on a package declaration. Sec 6.21: the
 // lifetime of a package applies to the functions declared in it without an explicit lifetime, and
 // the default lifetime is static. So in "package automatic p" the function f and its local t are
-// automatic, and in package q (no lifetime) the function g is static.
+// automatic, and in package q (no lifetime) the function g is static, as in "package static s",
+// whose function h and its local u are static.
 // Source: tests/Google/chapter-26/26.2--pkg_automatic.sv
 
 #include <hlc/Common/Session.h>
@@ -71,6 +72,19 @@ TEST_F(PkgAutomaticTest, StaticPackageFunctionIsStatic) {
   const hldb::Function *const g = hldb::findByName<hldb::Function>("g", q->getTaskFuncs());
   ASSERT_NE(g, nullptr) << "function g not found";
   EXPECT_FALSE(g->getAutomatic()) << "6.21: g is static";
+}
+
+TEST_F(PkgAutomaticTest, ExplicitlyStaticPackageFunctionIsStatic) {
+  const hldb::Package *const s = getPkg("s");
+  ASSERT_NE(s, nullptr) << "package static s not found";
+  EXPECT_FALSE(s->getAutomatic()) << "'package static s'";
+  EXPECT_EQ(s->getStartLine(), 37u);
+  const hldb::Function *const h = hldb::findByName<hldb::Function>("h", s->getTaskFuncs());
+  ASSERT_NE(h, nullptr) << "function h not found";
+  EXPECT_FALSE(h->getAutomatic()) << "6.21: h inherits the static lifetime of package s";
+  const hldb::Variable *const u = hldb::findByName<hldb::Variable>("u", h->getVariables());
+  ASSERT_NE(u, nullptr) << "local variable u of h not found";
+  EXPECT_FALSE(u->getAutomatic()) << "6.21: the local u of the static function h is static";
 }
 
 TEST_F(PkgAutomaticTest, NoErrors) {
