@@ -212,15 +212,13 @@ TEST_F(Chapter18ErrorRulesTest, Row636_NoRandcVariableInUniquenessConstraintGrou
 
 TEST_F(Chapter18ErrorRulesTest, Row637_FunctionCallCannotBeForeachArrayIdentifier) {
   // catalog row 637 | 18.5.7.1 | COMP
-  GTEST_SKIP() << "not yet implemented in HLC's Linter (IEEE 1800-2023 18.5.7.1)";
   // It shall be an error to include a function call as an implicit variable
   // declaration in the array identifier of a foreach iterative constraint.
   // r637_c's "foreach ( r637_A[r637_f()] )" calls r637_f() as the loop
-  // variable declaration. HLC's grammar already rejects this input outright
-  // (a PaSyntaxError fires at compile time), so the catalog's own
-  // designated code below never gets a chance to run; the assertion still
-  // targets that code, per project convention.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r637_c"), nullptr)
+  // variable declaration. The loop variables of a foreach are identifiers
+  // only (A.1.10 loop_variables), so the construct is a syntax error, reported
+  // at the bracket that opens them.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 105, 38), nullptr)
       << "a function call as a foreach iterative constraint's array identifier must be diagnosed "
          "(IEEE 1800-2023 18.5.7.1)";
 }

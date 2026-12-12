@@ -28,10 +28,6 @@
 //   - CHK4: a modport named 'target' and a module named 'target' coexist (u_t is that module)
 //   - CHK5: sub has 'assign P = i.Q' through its generic port; top connects u_sub to u_if.mp
 //   - No errors: the whole file is legal
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - CompilesWithoutErrors (needs elaboration): typedef i.choice yes_no; through the generic port i is
-//     legal (25.10, 6.18), but the type is known only from the interface connected to i; HLC reports
-//     i::choice as an unknown type.
 // Not checked:
 //   - What i.Q, i.choice, i.True bind to: i is a generic interface port, so its interface is known only
 //     per instance after elaboration
@@ -327,10 +323,6 @@ TEST_F(MpUnusedAndAttributesTest, UsersAndNames) {
 
 // The file is legal SystemVerilog, so compilation must not report any error.
 TEST_F(MpUnusedAndAttributesTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "Needs elaboration. IEEE 1800-2023 Sec 25.10 (its own example) and 6.18: typedef i.choice yes_no;"
-                  " through the generic port interface.mp i is legal, but the type is known only from the interface"
-                  " connected to i. HLC does not elaborate and reports i::choice as an unknown type (and leaves"
-                  " i.Q, i.True, i.Y, i.N unresolved).";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0);
 }

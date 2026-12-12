@@ -336,6 +336,12 @@ TEST_F(LibraryInterconTest, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 7.4.1: a real nettype cannot be a packed array element";
   EXPECT_NE(findEvent(EventType::CompIllegalPackedArrayType, "out", 5, 16), nullptr)
       << "Sec 7.4.1: a real nettype cannot be a packed array element";
+  // Sec 28.3.6: an interconnect connected to an instance array has as many bits as the array has
+  // instances; aBus ("interconnect [0:3] [0:1]") has 8 bits for the 4 instances of each array.
+  EXPECT_NE(findEvent(EventType::CompInterconnectInstanceArrayWidth, "aBus", 5, 25), nullptr)
+      << "Sec 28.3.6: aBus has 8 bits for the 4 instances of driverArray";
+  EXPECT_NE(findEvent(EventType::CompInterconnectInstanceArrayWidth, "aBus", 7, 19), nullptr)
+      << "Sec 28.3.6: aBus has 8 bits for the 4 instances of cmpArray";
 }
 
 }  // namespace hlc
