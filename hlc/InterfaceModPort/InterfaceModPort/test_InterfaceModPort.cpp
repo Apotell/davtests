@@ -661,9 +661,8 @@ TEST_F(InterfaceModPortTest, MemoryCtrlEnum) {
   EXPECT_EQ(ts->getModport(), getModport(getInterface("mem_if"), "system"));
   const hldb::Enum *const en = getEnum(getTypedef(m, "fsm_t"));
   ASSERT_NE(en, nullptr) << "fsm_t";
-  if (const hldb::Typespec *const base = getTypeOf(en->getBaseTypespec())) {
-    expectInt(base, true, "default base type int");
-  }
+  // 6.19: 'In the absence of a data type declaration, the default data type shall be int.'
+  expectInt(getTypeOf(en->getBaseTypespec()), true, "default base type int");
   const char *const names[] = {"IDLE", "WRITE", "READ", "DONE"};
   ASSERT_NE(en->getEnumConsts(), nullptr);
   ASSERT_EQ(en->getEnumConsts()->size(), 4u);

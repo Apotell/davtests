@@ -87,6 +87,7 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
+#include <hldb/int_typespec.h>
 #include <hldb/initial.h>
 #include <hldb/method_func_call.h>
 #include <hldb/module.h>
@@ -240,14 +241,16 @@ TEST_F(ClassPropertiesEnumTest, EnumConstBIsTwenty) { ExpectEnumConst(1, "B", "2
 TEST_F(ClassPropertiesEnumTest, EnumConstCIsThirty) { ExpectEnumConst(2, "C", "30"); }
 TEST_F(ClassPropertiesEnumTest, EnumConstDIsOne) { ExpectEnumConst(3, "D", "1"); }
 
-TEST_F(ClassPropertiesEnumTest, EnumTypespecHasNoExplicitBaseType) {
+TEST_F(ClassPropertiesEnumTest, EnumTypespecBaseTypeDefaultsToInt) {
   const hldb::EnumTypespec *const et = getEnumTypespec();
   ASSERT_NE(et, nullptr);
   const hldb::Enum *const e = et->getEnum();
   ASSERT_NE(e, nullptr);
-  EXPECT_EQ(e->getBaseTypespec(), nullptr)
-      << "6.19: 'typedef enum {...} e_type' with no explicit base data type stores no base RefTypespec "
-         "(mirrors chapter-6/6.19--enum_anon/test_6.19_enum_anon.cpp)";
+  ASSERT_NE(e->getBaseTypespec(), nullptr)
+      << "6.19: 'In the absence of a data type declaration, the default data type shall be int.'";
+  const hldb::IntTypespec *const base = e->getBaseTypespec()->getActual<hldb::IntTypespec>();
+  ASSERT_NE(base, nullptr) << "'typedef enum {...} e_type' has the base type int";
+  EXPECT_TRUE(base->getSigned()) << "int is a signed type (6.11)";
 }
 
 // test_cls declares only the anonymous enum/its typedef -- no data properties or

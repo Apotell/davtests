@@ -173,10 +173,6 @@ TEST_F(ClassCastFuncTest, EnumConstsHaveNoExplicitValue) {
 }
 
 TEST_F(ClassCastFuncTest, EnumTypespecBaseTypeDefaultsToInt) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 6.19: 'In the absence of a data type declaration, the default data type "
-                  "shall be int.' HLC sets the enum's base typespec only when a base type is written; this "
-                  "anonymous 'enum { aaa, bbb, ccc, ddd, eee }' has no explicit base type, so getBaseTypespec() "
-                  "stays permanently null instead of resolving to an implicit signed 32-bit int.";
   const hldb::EnumTypespec *const et = getEnumTypespec();
   ASSERT_NE(et, nullptr);
   const hldb::Enum *const e = et->getEnum();
