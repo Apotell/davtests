@@ -43,3 +43,10 @@ module m (input logic clk, input logic a);
     end
   end
 endmodule
+
+// A let declaration is an assertion_item_declaration, so it is a generate item too.
+module m_let;
+  if (1) begin : gl
+    let inc(x) = x + 1;
+  end
+endmodule
