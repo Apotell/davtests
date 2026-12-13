@@ -40,3 +40,16 @@ bind ADD_SUB add_sub_if add_sub_if0(
   .doAdd(doAdd0),
   .result(result0)
 );
+
+parameter logic [7:0] UNIT_W = 8'd8;
+
+module TGT(input logic [7:0] d);
+endmodule: TGT
+
+interface chk(input logic [7:0] x, input logic [7:0] w);
+endinterface: chk
+
+module binder;
+  localparam logic [7:0] UNIT_W = 8'd4;
+  bind TGT chk chk0(.x(d), .w(UNIT_W));
+endmodule: binder

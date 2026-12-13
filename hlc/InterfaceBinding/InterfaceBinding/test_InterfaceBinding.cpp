@@ -31,7 +31,10 @@
 //   - 'bind ADD_SUB add_sub_if add_sub_if0(...)' is a bind directive in the compilation unit (23.11):
 //     target scope ADD_SUB, bound instance add_sub_if0 of add_sub_if
 //   - The bind connections .clk(clk), .a(a0), .b(b0), .doAdd(doAdd0), .result(result0) resolve in the
-//     target scope, so they name ADD_SUB's ports (23.11). Skipped: HLC leaves them unbound for now
+//     target scope, so they name ADD_SUB's ports (23.11)
+//   - 'bind TGT chk chk0(...)' written inside module binder: .x(d) names TGT's port d, and .w(UNIT_W)
+//     names the compilation-unit parameter UNIT_W, which TGT sees (3.12.1), not binder's own localparam
+//     UNIT_W, which is visible only where the directive is written (23.11)
 // Not checked:
 //   - Default clocking / skews of cb (none are given)
 //   - Elaborated instance add_sub_if0 inside each ADD_SUB instance
@@ -79,6 +82,19 @@
 //   40    .doAdd(doAdd0),
 //   41    .result(result0)
 //   42  );
+//   43
+//   44  parameter logic [7:0] UNIT_W = 8'd8;
+//   45
+//   46  module TGT(input logic [7:0] d);
+//   47  endmodule: TGT
+//   48
+//   49  interface chk(input logic [7:0] x, input logic [7:0] w);
+//   50  endinterface: chk
+//   51
+//   52  module binder;
+//   53    localparam logic [7:0] UNIT_W = 8'd4;
+//   54    bind TGT chk chk0(.x(d), .w(UNIT_W));
+//   55  endmodule: binder
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
@@ -517,10 +533,6 @@ TEST_F(InterfaceBindingTest, BindDirective) {
 
 // .clk(clk), .a(a0), .b(b0), .doAdd(doAdd0), .result(result0) are resolved in ADD_SUB (23.11).
 TEST_F(InterfaceBindingTest, BindConnectionsResolveInTargetScope) {
-  GTEST_SKIP() << "Known HLC gap: the port connections of a bind instantiation refer to objects as seen "
-                  "from the bind target (IEEE 1800-2023 23.11), but HLC does not yet decide whether a target "
-                  "such as 'bind ADD_SUB ...' names a definition or an instance, so it leaves these "
-                  "connections unbound instead of resolving them in ADD_SUB.";
   const hldb::Module *const m = getModule("ADD_SUB");
   ASSERT_NE(m, nullptr);
   const hldb::RefInstance *src = nullptr;
@@ -543,6 +555,49 @@ TEST_F(InterfaceBindingTest, BindConnectionsResolveInTargetScope) {
     ASSERT_NE(conns[i].second, nullptr) << conns[i].first;
     EXPECT_EQ(getRootActual(a->getHighConn()), conns[i].second) << "." << conns[i].first << " -> ADD_SUB";
   }
+}
+
+// bind TGT chk chk0(.x(d), .w(UNIT_W)); written in binder (line 54). The connections are seen from TGT
+// (23.11): d is TGT's port, and UNIT_W is the compilation-unit parameter (line 44) that TGT sees
+// (3.12.1). binder's own localparam UNIT_W (line 53) is visible only where the directive is written, so
+// it must not be used.
+TEST_F(InterfaceBindingTest, BindConnectionsSeeTargetCompilationUnit) {
+  const hldb::Module *const tgt = getModule("TGT");
+  ASSERT_NE(tgt, nullptr) << "TGT";
+  const hldb::Module *const binder = getModule("binder");
+  ASSERT_NE(binder, nullptr) << "binder";
+
+  ASSERT_NE(binder->getBindDirectives(), nullptr) << "bind directive in binder";
+  ASSERT_EQ(binder->getBindDirectives()->size(), 1u);
+  const hldb::BindDirective *const bind = binder->getBindDirectives()->at(0);
+  const hldb::RefObj *const target = any_cast<hldb::RefObj>(bind->getBindTargetScope());
+  ASSERT_NE(target, nullptr) << "target scope";
+  EXPECT_EQ(target->getName(), std::string_view("TGT"));
+  const hldb::RefInstance *const src = any_cast<hldb::RefInstance>(bind->getBindSourceInstance());
+  ASSERT_NE(src, nullptr) << "bound instance";
+  EXPECT_EQ(src->getName(), std::string_view("chk0"));
+  EXPECT_EQ(getInstDefName(src), std::string_view("chk"));
+
+  const hldb::Parameter *unitW = nullptr;
+  for (const hldb::Unit *const u : *m_design->getUnits()) {
+    if (const hldb::Parameter *const p = hldb::findByName<hldb::Parameter>("UNIT_W", u->getParameters())) unitW = p;
+  }
+  ASSERT_NE(unitW, nullptr) << "compilation-unit parameter UNIT_W";
+  const hldb::Parameter *const localW = getParam(binder, "UNIT_W");
+  ASSERT_NE(localW, nullptr) << "binder's localparam UNIT_W";
+  ASSERT_NE(unitW, localW);
+
+  // Port connections, in the order written.
+  ASSERT_NE(src->getArguments(), nullptr);
+  ASSERT_EQ(src->getArguments()->size(), 2u);
+  const hldb::NamedArgument *const x = src->getArguments()->at(0);
+  EXPECT_EQ(x->getLowConn()->getName(), std::string_view("x"));
+  ASSERT_NE(getNet(tgt, "d"), nullptr) << "TGT's port d is a net";
+  EXPECT_EQ(getRootActual(x->getHighConn()), getNet(tgt, "d")) << ".x(d) -> TGT's d";
+  const hldb::NamedArgument *const w = src->getArguments()->at(1);
+  EXPECT_EQ(w->getLowConn()->getName(), std::string_view("w"));
+  EXPECT_EQ(getRootActual(w->getHighConn()), unitW) << ".w(UNIT_W) -> compilation-unit UNIT_W";
+  EXPECT_NE(getRootActual(w->getHighConn()), localW) << "not binder's localparam";
 }
 
 }  // namespace hlc
