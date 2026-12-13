@@ -91,8 +91,6 @@
 //   - The implicit values of the enum names (0 and 1, 6.19) are not written
 //     in the source, and whether HLC materializes them as value expressions
 //     is a tool convention; they are not asserted.
-//   - Whether the enum with no explicit base type records an implicit 'int'
-//     base typespec is a tool convention and is not asserted.
 //   - Calling uvm_hdl_check_path, and anything the C side does, only exists
 //     while simulation runs and is permanently out of scope; the static
 //     half -- the import's declaration and flags -- is covered by the

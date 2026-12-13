@@ -43,8 +43,9 @@
 //   - ClassDefn "test_cls": classType vpiUserDefinedClass, defaults to
 //     automatic lifetime (see the FIXED COMPILER BUG note below)
 //   - ClassDefn "test_cls" has exactly 2 typespecs: an anonymous
-//     EnumTypespec (4 EnumConsts: A=10, B=20, C=30, D=1, in source order)
-//     and a TypedefTypespec "e_type" whose alias resolves to that SAME
+//     EnumTypespec (4 EnumConsts: A=10, B=20, C=30, D=1, in source order;
+//     the enum's base type and each value's type are the default signed
+//     int, 6.19) and a TypedefTypespec "e_type" whose alias resolves to that SAME
 //     EnumTypespec
 //   - scope containment: neither the EnumTypespec nor the TypedefTypespec
 //     also appears in the enclosing module's own typespec list -- they
@@ -87,6 +88,7 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
+#include <hldb/int_typespec.h>
 #include <hldb/initial.h>
 #include <hldb/method_func_call.h>
 #include <hldb/module.h>
@@ -177,6 +179,11 @@ class ClassPropertiesEnumTest : public Test {
     const hldb::Constant *const val = ec->getValue<hldb::Constant>();
     ASSERT_NE(val, nullptr) << "enum constant '" << name << "' should have a Constant value";
     EXPECT_EQ(val->getDecompile(), value);
+    // 6.19: the enum has no data type declaration, so its base type is int, and the value is of that type.
+    ASSERT_NE(val->getTypespec(), nullptr) << "enum constant '" << name << "' value is typed";
+    const hldb::IntTypespec *const its = val->getTypespec()->getActual<hldb::IntTypespec>();
+    ASSERT_NE(its, nullptr) << "enum constant '" << name << "' value has the base type int";
+    EXPECT_TRUE(its->getSigned()) << "int is a signed type (6.11)";
   }
 };
 
@@ -240,14 +247,16 @@ TEST_F(ClassPropertiesEnumTest, EnumConstBIsTwenty) { ExpectEnumConst(1, "B", "2
 TEST_F(ClassPropertiesEnumTest, EnumConstCIsThirty) { ExpectEnumConst(2, "C", "30"); }
 TEST_F(ClassPropertiesEnumTest, EnumConstDIsOne) { ExpectEnumConst(3, "D", "1"); }
 
-TEST_F(ClassPropertiesEnumTest, EnumTypespecHasNoExplicitBaseType) {
+TEST_F(ClassPropertiesEnumTest, EnumTypespecBaseTypeDefaultsToInt) {
   const hldb::EnumTypespec *const et = getEnumTypespec();
   ASSERT_NE(et, nullptr);
   const hldb::Enum *const e = et->getEnum();
   ASSERT_NE(e, nullptr);
-  EXPECT_EQ(e->getBaseTypespec(), nullptr)
-      << "6.19: 'typedef enum {...} e_type' with no explicit base data type stores no base RefTypespec "
-         "(mirrors chapter-6/6.19--enum_anon/test_6.19_enum_anon.cpp)";
+  ASSERT_NE(e->getBaseTypespec(), nullptr)
+      << "6.19: 'In the absence of a data type declaration, the default data type shall be int.'";
+  const hldb::IntTypespec *const base = e->getBaseTypespec()->getActual<hldb::IntTypespec>();
+  ASSERT_NE(base, nullptr) << "'typedef enum {...} e_type' has the base type int";
+  EXPECT_TRUE(base->getSigned()) << "int is a signed type (6.11)";
 }
 
 // test_cls declares only the anonymous enum/its typedef -- no data properties or

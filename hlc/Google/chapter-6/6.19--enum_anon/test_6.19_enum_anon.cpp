@@ -38,8 +38,9 @@
 //   - variable "val" RefTypespec vpiActual resolves directly to EnumTypespec
 //     (not through a TypedefTypespec)
 //   - variable "val" has no initial value
-//   - anonymous EnumTypespec has no explicit base typespec stored (default
-//     type is implicit, not materialized as a RefTypespec)
+//   - anonymous EnumTypespec's base typespec is the default signed int
+//     ("In the absence of a data type declaration, the default data type
+//     shall be int.")
 //   - enum consts a, b, c have no stored implicit default value (HLC does not
 //     materialize the implicit values 0, 1, 2)
 
@@ -52,6 +53,7 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
+#include <hldb/int_typespec.h>
 #include <hldb/module.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/variable.h>
@@ -139,17 +141,20 @@ TEST_F(EnumAnonTest, VariableValHasNoInitialValue) {
 }
 
 // ---------------------------------------------------------------------------
-// Anonymous EnumTypespec has no explicit base typespec (default type)
+// Anonymous EnumTypespec's base typespec is the default int (6.19)
 // ---------------------------------------------------------------------------
-TEST_F(EnumAnonTest, EnumHasNoExplicitBaseTypespec) {
+TEST_F(EnumAnonTest, EnumBaseTypespecDefaultsToInt) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::EnumTypespec *const enumTs = any_cast<hldb::EnumTypespec>(top->getTypespecs()->at(0));
   ASSERT_NE(enumTs, nullptr);
   const hldb::Enum *const e = enumTs->getEnum();
   ASSERT_NE(e, nullptr);
-  EXPECT_EQ(e->getBaseTypespec(), nullptr)
-      << "enum {a, b, c} with no explicit base type stores no base RefTypespec";
+  ASSERT_NE(e->getBaseTypespec(), nullptr)
+      << "6.19: 'In the absence of a data type declaration, the default data type shall be int.'";
+  const hldb::IntTypespec *const base = e->getBaseTypespec()->getActual<hldb::IntTypespec>();
+  ASSERT_NE(base, nullptr) << "enum {a, b, c} has the base type int";
+  EXPECT_TRUE(base->getSigned()) << "int is a signed type (6.11)";
 }
 
 // ---------------------------------------------------------------------------
