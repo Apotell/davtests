@@ -4,7 +4,7 @@ import argparse
 import functools
 import multiprocessing
 import pprint
-import pyhldb # pyright: ignore[reportMissingImports]
+from pydav import hldb as pyhldb # pyright: ignore[reportMissingImports]
 import re
 import sys
 import tabulate

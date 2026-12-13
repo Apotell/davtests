@@ -131,7 +131,7 @@ jobs:
 
     env:
       build-artifact-name: hlc_ubuntu_release_${{ needs.preflight.outputs.build_run_number }}
-      pyhldb-artifact-pattern: "pyhldb-*-linux_x86_64.whl"
+      pydav-hldb-artifact-pattern: "pydav_hldb-*-linux_x86_64.whl"
       regression-artifact-name: Regression_ubuntu_release_PR_${{ needs.preflight.outputs.pr_number }}
 
     steps:
@@ -171,10 +171,10 @@ jobs:
         repository: ${{ needs.preflight.outputs.build_repository }}
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
 
-    - name: Download artifact (pyhldb)
+    - name: Download artifact (pydav-hldb)
       uses: actions/download-artifact@v7
       with:
-        pattern: ${{ env.pyhldb-artifact-pattern }}
+        pattern: ${{ env.pydav-hldb-artifact-pattern }}
         run-id: ${{ needs.preflight.outputs.build_run_id }}
         repository: ${{ needs.preflight.outputs.build_repository }}
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
@@ -190,7 +190,7 @@ jobs:
       shell: bash
       timeout-minutes: 60
       run: |
-        python -m pip install $(ls ${{ env.pyhldb-artifact-pattern }} | head -n 1)
+        python -m pip install $(ls ${{ env.pydav-hldb-artifact-pattern }} | head -n 1)
 
         python3 scripts/regression.py                           \
           --build-dirpath ${{ github.workspace }}/build/bin     \
