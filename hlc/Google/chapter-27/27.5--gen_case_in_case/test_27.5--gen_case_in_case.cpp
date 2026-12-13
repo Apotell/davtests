@@ -18,7 +18,8 @@
 // conditional generate constructs" and "It is permissible to combine if-generate and
 // case-generate constructs". The generate block of item 0 of 'case (P)' is a single
 // case-generate without begin-end, so its blocks named u belong to the outer construct and may
-// share the name of the outer default block u.
+// share the name of the outer default block u. In module m2, item 0 is a single if-generate,
+// also directly nested.
 // Source: tests/Google/chapter-27/27.5--gen_case_in_case.sv
 
 #include <hlc/Common/Session.h>
@@ -32,11 +33,14 @@
 #include <hldb/design.h>
 #include <hldb/gen_block.h>
 #include <hldb/gen_case.h>
+#include <hldb/gen_if.h>
 #include <hldb/module.h>
+#include <hldb/operation.h>
 #include <hldb/parameter.h>
 #include <hldb/ref_obj.h>
 #include <hldb/select.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
@@ -163,9 +167,31 @@ TEST_F(GenCaseInCaseTest, InnerCaseIsDirectlyNested) {
   EXPECT_NE(hldb::findByName<hldb::Variable>("b", ub->getVariables()), nullptr) << "b";
 }
 
+TEST_F(GenCaseInCaseTest, InnerIfIsDirectlyNested) {
+  const hldb::Module *const m = getModule("m2");
+  ASSERT_NE(m, nullptr) << "module m2";
+  const hldb::GenCase *const outer = genStmt<hldb::GenCase>("m2", 0);
+  ASSERT_NE(outer, nullptr) << "case (P) ... endcase";
+  ASSERT_NE(outer->getCaseItems(), nullptr);
+  ASSERT_EQ(outer->getCaseItems()->size(), 2u);
+  const hldb::Any *const body = outer->getCaseItems()->at(0)->getStmt();
+  ASSERT_NE(body, nullptr);
+  ASSERT_EQ(body->getAnyType(), hldb::AnyType::GenIf) << "27.5: directly nested, no extra scope";
+  const hldb::GenIf *const gi = any_cast<hldb::GenIf>(body);
+  EXPECT_EQ(gi->getStartLine(), 39u) << "if (P == 0) begin : v ... end";
+  const hldb::Operation *const cond = gi->getCondition<hldb::Operation>();
+  ASSERT_NE(cond, nullptr) << "P == 0";
+  EXPECT_EQ(cond->getOpType(), vpiEqOp);
+  ASSERT_NE(cond->getOperands(), nullptr);
+  ASSERT_EQ(cond->getOperands()->size(), 2u);
+  EXPECT_EQ(rootActual(cond->getOperands()->at(0)), hldb::findByName<hldb::Parameter>("P", m->getParameters()));
+  const hldb::GenBlock *const v = gi->getStmt<hldb::GenBlock>();
+  ASSERT_NE(v, nullptr) << "v";
+  EXPECT_EQ(v->getName(), std::string_view("v"));
+  EXPECT_NE(hldb::findByName<hldb::Variable>("d", v->getVariables()), nullptr) << "d";
+}
+
 TEST_F(GenCaseInCaseTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "HLC reports an error for a case-generate directly nested in a case-generate item; it is legal per "
-                  "IEEE 1800-2023 Sec 27.5. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);

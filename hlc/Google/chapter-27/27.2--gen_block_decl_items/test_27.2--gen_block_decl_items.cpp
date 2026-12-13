@@ -19,7 +19,8 @@
 // a typedef and a variable of that type), class, task, covergroup and assertion item
 // declarations (property p_a), and module_or_generate_item_declaration includes genvar
 // declarations. Block g also holds a concurrent assertion ap and a loop generate construct
-// indexed by its own genvar k.
+// indexed by its own genvar k. Module m_let has a let declaration (also an assertion item
+// declaration) in generate block gl.
 // Source: tests/Google/chapter-27/27.2--gen_block_decl_items.sv
 
 #include <hlc/Common/Session.h>
@@ -38,6 +39,7 @@
 #include <hldb/gen_for.h>
 #include <hldb/gen_if.h>
 #include <hldb/gen_var.h>
+#include <hldb/let_decl.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/port.h>
@@ -255,6 +257,17 @@ TEST_F(GenBlockDeclItemsTest, ModuleHeaderAndBlock) {
   }
 }
 
+TEST_F(GenBlockDeclItemsTest, LetInBlock) {
+  const hldb::GenIf *const gi = genStmt<hldb::GenIf>("m_let", 0);
+  ASSERT_NE(gi, nullptr) << "if (1) begin : gl ... end";
+  const hldb::GenBlock *const gl = gi->getStmt<hldb::GenBlock>();
+  ASSERT_NE(gl, nullptr) << "gl";
+  EXPECT_EQ(gl->getName(), std::string_view("gl"));
+  const hldb::LetDecl *const l = hldb::findByName<hldb::LetDecl>("inc", gl->getLetDecls());
+  ASSERT_NE(l, nullptr) << "let inc(x) = x + 1;";
+  EXPECT_EQ(l->getStartLine(), 50u);
+}
+
 TEST_F(GenBlockDeclItemsTest, NoSyntaxErrors) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
@@ -263,8 +276,6 @@ TEST_F(GenBlockDeclItemsTest, NoSyntaxErrors) {
 }
 
 TEST_F(GenBlockDeclItemsTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "HLC reports an error for this legal generate block; it should compile without errors per IEEE "
-                  "1800-2023 Sec 27.2. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);

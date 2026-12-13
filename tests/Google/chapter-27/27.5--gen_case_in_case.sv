@@ -32,3 +32,11 @@ module m #(parameter int P = 0, Q = 1) ();
     end
   endcase
 endmodule
+
+// An if-generate directly nested in a case-generate item.
+module m2 #(parameter int P = 0) ();
+  case (P)
+    0: if (P == 0) begin : v logic d; end
+    default: begin : w logic e; end
+  endcase
+endmodule
