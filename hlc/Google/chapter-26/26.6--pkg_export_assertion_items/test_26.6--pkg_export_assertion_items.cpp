@@ -28,7 +28,7 @@
 #include <hldb/Utils.h>
 #include <hldb/Visitor.h>
 #include <hldb/checker_decl.h>
-#include <hldb/checker_inst.h>
+#include <hldb/checker_typespec.h>
 #include <hldb/design.h>
 #include <hldb/let_decl.h>
 #include <hldb/let_expr.h>
@@ -37,6 +37,8 @@
 #include <hldb/package_import.h>
 #include <hldb/property_decl.h>
 #include <hldb/property_inst.h>
+#include <hldb/ref_instance.h>
+#include <hldb/ref_typespec.h>
 #include <hldb/sequence_decl.h>
 #include <hldb/sequence_inst.h>
 
@@ -48,13 +50,12 @@
 
 namespace hlc {
 
-// Collects the property, sequence, let and checker instances of the design.
+// Collects the property, sequence and let instances of the design.
 class InstanceCollector : public hldb::Visitor {
  public:
   std::vector<const hldb::Any *> m_objects;
 
  protected:
-  void visitCheckerInst(const hldb::CheckerInst *object) override { m_objects.emplace_back(object); }
   void visitLetExpr(const hldb::LetExpr *object) override { m_objects.emplace_back(object); }
   void visitPropertyInst(const hldb::PropertyInst *object) override { m_objects.emplace_back(object); }
   void visitSequenceInst(const hldb::SequenceInst *object) override { m_objects.emplace_back(object); }
@@ -70,8 +71,8 @@ class PkgExportAssertionItemsTest : public Test {
     return hldb::findByName<hldb::Package>(name, m_design->getAllPackages());
   }
 
-  // The instance of class T inside 'scope' whose referenced name is 'name' (the definition name of a
-  // checker instance, the declaration's name for a let expression), or nullptr.
+  // The instance of class T inside 'scope' whose referenced name is 'name' (the declaration's name for a
+  // let expression), or nullptr.
   template <typename T>
   static const T *findInstance(const hldb::Any *scope, std::string_view name) {
     InstanceCollector collector;
@@ -80,7 +81,6 @@ class PkgExportAssertionItemsTest : public Test {
       const T *const t = any_cast<T>(object);
       if ((t == nullptr) || !hldb::isAncestor(object, scope)) continue;
       std::string_view written = t->getName();
-      if (const hldb::CheckerInst *const ci = any_cast<hldb::CheckerInst>(object)) written = ci->getDefName();
       // A let expression has no name of its own: it names the let declaration it is bound to.
       if (const hldb::LetExpr *const le = any_cast<hldb::LetExpr>(object)) {
         written = (le->getLetDecl() != nullptr) ? le->getLetDecl()->getName() : std::string_view();
@@ -88,6 +88,14 @@ class PkgExportAssertionItemsTest : public Test {
       if (written == name) return t;
     }
     return nullptr;
+  }
+
+  // The checker an instantiation instantiates: an instantiation is a RefInstance (as for a module) whose
+  // typespec names a checker typespec. nullptr when it names anything else or nothing.
+  static const hldb::CheckerDecl *getInstantiatedChecker(const hldb::RefInstance *instance) {
+    if (instance->getTypespec() == nullptr) return nullptr;
+    const hldb::CheckerTypespec *const ts = any_cast<hldb::CheckerTypespec>(instance->getTypespec()->getActual());
+    return (ts != nullptr) ? ts->getCheckerDecl() : nullptr;
   }
 
   // The wildcard import of package 'name' in 'imports', or nullptr.
@@ -179,9 +187,11 @@ TEST_F(PkgExportAssertionItemsTest, CheckerInP2BindsToP1) {
   ASSERT_NE(p1, nullptr);
   ASSERT_NE(p2, nullptr);
   const hldb::CheckerDecl *const decl = hldb::findByName<hldb::CheckerDecl>("ck", p1->getCheckerDecls());
-  const hldb::CheckerInst *const ck = findInstance<hldb::CheckerInst>(p2, "ck");
-  ASSERT_NE(ck, nullptr) << "ck c(a) in ck2";
-  EXPECT_EQ(ck->getCheckerDecl(), decl);
+  const hldb::CheckerDecl *const ck2 = hldb::findByName<hldb::CheckerDecl>("ck2", p2->getCheckerDecls());
+  ASSERT_NE(ck2, nullptr);
+  const hldb::RefInstance *const c = hldb::findByName<hldb::RefInstance>("c", ck2->getRefInstances());
+  ASSERT_NE(c, nullptr) << "ck c(a) in ck2";
+  EXPECT_EQ(getInstantiatedChecker(c), decl) << "17.3: an instance of checker ck";
   const hldb::PackageImport *const import = findWildcardImport(p2->getPackageImports(), "p1");
   ASSERT_NE(import, nullptr) << "import p1::* in p2";
   EXPECT_TRUE(hasImported(import, decl));
@@ -239,9 +249,9 @@ TEST_F(PkgExportAssertionItemsTest, CheckerInMBindsThroughExport) {
   ASSERT_NE(p1, nullptr);
   ASSERT_NE(m, nullptr);
   const hldb::CheckerDecl *const decl = hldb::findByName<hldb::CheckerDecl>("ck", p1->getCheckerDecls());
-  const hldb::CheckerInst *const ck = findInstance<hldb::CheckerInst>(m, "ck");
-  ASSERT_NE(ck, nullptr) << "ck c1(a) in m";
-  EXPECT_EQ(ck->getCheckerDecl(), decl);
+  const hldb::RefInstance *const c1 = hldb::findByName<hldb::RefInstance>("c1", m->getRefInstances());
+  ASSERT_NE(c1, nullptr) << "ck c1(a) in m";
+  EXPECT_EQ(getInstantiatedChecker(c1), decl) << "17.3: an instance of checker ck";
   const hldb::PackageImport *const import = findWildcardImport(m->getPackageImports(), "p2");
   ASSERT_NE(import, nullptr) << "import p2::* in m";
   EXPECT_TRUE(hasImported(import, decl));
