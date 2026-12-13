@@ -1,0 +1,167 @@
+name: 'valgrind'
+
+concurrency:
+  group: ${{ github.repository }}-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifacts_run_id:
+        description: 'Apotell/artifacts hlc run id (empty: the latest successful one)'
+        type: string
+        required: false
+        default: ''
+
+env:
+  PYTHON3_VERSION: '3.14'
+
+jobs:
+# Preflight ###########################################################################################################
+
+  # Finds the hlc build to check: the latest Linux release build published in Apotell/artifacts, or
+  # the one from the given run.
+  preflight:
+    name: "Preflight | ubuntu"
+    runs-on: ubuntu-latest
+
+    outputs:
+      artifacts_run_id: ${{ steps.build.outputs.artifacts_run_id }}
+      build_artifact_name: ${{ steps.build.outputs.build_artifact_name }}
+
+    steps:
+    - name: Resolve build artifact
+      id: build
+      env:
+        GH_TOKEN: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
+      run: |
+        run_id="${{ github.event.inputs.artifacts_run_id }}"
+        if [ -z "$run_id" ]; then
+          run_id=$(gh run list --repo Apotell/artifacts --workflow hlc.yml --status success --limit 1 \
+            --json databaseId --jq '.[0].databaseId')
+        fi
+        if [ -z "$run_id" ] || [ "$run_id" == "null" ]; then
+          echo "::error::No successful Apotell/artifacts hlc run found"
+          exit 1
+        fi
+
+        artifact_name=$(gh api repos/Apotell/artifacts/actions/runs/${run_id}/artifacts            \
+          --jq '.artifacts[] | select(.expired | not) | .name' | grep -E '^hlc_ubuntu_release_[0-9]+$' | head -n 1)
+        if [ -z "$artifact_name" ]; then
+          echo "::error::No hlc_ubuntu_release_* artifact in Apotell/artifacts run ${run_id} (expired?)"
+          exit 1
+        fi
+
+        echo "Using ${artifact_name} from Apotell/artifacts run ${run_id}"
+        echo "artifacts_run_id=${run_id}" >> $GITHUB_OUTPUT
+        echo "build_artifact_name=${artifact_name}" >> $GITHUB_OUTPUT
+
+# Regression ##########################################################################################################
+
+  regression:
+    name: "Valgrind | ubuntu | ${{ matrix.shard }}"
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    strategy:
+      fail-fast: false
+      matrix:
+        num_shards: [5]
+        shard: [0, 1, 2, 3, 4]
+
+    env:
+      build-artifact-name: ${{ needs.preflight.outputs.build_artifact_name }}
+      pyhldb-artifact-pattern: "pyhldb-*-linux_x86_64.whl"
+      regression-artifact-name: Valgrind_ubuntu_release_${{ github.run_number }}_${{ matrix.shard }}
+      # The hlc executable defines its own C++ operator new/delete (malloc/free are libc's). Memcheck
+      # intercepts allocation functions in libc and libstdc++ only, so without this it would not see
+      # the individual C++ blocks and would miss their leaks. somalloc=NONE makes it intercept the
+      # allocation functions defined in the executable too. valgrind reads VALGRIND_OPTS in addition
+      # to the options regression.py passes.
+      VALGRIND_OPTS: --soname-synonyms=somalloc=NONE
+
+    steps:
+    - name: Install Core Dependencies
+      timeout-minutes: 10
+      run: |
+        sudo apt-get update -qq
+        sudo apt-get install -y --no-install-recommends valgrind
+
+    - name: Checkout repository
+      uses: actions/checkout@v6
+
+    - name: Setup Python
+      uses: actions/setup-python@v6
+      with:
+        python-version: ${{ env.PYTHON3_VERSION }}
+        architecture: 'x64'
+        cache: 'pip'
+        cache-dependency-path: requirements.txt
+
+    - name: Setup Python Packages
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install -r requirements.txt
+
+    - name: Download artifact (build)
+      uses: actions/download-artifact@v7
+      with:
+        name: ${{ env.build-artifact-name }}
+        run-id: ${{ needs.preflight.outputs.artifacts_run_id }}
+        repository: Apotell/artifacts
+        github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
+
+    - name: Download artifact (pyhldb)
+      uses: actions/download-artifact@v7
+      with:
+        pattern: ${{ env.pyhldb-artifact-pattern }}
+        run-id: ${{ needs.preflight.outputs.artifacts_run_id }}
+        repository: Apotell/artifacts
+        github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
+
+    - name: Extract build artifact
+      shell: bash
+      run: |
+        tar xzfp ${{ env.build-artifact-name }}.tar.gz
+        mv ${{ env.build-artifact-name }} build
+        rm ${{ env.build-artifact-name }}.tar.gz
+
+    # Memcheck runs about 20-50 times slower than native and roughly doubles the memory use; the
+    # largest designs peak near 2 GB natively, so two jobs per runner.
+    - name: Run valgrind regression
+      shell: bash
+      run: |
+        python -m pip install $(ls ${{ env.pyhldb-artifact-pattern }} | head -n 1)
+        valgrind --version
+
+        python3 scripts/regression.py                             \
+          --build-dirpath ${{ github.workspace }}/build/bin       \
+          --hlc-filepath hlc                                      \
+          --reducer-filepath hldb-reduce                          \
+          --output-dirpath ${{ github.workspace }}/regression     \
+          --tool valgrind                                         \
+          --filters @scripts/valgrind.lst                         \
+          --jobs 2                                                \
+          --num_shards=${{ matrix.num_shards }}                   \
+          --shard=${{ matrix.shard }}
+
+    # Never dump toJson(github) here: it contains github.token. ci_context.py emits an allowlist.
+    - name: Prepare regression artifacts
+      if: ${{ !cancelled() }}
+      run: |
+        python3 scripts/ci_context.py > env.json
+        if [ -f regression/regression.csv ]; then mv regression/regression.csv .; fi
+        mkdir -p regression
+        mv regression ${{ env.regression-artifact-name }}
+        find ${{ env.regression-artifact-name }} -name "*.tar.gz" | tar czfp ${{ env.regression-artifact-name }}.tar.gz -T -
+
+    - name: Archive artifacts
+      if: ${{ !cancelled() }}
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ env.regression-artifact-name }}
+        path: |
+          ${{ env.regression-artifact-name }}.tar.gz
+          env.json
+          regression.csv
