@@ -55,7 +55,9 @@
 //     to the TypespecMember "dio_pad_type"
 //   - the chained override "PadTypeInGeneric(PadType)" is a plain
 //     (non-hierarchical, single-segment) RefObj to the Parameter "PadType"
-//   - the compiler reports no errors resolving/evaluating either override
+//   - the int defaults '= 0' of the pad_type_e parameters "PadTypeInGeneric"
+//     and "PadType" are reported: an enum takes a value of another type only
+//     through a cast (Sec 6.19.3)
 // In the unelaborated definitions the instances are RefInstances (in the
 // module's getRefInstances(), or in the getStmts() of the generate block's
 // GenBlock "gen_outer_if" inside the GenIf of "prim_pad_attr"); each instance's
@@ -63,6 +65,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -193,15 +196,21 @@ TEST_F(HierPathEvalTest, GenericPadAttrInstanceParamOverrideIsPlainRefToPadType)
   EXPECT_EQ(param->getName(), std::string_view{"PadType"});
 }
 
-TEST_F(HierPathEvalTest, CompilerReportsZeroErrors) {
-  // A nonzero error count here would mean either the hier-path member-select
-  // itself failed to bind, or HLC could not fold it to a constant for the
-  // parameter override -- both are exactly what this test exists to guard.
+TEST_F(HierPathEvalTest, IntDefaultsOfEnumParametersAreReported) {
+  // Sec 6.19.3: an enum is strongly typed; a value of another type is assigned
+  // to it only through a cast. The defaults '= 0' of the pad_type_e parameters
+  // are int literals (and 0 is not even a value of pad_type_e).
+  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "PadTypeInGeneric", 21, 25), nullptr)
+      << "'parameter pad_type_e PadTypeInGeneric = 0;' assigns an int to an enum without a cast";
+  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "PadType", 35, 25), nullptr)
+      << "'parameter pad_type_e PadType = 0;' assigns an int to an enum without a cast";
+}
+
+TEST_F(HierPathEvalTest, CompilerReportsNoFatalOrSyntaxErrors) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0);
 }
 
 }  // namespace hlc

@@ -18,10 +18,16 @@
 // import the enumeration literals ORIGINAL and FALSE." So q::FALSE on line 39 is q's literal, while
 // the unqualified FALSE on line 40 "refers to the FALSE enumeration literal imported from p", whose
 // type bool_t cannot be assigned to the teeth_t variable myteeth (Sec 6.19.3): an error.
+// Module m: Sec 6.19.4 "A cast shall be required for an expression that is assigned to an enum variable
+// where the type of the expression is not equivalent to the enumeration type of the variable", and an
+// enum typedef matches only itself (Sec 6.22.1 d). So v = a (line 52, a variable of e1_t) and v = A
+// (line 53, a literal of e1_t) are errors for the e2_t variable v; the cast e2_t'(A) (line 54) is legal,
+// and so is w = A (line 55): e3_t is a typedef renaming e1_t, the same type (Sec 6.22.1 b).
 // Source: tests/Google/chapter-26/26.3--pkg_enum_type_import_err.sv
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -30,15 +36,18 @@
 #include <hldb/Visitor.h>
 #include <hldb/assignment.h>
 #include <hldb/design.h>
+#include <hldb/enum.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
 #include <hldb/func_call.h>
 #include <hldb/module.h>
+#include <hldb/operation.h>
 #include <hldb/package.h>
 #include <hldb/ref_obj.h>
 #include <hldb/typedef.h>
 #include <hldb/typedef_typespec.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
@@ -159,18 +168,48 @@ TEST_F(PkgEnumTypeImportErrTest, UnqualifiedFalseBindsToPLiteral) {
 }
 
 TEST_F(PkgEnumTypeImportErrTest, ReportsErrorOnLine40) {
-  GTEST_SKIP() << "HLC accepts assigning the bool_t literal FALSE (wildcard-imported from p) to a teeth_t variable; "
-                  "should be an error per IEEE 1800-2023 Sec 26.3 and 6.19.3. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(40)) << "26.3: FALSE is p's bool_t literal and cannot be assigned to a teeth_t";
+  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "myteeth", 40, 5), nullptr)
+      << "6.19.4: a value of type bool_t assigned to the teeth_t variable myteeth needs a cast";
 }
 
 TEST_F(PkgEnumTypeImportErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts assigning the bool_t literal FALSE (wildcard-imported from p) to a teeth_t variable; "
-                  "should be an error per IEEE 1800-2023 Sec 26.3 and 6.19.3. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
+}
+
+TEST_F(PkgEnumTypeImportErrTest, OtherEnumVariableAndLiteralNeedACast) {
+  ASSERT_NE(m_session->getEventListener(), nullptr);
+  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "v", 52, 5), nullptr)
+      << "6.19.4: the e1_t variable a assigned to the e2_t variable v needs a cast";
+  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "v", 53, 5), nullptr)
+      << "6.19.4: the e1_t literal A assigned to the e2_t variable v needs a cast";
+}
+
+TEST_F(PkgEnumTypeImportErrTest, CastToTheEnumTypeIsTheRightHandSide) {
+  const hldb::Assignment *const assign = findOnLine<hldb::Assignment>(54);
+  ASSERT_NE(assign, nullptr) << "assignment on line 54 not found";
+  const hldb::Operation *const cast = assign->getRhs<hldb::Operation>();
+  ASSERT_NE(cast, nullptr) << "6.19.4: the right-hand side on line 54 is the cast e2_t'(A)";
+  EXPECT_EQ(cast->getOpType(), vpiCastOp);
+}
+
+TEST_F(PkgEnumTypeImportErrTest, RenamingTypedefIsTheSameEnum) {
+  const hldb::Module *const scope = getModule("m");
+  ASSERT_NE(scope, nullptr) << "module m not found";
+  const hldb::Variable *const w = hldb::findByName<hldb::Variable>("w", scope->getVariables());
+  ASSERT_NE(w, nullptr) << "variable w not found";
+  const hldb::EnumTypespec *const wType = hldb::getTypedefTarget<hldb::EnumTypespec>(hldb::getTypespec(w));
+  ASSERT_NE(wType, nullptr) << "6.22.1 b: the type of w, e3_t, renames the enum type e1_t";
+  const hldb::Assignment *const assign = findOnLine<hldb::Assignment>(55);
+  ASSERT_NE(assign, nullptr) << "assignment on line 55 not found";
+  const hldb::EnumConst *const a = hldb::getActual<hldb::EnumConst>(assign->getRhs());
+  ASSERT_NE(a, nullptr) << "the right-hand side on line 55 is the literal A";
+  EXPECT_EQ(a->getName(), std::string_view("A"));
+  ASSERT_NE(wType->getEnum(), nullptr);
+  EXPECT_EQ(a->getParent(), wType->getEnum()) << "6.22.1 b: A is a literal of the enum type of w";
 }
 
 }  // namespace hlc

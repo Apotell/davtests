@@ -18,7 +18,7 @@
 :name: pkg_enum_type_import_err
 :description: importing an enum type does not import its literals: FALSE resolves to the literal of another package
 :should_fail_because: FALSE refers to the bool_t literal imported from p, which cannot be assigned to a teeth_t variable
-:tags: 26.3
+:tags: 26.3 6.19.4
 */
 
 package p;
@@ -38,5 +38,20 @@ module top1;
   initial begin
     myteeth = q::FALSE;
     myteeth = FALSE;
+  end
+endmodule
+
+module m;
+  typedef enum {A, B} e1_t;
+  typedef enum {C, D} e2_t;
+  typedef e1_t e3_t;
+  e1_t a;
+  e2_t v;
+  e3_t w;
+  initial begin
+    v = a;
+    v = A;
+    v = e2_t'(A);
+    w = A;
   end
 endmodule
