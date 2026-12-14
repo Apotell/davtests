@@ -15,7 +15,7 @@
 */
 
 // Tests for the IEEE 1800-2023 Clause 8 (Classes) error scenarios catalogued
-// in sv_error_catalog_Latest.xlsx (rows 198, 201, 203, 207, 215, 230, 236, 239).
+// in sv_error_catalog_Latest.xlsx (rows 198, 201, 203, 207, 215, 219, 220, 230, 236, 239).
 //
 // Scope: this file asserts ONLY that the diagnostic each catalog row requires
 // is emitted. It makes no assertion about the shape of the compiled model.
@@ -178,14 +178,73 @@ TEST_F(Chapter8ErrorRulesTest, Row236_NestedClassCannotImplicitlyAccessOuterNonS
          "(IEEE 1800-2023 8.23)";
 }
 
+// --- row 219: a global constant is assigned only in its declaration (8.19) ---
+
+TEST_F(Chapter8ErrorRulesTest, Row219_GlobalConstantCannotBeAssigned) {
+  // catalog row 219 | 8.19 | COMP
+  // "Global constant class properties include an initial value as part of
+  // their declaration. ... they cannot be assigned a value anywhere other
+  // than in the declaration." r219_gc is declared with '= 5' and assigned in
+  // the constructor on line 108: the constructor is no exception.
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r219_gc", 108, 5), nullptr)
+      << "a global constant cannot be assigned outside its declaration (IEEE 1800-2023 8.19)";
+}
+
+// --- row 220: an instance constant is assigned once, in its constructor (8.19) ---
+
+TEST_F(Chapter8ErrorRulesTest, Row220_InstanceConstantAssignedOnceInItsConstructor) {
+  // catalog row 220 | 8.19 | COMP
+  // "Instance constants do not include an initial value in their declaration
+  // ... the assignment can only be done once in the corresponding class
+  // constructor." r220_ic is declared without a value. Its first assignment
+  // in r219_c's constructor (line 109) is legal; these three are not:
+  //   - line 110: a second assignment in the constructor;
+  //   - line 113: an assignment in another method, set();
+  //   - line 119: an assignment in the constructor of the derived class
+  //     r220_d, which is not the constructor of the class declaring r220_ic.
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ic", 110, 5), nullptr)
+      << "an instance constant is assigned only once in the constructor (IEEE 1800-2023 8.19)";
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ic", 113, 5), nullptr)
+      << "an instance constant is assigned only in the constructor (IEEE 1800-2023 8.19)";
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ic", 119, 5), nullptr)
+      << "an instance constant is assigned only in its own class's constructor (IEEE 1800-2023 8.19)";
+  // In r220_e's constructor:
+  //   - line 127: r220_peer.r220_jc is the constant of another object, which
+  //     its own constructor already initialized;
+  //   - line 129: 'repeat (2) r220_kc = v;' assigns r220_kc twice.
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_jc", 127, 5), nullptr)
+      << "the constructor assigns only the constants of the object it constructs (IEEE 1800-2023 8.19)";
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_kc", 129, 16), nullptr)
+      << "an instance constant is assigned only once (IEEE 1800-2023 8.19)";
+}
+
+TEST_F(Chapter8ErrorRulesTest, Row220_ElementsAndRunsOfAnInstanceConstant) {
+  // catalog row 220 | 8.19 | COMP
+  // In r220_f's constructor, each of these assigns a constant a second time,
+  // or a global constant at all:
+  //   - line 144: r220_ia[0] again, after line 143;
+  //   - line 146: an element of r220_ib, after the whole of it on line 145;
+  //   - line 147: an element of the global constant r219_ga;
+  //   - line 149: r220_lc, which line 148 may already have assigned on the
+  //     same run (only one branch of an if-else is exclusive of the other).
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ia", 144, 5), nullptr)
+      << "an element of an instance constant is assigned only once (IEEE 1800-2023 8.19)";
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ib", 146, 5), nullptr)
+      << "an element of an instance constant already assigned whole is a second assignment (IEEE 1800-2023 8.19)";
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r219_ga", 147, 5), nullptr)
+      << "an element of a global constant cannot be assigned (IEEE 1800-2023 8.19)";
+  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_lc", 149, 5), nullptr)
+      << "an instance constant assigned on the same run twice is assigned more than once (IEEE 1800-2023 8.19)";
+}
+
 // --- row 239: out-of-block declarations follow the class (8.24) -------------
 
 TEST_F(Chapter8ErrorRulesTest, Row239_OutOfBlockDeclarationMustFollowTheClass) {
   // catalog row 239 | 8.24 | COMP
   // "The out-of-block declaration shall be declared in the same scope as the
   // class declaration and shall follow the class declaration." The body of
-  // r239_c::f on line 106 precedes class r239_c, which starts on line 108.
-  EXPECT_NE(findEvent(EventType::CompMisplacedExternDeclaration, "f", 106, 10), nullptr)
+  // r239_c::f on line 160 precedes class r239_c, which starts on line 162.
+  EXPECT_NE(findEvent(EventType::CompMisplacedExternDeclaration, "f", 160, 10), nullptr)
       << "an out-of-block declaration must follow its class (IEEE 1800-2023 8.24)";
 }
 

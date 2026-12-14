@@ -213,9 +213,6 @@ TEST_F(ClassInstanceConstantTest, ConstructorAssignsTwentyTimesValToC) {
 // --- diagnostics -------------------------------------------------------------------
 
 TEST_F(ClassInstanceConstantTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "HLC reports 'Illegal assignment to constant c' on 'c = 20 * val;' inside the constructor; "
-                  "should accept it per IEEE 1800-2023 Sec 8.19, since an instance constant declared without "
-                  "an initial value ('const int c;') may be assigned once in the class constructor. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);

@@ -96,6 +96,60 @@ class r236_outer;
   endclass
 endclass
 
+// catalog rows 219, 220 | 8.19 | COMP
+// A global constant (a const class property with an initial value) cannot be
+// assigned anywhere other than in its declaration. An instance constant (no
+// initial value) can be assigned only once, and only in the constructor of
+// its own class, for the object being constructed.
+class r219_c;
+  const int r219_gc = 5;
+  const int r220_ic;
+  function new(int v);
+    r219_gc = v;
+    r220_ic = v;
+    r220_ic = v + 1;
+  endfunction
+  function void set(int v);
+    r220_ic = v;
+  endfunction
+endclass
+class r220_d extends r219_c;
+  function new();
+    super.new(1);
+    r220_ic = 2;
+  endfunction
+endclass
+class r220_e;
+  const int r220_jc;
+  const int r220_kc;
+  r220_e r220_peer;
+  function new(int v);
+    r220_peer.r220_jc = v;
+    r220_jc = v;
+    repeat (2) r220_kc = v;
+  endfunction
+endclass
+
+// catalog row 220 | 8.19 | COMP
+// An element of an instance constant is assigned once too, an element of a
+// global constant never, and an assignment that may follow another one on the
+// same run is a second one.
+class r220_f;
+  const int r220_ia[2];
+  const int r220_ib[2];
+  const int r219_ga[2] = '{1, 2};
+  const int r220_lc;
+  function new(int v, bit b);
+    r220_ia[0] = v;
+    r220_ia[0] = v + 1;
+    r220_ib = '{v, v};
+    r220_ib[1] = v;
+    r219_ga[0] = v;
+    if (b) r220_lc = v;
+    r220_lc = 0;
+  endfunction
+endclass
+
 // catalog row 239 | 8.24 | COMP
 // An out-of-block declaration shall be declared in the same scope as the class
 // declaration and shall follow the class declaration.
