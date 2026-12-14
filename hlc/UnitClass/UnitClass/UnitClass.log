@@ -356,7 +356,6 @@ n<$Source01/top.v> u<338> t<Top_level_rule> c<1> l<1:1> el<46:1>
         n<> u<334> t<ENDMODULE> p<335> l<45:1> el<45:10>
 AST_DEBUG_END
 [INF:CP5804] $Source01/top.v:1:1: Compile module "top".
-[ERR:CP5848] $Source01/top.v:1:1: Call to "Parameter::setTypespec" failed.
 [ERR:CP5827] $Source01/top.v:14:4: Multiply defined parameter "F001",
              $Source01/top.v:15:19: previous definition.
 [ERR:CP5827] $Source01/top.v:14:4: Multiply defined parameter "F00",
@@ -366,14 +365,18 @@ AST_DEBUG_END
 [ERR:CP5827] $Source01/top.v:6:4: Multiply defined parameter "F00",
              $Source01/top.v:8:18: previous definition.
 [WRN:PA5506] $Source01/top.v:1:1: No timescale set for "top".
-[ERR:DV8513] Found 2 weak node(s).
 [NTE:EL6904] $Source01/top.v:1:1: Top level module "top".
+[WRN:DV8514] $Source01/top.v:27:32: Failed to bind "ce".
+[WRN:DV8514] $Source01/top.v:28:29: Failed to bind "addr".
+[WRN:DV8514] $Source01/top.v:35:30: Failed to bind "ce".
+[WRN:DV8514] $Source01/top.v:36:29: Failed to bind "addr".
 [ERR:CP5824] $Source01/top.v:12:2: Multiply defined typedef "ClosedCurve",
              $Source01/top.v:11:4: previous definition.
 [ERR:CP5825] $Source01/top.v:19:4: Multiply defined inner class "B",
              $Source01/top.v:14:4: previous definition.
 [ERR:CP5826] $Source01/top.v:35:1: Multiply defined covergroup "memory",
              $Source01/top.v:27:3: previous definition.
+[ERR:DL2510] $Source01/top.v:24:4: Unknown or undefined type "DD".
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
@@ -783,6 +786,11 @@ Design name:unnamed:
               vpiParent: ClassDefn name:A
               vpiName: F00
               vpiFullName: top::A::F00
+              vpiLocalParam: true
+              vpiTypespec RefTypespec start:8:14 end:8:17:
+                vpiParent: Parameter name:F00
+                vpiFullName: top::A::F00
+                vpiActual: IntTypespec
               vpiExpr Constant start:8:23 end:8:24:
                 vpiParent: Parameter name:F00
                 vpiConstType: int (7)
@@ -950,6 +958,11 @@ Design name:unnamed:
                   vpiParent: ClassDefn name:B
                   vpiName: F00
                   vpiFullName: top::A::B::F00
+                  vpiLocalParam: true
+                  vpiTypespec RefTypespec start:16:15 end:16:18:
+                    vpiParent: Parameter name:F00
+                    vpiFullName: top::A::B::F00
+                    vpiActual: IntTypespec
                   vpiExpr Constant start:16:24 end:16:25:
                     vpiParent: Parameter name:F00
                     vpiConstType: int (7)
@@ -1057,8 +1070,8 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 9
-[WARNING] : 1
+[  ERROR] : 8
+[WARNING] : 5
 [   NOTE] : 1
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
@@ -1102,7 +1115,7 @@ COMMAND: ${HLC_DIR}/regression/UnitClass/UnitClass/design.hldb ${HLC_DIR}/regres
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            2123    2123       0         0
+Others                            2125    2125       0         0
 ----------------------------------------------------------------
-                                  2123    2123       0         0
+                                  2125    2125       0         0
 ===================== END REDUCTION RESULT =====================

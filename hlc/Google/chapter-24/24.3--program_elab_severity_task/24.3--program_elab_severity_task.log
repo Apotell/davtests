@@ -81,7 +81,6 @@ AST_DEBUG_END
 [WRN:CP5815] $Source01/24.3--program_elab_severity_task.sv:23:9: Using programs is discouraged "test", programs are obsoleted by UVM.
 [INF:CP5836] $Source01/24.3--program_elab_severity_task.sv:24:22: Compile generate block "g_check".
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 14 weak node(s).
 [NTE:EL6904] $Source01/24.3--program_elab_severity_task.sv:23:1: Top level module "test".
 ====== HLDB =======
 Design name:unnamed:
@@ -135,6 +134,59 @@ Design name:unnamed:
         vpiActual: Library name:work
       vpiCell: test
       vpiUnit: Unit
+      vpiSysTaskCall (1 items):
+        SysTaskCall name:$info:
+      vpiGenStmt (1 items):
+        GenIf start:24:3 end:26:6:
+          vpiParent: Program name:test #(.W(8))
+          vpiCondition Operation start:24:7 end:24:12:
+            vpiParent: GenIf
+            vpiOpType: greater than (18)
+            vpiOperand (2 items):
+              RefObj name:W start:24:7 end:24:8:
+                vpiParent: Operation
+                vpiName: W
+                vpiFullName: test #(.W(8)).W
+                vpiActual: Parameter name:W
+              Constant start:24:11 end:24:12:
+                vpiParent: Operation
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "4"
+                vpiValue: 4
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: test #(.W(8))
+                  vpiActual: IntTypespec
+          vpiStmt GenBlock name:g_check start:24:14 end:26:6:
+            vpiParent: GenIf
+            vpiName Identifier name:g_check start:24:22 end:24:29:
+            vpiFullName: test #(.W(8)).g_check
+            vpiStmt (1 items):
+              SysTaskCall name:$info start:25:5 end:25:26:
+                vpiParent: GenBlock name:g_check
+                vpiName Identifier name:$info start:25:6 end:25:10:
+                vpiTaskFunc: Task name:$info
+                vpiArgument (2 items):
+                  NamedArgument start:25:11 end:25:21:
+                    vpiParent: SysTaskCall name:$info
+                    vpiHighConn Constant start:25:11 end:25:21:
+                      vpiParent: NamedArgument
+                      vpiConstType: string (6)
+                      vpiSize: 64
+                      vpiDecompile: "\"W is %0d\""
+                      vpiValue: W is %0d
+                      vpiTypespec RefTypespec:
+                        vpiParent: Constant
+                        vpiFullName: test #(.W(8)).g_check
+                        vpiActual: StringTypespec
+                  NamedArgument start:25:23 end:25:24:
+                    vpiParent: SysTaskCall name:$info
+                    vpiHighConn RefObj name:W start:25:23 end:25:24:
+                      vpiParent: NamedArgument
+                      vpiName: W
+                      vpiFullName: test #(.W(8)).g_check.W
+                      vpiActual: Parameter name:W
   vpiTypespec (9 items):
     ProgramTypespec name:test:
       vpiParent: Design name:unnamed
@@ -166,7 +218,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
+[  ERROR] : 0
 [WARNING] : 1
 [   NOTE] : 1
 ********************************************************************************
@@ -182,25 +234,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_elab_severity_task/mounts.json
 
 
-{'result': {'coverage': 69.79,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.3--program_elab_severity_task.sv': {'post_len': 29,
+            'files': {'$Output/lib/work/24.3--program_elab_severity_task.sv': {'post_len': 0,
                                                                                'pre_len': 96}},
-            'post_len': 29,
+            'post_len': 0,
             'pre_len': 96,
             'test_name': 'Google/chapter-24/24.3--program_elab_severity_task'}}
 
 +------------------------------------------------------+----------+-----------+
 | INPUT                                                |   PRELEN |   POSTLEN |
 +======================================================+==========+===========+
-| $Output/lib/work/24.3--program_elab_severity_task.sv |       96 |        29 |
+| $Output/lib/work/24.3--program_elab_severity_task.sv |       96 |         0 |
 +======================================================+==========+===========+
-|                                                      |       96 |        29 |
+|                                                      |       96 |         0 |
 +------------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 69.79
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -210,8 +262,12 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_elab_severity_tas
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
+Constant                            17      17       1         1
+Operation                            1       0       0         1
+RefObj                               3       2       0         1
+RefTypespec                        645     645       1         1
 ----------------------------------------------------------------
-Others                            1961    1961       0         0
+Others                            1309    1309       0         0
 ----------------------------------------------------------------
-                                  1961    1961       0         0
+                                  1975    1973       2         4
 ===================== END REDUCTION RESULT =====================

@@ -63,7 +63,6 @@ AST_DEBUG_END
 [WRN:CP5815] $Source01/24.3--program_err_generate_module_instance.sv:27:9: Using programs is discouraged "test", programs are obsoleted by UVM.
 [INF:CP5836] $Source01/24.3--program_err_generate_module_instance.sv:28:18: Compile generate block "g_one".
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 9 weak node(s).
 [NTE:EL6904] $Source01/24.3--program_err_generate_module_instance.sv:27:1: Top level module "test".
 ====== HLDB =======
 Design name:unnamed:
@@ -98,6 +97,34 @@ Design name:unnamed:
         vpiActual: Library name:work
       vpiCell: test
       vpiUnit: Unit
+      vpiGenStmt (1 items):
+        GenIf start:28:3 end:30:6:
+          vpiParent: Program name:test
+          vpiCondition Constant start:28:7 end:28:8:
+            vpiParent: GenIf
+            vpiConstType: int (7)
+            vpiSize: 32
+            vpiDecompile: "1"
+            vpiValue: 1
+            vpiTypespec RefTypespec:
+              vpiParent: Constant
+              vpiFullName: test
+              vpiActual: IntTypespec
+          vpiStmt GenBlock name:g_one start:28:10 end:30:6:
+            vpiParent: GenIf
+            vpiName Identifier name:g_one start:28:18 end:28:23:
+            vpiFullName: test.g_one
+            vpiTypespec (1 items):
+              ModuleTypespec name:leaf:
+            vpiStmt (1 items):
+              RefInstance name:u_leaf start:29:10 end:29:16:
+                vpiParent: GenBlock name:g_one
+                vpiName: u_leaf
+                vpiTypespec RefTypespec name:leaf start:29:5 end:29:9:
+                  vpiParent: RefInstance name:u_leaf
+                  vpiName: leaf
+                  vpiFullName: test.g_one.u_leaf.leaf
+                  vpiActual: ModuleTypespec name:leaf
   vpiAllModules (1 items):
     Module name:leaf file:$Source01/24.3--program_err_generate_module_instance.sv start:24:1 end:25:10:
       vpiParent: Design name:unnamed
@@ -154,7 +181,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
+[  ERROR] : 0
 [WARNING] : 1
 [   NOTE] : 1
 ********************************************************************************
@@ -170,25 +197,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_generate_module_instance/mounts.json
 
 
-{'result': {'coverage': 78.05,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.3--program_err_generate_module_instance.sv': {'post_len': 18,
+            'files': {'$Output/lib/work/24.3--program_err_generate_module_instance.sv': {'post_len': 0,
                                                                                          'pre_len': 82}},
-            'post_len': 18,
+            'post_len': 0,
             'pre_len': 82,
             'test_name': 'Google/chapter-24/24.3--program_err_generate_module_instance'}}
 
 +----------------------------------------------------------------+----------+-----------+
 | INPUT                                                          |   PRELEN |   POSTLEN |
 +================================================================+==========+===========+
-| $Output/lib/work/24.3--program_err_generate_module_instance.sv |       82 |        18 |
+| $Output/lib/work/24.3--program_err_generate_module_instance.sv |       82 |         0 |
 +================================================================+==========+===========+
-|                                                                |       82 |        18 |
+|                                                                |       82 |         0 |
 +----------------------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 78.05
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -199,7 +226,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_generate_modu
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1962    1962       0         0
+Others                            1969    1969       0         0
 ----------------------------------------------------------------
-                                  1962    1962       0         0
+                                  1969    1969       0         0
 ===================== END REDUCTION RESULT =====================

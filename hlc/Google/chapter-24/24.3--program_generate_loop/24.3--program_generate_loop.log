@@ -97,7 +97,6 @@ AST_DEBUG_END
 [WRN:CP5815] $Source01/24.3--program_generate_loop.sv:23:9: Using programs is discouraged "test", programs are obsoleted by UVM.
 [INF:CP5836] $Source01/24.3--program_generate_loop.sv:25:42: Compile generate block "g_init".
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 19 weak node(s).
 [NTE:EL6904] $Source01/24.3--program_generate_loop.sv:23:1: Top level module "test".
 ====== HLDB =======
 Design name:unnamed:
@@ -168,6 +167,90 @@ Design name:unnamed:
         vpiActual: Library name:work
       vpiCell: test
       vpiUnit: Unit
+      vpiGenStmt (1 items):
+        GenFor start:25:3 end:27:6:
+          vpiParent: Program name:test
+          vpiFullName: test
+          vpiGenVar (1 items):
+            GenVar name:i start:25:15 end:25:16:
+              vpiParent: GenFor
+              vpiName: i
+              vpiFullName: test.i
+          vpiForInitStmt (1 items):
+            Assignment start:25:15 end:25:20:
+              vpiParent: GenFor
+              vpiOpType: assignment (96)
+              vpiLhs: GenVar name:i
+              vpiRhs Constant start:25:19 end:25:20:
+                vpiParent: Assignment
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "0"
+                vpiValue: 0
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: test
+                  vpiActual: IntTypespec
+          vpiForIncStmt (1 items):
+            Operation start:25:29 end:25:32:
+              vpiParent: GenFor
+              vpiOpType: post inc (64)
+              vpiOperand (1 items):
+                RefObj name:i start:25:29 end:25:30:
+                  vpiParent: Operation
+                  vpiName: i
+                  vpiFullName: test.i
+                  vpiActual: GenVar name:i
+          vpiCondition Operation start:25:22 end:25:27:
+            vpiParent: GenFor
+            vpiOpType: less than (20)
+            vpiOperand (2 items):
+              RefObj name:i start:25:22 end:25:23:
+                vpiParent: Operation
+                vpiName: i
+                vpiFullName: test.i
+                vpiActual: GenVar name:i
+              Constant start:25:26 end:25:27:
+                vpiParent: Operation
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "4"
+                vpiValue: 4
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: test
+                  vpiActual: IntTypespec
+          vpiStmt GenBlock name:g_init start:25:34 end:27:6:
+            vpiParent: GenFor
+            vpiName Identifier name:g_init start:25:42 end:25:48:
+            vpiFullName: test.g_init
+            vpiStmt (1 items):
+              Initial start:26:5 end:26:25:
+                vpiParent: GenBlock name:g_init
+                vpiStmt Assignment start:26:13 end:26:24:
+                  vpiParent: Initial
+                  vpiBlocking: true
+                  vpiOpType: assignment (96)
+                  vpiLhs BitSelect name:vals[i] start:26:13 end:26:20:
+                    vpiParent: Assignment
+                    vpiName: vals[i]
+                    vpiFullName: test.g_init.vals[i]
+                    vpiConstantSelect: true
+                    vpiPrefix RefObj name:vals start:26:13 end:26:17:
+                      vpiParent: BitSelect name:vals[i]
+                      vpiName: vals
+                      vpiFullName: test.g_init.vals
+                      vpiActual: Variable name:vals
+                    vpiIndex RefObj name:i start:26:18 end:26:19:
+                      vpiParent: BitSelect name:vals[i]
+                      vpiName: i
+                      vpiFullName: test.g_init.i
+                      vpiActual: GenVar name:i
+                  vpiRhs RefObj name:i start:26:23 end:26:24:
+                    vpiParent: Assignment
+                    vpiName: i
+                    vpiFullName: test.g_init.i
+                    vpiActual: GenVar name:i
   vpiTypespec (9 items):
     ProgramTypespec name:test:
       vpiParent: Design name:unnamed
@@ -199,7 +282,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
+[  ERROR] : 0
 [WARNING] : 1
 [   NOTE] : 1
 ********************************************************************************
@@ -215,25 +298,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_generate_loop/mounts.json
 
 
-{'result': {'coverage': 76.92,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.3--program_generate_loop.sv': {'post_len': 24,
+            'files': {'$Output/lib/work/24.3--program_generate_loop.sv': {'post_len': 0,
                                                                           'pre_len': 104}},
-            'post_len': 24,
+            'post_len': 0,
             'pre_len': 104,
             'test_name': 'Google/chapter-24/24.3--program_generate_loop'}}
 
 +-------------------------------------------------+----------+-----------+
 | INPUT                                           |   PRELEN |   POSTLEN |
 +=================================================+==========+===========+
-| $Output/lib/work/24.3--program_generate_loop.sv |      104 |        24 |
+| $Output/lib/work/24.3--program_generate_loop.sv |      104 |         0 |
 +=================================================+==========+===========+
-|                                                 |      104 |        24 |
+|                                                 |      104 |         0 |
 +-------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 76.92
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -243,12 +326,12 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_generate_loop/des
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
-Constant                            15      15       1         1
+Constant                            17      17       1         1
 LongIntTypespec                      1       2       1         0
-Operation                            1       0       0         1
-RefTypespec                        644     644       1         1
+Operation                            3       2       0         1
+RefTypespec                        646     646       1         1
 ----------------------------------------------------------------
-Others                            1304    1304       0         0
+Others                            1317    1317       0         0
 ----------------------------------------------------------------
-                                  1965    1965       3         3
+                                  1984    1984       3         3
 ===================== END REDUCTION RESULT =====================

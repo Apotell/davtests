@@ -1,3 +1,44 @@
+                            vpiFullName: ovm_pkg::ovm_object_string_pool #(.T(ovm_barrier))::do_print
+                            vpiActual: StringTypespec
+                    vpiPrefix RefObj name:printer start:322:5 end:322:12:
+                      vpiParent: MethodFuncCall name:print_array_header
+                      vpiName: printer
+                      vpiFullName: ovm_pkg::ovm_object_string_pool #(.T(ovm_barrier))::do_print::printer
+                      vpiActual: Variable name:printer
+                  IfStmt start:323:5 end:326:30:
+                    vpiParent: Begin
+                    vpiCondition MethodFuncCall name:first start:323:9 end:323:24:
+                      vpiParent: IfStmt
+                      vpiName Identifier name:first start:323:14 end:323:19:
+                      vpiTaskFunc: Function name:first
+                      vpiArgument (1 items):
+                        NamedArgument start:323:20 end:323:23:
+                          vpiParent: MethodFuncCall name:first
+                          vpiHighConn RefObj name:key start:323:20 end:323:23:
+                            vpiParent: NamedArgument
+                            vpiName: key
+                            vpiFullName: ovm_pkg::ovm_object_string_pool #(.T(ovm_barrier))::do_print::key
+                            vpiActual: Variable name:key
+                      vpiPrefix RefObj name:pool start:323:9 end:323:13:
+                        vpiParent: MethodFuncCall name:first
+                        vpiName: pool
+                        vpiFullName: ovm_pkg::ovm_object_string_pool #(.T(ovm_barrier))::do_print::pool
+                        vpiActual: Variable name:pool
+                    vpiStmt DoWhile start:324:7 end:326:30:
+                      vpiParent: IfStmt
+                      vpiCondition MethodFuncCall name:next start:326:14 end:326:28:
+                        vpiParent: DoWhile
+                        vpiName Identifier name:next start:326:19 end:326:23:
+                        vpiTaskFunc: Function name:next
+                        vpiArgument (1 items):
+                          NamedArgument start:326:24 end:326:27:
+                            vpiParent: MethodFuncCall name:next
+                            vpiHighConn RefObj name:key start:326:24 end:326:27:
+                              vpiParent: NamedArgument
+                              vpiName: key
+                              vpiFullName: ovm_pkg::ovm_object_string_pool #(.T(ovm_barrier))::do_print::key
+                              vpiActual: Variable name:key
+                        vpiPrefix RefObj name:pool start:326:14 end:326:18:
                           vpiParent: MethodFuncCall name:next
                           vpiName: pool
                           vpiFullName: ovm_pkg::ovm_object_string_pool #(.T(ovm_barrier))::do_print::pool
@@ -98,7 +139,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_object_string_pool #(T)
                 vpiFullName: ovm_pkg::ovm_object_string_pool #(.T(ovm_event))::this_type::ovm_object_string_pool #(T)
-                vpiActual: ClassTypespec name:ovm_object_string_pool #(.T(T))
+                vpiActual: ClassTypespec name:ovm_object_string_pool #(.T(ovm_event))
           vpiVariable (2 items):
             Variable name:m_global_pool start:244:30 end:244:43:
               vpiParent: ClassDefn name:ovm_object_string_pool #(.T(ovm_event))
@@ -146,7 +187,7 @@
                 vpiName: ovm_event
                 vpiFullName: ovm_pkg::ovm_object_string_pool #(.T(ovm_event))::T::ovm_event
                 vpiActual: ClassTypespec name:ovm_event
-          vpiTypespec (6 items):
+          vpiTypespec (7 items):
             ClassTypespec name:ovm_object:
             TypeParameter name:T:
             TypedefTypespec name:this_type start:243:3 end:243:49:
@@ -156,7 +197,8 @@
               vpiTypedef: Typedef name:this_type
             ClassTypespec name:ovm_object_string_pool:
             ClassTypespec name:ovm_pool #(.KEY(string), .T(T)):
-            ClassTypespec name:ovm_object_string_pool #(.T(T)):
+            ClassTypespec name:ovm_object_string_pool #(.T(ovm_event)):
+            ClassTypespec name:ovm_event:
           vpiDefName: ovm_object_string_pool
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -898,10 +940,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::build_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:build_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: build_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -1227,10 +1270,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::connect_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:connect_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: connect_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -1556,10 +1600,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::end_of_elaboration_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:end_of_elaboration_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: end_of_elaboration_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -1885,10 +1930,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::start_of_simulation_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:start_of_simulation_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: start_of_simulation_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -2214,10 +2260,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::run_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:run_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: run_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -2539,10 +2586,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::extract_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:extract_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: extract_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -2868,10 +2916,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::check_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:check_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: check_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -3197,10 +3246,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::report_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:report_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: report_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -3526,10 +3576,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::post_new_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:post_new_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: post_new_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -3855,10 +3906,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::export_connections_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:export_connections_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: export_connections_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -4184,10 +4236,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::import_connections_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:import_connections_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: import_connections_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -4513,10 +4566,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::pre_run_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:pre_run_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: pre_run_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -4842,10 +4896,11 @@
                 vpiName: ovm_component
                 vpiFullName: ovm_pkg::configure_phase #(.PARENT(ovm_component))::PARENT::ovm_component
                 vpiActual: ClassTypespec name:ovm_component
-          vpiTypespec (3 items):
+          vpiTypespec (4 items):
             TypeParameter name:PARENT:
             ClassTypespec name:ovm_phase:
             ClassTypespec name:configure_phase:
+            ClassTypespec name:ovm_component:
           vpiDefName: configure_phase
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -9577,7 +9632,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_object_registry #(T, Tname)
                 vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_objection), .Tname("ovm_objection"))::this_type::ovm_object_registry #(T, Tname)
-                vpiActual: ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname))
+                vpiActual: ClassTypespec name:ovm_object_registry #(.T(ovm_objection), .Tname(Tname))
           vpiVariable (2 items):
             Variable name:type_name start:188:23 end:188:32:
               vpiParent: "ClassDefn name:ovm_object_registry #(.T(ovm_objection), .Tname(\"ovm_objection\"))"
@@ -9638,7 +9693,7 @@
                   vpiParent: Constant
                   vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_objection), .Tname("ovm_objection"))::Tname
                   vpiActual: StringTypespec
-          vpiTypespec (5 items):
+          vpiTypespec (6 items):
             ClassTypespec name:ovm_object:
             TypeParameter name:T:
             ClassTypespec name:ovm_object_wrapper:
@@ -9647,7 +9702,8 @@
               vpiName Identifier name:this_type start:171:42 end:171:51:
               vpiTypedefKind: class (1)
               vpiTypedef: Typedef name:this_type
-            ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname)):
+            ClassTypespec name:ovm_object_registry #(.T(ovm_objection), .Tname(Tname)):
+            ClassTypespec name:ovm_objection:
           vpiDefName: ovm_object_registry
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -10722,7 +10778,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_object_registry #(T, Tname)
                 vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_test_done_objection), .Tname("ovm_test_done"))::this_type::ovm_object_registry #(T, Tname)
-                vpiActual: ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname))
+                vpiActual: ClassTypespec name:ovm_object_registry #(.T(ovm_test_done_objection), .Tname(Tname))
           vpiVariable (2 items):
             Variable name:type_name start:188:23 end:188:32:
               vpiParent: "ClassDefn name:ovm_object_registry #(.T(ovm_test_done_objection), .Tname(\"ovm_test_done\"))"
@@ -10783,7 +10839,7 @@
                   vpiParent: Constant
                   vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_test_done_objection), .Tname("ovm_test_done"))::Tname
                   vpiActual: StringTypespec
-          vpiTypespec (5 items):
+          vpiTypespec (6 items):
             ClassTypespec name:ovm_object:
             TypeParameter name:T:
             ClassTypespec name:ovm_object_wrapper:
@@ -10792,7 +10848,8 @@
               vpiName Identifier name:this_type start:171:42 end:171:51:
               vpiTypedefKind: class (1)
               vpiTypedef: Typedef name:this_type
-            ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname)):
+            ClassTypespec name:ovm_object_registry #(.T(ovm_test_done_objection), .Tname(Tname)):
+            ClassTypespec name:ovm_test_done_objection:
           vpiDefName: ovm_object_registry
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -36517,7 +36574,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_object_registry #(T, Tname)
                 vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_sequence_item), .Tname("ovm_sequence_item"))::this_type::ovm_object_registry #(T, Tname)
-                vpiActual: ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname))
+                vpiActual: ClassTypespec name:ovm_object_registry #(.T(ovm_sequence_item), .Tname(Tname))
           vpiVariable (2 items):
             Variable name:type_name start:188:23 end:188:32:
               vpiParent: "ClassDefn name:ovm_object_registry #(.T(ovm_sequence_item), .Tname(\"ovm_sequence_item\"))"
@@ -36578,7 +36635,7 @@
                   vpiParent: Constant
                   vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_sequence_item), .Tname("ovm_sequence_item"))::Tname
                   vpiActual: StringTypespec
-          vpiTypespec (5 items):
+          vpiTypespec (6 items):
             ClassTypespec name:ovm_object:
             TypeParameter name:T:
             ClassTypespec name:ovm_object_wrapper:
@@ -36587,7 +36644,8 @@
               vpiName Identifier name:this_type start:171:42 end:171:51:
               vpiTypedefKind: class (1)
               vpiTypedef: Typedef name:this_type
-            ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname)):
+            ClassTypespec name:ovm_object_registry #(.T(ovm_sequence_item), .Tname(Tname)):
+            ClassTypespec name:ovm_sequence_item:
           vpiDefName: ovm_object_registry
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -39838,7 +39896,7 @@
                 vpiName: ovm_sequence_item
                 vpiFullName: ovm_pkg::ovm_seq_item_pull_port #(.REQ(ovm_sequence_item), .RSP(ovm_sequence_item))::RSP::ovm_sequence_item
                 vpiActual: ClassTypespec name:ovm_sequence_item
-          vpiTypespec (6 items):
+          vpiTypespec (7 items):
             TypeParameter name:REQ:
             TypeParameter name:RSP:
             ClassTypespec name:ovm_seq_item_pull_port:
@@ -39847,6 +39905,7 @@
               vpiScalar: true
             ClassTypespec name:sqr_if_base #(.T1(REQ), .T2(RSP)):
             ClassTypespec name:ovm_port_base #(.IF(sqr_if_base #(.T1(REQ), .T2(RSP)))):
+            ClassTypespec name:ovm_sequence_item:
           vpiDefName: ovm_seq_item_pull_port
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -41859,7 +41918,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_component_registry #(T, Tname)
                 vpiFullName: ovm_pkg::ovm_component_registry #(.T(ovm_seq_prod_if), .Tname("ovm_seq_prod_if"))::this_type::ovm_component_registry #(T, Tname)
-                vpiActual: ClassTypespec name:ovm_component_registry #(.T(T), .Tname(Tname))
+                vpiActual: ClassTypespec name:ovm_component_registry #(.T(ovm_seq_prod_if), .Tname(Tname))
           vpiVariable (2 items):
             Variable name:type_name start:58:23 end:58:32:
               vpiParent: "ClassDefn name:ovm_component_registry #(.T(ovm_seq_prod_if), .Tname(\"ovm_seq_prod_if\"))"
@@ -41920,7 +41979,7 @@
                   vpiParent: Constant
                   vpiFullName: ovm_pkg::ovm_component_registry #(.T(ovm_seq_prod_if), .Tname("ovm_seq_prod_if"))::Tname
                   vpiActual: StringTypespec
-          vpiTypespec (5 items):
+          vpiTypespec (6 items):
             ClassTypespec name:ovm_component:
             TypeParameter name:T:
             ClassTypespec name:ovm_object_wrapper:
@@ -41929,7 +41988,8 @@
               vpiName Identifier name:this_type start:40:45 end:40:54:
               vpiTypedefKind: class (1)
               vpiTypedef: Typedef name:this_type
-            ClassTypespec name:ovm_component_registry #(.T(T), .Tname(Tname)):
+            ClassTypespec name:ovm_component_registry #(.T(ovm_seq_prod_if), .Tname(Tname)):
+            ClassTypespec name:ovm_seq_prod_if:
           vpiDefName: ovm_component_registry
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -42987,7 +43047,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_component_registry #(T, Tname)
                 vpiFullName: ovm_pkg::ovm_component_registry #(.T(ovm_seq_cons_if), .Tname("ovm_seq_cons_if"))::this_type::ovm_component_registry #(T, Tname)
-                vpiActual: ClassTypespec name:ovm_component_registry #(.T(T), .Tname(Tname))
+                vpiActual: ClassTypespec name:ovm_component_registry #(.T(ovm_seq_cons_if), .Tname(Tname))
           vpiVariable (2 items):
             Variable name:type_name start:58:23 end:58:32:
               vpiParent: "ClassDefn name:ovm_component_registry #(.T(ovm_seq_cons_if), .Tname(\"ovm_seq_cons_if\"))"
@@ -43048,7 +43108,7 @@
                   vpiParent: Constant
                   vpiFullName: ovm_pkg::ovm_component_registry #(.T(ovm_seq_cons_if), .Tname("ovm_seq_cons_if"))::Tname
                   vpiActual: StringTypespec
-          vpiTypespec (5 items):
+          vpiTypespec (6 items):
             ClassTypespec name:ovm_component:
             TypeParameter name:T:
             ClassTypespec name:ovm_object_wrapper:
@@ -43057,7 +43117,8 @@
               vpiName Identifier name:this_type start:40:45 end:40:54:
               vpiTypedefKind: class (1)
               vpiTypedef: Typedef name:this_type
-            ClassTypespec name:ovm_component_registry #(.T(T), .Tname(Tname)):
+            ClassTypespec name:ovm_component_registry #(.T(ovm_seq_cons_if), .Tname(Tname)):
+            ClassTypespec name:ovm_seq_cons_if:
           vpiDefName: ovm_component_registry
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -44438,7 +44499,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_object_registry #(T, Tname)
                 vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_random_sequence), .Tname("ovm_random_sequence"))::this_type::ovm_object_registry #(T, Tname)
-                vpiActual: ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname))
+                vpiActual: ClassTypespec name:ovm_object_registry #(.T(ovm_random_sequence), .Tname(Tname))
           vpiVariable (2 items):
             Variable name:type_name start:188:23 end:188:32:
               vpiParent: "ClassDefn name:ovm_object_registry #(.T(ovm_random_sequence), .Tname(\"ovm_random_sequence\"))"
@@ -44499,7 +44560,7 @@
                   vpiParent: Constant
                   vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_random_sequence), .Tname("ovm_random_sequence"))::Tname
                   vpiActual: StringTypespec
-          vpiTypespec (5 items):
+          vpiTypespec (6 items):
             ClassTypespec name:ovm_object:
             TypeParameter name:T:
             ClassTypespec name:ovm_object_wrapper:
@@ -44508,7 +44569,8 @@
               vpiName Identifier name:this_type start:171:42 end:171:51:
               vpiTypedefKind: class (1)
               vpiTypedef: Typedef name:this_type
-            ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname)):
+            ClassTypespec name:ovm_object_registry #(.T(ovm_random_sequence), .Tname(Tname)):
+            ClassTypespec name:ovm_random_sequence:
           vpiDefName: ovm_object_registry
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -45583,7 +45645,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_object_registry #(T, Tname)
                 vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_exhaustive_sequence), .Tname("ovm_exhaustive_sequence"))::this_type::ovm_object_registry #(T, Tname)
-                vpiActual: ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname))
+                vpiActual: ClassTypespec name:ovm_object_registry #(.T(ovm_exhaustive_sequence), .Tname(Tname))
           vpiVariable (2 items):
             Variable name:type_name start:188:23 end:188:32:
               vpiParent: "ClassDefn name:ovm_object_registry #(.T(ovm_exhaustive_sequence), .Tname(\"ovm_exhaustive_sequence\"))"
@@ -45644,7 +45706,7 @@
                   vpiParent: Constant
                   vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_exhaustive_sequence), .Tname("ovm_exhaustive_sequence"))::Tname
                   vpiActual: StringTypespec
-          vpiTypespec (5 items):
+          vpiTypespec (6 items):
             ClassTypespec name:ovm_object:
             TypeParameter name:T:
             ClassTypespec name:ovm_object_wrapper:
@@ -45653,7 +45715,8 @@
               vpiName Identifier name:this_type start:171:42 end:171:51:
               vpiTypedefKind: class (1)
               vpiTypedef: Typedef name:this_type
-            ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname)):
+            ClassTypespec name:ovm_object_registry #(.T(ovm_exhaustive_sequence), .Tname(Tname)):
+            ClassTypespec name:ovm_exhaustive_sequence:
           vpiDefName: ovm_object_registry
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -46728,7 +46791,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_object_registry #(T, Tname)
                 vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_simple_sequence), .Tname("ovm_simple_sequence"))::this_type::ovm_object_registry #(T, Tname)
-                vpiActual: ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname))
+                vpiActual: ClassTypespec name:ovm_object_registry #(.T(ovm_simple_sequence), .Tname(Tname))
           vpiVariable (2 items):
             Variable name:type_name start:188:23 end:188:32:
               vpiParent: "ClassDefn name:ovm_object_registry #(.T(ovm_simple_sequence), .Tname(\"ovm_simple_sequence\"))"
@@ -46789,7 +46852,7 @@
                   vpiParent: Constant
                   vpiFullName: ovm_pkg::ovm_object_registry #(.T(ovm_simple_sequence), .Tname("ovm_simple_sequence"))::Tname
                   vpiActual: StringTypespec
-          vpiTypespec (5 items):
+          vpiTypespec (6 items):
             ClassTypespec name:ovm_object:
             TypeParameter name:T:
             ClassTypespec name:ovm_object_wrapper:
@@ -46798,7 +46861,8 @@
               vpiName Identifier name:this_type start:171:42 end:171:51:
               vpiTypedefKind: class (1)
               vpiTypedef: Typedef name:this_type
-            ClassTypespec name:ovm_object_registry #(.T(T), .Tname(Tname)):
+            ClassTypespec name:ovm_object_registry #(.T(ovm_simple_sequence), .Tname(Tname)):
+            ClassTypespec name:ovm_simple_sequence:
           vpiDefName: ovm_object_registry
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -58899,7 +58963,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_pool #(KEY, T)
                 vpiFullName: ovm_pkg::ovm_pool #(.KEY(string), .T(ovm_barrier))::this_type::ovm_pool #(KEY, T)
-                vpiActual: ClassTypespec name:ovm_pool #(.KEY(string), .T(T))
+                vpiActual: ClassTypespec name:ovm_pool #(.KEY(string), .T(ovm_barrier))
           vpiVariable (3 items):
             Variable name:type_name start:33:23 end:33:32:
               vpiParent: ClassDefn name:ovm_pool #(.KEY(string), .T(ovm_barrier))
@@ -58987,7 +59051,7 @@
                 vpiFullName: ovm_pkg::ovm_pool #(.KEY(string), .T(ovm_barrier))::T
                 vpiActual: TypeParameter name:T
             ClassTypespec name:ovm_pool:
-            ClassTypespec name:ovm_pool #(.KEY(string), .T(T)):
+            ClassTypespec name:ovm_pool #(.KEY(string), .T(ovm_barrier)):
           vpiDefName: ovm_pool
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -60532,7 +60596,7 @@
                 vpiParent: Typedef name:this_type
                 vpiName: ovm_pool #(KEY, T)
                 vpiFullName: ovm_pkg::ovm_pool #(.KEY(string), .T(ovm_event))::this_type::ovm_pool #(KEY, T)
-                vpiActual: ClassTypespec name:ovm_pool #(.KEY(string), .T(T))
+                vpiActual: ClassTypespec name:ovm_pool #(.KEY(string), .T(ovm_event))
           vpiVariable (3 items):
             Variable name:type_name start:33:23 end:33:32:
               vpiParent: ClassDefn name:ovm_pool #(.KEY(string), .T(ovm_event))
@@ -60620,7 +60684,7 @@
                 vpiFullName: ovm_pkg::ovm_pool #(.KEY(string), .T(ovm_event))::T
                 vpiActual: TypeParameter name:T
             ClassTypespec name:ovm_pool:
-            ClassTypespec name:ovm_pool #(.KEY(string), .T(T)):
+            ClassTypespec name:ovm_pool #(.KEY(string), .T(ovm_event)):
           vpiDefName: ovm_pool
           vpiAutomatic: true
           vpiClassType: userdefined class (3)
@@ -142659,10 +142723,10 @@ Identifier                       99107   99084       0        23
 NamedArgument                     7930    7899       0        31
 Operation                         4554    3716       0       838
 RefObj                           19623   19382       0       241
-RefTypespec                      23000   22499     433       934
+RefTypespec                      23004   22503     433       934
 SysFuncCall                        317     302       0        15
 ----------------------------------------------------------------
-Others                           36595   36595       0         0
+Others                           36597   36597       0         0
 ----------------------------------------------------------------
-                                199600  197503     921      3018
+                                199606  197509     921      3018
 ===================== END REDUCTION RESULT =====================

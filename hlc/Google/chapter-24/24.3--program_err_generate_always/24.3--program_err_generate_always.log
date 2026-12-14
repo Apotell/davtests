@@ -115,7 +115,6 @@ AST_DEBUG_END
 [WRN:CP5815] $Source01/24.3--program_err_generate_always.sv:24:9: Using programs is discouraged "test", programs are obsoleted by UVM.
 [INF:CP5836] $Source01/24.3--program_err_generate_always.sv:26:42: Compile generate block "g_loop".
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 21 weak node(s).
 [NTE:EL6904] $Source01/24.3--program_err_generate_always.sv:24:1: Top level module "test".
 ====== HLDB =======
 Design name:unnamed:
@@ -225,6 +224,97 @@ Design name:unnamed:
             vpiParent: IODecl name:clk
             vpiFullName: test.clk
             vpiActual: LogicTypespec
+      vpiGenStmt (1 items):
+        GenFor start:26:3 end:28:6:
+          vpiParent: Program name:test
+          vpiFullName: test
+          vpiGenVar (1 items):
+            GenVar name:i start:26:15 end:26:16:
+              vpiParent: GenFor
+              vpiName: i
+              vpiFullName: test.i
+          vpiForInitStmt (1 items):
+            Assignment start:26:15 end:26:20:
+              vpiParent: GenFor
+              vpiOpType: assignment (96)
+              vpiLhs: GenVar name:i
+              vpiRhs Constant start:26:19 end:26:20:
+                vpiParent: Assignment
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "0"
+                vpiValue: 0
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: test
+                  vpiActual: IntTypespec
+          vpiForIncStmt (1 items):
+            Operation start:26:29 end:26:32:
+              vpiParent: GenFor
+              vpiOpType: post inc (64)
+              vpiOperand (1 items):
+                RefObj name:i start:26:29 end:26:30:
+                  vpiParent: Operation
+                  vpiName: i
+                  vpiFullName: test.i
+                  vpiActual: GenVar name:i
+          vpiCondition Operation start:26:22 end:26:27:
+            vpiParent: GenFor
+            vpiOpType: less than (20)
+            vpiOperand (2 items):
+              RefObj name:i start:26:22 end:26:23:
+                vpiParent: Operation
+                vpiName: i
+                vpiFullName: test.i
+                vpiActual: GenVar name:i
+              Constant start:26:26 end:26:27:
+                vpiParent: Operation
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "2"
+                vpiValue: 2
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: test
+                  vpiActual: IntTypespec
+          vpiStmt GenBlock name:g_loop start:26:34 end:28:6:
+            vpiParent: GenFor
+            vpiName Identifier name:g_loop start:26:42 end:26:48:
+            vpiFullName: test.g_loop
+            vpiStmt (1 items):
+              Always start:27:5 end:27:38:
+                vpiParent: GenBlock name:g_loop
+                vpiStmt EventControl start:27:12 end:27:38:
+                  vpiParent: Always
+                  vpiCondition Operation start:27:14 end:27:25:
+                    vpiParent: EventControl
+                    vpiOpType: posedge (39)
+                    vpiOperand (1 items):
+                      RefObj name:clk start:27:22 end:27:25:
+                        vpiParent: Operation
+                        vpiName: clk
+                        vpiFullName: test.g_loop.clk
+                        vpiActual: Net name:clk
+                  vpiStmt Operation start:27:27 end:27:37:
+                    vpiParent: EventControl
+                    vpiOpType: post inc (64)
+                    vpiOperand (1 items):
+                      BitSelect name:count[i] start:27:27 end:27:35:
+                        vpiParent: Operation
+                        vpiName: count[i]
+                        vpiFullName: test.g_loop.count[i]
+                        vpiConstantSelect: true
+                        vpiPrefix RefObj name:count start:27:27 end:27:32:
+                          vpiParent: BitSelect name:count[i]
+                          vpiName: count
+                          vpiFullName: test.g_loop.count
+                          vpiActual: Variable name:count
+                        vpiIndex RefObj name:i start:27:33 end:27:34:
+                          vpiParent: BitSelect name:count[i]
+                          vpiName: i
+                          vpiFullName: test.g_loop.i
+                          vpiActual: GenVar name:i
+                vpiAlwaysType: always (1)
   vpiTypespec (9 items):
     ProgramTypespec name:test:
       vpiParent: Design name:unnamed
@@ -256,7 +346,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
+[  ERROR] : 0
 [WARNING] : 1
 [   NOTE] : 1
 ********************************************************************************
@@ -272,25 +362,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_generate_always/mounts.json
 
 
-{'result': {'coverage': 80.15,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.3--program_err_generate_always.sv': {'post_len': 27,
+            'files': {'$Output/lib/work/24.3--program_err_generate_always.sv': {'post_len': 0,
                                                                                 'pre_len': 136}},
-            'post_len': 27,
+            'post_len': 0,
             'pre_len': 136,
             'test_name': 'Google/chapter-24/24.3--program_err_generate_always'}}
 
 +-------------------------------------------------------+----------+-----------+
 | INPUT                                                 |   PRELEN |   POSTLEN |
 +=======================================================+==========+===========+
-| $Output/lib/work/24.3--program_err_generate_always.sv |      136 |        27 |
+| $Output/lib/work/24.3--program_err_generate_always.sv |      136 |         0 |
 +=======================================================+==========+===========+
-|                                                       |      136 |        27 |
+|                                                       |      136 |         0 |
 +-------------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 80.15
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -300,12 +390,12 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_err_generate_alwa
 ==================== BEGIN REDUCTION RESULT ====================
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
-Constant                            15      15       1         1
+Constant                            17      17       1         1
 LongIntTypespec                      1       2       1         0
-Operation                            1       0       0         1
-RefTypespec                        647     647       1         1
+Operation                            5       4       0         1
+RefTypespec                        649     649       1         1
 ----------------------------------------------------------------
-Others                            1309    1309       0         0
+Others                            1322    1322       0         0
 ----------------------------------------------------------------
-                                  1973    1973       3         3
+                                  1994    1994       3         3
 ===================== END REDUCTION RESULT =====================

@@ -102,7 +102,6 @@ AST_DEBUG_END
 [INF:CP5836] $Source01/24.3--program_generate_if.sv:24:24: Compile generate block "g_verbose".
 [INF:CP5836] $Source01/24.3--program_generate_if.sv:26:20: Compile generate block "g_quiet".
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 18 weak node(s).
 [NTE:EL6904] $Source01/24.3--program_generate_if.sv:23:1: Top level module "test".
 ====== HLDB =======
 Design name:unnamed:
@@ -160,6 +159,62 @@ Design name:unnamed:
         vpiActual: Library name:work
       vpiCell: test
       vpiUnit: Unit
+      vpiGenStmt (1 items):
+        GenIfElse start:24:3 end:28:6:
+          vpiParent: Program name:test #(.VERBOSE(1))
+          vpiCondition RefObj name:VERBOSE start:24:7 end:24:14:
+            vpiParent: GenIfElse
+            vpiName: VERBOSE
+            vpiFullName: test #(.VERBOSE(1)).VERBOSE
+            vpiActual: Parameter name:VERBOSE
+          vpiStmt GenBlock name:g_verbose start:24:16 end:26:6:
+            vpiParent: GenIfElse
+            vpiName Identifier name:g_verbose start:24:24 end:24:33:
+            vpiFullName: test #(.VERBOSE(1)).g_verbose
+            vpiStmt (1 items):
+              Initial start:25:5 end:25:33:
+                vpiParent: GenBlock name:g_verbose
+                vpiStmt SysTaskCall name:$display start:25:13 end:25:32:
+                  vpiParent: Initial
+                  vpiName Identifier name:$display start:25:13 end:25:21:
+                  vpiTaskFunc: Task name:$display
+                  vpiArgument (1 items):
+                    NamedArgument start:25:22 end:25:31:
+                      vpiParent: SysTaskCall name:$display
+                      vpiHighConn Constant start:25:22 end:25:31:
+                        vpiParent: NamedArgument
+                        vpiConstType: string (6)
+                        vpiSize: 56
+                        vpiDecompile: "\"verbose\""
+                        vpiValue: verbose
+                        vpiTypespec RefTypespec:
+                          vpiParent: Constant
+                          vpiFullName: test #(.VERBOSE(1)).g_verbose
+                          vpiActual: StringTypespec
+          vpiElseStmt GenBlock name:g_quiet start:26:12 end:28:6:
+            vpiParent: GenIfElse
+            vpiName Identifier name:g_quiet start:26:20 end:26:27:
+            vpiFullName: test #(.VERBOSE(1)).g_quiet
+            vpiStmt (1 items):
+              Initial start:27:5 end:27:31:
+                vpiParent: GenBlock name:g_quiet
+                vpiStmt SysTaskCall name:$display start:27:13 end:27:30:
+                  vpiParent: Initial
+                  vpiName Identifier name:$display start:27:13 end:27:21:
+                  vpiTaskFunc: Task name:$display
+                  vpiArgument (1 items):
+                    NamedArgument start:27:22 end:27:29:
+                      vpiParent: SysTaskCall name:$display
+                      vpiHighConn Constant start:27:22 end:27:29:
+                        vpiParent: NamedArgument
+                        vpiConstType: string (6)
+                        vpiSize: 40
+                        vpiDecompile: "\"quiet\""
+                        vpiValue: quiet
+                        vpiTypespec RefTypespec:
+                          vpiParent: Constant
+                          vpiFullName: test #(.VERBOSE(1)).g_quiet
+                          vpiActual: StringTypespec
   vpiTypespec (9 items):
     ProgramTypespec name:test:
       vpiParent: Design name:unnamed
@@ -191,7 +246,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
+[  ERROR] : 0
 [WARNING] : 1
 [   NOTE] : 1
 ********************************************************************************
@@ -207,25 +262,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_generate_if/mounts.json
 
 
-{'result': {'coverage': 64.42,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.3--program_generate_if.sv': {'post_len': 58,
+            'files': {'$Output/lib/work/24.3--program_generate_if.sv': {'post_len': 0,
                                                                         'pre_len': 163}},
-            'post_len': 58,
+            'post_len': 0,
             'pre_len': 163,
             'test_name': 'Google/chapter-24/24.3--program_generate_if'}}
 
 +-----------------------------------------------+----------+-----------+
 | INPUT                                         |   PRELEN |   POSTLEN |
 +===============================================+==========+===========+
-| $Output/lib/work/24.3--program_generate_if.sv |      163 |        58 |
+| $Output/lib/work/24.3--program_generate_if.sv |      163 |         0 |
 +===============================================+==========+===========+
-|                                               |      163 |        58 |
+|                                               |      163 |         0 |
 +-----------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 64.42
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -236,7 +291,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_generate_if/desig
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1962    1962       0         0
+Others                            1980    1980       0         0
 ----------------------------------------------------------------
-                                  1962    1962       0         0
+                                  1980    1980       0         0
 ===================== END REDUCTION RESULT =====================

@@ -78,7 +78,6 @@ AST_DEBUG_END
 [WRN:CP5815] $Source01/24.3--program_generate_region.sv:23:9: Using programs is discouraged "test", programs are obsoleted by UVM.
 [INF:CP5836] $Source01/24.3--program_generate_region.sv:26:20: Compile generate block "g_one".
 [INF:CM5028] Using global timescale: "1ns/1ns".
-[ERR:DV8513] Found 11 weak node(s).
 [NTE:EL6904] $Source01/24.3--program_generate_region.sv:23:1: Top level module "test".
 ====== HLDB =======
 Design name:unnamed:
@@ -124,6 +123,48 @@ Design name:unnamed:
         vpiActual: Library name:work
       vpiCell: test
       vpiUnit: Unit
+      vpiGenStmt (1 items):
+        GenRegion start:25:3 end:29:14:
+          vpiParent: Program name:test
+          vpiStmt (1 items):
+            GenIf start:26:5 end:28:8:
+              vpiParent: GenRegion
+              vpiCondition Constant start:26:9 end:26:10:
+                vpiParent: GenIf
+                vpiConstType: int (7)
+                vpiSize: 32
+                vpiDecompile: "1"
+                vpiValue: 1
+                vpiTypespec RefTypespec:
+                  vpiParent: Constant
+                  vpiFullName: test
+                  vpiActual: IntTypespec
+              vpiStmt GenBlock name:g_one start:26:12 end:28:8:
+                vpiParent: GenIf
+                vpiName Identifier name:g_one start:26:20 end:26:25:
+                vpiFullName: test.g_one
+                vpiStmt (1 items):
+                  Initial start:27:7 end:27:25:
+                    vpiParent: GenBlock name:g_one
+                    vpiStmt Assignment start:27:15 end:27:24:
+                      vpiParent: Initial
+                      vpiBlocking: true
+                      vpiOpType: assignment (96)
+                      vpiLhs RefObj name:count start:27:15 end:27:20:
+                        vpiParent: Assignment
+                        vpiName: count
+                        vpiFullName: test.g_one.count
+                        vpiActual: Variable name:count
+                      vpiRhs Constant start:27:23 end:27:24:
+                        vpiParent: Assignment
+                        vpiConstType: int (7)
+                        vpiSize: 32
+                        vpiDecompile: "1"
+                        vpiValue: 1
+                        vpiTypespec RefTypespec:
+                          vpiParent: Constant
+                          vpiFullName: test.g_one
+                          vpiActual: IntTypespec
   vpiTypespec (9 items):
     ProgramTypespec name:test:
       vpiParent: Design name:unnamed
@@ -155,7 +196,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 1
+[  ERROR] : 0
 [WARNING] : 1
 [   NOTE] : 1
 ********************************************************************************
@@ -171,25 +212,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_generate_region/mounts.json
 
 
-{'result': {'coverage': 84.95,
+{'result': {'coverage': 100.0,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/24.3--program_generate_region.sv': {'post_len': 14,
+            'files': {'$Output/lib/work/24.3--program_generate_region.sv': {'post_len': 0,
                                                                             'pre_len': 93}},
-            'post_len': 14,
+            'post_len': 0,
             'pre_len': 93,
             'test_name': 'Google/chapter-24/24.3--program_generate_region'}}
 
 +---------------------------------------------------+----------+-----------+
 | INPUT                                             |   PRELEN |   POSTLEN |
 +===================================================+==========+===========+
-| $Output/lib/work/24.3--program_generate_region.sv |       93 |        14 |
+| $Output/lib/work/24.3--program_generate_region.sv |       93 |         0 |
 +===================================================+==========+===========+
-|                                                   |       93 |        14 |
+|                                                   |       93 |         0 |
 +---------------------------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 84.95
+[COVERAGE] : 100.0
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -200,7 +241,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-24/24.3--program_generate_region/d
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            1959    1959       0         0
+Others                            1970    1970       0         0
 ----------------------------------------------------------------
-                                  1959    1959       0         0
+                                  1970    1970       0         0
 ===================== END REDUCTION RESULT =====================
