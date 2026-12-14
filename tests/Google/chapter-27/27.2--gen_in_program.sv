@@ -27,4 +27,6 @@ program prg #(parameter int N = 2) ();
   for (genvar i = 0; i < N; i++) begin : each
     int v;
   end
+  initial two.cnt = 0;
+  $info("N is %0d", N);
 endprogram
