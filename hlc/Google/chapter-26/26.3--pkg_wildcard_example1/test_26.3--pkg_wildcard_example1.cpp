@@ -93,8 +93,6 @@ class PkgWildcardExample1Test : public Test {
 };
 
 TEST_F(PkgWildcardExample1Test, XBeforeLocalDeclBindsToPackageX) {
-  GTEST_SKIP() << "HLC binds x on line 31 to the x declared after it in block b (line 32); a non-call reference only "
-                  "sees identifiers declared before it, so it binds to p::x per IEEE 1800-2023 Sec 26.3. Fix pending.";
   const hldb::Package *const pkg = getPkg("p");
   ASSERT_NE(pkg, nullptr);
   const hldb::Variable *const expected = hldb::findByName<hldb::Variable>("x", pkg->getVariables());

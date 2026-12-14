@@ -366,9 +366,6 @@ class IODataTypesTest : public Test {
 
 // input int a; input byte b; input shortint c; input longint d; input integer e; input shortint signed f;
 TEST_F(IODataTypesTest, PortDeclarationsNotInPortListAreErrors) {
-  GTEST_SKIP() << "Known HLC gap: a port declaration whose name is not in the module's port list is an error "
-                  "(IEEE 1800-2023 23.2.2.1), but HLC reports nothing for 'module m(); input integer e; "
-                  "endmodule'.";
   const std::pair<const char *, uint32_t> decls[] = {{"a", 2}, {"b", 3}, {"c", 4}, {"d", 5}, {"e", 6}, {"f", 7}};
   for (const std::pair<const char *, uint32_t> &d : decls) {
     EXPECT_TRUE(errorOnLine(d.second)) << d.first << " (line " << d.second << ") is not in the port list";
@@ -377,9 +374,6 @@ TEST_F(IODataTypesTest, PortDeclarationsNotInPortListAreErrors) {
 
 // The 2-state types are illegal on an input wire, so those lines are errors even apart from the port list.
 TEST_F(IODataTypesTest, TwoStateInputNetsAreErrors) {
-  GTEST_SKIP() << "Known HLC gap: a net's data type must be a 4-state integral type (IEEE 1800-2023 6.7.1), "
-                  "but HLC reports a 2-state data type on a net only for bit (e.g. 'input bit clk'), not for "
-                  "int, byte, shortint or longint ('input int a').";
   const std::pair<const char *, uint32_t> decls[] = {{"a", 2}, {"b", 3}, {"c", 4}, {"d", 5}, {"f", 7}};
   for (const std::pair<const char *, uint32_t> &d : decls) {
     EXPECT_TRUE(errorOnLine(d.second)) << d.first << " (line " << d.second << ") is a 2-state wire";

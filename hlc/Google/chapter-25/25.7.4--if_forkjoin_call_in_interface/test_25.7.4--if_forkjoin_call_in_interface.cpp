@@ -74,8 +74,6 @@ TEST_F(IfForkjoinCallInInterfaceTest, CallBindsToPrototype) {
 
 // The file is legal SystemVerilog, so compilation must not report any error.
 TEST_F(IfForkjoinCallInInterfaceTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "HLC reports 'Null Actual' (DV8504) for the legal call 'countTargets();' (line 27) to the "
-                  "interface's extern forkjoin task; IEEE 1800-2023 Sec 25.7.4 allows it. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_EQ(m_session->getEventListener()->getStats().m_errors, 0);
 }
