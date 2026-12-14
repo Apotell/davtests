@@ -225,6 +225,18 @@ TEST_F(Chapter6ErrorRulesTest, Row20_ScopeResolutionOnIncompleteForwardTypeIsRej
          "(IEEE 1800-2023 6.18)";
 }
 
+TEST_F(Chapter6ErrorRulesTest, Row20_ScopeResolutionOnForwardClassTypedefIsRejected) {
+  // catalog row 20 | 6.18, 8.23 | COMP
+  // Module r20b_m: 'typedef class r20b_c;' and 'typedef interface class r20b_i;'
+  // are forward typedefs, incomplete until their classes are defined below the
+  // uses. r20b_c::T as a class property type and r20b_i::T as an argument type
+  // are neither a typedef, a type operator nor a type parameter assignment.
+  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "r20b_c", 323, 5), nullptr)
+      << "class property 'r20b_c::T r20b_x;' before class r20b_c is defined (IEEE 1800-2023 6.18)";
+  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "r20b_i", 324, 26), nullptr)
+      << "argument type 'r20b_i::T' before interface class r20b_i is defined (IEEE 1800-2023 6.18)";
+}
+
 // --- row 21: non-constant enum value expression (6.19) ----------------------
 
 TEST_F(Chapter6ErrorRulesTest, Row21_HierarchicalNameAndConstVarInEnumValueAreRejected) {

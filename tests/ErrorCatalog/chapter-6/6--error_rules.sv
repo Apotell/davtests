@@ -310,3 +310,21 @@ endmodule
 module ntkw_m(input wire ntdt_net ntkw_p); // illegal - net type keyword before a nettype
   wire ntdt_net ntkw_w;                     // illegal - net type keyword before a nettype
 endmodule
+
+// catalog row 20 (continued) | 6.18, 8.23 | COMP
+// The same rule for the class forms of a forward typedef: until the class is
+// defined, C::T selects a type only in a typedef, a type operator or a type
+// parameter assignment.
+module r20b_m;
+  typedef class r20b_c;
+  typedef interface class r20b_i;
+  typedef r20b_i::T r20b_it;                             // legal - a typedef
+  class r20b_d;
+    r20b_c::T r20b_x;                                    // illegal - a class property
+    function void r20b_f(r20b_i::T r20b_a); endfunction  // illegal - an argument type
+    function void r20b_g(r20b_it r20b_b); endfunction    // legal - the typedef above
+  endclass
+  class r20b_c; typedef int T; endclass
+  interface class r20b_i; typedef logic [3:0] T; endclass
+  r20b_c::T r20b_y;                                      // legal - r20b_c is defined above
+endmodule

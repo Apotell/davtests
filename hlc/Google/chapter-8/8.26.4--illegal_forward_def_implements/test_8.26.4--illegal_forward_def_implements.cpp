@@ -42,11 +42,16 @@
 //   - Sec 8.26.4: "A class shall not implement a forward typedef for an interface class." At line
 //     20, ihello is only forward-declared by 'typedef interface class ihello;'; the interface class
 //     is defined later, so 'implements ihello' is illegal.
+//   - Sec 6.18: "use of the class scope resolution operator (see 8.23) to select a type with such
+//     a prefix shall be restricted to typedef declarations, the type operator (see 6.23), and type
+//     parameter assignments". At line 21 ihello is still incomplete, so the argument type
+//     'ihello::int_t' is also illegal.
 //   - Sec 13.5.3: an argument with no default value must be supplied in a call; hello's formal
 //     val has none, so 'obj.hello()' is also illegal.
 //
 // Checked:
 //   - HLC reports the illegal inheritance from ihello at the 'implements ihello' clause (line 20);
+//   - HLC reports the illegal scope resolution prefix ihello at 'ihello::int_t' (line 21);
 //   - HLC reports the missing argument for formal val at 'obj.hello()' (line 35);
 //   - the forward typedef ihello is recorded as an 'interface class' forward typedef;
 //   - the module declares exactly one class ihello, an interface class; Hello is not an interface
@@ -95,6 +100,11 @@ TEST_F(IllegalForwardDefImplementsTest, ReportsImplementingForwardTypedef) {
       << "Sec 8.26.4: 'class Hello implements ihello;' implements a forward typedef of an interface class";
 }
 
+TEST_F(IllegalForwardDefImplementsTest, ReportsScopeResolutionOnIncompleteInterfaceClass) {
+  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "ihello", 21, 31), nullptr)
+      << "Sec 6.18: 'ihello::int_t' as an argument type, before interface class ihello is defined";
+}
+
 TEST_F(IllegalForwardDefImplementsTest, ReportsMissingArgumentForHello) {
   EXPECT_NE(findEvent(EventType::CompMissingArgument, "val", 35, 3), nullptr)
       << "Sec 13.5.3: 'obj.hello()' omits val, which has no default value";
@@ -134,12 +144,6 @@ TEST_F(IllegalForwardDefImplementsTest, HelloImplementsListNamesIhello) {
   const hldb::RefTypespec *const ref = implements->getClassTypespecs()->front();
   ASSERT_NE(ref, nullptr);
   EXPECT_EQ(ref->getName(), std::string_view("ihello"));
-}
-
-// IEEE 1800-2023 Sec 8.26.4, 6.18: ihello is only forward declared at "ihello::int_t", so its
-// members are not known there and the class scope prefix is reported.
-TEST_F(IllegalForwardDefImplementsTest, ScopeResolutionOnForwardDeclaredClassIsReported) {
-  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "ihello", 21, 31), nullptr);
 }
 
 }  // namespace hlc
