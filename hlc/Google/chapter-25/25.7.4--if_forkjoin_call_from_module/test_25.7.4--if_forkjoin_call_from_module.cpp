@@ -88,9 +88,6 @@ TEST_F(IfForkjoinCallFromModuleTest, CallThroughInitiator) {
 
 // The file is legal SystemVerilog, so compilation must not report any error.
 TEST_F(IfForkjoinCallFromModuleTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "HLC reports 'Null Actual' (DV8504) for the legal call 'b.Read(8'h01);' (line 35) to an extern "
-                  "forkjoin task imported through modport initiator; IEEE 1800-2023 Sec 25.7.4 allows it. Fix "
-                  "pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_EQ(m_session->getEventListener()->getStats().m_errors, 0);
 }

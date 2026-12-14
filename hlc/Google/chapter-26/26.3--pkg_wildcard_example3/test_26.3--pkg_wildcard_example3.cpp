@@ -92,8 +92,6 @@ class PkgWildcardExample3Test : public Test {
 };
 
 TEST_F(PkgWildcardExample3Test, CallBindsToTopF) {
-  GTEST_SKIP() << "HLC binds f() on line 32 through 'import p::*;', which comes after the call, instead of to top's f; "
-                  "per IEEE 1800-2023 Sec 26.3 it binds to top.f. Fix pending.";
   const hldb::Module *const scope = getModule("top");
   ASSERT_NE(scope, nullptr) << "module top not found";
   const hldb::Function *const expected = hldb::findByName<hldb::Function>("f", scope->getTaskFuncs());

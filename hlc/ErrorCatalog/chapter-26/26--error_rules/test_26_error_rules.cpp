@@ -55,9 +55,6 @@ TEST_F(Chapter26ErrorRulesTest, Row942_AmbiguousWildcardImportedNameIsRejected) 
   // that collide are legal as long as nothing in the scope actually resolves
   // to the colliding name. A check that flags the import pair alone would
   // reject legal designs.
-  GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 26.3 makes a reference illegal when it "
-                  "resolves to an identifier made potentially locally visible by more than one "
-                  "wildcard import in the same scope";
   EXPECT_NE(findEvent(EventType::CompAmbiguousReference, "c", 22, 11), nullptr)
       << "a name made visible by two wildcard imports cannot be referenced (IEEE 1800-2023 26.3)";
 }
