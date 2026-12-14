@@ -22,6 +22,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <gtest/gtest.h>
@@ -56,6 +57,12 @@ TEST_F(IfNamedModportHidesMemberErrTest, ErrorOnAccessLine) {
 TEST_F(IfNamedModportHidesMemberErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_GE(m_session->getEventListener()->getStats().m_errors, 1);
+}
+
+// IEEE 1800-2023 Sec 25.10: through a modport only the listed members are accessible; I is not
+// listed, so "i.I = 0" is reported on I.
+TEST_F(IfNamedModportHidesMemberErrTest, MemberNotInModportIsReported) {
+  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "I", 31, 13), nullptr);
 }
 
 }  // namespace hlc

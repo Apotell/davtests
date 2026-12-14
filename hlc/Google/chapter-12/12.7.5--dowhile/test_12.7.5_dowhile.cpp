@@ -67,6 +67,7 @@
 //     not a static/structural compile-time property
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -196,6 +197,13 @@ TEST_F(DoWhileTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or
+// procedural block needs an explicit static (or automatic) keyword, to show whether the
+// initialization runs once or on every entry.
+TEST_F(DoWhileTest, StaticInitializerNeedsExplicitLifetime) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "i", 18, 7), nullptr);
 }
 
 }  // namespace hlc

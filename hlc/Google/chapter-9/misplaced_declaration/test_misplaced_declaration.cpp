@@ -39,6 +39,13 @@ TEST_F(MisplacedDeclarationTest, ReportsDeclarationAfterStatementInFork) {
   EXPECT_NE(findEvent(EventType::CompMisplacedDeclaration, "f", 28, 9), nullptr) << "int z follows a = 1 in fork f";
 }
 
+// IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or
+// procedural block needs an explicit static (or automatic) keyword, to show whether the
+// initialization runs once or on every entry.
+TEST_F(MisplacedDeclarationTest, StaticInitializerNeedsExplicitLifetime) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "x", 31, 9), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

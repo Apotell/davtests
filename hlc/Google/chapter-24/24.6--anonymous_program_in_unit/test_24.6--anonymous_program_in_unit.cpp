@@ -21,6 +21,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -96,6 +97,12 @@ TEST_F(AnonymousProgramInUnitTest, NoErrors) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+// HLC warns on every program block that programs are discouraged in favor of UVM; the warning
+// names the program at its declaration.
+TEST_F(AnonymousProgramInUnitTest, ProgramUsageWarning) {
+  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "test", 29, 9), nullptr);
 }
 
 }  // namespace hlc

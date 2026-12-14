@@ -104,6 +104,15 @@ TEST_F(GenForGenvarUndeclaredErrTest, NoSyntaxErrors) {
   EXPECT_EQ(stats.m_syntaxes, 0) << "the source follows the grammar; its error is semantic";
 }
 
+// IEEE 1800-2023 Sec 27.4: the loop variable of a generate for loop shall be a genvar declared
+// before the loop. k is not declared, so each of its uses in "for (k = 0; k < 2; k = k + 1)" is
+// reported.
+TEST_F(GenForGenvarUndeclaredErrTest, EveryUseOfUndeclaredLoopVariableIsReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "k", 25, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "k", 25, 22), nullptr);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "k", 25, 26), nullptr);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

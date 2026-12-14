@@ -48,12 +48,12 @@
 //   - RvdffPortsInListOrder, RvdffWidthsUseParameterWidth, InstanceRefersToRvdffWithWidth2,
 //     WildcardPlaceholderIsKept, ExplicitConnectionsBindByName, RstLIsConnectedByTheWildcard,
 //     UndeclaredConnectionsAreImplicitNets.
-// Not checked:
-//   - CompilesWithoutErrors: whether "input logic rst_l;" is legal in "module dut();" is not what
-//     this file is about.
+//   - PortDeclarationOutsidePortListIsReported: "input logic rst_l;" in "module dut();" is a port
+//     declaration of a name that is not in dut's (empty) list of ports (23.2.2.1).
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -193,9 +193,9 @@ TEST_F(PortWildcardTest, ExplicitConnectionsBindByName) {
 }
 
 TEST_F(PortWildcardTest, RstLIsConnectedByTheWildcard) {
-  GTEST_SKIP() << "HLC does not find 'input logic rst_l;' (line 16) for the .* connection of rst_l and reports that "
-                  "no declaration precedes the instance; .* should bind rst_l to dut's rst_l (IEEE 1800-2023 "
-                  "Sec 23.3.2.4). Fix pending.";
+  GTEST_SKIP() << "HLC rejects 'input logic rst_l;' (line 16) as a port declaration of no port of dut, builds no "
+                  "signal for it and reports that the .* connection of rst_l names no declaration; .* should bind "
+                  "rst_l to the rst_l dut declares (IEEE 1800-2023 Sec 23.3.2.4). Fix pending.";
   const hldb::NamedArgument *const arg = getConn("rst_l");
   ASSERT_NE(arg, nullptr) << "23.3.2.4: .* connects rst_l";
   EXPECT_TRUE(arg->getWildcardConn());
@@ -226,6 +226,13 @@ TEST_F(PortWildcardTest, UndeclaredConnectionsAreImplicitNets) {
   const hldb::NamedArgument *const clk = getConn("clk");
   ASSERT_NE(clk, nullptr);
   EXPECT_EQ(hldb::getActual(clk->getHighConn()), hldb::findByName<hldb::Net>("free_clk", dut->getNets()));
+}
+
+// 23.2.2.1: a port declaration gives the direction and type of a port in the list of ports; dut's
+// list is empty, so "input logic rst_l;" on line 16 declares no port.
+TEST_F(PortWildcardTest, PortDeclarationOutsidePortListIsReported) {
+  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, "rst_l", 16, 31), nullptr)
+      << "23.2.2.1: rst_l is declared as a port but is not in the list of ports of dut";
 }
 
 }  // namespace hlc

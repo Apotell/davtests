@@ -61,6 +61,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -312,6 +313,13 @@ TEST_F(CountbitsFunctionTest, CountbitsOfXAndZ) {
   expectValReference(call->getArguments()->at(0));
   expectControlBit<hldb::LogicTypespec>(call->getArguments()->at(1), "'x");
   expectControlBit<hldb::LogicTypespec>(call->getArguments()->at(2), "'z");
+}
+
+// IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or
+// procedural block needs an explicit static (or automatic) keyword, to show whether the
+// initialization runs once or on every entry.
+TEST_F(CountbitsFunctionTest, StaticInitializerNeedsExplicitLifetime) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 20, 15), nullptr);
 }
 
 }  // namespace hlc

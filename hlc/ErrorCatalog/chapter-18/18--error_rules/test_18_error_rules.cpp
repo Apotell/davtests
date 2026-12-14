@@ -50,9 +50,10 @@
 // design element after each one still compiles).
 //
 // Per project convention, every assertion below targets the catalog's own
-// designated event code (not the PaSyntaxError that happens to
-// fire today for those five rows), since that is the diagnostic IEEE
-// 1800-2023 actually requires for the rule being tested.
+// designated event code, since that is the diagnostic IEEE 1800-2023 requires
+// for the rule being tested -- except for rows 615, 630 and 637, whose
+// constructs have no production in the formal syntax (Annex A), so the syntax
+// error at the offending token is the diagnostic the standard requires.
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventType.h>
@@ -112,15 +113,13 @@ TEST_F(Chapter18ErrorRulesTest, Row614_SideEffectOperatorNotAllowedInConstraint)
 
 TEST_F(Chapter18ErrorRulesTest, Row615_DistExpressionCannotNestInAnotherExpression) {
   // catalog row 615 | 18.5 | PARSE
-  GTEST_SKIP() << "not yet implemented in HLC's Linter (IEEE 1800-2023 18.5)";
   // dist expressions may not appear inside other expressions; a dist may
   // only form a complete constraint expression. r615_c nests "r615_x dist
-  // {...}" inside a "&&" expression. HLC's grammar already rejects this
-  // input outright (a PaSyntaxError fires at compile time), so the
-  // catalog's own designated code below never gets a chance to run; the
-  // assertion still targets that code, per project convention.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r615_c"), nullptr)
-      << "a dist expression nested inside another expression must be diagnosed (IEEE 1800-2023 18.5)";
+  // {...}" inside a "&&" expression. In the formal syntax (A.1.10) dist
+  // appears only in expression_or_dist, as the whole constraint expression,
+  // so the construct is a syntax error.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 37, 30), nullptr)
+      << "a dist used as an operand of && has no production (IEEE 1800-2023 18.5, A.1.10)";
 }
 
 // --- row 616: an external constraint block must follow its class (18.5.1) --
@@ -152,15 +151,13 @@ TEST_F(Chapter18ErrorRulesTest, Row629_RealDistRangeRequiresColonSlashWithWeight
 
 TEST_F(Chapter18ErrorRulesTest, Row630_DistDefaultSpecificationMustUseColonSlash) {
   // catalog row 630 | 18.5.3 | PARSE
-  GTEST_SKIP() << "not yet implemented in HLC's Linter (IEEE 1800-2023 18.5.3)";
   // The default specification in a distribution shall always use the :/
   // operator; it shall be an error if the operator is omitted or if := is
-  // used. r630_c's dist uses "default := 1". HLC's grammar already rejects
-  // this input outright (a PaSyntaxError fires at compile time), so the
-  // catalog's own designated code below never gets a chance to run; the
-  // assertion still targets that code, per project convention.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r630_c"), nullptr)
-      << "a dist default specification using := instead of :/ must be diagnosed (IEEE 1800-2023 18.5.3)";
+  // used. r630_c's dist uses "default := 1". In the formal syntax (A.1.10)
+  // dist_item ::= value_range [dist_weight] | default :/ expression, so
+  // "default :=" is a syntax error.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 64, 48), nullptr)
+      << "\"default :=\" in a dist has no production; default requires :/ (IEEE 1800-2023 18.5.3, A.1.10)";
 }
 
 // --- row 632: dist shall not be applied to randc variables (18.5.3) --------
@@ -212,17 +209,14 @@ TEST_F(Chapter18ErrorRulesTest, Row636_NoRandcVariableInUniquenessConstraintGrou
 
 TEST_F(Chapter18ErrorRulesTest, Row637_FunctionCallCannotBeForeachArrayIdentifier) {
   // catalog row 637 | 18.5.7.1 | COMP
-  GTEST_SKIP() << "not yet implemented in HLC's Linter (IEEE 1800-2023 18.5.7.1)";
   // It shall be an error to include a function call as an implicit variable
   // declaration in the array identifier of a foreach iterative constraint.
   // r637_c's "foreach ( r637_A[r637_f()] )" calls r637_f() as the loop
-  // variable declaration. HLC's grammar already rejects this input outright
-  // (a PaSyntaxError fires at compile time), so the catalog's own
-  // designated code below never gets a chance to run; the assertion still
-  // targets that code, per project convention.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r637_c"), nullptr)
-      << "a function call as a foreach iterative constraint's array identifier must be diagnosed "
-         "(IEEE 1800-2023 18.5.7.1)";
+  // variable declaration. The loop variables of a foreach are identifiers
+  // only (A.6.8 loop_variables), so the construct is a syntax error, reported
+  // at the bracket that opens them.
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 105, 38), nullptr)
+      << "foreach loop variables are identifiers only (IEEE 1800-2023 18.5.7.1, A.6.8)";
 }
 
 // --- row 640: only rand variables are allowed in solve...before (18.5.9) ---
@@ -373,31 +367,11 @@ TEST_F(Chapter18ErrorRulesTest, Row666_RandJoinWeightMustBeInZeroToOneRange) {
       << "a rand join weight outside 0.0..1.0 must be diagnosed (IEEE 1800-2023 18.17.5)";
 }
 
-// --- Rows 615, 630 and 637 violate the formal syntax itself ----------------
-// In each of these three rows, the syntax in IEEE 1800-2023 Annex A has no
-// production for the construct, so a syntax error at the offending token is
-// the diagnostic the standard requires:
-//   - A.1.10: dist appears only in expression_or_dist, as the whole
-//     constraint expression, never as the operand of another expression.
-//   - A.1.10: dist_item ::= value_range [dist_weight] | default :/ expression,
-//     so "default :=" has no production.
-//   - A.6.8: loop_variables lists identifiers only, so a function call
-//     cannot appear in the brackets of a foreach.
-// The rule-specific checks above (skipped) stay as the semantic diagnostic.
-
-TEST_F(Chapter18ErrorRulesTest, Row615_NestedDistIsASyntaxError) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 37, 30), nullptr)
-      << "a dist used as an operand of && has no production (IEEE 1800-2023 A.1.10)";
-}
-
-TEST_F(Chapter18ErrorRulesTest, Row630_DistDefaultWithColonEqualIsASyntaxError) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 64, 48), nullptr)
-      << "\"default :=\" in a dist has no production; default requires :/ (IEEE 1800-2023 A.1.10)";
-}
-
-TEST_F(Chapter18ErrorRulesTest, Row637_FunctionCallInForeachBracketsIsASyntaxError) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 105, 38), nullptr)
-      << "foreach loop variables are identifiers only (IEEE 1800-2023 A.6.8)";
+// IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or
+// procedural block needs an explicit static (or automatic) keyword, to show whether the
+// initialization runs once or on every entry.
+TEST_F(Chapter18ErrorRulesTest, StaticInitializerNeedsExplicitLifetime) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "r659_a", 185, 13), nullptr);
 }
 
 }  // namespace hlc

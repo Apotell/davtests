@@ -23,6 +23,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <gtest/gtest.h>
@@ -57,6 +58,12 @@ TEST_F(IfVirtualClockingNotInModportErrTest, ErrorOnAccessLine) {
 TEST_F(IfVirtualClockingNotInModportErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_GE(m_session->getEventListener()->getStats().m_errors, 1);
+}
+
+// IEEE 1800-2023 Sec 25.9.2, 25.10: the clocking block sb is not listed in the modport, so
+// "s.sb.req <= 1" is reported on sb.
+TEST_F(IfVirtualClockingNotInModportErrTest, ClockingNotInModportIsReported) {
+  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "sb", 34, 7), nullptr);
 }
 
 }  // namespace hlc

@@ -69,9 +69,9 @@ class IfTypedefLocalparamViaPortTest : public Test {
 
 // Line 31: 'typedef i.choice yes_no;' -- yes_no is the interface type choice.
 TEST_F(IfTypedefLocalparamViaPortTest, TypedefImportsInterfaceType) {
-  GTEST_SKIP() << "HLC reports 'Unknown or undefined type \"i::choice\"' for the legal 'typedef i.choice yes_no;' "
-                  "through the generic port 'interface.mp i' (a named port 'ebus_i.mp i' works); IEEE 1800-2023 "
-                  "Sec 25.10 allows it. Fix pending.";
+  GTEST_SKIP() << "Needs elaboration. HLC leaves 'i.choice' in the legal 'typedef i.choice yes_no;' unbound through "
+                  "the generic port 'interface.mp i' (a named port 'ebus_i.mp i' works): the interface is known only "
+                  "from the one connected to i (IEEE 1800-2023 Sec 25.10).";
   const hldb::Interface *const ebus = getEbus();
   ASSERT_NE(ebus, nullptr);
   const hldb::Typedef *const choice = hldb::findByName<hldb::Typedef>("choice", ebus->getTypedefs());
@@ -106,8 +106,6 @@ TEST_F(IfTypedefLocalparamViaPortTest, LocalparamThroughPort) {
 
 // The file is legal SystemVerilog, so compilation must not report any error.
 TEST_F(IfTypedefLocalparamViaPortTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "HLC reports 'Unknown or undefined type \"i::choice\"' (DL2510) for the legal "
-                  "'typedef i.choice yes_no;' (line 31); IEEE 1800-2023 Sec 25.10 allows it. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_EQ(m_session->getEventListener()->getStats().m_errors, 0);
 }

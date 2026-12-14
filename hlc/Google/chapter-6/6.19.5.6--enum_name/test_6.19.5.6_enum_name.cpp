@@ -44,6 +44,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -238,6 +239,14 @@ TEST_F(EnumNameTest, CompilerReportsZeroErrors) {
   EXPECT_EQ(stats.m_syntaxes, 0);
   // CompFailedToBind does not fire for an unresolved enumerated-type method; the Linter
   // reports LintNullActual instead, so check that (see Sec 6.19.5.6).
+}
+
+// IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or
+// procedural block needs an explicit static (or automatic) keyword, to show whether the
+// initialization runs once or on every entry.
+TEST_F(EnumNameTest, StaticInitializerNeedsExplicitLifetime) {
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 19, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "s", 20, 10), nullptr);
 }
 
 }  // namespace hlc

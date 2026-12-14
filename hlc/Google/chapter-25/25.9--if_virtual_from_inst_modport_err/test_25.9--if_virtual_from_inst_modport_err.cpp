@@ -22,6 +22,7 @@
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <gtest/gtest.h>
@@ -56,6 +57,12 @@ TEST_F(IfVirtualFromInstModportErrTest, ErrorOnAssignLine) {
 TEST_F(IfVirtualFromInstModportErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_GE(m_session->getEventListener()->getStats().m_errors, 1);
+}
+
+// IEEE 1800-2023 Sec 25.9: a selected modport cannot be assigned to a virtual interface declared
+// without that modport; "v = p.phy" is reported on p.phy.
+TEST_F(IfVirtualFromInstModportErrTest, ModportToPlainVirtualInterfaceIsReported) {
+  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "p.phy", 32, 15), nullptr);
 }
 
 }  // namespace hlc
