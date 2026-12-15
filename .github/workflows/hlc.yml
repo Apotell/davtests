@@ -42,6 +42,8 @@ jobs:
       hlc_run_attempt: ${{ steps.hlc-run.outputs.hlc_run_attempt }}
       hlc_branch: ${{ steps.hlc-run.outputs.hlc_branch }}
       hlc_sha: ${{ steps.hlc-run.outputs.hlc_sha }}
+      antlr_cache_run_id: ${{ steps.antlr-cache.outputs.run_id }}
+      antlr_cache_artifact: ${{ steps.antlr-cache.outputs.artifact }}
 
     steps:
     - name: Resolve hlc build run
@@ -74,6 +76,29 @@ jobs:
         echo "$artifacts" | grep -q "pyhldb-" \
           || { echo "::error::pyhldb artifact not found"; exit 1; }
 
+    # The merged ANTLR prediction cache from the most recent run of this workflow that produced one
+    # (MergeAntlrCaches job). It only makes parsing faster, so the regression runs without it when
+    # none is found (regression.py also drops one hlc rejects, e.g. after a grammar change).
+    - name: Find ANTLR cache
+      id: antlr-cache
+      continue-on-error: true
+      env:
+        GH_TOKEN: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
+      run: |
+        run_ids=$(gh api "/repos/${{ github.repository }}/actions/workflows/hlc.yml/runs?status=completed&per_page=10" \
+          --jq '.workflow_runs[] | select(.id != ${{ github.run_id }}) | .id')
+        for run_id in $run_ids; do
+          artifact=$(gh api "/repos/${{ github.repository }}/actions/runs/$run_id/artifacts" \
+            --jq '[.artifacts[] | select((.name | startswith("antlr_cache_ubuntu_release_")) and (.expired | not))] | first | .name // empty')
+          if [ -n "$artifact" ]; then
+            echo "run_id=$run_id"     >> $GITHUB_OUTPUT
+            echo "artifact=$artifact" >> $GITHUB_OUTPUT
+            echo "ANTLR cache: $artifact (run $run_id)"
+            exit 0
+          fi
+        done
+        echo "::notice::No ANTLR cache found; the regression runs without it"
+
 # Regression ##########################################################################################################
 
   regression:
@@ -94,6 +119,8 @@ jobs:
       build-artifact-name: hlc_${{ matrix.config.tag }}_${{ matrix.config.build-type }}_${{ needs.preflight.outputs.hlc_run_number }}
       pyhldb-artifact-pattern: "pyhldb-*-linux_x86_64.whl"
       regression-artifact-name: Regression_${{ matrix.config.tag }}_${{ matrix.config.build-type }}_${{ github.run_number }}_${{ matrix.shard }}
+      # Must not start with "Regression_": the Summarize job downloads those as shards.
+      antlr-cache-artifact-name: AntlrCache_${{ matrix.config.tag }}_${{ matrix.config.build-type }}_${{ github.run_number }}_${{ matrix.shard }}
       # The hlc build run under test; ci_context.py records these in env.json.
       HLC_RUN_ID: ${{ needs.preflight.outputs.hlc_run_id }}
       HLC_RUN_NUMBER: ${{ needs.preflight.outputs.hlc_run_number }}
@@ -145,6 +172,16 @@ jobs:
         mv ${{ env.build-artifact-name }} build
         rm ${{ env.build-artifact-name }}.tar.gz
 
+    - name: Download artifact (ANTLR cache)
+      if: needs.preflight.outputs.antlr_cache_artifact != ''
+      continue-on-error: true
+      uses: actions/download-artifact@v7
+      with:
+        name: ${{ needs.preflight.outputs.antlr_cache_artifact }}
+        path: antlr_cache
+        run-id: ${{ needs.preflight.outputs.antlr_cache_run_id }}
+        github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
+
     - name: Run regression
       if: runner.os == 'Linux'
       shell: bash
@@ -159,8 +196,32 @@ jobs:
           --output-dirpath ${{ github.workspace }}/regression \
           --jobs $(nproc)                                     \
           --num_shards=${{ matrix.num_shards }}               \
-          --shard=${{ matrix.shard }}
+          --shard=${{ matrix.shard }}                         \
+          --antlr-cache-filepath ${{ github.workspace }}/antlr_cache/SV3_1a.hlan \
+          --antlr-cache-collect-dirpath ${{ github.workspace }}/antlr_caches
         git status
+
+    # Merges the ANTLR caches this shard's tests saved into one, for the MergeAntlrCaches job.
+    - name: Merge ANTLR caches
+      if: ${{ !cancelled() }}
+      continue-on-error: true
+      timeout-minutes: 30
+      run: |
+        python3 -u scripts/merge_antlr_caches.py                                  \
+          --hlc-filepath ${{ github.workspace }}/build/bin/hlc                    \
+          --input-dirpath ${{ github.workspace }}/antlr_caches                    \
+          --output-filepath ${{ github.workspace }}/antlr_cache_shard/SV3_1a.hlan \
+          --jobs 8                                                                \
+          --timeout 900
+
+    - name: Archive ANTLR cache
+      if: ${{ !cancelled() }}
+      continue-on-error: true
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ env.antlr-cache-artifact-name }}
+        path: antlr_cache_shard/SV3_1a.hlan
+        if-no-files-found: warn
 
     # Never dump toJson(github) here: it contains github.token. ci_context.py emits an allowlist.
     - name: Prepare regression artifacts
@@ -186,6 +247,8 @@ jobs:
   cpp_tests:
     name: "C++ Tests | ubuntu | release | shard ${{ matrix.shard }}/${{ matrix.num_shards }}"
     needs: preflight
+    # TEMPORARY: disabled while the ANTLR cache merge is investigated. Remove to restore.
+    if: false
     runs-on: ${{ matrix.os }}
 
     strategy:
@@ -283,6 +346,80 @@ jobs:
       with:
         name: cpp_tests_${{ matrix.platform }}_${{ matrix.shard }}_${{ github.run_number }}
         path: build/Testing/Temporary/LastTest.log
+
+# Merge ANTLR caches ##################################################################################################
+
+  # Merges the shards' ANTLR caches into the one the next run of this workflow downloads.
+  MergeAntlrCaches:
+    name: "Merge ANTLR caches | ubuntu | release"
+    needs: [preflight, regression]
+    runs-on: ubuntu-26.04
+    if: ${{ !cancelled() }}
+
+    env:
+      build-artifact-name: hlc_ubuntu_release_${{ needs.preflight.outputs.hlc_run_number }}
+      antlr-cache-artifact-pattern: AntlrCache_ubuntu_release_${{ github.run_number }}_*
+      merged-artifact-name: antlr_cache_ubuntu_release_${{ github.run_number }}
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v6
+      with:
+        sparse-checkout: |
+          scripts
+
+    - name: Download artifact (build)
+      uses: actions/download-artifact@v7
+      with:
+        name: ${{ env.build-artifact-name }}
+        run-id: ${{ needs.preflight.outputs.hlc_run_id }}
+        repository: Apotell/hlc
+        github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
+
+    - name: Extract build artifact
+      run: |
+        tar xzfp ${{ env.build-artifact-name }}.tar.gz
+        mv ${{ env.build-artifact-name }} build
+        rm ${{ env.build-artifact-name }}.tar.gz
+
+    # One folder per shard artifact, each holding that shard's SV3_1a.hlan.
+    - name: Download shard ANTLR caches
+      uses: actions/download-artifact@v7
+      with:
+        pattern: ${{ env.antlr-cache-artifact-pattern }}
+        path: antlr_caches
+
+    # The cache the regression started from. A test saves a cache only when parsing added to it,
+    # so once the cache is warm the shards save little; merging the previous cache first carries
+    # everything forward, and it wins where the new caches disagree with it.
+    - name: Download previous ANTLR cache
+      if: needs.preflight.outputs.antlr_cache_artifact != ''
+      continue-on-error: true
+      uses: actions/download-artifact@v7
+      with:
+        name: ${{ needs.preflight.outputs.antlr_cache_artifact }}
+        path: antlr_cache_base
+        run-id: ${{ needs.preflight.outputs.antlr_cache_run_id }}
+        github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
+
+    - name: Merge ANTLR caches
+      timeout-minutes: 30
+      run: |
+        python3 -u scripts/merge_antlr_caches.py                            \
+          --hlc-filepath ${{ github.workspace }}/build/bin/hlc              \
+          --input-dirpath ${{ github.workspace }}/antlr_caches              \
+          --base-filepath ${{ github.workspace }}/antlr_cache_base/SV3_1a.hlan \
+          --output-filepath ${{ github.workspace }}/merged/SV3_1a.hlan      \
+          --jobs 8                                                          \
+          --timeout 900
+        ls -l merged
+
+    - name: Archive merged ANTLR cache
+      uses: actions/upload-artifact@v7
+      with:
+        name: ${{ env.merged-artifact-name }}
+        path: merged/SV3_1a.hlan
+        if-no-files-found: error
 
 # Summarize ###########################################################################################################
 

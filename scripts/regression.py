@@ -6,9 +6,11 @@ import multiprocessing
 import pprint
 import psutil
 import re
+import shutil
 import subprocess
 import sys
 import tabulate
+import tempfile
 import time
 import traceback
 
@@ -235,9 +237,53 @@ def _is_cmdline_test(filepath: Path) -> bool:
     return False
 
 
+_re_antlrcache_arg = re.compile(r' -antlrcache \S+')
+
+
+def _strip_antlr_cache_arg(content: str) -> str:
+  """Removes the harness's -antlrcache argument from the log's COMMAND line.
+
+  The cache only makes parsing faster; it does not change what hlc reports. Its path differs from
+  run to run, so it is left out of the log, which then matches the golden log whether or not a cache
+  was given.
+  """
+  return '\n'.join(
+    _re_antlrcache_arg.sub('', line) if line.startswith('COMMAND:') else line
+    for line in content.split('\n'))
+
+
+def _check_antlr_cache(hlc_filepath: Path, antlr_cache_filepath: Path) -> bool:
+  """Whether hlc accepts the ANTLR cache, checked once by merging it alone into a scratch file.
+
+  A cache written by an hlc with a different grammar is rejected by every run, each one noting it
+  in its log; such a cache is not given to the tests at all.
+  """
+  with tempfile.TemporaryDirectory() as scratch_dirname:
+    scratch_dirpath = Path(scratch_dirname)
+    try:
+      completed = subprocess.run(
+        [str(hlc_filepath),
+         '-mergeantlrcache', (scratch_dirpath / 'merged' / 'SV3_1a.hlan').as_posix(), antlr_cache_filepath.as_posix(),
+         '-o', (scratch_dirpath / 'out').as_posix()],
+        cwd=scratch_dirpath, capture_output=True, text=True, timeout=300)
+    except (OSError, subprocess.SubprocessError) as e:
+      print(f'ANTLR cache check failed to run: {e}')
+      return False
+
+    output = completed.stdout + completed.stderr
+    log_filepath = scratch_dirpath / 'out' / 'hlc.log'
+    if log_filepath.is_file():
+      output += log_filepath.open(encoding='utf-8', errors='replace').read()
+    if 'Merged 1 of 1 ANTLR caches' in output:
+      return True
+    print(f'ANTLR cache {antlr_cache_filepath} rejected by hlc:\n{output}')
+    return False
+
+
 def _get_run_args(
   test_id: str, filepath: Path, dirpath: Path, binary_filepath: Path,
-  uvm_absdirpath: Path, mt: str, tool: str, output_dirpath: Path
+  uvm_absdirpath: Path, mt: str, tool: str, output_dirpath: Path,
+  antlr_cache_filepath: Path | None
 ):
   tool_log_filepath = None
   tool_args_list = []
@@ -310,6 +356,9 @@ def _get_run_args(
     harness += ['-d', 'dbstats'] # Force print hldb stats
     harness += ['-d', 'cache']
     harness += ['-writepp']
+    # A command-line test checks hlc's handling of its own arguments: it gets no extra option.
+    if antlr_cache_filepath and not cmdline_test:
+      harness += ['-antlrcache', antlr_cache_filepath.as_posix()]
     if not cmdline_test:
       harness += ['-nostdout']  # Keep this at end so it overrides any '-verbose' flag in the hlc file
     harness += ['-o', output_dirpath.as_posix()]  # as_posix(): identical on Linux, avoids backslashes on Windows
@@ -326,7 +375,7 @@ def _get_run_args(
 
 def _run_hlc(
     test_id, filepath, dirpath, hlc_filepath,
-    hlc_log_filepath, uvm_absdirpath, mt, tool, output_dirpath):
+    hlc_log_filepath, uvm_absdirpath, mt, tool, output_dirpath, antlr_cache_filepath):
   start_dt = datetime.now()
   print(f'start-time: {start_dt}')
 
@@ -334,7 +383,7 @@ def _run_hlc(
 
   args, tool_log_filepath = _get_run_args(
       test_id, filepath, dirpath, hlc_filepath,
-      uvm_absdirpath, mt, tool, output_dirpath)
+      uvm_absdirpath, mt, tool, output_dirpath, antlr_cache_filepath)
 
   print('Launching hlc with arguments:')
   pprint.pprint(args)
@@ -527,7 +576,8 @@ def _run_reducer(test_dirpath, reducer_filepath, reducer_log_filepath, verbose):
 
 def _run_one(params):
   start_dt = datetime.now()
-  test_id, filepath, hlc_filepath, reducer_filepath, mt, tool, output_dirpath = params
+  (test_id, filepath, hlc_filepath, reducer_filepath, mt, tool, output_dirpath,
+   antlr_cache_filepath, antlr_cache_collect_dirpath) = params
 
   log(f'Running {test_id} ...')
 
@@ -556,6 +606,7 @@ def _run_one(params):
       'golden-log-filepath': golden_log_filepath,
       'hlc-log-filepath': hlc_log_filepath,
       'tool': tool,
+      'antlr-cache-filepath': antlr_cache_filepath,
     }
   }, env_filepath.open('w'), indent=2)
 
@@ -587,12 +638,13 @@ def _run_one(params):
       print(f'     golden-log-filepath: {golden_log_filepath}')
       print(f'        hlc-log-filepath: {hlc_log_filepath}')
       print(f'                    tool: {tool}')
+      print(f'    antlr-cache-filepath: {antlr_cache_filepath}')
       print( '\n')
 
       print('Running Hlc ...', flush=True)
       result.update(_run_hlc(
           test_id, filepath, dirpath, hlc_filepath, hlc_log_filepath,
-          uvm_absdirpath, mt, tool, output_dirpath))
+          uvm_absdirpath, mt, tool, output_dirpath, antlr_cache_filepath))
       print('\n', flush=True)
 
       print('Running Coverage ...', flush=True)
@@ -624,6 +676,7 @@ def _run_one(params):
           str(_workspace_dirpath.as_posix().replace('davtest', 'hlc')): '${HLC_DIR}',   # This covers the UVM cached path
           r'\${HLC_DIR}/out/build/': r'\${HLC_DIR}/build/',
         })
+        content = _strip_antlr_cache_arg(content)
 
         hlc_log_filepath.open('wt').write(content)
       else:
@@ -679,6 +732,19 @@ def _run_one(params):
       traceback.print_exc()
 
     regression_log_strm.flush()
+
+  # The ANTLR cache the run saved, if any (hlc saves it only when parsing added to it), taken out of
+  # the output folder before it is archived: moved to the collect folder, so the caches are merged
+  # without unpacking archives, or else deleted. Left in, every test's archive would carry a cache
+  # of up to ~100 MB that nothing reads, and archiving it would be slow.
+  for index, cache_filepath in enumerate(sorted(output_dirpath.rglob('antlr/SV3_1a.hlan'))):
+    try:
+      if antlr_cache_collect_dirpath:
+        shutil.move(cache_filepath, antlr_cache_collect_dirpath / f'{test_id.replace("/", "__")}.{index}.hlan')
+      else:
+        cache_filepath.unlink()
+    except OSError as e:
+      log(f'Cannot take {cache_filepath} out of the output folder: {e}')
 
   if is_ci_build():
     generate_tarball(output_dirpath)
@@ -780,7 +846,9 @@ def _run(args, tests):
       args.reducer_filepath,
       args.mt,
       args.tool,
-      args.output_dirpath / test_id
+      args.output_dirpath / test_id,
+      args.antlr_cache_filepath,
+      args.antlr_cache_collect_dirpath
     ))
 
   results = []
@@ -845,6 +913,14 @@ def _main():
                       type=int, default=1, help='Number of shards')
   parser.add_argument('--shard', dest='shard', required=False,
                       type=int, default=0, help='This shard')
+  parser.add_argument(
+      '--antlr-cache-filepath', dest='antlr_cache_filepath', required=False, default=None, type=str,
+      help='ANTLR prediction cache given to every test (-antlrcache). Optional: a missing file, or one hlc '
+           'rejects, runs the tests without it.')
+  parser.add_argument(
+      '--antlr-cache-collect-dirpath', dest='antlr_cache_collect_dirpath', required=False, default=None, type=str,
+      help='Directory, either absolute or relative to the workspace directory, the ANTLR cache each test '
+           'saves is copied to (one <test>.<n>.hlan per cache).')
 
   args = parser.parse_args()
 
@@ -884,6 +960,25 @@ def _main():
   if not args.reducer_filepath.is_file:
     raise ValueError(f"Reducer executable not found at {args.reducer_filepath}")
 
+  if args.antlr_cache_filepath:
+    args.antlr_cache_filepath = Path(args.antlr_cache_filepath)
+    if not args.antlr_cache_filepath.is_absolute():
+      args.antlr_cache_filepath = _workspace_dirpath / args.antlr_cache_filepath
+    args.antlr_cache_filepath = args.antlr_cache_filepath.resolve()
+    if not args.antlr_cache_filepath.is_file():
+      print(f'ANTLR cache not found at {args.antlr_cache_filepath}; running without it')
+      args.antlr_cache_filepath = None
+    elif not _check_antlr_cache(args.hlc_filepath, args.antlr_cache_filepath):
+      print('Running without the ANTLR cache')
+      args.antlr_cache_filepath = None
+
+  if args.antlr_cache_collect_dirpath:
+    args.antlr_cache_collect_dirpath = Path(args.antlr_cache_collect_dirpath)
+    if not args.antlr_cache_collect_dirpath.is_absolute():
+      args.antlr_cache_collect_dirpath = _workspace_dirpath / args.antlr_cache_collect_dirpath
+    args.antlr_cache_collect_dirpath = args.antlr_cache_collect_dirpath.resolve()
+    mkdir(args.antlr_cache_collect_dirpath)
+
   args.filters = build_filters(args.filters)
   all_tests, filtered_tests, blacklisted_tests = _scan(args.test_dirpath, args.filters, args.shard, args.num_shards)
 
@@ -902,6 +997,8 @@ def _main():
   print(f'  reducer-filepath: {args.reducer_filepath}')
   print(f'      test-dirpath: {args.test_dirpath}')
   print(f'    output-dirpath: {args.output_dirpath}')
+  print(f'       antlr-cache: {args.antlr_cache_filepath}')
+  print(f'antlr-cache-collect: {args.antlr_cache_collect_dirpath}')
   print(f'   multi-threading: {args.mt}')
   print(f'          max-jobs: {args.jobs}')
   print(f'         max-tests: {len(all_tests)}')
