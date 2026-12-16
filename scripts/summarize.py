@@ -20,6 +20,7 @@ from pathlibutil.json import (
 
 from ci_context import ci_context
 from log_parser import LogEvent, iter_log, load_event_specs
+from utils import Status
 
 _platform_ids = ['.linux', '.osx', '.msys', '.win', '']
 _max_input_file_count = 8
@@ -181,6 +182,61 @@ def _write_regression_csv(filepath, regression):
 
     strm.flush()
 
+_count_columns = ('FATAL', 'SYNTAX', 'ERROR', 'WARNING', 'NOTE')
+
+
+def _parse_count(cell):
+  """A count cell of regression.csv: '17', or '(+3) 17' when it differs from the golden log.
+  Returns (current, change from the golden)."""
+  cell = cell.strip()
+  if cell.startswith('('):
+    delta, _, current = cell[1:].partition(')')
+    return int(current), int(delta)
+  return int(cell), 0
+
+
+def _summarize_regression(regression):
+  """Totals over every shard's rows: tests per status, and each diagnostic count with its change
+  from the golden logs."""
+  statuses = {status.name: 0 for status in Status}
+  totals = {name: [0, 0] for name in _count_columns}
+  for line in regression:
+    # '| SHARD | TESTNAME | STATUS | FATAL | SYNTAX | ERROR | WARNING | NOTE | ...'
+    cells = [cell.strip() for cell in line.strip().strip('|').split('|')]
+    if len(cells) < 3 + len(_count_columns):
+      continue
+    statuses[cells[2]] = statuses.get(cells[2], 0) + 1
+    for index, name in enumerate(_count_columns):
+      try:
+        current, delta = _parse_count(cells[3 + index])
+      except ValueError:
+        continue
+      totals[name][0] += current
+      totals[name][1] += delta
+  return statuses, totals
+
+
+def _report_regression_summary(regression):
+  """Prints the totals across all shards and, on CI, adds them to the run as an annotation."""
+  statuses, totals = _summarize_regression(regression)
+  test_count = sum(statuses.values())
+
+  status_line = ', '.join(f'{name} {count}' for name, count in statuses.items())
+  count_line = ', '.join(
+    f'{name} {current}' + (f' ({delta:+})' if delta != 0 else '')
+    for name, (current, delta) in totals.items())
+
+  print(f'Regression summary ({test_count} tests):')
+  print(f'  {status_line}')
+  print(f'  {count_line}  (change from golden logs in parentheses)')
+
+  if _is_ci_build():
+    message = f'{status_line}\n{count_line}  (change from golden logs in parentheses)'
+    # Workflow command escaping: '%' first, then line breaks.
+    message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+    print(f'::notice title=Regression summary ({test_count} tests)::{message}')
+
+
 def _write_reducer_csv(filepath, reducer):
   with filepath.open("w") as strm:
     strm.write(' | '.join(['SHARD', 'TESTNAME', 'BEFORE', 'AFTER', 'ADDED', 'REMOVED']))
@@ -266,6 +322,7 @@ def _main():
   _write_env_json(input_dirpath / "env.json", envs)
   _write_regression_csv(input_dirpath / "regression.csv", regression)
   _write_reducer_csv(input_dirpath / "reducer.csv", reducer)
+  _report_regression_summary(regression)
 
   return 0
 
