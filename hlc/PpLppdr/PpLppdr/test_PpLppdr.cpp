@@ -79,14 +79,6 @@
 
 namespace hlc {
 
-namespace {
-constexpr const char *kExpansionBug =
-    "HLC does not substitute the formal arguments rname and fname inside the actual arguments of the "
-    "nested `FRANGE(``rname``,``fname``) when it expands `CSR_WRF1: it looks for the macro "
-    "`rname_EN_FIELD and the task loses its name and body. 22.5.1 (IEEE 1800-2023) gives wdata[9] = en. "
-    "Fix pending.";
-}  // namespace
-
 class PpLppdrTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "PpLppdr.hlc"}); }
@@ -146,14 +138,12 @@ TEST_F(PpLppdrTest, CsrWrf1UsageIsRecorded) {
 }
 
 TEST_F(PpLppdrTest, TaskSetRefgenEnIsAutomatic) {
-  GTEST_SKIP() << kExpansionBug;
   const hldb::Task *const t = getTask();
   ASSERT_NE(t, nullptr);
   EXPECT_TRUE(t->getAutomatic());
 }
 
 TEST_F(PpLppdrTest, ExpansionGivesThreeStatements) {
-  GTEST_SKIP() << kExpansionBug;
   const hldb::AnyCollection *const stmts = getStmts();
   ASSERT_NE(stmts, nullptr);
   ASSERT_EQ(stmts->size(), 3u);
@@ -167,7 +157,6 @@ TEST_F(PpLppdrTest, ExpansionGivesThreeStatements) {
 }
 
 TEST_F(PpLppdrTest, RegAdrExpandsToTheAddress) {
-  GTEST_SKIP() << kExpansionBug;
   const hldb::AnyCollection *const stmts = getStmts();
   ASSERT_NE(stmts, nullptr);
   ASSERT_EQ(stmts->size(), 3u);
@@ -183,7 +172,6 @@ TEST_F(PpLppdrTest, RegAdrExpandsToTheAddress) {
 }
 
 TEST_F(PpLppdrTest, FrangeExpandsToTheFieldIndex) {
-  GTEST_SKIP() << kExpansionBug;
   const hldb::AnyCollection *const stmts = getStmts();
   ASSERT_NE(stmts, nullptr);
   ASSERT_EQ(stmts->size(), 3u);
