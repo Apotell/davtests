@@ -89,8 +89,8 @@
 //   - Exactly one SourceFile for the .sv, with no includes and no generic
 //     directives.
 //   - Exactly one PreprocMacroDefinition, MACRO2, of type vpiPMDDefine, with
-//     formal arguments a, b and c and the macro text above, on line 16. The
-//     keyword initial stays separated from $display.
+//     formal arguments a, b and c, their default texts and the macro text
+//     above, on line 16. The keyword initial stays separated from $display.
 //   - Exactly one PreprocMacroInstance, MACRO2, bound to that definition, on
 //     line 18, with the actual arguments (empty) and 2.
 //   - Exactly one module, top, on lines 17-19, with one null port.
@@ -113,13 +113,6 @@
 //   - After elaboration only: one top-level instance named top.
 //
 // What is NOT checked, and why
-//   - Where HLDB stores the default texts 5 and "C" of the formal arguments.
-//     A formal argument is an Identifier, whose name is the simple
-//     identifier; the headers and library expose only an undocumented
-//     "buddy" field next to it, so reading a default from it would be
-//     guessing a tool convention. Nearest assertion:
-//     DisplayNonEmptyArgumentsAreDefaultsAndActual (the first and third
-//     non-empty $display arguments are 5 and "C", the defaults of a and c).
 //   - The PreprocMacroInstance body, items and objects. The headers and
 //     library do not document what these fields hold. The LRM-defined
 //     expansion is checked where its result lives instead. Nearest assertion:
@@ -186,6 +179,7 @@
 #include <hldb/identifier.h>
 #include <hldb/initial.h>
 #include <hldb/interface.h>
+#include <hldb/macro_argument.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
@@ -462,11 +456,17 @@ TEST_F(DefineExpansion15Test, MacroDefinition) {
   // formal_argument ::= simple_identifier [ = default_text ]: the names are
   // a, b and c, in this order; neither the default texts nor the white space
   // after the commas are part of the names.
-  const hldb::IdentifierCollection *const arguments = macro2->getArguments();
+  const hldb::MacroArgumentCollection *const arguments = macro2->getArguments();
   ASSERT_EQ(sizeOf(arguments), 3u);
   EXPECT_EQ(arguments->at(0)->getName(), "a");
   EXPECT_EQ(arguments->at(1)->getName(), "b");
   EXPECT_EQ(arguments->at(2)->getName(), "c");
+  // Each default text as written; an argument without one has no default.
+  ASSERT_NE(arguments->at(0)->getDefaultValueObj(), nullptr);
+  EXPECT_EQ(arguments->at(0)->getDefaultValue(), std::string_view("5"));
+  EXPECT_EQ(arguments->at(1)->getDefaultValueObj(), nullptr) << "b has no default";
+  ASSERT_NE(arguments->at(2)->getDefaultValueObj(), nullptr);
+  EXPECT_EQ(arguments->at(2)->getDefaultValue(), std::string_view("\"C\""));
 
   // The macro text follows the formal argument list and ends at the newline;
   // neither the formal argument list nor its defaults are part of it.

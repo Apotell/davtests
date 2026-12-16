@@ -21,6 +21,7 @@
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/identifier.h>
+#include <hldb/macro_argument.h>
 #include <hldb/module.h>
 #include <hldb/preproc_macro_definition.h>
 #include <hldb/source_file.h>
@@ -112,14 +113,20 @@ TEST_F(PreprocArgDefaultsTest, LongMacroArgumentDefaultsAreModeled) {
   ASSERT_NE(macro->getArguments(), nullptr);
   ASSERT_EQ(macro->getArguments()->size(), 3u);
 
-  const hldb::Identifier *const arg_b = any_cast<hldb::Identifier>((*macro->getArguments())[1]);
+  const hldb::MacroArgument *const arg_a = macro->getArguments()->at(0);
+  ASSERT_NE(arg_a, nullptr);
+  EXPECT_EQ(arg_a->getName(), std::string_view("a"));
+  EXPECT_EQ(arg_a->getDefaultValueObj(), nullptr) << "a has no default";
+  const hldb::MacroArgument *const arg_b = macro->getArguments()->at(1);
   ASSERT_NE(arg_b, nullptr);
-  ASSERT_NE(arg_b->getBuddy(), nullptr);
-  EXPECT_EQ(arg_b->getBuddy()->getName(), "2");
-  const hldb::Identifier *const arg_c = any_cast<hldb::Identifier>((*macro->getArguments())[2]);
+  EXPECT_EQ(arg_b->getName(), std::string_view("b"));
+  ASSERT_NE(arg_b->getDefaultValueObj(), nullptr);
+  EXPECT_EQ(arg_b->getDefaultValue(), std::string_view("2"));
+  const hldb::MacroArgument *const arg_c = macro->getArguments()->at(2);
   ASSERT_NE(arg_c, nullptr);
-  ASSERT_NE(arg_c->getBuddy(), nullptr);
-  EXPECT_EQ(arg_c->getBuddy()->getName(), "42");
+  EXPECT_EQ(arg_c->getName(), std::string_view("c"));
+  ASSERT_NE(arg_c->getDefaultValueObj(), nullptr);
+  EXPECT_EQ(arg_c->getDefaultValue(), std::string_view("42"));
 }
 
 }  // namespace hlc

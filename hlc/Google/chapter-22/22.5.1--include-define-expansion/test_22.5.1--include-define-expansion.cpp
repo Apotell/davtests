@@ -133,6 +133,7 @@
 #include <hldb/identifier.h>
 #include <hldb/include_stmt.h>
 #include <hldb/interface.h>
+#include <hldb/macro_argument.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
 #include <hldb/param_assign.h>
@@ -332,7 +333,7 @@ TEST_F(IncludeDefineExpansionTest, MacroDefinition) {
   EXPECT_EQ(nameObj->getStartLine(), 16u);
 
   // list_of_formal_arguments is (the_file): one simple identifier.
-  const hldb::IdentifierCollection *const arguments = foo->getArguments();
+  const hldb::MacroArgumentCollection *const arguments = foo->getArguments();
   ASSERT_EQ(sizeOf(arguments), 1u);
   EXPECT_EQ(arguments->front()->getName(), "the_file");
 

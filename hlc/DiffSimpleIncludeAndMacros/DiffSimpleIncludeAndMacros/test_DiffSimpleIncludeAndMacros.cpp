@@ -51,6 +51,7 @@
 #include <hldb/generic_directive.h>
 #include <hldb/hldb_vpi_user.h>
 #include <hldb/identifier.h>
+#include <hldb/macro_argument.h>
 #include <hldb/preproc_macro_condition.h>
 #include <hldb/preproc_macro_definition.h>
 #include <hldb/preproc_macro_instance.h>
@@ -235,19 +236,12 @@ static const hldb::PreprocMacroCondition *findCondition(const hldb::PreprocMacro
   return nullptr;
 }
 
-// Return the number of entries in an IdentifierCollection (null-safe).
-static size_t argCount(const hldb::IdentifierCollection *args) {
+// Return the number of entries in an argument collection (null-safe): the formal arguments of a
+// macro definition or the actual arguments of a macro usage.
+template <typename T>
+static size_t argCount(const std::vector<T *> *args) {
   if (args == nullptr) return 0u;
   return args->size();
-}
-
-// Find a formal argument (Identifier) by exact name inside an IdentifierCollection.
-static const hldb::Identifier *findArg(const hldb::IdentifierCollection *args, std::string_view name) {
-  if (args == nullptr) return nullptr;
-  for (const hldb::Identifier *const id : *args) {
-    if (id != nullptr && id->getName() == name) return id;
-  }
-  return nullptr;
 }
 
 // Return the n-th PreprocMacroInstance (0-based) in compiled text with the given name in a
@@ -822,7 +816,6 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, DUT_PATHReportedLineIs221) {
   EXPECT_EQ(md->getStartLine(), 221u) << "`define DUT_PATH maps to fake.sv:221 via `line directive";
 }
 
-
 // Spot-check two intermediate fake.sv macros.
 // INCLUSION_FILES: physical 12 -> fake.sv:205.
 TEST_F(DiffSimpleIncludeAndMacrosTest, INCLUSION_FILESReportedLineIs205) {
@@ -1022,8 +1015,8 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, BlobConditionNHasNameStartColumn) {
 // 15. PreprocMacroDefinition formal arguments (getArguments).
 //
 // Macros with no parameter list have a null or empty arguments collection.
-// Parameterized macros carry one Identifier per formal argument.  Default
-// values are exposed via Identifier::getBuddy().
+// Parameterized macros carry one MacroArgument per formal argument, with its
+// default text (getDefaultValue()) when one is written.
 //
 // top.v / fake.sv macros with args:
 //   xyz(I, R = DEFAULT)        -- 2 args; R has a default, I does not
@@ -1068,7 +1061,8 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, XyzFormalArgIPresent) {
   ASSERT_NE(myIncl, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(myIncl, "xyz");
   ASSERT_NE(md, nullptr);
-  EXPECT_NE(findArg(md->getArguments(), "I"), nullptr) << "formal argument 'I' not found in xyz";
+  EXPECT_NE(hldb::findByName<hldb::MacroArgument>("I", md->getArguments()), nullptr)
+      << "formal argument 'I' not found in xyz";
 }
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, XyzFormalArgRPresent) {
@@ -1076,7 +1070,8 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, XyzFormalArgRPresent) {
   ASSERT_NE(myIncl, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(myIncl, "xyz");
   ASSERT_NE(md, nullptr);
-  EXPECT_NE(findArg(md->getArguments(), "R"), nullptr) << "formal argument 'R' not found in xyz";
+  EXPECT_NE(hldb::findByName<hldb::MacroArgument>("R", md->getArguments()), nullptr)
+      << "formal argument 'R' not found in xyz";
 }
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, XyzArgRHasDefault) {
@@ -1085,9 +1080,10 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, XyzArgRHasDefault) {
   ASSERT_NE(myIncl, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(myIncl, "xyz");
   ASSERT_NE(md, nullptr);
-  const hldb::Identifier *const argR = findArg(md->getArguments(), "R");
+  const hldb::MacroArgument *const argR = hldb::findByName<hldb::MacroArgument>("R", md->getArguments());
   ASSERT_NE(argR, nullptr) << "formal argument 'R' not found in xyz";
-  EXPECT_NE(argR->getBuddy(), nullptr) << "xyz argument R = DEFAULT must have a non-null default";
+  ASSERT_NE(argR->getDefaultValueObj(), nullptr) << "xyz argument R = DEFAULT must have a default";
+  EXPECT_EQ(argR->getDefaultValue(), std::string_view("DEFAULT"));
 }
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, XyzArgIHasNoDefault) {
@@ -1095,9 +1091,9 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, XyzArgIHasNoDefault) {
   ASSERT_NE(myIncl, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(myIncl, "xyz");
   ASSERT_NE(md, nullptr);
-  const hldb::Identifier *const argI = findArg(md->getArguments(), "I");
+  const hldb::MacroArgument *const argI = hldb::findByName<hldb::MacroArgument>("I", md->getArguments());
   ASSERT_NE(argI, nullptr) << "formal argument 'I' not found in xyz";
-  EXPECT_EQ(argI->getBuddy(), nullptr) << "xyz argument I has no default value";
+  EXPECT_EQ(argI->getDefaultValueObj(), nullptr) << "xyz argument I has no default value";
 }
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, MyInclVhMACRO1HasThreeFormalArgs) {
@@ -1114,9 +1110,9 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, MyInclVhMACRO1ArgCHasNoDefault) {
   ASSERT_NE(myIncl, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(myIncl, "MACRO1");
   ASSERT_NE(md, nullptr);
-  const hldb::Identifier *const argC = findArg(md->getArguments(), "c");
+  const hldb::MacroArgument *const argC = hldb::findByName<hldb::MacroArgument>("c", md->getArguments());
   ASSERT_NE(argC, nullptr) << "formal argument 'c' not found in MACRO1";
-  EXPECT_EQ(argC->getBuddy(), nullptr) << "MACRO1 argument 'c' has no default";
+  EXPECT_EQ(argC->getDefaultValueObj(), nullptr) << "MACRO1 argument 'c' has no default";
 }
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, MyInclVhMACRO1ArgAHasDefault) {
@@ -1124,9 +1120,10 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, MyInclVhMACRO1ArgAHasDefault) {
   ASSERT_NE(myIncl, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(myIncl, "MACRO1");
   ASSERT_NE(md, nullptr);
-  const hldb::Identifier *const argA = findArg(md->getArguments(), "a");
+  const hldb::MacroArgument *const argA = hldb::findByName<hldb::MacroArgument>("a", md->getArguments());
   ASSERT_NE(argA, nullptr) << "formal argument 'a' not found in MACRO1";
-  EXPECT_NE(argA->getBuddy(), nullptr) << "MACRO1 argument 'a' defaults to 5";
+  ASSERT_NE(argA->getDefaultValueObj(), nullptr) << "MACRO1 argument 'a' defaults to 5";
+  EXPECT_EQ(argA->getDefaultValue(), std::string_view("5"));
 }
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, MsgHasTwoFormalArgs) {
@@ -1142,8 +1139,10 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, MsgFormalArgNames) {
   ASSERT_NE(myIncl, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(myIncl, "msg");
   ASSERT_NE(md, nullptr);
-  EXPECT_NE(findArg(md->getArguments(), "x"), nullptr) << "formal argument 'x' not found in msg";
-  EXPECT_NE(findArg(md->getArguments(), "y"), nullptr) << "formal argument 'y' not found in msg";
+  EXPECT_NE(hldb::findByName<hldb::MacroArgument>("x", md->getArguments()), nullptr)
+      << "formal argument 'x' not found in msg";
+  EXPECT_NE(hldb::findByName<hldb::MacroArgument>("y", md->getArguments()), nullptr)
+      << "formal argument 'y' not found in msg";
 }
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, WB_DUT_U_ASSIGNHasTwoFormalArgs) {
@@ -1159,8 +1158,10 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, WB_DUT_U_ASSIGNFormalArgNames) {
   ASSERT_NE(myIncl, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(myIncl, "WB_DUT_U_ASSIGN");
   ASSERT_NE(md, nullptr);
-  EXPECT_NE(findArg(md->getArguments(), "phy_i"), nullptr) << "formal argument 'phy_i' not found in WB_DUT_U_ASSIGN";
-  EXPECT_NE(findArg(md->getArguments(), "idx"), nullptr) << "formal argument 'idx' not found in WB_DUT_U_ASSIGN";
+  EXPECT_NE(hldb::findByName<hldb::MacroArgument>("phy_i", md->getArguments()), nullptr)
+      << "formal argument 'phy_i' not found in WB_DUT_U_ASSIGN";
+  EXPECT_NE(hldb::findByName<hldb::MacroArgument>("idx", md->getArguments()), nullptr)
+      << "formal argument 'idx' not found in WB_DUT_U_ASSIGN";
 }
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, ModeVhMacroWithArgsHasTwoFormalArgs) {
@@ -1200,9 +1201,9 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, ModeVhMACRO2ArgBHasNoDefault) {
   ASSERT_NE(modeVh, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(modeVh, "MACRO2");
   ASSERT_NE(md, nullptr);
-  const hldb::Identifier *const argB = findArg(md->getArguments(), "b");
+  const hldb::MacroArgument *const argB = hldb::findByName<hldb::MacroArgument>("b", md->getArguments());
   ASSERT_NE(argB, nullptr) << "formal argument 'b' not found in MACRO2";
-  EXPECT_EQ(argB->getBuddy(), nullptr) << "MACRO2 argument 'b' has no default value";
+  EXPECT_EQ(argB->getDefaultValueObj(), nullptr) << "MACRO2 argument 'b' has no default value";
 }
 
 TEST_F(DiffSimpleIncludeAndMacrosTest, ModeVhMACRO3HasThreeFormalArgs) {
@@ -1219,11 +1220,18 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, ModeVhMACRO3AllArgsHaveDefaults) {
   ASSERT_NE(modeVh, nullptr);
   const hldb::PreprocMacroDefinition *const md = findMacroDef(modeVh, "MACRO3");
   ASSERT_NE(md, nullptr);
-  const hldb::IdentifierCollection *const args = md->getArguments();
+  const hldb::MacroArgumentCollection *const args = md->getArguments();
   ASSERT_NE(args, nullptr);
-  for (const hldb::Identifier *const id : *args) {
-    ASSERT_NE(id, nullptr);
-    EXPECT_NE(id->getBuddy(), nullptr) << "MACRO3 argument '" << id->getName() << "' should have a default value";
+  ASSERT_EQ(args->size(), 3u);
+  // The arguments in order, each with its default text as written.
+  const std::string_view expected[][2] = {{"a", "5"}, {"b", "0"}, {"c", "\"C\""}};
+  for (size_t i = 0; i < args->size(); ++i) {
+    const hldb::MacroArgument *const arg = args->at(i);
+    ASSERT_NE(arg, nullptr);
+    EXPECT_EQ(arg->getName(), expected[i][0]);
+    ASSERT_NE(arg->getDefaultValueObj(), nullptr)
+        << "MACRO3 argument '" << arg->getName() << "' should have a default value";
+    EXPECT_EQ(arg->getDefaultValue(), expected[i][1]);
   }
 }
 
@@ -1526,7 +1534,8 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, MissingLibraryPathIsReported) {
   EXPECT_EQ(value, std::string_view("blah")) << "the -y library directory 'blah' does not exist";
 }
 
-// A macro defined again replaces the earlier definition (IEEE 1800-2023 22.5.1), and a name pasted with `` need not be a formal argument; HLC reports both.
+// A macro defined again replaces the earlier definition (IEEE 1800-2023 22.5.1), and a name pasted with `` need not be
+// a formal argument; HLC reports both.
 TEST_F(DiffSimpleIncludeAndMacrosTest, NotesMacroRedefinitionAndPastedNames) {
   EXPECT_NE(findEvent(EventType::PpMultiplyDefinedMacro, "N", 2, 9), nullptr);
   EXPECT_NE(findEvent(EventType::PpMacroUndefinedArgument, "g", 41, 9), nullptr);

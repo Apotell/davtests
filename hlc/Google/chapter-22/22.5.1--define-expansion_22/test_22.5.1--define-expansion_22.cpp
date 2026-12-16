@@ -125,6 +125,7 @@
 #include <hldb/hldb_vpi_user.h>
 #include <hldb/identifier.h>
 #include <hldb/interface.h>
+#include <hldb/macro_argument.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
 #include <hldb/param_assign.h>
@@ -308,7 +309,7 @@ TEST_F(DefineExpansion22Test, MacroDefinition) {
   // list_of_formal_arguments is (a,b): two simple identifiers, in this order.
   // It ends at its own closing parenthesis, so nothing of the macro text that
   // follows belongs to it.
-  const hldb::IdentifierCollection *const arguments = maxMacro->getArguments();
+  const hldb::MacroArgumentCollection *const arguments = maxMacro->getArguments();
   ASSERT_EQ(sizeOf(arguments), 2u);
   EXPECT_EQ(arguments->at(0)->getName(), "a");
   EXPECT_EQ(arguments->at(1)->getName(), "b");

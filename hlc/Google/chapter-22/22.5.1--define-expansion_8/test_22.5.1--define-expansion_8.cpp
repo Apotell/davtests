@@ -139,6 +139,7 @@
 #include <hldb/hldb_vpi_user.h>
 #include <hldb/identifier.h>
 #include <hldb/interface.h>
+#include <hldb/macro_argument.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
 #include <hldb/param_assign.h>
@@ -370,7 +371,7 @@ TEST_F(DefineExpansion8Test, DDefinition) {
   EXPECT_EQ(nameObj->getStartLine(), 17u);
 
   // list_of_formal_arguments is (x,y): two simple identifiers, in this order.
-  const hldb::IdentifierCollection *const arguments = d->getArguments();
+  const hldb::MacroArgumentCollection *const arguments = d->getArguments();
   ASSERT_EQ(sizeOf(arguments), 2u);
   EXPECT_EQ(arguments->at(0)->getName(), "x");
   EXPECT_EQ(arguments->at(1)->getName(), "y");

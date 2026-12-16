@@ -77,8 +77,8 @@
 //   - Exactly one SourceFile for the .sv, with no includes and no generic
 //     directives.
 //   - Exactly one PreprocMacroDefinition, MACRO1, of type vpiPMDDefine, with
-//     formal arguments a, b and c and the macro text above, on line 17. The
-//     keyword initial stays separated from $display.
+//     formal arguments a, b and c, their default texts and the macro text
+//     above, on line 17. The keyword initial stays separated from $display.
 //   - Exactly one module, top, on lines 18-20, with one null port. The null
 //     port is an LRM fact (37.14). That the module is still recorded whole,
 //     with its lines and end label, around the illegal line 19 is HLC
@@ -110,11 +110,6 @@
 //     no default, not b, which has one) and the diagnostic's column. The LRM
 //     requires the error but not its message format. Nearest assertion:
 //     DiagnosesTheMissingDefault.
-//   - Where HLDB stores the default texts 5 and "B". The headers and library
-//     expose only an undocumented "buddy" field next to a formal argument,
-//     and the illegal usage defines no expansion through which a default
-//     could be observed. Nearest assertion: MacroDefinition (the formal
-//     argument names).
 //   - How HLDB splits the macro text into tokens, whether it keeps white
 //     space as tokens, and whether a CR from a CR LF line ending stays glued
 //     to the last token. The LRM defines the macro text, not its storage, and
@@ -155,6 +150,7 @@
 #include <hldb/hldb_vpi_user.h>
 #include <hldb/identifier.h>
 #include <hldb/interface.h>
+#include <hldb/macro_argument.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
 #include <hldb/param_assign.h>
@@ -426,11 +422,17 @@ TEST_F(DefineExpansion12Test, MacroDefinition) {
 
   // formal_argument ::= simple_identifier [ = default_text ]: the names are
   // a, b and c, in this order; the default texts are not part of the names.
-  const hldb::IdentifierCollection *const arguments = macro1->getArguments();
+  const hldb::MacroArgumentCollection *const arguments = macro1->getArguments();
   ASSERT_EQ(sizeOf(arguments), 3u);
   EXPECT_EQ(arguments->at(0)->getName(), "a");
   EXPECT_EQ(arguments->at(1)->getName(), "b");
   EXPECT_EQ(arguments->at(2)->getName(), "c");
+  // Each default text as written; an argument without one has no default.
+  ASSERT_NE(arguments->at(0)->getDefaultValueObj(), nullptr);
+  EXPECT_EQ(arguments->at(0)->getDefaultValue(), std::string_view("5"));
+  ASSERT_NE(arguments->at(1)->getDefaultValueObj(), nullptr);
+  EXPECT_EQ(arguments->at(1)->getDefaultValue(), std::string_view("\"B\""));
+  EXPECT_EQ(arguments->at(2)->getDefaultValueObj(), nullptr) << "c has no default";
 
   // The macro text follows the formal argument list and ends at the newline;
   // neither the formal argument list nor its defaults are part of it.

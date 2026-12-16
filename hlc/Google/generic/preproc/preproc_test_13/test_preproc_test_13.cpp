@@ -21,6 +21,7 @@
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/identifier.h>
+#include <hldb/macro_argument.h>
 #include <hldb/module.h>
 #include <hldb/preproc_macro_definition.h>
 #include <hldb/source_file.h>
@@ -90,14 +91,15 @@ TEST_F(PreprocArgStringDefaultsTest, LongMacroFormalArgNames) {
   EXPECT_EQ((*macro->getArguments())[0]->getName(), "a") << "first formal argument must be 'a'";
   EXPECT_EQ((*macro->getArguments())[1]->getName(), "b") << "second formal argument must be 'b'";
   EXPECT_EQ((*macro->getArguments())[2]->getName(), "c") << "third formal argument must be 'c'";
-  const hldb::Identifier *const arg_b = any_cast<hldb::Identifier>((*macro->getArguments())[1]);
+  EXPECT_EQ(macro->getArguments()->at(0)->getDefaultValueObj(), nullptr) << "a has no default";
+  const hldb::MacroArgument *const arg_b = macro->getArguments()->at(1);
   ASSERT_NE(arg_b, nullptr);
-  ASSERT_NE(arg_b->getBuddy(), nullptr);
-  EXPECT_EQ(arg_b->getBuddy()->getName(), "\"(3,2)\"");
-  const hldb::Identifier *const arg_c = any_cast<hldb::Identifier>((*macro->getArguments())[2]);
+  ASSERT_NE(arg_b->getDefaultValueObj(), nullptr);
+  EXPECT_EQ(arg_b->getDefaultValue(), std::string_view("\"(3,2)\""));
+  const hldb::MacroArgument *const arg_c = macro->getArguments()->at(2);
   ASSERT_NE(arg_c, nullptr);
-  ASSERT_NE(arg_c->getBuddy(), nullptr);
-  EXPECT_EQ(arg_c->getBuddy()->getName(), "(3,2)");
+  ASSERT_NE(arg_c->getDefaultValueObj(), nullptr);
+  EXPECT_EQ(arg_c->getDefaultValue(), std::string_view("(3,2)"));
 }
 
 }  // namespace hlc

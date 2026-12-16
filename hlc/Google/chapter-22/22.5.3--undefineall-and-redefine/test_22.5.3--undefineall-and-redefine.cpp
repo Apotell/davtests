@@ -128,6 +128,7 @@
 #include <hldb/hldb_vpi_user.h>
 #include <hldb/identifier.h>
 #include <hldb/interface.h>
+#include <hldb/macro_argument.h>
 #include <hldb/module.h>
 #include <hldb/package.h>
 #include <hldb/param_assign.h>
@@ -356,7 +357,7 @@ TEST_F(UndefineAllAndRedefineTest, ThirdFooDefinition) {
 
   // "(" follows FOO immediately, so (x,y) is its list_of_formal_arguments
   // (22.5.1); the macro text follows the list after a space.
-  const hldb::IdentifierCollection *const arguments = foo->getArguments();
+  const hldb::MacroArgumentCollection *const arguments = foo->getArguments();
   ASSERT_EQ(sizeOf(arguments), 2u);
   EXPECT_EQ(arguments->at(0)->getName(), "x");
   EXPECT_EQ(arguments->at(1)->getName(), "y");

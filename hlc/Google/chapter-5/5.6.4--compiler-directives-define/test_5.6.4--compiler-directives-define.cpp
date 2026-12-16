@@ -35,11 +35,12 @@
 //   endmodule
 //
 // HLDB: every macro directive of the file is recorded, taken or not, in the
-// branch it is written in: a directive written in a conditional branch is held
+// branch it is written in: a directive written in a conditional branch is listed
 // by the PreprocMacroCondition opening that branch, one written outside any
-// branch by the SourceFile. Each carries whether it is in compiled text
-// (getTaken()). The source has 6 (lines 16, 19, 21, 25, 27, 30); 4 of them are
-// in compiled text, in this order:
+// branch by the SourceFile. The directive itself is owned by the Design and has
+// no taken flag: it takes effect where the branch or file listing it is compiled
+// (their getTaken()). The source has 6 (lines 16, 19, 21, 25, 27, 30); 4 of them
+// are in compiled text, in this order:
 //   [0] name:"XXX", has body tokens  (`define XXX 1, line 16)
 //   [1] name:"XXX", no body tokens   (`undef XXX, line 19 -- no body)
 //   [2] name:"YYY", has body tokens  (`define YYY 0, line 25)
@@ -112,33 +113,34 @@ TEST_F(CompilerDirectivesDefine, MacroDirectivesAreNestedInTheirBranch) {
   const hldb::SourceFile *const sf = getSourceFile(m_design);
   ASSERT_NE(sf, nullptr);
 
+  // The file is compiled, so the two directives written outside any branch take effect.
+  EXPECT_TRUE(sf->getTaken());
   const hldb::PreprocMacroDefinitionCollection *const outer = sf->getPreprocMacroDefinitions();
   ASSERT_NE(outer, nullptr);
   ASSERT_EQ(outer->size(), 2u) << "`define XXX 1 (line 16) and `undefineall (line 30)";
   EXPECT_EQ(outer->at(0)->getStartLine(), 16u);
-  EXPECT_TRUE(outer->at(0)->getTaken());
+  EXPECT_EQ(outer->at(0)->getParent(), static_cast<const hldb::Any *>(m_design)) << "owned by the design";
   EXPECT_EQ(outer->at(1)->getStartLine(), 30u);
-  EXPECT_TRUE(outer->at(1)->getTaken());
+  EXPECT_EQ(outer->at(1)->getParent(), static_cast<const hldb::Any *>(m_design)) << "owned by the design";
 
   // Conditions in source order: `ifdef XXX, `elsif YYY, `endif, `ifndef YYY, `else, `endif.
   const hldb::PreprocMacroConditionCollection *const conditions = sf->getPreprocMacroConditions();
   ASSERT_NE(conditions, nullptr);
   ASSERT_EQ(conditions->size(), 6u);
 
+  // A branch's taken flag says whether the macro directive in it takes effect.
   struct Expected final {
     int32_t m_type;
     uint32_t m_line;
     bool m_taken;
     uint32_t m_macroLine;  // the one macro directive in the branch, 0 for none
-    bool m_macroTaken;
   };
   const Expected expected[] = {
-      {vpiPMCIfdef, 18, true, 19, true},     // `ifdef XXX: XXX is defined
-      {vpiPMCElsif, 20, false, 21, false},   // `elsif YYY: a previous branch was taken
-      {vpiPMCEndif, 22, false, 0, false},
-      {vpiPMCIfndef, 24, true, 25, true},    // `ifndef YYY: YYY is not defined
-      {vpiPMCElse, 26, false, 27, false},    // `else: the `ifndef branch was taken
-      {vpiPMCEndif, 28, false, 0, false},
+      {vpiPMCIfdef, 18, true, 19},                                 // `ifdef XXX: XXX is defined
+      {vpiPMCElsif, 20, false, 21},                                // `elsif YYY: a previous branch was taken
+      {vpiPMCEndif, 22, false, 0},  {vpiPMCIfndef, 24, true, 25},  // `ifndef YYY: YYY is not defined
+      {vpiPMCElse, 26, false, 27},                                 // `else: the `ifndef branch was taken
+      {vpiPMCEndif, 28, false, 0},
   };
   for (size_t i = 0; i < 6; ++i) {
     const hldb::PreprocMacroCondition *const condition = conditions->at(i);
@@ -153,7 +155,7 @@ TEST_F(CompilerDirectivesDefine, MacroDirectivesAreNestedInTheirBranch) {
     ASSERT_NE(macros, nullptr) << "condition " << i;
     ASSERT_EQ(macros->size(), 1u) << "condition " << i;
     EXPECT_EQ(macros->at(0)->getStartLine(), expected[i].m_macroLine) << "condition " << i;
-    EXPECT_EQ(macros->at(0)->getTaken(), expected[i].m_macroTaken) << "condition " << i;
+    EXPECT_EQ(macros->at(0)->getParent(), static_cast<const hldb::Any *>(m_design)) << "condition " << i;
   }
 }
 
