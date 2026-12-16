@@ -140,7 +140,7 @@ class ParamFromPackageTest : public Test {
   }
 
   // The overrides the unelaborated instance writes.
-  static const std::vector<hldb::ParamAssign *> *getOverrides(const hldb::RefInstance *inst) {
+  static const hldb::CollectionT<hldb::ParamAssign> *getOverrides(const hldb::RefInstance *inst) {
     if (inst == nullptr || inst->getTypespec() == nullptr) return nullptr;
     const hldb::ModuleTypespec *const mt = inst->getTypespec()->getActual<hldb::ModuleTypespec>();
     if (mt == nullptr) return nullptr;
@@ -321,7 +321,7 @@ TEST_F(ParamFromPackageTest, TopInstantiatesCipherCore) {
 }
 
 TEST_F(ParamFromPackageTest, InstanceOverridesOnlyZWithOne) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance());
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance());
   ASSERT_NE(overrides, nullptr) << "'#(.Z(1))' writes an override";
   ASSERT_EQ(overrides->size(), 1u) << "23.10.2.2: only Z is named";
   const hldb::RefObj *const lhs = overrides->at(0)->getLhs<hldb::RefObj>();

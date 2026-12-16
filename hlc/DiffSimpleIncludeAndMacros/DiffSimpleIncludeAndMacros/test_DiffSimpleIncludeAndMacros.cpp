@@ -239,7 +239,7 @@ static const hldb::PreprocMacroCondition *findCondition(const hldb::PreprocMacro
 // Return the number of entries in an argument collection (null-safe): the formal arguments of a
 // macro definition or the actual arguments of a macro usage.
 template <typename T>
-static size_t argCount(const std::vector<T *> *args) {
+static size_t argCount(const hldb::CollectionT<T> *args) {
   if (args == nullptr) return 0u;
   return args->size();
 }

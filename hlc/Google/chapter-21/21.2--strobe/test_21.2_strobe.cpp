@@ -125,7 +125,7 @@ namespace hlc { namespace {
 // rather than empty when nothing is ever added to it, so "absent" and "empty"
 // are the same observation and both must read as 0.
 template <typename T>
-size_t sizeOf(const std::vector<T *> *collection) {
+size_t sizeOf(const hldb::CollectionT<T> *collection) {
   return (collection == nullptr) ? 0u : collection->size();
 }
 

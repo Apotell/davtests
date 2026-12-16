@@ -146,7 +146,7 @@ class ResetallBasicTest : public Test {
 
   // A collection HLC never allocated holds zero elements.
   template <typename T>
-  static size_t countOf(const std::vector<T *> *collection) {
+  static size_t countOf(const hldb::CollectionT<T> *collection) {
     return (collection == nullptr) ? 0u : collection->size();
   }
 

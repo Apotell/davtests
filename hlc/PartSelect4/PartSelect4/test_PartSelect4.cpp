@@ -256,7 +256,7 @@ class PartSelect4Test : public Test {
   }
 
   // The overrides an unelaborated instance writes, in source order.
-  static const std::vector<hldb::ParamAssign *> *getOverrides(const hldb::RefInstance *inst) {
+  static const hldb::CollectionT<hldb::ParamAssign> *getOverrides(const hldb::RefInstance *inst) {
     if (inst == nullptr || inst->getTypespec() == nullptr) return nullptr;
     const hldb::ModuleTypespec *const mt = inst->getTypespec()->getActual<hldb::ModuleTypespec>();
     if (mt == nullptr) return nullptr;
@@ -295,7 +295,7 @@ class PartSelect4Test : public Test {
 
   // The name i in the base of 'DReqDepth[i*4+:4]', inside gen_dfifo.
   static const hldb::RefObj *getGenDfifoI() {
-    const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getFifoD());
+    const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getFifoD());
     if (overrides == nullptr || overrides->size() != 1u) return nullptr;
     const hldb::IndexedPartSelect *const ps = overrides->at(0)->getRhs<hldb::IndexedPartSelect>();
     if (ps == nullptr || ps->getRange() == nullptr) return nullptr;
@@ -566,7 +566,7 @@ TEST_F(PartSelect4Test, LoopBodyIsBlockGenDfifoWithOneInstance) {
 }
 
 TEST_F(PartSelect4Test, FifoDOverridesReqDepthByName) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getFifoD());
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getFifoD());
   ASSERT_NE(overrides, nullptr) << "fifo_d writes a parameter_value_assignment";
   ASSERT_EQ(overrides->size(), 1u);
   const hldb::ParamAssign *const pa = overrides->at(0);
@@ -578,7 +578,7 @@ TEST_F(PartSelect4Test, FifoDOverridesReqDepthByName) {
 }
 
 TEST_F(PartSelect4Test, ReqDepthOverrideIsIndexedPartSelectOfDReqDepth) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getFifoD());
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getFifoD());
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 1u);
   const hldb::IndexedPartSelect *const ps = overrides->at(0)->getRhs<hldb::IndexedPartSelect>();
@@ -646,7 +646,7 @@ TEST_F(PartSelect4Test, XbarMainInstantiatesSocketOnce) {
 }
 
 TEST_F(PartSelect4Test, USocketOverridesDReqDepthAndNByName) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getUS1n25());
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getUS1n25());
   ASSERT_NE(overrides, nullptr) << "u_s1n_25 writes a parameter_value_assignment";
   ASSERT_EQ(overrides->size(), 2u);
   // The overrides name parameters of the module u_s1n_25 instantiates: the specialization of

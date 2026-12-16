@@ -109,7 +109,7 @@ constexpr std::array<MonitorCall, 6> kMonitorCalls = {{
 // same thing to every check below, so both map to 0 here. Asserting a non-zero
 // size through this helper therefore also proves the pointer is usable.
 template <typename T>
-std::size_t sizeOf(const std::vector<T *> *collection) {
+std::size_t sizeOf(const hldb::CollectionT<T> *collection) {
   return (collection == nullptr) ? 0 : collection->size();
 }
 

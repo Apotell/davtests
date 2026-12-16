@@ -74,7 +74,7 @@ struct Expected {
 const hldb::Instance *findInstanceIn(const hldb::Instance *instance, std::string_view name);
 
 template <typename T>
-const hldb::Instance *findInstanceInCollection(const std::vector<T *> *collection, std::string_view name) {
+const hldb::Instance *findInstanceInCollection(const hldb::CollectionT<T> *collection, std::string_view name) {
   if (collection == nullptr) return nullptr;
   for (const T *item : *collection) {
     if (const hldb::Instance *const found = findInstanceIn(item, name)) return found;

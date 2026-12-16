@@ -240,7 +240,7 @@ class ParamIndexTest : public Test {
   }
 
   // The overrides the unelaborated instance writes, in source order.
-  static const std::vector<hldb::ParamAssign *> *getOverrides(const hldb::RefInstance *inst) {
+  static const hldb::CollectionT<hldb::ParamAssign> *getOverrides(const hldb::RefInstance *inst) {
     if (inst == nullptr || inst->getTypespec() == nullptr) return nullptr;
     const hldb::ModuleTypespec *const mt = inst->getTypespec()->getActual<hldb::ModuleTypespec>();
     if (mt == nullptr) return nullptr;
@@ -506,7 +506,7 @@ TEST_F(ParamIndexTest, U0OverridesTp0WithTptop) {
   ASSERT_NE(module, nullptr);
   EXPECT_TRUE(module->getIsSpecialization());
   EXPECT_EQ(module->getSpecializedFrom(), getModule("mid"));
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(u0);
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(u0);
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 1u);
   EXPECT_EQ(getLhsName(overrides->at(0)), "TP0");
@@ -530,7 +530,7 @@ TEST_F(ParamIndexTest, MidInstantiatesBottomFourTimes) {
 }
 
 TEST_F(ParamIndexTest, U1OverridesTp1WithTp0) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("mid", "u1"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("mid", "u1"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 1u);
   EXPECT_EQ(getLhsName(overrides->at(0)), "TP1");
@@ -539,7 +539,7 @@ TEST_F(ParamIndexTest, U1OverridesTp1WithTp0) {
 }
 
 TEST_F(ParamIndexTest, U2OverridesTp1WithIntAndSizeWithTwenty) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("mid", "u2"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("mid", "u2"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 2u);
   EXPECT_EQ(getLhsName(overrides->at(0)), "TP1");
@@ -570,7 +570,7 @@ TEST_F(ParamIndexTest, NamedOverridesBindToTargetParameters) {
     ASSERT_NE(rt, nullptr);
     const hldb::ModuleTypespec *const mt = rt->getActual<hldb::ModuleTypespec>();
     ASSERT_NE(mt, nullptr);
-    const std::vector<hldb::ParamAssign *> *const pas = mt->getParamAssigns();
+    const hldb::CollectionT<hldb::ParamAssign> *const pas = mt->getParamAssigns();
     ASSERT_NE(pas, nullptr);
     ASSERT_GT(pas->size(), o.m_index);
     // The override names a parameter of the module the instance's typespec resolves to: the
@@ -690,7 +690,7 @@ TEST_F(ParamIndexTest, SpecializedBottomBodiesUseTheirOwnParameters) {
 }
 
 TEST_F(ParamIndexTest, U3OrderedValuesFollowDeclarationOrder) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("mid", "u3"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("mid", "u3"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 4u) << "'#(int, 1120, int, 1130)' writes 4 values";
   const std::string_view names[] = {"TP1", "SIZE", "TP2", "PPP"};
@@ -708,7 +708,7 @@ TEST_F(ParamIndexTest, U3OrderedValuesFollowDeclarationOrder) {
 }
 
 TEST_F(ParamIndexTest, U4LastOrderedValueIsUnboundUndef) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("mid", "u4"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("mid", "u4"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 4u) << "'#(int, 1140, int, UNDEF)' writes 4 values";
   ASSERT_NE(overrides->at(1)->getRhs<hldb::Constant>(), nullptr);

@@ -175,7 +175,7 @@ bool endsWith(std::string_view text, std::string_view suffix) {
 
 // Size of an HLDB collection; a collection that was never created is empty.
 template <typename T>
-size_t sizeOf(const std::vector<T *> *collection) {
+size_t sizeOf(const hldb::CollectionT<T> *collection) {
   if (collection == nullptr) {
     return 0;
   }
@@ -184,7 +184,7 @@ size_t sizeOf(const std::vector<T *> *collection) {
 
 // Number of objects in 'collection' whose source location is the file under test.
 template <typename T>
-size_t countFromSourceFile(const std::vector<T *> *collection) {
+size_t countFromSourceFile(const hldb::CollectionT<T> *collection) {
   size_t count = 0;
   if (collection != nullptr) {
     for (const T *object : *collection) {
@@ -198,7 +198,7 @@ size_t countFromSourceFile(const std::vector<T *> *collection) {
 // parameterized class's getName() also lists its parameters (e.g.
 // "base_ic #(.N(8), .T(string))"); getDefName() is the class identifier.
 template <typename T>
-size_t countDefNamed(const std::vector<T *> *collection, std::string_view defName) {
+size_t countDefNamed(const hldb::CollectionT<T> *collection, std::string_view defName) {
   size_t count = 0;
   if (collection != nullptr) {
     for (const T *object : *collection) {

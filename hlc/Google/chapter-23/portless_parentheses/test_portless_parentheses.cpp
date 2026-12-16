@@ -111,7 +111,7 @@ std::string describeEvent(const Event &event) {
 
 // The objects in 'collection'; none for a null collection.
 template <typename T>
-std::vector<const T *> toVector(const std::vector<T *> *collection) {
+std::vector<const T *> toVector(const hldb::CollectionT<T> *collection) {
   std::vector<const T *> result;
   if (collection == nullptr) return result;
   for (const T *object : *collection) result.emplace_back(object);

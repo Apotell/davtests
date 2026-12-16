@@ -107,7 +107,7 @@ namespace hlc {
 namespace {
 // The number of objects in 'collection'; zero for a null collection.
 template <typename T>
-size_t sizeOf(const std::vector<T *> *collection) {
+size_t sizeOf(const hldb::CollectionT<T> *collection) {
   return (collection == nullptr) ? 0 : collection->size();
 }
 

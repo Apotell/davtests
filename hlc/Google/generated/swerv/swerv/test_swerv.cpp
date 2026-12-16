@@ -82,7 +82,7 @@ class SwervTest : public Test {
 
   // A collection HLC never allocated holds zero elements.
   template <typename T>
-  static size_t countOf(const std::vector<T *> *collection) {
+  static size_t countOf(const hldb::CollectionT<T> *collection) {
     if (collection == nullptr) {
       return 0u;
     }

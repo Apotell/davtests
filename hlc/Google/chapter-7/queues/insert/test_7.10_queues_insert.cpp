@@ -111,7 +111,7 @@ class QueuesInsertTest : public Test {
   }
 
   template<typename T, typename R>
-  static T* findFirstByType(const std::vector<R *> *collection) {
+  static T* findFirstByType(const hldb::CollectionT<R> *collection) {
     if (collection == nullptr) return nullptr;
     for (R *any : *collection) {
       if (T *const t = any_cast<T>(any)) {

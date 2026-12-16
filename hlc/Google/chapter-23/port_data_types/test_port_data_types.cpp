@@ -88,7 +88,7 @@ bool endsWith(std::string_view text, std::string_view suffix) {
 }
 
 template <typename T>
-size_t countFromSourceFile(const std::vector<T *> *collection) {
+size_t countFromSourceFile(const hldb::CollectionT<T> *collection) {
   size_t count = 0;
   if (collection != nullptr) {
     for (const T *object : *collection) {
@@ -99,7 +99,7 @@ size_t countFromSourceFile(const std::vector<T *> *collection) {
 }
 
 template <typename T>
-const T *findFromSourceFile(const std::vector<T *> *collection) {
+const T *findFromSourceFile(const hldb::CollectionT<T> *collection) {
   if (collection != nullptr) {
     for (const T *object : *collection) {
       if (endsWith(object->getFile(), kSourceFileName)) return object;

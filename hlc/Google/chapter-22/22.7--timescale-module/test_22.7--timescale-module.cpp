@@ -233,13 +233,13 @@ bool endsWith(std::string_view text, std::string_view suffix) {
 
 // Size of an HLDB collection; a collection that was never created is empty.
 template <typename T>
-size_t sizeOf(const std::vector<T *> *collection) {
+size_t sizeOf(const hldb::CollectionT<T> *collection) {
   return (collection == nullptr) ? 0 : collection->size();
 }
 
 // The objects of 'collection' whose source location is the file under test.
 template <typename T>
-std::vector<const T *> fromSourceFile(const std::vector<T *> *collection) {
+std::vector<const T *> fromSourceFile(const hldb::CollectionT<T> *collection) {
   std::vector<const T *> objects;
   if (collection != nullptr) {
     for (const T *object : *collection) {
@@ -251,7 +251,7 @@ std::vector<const T *> fromSourceFile(const std::vector<T *> *collection) {
 
 // The object of 'collection' that starts on 'line', or nullptr unless there is exactly one.
 template <typename T>
-const T *findOnLine(const std::vector<T *> *collection, uint32_t line) {
+const T *findOnLine(const hldb::CollectionT<T> *collection, uint32_t line) {
   const T *found = nullptr;
   if (collection != nullptr) {
     for (const T *object : *collection) {

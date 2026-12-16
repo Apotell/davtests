@@ -117,7 +117,7 @@
 
 namespace hldb {
 template <>
-inline Port *findByName<Port, Port>(std::string_view name, const PortCollection *collection) {
+inline Port *findByName<Port, PortCollection>(std::string_view name, const PortCollection *collection) {
   if (collection == nullptr) return nullptr;
   for (Port *p : *collection) {
     if (Any *any = p->getLowConn()) {

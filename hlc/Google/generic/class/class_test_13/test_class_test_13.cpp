@@ -317,13 +317,13 @@ bool endsWith(std::string_view text, std::string_view suffix) {
 
 // Size of an HLDB collection; a collection that was never created is empty.
 template <typename T>
-size_t sizeOf(const std::vector<T *> *collection) {
+size_t sizeOf(const hldb::CollectionT<T> *collection) {
   return (collection == nullptr) ? 0 : collection->size();
 }
 
 // Number of objects in 'collection' whose source location is the file under test.
 template <typename T>
-size_t countFromSourceFile(const std::vector<T *> *collection) {
+size_t countFromSourceFile(const hldb::CollectionT<T> *collection) {
   size_t count = 0;
   if (collection != nullptr) {
     for (const T *object : *collection) {
@@ -336,7 +336,7 @@ size_t countFromSourceFile(const std::vector<T *> *collection) {
 // The object in 'collection' from the file under test named 'name', or
 // nullptr; with an empty 'name', the first object from the file.
 template <typename T>
-const T *findFromSourceFile(const std::vector<T *> *collection, std::string_view name = "") {
+const T *findFromSourceFile(const hldb::CollectionT<T> *collection, std::string_view name = "") {
   if (collection != nullptr) {
     for (const T *object : *collection) {
       if (endsWith(object->getFile(), kSourceFileName) &&

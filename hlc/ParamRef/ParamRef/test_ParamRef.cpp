@@ -240,7 +240,7 @@ class ParamRefTest : public Test {
   }
 
   // The overrides the unelaborated instance writes, in source order.
-  static const std::vector<hldb::ParamAssign *> *getOverrides(const hldb::RefInstance *inst) {
+  static const hldb::CollectionT<hldb::ParamAssign> *getOverrides(const hldb::RefInstance *inst) {
     const hldb::ModuleTypespec *const mt = getInstanceType(inst);
     if (mt == nullptr) return nullptr;
     return mt->getParamAssigns();
@@ -461,7 +461,7 @@ TEST_F(ParamRefTest, TopEarlgreyInstantiatesRvCoreIbex) {
 }
 
 TEST_F(ParamRefTest, URvCoreIbexOverridesDmExceptionAddrByName) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("top_earlgrey", "u_rv_core_ibex"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("top_earlgrey", "u_rv_core_ibex"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 1u);
   const hldb::ParamAssign *const pa = overrides->at(0);
@@ -480,7 +480,7 @@ TEST_F(ParamRefTest, URvCoreIbexOverridesDmExceptionAddrByName) {
 }
 
 TEST_F(ParamRefTest, URvCoreIbexValueAddsImportedAndPackageScopedNames) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("top_earlgrey", "u_rv_core_ibex"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("top_earlgrey", "u_rv_core_ibex"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 1u);
   const hldb::Operation *const add = overrides->at(0)->getRhs<hldb::Operation>();
@@ -502,7 +502,7 @@ TEST_F(ParamRefTest, URvCoreIbexValueAddsImportedAndPackageScopedNames) {
 }
 
 TEST_F(ParamRefTest, PackageScopedNameBindsThroughDm) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("top_earlgrey", "u_rv_core_ibex"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("top_earlgrey", "u_rv_core_ibex"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 1u);
   const hldb::Operation *const add = overrides->at(0)->getRhs<hldb::Operation>();
@@ -563,7 +563,7 @@ TEST_F(ParamRefTest, RvCoreIbexInstantiatesIbexCore) {
 }
 
 TEST_F(ParamRefTest, UCorePassesRvCoreIbexOwnParameter) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("rv_core_ibex", "u_core"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("rv_core_ibex", "u_core"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 1u);
   const hldb::ParamAssign *const pa = overrides->at(0);

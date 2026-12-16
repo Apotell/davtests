@@ -143,7 +143,7 @@ class ParamOverload1Test : public Test {
   }
 
   // The overrides the unelaborated instance writes.
-  static const std::vector<hldb::ParamAssign *> *getOverrides(const hldb::RefInstance *inst) {
+  static const hldb::CollectionT<hldb::ParamAssign> *getOverrides(const hldb::RefInstance *inst) {
     if (inst == nullptr || inst->getTypespec() == nullptr) return nullptr;
     const hldb::ModuleTypespec *const mt = inst->getTypespec()->getActual<hldb::ModuleTypespec>();
     if (mt == nullptr) return nullptr;
@@ -322,7 +322,7 @@ TEST_F(ParamOverload1Test, TopInstantiatesDutThreeTimesOnO) {
 }
 
 TEST_F(ParamOverload1Test, UDut1OverridesPWithTwoElementPattern) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("u_dut1"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("u_dut1"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 1u);
   const hldb::RefObj *const lhs = overrides->at(0)->getLhs<hldb::RefObj>();
@@ -373,12 +373,12 @@ TEST_F(ParamOverload1Test, SpecializationsHoldTheOverridesAsWritten) {
 }
 
 TEST_F(ParamOverload1Test, UDut2WritesNoOverride) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("u_dut2"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("u_dut2"));
   EXPECT_TRUE(overrides == nullptr || overrides->empty()) << "'dut u_dut2(.x(o));' writes no '#(...)'";
 }
 
 TEST_F(ParamOverload1Test, UDut3OverridesPWithScalar) {
-  const std::vector<hldb::ParamAssign *> *const overrides = getOverrides(getInstance("u_dut3"));
+  const hldb::CollectionT<hldb::ParamAssign> *const overrides = getOverrides(getInstance("u_dut3"));
   ASSERT_NE(overrides, nullptr);
   ASSERT_EQ(overrides->size(), 1u);
   const hldb::RefObj *const lhs = overrides->at(0)->getLhs<hldb::RefObj>();

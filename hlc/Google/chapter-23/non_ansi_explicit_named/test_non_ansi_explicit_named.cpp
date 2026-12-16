@@ -88,7 +88,7 @@ bool endsWith(std::string_view text, std::string_view suffix) {
 }
 
 template <typename T>
-const T *findFromSourceFile(const std::vector<T *> *collection) {
+const T *findFromSourceFile(const hldb::CollectionT<T> *collection) {
   if (collection != nullptr) {
     for (const T *object : *collection) {
       if (endsWith(object->getFile(), kSourceFileName)) return object;

@@ -74,7 +74,7 @@ class DescTest18Test : public Test {
 
  protected:
   template <typename T>
-  static bool isEmpty(const std::vector<T *> *collection) {
+  static bool isEmpty(const hldb::CollectionT<T> *collection) {
     return (collection == nullptr) || collection->empty();
   }
 

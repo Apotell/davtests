@@ -182,7 +182,7 @@ bool contains(std::string_view text, std::string_view part) { return text.find(p
 
 // Size of an HLDB collection; a collection that was never created is empty.
 template <typename T>
-size_t sizeOf(const std::vector<T *> *collection) {
+size_t sizeOf(const hldb::CollectionT<T> *collection) {
   if (collection == nullptr) {
     return 0;
   }
@@ -191,7 +191,7 @@ size_t sizeOf(const std::vector<T *> *collection) {
 
 // Number of objects in 'collection' whose source location is the file under test.
 template <typename T>
-size_t countFromSourceFile(const std::vector<T *> *collection) {
+size_t countFromSourceFile(const hldb::CollectionT<T> *collection) {
   size_t count = 0;
   if (collection != nullptr) {
     for (const T *object : *collection) {
@@ -205,7 +205,7 @@ size_t countFromSourceFile(const std::vector<T *> *collection) {
 // A parameterized design unit's getName() also lists its parameters;
 // getDefName() is its identifier.
 template <typename T>
-size_t countNamed(const std::vector<T *> *collection, std::string_view name) {
+size_t countNamed(const hldb::CollectionT<T> *collection, std::string_view name) {
   size_t count = 0;
   if (collection != nullptr) {
     for (const T *object : *collection) {

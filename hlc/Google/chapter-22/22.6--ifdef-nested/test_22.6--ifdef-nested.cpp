@@ -289,13 +289,13 @@ std::string_view unquote(std::string_view text) {
 
 // Size of an HLDB collection; a collection that was never created is empty.
 template <typename T>
-size_t sizeOf(const std::vector<T *> *collection) {
+size_t sizeOf(const hldb::CollectionT<T> *collection) {
   return (collection == nullptr) ? 0 : collection->size();
 }
 
 // Number of objects in 'collection' whose source location is the file under test.
 template <typename T>
-size_t countFromSourceFile(const std::vector<T *> *collection) {
+size_t countFromSourceFile(const hldb::CollectionT<T> *collection) {
   size_t count = 0;
   if (collection != nullptr) {
     for (const T *object : *collection) {
@@ -307,7 +307,7 @@ size_t countFromSourceFile(const std::vector<T *> *collection) {
 
 // The first object in 'collection' whose source location is the file under test, or nullptr.
 template <typename T>
-const T *firstFromSourceFile(const std::vector<T *> *collection) {
+const T *firstFromSourceFile(const hldb::CollectionT<T> *collection) {
   if (collection != nullptr) {
     for (const T *object : *collection) {
       if (endsWith(object->getFile(), kSourceFileName)) return object;
@@ -318,7 +318,7 @@ const T *firstFromSourceFile(const std::vector<T *> *collection) {
 
 // Number of objects in 'collection' named 'name'.
 template <typename T>
-size_t countByName(const std::vector<T *> *collection, std::string_view name) {
+size_t countByName(const hldb::CollectionT<T> *collection, std::string_view name) {
   size_t count = 0;
   if (collection != nullptr) {
     for (const T *object : *collection) {
@@ -330,7 +330,7 @@ size_t countByName(const std::vector<T *> *collection, std::string_view name) {
 
 // Number of objects in 'collection' that start on 'line'.
 template <typename T>
-size_t countOnLine(const std::vector<T *> *collection, uint32_t line) {
+size_t countOnLine(const hldb::CollectionT<T> *collection, uint32_t line) {
   size_t count = 0;
   if (collection != nullptr) {
     for (const T *object : *collection) {
@@ -342,7 +342,7 @@ size_t countOnLine(const std::vector<T *> *collection, uint32_t line) {
 
 // The object in 'collection' that starts on 'line', or nullptr unless there is exactly one.
 template <typename T>
-const T *findOnLine(const std::vector<T *> *collection, uint32_t line) {
+const T *findOnLine(const hldb::CollectionT<T> *collection, uint32_t line) {
   if (countOnLine(collection, line) != 1) return nullptr;
   for (const T *object : *collection) {
     if (object->getStartLine() == line) return object;
