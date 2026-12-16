@@ -15,13 +15,14 @@
 */
 
 /*
-:name: array_range_single_index_err
-:description: an array of nand instances declared with a single index g[4] instead of a range
-:should_fail_because: the range of an array of gate instances is two constant expressions separated by a colon
+:name: array_two_ranges_err
+:description: one instance identifier declared with two ranges, the illegal t_nand example of 28.3.5
+:should_fail_because: one instance identifier shall be associated with only one range
 :tags: 28.3.5
 */
 
 module top;
-  wire [3:0] o, a, b;
-  nand g[4](o, a, b);  // ERR
+  wire [7:0] o, a, b;
+  nand #2 x_nand[0:3](o[3:0], a[3:0], b[3:0]), y_nand[4:7](o[7:4], a[7:4], b[7:4]);
+  nand #2 t_nand[0:3](o[3:0], a[3:0], b[3:0]), t_nand[4:7](o[7:4], a[7:4], b[7:4]);  // ERR
 endmodule

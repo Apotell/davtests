@@ -389,7 +389,24 @@ TEST_F(ArrayConnWidthsTest, ElementsAndNets) {
   for (const char *const name : {"x", "y", "en"}) expectNet("top", name, vpiWire);
 }
 
-// CHK1/CHK3: per instance, the LSB goes to the right-hand index: b[0] drives o8[4], f[1] drives o8[0]
+// The instance 'name' (for example "b[0]") of array 'array', or nullptr.
+static const hldb::Primitive *instance(std::string_view array, std::string_view name) {
+  const hldb::PrimitiveArray *const a = ArrayConnWidthsTest::getPrimArray("top", array);
+  if ((a == nullptr) || (a->getPrimitives() == nullptr)) return nullptr;
+  for (const hldb::Primitive *const p : *a->getPrimitives()) {
+    if (p->getName() == name) return p;
+  }
+  return nullptr;
+}
+
+// Terminal 'index' of instance 'p', or nullptr.
+static const hldb::Any *instTerm(const hldb::Primitive *p, size_t index) {
+  if ((p == nullptr) || (p->getPrimTerms() == nullptr) || (index >= p->getPrimTerms()->size())) return nullptr;
+  return p->getPrimTerms()->at(index)->getExpr();
+}
+
+// CHK1/CHK3: per instance, the LSB goes to the right-hand index: b[0] drives o8[4] from a4[3] (the
+// last operand of the concatenation), b[3] drives o8[7] from a4[0], f[1] drives o8[0] from a8[2]
 // (only in an elaborated model).
 TEST_F(ArrayConnWidthsTest, LsbToRightHandIndex) {
   if (!m_design->getElaborated()) GTEST_SKIP() << kNotElaborated;
@@ -401,6 +418,17 @@ TEST_F(ArrayConnWidthsTest, LsbToRightHandIndex) {
   ASSERT_NE(f, nullptr);
   ASSERT_NE(f->getPrimitives(), nullptr);
   EXPECT_EQ(f->getPrimitives()->size(), 2u);
+  const std::tuple<const char *, const char *, const char *, const char *, const char *> cases[] = {
+      {"b", "b[0]", "4", "a4", "3"},
+      {"b", "b[3]", "7", "a4", "0"},
+      {"f", "f[1]", "0", "a8", "2"},
+      {"f", "f[0]", "1", "a8", "3"}};
+  for (const auto &c : cases) {
+    const hldb::Primitive *const p = instance(std::get<0>(c), std::get<1>(c));
+    ASSERT_NE(p, nullptr) << std::get<1>(c);
+    EXPECT_TRUE(bitSelect(instTerm(p, 0), "o8", std::get<2>(c))) << std::get<1>(c);
+    EXPECT_TRUE(bitSelect(instTerm(p, 1), std::get<3>(c), std::get<4>(c))) << std::get<1>(c);
+  }
 }
 
 // The whole file is legal, so compilation reports no fatal, syntax or error event.

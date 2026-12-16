@@ -341,6 +341,22 @@ TEST_F(TranNetKindsTest, Switches) {
   }
 }
 
+// CHK1-CHK4: the two data terminals of each switch are inout, the control of x3 and x4 is an input.
+TEST_F(TranNetKindsTest, TerminalDirections) {
+  GTEST_SKIP()
+      << "HLC models the second terminal of tran, tranif0, tranif1, rtran, rtranif0 and rtranif1 as an input; in tran "
+         "t(a, b) both a and b are bidirectional (inout) terminals per IEEE 1800-2023 Sec 28.8. Fix pending.";
+  const std::pair<const char *, size_t> cases[] = {{"x1", 2}, {"x2", 2}, {"x3", 3}, {"x4", 3}};
+  for (const auto &c : cases) {
+    const hldb::Primitive *const p = getPrim("top", c.first);
+    ASSERT_NE(p, nullptr) << c.first;
+    ASSERT_EQ(termCount(p), c.second) << c.first;
+    EXPECT_EQ(dirOf(p, 0), vpiInout) << c.first;
+    EXPECT_EQ(dirOf(p, 1), vpiInout) << c.first;
+    if (c.second == 3) EXPECT_EQ(dirOf(p, 2), vpiInput) << c.first;
+  }
+}
+
 // CHK1-CHK4: the net type of each net.
 TEST_F(TranNetKindsTest, NetTypes) {
   const std::pair<const char *, int32_t> cases[] = {{"t0", vpiTri0}, {"t1", vpiTri1},   {"wa", vpiWand},

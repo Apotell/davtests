@@ -328,7 +328,7 @@ static size_t termCount(const hldb::Primitive *p) {
 }
 
 // CHK1-CHK3: each switch: its type, three terminals a, b and the control, the first inout and the third
-// an input.
+// an input (the second terminal: SecondTerminalIsInout).
 TEST_F(TranifControlKindsTest, SwitchesAndDirections) {
   const std::pair<const char *, int32_t> cases[] = {{"n1", vpiTranif1Prim},
                                                     {"n2", vpiTranif0Prim},
@@ -344,6 +344,19 @@ TEST_F(TranifControlKindsTest, SwitchesAndDirections) {
     EXPECT_TRUE(refersTo(termOf(p, 1), "top", "b")) << c.first;
     EXPECT_EQ(dirOf(p, 0), vpiInout) << c.first;
     EXPECT_EQ(dirOf(p, 2), vpiInput) << c.first;
+  }
+}
+
+// CHK1-CHK3: the second terminal of each switch is bidirectional too.
+TEST_F(TranifControlKindsTest, SecondTerminalIsInout) {
+  GTEST_SKIP()
+      << "HLC models the second terminal of tran, tranif0, tranif1, rtran, rtranif0 and rtranif1 as an input; in tran "
+         "t(a, b) both a and b are bidirectional (inout) terminals per IEEE 1800-2023 Sec 28.8. Fix pending.";
+  for (const char *const name : {"n1", "n2", "v1", "v2", "v3"}) {
+    const hldb::Primitive *const p = getPrim("top", name);
+    ASSERT_NE(p, nullptr) << name;
+    ASSERT_EQ(termCount(p), 3u) << name;
+    EXPECT_EQ(dirOf(p, 1), vpiInout) << name;
   }
 }
 
