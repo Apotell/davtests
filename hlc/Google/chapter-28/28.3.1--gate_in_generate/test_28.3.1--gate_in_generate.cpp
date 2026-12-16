@@ -404,6 +404,19 @@ TEST_F(GateInGenerateTest, Nets) {
     const hldb::Net *const n = any_cast<hldb::Net>(getDecl("top", name));
     ASSERT_NE(n, nullptr) << name;
     EXPECT_EQ(n->getNetType(), vpiWire) << name;
+    const hldb::Typespec *const ts = (n->getTypespec() == nullptr) ? nullptr : n->getTypespec()->getActual();
+    const hldb::LogicTypespec *const lt = any_cast<hldb::LogicTypespec>(ts);
+    ASSERT_NE(lt, nullptr) << name;
+    ASSERT_NE(lt->getRanges(), nullptr) << name;
+    ASSERT_EQ(lt->getRanges()->size(), 1u) << name;
+    const hldb::Operation *const left = any_cast<hldb::Operation>(lt->getRanges()->front()->getLeftExpr());
+    ASSERT_NE(left, nullptr) << name;
+    EXPECT_EQ(left->getOpType(), vpiSubOp) << name;
+    ASSERT_NE(left->getOperands(), nullptr) << name;
+    ASSERT_EQ(left->getOperands()->size(), 2u) << name;
+    EXPECT_EQ(exprText(left->getOperands()->at(0)), "N") << name;
+    EXPECT_EQ(exprText(left->getOperands()->at(1)), "1") << name;
+    EXPECT_EQ(exprText(lt->getRanges()->front()->getRightExpr()), "0") << name;
   }
   for (const char *const name : {"en", "nc", "pc", "io1", "io2", "p"}) expectNet("top", name, vpiWire);
 }

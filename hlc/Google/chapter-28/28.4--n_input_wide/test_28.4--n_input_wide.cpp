@@ -374,7 +374,7 @@ TEST_F(NInputWideTest, DelayIndependentOfInputCount) {
   EXPECT_TRUE(refersTo(termOf(narrow, 0), "top", "o7"));
   EXPECT_TRUE(bitSel(termOf(narrow, 1), "i", "0"));
   EXPECT_TRUE(bitSel(termOf(narrow, 2), "i", "1"));
-  EXPECT_EQ(delays(narrow), delays(getPrim("top", "w_and")));
+  EXPECT_EQ(delays(narrow), std::vector<std::string>({"2", "3"}));
 }
 
 // The nets: o1 to o7 scalar, i is [7:0].

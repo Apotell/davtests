@@ -293,7 +293,7 @@ class UnnamedInstancesTest : public Test {
   }
 };
 
-// CHK1/CHK2: each unnamed instance, found by its type and first terminal, has an empty name.
+// CHK1/CHK2: each unnamed instance is found by its type and first terminal; exactly 8 have no name.
 TEST_F(UnnamedInstancesTest, UnnamedInstancesExist) {
   const std::pair<int32_t, const char *> cases[] = {
       {vpiAndPrim, "o1"},  {vpiBufPrim, "o2"},   {vpiNotif0Prim, "o3"},   {vpiPulldownPrim, "o4"},
@@ -301,8 +301,17 @@ TEST_F(UnnamedInstancesTest, UnnamedInstancesExist) {
   for (const auto &c : cases) {
     const hldb::Primitive *const p = getUnnamedPrim("top", c.first, c.second);
     ASSERT_NE(p, nullptr) << c.second;
-    EXPECT_EQ(p->getName(), std::string_view("")) << c.second;
   }
+  // Nine instances in all: the eight unnamed ones above and the named and gate.
+  const hldb::Module *const m = getModule("top");
+  ASSERT_NE(m, nullptr);
+  ASSERT_NE(m->getPrimitives(), nullptr);
+  size_t unnamed = 0;
+  for (const hldb::Primitive *const p : *m->getPrimitives()) {
+    if (p->getName().empty()) ++unnamed;
+  }
+  EXPECT_EQ(unnamed, 8u);
+  EXPECT_EQ(m->getPrimitives()->size(), 9u);
 }
 
 // CHK1: the terminals of the unnamed gates; the notif0 keeps its strength and delay.

@@ -362,9 +362,12 @@ TEST_F(PassSwitchListTest, TerminalDirections) {
   GTEST_SKIP()
       << "HLC models the second terminal of tran, tranif0, tranif1, rtran, rtranif0 and rtranif1 as an input; in tran "
          "t(a, b) both a and b are bidirectional (inout) terminals per IEEE 1800-2023 Sec 28.8. Fix pending.";
-  const char *const names[] = {"t1", "t3", "r1", "r2", "f1", "f2", "g2"};
-  for (const char *const name : names) {
-    const hldb::Primitive *const p = getPrim("top", name);
+  std::vector<std::pair<std::string, const hldb::Primitive *>> prims;
+  for (const char *const name : {"t1", "t3", "r1", "r2", "f1", "f2", "g2"})
+    prims.emplace_back(name, getPrim("top", name));
+  prims.emplace_back("unnamed tran", getUnnamedPrim("top", vpiTranPrim, "c"));
+  prims.emplace_back("unnamed rtranif1", getUnnamedPrim("top", vpiRtranif1Prim, "b"));
+  for (const auto &[name, p] : prims) {
     ASSERT_NE(p, nullptr) << name;
     ASSERT_NE(p->getPrimTerms(), nullptr) << name;
     for (const hldb::PrimTerm *const term : *p->getPrimTerms()) {

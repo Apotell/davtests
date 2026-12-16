@@ -15,9 +15,12 @@
 */
 
 // IEEE 1800-2023 Sec 28.8: "The control input shall be one of three types: A 4-state net, a 4-state
-// variable, or a 2-state variable." A real variable is not an integral 2-state or 4-state variable,
-// and a net of the user-defined net type rNet (real) is not a 4-state net, so both controls are
-// errors. Checked: an error on each switch, and the legal lines as written.
+// variable, or a 2-state variable." Sec 6.11.2 defines 4-state and 2-state among the integer types
+// (4-state: logic, reg, integer, time; 2-state: for example bit and int), and Sec 6.12 makes real a
+// non-integer type, so a real variable is neither, and a net of the user-defined net type rNet
+//   (real)
+// is not a 4-state net. Both controls are errors. Checked: an error on each switch, and the legal
+//   lines as written.
 // Source: tests/Google/chapter-28/28.8--tranif_control_type_err.sv
 
 #include <hlc/Common/Session.h>
