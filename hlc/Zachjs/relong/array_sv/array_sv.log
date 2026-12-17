@@ -1019,7 +1019,7 @@ Design name:unnamed:
                   UnsupportedTypespec name:DoesNotExit start:12:13 end:12:24:
                     vpiParent: GenBlock name:error_case
                     vpiName Identifier name:DoesNotExit start:12:13 end:12:24:
-                vpiStmt (1 items):
+                vpiRefInstance (1 items):
                   RefInstance name:foo start:12:25 end:12:28:
                     vpiParent: GenBlock name:error_case
                     vpiName: foo
@@ -1053,7 +1053,7 @@ Design name:unnamed:
                   vpiParent: GenIfElse
                   vpiName Identifier name:base_case_1 start:13:41 end:13:52:
                   vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).base_case_1
-                  vpiStmt (1 items):
+                  vpiContAssign (1 items):
                     ContAssign start:14:20 end:14:38:
                       vpiParent: GenBlock name:base_case_1
                       vpiStrength0: strong (64)
@@ -1108,7 +1108,7 @@ Design name:unnamed:
                     vpiParent: GenIfElse
                     vpiName Identifier name:base_case_2 start:15:40 end:15:51:
                     vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).base_case_2
-                    vpiStmt (1 items):
+                    vpiContAssign (1 items):
                       ContAssign start:16:20 end:16:50:
                         vpiParent: GenBlock name:base_case_2
                         vpiStrength0: strong (64)
@@ -1236,7 +1236,61 @@ Design name:unnamed:
                                 vpiActual: IntTypespec
                         vpiVector: true
                       ModuleTypespec name:ArrayOrReduction #(.WIDTH(WIDTH), .SIZE(SIZE / 2)):
-                    vpiStmt (3 items):
+                    vpiContAssign (1 items):
+                      ContAssign start:21:20 end:21:58:
+                        vpiParent: GenBlock name:recursive_case
+                        vpiStrength0: strong (64)
+                        vpiStrength1: strong (64)
+                        vpiLhs RefObj name:result start:21:20 end:21:26:
+                          vpiParent: ContAssign
+                          vpiName: result
+                          vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.result
+                          vpiActual: Variable name:result
+                        vpiRhs Operation start:21:29 end:21:58:
+                          vpiParent: ContAssign
+                          vpiOpType: bitwise or (29)
+                          vpiOperand (2 items):
+                            BitSelect name:subResults[0] start:21:29 end:21:42:
+                              vpiParent: Operation
+                              vpiName: subResults[0]
+                              vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults[0]
+                              vpiConstantSelect: true
+                              vpiPrefix RefObj name:subResults start:21:29 end:21:39:
+                                vpiParent: BitSelect name:subResults[0]
+                                vpiName: subResults
+                                vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults
+                                vpiActual: Variable name:subResults
+                              vpiIndex Constant start:21:40 end:21:41:
+                                vpiParent: BitSelect name:subResults[0]
+                                vpiConstType: int (7)
+                                vpiSize: 32
+                                vpiDecompile: "0"
+                                vpiValue: 0
+                                vpiTypespec RefTypespec:
+                                  vpiParent: Constant
+                                  vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults[0]
+                                  vpiActual: IntTypespec
+                            BitSelect name:subResults[1] start:21:45 end:21:58:
+                              vpiParent: Operation
+                              vpiName: subResults[1]
+                              vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults[1]
+                              vpiConstantSelect: true
+                              vpiPrefix RefObj name:subResults start:21:45 end:21:55:
+                                vpiParent: BitSelect name:subResults[1]
+                                vpiName: subResults
+                                vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults
+                                vpiActual: Variable name:subResults
+                              vpiIndex Constant start:21:56 end:21:57:
+                                vpiParent: BitSelect name:subResults[1]
+                                vpiConstType: int (7)
+                                vpiSize: 32
+                                vpiDecompile: "1"
+                                vpiValue: 1
+                                vpiTypespec RefTypespec:
+                                  vpiParent: Constant
+                                  vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults[1]
+                                  vpiActual: IntTypespec
+                    vpiRefInstance (2 items):
                       RefInstance name:top start:19:62 end:19:65:
                         vpiParent: GenBlock name:recursive_case
                         vpiName: top
@@ -1431,59 +1485,6 @@ Design name:unnamed:
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
                                   vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.bot.subResults[0]
-                                  vpiActual: IntTypespec
-                      ContAssign start:21:20 end:21:58:
-                        vpiParent: GenBlock name:recursive_case
-                        vpiStrength0: strong (64)
-                        vpiStrength1: strong (64)
-                        vpiLhs RefObj name:result start:21:20 end:21:26:
-                          vpiParent: ContAssign
-                          vpiName: result
-                          vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.result
-                          vpiActual: Variable name:result
-                        vpiRhs Operation start:21:29 end:21:58:
-                          vpiParent: ContAssign
-                          vpiOpType: bitwise or (29)
-                          vpiOperand (2 items):
-                            BitSelect name:subResults[0] start:21:29 end:21:42:
-                              vpiParent: Operation
-                              vpiName: subResults[0]
-                              vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults[0]
-                              vpiConstantSelect: true
-                              vpiPrefix RefObj name:subResults start:21:29 end:21:39:
-                                vpiParent: BitSelect name:subResults[0]
-                                vpiName: subResults
-                                vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults
-                                vpiActual: Variable name:subResults
-                              vpiIndex Constant start:21:40 end:21:41:
-                                vpiParent: BitSelect name:subResults[0]
-                                vpiConstType: int (7)
-                                vpiSize: 32
-                                vpiDecompile: "0"
-                                vpiValue: 0
-                                vpiTypespec RefTypespec:
-                                  vpiParent: Constant
-                                  vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults[0]
-                                  vpiActual: IntTypespec
-                            BitSelect name:subResults[1] start:21:45 end:21:58:
-                              vpiParent: Operation
-                              vpiName: subResults[1]
-                              vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults[1]
-                              vpiConstantSelect: true
-                              vpiPrefix RefObj name:subResults start:21:45 end:21:55:
-                                vpiParent: BitSelect name:subResults[1]
-                                vpiName: subResults
-                                vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults
-                                vpiActual: Variable name:subResults
-                              vpiIndex Constant start:21:56 end:21:57:
-                                vpiParent: BitSelect name:subResults[1]
-                                vpiConstType: int (7)
-                                vpiSize: 32
-                                vpiDecompile: "1"
-                                vpiValue: 1
-                                vpiTypespec RefTypespec:
-                                  vpiParent: Constant
-                                  vpiFullName: ArrayOrReduction #(.SIZE(16), .WIDTH(32)).recursive_case.subResults[1]
                                   vpiActual: IntTypespec
     Module name:Array #(.ELEMENTS(16), .WIDTH(32)) file:$Source01/relong/array.sv start:28:1 end:44:10:
       vpiParent: Design name:unnamed

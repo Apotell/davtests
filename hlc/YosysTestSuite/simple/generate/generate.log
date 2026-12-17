@@ -2589,7 +2589,7 @@ Design name:unnamed:
                       vpiParent: Net name:or_wire
                       vpiFullName: gen_test1.gen1.or_wire
                       vpiActual: LogicTypespec
-                vpiStmt (3 items):
+                vpiContAssign (2 items):
                   ContAssign start:15:10 end:15:32:
                     vpiParent: GenBlock name:gen1
                     vpiStrength0: strong (64)
@@ -2676,6 +2676,7 @@ Design name:unnamed:
                             vpiName: i
                             vpiFullName: gen_test1.gen1.i
                             vpiActual: GenVar name:i
+                vpiGenStmt (1 items):
                   GenIfElse start:17:3 end:23:6:
                     vpiParent: GenBlock name:gen1
                     vpiCondition Operation start:17:7 end:17:17:
@@ -2715,7 +2716,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiName Identifier name:gen2true start:17:25 end:17:33:
                       vpiFullName: gen_test1.gen1.gen2true
-                      vpiStmt (2 items):
+                      vpiContAssign (2 items):
                         ContAssign start:18:11 end:18:29:
                           vpiParent: GenBlock name:gen2true
                           vpiStrength0: strong (64)
@@ -2782,7 +2783,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiName Identifier name:gen2false start:20:18 end:20:27:
                       vpiFullName: gen_test1.gen1.gen2false
-                      vpiStmt (2 items):
+                      vpiContAssign (2 items):
                         ContAssign start:21:11 end:21:28:
                           vpiParent: GenBlock name:gen2false
                           vpiStrength0: strong (64)
@@ -2957,7 +2958,49 @@ Design name:unnamed:
                       vpiParent: Net name:tmp2
                       vpiFullName: gen_test1.gen3.tmp2
                       vpiActual: LogicTypespec
-                vpiStmt (2 items):
+                vpiProcess (1 items):
+                  Always start:33:3 end:34:18:
+                    vpiParent: GenBlock name:gen3
+                    vpiStmt EventControl start:33:10 end:34:18:
+                      vpiParent: Always
+                      vpiCondition Operation start:33:12 end:33:23:
+                        vpiParent: EventControl
+                        vpiOpType: posedge (39)
+                        vpiOperand (1 items):
+                          RefObj name:clk start:33:20 end:33:23:
+                            vpiParent: Operation
+                            vpiName: clk
+                            vpiFullName: gen_test1.gen3.clk
+                            vpiActual: Net name:clk
+                      vpiStmt Assignment start:34:4 end:34:17:
+                        vpiParent: EventControl
+                        vpiOpType: assignment (96)
+                        vpiLhs BitSelect name:y[i] start:34:4 end:34:8:
+                          vpiParent: Assignment
+                          vpiName: y[i]
+                          vpiFullName: gen_test1.gen3.y[i]
+                          vpiConstantSelect: true
+                          vpiPrefix RefObj name:y start:34:4 end:34:5:
+                            vpiParent: BitSelect name:y[i]
+                            vpiName: y
+                            vpiFullName: gen_test1.gen3.y
+                            vpiActual: Variable name:y
+                          vpiIndex RefObj name:i start:34:6 end:34:7:
+                            vpiParent: BitSelect name:y[i]
+                            vpiName: i
+                            vpiFullName: gen_test1.gen3.i
+                            vpiActual: GenVar name:i
+                        vpiRhs Operation start:34:12 end:34:17:
+                          vpiParent: Assignment
+                          vpiOpType: unary xor (9)
+                          vpiOperand (1 items):
+                            RefObj name:tmp2 start:34:13 end:34:17:
+                              vpiParent: Operation
+                              vpiName: tmp2
+                              vpiFullName: gen_test1.gen3.tmp2
+                              vpiActual: Net name:tmp2
+                    vpiAlwaysType: always (1)
+                vpiGenStmt (1 items):
                   GenFor start:28:3 end:32:6:
                     vpiParent: GenBlock name:gen3
                     vpiFullName: gen_test1.gen3
@@ -3047,7 +3090,7 @@ Design name:unnamed:
                             vpiParent: Net name:tmpbuf
                             vpiFullName: gen_test1.gen3.gen4.tmpbuf
                             vpiActual: LogicTypespec
-                      vpiStmt (2 items):
+                      vpiContAssign (2 items):
                         ContAssign start:30:11 end:30:31:
                           vpiParent: GenBlock name:gen4
                           vpiStrength0: strong (64)
@@ -3119,47 +3162,6 @@ Design name:unnamed:
                             vpiName: tmpbuf
                             vpiFullName: gen_test1.gen3.gen4.tmpbuf
                             vpiActual: Net name:tmpbuf
-                  Always start:33:3 end:34:18:
-                    vpiParent: GenBlock name:gen3
-                    vpiStmt EventControl start:33:10 end:34:18:
-                      vpiParent: Always
-                      vpiCondition Operation start:33:12 end:33:23:
-                        vpiParent: EventControl
-                        vpiOpType: posedge (39)
-                        vpiOperand (1 items):
-                          RefObj name:clk start:33:20 end:33:23:
-                            vpiParent: Operation
-                            vpiName: clk
-                            vpiFullName: gen_test1.gen3.clk
-                            vpiActual: Net name:clk
-                      vpiStmt Assignment start:34:4 end:34:17:
-                        vpiParent: EventControl
-                        vpiOpType: assignment (96)
-                        vpiLhs BitSelect name:y[i] start:34:4 end:34:8:
-                          vpiParent: Assignment
-                          vpiName: y[i]
-                          vpiFullName: gen_test1.gen3.y[i]
-                          vpiConstantSelect: true
-                          vpiPrefix RefObj name:y start:34:4 end:34:5:
-                            vpiParent: BitSelect name:y[i]
-                            vpiName: y
-                            vpiFullName: gen_test1.gen3.y
-                            vpiActual: Variable name:y
-                          vpiIndex RefObj name:i start:34:6 end:34:7:
-                            vpiParent: BitSelect name:y[i]
-                            vpiName: i
-                            vpiFullName: gen_test1.gen3.i
-                            vpiActual: GenVar name:i
-                        vpiRhs Operation start:34:12 end:34:17:
-                          vpiParent: Assignment
-                          vpiOpType: unary xor (9)
-                          vpiOperand (1 items):
-                            RefObj name:tmp2 start:34:13 end:34:17:
-                              vpiParent: Operation
-                              vpiName: tmp2
-                              vpiFullName: gen_test1.gen3.tmp2
-                              vpiActual: Net name:tmp2
-                    vpiAlwaysType: always (1)
       vpiGenVar (2 items):
         GenVar name:i start:8:8 end:8:9:
           vpiParent: Module name:gen_test1
@@ -4166,7 +4168,7 @@ Design name:unnamed:
                 vpiParent: GenFor
                 vpiFullName: gen_test3
                 vpiImplicitDecl: true
-                vpiStmt (2 items):
+                vpiContAssign (2 items):
                   ContAssign start:79:10 end:79:34:
                     vpiParent: GenBlock
                     vpiStrength0: strong (64)
@@ -4357,7 +4359,7 @@ Design name:unnamed:
                 vpiParent: GenFor
                 vpiFullName: gen_test3
                 vpiImplicitDecl: true
-                vpiStmt (2 items):
+                vpiGenStmt (2 items):
                   GenIfElse start:81:3 end:84:36:
                     vpiParent: GenBlock
                     vpiCondition Operation start:81:7 end:81:13:
@@ -4383,7 +4385,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiFullName: gen_test3
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:82:11 end:82:35:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -4461,7 +4463,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiFullName: gen_test3
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:84:11 end:84:35:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -4549,7 +4551,7 @@ Design name:unnamed:
                           vpiParent: CaseItem
                           vpiFullName: gen_test3
                           vpiImplicitDecl: true
-                          vpiStmt (1 items):
+                          vpiContAssign (1 items):
                             ContAssign start:87:11 end:87:35:
                               vpiParent: GenBlock
                               vpiStrength0: strong (64)
@@ -4640,7 +4642,7 @@ Design name:unnamed:
                           vpiParent: CaseItem
                           vpiFullName: gen_test3
                           vpiImplicitDecl: true
-                          vpiStmt (1 items):
+                          vpiContAssign (1 items):
                             ContAssign start:89:11 end:89:35:
                               vpiParent: GenBlock
                               vpiStrength0: strong (64)
@@ -4983,7 +4985,32 @@ Design name:unnamed:
                       vpiParent: Net name:temp
                       vpiFullName: gen_test4.foo.temp
                       vpiActual: LogicTypespec
-                vpiStmt (2 items):
+                vpiContAssign (1 items):
+                  ContAssign start:111:10 end:111:21:
+                    vpiParent: GenBlock name:foo
+                    vpiStrength0: strong (64)
+                    vpiStrength1: strong (64)
+                    vpiLhs BitSelect name:b[i] start:111:10 end:111:14:
+                      vpiParent: ContAssign
+                      vpiName: b[i]
+                      vpiFullName: gen_test4.foo.b[i]
+                      vpiConstantSelect: true
+                      vpiPrefix RefObj name:b start:111:10 end:111:11:
+                        vpiParent: BitSelect name:b[i]
+                        vpiName: b
+                        vpiFullName: gen_test4.foo.b
+                        vpiActual: Net name:b
+                      vpiIndex RefObj name:i start:111:12 end:111:13:
+                        vpiParent: BitSelect name:b[i]
+                        vpiName: i
+                        vpiFullName: gen_test4.foo.i
+                        vpiActual: GenVar name:i
+                    vpiRhs RefObj name:temp start:111:17 end:111:21:
+                      vpiParent: ContAssign
+                      vpiName: temp
+                      vpiFullName: gen_test4.foo.temp
+                      vpiActual: Net name:temp
+                vpiGenStmt (1 items):
                   GenIfElse start:107:3 end:110:40:
                     vpiParent: GenBlock name:foo
                     vpiCondition Operation start:107:7 end:107:13:
@@ -5009,7 +5036,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiFullName: gen_test4.foo
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:108:11 end:108:22:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -5043,7 +5070,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiFullName: gen_test4.foo
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:110:11 end:110:39:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -5097,30 +5124,6 @@ Design name:unnamed:
                                   vpiName: i
                                   vpiFullName: gen_test4.foo.i
                                   vpiActual: GenVar name:i
-                  ContAssign start:111:10 end:111:21:
-                    vpiParent: GenBlock name:foo
-                    vpiStrength0: strong (64)
-                    vpiStrength1: strong (64)
-                    vpiLhs BitSelect name:b[i] start:111:10 end:111:14:
-                      vpiParent: ContAssign
-                      vpiName: b[i]
-                      vpiFullName: gen_test4.foo.b[i]
-                      vpiConstantSelect: true
-                      vpiPrefix RefObj name:b start:111:10 end:111:11:
-                        vpiParent: BitSelect name:b[i]
-                        vpiName: b
-                        vpiFullName: gen_test4.foo.b
-                        vpiActual: Net name:b
-                      vpiIndex RefObj name:i start:111:12 end:111:13:
-                        vpiParent: BitSelect name:b[i]
-                        vpiName: i
-                        vpiFullName: gen_test4.foo.i
-                        vpiActual: GenVar name:i
-                    vpiRhs RefObj name:temp start:111:17 end:111:21:
-                      vpiParent: ContAssign
-                      vpiName: temp
-                      vpiFullName: gen_test4.foo.temp
-                      vpiActual: Net name:temp
       vpiGenVar (1 items):
         GenVar name:i start:102:8 end:102:9:
           vpiParent: Module name:gen_test4
@@ -5464,7 +5467,7 @@ Design name:unnamed:
                   LogicTypespec:
                     vpiParent: GenBlock name:steps
                     vpiScalar: true
-                vpiStmt (1 items):
+                vpiGenStmt (1 items):
                   GenFor start:131:3 end:146:6:
                     vpiParent: GenBlock name:steps
                     vpiFullName: gen_test5.steps
@@ -5573,7 +5576,84 @@ Design name:unnamed:
                             vpiParent: Net name:val
                             vpiFullName: gen_test5.steps.outer.val
                             vpiActual: LogicTypespec
-                      vpiStmt (2 items):
+                      vpiContAssign (1 items):
+                        ContAssign start:145:11 end:145:59:
+                          vpiParent: GenBlock name:outer
+                          vpiStrength0: strong (64)
+                          vpiStrength1: strong (64)
+                          vpiLhs RefObj name:val start:145:11 end:145:14:
+                            vpiParent: ContAssign
+                            vpiName: val
+                            vpiFullName: gen_test5.steps.outer.val
+                            vpiActual: Net name:val
+                          vpiRhs RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp start:145:17 end:145:59:
+                            vpiParent: ContAssign
+                            vpiName: steps[step].outer[i].inner[CHUNK - 1].temp
+                            vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp
+                            vpiPathElem (4 items):
+                              BitSelect name:steps[step] start:145:17 end:145:27:
+                                vpiParent: RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp
+                                vpiName: steps[step]
+                                vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.steps[step]
+                                vpiPrefix RefObj name:steps start:145:17 end:145:22:
+                                  vpiParent: BitSelect name:steps[step]
+                                  vpiName: steps
+                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.steps
+                                  vpiActual: GenBlock name:steps
+                                vpiIndex RefObj name:step start:145:23 end:145:27:
+                                  vpiParent: BitSelect name:steps[step]
+                                  vpiName: step
+                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.step
+                                  vpiActual: GenVar name:step
+                              BitSelect name:outer[i] start:145:29 end:145:36:
+                                vpiParent: RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp
+                                vpiName: outer[i]
+                                vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.outer[i]
+                                vpiPrefix RefObj name:outer start:145:29 end:145:34:
+                                  vpiParent: BitSelect name:outer[i]
+                                  vpiName: outer
+                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.outer
+                                  vpiActual: GenBlock name:outer
+                                vpiIndex RefObj name:i start:145:35 end:145:36:
+                                  vpiParent: BitSelect name:outer[i]
+                                  vpiName: i
+                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.i
+                                  vpiActual: GenVar name:i
+                              BitSelect name:inner[CHUNK - 1] start:145:38 end:145:53:
+                                vpiParent: RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp
+                                vpiName: inner[CHUNK - 1]
+                                vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.inner[CHUNK - 1]
+                                vpiPrefix RefObj name:inner start:145:38 end:145:43:
+                                  vpiParent: BitSelect name:inner[CHUNK - 1]
+                                  vpiName: inner
+                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.inner
+                                  vpiActual: GenBlock name:inner
+                                vpiIndex Operation start:145:44 end:145:53:
+                                  vpiParent: BitSelect name:inner[CHUNK - 1]
+                                  vpiOpType: subtract (11)
+                                  vpiOperand (2 items):
+                                    RefObj name:CHUNK start:145:44 end:145:49:
+                                      vpiParent: Operation
+                                      vpiName: CHUNK
+                                      vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.inner[CHUNK - 1].CHUNK
+                                      vpiActual: Parameter name:CHUNK
+                                    Constant start:145:52 end:145:53:
+                                      vpiParent: Operation
+                                      vpiConstType: int (7)
+                                      vpiSize: 32
+                                      vpiDecompile: "1"
+                                      vpiValue: 1
+                                      vpiTypespec RefTypespec:
+                                        vpiParent: Constant
+                                        vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.inner[CHUNK - 1]
+                                        vpiActual: IntTypespec
+                              RefObj name:temp start:145:55 end:145:59:
+                                vpiParent: RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp
+                                vpiName: temp
+                                vpiFullName: gen_test5.steps.outer.temp
+                                vpiActual: Net name:temp
+                            vpiActual: Net name:temp
+                      vpiGenStmt (1 items):
                         GenFor start:133:4 end:143:7:
                           vpiParent: GenBlock name:outer
                           vpiFullName: gen_test5.steps.outer
@@ -5658,7 +5738,7 @@ Design name:unnamed:
                                   vpiParent: Net name:temp
                                   vpiFullName: gen_test5.steps.outer.inner.temp
                                   vpiActual: LogicTypespec
-                            vpiStmt (1 items):
+                            vpiGenStmt (1 items):
                               GenIfElse start:135:5 end:142:47:
                                 vpiParent: GenBlock name:inner
                                 vpiCondition Operation start:135:9 end:135:18:
@@ -5684,7 +5764,7 @@ Design name:unnamed:
                                   vpiParent: GenIfElse
                                   vpiFullName: gen_test5.steps.outer.inner
                                   vpiImplicitDecl: true
-                                  vpiStmt (1 items):
+                                  vpiContAssign (1 items):
                                     ContAssign start:136:13 end:136:33:
                                       vpiParent: GenBlock
                                       vpiStrength0: strong (64)
@@ -5734,7 +5814,7 @@ Design name:unnamed:
                                     vpiParent: GenIfElse
                                     vpiFullName: gen_test5.steps.outer.inner
                                     vpiImplicitDecl: true
-                                    vpiStmt (1 items):
+                                    vpiContAssign (1 items):
                                       ContAssign start:138:13 end:138:53:
                                         vpiParent: GenBlock
                                         vpiStrength0: strong (64)
@@ -5787,7 +5867,7 @@ Design name:unnamed:
                                     vpiParent: GenIfElse
                                     vpiFullName: gen_test5.steps.outer.inner
                                     vpiImplicitDecl: true
-                                    vpiStmt (1 items):
+                                    vpiContAssign (1 items):
                                       ContAssign start:140:13 end:142:46:
                                         vpiParent: GenBlock
                                         vpiStrength0: strong (64)
@@ -5916,82 +5996,6 @@ Design name:unnamed:
                                                   vpiFullName: gen_test5.steps.outer.inner.val
                                                   vpiActual: Net name:val
                                               vpiActual: Net name:val
-                        ContAssign start:145:11 end:145:59:
-                          vpiParent: GenBlock name:outer
-                          vpiStrength0: strong (64)
-                          vpiStrength1: strong (64)
-                          vpiLhs RefObj name:val start:145:11 end:145:14:
-                            vpiParent: ContAssign
-                            vpiName: val
-                            vpiFullName: gen_test5.steps.outer.val
-                            vpiActual: Net name:val
-                          vpiRhs RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp start:145:17 end:145:59:
-                            vpiParent: ContAssign
-                            vpiName: steps[step].outer[i].inner[CHUNK - 1].temp
-                            vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp
-                            vpiPathElem (4 items):
-                              BitSelect name:steps[step] start:145:17 end:145:27:
-                                vpiParent: RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp
-                                vpiName: steps[step]
-                                vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.steps[step]
-                                vpiPrefix RefObj name:steps start:145:17 end:145:22:
-                                  vpiParent: BitSelect name:steps[step]
-                                  vpiName: steps
-                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.steps
-                                  vpiActual: GenBlock name:steps
-                                vpiIndex RefObj name:step start:145:23 end:145:27:
-                                  vpiParent: BitSelect name:steps[step]
-                                  vpiName: step
-                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.step
-                                  vpiActual: GenVar name:step
-                              BitSelect name:outer[i] start:145:29 end:145:36:
-                                vpiParent: RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp
-                                vpiName: outer[i]
-                                vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.outer[i]
-                                vpiPrefix RefObj name:outer start:145:29 end:145:34:
-                                  vpiParent: BitSelect name:outer[i]
-                                  vpiName: outer
-                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.outer
-                                  vpiActual: GenBlock name:outer
-                                vpiIndex RefObj name:i start:145:35 end:145:36:
-                                  vpiParent: BitSelect name:outer[i]
-                                  vpiName: i
-                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.i
-                                  vpiActual: GenVar name:i
-                              BitSelect name:inner[CHUNK - 1] start:145:38 end:145:53:
-                                vpiParent: RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp
-                                vpiName: inner[CHUNK - 1]
-                                vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.inner[CHUNK - 1]
-                                vpiPrefix RefObj name:inner start:145:38 end:145:43:
-                                  vpiParent: BitSelect name:inner[CHUNK - 1]
-                                  vpiName: inner
-                                  vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.inner
-                                  vpiActual: GenBlock name:inner
-                                vpiIndex Operation start:145:44 end:145:53:
-                                  vpiParent: BitSelect name:inner[CHUNK - 1]
-                                  vpiOpType: subtract (11)
-                                  vpiOperand (2 items):
-                                    RefObj name:CHUNK start:145:44 end:145:49:
-                                      vpiParent: Operation
-                                      vpiName: CHUNK
-                                      vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.inner[CHUNK - 1].CHUNK
-                                      vpiActual: Parameter name:CHUNK
-                                    Constant start:145:52 end:145:53:
-                                      vpiParent: Operation
-                                      vpiConstType: int (7)
-                                      vpiSize: 32
-                                      vpiDecompile: "1"
-                                      vpiValue: 1
-                                      vpiTypespec RefTypespec:
-                                        vpiParent: Constant
-                                        vpiFullName: gen_test5.steps.outer.steps[step].outer[i].inner[CHUNK - 1].temp.inner[CHUNK - 1]
-                                        vpiActual: IntTypespec
-                              RefObj name:temp start:145:55 end:145:59:
-                                vpiParent: RefObj name:steps[step].outer[i].inner[CHUNK - 1].temp
-                                vpiName: temp
-                                vpiFullName: gen_test5.steps.outer.temp
-                                vpiActual: Net name:temp
-                            vpiActual: Net name:temp
       vpiGenVar (3 items):
         GenVar name:step start:126:8 end:126:12:
           vpiParent: Module name:gen_test5
@@ -6168,7 +6172,7 @@ Design name:unnamed:
                   LogicTypespec:
                     vpiParent: GenBlock
                 vpiImplicitDecl: true
-                vpiStmt (1 items):
+                vpiContAssign (1 items):
                   ContAssign start:158:16 end:158:27:
                     vpiParent: GenBlock
                     vpiStrength0: strong (64)

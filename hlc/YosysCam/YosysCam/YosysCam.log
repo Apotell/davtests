@@ -9098,7 +9098,7 @@ Design name:unnamed:
                 vpiTypespec (1 items):
                   ModuleTypespec name:cam_srl #(.DATA_WIDTH(DATA_WIDTH), .ADDR_WIDTH(ADDR_WIDTH), .SLICE_WIDTH(SLICE_WIDTH)):
                 vpiImplicitDecl: true
-                vpiStmt (1 items):
+                vpiRefInstance (1 items):
                   RefInstance name:cam_inst start:66:9 end:66:17:
                     vpiParent: GenBlock
                     vpiName: cam_inst
@@ -9291,7 +9291,7 @@ Design name:unnamed:
                   vpiTypespec (1 items):
                     ModuleTypespec name:cam_bram #(.DATA_WIDTH(DATA_WIDTH), .ADDR_WIDTH(ADDR_WIDTH), .SLICE_WIDTH(SLICE_WIDTH)):
                   vpiImplicitDecl: true
-                  vpiStmt (1 items):
+                  vpiRefInstance (1 items):
                     RefInstance name:cam_inst start:86:9 end:86:17:
                       vpiParent: GenBlock
                       vpiName: cam_inst
@@ -13186,7 +13186,41 @@ Design name:unnamed:
                       vpiParent: Net name:ram_data
                       vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.ram_data
                       vpiActual: LogicTypespec
-                vpiStmt (2 items):
+                vpiProcess (1 items):
+                  Always start:154:9 end:156:12:
+                    vpiParent: GenBlock name:slice
+                    vpiStmt EventControl start:154:16 end:156:12:
+                      vpiParent: Always
+                      vpiStmt Begin start:154:19 end:156:12:
+                        vpiParent: EventControl
+                        vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice
+                        vpiStmt (1 items):
+                          Assignment start:155:13 end:155:51:
+                            vpiParent: Begin
+                            vpiOpType: assignment (96)
+                            vpiLhs BitSelect name:match_raw_out[slice_ind] start:155:13 end:155:37:
+                              vpiParent: Assignment
+                              vpiName: match_raw_out[slice_ind]
+                              vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.match_raw_out[slice_ind]
+                              vpiConstantSelect: true
+                              vpiPrefix RefObj name:match_raw_out start:155:13 end:155:26:
+                                vpiParent: BitSelect name:match_raw_out[slice_ind]
+                                vpiName: match_raw_out
+                                vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.match_raw_out
+                                vpiActual: Variable name:match_raw_out
+                              vpiIndex RefObj name:slice_ind start:155:27 end:155:36:
+                                vpiParent: BitSelect name:match_raw_out[slice_ind]
+                                vpiName: slice_ind
+                                vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.slice_ind
+                                vpiActual: GenVar name:slice_ind
+                            vpiRhs RefObj name:match_data start:155:41 end:155:51:
+                              vpiParent: Assignment
+                              vpiName: match_data
+                              vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.match_data
+                              vpiActual: Net name:match_data
+                      vpiIsImplicitControl: true
+                    vpiAlwaysType: always (1)
+                vpiRefInstance (1 items):
                   RefInstance name:ram_inst start:140:9 end:140:17:
                     vpiParent: GenBlock name:slice
                     vpiName: ram_inst
@@ -13425,39 +13459,6 @@ Design name:unnamed:
                           vpiName: ram_data
                           vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.ram_inst.ram_data
                           vpiActual: Net name:ram_data
-                  Always start:154:9 end:156:12:
-                    vpiParent: GenBlock name:slice
-                    vpiStmt EventControl start:154:16 end:156:12:
-                      vpiParent: Always
-                      vpiStmt Begin start:154:19 end:156:12:
-                        vpiParent: EventControl
-                        vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice
-                        vpiStmt (1 items):
-                          Assignment start:155:13 end:155:51:
-                            vpiParent: Begin
-                            vpiOpType: assignment (96)
-                            vpiLhs BitSelect name:match_raw_out[slice_ind] start:155:13 end:155:37:
-                              vpiParent: Assignment
-                              vpiName: match_raw_out[slice_ind]
-                              vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.match_raw_out[slice_ind]
-                              vpiConstantSelect: true
-                              vpiPrefix RefObj name:match_raw_out start:155:13 end:155:26:
-                                vpiParent: BitSelect name:match_raw_out[slice_ind]
-                                vpiName: match_raw_out
-                                vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.match_raw_out
-                                vpiActual: Variable name:match_raw_out
-                              vpiIndex RefObj name:slice_ind start:155:27 end:155:36:
-                                vpiParent: BitSelect name:match_raw_out[slice_ind]
-                                vpiName: slice_ind
-                                vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.slice_ind
-                                vpiActual: GenVar name:slice_ind
-                            vpiRhs RefObj name:match_data start:155:41 end:155:51:
-                              vpiParent: Assignment
-                              vpiName: match_data
-                              vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9)).slice.match_data
-                              vpiActual: Net name:match_data
-                      vpiIsImplicitControl: true
-                    vpiAlwaysType: always (1)
       vpiGenVar (1 items):
         GenVar name:slice_ind start:128:8 end:128:17:
           vpiParent: Module name:cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(9))
@@ -13898,7 +13899,7 @@ Design name:unnamed:
                 vpiParent: GenIfElse
                 vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW"))
                 vpiImplicitDecl: true
-                vpiStmt (2 items):
+                vpiContAssign (1 items):
                   ContAssign start:52:16 end:52:47:
                     vpiParent: GenBlock
                     vpiStrength0: strong (64)
@@ -13917,6 +13918,7 @@ Design name:unnamed:
                           vpiName: input_unencoded
                           vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).input_unencoded
                           vpiActual: Net name:input_unencoded
+                vpiGenStmt (1 items):
                   GenIfElse start:53:9 end:57:12:
                     vpiParent: GenBlock
                     vpiCondition Operation start:53:13 end:53:34:
@@ -13942,7 +13944,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW"))
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:54:20 end:54:55:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -13976,7 +13978,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW"))
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:56:20 end:56:56:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -14104,7 +14106,31 @@ Design name:unnamed:
                       vpiParent: Net name:valid2
                       vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid2
                       vpiActual: LogicTypespec
-                vpiStmt (4 items):
+                vpiContAssign (1 items):
+                  ContAssign start:82:16 end:82:46:
+                    vpiParent: GenBlock
+                    vpiStrength0: strong (64)
+                    vpiStrength1: strong (64)
+                    vpiLhs RefObj name:output_valid start:82:16 end:82:28:
+                      vpiParent: ContAssign
+                      vpiName: output_valid
+                      vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).output_valid
+                      vpiActual: Net name:output_valid
+                    vpiRhs Operation start:82:31 end:82:46:
+                      vpiParent: ContAssign
+                      vpiOpType: bitwise or (29)
+                      vpiOperand (2 items):
+                        RefObj name:valid1 start:82:31 end:82:37:
+                          vpiParent: Operation
+                          vpiName: valid1
+                          vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid1
+                          vpiActual: Net name:valid1
+                        RefObj name:valid2 start:82:40 end:82:46:
+                          vpiParent: Operation
+                          vpiName: valid2
+                          vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid2
+                          vpiActual: Net name:valid2
+                vpiRefInstance (2 items):
                   RefInstance name:priority_encoder_inst1 start:67:9 end:67:31:
                     vpiParent: GenBlock
                     vpiName: priority_encoder_inst1
@@ -14304,29 +14330,7 @@ Design name:unnamed:
                           vpiName: out2
                           vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).priority_encoder_inst2.out2
                           vpiActual: Net name:out2
-                  ContAssign start:82:16 end:82:46:
-                    vpiParent: GenBlock
-                    vpiStrength0: strong (64)
-                    vpiStrength1: strong (64)
-                    vpiLhs RefObj name:output_valid start:82:16 end:82:28:
-                      vpiParent: ContAssign
-                      vpiName: output_valid
-                      vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).output_valid
-                      vpiActual: Net name:output_valid
-                    vpiRhs Operation start:82:31 end:82:46:
-                      vpiParent: ContAssign
-                      vpiOpType: bitwise or (29)
-                      vpiOperand (2 items):
-                        RefObj name:valid1 start:82:31 end:82:37:
-                          vpiParent: Operation
-                          vpiName: valid1
-                          vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid1
-                          vpiActual: Net name:valid1
-                        RefObj name:valid2 start:82:40 end:82:46:
-                          vpiParent: Operation
-                          vpiName: valid2
-                          vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid2
-                          vpiActual: Net name:valid2
+                vpiGenStmt (1 items):
                   GenIfElse start:83:9 end:87:12:
                     vpiParent: GenBlock
                     vpiCondition Operation start:83:13 end:83:34:
@@ -14355,7 +14359,7 @@ Design name:unnamed:
                         LogicTypespec:
                           vpiParent: GenBlock
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:84:20 end:84:73:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -14419,7 +14423,7 @@ Design name:unnamed:
                         LogicTypespec:
                           vpiParent: GenBlock
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:86:20 end:86:73:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -16568,7 +16572,7 @@ Design name:unnamed:
                 vpiTypespec (1 items):
                   ModuleTypespec name:cam_srl #(.DATA_WIDTH(DATA_WIDTH), .ADDR_WIDTH(ADDR_WIDTH), .SLICE_WIDTH(SLICE_WIDTH)):
                 vpiImplicitDecl: true
-                vpiStmt (1 items):
+                vpiRefInstance (1 items):
                   RefInstance name:cam_inst start:66:9 end:66:17:
                     vpiParent: GenBlock
                     vpiName: cam_inst
@@ -16761,7 +16765,7 @@ Design name:unnamed:
                   vpiTypespec (1 items):
                     ModuleTypespec name:cam_bram #(.DATA_WIDTH(DATA_WIDTH), .ADDR_WIDTH(ADDR_WIDTH), .SLICE_WIDTH(SLICE_WIDTH)):
                   vpiImplicitDecl: true
-                  vpiStmt (1 items):
+                  vpiRefInstance (1 items):
                     RefInstance name:cam_inst start:86:9 end:86:17:
                       vpiParent: GenBlock
                       vpiName: cam_inst
@@ -20043,7 +20047,7 @@ Design name:unnamed:
                 vpiParent: GenFor
                 vpiName Identifier name:row start:116:75 end:116:78:
                 vpiFullName: cam_srl #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).row
-                vpiStmt (1 items):
+                vpiGenStmt (1 items):
                   GenFor start:117:9 end:131:12:
                     vpiParent: GenBlock name:row
                     vpiFullName: cam_srl #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).row
@@ -20213,7 +20217,7 @@ Design name:unnamed:
                                   vpiFullName: cam_srl #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).row.slice
                                   vpiActual: IntTypespec
                           vpiVector: true
-                      vpiStmt (2 items):
+                      vpiProcess (2 items):
                         Always start:121:13 end:123:16:
                           vpiParent: GenBlock name:slice
                           vpiStmt EventControl start:121:20 end:123:16:
@@ -20859,7 +20863,7 @@ Design name:unnamed:
                 vpiParent: GenIfElse
                 vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW"))
                 vpiImplicitDecl: true
-                vpiStmt (2 items):
+                vpiContAssign (1 items):
                   ContAssign start:52:16 end:52:47:
                     vpiParent: GenBlock
                     vpiStrength0: strong (64)
@@ -20878,6 +20882,7 @@ Design name:unnamed:
                           vpiName: input_unencoded
                           vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).input_unencoded
                           vpiActual: Net name:input_unencoded
+                vpiGenStmt (1 items):
                   GenIfElse start:53:9 end:57:12:
                     vpiParent: GenBlock
                     vpiCondition Operation start:53:13 end:53:34:
@@ -20903,7 +20908,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW"))
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:54:20 end:54:55:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -20937,7 +20942,7 @@ Design name:unnamed:
                       vpiParent: GenIfElse
                       vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW"))
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:56:20 end:56:56:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -21065,7 +21070,31 @@ Design name:unnamed:
                       vpiParent: Net name:valid2
                       vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid2
                       vpiActual: LogicTypespec
-                vpiStmt (4 items):
+                vpiContAssign (1 items):
+                  ContAssign start:82:16 end:82:46:
+                    vpiParent: GenBlock
+                    vpiStrength0: strong (64)
+                    vpiStrength1: strong (64)
+                    vpiLhs RefObj name:output_valid start:82:16 end:82:28:
+                      vpiParent: ContAssign
+                      vpiName: output_valid
+                      vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).output_valid
+                      vpiActual: Net name:output_valid
+                    vpiRhs Operation start:82:31 end:82:46:
+                      vpiParent: ContAssign
+                      vpiOpType: bitwise or (29)
+                      vpiOperand (2 items):
+                        RefObj name:valid1 start:82:31 end:82:37:
+                          vpiParent: Operation
+                          vpiName: valid1
+                          vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid1
+                          vpiActual: Net name:valid1
+                        RefObj name:valid2 start:82:40 end:82:46:
+                          vpiParent: Operation
+                          vpiName: valid2
+                          vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid2
+                          vpiActual: Net name:valid2
+                vpiRefInstance (2 items):
                   RefInstance name:priority_encoder_inst1 start:67:9 end:67:31:
                     vpiParent: GenBlock
                     vpiName: priority_encoder_inst1
@@ -21265,29 +21294,7 @@ Design name:unnamed:
                           vpiName: out2
                           vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).priority_encoder_inst2.out2
                           vpiActual: Net name:out2
-                  ContAssign start:82:16 end:82:46:
-                    vpiParent: GenBlock
-                    vpiStrength0: strong (64)
-                    vpiStrength1: strong (64)
-                    vpiLhs RefObj name:output_valid start:82:16 end:82:28:
-                      vpiParent: ContAssign
-                      vpiName: output_valid
-                      vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).output_valid
-                      vpiActual: Net name:output_valid
-                    vpiRhs Operation start:82:31 end:82:46:
-                      vpiParent: ContAssign
-                      vpiOpType: bitwise or (29)
-                      vpiOperand (2 items):
-                        RefObj name:valid1 start:82:31 end:82:37:
-                          vpiParent: Operation
-                          vpiName: valid1
-                          vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid1
-                          vpiActual: Net name:valid1
-                        RefObj name:valid2 start:82:40 end:82:46:
-                          vpiParent: Operation
-                          vpiName: valid2
-                          vpiFullName: priority_encoder #(.WIDTH(4), .LSB_PRIORITY("LOW")).valid2
-                          vpiActual: Net name:valid2
+                vpiGenStmt (1 items):
                   GenIfElse start:83:9 end:87:12:
                     vpiParent: GenBlock
                     vpiCondition Operation start:83:13 end:83:34:
@@ -21316,7 +21323,7 @@ Design name:unnamed:
                         LogicTypespec:
                           vpiParent: GenBlock
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:84:20 end:84:73:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -21380,7 +21387,7 @@ Design name:unnamed:
                         LogicTypespec:
                           vpiParent: GenBlock
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:86:20 end:86:73:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -25164,7 +25171,41 @@ Design name:unnamed:
                       vpiParent: Net name:ram_data
                       vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.ram_data
                       vpiActual: LogicTypespec
-                vpiStmt (2 items):
+                vpiProcess (1 items):
+                  Always start:154:9 end:156:12:
+                    vpiParent: GenBlock name:slice
+                    vpiStmt EventControl start:154:16 end:156:12:
+                      vpiParent: Always
+                      vpiStmt Begin start:154:19 end:156:12:
+                        vpiParent: EventControl
+                        vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice
+                        vpiStmt (1 items):
+                          Assignment start:155:13 end:155:51:
+                            vpiParent: Begin
+                            vpiOpType: assignment (96)
+                            vpiLhs BitSelect name:match_raw_out[slice_ind] start:155:13 end:155:37:
+                              vpiParent: Assignment
+                              vpiName: match_raw_out[slice_ind]
+                              vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.match_raw_out[slice_ind]
+                              vpiConstantSelect: true
+                              vpiPrefix RefObj name:match_raw_out start:155:13 end:155:26:
+                                vpiParent: BitSelect name:match_raw_out[slice_ind]
+                                vpiName: match_raw_out
+                                vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.match_raw_out
+                                vpiActual: Variable name:match_raw_out
+                              vpiIndex RefObj name:slice_ind start:155:27 end:155:36:
+                                vpiParent: BitSelect name:match_raw_out[slice_ind]
+                                vpiName: slice_ind
+                                vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.slice_ind
+                                vpiActual: GenVar name:slice_ind
+                            vpiRhs RefObj name:match_data start:155:41 end:155:51:
+                              vpiParent: Assignment
+                              vpiName: match_data
+                              vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.match_data
+                              vpiActual: Net name:match_data
+                      vpiIsImplicitControl: true
+                    vpiAlwaysType: always (1)
+                vpiRefInstance (1 items):
                   RefInstance name:ram_inst start:140:9 end:140:17:
                     vpiParent: GenBlock name:slice
                     vpiName: ram_inst
@@ -25403,39 +25444,6 @@ Design name:unnamed:
                           vpiName: ram_data
                           vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.ram_inst.ram_data
                           vpiActual: Net name:ram_data
-                  Always start:154:9 end:156:12:
-                    vpiParent: GenBlock name:slice
-                    vpiStmt EventControl start:154:16 end:156:12:
-                      vpiParent: Always
-                      vpiStmt Begin start:154:19 end:156:12:
-                        vpiParent: EventControl
-                        vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice
-                        vpiStmt (1 items):
-                          Assignment start:155:13 end:155:51:
-                            vpiParent: Begin
-                            vpiOpType: assignment (96)
-                            vpiLhs BitSelect name:match_raw_out[slice_ind] start:155:13 end:155:37:
-                              vpiParent: Assignment
-                              vpiName: match_raw_out[slice_ind]
-                              vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.match_raw_out[slice_ind]
-                              vpiConstantSelect: true
-                              vpiPrefix RefObj name:match_raw_out start:155:13 end:155:26:
-                                vpiParent: BitSelect name:match_raw_out[slice_ind]
-                                vpiName: match_raw_out
-                                vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.match_raw_out
-                                vpiActual: Variable name:match_raw_out
-                              vpiIndex RefObj name:slice_ind start:155:27 end:155:36:
-                                vpiParent: BitSelect name:match_raw_out[slice_ind]
-                                vpiName: slice_ind
-                                vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.slice_ind
-                                vpiActual: GenVar name:slice_ind
-                            vpiRhs RefObj name:match_data start:155:41 end:155:51:
-                              vpiParent: Assignment
-                              vpiName: match_data
-                              vpiFullName: cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4)).slice.match_data
-                              vpiActual: Net name:match_data
-                      vpiIsImplicitControl: true
-                    vpiAlwaysType: always (1)
       vpiGenVar (1 items):
         GenVar name:slice_ind start:128:8 end:128:17:
           vpiParent: Module name:cam_bram #(.DATA_WIDTH(64), .ADDR_WIDTH(5), .SLICE_WIDTH(4))

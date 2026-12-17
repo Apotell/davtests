@@ -1383,7 +1383,7 @@ Design name:unnamed:
                 vpiParent: GenFor
                 vpiName Identifier name:gen_pipe start:14:38 end:14:46:
                 vpiFullName: oh_delay #(.N(1), .MAXDELAY(4), .M($clog2(MAXDELAY))).gen_pipe
-                vpiStmt (1 items):
+                vpiProcess (1 items):
                   Always start:15:8 end:16:39:
                     vpiParent: GenBlock name:gen_pipe
                     vpiStmt EventControl start:15:15 end:16:39:
@@ -1763,7 +1763,7 @@ Design name:unnamed:
                 vpiParent: GenIfElse
                 vpiName Identifier name:SGNED start:35:8 end:35:13:
                 vpiFullName: shift.SGNED
-                vpiStmt (1 items):
+                vpiContAssign (1 items):
                   ContAssign start:36:10 end:36:38:
                     vpiParent: GenBlock name:SGNED
                     vpiStrength0: strong (64)
@@ -1829,7 +1829,7 @@ Design name:unnamed:
                 vpiTypespec (1 items):
                   LogicTypespec:
                     vpiParent: GenBlock name:UNSGNED
-                vpiStmt (1 items):
+                vpiContAssign (1 items):
                   ContAssign start:40:10 end:40:30:
                     vpiParent: GenBlock name:UNSGNED
                     vpiStrength0: strong (64)
@@ -1981,7 +1981,67 @@ Design name:unnamed:
                     vpiParent: Net name:x
                     vpiFullName: gen_test9.A.x
                     vpiActual: LogicTypespec
-              vpiStmt (3 items):
+              vpiContAssign (1 items):
+                ContAssign start:61:32 end:61:53:
+                  vpiParent: GenBlock name:A
+                  vpiStrength0: strong (64)
+                  vpiStrength1: strong (64)
+                  vpiLhs RefObj name:x start:61:32 end:61:33:
+                    vpiParent: ContAssign
+                    vpiName: x
+                    vpiFullName: gen_test9.A.x
+                    vpiActual: Net name:x
+                  vpiRhs Operation start:61:36 end:61:53:
+                    vpiParent: ContAssign
+                    vpiOpType: bitwise xor (30)
+                    vpiOperand (2 items):
+                      Operation start:61:36 end:61:47:
+                        vpiParent: Operation
+                        vpiOpType: bitwise xor (30)
+                        vpiOperand (2 items):
+                          RefObj name:B.y start:61:36 end:61:39:
+                            vpiParent: Operation
+                            vpiName: B.y
+                            vpiFullName: gen_test9.A.B.y
+                            vpiPathElem (2 items):
+                              RefObj name:B start:61:36 end:61:37:
+                                vpiParent: RefObj name:B.y
+                                vpiName: B
+                                vpiFullName: gen_test9.A.B
+                                vpiActual: GenBlock name:B
+                              RefObj name:y start:61:38 end:61:39:
+                                vpiParent: RefObj name:B.y
+                                vpiName: y
+                                vpiFullName: gen_test9.A.y
+                                vpiActual: Net name:y
+                            vpiActual: Net name:y
+                          Constant start:61:42 end:61:47:
+                            vpiParent: Operation
+                            vpiConstType: binary (3)
+                            vpiSize: 2
+                            vpiDecompile: "2'b11"
+                            vpiValue: "11"
+                            vpiTypespec RefTypespec:
+                              vpiParent: Constant
+                              vpiFullName: gen_test9.A
+                              vpiActual: LogicTypespec
+                      RefObj name:C.z start:61:50 end:61:53:
+                        vpiParent: Operation
+                        vpiName: C.z
+                        vpiFullName: gen_test9.A.C.z
+                        vpiPathElem (2 items):
+                          RefObj name:C start:61:50 end:61:51:
+                            vpiParent: RefObj name:C.z
+                            vpiName: C
+                            vpiFullName: gen_test9.A.C
+                            vpiActual: GenBlock name:C
+                          RefObj name:z start:61:52 end:61:53:
+                            vpiParent: RefObj name:C.z
+                            vpiName: z
+                            vpiFullName: gen_test9.A.z
+                            vpiActual: Net name:z
+                        vpiActual: Net name:z
+              vpiGenStmt (2 items):
                 GenRegion start:51:25 end:55:36:
                   vpiParent: GenBlock name:A
                   vpiStmt (1 items):
@@ -2094,65 +2154,6 @@ Design name:unnamed:
                               vpiParent: Constant
                               vpiFullName: gen_test9.A.C.z
                               vpiActual: LogicTypespec
-                ContAssign start:61:32 end:61:53:
-                  vpiParent: GenBlock name:A
-                  vpiStrength0: strong (64)
-                  vpiStrength1: strong (64)
-                  vpiLhs RefObj name:x start:61:32 end:61:33:
-                    vpiParent: ContAssign
-                    vpiName: x
-                    vpiFullName: gen_test9.A.x
-                    vpiActual: Net name:x
-                  vpiRhs Operation start:61:36 end:61:53:
-                    vpiParent: ContAssign
-                    vpiOpType: bitwise xor (30)
-                    vpiOperand (2 items):
-                      Operation start:61:36 end:61:47:
-                        vpiParent: Operation
-                        vpiOpType: bitwise xor (30)
-                        vpiOperand (2 items):
-                          RefObj name:B.y start:61:36 end:61:39:
-                            vpiParent: Operation
-                            vpiName: B.y
-                            vpiFullName: gen_test9.A.B.y
-                            vpiPathElem (2 items):
-                              RefObj name:B start:61:36 end:61:37:
-                                vpiParent: RefObj name:B.y
-                                vpiName: B
-                                vpiFullName: gen_test9.A.B
-                                vpiActual: GenBlock name:B
-                              RefObj name:y start:61:38 end:61:39:
-                                vpiParent: RefObj name:B.y
-                                vpiName: y
-                                vpiFullName: gen_test9.A.y
-                                vpiActual: Net name:y
-                            vpiActual: Net name:y
-                          Constant start:61:42 end:61:47:
-                            vpiParent: Operation
-                            vpiConstType: binary (3)
-                            vpiSize: 2
-                            vpiDecompile: "2'b11"
-                            vpiValue: "11"
-                            vpiTypespec RefTypespec:
-                              vpiParent: Constant
-                              vpiFullName: gen_test9.A
-                              vpiActual: LogicTypespec
-                      RefObj name:C.z start:61:50 end:61:53:
-                        vpiParent: Operation
-                        vpiName: C.z
-                        vpiFullName: gen_test9.A.C.z
-                        vpiPathElem (2 items):
-                          RefObj name:C start:61:50 end:61:51:
-                            vpiParent: RefObj name:C.z
-                            vpiName: C
-                            vpiFullName: gen_test9.A.C
-                            vpiActual: GenBlock name:C
-                          RefObj name:z start:61:52 end:61:53:
-                            vpiParent: RefObj name:C.z
-                            vpiName: z
-                            vpiFullName: gen_test9.A.z
-                            vpiActual: Net name:z
-                        vpiActual: Net name:z
     Module name:dut file:$Source01/dut.sv start:69:1 end:74:10:
       vpiParent: Design name:unnamed
       vpiName Identifier name:dut start:69:8 end:69:11:
@@ -2323,7 +2324,7 @@ Design name:unnamed:
                     vpiParent: GenBlock
                     vpiName Identifier name:G1 start:84:7 end:84:9:
                 vpiImplicitDecl: true
-                vpiStmt (1 items):
+                vpiRefInstance (1 items):
                   RefInstance name:u start:84:10 end:84:11:
                     vpiParent: GenBlock
                     vpiName: u
@@ -2491,7 +2492,7 @@ Design name:unnamed:
                   LogicTypespec:
                     vpiParent: GenBlock
                 vpiImplicitDecl: true
-                vpiStmt (2 items):
+                vpiProcess (1 items):
                   Always start:106:5 end:110:67:
                     vpiParent: GenBlock
                     vpiStmt EventControl start:106:12 end:110:67:
@@ -2680,6 +2681,7 @@ Design name:unnamed:
                                   vpiFullName: oh_rsync #(.SYNCPIPE(2), .SYN("TRUE"), .TYPE("DEFAULT"))
                                   vpiActual: LogicTypespec
                     vpiAlwaysType: always (1)
+                vpiContAssign (1 items):
                   ContAssign start:111:12 end:111:44:
                     vpiParent: GenBlock
                     vpiStrength0: strong (64)
@@ -2765,7 +2767,7 @@ Design name:unnamed:
                           vpiFullName: oh_rsync #(.SYNCPIPE(2), .SYN("TRUE"), .TYPE("DEFAULT")).asic_rsync.SYNCPIPE
                           vpiActual: Parameter name:SYNCPIPE
                 vpiImplicitDecl: true
-                vpiStmt (1 items):
+                vpiRefInstance (1 items):
                   RefInstance name:asic_rsync start:118:5 end:118:15:
                     vpiParent: GenBlock
                     vpiName: asic_rsync
@@ -2945,7 +2947,7 @@ Design name:unnamed:
                     vpiParent: GenBlock
                     vpiName Identifier name:G1 start:84:7 end:84:9:
                 vpiImplicitDecl: true
-                vpiStmt (1 items):
+                vpiRefInstance (1 items):
                   RefInstance name:u start:84:10 end:84:11:
                     vpiParent: GenBlock
                     vpiName: u

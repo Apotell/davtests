@@ -289,6 +289,9 @@ AST_DEBUG_END
 [WRN:DV8514] $Source01/top.v:44:21: Failed to bind "id".
 [WRN:DV8514] $Source01/top.v:44:25: Failed to bind "action".
 [WRN:DV8514] $Source01/top.v:46:21: Failed to bind "len1".
+[ERR:CP6024] $Source01/top.v:36:22: Parameter override has no matching parameter in "uvm_pool" (overridable parameters: 0).
+[ERR:CP6024] $Source01/top.v:36:30: Parameter override has no matching parameter in "uvm_pool" (overridable parameters: 0).
+[ERR:CP5828] $Source01/top.v:36:30: Undefined variable "uvm_action".
 [ERR:DL2510] $Source01/top.v:13:37: Unknown or undefined type "uvm_component".
 [WRN:CP5945] $Source01/top.v:42:5: Return value of function foo is unused.
 [WRN:CP5945] $Source01/top.v:43:5: Return value of function add is unused.
@@ -312,11 +315,29 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiSourceFile (1 items):
         SourceFile name:top.v:
-      vpiTypespec (1 items):
+      vpiTypespec (2 items):
         ClassTypespec name:uvm_pool start:2:7 end:2:15:
           vpiParent: Unit
           vpiName Identifier name:uvm_pool:
           vpiDefName: uvm_pool
+          vpiClassDefn: ClassDefn name:uvm_pool
+        ClassTypespec name:uvm_pool #(string, uvm_action) start:36:12 end:36:41:
+          vpiParent: Unit
+          vpiName Identifier name:uvm_pool #(string, uvm_action) start:36:12 end:36:20:
+          vpiDefName: uvm_pool
+          vpiParamAssign (2 items):
+            ParamAssign start:36:22 end:36:28:
+              vpiParent: ClassTypespec name:uvm_pool #(string, uvm_action)
+              vpiRhs RefTypespec start:36:22 end:36:28:
+                vpiParent: ParamAssign
+                vpiFullName: uvm_pool #(string, uvm_action)
+                vpiActual: StringTypespec
+            ParamAssign start:36:30 end:36:40:
+              vpiParent: ClassTypespec name:uvm_pool #(string, uvm_action)
+              vpiRhs RefObj name:uvm_action start:36:30 end:36:40:
+                vpiParent: ParamAssign
+                vpiName: uvm_action
+                vpiFullName: uvm_pool #(string, uvm_action).uvm_action
           vpiClassDefn: ClassDefn name:uvm_pool
       vpiClassDefn (1 items):
         ClassDefn name:uvm_pool file:$Source01/top.v start:2:1 end:6:9:
@@ -406,6 +427,7 @@ Design name:unnamed:
               vpiName: toto
               vpiFullName: p1::c1::toto
               vpiAutomatic: true
+              vpiAllocScheme: dynamic (2)
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:11:3 end:11:9:
@@ -584,13 +606,14 @@ Design name:unnamed:
                 vpiParent: Typedef name:uvm_id_actions_array
                 vpiName: uvm_pool #(string, uvm_action)
                 vpiFullName: p2::c2::uvm_id_actions_array::uvm_pool #(string, uvm_action)
-                vpiActual: ClassTypespec name:uvm_pool
+                vpiActual: ClassTypespec name:uvm_pool #(string, uvm_action)
           vpiVariable (2 items):
             Variable name:id_actions start:37:26 end:37:36:
               vpiParent: ClassDefn name:c2
               vpiName: id_actions
               vpiFullName: p2::c2::id_actions
               vpiAutomatic: true
+              vpiAllocScheme: dynamic (2)
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec name:uvm_id_actions_array start:37:5 end:37:25:
@@ -603,6 +626,7 @@ Design name:unnamed:
               vpiName: inst1
               vpiFullName: p2::c2::inst1
               vpiAutomatic: true
+              vpiAllocScheme: dynamic (2)
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec name:p3::c33 start:38:4 end:38:11:
@@ -622,7 +646,7 @@ Design name:unnamed:
                     vpiActual: ClassTypespec name:c33
                 vpiActual: ClassTypespec name:c33
           vpiTypespec (4 items):
-            ClassTypespec name:uvm_pool:
+            ClassTypespec name:uvm_pool #(string, uvm_action):
             TypedefTypespec name:uvm_id_actions_array start:36:4 end:36:63:
               vpiParent: ClassDefn name:c2
               vpiName Identifier name:uvm_id_actions_array start:36:42 end:36:62:
@@ -701,6 +725,7 @@ Design name:unnamed:
                           vpiName: name
                           vpiFullName: p2::c2::new::name
                           vpiActual: Variable name:name
+                    vpiUserDefn: true
                     vpiPrefix RefObj name:super start:41:5 end:41:10:
                       vpiParent: MethodFuncCall name:new
                       vpiName: super
@@ -718,6 +743,7 @@ Design name:unnamed:
                           vpiName: name
                           vpiFullName: p2::c2::new::name
                           vpiActual: Variable name:name
+                    vpiUserDefn: true
                     vpiPrefix RefObj name:super start:42:5 end:42:10:
                       vpiParent: MethodFuncCall name:foo
                       vpiName: super
@@ -740,6 +766,7 @@ Design name:unnamed:
                           vpiParent: NamedArgument
                           vpiName: action
                           vpiFullName: p2::c2::new::action
+                    vpiUserDefn: true
                     vpiPrefix RefObj name:this.id_actions start:43:5 end:43:20:
                       vpiParent: MethodFuncCall name:add
                       vpiName: this.id_actions
@@ -850,7 +877,7 @@ Design name:unnamed:
 ===================
 [  FATAL] : 0
 [ SYNTAX] : 0
-[  ERROR] : 7
+[  ERROR] : 10
 [WARNING] : 13
 [   NOTE] : 0
 ********************************************************************************
@@ -895,7 +922,7 @@ COMMAND: ${HLC_DIR}/regression/SimpleClass2/SimpleClass2/design.hldb ${HLC_DIR}/
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                            2076    2076       0         0
+Others                            2082    2082       0         0
 ----------------------------------------------------------------
-                                  2076    2076       0         0
+                                  2082    2082       0         0
 ===================== END REDUCTION RESULT =====================

@@ -3563,7 +3563,7 @@ Design name:unnamed:
                 vpiFullName: "$mem.slice"
                 vpiTypespec (1 items):
                   ModuleTypespec name:$__mem_4x1_generator #(.ABITS(ABITS), .SIZE(SIZE)):
-                vpiStmt (1 items):
+                vpiRefInstance (1 items):
                   RefInstance name:bit_slice start:85:5 end:85:14:
                     vpiParent: GenBlock name:slice
                     vpiName: bit_slice
@@ -4105,7 +4105,285 @@ Design name:unnamed:
                       vpiParent: Net name:low_rd_data
                       vpiFullName: "$__mem_4x1_generator.low_rd_data"
                       vpiActual: LogicTypespec
-                vpiStmt (4 items):
+                vpiProcess (1 items):
+                  Always start:137:3 end:138:37:
+                    vpiParent: GenBlock
+                    vpiStmt EventControl start:137:10 end:138:37:
+                      vpiParent: Always
+                      vpiCondition Operation start:137:12 end:137:23:
+                        vpiParent: EventControl
+                        vpiOpType: posedge (39)
+                        vpiOperand (1 items):
+                          RefObj name:CLK start:137:20 end:137:23:
+                            vpiParent: Operation
+                            vpiName: CLK
+                            vpiFullName: "$__mem_4x1_generator.CLK"
+                            vpiActual: Net name:CLK
+                      vpiStmt Assignment start:138:4 end:138:36:
+                        vpiParent: EventControl
+                        vpiOpType: assignment (96)
+                        vpiLhs RefObj name:delayed_abit start:138:4 end:138:16:
+                          vpiParent: Assignment
+                          vpiName: delayed_abit
+                          vpiFullName: "$__mem_4x1_generator.delayed_abit"
+                          vpiActual: Variable name:delayed_abit
+                        vpiRhs BitSelect name:RD_ADDR[ABITS - 1] start:138:20 end:138:36:
+                          vpiParent: Assignment
+                          vpiName: RD_ADDR[ABITS - 1]
+                          vpiFullName: "$__mem_4x1_generator.RD_ADDR[ABITS - 1]"
+                          vpiConstantSelect: true
+                          vpiPrefix RefObj name:RD_ADDR start:138:20 end:138:27:
+                            vpiParent: BitSelect name:RD_ADDR[ABITS - 1]
+                            vpiName: RD_ADDR
+                            vpiFullName: "$__mem_4x1_generator.RD_ADDR"
+                            vpiActual: Net name:RD_ADDR
+                          vpiIndex Operation start:138:28 end:138:35:
+                            vpiParent: BitSelect name:RD_ADDR[ABITS - 1]
+                            vpiOpType: subtract (11)
+                            vpiOperand (2 items):
+                              RefObj name:ABITS start:138:28 end:138:33:
+                                vpiParent: Operation
+                                vpiName: ABITS
+                                vpiFullName: "$__mem_4x1_generator.RD_ADDR[ABITS - 1].ABITS"
+                                vpiActual: Parameter name:ABITS
+                              Constant start:138:34 end:138:35:
+                                vpiParent: Operation
+                                vpiConstType: int (7)
+                                vpiSize: 32
+                                vpiDecompile: "1"
+                                vpiValue: 1
+                                vpiTypespec RefTypespec:
+                                  vpiParent: Constant
+                                  vpiFullName: "$__mem_4x1_generator.RD_ADDR[ABITS - 1]"
+                                  vpiActual: IntTypespec
+                    vpiAlwaysType: always (1)
+                vpiContAssign (1 items):
+                  ContAssign start:139:10 end:139:61:
+                    vpiParent: GenBlock
+                    vpiStrength0: strong (64)
+                    vpiStrength1: strong (64)
+                    vpiLhs RefObj name:RD_DATA start:139:10 end:139:17:
+                      vpiParent: ContAssign
+                      vpiName: RD_DATA
+                      vpiFullName: "$__mem_4x1_generator.RD_DATA"
+                      vpiActual: Net name:RD_DATA
+                    vpiRhs Operation start:139:20 end:139:61:
+                      vpiParent: ContAssign
+                      vpiOpType: condition (32)
+                      vpiOperand (3 items):
+                        RefObj name:delayed_abit start:139:20 end:139:32:
+                          vpiParent: Operation
+                          vpiName: delayed_abit
+                          vpiFullName: "$__mem_4x1_generator.delayed_abit"
+                          vpiActual: Variable name:delayed_abit
+                        RefObj name:high_rd_data start:139:35 end:139:47:
+                          vpiParent: Operation
+                          vpiName: high_rd_data
+                          vpiFullName: "$__mem_4x1_generator.high_rd_data"
+                          vpiActual: Net name:high_rd_data
+                        RefObj name:low_rd_data start:139:50 end:139:61:
+                          vpiParent: Operation
+                          vpiName: low_rd_data
+                          vpiFullName: "$__mem_4x1_generator.low_rd_data"
+                          vpiActual: Net name:low_rd_data
+                vpiRefInstance (1 items):
+                  RefInstance name:part_low start:128:5 end:128:13:
+                    vpiParent: GenBlock
+                    vpiName: part_low
+                    vpiTypespec RefTypespec name:$__mem_4x1_generator start:125:3 end:125:31:
+                      vpiParent: RefInstance name:part_low
+                      vpiName: "$__mem_4x1_generator"
+                      vpiFullName: "$__mem_4x1_generator.part_low.$__mem_4x1_generator"
+                      vpiActual: "ModuleTypespec name:$__mem_4x1_generator #(.ABITS(ABITS - 1), .SIZE(SIZE > 2 ** ABITS - 1 ? 2 ** ABITS - 1 : SIZE))"
+                    vpiArgument (6 items):
+                      NamedArgument start:129:4 end:129:13:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:CLK start:129:5 end:129:8:
+                          vpiParent: NamedArgument
+                          vpiName: CLK
+                          vpiFullName: "$__mem_4x1_generator.part_low.CLK"
+                          vpiActual: Port name:CLK
+                        vpiHighConn RefObj name:CLK start:129:9 end:129:12:
+                          vpiParent: NamedArgument
+                          vpiName: CLK
+                          vpiFullName: "$__mem_4x1_generator.part_low.CLK"
+                          vpiActual: Net name:CLK
+                      NamedArgument start:130:4 end:130:32:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:RD_ADDR start:130:5 end:130:12:
+                          vpiParent: NamedArgument
+                          vpiName: RD_ADDR
+                          vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR"
+                          vpiActual: Port name:RD_ADDR
+                        vpiHighConn PartSelect name:RD_ADDR[ABITS-2:0] start:130:13 end:130:31:
+                          vpiParent: NamedArgument
+                          vpiName: RD_ADDR[ABITS-2:0]
+                          vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0]"
+                          vpiConstantSelect: true
+                          vpiPrefix RefObj name:RD_ADDR start:130:13 end:130:20:
+                            vpiParent: PartSelect name:RD_ADDR[ABITS-2:0]
+                            vpiName: RD_ADDR
+                            vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0].RD_ADDR"
+                            vpiActual: Net name:RD_ADDR
+                          vpiRange Range start:130:21 end:130:30:
+                            vpiParent: PartSelect name:RD_ADDR[ABITS-2:0]
+                            vpiLeftRange Operation start:130:21 end:130:28:
+                              vpiParent: Range
+                              vpiOpType: subtract (11)
+                              vpiOperand (2 items):
+                                RefObj name:ABITS start:130:21 end:130:26:
+                                  vpiParent: Operation
+                                  vpiName: ABITS
+                                  vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0].ABITS"
+                                  vpiActual: Parameter name:ABITS
+                                Constant start:130:27 end:130:28:
+                                  vpiParent: Operation
+                                  vpiConstType: int (7)
+                                  vpiSize: 32
+                                  vpiDecompile: "2"
+                                  vpiValue: 2
+                                  vpiTypespec RefTypespec:
+                                    vpiParent: Constant
+                                    vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0]"
+                                    vpiActual: IntTypespec
+                            vpiRightRange Constant start:130:29 end:130:30:
+                              vpiParent: Range
+                              vpiConstType: int (7)
+                              vpiSize: 32
+                              vpiDecompile: "0"
+                              vpiValue: 0
+                              vpiTypespec RefTypespec:
+                                vpiParent: Constant
+                                vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0]"
+                                vpiActual: IntTypespec
+                      NamedArgument start:131:4 end:131:25:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:RD_DATA start:131:5 end:131:12:
+                          vpiParent: NamedArgument
+                          vpiName: RD_DATA
+                          vpiFullName: "$__mem_4x1_generator.part_low.RD_DATA"
+                          vpiActual: Port name:RD_DATA
+                        vpiHighConn RefObj name:low_rd_data start:131:13 end:131:24:
+                          vpiParent: NamedArgument
+                          vpiName: low_rd_data
+                          vpiFullName: "$__mem_4x1_generator.part_low.low_rd_data"
+                          vpiActual: Net name:low_rd_data
+                      NamedArgument start:132:4 end:132:32:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:WR_ADDR start:132:5 end:132:12:
+                          vpiParent: NamedArgument
+                          vpiName: WR_ADDR
+                          vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR"
+                          vpiActual: Port name:WR_ADDR
+                        vpiHighConn PartSelect name:WR_ADDR[ABITS-2:0] start:132:13 end:132:31:
+                          vpiParent: NamedArgument
+                          vpiName: WR_ADDR[ABITS-2:0]
+                          vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0]"
+                          vpiConstantSelect: true
+                          vpiPrefix RefObj name:WR_ADDR start:132:13 end:132:20:
+                            vpiParent: PartSelect name:WR_ADDR[ABITS-2:0]
+                            vpiName: WR_ADDR
+                            vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0].WR_ADDR"
+                            vpiActual: Net name:WR_ADDR
+                          vpiRange Range start:132:21 end:132:30:
+                            vpiParent: PartSelect name:WR_ADDR[ABITS-2:0]
+                            vpiLeftRange Operation start:132:21 end:132:28:
+                              vpiParent: Range
+                              vpiOpType: subtract (11)
+                              vpiOperand (2 items):
+                                RefObj name:ABITS start:132:21 end:132:26:
+                                  vpiParent: Operation
+                                  vpiName: ABITS
+                                  vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0].ABITS"
+                                  vpiActual: Parameter name:ABITS
+                                Constant start:132:27 end:132:28:
+                                  vpiParent: Operation
+                                  vpiConstType: int (7)
+                                  vpiSize: 32
+                                  vpiDecompile: "2"
+                                  vpiValue: 2
+                                  vpiTypespec RefTypespec:
+                                    vpiParent: Constant
+                                    vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0]"
+                                    vpiActual: IntTypespec
+                            vpiRightRange Constant start:132:29 end:132:30:
+                              vpiParent: Range
+                              vpiConstType: int (7)
+                              vpiSize: 32
+                              vpiDecompile: "0"
+                              vpiValue: 0
+                              vpiTypespec RefTypespec:
+                                vpiParent: Constant
+                                vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0]"
+                                vpiActual: IntTypespec
+                      NamedArgument start:133:4 end:133:21:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:WR_DATA start:133:5 end:133:12:
+                          vpiParent: NamedArgument
+                          vpiName: WR_DATA
+                          vpiFullName: "$__mem_4x1_generator.part_low.WR_DATA"
+                          vpiActual: Port name:WR_DATA
+                        vpiHighConn RefObj name:WR_DATA start:133:13 end:133:20:
+                          vpiParent: NamedArgument
+                          vpiName: WR_DATA
+                          vpiFullName: "$__mem_4x1_generator.part_low.WR_DATA"
+                          vpiActual: Net name:WR_DATA
+                      NamedArgument start:134:4 end:134:38:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:WR_EN start:134:5 end:134:10:
+                          vpiParent: NamedArgument
+                          vpiName: WR_EN
+                          vpiFullName: "$__mem_4x1_generator.part_low.WR_EN"
+                          vpiActual: Port name:WR_EN
+                        vpiHighConn Operation start:134:11 end:134:37:
+                          vpiParent: NamedArgument
+                          vpiOpType: logical and (26)
+                          vpiOperand (2 items):
+                            RefObj name:WR_EN start:134:11 end:134:16:
+                              vpiParent: Operation
+                              vpiName: WR_EN
+                              vpiFullName: "$__mem_4x1_generator.part_low.WR_EN"
+                              vpiActual: Net name:WR_EN
+                            Operation start:134:20 end:134:37:
+                              vpiParent: Operation
+                              vpiOpType: not (3)
+                              vpiOperand (1 items):
+                                BitSelect name:WR_ADDR[ABITS - 1] start:134:21 end:134:37:
+                                  vpiParent: Operation
+                                  vpiName: WR_ADDR[ABITS - 1]
+                                  vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS - 1]"
+                                  vpiConstantSelect: true
+                                  vpiPrefix RefObj name:WR_ADDR start:134:21 end:134:28:
+                                    vpiParent: BitSelect name:WR_ADDR[ABITS - 1]
+                                    vpiName: WR_ADDR
+                                    vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR"
+                                    vpiActual: Net name:WR_ADDR
+                                  vpiIndex Operation start:134:29 end:134:36:
+                                    vpiParent: BitSelect name:WR_ADDR[ABITS - 1]
+                                    vpiOpType: subtract (11)
+                                    vpiOperand (2 items):
+                                      RefObj name:ABITS start:134:29 end:134:34:
+                                        vpiParent: Operation
+                                        vpiName: ABITS
+                                        vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS - 1].ABITS"
+                                        vpiActual: Parameter name:ABITS
+                                      Constant start:134:35 end:134:36:
+                                        vpiParent: Operation
+                                        vpiConstType: int (7)
+                                        vpiSize: 32
+                                        vpiDecompile: "1"
+                                        vpiValue: 1
+                                        vpiTypespec RefTypespec:
+                                          vpiParent: Constant
+                                          vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS - 1]"
+                                          vpiActual: IntTypespec
+                vpiGenStmt (1 items):
                   GenIfElse start:110:5 end:124:6:
                     vpiParent: GenBlock
                     vpiCondition Operation start:110:9 end:110:28:
@@ -4156,7 +4434,7 @@ Design name:unnamed:
                       vpiTypespec (1 items):
                         ModuleTypespec name:$__mem_4x1_generator #(.ABITS(ABITS - 1), .SIZE(SIZE - 2 ** ABITS - 1)):
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiRefInstance (1 items):
                         RefInstance name:part_high start:114:6 end:114:15:
                           vpiParent: GenBlock
                           vpiName: part_high
@@ -4356,7 +4634,7 @@ Design name:unnamed:
                         LogicTypespec:
                           vpiParent: GenBlock
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:123:11 end:123:30:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -4376,281 +4654,6 @@ Design name:unnamed:
                               vpiParent: Constant
                               vpiFullName: "$__mem_4x1_generator"
                               vpiActual: LogicTypespec
-                  RefInstance name:part_low start:128:5 end:128:13:
-                    vpiParent: GenBlock
-                    vpiName: part_low
-                    vpiTypespec RefTypespec name:$__mem_4x1_generator start:125:3 end:125:31:
-                      vpiParent: RefInstance name:part_low
-                      vpiName: "$__mem_4x1_generator"
-                      vpiFullName: "$__mem_4x1_generator.part_low.$__mem_4x1_generator"
-                      vpiActual: "ModuleTypespec name:$__mem_4x1_generator #(.ABITS(ABITS - 1), .SIZE(SIZE > 2 ** ABITS - 1 ? 2 ** ABITS - 1 : SIZE))"
-                    vpiArgument (6 items):
-                      NamedArgument start:129:4 end:129:13:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:CLK start:129:5 end:129:8:
-                          vpiParent: NamedArgument
-                          vpiName: CLK
-                          vpiFullName: "$__mem_4x1_generator.part_low.CLK"
-                          vpiActual: Port name:CLK
-                        vpiHighConn RefObj name:CLK start:129:9 end:129:12:
-                          vpiParent: NamedArgument
-                          vpiName: CLK
-                          vpiFullName: "$__mem_4x1_generator.part_low.CLK"
-                          vpiActual: Net name:CLK
-                      NamedArgument start:130:4 end:130:32:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:RD_ADDR start:130:5 end:130:12:
-                          vpiParent: NamedArgument
-                          vpiName: RD_ADDR
-                          vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR"
-                          vpiActual: Port name:RD_ADDR
-                        vpiHighConn PartSelect name:RD_ADDR[ABITS-2:0] start:130:13 end:130:31:
-                          vpiParent: NamedArgument
-                          vpiName: RD_ADDR[ABITS-2:0]
-                          vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0]"
-                          vpiConstantSelect: true
-                          vpiPrefix RefObj name:RD_ADDR start:130:13 end:130:20:
-                            vpiParent: PartSelect name:RD_ADDR[ABITS-2:0]
-                            vpiName: RD_ADDR
-                            vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0].RD_ADDR"
-                            vpiActual: Net name:RD_ADDR
-                          vpiRange Range start:130:21 end:130:30:
-                            vpiParent: PartSelect name:RD_ADDR[ABITS-2:0]
-                            vpiLeftRange Operation start:130:21 end:130:28:
-                              vpiParent: Range
-                              vpiOpType: subtract (11)
-                              vpiOperand (2 items):
-                                RefObj name:ABITS start:130:21 end:130:26:
-                                  vpiParent: Operation
-                                  vpiName: ABITS
-                                  vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0].ABITS"
-                                  vpiActual: Parameter name:ABITS
-                                Constant start:130:27 end:130:28:
-                                  vpiParent: Operation
-                                  vpiConstType: int (7)
-                                  vpiSize: 32
-                                  vpiDecompile: "2"
-                                  vpiValue: 2
-                                  vpiTypespec RefTypespec:
-                                    vpiParent: Constant
-                                    vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0]"
-                                    vpiActual: IntTypespec
-                            vpiRightRange Constant start:130:29 end:130:30:
-                              vpiParent: Range
-                              vpiConstType: int (7)
-                              vpiSize: 32
-                              vpiDecompile: "0"
-                              vpiValue: 0
-                              vpiTypespec RefTypespec:
-                                vpiParent: Constant
-                                vpiFullName: "$__mem_4x1_generator.part_low.RD_ADDR[ABITS-2:0]"
-                                vpiActual: IntTypespec
-                      NamedArgument start:131:4 end:131:25:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:RD_DATA start:131:5 end:131:12:
-                          vpiParent: NamedArgument
-                          vpiName: RD_DATA
-                          vpiFullName: "$__mem_4x1_generator.part_low.RD_DATA"
-                          vpiActual: Port name:RD_DATA
-                        vpiHighConn RefObj name:low_rd_data start:131:13 end:131:24:
-                          vpiParent: NamedArgument
-                          vpiName: low_rd_data
-                          vpiFullName: "$__mem_4x1_generator.part_low.low_rd_data"
-                          vpiActual: Net name:low_rd_data
-                      NamedArgument start:132:4 end:132:32:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:WR_ADDR start:132:5 end:132:12:
-                          vpiParent: NamedArgument
-                          vpiName: WR_ADDR
-                          vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR"
-                          vpiActual: Port name:WR_ADDR
-                        vpiHighConn PartSelect name:WR_ADDR[ABITS-2:0] start:132:13 end:132:31:
-                          vpiParent: NamedArgument
-                          vpiName: WR_ADDR[ABITS-2:0]
-                          vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0]"
-                          vpiConstantSelect: true
-                          vpiPrefix RefObj name:WR_ADDR start:132:13 end:132:20:
-                            vpiParent: PartSelect name:WR_ADDR[ABITS-2:0]
-                            vpiName: WR_ADDR
-                            vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0].WR_ADDR"
-                            vpiActual: Net name:WR_ADDR
-                          vpiRange Range start:132:21 end:132:30:
-                            vpiParent: PartSelect name:WR_ADDR[ABITS-2:0]
-                            vpiLeftRange Operation start:132:21 end:132:28:
-                              vpiParent: Range
-                              vpiOpType: subtract (11)
-                              vpiOperand (2 items):
-                                RefObj name:ABITS start:132:21 end:132:26:
-                                  vpiParent: Operation
-                                  vpiName: ABITS
-                                  vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0].ABITS"
-                                  vpiActual: Parameter name:ABITS
-                                Constant start:132:27 end:132:28:
-                                  vpiParent: Operation
-                                  vpiConstType: int (7)
-                                  vpiSize: 32
-                                  vpiDecompile: "2"
-                                  vpiValue: 2
-                                  vpiTypespec RefTypespec:
-                                    vpiParent: Constant
-                                    vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0]"
-                                    vpiActual: IntTypespec
-                            vpiRightRange Constant start:132:29 end:132:30:
-                              vpiParent: Range
-                              vpiConstType: int (7)
-                              vpiSize: 32
-                              vpiDecompile: "0"
-                              vpiValue: 0
-                              vpiTypespec RefTypespec:
-                                vpiParent: Constant
-                                vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS-2:0]"
-                                vpiActual: IntTypespec
-                      NamedArgument start:133:4 end:133:21:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:WR_DATA start:133:5 end:133:12:
-                          vpiParent: NamedArgument
-                          vpiName: WR_DATA
-                          vpiFullName: "$__mem_4x1_generator.part_low.WR_DATA"
-                          vpiActual: Port name:WR_DATA
-                        vpiHighConn RefObj name:WR_DATA start:133:13 end:133:20:
-                          vpiParent: NamedArgument
-                          vpiName: WR_DATA
-                          vpiFullName: "$__mem_4x1_generator.part_low.WR_DATA"
-                          vpiActual: Net name:WR_DATA
-                      NamedArgument start:134:4 end:134:38:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:WR_EN start:134:5 end:134:10:
-                          vpiParent: NamedArgument
-                          vpiName: WR_EN
-                          vpiFullName: "$__mem_4x1_generator.part_low.WR_EN"
-                          vpiActual: Port name:WR_EN
-                        vpiHighConn Operation start:134:11 end:134:37:
-                          vpiParent: NamedArgument
-                          vpiOpType: logical and (26)
-                          vpiOperand (2 items):
-                            RefObj name:WR_EN start:134:11 end:134:16:
-                              vpiParent: Operation
-                              vpiName: WR_EN
-                              vpiFullName: "$__mem_4x1_generator.part_low.WR_EN"
-                              vpiActual: Net name:WR_EN
-                            Operation start:134:20 end:134:37:
-                              vpiParent: Operation
-                              vpiOpType: not (3)
-                              vpiOperand (1 items):
-                                BitSelect name:WR_ADDR[ABITS - 1] start:134:21 end:134:37:
-                                  vpiParent: Operation
-                                  vpiName: WR_ADDR[ABITS - 1]
-                                  vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS - 1]"
-                                  vpiConstantSelect: true
-                                  vpiPrefix RefObj name:WR_ADDR start:134:21 end:134:28:
-                                    vpiParent: BitSelect name:WR_ADDR[ABITS - 1]
-                                    vpiName: WR_ADDR
-                                    vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR"
-                                    vpiActual: Net name:WR_ADDR
-                                  vpiIndex Operation start:134:29 end:134:36:
-                                    vpiParent: BitSelect name:WR_ADDR[ABITS - 1]
-                                    vpiOpType: subtract (11)
-                                    vpiOperand (2 items):
-                                      RefObj name:ABITS start:134:29 end:134:34:
-                                        vpiParent: Operation
-                                        vpiName: ABITS
-                                        vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS - 1].ABITS"
-                                        vpiActual: Parameter name:ABITS
-                                      Constant start:134:35 end:134:36:
-                                        vpiParent: Operation
-                                        vpiConstType: int (7)
-                                        vpiSize: 32
-                                        vpiDecompile: "1"
-                                        vpiValue: 1
-                                        vpiTypespec RefTypespec:
-                                          vpiParent: Constant
-                                          vpiFullName: "$__mem_4x1_generator.part_low.WR_ADDR[ABITS - 1]"
-                                          vpiActual: IntTypespec
-                  Always start:137:3 end:138:37:
-                    vpiParent: GenBlock
-                    vpiStmt EventControl start:137:10 end:138:37:
-                      vpiParent: Always
-                      vpiCondition Operation start:137:12 end:137:23:
-                        vpiParent: EventControl
-                        vpiOpType: posedge (39)
-                        vpiOperand (1 items):
-                          RefObj name:CLK start:137:20 end:137:23:
-                            vpiParent: Operation
-                            vpiName: CLK
-                            vpiFullName: "$__mem_4x1_generator.CLK"
-                            vpiActual: Net name:CLK
-                      vpiStmt Assignment start:138:4 end:138:36:
-                        vpiParent: EventControl
-                        vpiOpType: assignment (96)
-                        vpiLhs RefObj name:delayed_abit start:138:4 end:138:16:
-                          vpiParent: Assignment
-                          vpiName: delayed_abit
-                          vpiFullName: "$__mem_4x1_generator.delayed_abit"
-                          vpiActual: Variable name:delayed_abit
-                        vpiRhs BitSelect name:RD_ADDR[ABITS - 1] start:138:20 end:138:36:
-                          vpiParent: Assignment
-                          vpiName: RD_ADDR[ABITS - 1]
-                          vpiFullName: "$__mem_4x1_generator.RD_ADDR[ABITS - 1]"
-                          vpiConstantSelect: true
-                          vpiPrefix RefObj name:RD_ADDR start:138:20 end:138:27:
-                            vpiParent: BitSelect name:RD_ADDR[ABITS - 1]
-                            vpiName: RD_ADDR
-                            vpiFullName: "$__mem_4x1_generator.RD_ADDR"
-                            vpiActual: Net name:RD_ADDR
-                          vpiIndex Operation start:138:28 end:138:35:
-                            vpiParent: BitSelect name:RD_ADDR[ABITS - 1]
-                            vpiOpType: subtract (11)
-                            vpiOperand (2 items):
-                              RefObj name:ABITS start:138:28 end:138:33:
-                                vpiParent: Operation
-                                vpiName: ABITS
-                                vpiFullName: "$__mem_4x1_generator.RD_ADDR[ABITS - 1].ABITS"
-                                vpiActual: Parameter name:ABITS
-                              Constant start:138:34 end:138:35:
-                                vpiParent: Operation
-                                vpiConstType: int (7)
-                                vpiSize: 32
-                                vpiDecompile: "1"
-                                vpiValue: 1
-                                vpiTypespec RefTypespec:
-                                  vpiParent: Constant
-                                  vpiFullName: "$__mem_4x1_generator.RD_ADDR[ABITS - 1]"
-                                  vpiActual: IntTypespec
-                    vpiAlwaysType: always (1)
-                  ContAssign start:139:10 end:139:61:
-                    vpiParent: GenBlock
-                    vpiStrength0: strong (64)
-                    vpiStrength1: strong (64)
-                    vpiLhs RefObj name:RD_DATA start:139:10 end:139:17:
-                      vpiParent: ContAssign
-                      vpiName: RD_DATA
-                      vpiFullName: "$__mem_4x1_generator.RD_DATA"
-                      vpiActual: Net name:RD_DATA
-                    vpiRhs Operation start:139:20 end:139:61:
-                      vpiParent: ContAssign
-                      vpiOpType: condition (32)
-                      vpiOperand (3 items):
-                        RefObj name:delayed_abit start:139:20 end:139:32:
-                          vpiParent: Operation
-                          vpiName: delayed_abit
-                          vpiFullName: "$__mem_4x1_generator.delayed_abit"
-                          vpiActual: Variable name:delayed_abit
-                        RefObj name:high_rd_data start:139:35 end:139:47:
-                          vpiParent: Operation
-                          vpiName: high_rd_data
-                          vpiFullName: "$__mem_4x1_generator.high_rd_data"
-                          vpiActual: Net name:high_rd_data
-                        RefObj name:low_rd_data start:139:50 end:139:61:
-                          vpiParent: Operation
-                          vpiName: low_rd_data
-                          vpiFullName: "$__mem_4x1_generator.low_rd_data"
-                          vpiActual: Net name:low_rd_data
               vpiElseStmt GenBlock start:140:13 end:149:7:
                 vpiParent: GenIfElse
                 vpiFullName: "$__mem_4x1_generator"
@@ -4659,7 +4662,7 @@ Design name:unnamed:
                     vpiParent: GenBlock
                     vpiName Identifier name:MEM4X1 start:141:5 end:141:11:
                 vpiImplicitDecl: true
-                vpiStmt (1 items):
+                vpiRefInstance (1 items):
                   RefInstance name:_TECHMAP_REPLACE_ start:141:12 end:141:29:
                     vpiParent: GenBlock
                     vpiName: "_TECHMAP_REPLACE_"
@@ -5155,7 +5158,285 @@ Design name:unnamed:
                       vpiParent: Net name:low_rd_data
                       vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).low_rd_data"
                       vpiActual: LogicTypespec
-                vpiStmt (4 items):
+                vpiProcess (1 items):
+                  Always start:137:3 end:138:37:
+                    vpiParent: GenBlock
+                    vpiStmt EventControl start:137:10 end:138:37:
+                      vpiParent: Always
+                      vpiCondition Operation start:137:12 end:137:23:
+                        vpiParent: EventControl
+                        vpiOpType: posedge (39)
+                        vpiOperand (1 items):
+                          RefObj name:CLK start:137:20 end:137:23:
+                            vpiParent: Operation
+                            vpiName: CLK
+                            vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).CLK"
+                            vpiActual: Net name:CLK
+                      vpiStmt Assignment start:138:4 end:138:36:
+                        vpiParent: EventControl
+                        vpiOpType: assignment (96)
+                        vpiLhs RefObj name:delayed_abit start:138:4 end:138:16:
+                          vpiParent: Assignment
+                          vpiName: delayed_abit
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).delayed_abit"
+                          vpiActual: Variable name:delayed_abit
+                        vpiRhs BitSelect name:RD_ADDR[ABITS - 1] start:138:20 end:138:36:
+                          vpiParent: Assignment
+                          vpiName: RD_ADDR[ABITS - 1]
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_ADDR[ABITS - 1]"
+                          vpiConstantSelect: true
+                          vpiPrefix RefObj name:RD_ADDR start:138:20 end:138:27:
+                            vpiParent: BitSelect name:RD_ADDR[ABITS - 1]
+                            vpiName: RD_ADDR
+                            vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_ADDR"
+                            vpiActual: Net name:RD_ADDR
+                          vpiIndex Operation start:138:28 end:138:35:
+                            vpiParent: BitSelect name:RD_ADDR[ABITS - 1]
+                            vpiOpType: subtract (11)
+                            vpiOperand (2 items):
+                              RefObj name:ABITS start:138:28 end:138:33:
+                                vpiParent: Operation
+                                vpiName: ABITS
+                                vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_ADDR[ABITS - 1].ABITS"
+                                vpiActual: Parameter name:ABITS
+                              Constant start:138:34 end:138:35:
+                                vpiParent: Operation
+                                vpiConstType: int (7)
+                                vpiSize: 32
+                                vpiDecompile: "1"
+                                vpiValue: 1
+                                vpiTypespec RefTypespec:
+                                  vpiParent: Constant
+                                  vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_ADDR[ABITS - 1]"
+                                  vpiActual: IntTypespec
+                    vpiAlwaysType: always (1)
+                vpiContAssign (1 items):
+                  ContAssign start:139:10 end:139:61:
+                    vpiParent: GenBlock
+                    vpiStrength0: strong (64)
+                    vpiStrength1: strong (64)
+                    vpiLhs RefObj name:RD_DATA start:139:10 end:139:17:
+                      vpiParent: ContAssign
+                      vpiName: RD_DATA
+                      vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_DATA"
+                      vpiActual: Net name:RD_DATA
+                    vpiRhs Operation start:139:20 end:139:61:
+                      vpiParent: ContAssign
+                      vpiOpType: condition (32)
+                      vpiOperand (3 items):
+                        RefObj name:delayed_abit start:139:20 end:139:32:
+                          vpiParent: Operation
+                          vpiName: delayed_abit
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).delayed_abit"
+                          vpiActual: Variable name:delayed_abit
+                        RefObj name:high_rd_data start:139:35 end:139:47:
+                          vpiParent: Operation
+                          vpiName: high_rd_data
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).high_rd_data"
+                          vpiActual: Net name:high_rd_data
+                        RefObj name:low_rd_data start:139:50 end:139:61:
+                          vpiParent: Operation
+                          vpiName: low_rd_data
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).low_rd_data"
+                          vpiActual: Net name:low_rd_data
+                vpiRefInstance (1 items):
+                  RefInstance name:part_low start:128:5 end:128:13:
+                    vpiParent: GenBlock
+                    vpiName: part_low
+                    vpiTypespec RefTypespec name:$__mem_4x1_generator start:125:3 end:125:31:
+                      vpiParent: RefInstance name:part_low
+                      vpiName: "$__mem_4x1_generator"
+                      vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.$__mem_4x1_generator"
+                      vpiActual: "ModuleTypespec name:$__mem_4x1_generator #(.ABITS(ABITS - 1), .SIZE(SIZE > 2 ** ABITS - 1 ? 2 ** ABITS - 1 : SIZE))"
+                    vpiArgument (6 items):
+                      NamedArgument start:129:4 end:129:13:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:CLK start:129:5 end:129:8:
+                          vpiParent: NamedArgument
+                          vpiName: CLK
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.CLK"
+                          vpiActual: Port name:CLK
+                        vpiHighConn RefObj name:CLK start:129:9 end:129:12:
+                          vpiParent: NamedArgument
+                          vpiName: CLK
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.CLK"
+                          vpiActual: Net name:CLK
+                      NamedArgument start:130:4 end:130:32:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:RD_ADDR start:130:5 end:130:12:
+                          vpiParent: NamedArgument
+                          vpiName: RD_ADDR
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR"
+                          vpiActual: Port name:RD_ADDR
+                        vpiHighConn PartSelect name:RD_ADDR[ABITS-2:0] start:130:13 end:130:31:
+                          vpiParent: NamedArgument
+                          vpiName: RD_ADDR[ABITS-2:0]
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0]"
+                          vpiConstantSelect: true
+                          vpiPrefix RefObj name:RD_ADDR start:130:13 end:130:20:
+                            vpiParent: PartSelect name:RD_ADDR[ABITS-2:0]
+                            vpiName: RD_ADDR
+                            vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0].RD_ADDR"
+                            vpiActual: Net name:RD_ADDR
+                          vpiRange Range start:130:21 end:130:30:
+                            vpiParent: PartSelect name:RD_ADDR[ABITS-2:0]
+                            vpiLeftRange Operation start:130:21 end:130:28:
+                              vpiParent: Range
+                              vpiOpType: subtract (11)
+                              vpiOperand (2 items):
+                                RefObj name:ABITS start:130:21 end:130:26:
+                                  vpiParent: Operation
+                                  vpiName: ABITS
+                                  vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0].ABITS"
+                                  vpiActual: Parameter name:ABITS
+                                Constant start:130:27 end:130:28:
+                                  vpiParent: Operation
+                                  vpiConstType: int (7)
+                                  vpiSize: 32
+                                  vpiDecompile: "2"
+                                  vpiValue: 2
+                                  vpiTypespec RefTypespec:
+                                    vpiParent: Constant
+                                    vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0]"
+                                    vpiActual: IntTypespec
+                            vpiRightRange Constant start:130:29 end:130:30:
+                              vpiParent: Range
+                              vpiConstType: int (7)
+                              vpiSize: 32
+                              vpiDecompile: "0"
+                              vpiValue: 0
+                              vpiTypespec RefTypespec:
+                                vpiParent: Constant
+                                vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0]"
+                                vpiActual: IntTypespec
+                      NamedArgument start:131:4 end:131:25:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:RD_DATA start:131:5 end:131:12:
+                          vpiParent: NamedArgument
+                          vpiName: RD_DATA
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_DATA"
+                          vpiActual: Port name:RD_DATA
+                        vpiHighConn RefObj name:low_rd_data start:131:13 end:131:24:
+                          vpiParent: NamedArgument
+                          vpiName: low_rd_data
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.low_rd_data"
+                          vpiActual: Net name:low_rd_data
+                      NamedArgument start:132:4 end:132:32:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:WR_ADDR start:132:5 end:132:12:
+                          vpiParent: NamedArgument
+                          vpiName: WR_ADDR
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR"
+                          vpiActual: Port name:WR_ADDR
+                        vpiHighConn PartSelect name:WR_ADDR[ABITS-2:0] start:132:13 end:132:31:
+                          vpiParent: NamedArgument
+                          vpiName: WR_ADDR[ABITS-2:0]
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0]"
+                          vpiConstantSelect: true
+                          vpiPrefix RefObj name:WR_ADDR start:132:13 end:132:20:
+                            vpiParent: PartSelect name:WR_ADDR[ABITS-2:0]
+                            vpiName: WR_ADDR
+                            vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0].WR_ADDR"
+                            vpiActual: Net name:WR_ADDR
+                          vpiRange Range start:132:21 end:132:30:
+                            vpiParent: PartSelect name:WR_ADDR[ABITS-2:0]
+                            vpiLeftRange Operation start:132:21 end:132:28:
+                              vpiParent: Range
+                              vpiOpType: subtract (11)
+                              vpiOperand (2 items):
+                                RefObj name:ABITS start:132:21 end:132:26:
+                                  vpiParent: Operation
+                                  vpiName: ABITS
+                                  vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0].ABITS"
+                                  vpiActual: Parameter name:ABITS
+                                Constant start:132:27 end:132:28:
+                                  vpiParent: Operation
+                                  vpiConstType: int (7)
+                                  vpiSize: 32
+                                  vpiDecompile: "2"
+                                  vpiValue: 2
+                                  vpiTypespec RefTypespec:
+                                    vpiParent: Constant
+                                    vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0]"
+                                    vpiActual: IntTypespec
+                            vpiRightRange Constant start:132:29 end:132:30:
+                              vpiParent: Range
+                              vpiConstType: int (7)
+                              vpiSize: 32
+                              vpiDecompile: "0"
+                              vpiValue: 0
+                              vpiTypespec RefTypespec:
+                                vpiParent: Constant
+                                vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0]"
+                                vpiActual: IntTypespec
+                      NamedArgument start:133:4 end:133:21:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:WR_DATA start:133:5 end:133:12:
+                          vpiParent: NamedArgument
+                          vpiName: WR_DATA
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_DATA"
+                          vpiActual: Port name:WR_DATA
+                        vpiHighConn RefObj name:WR_DATA start:133:13 end:133:20:
+                          vpiParent: NamedArgument
+                          vpiName: WR_DATA
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_DATA"
+                          vpiActual: Net name:WR_DATA
+                      NamedArgument start:134:4 end:134:38:
+                        vpiParent: RefInstance name:part_low
+                        vpiConnByName: true
+                        vpiLowConn RefObj name:WR_EN start:134:5 end:134:10:
+                          vpiParent: NamedArgument
+                          vpiName: WR_EN
+                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_EN"
+                          vpiActual: Port name:WR_EN
+                        vpiHighConn Operation start:134:11 end:134:37:
+                          vpiParent: NamedArgument
+                          vpiOpType: logical and (26)
+                          vpiOperand (2 items):
+                            RefObj name:WR_EN start:134:11 end:134:16:
+                              vpiParent: Operation
+                              vpiName: WR_EN
+                              vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_EN"
+                              vpiActual: Net name:WR_EN
+                            Operation start:134:20 end:134:37:
+                              vpiParent: Operation
+                              vpiOpType: not (3)
+                              vpiOperand (1 items):
+                                BitSelect name:WR_ADDR[ABITS - 1] start:134:21 end:134:37:
+                                  vpiParent: Operation
+                                  vpiName: WR_ADDR[ABITS - 1]
+                                  vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS - 1]"
+                                  vpiConstantSelect: true
+                                  vpiPrefix RefObj name:WR_ADDR start:134:21 end:134:28:
+                                    vpiParent: BitSelect name:WR_ADDR[ABITS - 1]
+                                    vpiName: WR_ADDR
+                                    vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR"
+                                    vpiActual: Net name:WR_ADDR
+                                  vpiIndex Operation start:134:29 end:134:36:
+                                    vpiParent: BitSelect name:WR_ADDR[ABITS - 1]
+                                    vpiOpType: subtract (11)
+                                    vpiOperand (2 items):
+                                      RefObj name:ABITS start:134:29 end:134:34:
+                                        vpiParent: Operation
+                                        vpiName: ABITS
+                                        vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS - 1].ABITS"
+                                        vpiActual: Parameter name:ABITS
+                                      Constant start:134:35 end:134:36:
+                                        vpiParent: Operation
+                                        vpiConstType: int (7)
+                                        vpiSize: 32
+                                        vpiDecompile: "1"
+                                        vpiValue: 1
+                                        vpiTypespec RefTypespec:
+                                          vpiParent: Constant
+                                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS - 1]"
+                                          vpiActual: IntTypespec
+                vpiGenStmt (1 items):
                   GenIfElse start:110:5 end:124:6:
                     vpiParent: GenBlock
                     vpiCondition Operation start:110:9 end:110:28:
@@ -5206,7 +5487,7 @@ Design name:unnamed:
                       vpiTypespec (1 items):
                         ModuleTypespec name:$__mem_4x1_generator #(.ABITS(ABITS - 1), .SIZE(SIZE - 2 ** ABITS - 1)):
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiRefInstance (1 items):
                         RefInstance name:part_high start:114:6 end:114:15:
                           vpiParent: GenBlock
                           vpiName: part_high
@@ -5406,7 +5687,7 @@ Design name:unnamed:
                         LogicTypespec:
                           vpiParent: GenBlock
                       vpiImplicitDecl: true
-                      vpiStmt (1 items):
+                      vpiContAssign (1 items):
                         ContAssign start:123:11 end:123:30:
                           vpiParent: GenBlock
                           vpiStrength0: strong (64)
@@ -5426,281 +5707,6 @@ Design name:unnamed:
                               vpiParent: Constant
                               vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256))"
                               vpiActual: LogicTypespec
-                  RefInstance name:part_low start:128:5 end:128:13:
-                    vpiParent: GenBlock
-                    vpiName: part_low
-                    vpiTypespec RefTypespec name:$__mem_4x1_generator start:125:3 end:125:31:
-                      vpiParent: RefInstance name:part_low
-                      vpiName: "$__mem_4x1_generator"
-                      vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.$__mem_4x1_generator"
-                      vpiActual: "ModuleTypespec name:$__mem_4x1_generator #(.ABITS(ABITS - 1), .SIZE(SIZE > 2 ** ABITS - 1 ? 2 ** ABITS - 1 : SIZE))"
-                    vpiArgument (6 items):
-                      NamedArgument start:129:4 end:129:13:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:CLK start:129:5 end:129:8:
-                          vpiParent: NamedArgument
-                          vpiName: CLK
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.CLK"
-                          vpiActual: Port name:CLK
-                        vpiHighConn RefObj name:CLK start:129:9 end:129:12:
-                          vpiParent: NamedArgument
-                          vpiName: CLK
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.CLK"
-                          vpiActual: Net name:CLK
-                      NamedArgument start:130:4 end:130:32:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:RD_ADDR start:130:5 end:130:12:
-                          vpiParent: NamedArgument
-                          vpiName: RD_ADDR
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR"
-                          vpiActual: Port name:RD_ADDR
-                        vpiHighConn PartSelect name:RD_ADDR[ABITS-2:0] start:130:13 end:130:31:
-                          vpiParent: NamedArgument
-                          vpiName: RD_ADDR[ABITS-2:0]
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0]"
-                          vpiConstantSelect: true
-                          vpiPrefix RefObj name:RD_ADDR start:130:13 end:130:20:
-                            vpiParent: PartSelect name:RD_ADDR[ABITS-2:0]
-                            vpiName: RD_ADDR
-                            vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0].RD_ADDR"
-                            vpiActual: Net name:RD_ADDR
-                          vpiRange Range start:130:21 end:130:30:
-                            vpiParent: PartSelect name:RD_ADDR[ABITS-2:0]
-                            vpiLeftRange Operation start:130:21 end:130:28:
-                              vpiParent: Range
-                              vpiOpType: subtract (11)
-                              vpiOperand (2 items):
-                                RefObj name:ABITS start:130:21 end:130:26:
-                                  vpiParent: Operation
-                                  vpiName: ABITS
-                                  vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0].ABITS"
-                                  vpiActual: Parameter name:ABITS
-                                Constant start:130:27 end:130:28:
-                                  vpiParent: Operation
-                                  vpiConstType: int (7)
-                                  vpiSize: 32
-                                  vpiDecompile: "2"
-                                  vpiValue: 2
-                                  vpiTypespec RefTypespec:
-                                    vpiParent: Constant
-                                    vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0]"
-                                    vpiActual: IntTypespec
-                            vpiRightRange Constant start:130:29 end:130:30:
-                              vpiParent: Range
-                              vpiConstType: int (7)
-                              vpiSize: 32
-                              vpiDecompile: "0"
-                              vpiValue: 0
-                              vpiTypespec RefTypespec:
-                                vpiParent: Constant
-                                vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_ADDR[ABITS-2:0]"
-                                vpiActual: IntTypespec
-                      NamedArgument start:131:4 end:131:25:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:RD_DATA start:131:5 end:131:12:
-                          vpiParent: NamedArgument
-                          vpiName: RD_DATA
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.RD_DATA"
-                          vpiActual: Port name:RD_DATA
-                        vpiHighConn RefObj name:low_rd_data start:131:13 end:131:24:
-                          vpiParent: NamedArgument
-                          vpiName: low_rd_data
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.low_rd_data"
-                          vpiActual: Net name:low_rd_data
-                      NamedArgument start:132:4 end:132:32:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:WR_ADDR start:132:5 end:132:12:
-                          vpiParent: NamedArgument
-                          vpiName: WR_ADDR
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR"
-                          vpiActual: Port name:WR_ADDR
-                        vpiHighConn PartSelect name:WR_ADDR[ABITS-2:0] start:132:13 end:132:31:
-                          vpiParent: NamedArgument
-                          vpiName: WR_ADDR[ABITS-2:0]
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0]"
-                          vpiConstantSelect: true
-                          vpiPrefix RefObj name:WR_ADDR start:132:13 end:132:20:
-                            vpiParent: PartSelect name:WR_ADDR[ABITS-2:0]
-                            vpiName: WR_ADDR
-                            vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0].WR_ADDR"
-                            vpiActual: Net name:WR_ADDR
-                          vpiRange Range start:132:21 end:132:30:
-                            vpiParent: PartSelect name:WR_ADDR[ABITS-2:0]
-                            vpiLeftRange Operation start:132:21 end:132:28:
-                              vpiParent: Range
-                              vpiOpType: subtract (11)
-                              vpiOperand (2 items):
-                                RefObj name:ABITS start:132:21 end:132:26:
-                                  vpiParent: Operation
-                                  vpiName: ABITS
-                                  vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0].ABITS"
-                                  vpiActual: Parameter name:ABITS
-                                Constant start:132:27 end:132:28:
-                                  vpiParent: Operation
-                                  vpiConstType: int (7)
-                                  vpiSize: 32
-                                  vpiDecompile: "2"
-                                  vpiValue: 2
-                                  vpiTypespec RefTypespec:
-                                    vpiParent: Constant
-                                    vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0]"
-                                    vpiActual: IntTypespec
-                            vpiRightRange Constant start:132:29 end:132:30:
-                              vpiParent: Range
-                              vpiConstType: int (7)
-                              vpiSize: 32
-                              vpiDecompile: "0"
-                              vpiValue: 0
-                              vpiTypespec RefTypespec:
-                                vpiParent: Constant
-                                vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS-2:0]"
-                                vpiActual: IntTypespec
-                      NamedArgument start:133:4 end:133:21:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:WR_DATA start:133:5 end:133:12:
-                          vpiParent: NamedArgument
-                          vpiName: WR_DATA
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_DATA"
-                          vpiActual: Port name:WR_DATA
-                        vpiHighConn RefObj name:WR_DATA start:133:13 end:133:20:
-                          vpiParent: NamedArgument
-                          vpiName: WR_DATA
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_DATA"
-                          vpiActual: Net name:WR_DATA
-                      NamedArgument start:134:4 end:134:38:
-                        vpiParent: RefInstance name:part_low
-                        vpiConnByName: true
-                        vpiLowConn RefObj name:WR_EN start:134:5 end:134:10:
-                          vpiParent: NamedArgument
-                          vpiName: WR_EN
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_EN"
-                          vpiActual: Port name:WR_EN
-                        vpiHighConn Operation start:134:11 end:134:37:
-                          vpiParent: NamedArgument
-                          vpiOpType: logical and (26)
-                          vpiOperand (2 items):
-                            RefObj name:WR_EN start:134:11 end:134:16:
-                              vpiParent: Operation
-                              vpiName: WR_EN
-                              vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_EN"
-                              vpiActual: Net name:WR_EN
-                            Operation start:134:20 end:134:37:
-                              vpiParent: Operation
-                              vpiOpType: not (3)
-                              vpiOperand (1 items):
-                                BitSelect name:WR_ADDR[ABITS - 1] start:134:21 end:134:37:
-                                  vpiParent: Operation
-                                  vpiName: WR_ADDR[ABITS - 1]
-                                  vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS - 1]"
-                                  vpiConstantSelect: true
-                                  vpiPrefix RefObj name:WR_ADDR start:134:21 end:134:28:
-                                    vpiParent: BitSelect name:WR_ADDR[ABITS - 1]
-                                    vpiName: WR_ADDR
-                                    vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR"
-                                    vpiActual: Net name:WR_ADDR
-                                  vpiIndex Operation start:134:29 end:134:36:
-                                    vpiParent: BitSelect name:WR_ADDR[ABITS - 1]
-                                    vpiOpType: subtract (11)
-                                    vpiOperand (2 items):
-                                      RefObj name:ABITS start:134:29 end:134:34:
-                                        vpiParent: Operation
-                                        vpiName: ABITS
-                                        vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS - 1].ABITS"
-                                        vpiActual: Parameter name:ABITS
-                                      Constant start:134:35 end:134:36:
-                                        vpiParent: Operation
-                                        vpiConstType: int (7)
-                                        vpiSize: 32
-                                        vpiDecompile: "1"
-                                        vpiValue: 1
-                                        vpiTypespec RefTypespec:
-                                          vpiParent: Constant
-                                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).part_low.WR_ADDR[ABITS - 1]"
-                                          vpiActual: IntTypespec
-                  Always start:137:3 end:138:37:
-                    vpiParent: GenBlock
-                    vpiStmt EventControl start:137:10 end:138:37:
-                      vpiParent: Always
-                      vpiCondition Operation start:137:12 end:137:23:
-                        vpiParent: EventControl
-                        vpiOpType: posedge (39)
-                        vpiOperand (1 items):
-                          RefObj name:CLK start:137:20 end:137:23:
-                            vpiParent: Operation
-                            vpiName: CLK
-                            vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).CLK"
-                            vpiActual: Net name:CLK
-                      vpiStmt Assignment start:138:4 end:138:36:
-                        vpiParent: EventControl
-                        vpiOpType: assignment (96)
-                        vpiLhs RefObj name:delayed_abit start:138:4 end:138:16:
-                          vpiParent: Assignment
-                          vpiName: delayed_abit
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).delayed_abit"
-                          vpiActual: Variable name:delayed_abit
-                        vpiRhs BitSelect name:RD_ADDR[ABITS - 1] start:138:20 end:138:36:
-                          vpiParent: Assignment
-                          vpiName: RD_ADDR[ABITS - 1]
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_ADDR[ABITS - 1]"
-                          vpiConstantSelect: true
-                          vpiPrefix RefObj name:RD_ADDR start:138:20 end:138:27:
-                            vpiParent: BitSelect name:RD_ADDR[ABITS - 1]
-                            vpiName: RD_ADDR
-                            vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_ADDR"
-                            vpiActual: Net name:RD_ADDR
-                          vpiIndex Operation start:138:28 end:138:35:
-                            vpiParent: BitSelect name:RD_ADDR[ABITS - 1]
-                            vpiOpType: subtract (11)
-                            vpiOperand (2 items):
-                              RefObj name:ABITS start:138:28 end:138:33:
-                                vpiParent: Operation
-                                vpiName: ABITS
-                                vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_ADDR[ABITS - 1].ABITS"
-                                vpiActual: Parameter name:ABITS
-                              Constant start:138:34 end:138:35:
-                                vpiParent: Operation
-                                vpiConstType: int (7)
-                                vpiSize: 32
-                                vpiDecompile: "1"
-                                vpiValue: 1
-                                vpiTypespec RefTypespec:
-                                  vpiParent: Constant
-                                  vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_ADDR[ABITS - 1]"
-                                  vpiActual: IntTypespec
-                    vpiAlwaysType: always (1)
-                  ContAssign start:139:10 end:139:61:
-                    vpiParent: GenBlock
-                    vpiStrength0: strong (64)
-                    vpiStrength1: strong (64)
-                    vpiLhs RefObj name:RD_DATA start:139:10 end:139:17:
-                      vpiParent: ContAssign
-                      vpiName: RD_DATA
-                      vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).RD_DATA"
-                      vpiActual: Net name:RD_DATA
-                    vpiRhs Operation start:139:20 end:139:61:
-                      vpiParent: ContAssign
-                      vpiOpType: condition (32)
-                      vpiOperand (3 items):
-                        RefObj name:delayed_abit start:139:20 end:139:32:
-                          vpiParent: Operation
-                          vpiName: delayed_abit
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).delayed_abit"
-                          vpiActual: Variable name:delayed_abit
-                        RefObj name:high_rd_data start:139:35 end:139:47:
-                          vpiParent: Operation
-                          vpiName: high_rd_data
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).high_rd_data"
-                          vpiActual: Net name:high_rd_data
-                        RefObj name:low_rd_data start:139:50 end:139:61:
-                          vpiParent: Operation
-                          vpiName: low_rd_data
-                          vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256)).low_rd_data"
-                          vpiActual: Net name:low_rd_data
               vpiElseStmt GenBlock start:140:13 end:149:7:
                 vpiParent: GenIfElse
                 vpiFullName: "$__mem_4x1_generator #(.ABITS(8), .SIZE(256))"
@@ -5709,7 +5715,7 @@ Design name:unnamed:
                     vpiParent: GenBlock
                     vpiName Identifier name:MEM4X1 start:141:5 end:141:11:
                 vpiImplicitDecl: true
-                vpiStmt (1 items):
+                vpiRefInstance (1 items):
                   RefInstance name:_TECHMAP_REPLACE_ start:141:12 end:141:29:
                     vpiParent: GenBlock
                     vpiName: "_TECHMAP_REPLACE_"
