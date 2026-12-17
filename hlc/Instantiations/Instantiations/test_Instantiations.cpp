@@ -204,7 +204,7 @@ TEST_F(Instantiations, GatePrimitives) {
 // ----
 // 5. generate-for block:
 //    gen_top->getGenStmts() -> GenRegion -> getStmts()[0] GenFor
-//                           -> getStmt<GenBlock>() -> getStmts() -> RefInstances
+//                           -> getStmt<GenBlock>() -> getRefInstances()
 // ----
 TEST_F(Instantiations, GenerateBlockInstantiations) {
   const hldb::Module *const gen_top = hldb::findByDefName<hldb::Module>("gen_top", m_design->getAllModules());
@@ -228,13 +228,13 @@ TEST_F(Instantiations, GenerateBlockInstantiations) {
   // The named generate block (gen_lane) is the stmt of the GenFor (Sec 27.4)
   const hldb::GenBlock *const body = gen_for->getStmt<hldb::GenBlock>();
   ASSERT_NE(body, nullptr) << "GenFor stmt is not a GenBlock";
-  ASSERT_NE(body->getStmts(), nullptr) << "generate block has no stmts";
+  ASSERT_NE(body->getRefInstances(), nullptr) << "generate block has no instances";
 
-  // RefInstances for u_if (interface) and u_pt (module) are in body->getStmts()
+  // RefInstances for u_if (interface) and u_pt (module) are in body->getRefInstances() (Sec 37.85 lists the
+  // items of a generate block by kind)
   bool found_if = false, found_mod = false;
-  for (const hldb::Any *const s : *body->getStmts()) {
-    const hldb::RefInstance *const ri = any_cast<const hldb::RefInstance *>(s);
-    if (ri == nullptr || ri->getTypespec() == nullptr) continue;
+  for (const hldb::RefInstance *const ri : *body->getRefInstances()) {
+    if (ri->getTypespec() == nullptr) continue;
     if (ri->getTypespec()->getActual<hldb::InterfaceTypespec>() != nullptr) found_if = true;
     if (ri->getTypespec()->getActual<hldb::ModuleTypespec>() != nullptr) found_mod = true;
   }

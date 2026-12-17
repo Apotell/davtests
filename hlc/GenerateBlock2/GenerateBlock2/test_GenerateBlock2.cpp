@@ -184,16 +184,8 @@ TEST_F(GenerateBlock2Test, GenForBodyIsGenBlkInstantiatingSub) {
   // EXPECT_EQ(genBlk->getEndLabel(), std::string_view{"gen_blk"});
   EXPECT_EQ(genBlk->getName(), std::string_view{"gen_blk"});
 
-  ASSERT_NE(genBlk->getStmts(), nullptr) << "'sub sub_i (...);' -- gen_blk must have at least one statement";
-  const hldb::RefInstance *subI = nullptr;
-  for (const hldb::Any *const item : *genBlk->getStmts()) {
-    if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(item)) {
-      if (ri->getName() == "sub_i") {
-        subI = ri;
-        break;
-      }
-    }
-  }
+  ASSERT_NE(genBlk->getRefInstances(), nullptr) << "'sub sub_i (...);' -- gen_blk must have at least one statement";
+  const hldb::RefInstance *subI = hldb::findByName<hldb::RefInstance>("sub_i", genBlk->getRefInstances());
   ASSERT_NE(subI, nullptr) << "'sub sub_i (...)' instance not found inside gen_blk";
 
   ASSERT_NE(subI->getTypespec(), nullptr) << "'sub_i' has no typespec";

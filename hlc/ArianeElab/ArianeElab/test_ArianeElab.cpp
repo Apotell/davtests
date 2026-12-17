@@ -325,16 +325,9 @@ TEST_F(ArianeElabTest, ExStageGenerateIfInstantiatesFpuWrapWhenFpPresent) {
 
   const hldb::GenBlock *const body = genIf->getStmt<hldb::GenBlock>();
   ASSERT_NE(body, nullptr) << "generate-if 'fpu_gen' body is not a generate block (GenBlock)";
-  ASSERT_NE(body->getStmts(), nullptr);
+  ASSERT_NE(body->getRefInstances(), nullptr);
 
-  const hldb::RefInstance *fpuI = nullptr;
-  for (const hldb::Any *const stmt : *body->getStmts()) {
-    const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(stmt);
-    if (ri != nullptr && ri->getName() == "fpu_i") {
-      fpuI = ri;
-      break;
-    }
-  }
+  const hldb::RefInstance *const fpuI = hldb::findByName<hldb::RefInstance>("fpu_i", body->getRefInstances());
   ASSERT_NE(fpuI, nullptr) << "'fpu_wrap fpu_i (...)' not found inside ex_stage's generate-if body -- "
                                "FP_PRESENT should have been elaborated true";
   ASSERT_NE(fpuI->getTypespec(), nullptr);

@@ -140,8 +140,8 @@ TEST_F(GenScopeFullNameTest, ModuleInGenscopeDeclaredInsideGenFor) {
   // 'gen_modules' GenBlock; its module is reached through its typespec.
   const hldb::GenBlock *const block = getGenModules();
   ASSERT_NE(block, nullptr);
-  ASSERT_NE(block->getStmts(), nullptr) << "'gen_modules' should carry the 'module_in_genscope' instance";
-  const hldb::RefInstance *const inst = hldb::findByName<hldb::RefInstance>("module_in_genscope", block->getStmts());
+  ASSERT_NE(block->getRefInstances(), nullptr) << "'gen_modules' should carry the 'module_in_genscope' instance";
+  const hldb::RefInstance *const inst = hldb::findByName<hldb::RefInstance>("module_in_genscope", block->getRefInstances());
   ASSERT_NE(inst, nullptr);
   ASSERT_NE(inst->getTypespec(), nullptr);
   const hldb::ModuleTypespec *const mt = inst->getTypespec()->getActual<hldb::ModuleTypespec>();

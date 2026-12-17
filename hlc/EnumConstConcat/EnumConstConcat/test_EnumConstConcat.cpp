@@ -334,16 +334,8 @@ TEST_F(EnumConstConcatTest, GenIfBodyInstantiatesGoodAsGood) {
   ASSERT_NE(genIf, nullptr);
   const hldb::GenBlock *const body = genIf->getStmt<hldb::GenBlock>();
   ASSERT_NE(body, nullptr) << "'begin GOOD good(); end' body must be a generate block (GenBlock)";
-  ASSERT_NE(body->getStmts(), nullptr);
-  const hldb::RefInstance *good = nullptr;
-  for (const hldb::Any *const stmt : *body->getStmts()) {
-    if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(stmt)) {
-      if (ri->getName() == "good") {
-        good = ri;
-        break;
-      }
-    }
-  }
+  ASSERT_NE(body->getRefInstances(), nullptr);
+  const hldb::RefInstance *good = hldb::findByName<hldb::RefInstance>("good", body->getRefInstances());
   ASSERT_NE(good, nullptr) << "'GOOD good();' RefInstance not found inside the generate-if body";
   ASSERT_NE(good->getTypespec(), nullptr);
   const hldb::ModuleTypespec *const mt = good->getTypespec()->getActual<hldb::ModuleTypespec>();

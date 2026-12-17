@@ -116,10 +116,11 @@ class ImplicitParamTest : public Test {
     return nullptr;
   }
 
-  // The items of a generate block (a begin-end block or a generate block scope).
+  // The statements of a begin-end block or a generate region; for a generate block, its nested generate
+  // constructs (vpiGenStmt; IEEE 1800-2023 Sec 37.85 lists its other items by kind).
   static const hldb::AnyCollection *getBlockItems(const hldb::Any *block) {
     if (const hldb::Begin *const b = any_cast<hldb::Begin>(block)) return b->getStmts();
-    if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(block)) return g->getStmts();
+    if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(block)) return g->getGenStmts();
     if (const hldb::GenRegion *const r = any_cast<hldb::GenRegion>(block)) return r->getStmts();
     return nullptr;
   }
@@ -156,6 +157,11 @@ class ImplicitParamTest : public Test {
     if (const hldb::GenFor *const g = any_cast<hldb::GenFor>(item)) {
       collectInstances(g->getStmt(), out);
       return;
+    }
+    if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(item)) {
+      if (g->getRefInstances() != nullptr) {
+        for (const hldb::RefInstance *const ri : *g->getRefInstances()) out->emplace_back(ri);
+      }
     }
     if (const hldb::AnyCollection *const items = getBlockItems(item)) {
       for (const hldb::Any *const i : *items) collectInstances(i, out);

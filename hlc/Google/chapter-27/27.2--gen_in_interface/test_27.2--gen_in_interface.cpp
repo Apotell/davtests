@@ -54,16 +54,6 @@ class GenInInterfaceTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 
  protected:
-  // The first statement of type T in a generate block.
-  template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
-      if (const T *const t = any_cast<T>(s)) return t;
-    }
-    return nullptr;
-  }
-
   // What the reference at the root of a (possibly nested) select is bound to.
   static const hldb::Any *rootActual(const hldb::Any *expr) {
     while ((expr != nullptr) && (expr->getAnyType() != hldb::AnyType::RefObj)) {
@@ -161,7 +151,9 @@ TEST_F(GenInInterfaceTest, IfGenerateBlockWide) {
 
   const hldb::Variable *const both = hldb::findByName<hldb::Variable>("both", wide->getVariables());
   ASSERT_NE(both, nullptr) << "logic both";
-  const hldb::ContAssign *const ca = firstStmt<hldb::ContAssign>(wide);
+  ASSERT_NE(wide->getContAssigns(), nullptr);
+  ASSERT_NE(wide->getContAssigns()->size(), 0);
+  const hldb::ContAssign *const ca = wide->getContAssigns()->at(0);
   ASSERT_NE(ca, nullptr) << "assign both = &req";
   EXPECT_EQ(rootActual(ca->getLhs()), both);
   const hldb::Operation *const andr = ca->getRhs<hldb::Operation>();

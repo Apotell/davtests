@@ -124,8 +124,8 @@ class GenScopeHierPathTest : public Test {
   // 'u_prim_pad_attr' is a RefInstance item of the 'gen_dio_attr' GenBlock.
   static const hldb::RefInstance *getUPrimPadAttr() {
     const hldb::GenBlock *const block = getGenDioAttr();
-    if (block == nullptr || block->getStmts() == nullptr) return nullptr;
-    return hldb::findByName<hldb::RefInstance>("u_prim_pad_attr", block->getStmts());
+    if (block == nullptr || block->getRefInstances() == nullptr) return nullptr;
+    return hldb::findByName<hldb::RefInstance>("u_prim_pad_attr", block->getRefInstances());
   }
 
   // Walk a Select/RefObj expression chain looking for a leaf RefObj named
@@ -203,7 +203,7 @@ TEST_F(GenScopeHierPathTest, UPrimPadAttrDeclaredInsideGenDioAttr) {
   // EXPECT_EQ(inst->getDefName(), std::string_view("prim_pad_attr"));
   const hldb::GenBlock *const block = getGenDioAttr();
   ASSERT_NE(block, nullptr);
-  ASSERT_NE(block->getStmts(), nullptr) << "'gen_dio_attr' should carry the 'u_prim_pad_attr' instance";
+  ASSERT_NE(block->getRefInstances(), nullptr) << "'gen_dio_attr' should carry the 'u_prim_pad_attr' instance";
   const hldb::RefInstance *const inst = getUPrimPadAttr();
   ASSERT_NE(inst, nullptr);
   ASSERT_NE(inst->getTypespec(), nullptr);

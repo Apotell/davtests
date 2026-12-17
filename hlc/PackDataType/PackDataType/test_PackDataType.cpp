@@ -263,11 +263,8 @@ class PackDataTypeTest : public Test {
     if (genIf == nullptr) return nullptr;
     if (const hldb::RefInstance *const inst = any_cast<hldb::RefInstance>(genIf->getStmt())) return inst;
     const hldb::GenBlock *const block = any_cast<hldb::GenBlock>(genIf->getStmt());
-    if (block == nullptr || block->getStmts() == nullptr) return nullptr;
-    for (const hldb::Any *const item : *block->getStmts()) {
-      if (const hldb::RefInstance *const inst = any_cast<hldb::RefInstance>(item)) return inst;
-    }
-    return nullptr;
+    if (block == nullptr || block->getRefInstances() == nullptr || block->getRefInstances()->empty()) return nullptr;
+    return block->getRefInstances()->front();
   }
 
   // Integer value of a Constant, from its decompiled text or from a sized or

@@ -152,9 +152,10 @@ class MultContAssignTest : public Test {
   // that holds exactly that one item.
   static void expectLhsName(const hldb::Any *stmt, std::string_view name) {
     if (const hldb::GenBlock *const blk = any_cast<hldb::GenBlock>(stmt)) {
-      ASSERT_NE(blk->getStmts(), nullptr) << name;
-      ASSERT_EQ(blk->getStmts()->size(), 1u) << name;
-      stmt = blk->getStmts()->at(0);
+      // IEEE 1800-2023 Sec 37.85: a generate block lists its continuous assignments in vpiContAssign.
+      ASSERT_NE(blk->getContAssigns(), nullptr) << name;
+      ASSERT_EQ(blk->getContAssigns()->size(), 1u) << name;
+      stmt = blk->getContAssigns()->at(0);
     }
     const hldb::ContAssign *const ca = any_cast<hldb::ContAssign>(stmt);
     ASSERT_NE(ca, nullptr) << name;
@@ -309,9 +310,7 @@ TEST_F(MultContAssignTest, CaseGenerateHasTwoItems) {
   for (const hldb::CaseItem *const item : *gc->getCaseItems()) {
     const hldb::GenBlock *const blk = item->getStmt<hldb::GenBlock>();
     ASSERT_NE(blk, nullptr);
-    ASSERT_NE(blk->getStmts(), nullptr);
-    ASSERT_EQ(blk->getStmts()->size(), 1u);
-    expectLhsName(blk->getStmts()->at(0), "fill_way");
+    expectLhsName(blk, "fill_way");
   }
 }
 

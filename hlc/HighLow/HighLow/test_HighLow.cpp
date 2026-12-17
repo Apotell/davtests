@@ -270,16 +270,8 @@ static void expectGuardedGoodInstance(const std::vector<const hldb::GenIf *> &ge
   const hldb::GenBlock *const body = gi->getStmt<hldb::GenBlock>();
   ASSERT_NE(gi->getStmt(), nullptr) << instName;
   ASSERT_NE(body, nullptr) << instName << ": 'begin ... end' body must be a GenBlock";
-  ASSERT_NE(body->getStmts(), nullptr);
-  const hldb::RefInstance *inst = nullptr;
-  for (const hldb::Any *const s : *body->getStmts()) {
-    if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(s)) {
-      if (ri->getName() == instName) {
-        inst = ri;
-        break;
-      }
-    }
-  }
+  ASSERT_NE(body->getRefInstances(), nullptr);
+  const hldb::RefInstance *const inst = hldb::findByName<hldb::RefInstance>(instName, body->getRefInstances());
   ASSERT_NE(inst, nullptr) << "instance '" << instName << "' not found in generate-if body";
 }
 

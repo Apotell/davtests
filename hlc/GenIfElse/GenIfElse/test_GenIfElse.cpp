@@ -90,10 +90,9 @@ class GenIfElseTest : public Test {
   }
 
   static const hldb::ContAssign *findContAssign(const hldb::GenBlock *blk, std::string_view lhsName) {
-    if (blk == nullptr || blk->getStmts() == nullptr) return nullptr;
-    for (const hldb::Any *const stmt : *blk->getStmts()) {
-      const hldb::ContAssign *const ca = any_cast<hldb::ContAssign>(stmt);
-      if (ca != nullptr && ca->getLhs() != nullptr && ca->getLhs()->getName() == lhsName) return ca;
+    if (blk == nullptr || blk->getContAssigns() == nullptr) return nullptr;
+    for (const hldb::ContAssign *const ca : *blk->getContAssigns()) {
+      if (ca->getLhs() != nullptr && ca->getLhs()->getName() == lhsName) return ca;
     }
     return nullptr;
   }
@@ -130,8 +129,8 @@ TEST_F(GenIfElseTest, ThenBranchIsUnnamedGenBlockWithAssignAFromB) {
   ASSERT_NE(ifElse->getStmt(), nullptr);
   ASSERT_NE(thenBlk, nullptr) << "then-branch 'begin assign a = b; end' must be a GenBlock";
   EXPECT_TRUE(thenBlk->getName().empty()) << "then-branch 'begin ... end' has no label";
-  ASSERT_NE(thenBlk->getStmts(), nullptr);
-  ASSERT_EQ(thenBlk->getStmts()->size(), 1u);
+  ASSERT_NE(thenBlk->getContAssigns(), nullptr);
+  ASSERT_EQ(thenBlk->getContAssigns()->size(), 1u);
   const hldb::ContAssign *const ab = findContAssign(thenBlk, "a");
   ASSERT_NE(ab, nullptr) << "'assign a = b;' not found in then-branch";
   const hldb::RefObj *const rhs = ab->getRhs<hldb::RefObj>();
@@ -148,8 +147,8 @@ TEST_F(GenIfElseTest, ElseBranchIsUnnamedGenBlockWithTwoAssigns) {
   ASSERT_NE(ifElse->getElseStmt(), nullptr);
   ASSERT_NE(elseBlk, nullptr) << "else-branch 'begin assign c = d; assign e = f; end' must be a GenBlock";
   EXPECT_TRUE(elseBlk->getName().empty()) << "else-branch 'begin ... end' has no label";
-  ASSERT_NE(elseBlk->getStmts(), nullptr);
-  ASSERT_EQ(elseBlk->getStmts()->size(), 2u);
+  ASSERT_NE(elseBlk->getContAssigns(), nullptr);
+  ASSERT_EQ(elseBlk->getContAssigns()->size(), 2u);
 
   const hldb::ContAssign *const cd = findContAssign(elseBlk, "c");
   ASSERT_NE(cd, nullptr) << "'assign c = d;' not found in else-branch";

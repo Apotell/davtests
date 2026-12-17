@@ -107,8 +107,13 @@
 #include <hldb/gen_var.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
+#include <hldb/primitive.h>
+#include <hldb/process_stmt.h>
+#include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/vpi_user.h>
+
+#include <vector>
 
 namespace hlc {
 
@@ -142,11 +147,26 @@ class DoubleLoopTest : public Test {
     return (loop == nullptr) ? nullptr : loop->getStmt<hldb::GenBlock>();
   }
 
-  // The single item of a generate block, or nullptr if it holds anything else.
+  template <typename C>
+  static void collectItems(const C *items, std::vector<const hldb::Any *> *out) {
+    if (items == nullptr) return;
+    for (const hldb::Any *const item : *items) out->emplace_back(item);
+  }
+
+  // The single item of a generate block, or nullptr if it holds anything else. IEEE 1800-2023 Sec 37.85
+  // lists the items of a gen scope by kind (continuous assignments, processes, primitives, instances) and,
+  // as in a module, the nested generate constructs (vpiGenStmt).
   template <typename T>
   static const T *getSoleItem(const hldb::GenBlock *block) {
-    if (block == nullptr || block->getStmts() == nullptr || block->getStmts()->size() != 1u) return nullptr;
-    return any_cast<T>(block->getStmts()->at(0));
+    if (block == nullptr) return nullptr;
+    std::vector<const hldb::Any *> items;
+    collectItems(block->getContAssigns(), &items);
+    collectItems(block->getProcesses(), &items);
+    collectItems(block->getPrimitives(), &items);
+    collectItems(block->getRefInstances(), &items);
+    collectItems(block->getGenStmts(), &items);
+    collectItems(block->getStmts(), &items);
+    return (items.size() == 1u) ? any_cast<T>(items.front()) : nullptr;
   }
 
   // Verifies the genvar_initialization/genvar_expression/genvar_iteration
@@ -274,9 +294,7 @@ TEST_F(DoubleLoopTest, ConstPower1_InnerBodyIsNamedBlockW) {
   const hldb::GenBlock *const w = getBody(inner);
   ASSERT_NE(w, nullptr) << "inner for's body should be the named 'begin:W ... end' block";
   EXPECT_EQ(w->getName(), "W");
-  ASSERT_NE(w->getStmts(), nullptr);
-  ASSERT_EQ(w->getStmts()->size(), 1u);
-  CheckAssignYsIPlusJ(any_cast<hldb::ContAssign>(w->getStmts()->at(0)));
+  CheckAssignYsIPlusJ(getSoleItem<hldb::ContAssign>(w));
 }
 
 // ---------------------------------------------------------------------------
@@ -293,9 +311,7 @@ TEST_F(DoubleLoopTest, ConstPower2_NestingShape) {
   const hldb::GenBlock *const body = getBody(inner);
   ASSERT_NE(body, nullptr) << "constpower2's inner for body is an unnamed begin-end";
   EXPECT_TRUE(body->getName().empty());
-  ASSERT_NE(body->getStmts(), nullptr);
-  ASSERT_EQ(body->getStmts()->size(), 1u);
-  CheckAssignYsIPlusJ(any_cast<hldb::ContAssign>(body->getStmts()->at(0)));
+  CheckAssignYsIPlusJ(getSoleItem<hldb::ContAssign>(body));
 }
 
 // ---------------------------------------------------------------------------
@@ -309,9 +325,7 @@ TEST_F(DoubleLoopTest, ConstPower3_NestingShape) {
   const hldb::GenBlock *const body = getBody(outer);
   ASSERT_NE(body, nullptr) << "constpower3's outer for body is an unnamed begin-end";
   EXPECT_TRUE(body->getName().empty());
-  ASSERT_NE(body->getStmts(), nullptr);
-  ASSERT_EQ(body->getStmts()->size(), 1u);
-  const hldb::GenFor *const inner = any_cast<hldb::GenFor>(body->getStmts()->at(0));
+  const hldb::GenFor *const inner = getSoleItem<hldb::GenFor>(body);
   ASSERT_NE(inner, nullptr) << "the begin-end's single item should be the inner GenFor";
   CheckLoopHeader(inner, "j");
   CheckAssignYsIPlusJ(getSoleItem<hldb::ContAssign>(getBody(inner)));
@@ -327,16 +341,12 @@ TEST_F(DoubleLoopTest, ConstPower4_NestingShape) {
   ASSERT_NE(outer, nullptr);
   const hldb::GenBlock *const outerBody = getBody(outer);
   ASSERT_NE(outerBody, nullptr) << "constpower4's outer for body is an unnamed begin-end";
-  ASSERT_NE(outerBody->getStmts(), nullptr);
-  ASSERT_EQ(outerBody->getStmts()->size(), 1u);
-  const hldb::GenFor *const inner = any_cast<hldb::GenFor>(outerBody->getStmts()->at(0));
+  const hldb::GenFor *const inner = getSoleItem<hldb::GenFor>(outerBody);
   ASSERT_NE(inner, nullptr);
   CheckLoopHeader(inner, "j");
   const hldb::GenBlock *const innerBody = getBody(inner);
   ASSERT_NE(innerBody, nullptr) << "constpower4's inner for body is also an unnamed begin-end";
-  ASSERT_NE(innerBody->getStmts(), nullptr);
-  ASSERT_EQ(innerBody->getStmts()->size(), 1u);
-  CheckAssignYsIPlusJ(any_cast<hldb::ContAssign>(innerBody->getStmts()->at(0)));
+  CheckAssignYsIPlusJ(getSoleItem<hldb::ContAssign>(innerBody));
 }
 
 // ---------------------------------------------------------------------------

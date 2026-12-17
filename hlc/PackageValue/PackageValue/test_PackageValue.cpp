@@ -306,8 +306,9 @@ class PackageValueTest : public Test {
   static std::vector<const hldb::Always *> getGenAlways() {
     std::vector<const hldb::Always *> found;
     const hldb::GenBlock *const block = getGenBlock();
-    if (block == nullptr || block->getStmts() == nullptr) return found;
-    for (const hldb::Any *const item : *block->getStmts()) {
+    // IEEE 1800-2023 Sec 37.85: a generate block lists its processes in vpiProcess.
+    if (block == nullptr || block->getProcesses() == nullptr) return found;
+    for (const hldb::Process *const item : *block->getProcesses()) {
       if (const hldb::Always *const always = any_cast<hldb::Always>(item)) found.emplace_back(always);
     }
     return found;

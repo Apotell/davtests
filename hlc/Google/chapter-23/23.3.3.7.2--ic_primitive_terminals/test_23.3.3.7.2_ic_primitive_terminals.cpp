@@ -214,7 +214,12 @@ class IcPrimitiveTerminalsTest : public Test {
     } else if (const hldb::GenRegion *const g = any_cast<hldb::GenRegion>(item)) {
       stmts = g->getStmts();
     } else if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(item)) {
-      stmts = g->getStmts();
+      // IEEE 1800-2023 Sec 37.85: a generate block lists its instances and nested generate constructs
+      // by kind, not as statements.
+      if (g->getRefInstances() != nullptr) {
+        for (const hldb::RefInstance *const ri : *g->getRefInstances()) walkGenerate(ri, inst, net, insts, nets);
+      }
+      stmts = g->getGenStmts();
     } else if (const hldb::Begin *const g = any_cast<hldb::Begin>(item)) {
       stmts = g->getStmts();
     }

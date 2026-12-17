@@ -144,7 +144,7 @@ class HierBitSliceTest : public Test {
   // per-lane GenScopes: the loop generate construct is a GenFor (inside the
   // "generate ... endgenerate" GenRegion) whose body is the generate block
   // (GenBlock) named "lane_alu_gen" (Sec 27.4), and the always_comb blocks
-  // are among that block's statements.
+  // are among that block's processes (vpiProcess, Sec 37.85).
   static const hldb::GenBlock *getLaneAluGenBody() {
     const hldb::Module *const top = getTop();
     if (top == nullptr || top->getGenStmts() == nullptr) return nullptr;
@@ -178,12 +178,12 @@ class HierBitSliceTest : public Test {
   // always process inside the lane_alu_gen generate-for body.
   static const hldb::PartSelect *findSignificandPartSelect() {
     const hldb::GenBlock *const body = getLaneAluGenBody();
-    if (body == nullptr || body->getStmts() == nullptr) {
+    if (body == nullptr || body->getProcesses() == nullptr) {
       return nullptr;
     }
     std::vector<const hldb::PartSelect *> found;
-    for (const hldb::Any *const stmt : *body->getStmts()) {
-      const hldb::Always *const alw = any_cast<hldb::Always>(stmt);
+    for (const hldb::Process *const process : *body->getProcesses()) {
+      const hldb::Always *const alw = any_cast<hldb::Always>(process);
       if (alw == nullptr) {
         continue;
       }

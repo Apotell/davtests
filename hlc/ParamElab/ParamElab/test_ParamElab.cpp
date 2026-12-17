@@ -195,8 +195,8 @@ class ParamElabTest : public Test {
       return (inst->getName() == name) ? inst : nullptr;
     }
     const hldb::GenBlock *const block = any_cast<hldb::GenBlock>(stmt);
-    if (block == nullptr || block->getStmts() == nullptr) return nullptr;
-    for (const hldb::Any *const item : *block->getStmts()) {
+    if (block == nullptr || block->getRefInstances() == nullptr) return nullptr;
+    for (const hldb::RefInstance *const item : *block->getRefInstances()) {
       if (const hldb::RefInstance *const found = findInstance(item, name)) return found;
     }
     return nullptr;

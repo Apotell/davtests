@@ -219,10 +219,11 @@ class InverterTest : public Test {
     EXPECT_EQ(it->getSigned(), isSigned) << what;
   }
 
-  // The items of a generate block (a begin-end block or a generate block scope).
+  // The statements of a begin-end block or a generate region; for a generate block, its nested generate
+  // constructs (vpiGenStmt; IEEE 1800-2023 Sec 37.85 lists its other items by kind).
   static const hldb::AnyCollection *getBlockItems(const hldb::Any *block) {
     if (const hldb::Begin *const b = any_cast<hldb::Begin>(block)) return b->getStmts();
-    if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(block)) return g->getStmts();
+    if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(block)) return g->getGenStmts();
     if (const hldb::GenRegion *const r = any_cast<hldb::GenRegion>(block)) return r->getStmts();
     return nullptr;
   }
@@ -257,6 +258,11 @@ class InverterTest : public Test {
     if (const hldb::GenIf *const g = any_cast<hldb::GenIf>(item)) {
       collectInstances(g->getStmt(), out);
       return;
+    }
+    if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(item)) {
+      if (g->getRefInstances() != nullptr) {
+        for (const hldb::RefInstance *const ri : *g->getRefInstances()) out->emplace_back(ri);
+      }
     }
     if (const hldb::AnyCollection *const items = getBlockItems(item)) {
       for (const hldb::Any *const i : *items) collectInstances(i, out);
@@ -309,6 +315,12 @@ class InverterTest : public Test {
   // The continuous assignments directly inside a generate block.
   static std::vector<const hldb::ContAssign *> getBlockAssigns(const hldb::Any *block) {
     std::vector<const hldb::ContAssign *> out;
+    if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(block)) {
+      if (g->getContAssigns() != nullptr) {
+        for (const hldb::ContAssign *const ca : *g->getContAssigns()) out.emplace_back(ca);
+      }
+      return out;
+    }
     if (const hldb::AnyCollection *const items = getBlockItems(block)) {
       for (const hldb::Any *const item : *items) {
         if (const hldb::ContAssign *const ca = any_cast<hldb::ContAssign>(item)) out.emplace_back(ca);

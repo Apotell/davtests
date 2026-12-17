@@ -28,6 +28,7 @@
 #include <hldb/any.h>
 #include <hldb/assignment.h>
 #include <hldb/constant.h>
+#include <hldb/cont_assign.h>
 #include <hldb/design.h>
 #include <hldb/gen_block.h>
 #include <hldb/gen_for.h>
@@ -36,6 +37,7 @@
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/parameter.h>
+#include <hldb/process_stmt.h>
 #include <hldb/ref_obj.h>
 #include <hldb/select.h>
 #include <hldb/sv_vpi_user.h>
@@ -68,14 +70,25 @@ class GenCondLoopInsideTest : public Test {
     return any_cast<T>(m->getGenStmts()->at(index));
   }
 
-  // The first statement of type T in a generate block.
-  template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
-      if (const T *const t = any_cast<T>(s)) return t;
+  // The first item of type T among 'items'.
+  template <typename T, typename C>
+  static const T *firstOf(const C *items) {
+    if (items == nullptr) return nullptr;
+    for (const hldb::Any *const item : *items) {
+      if (const T *const t = any_cast<T>(item)) return t;
     }
     return nullptr;
+  }
+
+  // The first item of type T in a generate block. IEEE 1800-2023 Sec 37.85 lists the items of a gen scope
+  // by kind: continuous assignments (vpiContAssign), processes (vpiProcess) and, as in a module, nested
+  // generate constructs (vpiGenStmt).
+  template <typename T>
+  static const T *firstItem(const hldb::GenBlock *block) {
+    if (block == nullptr) return nullptr;
+    if (const T *const t = firstOf<T>(block->getContAssigns())) return t;
+    if (const T *const t = firstOf<T>(block->getProcesses())) return t;
+    return firstOf<T>(block->getGenStmts());
   }
 
   // What the reference at the root of a (possibly nested) select is bound to.
@@ -164,7 +177,7 @@ TEST_F(GenCondLoopInsideTest, UpBlock) {
   EXPECT_EQ(g->getStartLine(), 24u) << "begin : g ... end";
   EXPECT_EQ(g->getEndLine(), 28u) << "begin : g ... end";
 
-  const hldb::GenFor *const gf = firstStmt<hldb::GenFor>(g);
+  const hldb::GenFor *const gf = firstItem<hldb::GenFor>(g);
   expectScheme(gf, "i", "0", vpiLtOp);
   if (HasFatalFailure()) return;
   EXPECT_EQ(condBound(gf), hldb::findByName<hldb::Parameter>("N", m->getParameters()));
@@ -192,7 +205,7 @@ TEST_F(GenCondLoopInsideTest, DownBlock) {
   EXPECT_EQ(g->getStartLine(), 29u) << "else begin : g ... end";
   EXPECT_EQ(g->getEndLine(), 33u) << "else begin : g ... end";
 
-  const hldb::GenFor *const gf = firstStmt<hldb::GenFor>(g);
+  const hldb::GenFor *const gf = firstItem<hldb::GenFor>(g);
   ASSERT_NE(gf, nullptr);
   ASSERT_NE(gf->getForInitStmts(), nullptr);
   ASSERT_EQ(gf->getForInitStmts()->size(), 1u);

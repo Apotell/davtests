@@ -75,12 +75,12 @@ class GenBlockItemsTest : public Test {
     return any_cast<T>(m->getGenStmts()->at(index));
   }
 
-  // The first statement of type T in a generate block.
-  template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
-      if (const T *const t = any_cast<T>(s)) return t;
+  // The first item of type T in 'items' (Sec 37.85 lists the items of a gen scope by kind).
+  template <typename T, typename C>
+  static const T *firstOf(const C *items) {
+    if (items == nullptr) return nullptr;
+    for (const hldb::Any *const item : *items) {
+      if (const T *const t = any_cast<T>(item)) return t;
     }
     return nullptr;
   }
@@ -118,7 +118,7 @@ TEST_F(GenBlockItemsTest, BlockDeclaresNetAndVariables) {
 TEST_F(GenBlockItemsTest, ContAssignDrivesBlockNet) {
   const hldb::GenBlock *const g = getBlock();
   ASSERT_NE(g, nullptr);
-  const hldb::ContAssign *const ca = firstStmt<hldb::ContAssign>(g);
+  const hldb::ContAssign *const ca = firstOf<hldb::ContAssign>(g->getContAssigns());
   ASSERT_NE(ca, nullptr) << "'assign n = 1'b0;' not found in block g";
   const hldb::RefObj *const lhs = ca->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
@@ -128,7 +128,7 @@ TEST_F(GenBlockItemsTest, ContAssignDrivesBlockNet) {
 TEST_F(GenBlockItemsTest, AlwaysCombAndInitialInBlock) {
   const hldb::GenBlock *const g = getBlock();
   ASSERT_NE(g, nullptr);
-  const hldb::Always *const al = firstStmt<hldb::Always>(g);
+  const hldb::Always *const al = firstOf<hldb::Always>(g->getProcesses());
   ASSERT_NE(al, nullptr) << "always_comb not found in block g";
   EXPECT_EQ(al->getAlwaysType(), vpiAlwaysComb);
   const hldb::Assignment *const a1 = al->getStmt<hldb::Assignment>();
@@ -136,7 +136,7 @@ TEST_F(GenBlockItemsTest, AlwaysCombAndInitialInBlock) {
   const hldb::RefObj *const v = a1->getLhs<hldb::RefObj>();
   ASSERT_NE(v, nullptr);
   EXPECT_EQ(v->getActual(), hldb::findByName<hldb::Variable>("v", g->getVariables()));
-  const hldb::Initial *const in = firstStmt<hldb::Initial>(g);
+  const hldb::Initial *const in = firstOf<hldb::Initial>(g->getProcesses());
   ASSERT_NE(in, nullptr) << "initial not found in block g";
   const hldb::Assignment *const a2 = in->getStmt<hldb::Assignment>();
   ASSERT_NE(a2, nullptr);
@@ -156,7 +156,7 @@ TEST_F(GenBlockItemsTest, FunctionInBlock) {
 TEST_F(GenBlockItemsTest, ModuleInstanceInBlock) {
   const hldb::GenBlock *const g = getBlock();
   ASSERT_NE(g, nullptr);
-  const hldb::RefInstance *const ul = hldb::findByName<hldb::RefInstance>("ul", g->getStmts());
+  const hldb::RefInstance *const ul = hldb::findByName<hldb::RefInstance>("ul", g->getRefInstances());
   ASSERT_NE(ul, nullptr) << "instance ul not found in block g";
   ASSERT_NE(ul->getTypespec(), nullptr);
   const hldb::ModuleTypespec *const mt = ul->getTypespec()->getActual<hldb::ModuleTypespec>();
@@ -167,7 +167,7 @@ TEST_F(GenBlockItemsTest, ModuleInstanceInBlock) {
 TEST_F(GenBlockItemsTest, NestedGenerateInBlock) {
   const hldb::GenBlock *const g = getBlock();
   ASSERT_NE(g, nullptr);
-  const hldb::GenIf *const gi = firstStmt<hldb::GenIf>(g);
+  const hldb::GenIf *const gi = firstOf<hldb::GenIf>(g->getGenStmts());
   ASSERT_NE(gi, nullptr) << "nested 'if (1) begin : inner' not found in block g";
   const hldb::GenBlock *const inner = gi->getStmt<hldb::GenBlock>();
   ASSERT_NE(inner, nullptr);
@@ -192,7 +192,7 @@ TEST_F(GenBlockItemsTest, LeafModuleAndIfCondition) {
 TEST_F(GenBlockItemsTest, ProcessRightHandSides) {
   const hldb::GenBlock *const g = getBlock();
   ASSERT_NE(g, nullptr);
-  const hldb::ContAssign *const ca = firstStmt<hldb::ContAssign>(g);
+  const hldb::ContAssign *const ca = firstOf<hldb::ContAssign>(g->getContAssigns());
   ASSERT_NE(ca, nullptr);
   {
     const hldb::Constant *const c = any_cast<hldb::Constant>(ca->getRhs());
@@ -200,12 +200,12 @@ TEST_F(GenBlockItemsTest, ProcessRightHandSides) {
     EXPECT_EQ(c->getDecompile(), std::string_view("1'b0")) << "assign n = 1'b0";
   }
 
-  const hldb::Always *const al = firstStmt<hldb::Always>(g);
+  const hldb::Always *const al = firstOf<hldb::Always>(g->getProcesses());
   ASSERT_NE(al, nullptr);
   const hldb::Assignment *const a1 = al->getStmt<hldb::Assignment>();
   ASSERT_NE(a1, nullptr);
   EXPECT_EQ(rootActual(a1->getRhs()), hldb::findByName<hldb::Net>("n", g->getNets())) << "v = n";
-  const hldb::Initial *const in = firstStmt<hldb::Initial>(g);
+  const hldb::Initial *const in = firstOf<hldb::Initial>(g->getProcesses());
   ASSERT_NE(in, nullptr);
   const hldb::Assignment *const a2 = in->getStmt<hldb::Assignment>();
   ASSERT_NE(a2, nullptr);

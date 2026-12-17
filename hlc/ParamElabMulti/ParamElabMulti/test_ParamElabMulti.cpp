@@ -292,12 +292,7 @@ class ParamElabMultiTest : public Test {
 
   // The instance named 'name' in 'block'.
   static const hldb::RefInstance *findInstance(const hldb::GenBlock *block, std::string_view name) {
-    if (block == nullptr || block->getStmts() == nullptr) return nullptr;
-    for (const hldb::Any *const item : *block->getStmts()) {
-      const hldb::RefInstance *const inst = any_cast<hldb::RefInstance>(item);
-      if ((inst != nullptr) && (inst->getName() == name)) return inst;
-    }
-    return nullptr;
+    return (block == nullptr) ? nullptr : hldb::findByName<hldb::RefInstance>(name, block->getRefInstances());
   }
 
   // The single generate scope of the generate block 'name' directly in
@@ -532,12 +527,7 @@ TEST_F(ParamElabMultiTest, GenAssignIsGuardedByPadTypeEqualsB) {
   const hldb::GenBlock *const block = genIf->getStmt<hldb::GenBlock>();
   ASSERT_NE(block, nullptr) << "27.5: 'begin : gen_assign ... end' is the generate block";
   EXPECT_EQ(block->getName(), "gen_assign");
-  const hldb::ContAssign *assign = nullptr;
-  if (block->getStmts() != nullptr) {
-    for (const hldb::Any *const item : *block->getStmts()) {
-      if (const hldb::ContAssign *const ca = any_cast<hldb::ContAssign>(item)) assign = ca;
-    }
-  }
+  const hldb::ContAssign *assign = block->getContAssigns()->front();
   ASSERT_NE(assign, nullptr) << "10.3: the block holds 'assign a = 1;'";
   ASSERT_NE(assign->getLhs<hldb::RefObj>(), nullptr);
   EXPECT_EQ(assign->getLhs<hldb::RefObj>()->getName(), "a");

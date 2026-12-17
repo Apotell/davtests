@@ -117,8 +117,8 @@ class LocalParamTest : public Test {
     if (gi == nullptr || gi->getStmt() == nullptr) return nullptr;
     if (const hldb::ContAssign *const ca = gi->getStmt<hldb::ContAssign>()) return ca;
     const hldb::GenBlock *const b = gi->getStmt<hldb::GenBlock>();
-    if (b == nullptr || b->getStmts() == nullptr || b->getStmts()->size() != 1) return nullptr;
-    return any_cast<hldb::ContAssign>(b->getStmts()->at(0));
+    if (b == nullptr || b->getContAssigns() == nullptr || b->getContAssigns()->size() != 1) return nullptr;
+    return b->getContAssigns()->at(0);
   }
 
   static void checkInstance(std::string_view instName, std::string_view invertValue, std::string_view outActual) {

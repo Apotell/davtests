@@ -243,9 +243,9 @@ TEST_F(LeftPaddingTest, GenIfBodyInstantiatesGood) {
   if (ri == nullptr) {
     const hldb::GenBlock *const b = gi->getStmt<hldb::GenBlock>();
     ASSERT_NE(b, nullptr) << "body must be the begin-end block";
-    ASSERT_NE(b->getStmts(), nullptr);
-    ASSERT_EQ(b->getStmts()->size(), 1u);
-    ri = any_cast<hldb::RefInstance>(b->getStmts()->at(0));
+    ASSERT_NE(b->getRefInstances(), nullptr);
+    ASSERT_EQ(b->getRefInstances()->size(), 1u);
+    ri = b->getRefInstances()->at(0);
   }
   ASSERT_NE(ri, nullptr) << "'GOOD good();' must be a module instance";
   EXPECT_EQ(ri->getName(), "good");

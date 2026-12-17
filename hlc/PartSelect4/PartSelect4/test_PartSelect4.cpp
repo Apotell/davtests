@@ -285,10 +285,9 @@ class PartSelect4Test : public Test {
 
   static const hldb::RefInstance *getFifoD() {
     const hldb::GenBlock *const gb = getGenDfifo();
-    if (gb == nullptr || gb->getStmts() == nullptr) return nullptr;
-    for (const hldb::Any *const stmt : *gb->getStmts()) {
-      const hldb::RefInstance *const inst = any_cast<hldb::RefInstance>(stmt);
-      if ((inst != nullptr) && (inst->getName() == "fifo_d")) return inst;
+    if (gb == nullptr || gb->getRefInstances() == nullptr) return nullptr;
+    if (const hldb::RefInstance *const ri = hldb::findByName<hldb::RefInstance>("fifo_d", gb->getRefInstances())) {
+      return ri;
     }
     return nullptr;
   }
@@ -553,8 +552,8 @@ TEST_F(PartSelect4Test, LoopBodyIsBlockGenDfifoWithOneInstance) {
   const hldb::GenBlock *const gb = getGenDfifo();
   ASSERT_NE(gb, nullptr) << "27.4: the loop body is a generate block";
   EXPECT_EQ(gb->getName(), "gen_dfifo") << "the block is labeled 'gen_dfifo'";
-  ASSERT_NE(gb->getStmts(), nullptr);
-  EXPECT_EQ(gb->getStmts()->size(), 1u) << "gen_dfifo holds only the instance fifo_d";
+  ASSERT_NE(gb->getRefInstances(), nullptr);
+  EXPECT_EQ(gb->getRefInstances()->size(), 1u) << "gen_dfifo holds only the instance fifo_d";
   const hldb::RefInstance *const inst = getFifoD();
   ASSERT_NE(inst, nullptr) << "instance 'fifo_d' not found";
   ASSERT_NE(inst->getTypespec(), nullptr);

@@ -76,16 +76,6 @@ class GenBlockUpwardRefTest : public Test {
     return any_cast<T>(m->getGenStmts()->at(index));
   }
 
-  // The first statement of type T in a generate block.
-  template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
-      if (const T *const t = any_cast<T>(s)) return t;
-    }
-    return nullptr;
-  }
-
   // What the reference at the root of a (possibly nested) select is bound to.
   static const hldb::Any *rootActual(const hldb::Any *expr) {
     while ((expr != nullptr) && (expr->getAnyType() != hldb::AnyType::RefObj)) {
@@ -173,7 +163,9 @@ TEST_F(GenBlockUpwardRefTest, BlockUsesModuleParameterAndFunction) {
 
   const hldb::Variable *const r = hldb::findByName<hldb::Variable>("r", g->getVariables());
   ASSERT_NE(r, nullptr) << "logic [W-1:0] r";
-  const hldb::ContAssign *const ca = firstStmt<hldb::ContAssign>(g);
+  ASSERT_NE(g->getContAssigns(), nullptr);
+  ASSERT_NE(g->getContAssigns()->size(), 0);
+  const hldb::ContAssign *const ca = g->getContAssigns()->at(0);
   ASSERT_NE(ca, nullptr) << "assign r = inv(d)";
   EXPECT_EQ(rootActual(ca->getLhs()), r);
   const hldb::FuncCall *const call = ca->getRhs<hldb::FuncCall>();
@@ -193,7 +185,9 @@ TEST_F(GenBlockUpwardRefTest, AlwaysCombWritesModuleVariable) {
   ASSERT_NE(gi, nullptr);
   const hldb::GenBlock *const g = gi->getStmt<hldb::GenBlock>();
   ASSERT_NE(g, nullptr);
-  const hldb::Always *const al = firstStmt<hldb::Always>(g);
+  ASSERT_NE(g->getProcesses(), nullptr);
+  ASSERT_NE(g->getProcesses()->size(), 0);
+  const hldb::Always *const al = any_cast<hldb::Always>(g->getProcesses()->at(0));
   ASSERT_NE(al, nullptr) << "always_comb q = en ? r : d;";
   EXPECT_EQ(al->getAlwaysType(), vpiAlwaysComb);
   const hldb::Assignment *const a = al->getStmt<hldb::Assignment>();

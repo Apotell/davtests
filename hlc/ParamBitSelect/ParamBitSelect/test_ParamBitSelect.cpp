@@ -139,8 +139,8 @@ class ParamBitSelectTest : public Test {
   static const hldb::GenIf *findGenIf(const hldb::Any *stmt) {
     if (const hldb::GenIf *const genIf = any_cast<hldb::GenIf>(stmt)) return genIf;
     const hldb::GenBlock *const block = any_cast<hldb::GenBlock>(stmt);
-    if (block == nullptr || block->getStmts() == nullptr) return nullptr;
-    for (const hldb::Any *const item : *block->getStmts()) {
+    if (block == nullptr || block->getGenStmts() == nullptr) return nullptr;
+    for (const hldb::Any *const item : *block->getGenStmts()) {
       if (const hldb::GenIf *const found = findGenIf(item)) return found;
     }
     return nullptr;

@@ -90,6 +90,7 @@
 
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
+#include <hldb/cont_assign.h>
 #include <hldb/design.h>
 #include <hldb/gen_block.h>
 #include <hldb/gen_for.h>
@@ -102,11 +103,15 @@
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
+#include <hldb/primitive.h>
+#include <hldb/process_stmt.h>
+#include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/vpi_user.h>
 
 #include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -131,13 +136,28 @@ class ParamOverload4Test : public Test {
     return any_cast<hldb::GenFor>(m->getGenStmts()->at(0));
   }
 
-  // The only item of the block of loop 'loop', of type T.
+  template <typename C>
+  static void collectItems(const C *items, std::vector<const hldb::Any *> *out) {
+    if (items == nullptr) return;
+    for (const hldb::Any *const item : *items) out->emplace_back(item);
+  }
+
+  // The only item of the block of loop 'loop', of type T. IEEE 1800-2023 Sec 37.85 lists the items of a gen
+  // scope by kind (continuous assignments, processes, primitives, instances) and, as in a module, the nested
+  // generate constructs (vpiGenStmt).
   template <typename T>
   static const T *getOnlyItem(const hldb::GenFor *loop) {
     if (loop == nullptr) return nullptr;
     const hldb::GenBlock *const block = loop->getStmt<hldb::GenBlock>();
-    if (block == nullptr || block->getStmts() == nullptr || block->getStmts()->size() != 1u) return nullptr;
-    return any_cast<T>(block->getStmts()->at(0));
+    if (block == nullptr) return nullptr;
+    std::vector<const hldb::Any *> items;
+    collectItems(block->getContAssigns(), &items);
+    collectItems(block->getProcesses(), &items);
+    collectItems(block->getPrimitives(), &items);
+    collectItems(block->getRefInstances(), &items);
+    collectItems(block->getGenStmts(), &items);
+    collectItems(block->getStmts(), &items);
+    return (items.size() == 1u) ? any_cast<T>(items.front()) : nullptr;
   }
 
   // The number of generate scopes in 'scope' named 'name'.

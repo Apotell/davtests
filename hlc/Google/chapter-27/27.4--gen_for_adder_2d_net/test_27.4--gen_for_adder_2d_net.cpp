@@ -167,7 +167,7 @@ TEST_F(GenForAdder2dNetTest, BlockHoldsFiveGates) {
   const char *const names[] = {"g1", "g2", "g3", "g4", "g5"};
   const int32_t types[] = {vpiXorPrim, vpiXorPrim, vpiAndPrim, vpiAndPrim, vpiOrPrim};
   for (size_t k = 0; k < 5; ++k) {
-    const hldb::Gate *const gate = hldb::findByName<hldb::Gate>(names[k], blk->getStmts());
+    const hldb::Gate *const gate = hldb::findByName<hldb::Gate>(names[k], blk->getPrimitives());
     ASSERT_NE(gate, nullptr) << names[k];
     EXPECT_EQ(gate->getPrimType(), types[k]) << names[k];
     ASSERT_NE(gate->getPrimTerms(), nullptr) << names[k];
@@ -178,16 +178,16 @@ TEST_F(GenForAdder2dNetTest, BlockHoldsFiveGates) {
 TEST_F(GenForAdder2dNetTest, GatesConnectToModuleNets) {
   const hldb::GenBlock *const blk = getBlock();
   ASSERT_NE(blk, nullptr);
-  const hldb::Gate *const g1 = hldb::findByName<hldb::Gate>("g1", blk->getStmts());
+  const hldb::Gate *const g1 = hldb::findByName<hldb::Gate>("g1", blk->getPrimitives());
   ASSERT_NE(g1, nullptr);
   EXPECT_EQ(termActual(g1, 0), moduleNet("t")) << "t[1][i]";
   EXPECT_EQ(termActual(g1, 1), moduleNet("a")) << "a[i]";
   EXPECT_EQ(termActual(g1, 2), moduleNet("b")) << "b[i]";
-  const hldb::Gate *const g2 = hldb::findByName<hldb::Gate>("g2", blk->getStmts());
+  const hldb::Gate *const g2 = hldb::findByName<hldb::Gate>("g2", blk->getPrimitives());
   ASSERT_NE(g2, nullptr);
   EXPECT_EQ(termActual(g2, 0), moduleNet("sum")) << "sum[i]";
   EXPECT_EQ(termActual(g2, 2), moduleNet("c")) << "c[i]";
-  const hldb::Gate *const g5 = hldb::findByName<hldb::Gate>("g5", blk->getStmts());
+  const hldb::Gate *const g5 = hldb::findByName<hldb::Gate>("g5", blk->getPrimitives());
   ASSERT_NE(g5, nullptr);
   EXPECT_EQ(termActual(g5, 0), moduleNet("c")) << "c[i+1]";
   EXPECT_EQ(termActual(g5, 1), moduleNet("t")) << "t[2][i]";
@@ -245,7 +245,7 @@ TEST_F(GenForAdder2dNetTest, AllGateTerminals) {
   const char *const terms[5][3] = {
       {"t", "a", "b"}, {"sum", "t", "c"}, {"t", "a", "b"}, {"t", "t", "c"}, {"c", "t", "t"}};
   for (size_t g = 0; g < 5; ++g) {
-    const hldb::Gate *const gate = hldb::findByName<hldb::Gate>(gates[g], blk->getStmts());
+    const hldb::Gate *const gate = hldb::findByName<hldb::Gate>(gates[g], blk->getPrimitives());
     ASSERT_NE(gate, nullptr) << gates[g];
     for (size_t k = 0; k < 3; ++k) {
       EXPECT_EQ(termActual(gate, k), moduleNet(terms[g][k])) << gates[g] << " terminal " << k;

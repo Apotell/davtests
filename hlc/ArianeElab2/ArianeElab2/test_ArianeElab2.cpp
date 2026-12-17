@@ -91,6 +91,7 @@
 #include <hldb/begin.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/gen_block.h>
 #include <hldb/gen_for.h>
 #include <hldb/gen_if.h>
 #include <hldb/gen_var.h>
@@ -125,19 +126,24 @@ class ArianeElab2Test : public Test {
     return any_cast<hldb::GenFor>(mod->getGenStmts()->at(0));
   }
 
-  // Scan a Begin's statements for the first child of type T (mirrors the
-  // lookup pattern test_ArianeElab.cpp uses for ex_stage's GenRegion/GenIf).
-  template <typename T>
-  static const T *findFirst(const hldb::GenBlock *block) {
-    if (block == nullptr || block->getStmts() == nullptr) {
-      return nullptr;
-    }
-    for (const hldb::Any *const stmt : *block->getStmts()) {
-      if (const T *const match = any_cast<T>(stmt)) {
-        return match;
-      }
+  // The first item of type T among 'items'.
+  template <typename T, typename C>
+  static const T *findFirstOf(const C *items) {
+    if (items == nullptr) return nullptr;
+    for (const hldb::Any *const item : *items) {
+      if (const T *const match = any_cast<T>(item)) return match;
     }
     return nullptr;
+  }
+
+  // The first item of type T in a generate block. IEEE 1800-2023 Sec 37.85 lists the items of a gen scope
+  // by kind: instances in their own relation and, as in a module, nested generate constructs in
+  // vpiGenStmt.
+  template <typename T>
+  static const T *findFirst(const hldb::GenBlock *block) {
+    if (block == nullptr) return nullptr;
+    if (const T *const match = findFirstOf<T>(block->getRefInstances())) return match;
+    return findFirstOf<T>(block->getGenStmts());
   }
 
   static const hldb::RefInstance *getFmtSliceInstance() {

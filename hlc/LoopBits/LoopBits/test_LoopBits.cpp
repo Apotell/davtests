@@ -144,8 +144,8 @@ class LoopBitsTest : public Test {
   }
   static const hldb::GenIf *getInnerGenIf() {
     const hldb::GenBlock *const a = getBlockA();
-    if (a == nullptr || a->getStmts() == nullptr || a->getStmts()->size() != 1) return nullptr;
-    return any_cast<hldb::GenIf>(a->getStmts()->at(0));
+    if (a == nullptr || a->getGenStmts() == nullptr || a->getGenStmts()->size() != 1) return nullptr;
+    return any_cast<hldb::GenIf>(a->getGenStmts()->at(0));
   }
   static const hldb::GenBlock *getBlockB() {
     const hldb::GenIf *const gi = getInnerGenIf();
@@ -260,11 +260,9 @@ TEST_F(LoopBitsTest, NetYHasDeclAssignOfSignedZ) {
 TEST_F(LoopBitsTest, HierarchicalContAssignInBlockBBindsToModuleX) {
   const hldb::GenBlock *const b = getBlockB();
   ASSERT_NE(b, nullptr);
-  ASSERT_NE(b->getStmts(), nullptr);
-  const hldb::ContAssign *ca = nullptr;
-  for (const hldb::Any *const s : *b->getStmts()) {
-    if ((ca = any_cast<hldb::ContAssign>(s)) != nullptr) break;
-  }
+  ASSERT_NE(b->getContAssigns(), nullptr);
+  ASSERT_FALSE(b->getContAssigns()->empty());
+  const hldb::ContAssign *ca = b->getContAssigns()->front();
   ASSERT_NE(ca, nullptr) << "block b should contain 'assign Module.x = 1'sb1;'";
   const hldb::RefObj *const lhs = ca->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);

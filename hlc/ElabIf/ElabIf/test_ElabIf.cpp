@@ -169,10 +169,10 @@ TEST_F(ElabIfTest, Assigner_FirstGenIf_BodyIsContAssignOutFromInp) {
 
   const hldb::GenBlock *const block = genIfs[0]->getStmt<hldb::GenBlock>();
   ASSERT_NE(block, nullptr) << "the generate-if body is an implicit generate block (Sec 27.5)";
-  ASSERT_NE(block->getStmts(), nullptr);
-  ASSERT_EQ(block->getStmts()->size(), 1u);
+  ASSERT_NE(block->getContAssigns(), nullptr);
+  ASSERT_EQ(block->getContAssigns()->size(), 1u);
 
-  const hldb::ContAssign *const assign = any_cast<hldb::ContAssign>(block->getStmts()->front());
+  const hldb::ContAssign *const assign = block->getContAssigns()->front();
   ASSERT_NE(assign, nullptr) << "'assign out = inp;' body must be a ContAssign";
 
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
@@ -206,10 +206,10 @@ TEST_F(ElabIfTest, Assigner_SecondGenIf_BodyIsContAssignOutFromBitwiseNotInp) {
 
   const hldb::GenBlock *const block = genIfs[1]->getStmt<hldb::GenBlock>();
   ASSERT_NE(block, nullptr) << "the generate-if body is an implicit generate block (Sec 27.5)";
-  ASSERT_NE(block->getStmts(), nullptr);
-  ASSERT_EQ(block->getStmts()->size(), 1u);
+  ASSERT_NE(block->getContAssigns(), nullptr);
+  ASSERT_EQ(block->getContAssigns()->size(), 1u);
 
-  const hldb::ContAssign *const assign = any_cast<hldb::ContAssign>(block->getStmts()->front());
+  const hldb::ContAssign *const assign = block->getContAssigns()->front();
   ASSERT_NE(assign, nullptr) << "'assign out = ~inp;' body must be a ContAssign";
 
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();

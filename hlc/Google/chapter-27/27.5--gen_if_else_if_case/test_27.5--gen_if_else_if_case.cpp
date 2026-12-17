@@ -109,7 +109,7 @@ class GenIfElseIfCaseTest : public Test {
   static void checkU1(const hldb::GenBlock *block, int32_t prim) {
     ASSERT_NE(block, nullptr);
     EXPECT_EQ(block->getName(), std::string_view("u1"));
-    const hldb::Gate *const g1 = hldb::findByName<hldb::Gate>("g1", block->getStmts());
+    const hldb::Gate *const g1 = hldb::findByName<hldb::Gate>("g1", block->getPrimitives());
     ASSERT_NE(g1, nullptr);
     EXPECT_EQ(g1->getPrimType(), prim);
     const hldb::Module *const m = getModule("test");

@@ -30,11 +30,13 @@
 #include <hldb/any.h>
 #include <hldb/assignment.h>
 #include <hldb/constant.h>
+#include <hldb/cont_assign.h>
 #include <hldb/design.h>
 #include <hldb/gen_block.h>
 #include <hldb/gen_for.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
+#include <hldb/process_stmt.h>
 #include <hldb/ref_obj.h>
 #include <hldb/select.h>
 #include <hldb/variable.h>
@@ -66,14 +68,25 @@ class GenForNestedSameGenvarErrTest : public Test {
     return any_cast<T>(m->getGenStmts()->at(index));
   }
 
-  // The first statement of type T in a generate block.
-  template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
-      if (const T *const t = any_cast<T>(s)) return t;
+  // The first item of type T among 'items'.
+  template <typename T, typename C>
+  static const T *firstOf(const C *items) {
+    if (items == nullptr) return nullptr;
+    for (const hldb::Any *const item : *items) {
+      if (const T *const t = any_cast<T>(item)) return t;
     }
     return nullptr;
+  }
+
+  // The first item of type T in a generate block. IEEE 1800-2023 Sec 37.85 lists the items of a gen scope
+  // by kind: continuous assignments (vpiContAssign), processes (vpiProcess) and, as in a module, nested
+  // generate constructs (vpiGenStmt).
+  template <typename T>
+  static const T *firstItem(const hldb::GenBlock *block) {
+    if (block == nullptr) return nullptr;
+    if (const T *const t = firstOf<T>(block->getContAssigns())) return t;
+    if (const T *const t = firstOf<T>(block->getProcesses())) return t;
+    return firstOf<T>(block->getGenStmts());
   }
 
   // What the reference at the root of a (possibly nested) select is bound to.
@@ -156,7 +169,7 @@ TEST_F(GenForNestedSameGenvarErrTest, SourceIsModeled) {
   const hldb::GenBlock *const a = outer->getStmt<hldb::GenBlock>();
   ASSERT_NE(a, nullptr);
   EXPECT_EQ(a->getName(), std::string_view("a"));
-  const hldb::GenFor *const inner = firstStmt<hldb::GenFor>(a);
+  const hldb::GenFor *const inner = firstItem<hldb::GenFor>(a);
   ASSERT_NE(inner, nullptr) << "nested loop";
   ASSERT_NE(inner->getStmt<hldb::GenBlock>(), nullptr);
   EXPECT_EQ(inner->getStmt<hldb::GenBlock>()->getName(), std::string_view("b"));

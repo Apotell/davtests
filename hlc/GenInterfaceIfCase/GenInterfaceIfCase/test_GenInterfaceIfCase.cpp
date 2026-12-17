@@ -139,9 +139,9 @@ class GenInterfaceIfCaseTest : public Test {
     ASSERT_NE(block, nullptr) << "a branch without begin-end is still a generate block (Sec 27.5)";
     EXPECT_TRUE(block->getName().empty());
     EXPECT_TRUE(block->getImplicitDecl()) << "an implicit generate scope has vpiImplicitDecl TRUE (Sec 37.85)";
-    ASSERT_NE(block->getStmts(), nullptr);
-    ASSERT_EQ(block->getStmts()->size(), 1u);
-    const hldb::ContAssign *const assign = any_cast<hldb::ContAssign>(block->getStmts()->at(0));
+    ASSERT_NE(block->getContAssigns(), nullptr);
+    ASSERT_EQ(block->getContAssigns()->size(), 1u);
+    const hldb::ContAssign *const assign = block->getContAssigns()->at(0);
     ASSERT_NE(assign, nullptr);
     const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
     ASSERT_NE(lhs, nullptr);
@@ -182,7 +182,9 @@ TEST_F(GenInterfaceIfCaseTest, IfElseBranchesAreImplicitBlocks) {
 
   const hldb::GenBlock *const thenBlock = ifElse->getStmt<hldb::GenBlock>();
   ASSERT_NE(thenBlock, nullptr);
-  const hldb::ContAssign *const assign = any_cast<hldb::ContAssign>(thenBlock->getStmts()->at(0));
+  ASSERT_NE(thenBlock->getContAssigns(), nullptr);
+  ASSERT_FALSE(thenBlock->getContAssigns()->empty());
+  const hldb::ContAssign *const assign = thenBlock->getContAssigns()->at(0);
   ASSERT_NE(assign, nullptr);
   const hldb::RefObj *const rhs = assign->getRhs<hldb::RefObj>();
   ASSERT_NE(rhs, nullptr);
@@ -207,9 +209,9 @@ TEST_F(GenInterfaceIfCaseTest, IfWithLabeledBlockOwnsItsDeclaration) {
   ASSERT_NE(x, nullptr);
   EXPECT_EQ(x->getName(), "x");
 
-  ASSERT_NE(block->getStmts(), nullptr);
-  ASSERT_EQ(block->getStmts()->size(), 1u);
-  const hldb::ContAssign *const assign = any_cast<hldb::ContAssign>(block->getStmts()->at(0));
+  ASSERT_NE(block->getContAssigns(), nullptr);
+  ASSERT_EQ(block->getContAssigns()->size(), 1u);
+  const hldb::ContAssign *const assign = block->getContAssigns()->at(0);
   ASSERT_NE(assign, nullptr);
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
@@ -264,9 +266,9 @@ TEST_F(GenInterfaceIfCaseTest, CaseGenerateItems) {
   ASSERT_NE(gTwo->getVariables(), nullptr);
   ASSERT_EQ(gTwo->getVariables()->size(), 1u);
   EXPECT_EQ(gTwo->getVariables()->at(0)->getName(), "sel");
-  ASSERT_NE(gTwo->getStmts(), nullptr);
-  ASSERT_EQ(gTwo->getStmts()->size(), 1u);
-  EXPECT_NE(any_cast<hldb::ContAssign>(gTwo->getStmts()->at(0)), nullptr);
+  ASSERT_NE(gTwo->getContAssigns(), nullptr);
+  ASSERT_EQ(gTwo->getContAssigns()->size(), 1u);
+  EXPECT_NE(gTwo->getContAssigns()->at(0), nullptr);
 
   const hldb::CaseItem *const itemDefault = genCase->getCaseItems()->at(2);
   ASSERT_NE(itemDefault, nullptr);

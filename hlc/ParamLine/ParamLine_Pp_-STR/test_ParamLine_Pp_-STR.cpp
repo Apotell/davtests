@@ -303,9 +303,9 @@ TEST_F(ParamLinePpMinusStrTest, EachBlockInstantiatesItsGoodModule) {
     ASSERT_NE(genIf, nullptr);
     const hldb::GenBlock *const block = genIf->getStmt<hldb::GenBlock>();
     ASSERT_NE(block, nullptr) << "the 'if' writes a 'begin ... end' block";
-    ASSERT_NE(block->getStmts(), nullptr);
-    ASSERT_EQ(block->getStmts()->size(), 1u) << "the block holds one item";
-    const hldb::RefInstance *const good = any_cast<hldb::RefInstance>(block->getStmts()->at(0));
+    ASSERT_NE(block->getRefInstances(), nullptr);
+    ASSERT_EQ(block->getRefInstances()->size(), 1u) << "the block holds one item";
+    const hldb::RefInstance *const good = block->getRefInstances()->at(0);
     ASSERT_NE(good, nullptr) << "the item is a module instance";
     EXPECT_EQ(good->getName(), "good");
     ASSERT_NE(good->getTypespec(), nullptr);

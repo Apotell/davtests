@@ -80,11 +80,11 @@ class GenBlockDeclItemsTest : public Test {
     return any_cast<T>(m->getGenStmts()->at(index));
   }
 
-  // The first statement of type T in a generate block.
+  // The first generate construct of type T in a generate block (vpiGenStmt).
   template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
+  static const T *firstGenStmt(const hldb::GenBlock *block) {
+    if ((block == nullptr) || (block->getGenStmts() == nullptr)) return nullptr;
+    for (const hldb::Any *const s : *block->getGenStmts()) {
       if (const T *const t = any_cast<T>(s)) return t;
     }
     return nullptr;
@@ -224,7 +224,7 @@ TEST_F(GenBlockDeclItemsTest, GenvarAndNestedLoop) {
   ASSERT_NE(g, nullptr);
   const hldb::GenVar *const k = hldb::findByName<hldb::GenVar>("k", g->getGenVars());
   ASSERT_NE(k, nullptr) << "genvar k in block g";
-  const hldb::GenFor *const gf = firstStmt<hldb::GenFor>(g);
+  const hldb::GenFor *const gf = firstGenStmt<hldb::GenFor>(g);
   expectScheme(gf, "k", "0", vpiLtOp);
   if (HasFatalFailure()) return;
   EXPECT_EQ(rootActual(gf->getCondition<hldb::Operation>()->getOperands()->at(0)), k);

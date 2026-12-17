@@ -341,14 +341,11 @@ TEST_F(ElabCParamTest, Socket1n_GenerateForInstantiatesFifoSync) {
     const hldb::GenFor *const genFor = any_cast<hldb::GenFor>(stmt);
     if (genFor == nullptr) continue;
     const hldb::GenBlock *const body = genFor->getStmt<hldb::GenBlock>();
-    if (body == nullptr || body->getStmts() == nullptr) continue;
-    EXPECT_EQ(body->getName(), "gen_dfifo");
-    for (const hldb::Any *const s : *body->getStmts()) {
-      const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(s);
-      if (ri != nullptr && ri->getName() == "fifo_d") {
-        fifoD = ri;
-        break;
-      }
+    if (body == nullptr) continue;
+    EXPECT_EQ(body->getName(), std::string_view("gen_dfifo"));
+    // IEEE 1800-2023 Sec 37.85: the instances written in a generate block are listed in their own relation.
+    if (const hldb::RefInstance *const ri = hldb::findByName<hldb::RefInstance>("fifo_d", body->getRefInstances())) {
+      fifoD = ri;
     }
   }
   ASSERT_NE(fifoD, nullptr) << "'fifo_sync #(...) fifo_d ()' not found inside socket_1n's generate-for body";

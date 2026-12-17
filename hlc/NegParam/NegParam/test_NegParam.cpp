@@ -405,9 +405,9 @@ TEST_F(NegParamTest, GenIfBlockHoldsInstanceBad) {
   ASSERT_NE(gi, nullptr);
   const hldb::GenBlock *const blk = any_cast<hldb::GenBlock>(gi->getStmt());
   ASSERT_NE(blk, nullptr);
-  ASSERT_NE(blk->getStmts(), nullptr);
-  ASSERT_EQ(blk->getStmts()->size(), 1u);
-  const hldb::RefInstance *const inst = any_cast<hldb::RefInstance>(blk->getStmts()->at(0));
+  ASSERT_NE(blk->getRefInstances(), nullptr);
+  ASSERT_EQ(blk->getRefInstances()->size(), 1u);
+  const hldb::RefInstance *const inst = blk->getRefInstances()->at(0);
   ASSERT_NE(inst, nullptr);
   EXPECT_EQ(inst->getName(), std::string_view("bad"));
 }

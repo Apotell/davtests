@@ -339,9 +339,9 @@ TEST_F(ModPortArrayBindTest, GenForBodyIsNamedBlockGenLoop) {
 TEST_F(ModPortArrayBindTest, GenLoopHoldsConditionalContAssign) {
   const hldb::GenBlock *const blk = getGenLoop();
   ASSERT_NE(blk, nullptr);
-  ASSERT_NE(blk->getStmts(), nullptr);
-  ASSERT_EQ(blk->getStmts()->size(), 1u);
-  const hldb::ContAssign *const ca = any_cast<hldb::ContAssign>(blk->getStmts()->at(0));
+  ASSERT_NE(blk->getContAssigns(), nullptr);
+  ASSERT_EQ(blk->getContAssigns()->size(), 1u);
+  const hldb::ContAssign *const ca = blk->getContAssigns()->at(0);
   ASSERT_NE(ca, nullptr) << "'assign m[i].vld = ...' is a continuous assignment";
   EXPECT_NE(ca->getLhs(), nullptr);
 

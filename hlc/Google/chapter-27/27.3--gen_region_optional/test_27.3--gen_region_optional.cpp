@@ -68,14 +68,10 @@ class GenRegionOptionalTest : public Test {
     return any_cast<T>(m->getGenStmts()->at(index));
   }
 
-  // The first statement of type T in a generate block.
-  template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
-      if (const T *const t = any_cast<T>(s)) return t;
-    }
-    return nullptr;
+  // The first continuous assignment of a generate block (IEEE 1800-2023 Sec 37.85: vpiContAssign).
+  static const hldb::ContAssign *firstContAssign(const hldb::GenBlock *block) {
+    if ((block == nullptr) || (block->getContAssigns() == nullptr) || block->getContAssigns()->empty()) return nullptr;
+    return block->getContAssigns()->at(0);
   }
 
   // What the reference at the root of a (possibly nested) select is bound to.
@@ -134,7 +130,7 @@ class GenRegionOptionalTest : public Test {
     const hldb::GenBlock *const g1 = gi->getStmt<hldb::GenBlock>();
     ASSERT_NE(g1, nullptr) << module;
     EXPECT_EQ(g1->getName(), std::string_view("g1"));
-    const hldb::ContAssign *const ca1 = firstStmt<hldb::ContAssign>(g1);
+    const hldb::ContAssign *const ca1 = firstContAssign(g1);
     ASSERT_NE(ca1, nullptr) << module;
     EXPECT_EQ(rootActual(ca1->getLhs()), hldb::findByName<hldb::Variable>("a", m->getVariables())) << module;
     const hldb::GenFor *const gf = any_cast<hldb::GenFor>(second);
@@ -142,7 +138,7 @@ class GenRegionOptionalTest : public Test {
     const hldb::GenBlock *const g2 = gf->getStmt<hldb::GenBlock>();
     ASSERT_NE(g2, nullptr) << module;
     EXPECT_EQ(g2->getName(), std::string_view("g2"));
-    const hldb::ContAssign *const ca2 = firstStmt<hldb::ContAssign>(g2);
+    const hldb::ContAssign *const ca2 = firstContAssign(g2);
     ASSERT_NE(ca2, nullptr) << module;
     EXPECT_EQ(rootActual(ca2->getLhs()), hldb::findByName<hldb::Variable>("b", m->getVariables())) << module;
   }
@@ -179,7 +175,7 @@ TEST_F(GenRegionOptionalTest, ConditionsSchemesAndValues) {
     const hldb::Constant *const one = gi->getCondition<hldb::Constant>();
     ASSERT_NE(one, nullptr) << name;
     EXPECT_EQ(one->getDecompile(), std::string_view("1")) << name;
-    const hldb::ContAssign *const ca1 = firstStmt<hldb::ContAssign>(gi->getStmt<hldb::GenBlock>());
+    const hldb::ContAssign *const ca1 = firstContAssign(gi->getStmt<hldb::GenBlock>());
     ASSERT_NE(ca1, nullptr) << name;
     ASSERT_NE(ca1->getRhs<hldb::Constant>(), nullptr) << name;
     EXPECT_EQ(ca1->getRhs<hldb::Constant>()->getDecompile(), std::string_view("1'b0")) << name;
@@ -189,7 +185,7 @@ TEST_F(GenRegionOptionalTest, ConditionsSchemesAndValues) {
     const hldb::Constant *const bound = any_cast<hldb::Constant>(condBound(gf));
     ASSERT_NE(bound, nullptr) << name;
     EXPECT_EQ(bound->getDecompile(), std::string_view("1")) << name;
-    const hldb::ContAssign *const ca2 = firstStmt<hldb::ContAssign>(gf->getStmt<hldb::GenBlock>());
+    const hldb::ContAssign *const ca2 = firstContAssign(gf->getStmt<hldb::GenBlock>());
     ASSERT_NE(ca2, nullptr) << name;
     ASSERT_NE(ca2->getRhs<hldb::Constant>(), nullptr) << name;
     EXPECT_EQ(ca2->getRhs<hldb::Constant>()->getDecompile(), std::string_view("1'b1")) << name;

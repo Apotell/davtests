@@ -128,7 +128,7 @@ class GenIfMultiplierTest : public Test {
   static void checkMult(const hldb::GenBlock *block, std::string_view module) {
     ASSERT_NE(block, nullptr) << module;
     EXPECT_EQ(block->getName(), std::string_view("mult"));
-    const hldb::RefInstance *const u1 = hldb::findByName<hldb::RefInstance>("u1", block->getStmts());
+    const hldb::RefInstance *const u1 = hldb::findByName<hldb::RefInstance>("u1", block->getRefInstances());
     ASSERT_NE(u1, nullptr) << module;
     ASSERT_NE(u1->getTypespec(), nullptr);
     const hldb::ModuleTypespec *const mt = u1->getTypespec()->getActual<hldb::ModuleTypespec>();
@@ -232,7 +232,7 @@ TEST_F(GenIfMultiplierTest, InstancesConnectToMultiplierPorts) {
   ASSERT_NE(gie, nullptr);
   for (const hldb::GenBlock *const blk : {gie->getStmt<hldb::GenBlock>(), gie->getElseStmt<hldb::GenBlock>()}) {
     ASSERT_NE(blk, nullptr);
-    const hldb::RefInstance *const u1 = hldb::findByName<hldb::RefInstance>("u1", blk->getStmts());
+    const hldb::RefInstance *const u1 = hldb::findByName<hldb::RefInstance>("u1", blk->getRefInstances());
     ASSERT_NE(u1, nullptr);
     const char *const nets[] = {"a", "b", "product"};
     for (size_t k = 0; k < 3; ++k) {

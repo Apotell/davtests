@@ -110,8 +110,8 @@ class GenIfTest : public Test {
     const hldb::GenFor *const loop = getLoop();
     if (loop == nullptr) return nullptr;
     const hldb::GenBlock *const foo = loop->getStmt<hldb::GenBlock>();
-    if (foo == nullptr || foo->getStmts() == nullptr) return nullptr;
-    for (const hldb::Any *const stmt : *foo->getStmts()) {
+    if (foo == nullptr || foo->getGenStmts() == nullptr) return nullptr;
+    for (const hldb::Any *const stmt : *foo->getGenStmts()) {
       const hldb::GenIfElse *const ifElse = any_cast<hldb::GenIfElse>(stmt);
       if (ifElse != nullptr) return ifElse;
     }
@@ -172,9 +172,9 @@ TEST_F(GenIfTest, ThenBranchIsContAssignTemp1FromA) {
   // ASSERT_NE(assign, nullptr) << "'assign temp1 = a;' must be a ContAssign, directly the then-branch (no begin/end)";
   const hldb::GenBlock *const block = ifElse->getStmt<hldb::GenBlock>();
   ASSERT_NE(block, nullptr) << "the then-branch should be an implicit generate block (GenBlock)";
-  ASSERT_NE(block->getStmts(), nullptr);
-  ASSERT_EQ(block->getStmts()->size(), 1u);
-  const hldb::ContAssign *const assign = any_cast<hldb::ContAssign>(block->getStmts()->at(0));
+  ASSERT_NE(block->getContAssigns(), nullptr);
+  ASSERT_EQ(block->getContAssigns()->size(), 1u);
+  const hldb::ContAssign *const assign = block->getContAssigns()->at(0);
   ASSERT_NE(assign, nullptr) << "'assign temp1 = a;' must be the single item of the then-branch generate block";
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
@@ -196,9 +196,9 @@ TEST_F(GenIfTest, ElseBranchIsContAssignTemp2FromB) {
   // ASSERT_NE(assign, nullptr) << "'assign temp2 = b;' must be a ContAssign, directly the else-branch (no begin/end)";
   const hldb::GenBlock *const block = ifElse->getElseStmt<hldb::GenBlock>();
   ASSERT_NE(block, nullptr) << "the else-branch should be an implicit generate block (GenBlock)";
-  ASSERT_NE(block->getStmts(), nullptr);
-  ASSERT_EQ(block->getStmts()->size(), 1u);
-  const hldb::ContAssign *const assign = any_cast<hldb::ContAssign>(block->getStmts()->at(0));
+  ASSERT_NE(block->getContAssigns(), nullptr);
+  ASSERT_EQ(block->getContAssigns()->size(), 1u);
+  const hldb::ContAssign *const assign = block->getContAssigns()->at(0);
   ASSERT_NE(assign, nullptr) << "'assign temp2 = b;' must be the single item of the else-branch generate block";
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);

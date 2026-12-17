@@ -117,9 +117,9 @@ class PartSelectRangeTest : public Test {
   static const hldb::GenIfElse *getIfElse() {
     const hldb::GenFor *const f = getFor();
     if (f == nullptr) return nullptr;
-    const hldb::GenBlock *const b = any_cast<hldb::GenBlock>(f->getStmt());
-    if ((b == nullptr) || (b->getStmts() == nullptr) || (b->getStmts()->size() != 1)) return nullptr;
-    return any_cast<hldb::GenIfElse>(b->getStmts()->at(0));
+    const hldb::GenBlock *const b = f->getStmt<hldb::GenBlock>();
+    if ((b == nullptr) || (b->getGenStmts() == nullptr) || (b->getGenStmts()->size() != 1)) return nullptr;
+    return any_cast<hldb::GenIfElse>(b->getGenStmts()->at(0));
   }
 
   static const hldb::Parameter *getParameter(std::string_view name) {
@@ -178,11 +178,9 @@ class PartSelectRangeTest : public Test {
     const hldb::GenBlock *const b = any_cast<hldb::GenBlock>(stmt);
     ASSERT_NE(b, nullptr) << "27.5: a begin-end block";
     EXPECT_EQ(b->getName(), name) << "27.5: the block is named";
-    ASSERT_NE(b->getStmts(), nullptr);
-    const hldb::RefInstance *inst = nullptr;
-    for (const hldb::Any *s : *b->getStmts()) {
-      if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(s)) inst = ri;
-    }
+    ASSERT_NE(b->getRefInstances(), nullptr);
+    ASSERT_FALSE(b->getRefInstances()->empty());
+    const hldb::RefInstance *const inst = b->getRefInstances()->front();
     ASSERT_NE(inst, nullptr) << "the block holds a module instance";
     EXPECT_EQ(inst->getName(), "i0");
     ASSERT_NE(inst->getTypespec(), nullptr);

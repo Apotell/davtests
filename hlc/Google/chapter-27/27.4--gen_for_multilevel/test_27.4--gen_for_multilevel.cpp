@@ -29,6 +29,7 @@
 #include <hldb/any.h>
 #include <hldb/assignment.h>
 #include <hldb/constant.h>
+#include <hldb/cont_assign.h>
 #include <hldb/design.h>
 #include <hldb/gen_block.h>
 #include <hldb/gen_for.h>
@@ -38,6 +39,7 @@
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
 #include <hldb/parameter.h>
+#include <hldb/process_stmt.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/select.h>
@@ -70,14 +72,25 @@ class GenForMultilevelTest : public Test {
     return any_cast<T>(m->getGenStmts()->at(index));
   }
 
-  // The first statement of type T in a generate block.
-  template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
-      if (const T *const t = any_cast<T>(s)) return t;
+  // The first item of type T among 'items'.
+  template <typename T, typename C>
+  static const T *firstOf(const C *items) {
+    if (items == nullptr) return nullptr;
+    for (const hldb::Any *const item : *items) {
+      if (const T *const t = any_cast<T>(item)) return t;
     }
     return nullptr;
+  }
+
+  // The first item of type T in a generate block. IEEE 1800-2023 Sec 37.85 lists the items of a gen scope
+  // by kind: continuous assignments (vpiContAssign), processes (vpiProcess) and, as in a module, nested
+  // generate constructs (vpiGenStmt).
+  template <typename T>
+  static const T *firstItem(const hldb::GenBlock *block) {
+    if (block == nullptr) return nullptr;
+    if (const T *const t = firstOf<T>(block->getContAssigns())) return t;
+    if (const T *const t = firstOf<T>(block->getProcesses())) return t;
+    return firstOf<T>(block->getGenStmts());
   }
 
   // What the reference at the root of a (possibly nested) select is bound to.
@@ -146,7 +159,7 @@ class GenForMultilevelTest : public Test {
   }
 
   static void checkInstance(const hldb::GenBlock *block, std::string_view inst, std::string_view module) {
-    const hldb::RefInstance *const ri = hldb::findByName<hldb::RefInstance>(inst, block->getStmts());
+    const hldb::RefInstance *const ri = hldb::findByName<hldb::RefInstance>(inst, block->getRefInstances());
     ASSERT_NE(ri, nullptr) << inst << " not found in block " << block->getName();
     ASSERT_NE(ri->getTypespec(), nullptr) << inst;
     const hldb::ModuleTypespec *const mt = ri->getTypespec()->getActual<hldb::ModuleTypespec>();
@@ -160,20 +173,20 @@ TEST_F(GenForMultilevelTest, B1HoldsN1LoopB2AndIfB4) {
   ASSERT_NE(b1, nullptr);
   EXPECT_EQ(b1->getName(), std::string_view("B1"));
   checkInstance(b1, "N1", "M1");
-  EXPECT_NE(firstStmt<hldb::GenFor>(b1), nullptr) << "loop B2";
-  EXPECT_NE(firstStmt<hldb::GenIf>(b1), nullptr) << "if (i>0) B4";
+  EXPECT_NE(firstItem<hldb::GenFor>(b1), nullptr) << "loop B2";
+  EXPECT_NE(firstItem<hldb::GenIf>(b1), nullptr) << "if (i>0) B4";
 }
 
 TEST_F(GenForMultilevelTest, B2HoldsN2AndLoopB3) {
   const hldb::GenBlock *const b1 = getB1();
   ASSERT_NE(b1, nullptr);
-  const hldb::GenFor *const l2 = firstStmt<hldb::GenFor>(b1);
+  const hldb::GenFor *const l2 = firstItem<hldb::GenFor>(b1);
   ASSERT_NE(l2, nullptr);
   const hldb::GenBlock *const b2 = l2->getStmt<hldb::GenBlock>();
   ASSERT_NE(b2, nullptr);
   EXPECT_EQ(b2->getName(), std::string_view("B2"));
   checkInstance(b2, "N2", "M2");
-  const hldb::GenFor *const l3 = firstStmt<hldb::GenFor>(b2);
+  const hldb::GenFor *const l3 = firstItem<hldb::GenFor>(b2);
   ASSERT_NE(l3, nullptr);
   const hldb::GenBlock *const b3 = l3->getStmt<hldb::GenBlock>();
   ASSERT_NE(b3, nullptr);
@@ -184,7 +197,7 @@ TEST_F(GenForMultilevelTest, B2HoldsN2AndLoopB3) {
 TEST_F(GenForMultilevelTest, B4IsConditionalAndHoldsLoopB5) {
   const hldb::GenBlock *const b1 = getB1();
   ASSERT_NE(b1, nullptr);
-  const hldb::GenIf *const gi = firstStmt<hldb::GenIf>(b1);
+  const hldb::GenIf *const gi = firstItem<hldb::GenIf>(b1);
   ASSERT_NE(gi, nullptr);
   const hldb::Operation *const gt = gi->getCondition<hldb::Operation>();
   ASSERT_NE(gt, nullptr) << "i>0";
@@ -192,7 +205,7 @@ TEST_F(GenForMultilevelTest, B4IsConditionalAndHoldsLoopB5) {
   const hldb::GenBlock *const b4 = gi->getStmt<hldb::GenBlock>();
   ASSERT_NE(b4, nullptr);
   EXPECT_EQ(b4->getName(), std::string_view("B4"));
-  const hldb::GenFor *const l5 = firstStmt<hldb::GenFor>(b4);
+  const hldb::GenFor *const l5 = firstItem<hldb::GenFor>(b4);
   ASSERT_NE(l5, nullptr);
   const hldb::GenBlock *const b5 = l5->getStmt<hldb::GenBlock>();
   ASSERT_NE(b5, nullptr);
@@ -226,15 +239,15 @@ TEST_F(GenForMultilevelTest, LoopSchemes) {
   if (HasFatalFailure()) return;
   EXPECT_EQ(condBound(l1), size);
   const hldb::GenBlock *const b1 = l1->getStmt<hldb::GenBlock>();
-  const hldb::GenFor *const l2 = firstStmt<hldb::GenFor>(b1);
+  const hldb::GenFor *const l2 = firstItem<hldb::GenFor>(b1);
   expectScheme(l2, "j", "0", vpiLtOp);
   if (HasFatalFailure()) return;
   EXPECT_EQ(condBound(l2), size);
-  const hldb::GenFor *const l3 = firstStmt<hldb::GenFor>(l2->getStmt<hldb::GenBlock>());
+  const hldb::GenFor *const l3 = firstItem<hldb::GenFor>(l2->getStmt<hldb::GenBlock>());
   expectScheme(l3, "k", "0", vpiLtOp);
   if (HasFatalFailure()) return;
   EXPECT_EQ(condBound(l3), size);
-  const hldb::GenIf *const b4if = firstStmt<hldb::GenIf>(b1);
+  const hldb::GenIf *const b4if = firstItem<hldb::GenIf>(b1);
   ASSERT_NE(b4if, nullptr);
   const hldb::Operation *const gt = b4if->getCondition<hldb::Operation>();
   ASSERT_NE(gt, nullptr);
@@ -246,7 +259,7 @@ TEST_F(GenForMultilevelTest, LoopSchemes) {
     EXPECT_EQ(c->getDecompile(), std::string_view("0")) << "i>0";
   }
 
-  const hldb::GenFor *const l5 = firstStmt<hldb::GenFor>(b4if->getStmt<hldb::GenBlock>());
+  const hldb::GenFor *const l5 = firstItem<hldb::GenFor>(b4if->getStmt<hldb::GenBlock>());
   expectScheme(l5, "m", "0", vpiLtOp);
   if (HasFatalFailure()) return;
   EXPECT_EQ(condBound(l5), size);

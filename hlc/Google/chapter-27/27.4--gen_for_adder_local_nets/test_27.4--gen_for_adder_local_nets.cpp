@@ -168,7 +168,7 @@ TEST_F(GenForAdderLocalNetsTest, BlockHoldsFiveGates) {
   const char *const names[] = {"g1", "g2", "g3", "g4", "g5"};
   const int32_t types[] = {vpiXorPrim, vpiXorPrim, vpiAndPrim, vpiAndPrim, vpiOrPrim};
   for (size_t k = 0; k < 5; ++k) {
-    const hldb::Gate *const gate = hldb::findByName<hldb::Gate>(names[k], blk->getStmts());
+    const hldb::Gate *const gate = hldb::findByName<hldb::Gate>(names[k], blk->getPrimitives());
     ASSERT_NE(gate, nullptr) << names[k];
     EXPECT_EQ(gate->getPrimType(), types[k]) << names[k];
     ASSERT_NE(gate->getPrimTerms(), nullptr) << names[k];
@@ -196,18 +196,18 @@ TEST_F(GenForAdderLocalNetsTest, GatesConnectToBlockNets) {
   ASSERT_NE(t1, nullptr);
   ASSERT_NE(t2, nullptr);
   ASSERT_NE(t3, nullptr);
-  const hldb::Gate *const g1 = hldb::findByName<hldb::Gate>("g1", blk->getStmts());
+  const hldb::Gate *const g1 = hldb::findByName<hldb::Gate>("g1", blk->getPrimitives());
   ASSERT_NE(g1, nullptr);
   EXPECT_EQ(termActual(g1, 0), t1);
   EXPECT_EQ(termActual(g1, 1), moduleNet("a"));
-  const hldb::Gate *const g2 = hldb::findByName<hldb::Gate>("g2", blk->getStmts());
+  const hldb::Gate *const g2 = hldb::findByName<hldb::Gate>("g2", blk->getPrimitives());
   ASSERT_NE(g2, nullptr);
   EXPECT_EQ(termActual(g2, 0), moduleNet("sum"));
   EXPECT_EQ(termActual(g2, 1), t1);
-  const hldb::Gate *const g4 = hldb::findByName<hldb::Gate>("g4", blk->getStmts());
+  const hldb::Gate *const g4 = hldb::findByName<hldb::Gate>("g4", blk->getPrimitives());
   ASSERT_NE(g4, nullptr);
   EXPECT_EQ(termActual(g4, 0), t3);
-  const hldb::Gate *const g5 = hldb::findByName<hldb::Gate>("g5", blk->getStmts());
+  const hldb::Gate *const g5 = hldb::findByName<hldb::Gate>("g5", blk->getPrimitives());
   ASSERT_NE(g5, nullptr);
   EXPECT_EQ(termActual(g5, 0), moduleNet("c"));
   EXPECT_EQ(termActual(g5, 1), t2);
@@ -256,7 +256,7 @@ TEST_F(GenForAdderLocalNetsTest, AllGateTerminals) {
   const char *const terms[5][3] = {
       {"t1", "a", "b"}, {"sum", "t1", "c"}, {"t2", "a", "b"}, {"t3", "t1", "c"}, {"c", "t2", "t3"}};
   for (size_t g = 0; g < 5; ++g) {
-    const hldb::Gate *const gate = hldb::findByName<hldb::Gate>(gates[g], blk->getStmts());
+    const hldb::Gate *const gate = hldb::findByName<hldb::Gate>(gates[g], blk->getPrimitives());
     ASSERT_NE(gate, nullptr) << gates[g];
     for (size_t k = 0; k < 3; ++k) {
       const hldb::Net *const local = hldb::findByName<hldb::Net>(terms[g][k], blk->getNets());

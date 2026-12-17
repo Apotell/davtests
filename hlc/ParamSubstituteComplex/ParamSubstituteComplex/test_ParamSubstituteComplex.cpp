@@ -422,9 +422,9 @@ class ParamSubstituteComplexTest : public Test {
   static void ExpectBlockInstantiatesGood(const hldb::GenIf *gi, std::string_view name) {
     const hldb::GenBlock *const blk = gi->getStmt<hldb::GenBlock>();
     ASSERT_NE(blk, nullptr) << "the block is written with begin ... end";
-    ASSERT_NE(blk->getStmts(), nullptr);
-    ASSERT_EQ(blk->getStmts()->size(), 1u) << "the block holds one item";
-    const hldb::RefInstance *const inst = any_cast<hldb::RefInstance>(blk->getStmts()->at(0));
+    ASSERT_NE(blk->getRefInstances(), nullptr);
+    ASSERT_EQ(blk->getRefInstances()->size(), 1u) << "the block holds one item";
+    const hldb::RefInstance *const inst = blk->getRefInstances()->at(0);
     ASSERT_NE(inst, nullptr) << "the item is a module instantiation";
     EXPECT_EQ(inst->getName(), name);
     ASSERT_NE(inst->getTypespec(), nullptr);

@@ -113,8 +113,8 @@ class NegIntTest : public Test {
     const hldb::GenFor *const gf = getGenFor();
     if (gf == nullptr) return nullptr;
     const hldb::GenBlock *const b = any_cast<hldb::GenBlock>(gf->getStmt());
-    if (b == nullptr || b->getStmts() == nullptr || b->getStmts()->empty()) return nullptr;
-    return any_cast<hldb::ContAssign>(b->getStmts()->at(0));
+    if (b == nullptr || b->getContAssigns() == nullptr || b->getContAssigns()->empty()) return nullptr;
+    return b->getContAssigns()->at(0);
   }
 
   static const hldb::Operation *getCond() {
@@ -216,8 +216,8 @@ TEST_F(NegIntTest, BodyIsBeginWithOneContAssign) {
   ASSERT_NE(gf, nullptr);
   const hldb::GenBlock *const b = any_cast<hldb::GenBlock>(gf->getStmt());
   ASSERT_NE(b, nullptr) << "generate block is an explicit begin-end";
-  ASSERT_NE(b->getStmts(), nullptr);
-  ASSERT_EQ(b->getStmts()->size(), 1u);
+  ASSERT_NE(b->getContAssigns(), nullptr);
+  ASSERT_EQ(b->getContAssigns()->size(), 1u);
   EXPECT_NE(getAssign(), nullptr) << "the single item is a continuous assignment";
 }
 

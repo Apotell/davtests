@@ -36,6 +36,7 @@
 #include <hldb/operation.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
+#include <hldb/process_stmt.h>
 #include <hldb/ref_obj.h>
 #include <hldb/select.h>
 #include <hldb/variable.h>
@@ -69,14 +70,25 @@ class GenElseIfChainTest : public Test {
     return any_cast<T>(m->getGenStmts()->at(index));
   }
 
-  // The first statement of type T in a generate block.
-  template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
-      if (const T *const t = any_cast<T>(s)) return t;
+  // The first item of type T among 'items'.
+  template <typename T, typename C>
+  static const T *firstOf(const C *items) {
+    if (items == nullptr) return nullptr;
+    for (const hldb::Any *const item : *items) {
+      if (const T *const t = any_cast<T>(item)) return t;
     }
     return nullptr;
+  }
+
+  // The first item of type T in a generate block. IEEE 1800-2023 Sec 37.85 lists the items of a gen scope
+  // by kind: continuous assignments (vpiContAssign), processes (vpiProcess) and, as in a module, nested
+  // generate constructs (vpiGenStmt).
+  template <typename T>
+  static const T *firstItem(const hldb::GenBlock *block) {
+    if (block == nullptr) return nullptr;
+    if (const T *const t = firstOf<T>(block->getContAssigns())) return t;
+    if (const T *const t = firstOf<T>(block->getProcesses())) return t;
+    return firstOf<T>(block->getGenStmts());
   }
 
   // What the reference at the root of a (possibly nested) select is bound to.
@@ -153,7 +165,7 @@ TEST_F(GenElseIfChainTest, FourAlternatives) {
     EXPECT_EQ(impl->getName(), std::string_view("impl"));
     EXPECT_EQ(impl->getStartLine(), starts[k]);
     EXPECT_EQ(impl->getEndLine(), starts[k] + 2);
-    const hldb::ContAssign *const ca = firstStmt<hldb::ContAssign>(impl);
+    const hldb::ContAssign *const ca = firstItem<hldb::ContAssign>(impl);
     ASSERT_NE(ca, nullptr) << k;
     EXPECT_EQ(rootActual(ca->getLhs()), hldb::findByName<hldb::Variable>("y", m->getVariables())) << k;
     const hldb::Operation *const op = ca->getRhs<hldb::Operation>();
@@ -177,7 +189,7 @@ TEST_F(GenElseIfChainTest, FourAlternatives) {
   EXPECT_EQ(last->getStartLine(), 33u) << "else begin : impl ... end";
   EXPECT_EQ(last->getEndLine(), 35u) << "else begin : impl ... end";
 
-  const hldb::ContAssign *const ca = firstStmt<hldb::ContAssign>(last);
+  const hldb::ContAssign *const ca = firstItem<hldb::ContAssign>(last);
   ASSERT_NE(ca, nullptr);
   {
     const hldb::Constant *const c = any_cast<hldb::Constant>(ca->getRhs());

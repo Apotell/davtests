@@ -119,7 +119,7 @@ class LoopTest : public Test {
     if (gi == nullptr) return nullptr;
     const hldb::GenBlock *const blk = gi->getStmt<hldb::GenBlock>();
     if (blk == nullptr) return nullptr;
-    return hldb::findByName<hldb::RefInstance>("u", blk->getStmts());
+    return hldb::findByName<hldb::RefInstance>("u", blk->getRefInstances());
   }
 };
 

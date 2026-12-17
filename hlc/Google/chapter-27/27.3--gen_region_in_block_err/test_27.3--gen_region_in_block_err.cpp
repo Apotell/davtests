@@ -60,16 +60,6 @@ class GenRegionInBlockErrTest : public Test {
     return any_cast<T>(m->getGenStmts()->at(index));
   }
 
-  // The first statement of type T in a generate block.
-  template <typename T>
-  static const T *firstStmt(const hldb::GenBlock *block) {
-    if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-    for (const hldb::Any *const s : *block->getStmts()) {
-      if (const T *const t = any_cast<T>(s)) return t;
-    }
-    return nullptr;
-  }
-
   // True if an error-or-worse event has an argument on 'line'.
   static bool hasErrorOnLine(uint32_t line) {
     for (const hldb::Event &e : m_session->getEventListener()->getEvents()) {
@@ -105,7 +95,9 @@ TEST_F(GenRegionInBlockErrTest, SourceIsModeled) {
   const hldb::GenBlock *const g = gi->getStmt<hldb::GenBlock>();
   ASSERT_NE(g, nullptr);
   EXPECT_EQ(g->getName(), std::string_view("g"));
-  const hldb::GenRegion *const region = firstStmt<hldb::GenRegion>(g);
+  ASSERT_NE(g->getGenStmts(), nullptr);
+  ASSERT_NE(g->getGenStmts()->size(), 0);
+  const hldb::GenRegion *const region = any_cast<hldb::GenRegion>(g->getGenStmts()->at(0));
   ASSERT_NE(region, nullptr) << "generate ... endgenerate";
   EXPECT_EQ(region->getStartLine(), 26u) << "generate ... endgenerate";
   EXPECT_EQ(region->getEndLine(), 28u) << "generate ... endgenerate";

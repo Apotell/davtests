@@ -93,17 +93,13 @@ class GenIfNamedTest : public Test {
   // The single generate item of 'tag1': 'if (1) begin: tag2 ... end else begin: tag3 ... end'.
   static const hldb::GenIfElse *getGenIfElse() {
     const hldb::GenBlock *const tag1 = getTag1Block();
-    if (tag1 == nullptr || tag1->getStmts() == nullptr || tag1->getStmts()->size() != 1u) return nullptr;
-    return any_cast<hldb::GenIfElse>(tag1->getStmts()->at(0));
+    if (tag1 == nullptr || tag1->getGenStmts() == nullptr || tag1->getGenStmts()->size() != 1u) return nullptr;
+    return any_cast<hldb::GenIfElse>(tag1->getGenStmts()->at(0));
   }
 
   static size_t countContAssigns(const hldb::GenBlock *block) {
-    size_t count = 0u;
-    if (block == nullptr || block->getStmts() == nullptr) return count;
-    for (const hldb::Any *const item : *block->getStmts()) {
-      if (any_cast<hldb::ContAssign>(item) != nullptr) ++count;
-    }
-    return count;
+    if (block == nullptr || block->getContAssigns() == nullptr) return 0;
+    return block->getContAssigns()->size();
   }
 };
 
@@ -140,8 +136,8 @@ TEST_F(GenIfNamedTest, GenForIsNamedTag1) {
 TEST_F(GenIfNamedTest, GenForBodyIsGenIfElse) {
   const hldb::GenBlock *const tag1 = getTag1Block();
   ASSERT_NE(tag1, nullptr);
-  ASSERT_NE(tag1->getStmts(), nullptr) << "'tag1' has no body statement";
-  ASSERT_EQ(tag1->getStmts()->size(), 1u);
+  ASSERT_NE(tag1->getGenStmts(), nullptr) << "'tag1' has no body statement";
+  ASSERT_EQ(tag1->getGenStmts()->size(), 1u);
   ASSERT_NE(getGenIfElse(), nullptr) << "'tag1' body should be a GenIfElse";
   // Previous (GenScope / labeled-GenFor) version:
   // const hldb::GenFor *const gf = findGenFor(getTop());

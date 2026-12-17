@@ -129,7 +129,7 @@ class GenCaseAdderTest : public Test {
   static void checkAdder(const hldb::GenBlock *block, std::string_view module) {
     ASSERT_NE(block, nullptr) << module;
     EXPECT_EQ(block->getName(), std::string_view("adder"));
-    const hldb::RefInstance *const x1 = hldb::findByName<hldb::RefInstance>("x1", block->getStmts());
+    const hldb::RefInstance *const x1 = hldb::findByName<hldb::RefInstance>("x1", block->getRefInstances());
     ASSERT_NE(x1, nullptr) << module;
     ASSERT_NE(x1->getTypespec(), nullptr);
     const hldb::ModuleTypespec *const mt = x1->getTypespec()->getActual<hldb::ModuleTypespec>();
@@ -177,7 +177,7 @@ TEST_F(GenCaseAdderTest, DefaultInstantiatesAdderClaWithWidth) {
   const hldb::GenBlock *const blk = item->getStmt<hldb::GenBlock>();
   checkAdder(blk, "adder_cla");
   ASSERT_NE(blk, nullptr);
-  const hldb::RefInstance *const x1 = hldb::findByName<hldb::RefInstance>("x1", blk->getStmts());
+  const hldb::RefInstance *const x1 = hldb::findByName<hldb::RefInstance>("x1", blk->getRefInstances());
   ASSERT_NE(x1, nullptr);
   ASSERT_NE(x1->getTypespec(), nullptr);
   const hldb::ModuleTypespec *const mt = x1->getTypespec()->getActual<hldb::ModuleTypespec>();
@@ -212,7 +212,7 @@ TEST_F(GenCaseAdderTest, InstancesConnectToTopPorts) {
     ASSERT_NE(item, nullptr) << i;
     const hldb::GenBlock *const blk = item->getStmt<hldb::GenBlock>();
     ASSERT_NE(blk, nullptr) << i;
-    const hldb::RefInstance *const x1 = hldb::findByName<hldb::RefInstance>("x1", blk->getStmts());
+    const hldb::RefInstance *const x1 = hldb::findByName<hldb::RefInstance>("x1", blk->getRefInstances());
     ASSERT_NE(x1, nullptr) << i;
     ASSERT_NE(x1->getArguments(), nullptr) << i;
     ASSERT_EQ(x1->getArguments()->size(), 5u) << i;

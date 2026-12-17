@@ -293,8 +293,9 @@ class PackageHierRefTest : public Test {
   static std::vector<const hldb::Initial *> getSB1Initials() {
     std::vector<const hldb::Initial *> initials;
     const hldb::GenBlock *const sB1 = getSB1();
-    if (sB1 == nullptr || sB1->getStmts() == nullptr) return initials;
-    for (const hldb::Any *const item : *sB1->getStmts()) {
+    // IEEE 1800-2023 Sec 37.85: a generate block lists its processes in vpiProcess.
+    if (sB1 == nullptr || sB1->getProcesses() == nullptr) return initials;
+    for (const hldb::Process *const item : *sB1->getProcesses()) {
       if (const hldb::Initial *const init = any_cast<hldb::Initial>(item)) initials.emplace_back(init);
     }
     return initials;

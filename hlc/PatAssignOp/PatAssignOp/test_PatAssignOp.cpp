@@ -210,11 +210,8 @@ TEST_F(PatAssignOpTest, TwoGenerateIfsHoldBadThenGood) {
     ExpectConstant(c->getOperands()->at(1), "30", "the compared value");
     const hldb::GenBlock *const b = any_cast<hldb::GenBlock>(gi->getStmt());
     ASSERT_NE(b, nullptr);
-    ASSERT_NE(b->getStmts(), nullptr);
-    const hldb::RefInstance *inst = nullptr;
-    for (const hldb::Any *s : *b->getStmts()) {
-      if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(s)) inst = ri;
-    }
+    ASSERT_NE(b->getRefInstances(), nullptr);
+    const hldb::RefInstance *const inst = b->getRefInstances()->front();
     ASSERT_NE(inst, nullptr) << "the block holds a module instance";
     EXPECT_EQ(inst->getName(), insts[i]);
     ASSERT_NE(inst->getTypespec(), nullptr);

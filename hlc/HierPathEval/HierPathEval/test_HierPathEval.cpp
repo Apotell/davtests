@@ -59,7 +59,7 @@
 //     and "PadType" are reported: an enum takes a value of another type only
 //     through a cast (Sec 6.19.3)
 // In the unelaborated definitions the instances are RefInstances (in the
-// module's getRefInstances(), or in the getStmts() of the generate block's
+// module's getRefInstances(), or in the getRefInstances() of the generate block's
 // GenBlock "gen_outer_if" inside the GenIf of "prim_pad_attr"); each instance's
 // parameter overrides are the ParamAssigns of its typespec's ModuleTypespec.
 
@@ -165,15 +165,9 @@ TEST_F(HierPathEvalTest, GenericPadAttrInstanceParamOverrideIsPlainRefToPadType)
   const hldb::GenBlock *const genBlk = genIf->getStmt<hldb::GenBlock>();
   ASSERT_NE(genBlk, nullptr);
   EXPECT_EQ(genBlk->getName(), std::string_view{"gen_outer_if"});
-  ASSERT_NE(genBlk->getStmts(), nullptr);
-  const hldb::RefInstance *genericInst = nullptr;
-  for (const hldb::Any *const stmt : *genBlk->getStmts()) {
-    const hldb::RefInstance *const inst = any_cast<hldb::RefInstance>(stmt);
-    if ((inst != nullptr) && (inst->getName() == "u_impl_generic")) {
-      genericInst = inst;
-      break;
-    }
-  }
+  ASSERT_NE(genBlk->getRefInstances(), nullptr);
+  const hldb::RefInstance *const genericInst =
+      hldb::findByName<hldb::RefInstance>("u_impl_generic", genBlk->getRefInstances());
   ASSERT_NE(genericInst, nullptr) << "instance 'u_impl_generic' not found in 'gen_outer_if'";
   const hldb::ModuleTypespec *const genericType = getInstanceType(genericInst);
   ASSERT_NE(genericType, nullptr);

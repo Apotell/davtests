@@ -159,8 +159,8 @@ class ExponTimeIfElseGenTest : public Test {
     const hldb::GenFor *const loop = getGenFor();
     if (loop == nullptr) return nullptr;
     const hldb::GenBlock *const body = loop->getStmt<hldb::GenBlock>();
-    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->empty()) return nullptr;
-    return any_cast<hldb::GenIfElse>(body->getStmts()->at(0));
+    if (body == nullptr || body->getGenStmts() == nullptr || body->getGenStmts()->empty()) return nullptr;
+    return any_cast<hldb::GenIfElse>(body->getGenStmts()->at(0));
   }
 
   // Verifies "i == <name>" as the GenIfElse condition.
@@ -184,10 +184,10 @@ class ExponTimeIfElseGenTest : public Test {
   static const hldb::Always *CheckBranchBodyIsSingleAlwaysFF(const T *link) {
     if (link == nullptr) return nullptr;
     const hldb::GenBlock *const branchBody = link->template getStmt<hldb::GenBlock>();
-    if (branchBody == nullptr || branchBody->getStmts() == nullptr || branchBody->getStmts()->size() != 1u) {
+    if (branchBody == nullptr || branchBody->getProcesses() == nullptr || branchBody->getProcesses()->size() != 1u) {
       return nullptr;
     }
-    const hldb::Always *const always = any_cast<hldb::Always>(branchBody->getStmts()->at(0));
+    const hldb::Always *const always = any_cast<hldb::Always>(branchBody->getProcesses()->at(0));
     return always;
   }
 };
@@ -278,9 +278,9 @@ TEST_F(ExponTimeIfElseGenTest, GenForBodyIsUnnamedBlockWithSingleIfElseChain) {
   const hldb::GenBlock *const body = loop->getStmt<hldb::GenBlock>();
   ASSERT_NE(body, nullptr) << "the for-loop body 'begin ... end' (no label) should be an unnamed generate block";
   EXPECT_TRUE(body->getName().empty());
-  ASSERT_NE(body->getStmts(), nullptr);
-  ASSERT_EQ(body->getStmts()->size(), 1u) << "the begin/end block contains exactly the if-else-if chain";
-  EXPECT_NE(any_cast<hldb::GenIfElse>(body->getStmts()->at(0)), nullptr)
+  ASSERT_NE(body->getGenStmts(), nullptr);
+  ASSERT_EQ(body->getGenStmts()->size(), 1u) << "the begin/end block contains exactly the if-else-if chain";
+  EXPECT_NE(any_cast<hldb::GenIfElse>(body->getGenStmts()->at(0)), nullptr)
       << "'if (...) ... else if (...) ...' should resolve to a GenIfElse";
 }
 

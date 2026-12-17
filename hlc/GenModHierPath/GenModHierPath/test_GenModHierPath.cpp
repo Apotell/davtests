@@ -167,8 +167,8 @@ TEST_F(GenModHierPathTest, RamInstanceDeclaredInsideBody) {
   // GenBlock; its module is reached through its typespec.
   const hldb::GenBlock *const body = getBody();
   ASSERT_NE(body, nullptr);
-  ASSERT_NE(body->getStmts(), nullptr) << "'body' should carry the 'ram' module instance";
-  const hldb::RefInstance *const ram = hldb::findByName<hldb::RefInstance>("ram", body->getStmts());
+  ASSERT_NE(body->getRefInstances(), nullptr) << "'body' should carry the 'ram' module instance";
+  const hldb::RefInstance *const ram = hldb::findByName<hldb::RefInstance>("ram", body->getRefInstances());
   ASSERT_NE(ram, nullptr) << "'ram' instance not found inside 'body'";
   ASSERT_NE(ram->getTypespec(), nullptr);
   const hldb::ModuleTypespec *const mt = ram->getTypespec()->getActual<hldb::ModuleTypespec>();

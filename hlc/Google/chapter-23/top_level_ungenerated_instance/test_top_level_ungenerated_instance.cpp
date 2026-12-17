@@ -180,8 +180,13 @@ void collectRefInstances(const hldb::Any *object, std::vector<const hldb::RefIns
       for (const hldb::Any *statement : *region->getStmts()) collectRefInstances(statement, instances);
     }
   } else if (const hldb::GenBlock *const block = any_cast<hldb::GenBlock>(object)) {
-    if (block->getStmts() != nullptr) {
-      for (const hldb::Any *statement : *block->getStmts()) collectRefInstances(statement, instances);
+    // IEEE 1800-2023 Sec 37.85: a generate block lists its instances in their own relation and, as in a
+    // module, its nested generate constructs in vpiGenStmt.
+    if (block->getRefInstances() != nullptr) {
+      for (const hldb::RefInstance *instance : *block->getRefInstances()) collectRefInstances(instance, instances);
+    }
+    if (block->getGenStmts() != nullptr) {
+      for (const hldb::Any *statement : *block->getGenStmts()) collectRefInstances(statement, instances);
     }
   } else if (const hldb::GenIf *const genIf = any_cast<hldb::GenIf>(object)) {
     collectRefInstances(genIf->getStmt(), instances);
@@ -274,7 +279,7 @@ TEST_F(TopLevelUngeneratedInstanceTest, ChildIsInstantiatedInsideG) {
   const hldb::GenBlock *const block = genIf->getStmt<hldb::GenBlock>();
   ASSERT_NE(block, nullptr);
   EXPECT_EQ(block->getName(), std::string_view("g"));
-  const hldb::RefInstance *const c1 = hldb::findByName<hldb::RefInstance>("c1", block->getStmts());
+  const hldb::RefInstance *const c1 = hldb::findByName<hldb::RefInstance>("c1", block->getRefInstances());
   ASSERT_NE(c1, nullptr);
   EXPECT_EQ(boundDefinition(c1), std::string_view("child"));
 }

@@ -349,9 +349,9 @@ TEST_F(LogicArrayParamTest, DebugIsLocalparamFromImportedAsyncOnBitSelect) {
 TEST_F(LogicArrayParamTest, ConditionalGenerateInstantiatesM) {
   const hldb::GenBlock *const b = getGenBlock();
   ASSERT_NE(b, nullptr);
-  ASSERT_NE(b->getStmts(), nullptr);
+  ASSERT_NE(b->getGenStmts(), nullptr);
   const hldb::GenIf *genIf = nullptr;
-  for (const hldb::Any *const s : *b->getStmts()) {
+  for (const hldb::Any *const s : *b->getGenStmts()) {
     if (const hldb::GenIf *const gi = any_cast<hldb::GenIf>(s)) genIf = gi;
   }
   ASSERT_NE(genIf, nullptr) << "'if (debug) ...' conditional generate not found (Sec 27.5)";
@@ -360,9 +360,9 @@ TEST_F(LogicArrayParamTest, ConditionalGenerateInstantiatesM) {
   EXPECT_EQ(cond->getName(), std::string_view("debug"));
   const hldb::GenBlock *const body = genIf->getStmt<hldb::GenBlock>();
   ASSERT_NE(body, nullptr);
-  ASSERT_NE(body->getStmts(), nullptr);
-  ASSERT_EQ(body->getStmts()->size(), 1u);
-  const hldb::RefInstance *const u = any_cast<hldb::RefInstance>(body->getStmts()->at(0));
+  ASSERT_NE(body->getRefInstances(), nullptr);
+  ASSERT_EQ(body->getRefInstances()->size(), 1u);
+  const hldb::RefInstance *const u = body->getRefInstances()->at(0);
   ASSERT_NE(u, nullptr);
   EXPECT_EQ(u->getName(), std::string_view("u"));
   ASSERT_NE(u->getTypespec(), nullptr);

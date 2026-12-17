@@ -427,9 +427,9 @@ TEST_F(MultiConcatValueSizeTest, GenIfTestsPadTypeEqualsB) {
   const hldb::GenBlock *const blk = any_cast<hldb::GenBlock>(gi->getStmt());
   ASSERT_NE(blk, nullptr);
   EXPECT_EQ(blk->getName(), "gen_assign");
-  ASSERT_NE(blk->getStmts(), nullptr);
-  ASSERT_EQ(blk->getStmts()->size(), 1u);
-  const hldb::ContAssign *const ca = any_cast<hldb::ContAssign>(blk->getStmts()->at(0));
+  ASSERT_NE(blk->getContAssigns(), nullptr);
+  ASSERT_EQ(blk->getContAssigns()->size(), 1u);
+  const hldb::ContAssign *const ca = blk->getContAssigns()->at(0);
   ASSERT_NE(ca, nullptr);
   const hldb::RefObj *const a = any_cast<hldb::RefObj>(ca->getLhs());
   ASSERT_NE(a, nullptr);

@@ -101,7 +101,7 @@ TEST_F(GenRecursiveInstanceTest, SelfInstanceInsideConditionalBlock) {
   const hldb::GenBlock *const sub = gi->getStmt<hldb::GenBlock>();
   ASSERT_NE(sub, nullptr);
   EXPECT_EQ(sub->getName(), std::string_view("sub"));
-  const hldb::RefInstance *const u = hldb::findByName<hldb::RefInstance>("u", sub->getStmts());
+  const hldb::RefInstance *const u = hldb::findByName<hldb::RefInstance>("u", sub->getRefInstances());
   ASSERT_NE(u, nullptr);
   ASSERT_NE(u->getTypespec(), nullptr);
   const hldb::ModuleTypespec *const mt = u->getTypespec()->getActual<hldb::ModuleTypespec>();
@@ -114,7 +114,7 @@ TEST_F(GenRecursiveInstanceTest, SelfInstanceDecrementsN) {
   ASSERT_NE(gi, nullptr);
   const hldb::GenBlock *const sub = gi->getStmt<hldb::GenBlock>();
   ASSERT_NE(sub, nullptr);
-  const hldb::RefInstance *const u = hldb::findByName<hldb::RefInstance>("u", sub->getStmts());
+  const hldb::RefInstance *const u = hldb::findByName<hldb::RefInstance>("u", sub->getRefInstances());
   ASSERT_NE(u, nullptr);
   ASSERT_NE(u->getTypespec(), nullptr);
   const hldb::ModuleTypespec *const mt = u->getTypespec()->getActual<hldb::ModuleTypespec>();
