@@ -656,15 +656,11 @@ Design name:unnamed:
           vpiFullName: top.prop
           vpiPropertySpec PropertySpec start:50:9 end:50:45:
             vpiParent: PropertyDecl name:prop
-            vpiDisableCondition Operation start:50:37 end:50:40:
+            vpiDisableCondition RefObj name:rst start:50:37 end:50:40:
               vpiParent: PropertySpec
-              vpiOpType: iff (82)
-              vpiOperand (1 items):
-                RefObj name:rst start:50:37 end:50:40:
-                  vpiParent: Operation
-                  vpiName: rst
-                  vpiFullName: top.prop.rst
-                  vpiActual: Variable name:rst
+              vpiName: rst
+              vpiFullName: top.prop.rst
+              vpiActual: Variable name:rst
             vpiClockingEvent Operation start:50:11 end:50:22:
               vpiParent: PropertySpec
               vpiOpType: posedge (39)
@@ -682,11 +678,14 @@ Design name:unnamed:
       vpiConcurrentAssertions (1 items):
         Assert start:53:5 end:53:93:
           vpiParent: Module name:top
+          vpiIsClockInferred: true
+          vpiClockingEvent: Operation
           vpiProperty PropertySpec start:53:22 end:53:26:
             vpiParent: Assert
             vpiPropertyExpr PropertyInst name:prop start:53:22 end:53:26:
               vpiParent: PropertySpec
               vpiName: prop
+              vpiDisableCondition: RefObj name:rst
               vpiPropertyDecl: PropertyDecl name:prop
           vpiElseStmt SysTaskCall name:$error start:53:33 end:53:92:
             vpiParent: Assert
@@ -997,7 +996,7 @@ COMMAND: ${HLC_DIR}/regression/Google/chapter-16/16.15--property-disable-iff/des
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                             129     129       0         0
+Others                             128     128       0         0
 ----------------------------------------------------------------
-                                   129     129       0         0
+                                   128     128       0         0
 ===================== END REDUCTION RESULT =====================
