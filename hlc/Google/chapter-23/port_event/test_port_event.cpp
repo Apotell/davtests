@@ -34,6 +34,7 @@
 //
 //   CompilesWithoutErrors      no fatal, syntax or error diagnostic
 //   PortEIsAnEventInput        one port e, index 0, vpiInput, event typespec
+//   PortLowConnIsNamedEventE   the port connects to the named event e of m
 //
 // WHAT IS NOT CHECKED, AND WHY
 //
@@ -48,6 +49,8 @@
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/named_event.h>
+#include <hldb/net.h>
 #include <hldb/port.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
@@ -113,15 +116,9 @@ class PortEventTest : public Test {
   }
 };
 
-TEST_F(PortEventTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "\"input event e\" is a syntax error: HLC's data_type rule has no event alternative "
-                  "(IEEE 1800-2023 A.2.2.1, 23.2.2)";
-  EXPECT_EQ(allEvents(), "");
-}
+TEST_F(PortEventTest, CompilesWithoutErrors) { EXPECT_EQ(allEvents(), ""); }
 
 TEST_F(PortEventTest, PortEIsAnEventInput) {
-  GTEST_SKIP() << "An event port is not parsed (data_type has no event alternative) nor modeled as an event "
-                  "(IEEE 1800-2023 23.2.2, A.2.2.1)";
   const hldb::Module *const module = findModule();
   ASSERT_NE(module, nullptr);
   ASSERT_NE(module->getPorts(), nullptr);
@@ -133,6 +130,23 @@ TEST_F(PortEventTest, PortEIsAnEventInput) {
   const hldb::Typespec *const typespec = hldb::getTypespec(port);
   ASSERT_NE(typespec, nullptr);
   EXPECT_EQ(typespec->getAnyType(), hldb::AnyType::EventTypespec);
+}
+
+// 23.2.2: the port is a declaration of an event, so inside m the port's low
+// connection is the named event e (6.17), not a net: an event is not a data
+// type a net can have (6.7.1).
+TEST_F(PortEventTest, PortLowConnIsNamedEventE) {
+  const hldb::Module *const module = findModule();
+  ASSERT_NE(module, nullptr);
+  const hldb::Port *const port = hldb::findByName<hldb::Port>("e", module->getPorts());
+  ASSERT_NE(port, nullptr);
+  const hldb::Any *const actual = hldb::getActual(port->getLowConn());
+  ASSERT_NE(actual, nullptr) << "the low connection of port e is not bound";
+  EXPECT_EQ(actual->getAnyType(), hldb::AnyType::NamedEvent);
+  EXPECT_EQ(actual->getName(), std::string_view("e"));
+  const hldb::NamedEvent *const event = hldb::findByName<hldb::NamedEvent>("e", module->getNamedEvents());
+  EXPECT_EQ(event, actual) << "the named event e is declared in m";
+  EXPECT_EQ(hldb::findByName<hldb::Net>("e", module->getNets()), nullptr) << "e is an event, not a net";
 }
 }  // namespace hlc
 
