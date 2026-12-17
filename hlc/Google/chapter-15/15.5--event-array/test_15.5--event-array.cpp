@@ -25,7 +25,9 @@
 //   14:   event f[2];
 //   15:   initial @(e[0]);
 //   16:   initial @(f[1]);
-//   17: endmodule
+//   17:   initial -> e[1];
+//   18:   initial ->> f[0];
+//   19: endmodule
 //
 // IEEE 1800-2023:
 //   - Sec 6.17, A.2.2.1: event is a data type; "event e[2];" declares an
@@ -33,19 +35,21 @@
 //     represents it as a named event array, reached from its scope through
 //     vpiNamedEventArray, not as a scalar named event or a variable.
 //   - Sec 9.4.2: "@(e[0])" waits on one element of the array.
-//   - Sec 26.3: the wildcard import makes p's e visible in m, so e in line 15
-//     refers to p::e. f in line 16 refers to m's own array.
+//   - Sec 15.5.1, A.6.5: an event trigger names a hierarchical event
+//     identifier followed by a nonrange select, so "-> e[1]" triggers one
+//     element (blocking, "->") and "->> f[0]" another (non-blocking, "->>").
+//   - Sec 26.3: the wildcard import makes p's e visible in m, so e in lines 15
+//     and 17 refers to p::e. f in lines 16 and 18 refers to m's own array.
 //
 // Checked:
 //   - e is a named event array of package p, f a named event array of m;
 //     neither is a scalar named event or a variable.
-//   - The event control of each initial block is a bit select whose prefix
-//     refers to the array: e to p's array, f to m's array.
+//   - The event control of each waiting initial block is a bit select whose
+//     prefix refers to the array: e to p's array, f to m's array.
+//   - Each trigger is an event statement, blocking for "->" and non-blocking
+//     for "->>", whose event is a bit select of the array with the written
+//     index; its prefix refers to the array.
 //   - The file is legal: it compiles without errors.
-//
-// Not checked:
-//   - Triggering an element ("-> e[0]", Sec 15.5.1): tested elsewhere, once
-//     an event trigger on an array element is supported.
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
@@ -53,8 +57,10 @@
 
 #include <hldb/Utils.h>
 #include <hldb/bit_select.h>
+#include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/event_control.h>
+#include <hldb/event_stmt.h>
 #include <hldb/initial.h>
 #include <hldb/module.h>
 #include <hldb/named_event.h>
@@ -96,6 +102,38 @@ class EventArrayTest : public Test {
       }
     }
     return nullptr;
+  }
+
+  // The event statement of the initial block of m that triggers an element of the array named `name`.
+  static const hldb::EventStmt *findTrigger(std::string_view name) {
+    const hldb::Module *const module = getModule();
+    if ((module == nullptr) || (module->getProcesses() == nullptr)) return nullptr;
+    for (const hldb::Process *process : *module->getProcesses()) {
+      const hldb::Initial *const initial = any_cast<hldb::Initial>(process);
+      if (initial == nullptr) continue;
+      const hldb::EventStmt *const trigger = any_cast<hldb::EventStmt>(initial->getStmt());
+      if (trigger == nullptr) continue;
+      const hldb::BitSelect *const select = trigger->getNamedEvent<hldb::BitSelect>();
+      if ((select != nullptr) && (select->getPrefix() != nullptr) && (select->getPrefix()->getName() == name)) {
+        return trigger;
+      }
+    }
+    return nullptr;
+  }
+
+  // Checks that `trigger` names element `index` of `array`, through a bit select whose prefix refers to it.
+  static void checkTriggeredElement(const hldb::EventStmt *trigger, const hldb::NamedEventArray *array,
+                                    std::string_view index) {
+    ASSERT_NE(trigger->getNamedEvent(), nullptr);
+    ASSERT_EQ(trigger->getNamedEvent()->getAnyType(), hldb::AnyType::BitSelect)
+        << "A.6.5: the triggered event is an element select of the array";
+    const hldb::BitSelect *const select = trigger->getNamedEvent<hldb::BitSelect>();
+    const hldb::Constant *const constant = select->getIndex<hldb::Constant>();
+    ASSERT_NE(constant, nullptr) << "the index is the constant written";
+    EXPECT_EQ(constant->getDecompile(), index);
+    const hldb::Any *const actual = hldb::getActual(select->getPrefix());
+    ASSERT_NE(actual, nullptr) << "'" << array->getName() << "' is not bound";
+    EXPECT_EQ(actual, static_cast<const hldb::Any *>(array));
   }
 };
 
@@ -147,6 +185,32 @@ TEST_F(EventArrayTest, LocalArrayElementRefersToModuleArray) {
   const hldb::Any *const actual = hldb::getActual(select->getPrefix());
   ASSERT_NE(actual, nullptr) << "'f' is not bound";
   EXPECT_EQ(actual, static_cast<const hldb::Any *>(array)) << "'f' refers to the array declared in m";
+}
+
+// Line 17: "-> e[1]" triggers element 1 of p::e, blocking (Sec 15.5.1).
+TEST_F(EventArrayTest, BlockingTriggerOfImportedArrayElement) {
+  const hldb::Package *const package = getPackage();
+  ASSERT_NE(package, nullptr);
+  const hldb::NamedEventArray *const array =
+      hldb::findByName<hldb::NamedEventArray>("e", package->getNamedEventArrays());
+  ASSERT_NE(array, nullptr);
+  const hldb::EventStmt *const trigger = findTrigger("e");
+  ASSERT_NE(trigger, nullptr) << "Sec 15.5.1: '-> e[1];' triggers an element of e";
+  EXPECT_TRUE(trigger->getBlocking()) << "'->' is the blocking trigger";
+  checkTriggeredElement(trigger, array, "1");
+}
+
+// Line 18: "->> f[0]" triggers element 0 of m's f, non-blocking (Sec 15.5.1).
+TEST_F(EventArrayTest, NonBlockingTriggerOfLocalArrayElement) {
+  const hldb::Module *const module = getModule();
+  ASSERT_NE(module, nullptr);
+  const hldb::NamedEventArray *const array =
+      hldb::findByName<hldb::NamedEventArray>("f", module->getNamedEventArrays());
+  ASSERT_NE(array, nullptr);
+  const hldb::EventStmt *const trigger = findTrigger("f");
+  ASSERT_NE(trigger, nullptr) << "Sec 15.5.1: '->> f[0];' triggers an element of f";
+  EXPECT_FALSE(trigger->getBlocking()) << "'->>' is the non-blocking trigger";
+  checkTriggeredElement(trigger, array, "0");
 }
 
 TEST_F(EventArrayTest, CompilesWithoutErrors) {
