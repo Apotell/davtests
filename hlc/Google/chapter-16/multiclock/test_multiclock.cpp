@@ -173,9 +173,14 @@ TEST_F(MultiClockTest, PropertyInstanceBodyIsClockedProperty) {
   expectPosedgeClk2(clocked->getClockingEvent());
   ASSERT_NE(clocked->getPropertyExpr(), nullptr);
   ASSERT_EQ(clocked->getPropertyExpr()->getAnyType(), hldb::AnyType::PropertyInst);
-  const hldb::PropertyDecl *const decl = clocked->getPropertyExpr<hldb::PropertyInst>()->getPropertyDecl();
+  const hldb::PropertyInst *const inst = clocked->getPropertyExpr<hldb::PropertyInst>();
+  const hldb::PropertyDecl *const decl = inst->getPropertyDecl();
   ASSERT_NE(decl, nullptr);
   EXPECT_EQ(decl->getName(), std::string_view("p_bc"));
+  // Sec 37.51: a property instance's disable condition is its declaration's; p_bc has none.
+  ASSERT_NE(decl->getPropertySpec(), nullptr);
+  EXPECT_EQ(decl->getPropertySpec()->getDisableCondition(), nullptr);
+  EXPECT_EQ(inst->getDisableCondition(), nullptr);
 }
 
 TEST_F(MultiClockTest, SingleDelayJoinsTwoClocks) {
