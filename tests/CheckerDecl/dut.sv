@@ -89,7 +89,7 @@ endchecker : C4_AssertionItemDecl
 //     + assertion_item -> concurrent_assertion_item ->
 //       cover_sequence_statement
 // ---------------------------------------------------------------------------
-checker C5_RestrictCoverSeq(input logic clk, input logic a, input logic b);
+checker C5_RestrictCoverSeq(input logic clk, input logic rst_n, input logic a, input logic b);
     sequence s_a_then_b;
         a ##[1:3] b;
     endsequence
@@ -97,9 +97,10 @@ checker C5_RestrictCoverSeq(input logic clk, input logic a, input logic b);
     // concurrent_assertion_statement: restrict_property_statement
     restrict property (@(posedge clk) a |-> b);
 
-    // concurrent_assertion_statement: cover_sequence_statement
+    // concurrent_assertion_statement: cover_sequence_statement, with its optional clocking event
+    // and disable iff condition
     cover_seq : cover sequence (
-        @(posedge clk) s_a_then_b
+        @(posedge clk) disable iff (!rst_n) s_a_then_b
     ) $display("C5: covered");
 endchecker : C5_RestrictCoverSeq
 
@@ -344,7 +345,7 @@ module top;
     // C4: three ports — named dot-star
     C4_AssertionItemDecl c4(.*);
 
-    // C5: three ports — named dot-star
+    // C5: four ports — named dot-star
     C5_RestrictCoverSeq c5(.*);
 
     // C6: two ports — ordered connections

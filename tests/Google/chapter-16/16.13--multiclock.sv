@@ -14,8 +14,8 @@
  limitations under the License.
 */
 
-// IEEE 1800-2023 Sec 16.13.1: differently clocked sequences may only be combined with ##1 and ##0.
-module m(input logic clk0, clk1, clk2, sig0, sig1, a, b);
+// IEEE 1800-2023 Sec 16.13: multiclocked sequences (16.13.1) and properties (16.13.2).
+module m(input logic clk0, clk1, clk2, sig0, sig1, a, b, c);
   sequence s_concat1; @(posedge clk0) sig0 ##1 @(posedge clk1) sig1; endsequence
   sequence s_concat0; @(posedge clk0) sig0 ##0 @(posedge clk1) sig1; endsequence
   sequence s_delay2; @(posedge clk1) a ##2 @(posedge clk2) b; endsequence
@@ -25,4 +25,16 @@ module m(input logic clk0, clk1, clk2, sig0, sig1, a, b);
   sequence s_same_clock; @(posedge clk1) a ##2 @(posedge clk1) b; endsequence
   property p_and; (@(posedge clk0) sig0) and (@(posedge clk1) sig1); endproperty
   A1: assert property (@(posedge clk1) a intersect @(posedge clk2) b);
+
+  // Sec 16.13.1: differently clocked sequences may only be combined with ##1 and ##0 (above).
+  // Sec 16.13.2, A.2.10: a clock may start a property operand: `@(posedge clk2) X` is a clocked
+  // sequence when X is a sequence expression, else a clocked property.
+  sequence s_ab; a ##1 b; endsequence
+  property p_bc; b |-> c; endproperty
+  P1: assert property (@(posedge clk1) a |=> @(posedge clk2) (b |-> c));
+  P2: assert property (@(posedge clk1) a |=> @(posedge clk2) not s_ab);
+  P3: assert property (@(posedge clk1) a |=> @(posedge clk2) always b);
+  P4: assert property (@(posedge clk1) a |=> @(posedge clk2) b ##1 c);
+  P5: assert property (@(posedge clk1) a |=> @(posedge clk2) (b ##1 c));
+  P6: assert property (@(posedge clk1) a |=> @(posedge clk2) p_bc);
 endmodule

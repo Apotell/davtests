@@ -151,14 +151,10 @@ TEST_F(PropertyDisableIffTest, PropertySpecHasPosedgeClockingEventAndDisableCond
   EXPECT_EQ(clockOp->getOpType(), vpiPosedgeOp);
   EXPECT_TRUE(OperandsContainNamedRef(clockOp, std::string_view("clk"))) << "the posedge operand should reference 'clk'";
 
+  // IEEE 1800-2023 Sec 37.52: vpiDisableCondition is the expression itself, not an operation over it.
   ASSERT_NE(spec->getDisableCondition(), nullptr) << "'disable iff (a)' should produce a disable condition";
-  const hldb::Operation *const op = spec->getDisableCondition<hldb::Operation>();
-  ASSERT_NE(op, nullptr);
-  EXPECT_EQ(op->getOpType(), vpiIffOp);
-  ASSERT_NE(op->getOperands(), nullptr);
-  ASSERT_EQ(op->getOperands()->size(), 1u);
-
-  const hldb::RefObj *const disableRef = any_cast<hldb::RefObj>(op->getOperands()->front());
+  ASSERT_EQ(spec->getDisableCondition()->getAnyType(), hldb::AnyType::RefObj);
+  const hldb::RefObj *const disableRef = spec->getDisableCondition<hldb::RefObj>();
   ASSERT_NE(disableRef, nullptr) << "'a' should be a plain RefObj";
   EXPECT_EQ(disableRef->getName(), std::string_view("a"));
 }

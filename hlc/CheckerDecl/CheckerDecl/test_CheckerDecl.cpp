@@ -41,6 +41,7 @@
 #include <hldb/operation.h>
 #include <hldb/property_decl.h>
 #include <hldb/property_spec.h>
+#include <hldb/ref_obj.h>
 #include <hldb/restrict.h>
 #include <hldb/sequence_decl.h>
 #include <hldb/sequence_inst.h>
@@ -283,7 +284,7 @@ TEST_F(CheckerDeclTest, C5_PortCount) {
   const hldb::CheckerDecl *const c5 = findChecker("C5_RestrictCoverSeq");
   ASSERT_NE(c5, nullptr);
   ASSERT_NE(c5->getPorts(), nullptr);
-  EXPECT_EQ(c5->getPorts()->size(), 3u);
+  EXPECT_EQ(c5->getPorts()->size(), 4u);  // clk, rst_n, a, b
 }
 
 TEST_F(CheckerDeclTest, C5_SequenceDecl) {
@@ -305,9 +306,11 @@ TEST_F(CheckerDeclTest, C5_ConcurrentAssertions) {
 
 // IEEE 1800-2023 37.50: a concurrent assertion carries its clocking event as
 // vpiClockingEvent (an expr) and its body as vpiProperty (a property inst or a
-// property spec). For 'cover sequence (@(posedge clk) s_a_then_b)' the clocking
-// event is '@(posedge clk)' and the covered sequence is the spec's property
-// expression.
+// property spec). For 'cover sequence (@(posedge clk) disable iff (!rst_n) s_a_then_b)'
+// (16.14.3, A.2.10) the clocking event is '@(posedge clk)', the covered sequence is
+// the spec's property expression, and the disable condition is the spec's
+// vpiDisableCondition (37.52): the expression '!rst_n' itself, not an operation
+// over it.
 TEST_F(CheckerDeclTest, C5_CoverSequenceClockingEventAndSequence) {
   const auto *c5 = findChecker("C5_RestrictCoverSeq");
   ASSERT_NE(c5, nullptr);
@@ -328,6 +331,16 @@ TEST_F(CheckerDeclTest, C5_CoverSequenceClockingEventAndSequence) {
   const hldb::SequenceInst *const seq = spec->getPropertyExpr<hldb::SequenceInst>();
   ASSERT_NE(seq, nullptr);
   EXPECT_EQ(seq->getName(), std::string_view("s_a_then_b"));
+
+  ASSERT_NE(spec->getDisableCondition(), nullptr);
+  ASSERT_EQ(spec->getDisableCondition()->getAnyType(), hldb::AnyType::Operation);
+  const hldb::Operation *const notOp = spec->getDisableCondition<hldb::Operation>();
+  EXPECT_EQ(notOp->getOpType(), vpiNotOp);
+  ASSERT_NE(notOp->getOperands(), nullptr);
+  ASSERT_EQ(notOp->getOperands()->size(), 1u);
+  const hldb::RefObj *const reset = any_cast<hldb::RefObj>(notOp->getOperands()->front());
+  ASSERT_NE(reset, nullptr);
+  EXPECT_EQ(reset->getName(), std::string_view("rst_n"));
 }
 
 // ============================================================================

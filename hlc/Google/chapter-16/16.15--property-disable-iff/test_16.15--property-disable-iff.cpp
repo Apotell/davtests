@@ -92,6 +92,9 @@
 //   - `assert property (prop) else $error(...);` is reachable via
 //     Scope::getConcurrentAssertions(), is an Assert, with a non-null
 //     getElseStmt().
+//   - The asserted property instance "prop" is bound to the declaration and
+//     its getDisableCondition() is the declaration's own "rst" object, still
+//     owned by the declaration's PropertySpec (Sec 37.50).
 //
 // NOT CHECKED (out of scope; every assertion below states only what IEEE
 // 1800-2023 requires -- none of it is based on reading a .log file or any
@@ -111,6 +114,7 @@
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/property_decl.h>
+#include <hldb/property_inst.h>
 #include <hldb/property_spec.h>
 #include <hldb/ref_obj.h>
 
@@ -163,15 +167,11 @@ TEST_F(PropertyDisableIffTest, PropertyPropDeclaredWithPosedgeClockingEventAndDi
   EXPECT_TRUE(OperandsContainNamedRef(clockOp, std::string_view("clk"))) << "the posedge operand should reference 'clk'";
 
   ASSERT_NE(spec->getDisableCondition(), nullptr) << "'disable iff (rst)' should produce a disable condition";
-  const hldb::Operation *const op = spec->getDisableCondition<hldb::Operation>();
-  ASSERT_NE(op, nullptr);
-  EXPECT_EQ(op->getOpType(), vpiIffOp);
-  ASSERT_NE(op->getOperands(), nullptr);
-  ASSERT_EQ(op->getOperands()->size(), 1u);
-
-  const hldb::RefObj *const disableRef = any_cast<hldb::RefObj>(op->getOperands()->front());
+  // IEEE 1800-2023 Sec 37.52: vpiDisableCondition is the expression itself, not an operation over it.
+  ASSERT_EQ(spec->getDisableCondition()->getAnyType(), hldb::AnyType::RefObj);
+  const hldb::RefObj *const disableRef = spec->getDisableCondition<hldb::RefObj>();
   ASSERT_NE(disableRef, nullptr) << "'rst' should be a plain RefObj";
-  EXPECT_EQ(disableRef->getName(), "rst");
+  EXPECT_EQ(disableRef->getName(), std::string_view("rst"));
 }
 
 TEST_F(PropertyDisableIffTest, PropertyExprIsBareReferenceToOut) {
@@ -202,6 +202,42 @@ TEST_F(PropertyDisableIffTest, AssertPropertyIsReachableAndReferencesProp) {
 
   EXPECT_NE(assertProp->getProperty(), nullptr) << "'prop' is the asserted property and must be present";
   EXPECT_NE(assertProp->getElseStmt(), nullptr) << "'else $error(...)' should produce an else-clause";
+}
+
+// IEEE 1800-2023 Sec 37.50: the assertion reaches the disable condition through its property, a
+// property instance included (vpiDisableCondition on property inst). The instance names the same
+// `disable iff (rst)` the declaration owns: the same object, still owned by the declaration.
+TEST_F(PropertyDisableIffTest, PropertyInstanceSharesTheDeclarationDisableCondition) {
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+  const hldb::PropertyDecl *const prop = hldb::findByName<hldb::PropertyDecl>("prop", top->getPropertyDecls());
+  ASSERT_NE(prop, nullptr);
+  ASSERT_NE(prop->getPropertySpec(), nullptr);
+  const hldb::Any *const declCondition = prop->getPropertySpec()->getDisableCondition();
+  ASSERT_NE(declCondition, nullptr);
+
+  ASSERT_NE(top->getConcurrentAssertions(), nullptr);
+  ASSERT_EQ(top->getConcurrentAssertions()->size(), 1u);
+  const hldb::Assert *const assertProp = any_cast<hldb::Assert>(top->getConcurrentAssertions()->front());
+  ASSERT_NE(assertProp, nullptr);
+
+  // `property_spec ::= [clocking_event] [disable iff (...)] property_expr` (A.2.10): the instance is
+  // either the asserted property itself or the property expression of a property spec around it.
+  const hldb::Any *property = assertProp->getProperty();
+  ASSERT_NE(property, nullptr);
+  if (const hldb::PropertySpec *const spec = any_cast<hldb::PropertySpec>(property)) {
+    EXPECT_EQ(spec->getDisableCondition(), nullptr) << "'assert property (prop)' writes no disable iff of its own";
+    property = spec->getPropertyExpr();
+    ASSERT_NE(property, nullptr);
+  }
+  ASSERT_EQ(property->getAnyType(), hldb::AnyType::PropertyInst);
+  const hldb::PropertyInst *const inst = any_cast<hldb::PropertyInst>(property);
+  ASSERT_NE(inst, nullptr);
+  EXPECT_EQ(inst->getName(), std::string_view("prop"));
+  EXPECT_EQ(inst->getPropertyDecl(), prop);
+
+  EXPECT_EQ(inst->getDisableCondition(), declCondition) << "the instance should name the declaration's 'rst'";
+  EXPECT_EQ(declCondition->getParent(), prop->getPropertySpec()) << "the declaration should still own 'rst'";
 }
 
 }  // namespace hlc

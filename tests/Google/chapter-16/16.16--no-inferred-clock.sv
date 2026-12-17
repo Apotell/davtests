@@ -41,3 +41,38 @@ module m_named_unclocked(input logic a, b);
   property p_noclk; a |-> b; endproperty
   A_PROP: assert property (p_noclk);
 endmodule
+
+// Where the clock of an assertion with a default clocking comes from (Sec 16.16 a, c, d; 16.14.6).
+module m_resolution(input logic clk, clk2, a, b, rst);
+  logic q1, q2;
+  clocking cb @(posedge clk);
+  endclocking
+  default clocking cb;
+  property p_own; @(posedge clk2) a |-> b; endproperty
+
+  A_OWN_DEF: assert property (p_own);
+  A_CB_EVENT: assert property (@(cb) a |-> b);
+  always @(posedge clk2) begin
+    #1 q1 <= a;
+    A_DELAY: assert property (a |-> b);
+  end
+  always @(posedge clk2 or posedge rst) begin
+    if (rst) q2 <= 1'b0;
+    A_OR: assert property (a |-> b);
+  end
+  C_SEQ: cover sequence (@(posedge clk) disable iff (rst) a ##1 b);
+endmodule
+
+// Without a default clocking, the leading clock of the instantiated declaration (Sec 16.16 b, f).
+module m_instances(input logic clk, clk2, a, b);
+  clocking cb2 @(posedge clk2);
+    property p_cb2; a ##1 b; endproperty
+  endclocking
+  property p_neg; @(negedge clk) a |-> b; endproperty
+  sequence s_pos; @(posedge clk) a ##1 b; endsequence
+  property p_not; not s_pos; endproperty
+
+  B_OWN: assert property (p_neg);
+  B_MEMBER: assert property (cb2.p_cb2);
+  B_SEQ: assert property (p_not);
+endmodule

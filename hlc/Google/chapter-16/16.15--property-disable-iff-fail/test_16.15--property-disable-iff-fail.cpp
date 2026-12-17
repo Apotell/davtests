@@ -169,15 +169,10 @@ TEST_F(PropertyDisableIffFailTest, PropertyPropDeclaredWithPosedgeClockingEventA
   EXPECT_TRUE(OperandsContainNamedRef(clockOp, std::string_view("clk"))) << "the posedge operand should reference 'clk'";
 
   ASSERT_NE(spec->getDisableCondition(), nullptr) << "'disable iff (~rst)' should produce a disable condition";
-  const hldb::Operation *const iffOp = spec->getDisableCondition<hldb::Operation>();
-  ASSERT_NE(iffOp, nullptr) << "'~rst' should be an Operation, not a bare RefObj (unlike the passing file's "
-                                "'disable iff (rst)')";
-
-  EXPECT_EQ(iffOp->getOpType(), vpiIffOp);
-  ASSERT_NE(iffOp->getOperands(), nullptr);
-  ASSERT_EQ(iffOp->getOperands()->size(), 1u);
-
-  const hldb::Operation *const negOp = any_cast<hldb::Operation>(iffOp->getOperands()->front());
+  // IEEE 1800-2023 Sec 37.52: vpiDisableCondition is the expression itself, not an operation over it.
+  ASSERT_EQ(spec->getDisableCondition()->getAnyType(), hldb::AnyType::Operation)
+      << "'~rst' should be an Operation, not a bare RefObj (unlike the passing file's 'disable iff (rst)')";
+  const hldb::Operation *const negOp = spec->getDisableCondition<hldb::Operation>();
   EXPECT_EQ(negOp->getOpType(), vpiBitNegOp) << "'~' should be vpiBitNegOp";
   ASSERT_NE(negOp->getOperands(), nullptr);
   ASSERT_EQ(negOp->getOperands()->size(), 1u) << "'~' is unary";
