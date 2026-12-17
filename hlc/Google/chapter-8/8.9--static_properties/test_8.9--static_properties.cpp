@@ -319,6 +319,8 @@ TEST_F(ClassStaticPropertiesTest, PropertySAllocationIsStatic) {
   EXPECT_FALSE(s->getAutomatic()) << "8.9: 'static int s' should NOT have per-object (automatic) allocation "
                                      "(see RESOLVED QUESTION note above -- this passing only confirms "
                                      "'static' is recognized if the paired non-static check also passes)";
+  EXPECT_EQ(s->getAllocScheme(), vpiOtherScheme)
+      << "37.3.7: a static object is vpiOtherScheme; a non-static class property is vpiDynamicScheme";
 }
 
 // --- vars "test_obj0" / "test_obj1" ---------------------------------------------

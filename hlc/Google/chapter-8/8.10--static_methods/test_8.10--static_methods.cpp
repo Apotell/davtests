@@ -99,20 +99,12 @@
 // below asserts the same "false" result for this file's static property,
 // consistent with that resolution.
 //
-// METHOD "STATIC"-NESS: NOT ASSERTED. Unlike properties, no accessor on
-// TaskFunc/Function in this HLDB model could be confidently grounded as
-// reflecting whether a class METHOD is "static"-qualified (i.e., callable
-// without an object handle, per 8.10). TaskFunc::getAutomatic() is NOT
-// used for this: per IEEE 1800-2017 13.4.2, "automatic" on a task/function
-// governs whether its OWN LOCAL variables get fresh per-call storage
-// (reentrancy) -- an entirely different axis from whether the method
-// itself needs an implicit "this" (8.10). Conflating the two would repeat
-// the same mistake already walked back for the IODecl-as-named-argument
-// claim in chapter-8/8.8--typed_constructor_param/test_8.8--typed_constructor_param.cpp.
-// TaskFunc::getAccessType() is also a candidate by name, but its value
-// space is undocumented anywhere in this codebase and no other test in
-// this suite has grounded it against a known-good case, so it is left
-// untested here rather than guessed at.
+// METHOD "STATIC"-NESS: TaskFunc::getStaticMethod() (vpiStaticMethod, an
+// HLDB extension) reflects the static method_qualifier (8.10).
+// TaskFunc::getAutomatic() is a different axis: it is the lifetime of the
+// method's own variables (13.4.2), and a class method's lifetime is
+// automatic (8.6) whether or not the method is static.
+// NextIdFunctionIsStaticMethod below checks both.
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
@@ -315,6 +307,7 @@ TEST_F(ClassStaticMethodsTest, PropertyIdAllocationIsStatic) {
   const hldb::Variable *const id = getPropertyId();
   ASSERT_NE(id, nullptr);
   EXPECT_FALSE(id->getAutomatic()) << "8.9: 'static int id' should NOT have per-object (automatic) allocation";
+  EXPECT_EQ(id->getAllocScheme(), vpiOtherScheme) << "37.3.7: a static object is vpiOtherScheme";
 }
 
 TEST_F(ClassStaticMethodsTest, ClassHasOneMethodNextId) {
@@ -332,6 +325,13 @@ TEST_F(ClassStaticMethodsTest, NextIdFunctionIsRecognizedAsClassMethod) {
   ASSERT_NE(fn, nullptr);
   EXPECT_TRUE(fn->getMethod()) << "8.10: 'next_id' is declared directly inside the class body and should be "
                                   "flagged as a class method (see KNOWN COMPILER BUG #4 above)";
+}
+
+TEST_F(ClassStaticMethodsTest, NextIdFunctionIsStaticMethod) {
+  const hldb::Function *const fn = getNextIdFunction();
+  ASSERT_NE(fn, nullptr);
+  EXPECT_TRUE(fn->getStaticMethod()) << "8.10: 'static function int next_id()' is a static method";
+  EXPECT_TRUE(fn->getAutomatic()) << "8.6, 8.10: a static method still has automatic lifetime";
 }
 
 TEST_F(ClassStaticMethodsTest, NextIdFunctionIsPublicByDefault) {

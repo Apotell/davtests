@@ -87,12 +87,11 @@ TEST_F(Chapter8ErrorRulesTest, Row201_NonStaticAccessFromStaticMethodIsRejected)
   // directly access static class properties or call static methods of the same
   // class. Access to non-static members or to the special this handle within
   // the body of a static method is illegal and results in a compiler error."
-  // Two violations in r201_c: the bare property on line 32, this on line 33.
-  GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 8.10 makes a reference to a non-static "
-                  "class property, and any use of 'this', illegal inside a static method";
+  // Two violations in r201_c: the bare property on line 32, this on line 33 (reported on the this
+  // handle itself, which is what makes this.nonstat illegal).
   EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "nonstat", 32, 5), nullptr)
       << "a static method cannot access a non-static property (IEEE 1800-2023 8.10)";
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "nonstat", 33, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "this", 33, 5), nullptr)
       << "'this' is not available inside a static method (IEEE 1800-2023 8.10)";
 }
 
