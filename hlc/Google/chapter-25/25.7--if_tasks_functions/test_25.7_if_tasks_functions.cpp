@@ -28,9 +28,6 @@
 //   - CHK4: gen's 'assign r = g.inc(8'd4)' calls inc through a generic port (checked by name)
 //   - Connections: u_drv.b and u_gen.g are connected to b
 //   - No errors: the whole file is legal
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - CompilesWithoutErrors: HLC reports a 'Null Actual' error (DV8504) for the legal call g.inc(...) through the
-//     generic interface port g, which it cannot resolve without elaboration.
 // Not checked:
 //   - What g.inc binds to: g is a generic port, so its interface is known only per instance after
 //     elaboration
@@ -309,11 +306,10 @@ TEST_F(IfTasksFunctionsTest, CallThroughGenericPort) {
   EXPECT_EQ(getBoundName(getHighConn(getInst(top, "u_gen"), "g")), std::string_view("b"));
 }
 
-// The file is legal SystemVerilog, so compilation must not report any error.
+// The file is legal SystemVerilog, so compilation must not report any error. That includes g.inc(...)
+// (IEEE 1800-2023 Sec 25.3.3, 25.7): g is a generic interface port, so the called subroutine depends on the
+// connected interface and is resolved only by elaboration.
 TEST_F(IfTasksFunctionsTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.3.3, 25.7: g.inc(...) is legal; g is a generic interface port, so the"
-                  " called subroutine depends on the connected interface and can only be resolved by elaboration."
-                  " HLC reports a 'Null Actual' error (DV8504) for the call.";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0);
 }

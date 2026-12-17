@@ -31,8 +31,6 @@
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
 //   - ExternAccessTypes: HLC leaves the access type of the extern forkjoin task countTargets and the extern
 //     task Ping unset.
-//   - CompilesWithoutErrors: HLC reports a 'Null Actual' error (DV8504) for the legal call b.countTargets() through
-//     the generic interface port b, which it cannot resolve without elaboration.
 // Not checked:
 //   - Run-time fork/join behavior of the call
 //
@@ -306,11 +304,10 @@ TEST_F(MpExternForkjoinTest, Connections) {
   }
 }
 
-// The file is legal SystemVerilog, so compilation must not report any error.
+// The file is legal SystemVerilog, so compilation must not report any error. That includes b.countTargets()
+// (IEEE 1800-2023 Sec 25.7, 25.7.4): b is a generic interface port, so the called task depends on the
+// connected modport and is resolved only by elaboration.
 TEST_F(MpExternForkjoinTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 25.7, 25.7.4: b.countTargets() is legal; b is a generic interface port, so"
-                  " the called task depends on the connected modport and can only be resolved by elaboration. HLC"
-                  " reports a 'Null Actual' error (DV8504) for the call.";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0);
 }

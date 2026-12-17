@@ -69,9 +69,8 @@ class IfTaskGenericPortTest : public Test {
 };
 
 TEST_F(IfTaskGenericPortTest, CompilerReportsZeroErrors) {
-  GTEST_SKIP() << "HLC reports 'Null Actual' errors on the calls 'a.targetRead;' and 'b.initiatorRead(raddr);' "
-                  "made through generic interface ports; these calls are legal per IEEE 1800-2023 Sec 25.7.1. "
-                  "Fix pending.";
+  // The calls 'a.targetRead;' and 'b.initiatorRead(raddr);' made through generic interface ports are legal
+  // (IEEE 1800-2023 Sec 25.7.1); their callee is known only from the connection (Sec 25.3.3).
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
