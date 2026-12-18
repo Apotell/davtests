@@ -22,6 +22,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -124,6 +125,13 @@ TEST_F(CrossFileUnitItemsFileUnitTest, ClassIsNotVisible) {
   const hldb::ClassTypespec *const ts = any_cast<hldb::ClassTypespec>(h->getTypespec()->getActual());
   if (ts == nullptr) return;
   EXPECT_EQ(ts->getClassDefn(), nullptr) << "3.12.1: C is in another unit";
+}
+
+TEST_F(CrossFileUnitItemsFileUnitTest, ReportsUnsupportedTypespec) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("C"), 22, 3), nullptr)
+      << "C at use_unit_items.sv:22";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("ck"), 23, 3), nullptr)
+      << "ck at use_unit_items.sv:23";
 }
 
 }  // namespace hlc

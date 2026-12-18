@@ -374,6 +374,11 @@ TEST_F(Chapter18ErrorRulesTest, StaticInitializerNeedsExplicitLifetime) {
   EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "r659_a", 185, 13), nullptr);
 }
 
+TEST_F(Chapter18ErrorRulesTest, ReportsCompUsedBeforeDeclared) {
+  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("r616_C"), 44, 12), nullptr)
+      << "r616_C at 18--error_rules.sv:44";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

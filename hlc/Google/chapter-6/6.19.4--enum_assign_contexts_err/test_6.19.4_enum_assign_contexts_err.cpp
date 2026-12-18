@@ -147,6 +147,11 @@ TEST_F(EnumAssignContextsErrTest, ArgumentsOfAnotherEnum) {
       << "6.19.4: the e2_t output y copied to the e1_t variable r needs a cast";
 }
 
+TEST_F(EnumAssignContextsErrTest, ReportsCompIncompatibleTypes) {
+  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, std::string_view("s.f"), 69, 5), nullptr)
+      << "s.f at 6.19.4--enum_assign_contexts_err.sv:69";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

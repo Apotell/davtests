@@ -56,6 +56,16 @@ TEST_F(SimpleClass1Test, DiscardedReturnValuesAreReported) {
   EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "foo", 112, 3), nullptr);
   EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "get_current_item", 113, 3), nullptr);
 }
+
+TEST_F(SimpleClass1Test, ReportsCompMultiplyDefinedDesignUnit) {
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("uvm_pkg")), nullptr)
+      << "uvm_pkg, reported without a position";
+}
+
+TEST_F(SimpleClass1Test, ReportsCompUsedBeforeDeclared) {
+  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("c1"), 83, 3), nullptr) << "c1 at top.v:83";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

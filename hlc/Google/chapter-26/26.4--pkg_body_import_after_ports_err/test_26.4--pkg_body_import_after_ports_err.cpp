@@ -23,6 +23,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -62,6 +63,11 @@ TEST_F(PkgBodyImportAfterPortsErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
+}
+
+TEST_F(PkgBodyImportAfterPortsErrTest, ReportsUnsupportedTypespec) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("byte_t"), 28, 17), nullptr)
+      << "byte_t at 26.4--pkg_body_import_after_ports_err.sv:28";
 }
 
 }  // namespace hlc

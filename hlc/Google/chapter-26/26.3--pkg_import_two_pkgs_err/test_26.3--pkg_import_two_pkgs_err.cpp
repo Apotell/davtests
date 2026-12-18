@@ -20,6 +20,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -59,6 +60,11 @@ TEST_F(PkgImportTwoPkgsErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
+}
+
+TEST_F(PkgImportTwoPkgsErrTest, ReportsCompImportFromTwoPackages) {
+  EXPECT_NE(findEvent(EventType::CompImportFromTwoPackages, std::string_view("c"), 34, 10), nullptr)
+      << "c at 26.3--pkg_import_two_pkgs_err.sv:34";
 }
 
 }  // namespace hlc

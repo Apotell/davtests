@@ -68,6 +68,11 @@ TEST_F(PkgStdAddDeclErrTest, RedeclaredStdPackageIsReported) {
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedPackage, "std"), nullptr);
 }
 
+TEST_F(PkgStdAddDeclErrTest, ReportsCompMultiplyDefinedDesignUnit) {
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("std")), nullptr)
+      << "std, reported without a position";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

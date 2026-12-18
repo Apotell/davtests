@@ -88,6 +88,11 @@ TEST_F(Chapter29ErrorRulesTest, Row995_TwoEdgesInOneUdpTableRowAreRejected) {
       << "the table row with two edges is reported as an illegal table entry (IEEE 1800-2023 29.3.4)";
 }
 
+TEST_F(Chapter29ErrorRulesTest, ReportsCompIllegalUdpTable) {
+  EXPECT_NE(findEvent(EventType::CompIllegalUdpTable, std::string_view("(10) : 0 : 1"), 40, 10), nullptr)
+      << "(10) : 0 : 1 at 29--error_rules.sv:40";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -250,6 +250,11 @@ TEST_F(MaskNegTest, OverrideValueIsBitwiseNegationOfTwoBitHexZero) {
   EXPECT_EQ(c->getDecompile(), "2'h0");
 }
 
+TEST_F(MaskNegTest, ReportsCompParameterNoDefault) {
+  EXPECT_NE(findEvent(EventType::CompParameterNoDefault, std::string_view("RESVAL"), 2, 26), nullptr)
+      << "RESVAL at dut.sv:2";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {
