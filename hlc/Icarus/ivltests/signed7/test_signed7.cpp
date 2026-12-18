@@ -36,6 +36,14 @@ TEST_F(Signed7Test, WarnsOnSignedUnsignedConnections) {
   EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, "val_ws", 29, 19), nullptr);
 }
 
+TEST_F(Signed7Test, DoesNotReportSignedUnsignedPortConn) {
+  GTEST_SKIP() << "Known HLC defect, the reported positions are arguments of $display, not port connections";
+  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("val_ws"), 41, 41), nullptr)
+      << "val_ws at signed7.v:41";
+  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("val_ws"), 49, 45), nullptr)
+      << "val_ws at signed7.v:49";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -41,6 +41,11 @@ TEST_F(UnitClassTest, OtherItemsDeclaredTwiceAreReported) {
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedInnerClass, "B", 19, 4), nullptr);
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedCovergroup, "memory", 35, 1), nullptr);
 }
+
+TEST_F(UnitClassTest, ReportsUnsupportedTypespec) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("DD"), 24, 4), nullptr) << "DD at top.v:24";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

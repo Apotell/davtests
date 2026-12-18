@@ -32,6 +32,7 @@
 // to the design since /dev/null is empty.
 
 #include <hlc/Common/Session.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -103,6 +104,13 @@ TEST_F(CompilerDirectivesInclude, IncludedFileHasNoNets) {
   ASSERT_NE(inc, nullptr);
   // An empty include contributes no macro definitions.
   EXPECT_TRUE(!inc->getPreprocMacroDefinitions() || inc->getPreprocMacroDefinitions()->empty());
+}
+
+TEST_F(CompilerDirectivesInclude, ReportsPpCannotOpenIncludeFilePending) {
+  GTEST_SKIP()
+      << "whether the absolute path /dev/null can be opened depends on the host system, not on the source (Sec 22.4)";
+  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("/dev/null"), 16, 1), nullptr)
+      << "/dev/null at 5.6.4--compiler-directives-include.sv:16";
 }
 
 }  // namespace hlc

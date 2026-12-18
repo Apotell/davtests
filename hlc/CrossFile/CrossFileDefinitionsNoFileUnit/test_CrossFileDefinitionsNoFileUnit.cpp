@@ -27,6 +27,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -156,6 +157,13 @@ TEST_F(CrossFileDefinitionsNoFileUnitTest, ProgramInstance) {
   const hldb::ProgramTypespec *const ts = any_cast<hldb::ProgramTypespec>(getInstTypespec(getInst("u_prg")));
   ASSERT_NE(ts, nullptr) << "u_prg is a program instance";
   EXPECT_EQ(ts->getProgram(), hldb::findByDefName<hldb::Program>("prg", m_design->getAllPrograms()));
+}
+
+TEST_F(CrossFileDefinitionsNoFileUnitTest, DoesNotReportCompProgramObsoleteUsage) {
+  GTEST_SKIP() << "Known HLC defect, the standard does not deprecate programs (Clause 24, Annex C); the event is a "
+                  "style opinion, not a rule of the standard";
+  EXPECT_EQ(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("prg"), 35, 9), nullptr)
+      << "prg at definitions.sv:35";
 }
 
 }  // namespace hlc

@@ -98,8 +98,9 @@
 //     change whenever the fixture is reformatted, so none is asserted.
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventDefinition.h>
+#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
 
@@ -141,8 +142,7 @@ class ParamNoDefaultTest : public Test {
   bool reportsErrorNaming(std::string_view symbol, bool allowSyntax) {
     for (const EventDefinition &entry : getEventTable()) {
       const EventSeverity severity = entry.m_severity;
-      const bool accepted =
-          (severity == EventSeverity::Error) || (allowSyntax && (severity == EventSeverity::Syntax));
+      const bool accepted = (severity == EventSeverity::Error) || (allowSyntax && (severity == EventSeverity::Syntax));
       if (accepted && (findEvent(entry.m_type, symbol) != nullptr)) return true;
     }
     return false;
@@ -344,6 +344,10 @@ TEST_F(ParamNoDefaultTest, UnknownMemberKeyBIsAnError) {
 TEST_F(ParamNoDefaultTest, NoFatalDiagnostic) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_EQ(m_session->getEventListener()->getStats().m_fatals, 0);
+}
+
+TEST_F(ParamNoDefaultTest, ReportsCompParameterNoDefault) {
+  EXPECT_NE(findEvent(EventType::CompParameterNoDefault, std::string_view("A"), 2, 26), nullptr) << "A at dut.sv:2";
 }
 
 }  // namespace hlc

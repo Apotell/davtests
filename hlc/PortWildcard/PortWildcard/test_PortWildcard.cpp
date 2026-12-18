@@ -235,6 +235,13 @@ TEST_F(PortWildcardTest, PortDeclarationOutsidePortListIsReported) {
       << "23.2.2.1: rst_l is declared as a port but is not in the list of ports of dut";
 }
 
+TEST_F(PortWildcardTest, DoesNotReportCompImplicitPortConnectionUndeclared) {
+  GTEST_SKIP() << "Known HLC defect, rst_l is declared by 'input logic rst_l;' (line 16) before the instance; HLC "
+                  "rejects that declaration and then reports the .* connection";
+  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("rst_l"), 17, 30), nullptr)
+      << "rst_l at dut.sv:17";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

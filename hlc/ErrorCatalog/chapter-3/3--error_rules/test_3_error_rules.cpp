@@ -246,6 +246,13 @@ TEST_F(Chapter3ErrorRulesTest, Row6_DuplicatePackageNameCollides) {
       << "IEEE 1800-2023 3.13(a): package names share one name space; r6_p is declared twice";
 }
 
+TEST_F(Chapter3ErrorRulesTest, ReportsCompUsedBeforeDeclared) {
+  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("r4_b"), 23, 11), nullptr)
+      << "r4_b at 3--error_rules.sv:23";
+  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("r4_b"), 24, 18), nullptr)
+      << "r4_b at 3--error_rules.sv:24";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

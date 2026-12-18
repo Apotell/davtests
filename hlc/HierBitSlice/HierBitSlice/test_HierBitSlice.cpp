@@ -329,6 +329,13 @@ TEST_F(HierBitSliceTest, UnresolvedNamesAreReported) {
       << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
 }
 
+TEST_F(HierBitSliceTest, ReportsCompUsedBeforeDeclared) {
+  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("scalar_t"), 9, 5), nullptr)
+      << "scalar_t at dut.sv:9";
+  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("scalar_t"), 35, 5), nullptr)
+      << "scalar_t at dut.sv:35";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

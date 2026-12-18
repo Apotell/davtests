@@ -231,6 +231,13 @@ TEST_F(Chapter11ErrorRulesTest, Row375_LetDeclaredInAClassBodyIsRejected) {
       << "a let may not be declared in a class body (IEEE 1800-2023 11.12)";
 }
 
+TEST_F(Chapter11ErrorRulesTest, DoesNotReportUnsupportedTypespec) {
+  GTEST_SKIP() << "Known HLC defect, a let declaration is not a legal class_item (A.1.9); HLC reports its name f as an "
+                  "unknown type instead";
+  EXPECT_EQ(findEvent(EventType::UnsupportedTypespec, std::string_view("f"), 115, 7), nullptr)
+      << "f at 11--error_rules.sv:115";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

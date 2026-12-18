@@ -272,6 +272,13 @@ TEST_F(IfElseGenTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
+TEST_F(IfElseGenTest, DoesNotReportUnsupportedTypespec) {
+  GTEST_SKIP() << "Known HLC defect, BAD1 and BAD2 are only in generate blocks that are not selected, and only a "
+                  "selected block is elaborated (Sec 27.5)";
+  EXPECT_EQ(findEvent(EventType::UnsupportedTypespec, std::string_view("BAD1"), 12, 3), nullptr) << "BAD1 at dut.sv:12";
+  EXPECT_EQ(findEvent(EventType::UnsupportedTypespec, std::string_view("BAD2"), 20, 3), nullptr) << "BAD2 at dut.sv:20";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

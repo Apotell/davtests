@@ -374,6 +374,18 @@ TEST_F(Chapter18ErrorRulesTest, StaticInitializerNeedsExplicitLifetime) {
   EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "r659_a", 185, 13), nullptr);
 }
 
+TEST_F(Chapter18ErrorRulesTest, DoesNotReportCompMultiplyDefinedVariable) {
+  GTEST_SKIP() << "Known HLC defect, the loop variable of a foreach is an identifier, so r637_f() is illegal there "
+                  "(Sec 12.7.3); HLC reports r637_A as multiply defined instead";
+  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedVariable, std::string_view("r637_A"), 105, 52), nullptr)
+      << "r637_A at 18--error_rules.sv:105";
+}
+
+TEST_F(Chapter18ErrorRulesTest, ReportsCompUsedBeforeDeclared) {
+  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("r616_C"), 44, 12), nullptr)
+      << "r616_C at 18--error_rules.sv:44";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

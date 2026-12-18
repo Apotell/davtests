@@ -43,6 +43,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -378,6 +379,21 @@ TEST_F(IODataTypesTest, TwoStateInputNetsAreErrors) {
   for (const std::pair<const char *, uint32_t> &d : decls) {
     EXPECT_TRUE(errorOnLine(d.second)) << d.first << " (line " << d.second << ") is a 2-state wire";
   }
+}
+
+TEST_F(IODataTypesTest, ReportsCompPortDeclarationNotInPortList) {
+  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("a"), 2, 11), nullptr)
+      << "a at dut.sv:2";
+  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("b"), 3, 12), nullptr)
+      << "b at dut.sv:3";
+  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("c"), 4, 16), nullptr)
+      << "c at dut.sv:4";
+  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("d"), 5, 15), nullptr)
+      << "d at dut.sv:5";
+  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("e"), 6, 15), nullptr)
+      << "e at dut.sv:6";
+  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("f"), 7, 23), nullptr)
+      << "f at dut.sv:7";
 }
 
 }  // namespace hlc

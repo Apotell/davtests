@@ -23,6 +23,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -75,6 +76,11 @@ TEST_F(PkgExplicitLocalDeclErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
+}
+
+TEST_F(PkgExplicitLocalDeclErrTest, ReportsCompImportConflict) {
+  EXPECT_NE(findEvent(EventType::CompImportConflict, std::string_view("c"), 34, 10), nullptr)
+      << "c at 26.5--pkg_explicit_local_decl_err.sv:34";
 }
 
 }  // namespace hlc

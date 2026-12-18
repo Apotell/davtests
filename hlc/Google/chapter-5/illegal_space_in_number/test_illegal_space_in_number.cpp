@@ -44,6 +44,15 @@ TEST_F(IllegalSpaceInNumberTest, ReportsSpaceAfterSignedMarker) {
   EXPECT_NE(findEvent(EventType::PaIllegalSpaceInNumber, "8's hFF", 25, 15), nullptr) << "space between s and h";
 }
 
+TEST_F(IllegalSpaceInNumberTest, DoesNotReportUnsupportedTypespec) {
+  GTEST_SKIP() << "Known HLC defect, no white space is allowed between the apostrophe, the s and the base letter of a "
+                  "based number (Sec 5.7.1); HLC reports the base letter as an unknown type instead";
+  EXPECT_EQ(findEvent(EventType::UnsupportedTypespec, std::string_view("h"), 24, 18), nullptr)
+      << "h at 5.7.1--illegal-space-in-number.sv:24";
+  EXPECT_EQ(findEvent(EventType::UnsupportedTypespec, std::string_view("s"), 25, 16), nullptr)
+      << "s at 5.7.1--illegal-space-in-number.sv:25";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

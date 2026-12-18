@@ -37,6 +37,13 @@ TEST_F(EncodingUtf16SourceTest, ReportsPpCannotReadFileContent) {
       << "a UTF-16 source file cannot be read: only UTF-8 is supported";
 }
 
+TEST_F(EncodingUtf16SourceTest, DoesNotReportUnsupportedTypespec) {
+  GTEST_SKIP() << "Known HLC defect, the file cannot be read as source text (reported), so the names HLC finds in its "
+                  "bytes are not declarations of the source";
+  EXPECT_EQ(findEvent(EventType::UnsupportedTypespec, std::string_view("o"), 1, 19), nullptr)
+      << "o at utf16_source.sv:1";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

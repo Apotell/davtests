@@ -22,6 +22,7 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -61,6 +62,11 @@ TEST_F(PkgHeaderImportConflictErrTest, CompilerReportsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
+}
+
+TEST_F(PkgHeaderImportConflictErrTest, ReportsCompImportConflict) {
+  EXPECT_NE(findEvent(EventType::CompImportConflict, std::string_view("c"), 28, 17), nullptr)
+      << "c at 26.4--pkg_header_import_conflict_err.sv:28";
 }
 
 }  // namespace hlc

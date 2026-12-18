@@ -53,6 +53,15 @@ TEST_F(CrossFileUnitItemsUsedEarlyTest, UnitPrefixDoesNotReachLaterItems) {
       << "3.12.1: $unit adds no special forward referencing";
 }
 
+TEST_F(CrossFileUnitItemsUsedEarlyTest, ReportsCompForwardReferenceInCompilationUnit) {
+  EXPECT_NE(findEvent(EventType::CompForwardReferenceInCompilationUnit, std::string_view("b"), 29, 11), nullptr)
+      << "b at use_late_items.sv:29";
+  EXPECT_NE(findEvent(EventType::CompForwardReferenceInCompilationUnit, std::string_view("b"), 30, 18), nullptr)
+      << "b at use_late_items.sv:30";
+  EXPECT_NE(findEvent(EventType::CompForwardReferenceInCompilationUnit, std::string_view("late_b"), 24, 14), nullptr)
+      << "late_b at use_late_items.sv:24";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {
