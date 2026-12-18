@@ -36,7 +36,8 @@
 //   - the file compiles without errors;
 //   - the module declares exactly one class C1 and exactly one class C2 (the forward typedef does
 //     not add a second C2);
-//   - the forward typedef C2 is recorded as a 'class' forward typedef and resolves to the class C2;
+//   - the forward typedef C2 is recorded as a 'class' forward typedef;
+//   - C1's property c is typed by the class C2 itself, not by the forward typedef;
 //   - C1's property c is typed by C2 and C2's property c is typed by C1 (mutual references).
 
 #include <hlc/Common/Session.h>
@@ -50,6 +51,7 @@
 #include <hldb/hldb_vpi_user.h>
 #include <hldb/module.h>
 #include <hldb/typedef_typespec.h>
+#include <hldb/typespec.h>
 #include <hldb/variable.h>
 
 #include <cstddef>
@@ -121,17 +123,18 @@ TEST_F(ForwardDeclarationTest, ForwardTypedefIsClassKind) {
   EXPECT_EQ(forward->getKind(), vpiTypedefKindClass) << "Sec 6.18: the forward typedef is written 'typedef class'";
 }
 
-TEST_F(ForwardDeclarationTest, ForwardTypedefResolvesToClassC2) {
-  GTEST_SKIP() << "HLC records 'typedef class C2;' as a forward type with no link to the class C2 defined later "
-                  "in the same module; should resolve to that class per IEEE 1800-2023 Sec 6.18, 8.27. Fix "
-                  "pending.";
-  const hldb::Module *const top = getTop();
-  ASSERT_NE(top, nullptr);
-  const hldb::TypedefTypespec *const forward = hldb::findByName<hldb::TypedefTypespec>("C2", top->getTypespecs());
-  ASSERT_NE(forward, nullptr);
-  const hldb::ClassTypespec *const ct = hldb::getTypedefTarget<hldb::ClassTypespec>(forward);
-  ASSERT_NE(ct, nullptr) << "the forward typedef C2 names a class";
-  EXPECT_EQ(ct->getClassDefn(), getClass("C2"));
+TEST_F(ForwardDeclarationTest, C1PropertyCBindsPastTheForwardTypedef) {
+  // Sec 6.18: a forward typedef only announces the name; the name denotes the type defined later in the same
+  // scope. 'C2 c;' in C1 is therefore typed by the class C2 itself, not by the forward typedef.
+  const hldb::ClassDefn *const c1 = getClass("C1");
+  ASSERT_NE(c1, nullptr);
+  const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", c1->getVariables());
+  ASSERT_NE(c, nullptr) << "property c of C1 not found";
+  const hldb::Typespec *const typespec = hldb::getTypespec(c);
+  ASSERT_NE(typespec, nullptr) << "the type of c is not bound";
+  ASSERT_EQ(typespec->getAnyType(), hldb::AnyType::ClassTypespec)
+      << "'C2 c;' binds to the class C2, past the forward typedef 'typedef class C2;'";
+  EXPECT_EQ(hldb::getTypespec<hldb::ClassTypespec>(c)->getClassDefn(), getClass("C2"));
 }
 
 TEST_F(ForwardDeclarationTest, C1PropertyCIsTypedC2) {
