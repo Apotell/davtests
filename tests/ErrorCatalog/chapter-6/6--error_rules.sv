@@ -328,3 +328,44 @@ module r20b_m;
   interface class r20b_i; typedef logic [3:0] T; endclass
   r20b_c::T r20b_y;                                      // legal - r20b_c is defined above
 endmodule
+
+// catalog row 12 (continued) | 6.7.1, 6.11.2, 6.19, 7.2.1, 7.3.1 | COMP
+// A valid net data type is 4-state integral, or a fixed-size unpacked array,
+// struct or union whose every element is valid. The rule follows typedefs,
+// enum base types and aggregate members.
+module r12b_m;
+  typedef struct packed { bit a; bit [2:0] b; } r12b_p2_t;
+  typedef struct packed { bit a; logic [2:0] b; } r12b_p4_t;
+  typedef union packed { bit [3:0] a; logic [3:0] b; } r12b_u4_t;
+  typedef struct { logic a; int b; } r12b_ubad_t;
+  typedef struct { logic a; logic [3:0] b; } r12b_uok_t;
+  typedef enum {R12B_A, R12B_B} r12b_eint_t;
+  typedef enum logic [1:0] {R12B_C, R12B_D} r12b_elog_t;
+  typedef int r12b_int_t;
+  typedef logic [3:0] r12b_nib_t;
+  nettype real r12b_rnet;
+  wire byte r12b_byte;              // illegal - 2-state
+  wire shortint r12b_shortint;      // illegal - 2-state
+  wire int r12b_int;                // illegal - 2-state
+  wire longint r12b_longint;        // illegal - 2-state
+  wire realtime r12b_realtime;      // illegal - not integral
+  wire string r12b_string;          // illegal - not integral
+  wire r12b_p2_t r12b_p2;           // illegal - packed struct of 2-state members only
+  wire r12b_ubad_t r12b_ubad;       // illegal - unpacked struct with an int member
+  wire r12b_eint_t r12b_eint;       // illegal - enum with the default int base type
+  wire r12b_int_t r12b_tint;        // illegal - typedef of int
+  wire int r12b_aint [4];           // illegal - array of int
+  wire integer r12b_integer;        // legal - 4-state
+  wire time r12b_time;              // legal - 4-state
+  wire r12b_p4_t r12b_p4;           // legal - packed struct with a logic member
+  wire r12b_u4_t r12b_u4;           // legal - packed union with a logic member
+  wire r12b_uok_t r12b_uok;         // legal - unpacked struct of logic members
+  wire r12b_elog_t r12b_elog;       // legal - enum with a logic base type
+  wire r12b_nib_t r12b_tnib;        // legal - typedef of logic [3:0]
+  wire logic [3:0] r12b_alog [2];   // legal - fixed-size array of logic [3:0]
+  r12b_rnet r12b_rn;                // legal - user-defined nettype, rules of 6.6.7
+endmodule
+
+// An input port declared with only a data type is a net (23.2.2.3).
+module r12b_port_m(input bit r12b_in, input logic r12b_in_ok);
+endmodule

@@ -53,6 +53,10 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/SourceCompile/Compiler.h>
 #include <hlc/Tests/Test.h>
+#include <hldb/Utils.h>
+#include <hldb/design.h>
+#include <hldb/module.h>
+#include <hldb/net.h>
 
 namespace hlc {
 
@@ -115,10 +119,6 @@ TEST_F(Chapter6ErrorRulesTest, Row11_InterconnectNetCannotBeAssignedOrRead) {
 
 TEST_F(Chapter6ErrorRulesTest, Row12_NetWithTwoStateOrRealDataTypeIsRejected) {
   // catalog row 12 | 6.7.1 | COMP
-  // HLC reports this by checking every Net whose typespec resolves
-  // directly (not through a nettype TypedefTypespec wrapper -- that path is
-  // deliberately excluded so user-defined nettype nets are never
-  // false-positived here) to a 2-state integral or real/shortreal typespec.
   // Both 'wire bit r12_b' and 'wire real r12_r' are rejected.
   EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12_r"), nullptr)
       << "real is not a valid data type for a built-in-nettype net (IEEE 1800-2023 6.7.1)";
@@ -127,6 +127,52 @@ TEST_F(Chapter6ErrorRulesTest, Row12_NetWithTwoStateOrRealDataTypeIsRejected) {
   // `bit` is a 2-state type, so `wire bit r12_b` (line 55) is not a valid net.
   EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12_b", 55, 12), nullptr)
       << "bit is a 2-state type, not a valid data type for a built-in-nettype net (IEEE 1800-2023 6.7.1)";
+}
+
+TEST_F(Chapter6ErrorRulesTest, Row12_NetDataTypeRuleFollowsTypedefsEnumsAndAggregates) {
+  // catalog row 12 | 6.7.1 | COMP
+  // Module r12b_m. 6.7.1 (p.103): a valid net data type is "a) A 4-state integral type, including,
+  // for example, a packed array or packed structure" or "b) A fixed-size unpacked array or unpacked
+  // structure or union, where each element has a valid data type for a net". 6.11.2: logic, reg,
+  // integer and time are the 4-state types; byte, shortint, int, longint and bit are 2-state.
+  // 7.2.1: a packed structure of 2-state members only is 2-state. 6.19: an enum declared without a
+  // base type has the base type int.
+  struct Expected {
+    const char *m_name;
+    uint32_t m_line;
+    uint16_t m_column;
+  };
+  const Expected expected[] = {
+      {"r12b_byte", 347, 13},     {"r12b_shortint", 348, 17}, {"r12b_int", 349, 12},
+      {"r12b_longint", 350, 16},  {"r12b_realtime", 351, 17}, {"r12b_string", 352, 15},
+      {"r12b_p2", 353, 18},       {"r12b_ubad", 354, 20},     {"r12b_eint", 355, 20},
+      {"r12b_tint", 356, 19},     {"r12b_aint", 357, 12},
+  };
+  for (const Expected &e : expected) {
+    EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, e.m_name, e.m_line, e.m_column), nullptr)
+        << e.m_name << " does not have a valid data type for a net (IEEE 1800-2023 6.7.1)";
+  }
+}
+
+TEST_F(Chapter6ErrorRulesTest, Row12_InputPortWithOnlyADataTypeIsANetOfThatType) {
+  // catalog row 12 | 23.2.2.3, 6.7.1 | COMP
+  // 23.2.2.3 (p.735): "For input and inout ports, the port shall default to a net of default net
+  // type." 'input bit r12b_in' is therefore 'input wire bit r12b_in', and bit is 2-state.
+  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12b_in", 370, 30), nullptr)
+      << "an input port declared as 'input bit' is a net of a 2-state type (IEEE 1800-2023 23.2.2.3, 6.7.1)";
+}
+
+TEST_F(Chapter6ErrorRulesTest, Row12_ValidNetDataTypesBuildNets) {
+  // catalog row 12 | 6.7.1, 7.2.1, 7.3.1, 6.6.7 | COMP
+  // The legal declarations of module r12b_m are nets: 4-state atoms, a packed struct or union with
+  // a 4-state member, an unpacked struct of 4-state members, an enum with a logic base type, a
+  // typedef of logic [3:0], a fixed-size array of logic [3:0] and a net of a user-defined nettype.
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("r12b_m", m_design->getAllModules());
+  ASSERT_NE(m, nullptr);
+  for (const char *const name : {"r12b_integer", "r12b_time", "r12b_p4", "r12b_u4", "r12b_uok", "r12b_elog",
+                                 "r12b_tnib", "r12b_alog", "r12b_rn"}) {
+    EXPECT_NE(hldb::findByName<hldb::Net>(name, m->getNets()), nullptr) << name << " is not built as a net";
+  }
 }
 
 // --- row 13: bit-select of a vectored net (6.9.2) ---------------------------
