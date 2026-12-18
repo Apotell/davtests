@@ -71,8 +71,7 @@ class PkgExportAssertionItemsTest : public Test {
     return hldb::findByName<hldb::Package>(name, m_design->getAllPackages());
   }
 
-  // The instance of class T inside 'scope' whose referenced name is 'name' (the declaration's name for a
-  // let expression), or nullptr.
+  // The instance of class T inside 'scope' that names 'name' as written, or nullptr.
   template <typename T>
   static const T *findInstance(const hldb::Any *scope, std::string_view name) {
     InstanceCollector collector;
@@ -80,12 +79,7 @@ class PkgExportAssertionItemsTest : public Test {
     for (const hldb::Any *const object : collector.m_objects) {
       const T *const t = any_cast<T>(object);
       if ((t == nullptr) || !hldb::isAncestor(object, scope)) continue;
-      std::string_view written = t->getName();
-      // A let expression has no name of its own: it names the let declaration it is bound to.
-      if (const hldb::LetExpr *const le = any_cast<hldb::LetExpr>(object)) {
-        written = (le->getLetDecl() != nullptr) ? le->getLetDecl()->getName() : std::string_view();
-      }
-      if (written == name) return t;
+      if (t->getName() == name) return t;
     }
     return nullptr;
   }
@@ -114,22 +108,7 @@ class PkgExportAssertionItemsTest : public Test {
   }
 };
 
-// The skip reasons below describe one known gap. A property, sequence or checker declared in a package
-// and named in another scope through a wildcard import is not recognized there as an instance of one:
-//   package p1; property pr(a); a; endproperty endpackage
-//   module m; import p1::*; assert property (@(posedge clk) pr(a)); endmodule
-// pr(a) is built as an unresolved subroutine call rather than a property instance (Sec 16.12); likewise
-// sq(a) (Sec 16.8); "ck c1(a);" is built as a module instance in a module, and is a syntax error inside
-// a checker (Sec 17.3).
-#define SKIP_PROPERTY_THROUGH_IMPORT()                                                                                 \
-  GTEST_SKIP() << "26.3: a property reached through a package import is not recognized as a property instance"
-#define SKIP_SEQUENCE_THROUGH_IMPORT()                                                                                 \
-  GTEST_SKIP() << "26.3: a sequence reached through a package import is not recognized as a sequence instance"
-#define SKIP_CHECKER_THROUGH_IMPORT()                                                                                  \
-  GTEST_SKIP() << "26.3: a checker reached through a package import is not recognized as a checker instance"
-
 TEST_F(PkgExportAssertionItemsTest, CompilesWithoutErrors) {
-  SKIP_CHECKER_THROUGH_IMPORT() << " (\"ck c(a);\" in ck2, line 47, is a syntax error)";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_syntaxes + stats.m_errors, 0);
@@ -137,7 +116,6 @@ TEST_F(PkgExportAssertionItemsTest, CompilesWithoutErrors) {
 
 // Sec 26.3: each reference in p2 binds to p1's declaration and imports it into p2.
 TEST_F(PkgExportAssertionItemsTest, PropertyInP2BindsToP1) {
-  SKIP_PROPERTY_THROUGH_IMPORT();
   const hldb::Package *const p1 = getPkg("p1");
   const hldb::Package *const p2 = getPkg("p2");
   ASSERT_NE(p1, nullptr);
@@ -152,7 +130,6 @@ TEST_F(PkgExportAssertionItemsTest, PropertyInP2BindsToP1) {
 }
 
 TEST_F(PkgExportAssertionItemsTest, SequenceInP2BindsToP1) {
-  SKIP_SEQUENCE_THROUGH_IMPORT();
   const hldb::Package *const p1 = getPkg("p1");
   const hldb::Package *const p2 = getPkg("p2");
   ASSERT_NE(p1, nullptr);
@@ -181,7 +158,6 @@ TEST_F(PkgExportAssertionItemsTest, LetInP2BindsToP1) {
 }
 
 TEST_F(PkgExportAssertionItemsTest, CheckerInP2BindsToP1) {
-  SKIP_CHECKER_THROUGH_IMPORT();
   const hldb::Package *const p1 = getPkg("p1");
   const hldb::Package *const p2 = getPkg("p2");
   ASSERT_NE(p1, nullptr);
@@ -199,7 +175,6 @@ TEST_F(PkgExportAssertionItemsTest, CheckerInP2BindsToP1) {
 
 // Sec 26.6: p2 exports what it imported from p1; Sec 26.3: m imports it through its import of p2.
 TEST_F(PkgExportAssertionItemsTest, PropertyInMBindsThroughExport) {
-  SKIP_PROPERTY_THROUGH_IMPORT();
   const hldb::Package *const p1 = getPkg("p1");
   const hldb::Module *const m = hldb::findByDefName<hldb::Module>("m", m_design->getAllModules());
   ASSERT_NE(p1, nullptr);
@@ -214,7 +189,6 @@ TEST_F(PkgExportAssertionItemsTest, PropertyInMBindsThroughExport) {
 }
 
 TEST_F(PkgExportAssertionItemsTest, SequenceInMBindsThroughExport) {
-  SKIP_SEQUENCE_THROUGH_IMPORT();
   const hldb::Package *const p1 = getPkg("p1");
   const hldb::Module *const m = hldb::findByDefName<hldb::Module>("m", m_design->getAllModules());
   ASSERT_NE(p1, nullptr);
@@ -243,7 +217,6 @@ TEST_F(PkgExportAssertionItemsTest, LetInMBindsThroughExport) {
 }
 
 TEST_F(PkgExportAssertionItemsTest, CheckerInMBindsThroughExport) {
-  SKIP_CHECKER_THROUGH_IMPORT();
   const hldb::Package *const p1 = getPkg("p1");
   const hldb::Module *const m = hldb::findByDefName<hldb::Module>("m", m_design->getAllModules());
   ASSERT_NE(p1, nullptr);
