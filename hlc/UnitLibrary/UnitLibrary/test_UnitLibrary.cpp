@@ -21,6 +21,8 @@
 //
 // CompMultiplyDefinedDesignUnit: module names share the definitions name space (Sec 3.13), so a second
 // module with the same name collides with the first.
+// CmdUndefinedConfig: a configuration named on the command line is not declared in any of the given
+// configuration files (Sec 33.4).
 // LibIllegalConfig: the instance name of an instance clause is a hierarchical name starting at the
 // top-level module of the config, the cell in its design statement (Sec 33.4.1.3); these names do not
 // start at wtop.
@@ -44,6 +46,10 @@ TEST_F(UnitLibraryTest, ReportsCompMultiplyDefinedDesignUnit) {
   // top.v:9: module m();
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("m"), 9, 1), nullptr)
       << "m at top.v:9";
+}
+
+TEST_F(UnitLibraryTest, ReportsCmdUndefinedConfig) {
+  EXPECT_NE(findEvent(EventType::CmdUndefinedConfig, std::string_view("bad")), nullptr) << "bad on the command line";
 }
 
 TEST_F(UnitLibraryTest, ReportsLibIllegalConfig) {

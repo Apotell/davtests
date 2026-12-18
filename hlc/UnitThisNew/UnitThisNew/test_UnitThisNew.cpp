@@ -54,7 +54,9 @@ TEST_F(UnitThisNewTest, ReportsUnsupportedTypespec) {
   // line 36: function void uvm_reg_backdoor::start_update_thread(uvm_object element);
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("uvm_object"), 36, 53), nullptr)
       << "uvm_object at line 36";
-  // Sampled: 1 more report of this diagnostic is not checked here.
+  // line 37: uvm_reg rg;
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("uvm_reg"), 37, 7), nullptr)
+      << "uvm_reg at line 37";
 }
 
 TEST_F(UnitThisNewTest, ReportsCompUndefinedClass) {
@@ -85,6 +87,27 @@ TEST_F(UnitThisNewTest, ReportsCompUndefinedVariable) {
   // line 21: return m_b_inst;
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("m_b_inst"), 21, 11), nullptr)
       << "m_b_inst at line 21";
+}
+
+TEST_F(UnitThisNewTest, DoesNotReportCompIllegalThis) {
+  GTEST_SKIP() << "Known HLC defect, not asserted: this is used in out-of-block methods of classes that are not "
+                  "declared; the undefined class is the error (reported), the use of this follows from it";
+  // line 9: tmp = this.create(get_name());
+  EXPECT_EQ(findEvent(EventType::CompIllegalThis, std::string_view("clone"), 9, 13), nullptr) << "clone at line 9";
+  // line 11: tmp.copy(this);
+  EXPECT_EQ(findEvent(EventType::CompIllegalThis, std::string_view("clone"), 11, 16), nullptr) << "clone at line 11";
+  // line 27: if (this.fields[idx-1].get_lsb_pos_in_register()) begin
+  EXPECT_EQ(findEvent(EventType::CompIllegalThis, std::string_view("add_field"), 27, 8), nullptr)
+      << "add_field at line 27";
+  // line 33: return (this.stream_handle != null);
+  EXPECT_EQ(findEvent(EventType::CompIllegalThis, std::string_view("is_recording_enabled"), 33, 11), nullptr)
+      << "is_recording_enabled at line 33";
+  // line 38: if (this.m_update_thread.exists(element)) begin
+  EXPECT_EQ(findEvent(EventType::CompIllegalThis, std::string_view("start_update_thread"), 38, 11), nullptr)
+      << "start_update_thread at line 38";
+  // line 39: this.kill_update_thread(element);
+  EXPECT_EQ(findEvent(EventType::CompIllegalThis, std::string_view("start_update_thread"), 39, 10), nullptr)
+      << "start_update_thread at line 39";
 }
 
 }  // namespace hlc

@@ -18,6 +18,7 @@
 // Arguments: UnitAmiqEth.hlc
 // Source: tests/UnitAmiqEth/amiq_eth_pkg.sv.ck0
 //
+// CmdIncludePathDoesNotExist: an include directory given on the command line does not exist.
 // CompUndefinedVariable: every name used in an expression shall resolve to a declaration (IEEE 1800-2023
 // Sec 23.9); none of these names is declared where it is used (Sec 6.10 implicit nets do not apply).
 
@@ -34,6 +35,10 @@ class UnitAmiqEthTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
+TEST_F(UnitAmiqEthTest, ReportsCmdIncludePathDoesNotExist) {
+  EXPECT_NE(findEvent(EventType::CmdIncludePathDoesNotExist), nullptr) << "on the command line";
+}
+
 TEST_F(UnitAmiqEthTest, ReportsCompUndefinedVariable) {
   // line 2213: foreach (client_data [index])
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("client_data"), 2213, 14), nullptr)
@@ -49,7 +54,10 @@ TEST_F(UnitAmiqEthTest, ReportsCompUndefinedVariable) {
   // line 2221: packer.pack_ints(__array, $bits(client_data[0]));
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("client_data"), 2221, 36), nullptr)
       << "client_data at line 2221";
-  // Sampled: 1 more report of this diagnostic is not checked here.
+  // line 2693: uvm_report_fatal ("AMIQ_ETH", $sformatf("Could not cast int %X to ether_type", int_ether_type),
+  // UVM_NONE, "/home/alain/surelog_base/SVIncCompil/Testcases/AmiqEth/sv/amiq_eth_packet_jumbo.sv", 125, "", 1);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("int_ether_type"), 2693, 87), nullptr)
+      << "int_ether_type at line 2693";
 }
 
 }  // namespace hlc

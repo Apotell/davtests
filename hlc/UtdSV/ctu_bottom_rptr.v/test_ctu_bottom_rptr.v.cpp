@@ -48,7 +48,8 @@ TEST_F(CtuBottomRptrVTest, ReportsUnsupportedTypespec) {
       << "mux2ds at line 67";
   // line 73: dff_s #(20) ff_dbgmuxb01_row1 (.q(l2_dbgbus_out[39:20]),
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_s"), 73, 5), nullptr) << "dff_s at line 73";
-  // Sampled: 1 more report of this diagnostic is not checked here.
+  // line 81: dff_s #(1) ff_valid (.q(enable_01),
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_s"), 81, 4), nullptr) << "dff_s at line 81";
 }
 
 }  // namespace hlc

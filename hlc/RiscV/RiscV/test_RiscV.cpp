@@ -19,6 +19,7 @@
 // Source: tests/RiscV/src/test/verilog/vscale_hex_tb.v
 //
 // CmdMinusArgIgnored: the command-line option belongs to another tool and is ignored.
+// CmdIncludePathDoesNotExist: an include directory given on the command line does not exist.
 // CompUndefinedSystemFunction: the called system task is neither one the standard defines nor one
 // registered by the user, so the call cannot be resolved (Sec 20.1, 21).
 
@@ -44,6 +45,10 @@ TEST_F(RiscVTest, ReportsCmdMinusArgIgnored) {
       << "-line on the command line";
   EXPECT_NE(findEvent(EventType::CmdMinusArgIgnored, std::string_view("-quiet")), nullptr)
       << "-quiet on the command line";
+}
+
+TEST_F(RiscVTest, ReportsCmdIncludePathDoesNotExist) {
+  EXPECT_NE(findEvent(EventType::CmdIncludePathDoesNotExist), nullptr) << "on the command line";
 }
 
 TEST_F(RiscVTest, ReportsCompUndefinedSystemFunction) {

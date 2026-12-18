@@ -50,7 +50,9 @@ TEST_F(CpxDp4VTest, ReportsUnsupportedTypespec) {
   // line 299: cpx_dp_macc_l mac6(/*AUTOINST*/
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("cpx_dp_macc_l"), 299, 4), nullptr)
       << "cpx_dp_macc_l at line 299";
-  // Sampled: 1 more report of this diagnostic is not checked here.
+  // line 337: cpx_dp_maca_l mac7(/*AUTOINST*/
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("cpx_dp_maca_l"), 337, 4), nullptr)
+      << "cpx_dp_maca_l at line 337";
 }
 
 }  // namespace hlc

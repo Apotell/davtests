@@ -20,6 +20,7 @@
 // Source: tests/Earlgrey_0_1/src/lowrisc_prim_xilinx_clock_mux2_0/rtl/prim_xilinx_clock_mux2.sv
 // Source: tests/Earlgrey_0_1/src/lowrisc_prim_xilinx_pad_wrapper_0/rtl/prim_xilinx_pad_wrapper.sv
 // Source: tests/Earlgrey_0_1/src/lowrisc_prim_all_0.1/rtl/prim_sram_arbiter.sv
+// Source: tests/Earlgrey_0_1/src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv
 //
 // UnsupportedTypespec: the named type, module, interface or class is declared nowhere in the compiled
 // sources, so the declaration or instance that uses it cannot be resolved.
@@ -50,6 +51,17 @@ TEST_F(Earlgrey01Test, ReportsUnsupportedTypespec) {
   // src/lowrisc_prim_all_0.1/rtl/prim_sram_arbiter.sv:79: prim_arbiter_arb #(
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("prim_arbiter_arb"), 79, 5), nullptr)
       << "prim_arbiter_arb at src/lowrisc_prim_all_0.1/rtl/prim_sram_arbiter.sv:79";
+}
+
+TEST_F(Earlgrey01Test, DoesNotReportSignedUnsignedPortConn) {
+  GTEST_SKIP()
+      << "Known HLC defect, false positive: not a port connection: assign mac_res_ext = $unsigned(mac_res_signed);";
+  // src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:153: assign mac_res_ext = $unsigned(mac_res_signed);
+  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 153, 39), nullptr)
+      << "mac_res_signed at src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:153";
+  // src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:263: assign mac_res_ext = $unsigned(mac_res_signed);
+  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 263, 39), nullptr)
+      << "mac_res_signed at src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:263";
 }
 
 }  // namespace hlc

@@ -50,7 +50,24 @@ TEST_F(CtuClspSynchDldgVTest, ReportsUnsupportedTypespec) {
   // line 96: dff_ns u_ctu_ddr3_dram_cken_dg(
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 96, 6), nullptr)
       << "dff_ns at line 96";
-  // Sampled: 6 more reports of this diagnostic are not checked here.
+  // line 101: dff_ns u_ctu_dram02_dram_cken_dg(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 101, 6), nullptr)
+      << "dff_ns at line 101";
+  // line 106: dff_ns u_ctu_dram13_dram_cken_dg(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 106, 6), nullptr)
+      << "dff_ns at line 106";
+  // line 111: dff_ns u_a_grst_dg(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 111, 6), nullptr)
+      << "dff_ns at line 111";
+  // line 116: dff_ns u_a_dbginit_dl(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 116, 6), nullptr)
+      << "dff_ns at line 116";
+  // line 121: dff_ns u_de_grst_dsync_edge_dl(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 121, 6), nullptr)
+      << "dff_ns at line 121";
+  // line 126: dff_ns u_de_dbginit_dsync_edge_dl(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 126, 6), nullptr)
+      << "dff_ns at line 126";
 }
 
 }  // namespace hlc

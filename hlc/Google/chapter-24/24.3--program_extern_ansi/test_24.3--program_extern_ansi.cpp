@@ -43,6 +43,14 @@ TEST_F(ProgramExternAnsiTest, ReportsCompProgramObsoleteUsage) {
       << "test at line 25";
 }
 
+TEST_F(ProgramExternAnsiTest, DoesNotReportCompUndefinedVariable) {
+  GTEST_SKIP() << "Known HLC defect, false positive: program test (.*) takes ports a and b from its extern declaration "
+                  "(Sec 23.2.1, 24.3)";
+  // line 26: initial b = a;
+  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("b"), 26, 11), nullptr) << "b at line 26";
+  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("a"), 26, 15), nullptr) << "a at line 26";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

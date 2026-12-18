@@ -50,7 +50,33 @@ TEST_F(CtuSyncHeaderVTest, ReportsUnsupportedTypespec) {
   // line 131: dff_ns u_ctu_jbus_tx_sync_dly2 (/*AUTOINST*/
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 131, 6), nullptr)
       << "dff_ns at line 131";
-  // Sampled: 9 more reports of this diagnostic are not checked here.
+  // line 144: dff_ns u_ctu_jbus_rx_sync_dly2 (/*AUTOINST*/
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 144, 6), nullptr)
+      << "dff_ns at line 144";
+  // line 157: dff_ns u_ctu_jbus_tx_sync_dly3 (/*AUTOINST*/
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 157, 6), nullptr)
+      << "dff_ns at line 157";
+  // line 170: dff_ns u_ctu_jbus_rx_sync_dly3 (/*AUTOINST*/
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 170, 6), nullptr)
+      << "dff_ns at line 170";
+  // line 197: cluster_header_sync u_ctu_cluster_header_sync (
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("cluster_header_sync"), 197, 1), nullptr)
+      << "cluster_header_sync at line 197";
+  // line 226: dffrl_async_ns #(3) u_pulse_cnt(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dffrl_async_ns"), 226, 5), nullptr)
+      << "dffrl_async_ns at line 226";
+  // line 232: dffrl_async_ns u_filter_pulse(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dffrl_async_ns"), 232, 5), nullptr)
+      << "dffrl_async_ns at line 232";
+  // line 247: dff_ns u_jbus_rx_sync (/*AUTOINST*/
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 247, 7), nullptr)
+      << "dff_ns at line 247";
+  // line 262: dff_ns u_jbus_tx_sync (/*AUTOINST*/
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 262, 7), nullptr)
+      << "dff_ns at line 262";
+  // line 277: dff_ns u_dram_tx_sync_early (/*AUTOINST*/
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_ns"), 277, 7), nullptr)
+      << "dff_ns at line 277";
 }
 
 }  // namespace hlc

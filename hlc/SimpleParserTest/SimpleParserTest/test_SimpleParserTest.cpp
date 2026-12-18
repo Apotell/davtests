@@ -21,6 +21,7 @@
 // Source: tests/SimpleParserTest/encoder_case.v
 // Source: tests/SimpleParserTest/m_input_mult.v
 // Source: tests/SimpleParserTest/synfifo.v
+// Source: tests/SimpleParserTest/arbiter_tb.v
 //
 // CompUndeclaredPort: each port named in a non-ANSI port list shall also be declared in the module body
 // as input, output, inout, ref or an interface port (Sec 23.2.2.1).
@@ -123,6 +124,23 @@ TEST_F(SimpleParserTestTest, ReportsCompUndefinedVariable) {
       << "I at lfsr_task.v:18";
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("I"), 18, 12), nullptr)
       << "I at lfsr_task.v:18";
+}
+
+TEST_F(SimpleParserTestTest, ReportsCompTooManyPortConnectionsPending) {
+  GTEST_SKIP() << "arbiter is defined twice (another_arbiter.v and arbiter.inc); the port count error on instance U "
+                  "only follows from which of the two definitions is kept, which the standard does not say";
+  // arbiter_tb.v:58: gnt3,
+  EXPECT_NE(findEvent(EventType::CompTooManyPortConnections, std::string_view("U"), 58, 2), nullptr)
+      << "U at arbiter_tb.v:58";
+  // arbiter_tb.v:59: gnt2,
+  EXPECT_NE(findEvent(EventType::CompTooManyPortConnections, std::string_view("U"), 59, 2), nullptr)
+      << "U at arbiter_tb.v:59";
+  // arbiter_tb.v:60: gnt1,
+  EXPECT_NE(findEvent(EventType::CompTooManyPortConnections, std::string_view("U"), 60, 2), nullptr)
+      << "U at arbiter_tb.v:60";
+  // arbiter_tb.v:61: gnt0
+  EXPECT_NE(findEvent(EventType::CompTooManyPortConnections, std::string_view("U"), 61, 2), nullptr)
+      << "U at arbiter_tb.v:61";
 }
 
 }  // namespace hlc

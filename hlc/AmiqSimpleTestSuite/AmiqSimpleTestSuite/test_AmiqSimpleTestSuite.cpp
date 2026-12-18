@@ -79,6 +79,14 @@ TEST_F(AmiqSimpleTestSuiteTest, ReportsCompUndefinedPackage) {
       << "amiq_svaunit_ex_apb_test_pkg at apb_top.sv:35";
 }
 
+TEST_F(AmiqSimpleTestSuiteTest, DoesNotReportCompUndefinedVariable) {
+  GTEST_SKIP() << "Known HLC defect, false positive: maxim_low_time is the genvar of the enclosing generate for loop "
+                  "(apb_top.sv:41-45)";
+  // apb_top.sv:45: amiq_apb_if #(.ready_low_max_time(maxim_low_time)) apb_if(.clk(clock));
+  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("maxim_low_time"), 45, 44), nullptr)
+      << "maxim_low_time at apb_top.sv:45";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -48,7 +48,27 @@ TEST_F(CcxArbSrcqVTest, ReportsUnsupportedTypespec) {
   // line 129: dff_s #(1) dff_ccx_com_shift_hi(
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_s"), 129, 4), nullptr)
       << "dff_s at line 129";
-  // Sampled: 7 more reports of this diagnostic are not checked here.
+  // line 142: mux2ds #(1) mx2ds_ccx_com_decr0(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("mux2ds"), 142, 7), nullptr)
+      << "mux2ds at line 142";
+  // line 149: mux2ds #(1) mx2ds_ccx_com_decr1(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("mux2ds"), 149, 7), nullptr)
+      << "mux2ds at line 149";
+  // line 159: dff_s #(1) dff_ccx_com_decr0(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_s"), 159, 4), nullptr)
+      << "dff_s at line 159";
+  // line 169: dff_s #(1) dff_ccx_com_decr1(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_s"), 169, 4), nullptr)
+      << "dff_s at line 169";
+  // line 179: mux2ds #(1) mx2ds_ccx_com_incr0(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("mux2ds"), 179, 7), nullptr)
+      << "mux2ds at line 179";
+  // line 186: mux2ds #(1) mx2ds_ccx_com_incr1(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("mux2ds"), 186, 7), nullptr)
+      << "mux2ds at line 186";
+  // line 204: dff_s #(1) dff_ccx_com_shiftx(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dff_s"), 204, 7), nullptr)
+      << "dff_s at line 204";
 }
 
 }  // namespace hlc

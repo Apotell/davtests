@@ -69,7 +69,9 @@ TEST_F(AVLMMTest, ReportsCompUndefinedVariable) {
   // test_program.sv:496: print(VERBOSITY_ERROR, data_comparison_msg);
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("VERBOSITY_ERROR"), 496, 19), nullptr)
       << "VERBOSITY_ERROR at test_program.sv:496";
-  // Sampled: 1 more report of this diagnostic is not checked here.
+  // test_program.sv:269: set_verbosity(VERBOSITY_INFO);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("VERBOSITY_INFO"), 269, 21), nullptr)
+      << "VERBOSITY_INFO at test_program.sv:269";
 }
 
 }  // namespace hlc

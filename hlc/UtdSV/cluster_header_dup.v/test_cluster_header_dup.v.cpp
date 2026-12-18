@@ -41,6 +41,12 @@ TEST_F(ClusterHeaderDupVTest, ReportsUnsupportedTypespec) {
   // line 65: bw_clk_cclk_scanlasr_2x sync_cluster_slave ( // use scan lock-up latch
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bw_clk_cclk_scanlasr_2x"), 65, 4), nullptr)
       << "bw_clk_cclk_scanlasr_2x at line 65";
+  // line 79: synchronizer_asr rst_repeater (
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("synchronizer_asr"), 79, 4), nullptr)
+      << "synchronizer_asr at line 79";
+  // line 90: synchronizer_asr_dup dbginit_repeater (
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("synchronizer_asr_dup"), 90, 4), nullptr)
+      << "synchronizer_asr_dup at line 90";
 }
 
 }  // namespace hlc

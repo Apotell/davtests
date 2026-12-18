@@ -50,7 +50,24 @@ TEST_F(CtuClspJbusgifVTest, ReportsUnsupportedTypespec) {
   // line 146: dffrl_async_ns u_ctu_iob_cken_muxed_nsr(
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dffrl_async_ns"), 146, 4), nullptr)
       << "dffrl_async_ns at line 146";
-  // Sampled: 6 more reports of this diagnostic are not checked here.
+  // line 152: dffrl_async_ns u_ctu_jbi_cken_muxed_nsr(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dffrl_async_ns"), 152, 4), nullptr)
+      << "dffrl_async_ns at line 152";
+  // line 158: dffsl_async_ns u_ctu_jbusr_cken_muxed_nsr(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dffsl_async_ns"), 158, 4), nullptr)
+      << "dffsl_async_ns at line 158";
+  // line 164: dffsl_async_ns u_ctu_jbusl_cken_muxed_nsr(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dffsl_async_ns"), 164, 4), nullptr)
+      << "dffsl_async_ns at line 164";
+  // line 170: dffrl_async_ns u_ctu_efc_cken_muxed_nsr(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dffrl_async_ns"), 170, 4), nullptr)
+      << "dffrl_async_ns at line 170";
+  // line 176: dffsl_async_ns u_ctu_dbg_cken_muxed_nsr(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dffsl_async_ns"), 176, 4), nullptr)
+      << "dffsl_async_ns at line 176";
+  // line 182: dffsl_async_ns u_ctu_misc_cken_muxed_nsr(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dffsl_async_ns"), 182, 4), nullptr)
+      << "dffsl_async_ns at line 182";
 }
 
 }  // namespace hlc

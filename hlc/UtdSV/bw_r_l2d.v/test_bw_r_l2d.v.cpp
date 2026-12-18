@@ -35,6 +35,12 @@ class BwRL2dVTest : public Test {
 };
 
 TEST_F(BwRL2dVTest, ReportsUnsupportedTypespec) {
+  // line 116: bw_r_l2d_rep_bot bot_rep (/*AUTOINST*/
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bw_r_l2d_rep_bot"), 116, 4), nullptr)
+      << "bw_r_l2d_rep_bot at line 116";
+  // line 165: bw_r_l2d_rep_top top_rep (/*AUTOINST*/
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bw_r_l2d_rep_top"), 165, 4), nullptr)
+      << "bw_r_l2d_rep_top at line 165";
   // line 209: bw_r_l2d_32k mem_0(
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bw_r_l2d_32k"), 209, 4), nullptr)
       << "bw_r_l2d_32k at line 209";

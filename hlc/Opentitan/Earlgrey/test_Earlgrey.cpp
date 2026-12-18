@@ -16,6 +16,8 @@
 
 // Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
 // Arguments: Earlgrey.hlc
+// Source: tests/Opentitan/hw/vendor/lowrisc_ibex/rtl/ibex_multdiv_fast.sv
+// Source: tests/Opentitan/hw/vendor/lowrisc_ibex/rtl/ibex_alu.sv
 // Source: tests/Opentitan/hw/ip/prim/rtl/prim_sram_arbiter.sv
 // Source: tests/Opentitan/hw/ip/prim_xilinx/rtl/prim_xilinx_clock_gating.sv
 // Source: tests/Opentitan/hw/ip/prim_xilinx/rtl/prim_xilinx_clock_mux2.sv
@@ -53,7 +55,32 @@ TEST_F(EarlgreyTest, ReportsUnsupportedTypespec) {
   // hw/top_earlgrey/rtl/clkgen_xil7series.sv:27: PLLE2_ADV #(
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("PLLE2_ADV"), 27, 3), nullptr)
       << "PLLE2_ADV at hw/top_earlgrey/rtl/clkgen_xil7series.sv:27";
-  // Sampled: 3 more reports of this diagnostic are not checked here.
+  // hw/top_earlgrey/rtl/clkgen_xil7series.sv:70: BUFG clk_fb_bufg (
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("BUFG"), 70, 3), nullptr)
+      << "BUFG at hw/top_earlgrey/rtl/clkgen_xil7series.sv:70";
+  // hw/top_earlgrey/rtl/clkgen_xil7series.sv:75: BUFG clk_50_bufg (
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("BUFG"), 75, 3), nullptr)
+      << "BUFG at hw/top_earlgrey/rtl/clkgen_xil7series.sv:75";
+  // hw/top_earlgrey/rtl/clkgen_xil7series.sv:80: BUFG clk_48_bufg (
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("BUFG"), 80, 3), nullptr)
+      << "BUFG at hw/top_earlgrey/rtl/clkgen_xil7series.sv:80";
+}
+
+TEST_F(EarlgreyTest, DoesNotReportSignedUnsignedPortConn) {
+  GTEST_SKIP()
+      << "Known HLC defect, false positive: not a port connection: assign mac_res_ext = $unsigned(mac_res_signed);";
+  // hw/vendor/lowrisc_ibex/rtl/ibex_multdiv_fast.sv:116: assign mac_res_ext = $unsigned(mac_res_signed);
+  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 116, 37), nullptr)
+      << "mac_res_signed at hw/vendor/lowrisc_ibex/rtl/ibex_multdiv_fast.sv:116";
+}
+
+TEST_F(EarlgreyTest, DoesNotReportSignedUnsignedPortConn2) {
+  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: assign shift_right_result_ext = "
+                  "$unsigned(shift_right_result_signed);";
+  // hw/vendor/lowrisc_ibex/rtl/ibex_alu.sv:106: assign shift_right_result_ext = $unsigned(shift_right_result_signed);
+  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("shift_right_result_signed"), 106, 48),
+            nullptr)
+      << "shift_right_result_signed at hw/vendor/lowrisc_ibex/rtl/ibex_alu.sv:106";
 }
 
 }  // namespace hlc

@@ -42,7 +42,42 @@ TEST_F(UnitSVATest, ReportsCompUndefinedVariable) {
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("cnt"), 3, 47), nullptr) << "cnt at line 3";
   // line 5: assert property (up ##1 up |=> cnt == $past(cnt, 2) + 8'd 2);
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("up"), 5, 18), nullptr) << "up at line 5";
-  // Sampled: 25 more reports of this diagnostic are not checked here.
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("up"), 5, 25), nullptr) << "up at line 5";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("cnt"), 5, 32), nullptr) << "cnt at line 5";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("cnt"), 5, 45), nullptr) << "cnt at line 5";
+  // line 7: assert property (up ##[1:$] up |=> cnt == $past(cnt, 2) + 8'd 2);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("up"), 7, 18), nullptr) << "up at line 7";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("up"), 7, 29), nullptr) << "up at line 7";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("cnt"), 7, 36), nullptr) << "cnt at line 7";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("cnt"), 7, 49), nullptr) << "cnt at line 7";
+  // line 9: assert property (up [*2] |=> cnt == $past(cnt, 2) + 8'd 2);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("up"), 9, 18), nullptr) << "up at line 9";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("cnt"), 9, 30), nullptr) << "cnt at line 9";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("cnt"), 9, 43), nullptr) << "cnt at line 9";
+  // line 11: assert property (up [*n] |=> cnt == $past(cnt, 2) + 8'd 2);
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("up"), 11, 18), nullptr) << "up at line 11";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("n"), 11, 23), nullptr) << "n at line 11";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("cnt"), 11, 30), nullptr) << "cnt at line 11";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("cnt"), 11, 43), nullptr) << "cnt at line 11";
+  // line 14: a |=> b throughout (c ##1 d)
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("a"), 14, 3), nullptr) << "a at line 14";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("b"), 14, 9), nullptr) << "b at line 14";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("c"), 14, 23), nullptr) << "c at line 14";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("d"), 14, 29), nullptr) << "d at line 14";
+  // line 18: @(posedge clk_i) LockIn |-> lock_d |=> req_tmp == req_q)
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("clk_i"), 18, 23), nullptr)
+      << "clk_i at line 18";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("LockIn"), 18, 30), nullptr)
+      << "LockIn at line 18";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("lock_d"), 18, 41), nullptr)
+      << "lock_d at line 18";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("req_tmp"), 18, 52), nullptr)
+      << "req_tmp at line 18";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("req_q"), 18, 63), nullptr)
+      << "req_q at line 18";
+  // line 22: b |=> ##5 d
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("b"), 22, 7), nullptr) << "b at line 22";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("d"), 22, 17), nullptr) << "d at line 22";
 }
 
 }  // namespace hlc

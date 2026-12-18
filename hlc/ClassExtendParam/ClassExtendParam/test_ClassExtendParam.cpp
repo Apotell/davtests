@@ -40,6 +40,14 @@ TEST_F(ClassExtendParamTest, ReportsUnsupportedTypespec) {
       << "uvm_reg_item at line 7";
 }
 
+TEST_F(ClassExtendParamTest, DoesNotReportCompIllegalNonstaticAccess) {
+  GTEST_SKIP() << "Known HLC defect, misleading: m_sequencer is declared nowhere (the base class uvm_sequence_base is "
+                  "undefined), so \"illegal access to non-static member\" names the wrong problem";
+  // line 10: uvm_report_warning (m_sequencer.get_full_name());
+  EXPECT_EQ(findEvent(EventType::CompIllegalNonstaticAccess, std::string_view("m_sequencer"), 10, 24), nullptr)
+      << "m_sequencer at line 10";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -53,7 +53,22 @@ TEST_F(CtuClspClkgnClkselVTest, ReportsUnsupportedTypespec) {
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("ctu_clksel_async_synchronizer"), 106, 8),
             nullptr)
       << "ctu_clksel_async_synchronizer at line 106";
-  // Sampled: 5 more reports of this diagnostic are not checked here.
+  // line 113: ctu_clksel_async_synchronizer u_tck_sync(
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("ctu_clksel_async_synchronizer"), 113, 8),
+            nullptr)
+      << "ctu_clksel_async_synchronizer at line 113";
+  // line 127: bw_u1_aoi22_4x u_clkout_gated ( .a1(bypclk_sync), .a2(divbypclk),
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bw_u1_aoi22_4x"), 127, 8), nullptr)
+      << "bw_u1_aoi22_4x at line 127";
+  // line 130: ctu_inv u_altclk_sync_l_gated (.z(altclk_sync_l_bar), .a(altclk_sync_l));
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("ctu_inv"), 130, 8), nullptr)
+      << "ctu_inv at line 130";
+  // line 131: bw_u1_oai21_4x u_sysclk_sel_bar_gated (.a (altclk_sync_l_bar),
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bw_u1_oai21_4x"), 131, 8), nullptr)
+      << "bw_u1_oai21_4x at line 131";
+  // line 135: ctu_inv u_sysclk_sel_gated (.z(sysclk_sel), .a(sysclk_sel_bar));
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("ctu_inv"), 135, 8), nullptr)
+      << "ctu_inv at line 135";
 }
 
 }  // namespace hlc

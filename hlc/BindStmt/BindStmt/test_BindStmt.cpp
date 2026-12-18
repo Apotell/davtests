@@ -51,6 +51,20 @@ TEST_F(BindStmtTest, ReportsUnsupportedTypespec) {
       << "bp_me_nonsynth_lce_tracer_bad at line 45";
 }
 
+TEST_F(BindStmtTest, DoesNotReportCompUndefinedVariable) {
+  GTEST_SKIP() << "Known HLC defect, false positive: sets_p in a bind instantiation override resolves in the bind "
+                  "target scope bp_lce, which declares it (IEEE 1800-2023 Sec 23.11)";
+  // line 35: #(.sets_p(sets_p + 1))
+  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("sets_p"), 35, 25), nullptr)
+      << "sets_p at line 35";
+  // line 41: #(.sets_p(sets_p))
+  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("sets_p"), 41, 25), nullptr)
+      << "sets_p at line 41";
+  // line 46: #(.sets_p(sets_p))
+  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("sets_p"), 46, 25), nullptr)
+      << "sets_p at line 46";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

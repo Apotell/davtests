@@ -18,6 +18,8 @@
 // Arguments: UVMNestedSeq.hlc
 // Source: tests/UVMNestedSeq/testbench2.sv
 //
+// CompMultiplyDefinedPackage: package names are global across compilation units (Sec 3.13), so a second
+// package with the same name collides with the first.
 // CompMultiplyDefinedDesignUnit: module and interface names share the definitions name space, which spans
 // all compilation units (Sec 3.13), so a second definition with the same name collides with the first.
 
@@ -34,10 +36,17 @@ class UVMNestedSeqTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
+TEST_F(UVMNestedSeqTest, ReportsCompMultiplyDefinedPackage) {
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedPackage, std::string_view("my_pkg")), nullptr)
+      << "my_pkg, reported without a position";
+}
+
 TEST_F(UVMNestedSeqTest, ReportsCompMultiplyDefinedDesignUnit) {
   // line 293: module top;
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 293, 1), nullptr)
       << "top at line 293";
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("my_pkg")), nullptr)
+      << "my_pkg, reported without a position";
 }
 
 }  // namespace hlc
