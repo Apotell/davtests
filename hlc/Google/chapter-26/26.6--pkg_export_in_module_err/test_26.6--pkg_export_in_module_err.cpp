@@ -16,12 +16,11 @@
 
 // IEEE 1800-2023 Sec 26.6: Syntax 26-1 and 26-4: a package_export_declaration is a package_item; no
 // module item allows it. Line 30 is "export p1::*;" inside module m.
-// Note: HLC rejects the line with syntax errors that read it as the start of a DPI export ("missing
-// QUOTED_STRING at 'p1'"); the error should say that a package export is only allowed in a package.
 // Source: tests/Google/chapter-26/26.6--pkg_export_in_module_err.sv
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
@@ -55,6 +54,12 @@ class PkgExportInModuleErrTest : public Test {
 TEST_F(PkgExportInModuleErrTest, ReportsErrorOnLine30) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(30)) << "26.6: a package export declaration is not allowed in a module";
+}
+
+TEST_F(PkgExportInModuleErrTest, ReportsExportOutsidePackage) {
+  ASSERT_NE(m_session->getEventListener(), nullptr);
+  EXPECT_NE(findEvent(EventType::CompPackageExportOutsidePackage, "p1::*", 30, 10), nullptr)
+      << "26.6: only a package can export";
 }
 
 TEST_F(PkgExportInModuleErrTest, CompilerReportsAnError) {

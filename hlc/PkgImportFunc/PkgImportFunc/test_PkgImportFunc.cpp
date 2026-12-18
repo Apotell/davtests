@@ -43,21 +43,19 @@
 //   - top's only port is the output variable o (23.2.2.3)
 //   - the continuous assignment targets o; its RHS is the package-scoped
 //     name whose prefix binds to the package lc_ctrl_state_pkg and whose
-//     last element is a call of get_5 (26.3)
+//     last element is a call of get_5 that names no function: 26.3 says "The
+//     imported identifier shall not be visible outside that importing scope
+//     by hierarchical reference into that scope", and lc_ctrl_state_pkg
+//     neither declares get_5 nor exports it (26.6)
+//   - the unresolved name get_5 is reported
 //   - no fatal or syntax diagnostic
 //
 // What is NOT checked, and why:
-//   - Whether 'lc_ctrl_state_pkg::get_5' is legal and which function the call
-//     resolves to. 26.6 says "By default, declarations imported into a
-//     package are not visible by way of subsequent imports of that package",
-//     but this is a package-scoped reference, not an import, and the standard
-//     does not plainly settle whether a scoped reference can reach an
-//     imported name. HLC leaves the call unbound and reports nothing. Left for
-//     a human to decide; RhsCallsGet5ThroughLcCtrlStatePkg pins the rest.
 //   - The value 5 the call returns is a runtime/elaboration property.
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -72,6 +70,7 @@
 #include <hldb/port.h>
 #include <hldb/ref_obj.h>
 #include <hldb/return_stmt.h>
+#include <hldb/tf_call.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -131,7 +130,10 @@ TEST_F(PkgImportFuncTest, OIsTheOnlyPortAnOutputVariable) {
   EXPECT_NE(hldb::findByName<hldb::Variable>("o", m->getVariables()), nullptr) << "23.2.2.3: 'output int'";
 }
 
-TEST_F(PkgImportFuncTest, RhsCallsGet5ThroughLcCtrlStatePkg) {
+// 26.3: "The imported identifier shall not be visible outside that importing scope by hierarchical reference
+// into that scope." lc_ctrl_state_pkg only imports get_5 (it neither declares nor exports it, 26.6), so
+// lc_ctrl_state_pkg::get_5 names no function: the call is to nothing, not to prim_util_pkg's get_5.
+TEST_F(PkgImportFuncTest, RhsGet5IsNotVisibleThroughLcCtrlStatePkg) {
   const hldb::Module *const m = getTop();
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->getContAssigns(), nullptr);
@@ -140,13 +142,34 @@ TEST_F(PkgImportFuncTest, RhsCallsGet5ThroughLcCtrlStatePkg) {
   const hldb::RefObj *const lhs = ca->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getActual(), hldb::findByName<hldb::Variable>("o", m->getVariables()));
-  const hldb::FuncCall *const call = ca->getRhs<hldb::FuncCall>();
-  ASSERT_NE(call, nullptr) << "13.4: a function call";
-  EXPECT_EQ(call->getName(), "get_5");
-  EXPECT_TRUE((call->getArguments() == nullptr) || call->getArguments()->empty()) << "get_5() has no argument";  
-  const hldb::RefObj *const qualifier = call->getNameQualifier<hldb::RefObj>();
-  ASSERT_NE(qualifier, nullptr);
-  EXPECT_EQ(qualifier->getActual(), getPkg("lc_ctrl_state_pkg")) << "26.3: the scope is the package";
+
+  // The call names nothing, so whether it is a function or a task call is not known: it is either a call
+  // carrying the package as its qualifier, or the last element of the qualified name.
+  const hldb::Any *const rhs = ca->getRhs();
+  ASSERT_NE(rhs, nullptr);
+  const hldb::TFCall *call = any_cast<hldb::TFCall>(rhs);
+  const hldb::Any *qualifier = nullptr;
+  if (const hldb::FuncCall *const fc = any_cast<hldb::FuncCall>(rhs)) {
+    qualifier = fc->getNameQualifier();
+  } else if (const hldb::RefObj *const path = any_cast<hldb::RefObj>(rhs);
+             (path != nullptr) && (path->getPathElems() != nullptr) && (path->getPathElems()->size() == 2u)) {
+    qualifier = path->getPathElems()->front();
+    call = any_cast<hldb::TFCall>(path->getPathElems()->back());
+  }
+  ASSERT_NE(call, nullptr) << "13.4: a subroutine call";
+  EXPECT_EQ(call->getName(), std::string_view("get_5"));
+  EXPECT_TRUE((call->getArguments() == nullptr) || call->getArguments()->empty()) << "get_5() has no argument";
+  EXPECT_EQ(call->getTaskFunc(), nullptr) << "26.3: get_5 is not visible through lc_ctrl_state_pkg";
+  EXPECT_EQ(call->getTaskFuncDecl(), nullptr);
+
+  const hldb::RefObj *const scope = any_cast<hldb::RefObj>(qualifier);
+  ASSERT_NE(scope, nullptr);
+  EXPECT_EQ(scope->getActual(), getPkg("lc_ctrl_state_pkg")) << "26.3: the scope is the package";
+}
+
+TEST_F(PkgImportFuncTest, ReportsGet5NotFound) {
+  EXPECT_NE(findEvent(EventType::CompFailedToBind, "get_5", 13, 34), nullptr)
+      << "26.3: lc_ctrl_state_pkg::get_5 names no visible function";
 }
 
 TEST_F(PkgImportFuncTest, NoFatalOrSyntaxDiagnostics) {
