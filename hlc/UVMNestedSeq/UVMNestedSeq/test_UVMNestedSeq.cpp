@@ -17,6 +17,8 @@
 // Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
 // Arguments: UVMNestedSeq.hlc
 // Source: tests/UVMNestedSeq/testbench2.sv
+// Source: tests/UVMNestedSeq/testbench3.sv
+// Source: tests/UVMNestedSeq/testbench4.sv
 //
 // CompMultiplyDefinedPackage: package names are global across compilation units (Sec 3.13), so a second
 // package with the same name collides with the first.
@@ -42,9 +44,15 @@ TEST_F(UVMNestedSeqTest, ReportsCompMultiplyDefinedPackage) {
 }
 
 TEST_F(UVMNestedSeqTest, ReportsCompMultiplyDefinedDesignUnit) {
-  // line 293: module top;
+  // testbench2.sv:293: module top;
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 293, 1), nullptr)
-      << "top at line 293";
+      << "top at testbench2.sv:293";
+  // testbench3.sv:293: module top;
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 293, 1), nullptr)
+      << "top at testbench3.sv:293";
+  // testbench4.sv:293: module top;
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 293, 1), nullptr)
+      << "top at testbench4.sv:293";
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("my_pkg")), nullptr)
       << "my_pkg, reported without a position";
 }

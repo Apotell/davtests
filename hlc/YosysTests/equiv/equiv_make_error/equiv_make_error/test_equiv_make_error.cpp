@@ -17,6 +17,8 @@
 // Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
 // Arguments: equiv_make_error.hlc
 // Source: tests/YosysTests/equiv/equiv_make_error/top.v
+// Source: tests/YosysTests/equiv/equiv_make_error/top1.v
+// Source: tests/YosysTests/equiv/equiv_make_error/top2.v
 //
 // CompMultiplyDefinedDesignUnit: module and interface names share the definitions name space, which spans
 // all compilation units (Sec 3.13), so a second definition with the same name collides with the first.
@@ -35,9 +37,15 @@ class EquivMakeErrorTest : public Test {
 };
 
 TEST_F(EquivMakeErrorTest, ReportsCompMultiplyDefinedDesignUnit) {
-  // line 1: module top(input wire clk,rst,output reg count);
+  // equiv_make_error/top.v:1: module top(input wire clk,rst,output reg count);
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
-      << "top at line 1";
+      << "top at equiv_make_error/top.v:1";
+  // equiv_make_error/top1.v:1: module top(input wire clk,output reg count);
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
+      << "top at equiv_make_error/top1.v:1";
+  // equiv_make_error/top2.v:1: module top(input wire clk,rst,set,output reg count);
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
+      << "top at equiv_make_error/top2.v:1";
 }
 
 }  // namespace hlc

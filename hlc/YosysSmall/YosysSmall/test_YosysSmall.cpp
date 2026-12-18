@@ -17,6 +17,7 @@
 // Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
 // Arguments: YosysSmall.hlc
 // Source: tests/YosysSmall/dspmac_16_40_tb.v
+// Source: tests/YosysSmall/pwm256_tb.v
 //
 // PpCannotOpenIncludeFile: the file named by `include is found neither relative to the including file
 // nor in the include directories given on the command line (Sec 22.4).
@@ -39,33 +40,36 @@ class YosysSmallTest : public Test {
 };
 
 TEST_F(YosysSmallTest, ReportsPpCannotOpenIncludeFile) {
-  // line 4: `include "constants.vams"
+  // dspmac_16_40_tb.v:4: `include "constants.vams"
   EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("constants.vams"), 4, 1), nullptr)
-      << "constants.vams at line 4";
+      << "constants.vams at dspmac_16_40_tb.v:4";
 }
 
 TEST_F(YosysSmallTest, ReportsCompMultiplyDefinedDesignUnit) {
-  // line 6: module tb;
+  // dspmac_16_40_tb.v:6: module tb;
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("tb"), 6, 1), nullptr)
-      << "tb at line 6";
+      << "tb at dspmac_16_40_tb.v:6";
+  // pwm256_tb.v:6: module tb;
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("tb"), 6, 1), nullptr)
+      << "tb at pwm256_tb.v:6";
 }
 
 TEST_F(YosysSmallTest, ReportsUnsupportedTypespec) {
-  // line 19: dspmac_16_40 dut(clk, rst_n, opcode, a_bus, b_bus, result);
+  // dspmac_16_40_tb.v:19: dspmac_16_40 dut(clk, rst_n, opcode, a_bus, b_bus, result);
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dspmac_16_40"), 19, 1), nullptr)
-      << "dspmac_16_40 at line 19";
+      << "dspmac_16_40 at dspmac_16_40_tb.v:19";
 }
 
 TEST_F(YosysSmallTest, DoesNotReportSignedUnsignedPortConn) {
   GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: dspmac_16_40 dut(clk, rst_n, opcode, "
                   "a_bus, b_bus, result);";
-  // line 19: dspmac_16_40 dut(clk, rst_n, opcode, a_bus, b_bus, result);
+  // dspmac_16_40_tb.v:19: dspmac_16_40 dut(clk, rst_n, opcode, a_bus, b_bus, result);
   EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("a_bus"), 19, 38), nullptr)
-      << "a_bus at line 19";
+      << "a_bus at dspmac_16_40_tb.v:19";
   EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("b_bus"), 19, 45), nullptr)
-      << "b_bus at line 19";
+      << "b_bus at dspmac_16_40_tb.v:19";
   EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("result"), 19, 52), nullptr)
-      << "result at line 19";
+      << "result at dspmac_16_40_tb.v:19";
 }
 
 }  // namespace hlc

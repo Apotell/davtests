@@ -17,6 +17,7 @@
 // Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
 // Arguments: write_btor_error.hlc
 // Source: tests/YosysTests/backends/write_btor_error/top2.v
+// Source: tests/YosysTests/backends/write_btor_error/top3.v
 //
 // CompMultiplyDefinedDesignUnit: module and interface names share the definitions name space, which spans
 // all compilation units (Sec 3.13), so a second definition with the same name collides with the first.
@@ -35,9 +36,12 @@ class WriteBtorErrorTest : public Test {
 };
 
 TEST_F(WriteBtorErrorTest, ReportsCompMultiplyDefinedDesignUnit) {
-  // line 1: module top
+  // write_btor_error/top2.v:1: module top
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
-      << "top at line 1";
+      << "top at write_btor_error/top2.v:1";
+  // write_btor_error/top3.v:1: module top
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
+      << "top at write_btor_error/top3.v:1";
 }
 
 }  // namespace hlc

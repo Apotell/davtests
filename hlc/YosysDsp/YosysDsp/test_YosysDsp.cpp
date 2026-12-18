@@ -18,6 +18,7 @@
 // Arguments: YosysDsp.hlc
 // Source: tests/YosysDsp/fastfir_fixedtaps.v
 // Source: tests/YosysDsp/slowfil_fixedtaps.v
+// Source: tests/YosysDsp/fastfir_dynamictaps.v
 // Source: tests/YosysDsp/slowfil_srl.vh
 // Source: tests/YosysDsp/smplfir.v
 //
@@ -50,6 +51,12 @@ TEST_F(YosysDspTest, ReportsPpCannotOpenIncludeFile) {
   // slowfil_fixedtaps.v:21: `include "slowfil.vh"
   EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("slowfil.vh"), 21, 1), nullptr)
       << "slowfil.vh at slowfil_fixedtaps.v:21";
+  // fastfir_dynamictaps.v:20: `include "fastfir.vh"
+  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("fastfir.vh"), 20, 1), nullptr)
+      << "fastfir.vh at fastfir_dynamictaps.v:20";
+  // fastfir_dynamictaps.v:21: `include "firtap.vh"
+  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("firtap.vh"), 21, 1), nullptr)
+      << "firtap.vh at fastfir_dynamictaps.v:21";
 }
 
 TEST_F(YosysDspTest, ReportsCompMultiplyDefinedDesignUnit) {

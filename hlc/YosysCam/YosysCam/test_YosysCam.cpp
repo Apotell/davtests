@@ -37,10 +37,7 @@ TEST_F(YosysCamTest, DoesNotReportCompMultiplyDefinedDesignUnit) {
       << "Known HLC defect, not asserted: the collision is reported, but under a name that carries the parameter "
          "values of one instance (priority_encoder #(.WIDTH(4), .LSB_PRIORITY(\"LOW\"))) instead of the module name";
   // line 32: module priority_encoder #
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedDesignUnit,
-                      std::string_view("priority_encoder #(.WIDTH(4), .LSB_PRIORITY(\"LOW\"))"), 32, 1),
-            nullptr)
-      << "priority_encoder #(.WIDTH(4), .LSB_PRIORITY(\"LOW\")) at line 32";
+  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedDesignUnit, 32, 1), nullptr) << "line 32";
 }
 
 }  // namespace hlc

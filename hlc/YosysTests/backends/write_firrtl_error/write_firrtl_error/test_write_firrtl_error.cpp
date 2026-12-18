@@ -18,6 +18,7 @@
 // Arguments: write_firrtl_error.hlc
 // Source: tests/YosysTests/backends/write_firrtl_error/top1.v
 // Source: tests/YosysTests/backends/write_firrtl_error/top2.v
+// Source: tests/YosysTests/backends/write_firrtl_error/top3.v
 //
 // CompMultiplyDefinedDesignUnit: module and interface names share the definitions name space, which spans
 // all compilation units (Sec 3.13), so a second definition with the same name collides with the first.
@@ -40,6 +41,12 @@ TEST_F(WriteFirrtlErrorTest, ReportsCompMultiplyDefinedDesignUnit) {
   // write_firrtl_error/top1.v:1: module top
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
       << "top at write_firrtl_error/top1.v:1";
+  // write_firrtl_error/top2.v:1: module top
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
+      << "top at write_firrtl_error/top2.v:1";
+  // write_firrtl_error/top3.v:1: module top
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
+      << "top at write_firrtl_error/top3.v:1";
 }
 
 TEST_F(WriteFirrtlErrorTest, ReportsIllegalWireLhs) {

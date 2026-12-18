@@ -17,6 +17,10 @@
 // Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
 // Arguments: SimpleTask.hlc
 // Source: tests/SimpleTask/top_2.v
+// Source: tests/SimpleTask/top_3.v
+// Source: tests/SimpleTask/top_4.v
+// Source: tests/SimpleTask/top_5.v
+// Source: tests/SimpleTask/top.v
 //
 // CompMultiplyDefinedDesignUnit: module names share the definitions name space (Sec 3.13), so a second
 // module with the same name collides with the first.
@@ -35,9 +39,21 @@ class SimpleTaskTest : public Test {
 };
 
 TEST_F(SimpleTaskTest, ReportsCompMultiplyDefinedDesignUnit) {
-  // line 2: module bus_wr_rd_task();
+  // top_2.v:2: module bus_wr_rd_task();
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("bus_wr_rd_task"), 2, 1), nullptr)
-      << "bus_wr_rd_task at line 2";
+      << "bus_wr_rd_task at top_2.v:2";
+  // top_3.v:2: module bus_wr_rd_task();
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("bus_wr_rd_task"), 2, 1), nullptr)
+      << "bus_wr_rd_task at top_3.v:2";
+  // top_4.v:2: module bus_wr_rd_task();
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("bus_wr_rd_task"), 2, 1), nullptr)
+      << "bus_wr_rd_task at top_4.v:2";
+  // top_5.v:2: module bus_wr_rd_task();
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("bus_wr_rd_task"), 2, 1), nullptr)
+      << "bus_wr_rd_task at top_5.v:2";
+  // top.v:2: module bus_wr_rd_task();
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("bus_wr_rd_task"), 2, 1), nullptr)
+      << "bus_wr_rd_task at top.v:2";
 }
 
 }  // namespace hlc

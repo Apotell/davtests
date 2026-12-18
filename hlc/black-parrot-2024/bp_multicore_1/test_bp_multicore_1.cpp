@@ -33,6 +33,8 @@
 // Source: tests/black-parrot-2024/external/basejump_stl/bsg_mem/bsg_mem_1r1w_sync.sv
 // Source: tests/black-parrot-2024/external/basejump_stl/bsg_mem/bsg_mem_1rw_sync.sv
 // Source: tests/black-parrot-2024/external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_bit.sv
+// Source: tests/black-parrot-2024/external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_byte.sv
+// Source: tests/black-parrot-2024/external/basejump_stl/bsg_mem/bsg_mem_2r1w_sync.sv
 // Source: tests/black-parrot-2024/external/basejump_stl/bsg_mem/bsg_mem_3r1w_sync.sv
 // Source: tests/black-parrot-2024/external/basejump_stl/bsg_misc/bsg_idiv_iterative.sv
 // Source: tests/black-parrot-2024/bp_be/src/v/bp_be_calculator/bp_be_pipe_aux.sv
@@ -343,6 +345,12 @@ TEST_F(BpMulticore1Test, ReportsUnsupportedTypespecPending4) {
   // external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_bit.sv:28: bsg_clkgate_optional icg
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bsg_clkgate_optional"), 28, 8), nullptr)
       << "bsg_clkgate_optional at external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_bit.sv:28";
+  // external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_byte.sv:29: bsg_clkgate_optional icg
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bsg_clkgate_optional"), 29, 8), nullptr)
+      << "bsg_clkgate_optional at external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_byte.sv:29";
+  // external/basejump_stl/bsg_mem/bsg_mem_2r1w_sync.sv:43: bsg_clkgate_optional icg
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bsg_clkgate_optional"), 43, 8), nullptr)
+      << "bsg_clkgate_optional at external/basejump_stl/bsg_mem/bsg_mem_2r1w_sync.sv:43";
   // external/basejump_stl/bsg_mem/bsg_mem_3r1w_sync.sv:48: bsg_clkgate_optional icg
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bsg_clkgate_optional"), 48, 8), nullptr)
       << "bsg_clkgate_optional at external/basejump_stl/bsg_mem/bsg_mem_3r1w_sync.sv:48";

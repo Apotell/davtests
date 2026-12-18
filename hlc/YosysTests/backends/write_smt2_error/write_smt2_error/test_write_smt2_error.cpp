@@ -18,6 +18,7 @@
 // Arguments: write_smt2_error.hlc
 // Source: tests/YosysTests/backends/write_smt2_error/top1.v
 // Source: tests/YosysTests/backends/write_smt2_error/top2.v
+// Source: tests/YosysTests/backends/write_smt2_error/top3.v
 //
 // CompMultiplyDefinedDesignUnit: module and interface names share the definitions name space, which spans
 // all compilation units (Sec 3.13), so a second definition with the same name collides with the first.
@@ -42,9 +43,18 @@ TEST_F(WriteSmt2ErrorTest, ReportsCompMultiplyDefinedDesignUnit) {
   // write_smt2_error/top1.v:24: module top (
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 24, 1), nullptr)
       << "top at write_smt2_error/top1.v:24";
+  // write_smt2_error/top2.v:1: module tristate (en, i, o);
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("tristate"), 1, 1), nullptr)
+      << "tristate at write_smt2_error/top2.v:1";
   // write_smt2_error/top2.v:26: module top (
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 26, 1), nullptr)
       << "top at write_smt2_error/top2.v:26";
+  // write_smt2_error/top3.v:1: module tristate (en, i, o);
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("tristate"), 1, 1), nullptr)
+      << "tristate at write_smt2_error/top3.v:1";
+  // write_smt2_error/top3.v:26: module top (
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 26, 1), nullptr)
+      << "top at write_smt2_error/top3.v:26";
 }
 
 }  // namespace hlc

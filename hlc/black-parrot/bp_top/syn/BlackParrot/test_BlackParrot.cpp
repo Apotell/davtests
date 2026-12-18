@@ -30,6 +30,7 @@
 // Source: tests/black-parrot/external/basejump_stl/bsg_mem/bsg_mem_1r1w_sync.v
 // Source: tests/black-parrot/external/basejump_stl/bsg_mem/bsg_mem_1rw_sync.v
 // Source: tests/black-parrot/external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_bit.v
+// Source: tests/black-parrot/external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_byte.v
 // Source: tests/black-parrot/external/basejump_stl/bsg_mem/bsg_mem_2r1w_sync.v
 // Source: tests/black-parrot/external/basejump_stl/bsg_mem/bsg_mem_3r1w_sync.v
 // Source: tests/black-parrot/generated/e_bp_multicore_1_cfg/testbench.sv
@@ -321,6 +322,9 @@ TEST_F(BlackParrotTest, ReportsUnsupportedTypespecPending3) {
   // external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_bit.v:28: bsg_clkgate_optional icg
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bsg_clkgate_optional"), 28, 8), nullptr)
       << "bsg_clkgate_optional at external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_bit.v:28";
+  // external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_byte.v:29: bsg_clkgate_optional icg
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bsg_clkgate_optional"), 29, 8), nullptr)
+      << "bsg_clkgate_optional at external/basejump_stl/bsg_mem/bsg_mem_1rw_sync_mask_write_byte.v:29";
   // external/basejump_stl/bsg_mem/bsg_mem_2r1w_sync.v:43: bsg_clkgate_optional icg
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bsg_clkgate_optional"), 43, 8), nullptr)
       << "bsg_clkgate_optional at external/basejump_stl/bsg_mem/bsg_mem_2r1w_sync.v:43";

@@ -17,6 +17,7 @@
 // Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
 // Arguments: synth_xilinx_dsp.hlc
 // Source: tests/YosysTests/architecture/synth_xilinx_dsp/mul_25s_18s_keepABP_.v
+// Source: tests/YosysTests/architecture/synth_xilinx_dsp/mul_32_32_keepB_.v
 // Source: tests/YosysTests/architecture/synth_xilinx_dsp/ug901a.v
 // Source: tests/YosysTests/architecture/synth_xilinx_dsp/ug901b.v
 //
@@ -40,6 +41,9 @@ TEST_F(SynthXilinxDspTest, ReportsCompMultiplyDefinedDesignUnit) {
   // synth_xilinx_dsp/mul_25s_18s_keepABP_.v:25: module __test ;
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("__test"), 25, 1), nullptr)
       << "__test at synth_xilinx_dsp/mul_25s_18s_keepABP_.v:25";
+  // synth_xilinx_dsp/mul_32_32_keepB_.v:25: module __test ;
+  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("__test"), 25, 1), nullptr)
+      << "__test at synth_xilinx_dsp/mul_32_32_keepB_.v:25";
   // synth_xilinx_dsp/ug901a.v:45: module __test ;
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("__test"), 45, 1), nullptr)
       << "__test at synth_xilinx_dsp/ug901a.v:45";
