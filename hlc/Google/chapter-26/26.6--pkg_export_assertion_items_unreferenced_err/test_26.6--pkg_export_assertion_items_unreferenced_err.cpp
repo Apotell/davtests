@@ -22,14 +22,18 @@
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Event.h>
 #include <hldb/EventDefinition.h>
 #include <hldb/Utils.h>
 #include <hldb/design.h>
+#include <hldb/let_expr.h>
+#include <hldb/module.h>
 #include <hldb/package.h>
 #include <hldb/package_import.h>
+#include <hldb/variable.h>
 
 #include <gtest/gtest.h>
 
@@ -75,10 +79,23 @@ TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsSequenceUndefined) {
 }
 
 TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsLetUndefined) {
-  GTEST_SKIP() << "26.6: le(1) is left unbound, but a let call that names nothing visible is not reported as an "
-                  "error";
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_TRUE(hasErrorOnLine(46)) << "26.6: le was never imported into p2, so it is not exported";
+  // m is instantiated nowhere, so le cannot be found further up the hierarchy either (23.8).
+  const hldb::Event *const event = findEvent(EventType::CompUndefinedLet, "le");
+  ASSERT_NE(event, nullptr) << "26.6: le was never imported into p2, so it is not exported";
+  ASSERT_FALSE(event->getArguments().empty());
+  EXPECT_EQ(event->getArguments().front().m_line, 46u);
+}
+
+TEST_F(PkgExportAssertionItemsUnreferencedErrTest, LetCallKeepsItsNameAndNamesNoLet) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("m", m_design->getAllModules());
+  ASSERT_NE(m, nullptr);
+  const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", m->getVariables());
+  ASSERT_NE(b, nullptr);
+  ASSERT_NE(b->getExpr(), nullptr);
+  ASSERT_EQ(b->getExpr()->getAnyType(), hldb::AnyType::LetExpr) << "11.12: le(1) calls a let";
+  const hldb::LetExpr *const call = static_cast<const hldb::LetExpr *>(b->getExpr());
+  EXPECT_EQ(call->getName(), std::string_view("le"));
+  EXPECT_EQ(call->getLetDecl(), nullptr) << "26.6: p1::le is not exported by p2, so le names no visible let in m";
 }
 
 TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsCheckerUndefined) {
