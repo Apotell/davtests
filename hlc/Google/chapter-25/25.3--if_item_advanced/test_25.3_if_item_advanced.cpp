@@ -28,9 +28,7 @@
 //   - CHK4: c4_if has parameter DEPTH and localparam AW (vpiLocalParam)
 //   - top instantiates u1..u4 of c1_if..c4_if
 //   - No errors: the whole file is legal
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - AssertionName: the labeled assertion is named by its label a_req_gnt (16.14, 37.50 vpiName); the
-//     model has no name for a concurrent assertion, only vpiLabel.
+//   - AssertionName: the labeled assertion is named by its label a_req_gnt (16.14, 37.50 vpiName)
 // Not checked:
 //   - Values of N-dependent ranges and of $clog2(DEPTH) (elaboration-time evaluation)
 //
@@ -218,7 +216,7 @@ TEST_F(IfItemAdvancedTest, PropertyAndAssertion) {
   ASSERT_EQ(c2->getConcurrentAssertions()->size(), 1u);
   const hldb::Assert *const a = any_cast<hldb::Assert>(c2->getConcurrentAssertions()->at(0));
   ASSERT_NE(a, nullptr) << "assert property";
-  EXPECT_EQ(a->getLabel(), std::string_view("a_req_gnt"));
+  EXPECT_EQ(a->getName(), std::string_view("a_req_gnt"));
   const hldb::PropertySpec *const spec = any_cast<hldb::PropertySpec>(a->getProperty());
   ASSERT_NE(spec, nullptr);
   const hldb::PropertyInst *const inst = any_cast<hldb::PropertyInst>(spec->getPropertyExpr());
@@ -228,8 +226,6 @@ TEST_F(IfItemAdvancedTest, PropertyAndAssertion) {
 
 // CHK2: the assertion is named by its label.
 TEST_F(IfItemAdvancedTest, AssertionName) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 16.14, 37.50: a concurrent assertion is named (vpiName) by its label, here"
-                  " a_req_gnt. The HLDB model has no name for a concurrent assertion, only vpiLabel.";
   const hldb::Interface *const c2 = getInterface("c2_if");
   ASSERT_NE(c2, nullptr);
   EXPECT_NE(hldb::findByName<hldb::Assert>("a_req_gnt", c2->getConcurrentAssertions()), nullptr)

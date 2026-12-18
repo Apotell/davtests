@@ -111,14 +111,10 @@ class LetExprTest : public Test {
     return al->getStmt<hldb::Begin>();
   }
 
-  static const hldb::ImmediateAssert *findAssert(std::string_view label) {
+  static const hldb::ImmediateAssert *findAssert(std::string_view name) {
     const hldb::Begin *const b = getAlwaysBody();
     if (b == nullptr || b->getStmts() == nullptr) return nullptr;
-    for (const hldb::Any *const s : *b->getStmts()) {
-      const hldb::ImmediateAssert *const ia = any_cast<hldb::ImmediateAssert>(s);
-      if (ia != nullptr && ia->getLabel() == label) return ia;
-    }
-    return nullptr;
+    return hldb::findByName<hldb::ImmediateAssert>(name, b->getStmts());
   }
 
   // 'let <name>(x) = <func>(x ...);'

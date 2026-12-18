@@ -266,13 +266,7 @@ TEST_F(CheckerDeclTest, C4_AssertLabel) {
   ASSERT_NE(c4, nullptr);
   ASSERT_NE(c4->getConcurrentAssertions(), nullptr);
   // assert_ab label must be preserved on one of the items
-  bool found = false;
-  for (const hldb::ConcurrentAssertions *ca : *c4->getConcurrentAssertions()) {
-    if (ca->getLabel() == "assert_ab") {
-      found = true;
-      break;
-    }
-  }
+  bool found = hldb::findByName<hldb::ConcurrentAssertions>("assert_ab", c4->getConcurrentAssertions()) != nullptr;
   EXPECT_TRUE(found) << "assert_ab label not found in concurrent assertions";
 }
 

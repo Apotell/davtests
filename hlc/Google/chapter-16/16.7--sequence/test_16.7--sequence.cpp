@@ -420,7 +420,7 @@ TEST_F(NamedSequenceTest, ConcAssert_HasNoLabel) {
   // sec. 16.7: unlabeled concurrent assertions have an empty label.
   const auto *ca = getAssert(m_design);
   ASSERT_NE(ca, nullptr);
-  EXPECT_TRUE(ca->getLabel().empty()) << "sec. 16.7: unlabeled 'assert property' must have empty label";
+  EXPECT_TRUE(ca->getName().empty()) << "sec. 16.7: unlabeled 'assert property' must have empty label";
 }
 
 TEST_F(NamedSequenceTest, ConcAssert_HasNoActionBlock) {

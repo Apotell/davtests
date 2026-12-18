@@ -81,7 +81,7 @@ class NoInferredClockTest : public Test {
   static const hldb::ConcurrentAssertions *findAssertionInStmt(const hldb::Any *stmt, std::string_view label) {
     if (stmt == nullptr) return nullptr;
     if (const hldb::ConcurrentAssertions *const assertion = any_cast<hldb::ConcurrentAssertions>(stmt)) {
-      return (assertion->getLabel() == label) ? assertion : nullptr;
+      return (assertion->getName() == label) ? assertion : nullptr;
     }
     if (const hldb::Begin *const block = any_cast<hldb::Begin>(stmt)) {
       if (block->getStmts() == nullptr) return nullptr;
@@ -105,7 +105,7 @@ class NoInferredClockTest : public Test {
     if (module == nullptr) return nullptr;
     if (module->getConcurrentAssertions() != nullptr) {
       for (const hldb::ConcurrentAssertions *assertion : *module->getConcurrentAssertions()) {
-        if ((assertion != nullptr) && (assertion->getLabel() == label)) return assertion;
+        if ((assertion != nullptr) && (assertion->getName() == label)) return assertion;
       }
     }
     if (module->getProcesses() != nullptr) {

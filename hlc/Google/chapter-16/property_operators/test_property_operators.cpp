@@ -64,7 +64,7 @@ class PropertyOperatorsTest : public Test {
     const hldb::Module *const module = hldb::findByDefName<hldb::Module>("m", m_design->getAllModules());
     if ((module == nullptr) || (module->getConcurrentAssertions() == nullptr)) return nullptr;
     for (const hldb::ConcurrentAssertions *assertion : *module->getConcurrentAssertions()) {
-      if ((assertion != nullptr) && (assertion->getLabel() == label)) return assertion;
+      if ((assertion != nullptr) && (assertion->getName() == label)) return assertion;
     }
     return nullptr;
   }

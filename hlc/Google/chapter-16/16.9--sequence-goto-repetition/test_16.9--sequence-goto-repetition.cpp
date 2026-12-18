@@ -432,7 +432,7 @@ TEST_F(GotoRepetitionTest, ConcAssert_Collection_HasOneEntry) {
 TEST_F(GotoRepetitionTest, ConcAssert_seq_HasLabel) {
   const auto *ca = getAssert(m_design);
   ASSERT_NE(ca, nullptr);
-  EXPECT_EQ(ca->getLabel(), "a_seq") << "sec. 16.7: concurrent assertion label must be \"a_seq\"";
+  EXPECT_EQ(ca->getName(), "a_seq") << "sec. 16.7: concurrent assertion label must be \"a_seq\"";
 }
 
 TEST_F(GotoRepetitionTest, ConcAssert_seq_HasNoActionBlock) {
