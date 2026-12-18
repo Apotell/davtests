@@ -19,8 +19,9 @@ How a log is found modified, without checking out the golden logs (~3 GB):
 1. Its git blob id is compared with the golden's, read from HEAD's tree (git ls-tree), which a sparse,
    blobless checkout has. A log with no golden is new.
 2. For the logs that differ, only those goldens are fetched, in one request, and the log is put through
-   log_compare.reorder_events() against its golden as extract.py does, so a log whose events only came
-   out in a different order is not reported, as git would not report it locally. If the goldens cannot
+   log_compare.skip_noise() against its golden as extract.py does, so a log whose events only came out
+   in a different order, or whose lines differ only in volatile text (profile times, Python version),
+   is not reported, as git would not report it locally. If the goldens cannot
    be fetched, the logs that differ are all kept.
 The blob id is computed from the raw log bytes, which matches git as long as no .gitattributes filter
 (eol conversion, LFS, ...) applies to the golden logs; the logs are written on Linux with LF endings.
@@ -38,7 +39,7 @@ import zipfile
 
 from pathlib import Path
 
-from log_compare import reorder_events
+from log_compare import skip_noise
 
 _this_filepath = Path(__file__).resolve()
 _default_workspace_dirpath = _this_filepath.parent.parent
@@ -170,17 +171,17 @@ def _collect_one(args):
 
 def _is_still_modified(log_data: bytes, golden_blob_id: str, golden_blobs: dict[str, bytes]) -> bool:
   """Whether git reports the log as modified after extract.py writes it over its golden, which first
-  puts the events both hold back in the golden's order (--skip-noise)."""
+  removes the noise relative to it (--skip-noise)."""
   golden_data = golden_blobs.get(golden_blob_id)
   if golden_data is None:
     return True  # Golden not available: keep it.
 
   golden_text = golden_data.decode('utf-8', errors='surrogateescape')
   log_text = log_data.decode('utf-8', errors='surrogateescape')
-  reordered = reorder_events(golden_text, log_text)
-  if reordered is None:
-    return True  # Nothing to reorder, and the blob ids already differ.
-  return _git_blob_id(reordered.encode('utf-8', errors='surrogateescape')) != golden_blob_id
+  cleaned = skip_noise(golden_text, log_text)
+  if cleaned is None:
+    return True  # No noise to remove, and the blob ids already differ.
+  return _git_blob_id(cleaned.encode('utf-8', errors='surrogateescape')) != golden_blob_id
 
 
 def _main():

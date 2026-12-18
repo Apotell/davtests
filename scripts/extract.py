@@ -17,7 +17,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Pattern
 
-from log_compare import reorder_events
+import log_compare
 from utils import build_filters, is_windows, log, mkdir
 
 _this_filepath = Path(__file__).resolve()
@@ -98,18 +98,18 @@ def _extract_worker(params):
                     src_log_strm = test_strm.extractfile(src_log_filepath)
                     new_bytes = src_log_strm.read() # pyright: ignore[reportOptionalMemberAccess]
 
-                    # With skip-noise (default; off with --no-skip-noise): if a log already sits at dst_log_filepath and holds
-                    # the same events as the fresh one, write the fresh one with its events in the
-                    # existing order (see log_compare.py), so event-order noise never shows up as
-                    # a change. Whatever else differs is left for git diff.
+                    # With skip-noise (default; off with --no-skip-noise): if a log already sits at dst_log_filepath, write the
+                    # fresh one with the events both hold in the existing order, and with the existing line wherever a line
+                    # differs only in volatile text (profile times, Python version; see log_compare.py), so that noise never
+                    # shows up as a change. Whatever else differs is left for git diff.
                     note = ''
                     if skip_noise and dst_log_filepath.is_file():
                       old_text = dst_log_filepath.read_bytes().decode('utf-8', errors='surrogateescape')
                       new_text = new_bytes.decode('utf-8', errors='surrogateescape')
-                      reordered = reorder_events(old_text, new_text)
-                      if reordered is not None:
-                        new_bytes = reordered.encode('utf-8', errors='surrogateescape')
-                        note = ' (events reordered to match existing)'
+                      cleaned = log_compare.skip_noise(old_text, new_text)
+                      if cleaned is not None:
+                        new_bytes = cleaned.encode('utf-8', errors='surrogateescape')
+                        note = ' (noise removed to match existing)'
 
                     log(f'{src_log_filepath} => {dst_log_filepath}{note}')
 
@@ -211,9 +211,10 @@ def _main():
       '--zip-filepath', dest='zip_filepath', required=True, type=str, help='Path to zipfile to extract logs from.')
   parser.add_argument(
       '--skip-noise', dest='skip_noise', action='store_true',
-      help='For \'log\' mode: if a log already exists at the destination and holds the same events as the freshly '
-           'extracted one, write the fresh log with its events in the existing order (see log_compare.py), so '
-           'event-order noise does not show up as a change. On by default.')
+      help='For \'log\' mode: if a log already exists at the destination, write the freshly extracted one with the '
+           'events both hold in the existing order, and with the existing line wherever a line differs only in '
+           'volatile text (profile times, Python version; see log_compare.py), so that noise does not show up as a '
+           'change. On by default.')
   parser.add_argument(
       '--no-skip-noise', dest='skip_noise', action='store_false',
       help='Disable --skip-noise -- logs are written exactly as extracted.')

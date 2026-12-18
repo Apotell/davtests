@@ -15,23 +15,31 @@
 # limitations under the License.
 
 """
-Removes event-order noise from a freshly generated hlc log, relative to the log already on disk.
+Removes run-to-run noise from a freshly generated hlc log, relative to the log already on disk.
 
-Events ("[SEV:PPNNNN] ..." blocks with their continuation lines, as split by
-log_parser.iter_log_spans()) may come out in a different order from run to run (-mt). The events
-both logs hold (same text, counting repeats) are put back in the old log's order: the slots of the
-new log that hold them, in file order, are filled with them in the old log's order. An event only
-the new log holds stays in its slot. Every other line of the new log is left as is, so any real
-difference -- an added, removed or changed event included -- is still there for git diff to show,
-without the shared events' reordering around it.
+Two kinds of noise are removed (skip_noise() does both):
 
-Event text is compared exactly as written (trailing whitespace and '[debug]' lines included);
-only line endings are normalized.
+1. Event order. Events ("[SEV:PPNNNN] ..." blocks with their continuation lines, as split by
+   log_parser.iter_log_spans()) may come out in a different order from run to run (-mt). The events
+   both logs hold (same text, counting repeats) are put back in the old log's order: the slots of
+   the new log that hold them, in file order, are filled with them in the old log's order. An event
+   only the new log holds stays in its slot. Event text is compared exactly as written (trailing
+   whitespace and '[debug]' lines included).
+
+2. Volatile text in a line (restore_volatile_lines()): the times of the -profile report ("Parsing
+   3 ms 1 call(s) 3 ms/call", "Total 14 ms", "Wall-clock total: 22 ms") and the Python version in
+   the paths of a traceback (".../Python/3.14.10/x64/lib/python3.14/..."). A line of the new log
+   that differs from a line of the old log only there is replaced by the old line.
+
+Every other line of the new log is left as is, so any real difference -- an added, removed or
+changed event, a timing line added or removed, a changed call count -- is still there for git
+diff to show. Only line endings are normalized.
 """
 
 import argparse
+import re
 import sys
-from collections import Counter
+from collections import Counter, defaultdict, deque
 from pathlib import Path
 
 from log_parser import LogEvent, iter_log_spans
@@ -96,6 +104,72 @@ def reorder_events(old_text: str, new_text: str) -> str | None:
   return '\n'.join(result)
 
 
+# A line of the -profile report's timings: "  <name>  <n> ms" or "  <name>  <n> ms  <c> call(s)  <n> ms/call".
+_PROFILE_TIMING_LINE = re.compile(r'^  \S.*\s\d+ ms(?:\s+\d+ call\(s\)\s+\d+ ms/call)?$')
+_PROFILE_WALL_CLOCK_LINE = re.compile(r'^Wall-clock total: \d+ ms$')
+# A time, with the padding before it (which depends on its number of digits).
+_PROFILE_TIME = re.compile(r'\s+\d+ ms')
+# A Python version in a path: "Python/3.14.10", "python3.14".
+_PYTHON_VERSION = re.compile(r'(?i)(python[/\\]?)\d+(?:\.\d+)*')
+
+
+def _volatile_key(line: str) -> str | None:
+  """The line with its volatile text masked, or None if it has none."""
+  key = line
+  if _PROFILE_TIMING_LINE.match(key) or _PROFILE_WALL_CLOCK_LINE.match(key):
+    key = _PROFILE_TIME.sub(' # ms', key)
+  key = _PYTHON_VERSION.sub(r'\1#', key)
+  return key if key != line else None
+
+
+def restore_volatile_lines(old_text: str, new_text: str) -> str | None:
+  """Returns new_text with each line that differs from a line of old_text only in volatile text
+  (see the module comment) replaced by that old line, or None if there is no such line. Lines are
+  paired by their masked text, in file order; a line the old log holds as is stays. The returned
+  text uses '\\n' line endings."""
+  old_lines = _split_lines(old_text)
+  new_lines = _split_lines(new_text)
+  if old_lines == new_lines:
+    return None
+
+  # The old log's volatile lines by masked text, in file order. One that the new log holds as is
+  # is not available for another line.
+  unchanged = Counter(new_lines)
+  candidates = defaultdict(deque)
+  for line in old_lines:
+    if unchanged[line] > 0:
+      unchanged[line] -= 1
+      continue
+    key = _volatile_key(line)
+    if key is not None:
+      candidates[key].append(line)
+  if not candidates:
+    return None
+
+  old_counts = Counter(old_lines)
+  changed = False
+  result = []
+  for line in new_lines:
+    if old_counts[line] > 0:
+      old_counts[line] -= 1
+    else:
+      key = _volatile_key(line)
+      if (key is not None) and candidates[key]:
+        line = candidates[key].popleft()
+        changed = True
+    result.append(line)
+  return '\n'.join(result) if changed else None
+
+
+def skip_noise(old_text: str, new_text: str) -> str | None:
+  """Returns new_text with the noise relative to old_text removed (see the module comment), or
+  None if there is none. The returned text uses '\\n' line endings."""
+  reordered = reorder_events(old_text, new_text)
+  text = reordered if reordered is not None else new_text
+  restored = restore_volatile_lines(old_text, text)
+  return restored if restored is not None else reordered
+
+
 def _main(argv: list[str] | None = None) -> int:
   parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
   parser.add_argument('old_log', type=Path)
@@ -106,10 +180,10 @@ def _main(argv: list[str] | None = None) -> int:
   old_text = args.old_log.read_bytes().decode('utf-8', errors='surrogateescape')
   new_text = args.new_log.read_bytes().decode('utf-8', errors='surrogateescape')
 
-  reordered = reorder_events(old_text, new_text)
-  print('Events reordered to match the old log.' if reordered is not None else 'Nothing to reorder.')
+  cleaned = skip_noise(old_text, new_text)
+  print('Noise removed to match the old log.' if cleaned is not None else 'No noise to remove.')
   if args.output:
-    text = reordered if reordered is not None else new_text
+    text = cleaned if cleaned is not None else new_text
     args.output.write_bytes(text.encode('utf-8', errors='surrogateescape'))
   return 0
 
