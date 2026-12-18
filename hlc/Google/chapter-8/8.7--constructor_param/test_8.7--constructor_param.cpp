@@ -63,7 +63,7 @@
 //   - the initial process' Begin block has exactly 1 local Variable
 //     ("test_obj") and exactly 1 statement (the $display)
 //   - local Variable "test_obj": typespec resolves to the SAME ClassDefn
-//     as "test_cls"; its getValue() is a MethodFuncCall named "new" taking
+//     as "test_cls"; its getValue() is a FuncCall named "new" taking
 //     exactly 1 Constant argument "37" (the explicit override, not the
 //     IODecl's default of 42), resolving back to the constructor (see the
 //     FIXED COMPILER BUG note below)
@@ -115,11 +115,11 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -352,7 +352,7 @@ TEST_F(ClassConstructorParamTest, LocalTestObjTypespecResolvesToTestClsClassDefn
 TEST_F(ClassConstructorParamTest, LocalTestObjValueIsNewCallWithArgThirtySeven) {
   const hldb::Variable *const testObj = getLocalTestObj();
   ASSERT_NE(testObj, nullptr);
-  const hldb::MethodFuncCall *const newCall = testObj->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const newCall = testObj->getExpr<hldb::FuncCall>();
   ASSERT_NE(newCall, nullptr) << "'= new(37)' should be attached as the Variable's own getValue()";
   EXPECT_EQ(newCall->getName(), "new");
   ASSERT_NE(newCall->getArguments(), nullptr);
@@ -368,7 +368,7 @@ TEST_F(ClassConstructorParamTest, LocalTestObjValueIsNewCallWithArgThirtySeven) 
 TEST_F(ClassConstructorParamTest, LocalTestObjNewCallResolvesToConstructor) {
   const hldb::Variable *const testObj = getLocalTestObj();
   ASSERT_NE(testObj, nullptr);
-  const hldb::MethodFuncCall *const newCall = testObj->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const newCall = testObj->getExpr<hldb::FuncCall>();
   ASSERT_NE(newCall, nullptr);
   EXPECT_EQ(newCall->getTaskFunc<hldb::Function>(), getConstructorFunction())
       << "8.7: 'new(37)' must resolve back to the SAME user-written 'function new(int def = 42)' declared on "

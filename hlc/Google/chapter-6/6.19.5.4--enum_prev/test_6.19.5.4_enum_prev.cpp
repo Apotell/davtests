@@ -36,7 +36,7 @@
 //   - Initial -> Begin has 1 Variable "val" (TypedefTypespec, inline init RefObj "b" -> EnumConst)
 //     (NOTE: initializer is "b" not "a", since prev() needs a non-first value)
 //   - Begin has 1 blocking assignment: val = val.prev()
-//   - assignment rhs is MethodFuncCall "prev" (prefix "val", IEEE 1800-2023 37.42)
+//   - assignment rhs is FuncCall "prev" (prefix "val", IEEE 1800-2023 37.42)
 //   - the call's vpiPrefix is RefObj "val"; the call "prev" has no args
 //   - the call's receiver RefObj "val" resolves to the local Variable
 //   - prev() FuncCall carries no static return typespec (enum type is only
@@ -58,7 +58,6 @@
 #include <hldb/enum_typespec.h>
 #include <hldb/func_call.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -134,7 +133,7 @@ TEST_F(EnumPrevTest, ValVariableDeclaredWithInitB) {
 }
 
 // ---------------------------------------------------------------------------
-// Assignment: val = val.prev() -- rhs is MethodFuncCall "prev" (prefix "val", IEEE 1800-2023 37.42)
+// Assignment: val = val.prev() -- rhs is FuncCall "prev" (prefix "val", IEEE 1800-2023 37.42)
 // ---------------------------------------------------------------------------
 TEST_F(EnumPrevTest, AssignmentRhsIsCall) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
@@ -149,8 +148,8 @@ TEST_F(EnumPrevTest, AssignmentRhsIsCall) {
   ASSERT_NE(assign, nullptr);
   EXPECT_TRUE(assign->getBlocking());
   EXPECT_EQ(assign->getLhs<hldb::RefObj>()->getName(), std::string_view("val"));
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "val.prev() rhs should be a MethodFuncCall (IEEE 1800-2023 37.42)";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "val.prev() rhs should be a FuncCall (IEEE 1800-2023 37.42)";
   EXPECT_EQ(call->getName(), std::string_view("prev"));
 }
 
@@ -163,7 +162,7 @@ TEST_F(EnumPrevTest, CallReceiverAndMethod) {
   ASSERT_NE(blk, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(blk->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(receiver, nullptr);
@@ -181,7 +180,7 @@ TEST_F(EnumPrevTest, CallReceiverResolvesToVariable) {
   ASSERT_NE(blk, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(blk->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(receiver, nullptr);
@@ -198,7 +197,7 @@ TEST_F(EnumPrevTest, PrevCallBindsToBuiltinEnumTypespec) {
   ASSERT_NE(blk, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(blk->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   // IEEE 1800-2023 Sec 6.19.5.4: "prev()" is an enumerated-type method. It is declared in
   // no user scope, so it can only resolve to the builtin "EnumTypespec" class.

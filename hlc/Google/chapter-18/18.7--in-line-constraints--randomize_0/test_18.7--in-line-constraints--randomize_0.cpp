@@ -114,7 +114,7 @@
 //     - the block declares no variable and holds exactly 2 statements, in
 //       order: the randomize() call and an if-else (12.4)
 //   obj.randomize() with { x < y; }; (18.6.1, 18.7)
-//     - a MethodFuncCall "randomize" whose prefix (37.42) 'obj' binds to
+//     - a FuncCall "randomize" whose prefix (37.42) 'obj' binds to
 //       env's 'obj', with no arguments and a 'with' inline constraint
 //     - the 'with' block holds exactly one constraint expression: 'x < y'
 //       (vpiLtOp)
@@ -198,7 +198,7 @@
 //     XAndYInWithBindToClassAProperties and IfConditionChecksBothConstraints.
 //   - How HLC wraps the 'with' block (an unnamed Constraint holding the
 //     items, or the items stored otherwise) is a model convention:
-//     MethodFuncCall::getWith() is typed Any. Both an unnamed Constraint
+//     FuncCall::getWith() is typed Any. Both an unnamed Constraint
 //     and a lone expression are accepted; the items, operators and bindings
 //     are asserted.
 //   - Whether HLC binds a call to the built-in randomize() through
@@ -206,7 +206,7 @@
 //   - 13.4.1 lets a tool warn when a non-void function result is discarded,
 //     as 'obj.randomize() with {...};' does; warnings are not asserted.
 //   - Whether the unqualified inherited calls uvm_report_enabled/
-//     uvm_report_info/uvm_report_error are FuncCall or MethodFuncCall is a
+//     uvm_report_info/uvm_report_error are modeled with an implicit receiver is a
 //     tool convention; they are checked through TFCall by name and
 //     arguments. Their arguments after the third depend on the UVM version.
 //   - Each macro call is followed by ';', which leaves a null statement after
@@ -244,12 +244,12 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/initial.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
@@ -392,15 +392,15 @@ class InLineConstraintsRandomize0Test : public Test {
     return block->getStmts()->at(index);
   }
 
-  // The MethodFuncCall 'randomize' of 'obj.randomize() with ...' (its
+  // The FuncCall 'randomize' of 'obj.randomize() with ...' (its
   // receiver 'obj' is the call's prefix, 37.42 detail 2).
-  static const hldb::MethodFuncCall *getRandomizeCall() { return any_cast<hldb::MethodFuncCall>(getInnerStmt(0)); }
+  static const hldb::FuncCall *getRandomizeCall() { return any_cast<hldb::FuncCall>(getInnerStmt(0)); }
 
   // The items of the 'with' block. getWith() is typed Any: HLC may store an
   // unnamed Constraint holding the items, or a single expression directly.
   static std::vector<const hldb::Any *> getWithItems() {
     std::vector<const hldb::Any *> items;
-    const hldb::MethodFuncCall *const call = getRandomizeCall();
+    const hldb::FuncCall *const call = getRandomizeCall();
     if (call == nullptr || call->getWith() == nullptr) {
       return items;
     }
@@ -593,12 +593,12 @@ class InLineConstraintsRandomize0Test : public Test {
     }
   }
 
-  // Verifies 'stmt' is 'phase.<method>(this);': a MethodFuncCall whose
+  // Verifies 'stmt' is 'phase.<method>(this);': a FuncCall whose
   // prefix is the receiver 'phase' (37.42 detail 2).
   static void ExpectObjectionCall(const hldb::Any *stmt, std::string_view method) {
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(stmt);
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(stmt);
     ASSERT_NE(call, nullptr) << "'phase." << method
-                             << "(this)' calls a function of uvm_phase through a handle, so it is a MethodFuncCall";
+                             << "(this)' calls a function of uvm_phase through a handle, so it is a FuncCall";
     EXPECT_EQ(call->getName(), method);
     const hldb::Task *const runPhase = getRunPhase();
     ASSERT_NE(runPhase, nullptr);
@@ -840,7 +840,7 @@ TEST_F(InLineConstraintsRandomize0Test, ObjIsClassAHandleInitializedWithNew) {
   const hldb::Variable *const obj = getEnvObj();
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const init = obj->getExpr<hldb::FuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -901,9 +901,9 @@ TEST_F(InLineConstraintsRandomize0Test, EnvNewHasFormalsNameAndParent) {
 TEST_F(InLineConstraintsRandomize0Test, EnvNewBodyIsSuperNewOfNameAndParent) {
   const hldb::Function *const ctor = getEnvNew();
   ASSERT_NE(ctor, nullptr);
-  const hldb::MethodFuncCall *const call = ctor->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = ctor->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "'super.new(name, parent);' is the only statement, so it is not wrapped in a Begin; "
-                              "it calls a method through 'super', so it is a MethodFuncCall";
+                              "it calls a method through 'super', so it is a FuncCall";
   EXPECT_EQ(call->getName(), "new");
 
   // 37.42 detail 2: the prefix is the object the method is applied to.
@@ -955,11 +955,11 @@ TEST_F(InLineConstraintsRandomize0Test, RunPhaseBodyIsRaiseBlockDrop) {
   ASSERT_NE(body, nullptr) << "a body with more than one statement should be wrapped in a Begin";
   ASSERT_NE(body->getStmts(), nullptr);
   ASSERT_EQ(body->getStmts()->size(), 3u) << "raise_objection, begin-end, drop_objection";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0)), nullptr)
-      << "37.42: 'phase.raise_objection(this);' is a MethodFuncCall";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(0)), nullptr)
+      << "37.42: 'phase.raise_objection(this);' is a FuncCall";
   EXPECT_NE(any_cast<hldb::Begin>(body->getStmts()->at(1)), nullptr) << "line 34 opens an explicit begin-end";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(2)), nullptr)
-      << "37.42: 'phase.drop_objection(this);' is a MethodFuncCall";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(2)), nullptr)
+      << "37.42: 'phase.drop_objection(this);' is a FuncCall";
 }
 
 // Expected to fail with this .hlc -- see KNOWN FAILURE (uvm_pkg is never
@@ -984,14 +984,14 @@ TEST_F(InLineConstraintsRandomize0Test, InnerBlockHoldsTwoStatementsInOrder) {
   EXPECT_TRUE(block->getVariables() == nullptr || block->getVariables()->empty()) << "the block declares no variable";
   ASSERT_NE(block->getStmts(), nullptr);
   ASSERT_EQ(block->getStmts()->size(), 2u) << "lines 35 and 36";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(getInnerStmt(0)), nullptr)
-      << "statement 0 is 'obj.randomize() with {...};', a MethodFuncCall (37.42)";
+  EXPECT_NE(any_cast<hldb::FuncCall>(getInnerStmt(0)), nullptr)
+      << "statement 0 is 'obj.randomize() with {...};', a FuncCall (37.42)";
   EXPECT_NE(getIfElse(), nullptr) << "12.4: statement 1 is an if with an else, so it is an IfElse";
 }
 
 TEST_F(InLineConstraintsRandomize0Test, RandomizeIsCalledOnObjWithInlineConstraint) {
-  const hldb::MethodFuncCall *const call = getRandomizeCall();
-  ASSERT_NE(call, nullptr) << "18.6.1: randomize() is a function called through a handle, so a MethodFuncCall";
+  const hldb::FuncCall *const call = getRandomizeCall();
+  ASSERT_NE(call, nullptr) << "18.6.1: randomize() is a function called through a handle, so a FuncCall";
   EXPECT_EQ(call->getName(), "randomize");
   // 37.42 detail 2: the prefix is the object the method is applied to.
   ExpectBoundRef(call->getPrefix(), "obj", getEnvObj());
@@ -1108,7 +1108,7 @@ TEST_F(InLineConstraintsRandomize0Test, InitialConstructsEnvironment) {
   ASSERT_NE(assign, nullptr) << "statement 0 is 'environment = new(\"env\");'";
   EXPECT_TRUE(assign->getBlocking());
   ExpectBoundRef(assign->getLhs(), "environment", getEnvironment());
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "8.7: 'new(...)' is a constructor call";
   EXPECT_EQ(call->getName(), "new");
   ASSERT_NE(getEnvNew(), nullptr);

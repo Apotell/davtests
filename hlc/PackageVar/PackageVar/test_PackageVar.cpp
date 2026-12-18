@@ -139,7 +139,7 @@
 //   - Where HLC keeps the extern prototype and how it links it to the
 //     out-of-block definition is a model convention. The definition is
 //     found by name, in the class's methods or the package's subroutines.
-//   - Whether HLC models a call as FuncCall, TaskCall or MethodFuncCall is
+//   - Whether HLC models a call as FuncCall or TaskCall is
 //     a tool convention; calls are checked through TFCall by name,
 //     arguments and binding.
 //   - How a void function records its return type (no RefTypespec, or one
@@ -169,18 +169,18 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/subroutine_call.h>
 #include <hldb/sv_vpi_user.h>
+#include <hldb/task_call.h>
 #include <hldb/tf_call.h>
 #include <hldb/variable.h>
 #include <hldb/void_typespec.h>
@@ -300,8 +300,8 @@ class PackageVarTest : public Test {
 
   // The receiver of a call (its vpiPrefix, 37.42 detail 2), or nullptr.
   static const hldb::Any *getCallPrefix(const hldb::TFCall *call) {
-    if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(call)) return mfc->getPrefix();
-    if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(call)) return mtc->getPrefix();
+    if (const hldb::FuncCall *const mfc = any_cast<hldb::FuncCall>(call)) return mfc->getPrefix();
+    if (const hldb::TaskCall *const mtc = any_cast<hldb::TaskCall>(call)) return mtc->getPrefix();
     if (const hldb::SubroutineCall *const sc = any_cast<hldb::SubroutineCall>(call)) return sc->getPrefix();
     return nullptr;
   }

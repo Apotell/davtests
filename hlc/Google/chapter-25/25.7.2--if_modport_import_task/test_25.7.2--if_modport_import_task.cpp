@@ -32,10 +32,10 @@
 #include <hldb/if_else.h>
 #include <hldb/interface.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_task_call.h>
 #include <hldb/modport.h>
 #include <hldb/module.h>
 #include <hldb/task.h>
+#include <hldb/task_call.h>
 
 #include <string_view>
 
@@ -104,7 +104,7 @@ TEST_F(IfModportImportTaskTest, MemModCallsImportedTargetRead) {
   // Line 39: "if (a.req) a.targetRead;" calls the interface task of lines 31-32.
   const hldb::IfElse *const ie = getIfElse();
   ASSERT_NE(ie, nullptr);
-  const hldb::MethodTaskCall *const call = any_cast<hldb::MethodTaskCall>(ie->getStmt());
+  const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(ie->getStmt());
   ASSERT_NE(call, nullptr);
   ASSERT_NE(getTask("targetRead"), nullptr);
   EXPECT_EQ(call->getTaskFunc(), getTask("targetRead"));
@@ -114,7 +114,7 @@ TEST_F(IfModportImportTaskTest, MemModCallsImportedTargetWrite) {
   // Line 40: "else a.targetWrite;" calls the interface task of lines 33-34.
   const hldb::IfElse *const ie = getIfElse();
   ASSERT_NE(ie, nullptr);
-  const hldb::MethodTaskCall *const call = any_cast<hldb::MethodTaskCall>(ie->getElseStmt());
+  const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(ie->getElseStmt());
   ASSERT_NE(call, nullptr);
   ASSERT_NE(getTask("targetWrite"), nullptr);
   EXPECT_EQ(call->getTaskFunc(), getTask("targetWrite"));

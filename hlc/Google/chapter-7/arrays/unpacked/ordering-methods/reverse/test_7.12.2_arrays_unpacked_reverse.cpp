@@ -35,10 +35,10 @@
 //     elem -> StringTypespec; initial value stored directly on the
 //     Variable as an Operation (vpiOpType=concatenation(33)) with 3 string
 //     Constant operands "hello", "sad", "world"
-//   - Initial process: 1 Begin with 3 stmts (SysFuncCall + MethodFuncCall +
+//   - Initial process: 1 Begin with 3 stmts (SysFuncCall + FuncCall +
 //     SysFuncCall)
 //   - Stmt[0]: $display with 4 args (format + BitSelect s[0], s[1], s[2])
-//   - Stmt[1]: s.reverse (no parens) -- a MethodFuncCall statement
+//   - Stmt[1]: s.reverse (no parens) -- a FuncCall statement
 //     "reverse" (IEEE 1800-2023 37.42 detail 2) with vpiPrefix RefObj "s"
 //     (resolving Variable "s"), no arguments, vpiIsProperty set (13.5.5),
 //     bound to the built-in reverse() method
@@ -68,9 +68,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
@@ -181,7 +181,7 @@ TEST_F(UnpackedReverseTest, SecondStmtIsReverseCallWithNoParens) {
   ASSERT_NE(top, nullptr);
   const hldb::Begin *const begin = any_cast<hldb::Initial>(top->getProcesses()->at(0))->getStmt<hldb::Begin>();
   ASSERT_NE(begin, nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(1));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(1));
   ASSERT_NE(call, nullptr) << "'s.reverse' without parens is a call of the void function method reverse() "
                               "(13.5.5, 7.12.2)";
   EXPECT_EQ(call->getName(), std::string_view("reverse"));

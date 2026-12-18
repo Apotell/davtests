@@ -25,15 +25,15 @@
 //   Initial -> Begin
 //     SysTaskCall "$display"
 //       Arguments[0]: Constant (vpiStringConst=6) -- format string
-//       Arguments[1]: MethodFuncCall "size" (IEEE 1800-2023 37.42 detail 2)
+//       Arguments[1]: FuncCall "size" (IEEE 1800-2023 37.42 detail 2)
 //         vpiPrefix: RefObj "array" -> Variable array (the object the method is applied to)
 //         vpiTaskFunc: none -- size() is not a method of a fixed-size array (7.5.2, 7.9.1,
 //                      7.10.2.1, 7.12); the call is reported as CompFailedToBind
 //
 // Key API:
 //   SysTaskCall inherits TFCall::getArguments() -> AnyCollection*
-//   MethodFuncCall::getPrefix()                 -> Expr* (the receiver)
-//   MethodFuncCall inherits TFCall::getName()   -> std::string_view
+//   FuncCall::getPrefix()                 -> Expr* (the receiver)
+//   FuncCall inherits TFCall::getName()   -> std::string_view
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventDefinition.h>
@@ -49,7 +49,6 @@
 #include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/logic_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/operation.h>
@@ -197,17 +196,17 @@ TEST_F(BuiltinMethodsArrays, FirstArgumentIsStringConstant) {
 }
 
 // ----
-// array.size() -- MethodFuncCall "size" applied to 'array' (37.42 detail 2)
+// array.size() -- FuncCall "size" applied to 'array' (37.42 detail 2)
 // ----
-static const hldb::MethodFuncCall *getSizeCall(const hldb::Design *d) {
+static const hldb::FuncCall *getSizeCall(const hldb::Design *d) {
   const hldb::SysTaskCall *const c = getDisplay(d);
   if ((c == nullptr) || (c->getArguments() == nullptr) || (c->getArguments()->size() != 2)) return nullptr;
   const hldb::NamedArgument *const arg1 = c->getArguments()->at(1);
-  return (arg1 == nullptr) ? nullptr : arg1->getHighConn<hldb::MethodFuncCall>();
+  return (arg1 == nullptr) ? nullptr : arg1->getHighConn<hldb::FuncCall>();
 }
 
 TEST_F(BuiltinMethodsArrays, SecondArgumentIsSizeMethodCall) {
-  const hldb::MethodFuncCall *const fn = getSizeCall(m_design);
+  const hldb::FuncCall *const fn = getSizeCall(m_design);
   ASSERT_NE(fn, nullptr) << "second argument should be the method call array.size()";
   EXPECT_EQ(fn->getName(), std::string_view("size"));
   EXPECT_FALSE(fn->getIsProperty()) << "size() is written with parentheses";
@@ -215,7 +214,7 @@ TEST_F(BuiltinMethodsArrays, SecondArgumentIsSizeMethodCall) {
 }
 
 TEST_F(BuiltinMethodsArrays, SizeCallReceiverIsVariableArray) {
-  const hldb::MethodFuncCall *const fn = getSizeCall(m_design);
+  const hldb::FuncCall *const fn = getSizeCall(m_design);
   ASSERT_NE(fn, nullptr);
   const hldb::RefObj *const ref = fn->getPrefix<hldb::RefObj>();
   ASSERT_NE(ref, nullptr) << "vpiPrefix should be the receiver 'array'";
@@ -230,7 +229,7 @@ TEST_F(BuiltinMethodsArrays, SizeCallReceiverIsVariableArray) {
 // is not one of them. The size of 'array' is $size(array) (Sec 20.7). So array.size() has no
 // callee and is reported as an undefined function.
 TEST_F(BuiltinMethodsArrays, SizeCallIsNotLegalOnFixedArray) {
-  const hldb::MethodFuncCall *const fn = getSizeCall(m_design);
+  const hldb::FuncCall *const fn = getSizeCall(m_design);
   ASSERT_NE(fn, nullptr);
   EXPECT_EQ(fn->getTaskFunc(), nullptr)
       << "a fixed-size array has no size() method (IEEE 1800-2023 Sec 7.5.2, 7.9.1, 7.10.2.1, 7.12)";

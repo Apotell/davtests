@@ -36,11 +36,11 @@
 //   - net "q": ArrayTypespec vpiArrayType=queue(4), unpacked, ElemTypespec
 //     -> IntTypespec (signed); range left bound Constant "$"
 //     (vpiConstType=unbounded)
-//   - "q.insert(0, 1)" is a MethodFuncCall with vpiPrefix RefObj "q" (resolved
+//   - "q.insert(0, 1)" is a FuncCall with vpiPrefix RefObj "q" (resolved
 //     to Variable "q"), named "insert" carrying 2 Constant arguments, in order:
 //     "0" (the index) and "1" (the item) -- confirming both the index and the
 //     inserted value are captured, and in the right positions
-//   - "q.size" (no parens) is a MethodFuncCall "size" (vpiIsProperty, no
+//   - "q.size" (no parens) is a FuncCall "size" (vpiIsProperty, no
 //     arguments) whose vpiPrefix is RefObj "q" (resolved)
 //   - "q[0]" is a BitSelect with prefix RefObj "q" (resolved) and index
 //     Constant "0"
@@ -51,7 +51,7 @@
 // Parenthesis-less built-in method calls (IEEE 1800-2023 13.5.5, 7.12,
 // 7.10.2): a no-argument method such as "q.size" may be called without
 // parentheses. Such a call is modeled like the parenthesized form -- a
-// MethodFuncCall named after the method, with vpiIsProperty set, no
+// FuncCall named after the method, with vpiIsProperty set, no
 // arguments, and the receiver (RefObj "q") as its vpiPrefix (37.42
 // detail 2) -- and must not raise CompFailedToBind.
 
@@ -67,9 +67,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/range.h>
@@ -193,11 +193,11 @@ TEST_F(QueuesInsertTest, InitialBeginHasThreeStmts) {
 
 // --- q.insert(0, 1) ----
 
-TEST_F(QueuesInsertTest, InsertCallIsMethodFuncCall) {
+TEST_F(QueuesInsertTest, InsertCallIsFuncCall) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(0));
-  ASSERT_NE(call, nullptr) << "'q.insert(0, 1)' should be a MethodFuncCall";
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(0));
+  ASSERT_NE(call, nullptr) << "'q.insert(0, 1)' should be a FuncCall";
   const hldb::RefObj *const qRef = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(qRef, nullptr);
   EXPECT_EQ(qRef->getName(), "q");
@@ -209,7 +209,7 @@ TEST_F(QueuesInsertTest, InsertCallIsMethodFuncCall) {
 TEST_F(QueuesInsertTest, InsertCallHasIndexAndItemArguments) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(0));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(0));
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 2u) << "'insert(index, item)' should carry exactly 2 arguments";
@@ -249,8 +249,8 @@ TEST_F(QueuesInsertTest, FirstDisplayAssertsSizeOne) {
 
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const sizeCall = arg1->getHighConn<hldb::MethodFuncCall>();
-  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a MethodFuncCall, not a plain RefObj";
+  const hldb::FuncCall *const sizeCall = arg1->getHighConn<hldb::FuncCall>();
+  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a FuncCall, not a plain RefObj";
   const hldb::RefObj *const qRef = sizeCall->getPrefix<hldb::RefObj>();
   ASSERT_NE(qRef, nullptr);
   EXPECT_EQ(qRef->getName(), "q");

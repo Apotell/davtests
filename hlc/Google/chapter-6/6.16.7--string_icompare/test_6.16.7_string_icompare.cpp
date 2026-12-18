@@ -37,8 +37,8 @@
 //   - variable 'a' initial value is "Test" (vpiStringConst); variable 'b' is "TEST"
 //   - variable 'c' typespec resolves to IntTypespec
 //   - variable 'c' has a non-null initial value (vpiValue is set)
-//   - variable 'c' initial value is a MethodFuncCall named "icompare" (IEEE 1800-2023 37.42)
-//   - the call is MethodFuncCall "icompare" (case-insensitive, not "compare")
+//   - variable 'c' initial value is a FuncCall named "icompare" (IEEE 1800-2023 37.42)
+//   - the call is FuncCall "icompare" (case-insensitive, not "compare")
 //   - icompare() argument is RefObj "b" resolving to Variable 'b'
 //   - 'c' does NOT get a pre-evaluated constant value -- HLDB stores the
 //     unevaluated call expression only
@@ -58,7 +58,6 @@
 #include <hldb/design.h>
 #include <hldb/func_call.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -143,8 +142,8 @@ TEST_F(StringIcompareTest, CVariableValueIsCall) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", top->getVariables());
   ASSERT_NE(c, nullptr);
-  const hldb::MethodFuncCall *const call = c->getExpr<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "variable 'c' initial value is not a MethodFuncCall (IEEE 1800-2023 37.42)";
+  const hldb::FuncCall *const call = c->getExpr<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "variable 'c' initial value is not a FuncCall (IEEE 1800-2023 37.42)";
   EXPECT_EQ(call->getName(), std::string_view("icompare"));
 }
 
@@ -153,7 +152,7 @@ TEST_F(StringIcompareTest, CallMethodIsIcompare) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", top->getVariables());
   ASSERT_NE(c, nullptr);
-  const hldb::MethodFuncCall *const call = c->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = c->getExpr<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
 
   EXPECT_EQ(call->getName(), "icompare");
@@ -173,7 +172,7 @@ TEST_F(StringIcompareTest, IcompareArgumentIsRefObjB) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", top->getVariables());
   ASSERT_NE(c, nullptr);
-  const hldb::MethodFuncCall *const call = c->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = c->getExpr<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 1u);

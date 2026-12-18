@@ -41,7 +41,7 @@
 //     SysFuncCall)
 //   - Stmt[0]: $display with 5 args (format + BitSelect b[0..3])
 //   - Stmt[1]: y = b.sum (no parens) -- blocking Assignment, lhs RefObj
-//     "y" resolving Variable "y", rhs MethodFuncCall "sum"
+//     "y" resolving Variable "y", rhs FuncCall "sum"
 //     (vpiIsProperty, no arguments, vpiTaskFunc a Function) whose
 //     vpiPrefix is RefObj "b" resolving Variable "b" (37.42 detail 2,
 //     13.5.5) -- zero errors
@@ -69,9 +69,9 @@
 #include <hldb/byte_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
@@ -201,8 +201,8 @@ TEST_F(UnpackedSumTest, SecondStmtAssignsYFromBSumReduction) {
   EXPECT_EQ(lhs->getName(), "y");
   EXPECT_NE(lhs->getActual<hldb::Variable>(), nullptr);
   // 37.42 detail 2 / 13.5.5: 'b.sum' (no parens) is a method call whose receiver 'b' is vpiPrefix.
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "'b.sum' should be a MethodFuncCall";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "'b.sum' should be a FuncCall";
   EXPECT_EQ(call->getName(), std::string_view("sum"));
   EXPECT_TRUE(call->getIsProperty()) << "'b.sum' is written without parentheses";
   EXPECT_EQ(call->getArguments(), nullptr);

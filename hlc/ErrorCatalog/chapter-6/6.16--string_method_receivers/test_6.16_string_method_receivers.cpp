@@ -46,7 +46,7 @@
 #include <hldb/Utils.h>
 #include <hldb/class_defn.h>
 #include <hldb/design.h>
-#include <hldb/method_func_call.h>
+#include <hldb/func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/task_func.h>
@@ -64,10 +64,10 @@ class StringMethodReceiversTest : public Test {
   // The call sites under test sit in four different scopes (a module initial block, a
   // module function, and two class methods), so navigating to each one individually
   // would say more about those scopes than about the receiver resolution being tested.
-  // Each one is written "<receiver>.<method>[(...)]" and is its own MethodFuncCall named
+  // Each one is written "<receiver>.<method>[(...)]" and is its own FuncCall named
   // after the bare method, with the receiver expression as its vpiPrefix (IEEE 1800-2023
   // 37.42 detail 2) -- a RefObj (path) or select named after the receiver text, or, for a
-  // chained call, the previous MethodFuncCall. Matching on that shape addresses them all
+  // chained call, the previous FuncCall. Matching on that shape addresses them all
   // uniformly.
   //
   // Splits "<receiver>.<method>[(...)]" into its receiver and method text.
@@ -91,22 +91,22 @@ class StringMethodReceiversTest : public Test {
   }
 
   // Whether `call` is the call written as `text`, receiver included.
-  static bool callMatches(const hldb::MethodFuncCall *call, std::string_view text) {
+  static bool callMatches(const hldb::FuncCall *call, std::string_view text) {
     std::string_view receiver;
     std::string_view method;
     if ((call == nullptr) || !splitCall(text, receiver, method) || (call->getName() != method)) return false;
     const hldb::Any *const prefix = call->getPrefix();
     if (prefix == nullptr) return false;
     if (!receiver.empty() && (receiver.back() == ')')) {
-      return callMatches(any_cast<hldb::MethodFuncCall>(prefix), receiver);
+      return callMatches(any_cast<hldb::FuncCall>(prefix), receiver);
     }
     return prefix->getName() == receiver;
   }
 
   // The method call written as `name` -- "a.b.len()" is len, applied to "a.b".
-  const hldb::MethodFuncCall *trailingCall(std::string_view name) const {
+  const hldb::FuncCall *trailingCall(std::string_view name) const {
     for (const hldb::Any *const any : m_session->getDatabase().getObjects()) {
-      const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(any);
+      const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(any);
       if (callMatches(call, name)) return call;
     }
     return nullptr;
@@ -115,7 +115,7 @@ class StringMethodReceiversTest : public Test {
   // The class a resolved call's method is declared in. The sentinels are returned rather
   // than asserted so a failure reports which stage broke instead of just "not equal".
   std::string_view ownerOfCall(std::string_view name) const {
-    const hldb::MethodFuncCall *const call = trailingCall(name);
+    const hldb::FuncCall *const call = trailingCall(name);
     if (call == nullptr) return "<no call>";
     const hldb::TaskFunc *const tf = call->getTaskFunc();
     if (tf == nullptr) return "<unresolved>";
@@ -165,12 +165,12 @@ TEST_F(StringMethodReceiversTest, SubroutineLocalReceiverBindsToStringTypespec) 
 // Chained: substr() returns a string per Sec 6.16.8, so its result is itself a receiver
 // ---------------------------------------------------------------------------
 TEST_F(StringMethodReceiversTest, ChainedCallBindsBothMethods) {
-  const hldb::MethodFuncCall *const len = trailingCall("plain.substr(1, 2).len()");
+  const hldb::FuncCall *const len = trailingCall("plain.substr(1, 2).len()");
   ASSERT_NE(len, nullptr);
   EXPECT_EQ(len->getName(), std::string_view("len"));
 
   // Chained call: len's receiver is the substr() call, whose own receiver is 'plain'.
-  const hldb::MethodFuncCall *const substr = len->getPrefix<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const substr = len->getPrefix<hldb::FuncCall>();
   ASSERT_NE(substr, nullptr) << "len()'s vpiPrefix should be the substr() call (IEEE 1800-2023 37.42)";
   EXPECT_EQ(substr->getName(), std::string_view("substr"));
   EXPECT_NE(substr->getTaskFunc(), nullptr) << "substr() must bind (IEEE 1800-2023 Sec 6.16.8)";

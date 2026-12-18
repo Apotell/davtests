@@ -94,7 +94,7 @@
 // RefObj bound to that specialization's own parameter "t" (23.10.2.2: a
 // parameter of the class the typespec resolves to), and the call (a
 // FuncCall whose HLDB-only vpiNameQualifier is the class -- a class scope
-// is not a receiver object, so it is not a MethodFuncCall and has no
+// is not a receiver object, so it is not a FuncCall and has no
 // vpiPrefix) has getTaskFunc() resolve to that specialization's
 // constructor (consistent with the fix in
 // hlc/Google/chapter-8/8.7--constructor/test_8.7--constructor.cpp for
@@ -132,7 +132,6 @@
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/variable.h>
 #include <hldb/operation.h>
@@ -398,8 +397,8 @@ TEST_F(ClassTypedConstructorParamTest, TestConstructorFirstStmtIsSuperNewCall) {
   ASSERT_NE(body, nullptr);
   ASSERT_NE(body->getStmts(), nullptr);
   ASSERT_GT(body->getStmts()->size(), 0u);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0));
-  ASSERT_NE(call, nullptr) << "'super.new(def + 3)' should be a MethodFuncCall statement, same as an ordinary "
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(body->getStmts()->at(0));
+  ASSERT_NE(call, nullptr) << "'super.new(def + 3)' should be a FuncCall statement, same as an ordinary "
                               "object-construction 'new(...)' call";
   EXPECT_EQ(call->getName(), std::string_view("new"));
 
@@ -494,7 +493,7 @@ TEST_F(ClassTypedConstructorParamTest, AssignmentIsBlockingWithLhsSuperObj) {
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableSuperObj());
 }
 
-TEST_F(ClassTypedConstructorParamTest, AssignmentRhsIsNewMethodFuncCall) {
+TEST_F(ClassTypedConstructorParamTest, AssignmentRhsIsNewFuncCall) {
   const hldb::Assignment *const assign = getAssignmentStmt();
   ASSERT_NE(assign, nullptr);
   // A class scope is not a receiver object: a FuncCall (37.42), with the class as its HLDB-only

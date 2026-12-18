@@ -164,13 +164,13 @@
 #include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/identifier.h>
 #include <hldb/if_else.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -311,8 +311,8 @@ class GlobalConstraints1Test : public Test {
 
     const hldb::Any *const stmt = body->getStmts()->at(stmtIndex);
     ASSERT_NE(stmt, nullptr);
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(stmt);
-    ASSERT_NE(call, nullptr) << "'phase." << name << "(this)' should be a MethodFuncCall";
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(stmt);
+    ASSERT_NE(call, nullptr) << "'phase." << name << "(this)' should be a FuncCall";
     EXPECT_EQ(call->getName(), name);
     ASSERT_NE(call->getArguments(), nullptr);
     EXPECT_EQ(call->getArguments()->size(), 1u) << "'" << name << "' is called with the single argument 'this'";
@@ -485,7 +485,7 @@ TEST_F(GlobalConstraints1Test, EnvNewCallsSuperNew) {
   ASSERT_NE(func, nullptr);
 
   ASSERT_NE(func->getStmt(), nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(func->getStmt());
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(func->getStmt());
   ASSERT_NE(call, nullptr) << "'super.new(name, parent);' should be the body of 'new'";
   EXPECT_EQ(call->getName(), "new");
   // 37.42 detail 2: the vpiPrefix of the call is the object it is applied to, 'super' (8.15).
@@ -541,8 +541,8 @@ TEST_F(GlobalConstraints1Test, RunPhaseInnerBeginRandomizesBObj) {
   ASSERT_EQ(inner->getStmts()->size(), 2u) << "'bObj.randomize();' and the if-else";
 
   ASSERT_NE(inner->getStmts()->at(0), nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(inner->getStmts()->at(0));
-  ASSERT_NE(call, nullptr) << "18.6: 'bObj.randomize()' should be a MethodFuncCall";
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(inner->getStmts()->at(0));
+  ASSERT_NE(call, nullptr) << "18.6: 'bObj.randomize()' should be a FuncCall";
   EXPECT_EQ(call->getName(), "randomize");
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "'randomize()' has no arguments";
   // 37.42 detail 2: the vpiPrefix of the call is the object it is applied to, 'bObj'.

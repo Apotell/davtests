@@ -87,7 +87,7 @@
 //   - The in-line "randomize() with { b dist {...}; }" call-site
 //     constraint block, and any randomize()/run_phase()/run_test()
 //     runtime behavior -- unrunnable by a compiler/elaborator, and its
-//     exact object shape (e.g. whether it attaches to a MethodFuncCall
+//     exact object shape (e.g. whether it attaches to a FuncCall
 //     argument or elsewhere) was not investigated.
 //   - vpiFullName on any object (never asserted per the test writing
 //     guide; use getName() only).

@@ -45,12 +45,12 @@
 //     (vpiConstType=unbounded), right bound is Constant "2"
 //     (vpiConstType=unsigned int) -- i.e. the parser keeps the "$:2" bound
 //     on the queue's Range rather than discarding it
-//   - the 4 "q.push_back(N)" calls are each a MethodFuncCall with vpiPrefix
+//   - the 4 "q.push_back(N)" calls are each a FuncCall with vpiPrefix
 //     RefObj "q" (resolved to Variable "q"), named "push_back" carrying 1
 //     Constant argument (1, 2, 3, 4 respectively)
 //   - "q[0]"/"q[1]"/"q[2]" are BitSelects with prefix RefObj "q" (resolved
 //     to Variable "q") and Constant indices 0, 1, 2
-//   - "q.size" (no parens) is a MethodFuncCall named "size" (vpiIsProperty, no
+//   - "q.size" (no parens) is a FuncCall named "size" (vpiIsProperty, no
 //     arguments) whose vpiPrefix is RefObj "q" (resolved)
 //   - the initial process' Begin block has exactly 8 statements in source
 //     order
@@ -59,7 +59,7 @@
 // Parenthesis-less built-in method calls (IEEE 1800-2023 13.5.5, 7.12,
 // 7.10.2): a no-argument method such as "q.size" may be called without
 // parentheses. Such a call is modeled like the parenthesized form -- a
-// MethodFuncCall named after the method, with vpiIsProperty set, no
+// FuncCall named after the method, with vpiIsProperty set, no
 // arguments, and the receiver (RefObj "q") as its vpiPrefix (37.42
 // detail 2) -- and must not raise CompFailedToBind.
 
@@ -75,9 +75,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/net.h>
@@ -214,13 +214,13 @@ TEST_F(QueuesBoundedTest, InitialBeginHasEightStmts) {
   EXPECT_EQ(begin->getStmts()->size(), 8u);
 }
 
-// --- q.push_back(1/2/3/4): MethodFuncCall with vpiPrefix "q" ----
+// --- q.push_back(1/2/3/4): FuncCall with vpiPrefix "q" ----
 
 TEST_F(QueuesBoundedTest, FirstPushBackCallsPushBackWithArgOne) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(0));
-  ASSERT_NE(call, nullptr) << "'q.push_back(1)' should be a MethodFuncCall";
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(0));
+  ASSERT_NE(call, nullptr) << "'q.push_back(1)' should be a FuncCall";
   const hldb::RefObj *const qRef = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(qRef, nullptr);
   EXPECT_EQ(qRef->getName(), "q");
@@ -239,7 +239,7 @@ TEST_F(QueuesBoundedTest, FirstPushBackCallsPushBackWithArgOne) {
 TEST_F(QueuesBoundedTest, SecondPushBackCallsPushBackWithArgTwo) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(1));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(1));
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("push_back"));
   ASSERT_EQ(call->getArguments()->size(), 1u);
@@ -253,7 +253,7 @@ TEST_F(QueuesBoundedTest, SecondPushBackCallsPushBackWithArgTwo) {
 TEST_F(QueuesBoundedTest, ThirdPushBackCallsPushBackWithArgThree) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(2));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(2));
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("push_back"));
   ASSERT_EQ(call->getArguments()->size(), 1u);
@@ -323,8 +323,8 @@ TEST_F(QueuesBoundedTest, SecondDisplayIsQueueFullMarker) {
 TEST_F(QueuesBoundedTest, FourthPushBackCallsPushBackWithArgFour) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(5));
-  ASSERT_NE(call, nullptr) << "'q.push_back(4)' should be a MethodFuncCall even though the queue is already full";
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(5));
+  ASSERT_NE(call, nullptr) << "'q.push_back(4)' should be a FuncCall even though the queue is already full";
   EXPECT_EQ(call->getName(), std::string_view("push_back"));
   ASSERT_EQ(call->getArguments()->size(), 1u);
   const hldb::NamedArgument *const arg0 = call->getArguments()->at(0);
@@ -371,8 +371,8 @@ TEST_F(QueuesBoundedTest, FourthDisplaySecondArgIsQDotSize) {
   ASSERT_NE(disp, nullptr);
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const sizeCall = arg1->getHighConn<hldb::MethodFuncCall>();
-  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a MethodFuncCall, not a plain RefObj";
+  const hldb::FuncCall *const sizeCall = arg1->getHighConn<hldb::FuncCall>();
+  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a FuncCall, not a plain RefObj";
   const hldb::RefObj *const qRef = sizeCall->getPrefix<hldb::RefObj>();
   ASSERT_NE(qRef, nullptr);
   EXPECT_EQ(qRef->getName(), "q");

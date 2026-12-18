@@ -64,6 +64,7 @@
 #include <hldb/enum.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/gen_block.h>
 #include <hldb/gen_for.h>
@@ -78,7 +79,6 @@
 #include <hldb/interface_typespec.h>
 #include <hldb/io_decl.h>
 #include <hldb/logic_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/modport.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
@@ -468,7 +468,7 @@ TEST_F(InterfaceFuncCallTest, MethodCallThroughInstance) {
     const hldb::SysTaskCall *const display = any_cast<hldb::SysTaskCall>(stmts->at(i));
     ASSERT_NE(display, nullptr) << "$display " << i;
     EXPECT_EQ(display->getName(), std::string_view("$display"));
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(getCallArg(display, 0));
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(getCallArg(display, 0));
     ASSERT_NE(call, nullptr) << prefixes[i] << ".bar(3)";
     EXPECT_EQ(call->getName(), std::string_view("bar"));
     EXPECT_EQ(getRootActual(call->getPrefix()), getRefInst(top, prefixes[i])) << "prefix " << prefixes[i];

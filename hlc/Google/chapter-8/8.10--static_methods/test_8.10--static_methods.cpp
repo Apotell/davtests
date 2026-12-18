@@ -71,7 +71,7 @@
 //     "test_obj0 = new", "test_obj1 = new",
 //     "$display(test_obj0.next_id())", "$display(test_obj1.next_id())"
 //   - both "test_obj0.next_id()" and "test_obj1.next_id()" are
-//     MethodFuncCalls "next_id" whose vpiPrefix is the RefObj of the
+//     FuncCalls "next_id" whose vpiPrefix is the RefObj of the
 //     handle (37.42 detail 2) and that resolve getTaskFunc() to the SAME
 //     "next_id" Function -- unlike
 //     KNOWN COMPILER BUG #6 below (ordinary "new()" never resolves
@@ -119,10 +119,10 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -184,7 +184,7 @@ class ClassStaticMethodsTest : public Test {
 
   // Verifies stmt[index] is "<varName> = new;": a blocking Assignment
   // whose lhs RefObj resolves to the given Variable and whose rhs is a
-  // no-argument "new" MethodFuncCall.
+  // no-argument "new" FuncCall.
   static void ExpectNewAssignment(size_t index, std::string_view varName, const hldb::Variable *var) {
     const hldb::Begin *const begin = getInitialBegin();
     ASSERT_NE(begin, nullptr);
@@ -196,14 +196,14 @@ class ClassStaticMethodsTest : public Test {
     ASSERT_NE(lhs, nullptr);
     EXPECT_EQ(lhs->getName(), varName);
     EXPECT_EQ(lhs->getActual<hldb::Variable>(), var);
-    const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-    ASSERT_NE(newCall, nullptr) << "'new' should resolve to a MethodFuncCall";
+    const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+    ASSERT_NE(newCall, nullptr) << "'new' should resolve to a FuncCall";
     EXPECT_EQ(newCall->getName(), "new");
     EXPECT_EQ(newCall->getArguments(), nullptr);
   }
 
   // Verifies stmt[index] is "$display(<varName>.next_id())": a SysTaskCall
-  // whose sole argument is a MethodFuncCall "next_id" with vpiPrefix
+  // whose sole argument is a FuncCall "next_id" with vpiPrefix
   // RefObj <varName> and whose getTaskFunc() resolves to the class's
   // "next_id" Function.
   static void ExpectNextIdDisplay(size_t index, std::string_view varName, const hldb::Variable *var) {
@@ -218,10 +218,10 @@ class ClassStaticMethodsTest : public Test {
 
     const hldb::NamedArgument *const arg0 = disp->getArguments()->at(0);
     ASSERT_NE(arg0, nullptr);
-    // 37.42 detail 2: a method called through an object handle is a MethodFuncCall whose vpiPrefix is
+    // 37.42 detail 2: a method called through an object handle is a FuncCall whose vpiPrefix is
     // that handle (8.10 allows calling a static method through an object handle).
-    const hldb::MethodFuncCall *const call = arg0->getHighConn<hldb::MethodFuncCall>();
-    ASSERT_NE(call, nullptr) << "'" << varName << ".next_id()' should be a MethodFuncCall";
+    const hldb::FuncCall *const call = arg0->getHighConn<hldb::FuncCall>();
+    ASSERT_NE(call, nullptr) << "'" << varName << ".next_id()' should be a FuncCall";
     EXPECT_EQ(call->getName(), std::string_view("next_id"));
     EXPECT_FALSE(call->getIsProperty()) << "'next_id()' is written with parentheses";
     const hldb::RefObj *const varRef = call->getPrefix<hldb::RefObj>();

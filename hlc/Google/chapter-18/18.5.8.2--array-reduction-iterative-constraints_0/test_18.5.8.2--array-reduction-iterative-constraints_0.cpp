@@ -51,7 +51,7 @@
 //   - Randomized element values (any 5 ints summing to 5): runtime only.
 //   - Exact vpiConstType of literals (tool-representation detail).
 //
-// Model shape: 'B.sum()' is a MethodFuncCall named 'sum' whose vpiPrefix
+// Model shape: 'B.sum()' is a FuncCall named 'sum' whose vpiPrefix
 // is the RefObj 'B' (IEEE 1800-2023 37.42 detail 2: the prefix of a method
 // call is the object the method is applied to).
 
@@ -67,8 +67,8 @@
 #include <hldb/constant.h>
 #include <hldb/constraint.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/operation.h>
 #include <hldb/range.h>
 #include <hldb/ref_obj.h>
@@ -108,13 +108,11 @@ class ArrayReductionIterativeConstraints0Test : public Test {
 
   // 'expr' itself when it is the method call 'B.sum()' (a call applied to an object is the operand
   // directly, its receiver in vpiPrefix -- IEEE 1800-2023 37.42 detail 2), or nullptr.
-  static const hldb::MethodFuncCall *findCall(const hldb::Any *expr) {
-    return any_cast<hldb::MethodFuncCall>(expr);
-  }
+  static const hldb::FuncCall *findCall(const hldb::Any *expr) { return any_cast<hldb::FuncCall>(expr); }
 
   // The RefObj naming the receiver of the method call 'expr' (its vpiPrefix), or nullptr.
   static const hldb::RefObj *findReceiver(const hldb::Any *expr) {
-    const hldb::MethodFuncCall *const call = findCall(expr);
+    const hldb::FuncCall *const call = findCall(expr);
     if (call == nullptr || call->getPrefix() == nullptr) return nullptr;
     return any_cast<hldb::RefObj>(call->getPrefix());
   }
@@ -182,7 +180,7 @@ TEST_F(ArrayReductionIterativeConstraints0Test, ConstraintIsSingleEquality) {
 TEST_F(ArrayReductionIterativeConstraints0Test, LhsIsSumCallWithoutArgsOrWith) {
   const hldb::Operation *const op = findEq();
   ASSERT_NE(op, nullptr);
-  const hldb::MethodFuncCall *const call = findCall(op->getOperands()->at(0));
+  const hldb::FuncCall *const call = findCall(op->getOperands()->at(0));
   ASSERT_NE(call, nullptr) << "lhs must be the array method call B.sum()";
   EXPECT_EQ(call->getName(), "sum");
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "sum() has no arguments";
@@ -201,7 +199,7 @@ TEST_F(ArrayReductionIterativeConstraints0Test, SumReceiverIsB) {
 TEST_F(ArrayReductionIterativeConstraints0Test, SumResultTypeShouldBeIntButIsMissing) {
   const hldb::Operation *const op = findEq();
   ASSERT_NE(op, nullptr);
-  const hldb::MethodFuncCall *const call = findCall(op->getOperands()->at(0));
+  const hldb::FuncCall *const call = findCall(op->getOperands()->at(0));
   ASSERT_NE(call, nullptr);
   const hldb::Function *const fn = call->getTaskFunc<hldb::Function>();
   ASSERT_NE(fn, nullptr);

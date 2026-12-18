@@ -133,13 +133,12 @@
 #include <hldb/extends.h>
 #include <hldb/for_stmt.h>
 #include <hldb/fork_stmt.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
@@ -150,6 +149,7 @@
 #include <hldb/sv_vpi_user.h>
 #include <hldb/sys_func_call.h>
 #include <hldb/task.h>
+#include <hldb/task_call.h>
 #include <hldb/tf_call.h>
 #include <hldb/typespec.h>
 #include <hldb/unit.h>
@@ -173,8 +173,8 @@ struct CallSite {
 
 // The receiver (vpiPrefix) of a method call, or nullptr for a call with none.
 const hldb::Any *callReceiver(const hldb::TFCall *call) {
-  if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(call)) return mfc->getPrefix();
-  if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(call)) return mtc->getPrefix();
+  if (const hldb::FuncCall *const mfc = any_cast<hldb::FuncCall>(call)) return mfc->getPrefix();
+  if (const hldb::TaskCall *const mtc = any_cast<hldb::TaskCall>(call)) return mtc->getPrefix();
   if (const hldb::SubroutineCall *const sc = any_cast<hldb::SubroutineCall>(call)) return sc->getPrefix();
   return nullptr;
 }
@@ -411,7 +411,7 @@ TEST_F(SetRandstate0Test, RunPhaseSavesRandomizesRestoresAndRandomizesAgain) {
             static_cast<const hldb::Any *>(hldb::findByName<hldb::Variable>("randstate", env->getVariables())))
       << "'randstate' binds to env::randstate";
   for (size_t index : {1u, 3u}) {
-    const hldb::MethodFuncCall *const randomize = any_cast<hldb::MethodFuncCall>(calls[index].m_call);
+    const hldb::FuncCall *const randomize = any_cast<hldb::FuncCall>(calls[index].m_call);
     ASSERT_NE(randomize, nullptr);
     EXPECT_EQ(randomize->getWith(), nullptr) << "randomize() has no inline 'with' block";
   }

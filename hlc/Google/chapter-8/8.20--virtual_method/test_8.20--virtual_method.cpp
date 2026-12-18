@@ -79,9 +79,9 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/ref_obj.h>
@@ -158,7 +158,7 @@ class VirtualMethodTest : public Test {
     ASSERT_NE(begin, nullptr);
     ASSERT_NE(begin->getStmts(), nullptr);
     ASSERT_GT(begin->getStmts()->size(), index);
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(index));
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(index));
     ASSERT_NE(call, nullptr) << "statement " << index << " should be the method call '" << handle << ".print()'";
     EXPECT_EQ(call->getName(), std::string_view("print"));
     EXPECT_TRUE((call->getArguments() == nullptr) || call->getArguments()->empty());

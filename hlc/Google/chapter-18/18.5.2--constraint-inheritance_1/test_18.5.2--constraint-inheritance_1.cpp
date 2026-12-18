@@ -102,10 +102,10 @@
 #include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -180,14 +180,14 @@ class ConstraintInheritance1Test : public Test {
 
   // 'expr' itself when it is the method call named 'name' (a call applied to an object sits in the
   // statement slot directly, its receiver in vpiPrefix -- IEEE 1800-2023 37.42 detail 2), or nullptr.
-  static const hldb::MethodFuncCall *findCallNamed(const hldb::Any *expr, std::string_view name) {
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(expr);
+  static const hldb::FuncCall *findCallNamed(const hldb::Any *expr, std::string_view name) {
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(expr);
     return (call != nullptr && call->getName() == name) ? call : nullptr;
   }
 
   // The RefObj naming the receiver of the method call 'expr' (its vpiPrefix), or nullptr.
   static const hldb::RefObj *receiverOf(const hldb::Any *expr) {
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(expr);
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(expr);
     if (call == nullptr || call->getPrefix() == nullptr) return nullptr;
     return any_cast<hldb::RefObj>(call->getPrefix());
   }
@@ -316,7 +316,7 @@ TEST_F(ConstraintInheritance1Test, RunPhaseRandomizesObjThenChecksResult) {
   collectStmts(run->getStmt(), &stmts);
   ASSERT_FALSE(stmts.empty()) << "run_phase must keep its body";
 
-  const hldb::MethodFuncCall *call = nullptr;
+  const hldb::FuncCall *call = nullptr;
   const hldb::RefObj *recv = nullptr;
   for (const hldb::Any *const s : stmts) {
     call = findCallNamed(s, "randomize");

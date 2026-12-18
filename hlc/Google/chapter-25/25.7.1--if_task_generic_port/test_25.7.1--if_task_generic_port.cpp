@@ -104,7 +104,7 @@ TEST_F(IfTaskGenericPortTest, MemModCallsTargetRead) {
   EXPECT_EQ(call->getName(), std::string_view("targetRead"));
   EXPECT_TRUE((call->getArguments() == nullptr) || call->getArguments()->empty());
   if (m_design->getElaborated()) {
-    EXPECT_EQ(call->getAnyType(), hldb::AnyType::MethodTaskCall);
+    EXPECT_EQ(call->getAnyType(), hldb::AnyType::TaskCall);
     ASSERT_NE(getTask("targetRead"), nullptr);
     EXPECT_EQ(call->getTaskFunc(), getTask("targetRead"));
   } else {
@@ -119,7 +119,7 @@ TEST_F(IfTaskGenericPortTest, CpuModCallsInitiatorRead) {
   ASSERT_NE(call, nullptr) << "line 41 is not a subroutine call";
   EXPECT_EQ(call->getName(), std::string_view("initiatorRead"));
   if (m_design->getElaborated()) {
-    EXPECT_EQ(call->getAnyType(), hldb::AnyType::MethodTaskCall);
+    EXPECT_EQ(call->getAnyType(), hldb::AnyType::TaskCall);
     ASSERT_NE(getTask("initiatorRead"), nullptr);
     EXPECT_EQ(call->getTaskFunc(), getTask("initiatorRead"));
   } else {

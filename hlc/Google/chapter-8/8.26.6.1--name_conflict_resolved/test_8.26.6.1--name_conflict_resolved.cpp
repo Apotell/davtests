@@ -61,11 +61,11 @@
 #include <hldb/class_typespec.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/function_decl.h>
 #include <hldb/implements.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -195,7 +195,7 @@ TEST_F(NameConflictResolvedTest, CallBindsToHelloImplementation) {
   ASSERT_NE(begin->getStmts(), nullptr);
   ASSERT_EQ(begin->getStmts()->size(), 2u);
 
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(1));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(1));
   ASSERT_NE(call, nullptr) << "statement 2 is the method call 'obj.hello()'";
   EXPECT_EQ(call->getName(), std::string_view("hello"));
   const hldb::ClassDefn *const helloClass = getClass("Hello");

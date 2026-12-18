@@ -33,13 +33,13 @@
 //     elem -> IntTypespec; initial value stored directly on the Variable as
 //     an Operation (vpiOpType=concatenation(33)) with 5 unsigned Constant
 //     operands 1, 2, 3, 4, 5
-//   - Initial process: 1 Begin with 3 stmts (SysFuncCall + MethodFuncCall +
+//   - Initial process: 1 Begin with 3 stmts (SysFuncCall + FuncCall +
 //     SysFuncCall)
 //   - Stmt[0]: $display with 6 args (":info:" format + BitSelect ia[0..4])
 //     -- NOTE: unlike sibling ordering-methods files, this uses ":info:"
 //     rather than ":assert:", since a shuffled order has no single
 //     deterministic expected result
-//   - Stmt[1]: ia.shuffle (no parens) -- a MethodFuncCall statement
+//   - Stmt[1]: ia.shuffle (no parens) -- a FuncCall statement
 //     "shuffle" (IEEE 1800-2023 37.42 detail 2) with vpiPrefix RefObj "ia"
 //     (resolving Variable "ia"), no arguments, vpiIsProperty set (13.5.5)
 //   - Stmt[2]: $display with 6 args (":info:" format + BitSelect ia[0..4],
@@ -70,9 +70,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
@@ -183,7 +183,7 @@ TEST_F(UnpackedShuffleTest, SecondStmtIsShuffleCallWithNoParens) {
   ASSERT_NE(top, nullptr);
   const hldb::Begin *const begin = any_cast<hldb::Initial>(top->getProcesses()->at(0))->getStmt<hldb::Begin>();
   ASSERT_NE(begin, nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(1));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(1));
   ASSERT_NE(call, nullptr) << "'ia.shuffle' without parens is a call of the void function method shuffle() "
                               "(13.5.5, 7.12.2)";
   EXPECT_EQ(call->getName(), std::string_view("shuffle"));

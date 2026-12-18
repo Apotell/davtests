@@ -56,12 +56,12 @@
 //   - the IfStmt's (then-branch) stmt is a blocking Assignment: lhs is a
 //     RefObj "test_obj" resolved to the SAME Variable as the declaration (i.e.
 //     the handle, once assigned, points back to itself/the same object
-//     slot); rhs is a MethodFuncCall named "new" taking no arguments -- this
+//     slot); rhs is a FuncCall named "new" taking no arguments -- this
 //     is "test_obj = new" (implicit constructor call, no explicit
 //     class_type# or (args))
 //   - design-level: exactly 1 class (test_cls)
 //
-// Deliberately NOT tested: MethodFuncCall::getTaskFunc() resolution for the
+// Deliberately NOT tested: FuncCall::getTaskFunc() resolution for the
 // "new" call. test_cls has no user-written "function new();", so whether an
 // implicit default constructor is modeled as a resolvable TaskFunc is
 // unverified territory; per existing repo precedent (see
@@ -118,10 +118,10 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/if_stmt.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -354,13 +354,13 @@ TEST_F(ClassInstantiationTest, AssignmentLhsIsTestObjHandle) {
       << "8.4: once assigned, the handle must resolve back to the SAME variable slot it was declared with";
 }
 
-TEST_F(ClassInstantiationTest, AssignmentRhsIsNewMethodFuncCall) {
+TEST_F(ClassInstantiationTest, AssignmentRhsIsNewFuncCall) {
   const hldb::IfStmt *const ifStmt = getIfStmt();
   ASSERT_NE(ifStmt, nullptr);
   const hldb::Assignment *const assign = ifStmt->getStmt<hldb::Assignment>();
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), "new");
 }
 
@@ -369,7 +369,7 @@ TEST_F(ClassInstantiationTest, NewCallHasNoArguments) {
   ASSERT_NE(ifStmt, nullptr);
   const hldb::Assignment *const assign = ifStmt->getStmt<hldb::Assignment>();
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(newCall, nullptr);
   EXPECT_EQ(newCall->getArguments(), nullptr) << "'new' (no explicit ctor args) takes no arguments";
 }

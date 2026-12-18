@@ -60,10 +60,10 @@
 #include <hldb/class_defn.h>
 #include <hldb/class_typespec.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/implements.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/process_stmt.h>
 #include <hldb/ref_obj.h>
@@ -206,7 +206,7 @@ TEST_F(ImplementedClassHandleTest, FirstStatementConstructsObj) {
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getName(), std::string_view("obj"));
   EXPECT_EQ(lhs->getActual(), getModuleVariable("obj"));
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(newCall, nullptr) << "Sec 8.7: 'new' constructs an object of the class of obj";
   EXPECT_EQ(newCall->getName(), std::string_view("new"));
 }

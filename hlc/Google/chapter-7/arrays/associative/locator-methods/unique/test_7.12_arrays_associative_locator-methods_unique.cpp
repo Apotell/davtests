@@ -37,14 +37,14 @@
 //     a queue ("int qi[$]") as a queue array with an unbounded
 //     left-range ("$"); ElemTypespec -> IntTypespec
 //   - Initial process: 1 Begin with 4 stmts (Assignment + SysFuncCall +
-//     MethodFuncCall("sort") + SysFuncCall)
-//   - Assignment: qi = s.unique rhs is a MethodFuncCall "unique" (IEEE 1800-2023
+//     FuncCall("sort") + SysFuncCall)
+//   - Assignment: qi = s.unique rhs is a FuncCall "unique" (IEEE 1800-2023
 //     37.42 detail 2) whose vpiPrefix is RefObj "s" (bound to the
 //     Variable); written without parentheses, so vpiIsProperty is set
 //     (13.5.5); any with clause stays on the call (vpiWith)
-//   - "qi.sort;" is a MethodFuncCall statement "sort" (prefix RefObj
+//   - "qi.sort;" is a FuncCall statement "sort" (prefix RefObj
 //     "qi", vpiIsProperty set: no parentheses, 13.5.5)
-//   - both $display calls; first has MethodFuncCall("size", prefix "qi") argument, second
+//   - both $display calls; first has FuncCall("size", prefix "qi") argument, second
 //     has 3 BitSelect("qi[0]"/"qi[1]"/"qi[2]") arguments
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec, StringTypespec
 //     (element type is int, so IntTypespec is created before the
@@ -64,9 +64,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
@@ -250,7 +250,7 @@ TEST_F(ArrayLocatorUniqueTest, AssignmentIsBlockingToQi) {
   EXPECT_NE(lhs->getActual<hldb::Variable>(), nullptr);
 }
 
-TEST_F(ArrayLocatorUniqueTest, AssignmentRhsIsMethodFuncCallUniqueOnS) {
+TEST_F(ArrayLocatorUniqueTest, AssignmentRhsIsFuncCallUniqueOnS) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
@@ -259,7 +259,7 @@ TEST_F(ArrayLocatorUniqueTest, AssignmentRhsIsMethodFuncCallUniqueOnS) {
   ASSERT_NE(begin, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const rhs = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const rhs = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getName(), std::string_view("unique"));
   const hldb::RefObj *const sRef = rhs->getPrefix<hldb::RefObj>();
@@ -268,13 +268,13 @@ TEST_F(ArrayLocatorUniqueTest, AssignmentRhsIsMethodFuncCallUniqueOnS) {
   EXPECT_NE(sRef->getActual<hldb::Variable>(), nullptr);
 }
 
-TEST_F(ArrayLocatorUniqueTest, MethodFuncCallIsNamedUniqueWithNoWithClause) {
+TEST_F(ArrayLocatorUniqueTest, FuncCallIsNamedUniqueWithNoWithClause) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call =
-      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call =
+      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), "unique");
   // unique.sv has no "with" clause, unlike find/find_index/find_last/etc.
@@ -283,12 +283,12 @@ TEST_F(ArrayLocatorUniqueTest, MethodFuncCallIsNamedUniqueWithNoWithClause) {
 
 // --- qi.sort; ----
 
-TEST_F(ArrayLocatorUniqueTest, ThirdStmtIsMethodFuncCallSortOnQi) {
+TEST_F(ArrayLocatorUniqueTest, ThirdStmtIsFuncCallSortOnQi) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const sort = any_cast<hldb::MethodFuncCall>(init->getStmt<hldb::Begin>()->getStmts()->at(2));
+  const hldb::FuncCall *const sort = any_cast<hldb::FuncCall>(init->getStmt<hldb::Begin>()->getStmts()->at(2));
   ASSERT_NE(sort, nullptr);
   EXPECT_EQ(sort->getName(), std::string_view("sort"));
   // Void function method called as a statement without parentheses (13.5.5, 7.12.2).
@@ -328,7 +328,7 @@ TEST_F(ArrayLocatorUniqueTest, FirstDisplaySecondArgIsQiDotSize) {
   ASSERT_NE(disp, nullptr);
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   // Written without parentheses (13.5.5, 7.10.2).

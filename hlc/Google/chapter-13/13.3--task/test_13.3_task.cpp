@@ -39,7 +39,7 @@
 //   resolving to the Task, with getIsProperty() true (no parentheses) --
 //   the same class as 13.3.1--task-static.cpp's "mytask(0);". A
 //   module-level task is not a method (8.2), so it is a TaskCall, not a
-//   MethodTaskCall.
+//   TaskCall.
 //
 // What is checked:
 //   - module top has exactly 1 TaskFunc, a Task named "mytask", with

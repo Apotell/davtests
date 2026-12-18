@@ -82,12 +82,12 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/function_decl.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/ref_obj.h>
@@ -344,7 +344,7 @@ TEST_F(ClassOutOfBlockMethodsTest, FirstStmtConstructsTestObj) {
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getActual(), getTestObj());
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "Sec 8.7: 'new' is a constructor call";
   EXPECT_EQ(call->getName(), std::string_view("new"));
   EXPECT_TRUE((call->getArguments() == nullptr) || call->getArguments()->empty()) << "'new' takes no argument here";
@@ -363,7 +363,7 @@ TEST_F(ClassOutOfBlockMethodsTest, SecondStmtAssignsTwelveToTestObjA) {
 TEST_F(ClassOutOfBlockMethodsTest, ThirdStmtDisplaysTestObjA) { expectDisplayTestObjA(2); }
 
 TEST_F(ClassOutOfBlockMethodsTest, FourthStmtCallsOutOfBlockMethodThroughHandle) {
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(getInitialStmt(3));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(getInitialStmt(3));
   ASSERT_NE(call, nullptr) << "stmt[3] is 'test_obj.test_method(9);', a call of a method through an object";
   EXPECT_EQ(call->getName(), std::string_view("test_method"));
   const hldb::RefObj *const handle = call->getPrefix<hldb::RefObj>();

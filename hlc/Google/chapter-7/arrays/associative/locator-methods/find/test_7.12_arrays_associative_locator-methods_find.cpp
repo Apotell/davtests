@@ -34,11 +34,11 @@
 //   - variable "qs": ArrayTypespec vpiArrayType=static(1) -- the compiler models
 //     a queue ("string qs[$]") as vpiQueueArray
 //   - Initial process: 1 Begin with 3 stmts (Assignment + 2 SysFuncCall)
-//   - Assignment: qs = s.find rhs is a MethodFuncCall "find" (IEEE 1800-2023
+//   - Assignment: qs = s.find rhs is a FuncCall "find" (IEEE 1800-2023
 //     37.42 detail 2) whose vpiPrefix is RefObj "s" (bound to the
 //     Variable); written without parentheses, so vpiIsProperty is set
 //     (13.5.5); any with clause stays on the call (vpiWith)
-//   - both $display calls and their MethodFuncCall "size" (prefix RefObj
+//   - both $display calls and their FuncCall "size" (prefix RefObj
 //     "qs", no parentheses) / BitSelect("qs[0]") arguments
 //   - design-level typespecs (3): ModuleTypespec, StringTypespec, IntTypespec
 //
@@ -47,7 +47,7 @@
 //   inside an array locator method's "with" clause -- HLC resolves this
 //   to a synthesized iterator Variable. 7.12/7.24.4 permit the built-in
 //   ".size" method to be called with or without parentheses; the
-//   parenthesis-less form is a MethodFuncCall with vpiIsProperty set
+//   parenthesis-less form is a FuncCall with vpiIsProperty set
 //   (13.5.5) and its getTaskFunc() is checked.
 
 #include <hlc/Common/Session.h>
@@ -63,9 +63,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
@@ -238,7 +238,7 @@ TEST_F(ArrayLocatorFindTest, AssignmentIsBlockingToQs) {
   EXPECT_NE(lhs->getActual<hldb::Variable>(), nullptr);
 }
 
-TEST_F(ArrayLocatorFindTest, AssignmentRhsIsMethodFuncCallFindOnS) {
+TEST_F(ArrayLocatorFindTest, AssignmentRhsIsFuncCallFindOnS) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
@@ -247,7 +247,7 @@ TEST_F(ArrayLocatorFindTest, AssignmentRhsIsMethodFuncCallFindOnS) {
   ASSERT_NE(begin, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const rhs = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const rhs = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getName(), std::string_view("find"));
   const hldb::RefObj *const sRef = rhs->getPrefix<hldb::RefObj>();
@@ -256,13 +256,13 @@ TEST_F(ArrayLocatorFindTest, AssignmentRhsIsMethodFuncCallFindOnS) {
   EXPECT_NE(sRef->getActual<hldb::Variable>(), nullptr);
 }
 
-TEST_F(ArrayLocatorFindTest, MethodFuncCallIsNamedFind) {
+TEST_F(ArrayLocatorFindTest, FuncCallIsNamedFind) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call =
-      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call =
+      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("find"));
   // Written without parentheses before the with clause (7.12).
@@ -270,13 +270,13 @@ TEST_F(ArrayLocatorFindTest, MethodFuncCallIsNamedFind) {
   EXPECT_NE(call->getTaskFunc(), nullptr);
 }
 
-TEST_F(ArrayLocatorFindTest, MethodFuncCallWithClauseComparesItemToSad) {
+TEST_F(ArrayLocatorFindTest, FuncCallWithClauseComparesItemToSad) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call =
-      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call =
+      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::Operation *const with = call->getWith<hldb::Operation>();
   ASSERT_NE(with, nullptr);
@@ -324,7 +324,7 @@ TEST_F(ArrayLocatorFindTest, FirstDisplaySecondArgIsQsDotSize) {
   ASSERT_NE(disp, nullptr);
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   // "qs.size" is written without parentheses (13.5.5, 7.10.2).

@@ -64,7 +64,6 @@
 #include <hldb/gen_region.h>
 #include <hldb/gen_scope.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
@@ -245,7 +244,7 @@ TEST_F(GenScopeFuncTest, ContAssignCallsLocalFunctionBoundToCscope) {
   // as its vpiPrefix (Sec 37.42 detail 2), the same way a call through an
   // instance ('u1.f()') does. The call itself is named after the bare function.
   ASSERT_NE(assign->getRhs(), nullptr);
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "'cscope.local_function(counter)' should be a call with a 'cscope' prefix";
   EXPECT_EQ(call->getName(), std::string_view("local_function"));
   EXPECT_EQ(call->getTaskFunc<hldb::Function>(), fn)

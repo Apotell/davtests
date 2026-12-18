@@ -35,11 +35,11 @@
 //     a queue ("int qi[$]") as a queue array with an unbounded
 //     left-range ("$"); ElemTypespec -> IntTypespec
 //   - Initial process: 1 Begin with 3 stmts (Assignment + 2 SysFuncCall)
-//   - Assignment: qi = s.min rhs is a MethodFuncCall "min" (IEEE 1800-2023
+//   - Assignment: qi = s.min rhs is a FuncCall "min" (IEEE 1800-2023
 //     37.42 detail 2) whose vpiPrefix is RefObj "s" (bound to the
 //     Variable); written without parentheses, so vpiIsProperty is set
 //     (13.5.5); any with clause stays on the call (vpiWith)
-//   - both $display calls and their MethodFuncCall("size", prefix "qi")/BitSelect("qi[0]")
+//   - both $display calls and their FuncCall("size", prefix "qi")/BitSelect("qi[0]")
 //     arguments
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec, StringTypespec
 //     (element type is int, so IntTypespec is created before the
@@ -239,7 +239,7 @@ TEST_F(ArrayLocatorMinTest, AssignmentIsBlockingToQi) {
   EXPECT_NE(lhs->getActual<hldb::Variable>(), nullptr);
 }
 
-TEST_F(ArrayLocatorMinTest, AssignmentRhsIsMethodFuncCallMinOnS) {
+TEST_F(ArrayLocatorMinTest, AssignmentRhsIsFuncCallMinOnS) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
@@ -248,7 +248,7 @@ TEST_F(ArrayLocatorMinTest, AssignmentRhsIsMethodFuncCallMinOnS) {
   ASSERT_NE(begin, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const rhs = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const rhs = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getName(), std::string_view("min"));
   const hldb::RefObj *const sRef = rhs->getPrefix<hldb::RefObj>();
@@ -262,8 +262,8 @@ TEST_F(ArrayLocatorMinTest, RhsCallIsMin) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const minRef =
-      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const minRef =
+      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::FuncCall>();
   ASSERT_NE(minRef, nullptr);
   EXPECT_EQ(minRef->getName(), "min");
   EXPECT_NE(minRef->getTaskFunc(), nullptr);
@@ -297,7 +297,7 @@ TEST_F(ArrayLocatorMinTest, FirstDisplaySecondArgIsQiDotSize) {
   ASSERT_NE(disp, nullptr);
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   // Written without parentheses (13.5.5, 7.10.2).

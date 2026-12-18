@@ -37,12 +37,12 @@
 //     2 bare method-call statements for map.delete("sad") and map.delete)
 //   - the 3 index assignments (map["hello"]=1, map["sad"]=2, map["world"]=3)
 //     as BitSelect lhs with string Constant index and unsigned int Constant rhs
-//   - map.delete("sad") is a MethodFuncCall statement "delete" (IEEE
+//   - map.delete("sad") is a FuncCall statement "delete" (IEEE
 //     1800-2023 37.42 detail 2) with vpiPrefix RefObj "map" and 1 string
 //     Constant argument "sad"
-//   - map.delete (no parens) is a MethodFuncCall statement "delete" with
+//   - map.delete (no parens) is a FuncCall statement "delete" with
 //     vpiPrefix RefObj "map", vpiIsProperty set and no arguments (13.5.5)
-//   - all 3 $display calls and their MethodFuncCall "size" arguments
+//   - all 3 $display calls and their FuncCall "size" arguments
 //     (prefix RefObj "map", no parentheses)
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec, StringTypespec
 //
@@ -64,9 +64,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/ref_obj.h>
@@ -225,7 +225,7 @@ TEST_F(AssociativeArrayDeleteTest, FirstDisplayAssertsSizeEqualsThree) {
   EXPECT_EQ(fmt->getValue(), ":assert: (%d == 3)");
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   // Written without parentheses (13.5.5, 7.9.1).
@@ -239,14 +239,13 @@ TEST_F(AssociativeArrayDeleteTest, FirstDisplayAssertsSizeEqualsThree) {
 
 // --- map.delete("sad") ----
 
-TEST_F(AssociativeArrayDeleteTest, DeleteSadStatementIsMethodFuncCallOnMap) {
+TEST_F(AssociativeArrayDeleteTest, DeleteSadStatementIsFuncCallOnMap) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
   // delete() is a void function method (7.9.2) called as a statement.
-  const hldb::MethodFuncCall *const call =
-      any_cast<hldb::MethodFuncCall>(init->getStmt<hldb::Begin>()->getStmts()->at(4));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(init->getStmt<hldb::Begin>()->getStmts()->at(4));
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("delete"));
   EXPECT_FALSE(call->getIsProperty());
@@ -281,7 +280,7 @@ TEST_F(AssociativeArrayDeleteTest, SecondDisplayAssertsSizeEqualsTwo) {
   EXPECT_EQ(fmt->getValue(), ":assert: (%d == 2)");
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   const hldb::RefObj *const mapRef = size->getPrefix<hldb::RefObj>();
@@ -291,13 +290,12 @@ TEST_F(AssociativeArrayDeleteTest, SecondDisplayAssertsSizeEqualsTwo) {
 
 // --- map.delete (no parens) ----
 
-TEST_F(AssociativeArrayDeleteTest, BareDeleteStatementIsMethodFuncCallOnMap) {
+TEST_F(AssociativeArrayDeleteTest, BareDeleteStatementIsFuncCallOnMap) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const deleteCall =
-      any_cast<hldb::MethodFuncCall>(init->getStmt<hldb::Begin>()->getStmts()->at(6));
+  const hldb::FuncCall *const deleteCall = any_cast<hldb::FuncCall>(init->getStmt<hldb::Begin>()->getStmts()->at(6));
   ASSERT_NE(deleteCall, nullptr) << "map.delete without parens is a call to the delete() method (13.5.5, 7.9.2)";
   EXPECT_EQ(deleteCall->getName(), std::string_view("delete"));
   EXPECT_TRUE(deleteCall->getIsProperty());
@@ -325,7 +323,7 @@ TEST_F(AssociativeArrayDeleteTest, ThirdDisplayAssertsSizeEqualsZero) {
   EXPECT_EQ(fmt->getValue(), ":assert: (%d == 0)");
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   const hldb::RefObj *const mapRef = size->getPrefix<hldb::RefObj>();
@@ -363,7 +361,7 @@ TEST_F(AssociativeArrayDeleteTest, ArrRefObjsShouldResolve) {
   ASSERT_NE(disp, nullptr);
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const sizeMfc = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const sizeMfc = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(sizeMfc, nullptr);
   const hldb::RefObj *const varRef = sizeMfc->getPrefix<hldb::RefObj>();
   ASSERT_NE(varRef, nullptr);
@@ -373,7 +371,7 @@ TEST_F(AssociativeArrayDeleteTest, ArrRefObjsShouldResolve) {
   EXPECT_EQ(var->getName(), std::string_view("map"));
   EXPECT_NE(sizeMfc->getTaskFunc(), nullptr) << "map.size should resolve";
 
-  const hldb::MethodFuncCall *const deleteMfc = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(6));
+  const hldb::FuncCall *const deleteMfc = any_cast<hldb::FuncCall>(begin->getStmts()->at(6));
   ASSERT_NE(deleteMfc, nullptr);
   EXPECT_NE(deleteMfc->getTaskFunc(), nullptr) << "map.delete should resolve";
 }

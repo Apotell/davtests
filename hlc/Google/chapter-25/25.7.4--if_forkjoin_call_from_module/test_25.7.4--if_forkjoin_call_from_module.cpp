@@ -29,10 +29,10 @@
 #include <hldb/initial.h>
 #include <hldb/interface.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_task_call.h>
 #include <hldb/modport.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
+#include <hldb/task_call.h>
 #include <hldb/task_decl.h>
 
 #include <gtest/gtest.h>
@@ -77,7 +77,7 @@ TEST_F(IfForkjoinCallFromModuleTest, CallThroughInitiator) {
   ASSERT_EQ(cpu->getProcesses()->size(), 1u);
   const hldb::Initial *const init = any_cast<hldb::Initial>(cpu->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodTaskCall *const call = init->getStmt<hldb::MethodTaskCall>();
+  const hldb::TaskCall *const call = init->getStmt<hldb::TaskCall>();
   ASSERT_NE(call, nullptr) << "b.Read(8'h01);";
   EXPECT_EQ(call->getName(), std::string_view("Read"));
   EXPECT_EQ(call->getTaskFuncDecl(), decl);

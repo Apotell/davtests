@@ -40,12 +40,12 @@
 //   - Initial process: 1 Begin with 2 stmts
 //   - Stmt[0]: q = arr.find with (item == item.index) -- blocking
 //     Assignment, lhs RefObj "q" resolving Variable "q", rhs
-//     MethodFuncCall "find" (IEEE 1800-2023 37.42 detail 2) with vpiPrefix
+//     FuncCall "find" (IEEE 1800-2023 37.42 detail 2) with vpiPrefix
 //     RefObj "arr" (resolving Variable "arr") whose vpiWith is an Operation
 //     (vpiOpType=equal(14)) with 2 operands: RefObj "item" and "item.index"
 //   - "item" resolves to find's implicit iterator: the Variable held as the
-//     MethodFuncCall's vpiLoopVars, flagged is_iterator (7.12.1)
-//   - Stmt[1]: $display with 5 args -- format string + MethodFuncCall
+//     FuncCall's vpiLoopVars, flagged is_iterator (7.12.1)
+//   - Stmt[1]: $display with 5 args -- format string + FuncCall
 //     "size" (vpiPrefix RefObj "q", no arguments, vpiIsProperty set since
 //     written without parentheses) + BitSelect q[0], q[1], q[2] (each prefix RefObj
 //     "q" resolving Variable "q")
@@ -76,9 +76,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
@@ -194,7 +194,7 @@ TEST_F(UnpackedIndexTest, FirstStmtAssignsQFromArrFindWithClause) {
   EXPECT_EQ(lhs->getName(), "q");
   EXPECT_NE(lhs->getActual<hldb::Variable>(), nullptr);
 
-  const hldb::MethodFuncCall *const find = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const find = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(find, nullptr);
   EXPECT_EQ(find->getName(), std::string_view("find"));
   EXPECT_NE(find->getTaskFunc(), nullptr);
@@ -219,7 +219,7 @@ TEST_F(UnpackedIndexTest, WithClauseFirstOperandIsItemRefObj) {
   ASSERT_NE(begin, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const find = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const find = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(find, nullptr);
   const hldb::Operation *const with = find->getWith<hldb::Operation>();
   ASSERT_NE(with, nullptr);
@@ -242,11 +242,11 @@ TEST_F(UnpackedIndexTest, WithClauseSecondOperandIsIndexMethodOfItem) {
   ASSERT_NE(begin, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const find = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const find = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(find, nullptr);
   const hldb::Operation *const with = find->getWith<hldb::Operation>();
   ASSERT_NE(with, nullptr);
-  const hldb::MethodFuncCall *const index = any_cast<hldb::MethodFuncCall>(with->getOperands()->at(1));
+  const hldb::FuncCall *const index = any_cast<hldb::FuncCall>(with->getOperands()->at(1));
   ASSERT_NE(index, nullptr) << "item.index should be a method call";
   EXPECT_EQ(index->getName(), std::string_view("index"));
   EXPECT_TRUE((index->getArguments() == nullptr) || index->getArguments()->empty());
@@ -275,7 +275,7 @@ TEST_F(UnpackedIndexTest, SecondStmtDisplaysSizeAndThreeElements) {
 
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const sizeCall = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const sizeCall = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(sizeCall, nullptr);
   EXPECT_EQ(sizeCall->getName(), std::string_view("size"));
   EXPECT_TRUE(sizeCall->getIsProperty());
@@ -338,7 +338,7 @@ TEST_F(UnpackedIndexTest, ItemResolvesToIterator) {
   ASSERT_NE(begin, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const find = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const find = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(find, nullptr);
   const hldb::Operation *const with = find->getWith<hldb::Operation>();
   ASSERT_NE(with, nullptr);

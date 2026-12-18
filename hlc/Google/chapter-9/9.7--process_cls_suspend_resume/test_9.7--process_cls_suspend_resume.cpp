@@ -75,12 +75,12 @@
 //        getJoinType() == vpiJoinNone (the self()+suspend() loop).
 //     2. a ForeachStmt over "job"/"i" whose getStmt() is a WaitStmt with
 //        a non-null getCondition() (the null-check loop).
-//     3. a ForeachStmt over "job"/"i" whose getStmt() is a MethodTaskCall
+//     3. a ForeachStmt over "job"/"i" whose getStmt() is a TaskCall
 //        named "resume" (the resume loop -- unique to this file).
-//     4. a MethodTaskCall named "await" ("job[1].await();").
+//     4. a TaskCall named "await" ("job[1].await();").
 //     5. a ForeachStmt over "job"/"i" whose getStmt() is an IfStmt (plain
 //        "if", vpiIf) with a non-null getCondition() and whose own
-//        getStmt() is a MethodTaskCall named "kill".
+//        getStmt() is a TaskCall named "kill".
 //   - exactly one Initial process exists, whose body's single top-level
 //     statement is a TaskCall named "test" with exactly one argument, a
 //     Constant "8".
@@ -111,7 +111,6 @@
 #include <hldb/initial.h>
 #include <hldb/instance.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/task.h>
@@ -193,7 +192,7 @@ TEST_F(ProcessClsSuspendResumeTest, JobIsAProcessClassVariable) {
 
 TEST_F(ProcessClsSuspendResumeTest, FiveTopLevelStatementsForkWaitResumeAwaitConditionalKill) {
   GTEST_SKIP() << "This test chains several any_cast steps (Task::getStmt() -> flatten -> "
-                  "ForeachStmt/MethodTaskCall/IfStmt across five top-level statements); which link "
+                  "ForeachStmt/TaskCall/IfStmt across five top-level statements); which link "
                   "breaks is not confirmable from a pass/fail result alone, and no further header "
                   "lead distinguishes the possibilities, so this is left open rather than guessed a "
                   "third time.";
@@ -222,12 +221,12 @@ TEST_F(ProcessClsSuspendResumeTest, FiveTopLevelStatementsForkWaitResumeAwaitCon
   const hldb::ForeachStmt *const resumeForeach = any_cast<hldb::ForeachStmt>(stmts.at(2));
   ASSERT_NE(resumeForeach, nullptr) << "the 'foreach(job[i]) job[i].resume();' loop must be a ForeachStmt";
   EXPECT_EQ(NameOfVariableOrRef(resumeForeach->getVariable()), "job");
-  const hldb::MethodTaskCall *const resume = any_cast<hldb::MethodTaskCall>(resumeForeach->getStmt());
-  ASSERT_NE(resume, nullptr) << "'job[i].resume();' must produce a MethodTaskCall";
+  const hldb::TaskCall *const resume = any_cast<hldb::TaskCall>(resumeForeach->getStmt());
+  ASSERT_NE(resume, nullptr) << "'job[i].resume();' must produce a TaskCall";
   EXPECT_EQ(resume->getName(), "resume");
 
-  const hldb::MethodTaskCall *const await = any_cast<hldb::MethodTaskCall>(stmts.at(3));
-  ASSERT_NE(await, nullptr) << "'job[1].await();' must produce a MethodTaskCall";
+  const hldb::TaskCall *const await = any_cast<hldb::TaskCall>(stmts.at(3));
+  ASSERT_NE(await, nullptr) << "'job[1].await();' must produce a TaskCall";
   EXPECT_EQ(await->getName(), "await");
 
   const hldb::ForeachStmt *const killForeach = any_cast<hldb::ForeachStmt>(stmts.at(4));
@@ -235,8 +234,8 @@ TEST_F(ProcessClsSuspendResumeTest, FiveTopLevelStatementsForkWaitResumeAwaitCon
   const hldb::IfStmt *const ifStmt = any_cast<hldb::IfStmt>(killForeach->getStmt());
   ASSERT_NE(ifStmt, nullptr);
   EXPECT_NE(ifStmt->getCondition(), nullptr);
-  const hldb::MethodTaskCall *const kill = any_cast<hldb::MethodTaskCall>(ifStmt->getStmt());
-  ASSERT_NE(kill, nullptr) << "'job[i].kill();' must produce a MethodTaskCall";
+  const hldb::TaskCall *const kill = any_cast<hldb::TaskCall>(ifStmt->getStmt());
+  ASSERT_NE(kill, nullptr) << "'job[i].kill();' must produce a TaskCall";
   EXPECT_EQ(kill->getName(), "kill");
 }
 

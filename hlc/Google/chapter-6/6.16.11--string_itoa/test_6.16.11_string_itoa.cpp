@@ -37,9 +37,9 @@
 //   - variable 'a' typespec resolves to StringTypespec
 //   - variable 'a' has no compile-time initial value (itoa writes at runtime)
 //   - top has 1 Initial process
-//   - Initial stmt is a MethodFuncCall named "itoa" (IEEE 1800-2023 37.42)
+//   - Initial stmt is a FuncCall named "itoa" (IEEE 1800-2023 37.42)
 //   - the call's vpiPrefix is RefObj "a" with vpiActual resolving to Variable 'a'
-//   - the call is MethodFuncCall "itoa" with 1 argument
+//   - the call is FuncCall "itoa" with 1 argument
 //   - argument to itoa is Constant "12" stored as vpiIntConst (HLDB stores
 //     unsized integer literals as signed; vpiUIntConst is NOT used here)
 
@@ -55,7 +55,6 @@
 #include <hldb/design.h>
 #include <hldb/func_call.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -117,8 +116,8 @@ TEST_F(StringItoaTest, InitialStmtIsCall) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "Initial stmt is not a MethodFuncCall (IEEE 1800-2023 37.42)";
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "Initial stmt is not a FuncCall (IEEE 1800-2023 37.42)";
   EXPECT_EQ(call->getName(), std::string_view("itoa"));
 }
 
@@ -130,7 +129,7 @@ TEST_F(StringItoaTest, CallReceiverIsA) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(receiver, nullptr);
@@ -143,7 +142,7 @@ TEST_F(StringItoaTest, CallMethodIsItoa) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), "itoa");
 
@@ -162,7 +161,7 @@ TEST_F(StringItoaTest, ItoaArgumentIs12) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 1u);
@@ -178,7 +177,7 @@ TEST_F(StringItoaTest, ItoaArgumentIs12AsIntegerConst) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   const hldb::NamedArgument *const arg0 = call->getArguments()->at(0);

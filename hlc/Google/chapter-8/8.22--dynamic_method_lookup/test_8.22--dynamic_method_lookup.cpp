@@ -88,10 +88,10 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/function_decl.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/ref_obj.h>
@@ -277,7 +277,7 @@ TEST_F(DynamicMethodLookupTest, PrintCallsNameBasePrototype) {
   const hldb::FunctionDecl *const proto = getBasePrototype();
   ASSERT_NE(proto, nullptr);
   for (int i = 0; i < 3; ++i) {
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(6 + i));
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(6 + i));
     ASSERT_NE(call, nullptr) << "statement " << (6 + i) << " should be the method call 'arr[" << i << "].print()'";
     EXPECT_EQ(call->getName(), std::string_view("print"));
     EXPECT_TRUE((call->getArguments() == nullptr) || call->getArguments()->empty());

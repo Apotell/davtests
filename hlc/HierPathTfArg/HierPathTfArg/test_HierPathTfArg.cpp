@@ -60,12 +60,11 @@
 #include <hldb/function.h>
 #include <hldb/gen_block.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/subroutine_call.h>
 #include <hldb/sys_task_call.h>
+#include <hldb/task_call.h>
 #include <hldb/tf_call.h>
 
 #include <string>
@@ -106,7 +105,7 @@ class HierPathTfArgTest : public Test {
   // The Nth $display's argument: the (hierarchically-qualified) call itself. The call is lifted out
   // of the hierarchical name; the scope path it is called through is the call's prefix. Taken as the
   // common TFCall base: what is checked here is which function the call binds to, not whether HLC
-  // models it as a FuncCall or a MethodFuncCall.
+  // models it as a FuncCall or a TaskCall.
   static const hldb::TFCall *getNthPathCall(size_t n) {
     const hldb::SysTaskCall *const disp = getNthDisplay(n);
     if (disp == nullptr || disp->getArguments() == nullptr || disp->getArguments()->empty()) return nullptr;
@@ -115,8 +114,8 @@ class HierPathTfArgTest : public Test {
 
   // The hierarchical scope a call is made through (its vpiPrefix), or nullptr.
   static const hldb::Any *getCallPrefix(const hldb::TFCall *call) {
-    if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(call)) return mfc->getPrefix();
-    if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(call)) return mtc->getPrefix();
+    if (const hldb::FuncCall *const mfc = any_cast<hldb::FuncCall>(call)) return mfc->getPrefix();
+    if (const hldb::TaskCall *const mtc = any_cast<hldb::TaskCall>(call)) return mtc->getPrefix();
     if (const hldb::SubroutineCall *const sc = any_cast<hldb::SubroutineCall>(call)) return sc->getPrefix();
     return nullptr;
   }

@@ -40,13 +40,13 @@
 //     -> IntTypespec (signed); range left bound Constant "$"
 //     (vpiConstType=unbounded)
 //   - net "r": typespec resolves directly to a signed IntTypespec
-//   - the 3 "q.push_back(N)" calls are each a MethodFuncCall with vpiPrefix
+//   - the 3 "q.push_back(N)" calls are each a FuncCall with vpiPrefix
 //     RefObj "q" (resolved to Variable "q"), named "push_back" carrying 1
 //     Constant argument (2, 3, 4)
 //   - "r = q.pop_front": Assignment (blocking) whose lhs is RefObj "r"
-//     (resolved) and whose rhs is a MethodFuncCall named "pop_front"
+//     (resolved) and whose rhs is a FuncCall named "pop_front"
 //     (vpiIsProperty, no arguments) whose vpiPrefix is RefObj "q" (resolved)
-//   - "q.size" is a MethodFuncCall "size" (vpiIsProperty, no arguments) whose
+//   - "q.size" is a FuncCall "size" (vpiIsProperty, no arguments) whose
 //     vpiPrefix is RefObj "q" (resolved)
 //   - "r" in the final $display resolves to the declared Net "r"
 //   - the initial process' Begin block has exactly 6 statements in source
@@ -56,7 +56,7 @@
 // Parenthesis-less built-in method calls (IEEE 1800-2023 13.5.5, 7.12,
 // 7.10.2): a no-argument method such as "q.size" may be called without
 // parentheses. Such a call is modeled like the parenthesized form -- a
-// MethodFuncCall named after the method, with vpiIsProperty set, no
+// FuncCall named after the method, with vpiIsProperty set, no
 // arguments, and the receiver (RefObj "q") as its vpiPrefix (37.42
 // detail 2) -- and must not raise CompFailedToBind.
 
@@ -72,9 +72,9 @@
 #include <hldb/begin.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/range.h>
@@ -121,15 +121,15 @@ class QueuesPopFrontTest : public Test {
     return init->getStmt<hldb::Begin>();
   }
 
-  // Verifies stmt[index] is "q.push_back(value)": MethodFuncCall "push_back" whose
+  // Verifies stmt[index] is "q.push_back(value)": FuncCall "push_back" whose
   // vpiPrefix is RefObj "q" (resolved to the Variable), with 1 Constant arg.
   static void ExpectPushBack(size_t index, std::string_view value) {
     const hldb::Begin *const begin = getInitialBegin();
     ASSERT_NE(begin, nullptr);
     ASSERT_NE(begin->getStmts(), nullptr);
     ASSERT_GT(begin->getStmts()->size(), index);
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(index));
-    ASSERT_NE(call, nullptr) << "stmt[" << index << "] should be a MethodFuncCall (q.push_back(...))";
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(index));
+    ASSERT_NE(call, nullptr) << "stmt[" << index << "] should be a FuncCall (q.push_back(...))";
     const hldb::RefObj *const qRef = call->getPrefix<hldb::RefObj>();
     ASSERT_NE(qRef, nullptr);
     EXPECT_EQ(qRef->getName(), "q");
@@ -271,15 +271,15 @@ TEST_F(QueuesPopFrontTest, FourthStmtAssignmentRhsMustBePopFrontMethodCall) {
   ASSERT_NE(begin, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(3));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "'q.pop_front' should be a MethodFuncCall";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "'q.pop_front' should be a FuncCall";
   const hldb::RefObj *const qRef = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(qRef, nullptr);
   EXPECT_EQ(qRef->getName(), "q");
   EXPECT_NE(qRef->getActual<hldb::Variable>(), nullptr);
 
   // IEEE 1800-2017 7.10.2.4/7.24.4: "q.pop_front" without parens must
-  // resolve exactly like "q.pop_front()" does -- a MethodFuncCall named
+  // resolve exactly like "q.pop_front()" does -- a FuncCall named
   // "pop_front" taking no arguments, with vpiIsProperty set (13.5.5) and
   // the receiver "q" as vpiPrefix (37.42 detail 2).
 
@@ -307,8 +307,8 @@ TEST_F(QueuesPopFrontTest, FifthStmtDisplayAssertsSizeTwo) {
 
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const sizeCall = arg1->getHighConn<hldb::MethodFuncCall>();
-  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a MethodFuncCall, not a plain RefObj";
+  const hldb::FuncCall *const sizeCall = arg1->getHighConn<hldb::FuncCall>();
+  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a FuncCall, not a plain RefObj";
   const hldb::RefObj *const qRef = sizeCall->getPrefix<hldb::RefObj>();
   ASSERT_NE(qRef, nullptr);
   EXPECT_EQ(qRef->getName(), "q");

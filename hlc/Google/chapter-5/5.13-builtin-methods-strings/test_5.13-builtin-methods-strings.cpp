@@ -24,7 +24,7 @@
 //   Initial -> Begin
 //     SysTaskCall "$display"
 //       Arguments[0]: Constant (vpiStringConst=6) -- format string
-//       Arguments[1]: MethodFuncCall "len" (IEEE 1800-2023 37.42 detail 2)
+//       Arguments[1]: FuncCall "len" (IEEE 1800-2023 37.42 detail 2)
 //         vpiPrefix: RefObj "a" -> Variable a (the object the method is applied to)
 //         vpiTaskFunc: Function "len" of the builtin string class (6.16.1)
 //
@@ -42,7 +42,6 @@
 #include <hldb/design.h>
 #include <hldb/func_call.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/ref_obj.h>
@@ -169,17 +168,17 @@ TEST_F(BuiltinMethodsStrings, FirstArgumentIsStringConstant) {
 }
 
 // ----
-// a.len() -- MethodFuncCall "len" applied to 'a' (37.42 detail 2)
+// a.len() -- FuncCall "len" applied to 'a' (37.42 detail 2)
 // ----
-static const hldb::MethodFuncCall *getLenCall(const hldb::Design *d) {
+static const hldb::FuncCall *getLenCall(const hldb::Design *d) {
   const hldb::SysTaskCall *const c = getDisplay(d);
   if ((c == nullptr) || (c->getArguments() == nullptr) || (c->getArguments()->size() != 2)) return nullptr;
   const hldb::NamedArgument *const arg1 = c->getArguments()->at(1);
-  return (arg1 == nullptr) ? nullptr : arg1->getHighConn<hldb::MethodFuncCall>();
+  return (arg1 == nullptr) ? nullptr : arg1->getHighConn<hldb::FuncCall>();
 }
 
 TEST_F(BuiltinMethodsStrings, SecondArgumentIsLenMethodCall) {
-  const hldb::MethodFuncCall *const fn = getLenCall(m_design);
+  const hldb::FuncCall *const fn = getLenCall(m_design);
   ASSERT_NE(fn, nullptr) << "second argument should be the method call a.len()";
   EXPECT_EQ(fn->getName(), std::string_view("len"));
   EXPECT_FALSE(fn->getIsProperty()) << "len() is written with parentheses";
@@ -187,7 +186,7 @@ TEST_F(BuiltinMethodsStrings, SecondArgumentIsLenMethodCall) {
 }
 
 TEST_F(BuiltinMethodsStrings, LenCallReceiverIsStringVariableA) {
-  const hldb::MethodFuncCall *const fn = getLenCall(m_design);
+  const hldb::FuncCall *const fn = getLenCall(m_design);
   ASSERT_NE(fn, nullptr);
   const hldb::RefObj *const ref = fn->getPrefix<hldb::RefObj>();
   ASSERT_NE(ref, nullptr) << "vpiPrefix should be the receiver 'a'";
@@ -198,7 +197,7 @@ TEST_F(BuiltinMethodsStrings, LenCallReceiverIsStringVariableA) {
 
 // IEEE 1800-2023 6.16.1: len() is a method of the builtin string type.
 TEST_F(BuiltinMethodsStrings, LenCallBindsToStringMethod) {
-  const hldb::MethodFuncCall *const fn = getLenCall(m_design);
+  const hldb::FuncCall *const fn = getLenCall(m_design);
   ASSERT_NE(fn, nullptr);
   const hldb::TaskFunc *const tf = fn->getTaskFunc();
   ASSERT_NE(tf, nullptr) << "a.len() must bind";

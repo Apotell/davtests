@@ -68,7 +68,7 @@
 //   result = obj.randomize() with {x > 0; x < y + z;}; (10.4.1, 18.7)
 //     - the task's only statement: a blocking Assignment whose LHS binds to
 //       the local 'result'
-//     - its RHS is a MethodFuncCall "randomize" whose prefix (37.42) 'obj'
+//     - its RHS is a FuncCall "randomize" whose prefix (37.42) 'obj'
 //       binds to the Variable holding the formal 'obj' (37.15), with
 //       no arguments and a 'with' inline constraint (18.7)
 //     - the 'with' block holds exactly two constraint expressions, in source
@@ -115,7 +115,7 @@
 //     ZInWithBindsToFormalZ.
 //   - How HLC wraps the 'with' block (an unnamed Constraint holding the
 //     items, or the items stored otherwise) is a model convention:
-//     MethodFuncCall::getWith() is typed Any. Both an unnamed Constraint
+//     FuncCall::getWith() is typed Any. Both an unnamed Constraint
 //     and a lone expression are accepted; the items, operators and bindings
 //     are asserted.
 //   - Whether HLC stores the task body as the bare Assignment or as a Begin
@@ -150,9 +150,9 @@
 #include <hldb/constant.h>
 #include <hldb/constraint.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -273,21 +273,21 @@ class InLineConstraintsRandomize1Test : public Test {
     return any_cast<hldb::Assignment>(stmts[0]);
   }
 
-  // The MethodFuncCall 'randomize' of 'obj.randomize() with ...' (its
+  // The FuncCall 'randomize' of 'obj.randomize() with ...' (its
   // receiver 'obj' is the call's prefix, 37.42 detail 2).
-  static const hldb::MethodFuncCall *getRandomizeCall() {
+  static const hldb::FuncCall *getRandomizeCall() {
     const hldb::Assignment *const assign = getAssignment();
     if (assign == nullptr) {
       return nullptr;
     }
-    return assign->getRhs<hldb::MethodFuncCall>();
+    return assign->getRhs<hldb::FuncCall>();
   }
 
   // The items of the 'with' block. getWith() is typed Any: HLC may store an
   // unnamed Constraint holding the items, or a single expression directly.
   static std::vector<const hldb::Any *> getWithItems() {
     std::vector<const hldb::Any *> items;
-    const hldb::MethodFuncCall *const call = getRandomizeCall();
+    const hldb::FuncCall *const call = getRandomizeCall();
     if (call == nullptr || call->getWith() == nullptr) {
       return items;
     }
@@ -516,8 +516,8 @@ TEST_F(InLineConstraintsRandomize1Test, BodyIsOneAssignmentToResult) {
 TEST_F(InLineConstraintsRandomize1Test, RhsIsObjRandomizeWithInlineConstraint) {
   const hldb::Assignment *const assign = getAssignment();
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "18.6.1: randomize() is a function called through a handle, so a MethodFuncCall";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "18.6.1: randomize() is a function called through a handle, so a FuncCall";
   EXPECT_EQ(call->getName(), "randomize");
   // 37.42 detail 2: the prefix is the object the method is applied to.
   ExpectBoundRef(call->getPrefix(), "obj", getFormalVariable("obj"));

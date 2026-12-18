@@ -314,7 +314,7 @@ TEST_F(Sequence5Test, Seq5_MatchItem_Assignment_Exists) {
 
 // ss.16.9.4: match item[1] is the subroutine call match item 'f()'.  It must be
 // a FuncCall node (ss.16.9.4: subroutine_call).
-TEST_F(Sequence5Test, Seq5_MatchItem_MethodFuncCall_Exists) {
+TEST_F(Sequence5Test, Seq5_MatchItem_FuncCall_Exists) {
   const hldb::Module *m = getTb(m_design);
   ASSERT_NE(m, nullptr);
   const hldb::SequenceDecl *s5 = getSeqDecl(m, "seq5");
@@ -330,7 +330,7 @@ TEST_F(Sequence5Test, Seq5_MatchItem_MethodFuncCall_Exists) {
 }
 
 // ss.16.9.4: the FuncCall for 'f()' must carry the function name "f".
-TEST_F(Sequence5Test, Seq5_MatchItem_MethodFuncCall_NameIsF) {
+TEST_F(Sequence5Test, Seq5_MatchItem_FuncCall_NameIsF) {
   const hldb::Module *m = getTb(m_design);
   ASSERT_NE(m, nullptr);
   const hldb::SequenceDecl *s5 = getSeqDecl(m, "seq5");
@@ -349,7 +349,7 @@ TEST_F(Sequence5Test, Seq5_MatchItem_MethodFuncCall_NameIsF) {
 // Function declaration node for 'f'.  This is compile-time name binding --
 // 'f' is declared in the same module scope, so no elaboration is needed to
 // find it.
-TEST_F(Sequence5Test, Seq5_MatchItem_MethodFuncCall_ResolvesToFunction) {
+TEST_F(Sequence5Test, Seq5_MatchItem_FuncCall_ResolvesToFunction) {
   const hldb::Module *m = getTb(m_design);
   ASSERT_NE(m, nullptr);
   const hldb::SequenceDecl *s5 = getSeqDecl(m, "seq5");

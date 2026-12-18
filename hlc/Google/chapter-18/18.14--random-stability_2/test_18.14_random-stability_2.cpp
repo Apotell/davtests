@@ -122,12 +122,12 @@
 #include <hldb/extends.h>
 #include <hldb/for_stmt.h>
 #include <hldb/fork_stmt.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>

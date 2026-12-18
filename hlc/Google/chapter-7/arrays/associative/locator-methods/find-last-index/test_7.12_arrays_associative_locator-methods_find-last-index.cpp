@@ -35,11 +35,11 @@
 //     a queue ("int qi[$]") as a queue array with an unbounded
 //     left-range ("$"); ElemTypespec -> IntTypespec
 //   - Initial process: 1 Begin with 3 stmts (Assignment + 2 SysFuncCall)
-//   - Assignment: qi = s.find_last_index rhs is a MethodFuncCall "find_last_index" (IEEE 1800-2023
+//   - Assignment: qi = s.find_last_index rhs is a FuncCall "find_last_index" (IEEE 1800-2023
 //     37.42 detail 2) whose vpiPrefix is RefObj "s" (bound to the
 //     Variable); written without parentheses, so vpiIsProperty is set
 //     (13.5.5); any with clause stays on the call (vpiWith)
-//   - both $display calls and their MethodFuncCall("size", prefix "qi")/BitSelect("qi[0]")
+//   - both $display calls and their FuncCall("size", prefix "qi")/BitSelect("qi[0]")
 //     arguments
 //   - design-level typespecs (3): ModuleTypespec, StringTypespec, IntTypespec
 
@@ -56,9 +56,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
@@ -236,7 +236,7 @@ TEST_F(ArrayLocatorFindLastIndexTest, AssignmentIsBlockingToQi) {
   EXPECT_NE(lhs->getActual<hldb::Variable>(), nullptr);
 }
 
-TEST_F(ArrayLocatorFindLastIndexTest, AssignmentRhsIsMethodFuncCallFindLastIndexOnS) {
+TEST_F(ArrayLocatorFindLastIndexTest, AssignmentRhsIsFuncCallFindLastIndexOnS) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
@@ -245,7 +245,7 @@ TEST_F(ArrayLocatorFindLastIndexTest, AssignmentRhsIsMethodFuncCallFindLastIndex
   ASSERT_NE(begin, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const rhs = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const rhs = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getName(), std::string_view("find_last_index"));
   const hldb::RefObj *const sRef = rhs->getPrefix<hldb::RefObj>();
@@ -254,24 +254,24 @@ TEST_F(ArrayLocatorFindLastIndexTest, AssignmentRhsIsMethodFuncCallFindLastIndex
   EXPECT_NE(sRef->getActual<hldb::Variable>(), nullptr);
 }
 
-TEST_F(ArrayLocatorFindLastIndexTest, MethodFuncCallIsNamedFindLastIndex) {
+TEST_F(ArrayLocatorFindLastIndexTest, FuncCallIsNamedFindLastIndex) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call =
-      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call =
+      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), "find_last_index");
 }
 
-TEST_F(ArrayLocatorFindLastIndexTest, MethodFuncCallWithClauseComparesItemToHello) {
+TEST_F(ArrayLocatorFindLastIndexTest, FuncCallWithClauseComparesItemToHello) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call =
-      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call =
+      any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(0))->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::Operation *const with = call->getWith<hldb::Operation>();
   ASSERT_NE(with, nullptr);
@@ -319,7 +319,7 @@ TEST_F(ArrayLocatorFindLastIndexTest, FirstDisplaySecondArgIsQiDotSize) {
   ASSERT_NE(disp, nullptr);
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   // Written without parentheses (13.5.5, 7.10.2).

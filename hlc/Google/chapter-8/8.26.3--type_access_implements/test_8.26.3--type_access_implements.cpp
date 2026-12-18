@@ -71,12 +71,12 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/function_decl.h>
 #include <hldb/implements.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/process_stmt.h>
@@ -286,7 +286,7 @@ TEST_F(TypeAccessImplementsTest, InitialConstructsAndCallsHelloWith12) {
   EXPECT_EQ(lhs->getActual(), getObj());
   EXPECT_NE(assign->getRhs(), nullptr);
 
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(1));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(1));
   ASSERT_NE(call, nullptr) << "statement 2 is the method call 'obj.hello(12);'";
   EXPECT_EQ(call->getName(), std::string_view("hello"));
   const hldb::RefObj *const prefix = call->getPrefix<hldb::RefObj>();

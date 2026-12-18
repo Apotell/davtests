@@ -39,7 +39,7 @@
 //   - Initial process: 1 Begin with 7 stmts (2 Assignment "rc=map.last(s)" +
 //     2 SysFuncCall + 3 Assignment for map["hello"/"sad"/"world"])
 //   - both rc=map.last(s) assignments: lhs RefObj "rc" resolves to Variable rc,
-//     rhs MethodFuncCall (37.42: vpiPrefix RefObj "map")
+//     rhs FuncCall (37.42: vpiPrefix RefObj "map")
 //     "last" with 1 argument RefObj "s" resolving to Variable s
 //   - both $display calls and their RefObj("rc")/RefObj("s") arguments
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec, StringTypespec
@@ -63,9 +63,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/ref_obj.h>
@@ -156,7 +156,7 @@ TEST_F(AssociativeArrayLastTest, FirstCallAssignsRcFromMapLastS) {
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getName(), "rc");
   EXPECT_NE(lhs->getActual<hldb::Variable>(), nullptr);
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("last"));
   EXPECT_FALSE(call->getIsProperty());
@@ -235,7 +235,7 @@ TEST_F(AssociativeArrayLastTest, SecondCallAssignsRcFromMapLastS) {
       any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(5));
   ASSERT_NE(assign, nullptr);
   EXPECT_EQ(assign->getLhs<hldb::RefObj>()->getName(), "rc");
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("last"));
   const hldb::RefObj *const mapPrefix = call->getPrefix<hldb::RefObj>();

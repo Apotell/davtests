@@ -117,10 +117,10 @@
 #include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
@@ -139,10 +139,9 @@
 
 namespace {
 // Collects, in source order, every method call named 'name' reachable from a statement.
-void collectMethodCalls(const hldb::Any *node, std::string_view name,
-                        std::vector<const hldb::MethodFuncCall *> *out) {
+void collectMethodCalls(const hldb::Any *node, std::string_view name, std::vector<const hldb::FuncCall *> *out) {
   if (node == nullptr) return;
-  if (const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(node)) {
+  if (const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(node)) {
     if (call->getName() == name) out->emplace_back(call);
   } else if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(node)) {
     if (const hldb::AnyCollection *const elems = ref->getPathElems()) {
@@ -317,7 +316,7 @@ TEST_F(StaticConstraintBlocks1Test, ConstructorTurnsOffObj1C1) {
   const hldb::Function *const ctor = hldb::findByName<hldb::Function>("new", env->getMethods());
   ASSERT_NE(ctor, nullptr) << "env::new not found";
 
-  std::vector<const hldb::MethodFuncCall *> calls;
+  std::vector<const hldb::FuncCall *> calls;
   collectMethodCalls(ctor->getStmt(), "constraint_mode", &calls);
   ASSERT_EQ(calls.size(), 1u) << "new() contains exactly one constraint_mode() call";
   ASSERT_NE(calls[0], nullptr);
@@ -342,7 +341,7 @@ TEST_F(StaticConstraintBlocks1Test, RunPhaseRandomizesObj1ThenObj2) {
   const hldb::Task *const runPhase = hldb::findByName<hldb::Task>("run_phase", env->getMethods());
   ASSERT_NE(runPhase, nullptr) << "env::run_phase not found";
 
-  std::vector<const hldb::MethodFuncCall *> calls;
+  std::vector<const hldb::FuncCall *> calls;
   collectMethodCalls(runPhase->getStmt(), "randomize", &calls);
   ASSERT_EQ(calls.size(), 2u) << "run_phase contains exactly two randomize() calls";
   ASSERT_NE(calls[0], nullptr);
@@ -351,7 +350,7 @@ TEST_F(StaticConstraintBlocks1Test, RunPhaseRandomizesObj1ThenObj2) {
   ASSERT_NE(calls[1], nullptr);
   ASSERT_NE(calls[1]->getPrefix(), nullptr);
   EXPECT_EQ(calls[1]->getPrefix()->getName(), std::string_view("obj2"));
-  for (const hldb::MethodFuncCall *site : calls) {
+  for (const hldb::FuncCall *site : calls) {
     EXPECT_EQ(site->getWith(), nullptr) << "randomize() is called without an inline 'with' block";
   }
 }

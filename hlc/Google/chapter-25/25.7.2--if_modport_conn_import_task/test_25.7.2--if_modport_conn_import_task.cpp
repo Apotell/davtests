@@ -28,13 +28,13 @@
 #include <hldb/design.h>
 #include <hldb/initial.h>
 #include <hldb/interface.h>
-#include <hldb/method_task_call.h>
 #include <hldb/modport.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/task.h>
+#include <hldb/task_call.h>
 
 #include <string_view>
 
@@ -83,7 +83,7 @@ TEST_F(IfModportConnImportTaskTest, MemModCallsTargetRead) {
   ASSERT_EQ(mem->getProcesses()->size(), 1u);
   const hldb::Initial *const init = any_cast<hldb::Initial>(mem->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodTaskCall *const call = init->getStmt<hldb::MethodTaskCall>();
+  const hldb::TaskCall *const call = init->getStmt<hldb::TaskCall>();
   ASSERT_NE(call, nullptr) << "line 30 is not a task call";
   ASSERT_NE(getBus(), nullptr);
   const hldb::Task *const task = hldb::findByName<hldb::Task>("targetRead", getBus()->getTaskFuncs());

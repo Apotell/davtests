@@ -123,7 +123,7 @@
 //   result = obj.randomize() with {x > 0; x < y + z;}; (10.4.1, 18.7)
 //     - the task's only statement: a blocking Assignment whose LHS binds to
 //       the local 'result'
-//     - its RHS is a MethodFuncCall "randomize" whose prefix (37.42) 'obj'
+//     - its RHS is a FuncCall "randomize" whose prefix (37.42) 'obj'
 //       binds to the Variable holding the formal 'obj' (37.15), with
 //       no arguments and a 'with' inline constraint (18.7)
 //     - the 'with' block holds exactly two constraint expressions, in source
@@ -162,9 +162,9 @@
 //       to class a2's 'x' / 'y' (8.5); 'z' binds to env's 'z'
 //     - the RHS are -20, 5 and 10
 //   obj2.do_randomize(obj1, -20, z); (8.5, 13.5)
-//     - a MethodTaskCall "do_randomize" whose prefix (37.42) binds to env's
-//       'obj2', bound by object identity to class a2's task, with exactly 3 arguments: 'obj1' bound to env's 'obj1', -20
-//       and 'z' bound to env's 'z'
+//     - a TaskCall "do_randomize" whose prefix (37.42) binds to env's
+//       'obj2', bound by object identity to class a2's task, with exactly 3 arguments: 'obj1' bound to env's 'obj1',
+//       -20 and 'z' bound to env's 'z'
 //   if(obj1.x > 0 && obj1.x < obj2.y + z) (12.4, 11.3.2)
 //     - an IfElse whose condition is
 //       vpiLogAndOp(vpiGtOp(obj1.x, 0), vpiLtOp(obj1.x, vpiAddOp(obj2.y, z))):
@@ -243,7 +243,7 @@
 //     ZInWithBindsToFormalZ and IfConditionMirrorsTheInlineConstraint.
 //   - How HLC wraps the 'with' block (an unnamed Constraint holding the
 //     items, or the items stored otherwise) is a model convention:
-//     MethodFuncCall::getWith() is typed Any. Both an unnamed Constraint
+//     FuncCall::getWith() is typed Any. Both an unnamed Constraint
 //     and a lone expression are accepted; the items, operators and bindings
 //     are asserted.
 //   - Whether HLC stores the task body as the bare Assignment or as a Begin
@@ -258,7 +258,7 @@
 //   - Whether HLC binds a call to the built-in randomize() through
 //     getTaskFunc() is a tool convention.
 //   - Whether the unqualified inherited calls uvm_report_enabled/
-//     uvm_report_info/uvm_report_error are FuncCall or MethodFuncCall is a
+//     uvm_report_info/uvm_report_error are modeled with an implicit receiver is a
 //     tool convention; they are checked through TFCall by name and
 //     arguments. Their arguments after the third depend on the UVM version.
 //   - Each macro call is followed by ';', which leaves a null statement after
@@ -293,14 +293,13 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
@@ -460,21 +459,21 @@ class InLineConstraintsRandomize2Test : public Test {
     return any_cast<hldb::Assignment>(stmts[0]);
   }
 
-  // The MethodFuncCall 'randomize' of 'obj.randomize() with ...' (its
+  // The FuncCall 'randomize' of 'obj.randomize() with ...' (its
   // receiver 'obj' is the call's prefix, 37.42 detail 2).
-  static const hldb::MethodFuncCall *getRandomizeCall() {
+  static const hldb::FuncCall *getRandomizeCall() {
     const hldb::Assignment *const assign = getTaskAssignment();
     if (assign == nullptr) {
       return nullptr;
     }
-    return assign->getRhs<hldb::MethodFuncCall>();
+    return assign->getRhs<hldb::FuncCall>();
   }
 
   // The items of the 'with' block. getWith() is typed Any: HLC may store an
   // unnamed Constraint holding the items, or a single expression directly.
   static std::vector<const hldb::Any *> getWithItems() {
     std::vector<const hldb::Any *> items;
-    const hldb::MethodFuncCall *const call = getRandomizeCall();
+    const hldb::FuncCall *const call = getRandomizeCall();
     if (call == nullptr || call->getWith() == nullptr) {
       return items;
     }
@@ -772,12 +771,12 @@ class InLineConstraintsRandomize2Test : public Test {
     ExpectMemberRef(arg3->getHighConn(), "obj2", "y", getClassA2Property("y"));
   }
 
-  // Verifies 'stmt' is 'phase.<method>(this);': a MethodFuncCall whose
+  // Verifies 'stmt' is 'phase.<method>(this);': a FuncCall whose
   // prefix is the receiver 'phase' (37.42 detail 2).
   static void ExpectObjectionCall(const hldb::Any *stmt, std::string_view method) {
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(stmt);
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(stmt);
     ASSERT_NE(call, nullptr) << "'phase." << method
-                             << "(this)' calls a function of uvm_phase through a handle, so it is a MethodFuncCall";
+                             << "(this)' calls a function of uvm_phase through a handle, so it is a FuncCall";
     EXPECT_EQ(call->getName(), method);
     const hldb::Task *const runPhase = getRunPhase();
     ASSERT_NE(runPhase, nullptr);
@@ -1009,8 +1008,8 @@ TEST_F(InLineConstraintsRandomize2Test, TaskBodyIsOneAssignmentToResult) {
 TEST_F(InLineConstraintsRandomize2Test, RhsIsObjRandomizeWithInlineConstraint) {
   const hldb::Assignment *const assign = getTaskAssignment();
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "18.6.1: randomize() is a function called through a handle, so a MethodFuncCall";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "18.6.1: randomize() is a function called through a handle, so a FuncCall";
   EXPECT_EQ(call->getName(), "randomize");
   // 37.42 detail 2: the prefix is the object the method is applied to.
   ExpectBoundRef(call->getPrefix(), "obj", getFormalVariable("obj"));
@@ -1134,7 +1133,7 @@ TEST_F(InLineConstraintsRandomize2Test, Obj1AndObj2AreHandlesInitializedWithNew)
   const hldb::Variable *const obj1 = getEnvProperty("obj1");
   ASSERT_NE(obj1, nullptr);
   ExpectClassHandle(obj1->getTypespec(), getClassA1(), "'obj1'");
-  const hldb::MethodFuncCall *const init1 = obj1->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const init1 = obj1->getExpr<hldb::FuncCall>();
   ASSERT_NE(init1, nullptr) << "8.7: 'a1 obj1 = new;' initializes obj1 with a constructor call";
   EXPECT_EQ(init1->getName(), "new");
   EXPECT_TRUE(init1->getArguments() == nullptr || init1->getArguments()->empty())
@@ -1143,7 +1142,7 @@ TEST_F(InLineConstraintsRandomize2Test, Obj1AndObj2AreHandlesInitializedWithNew)
   const hldb::Variable *const obj2 = getEnvProperty("obj2");
   ASSERT_NE(obj2, nullptr);
   ExpectClassHandle(obj2->getTypespec(), getClassA2(), "'obj2'");
-  const hldb::MethodFuncCall *const init2 = obj2->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const init2 = obj2->getExpr<hldb::FuncCall>();
   ASSERT_NE(init2, nullptr) << "8.7: 'a2 obj2 = new;' initializes obj2 with a constructor call";
   EXPECT_EQ(init2->getName(), "new");
   EXPECT_TRUE(init2->getArguments() == nullptr || init2->getArguments()->empty())
@@ -1212,9 +1211,9 @@ TEST_F(InLineConstraintsRandomize2Test, EnvNewHasFormalsNameAndParent) {
 TEST_F(InLineConstraintsRandomize2Test, EnvNewBodyIsSuperNewOfNameAndParent) {
   const hldb::Function *const ctor = getEnvNew();
   ASSERT_NE(ctor, nullptr);
-  const hldb::MethodFuncCall *const call = ctor->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = ctor->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "'super.new(name, parent);' is the only statement, so it is not wrapped in a Begin; "
-                              "it calls a method through 'super', so it is a MethodFuncCall";
+                              "it calls a method through 'super', so it is a FuncCall";
   EXPECT_EQ(call->getName(), "new");
 
   // 37.42 detail 2: the prefix is the object the method is applied to.
@@ -1266,11 +1265,11 @@ TEST_F(InLineConstraintsRandomize2Test, RunPhaseBodyIsRaiseBlockDrop) {
   ASSERT_NE(body, nullptr) << "a body with more than one statement should be wrapped in a Begin";
   ASSERT_NE(body->getStmts(), nullptr);
   ASSERT_EQ(body->getStmts()->size(), 3u) << "raise_objection, begin-end, drop_objection";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0)), nullptr)
-      << "37.42: 'phase.raise_objection(this);' is a MethodFuncCall";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(0)), nullptr)
+      << "37.42: 'phase.raise_objection(this);' is a FuncCall";
   EXPECT_NE(any_cast<hldb::Begin>(body->getStmts()->at(1)), nullptr) << "line 45 opens an explicit begin-end";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(2)), nullptr)
-      << "37.42: 'phase.drop_objection(this);' is a MethodFuncCall";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(2)), nullptr)
+      << "37.42: 'phase.drop_objection(this);' is a FuncCall";
 }
 
 // Expected to fail with this .hlc -- see KNOWN FAILURE (uvm_pkg is never
@@ -1298,8 +1297,8 @@ TEST_F(InLineConstraintsRandomize2Test, InnerBlockHoldsFiveStatementsInOrder) {
   EXPECT_NE(any_cast<hldb::Assignment>(getInnerStmt(0)), nullptr) << "statement 0 is 'obj2.x = -20;'";
   EXPECT_NE(any_cast<hldb::Assignment>(getInnerStmt(1)), nullptr) << "statement 1 is 'obj2.y = 5;'";
   EXPECT_NE(any_cast<hldb::Assignment>(getInnerStmt(2)), nullptr) << "statement 2 is 'z = 10;'";
-  EXPECT_NE(any_cast<hldb::MethodTaskCall>(getInnerStmt(3)), nullptr)
-      << "statement 3 is 'obj2.do_randomize(...);', a MethodTaskCall (37.42)";
+  EXPECT_NE(any_cast<hldb::TaskCall>(getInnerStmt(3)), nullptr)
+      << "statement 3 is 'obj2.do_randomize(...);', a TaskCall (37.42)";
   EXPECT_NE(getIfElse(), nullptr) << "12.4: statement 4 is an if with an else, so it is an IfElse";
 }
 
@@ -1328,8 +1327,8 @@ TEST_F(InLineConstraintsRandomize2Test, AssignsTenToEnvZ) {
 }
 
 TEST_F(InLineConstraintsRandomize2Test, CallsObj2DoRandomizeWithObj1MinusTwentyAndZ) {
-  const hldb::MethodTaskCall *const call = any_cast<hldb::MethodTaskCall>(getInnerStmt(3));
-  ASSERT_NE(call, nullptr) << "13.5: 'do_randomize' is a task called through a handle, so a MethodTaskCall";
+  const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(getInnerStmt(3));
+  ASSERT_NE(call, nullptr) << "13.5: 'do_randomize' is a task called through a handle, so a TaskCall";
   EXPECT_EQ(call->getName(), "do_randomize");
   // 37.42 detail 2: the prefix is the object the method is applied to.
   ExpectBoundRef(call->getPrefix(), "obj2", getEnvProperty("obj2"));
@@ -1431,7 +1430,7 @@ TEST_F(InLineConstraintsRandomize2Test, InitialConstructsEnvironment) {
   ASSERT_NE(assign, nullptr) << "statement 0 is 'environment = new(\"env\");'";
   EXPECT_TRUE(assign->getBlocking());
   ExpectBoundRef(assign->getLhs(), "environment", getEnvironment());
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "8.7: 'new(...)' is a constructor call";
   EXPECT_EQ(call->getName(), "new");
   ASSERT_NE(getEnvNew(), nullptr);

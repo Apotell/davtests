@@ -86,7 +86,7 @@
 // The built-in function form needs a constraint name, and the object-level
 // built-in is only a task, so 'ret = obj.constraint_mode();' can only call
 // class a's own (illegal) function. The test therefore asserts the call as
-// written -- 'obj' -> a MethodFuncCall "constraint_mode" with no arguments
+// written -- 'obj' -> a FuncCall "constraint_mode" with no arguments
 // -- but not which declaration it binds to: the LRM gives no meaning to a
 // call of an illegal override. Line 40 is otherwise legal; the only illegal
 // lines are 23-25.
@@ -160,7 +160,7 @@
 //       not a statement
 //   ret = obj.constraint_mode(); (10.4.1)
 //     - a blocking Assignment whose LHS binds to env's 'ret'
-//     - the RHS is a function call 'constraint_mode' (a MethodFuncCall) with
+//     - the RHS is a function call 'constraint_mode' (a FuncCall) with
 //       no arguments, whose receiver (vpiPrefix, 37.42 detail 2) is 'obj',
 //       bound to env's 'obj'
 //   if(ret == 1) (12.4)
@@ -246,7 +246,7 @@
 //   - Whether HLC binds the built-in constraint_mode() call through getTaskFunc()
 //     is a tool convention.
 //   - Whether the unqualified inherited calls uvm_report_enabled/
-//     uvm_report_info/uvm_report_error are FuncCall or MethodFuncCall is a
+//     uvm_report_info/uvm_report_error are modeled with an implicit receiver is a
 //     tool convention; they are checked through TFCall by name and
 //     arguments. Their arguments after the third depend on the UVM version.
 //   - Each macro call is followed by ';', which leaves a null statement after
@@ -279,13 +279,13 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
@@ -626,12 +626,12 @@ class ControllingConstraintsWithConstraintMode2Test : public Test {
     ExpectBoundRef(arg1->getHighConn(), "ret", getEnvProperty("ret"));
   }
 
-  // Verifies 'stmt' is 'phase.<method>(this);': a MethodFuncCall whose
+  // Verifies 'stmt' is 'phase.<method>(this);': a FuncCall whose
   // prefix is the receiver 'phase' (37.42 detail 2).
   static void ExpectObjectionCall(const hldb::Any *stmt, std::string_view method) {
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(stmt);
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(stmt);
     ASSERT_NE(call, nullptr) << "'phase." << method
-                             << "(this)' calls a function of uvm_phase through a handle, so it is a MethodFuncCall";
+                             << "(this)' calls a function of uvm_phase through a handle, so it is a FuncCall";
     EXPECT_EQ(call->getName(), method);
     const hldb::Task *const runPhase = getRunPhase();
     ASSERT_NE(runPhase, nullptr);
@@ -870,7 +870,7 @@ TEST_F(ControllingConstraintsWithConstraintMode2Test, ObjIsHandleToAInitializedW
   const hldb::Variable *const obj = getEnvProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const init = obj->getExpr<hldb::FuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -938,9 +938,9 @@ TEST_F(ControllingConstraintsWithConstraintMode2Test, EnvNewHasFormalsNameAndPar
 TEST_F(ControllingConstraintsWithConstraintMode2Test, EnvNewBodyIsSuperNewOfNameAndParent) {
   const hldb::Function *const ctor = getEnvNew();
   ASSERT_NE(ctor, nullptr);
-  const hldb::MethodFuncCall *const call = ctor->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = ctor->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "'super.new(name, parent);' is the only statement, so it is not wrapped in a Begin; "
-                              "it calls a method through 'super', so it is a MethodFuncCall";
+                              "it calls a method through 'super', so it is a FuncCall";
   EXPECT_EQ(call->getName(), "new");
 
   // 37.42 detail 2: the prefix is the object the method is applied to.
@@ -992,11 +992,11 @@ TEST_F(ControllingConstraintsWithConstraintMode2Test, RunPhaseBodyIsRaiseBlockDr
   ASSERT_NE(body, nullptr) << "a body with more than one statement should be wrapped in a Begin";
   ASSERT_NE(body->getStmts(), nullptr);
   ASSERT_EQ(body->getStmts()->size(), 3u) << "raise_objection, begin-end, drop_objection";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0)), nullptr)
-      << "37.42: 'phase.raise_objection(this);' is a MethodFuncCall";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(0)), nullptr)
+      << "37.42: 'phase.raise_objection(this);' is a FuncCall";
   EXPECT_NE(any_cast<hldb::Begin>(body->getStmts()->at(1)), nullptr) << "line 39 opens an explicit begin-end";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(2)), nullptr)
-      << "37.42: 'phase.drop_objection(this);' is a MethodFuncCall";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(2)), nullptr)
+      << "37.42: 'phase.drop_objection(this);' is a FuncCall";
 }
 
 // Expected to fail with this .hlc -- see KNOWN FAILURE (uvm_pkg is never
@@ -1034,8 +1034,8 @@ TEST_F(ControllingConstraintsWithConstraintMode2Test, RetIsAssignedFromObjConstr
   // Called on the object alone in an expression, this can only be class a's
   // own (illegal) function: the built-in object-level form is a task (18.9).
   // Which declaration it binds to is not asserted -- see the file header.
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "'constraint_mode()' in an expression is a function call, so a MethodFuncCall";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "'constraint_mode()' in an expression is a function call, so a FuncCall";
   EXPECT_EQ(call->getName(), std::string_view("constraint_mode"));
   // 37.42 detail 2: the receiver 'obj' is the call's vpiPrefix; no constraint name is written.
   ExpectBoundRef(call->getPrefix(), "obj", getEnvProperty("obj"));
@@ -1108,7 +1108,7 @@ TEST_F(ControllingConstraintsWithConstraintMode2Test, InitialConstructsEnvironme
   ASSERT_NE(assign, nullptr) << "statement 0 is 'environment = new(\"env\");'";
   EXPECT_TRUE(assign->getBlocking());
   ExpectBoundRef(assign->getLhs(), "environment", getEnvironment());
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "8.7: 'new(...)' is a constructor call";
   EXPECT_EQ(call->getName(), "new");
   ASSERT_NE(getEnvNew(), nullptr);

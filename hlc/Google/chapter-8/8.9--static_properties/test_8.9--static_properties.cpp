@@ -61,7 +61,7 @@
 //     "test_obj0 = new", "test_obj1 = new", "test_obj0.s = 12",
 //     "$display(test_obj0.s)", "test_obj0.s = 13", "$display(test_obj1.s)"
 //   - "test_obj0 = new" / "test_obj1 = new": each a blocking Assignment,
-//     lhs RefObj resolved to the respective Variable, rhs MethodFuncCall "new"
+//     lhs RefObj resolved to the respective Variable, rhs FuncCall "new"
 //     taking no arguments
 //   - "test_obj0.s = 12" / "test_obj0.s = 13": blocking Assignments whose
 //     lhs is a RefObj resolving "s" to the class's SAME property
@@ -110,9 +110,9 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -167,7 +167,7 @@ class ClassStaticPropertiesTest : public Test {
 
   // Verifies stmt[index] is "<varName> = new;": a blocking Assignment
   // whose lhs RefObj resolves to the given Variable and whose rhs is a
-  // no-argument "new" MethodFuncCall.
+  // no-argument "new" FuncCall.
   static void ExpectNewAssignment(size_t index, std::string_view varName, const hldb::Variable *var) {
     const hldb::Begin *const begin = getInitialBegin();
     ASSERT_NE(begin, nullptr);
@@ -179,8 +179,8 @@ class ClassStaticPropertiesTest : public Test {
     ASSERT_NE(lhs, nullptr);
     EXPECT_EQ(lhs->getName(), varName);
     EXPECT_EQ(lhs->getActual<hldb::Variable>(), var);
-    const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-    ASSERT_NE(newCall, nullptr) << "'new' should resolve to a MethodFuncCall";
+    const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+    ASSERT_NE(newCall, nullptr) << "'new' should resolve to a FuncCall";
     EXPECT_EQ(newCall->getName(), "new");
     EXPECT_EQ(newCall->getArguments(), nullptr);
   }

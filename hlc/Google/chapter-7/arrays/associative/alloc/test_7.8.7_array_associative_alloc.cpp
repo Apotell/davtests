@@ -28,7 +28,7 @@
 //   - design has module top
 //   - module has exactly 1 variable: 'arr' (associative ArrayTypespec, idx=IntTypespec, elem=IntTypespec)
 //   - 1 Initial process; body is a Begin with 3 stmts
-//   - stmt[0]: $display(":assert: (%d == 0)", arr.size) -- arr.size is a MethodFuncCall "size"
+//   - stmt[0]: $display(":assert: (%d == 0)", arr.size) -- arr.size is a FuncCall "size"
 //     (no parentheses, vpiIsProperty) with vpiPrefix RefObj "arr" (13.5.5, 37.42 detail 2)
 //   - stmt[1]: blocking Assignment arr[10]=10 (BitSelect lhs, Constant rhs)
 //   - stmt[2]: $display(":assert: (%d == 1)", arr.size)
@@ -49,9 +49,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -189,8 +189,8 @@ TEST_F(Alloc, FirstDisplaySecondArgIsArrSizeCall) {
   ASSERT_NE(arg1, nullptr);
   // IEEE 1800-2023 13.5.5 / 37.42 detail 2: arr.size (no parentheses) is a call of the
   // associative-array method size() (7.9.1), with the receiver 'arr' as its prefix.
-  const hldb::MethodFuncCall *const call = arg1->getHighConn<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "arr.size should be a MethodFuncCall";
+  const hldb::FuncCall *const call = arg1->getHighConn<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "arr.size should be a FuncCall";
   EXPECT_EQ(call->getName(), std::string_view("size"));
   EXPECT_TRUE(call->getIsProperty()) << "arr.size is written without parentheses";
 }
@@ -206,7 +206,7 @@ TEST_F(Alloc, ArrSizeCallPrefixIsArr) {
   ASSERT_NE(sc, nullptr);
   const hldb::NamedArgument *const arg1 = sc->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const call = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getPrefix(), nullptr) << "arr.size must have receiver 'arr' as vpiPrefix";
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();

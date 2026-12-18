@@ -32,7 +32,7 @@
 //     StringTypespec, elem typespec -> IntTypespec
 //   - Initial process: 1 Begin with 5 stmts (3 Assignment + 2 SysFuncCall)
 //   - the 3 index assignments (map["hello"]=1, map["sad"]=2, map["world"]=3)
-//   - both $display calls: format string plus a MethodFuncCall "exists"
+//   - both $display calls: format string plus a FuncCall "exists"
 //     (IEEE 1800-2023 37.42 detail 2) with vpiPrefix RefObj "map" and 1
 //     string Constant argument ("sad" / "happy")
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec, StringTypespec
@@ -58,9 +58,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/ref_obj.h>
@@ -193,7 +193,7 @@ TEST_F(AssociativeArrayExistsTest, FirstDisplaySecondArgIsMapExistsSad) {
   ASSERT_NE(disp, nullptr);
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const call = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("exists"));
   EXPECT_FALSE(call->getIsProperty());
@@ -237,7 +237,7 @@ TEST_F(AssociativeArrayExistsTest, SecondDisplaySecondArgIsMapExistsHappy) {
   ASSERT_NE(disp, nullptr);
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const call = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("exists"));
   const hldb::RefObj *const mapRef = call->getPrefix<hldb::RefObj>();

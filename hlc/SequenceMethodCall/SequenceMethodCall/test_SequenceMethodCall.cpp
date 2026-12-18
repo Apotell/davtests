@@ -43,7 +43,7 @@
 #include <hldb/clocked_seq.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
-#include <hldb/method_func_call.h>
+#include <hldb/func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -81,12 +81,12 @@ class SequenceMethodCallTest : public Test {
   }
 
   // Checks that 'subject' denotes the method 'method' of the sequence declared as 's1': a
-  // MethodFuncCall of that name whose receiver -- its vpiPrefix, IEEE 1800-2023 Sec 37.42
+  // FuncCall of that name whose receiver -- its vpiPrefix, IEEE 1800-2023 Sec 37.42
   // detail 2 -- is a sequence instance of s1. The sequence a method is applied to is a sequence
   // instance (Sec 16.13.6, "sequence_instance.sequence_method"; 37.51), owned by the call, and it
   // names the declaration of s1.
   void expectMethodOfS1(const hldb::Any *subject, std::string_view method) const {
-    const hldb::MethodFuncCall *call = any_cast<hldb::MethodFuncCall>(subject);
+    const hldb::FuncCall *call = any_cast<hldb::FuncCall>(subject);
     ASSERT_NE(call, nullptr) << "the repeated subject must be the method call '" << method << "'";
     EXPECT_EQ(call->getName(), method);
     EXPECT_TRUE(call->getIsProperty()) << "'s1." << method << "' is written without parentheses";

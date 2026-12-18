@@ -82,7 +82,7 @@
 //   - test_cls's "new": return type resolves to a ClassTypespec matching
 //     test_cls itself; 1 IODecl ("def", input, IntTypespec, default expr
 //     Constant "42"); 2-statement Begin body:
-//     "super.new(def + 3);" -- a MethodFuncCall "new" statement (not
+//     "super.new(def + 3);" -- a FuncCall "new" statement (not
 //     wrapped in any Assignment/ExprStmt) whose vpiPrefix (37.42 detail 2)
 //     is a RefObj "super" resolving (via getActual<ClassDefn>()) to
 //     super_cls's ClassDefn -- the same "resolves to the
@@ -100,11 +100,11 @@
 //   - the initial process' Begin block has exactly 3 statements:
 //     "test_obj = new(37)", "$display(test_obj.incs())",
 //     "$display(test_obj.s)"
-//   - "test_obj = new(37)": a blocking Assignment, rhs MethodFuncCall
+//   - "test_obj = new(37)": a blocking Assignment, rhs FuncCall
 //     "new" with 1 argument, Constant "37", resolving getTaskFunc() to the
 //     real constructor Function (see the FIXED COMPILER BUG #6 note below)
 //   - "$display(test_obj.incs())": a SysTaskCall whose argument is a
-//     MethodFuncCall "incs" (prefix RefObj "test_obj") resolving getTaskFunc() to
+//     FuncCall "incs" (prefix RefObj "test_obj") resolving getTaskFunc() to
 //     super_cls's "incs" Function -- CONFIRMING that an INHERITED method,
 //     called through a derived-class-typed handle, resolves correctly
 //   - "$display(test_obj.s)": a SysTaskCall whose RefObj's second path
@@ -126,7 +126,7 @@
 // the time across chapter-8/8.7--constructor/test_8.7--constructor.cpp and
 // siblings -- an ordinary user "new(...)" call previously never resolved
 // getTaskFunc() to the actual constructor. Both this and "super.new(...)"
-// lower to the same node type (MethodFuncCall) and both now resolve
+// lower to the same node type (FuncCall) and both now resolve
 // correctly. FirstStmtIsTestObjNewWithThirtySeven and
 // TestClsNewFirstStmtIsSuperNewCall below both now pass.
 //
@@ -150,11 +150,11 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -538,7 +538,7 @@ TEST_F(ClassInheritanceTest, TestClsNewBodyHasTwoStmts) {
 }
 
 // THE crux of chaining: "super.new(def + 3);" must resolve "super" to
-// super_cls's ClassDefn and the call itself (a MethodFuncCall, same node
+// super_cls's ClassDefn and the call itself (a FuncCall, same node
 // type as an ordinary "new(...)" call) must resolve getTaskFunc() to
 // super_cls's own "new" (see FIXED COMPILER BUG #6 above).
 TEST_F(ClassInheritanceTest, TestClsNewFirstStmtIsSuperNewCall) {
@@ -547,8 +547,8 @@ TEST_F(ClassInheritanceTest, TestClsNewFirstStmtIsSuperNewCall) {
   const hldb::Begin *const body = ctor->getStmt<hldb::Begin>();
   ASSERT_NE(body, nullptr);
   ASSERT_GT(body->getStmts()->size(), 0u);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0));
-  ASSERT_NE(call, nullptr) << "stmt[0] should be a MethodFuncCall ('super.new(def + 3)')";
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(body->getStmts()->at(0));
+  ASSERT_NE(call, nullptr) << "stmt[0] should be a FuncCall ('super.new(def + 3)')";
   EXPECT_EQ(call->getName(), std::string_view("new"));
 
   // 37.42 detail 2: 'super' is the call's vpiPrefix.
@@ -655,8 +655,8 @@ TEST_F(ClassInheritanceTest, FirstStmtIsTestObjNewWithThirtySeven) {
   EXPECT_EQ(lhs->getName(), "test_obj");
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj());
 
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new(37)' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new(37)' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), "new");
   ASSERT_NE(newCall->getArguments(), nullptr);
   ASSERT_EQ(newCall->getArguments()->size(), 1u);
@@ -686,8 +686,8 @@ TEST_F(ClassInheritanceTest, SecondStmtDisplaysTestObjIncs) {
 
   const hldb::NamedArgument *const arg0 = disp->getArguments()->at(0);
   ASSERT_NE(arg0, nullptr);
-  const hldb::MethodFuncCall *const call = arg0->getHighConn<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "'test_obj.incs()' should be a MethodFuncCall";
+  const hldb::FuncCall *const call = arg0->getHighConn<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "'test_obj.incs()' should be a FuncCall";
   EXPECT_EQ(call->getName(), std::string_view("incs"));
   const hldb::RefObj *const varRef = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(varRef, nullptr) << "37.42: the receiver 'test_obj' should be the call's prefix";

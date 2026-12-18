@@ -39,8 +39,8 @@
 #include <hldb/begin.h>
 #include <hldb/cover.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/program.h>
@@ -114,14 +114,14 @@ class HierSequenceInstTest : public Test {
   }
 
   // The method call of the index-th wait statement of local_ref's initial block.
-  static const hldb::MethodFuncCall *waitCondition(size_t index) {
+  static const hldb::FuncCall *waitCondition(size_t index) {
     const hldb::Module *const m = hldb::findByDefName<hldb::Module>("local_ref", m_design->getAllModules());
     if ((m == nullptr) || (m->getProcesses() == nullptr) || (m->getProcesses()->size() != 1)) return nullptr;
     const hldb::Initial *const init = any_cast<hldb::Initial>(m->getProcesses()->front());
     const hldb::Begin *const body = (init != nullptr) ? init->getStmt<hldb::Begin>() : nullptr;
     if ((body == nullptr) || (body->getStmts() == nullptr) || (body->getStmts()->size() <= index)) return nullptr;
     const hldb::WaitStmt *const wait = any_cast<hldb::WaitStmt>(body->getStmts()->at(index));
-    return (wait != nullptr) ? wait->getCondition<hldb::MethodFuncCall>() : nullptr;
+    return (wait != nullptr) ? wait->getCondition<hldb::FuncCall>() : nullptr;
   }
 };
 
@@ -158,7 +158,7 @@ TEST_F(HierSequenceInstTest, InsideSequenceExpression) {
 
 TEST_F(HierSequenceInstTest, MethodReceiverNamedPlainly) {
   // wait (s3.triggered): the call's prefix is the instance s3.
-  const hldb::MethodFuncCall *const call = waitCondition(0);
+  const hldb::FuncCall *const call = waitCondition(0);
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("triggered"));
   expectSequenceInstance(call->getPrefix(), call, {}, "s3");
@@ -166,7 +166,7 @@ TEST_F(HierSequenceInstTest, MethodReceiverNamedPlainly) {
 
 TEST_F(HierSequenceInstTest, MethodReceiverNamedHierarchically) {
   // wait (cb.s2.triggered): the call's prefix is the instance s2, named through cb.
-  const hldb::MethodFuncCall *const call = waitCondition(1);
+  const hldb::FuncCall *const call = waitCondition(1);
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("triggered"));
   expectSequenceInstance(call->getPrefix(), call, {"cb"}, "s2");

@@ -54,7 +54,7 @@
 //   - the initial process' Begin block has exactly 2 statements: an
 //     Assignment ("test_obj = new") and a $display SysFuncCall
 //   - "test_obj = new": blocking Assignment, lhs RefObj "test_obj" resolved
-//     to the Variable, rhs MethodFuncCall "new" taking no arguments
+//     to the Variable, rhs FuncCall "new" taking no arguments
 //   - "$display(...)" has 2 arguments: a Constant string
 //     ":assert:(%d == 34)", and a RefObj "test_obj.a" with 2 path elems
 //     (RefObj "test_obj" resolved to the Variable; RefObj "a" resolved to
@@ -97,8 +97,8 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/param_assign.h>
 #include <hldb/parameter.h>
@@ -317,11 +317,11 @@ TEST_F(ClassParametersTest, AssignmentLhsIsTestObjHandle) {
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj());
 }
 
-TEST_F(ClassParametersTest, AssignmentRhsIsNewMethodFuncCall) {
+TEST_F(ClassParametersTest, AssignmentRhsIsNewFuncCall) {
   const hldb::Assignment *const assign = getAssignmentStmt();
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), "new");
   EXPECT_EQ(newCall->getArguments(), nullptr);
 }

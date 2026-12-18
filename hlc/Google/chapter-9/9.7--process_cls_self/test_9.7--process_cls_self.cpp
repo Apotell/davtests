@@ -80,7 +80,7 @@
 //   - The fork branch's own internals: where the "automatic int k = i;"
 //     variable is scoped (the ForkStmt's own Scope::getVariables() vs. an
 //     implicit inner Begin), the exact node type of "process::self()"
-//     (FuncCall vs. MethodFuncCall -- IEEE 1800-2023's built-in `process`
+//     (prefix vs. name qualifier -- IEEE 1800-2023's built-in `process`
 //     class has no dedicated header/class in this hldb build to confirm
 //     the call's shape against), the bit-select shape of "job[k]" as an
 //     Assignment lhs, and the "$display(...)" call's arguments. IEEE

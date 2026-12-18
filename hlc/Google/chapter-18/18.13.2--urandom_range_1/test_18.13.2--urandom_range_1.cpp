@@ -134,7 +134,7 @@
 //     - formals, in order: 'name' (input, string, 6.16) and 'parent'
 //       (input, a handle to uvm_pkg's uvm_component)
 //     - the body is the single statement 'super.new(name, parent);' (8.15):
-//       a MethodFuncCall 'new' bound to uvm_env's own constructor, whose
+//       a FuncCall 'new' bound to uvm_env's own constructor, whose
 //       vpiPrefix (37.42) is the RefObj 'super' bound to uvm_env. Its
 //       2 arguments, name then parent, bind to the Variables holding THIS
 //       constructor's formals (37.13/37.15).
@@ -143,7 +143,7 @@
 //     - one formal, 'phase': an input, a handle to uvm_pkg's uvm_phase
 //     - the body executes 3 statements, in order: phase.raise_objection
 //       (this), a begin-end, and phase.drop_objection(this)
-//     - each objection call is a MethodFuncCall of that name whose vpiPrefix
+//     - each objection call is a FuncCall of that name whose vpiPrefix
 //       (37.42) is 'phase', bound to the Variable holding the formal
 //       (37.13/37.15); the call resolves to
 //       a Function of the same name, with exactly one argument, 'this',
@@ -152,7 +152,7 @@
 //     - exactly 2 statements: an Assignment, then an IfElse
 //   ret = obj.do_urandom_range(max, min);
 //     - blocking Assignment whose LHS is bound to env's property 'ret'
-//     - RHS is a MethodFuncCall 'do_urandom_range' whose vpiPrefix (37.42)
+//     - RHS is a FuncCall 'do_urandom_range' whose vpiPrefix (37.42)
 //       is 'obj' bound to env's property, and which resolves by object
 //       identity to class a's method
 //     - exactly 2 arguments, max then min, bound to env's properties.
@@ -182,7 +182,7 @@
 //     - no ports; exactly 1 variable, 'environment', a handle to class env
 //     - exactly 1 process: an initial whose begin-end holds 2 statements
 //     - 'environment = new("env");' is a blocking Assignment. Its RHS is a
-//       MethodFuncCall 'new' with the one argument "env", resolving to
+//       FuncCall 'new' with the one argument "env", resolving to
 //       env's own constructor (8.7).
 //     - 'run_test();' is a TaskCall bound by object identity to uvm_pkg's
 //       package-level task run_test, and writes no argument
@@ -264,7 +264,7 @@
 //     read at index 0 and their statement count is not asserted.
 //   - Whether the unqualified inherited calls uvm_report_enabled/
 //     uvm_report_info/uvm_report_error are modeled as FuncCall or
-//     MethodFuncCall is a tool convention; they are checked through TFCall
+//     FuncCall is a tool convention; they are checked through TFCall
 //     by name and arguments.
 //   - Where HLC records a compilation-unit 'import uvm_pkg::*;' is a model
 //     convention. Its effect is asserted through the bindings listed above.
@@ -314,13 +314,13 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
@@ -644,9 +644,9 @@ class UrandomRange1Test : public Test {
 
   // Verifies 'stmt' is 'phase.<method>(this);'.
   static void ExpectObjectionCall(const hldb::Any *stmt, std::string_view method) {
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(stmt);
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(stmt);
     ASSERT_NE(call, nullptr) << "'phase." << method << "(this)' calls a function of uvm_phase, so it is a "
-                             << "MethodFuncCall";
+                             << "FuncCall";
     EXPECT_EQ(call->getName(), method);
     const hldb::Task *const runPhase = getRunPhase();
     ASSERT_NE(runPhase, nullptr);
@@ -951,7 +951,7 @@ TEST_F(UrandomRange1Test, ObjIsClassAHandleInitializedWithNew) {
   const hldb::Variable *const obj = getProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const init = obj->getExpr<hldb::FuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -1021,9 +1021,9 @@ TEST_F(UrandomRange1Test, EnvNewHasFormalsNameAndParent) {
 TEST_F(UrandomRange1Test, EnvNewBodyIsSuperNewOfNameAndParent) {
   const hldb::Function *const ctor = getEnvNew();
   ASSERT_NE(ctor, nullptr);
-  const hldb::MethodFuncCall *const call = ctor->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = ctor->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "'super.new(name, parent);' is the only statement, so it is not wrapped in a Begin; "
-                              "it is a MethodFuncCall";
+                              "it is a FuncCall";
   EXPECT_EQ(call->getName(), std::string_view("new"));
 
   // 37.42 detail 2: vpiPrefix is the object the method is applied to.
@@ -1073,9 +1073,9 @@ TEST_F(UrandomRange1Test, RunPhaseBodyIsRaiseBlockDrop) {
   ASSERT_NE(body, nullptr) << "a body with more than one statement should be wrapped in a Begin";
   ASSERT_NE(body->getStmts(), nullptr);
   ASSERT_EQ(body->getStmts()->size(), 3u) << "raise_objection, begin-end, drop_objection";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0)), nullptr) << "phase.raise_objection(this)";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(0)), nullptr) << "phase.raise_objection(this)";
   EXPECT_NE(any_cast<hldb::Begin>(body->getStmts()->at(1)), nullptr) << "line 38 opens an explicit begin-end";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(2)), nullptr) << "phase.drop_objection(this)";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(2)), nullptr) << "phase.drop_objection(this)";
 }
 
 TEST_F(UrandomRange1Test, RunPhaseRaisesObjectionOnThis) { ExpectObjectionCall(getRunPhaseStmt(0), "raise_objection"); }
@@ -1101,8 +1101,8 @@ TEST_F(UrandomRange1Test, RetAssignmentCallsDoUrandomRange) {
   EXPECT_TRUE(assign->getBlocking()) << "10.4.1: '=' in a procedural context is a blocking assignment";
   ExpectBoundRef(assign->getLhs(), "ret", getProperty("ret"));
 
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "a function called through a class handle is a MethodFuncCall";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "a function called through a class handle is a FuncCall";
   EXPECT_EQ(call->getName(), std::string_view("do_urandom_range"));
   // 37.42 detail 2: vpiPrefix is the object the method is applied to.
   ExpectBoundRef(call->getPrefix(), "obj", getProperty("obj"));
@@ -1114,7 +1114,7 @@ TEST_F(UrandomRange1Test, RetAssignmentCallsDoUrandomRange) {
 TEST_F(UrandomRange1Test, DoUrandomRangeArgumentsAreMaxThenMin) {
   const hldb::Assignment *const assign = getRetAssign();
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 2u) << "one actual per formal";
@@ -1207,7 +1207,7 @@ TEST_F(UrandomRange1Test, InitialConstructsEnvironment) {
   ASSERT_NE(assign, nullptr) << "statement 0 is 'environment = new(\"env\");'";
   EXPECT_TRUE(assign->getBlocking());
   ExpectBoundRef(assign->getLhs(), "environment", getEnvironment());
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "8.7: 'new(...)' is a constructor call";
   EXPECT_EQ(call->getName(), "new");
   ASSERT_NE(getEnvNew(), nullptr);

@@ -45,12 +45,12 @@
 #include <hldb/class_defn.h>
 #include <hldb/cover_group.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
+#include <hldb/task_call.h>
 #include <hldb/task_func.h>
 #include <hldb/tf_call.h>
 #include <hldb/variable.h>
@@ -66,7 +66,7 @@ class CovergroupMethodsTest : public Test {
 
  protected:
   // Every call under test is written "<receiver>.<method>(...)". A method call is its own
-  // MethodFuncCall/MethodTaskCall named after the bare method, with the receiver expression
+  // FuncCall/TaskCall named after the bare method, with the receiver expression
   // as its vpiPrefix (IEEE 1800-2023 37.42 detail 2) -- a RefObj named after the receiver
   // text (a RefObj path for a dotted receiver such as "inst.cp_a"). The call is found by
   // method name plus receiver name.
@@ -78,9 +78,9 @@ class CovergroupMethodsTest : public Test {
     const std::string_view method = head.substr(dot + 1);
     for (const hldb::Any *const any : m_session->getDatabase().getObjects()) {
       const hldb::RefObj *prefix = nullptr;
-      if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(any)) {
+      if (const hldb::FuncCall *const mfc = any_cast<hldb::FuncCall>(any)) {
         prefix = mfc->getPrefix<hldb::RefObj>();
-      } else if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(any)) {
+      } else if (const hldb::TaskCall *const mtc = any_cast<hldb::TaskCall>(any)) {
         prefix = mtc->getPrefix<hldb::RefObj>();
       } else {
         continue;
@@ -153,7 +153,7 @@ TEST_F(CovergroupMethodsTest, SetInstNameBindsToCoverGroup) {
 TEST_F(CovergroupMethodsTest, ReturnKindsMatchTable195) {
   const hldb::TFCall *const call = findCall("inst.get_coverage()");
   ASSERT_NE(call, nullptr);
-  EXPECT_EQ(call->getAnyType(), hldb::AnyType::MethodFuncCall) << "a covergroup method is a method (Table 19-5)";
+  EXPECT_EQ(call->getAnyType(), hldb::AnyType::FuncCall) << "a covergroup method is a method (Table 19-5)";
   const hldb::Function *const fn = call->getTaskFunc<hldb::Function>();
   ASSERT_NE(fn, nullptr) << "get_coverage is a function, not a task";
   ASSERT_NE(fn->getReturn(), nullptr) << "get_coverage returns real, so it has a return type";
@@ -163,7 +163,7 @@ TEST_F(CovergroupMethodsTest, ReturnKindsMatchTable195) {
 // The receiver
 // ---------------------------------------------------------------------------
 TEST_F(CovergroupMethodsTest, ReceiverIsTheCovergroupInstance) {
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(findCall("inst.sample()"));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(findCall("inst.sample()"));
   ASSERT_NE(call, nullptr);
 
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();

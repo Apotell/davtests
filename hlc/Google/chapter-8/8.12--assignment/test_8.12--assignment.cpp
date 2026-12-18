@@ -90,11 +90,11 @@
 //     "$display(test_obj0.a)", "test_obj0.test_method(9)",
 //     "$display(test_obj1.a)"
 //   - "test_obj0 = new": a blocking Assignment, lhs RefObj resolved to Variable
-//     "test_obj0", rhs MethodFuncCall "new" taking no arguments
+//     "test_obj0", rhs FuncCall "new" taking no arguments
 //   - "test_obj1 = test_obj0": THE CRUX of this file -- a blocking
 //     Assignment whose lhs RefObj resolves to Variable "test_obj1" and whose
 //     rhs is an ordinary RefObj resolving to Variable "test_obj0" -- NOT a
-//     MethodFuncCall "new". This is the structural signature that
+//     FuncCall "new". This is the structural signature that
 //     distinguishes a handle-copy assignment from object construction.
 //   - "test_obj0.a = 12": a blocking Assignment whose lhs is a RefObj
 //     resolving "a" to the class's property Variable, rhs Constant "12"
@@ -102,8 +102,8 @@
 //     a bare statement, not an expression argument) whose argument is a
 //     RefObj resolving "a" the same way
 //   - "test_obj0.test_method(9)": the statement itself is a
-//     MethodTaskCall "test_method" (no enclosing Assignment/SysTaskCall)
-//     -- the task-call counterpart of MethodFuncCall, used because
+//     TaskCall "test_method" (no enclosing Assignment/SysTaskCall)
+//     -- the task-call counterpart of FuncCall, used because
 //     "test_method" is a Task -- whose vpiPrefix is RefObj "test_obj0"
 //     (37.42 detail 2), resolving getTaskFunc() to the class's
 //     "test_method" Task, with exactly 1 argument, Constant "9"
@@ -142,11 +142,10 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -154,6 +153,7 @@
 #include <hldb/sv_vpi_user.h>
 #include <hldb/sys_task_call.h>
 #include <hldb/task.h>
+#include <hldb/task_call.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -419,15 +419,15 @@ TEST_F(ClassAssignmentTest, FirstStmtIsTestObj0New) {
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getName(), "test_obj0");
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj0());
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), "new");
   EXPECT_EQ(newCall->getArguments(), nullptr);
 }
 
 // The crux of this file: "test_obj1 = test_obj0;" is a HANDLE-COPY
 // assignment, not construction. Its rhs must be a plain RefObj resolving
-// to the SOURCE variable, and must NOT be a "new" MethodFuncCall -- that
+// to the SOURCE variable, and must NOT be a "new" FuncCall -- that
 // absence is what structurally distinguishes aliasing a handle from
 // constructing a new object (8.12).
 TEST_F(ClassAssignmentTest, SecondStmtIsTestObj1AssignedTestObj0Handle) {
@@ -443,8 +443,8 @@ TEST_F(ClassAssignmentTest, SecondStmtIsTestObj1AssignedTestObj0Handle) {
   EXPECT_EQ(lhs->getName(), "test_obj1");
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj1());
 
-  EXPECT_EQ(assign->getRhs<hldb::MethodFuncCall>(), nullptr)
-      << "a handle-copy assignment must NOT resolve to a 'new' MethodFuncCall";
+  EXPECT_EQ(assign->getRhs<hldb::FuncCall>(), nullptr)
+      << "a handle-copy assignment must NOT resolve to a 'new' FuncCall";
   const hldb::RefObj *const rhs = assign->getRhs<hldb::RefObj>();
   ASSERT_NE(rhs, nullptr) << "'test_obj0' (handle being copied) should resolve as a plain RefObj";
   EXPECT_EQ(rhs->getName(), "test_obj0");
@@ -510,16 +510,16 @@ TEST_F(ClassAssignmentTest, FourthStmtDisplaysTestObj0A) {
 // --- test_obj0.test_method(9); (stmt[4]) ------------------------------------------
 
 // This call is the statement itself (no enclosing Assignment or
-// SysTaskCall): a MethodTaskCall -- the task-call counterpart of
-// MethodFuncCall, used because "test_method" is a Task rather than a
+// SysTaskCall): a TaskCall -- the task-call counterpart of
+// FuncCall, used because "test_method" is a Task rather than a
 // Function/constructor -- whose vpiPrefix is the receiver handle
 // "test_obj0" (37.42 detail 2).
 TEST_F(ClassAssignmentTest, FifthStmtCallsTestObj0TestMethodWithNine) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
   ASSERT_GT(begin->getStmts()->size(), 4u);
-  const hldb::MethodTaskCall *const call = any_cast<hldb::MethodTaskCall>(begin->getStmts()->at(4));
-  ASSERT_NE(call, nullptr) << "stmt[4] should be a MethodTaskCall (test_obj0.test_method(9))";
+  const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(begin->getStmts()->at(4));
+  ASSERT_NE(call, nullptr) << "stmt[4] should be a TaskCall (test_obj0.test_method(9))";
   EXPECT_EQ(call->getName(), std::string_view("test_method"));
 
   const hldb::RefObj *const varRef = call->getPrefix<hldb::RefObj>();

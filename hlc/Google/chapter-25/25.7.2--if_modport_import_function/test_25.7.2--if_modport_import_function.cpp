@@ -27,11 +27,11 @@
 #include <hldb/Utils.h>
 #include <hldb/cont_assign.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/hldb_vpi_user.h>
 #include <hldb/interface.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/modport.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
@@ -95,7 +95,7 @@ TEST_F(IfModportImportFunctionTest, MemModCallsImportedParity) {
   // Line 33: "a.parity(a.data)" is a function call to the interface function of lines 26-28.
   const hldb::ContAssign *const ca = getAssign();
   ASSERT_NE(ca, nullptr);
-  const hldb::MethodFuncCall *const call = ca->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = ca->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "line 33 right-hand side is not a function call";
   EXPECT_EQ(call->getName(), std::string_view("parity"));
   ASSERT_NE(getParity(), nullptr);
@@ -106,7 +106,7 @@ TEST_F(IfModportImportFunctionTest, CallArgumentIsInterfaceData) {
   // Line 33: the actual argument "a.data" refers to the data variable of simple_bus (line 24).
   const hldb::ContAssign *const ca = getAssign();
   ASSERT_NE(ca, nullptr);
-  const hldb::MethodFuncCall *const call = ca->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = ca->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 1u);

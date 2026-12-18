@@ -146,21 +146,21 @@
 //   obj.rand_mode(0); (18.8)
 //     - a call to 'rand_mode' whose prefix (37.42 detail 2) is 'obj', bound
 //       to env's 'obj'
-//     - 'rand_mode' is the task form (a MethodTaskCall) with exactly one
+//     - 'rand_mode' is the task form (a TaskCall) with exactly one
 //       argument, the literal 0
 //   obj.x.rand_mode(1); (18.8)
 //     - a call to 'rand_mode' whose prefix is the hierarchical reference
 //       'obj.x': 'obj' binds to env's 'obj', 'x' binds to class a's rand 'x'
 //       (8.5)
-//     - 'rand_mode' is the task form (a MethodTaskCall) with exactly one
+//     - 'rand_mode' is the task form (a TaskCall) with exactly one
 //       argument, the literal 1
 //   ret1 = obj.x.rand_mode(); (10.4.1, 18.8)
 //     - a blocking Assignment whose LHS binds to env's 'ret1'
-//     - the RHS is the function form of 'rand_mode' (a MethodFuncCall) with
+//     - the RHS is the function form of 'rand_mode' (a FuncCall) with
 //       no arguments and the same prefix 'obj.x'
 //   ret2 = obj.randomize(); (10.4.1, 18.6.1)
 //     - a blocking Assignment whose LHS binds to env's 'ret2'
-//     - the RHS is a MethodFuncCall "randomize" whose prefix binds to env's
+//     - the RHS is a FuncCall "randomize" whose prefix binds to env's
 //       'obj', with no arguments and no 'with' inline constraint (18.7)
 //   if(ret1 == 1 && ret2 == 1 && obj.x > 0 && obj.x < 12) (12.4, 11.3.2)
 //     - an IfElse whose condition is
@@ -216,8 +216,8 @@
 // of rand_mode(): a task taking 'bit on_off' and a function returning int
 // that takes no argument. Lines 36 and 37 call it as a statement with one
 // argument, which can only be the task form, but HLC does not store either
-// call as a MethodTaskCall. The function form on line 38 is correctly a
-// MethodFuncCall. This does not depend on uvm_pkg. Both assert the task form
+// call as a TaskCall. The function form on line 38 is correctly a
+// FuncCall. This does not depend on uvm_pkg. Both assert the task form
 // and are skipped (GTEST_SKIP) until HLC is fixed.
 //
 // KNOWN FAILURE (errors reported in this file), not a defect in this test:
@@ -247,7 +247,7 @@
 //   - Whether HLC binds the built-in rand_mode()/randomize() calls through
 //     getTaskFunc() is a tool convention.
 //   - Whether the unqualified inherited calls uvm_report_enabled/
-//     uvm_report_info/uvm_report_error are FuncCall or MethodFuncCall is a
+//     uvm_report_info/uvm_report_error are modeled with an implicit receiver is a
 //     tool convention; they are checked through TFCall by name and
 //     arguments. Their arguments after the third depend on the UVM version.
 //   - Each macro call is followed by ';', which leaves a null statement after
@@ -284,14 +284,13 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
@@ -591,13 +590,13 @@ class DisablingRandomVariablesWithRandMode2Test : public Test {
   }
 
   // The prefix (37.42 detail 2: the object the method is applied to) of a
-  // method call, whichever of MethodFuncCall/MethodTaskCall 'stmt' is;
+  // method call, whichever of FuncCall/TaskCall 'stmt' is;
   // nullptr when 'stmt' is neither.
   static const hldb::Any *getCallPrefix(const hldb::Any *stmt) {
-    if (const hldb::MethodTaskCall *const task = any_cast<hldb::MethodTaskCall>(stmt)) {
+    if (const hldb::TaskCall *const task = any_cast<hldb::TaskCall>(stmt)) {
       return task->getPrefix();
     }
-    if (const hldb::MethodFuncCall *const func = any_cast<hldb::MethodFuncCall>(stmt)) {
+    if (const hldb::FuncCall *const func = any_cast<hldb::FuncCall>(stmt)) {
       return func->getPrefix();
     }
     return nullptr;
@@ -650,9 +649,8 @@ class DisablingRandomVariablesWithRandMode2Test : public Test {
   // Verifies 'stmt' is the task form of rand_mode() (18.8) called with
   // 'onOff'.
   static void ExpectRandModeTaskCall(const hldb::Any *stmt, std::string_view onOff) {
-    const hldb::MethodTaskCall *const call = any_cast<hldb::MethodTaskCall>(stmt);
-    ASSERT_NE(call, nullptr) << "18.8: 'rand_mode(" << onOff
-                             << ");' as a statement is the task form, so a MethodTaskCall";
+    const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(stmt);
+    ASSERT_NE(call, nullptr) << "18.8: 'rand_mode(" << onOff << ");' as a statement is the task form, so a TaskCall";
     EXPECT_EQ(call->getName(), "rand_mode");
     ASSERT_NE(call->getArguments(), nullptr);
     ASSERT_EQ(call->getArguments()->size(), 1u) << "'rand_mode(" << onOff << ")' passes one argument, on_off";
@@ -661,12 +659,12 @@ class DisablingRandomVariablesWithRandMode2Test : public Test {
     ExpectIntLiteral(arg0->getHighConn(), onOff);
   }
 
-  // Verifies 'stmt' is 'phase.<method>(this);': a MethodFuncCall whose
+  // Verifies 'stmt' is 'phase.<method>(this);': a FuncCall whose
   // prefix is the receiver 'phase' (37.42 detail 2).
   static void ExpectObjectionCall(const hldb::Any *stmt, std::string_view method) {
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(stmt);
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(stmt);
     ASSERT_NE(call, nullptr) << "'phase." << method
-                             << "(this)' calls a function of uvm_phase through a handle, so it is a MethodFuncCall";
+                             << "(this)' calls a function of uvm_phase through a handle, so it is a FuncCall";
     EXPECT_EQ(call->getName(), method);
     const hldb::Task *const runPhase = getRunPhase();
     ASSERT_NE(runPhase, nullptr);
@@ -930,7 +928,7 @@ TEST_F(DisablingRandomVariablesWithRandMode2Test, ObjIsHandleToAInitializedWithN
   const hldb::Variable *const obj = getEnvProperty("obj");
   ASSERT_NE(obj, nullptr);
   ExpectClassHandle(obj->getTypespec(), getClassA(), "'obj'");
-  const hldb::MethodFuncCall *const init = obj->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const init = obj->getExpr<hldb::FuncCall>();
   ASSERT_NE(init, nullptr) << "8.7: 'a obj = new;' initializes obj with a constructor call";
   EXPECT_EQ(init->getName(), "new");
   EXPECT_TRUE(init->getArguments() == nullptr || init->getArguments()->empty()) << "'new' is written with no arguments";
@@ -1000,9 +998,9 @@ TEST_F(DisablingRandomVariablesWithRandMode2Test, EnvNewHasFormalsNameAndParent)
 TEST_F(DisablingRandomVariablesWithRandMode2Test, EnvNewBodyIsSuperNewOfNameAndParent) {
   const hldb::Function *const ctor = getEnvNew();
   ASSERT_NE(ctor, nullptr);
-  const hldb::MethodFuncCall *const call = ctor->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = ctor->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "'super.new(name, parent);' is the only statement, so it is not wrapped in a Begin; "
-                              "it calls a method through 'super', so it is a MethodFuncCall";
+                              "it calls a method through 'super', so it is a FuncCall";
   EXPECT_EQ(call->getName(), "new");
 
   // 37.42 detail 2: the prefix is the object the method is applied to.
@@ -1054,11 +1052,11 @@ TEST_F(DisablingRandomVariablesWithRandMode2Test, RunPhaseBodyIsRaiseBlockDrop) 
   ASSERT_NE(body, nullptr) << "a body with more than one statement should be wrapped in a Begin";
   ASSERT_NE(body->getStmts(), nullptr);
   ASSERT_EQ(body->getStmts()->size(), 3u) << "raise_objection, begin-end, drop_objection";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0)), nullptr)
-      << "37.42: 'phase.raise_objection(this);' is a MethodFuncCall";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(0)), nullptr)
+      << "37.42: 'phase.raise_objection(this);' is a FuncCall";
   EXPECT_NE(any_cast<hldb::Begin>(body->getStmts()->at(1)), nullptr) << "line 35 opens an explicit begin-end";
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(body->getStmts()->at(2)), nullptr)
-      << "37.42: 'phase.drop_objection(this);' is a MethodFuncCall";
+  EXPECT_NE(any_cast<hldb::FuncCall>(body->getStmts()->at(2)), nullptr)
+      << "37.42: 'phase.drop_objection(this);' is a FuncCall";
 }
 
 // Expected to fail with this .hlc -- see KNOWN FAILURE (uvm_pkg is never
@@ -1107,8 +1105,8 @@ TEST_F(DisablingRandomVariablesWithRandMode2Test, ObjRandModePathIsObjThenRandMo
 }
 
 TEST_F(DisablingRandomVariablesWithRandMode2Test, ObjRandModeStatementIsTaskForm) {
-  GTEST_SKIP() << "18.8: 'obj.rand_mode(0);' is the task form of rand_mode(), so a MethodTaskCall (37.42); "
-                  "HLC builds a MethodFuncCall bound to a function rand_mode";
+  GTEST_SKIP() << "18.8: 'obj.rand_mode(0);' is the task form of rand_mode(), so a TaskCall (37.42); "
+                  "HLC builds a FuncCall bound to a function rand_mode";
   // 18.8: 'task object[.random_variable]::rand_mode( bit on_off );' -- the
   // random variable is optional; on the object alone it applies to every
   // random variable of 'obj'.
@@ -1127,8 +1125,8 @@ TEST_F(DisablingRandomVariablesWithRandMode2Test, ObjXRandModePathIsObjThenXThen
 }
 
 TEST_F(DisablingRandomVariablesWithRandMode2Test, ObjXRandModeStatementIsTaskForm) {
-  GTEST_SKIP() << "18.8: 'obj.x.rand_mode(1);' is the task form of rand_mode(), so a MethodTaskCall (37.42); "
-                  "HLC builds a MethodFuncCall bound to a function rand_mode";
+  GTEST_SKIP() << "18.8: 'obj.x.rand_mode(1);' is the task form of rand_mode(), so a TaskCall (37.42); "
+                  "HLC builds a FuncCall bound to a function rand_mode";
   ExpectRandModeTaskCall(getInnerStmt(1), "1");
 }
 
@@ -1144,8 +1142,8 @@ TEST_F(DisablingRandomVariablesWithRandMode2Test, Ret1IsAssignedFromRandModeFunc
 
   // 18.8: 'function int object.random_variable::rand_mode();' -- used in an
   // expression, rand_mode is the function form.
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "18.8: 'rand_mode()' in an expression is the function form, so a MethodFuncCall";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "18.8: 'rand_mode()' in an expression is the function form, so a FuncCall";
   EXPECT_EQ(call->getName(), "rand_mode");
   ExpectObjXPath(call->getPrefix());
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty())
@@ -1162,8 +1160,8 @@ TEST_F(DisablingRandomVariablesWithRandMode2Test, Ret2IsAssignedFromObjRandomize
   EXPECT_TRUE(assign->getBlocking()) << "10.4.1: '=' in a procedural context is a blocking assignment";
   ExpectBoundRef(assign->getLhs(), "ret2", getEnvProperty("ret2"));
 
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "18.6.1: randomize() is a function called through a handle, so a MethodFuncCall";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "18.6.1: randomize() is a function called through a handle, so a FuncCall";
   EXPECT_EQ(call->getName(), "randomize");
   // 37.42 detail 2: the prefix is the object the method is applied to.
   ExpectBoundRef(call->getPrefix(), "obj", getEnvProperty("obj"));
@@ -1270,7 +1268,7 @@ TEST_F(DisablingRandomVariablesWithRandMode2Test, InitialConstructsEnvironment) 
   ASSERT_NE(assign, nullptr) << "statement 0 is 'environment = new(\"env\");'";
   EXPECT_TRUE(assign->getBlocking());
   ExpectBoundRef(assign->getLhs(), "environment", getEnvironment());
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "8.7: 'new(...)' is a constructor call";
   EXPECT_EQ(call->getName(), "new");
   ASSERT_NE(getEnvNew(), nullptr);

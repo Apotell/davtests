@@ -43,7 +43,7 @@
 // with an inline initializer, declared directly inside the initial
 // process' Begin (not a module-level net/variable). Because of the inline
 // initializer, "test_obj" is never the lhs of a separate Assignment
-// statement -- the "new" MethodFuncCall is attached directly as the
+// statement -- the "new" FuncCall is attached directly as the
 // Variable's own getValue().
 //
 // Checked:
@@ -69,7 +69,7 @@
 //     exactly 1 statement (the $display)
 //   - local Variable "test_obj": its typespec resolves (RefTypespec ->
 //     ClassTypespec) to the SAME ClassDefn as "test_cls"; its getValue()
-//     is a MethodFuncCall named "new" taking no arguments, resolving back
+//     is a FuncCall named "new" taking no arguments, resolving back
 //     to the user-written constructor (see the FIXED COMPILER BUG note
 //     below)
 //   - "$display(...)" has 2 arguments: a Constant string
@@ -125,10 +125,10 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -321,10 +321,10 @@ TEST_F(ClassConstructorTest, LocalTestObjTypespecResolvesToTestClsClassDefn) {
   EXPECT_EQ(ct->getClassDefn(), getTestClsDefn());
 }
 
-TEST_F(ClassConstructorTest, LocalTestObjValueIsNewMethodFuncCall) {
+TEST_F(ClassConstructorTest, LocalTestObjValueIsNewFuncCall) {
   const hldb::Variable *const testObj = getLocalTestObj();
   ASSERT_NE(testObj, nullptr);
-  const hldb::MethodFuncCall *const newCall = testObj->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const newCall = testObj->getExpr<hldb::FuncCall>();
   ASSERT_NE(newCall, nullptr) << "'= new' should be attached as the Variable's own getValue()";
   EXPECT_EQ(newCall->getName(), "new");
   EXPECT_EQ(newCall->getArguments(), nullptr);
@@ -333,7 +333,7 @@ TEST_F(ClassConstructorTest, LocalTestObjValueIsNewMethodFuncCall) {
 TEST_F(ClassConstructorTest, LocalTestObjNewCallResolvesToConstructor) {
   const hldb::Variable *const testObj = getLocalTestObj();
   ASSERT_NE(testObj, nullptr);
-  const hldb::MethodFuncCall *const newCall = testObj->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const newCall = testObj->getExpr<hldb::FuncCall>();
   ASSERT_NE(newCall, nullptr);
   EXPECT_EQ(newCall->getTaskFunc<hldb::Function>(), getConstructorFunction())
       << "8.7: 'new' must resolve back to the SAME user-written 'function new()' declared on test_cls "

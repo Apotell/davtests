@@ -66,7 +66,7 @@
 //     "else", AnyType::IfStmt) with a non-null getCondition() (not
 //     asserting the exact shape of "job[i].status != process::FINISHED",
 //     which involves a property access and a class-scoped enum constant
-//     -- see Not checked) and whose getStmt() is a MethodTaskCall named
+//     -- see Not checked) and whose getStmt() is a TaskCall named
 //     "kill" (matching "job[i].kill();").
 //   - exactly one Initial process exists, whose body's single top-level
 //     statement is a TaskCall named "test" with exactly one argument, a
@@ -96,7 +96,6 @@
 #include <hldb/initial.h>
 #include <hldb/instance.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/task.h>
@@ -178,7 +177,7 @@ TEST_F(ProcessClsKillTest, JobIsAProcessClassVariable) {
 
 TEST_F(ProcessClsKillTest, FourTopLevelStatementsForkThenWaitThenAwaitThenConditionalKill) {
   GTEST_SKIP() << "This test chains several any_cast steps (Task::getStmt() -> flatten -> "
-                  "ForeachStmt/MethodTaskCall/IfStmt across four top-level statements); which link "
+                  "ForeachStmt/TaskCall/IfStmt across four top-level statements); which link "
                   "breaks is not confirmable from a pass/fail result alone, and no further header "
                   "lead distinguishes the possibilities, so this is left open rather than guessed a "
                   "third time.";
@@ -204,8 +203,8 @@ TEST_F(ProcessClsKillTest, FourTopLevelStatementsForkThenWaitThenAwaitThenCondit
   ASSERT_NE(wait, nullptr);
   EXPECT_NE(wait->getCondition(), nullptr);
 
-  const hldb::MethodTaskCall *const await = any_cast<hldb::MethodTaskCall>(stmts.at(2));
-  ASSERT_NE(await, nullptr) << "'job[1].await();' must produce a MethodTaskCall";
+  const hldb::TaskCall *const await = any_cast<hldb::TaskCall>(stmts.at(2));
+  ASSERT_NE(await, nullptr) << "'job[1].await();' must produce a TaskCall";
   EXPECT_EQ(await->getName(), "await");
 
   const hldb::ForeachStmt *const thirdForeach = any_cast<hldb::ForeachStmt>(stmts.at(3));
@@ -216,8 +215,8 @@ TEST_F(ProcessClsKillTest, FourTopLevelStatementsForkThenWaitThenAwaitThenCondit
   ASSERT_NE(ifStmt, nullptr) << "'if(job[i].status != process::FINISHED) job[i].kill();' must produce an IfStmt";
   EXPECT_NE(ifStmt->getCondition(), nullptr) << "the if condition must be present";
 
-  const hldb::MethodTaskCall *const kill = any_cast<hldb::MethodTaskCall>(ifStmt->getStmt());
-  ASSERT_NE(kill, nullptr) << "'job[i].kill();' must produce a MethodTaskCall";
+  const hldb::TaskCall *const kill = any_cast<hldb::TaskCall>(ifStmt->getStmt());
+  ASSERT_NE(kill, nullptr) << "'job[i].kill();' must produce a TaskCall";
   EXPECT_EQ(kill->getName(), "kill");
 }
 

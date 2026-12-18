@@ -67,7 +67,7 @@
 // via an int return value). peek() is unchanged -- Sec 15.4 defines only one
 // (blocking) form of peek().
 //
-// Each method call (`m.try_put(msg)` etc.) is a MethodTaskCall/MethodFuncCall
+// Each method call (`m.try_put(msg)` etc.) is a TaskCall/FuncCall
 // named after the bare method, whose vpiPrefix (getPrefix()) is the receiver
 // RefObj `m` bound to the Variable `m` (IEEE 1800-2023 Sec 37.42 detail 2).
 //
@@ -88,14 +88,14 @@
 #include <hldb/begin.h>
 #include <hldb/class_typespec.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/process_stmt.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sys_task_call.h>
+#include <hldb/task_call.h>
 #include <hldb/variable.h>
 
 #include <hlc/Events/EventType.h>
@@ -191,7 +191,7 @@ TEST_F(MailboxNonBlockingTest, DeclarationsAfterStatementAreReported) {
   EXPECT_NE(findEvent(EventType::CompMisplacedDeclaration, "begin", 23, 9), nullptr) << "string r_peek";
 }
 
-TEST_F(MailboxNonBlockingTest, TryPutShouldBeNonBlockingMethodFuncCallWithOneArgumentButDoesNot) {
+TEST_F(MailboxNonBlockingTest, TryPutShouldBeNonBlockingFuncCallWithOneArgumentButDoesNot) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->front());
@@ -203,10 +203,10 @@ TEST_F(MailboxNonBlockingTest, TryPutShouldBeNonBlockingMethodFuncCallWithOneArg
   const hldb::Any *const secondStmt = body->getStmts()->at(1);
   ASSERT_NE(secondStmt, nullptr) << "'m.try_put(msg);' should produce some statement";
   // try_put() returns an int status (Sec 15.4), so it should be a
-  // MethodFuncCall used as a bare statement (its return value discarded),
-  // not a MethodTaskCall like the blocking put().
-  const hldb::MethodFuncCall *const tryPut = any_cast<hldb::MethodFuncCall>(secondStmt);
-  ASSERT_NE(tryPut, nullptr) << "try_put() returns an int status, so this should be a MethodFuncCall";
+  // FuncCall used as a bare statement (its return value discarded),
+  // not a TaskCall like the blocking put().
+  const hldb::FuncCall *const tryPut = any_cast<hldb::FuncCall>(secondStmt);
+  ASSERT_NE(tryPut, nullptr) << "try_put() returns an int status, so this should be a FuncCall";
   EXPECT_EQ(tryPut->getName(), std::string_view("try_put"));
   // 37.42 detail 2: vpiPrefix is the object the method is applied to, 'm'.
   const hldb::RefObj *const ro = tryPut->getPrefix<hldb::RefObj>();
@@ -223,7 +223,7 @@ TEST_F(MailboxNonBlockingTest, TryPutShouldBeNonBlockingMethodFuncCallWithOneArg
   EXPECT_EQ(arg->getName(), "msg");
 }
 
-TEST_F(MailboxNonBlockingTest, PeekShouldBeBlockingMethodTaskCallWithOneArgumentButDoesNot) {
+TEST_F(MailboxNonBlockingTest, PeekShouldBeBlockingTaskCallWithOneArgumentButDoesNot) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->front());
@@ -234,11 +234,11 @@ TEST_F(MailboxNonBlockingTest, PeekShouldBeBlockingMethodTaskCallWithOneArgument
 
   const hldb::Any *const thirdStmt = body->getStmts()->at(2);
   ASSERT_NE(thirdStmt, nullptr) << "'m.peek(r_peek);' should produce some statement";
-  const hldb::MethodTaskCall *const peek = any_cast<hldb::MethodTaskCall>(thirdStmt);
+  const hldb::TaskCall *const peek = any_cast<hldb::TaskCall>(thirdStmt);
   // Sec 15.4 defines only one (blocking) form of peek() -- there is no
   // "try_peek". peek() does not remove the message from the mailbox; that
   // non-destructive behavior is a runtime effect and cannot be checked here.
-  ASSERT_NE(peek, nullptr) << "peek() is a task (Sec 15.4: it may block), so this should be a MethodTaskCall";
+  ASSERT_NE(peek, nullptr) << "peek() is a task (Sec 15.4: it may block), so this should be a TaskCall";
   EXPECT_EQ(peek->getName(), std::string_view("peek"));
   // 37.42 detail 2: vpiPrefix is the object the method is applied to, 'm'.
   const hldb::RefObj *const ro = peek->getPrefix<hldb::RefObj>();
@@ -255,7 +255,7 @@ TEST_F(MailboxNonBlockingTest, PeekShouldBeBlockingMethodTaskCallWithOneArgument
   EXPECT_EQ(arg->getName(), "r_peek");
 }
 
-TEST_F(MailboxNonBlockingTest, TryGetShouldBeNonBlockingMethodFuncCallWithOneArgumentButDoesNot) {
+TEST_F(MailboxNonBlockingTest, TryGetShouldBeNonBlockingFuncCallWithOneArgumentButDoesNot) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->front());
@@ -266,8 +266,8 @@ TEST_F(MailboxNonBlockingTest, TryGetShouldBeNonBlockingMethodFuncCallWithOneArg
 
   const hldb::Any *const fifthStmt = body->getStmts()->at(4);
   ASSERT_NE(fifthStmt, nullptr) << "'m.try_get(r);' should produce some statement";
-  const hldb::MethodFuncCall *const tryGet = any_cast<hldb::MethodFuncCall>(fifthStmt);
-  ASSERT_NE(tryGet, nullptr) << "try_get() returns an int status, so this should be a MethodFuncCall";
+  const hldb::FuncCall *const tryGet = any_cast<hldb::FuncCall>(fifthStmt);
+  ASSERT_NE(tryGet, nullptr) << "try_get() returns an int status, so this should be a FuncCall";
   EXPECT_EQ(tryGet->getName(), std::string_view("try_get"));
   // 37.42 detail 2: vpiPrefix is the object the method is applied to, 'm'.
   const hldb::RefObj *const ro = tryGet->getPrefix<hldb::RefObj>();
@@ -284,7 +284,7 @@ TEST_F(MailboxNonBlockingTest, TryGetShouldBeNonBlockingMethodFuncCallWithOneArg
   EXPECT_EQ(arg->getName(), "r");
 }
 
-TEST_F(MailboxNonBlockingTest, NumShouldBeMethodFuncCallUsedAsDisplayArgumentButDoesNot) {
+TEST_F(MailboxNonBlockingTest, NumShouldBeFuncCallUsedAsDisplayArgumentButDoesNot) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->front());
@@ -305,9 +305,9 @@ TEST_F(MailboxNonBlockingTest, NumShouldBeMethodFuncCallUsedAsDisplayArgumentBut
   ASSERT_NE(arg1, nullptr);
   const hldb::Any *const secondArg = arg1->getHighConn();
   ASSERT_NE(secondArg, nullptr) << "'m.num()' should produce some expression";
-  const hldb::MethodFuncCall *const num = any_cast<hldb::MethodFuncCall>(secondArg);
+  const hldb::FuncCall *const num = any_cast<hldb::FuncCall>(secondArg);
   ASSERT_NE(num, nullptr) << "num() returns a value (Sec 15.4: the number of queued messages), so this "
-                              "should be a MethodFuncCall, not a MethodTaskCall";
+                             "should be a FuncCall, not a TaskCall";
   EXPECT_EQ(num->getName(), std::string_view("num"));
   // 37.42 detail 2: vpiPrefix is the object the method is applied to, 'm'.
   const hldb::RefObj *const ro = num->getPrefix<hldb::RefObj>();

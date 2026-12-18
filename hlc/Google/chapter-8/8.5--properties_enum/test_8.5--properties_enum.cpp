@@ -55,7 +55,7 @@
 //   - the initial process' Begin block has exactly 2 statements: an
 //     Assignment ("test_obj = new") and a $display SysFuncCall
 //   - "test_obj = new": blocking Assignment, lhs RefObj "test_obj" resolved
-//     to the Variable, rhs MethodFuncCall "new" taking no arguments
+//     to the Variable, rhs FuncCall "new" taking no arguments
 //   - "$display(test_obj.C)" has exactly 1 argument (no format string, only
 //     the enum-constant reference): a RefObj "test_obj.C" with 2 path
 //     elems (RefObj "test_obj" resolved to the Variable; RefObj "C" resolved to
@@ -88,9 +88,9 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
-#include <hldb/int_typespec.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
+#include <hldb/int_typespec.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -359,11 +359,11 @@ TEST_F(ClassPropertiesEnumTest, AssignmentLhsIsTestObjHandle) {
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj());
 }
 
-TEST_F(ClassPropertiesEnumTest, AssignmentRhsIsNewMethodFuncCall) {
+TEST_F(ClassPropertiesEnumTest, AssignmentRhsIsNewFuncCall) {
   const hldb::Assignment *const assign = getAssignmentStmt();
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), std::string_view("new"));
   EXPECT_EQ(newCall->getArguments(), nullptr);
 }

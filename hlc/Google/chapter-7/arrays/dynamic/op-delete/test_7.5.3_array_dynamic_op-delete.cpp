@@ -36,11 +36,11 @@
 //   - Initial body is a Begin block with 4 statements
 //   - Stmt[0]: blocking Assignment, RHS=ArrayExpr with 1 Constant "16" (vpiIntConst)
 //   - Stmt[1]: SysTaskCall "$display" with 2 arguments
-//   - Stmt[2]: arr.delete is a MethodFuncCall "delete" statement (IEEE
+//   - Stmt[2]: arr.delete is a FuncCall "delete" statement (IEEE
 //       1800-2023 37.42 detail 2): vpiPrefix RefObj "arr", no arguments,
 //       vpiIsProperty set (no parentheses, 13.5.5), bound to delete()
 //   - Stmt[3]: SysTaskCall "$display" with 2 arguments
-//   - arr.size inside $display args is a MethodFuncCall "size" with
+//   - arr.size inside $display args is a FuncCall "size" with
 //     vpiPrefix RefObj "arr"
 //   - design has 3 typespecs: ModuleTypespec "top", IntTypespec, StringTypespec
 //   - StringTypespec present because $display uses string literal arguments
@@ -63,10 +63,10 @@
 #include <hldb/bit_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/range.h>
@@ -365,7 +365,7 @@ TEST_F(OpDeleteTest, FirstDisplayHasTwoArguments) {
 }
 
 TEST_F(OpDeleteTest, FirstDisplaySecondArgIsArrSizeCall) {
-  // arr.size (no parentheses, 13.5.5) is a MethodFuncCall "size" with
+  // arr.size (no parentheses, 13.5.5) is a FuncCall "size" with
   // vpiPrefix RefObj "arr" (IEEE 1800-2023 37.42 detail 2)
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
@@ -375,7 +375,7 @@ TEST_F(OpDeleteTest, FirstDisplaySecondArgIsArrSizeCall) {
   ASSERT_NE(call->getArguments(), nullptr);
   const hldb::NamedArgument *const arg1 = call->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   EXPECT_TRUE(size->getIsProperty());
@@ -388,7 +388,7 @@ TEST_F(OpDeleteTest, FirstDisplaySecondArgIsArrSizeCall) {
 
 // --- Stmt[2]: arr.delete ----
 
-TEST_F(OpDeleteTest, ThirdStmtIsMethodFuncCall) {
+TEST_F(OpDeleteTest, ThirdStmtIsFuncCall) {
   // arr.delete is a call of the built-in void function delete() (7.5.3)
   // written without parentheses (13.5.5), used as a statement
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
@@ -396,13 +396,13 @@ TEST_F(OpDeleteTest, ThirdStmtIsMethodFuncCall) {
   const hldb::Begin *const begin = any_cast<hldb::Initial>(top->getProcesses()->at(0))->getStmt<hldb::Begin>();
   ASSERT_NE(begin, nullptr);
   ASSERT_NE(begin->getStmts(), nullptr);
-  EXPECT_NE(any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(2)), nullptr);
+  EXPECT_NE(any_cast<hldb::FuncCall>(begin->getStmts()->at(2)), nullptr);
 }
 
 TEST_F(OpDeleteTest, DeleteCallNameIsDelete) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  const hldb::MethodFuncCall *const del = any_cast<hldb::MethodFuncCall>(
+  const hldb::FuncCall *const del = any_cast<hldb::FuncCall>(
       any_cast<hldb::Initial>(top->getProcesses()->at(0))->getStmt<hldb::Begin>()->getStmts()->at(2));
   ASSERT_NE(del, nullptr);
   EXPECT_EQ(del->getName(), std::string_view("delete"));
@@ -412,7 +412,7 @@ TEST_F(OpDeleteTest, DeleteCallNameIsDelete) {
 TEST_F(OpDeleteTest, DeleteCallHasNoArguments) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  const hldb::MethodFuncCall *const del = any_cast<hldb::MethodFuncCall>(
+  const hldb::FuncCall *const del = any_cast<hldb::FuncCall>(
       any_cast<hldb::Initial>(top->getProcesses()->at(0))->getStmt<hldb::Begin>()->getStmts()->at(2));
   ASSERT_NE(del, nullptr);
   EXPECT_EQ(del->getArguments(), nullptr);
@@ -421,7 +421,7 @@ TEST_F(OpDeleteTest, DeleteCallHasNoArguments) {
 TEST_F(OpDeleteTest, DeleteCallPrefixIsArr) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  const hldb::MethodFuncCall *const del = any_cast<hldb::MethodFuncCall>(
+  const hldb::FuncCall *const del = any_cast<hldb::FuncCall>(
       any_cast<hldb::Initial>(top->getProcesses()->at(0))->getStmt<hldb::Begin>()->getStmts()->at(2));
   ASSERT_NE(del, nullptr);
   const hldb::RefObj *const elem = del->getPrefix<hldb::RefObj>();
@@ -433,7 +433,7 @@ TEST_F(OpDeleteTest, DeleteCallPrefixIsArr) {
 TEST_F(OpDeleteTest, DeleteCallBindsToBuiltinDelete) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  const hldb::MethodFuncCall *const del = any_cast<hldb::MethodFuncCall>(
+  const hldb::FuncCall *const del = any_cast<hldb::FuncCall>(
       any_cast<hldb::Initial>(top->getProcesses()->at(0))->getStmt<hldb::Begin>()->getStmts()->at(2));
   ASSERT_NE(del, nullptr);
   ASSERT_NE(del->getTaskFunc(), nullptr);
@@ -471,7 +471,7 @@ TEST_F(OpDeleteTest, SecondDisplayHasTwoArguments) {
 }
 
 TEST_F(OpDeleteTest, SecondDisplaySecondArgIsArrSizeCall) {
-  // second $display also gets arr.size as a MethodFuncCall with prefix "arr"
+  // second $display also gets arr.size as a FuncCall with prefix "arr"
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::SysTaskCall *const call = any_cast<hldb::SysTaskCall>(
@@ -480,7 +480,7 @@ TEST_F(OpDeleteTest, SecondDisplaySecondArgIsArrSizeCall) {
   ASSERT_NE(call->getArguments(), nullptr);
   const hldb::NamedArgument *const arg1 = call->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   const hldb::RefObj *const arrRef = size->getPrefix<hldb::RefObj>();

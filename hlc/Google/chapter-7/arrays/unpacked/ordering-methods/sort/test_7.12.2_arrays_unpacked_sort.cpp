@@ -35,10 +35,10 @@
 //     elem -> IntTypespec; initial value stored directly on the Variable as
 //     an Operation (vpiOpType=concatenation(33)) with 4 unsigned Constant
 //     operands 4, 5, 3, 1
-//   - Initial process: 1 Begin with 3 stmts (SysFuncCall + MethodFuncCall +
+//   - Initial process: 1 Begin with 3 stmts (SysFuncCall + FuncCall +
 //     SysFuncCall)
 //   - Stmt[0]: $display with 5 args (format + BitSelect ia[0..3])
-//   - Stmt[1]: ia.sort (no parens) -- MethodFuncCall "sort" (vpiIsProperty,
+//   - Stmt[1]: ia.sort (no parens) -- FuncCall "sort" (vpiIsProperty,
 //     no arguments, vpiTaskFunc a Function) whose vpiPrefix is RefObj "ia"
 //     resolving Variable "ia" (37.42 detail 2, 13.5.5) -- zero errors
 //   - Stmt[2]: $display with 5 args (format + BitSelect ia[0..3],
@@ -64,9 +64,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
@@ -178,8 +178,8 @@ TEST_F(UnpackedSortTest, SecondStmtIsSortMethodCallWithNoParens) {
   const hldb::Begin *const begin = any_cast<hldb::Initial>(top->getProcesses()->at(0))->getStmt<hldb::Begin>();
   ASSERT_NE(begin, nullptr);
   // 37.42 detail 2 / 13.5.5: 'ia.sort' (no parens) is a method call on 'ia'; the receiver is vpiPrefix.
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(1));
-  ASSERT_NE(call, nullptr) << "'ia.sort' should be a MethodFuncCall";
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(1));
+  ASSERT_NE(call, nullptr) << "'ia.sort' should be a FuncCall";
   EXPECT_EQ(call->getName(), std::string_view("sort"));
   EXPECT_TRUE(call->getIsProperty()) << "'ia.sort' is written without parentheses";
   EXPECT_EQ(call->getArguments(), nullptr);

@@ -32,10 +32,10 @@
 #include <hldb/hldb_vpi_user.h>
 #include <hldb/interface.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_task_call.h>
 #include <hldb/modport.h>
 #include <hldb/module.h>
 #include <hldb/task.h>
+#include <hldb/task_call.h>
 #include <hldb/task_decl.h>
 #include <hldb/vpi_user.h>
 
@@ -64,13 +64,13 @@ class IfModportImportPrototypeTest : public Test {
     return (mp == nullptr) ? nullptr : hldb::findByName<hldb::IODecl>("initiatorRead", mp->getIODecls());
   }
   // The call statement of "always @(posedge b.clk) b.initiatorRead(raddr);".
-  static const hldb::MethodTaskCall *getCall() {
+  static const hldb::TaskCall *getCall() {
     const hldb::Module *const cpu = hldb::findByDefName<hldb::Module>("cpuMod", m_design->getAllModules());
     if ((cpu == nullptr) || (cpu->getProcesses() == nullptr) || (cpu->getProcesses()->size() != 1)) return nullptr;
     const hldb::Always *const al = any_cast<hldb::Always>(cpu->getProcesses()->at(0));
     if (al == nullptr) return nullptr;
     const hldb::EventControl *const ec = al->getStmt<hldb::EventControl>();
-    return (ec == nullptr) ? nullptr : any_cast<hldb::MethodTaskCall>(ec->getStmt());
+    return (ec == nullptr) ? nullptr : any_cast<hldb::TaskCall>(ec->getStmt());
   }
 };
 
@@ -114,7 +114,7 @@ TEST_F(IfModportImportPrototypeTest, PrototypeRefersToInterfaceTask) {
 
 TEST_F(IfModportImportPrototypeTest, CpuModCallsImportedTask) {
   // Line 35: "b.initiatorRead(raddr);" calls the interface task of lines 27-29.
-  const hldb::MethodTaskCall *const call = getCall();
+  const hldb::TaskCall *const call = getCall();
   ASSERT_NE(call, nullptr) << "line 35 is not a task call";
   EXPECT_EQ(call->getName(), std::string_view("initiatorRead"));
   ASSERT_NE(getTask(), nullptr);

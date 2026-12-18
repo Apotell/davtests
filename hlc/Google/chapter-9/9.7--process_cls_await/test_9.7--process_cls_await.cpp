@@ -130,7 +130,7 @@
 //     with getOpType() == vpiNeqOp and 2 operands: BitSelect "job[i]"
 //     (prefix/index resolving to Variable "job"/Variable "i") and a
 //     Constant with getConstType() == vpiNullConst
-//   - "job[1].await();" is a MethodTaskCall named "await" directly bound
+//   - "job[1].await();" is a TaskCall named "await" directly bound
 //     as the Begin's 3rd statement, whose vpiPrefix (37.42) is the
 //     BitSelect "job[1]" (prefix resolves to Variable "job", index is
 //     Constant "1"), and whose getTaskFunc<Task>() resolves to "process"'s
@@ -175,8 +175,6 @@
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -237,11 +235,11 @@ class ProcessClsAwaitTest : public Test {
     return any_cast<hldb::ForeachStmt>(body->getStmts()->at(1));
   }
 
-  static const hldb::MethodTaskCall *getAwaitCall() {
+  static const hldb::TaskCall *getAwaitCall() {
     const hldb::Begin *const body = getTaskBody();
     if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() < 3)
       return nullptr;
-    return any_cast<hldb::MethodTaskCall>(body->getStmts()->at(2));
+    return any_cast<hldb::TaskCall>(body->getStmts()->at(2));
   }
 
   static const hldb::ForkStmt *getForkStmt() {
@@ -511,7 +509,7 @@ TEST_F(ProcessClsAwaitTest, SelfAssignmentLhsIsJobOfK) {
 // 'process::self()' resolves to a RefObj carrying a 2-element path (from the
 // 'process::' class-scope prefix): a RefObj (resolving to the built-in
 // 'process' ClassDefn) and a FuncCall (a static method called through a
-// class scope has no receiver object, so it is not a MethodFuncCall)
+// class scope has no receiver object, so it is not a FuncCall)
 // named 'self' -- a function, not a task, since 'self()' returns the
 // process handle -- resolving via getTaskFunc<Function>() to 'process'
 // class's own 'self' method.
@@ -519,7 +517,7 @@ TEST_F(ProcessClsAwaitTest, SelfAssignmentRhsIsProcessSelfMethodCall) {
   const hldb::Assignment *const assign = getSelfAssignment();
   ASSERT_NE(assign, nullptr);
   // 9.7: 'self' is a static method of 'process', called through the class scope (no receiver object), so it is a
-  // FuncCall, not a MethodFuncCall (37.42); the class is its HLDB-only vpiNameQualifier, not a vpiPrefix.
+  // FuncCall with no receiver (37.42); the class is its HLDB-only vpiNameQualifier, not a vpiPrefix.
   const hldb::FuncCall *const self = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(self, nullptr) << "'process::self()' should be a FuncCall";
   EXPECT_EQ(self->getName(), std::string_view("self"));
@@ -613,13 +611,13 @@ TEST_F(ProcessClsAwaitTest, WaitConditionIsJobOfINotEqualNull) {
 
 // --- job[1].await(); ----------------------------------------------------------
 
-// 'job[1].await();' is a MethodTaskCall statement named 'await' -- a task,
+// 'job[1].await();' is a TaskCall statement named 'await' -- a task,
 // not a function, since 'await()' returns nothing -- whose vpiPrefix
 // (37.42 detail 2) is the BitSelect 'job[1]' (the handle being called on),
 // resolving via getTaskFunc<Task>() to 'process' class's own 'await' method.
 TEST_F(ProcessClsAwaitTest, FourthStmtIsAwaitMethodCallOnJobOne) {
-  const hldb::MethodTaskCall *const await = getAwaitCall();
-  ASSERT_NE(await, nullptr) << "'job[1].await();' should bind directly as a MethodTaskCall statement";
+  const hldb::TaskCall *const await = getAwaitCall();
+  ASSERT_NE(await, nullptr) << "'job[1].await();' should bind directly as a TaskCall statement";
   EXPECT_EQ(await->getName(), std::string_view("await"));
 
   const hldb::BitSelect *const jobOne = await->getPrefix<hldb::BitSelect>();

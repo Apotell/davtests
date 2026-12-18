@@ -71,7 +71,7 @@
 //     "super_obj" resolved to the Variable, rhs a FuncCall "new" whose
 //     HLDB-only vpiNameQualifier is the class "test_cls" (a RefTypespec) -- a
 //     class scope is not a receiver object, so the call is a FuncCall, not a
-//     MethodFuncCall, and has no vpiPrefix -- taking no
+//     FuncCall, and has no vpiPrefix -- taking no
 //     arguments, with its scope and constructor-call now correctly resolving
 //     (see the FIXED COMPILER BUG note below)
 //   - "$display(super_obj.s)": RefObj resolving "s" to super_cls's own
@@ -122,7 +122,6 @@
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -342,8 +341,8 @@ TEST_F(ClassTypedConstructorTest, TestConstructorFirstStmtIsSuperNewCall) {
   ASSERT_NE(body, nullptr);
   ASSERT_NE(body->getStmts(), nullptr);
   ASSERT_GT(body->getStmts()->size(), 0u);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0));
-  ASSERT_NE(call, nullptr) << "'super.new(def + 3)' should be a MethodFuncCall statement, same as an ordinary "
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(body->getStmts()->at(0));
+  ASSERT_NE(call, nullptr) << "'super.new(def + 3)' should be a FuncCall statement, same as an ordinary "
                               "object-construction 'new(...)' call";
   EXPECT_EQ(call->getName(), std::string_view("new"));
 
@@ -426,7 +425,7 @@ TEST_F(ClassTypedConstructorTest, AssignmentIsBlockingWithLhsSuperObj) {
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableSuperObj());
 }
 
-TEST_F(ClassTypedConstructorTest, AssignmentRhsIsNewMethodFuncCallWithNoArguments) {
+TEST_F(ClassTypedConstructorTest, AssignmentRhsIsNewFuncCallWithNoArguments) {
   const hldb::Assignment *const assign = getAssignmentStmt();
   ASSERT_NE(assign, nullptr);
   // 'test_cls::' is a class scope, not an object receiver: a FuncCall (37.42), with the class as its HLDB-only

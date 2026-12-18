@@ -74,11 +74,11 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/ref_obj.h>
@@ -333,7 +333,7 @@ TEST_F(ClassConstructorConstArgTest, FirstStmtConstructsTestObjWithThirtySeven) 
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getActual(), getTestObj());
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "Sec 8.7: 'new(37)' is a constructor call";
   EXPECT_EQ(call->getName(), std::string_view("new"));
   EXPECT_EQ(call->getTaskFunc(), getConstructor(getTestCls()))

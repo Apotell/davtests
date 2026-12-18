@@ -34,7 +34,7 @@
 //   - Initial -> Begin has 2 Variables (val, n) and NO assignment statements
 //     (inline initializers are stored as vpiValue, not as stmt assignments)
 //   - val: TypedefTypespec, inline init RefObj "a" -> EnumConst
-//   - n: IntTypespec ("int" keyword), inline init MethodFuncCall "num" (prefix "val", IEEE 1800-2023 37.42)
+//   - n: IntTypespec ("int" keyword), inline init FuncCall "num" (prefix "val", IEEE 1800-2023 37.42)
 //   - the call's vpiPrefix is RefObj "val"; the call "num" has no args
 //   - the call's receiver RefObj "val" resolves to the local Variable
 //   - num() FuncCall carries no static return typespec (the count is only
@@ -56,7 +56,6 @@
 #include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -146,7 +145,7 @@ TEST_F(EnumNumTest, ValVariableDeclaredWithInitA) {
 }
 
 // ---------------------------------------------------------------------------
-// Variable "n" -- IntTypespec, inline init = MethodFuncCall "num" (prefix "val", IEEE 1800-2023 37.42)
+// Variable "n" -- IntTypespec, inline init = FuncCall "num" (prefix "val", IEEE 1800-2023 37.42)
 // ---------------------------------------------------------------------------
 TEST_F(EnumNumTest, NVariableIsIntType) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
@@ -171,8 +170,9 @@ TEST_F(EnumNumTest, NInitializerIsCall) {
   ASSERT_NE(blk, nullptr);
   const hldb::Variable *const n = blk->getVariables()->at(1);
   ASSERT_NE(n, nullptr);
-  const hldb::MethodFuncCall *const call = n->getExpr<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "n's vpiValue should be a MethodFuncCall (IEEE 1800-2023 37.42) (inline initializer int n = val.num())";
+  const hldb::FuncCall *const call = n->getExpr<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr)
+      << "n's vpiValue should be a FuncCall (IEEE 1800-2023 37.42) (inline initializer int n = val.num())";
   EXPECT_EQ(call->getName(), std::string_view("num"));
 }
 
@@ -185,7 +185,7 @@ TEST_F(EnumNumTest, CallReceiverAndMethod) {
   ASSERT_NE(blk, nullptr);
   const hldb::Variable *const n = blk->getVariables()->at(1);
   ASSERT_NE(n, nullptr);
-  const hldb::MethodFuncCall *const call = n->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = n->getExpr<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(receiver, nullptr);
@@ -203,7 +203,7 @@ TEST_F(EnumNumTest, CallReceiverResolvesToVariable) {
   ASSERT_NE(blk, nullptr);
   const hldb::Variable *const n = blk->getVariables()->at(1);
   ASSERT_NE(n, nullptr);
-  const hldb::MethodFuncCall *const call = n->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = n->getExpr<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(receiver, nullptr);
@@ -220,7 +220,7 @@ TEST_F(EnumNumTest, NumCallBindsToBuiltinEnumTypespec) {
   ASSERT_NE(blk, nullptr);
   const hldb::Variable *const n = blk->getVariables()->at(1);
   ASSERT_NE(n, nullptr);
-  const hldb::MethodFuncCall *const call = n->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = n->getExpr<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   // IEEE 1800-2023 Sec 6.19.5.5: "num()" is an enumerated-type method. It is declared in
   // no user scope, so it can only resolve to the builtin "EnumTypespec" class.

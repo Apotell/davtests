@@ -68,11 +68,11 @@
 #include <hldb/class_typespec.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/function_decl.h>
 #include <hldb/implements.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -243,7 +243,7 @@ TEST_F(PartialImplementationTest, HelloCallBindsToVhelloHello) {
   const hldb::AnyCollection *const stmts = getInitialStmts();
   ASSERT_NE(stmts, nullptr);
   ASSERT_EQ(stmts->size(), 3u);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(stmts->at(1));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(stmts->at(1));
   ASSERT_NE(call, nullptr) << "statement 2 is the method call 'obj.hello()'";
   EXPECT_EQ(call->getName(), std::string_view("hello"));
   ASSERT_NE(getImplementation("vhello", "hello"), nullptr);
@@ -258,7 +258,7 @@ TEST_F(PartialImplementationTest, WorldCallBindsToHelloworldWorld) {
   const hldb::AnyCollection *const stmts = getInitialStmts();
   ASSERT_NE(stmts, nullptr);
   ASSERT_EQ(stmts->size(), 3u);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(stmts->at(2));
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(stmts->at(2));
   ASSERT_NE(call, nullptr) << "statement 3 is the method call 'obj.world()'";
   EXPECT_EQ(call->getName(), std::string_view("world"));
   ASSERT_NE(getImplementation("helloworld", "world"), nullptr);

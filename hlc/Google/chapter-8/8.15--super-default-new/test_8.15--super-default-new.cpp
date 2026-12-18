@@ -57,7 +57,7 @@
 // (ClassDefn::getMethods()) contains only "print" -- no explicit Function
 // object represents its implicit default constructor anywhere in this
 // HLDB, so there is no existing, correct Function for "super.new()"'s
-// MethodFuncCall to resolve to. Confirmed via ctest: getTaskFunc() resolves to
+// FuncCall to resolve to. Confirmed via ctest: getTaskFunc() resolves to
 // uvm_report_object's OWN constructor -- a self-reference, the exact same
 // failure shape already confirmed for "super.<ordinary method>()" in
 // chapter-8/8.15--super/test_8.15--super.cpp (where "super.incs()"
@@ -118,7 +118,7 @@
 //     a Function whose return type resolves to a ClassTypespec matching
 //     uvm_report_object itself (confirming it IS a constructor), no
 //     IODecls (empty argument list), single-statement body (not wrapped
-//     in Begin) "super.new();" -- a MethodFuncCall "new" whose vpiPrefix
+//     in Begin) "super.new();" -- a FuncCall "new" whose vpiPrefix
 //     (37.42) "super" resolves to uvm_object's ClassDefn (unambiguous, since
 //     uvm_object is uvm_report_object's direct and only base) -- per KNOWN COMPILER BUG #8
 //     above, its getTaskFunc() resolves to uvm_report_object's OWN
@@ -135,9 +135,9 @@
 //     "$display(\"Hello World\");" -- a SysTaskCall
 //     "u0 = new();" -- an Assignment whose lhs RefObj resolves to the
 //     Variable "u0" (not a Net) and whose rhs is a no-argument
-//     MethodFuncCall "new" -- see the note below for why this is NOT
+//     FuncCall "new" -- see the note below for why this is NOT
 //     filed under KNOWN COMPILER BUG #6 the usual way
-//     "u0.print();" -- a MethodFuncCall "print" statement with prefix
+//     "u0.print();" -- a FuncCall "print" statement with prefix
 //     RefObj "u0", resolving getTaskFunc() to uvm_object's OWN
 //     "print" Function (an ordinary, non-inherited method call here,
 //     since u0 is statically typed uvm_object itself, the same class
@@ -175,10 +175,10 @@
 #include <hldb/delay_control.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/identifier.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/package.h>
@@ -435,7 +435,7 @@ TEST_F(ClassSuperDefaultNewTest, NewHasNoIODecls) {
 // "super.new();" -- "super" unambiguously resolves to uvm_object's
 // ClassDefn (uvm_report_object's one and only base), but uvm_object
 // declares NO explicit constructor (its own method list contains only
-// "print"), so there was no existing Function for the MethodFuncCall to
+// "print"), so there was no existing Function for the FuncCall to
 // correctly resolve to. Confirmed via ctest: getTaskFunc() resolves to
 // uvm_report_object's OWN constructor -- a self-reference, the same
 // failure pattern as "super.incs()" in
@@ -445,9 +445,9 @@ TEST_F(ClassSuperDefaultNewTest, NewHasNoIODecls) {
 TEST_F(ClassSuperDefaultNewTest, NewBodyIsSuperNewCall) {
   const hldb::Function *const ctor = getReportObjectNewFunction();
   ASSERT_NE(ctor, nullptr);
-  const hldb::MethodFuncCall *const call = ctor->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = ctor->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "'super.new();' is uvm_report_object::new's only statement, so it is NOT wrapped "
-                              "in a Begin; it is a MethodFuncCall";
+                              "in a Begin; it is a FuncCall";
   EXPECT_EQ(call->getName(), std::string_view("new"));
 
   // 37.42 detail 2: 'super' is the call's vpiPrefix.
@@ -573,8 +573,8 @@ TEST_F(ClassSuperDefaultNewTest, ThirdStmtIsU0New) {
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getName(), "u0");
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableU0());
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new()' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new()' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), "new");
   EXPECT_EQ(newCall->getArguments(), nullptr);
 }
@@ -583,8 +583,8 @@ TEST_F(ClassSuperDefaultNewTest, FourthStmtCallsU0Print) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
   ASSERT_GT(begin->getStmts()->size(), 3u);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(3));
-  ASSERT_NE(call, nullptr) << "stmt[3] should be a MethodFuncCall ('u0.print();')";
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(3));
+  ASSERT_NE(call, nullptr) << "stmt[3] should be a FuncCall ('u0.print();')";
   EXPECT_EQ(call->getName(), std::string_view("print"));
 
   const hldb::RefObj *const u0Ref = call->getPrefix<hldb::RefObj>();

@@ -72,7 +72,7 @@
 //   - the initial process' Begin block has exactly 5 statements:
 //     "test_obj = new", "test_obj.a = 12", "$display(test_obj.a)",
 //     "test_obj.test_method(9)", "$display(test_obj.a)"
-//   - "test_obj.test_method(9)" is itself a MethodTaskCall statement (not
+//   - "test_obj.test_method(9)" is itself a TaskCall statement (not
 //     wrapped in a SysFuncCall or Assignment) named "test_method", whose
 //     vpiPrefix (37.42 detail 2) is the RefObj "test_obj" resolved to the
 //     Variable, taking 1 Constant argument "9" -- and crucially, that call's
@@ -127,10 +127,10 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -456,14 +456,14 @@ TEST_F(ClassMethodsTest, FirstStmtLhsIsTestObjHandle) {
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj());
 }
 
-TEST_F(ClassMethodsTest, FirstStmtRhsIsNewMethodFuncCall) {
+TEST_F(ClassMethodsTest, FirstStmtRhsIsNewFuncCall) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
   ASSERT_GT(begin->getStmts()->size(), 0u);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), "new");
   EXPECT_EQ(newCall->getArguments(), nullptr);
 }
@@ -514,9 +514,9 @@ TEST_F(ClassMethodsTest, FourthStmtIsTestMethodCallRefObj) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
   ASSERT_GT(begin->getStmts()->size(), 3u);
-  const hldb::MethodTaskCall *const call = any_cast<hldb::MethodTaskCall>(begin->getStmts()->at(3));
+  const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(begin->getStmts()->at(3));
   ASSERT_NE(call, nullptr) << "'test_obj.test_method(9)' (a task, not a function) should itself be a "
-                              "MethodTaskCall statement";
+                              "TaskCall statement";
   EXPECT_EQ(call->getName(), std::string_view("test_method"));
 
   const hldb::RefObj *const testObjRef = call->getPrefix<hldb::RefObj>();

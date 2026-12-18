@@ -31,11 +31,11 @@
 #include <hldb/if_else.h>
 #include <hldb/interface.h>
 #include <hldb/interface_typespec.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/port.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/task.h>
+#include <hldb/task_call.h>
 
 #include <string_view>
 
@@ -94,7 +94,7 @@ TEST_F(IfOmniAccessAllTasksTest, CallsInitiatorTask) {
   // Line 35: "b.initiatorRead;" calls the task imported by modport initiator (lines 26-28).
   const hldb::IfElse *const ie = getIfElse();
   ASSERT_NE(ie, nullptr);
-  const hldb::MethodTaskCall *const call = any_cast<hldb::MethodTaskCall>(ie->getStmt());
+  const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(ie->getStmt());
   ASSERT_NE(call, nullptr) << "line 35 is not a task call";
   ASSERT_NE(getTask("initiatorRead"), nullptr);
   EXPECT_EQ(call->getTaskFunc(), getTask("initiatorRead"));
@@ -104,7 +104,7 @@ TEST_F(IfOmniAccessAllTasksTest, CallsTargetTask) {
   // Line 36: "else b.targetRead;" calls the task imported by modport target (lines 25, 29-30).
   const hldb::IfElse *const ie = getIfElse();
   ASSERT_NE(ie, nullptr);
-  const hldb::MethodTaskCall *const call = any_cast<hldb::MethodTaskCall>(ie->getElseStmt());
+  const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(ie->getElseStmt());
   ASSERT_NE(call, nullptr) << "line 36 is not a task call";
   ASSERT_NE(getTask("targetRead"), nullptr);
   EXPECT_EQ(call->getTaskFunc(), getTask("targetRead"));

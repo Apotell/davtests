@@ -31,7 +31,7 @@
 //   - module has exactly 2 variables: 'arr' (assoc ArrayTypespec, idx=int, elem=int) and 'r' (IntTypespec)
 //   - 1 Initial process; Begin with 5 stmts
 //   - stmt[0]: blocking Assignment arr[10]=10 (BitSelect lhs, Constant rhs)
-//   - stmt[1]: $display(2 args) ? MethodFuncCall "size" (prefix RefObj "arr") as second arg
+//   - stmt[1]: $display(2 args) ? FuncCall "size" (prefix RefObj "arr") as second arg
 //   - stmt[2]: $display(1 arg) ? Constant ":re: BEGIN:ARRAY_NONEXISTENT"
 //   - stmt[3]: blocking Assignment r=arr[9] (RefObj lhs, BitSelect rhs)
 //   - stmt[4]: $display(1 arg) ? Constant ":re: END"
@@ -55,9 +55,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -168,7 +168,7 @@ TEST_F(Nonexistent, FirstStmtAssignsArr10To10) {
 
 TEST_F(Nonexistent, SecondStmtIsDisplayWithArrSize) {
   // $display(":assert: (%d == 1)", arr.size)
-  // "arr.size" (no parentheses, 13.5.5) is a MethodFuncCall "size" whose
+  // "arr.size" (no parentheses, 13.5.5) is a FuncCall "size" whose
   // vpiPrefix is the receiver RefObj "arr" (IEEE 1800-2023 37.42 detail 2).
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
@@ -181,7 +181,7 @@ TEST_F(Nonexistent, SecondStmtIsDisplayWithArrSize) {
   EXPECT_EQ(disp->getArguments()->size(), 2u);
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const call = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("size"));
   EXPECT_TRUE(call->getIsProperty());

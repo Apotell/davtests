@@ -65,9 +65,9 @@
 #include <hldb/Database.h>
 #include <hldb/Utils.h>
 #include <hldb/class_defn.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
+#include <hldb/func_call.h>
 #include <hldb/ref_obj.h>
+#include <hldb/task_call.h>
 #include <hldb/task_func.h>
 #include <hldb/tf_call.h>
 
@@ -83,8 +83,8 @@ class MethodCallUserDefnTest : public Test {
  protected:
   // The receiver of a method call (Sec 37.42 detail 2: vpiPrefix), or nullptr when `any` is no method call.
   static const hldb::Any *getMethodCallPrefix(const hldb::Any *any) {
-    if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(any)) return mfc->getPrefix();
-    if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(any)) return mtc->getPrefix();
+    if (const hldb::FuncCall *const mfc = any_cast<hldb::FuncCall>(any)) return mfc->getPrefix();
+    if (const hldb::TaskCall *const mtc = any_cast<hldb::TaskCall>(any)) return mtc->getPrefix();
     return nullptr;
   }
 
@@ -103,9 +103,9 @@ class MethodCallUserDefnTest : public Test {
   static void checkUserDefn(std::string_view receiver, std::string_view method, bool userDefined) {
     const hldb::TFCall *const call = findMethodCall(receiver, method);
     ASSERT_NE(call, nullptr) << "method call " << receiver << "." << method << "() not found";
-    if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(call)) {
+    if (const hldb::FuncCall *const mfc = any_cast<hldb::FuncCall>(call)) {
       EXPECT_EQ(mfc->getUserDefn(), userDefined) << "37.42: vpiUserDefn of " << receiver << "." << method << "()";
-    } else if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(call)) {
+    } else if (const hldb::TaskCall *const mtc = any_cast<hldb::TaskCall>(call)) {
       EXPECT_EQ(mtc->getUserDefn(), userDefined) << "37.42: vpiUserDefn of " << receiver << "." << method << "()";
     } else {
       FAIL() << receiver << "." << method << "() should be a method func call or a method task call";

@@ -36,9 +36,9 @@
 //   - variable 'a' typespec resolves to StringTypespec; initial value is "Test" (vpiStringConst)
 //   - variable 'b' typespec resolves to StringTypespec
 //   - variable 'b' has a non-null initial value (vpiValue is set)
-//   - variable 'b' initial value is a MethodFuncCall named "tolower" (IEEE 1800-2023 37.42)
+//   - variable 'b' initial value is a FuncCall named "tolower" (IEEE 1800-2023 37.42)
 //   - the call's vpiPrefix is RefObj "a" with vpiActual resolving to Variable 'a'
-//   - the call is MethodFuncCall "tolower" with no arguments
+//   - the call is FuncCall "tolower" with no arguments
 //   - 'b' does NOT get a pre-evaluated constant value (e.g. "test") -- HLC
 //     stores the unevaluated call expression only
 //   - the actual string result of a.tolower() ("test") -- kept as a real
@@ -55,7 +55,6 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/func_call.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -142,8 +141,8 @@ TEST_F(StringTolowerTest, BVariableValueIsCall) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "variable 'b' initial value is not a MethodFuncCall (IEEE 1800-2023 37.42)";
+  const hldb::FuncCall *const call = b->getExpr<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "variable 'b' initial value is not a FuncCall (IEEE 1800-2023 37.42)";
   EXPECT_EQ(call->getName(), std::string_view("tolower"));
 }
 
@@ -152,7 +151,7 @@ TEST_F(StringTolowerTest, CallReceiverIsA) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = b->getExpr<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
 
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
@@ -166,7 +165,7 @@ TEST_F(StringTolowerTest, CallMethodIsTolower) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = b->getExpr<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
 
   EXPECT_EQ(call->getName(), "tolower");
@@ -186,7 +185,7 @@ TEST_F(StringTolowerTest, TolowerHasNoArguments) {
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
   ASSERT_NE(b, nullptr);
-  const hldb::MethodFuncCall *const call = b->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = b->getExpr<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "tolower() takes no arguments";
 }

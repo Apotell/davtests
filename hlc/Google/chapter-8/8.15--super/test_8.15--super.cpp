@@ -64,7 +64,7 @@
 // parsed via the generic "Implicit_class_handle" ("super") + ordinary
 // subroutine call path, and "super.new(...)" via a dedicated
 // "Super_dot_new" grammar rule (paSuper_dot_new)
-// -- HLC models both with the same node type, MethodFuncCall. getTaskFunc() on
+// -- HLC models both with the same node type, FuncCall. getTaskFunc() on
 // "super.incs()" now correctly resolves to super_cls's base "incs", not
 // test_cls's own override, matching what "super." is supposed to
 // guarantee. TestIncsSecondStmtCallsSuperIncs below asserts this and now
@@ -90,13 +90,13 @@
 //     "incs = super.incs();" -- a blocking Assignment whose lhs RefObj
 //     "incs" resolves to the implicit return-value Variable (13.4.1) of
 //     test_cls's OWN "incs", and whose rhs "super.incs()" is a
-//     MethodFuncCall "incs" whose vpiPrefix (37.42) is a RefObj "super"
+//     FuncCall "incs" whose vpiPrefix (37.42) is a RefObj "super"
 //     resolving (via getActual<ClassDefn>()) to super_cls's ClassDefn,
 //     and whose getTaskFunc() resolves to super_cls's
 //     OWN "incs" Function per IEEE 8.15 (see FIXED COMPILER BUG #8 below)
 //   - test_cls's "new": same shape as chapter-8/8.13--inheritance and
 //     chapter-8/8.14--override_member's derived constructors --
-//     "super.new(def + 3);" (a MethodFuncCall, same node type as
+//     "super.new(def + 3);" (a FuncCall, same node type as
 //     "super.incs()" and as an ordinary "new(...)" call) followed by
 //     "a = def;"
 //   - the initial process' Begin block has exactly 4 statements:
@@ -153,11 +153,11 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -475,7 +475,7 @@ TEST_F(ClassSuperTest, TestIncsFirstStmtIsSPlusEqualsTwo) {
 // THE CRUX of this file, and FIXED COMPILER BUG #8:
 // "incs = super.incs();" -- the lhs correctly resolves to test_cls's OWN
 // "incs" (assign-to-own-name idiom, as usual), "super" correctly resolves
-// to super_cls's ClassDefn, and the call itself (a MethodFuncCall, same
+// to super_cls's ClassDefn, and the call itself (a FuncCall, same
 // node type "super.new(...)" uses) resolves getTaskFunc() to super_cls's
 // OWN "incs", not test_cls's override -- exactly what "super." is
 // supposed to guarantee. This EXPECT_EQ against getSuperIncsFunction()
@@ -501,8 +501,8 @@ TEST_F(ClassSuperTest, TestIncsSecondStmtCallsSuperIncs) {
   EXPECT_EQ(lhs->getActual(), retVar)
       << "assigning to 'incs' inside the override should resolve to test_cls's OWN incs return variable";
 
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "'super.incs()' should be a MethodFuncCall (same node type as 'super.new(...)')";
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "'super.incs()' should be a FuncCall (same node type as 'super.new(...)')";
   EXPECT_EQ(call->getName(), std::string_view("incs"));
 
   // 37.42 detail 2: 'super' is the call's vpiPrefix.
@@ -545,8 +545,8 @@ TEST_F(ClassSuperTest, TestNewFirstStmtIsSuperNewCall) {
   const hldb::Begin *const body = ctor->getStmt<hldb::Begin>();
   ASSERT_NE(body, nullptr);
   ASSERT_GT(body->getStmts()->size(), 0u);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0));
-  ASSERT_NE(call, nullptr) << "stmt[0] should be a MethodFuncCall ('super.new(def + 3)', same node type as "
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(body->getStmts()->at(0));
+  ASSERT_NE(call, nullptr) << "stmt[0] should be a FuncCall ('super.new(def + 3)', same node type as "
                               "'super.incs()' above)";
   EXPECT_EQ(call->getName(), std::string_view("new"));
   const hldb::RefObj *const superRef = call->getPrefix<hldb::RefObj>();
@@ -619,7 +619,7 @@ TEST_F(ClassSuperTest, FirstStmtIsTestObjNewWithThirtySeven) {
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj());
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(newCall, nullptr);
   EXPECT_EQ(newCall->getTaskFunc(), getTestNewFunction())
       << "an ordinary 'new(...)' call should resolve getTaskFunc() to the user-written constructor (see FIXED "
@@ -676,8 +676,8 @@ TEST_F(ClassSuperTest, FourthStmtDisplaysTestObjIncs) {
 
   const hldb::NamedArgument *const arg0 = disp->getArguments()->at(0);
   ASSERT_NE(arg0, nullptr);
-  const hldb::MethodFuncCall *const call = arg0->getHighConn<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "'test_obj.incs()' should be a MethodFuncCall";
+  const hldb::FuncCall *const call = arg0->getHighConn<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "'test_obj.incs()' should be a FuncCall";
   EXPECT_EQ(call->getName(), std::string_view("incs"));
   const hldb::RefObj *const varRef = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(varRef, nullptr) << "37.42: the receiver 'test_obj' should be the call's prefix";

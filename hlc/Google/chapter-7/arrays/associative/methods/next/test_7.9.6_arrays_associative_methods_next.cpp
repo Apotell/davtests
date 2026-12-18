@@ -39,8 +39,9 @@
 //     map["hello"/"sad"/"world"] + Assignment rc=map.first(s) + SysFuncCall +
 //     Assignment rc=map.next(s) + SysFuncCall)
 //   - rc=map.first(s) assignment: lhs RefObj "rc" resolves to Variable rc, rhs
-//     MethodFuncCall (37.42: vpiPrefix RefObj "map") "first"
-//   - rc=map.next(s) assignment: rhs MethodFuncCall (37.42: vpiPrefix RefObj "map") "next" with 1 argument RefObj "s" resolving to
+//     FuncCall (37.42: vpiPrefix RefObj "map") "first"
+//   - rc=map.next(s) assignment: rhs FuncCall (37.42: vpiPrefix RefObj "map") "next" with 1 argument RefObj "s"
+//   resolving to
 //     Variable s
 //   - both $display calls and their RefObj("rc")/RefObj("s") arguments
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec, StringTypespec
@@ -65,9 +66,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/ref_obj.h>
@@ -165,7 +166,7 @@ TEST_F(AssociativeArrayNextTest, FirstCallAssignsRcFromMapFirstS) {
   ASSERT_NE(assign, nullptr);
   EXPECT_TRUE(assign->getBlocking());
   EXPECT_EQ(assign->getLhs<hldb::RefObj>()->getName(), "rc");
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("first"));
   const hldb::RefObj *const mapPrefix = call->getPrefix<hldb::RefObj>();
@@ -214,7 +215,7 @@ TEST_F(AssociativeArrayNextTest, SecondCallAssignsRcFromMapNextS) {
       any_cast<hldb::Assignment>(init->getStmt<hldb::Begin>()->getStmts()->at(5));
   ASSERT_NE(assign, nullptr);
   EXPECT_EQ(assign->getLhs<hldb::RefObj>()->getName(), "rc");
-  const hldb::MethodFuncCall *const call = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("next"));
   EXPECT_FALSE(call->getIsProperty());

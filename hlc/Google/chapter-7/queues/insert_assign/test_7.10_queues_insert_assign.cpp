@@ -52,7 +52,7 @@
 //     This is the structural signature of an index-N insert: the queue is
 //     split into [0, N) and [N, $), with the new element spliced between
 //     them.
-//   - "q.size" is a MethodFuncCall "size" (vpiIsProperty, no arguments) whose
+//   - "q.size" is a FuncCall "size" (vpiIsProperty, no arguments) whose
 //     vpiPrefix is RefObj "q" (resolved) and "q[2]" is a BitSelect with prefix
 //     RefObj "q" resolved to Net "q"
 //   - the initial process' Begin block has exactly 4 statements in source
@@ -62,7 +62,7 @@
 // Parenthesis-less built-in method calls (IEEE 1800-2023 13.5.5, 7.12,
 // 7.10.2): a no-argument method such as "q.size" may be called without
 // parentheses. Such a call is modeled like the parenthesized form -- a
-// MethodFuncCall named after the method, with vpiIsProperty set, no
+// FuncCall named after the method, with vpiIsProperty set, no
 // arguments, and the receiver (RefObj "q") as its vpiPrefix (37.42
 // detail 2) -- and must not raise CompFailedToBind.
 
@@ -79,9 +79,9 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/operation.h>
@@ -345,8 +345,8 @@ TEST_F(QueuesInsertAssignTest, ThirdStmtDisplayAssertsSizeFive) {
 
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const sizeCall = arg1->getHighConn<hldb::MethodFuncCall>();
-  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a MethodFuncCall, not a plain RefObj";
+  const hldb::FuncCall *const sizeCall = arg1->getHighConn<hldb::FuncCall>();
+  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a FuncCall, not a plain RefObj";
   const hldb::RefObj *const qRef = sizeCall->getPrefix<hldb::RefObj>();
   ASSERT_NE(qRef, nullptr);
   EXPECT_EQ(qRef->getName(), "q");

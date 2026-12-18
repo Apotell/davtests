@@ -28,11 +28,11 @@
 #include <hldb/design.h>
 #include <hldb/event_control.h>
 #include <hldb/interface.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
 #include <hldb/ref_obj.h>
 #include <hldb/task.h>
+#include <hldb/task_call.h>
 #include <hldb/variable.h>
 
 #include <string_view>
@@ -51,13 +51,13 @@ class IfTaskInInterfaceTest : public Test {
   }
   static const hldb::Module *getCpu() { return hldb::findByDefName<hldb::Module>("cpuMod", m_design->getAllModules()); }
   // The call statement of "always @(posedge b.clk) b.initiatorRead(raddr);".
-  static const hldb::MethodTaskCall *getCall() {
+  static const hldb::TaskCall *getCall() {
     const hldb::Module *const cpu = getCpu();
     if ((cpu == nullptr) || (cpu->getProcesses() == nullptr) || (cpu->getProcesses()->size() != 1)) return nullptr;
     const hldb::Always *const al = any_cast<hldb::Always>(cpu->getProcesses()->at(0));
     if (al == nullptr) return nullptr;
     const hldb::EventControl *const ec = al->getStmt<hldb::EventControl>();
-    return (ec == nullptr) ? nullptr : any_cast<hldb::MethodTaskCall>(ec->getStmt());
+    return (ec == nullptr) ? nullptr : any_cast<hldb::TaskCall>(ec->getStmt());
   }
 };
 
@@ -76,7 +76,7 @@ TEST_F(IfTaskInInterfaceTest, InterfaceDefinesTaskInitiatorRead) {
 
 TEST_F(IfTaskInInterfaceTest, CallIsTaskCallToInterfaceTask) {
   // Line 34: "b.initiatorRead(raddr);" calls the task defined by simple_bus.
-  const hldb::MethodTaskCall *const call = getCall();
+  const hldb::TaskCall *const call = getCall();
   ASSERT_NE(call, nullptr) << "line 34 is not a task call";
   EXPECT_EQ(call->getName(), std::string_view("initiatorRead"));
   ASSERT_NE(getInterfaceTask(), nullptr);
@@ -85,7 +85,7 @@ TEST_F(IfTaskInInterfaceTest, CallIsTaskCallToInterfaceTask) {
 
 TEST_F(IfTaskInInterfaceTest, CallPassesCpuModRaddr) {
   // Line 34: the actual argument raddr is the variable of cpuMod (line 32).
-  const hldb::MethodTaskCall *const call = getCall();
+  const hldb::TaskCall *const call = getCall();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 1u);

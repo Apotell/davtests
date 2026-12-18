@@ -33,7 +33,7 @@
 //   - variable "arr": ArrayTypespec vpiArrayType=associative(3), index typespec ->
 //     IntTypespec, elem typespec -> IntTypespec
 //   - Initial process: 1 Begin with 7 stmts (4 SysFuncCall + 3 Assignment)
-//   - all 4 $display calls: format string plus a MethodFuncCall "num"
+//   - all 4 $display calls: format string plus a FuncCall "num"
 //     (IEEE 1800-2023 37.42 detail 2) with vpiPrefix RefObj "arr" and
 //     vpiIsProperty set (written without parentheses, 13.5.5)
 //   - the 3 index assignments use decimal (arr[3]), hex (arr[16'hffff]), and
@@ -57,10 +57,10 @@
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/logic_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/ref_obj.h>
@@ -137,7 +137,7 @@ TEST_F(AssociativeArrayNumTest, FirstDisplayAssertsNumEqualsZero) {
   EXPECT_EQ(fmt->getValue(), ":assert: (%d == 0)");
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const numCall = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const numCall = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(numCall, nullptr);
   EXPECT_EQ(numCall->getName(), std::string_view("num"));
   // "arr.num" is written without parentheses (13.5.5, 7.9.1).
@@ -185,7 +185,7 @@ TEST_F(AssociativeArrayNumTest, SecondDisplayAssertsNumEqualsOne) {
   EXPECT_EQ(fmt->getValue(), ":assert: (%d == 1)");
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const call = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getName(), std::string_view("num"));
   const hldb::RefObj *const arrRef = call->getPrefix<hldb::RefObj>();
@@ -279,7 +279,7 @@ TEST_F(AssociativeArrayNumTest, ArrRefObjShouldResolve) {
     ASSERT_NE(disp, nullptr);
     const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
     ASSERT_NE(arg1, nullptr);
-    const hldb::MethodFuncCall *const numMfc = arg1->getHighConn<hldb::MethodFuncCall>();
+    const hldb::FuncCall *const numMfc = arg1->getHighConn<hldb::FuncCall>();
     ASSERT_NE(numMfc, nullptr);
     const hldb::RefObj *const varRef = numMfc->getPrefix<hldb::RefObj>();
     ASSERT_NE(varRef, nullptr);

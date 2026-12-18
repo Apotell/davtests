@@ -21,7 +21,7 @@
 //   endmodule
 // Key property: unlike len/getc/toupper, putc is a void call inside an
 // Initial process (no result variable 'b'). The Initial stmt is the
-// MethodFuncCall "putc" (receiver 'a' as its vpiPrefix, IEEE 1800-2023 37.42
+// FuncCall "putc" (receiver 'a' as its vpiPrefix, IEEE 1800-2023 37.42
 // detail 2), carrying two arguments: Constant 2 and Constant "B".
 //
 // What to check and why (IEEE 1800-2023 6.8 "Variable declarations", p.105):
@@ -38,7 +38,7 @@
 // Checked:
 //   - design has module top with 1 variable (a: string)
 //   - variable 'a' typespec resolves to StringTypespec; initial value is "Test" (vpiStringConst)
-//   - top has 1 Initial process whose stmt is a MethodFuncCall named "putc"
+//   - top has 1 Initial process whose stmt is a FuncCall named "putc"
 //   - the call's vpiPrefix is RefObj "a"; the call binds to "putc" with 2 arguments
 //   - putc arguments are Constant "2" and Constant "B" (vpiStringConst)
 //   - the in-place mutation of 'a' performed by putc (index 2 set to 'B') --
@@ -57,7 +57,6 @@
 #include <hldb/design.h>
 #include <hldb/func_call.h>
 #include <hldb/initial.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -124,8 +123,8 @@ TEST_F(StringPutcTest, InitialStmtIsCall) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
-  ASSERT_NE(call, nullptr) << "Initial stmt is not a MethodFuncCall (IEEE 1800-2023 37.42)";
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "Initial stmt is not a FuncCall (IEEE 1800-2023 37.42)";
   EXPECT_EQ(call->getName(), std::string_view("putc"));
 }
 
@@ -137,7 +136,7 @@ TEST_F(StringPutcTest, CallReceiverIsA) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
 
   const hldb::RefObj *const receiver = call->getPrefix<hldb::RefObj>();
@@ -150,7 +149,7 @@ TEST_F(StringPutcTest, CallMethodIsPutc) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
 
   EXPECT_EQ(call->getName(), "putc");
@@ -170,7 +169,7 @@ TEST_F(StringPutcTest, PutcFirstArgumentIsTwo) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_GE(call->getArguments()->size(), 1u);
@@ -187,7 +186,7 @@ TEST_F(StringPutcTest, PutcSecondArgumentIsB) {
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
   ASSERT_NE(init, nullptr);
-  const hldb::MethodFuncCall *const call = init->getStmt<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const call = init->getStmt<hldb::FuncCall>();
   ASSERT_NE(call, nullptr);
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_GE(call->getArguments()->size(), 2u);

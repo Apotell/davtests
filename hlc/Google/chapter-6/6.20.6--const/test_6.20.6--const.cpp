@@ -65,11 +65,11 @@
 //   +-- getVariables() (VariableCollection, 1 item)
 //       +-- [0] Variable name:"test_obj"
 //               typespec: RefTypespec -> ClassTypespec name:"test_cls"
-//               value:    MethodFuncCall name:"new"
+//               value:    FuncCall name:"new"
 //
 // NOTE: 'const test_cls test_obj' must be represented as a Variable node,
 // not a Net node. The object initialization '= new' is stored as a
-// MethodFuncCall in Variable::getValue(), not via a ParamAssign.
+// FuncCall in Variable::getValue(), not via a ParamAssign.
 //
 // NOTE on const qualification: the HLDB Variable type exposes no isConst() or
 // equivalent method. The const qualifier is not directly testable through
@@ -83,7 +83,7 @@
 #include <hldb/class_defn.h>
 #include <hldb/class_typespec.h>
 #include <hldb/design.h>
-#include <hldb/method_func_call.h>
+#include <hldb/func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/task_func.h>
@@ -275,19 +275,18 @@ TEST_F(ConstTest, TestObj_Typespec_ClassIs_TestCls) {
 }
 
 // ss.6.20.6: 'const test_cls test_obj = new' initializes the handle with a
-// new object. The initializer must be a MethodFuncCall (the 'new' constructor).
+// new object. The initializer must be a FuncCall (the 'new' constructor).
 TEST_F(ConstTest, TestObj_InitValue_IsNew) {
   const hldb::Variable *v = getVar(m_design, "test_obj");
   ASSERT_NE(v, nullptr);
-  EXPECT_NE(v->getExpr<hldb::MethodFuncCall>(), nullptr)
-      << "ss.6.20.6: '= new' must be represented as a MethodFuncCall";
+  EXPECT_NE(v->getExpr<hldb::FuncCall>(), nullptr) << "ss.6.20.6: '= new' must be represented as a FuncCall";
 }
 
 // ss.6.20.6: the constructor call must be named 'new'.
 TEST_F(ConstTest, TestObj_InitValue_Named_New) {
   const hldb::Variable *v = getVar(m_design, "test_obj");
   ASSERT_NE(v, nullptr);
-  const hldb::MethodFuncCall *mfc = v->getExpr<hldb::MethodFuncCall>();
+  const hldb::FuncCall *mfc = v->getExpr<hldb::FuncCall>();
   ASSERT_NE(mfc, nullptr);
   EXPECT_EQ(mfc->getName(), "new") << "ss.6.20.6: the constructor call must be named 'new'";
 }

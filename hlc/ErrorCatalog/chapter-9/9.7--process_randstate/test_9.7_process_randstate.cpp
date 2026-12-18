@@ -44,7 +44,6 @@
 #include <hldb/class_defn.h>
 #include <hldb/design.h>
 #include <hldb/func_call.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/task_func.h>
@@ -78,17 +77,17 @@ class ProcessRandstateTest : public Test {
     return nullptr;
   }
 
-  // A call applied to an object, "<receiver>.<method>(...)", is its own MethodFuncCall
+  // A call applied to an object, "<receiver>.<method>(...)", is its own FuncCall
   // named after the bare method, with the receiver as its vpiPrefix (IEEE 1800-2023 37.42
   // detail 2). Found by method name plus receiver name.
-  const hldb::MethodFuncCall *findMethodCall(std::string_view text) const {
+  const hldb::FuncCall *findMethodCall(std::string_view text) const {
     const std::string_view head = text.substr(0, text.find('('));
     const size_t dot = head.rfind('.');
     if (dot == std::string_view::npos) return nullptr;
     const std::string_view receiver = head.substr(0, dot);
     const std::string_view method = head.substr(dot + 1);
     for (const hldb::Any *const any : m_session->getDatabase().getObjects()) {
-      const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(any);
+      const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(any);
       if ((call == nullptr) || (call->getName() != method)) continue;
       const hldb::RefObj *const prefix = call->getPrefix<hldb::RefObj>();
       if ((prefix != nullptr) && (prefix->getName() == receiver)) return call;

@@ -64,13 +64,13 @@
 //     class's constructor still returns its own type, not the base's
 //   - the derived constructor's body is a 2-statement Begin:
 //     "super.new(def + 3);" and "a = def;"
-//   - "super.new(def + 3)" is a MethodFuncCall statement whose vpiPrefix
+//   - "super.new(def + 3)" is a FuncCall statement whose vpiPrefix
 //     (37.42) is a RefObj "super" resolving DIRECTLY to the SAME ClassDefn
 //     as "super_cls" (not to some intermediate wrapper object); the call (HLC
 //     models the "super.new" production with the same node type as an
 //     ordinary object-construction "new" call)
 //     named "new" taking 1 argument (an add Operation, "def + 3") -- and
-//     this MethodFuncCall's getTaskFunc() resolves back to the SAME
+//     this FuncCall's getTaskFunc() resolves back to the SAME
 //     Function as super_cls's constructor, same as an ordinary "new" call
 //     now does too (see the FIXED COMPILER BUG note below)
 //   - "a = def;" is a blocking Assignment: lhs RefObj "a" resolved to
@@ -82,7 +82,7 @@
 //   - the initial process' Begin block has exactly 3 statements:
 //     "test_obj = new(37)", "$display(test_obj.a)", "$display(test_obj.s)"
 //   - "test_obj = new(37)": blocking Assignment, lhs RefObj "test_obj"
-//     resolved to the Variable, rhs MethodFuncCall "new" taking 1 Constant
+//     resolved to the Variable, rhs FuncCall "new" taking 1 Constant
 //     argument "37", resolving to the constructor same as the "super.new"
 //     call above (see the FIXED COMPILER BUG note below)
 //   - "$display(test_obj.a)": RefObj, "a" resolves to test_cls's own
@@ -113,7 +113,7 @@
 // that a top-level "new" call's getTaskFunc() never resolved back to the
 // actual constructor. Both "super.new(...)" (this file) and the ordinary
 // "new(37)" object-construction call (also this file) lower to the SAME
-// node type, MethodFuncCall -- the resolution gap covered both shapes, and
+// node type, FuncCall -- the resolution gap covered both shapes, and
 // both are now fixed. FirstStmtNewCallResolvesToConstructor below now
 // passes, alongside TestConstructorFirstStmtIsSuperNewCall's getTaskFunc()
 // check.
@@ -132,11 +132,11 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -430,8 +430,8 @@ TEST_F(ClassConstructorSuperTest, TestConstructorFirstStmtIsSuperNewCall) {
   ASSERT_NE(body, nullptr);
   ASSERT_NE(body->getStmts(), nullptr);
   ASSERT_GT(body->getStmts()->size(), 0u);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(body->getStmts()->at(0));
-  ASSERT_NE(call, nullptr) << "'super.new(def + 3)' should be a MethodFuncCall statement, same node type as an "
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(body->getStmts()->at(0));
+  ASSERT_NE(call, nullptr) << "'super.new(def + 3)' should be a FuncCall statement, same node type as an "
                               "ordinary object-construction 'new(...)' call";
   EXPECT_EQ(call->getName(), std::string_view("new"));
 
@@ -559,8 +559,8 @@ TEST_F(ClassConstructorSuperTest, FirstStmtRhsIsNewCallWithArg37) {
   ASSERT_GT(begin->getStmts()->size(), 0u);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new(37)' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new(37)' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), "new");
   ASSERT_NE(newCall->getArguments(), nullptr);
   ASSERT_EQ(newCall->getArguments()->size(), 1u);
@@ -577,7 +577,7 @@ TEST_F(ClassConstructorSuperTest, FirstStmtNewCallResolvesToConstructor) {
   ASSERT_GT(begin->getStmts()->size(), 0u);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(begin->getStmts()->at(0));
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
   ASSERT_NE(newCall, nullptr);
   EXPECT_EQ(newCall->getTaskFunc<hldb::Function>(), getTestConstructor());
 }

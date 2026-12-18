@@ -47,14 +47,14 @@
 //   - Stmt[0]: arr = new [16] -- blocking Assignment, RHS=ArrayExpr with 1
 //     Constant "16" (vpiIntConst)
 //   - Stmt[1]: SysTaskCall "$display" with 2 arguments; 2nd argument is a
-//     MethodFuncCall "size" (IEEE 1800-2023 37.42 detail 2) with vpiPrefix
+//     FuncCall "size" (IEEE 1800-2023 37.42 detail 2) with vpiPrefix
 //     RefObj "arr", vpiIsProperty set (no parentheses, 13.5.5), bound to
 //     the built-in size() method
 //   - Stmt[2]: arr = new [8] -- a SECOND, independent blocking Assignment,
 //     RHS=ArrayExpr with 1 Constant "8" (vpiIntConst); per Sec 7.5.1 this
 //     destructively resizes arr from 16 elements down to 8
 //   - Stmt[3]: SysTaskCall "$display" with 2 arguments; 2nd argument is a
-//     MethodFuncCall "size" with vpiPrefix RefObj "arr" (same as Stmt[1])
+//     FuncCall "size" with vpiPrefix RefObj "arr" (same as Stmt[1])
 //   - design has 3 typespecs: ModuleTypespec "top", IntTypespec,
 //     StringTypespec (StringTypespec present because $display uses string
 //     literal arguments; a single shared StringTypespec instance is reused
@@ -86,9 +86,9 @@
 #include <hldb/bit_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/range.h>
@@ -351,7 +351,7 @@ TEST_F(DynamicArrayOpSizeTest, FirstDisplayNameAndFormatString) {
 }
 
 TEST_F(DynamicArrayOpSizeTest, FirstDisplaySecondArgIsArrSizeCall) {
-  // arr.size (no parentheses, 13.5.5) is a MethodFuncCall "size" with
+  // arr.size (no parentheses, 13.5.5) is a FuncCall "size" with
   // vpiPrefix RefObj "arr" (IEEE 1800-2023 37.42 detail 2)
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
@@ -361,7 +361,7 @@ TEST_F(DynamicArrayOpSizeTest, FirstDisplaySecondArgIsArrSizeCall) {
   ASSERT_NE(call->getArguments(), nullptr);
   const hldb::NamedArgument *const arg1 = call->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   EXPECT_TRUE(size->getIsProperty());
@@ -436,7 +436,7 @@ TEST_F(DynamicArrayOpSizeTest, SecondDisplayNameAndFormatString) {
 }
 
 TEST_F(DynamicArrayOpSizeTest, SecondDisplaySecondArgIsArrSizeCall) {
-  // same shape as Stmt[1]: MethodFuncCall "size" with vpiPrefix RefObj "arr"
+  // same shape as Stmt[1]: FuncCall "size" with vpiPrefix RefObj "arr"
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::SysTaskCall *const call = any_cast<hldb::SysTaskCall>(
@@ -445,7 +445,7 @@ TEST_F(DynamicArrayOpSizeTest, SecondDisplaySecondArgIsArrSizeCall) {
   ASSERT_NE(call->getArguments(), nullptr);
   const hldb::NamedArgument *const arg1 = call->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const size = arg1->getHighConn<hldb::MethodFuncCall>();
+  const hldb::FuncCall *const size = arg1->getHighConn<hldb::FuncCall>();
   ASSERT_NE(size, nullptr);
   EXPECT_EQ(size->getName(), std::string_view("size"));
   const hldb::RefObj *const arrRef = size->getPrefix<hldb::RefObj>();

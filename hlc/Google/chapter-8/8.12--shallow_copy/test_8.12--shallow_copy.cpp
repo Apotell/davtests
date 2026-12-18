@@ -59,9 +59,9 @@
 // already happened, and test_obj1 is by then a separate object). What HLC
 // CAN and does model statically -- and what this file actually confirms
 // -- is that "new test_obj0" is represented differently from both a plain
-// "new" and a plain handle assignment: it is a MethodFuncCall "new" that
+// "new" and a plain handle assignment: it is a FuncCall "new" that
 // carries the source handle as an ARGUMENT and is explicitly flagged via
-// MethodFuncCall::getIsShallowCopy() (vpiIsShallowCopy, documented in this
+// FuncCall::getIsShallowCopy() (vpiIsShallowCopy, documented in this
 // codebase's own headers as "True for shallow constructors"). This is a
 // case where the compiler models a nuanced 8.12 construct correctly and
 // specifically -- included here as a positive confirmation, not a bug.
@@ -86,16 +86,16 @@
 //     "test_obj1 = new test_obj0", "test_obj0.test_method(9)",
 //     "$display(test_obj1.a)"
 //   - "test_obj0 = new": a blocking Assignment, lhs RefObj resolved to Variable
-//     "test_obj0", rhs MethodFuncCall "new" taking no arguments, with
+//     "test_obj0", rhs FuncCall "new" taking no arguments, with
 //     getIsShallowCopy() == false (an ordinary construction, not a copy)
 //   - "test_obj0.a = 12" / "$display(test_obj0.a)": as in the sibling
 //     8.12--assignment file, a RefObj-based property write/read
 //   - "test_obj1 = new test_obj0": THE CRUX of this file -- a blocking
 //     Assignment whose lhs RefObj resolves to Variable "test_obj1" and whose
-//     rhs is a MethodFuncCall "new" with getIsShallowCopy() == true and
+//     rhs is a FuncCall "new" with getIsShallowCopy() == true and
 //     exactly 1 argument, a RefObj resolving to Variable "test_obj0" (the
 //     source handle being copied)
-//   - "test_obj0.test_method(9)": a MethodTaskCall statement "test_method"
+//   - "test_obj0.test_method(9)": a TaskCall statement "test_method"
 //     whose vpiPrefix is the receiver RefObj "test_obj0" (37.42 detail 2),
 //     resolving getTaskFunc() to the "test_method" Task, 1 argument Constant "9"
 //   - "$display(test_obj1.a)": a SysTaskCall whose RefObj resolves "a"
@@ -134,11 +134,10 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -146,6 +145,7 @@
 #include <hldb/sv_vpi_user.h>
 #include <hldb/sys_task_call.h>
 #include <hldb/task.h>
+#include <hldb/task_call.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -411,8 +411,8 @@ TEST_F(ClassShallowCopyTest, FirstStmtIsTestObj0New) {
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getName(), "test_obj0");
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj0());
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), "new");
   EXPECT_EQ(newCall->getArguments(), nullptr);
   EXPECT_FALSE(newCall->getIsShallowCopy()) << "a plain 'new' with no source handle is not a shallow copy";
@@ -477,7 +477,7 @@ TEST_F(ClassShallowCopyTest, ThirdStmtDisplaysTestObj0A) {
 // THE CRUX of this file: "new test_obj0" must be distinguishable, purely
 // statically, from both a plain "new" (stmt[0] above) and a plain handle
 // assignment (see the sibling 8.12--assignment file) via
-// MethodFuncCall::getIsShallowCopy() and the presence of the source
+// FuncCall::getIsShallowCopy() and the presence of the source
 // handle as an argument.
 TEST_F(ClassShallowCopyTest, FourthStmtIsTestObj1ShallowCopyOfTestObj0) {
   const hldb::Begin *const begin = getInitialBegin();
@@ -492,8 +492,8 @@ TEST_F(ClassShallowCopyTest, FourthStmtIsTestObj1ShallowCopyOfTestObj0) {
   EXPECT_EQ(lhs->getName(), "test_obj1");
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj1());
 
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new test_obj0' should still resolve to a MethodFuncCall 'new'";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new test_obj0' should still resolve to a FuncCall 'new'";
   EXPECT_EQ(newCall->getName(), "new");
   EXPECT_TRUE(newCall->getIsShallowCopy())
       << "8.12: 'new test_obj0' should be flagged as a shallow-copy construction (vpiIsShallowCopy)";
@@ -515,8 +515,8 @@ TEST_F(ClassShallowCopyTest, FifthStmtCallsTestObj0TestMethodWithNine) {
   const hldb::Begin *const begin = getInitialBegin();
   ASSERT_NE(begin, nullptr);
   ASSERT_GT(begin->getStmts()->size(), 4u);
-  const hldb::MethodTaskCall *const call = any_cast<hldb::MethodTaskCall>(begin->getStmts()->at(4));
-  ASSERT_NE(call, nullptr) << "stmt[4] should be a MethodTaskCall (test_obj0.test_method(9))";
+  const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(begin->getStmts()->at(4));
+  ASSERT_NE(call, nullptr) << "stmt[4] should be a TaskCall (test_obj0.test_method(9))";
   EXPECT_EQ(call->getName(), std::string_view("test_method"));
 
   // 37.42 detail 2: the receiver 'test_obj0' is the call's vpiPrefix.

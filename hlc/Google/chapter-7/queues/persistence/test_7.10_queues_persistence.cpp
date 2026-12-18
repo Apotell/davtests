@@ -60,14 +60,14 @@
 //     io decl is never a vpiActual; the ref-obj vpiExpr shape 37.13 gives
 //     a 'ref' argument is not modeled yet)
 //   - first initial process: Begin with 5 statements -- 3 "q.push_back(N)"
-//     MethodFuncCalls (1, 2, 3; vpiPrefix RefObj "q"), a $display with 3
+//     FuncCalls (1, 2, 3; vpiPrefix RefObj "q"), a $display with 3
 //     BitSelects (q[0], q[1], q[2]), and a TaskCall "fun" (a module task is
 //     not a method, 8.2) with 1 argument, BitSelect "q[1]" (prefix "q"
 //     resolved to Net "q") -- i.e. the queue element at index 1 is what
 //     gets passed by ref into "fun"
 //   - second initial process: Begin with 4 statements -- a DelayControl
 //     (#50) wrapping a $display(q[1]), "q.delete()" (WITH parens; a
-//     MethodFuncCall named "delete" taking no arguments, vpiPrefix RefObj
+//     FuncCall named "delete" taking no arguments, vpiPrefix RefObj
 //     "q" -- 37.42 detail 2), a bare
 //     DelayControl (#100) with no wrapped statement, and a final
 //     $display(q.size)
@@ -84,7 +84,7 @@
 // Parenthesis-less built-in method calls (IEEE 1800-2023 13.5.5, 7.12,
 // 7.10.2): a no-argument method such as "q.size" may be called without
 // parentheses. Such a call is modeled like the parenthesized form -- a
-// MethodFuncCall named after the method, with vpiIsProperty set, no
+// FuncCall named after the method, with vpiIsProperty set, no
 // arguments, and the receiver (RefObj "q") as its vpiPrefix (37.42
 // detail 2) -- and must not raise CompFailedToBind.
 
@@ -106,7 +106,6 @@
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/range.h>
@@ -379,8 +378,8 @@ TEST_F(QueuesPersistenceTest, FirstInitialPushBacksOneTwoThree) {
   const hldb::Begin *const begin = getInitialBegin(0);
   ASSERT_NE(begin, nullptr);
   for (uint32_t i = 0; i < 3u; ++i) {
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(i));
-    ASSERT_NE(call, nullptr) << "stmt[" << i << "] should be a MethodFuncCall (q.push_back(...))";
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(i));
+    ASSERT_NE(call, nullptr) << "stmt[" << i << "] should be a FuncCall (q.push_back(...))";
     const hldb::RefObj *const qRef = call->getPrefix<hldb::RefObj>();
     ASSERT_NE(qRef, nullptr);
     EXPECT_NE(qRef->getActual<hldb::Variable>(), nullptr);
@@ -479,14 +478,14 @@ TEST_F(QueuesPersistenceTest, SecondInitialFirstStmtIsDelayedDisplayOfQAtOne) {
 TEST_F(QueuesPersistenceTest, SecondInitialSecondStmtIsDeleteWithParensCorrectlyRecognized) {
   const hldb::Begin *const begin = getInitialBegin(1);
   ASSERT_NE(begin, nullptr);
-  const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(1));
-  ASSERT_NE(call, nullptr) << "'q.delete()' should be a MethodFuncCall";
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(1));
+  ASSERT_NE(call, nullptr) << "'q.delete()' should be a FuncCall";
   const hldb::RefObj *const qRef = call->getPrefix<hldb::RefObj>();
   ASSERT_NE(qRef, nullptr);
   EXPECT_NE(qRef->getActual<hldb::Variable>(), nullptr);
 
   // "q.delete()" WITH explicit (empty) parens IS correctly recognized as a
-  // MethodFuncCall -- unlike the parenthesis-less "q.size" case below. This
+  // FuncCall -- unlike the parenthesis-less "q.size" case below. This
   // is the working ground truth cited in the file-level comment above.
 
   EXPECT_EQ(call->getName(), std::string_view("delete"));
@@ -521,8 +520,8 @@ TEST_F(QueuesPersistenceTest, SecondInitialFourthStmtDisplaysSizeAssert) {
 
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  const hldb::MethodFuncCall *const sizeCall = arg1->getHighConn<hldb::MethodFuncCall>();
-  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a MethodFuncCall, not a plain RefObj";
+  const hldb::FuncCall *const sizeCall = arg1->getHighConn<hldb::FuncCall>();
+  ASSERT_NE(sizeCall, nullptr) << "'size' without parens should resolve to a FuncCall, not a plain RefObj";
   const hldb::RefObj *const qRef = sizeCall->getPrefix<hldb::RefObj>();
   ASSERT_NE(qRef, nullptr);
   EXPECT_NE(qRef->getActual<hldb::Variable>(), nullptr);

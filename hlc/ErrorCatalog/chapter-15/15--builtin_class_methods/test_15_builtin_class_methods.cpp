@@ -43,12 +43,12 @@
 #include <hldb/class_defn.h>
 #include <hldb/design.h>
 #include <hldb/expr.h>
-#include <hldb/method_func_call.h>
-#include <hldb/method_task_call.h>
+#include <hldb/func_call.h>
 #include <hldb/module.h>
 #include <hldb/named_event.h>
 #include <hldb/ref_obj.h>
 #include <hldb/subroutine_call.h>
+#include <hldb/task_call.h>
 #include <hldb/task_func.h>
 #include <hldb/tf_call.h>
 
@@ -64,8 +64,8 @@ class BuiltinClassMethodsTest : public Test {
  protected:
   // The receiver of a method call (IEEE 1800-2023 37.42 detail 2: vpiPrefix), or nullptr.
   static const hldb::Any *callPrefix(const hldb::Any *any) {
-    if (const hldb::MethodFuncCall *const mfc = any_cast<hldb::MethodFuncCall>(any)) return mfc->getPrefix();
-    if (const hldb::MethodTaskCall *const mtc = any_cast<hldb::MethodTaskCall>(any)) return mtc->getPrefix();
+    if (const hldb::FuncCall *const mfc = any_cast<hldb::FuncCall>(any)) return mfc->getPrefix();
+    if (const hldb::TaskCall *const mtc = any_cast<hldb::TaskCall>(any)) return mtc->getPrefix();
     if (const hldb::SubroutineCall *const sc = any_cast<hldb::SubroutineCall>(any)) return sc->getPrefix();
     return nullptr;
   }

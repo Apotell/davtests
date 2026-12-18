@@ -75,10 +75,10 @@
 #include <hldb/class_defn.h>
 #include <hldb/class_typespec.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/function_decl.h>
 #include <hldb/implements.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/process_stmt.h>
 #include <hldb/ref_obj.h>
@@ -176,7 +176,7 @@ class ImplementsMultipleTest : public Test {
     ASSERT_NE(begin, nullptr);
     ASSERT_NE(begin->getStmts(), nullptr);
     ASSERT_GT(begin->getStmts()->size(), index);
-    const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(begin->getStmts()->at(index));
+    const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(begin->getStmts()->at(index));
     ASSERT_NE(call, nullptr) << "statement " << (index + 1) << " is the method call 'obj." << name << "();'";
     EXPECT_EQ(call->getName(), name);
     const hldb::RefObj *const prefix = call->getPrefix<hldb::RefObj>();

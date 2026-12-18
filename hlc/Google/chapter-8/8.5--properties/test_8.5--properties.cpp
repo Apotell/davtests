@@ -51,7 +51,7 @@
 //   - the initial process' Begin block has exactly 3 statements:
 //     "test_obj = new", "test_obj.a = 12", and a $display
 //   - "test_obj = new": blocking Assignment, lhs RefObj "test_obj" resolved
-//     to the Variable, rhs MethodFuncCall "new" taking no arguments
+//     to the Variable, rhs FuncCall "new" taking no arguments
 //   - "test_obj.a = 12": blocking Assignment whose LHS is a RefObj (not a
 //     plain RefObj, since it addresses a property through a handle) with 2
 //     path elems (RefObj "test_obj" resolved to the Variable; RefObj "a"
@@ -100,9 +100,9 @@
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -278,11 +278,11 @@ TEST_F(ClassPropertiesTest, FirstStmtLhsIsTestObjHandle) {
   EXPECT_EQ(lhs->getActual<hldb::Variable>(), getVariableTestObj());
 }
 
-TEST_F(ClassPropertiesTest, FirstStmtRhsIsNewMethodFuncCall) {
+TEST_F(ClassPropertiesTest, FirstStmtRhsIsNewFuncCall) {
   const hldb::Assignment *const assign = getAssignmentStmt(0);
   ASSERT_NE(assign, nullptr);
-  const hldb::MethodFuncCall *const newCall = assign->getRhs<hldb::MethodFuncCall>();
-  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a MethodFuncCall";
+  const hldb::FuncCall *const newCall = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(newCall, nullptr) << "'new' should resolve to a FuncCall";
   EXPECT_EQ(newCall->getName(), "new");
   EXPECT_EQ(newCall->getArguments(), nullptr);
 }

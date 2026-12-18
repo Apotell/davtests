@@ -30,7 +30,7 @@
 //
 // Both are written without parentheses, which is the syntax Sec 16.13.6 shows
 // ("sequence_instance.sequence_method"). Per Sec 13.5.5 a method named without
-// parentheses is still a call: each is a MethodFuncCall with getIsProperty() set, and the
+// parentheses is still a call: each is a FuncCall with getIsProperty() set, and the
 // receiver is its vpiPrefix (Sec 37.42 detail 2).
 
 #include <hlc/Common/Session.h>
@@ -42,7 +42,7 @@
 #include <hldb/Utils.h>
 #include <hldb/class_defn.h>
 #include <hldb/design.h>
-#include <hldb/method_func_call.h>
+#include <hldb/func_call.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
 #include <hldb/sequence_decl.h>
@@ -61,16 +61,16 @@ class SequenceMethodsTest : public Test {
 
  protected:
   // Every call site is written "<receiver>.<method>" (no parentheses, 13.5.5), so each is a
-  // MethodFuncCall named after the bare method with getIsProperty() set. A call applied to
+  // FuncCall named after the bare method with getIsProperty() set. A call applied to
   // an object carries the receiver as its vpiPrefix (IEEE 1800-2023 37.42 detail 2); this
   // finds those by method and receiver name, regardless of the scope they sit in -- one is
   // inside a sequence, one in an always block, one in an initial. Inside a sequence
   // expression the receiver is written as a sequence instance, elsewhere as a plain name;
   // either way it is the same object, so both methods carry the same receiver shape.
-  std::vector<const hldb::MethodFuncCall *> findCalls(std::string_view receiver, std::string_view method) const {
-    std::vector<const hldb::MethodFuncCall *> found;
+  std::vector<const hldb::FuncCall *> findCalls(std::string_view receiver, std::string_view method) const {
+    std::vector<const hldb::FuncCall *> found;
     for (const hldb::Any *const any : m_session->getDatabase().getObjects()) {
-      const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(any);
+      const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(any);
       if ((call == nullptr) || (call->getName() != method) || (call->getParent() == nullptr)) continue;
       const hldb::Any *const prefix = call->getPrefix();
       if ((prefix != nullptr) && (prefix->getName() == receiver)) found.emplace_back(call);
@@ -80,7 +80,7 @@ class SequenceMethodsTest : public Test {
 
   // The class the resolved method is declared in. Sentinels are returned rather than
   // asserted so a failure names the stage that broke instead of just "not equal".
-  std::string_view ownerOf(const hldb::MethodFuncCall *call) const {
+  std::string_view ownerOf(const hldb::FuncCall *call) const {
     if (call == nullptr) return "<no call>";
 
     const hldb::TaskFunc *const tf = call->getTaskFunc();
@@ -93,7 +93,7 @@ class SequenceMethodsTest : public Test {
   // The sequence a method is applied to is a sequence instance (IEEE 1800-2023 16.13.6,
   // "sequence_instance.sequence_method"; 37.51). It is the call's vpiPrefix (37.42 detail 2), owned
   // by the call, and names the declaration of 's1'.
-  static void expectReceiverIsSequenceInstanceOfS1(const hldb::MethodFuncCall *call) {
+  static void expectReceiverIsSequenceInstanceOfS1(const hldb::FuncCall *call) {
     ASSERT_NE(call, nullptr);
     ASSERT_NE(call->getPrefix(), nullptr) << "the receiver should be the call's vpiPrefix (IEEE 1800-2023 37.42)";
     ASSERT_EQ(call->getPrefix()->getAnyType(), hldb::AnyType::SequenceInst)
@@ -122,7 +122,7 @@ TEST_F(SequenceMethodsTest, BothSequencesExist) {
 // matched -- only legal inside a sequence expression
 // ---------------------------------------------------------------------------
 TEST_F(SequenceMethodsTest, MatchedBindsToSequenceDecl) {
-  const std::vector<const hldb::MethodFuncCall *> calls = findCalls("s1", "matched");
+  const std::vector<const hldb::FuncCall *> calls = findCalls("s1", "matched");
   ASSERT_EQ(calls.size(), 1u) << "the fixture uses matched exactly once";
   EXPECT_TRUE(calls.front()->getIsProperty()) << "'s1.matched' is written without parentheses";
   EXPECT_EQ(ownerOf(calls.front()), std::string_view("SequenceDecl"))
@@ -132,7 +132,7 @@ TEST_F(SequenceMethodsTest, MatchedBindsToSequenceDecl) {
 // The same receiver shape as triggered: the sequence is the call's vpiPrefix (37.42 detail 2),
 // not the head of a path the call still sits in.
 TEST_F(SequenceMethodsTest, MatchedReceiverIsASequenceInstance) {
-  const std::vector<const hldb::MethodFuncCall *> calls = findCalls("s1", "matched");
+  const std::vector<const hldb::FuncCall *> calls = findCalls("s1", "matched");
   ASSERT_EQ(calls.size(), 1u);
   expectReceiverIsSequenceInstanceOfS1(calls.front());
   EXPECT_EQ(calls.front()->getParent<hldb::RefObj>(), nullptr) << "'s1.matched' should not remain a path";
@@ -142,9 +142,9 @@ TEST_F(SequenceMethodsTest, MatchedReceiverIsASequenceInstance) {
 // triggered -- legal in Boolean and wait contexts outside a sequence
 // ---------------------------------------------------------------------------
 TEST_F(SequenceMethodsTest, TriggeredBindsToSequenceDeclAtEverySite) {
-  const std::vector<const hldb::MethodFuncCall *> calls = findCalls("s1", "triggered");
+  const std::vector<const hldb::FuncCall *> calls = findCalls("s1", "triggered");
   ASSERT_EQ(calls.size(), 2u) << "the fixture uses triggered in a Boolean and in a wait";
-  for (const hldb::MethodFuncCall *const call : calls) {
+  for (const hldb::FuncCall *const call : calls) {
     EXPECT_TRUE(call->getIsProperty()) << "'s1.triggered' is written without parentheses";
     EXPECT_EQ(ownerOf(call), std::string_view("SequenceDecl"))
         << "sequence.triggered must bind (IEEE 1800-2023 Sec 16.13.6)";
@@ -154,16 +154,16 @@ TEST_F(SequenceMethodsTest, TriggeredBindsToSequenceDeclAtEverySite) {
 // The receiver is a sequence instance, not a variable with a typespec, so this is the check
 // that HLC resolves a receiver of that shape, at both triggered sites.
 TEST_F(SequenceMethodsTest, TriggeredReceiverIsASequenceInstance) {
-  const std::vector<const hldb::MethodFuncCall *> calls = findCalls("s1", "triggered");
+  const std::vector<const hldb::FuncCall *> calls = findCalls("s1", "triggered");
   ASSERT_EQ(calls.size(), 2u);
-  for (const hldb::MethodFuncCall *const call : calls) expectReceiverIsSequenceInstanceOfS1(call);
+  for (const hldb::FuncCall *const call : calls) expectReceiverIsSequenceInstanceOfS1(call);
 }
 
 // triggered is also a named-event method (Sec 15.5.3). The two share a name and are told
 // apart only by the receiver, so this pins down that a sequence receiver reaches the
 // sequence host rather than the event one.
 TEST_F(SequenceMethodsTest, TriggeredOnASequenceIsNotTheNamedEventMethod) {
-  const std::vector<const hldb::MethodFuncCall *> calls = findCalls("s1", "triggered");
+  const std::vector<const hldb::FuncCall *> calls = findCalls("s1", "triggered");
   ASSERT_FALSE(calls.empty());
   EXPECT_NE(ownerOf(calls.front()), std::string_view("EventTypespec"))
       << "a sequence receiver must not reach the Sec 15.5.3 named-event method";

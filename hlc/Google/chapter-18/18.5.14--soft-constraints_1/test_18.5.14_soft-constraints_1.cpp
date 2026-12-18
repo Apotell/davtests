@@ -105,9 +105,9 @@
 #include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
-#include <hldb/method_func_call.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -127,7 +127,7 @@
 
 namespace {
 struct CallSite {
-  const hldb::MethodFuncCall *m_call = nullptr;
+  const hldb::FuncCall *m_call = nullptr;
   // Receiver of the call -- its vpiPrefix (IEEE 1800-2023 37.42 detail 2) -- when that is a RefObj
   // ("x" in "x.method(...)"), else nullptr.
   const hldb::RefObj *m_owner = nullptr;
@@ -137,7 +137,7 @@ struct CallSite {
 // an object holds its receiver as vpiPrefix; calls inside that receiver ("a.f().g()") come first.
 void collectMethodCalls(const hldb::Any *node, std::string_view name, std::vector<CallSite> *out) {
   if (node == nullptr) return;
-  if (const hldb::MethodFuncCall *const call = any_cast<hldb::MethodFuncCall>(node)) {
+  if (const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(node)) {
     collectMethodCalls(call->getPrefix(), name, out);
     if (call->getName() == name) out->emplace_back(CallSite{call, any_cast<hldb::RefObj>(call->getPrefix())});
   } else if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(node)) {
