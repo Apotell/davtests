@@ -364,6 +364,7 @@ module r12b_m;
   wire r12b_nib_t r12b_tnib;        // legal - typedef of logic [3:0]
   wire logic [3:0] r12b_alog [2];   // legal - fixed-size array of logic [3:0]
   r12b_rnet r12b_rn;                // legal - user-defined nettype, rules of 6.6.7
+  wire logic r12b_clog [$clog2(8)]; // legal - fixed-size array, the size is a constant function call
 endmodule
 
 // An input port declared with only a data type is a net (23.2.2.3).

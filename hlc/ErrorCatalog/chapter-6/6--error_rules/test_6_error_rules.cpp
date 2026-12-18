@@ -18,8 +18,8 @@
 // error catalog (filtered set), rows 8-32.
 //
 // Scope: as with the Chapter 3 catalog tests (see test_3_error_rules.cpp),
-// this file asserts ONLY that the diagnostic each catalog row requires is
-// emitted. It makes no assertion about the shape of the compiled model.
+// this file mainly asserts that the diagnostic each catalog row requires is
+// emitted. Row 12 also checks that its legal declarations are built as nets.
 //
 // Fixtures (all four compiled in one run by 6--error_rules.hlc):
 //   6--error_rules.sv       rows 8-12, 14-17, 19-24, 26-32, and the nettype-as-data-type
@@ -57,6 +57,8 @@
 #include <hldb/design.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
+#include <hldb/typedef.h>
+#include <hldb/vpi_user.h>
 
 namespace hlc {
 
@@ -120,7 +122,7 @@ TEST_F(Chapter6ErrorRulesTest, Row11_InterconnectNetCannotBeAssignedOrRead) {
 TEST_F(Chapter6ErrorRulesTest, Row12_NetWithTwoStateOrRealDataTypeIsRejected) {
   // catalog row 12 | 6.7.1 | COMP
   // Both 'wire bit r12_b' and 'wire real r12_r' are rejected.
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12_r"), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12_r", 56, 13), nullptr)
       << "real is not a valid data type for a built-in-nettype net (IEEE 1800-2023 6.7.1)";
   // IEEE 1800-2023 6.7.1 (p.103): "A valid data type for a net shall be one of the following: a) A
   // 4-state integral type ... b) A fixed-size unpacked array or unpacked structure or union ...".
@@ -158,21 +160,40 @@ TEST_F(Chapter6ErrorRulesTest, Row12_InputPortWithOnlyADataTypeIsANetOfThatType)
   // catalog row 12 | 23.2.2.3, 6.7.1 | COMP
   // 23.2.2.3 (p.735): "For input and inout ports, the port shall default to a net of default net
   // type." 'input bit r12b_in' is therefore 'input wire bit r12b_in', and bit is 2-state.
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12b_in", 370, 30), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12b_in", 371, 30), nullptr)
       << "an input port declared as 'input bit' is a net of a 2-state type (IEEE 1800-2023 23.2.2.3, 6.7.1)";
+  // 'input chandle r16_h' (row 16) is likewise a net, and chandle is not a valid net data type.
+  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r16_h", 108, 28), nullptr)
+      << "an input port declared as 'input chandle' is a net of a non-integral type (IEEE 1800-2023 23.2.2.3, 6.7.1)";
 }
 
 TEST_F(Chapter6ErrorRulesTest, Row12_ValidNetDataTypesBuildNets) {
   // catalog row 12 | 6.7.1, 7.2.1, 7.3.1, 6.6.7 | COMP
   // The legal declarations of module r12b_m are nets: 4-state atoms, a packed struct or union with
   // a 4-state member, an unpacked struct of 4-state members, an enum with a logic base type, a
-  // typedef of logic [3:0], a fixed-size array of logic [3:0] and a net of a user-defined nettype.
+  // typedef of logic [3:0] and fixed-size arrays of logic (one sized by $clog2) are wire nets;
+  // r12b_rn is a net of the user-defined nettype r12b_rnet, whose data type real is allowed by 6.6.7.
   const hldb::Module *const m = hldb::findByDefName<hldb::Module>("r12b_m", m_design->getAllModules());
   ASSERT_NE(m, nullptr);
   for (const char *const name : {"r12b_integer", "r12b_time", "r12b_p4", "r12b_u4", "r12b_uok", "r12b_elog",
-                                 "r12b_tnib", "r12b_alog", "r12b_rn"}) {
-    EXPECT_NE(hldb::findByName<hldb::Net>(name, m->getNets()), nullptr) << name << " is not built as a net";
+                                 "r12b_tnib", "r12b_alog", "r12b_clog"}) {
+    const hldb::Net *const net = hldb::findByName<hldb::Net>(name, m->getNets());
+    ASSERT_NE(net, nullptr) << name << " is not built as a net";
+    EXPECT_EQ(net->getNetType(), vpiWire) << name;
   }
+  const hldb::Net *const rn = hldb::findByName<hldb::Net>("r12b_rn", m->getNets());
+  ASSERT_NE(rn, nullptr);
+  EXPECT_EQ(rn->getNetType(), vpiNettypeNet);
+  const hldb::Typedef *const nettype = hldb::getNettype(rn);
+  ASSERT_NE(nettype, nullptr);
+  EXPECT_EQ(nettype->getName(), std::string_view("r12b_rnet"));
+
+  // 23.2.2.3: 'input logic r12b_in_ok' is a wire net of a 4-state type.
+  const hldb::Module *const pm = hldb::findByDefName<hldb::Module>("r12b_port_m", m_design->getAllModules());
+  ASSERT_NE(pm, nullptr);
+  const hldb::Net *const in = hldb::findByName<hldb::Net>("r12b_in_ok", pm->getNets());
+  ASSERT_NE(in, nullptr);
+  EXPECT_EQ(in->getNetType(), vpiWire);
 }
 
 // --- row 13: bit-select of a vectored net (6.9.2) ---------------------------
