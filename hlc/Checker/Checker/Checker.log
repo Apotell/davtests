@@ -736,17 +736,17 @@ Design name:unnamed:
                             vpiFullName: assert_window1.p_window
                             vpiActual: IntTypespec
           vpiConcurrentAssertions (1 items):
-            Assert start:34:13 end:34:63:
+            Assert name:a_window start:34:13 end:34:63:
               vpiParent: CheckerDecl name:assert_window1
-              vpiLabel Identifier name:a_window start:34:3 end:34:11:
+              vpiName Identifier name:a_window start:34:3 end:34:11:
               vpiProperty PropertySpec start:34:30 end:34:38:
-                vpiParent: Assert
+                vpiParent: Assert name:a_window
                 vpiPropertyExpr PropertyInst name:p_window start:34:30 end:34:38:
                   vpiParent: PropertySpec
                   vpiName: p_window
                   vpiPropertyDecl: PropertyDecl name:p_window
               vpiElseStmt SysTaskCall name:$error start:34:45 end:34:62:
-                vpiParent: Assert
+                vpiParent: Assert name:a_window
                 vpiName Identifier name:$error start:34:45 end:34:51:
                 vpiTaskFunc: Task name:$error
                 vpiArgument (1 items):
@@ -755,7 +755,7 @@ Design name:unnamed:
                     vpiHighConn RefObj name:error_msg start:34:52 end:34:61:
                       vpiParent: NamedArgument
                       vpiName: error_msg
-                      vpiFullName: assert_window1.error_msg
+                      vpiFullName: assert_window1.a_window.error_msg
                       vpiActual: CheckerPort name:error_msg
           vpiVariable (2 items):
             Variable name:window start:16:7 end:16:13:
@@ -1065,11 +1065,11 @@ Design name:unnamed:
                     vpiName Identifier name:cover_b start:36:46 end:36:53:
                     vpiFullName: assert_window1.cover_b
                     vpiConcurrentAssertions (2 items):
-                      Cover start:37:24 end:37:96:
+                      Cover name:cover_window_open start:37:24 end:37:96:
                         vpiParent: GenBlock name:cover_b
-                        vpiLabel Identifier name:cover_window_open start:37:5 end:37:22:
+                        vpiName Identifier name:cover_window_open start:37:5 end:37:22:
                         vpiStmt SysTaskCall name:$display start:37:64 end:37:95:
-                          vpiParent: Cover
+                          vpiParent: Cover name:cover_window_open
                           vpiName Identifier name:$display start:37:64 end:37:72:
                           vpiTaskFunc: Task name:$display
                           vpiArgument (1 items):
@@ -1083,10 +1083,10 @@ Design name:unnamed:
                                 vpiValue: window_open covered
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
-                                  vpiFullName: assert_window1.cover_b
+                                  vpiFullName: assert_window1.cover_b.cover_window_open
                                   vpiActual: StringTypespec
                         vpiProperty PropertySpec start:37:40 end:37:62:
-                          vpiParent: Cover
+                          vpiParent: Cover name:cover_window_open
                           vpiPropertyExpr Operation start:37:40 end:37:62:
                             vpiParent: PropertySpec
                             vpiOpType: logical and (26)
@@ -1094,7 +1094,7 @@ Design name:unnamed:
                               RefObj name:start_event start:37:40 end:37:51:
                                 vpiParent: Operation
                                 vpiName: start_event
-                                vpiFullName: assert_window1.cover_b.start_event
+                                vpiFullName: assert_window1.cover_b.cover_window_open.start_event
                                 vpiActual: CheckerPort name:start_event
                               Operation start:37:55 end:37:62:
                                 vpiParent: Operation
@@ -1103,13 +1103,13 @@ Design name:unnamed:
                                   RefObj name:window start:37:56 end:37:62:
                                     vpiParent: Operation
                                     vpiName: window
-                                    vpiFullName: assert_window1.cover_b.window
+                                    vpiFullName: assert_window1.cover_b.cover_window_open.window
                                     vpiActual: Variable name:window
-                      Cover start:39:19 end:43:36:
+                      Cover name:cover_window start:39:19 end:43:36:
                         vpiParent: GenBlock name:cover_b
-                        vpiLabel Identifier name:cover_window start:39:5 end:39:17:
+                        vpiName Identifier name:cover_window start:39:5 end:39:17:
                         vpiStmt SysTaskCall name:$display start:43:9 end:43:35:
-                          vpiParent: Cover
+                          vpiParent: Cover name:cover_window
                           vpiName Identifier name:$display start:43:9 end:43:17:
                           vpiTaskFunc: Task name:$display
                           vpiArgument (1 items):
@@ -1123,10 +1123,10 @@ Design name:unnamed:
                                 vpiValue: window covered
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
-                                  vpiFullName: assert_window1.cover_b
+                                  vpiFullName: assert_window1.cover_b.cover_window
                                   vpiActual: StringTypespec
                         vpiProperty PropertySpec start:40:7 end:42:30:
-                          vpiParent: Cover
+                          vpiParent: Cover name:cover_window
                           vpiPropertyExpr Operation start:40:7 end:42:30:
                             vpiParent: PropertySpec
                             vpiOpType: binary cycle delay (71)
@@ -1142,7 +1142,7 @@ Design name:unnamed:
                                       RefObj name:start_event start:40:7 end:40:18:
                                         vpiParent: Operation
                                         vpiName: start_event
-                                        vpiFullName: assert_window1.cover_b.start_event
+                                        vpiFullName: assert_window1.cover_b.cover_window.start_event
                                         vpiActual: CheckerPort name:start_event
                                       Operation start:40:22 end:40:29:
                                         vpiParent: Operation
@@ -1151,7 +1151,7 @@ Design name:unnamed:
                                           RefObj name:window start:40:23 end:40:29:
                                             vpiParent: Operation
                                             vpiName: window
-                                            vpiFullName: assert_window1.cover_b.window
+                                            vpiFullName: assert_window1.cover_b.cover_window.window
                                             vpiActual: Variable name:window
                                   Operation start:41:11 end:41:37:
                                     vpiParent: Operation
@@ -1168,12 +1168,12 @@ Design name:unnamed:
                                               RefObj name:end_event start:41:13 end:41:22:
                                                 vpiParent: Operation
                                                 vpiName: end_event
-                                                vpiFullName: assert_window1.cover_b.end_event
+                                                vpiFullName: assert_window1.cover_b.cover_window.end_event
                                                 vpiActual: CheckerPort name:end_event
                                           RefObj name:window start:41:26 end:41:32:
                                             vpiParent: Operation
                                             vpiName: window
-                                            vpiFullName: assert_window1.cover_b.window
+                                            vpiFullName: assert_window1.cover_b.cover_window.window
                                             vpiActual: Variable name:window
                                       Constant:
                                         vpiParent: Operation
@@ -1182,7 +1182,7 @@ Design name:unnamed:
                                         vpiValue: 0
                                         vpiTypespec RefTypespec:
                                           vpiParent: Constant
-                                          vpiFullName: assert_window1.cover_b
+                                          vpiFullName: assert_window1.cover_b.cover_window
                                           vpiActual: IntTypespec
                                       Constant:
                                         vpiParent: Operation
@@ -1191,7 +1191,7 @@ Design name:unnamed:
                                         vpiValue: "$"
                                         vpiTypespec RefTypespec:
                                           vpiParent: Constant
-                                          vpiFullName: assert_window1.cover_b
+                                          vpiFullName: assert_window1.cover_b.cover_window
                                           vpiActual: StringTypespec
                                   Constant start:41:9 end:41:10:
                                     vpiParent: Operation
@@ -1201,7 +1201,7 @@ Design name:unnamed:
                                     vpiValue: 1
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
-                                      vpiFullName: assert_window1.cover_b
+                                      vpiFullName: assert_window1.cover_b.cover_window
                                       vpiActual: IntTypespec
                               Operation start:42:11 end:42:30:
                                 vpiParent: Operation
@@ -1210,12 +1210,12 @@ Design name:unnamed:
                                   RefObj name:end_event start:42:11 end:42:20:
                                     vpiParent: Operation
                                     vpiName: end_event
-                                    vpiFullName: assert_window1.cover_b.end_event
+                                    vpiFullName: assert_window1.cover_b.cover_window.end_event
                                     vpiActual: CheckerPort name:end_event
                                   RefObj name:window start:42:24 end:42:30:
                                     vpiParent: Operation
                                     vpiName: window
-                                    vpiFullName: assert_window1.cover_b.window
+                                    vpiFullName: assert_window1.cover_b.cover_window.window
                                     vpiActual: Variable name:window
                               Constant start:42:9 end:42:10:
                                 vpiParent: Operation
@@ -1225,7 +1225,7 @@ Design name:unnamed:
                                 vpiValue: 1
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
-                                  vpiFullName: assert_window1.cover_b
+                                  vpiFullName: assert_window1.cover_b.cover_window
                                   vpiActual: IntTypespec
                     vpiEndLabel Identifier name:cover_b start:44:12 end:44:19:
           vpiDefaultDisableIff RefObj name:reset start:15:23 end:15:28:
@@ -1272,12 +1272,12 @@ Design name:unnamed:
                           vpiFullName: op_test.op_accept.vld_2
                           vpiActual: CheckerPort name:vld_2
                       vpiMatchItem (1 items):
-                        MethodFuncCall name:sample start:59:38 end:59:54:
+                        FuncCall name:sample start:59:38 end:59:54:
                           vpiParent: Operation
                           vpiName Identifier name:sample start:59:46 end:59:52:
                           vpiTaskFunc: Function name:sample
                           vpiPrefix RefObj name:cg_op_1 start:59:38 end:59:45:
-                            vpiParent: MethodFuncCall name:sample
+                            vpiParent: FuncCall name:sample
                             vpiName: cg_op_1
                             vpiFullName: op_test.op_accept.cg_op_1
                             vpiActual: Variable name:cg_op_1
@@ -1341,7 +1341,7 @@ Design name:unnamed:
               vpiFullName: op_test.cg_op_1
               vpiRandType: (1)
               vpiVisibility: public (1)
-              vpiExpr MethodFuncCall name:new start:57:19 end:57:24:
+              vpiExpr FuncCall name:new start:57:19 end:57:24:
                 vpiParent: Variable name:cg_op_1
                 vpiName Identifier name:new:
               vpiTypespec RefTypespec name:cg_op start:57:3 end:57:8:

@@ -1716,12 +1716,12 @@ Design name:unnamed:
                     vpiParent: Constant
                     vpiFullName: Test
                     vpiActual: IntTypespec
-        Cover start:54:6 end:54:72:
+        Cover name:cyc_eq_5 start:54:6 end:54:72:
           vpiParent: Module name:Test
-          vpiLabel Identifier name:cyc_eq_5 start:53:4 end:53:12:
+          vpiName Identifier name:cyc_eq_5 start:53:4 end:53:12:
           vpiClockingEvent: Operation
           vpiStmt SysTaskCall name:$display start:54:45 end:54:71:
-            vpiParent: Cover
+            vpiParent: Cover name:cyc_eq_5
             vpiName Identifier name:$display start:54:45 end:54:53:
             vpiArgument (1 items):
               NamedArgument start:54:54 end:54:70:
@@ -1734,10 +1734,10 @@ Design name:unnamed:
                   vpiValue: "*COVER: Cyc==5"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: Test
+                    vpiFullName: Test.cyc_eq_5
                     vpiActual: StringTypespec
           vpiProperty PropertySpec start:54:22 end:54:43:
-            vpiParent: Cover
+            vpiParent: Cover name:cyc_eq_5
             vpiClockingEvent Operation start:54:24 end:54:35:
               vpiParent: PropertySpec
               vpiOpType: posedge (39)
@@ -1745,7 +1745,7 @@ Design name:unnamed:
                 RefObj name:clk start:54:32 end:54:35:
                   vpiParent: Operation
                   vpiName: clk
-                  vpiFullName: Test.clk
+                  vpiFullName: Test.cyc_eq_5.clk
                   vpiActual: Net name:clk
             vpiPropertyExpr Operation start:54:37 end:54:43:
               vpiParent: PropertySpec
@@ -1754,7 +1754,7 @@ Design name:unnamed:
                 RefObj name:cyc start:54:37 end:54:40:
                   vpiParent: Operation
                   vpiName: cyc
-                  vpiFullName: Test.cyc
+                  vpiFullName: Test.cyc_eq_5.cyc
                   vpiActual: Net name:cyc
                 Constant start:54:42 end:54:43:
                   vpiParent: Operation
@@ -1764,7 +1764,7 @@ Design name:unnamed:
                   vpiValue: 5
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: Test
+                    vpiFullName: Test.cyc_eq_5
                     vpiActual: IntTypespec
         Cover start:58:4 end:58:55:
           vpiParent: Module name:Test
@@ -2068,21 +2068,22 @@ Design name:unnamed:
                   vpiFullName: Test.reset
                   vpiActual: IntTypespec
       vpiAssertion (1 items):
-        ImmediateAssert start:68:18 end:68:32:
+        ImmediateAssert name:labeled_imas start:68:18 end:68:32:
           vpiParent: Module name:Test
+          vpiName Identifier name:labeled_imas start:68:4 end:68:16:
           vpiIsDeferred: true
           vpiExpr Constant start:68:29 end:68:30:
-            vpiParent: ImmediateAssert
+            vpiParent: ImmediateAssert name:labeled_imas
             vpiConstType: int (7)
             vpiSize: 32
             vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
-              vpiFullName: Test
+              vpiFullName: Test.labeled_imas
               vpiActual: IntTypespec
           vpiStmt NullStmt:
-            vpiParent: ImmediateAssert
+            vpiParent: ImmediateAssert name:labeled_imas
       vpiUnit: Unit
       vpiDefaultClocking ClockingBlock start:57:4 end:57:48:
         vpiParent: Module name:Test
@@ -2328,18 +2329,18 @@ Design name:unnamed:
                 vpiName Identifier name:cycval start:80:9 end:80:15:
                 vpiFullName: Test.cycval
                 vpiConcurrentAssertions (1 items):
-                  Cover start:81:17 end:81:35:
+                  Cover name:CycCover_i start:81:17 end:81:35:
                     vpiParent: GenBlock name:cycval
-                    vpiLabel Identifier name:CycCover_i start:81:5 end:81:15:
+                    vpiName Identifier name:CycCover_i start:81:5 end:81:15:
                     vpiClockingEvent: Operation
                     vpiStmt NullStmt:
-                      vpiParent: Cover
+                      vpiParent: Cover name:CycCover_i
                     vpiProperty PropertySpec start:75:37 end:75:80:
-                      vpiParent: Cover
+                      vpiParent: Cover name:CycCover_i
                       vpiDisableCondition RefObj name:reset start:75:65 end:75:70:
                         vpiParent: PropertySpec
                         vpiName: reset
-                        vpiFullName: Test.cycval.reset
+                        vpiFullName: Test.cycval.CycCover_i.reset
                         vpiActual: Net name:reset
                       vpiClockingEvent Operation start:75:39 end:75:50:
                         vpiParent: PropertySpec
@@ -2348,22 +2349,22 @@ Design name:unnamed:
                           RefObj name:clk start:75:47 end:75:50:
                             vpiParent: Operation
                             vpiName: clk
-                            vpiFullName: Test.cycval.clk
+                            vpiFullName: Test.cycval.CycCover_i.clk
                             vpiActual: Net name:clk
                       vpiPropertyExpr BitSelect name:cyc[i] start:75:73 end:75:79:
                         vpiParent: PropertySpec
                         vpiName: cyc[i]
-                        vpiFullName: Test.cycval.cyc[i]
+                        vpiFullName: Test.cycval.CycCover_i.cyc[i]
                         vpiConstantSelect: true
                         vpiPrefix RefObj name:cyc start:75:73 end:75:76:
                           vpiParent: BitSelect name:cyc[i]
                           vpiName: cyc
-                          vpiFullName: Test.cycval.cyc
+                          vpiFullName: Test.cycval.CycCover_i.cyc
                           vpiActual: Net name:cyc
                         vpiIndex RefObj name:i start:75:77 end:75:78:
                           vpiParent: BitSelect name:cyc[i]
                           vpiName: i
-                          vpiFullName: Test.cycval.i
+                          vpiFullName: Test.cycval.CycCover_i.i
                           vpiActual: GenVar name:i
       vpiGenVar (1 items):
         GenVar name:i start:77:11 end:77:12:
@@ -2409,25 +2410,25 @@ Environment:
 mounts-filepath: ${HLC_DIR}/regression/Verilator/t_assert_cover/mounts.json
 
 
-{'result': {'coverage': 99.12,
+{'result': {'coverage': 99.93,
             'error_count': 0,
             'file_count': 1,
-            'files': {'$Output/lib/work/t_assert_cover.v': {'post_len': 13,
+            'files': {'$Output/lib/work/t_assert_cover.v': {'post_len': 1,
                                                             'pre_len': 1478}},
-            'post_len': 13,
+            'post_len': 1,
             'pre_len': 1478,
             'test_name': 'Verilator/t_assert_cover'}}
 
 +-----------------------------------+----------+-----------+
 | INPUT                             |   PRELEN |   POSTLEN |
 +===================================+==========+===========+
-| $Output/lib/work/t_assert_cover.v |     1478 |        13 |
+| $Output/lib/work/t_assert_cover.v |     1478 |         1 |
 +===================================+==========+===========+
-|                                   |     1478 |        13 |
+|                                   |     1478 |         1 |
 +-----------------------------------+----------+-----------+
 
 [   ERROR] : 0
-[COVERAGE] : 99.12
+[COVERAGE] : 99.93
 
 
 #**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
@@ -2438,7 +2439,7 @@ COMMAND: ${HLC_DIR}/regression/Verilator/t_assert_cover/design.hldb ${HLC_DIR}/r
 Name                            Before   After   Added   Removed
 ----------------------------------------------------------------
 ----------------------------------------------------------------
-Others                             367     367       0         0
+Others                             368     368       0         0
 ----------------------------------------------------------------
-                                   367     367       0         0
+                                   368     368       0         0
 ===================== END REDUCTION RESULT =====================
