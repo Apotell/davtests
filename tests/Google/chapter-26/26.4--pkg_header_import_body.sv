@@ -27,7 +27,7 @@ package p;
   endfunction
 endpackage
 
-module m import p::*; (input int a);
+module m import p::*; (input var int a);
   int y = K;
   int z = twice(a);
 endmodule

@@ -15,7 +15,7 @@
 */
 
 // IEEE 1800-2023 Sec 16.8.2: local variable formal arguments of a sequence.
-module m(input logic clk, input logic x, input int data);
+module m(input logic clk, input logic x, input var int data);
   sequence s(local inout int a, b, int c);
     (x, a = a + 1) ##1 (x, b = b + c);
   endsequence

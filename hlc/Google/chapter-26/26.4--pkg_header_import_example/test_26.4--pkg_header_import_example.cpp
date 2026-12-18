@@ -18,11 +18,14 @@
 // program header are visible throughout the module, interface, or program, including in parameter
 // and port declarations." The example of the standard: module M imports A::instruction_t and B::*
 // in its header (line 34); port a (line 37) is of type A::instruction_t and port OK (line 39) of
-// type B::boolean_t.
+// type B::boolean_t. Port a has no net or variable keyword, so it defaults to a net (Sec 23.2.2.3), and a
+// net of an unpacked structure whose members are bit is not a valid net data type (Sec 6.7.1); that is the
+// only error the example gets.
 // Source: tests/Google/chapter-26/26.4--pkg_header_import_example.sv
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -99,12 +102,16 @@ TEST_F(PkgHeaderImportExampleTest, PortOKIsBooleanT) {
   ExpectTypedef(hldb::findByName<hldb::Port>("OK", scope->getPorts()), "B", "boolean_t", "port OK");
 }
 
-TEST_F(PkgHeaderImportExampleTest, NoErrors) {
+TEST_F(PkgHeaderImportExampleTest, ImportedTypeOfPortAIsNotAValidNetDataType) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0);
+  // Sec 23.2.2.3: "For input and inout ports, the port shall default to a net of default net type." Sec 6.7.1:
+  // a net data type is a 4-state integral type or a fixed-size unpacked structure whose members are valid;
+  // instruction_t has bit members, a 2-state type.
+  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "a", 37, 24), nullptr)
+      << "'input instruction_t a' is a net of a structure with 2-state members";
 }
 
 }  // namespace hlc
