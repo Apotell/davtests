@@ -38,3 +38,19 @@ interface class Q #(type T = IA) extends T;
 endclass
 class R #(type T = Base) extends T;
 endclass
+
+// Sec 8.26.4: "An interface class shall be declared before it is implemented or extended"; a forward
+// typedef before the use does not declare it.
+typedef interface class IFwd;
+class ImplFwd implements IFwd;
+endclass
+interface class IFwdB extends IFwd;
+endclass
+interface class IFwd;
+endclass
+// Legal: the definition comes first, and a forward typedef after it changes nothing (Sec 6.18).
+interface class ILater;
+endclass
+typedef interface class ILater;
+class ImplLater implements ILater;
+endclass

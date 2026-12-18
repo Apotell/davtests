@@ -92,10 +92,8 @@ class IllegalForwardDefImplementsTest : public Test {
 };
 
 TEST_F(IllegalForwardDefImplementsTest, ReportsImplementingForwardTypedef) {
-  GTEST_SKIP() << "HLC accepts 'typedef interface class ihello; class Hello implements ihello; ... endclass "
-                  "interface class ihello; ... endclass' without diagnosing the implements clause; should "
-                  "report an illegal inheritance from ihello per IEEE 1800-2023 Sec 8.26.4 (a class shall not "
-                  "implement a forward typedef for an interface class). Fix pending.";
+  // IEEE 1800-2023 Sec 8.26.4: "A class shall not implement a forward typedef for an interface class." ihello
+  // is defined only after Hello.
   EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "ihello", 20, 25), nullptr)
       << "Sec 8.26.4: 'class Hello implements ihello;' implements a forward typedef of an interface class";
 }

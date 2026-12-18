@@ -17,10 +17,21 @@
 // IEEE 1800-2023 Sec 8.26 and A.1.2: a class extends a class and implements interface classes; an
 // interface class extends interface classes only. Sec 8.26.4: "A class shall not implement a type
 // parameter, nor shall an interface class extend a type parameter." IB, Good and R are legal.
+// Sec 8.26.4 also: "An interface class shall be declared before it is implemented or extended": ImplFwd and
+// IFwdB name IFwd when only its forward typedef precedes them. ImplLater is legal: ILater is defined first.
 // Arguments: illegal_inheritance.hlc
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+
+#include <hldb/Utils.h>
+#include <hldb/class_defn.h>
+#include <hldb/class_typespec.h>
+#include <hldb/implements.h>
+#include <hldb/ref_typespec.h>
+#include <hldb/unit.h>
+
+#include <string_view>
 
 #include <gtest/gtest.h>
 
@@ -55,6 +66,32 @@ TEST_F(IllegalInheritanceTest, ReportsClassImplementingTypeParameter) {
 TEST_F(IllegalInheritanceTest, ReportsInterfaceClassExtendingTypeParameter) {
   EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "T", 37, 42), nullptr)
       << "an interface class extends its type parameter T (Sec 8.26.4)";
+}
+
+TEST_F(IllegalInheritanceTest, ReportsClassImplementingForwardTypedef) {
+  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "IFwd", 45, 26), nullptr)
+      << "a class implements IFwd before its definition, after only its forward typedef (Sec 8.26.4)";
+}
+
+TEST_F(IllegalInheritanceTest, ReportsInterfaceClassExtendingForwardTypedef) {
+  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "IFwd", 47, 31), nullptr)
+      << "an interface class extends IFwd before its definition, after only its forward typedef (Sec 8.26.4)";
+}
+
+TEST_F(IllegalInheritanceTest, ImplementsInterfaceClassDefinedBefore) {
+  // ILater is defined before ImplLater implements it; the forward typedef between them changes nothing
+  // (Sec 6.18), so the implements list names the interface class itself.
+  const hldb::ClassDefn *const impl = hldb::findByDefName<hldb::ClassDefn>("ImplLater", m_unit->getClassDefns());
+  ASSERT_NE(impl, nullptr);
+  const hldb::Implements *const implements = impl->getImplements();
+  ASSERT_NE(implements, nullptr);
+  ASSERT_NE(implements->getClassTypespecs(), nullptr);
+  ASSERT_EQ(implements->getClassTypespecs()->size(), 1u);
+  const hldb::ClassTypespec *const ts = hldb::getTypespec<hldb::ClassTypespec>(implements->getClassTypespecs()->front());
+  ASSERT_NE(ts, nullptr) << "ILater resolves to a class type";
+  ASSERT_NE(ts->getClassDefn(), nullptr);
+  EXPECT_EQ(ts->getClassDefn()->getDefName(), std::string_view("ILater"));
+  EXPECT_TRUE(ts->getClassDefn()->getIsInterfaceClass());
 }
 
 }  // namespace hlc
