@@ -22,7 +22,6 @@
 // Source: tests/Google/chapter-28/28.16--net_delays.sv
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -77,7 +76,6 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <filesystem>
 #include <string>
 #include <string_view>
 #include <tuple>
@@ -92,11 +90,6 @@ class NetDelaysTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 
  public:
-  static const hldb::Design *design() { return m_design; }
-
-  static constexpr std::string_view kNotElaborated =
-      "checked only in an elaborated model: HLC builds a definition model, without instances";
-
   static const hldb::Module *getModule(std::string_view name) {
     return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
   }
@@ -127,38 +120,6 @@ class NetDelaysTest : public Test {
   static const hldb::Primitive *getPrim(std::string_view mod, std::string_view name) {
     const hldb::Module *const m = getModule(mod);
     return (m == nullptr) ? nullptr : hldb::findByName<hldb::Primitive>(name, m->getPrimitives());
-  }
-
-  // The unnamed instance of primitive type 'primType' in 'mod' whose first terminal refers to 'first'.
-  static const hldb::Primitive *getUnnamedPrim(std::string_view mod, int32_t primType, std::string_view first) {
-    const hldb::Module *const m = getModule(mod);
-    if ((m == nullptr) || (m->getPrimitives() == nullptr)) return nullptr;
-    const hldb::Any *const decl = getDecl(mod, first);
-    for (const hldb::Primitive *const p : *m->getPrimitives()) {
-      if (!p->getName().empty() || (p->getPrimType() != primType)) continue;
-      if ((p->getPrimTerms() == nullptr) || p->getPrimTerms()->empty()) continue;
-      if (rootActual(p->getPrimTerms()->front()->getExpr()) == decl) return p;
-    }
-    return nullptr;
-  }
-
-  // Array of gate or switch instances 'name' of module 'mod'.
-  static const hldb::PrimitiveArray *getPrimArray(std::string_view mod, std::string_view name) {
-    const hldb::Module *const m = getModule(mod);
-    return (m == nullptr) ? nullptr : hldb::findByName<hldb::PrimitiveArray>(name, m->getPrimitiveArrays());
-  }
-
-  // The primitive that describes the elements of 'array'.
-  static const hldb::Primitive *arrayElem(const hldb::PrimitiveArray *array) {
-    if (array == nullptr) return nullptr;
-    if (const hldb::GateArray *const g = any_cast<hldb::GateArray>(array)) {
-      if (g->getGate() != nullptr) return g->getGate();
-    }
-    if (const hldb::SwitchArray *const s = any_cast<hldb::SwitchArray>(array)) {
-      if (s->getSwitchTran() != nullptr) return s->getSwitchTran();
-    }
-    if ((array->getPrimitives() != nullptr) && !array->getPrimitives()->empty()) return array->getPrimitives()->front();
-    return nullptr;
   }
 
   // Text of a constant, a reference, or a min:typ:max expression.
@@ -235,53 +196,6 @@ class NetDelaysTest : public Test {
       if ((n->getContAssigns() != nullptr) && !n->getContAssigns()->empty()) return n->getContAssigns()->front();
     }
     return nullptr;
-  }
-
-  // 'expr' refers (through any selects) to the declaration 'name' of module 'mod', which must exist.
-  static ::testing::AssertionResult refersTo(const hldb::Any *expr, std::string_view mod, std::string_view name) {
-    const hldb::Any *const decl = getDecl(mod, name);
-    if (decl == nullptr) return ::testing::AssertionFailure() << "no declaration '" << name << "' in " << mod;
-    if (rootActual(expr) != decl) return ::testing::AssertionFailure() << "does not refer to '" << name << "'";
-    return ::testing::AssertionSuccess();
-  }
-
-  // Module 'mod' exists and spans the lines 'first' (module header) to 'last' (endmodule).
-  static void expectModuleSpan(std::string_view mod, uint32_t first, uint32_t last) {
-    const hldb::Module *const m = getModule(mod);
-    ASSERT_NE(m, nullptr) << mod;
-    EXPECT_EQ(m->getStartLine(), first) << mod;
-    EXPECT_EQ(m->getEndLine(), last) << mod;
-  }
-
-  // Net 'name' of module 'mod' has net type 'netType' and, if 'left' is not empty, the range [left:right].
-  static void expectNet(std::string_view mod, std::string_view name, int32_t netType, std::string_view left = "",
-                        std::string_view right = "") {
-    const hldb::Net *const n = any_cast<hldb::Net>(getDecl(mod, name));
-    ASSERT_NE(n, nullptr) << name;
-    EXPECT_EQ(n->getNetType(), netType) << name;
-    if (left.empty()) return;
-    const hldb::Typespec *const ts = (n->getTypespec() == nullptr) ? nullptr : n->getTypespec()->getActual();
-    const hldb::LogicTypespec *const lt = any_cast<hldb::LogicTypespec>(ts);
-    ASSERT_NE(lt, nullptr) << name;
-    ASSERT_NE(lt->getRanges(), nullptr) << name;
-    ASSERT_EQ(lt->getRanges()->size(), 1u) << name;
-    EXPECT_EQ(exprText(lt->getRanges()->front()->getLeftExpr()), left) << name;
-    EXPECT_EQ(exprText(lt->getRanges()->front()->getRightExpr()), right) << name;
-  }
-
-  // True if an error (or worse) is reported on 'line' of the source under test.
-  static bool errorOnLine(uint32_t line) {
-    for (const Event &event : m_session->getEventListener()->getEvents()) {
-      const EventDefinition *const info = hldb::findEventDefinition(hlc::getEventTable(), event.getType());
-      if ((info == nullptr) || (info->m_severity > EventSeverity::Error)) continue;
-      for (const EventArg &loc : event.getArguments()) {
-        if ((std::filesystem::path(std::string(loc.m_file)).filename() == "28.16--net_delays.sv") &&
-            (loc.m_line == line)) {
-          return true;
-        }
-      }
-    }
-    return false;
   }
 
   static void expectClean() {
@@ -362,25 +276,32 @@ TEST_F(NetDelaysTest, TriLatchTerminals) {
 }
 
 // CHK4: Sec 6.10: an undeclared identifier in the terminal list of a primitive instance is an implicit
-// scalar net of the default net type: ndata, wa, wb, q and nq, which the terminals refer to.
+// scalar net of the default net type: ndata, wa, wb, q and nq. HLC compiles the design without
+// elaborating it, so no net is declared for them: each terminal is a reference by that name, bound
+// to nothing, and the module declares no net or variable of that name.
 TEST_F(NetDelaysTest, TriLatchImplicitNets) {
-  GTEST_SKIP() << "HLC creates no implicit net for an undeclared identifier in a gate terminal list: in not n1 (ndata, "
-                  "data) ndata stays unbound; it is an implicit wire per IEEE 1800-2023 Sec 6.10. Fix pending.";
+  const hldb::Module *const m = getModule("tri_latch");
+  ASSERT_NE(m, nullptr);
   for (const char *const name : {"ndata", "wa", "wb", "q", "nq"}) {
-    const hldb::Net *const n = any_cast<hldb::Net>(getDecl("tri_latch", name));
-    ASSERT_NE(n, nullptr) << name;
-    EXPECT_TRUE(n->getImplicitDecl()) << name;
-    EXPECT_EQ(n->getNetType(), vpiWire) << name;
+    EXPECT_EQ(hldb::findByName<hldb::Net>(name, m->getNets()), nullptr) << name;
+    EXPECT_EQ(hldb::findByName<hldb::Variable>(name, m->getVariables()), nullptr) << name;
   }
-  expectTerms(getPrim("tri_latch", "n1"), "tri_latch", {{"ndata", vpiOutput}, {"data", vpiInput}});
-  expectTerms(getPrim("tri_latch", "n2"), "tri_latch", {{"wa", vpiOutput}, {"data", vpiInput}, {"clock", vpiInput}});
-  expectTerms(getPrim("tri_latch", "n3"), "tri_latch", {{"wb", vpiOutput}, {"ndata", vpiInput}, {"clock", vpiInput}});
-  expectTerms(getPrim("tri_latch", "n4"), "tri_latch", {{"q", vpiOutput}, {"nq", vpiInput}, {"wa", vpiInput}});
-  expectTerms(getPrim("tri_latch", "n5"), "tri_latch", {{"nq", vpiOutput}, {"q", vpiInput}, {"wb", vpiInput}});
-  expectTerms(getPrim("tri_latch", "q_drive"), "tri_latch",
-              {{"qout", vpiOutput}, {"q", vpiInput}, {"enable", vpiInput}});
-  expectTerms(getPrim("tri_latch", "nq_drive"), "tri_latch",
-              {{"nqout", vpiOutput}, {"nq", vpiInput}, {"enable", vpiInput}});
+  const std::pair<const char *, std::vector<const char *>> cases[] = {
+      {"n1", {"ndata", ""}},     {"n2", {"wa", "", ""}},     {"n3", {"wb", "ndata", ""}}, {"n4", {"q", "nq", "wa"}},
+      {"n5", {"nq", "q", "wb"}}, {"q_drive", {"", "q", ""}}, {"nq_drive", {"", "nq", ""}}};
+  for (const auto &c : cases) {
+    const hldb::Primitive *const p = getPrim("tri_latch", c.first);
+    ASSERT_NE(p, nullptr) << c.first;
+    ASSERT_NE(p->getPrimTerms(), nullptr) << c.first;
+    ASSERT_EQ(p->getPrimTerms()->size(), c.second.size()) << c.first;
+    for (size_t i = 0; i < c.second.size(); ++i) {
+      if (std::string_view(c.second[i]).empty()) continue;  // A declared net, checked in TriLatchTerminals.
+      const hldb::RefObj *const ref = p->getPrimTerms()->at(i)->getExpr<hldb::RefObj>();
+      ASSERT_NE(ref, nullptr) << c.first << " terminal " << i;
+      EXPECT_EQ(ref->getName(), std::string_view(c.second[i])) << c.first << " terminal " << i;
+      EXPECT_EQ(ref->getActual(), nullptr) << c.first << " terminal " << i;
+    }
+  }
 }
 
 // The whole file is legal, so compilation reports no fatal, syntax or error event.

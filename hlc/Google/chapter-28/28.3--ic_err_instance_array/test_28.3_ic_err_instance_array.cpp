@@ -76,8 +76,6 @@
 //  55    fwd u4(n4);
 //  56  endmodule
 
-#include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -108,7 +106,6 @@
 #include <hldb/vpi_user.h>
 
 #include <string_view>
-#include <vector>
 
 namespace hlc {
 
@@ -154,92 +151,6 @@ class IcErrInstanceArrayTest : public Test {
     return hldb::getDefName(getInstTypespec(inst));
   }
 
-  // The module or interface definition an instance refers to.
-  static const hldb::Any *getInstDefinition(const hldb::RefInstance *inst) {
-    const hldb::Typespec *const ts = getInstTypespec(inst);
-    if (const hldb::ModuleTypespec *const mts = any_cast<hldb::ModuleTypespec>(ts)) {
-      if (mts->getModule() != nullptr) return mts->getModule();
-    }
-    if (const hldb::InterfaceTypespec *const its = any_cast<hldb::InterfaceTypespec>(ts)) {
-      if (its->getInterface() != nullptr) return its->getInterface();
-    }
-    const std::string_view def = getInstDefName(inst);
-    if (const hldb::Module *const m = hldb::findByDefName<hldb::Module>(def, m_design->getAllModules())) return m;
-    return hldb::findByDefName<hldb::Interface>(def, m_design->getAllInterfaces());
-  }
-
-  // The expression the parent connects to port 'port' of 'inst' (vpiHighConn): a named, .name or .*
-  // connection is matched by port name; a positional one by the port's position in the definition.
-  static const hldb::Any *getHighConn(const hldb::RefInstance *inst, std::string_view port) {
-    if ((inst == nullptr) || (inst->getArguments() == nullptr)) return nullptr;
-    if (const hldb::NamedArgument *const na = hldb::findByName<hldb::NamedArgument>(port, inst->getArguments())) {
-      return na->getHighConn();
-    }
-    const hldb::PortCollection *const ports = hldb::getPorts(getInstDefinition(inst));
-    if (ports == nullptr) return nullptr;
-    for (size_t i = 0; i < ports->size(); ++i) {
-      if (ports->at(i)->getName() == port) {
-        return (i < inst->getArguments()->size()) ? inst->getArguments()->at(i)->getHighConn() : nullptr;
-      }
-    }
-    return nullptr;
-  }
-
-  // Strips every select (bit, part, indexed part) and returns what the innermost reference is bound to.
-  static const hldb::Any *getRootActual(const hldb::Any *expr) {
-    while (expr != nullptr) {
-      if (const hldb::Select *const sel = any_cast<hldb::Select>(expr)) {
-        expr = sel->getPrefix();
-        continue;
-      }
-      if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr)) return ref->getActual();
-      return expr;
-    }
-    return nullptr;
-  }
-
-  // Walks generate statements/blocks and collects every instance named 'inst' and every net named 'net'
-  // found inside them.
-  static void walkGenerate(const hldb::Any *item, std::string_view inst, std::string_view net,
-                           std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if (item == nullptr) return;
-    if (const hldb::RefInstance *const ri = any_cast<hldb::RefInstance>(item)) {
-      if (ri->getName() == inst) insts->emplace_back(ri);
-      return;
-    }
-    if (const hldb::Net *const n = hldb::findByName<hldb::Net>(net, hldb::getNets(item))) nets->emplace_back(n);
-    const hldb::AnyCollection *stmts = nullptr;
-    if (const hldb::GenFor *const g = any_cast<hldb::GenFor>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIf *const g = any_cast<hldb::GenIf>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenIfElse *const g = any_cast<hldb::GenIfElse>(item)) {
-      walkGenerate(g->getStmt(), inst, net, insts, nets);
-      walkGenerate(g->getElseStmt(), inst, net, insts, nets);
-    } else if (const hldb::GenRegion *const g = any_cast<hldb::GenRegion>(item)) {
-      stmts = g->getStmts();
-    } else if (const hldb::GenBlock *const g = any_cast<hldb::GenBlock>(item)) {
-      // IEEE 1800-2023 Sec 37.85: a generate block lists its instances and nested generate constructs
-      // by kind, not as statements.
-      if (g->getRefInstances() != nullptr) {
-        for (const hldb::RefInstance *const ri : *g->getRefInstances()) walkGenerate(ri, inst, net, insts, nets);
-      }
-      stmts = g->getGenStmts();
-    } else if (const hldb::Begin *const g = any_cast<hldb::Begin>(item)) {
-      stmts = g->getStmts();
-    }
-    if (stmts != nullptr) {
-      for (const hldb::Any *const s : *stmts) walkGenerate(s, inst, net, insts, nets);
-    }
-  }
-
-  // All instances named 'inst' and nets named 'net' inside the generate constructs of module 'mod'.
-  static void collectFromGenerate(const hldb::Module *mod, std::string_view inst, std::string_view net,
-                                  std::vector<const hldb::RefInstance *> *insts, std::vector<const hldb::Net *> *nets) {
-    if ((mod == nullptr) || (mod->getGenStmts() == nullptr)) return;
-    for (const hldb::Any *const g : *mod->getGenStmts()) walkGenerate(g, inst, net, insts, nets);
-  }
-
   static const hldb::Module *getModule(std::string_view name) {
     return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
   }
@@ -250,11 +161,6 @@ class IcErrInstanceArrayTest : public Test {
     const hldb::RefInstance *const inst = getInst(mod, name);
     if ((inst == nullptr) || (inst->getTypespec() == nullptr)) return nullptr;
     return any_cast<hldb::ArrayTypespec>(inst->getTypespec()->getActual());
-  }
-
-  // The expression connected to port 'port' of the instance array 'name' in 'mod'.
-  static const hldb::Any *getArrayConn(const hldb::Module *mod, std::string_view name, std::string_view port) {
-    return getHighConn(getInst(mod, name), port);
   }
 
   // The instance array 'name' in 'mod' instantiates module 'def' with range [left:right].
