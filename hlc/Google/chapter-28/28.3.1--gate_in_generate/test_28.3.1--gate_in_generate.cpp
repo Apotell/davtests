@@ -26,7 +26,6 @@
 // Source: tests/Google/chapter-28/28.3.1--gate_in_generate.sv
 
 #include <hlc/Common/Session.h>
-#include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -86,10 +85,8 @@
 #include <hldb/gen_if.h>
 #include <cstddef>
 #include <cstdint>
-#include <filesystem>
 #include <string>
 #include <string_view>
-#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -101,11 +98,6 @@ class GateInGenerateTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 
  public:
-  static const hldb::Design *design() { return m_design; }
-
-  static constexpr std::string_view kNotElaborated =
-      "checked only in an elaborated model: HLC builds a definition model, without instances";
-
   static const hldb::Module *getModule(std::string_view name) {
     return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
   }
@@ -132,44 +124,6 @@ class GateInGenerateTest : public Test {
     return nullptr;
   }
 
-  // Named gate or switch instance 'name' of module 'mod'.
-  static const hldb::Primitive *getPrim(std::string_view mod, std::string_view name) {
-    const hldb::Module *const m = getModule(mod);
-    return (m == nullptr) ? nullptr : hldb::findByName<hldb::Primitive>(name, m->getPrimitives());
-  }
-
-  // The unnamed instance of primitive type 'primType' in 'mod' whose first terminal refers to 'first'.
-  static const hldb::Primitive *getUnnamedPrim(std::string_view mod, int32_t primType, std::string_view first) {
-    const hldb::Module *const m = getModule(mod);
-    if ((m == nullptr) || (m->getPrimitives() == nullptr)) return nullptr;
-    const hldb::Any *const decl = getDecl(mod, first);
-    for (const hldb::Primitive *const p : *m->getPrimitives()) {
-      if (!p->getName().empty() || (p->getPrimType() != primType)) continue;
-      if ((p->getPrimTerms() == nullptr) || p->getPrimTerms()->empty()) continue;
-      if (rootActual(p->getPrimTerms()->front()->getExpr()) == decl) return p;
-    }
-    return nullptr;
-  }
-
-  // Array of gate or switch instances 'name' of module 'mod'.
-  static const hldb::PrimitiveArray *getPrimArray(std::string_view mod, std::string_view name) {
-    const hldb::Module *const m = getModule(mod);
-    return (m == nullptr) ? nullptr : hldb::findByName<hldb::PrimitiveArray>(name, m->getPrimitiveArrays());
-  }
-
-  // The primitive that describes the elements of 'array'.
-  static const hldb::Primitive *arrayElem(const hldb::PrimitiveArray *array) {
-    if (array == nullptr) return nullptr;
-    if (const hldb::GateArray *const g = any_cast<hldb::GateArray>(array)) {
-      if (g->getGate() != nullptr) return g->getGate();
-    }
-    if (const hldb::SwitchArray *const s = any_cast<hldb::SwitchArray>(array)) {
-      if (s->getSwitchTran() != nullptr) return s->getSwitchTran();
-    }
-    if ((array->getPrimitives() != nullptr) && !array->getPrimitives()->empty()) return array->getPrimitives()->front();
-    return nullptr;
-  }
-
   // Text of a constant, a reference, or a min:typ:max expression.
   static std::string exprText(const hldb::Any *expr) {
     if (const hldb::Constant *const c = any_cast<hldb::Constant>(expr)) return std::string(c->getDecompile());
@@ -182,14 +136,6 @@ class GateInGenerateTest : public Test {
       }
     }
     return "?";
-  }
-
-  // The delay expressions of a primitive, as text, in order.
-  static std::vector<std::string> delays(const hldb::Primitive *p) {
-    std::vector<std::string> result;
-    if ((p == nullptr) || (p->getDelays() == nullptr)) return result;
-    for (const hldb::Any *const d : *p->getDelays()) result.emplace_back(exprText(d));
-    return result;
   }
 
   // Terminals of 'p' in order: the declaration each refers to (empty name: not checked) and its direction.
@@ -208,42 +154,6 @@ class GateInGenerateTest : public Test {
         EXPECT_EQ(rootActual(term->getExpr()), decl) << p->getName() << " terminal " << i;
       }
     }
-  }
-
-  // The values of a net or continuous-assignment delay, as text: a list of values, or a single value.
-  static std::vector<std::string> delayList(const hldb::Any *expr) {
-    std::vector<std::string> result;
-    if (expr == nullptr) return result;
-    if (const hldb::DelayTerm *const dt = any_cast<hldb::DelayTerm>(expr)) {
-      if (dt->getValues() != nullptr) {
-        for (const hldb::Any *const v : *dt->getValues()) result.emplace_back(exprText(v));
-      }
-      return result;
-    }
-    if (const hldb::Operation *const op = any_cast<hldb::Operation>(expr)) {
-      if ((op->getOpType() == vpiListOp) && (op->getOperands() != nullptr)) {
-        for (const hldb::Any *const o : *op->getOperands()) result.emplace_back(exprText(o));
-        return result;
-      }
-    }
-    result.emplace_back(exprText(expr));
-    return result;
-  }
-
-  // The continuous assignment (or net declaration assignment) of module 'mod' whose left side is 'lhs'.
-  static const hldb::ContAssign *getAssign(std::string_view mod, std::string_view lhs) {
-    const hldb::Module *const m = getModule(mod);
-    const hldb::Any *const decl = getDecl(mod, lhs);
-    if ((m == nullptr) || (decl == nullptr)) return nullptr;
-    if (m->getContAssigns() != nullptr) {
-      for (const hldb::ContAssign *const ca : *m->getContAssigns()) {
-        if (rootActual(ca->getLhs()) == decl) return ca;
-      }
-    }
-    if (const hldb::Net *const n = any_cast<hldb::Net>(decl)) {
-      if ((n->getContAssigns() != nullptr) && !n->getContAssigns()->empty()) return n->getContAssigns()->front();
-    }
-    return nullptr;
   }
 
   // 'expr' refers (through any selects) to the declaration 'name' of module 'mod', which must exist.
@@ -276,21 +186,6 @@ class GateInGenerateTest : public Test {
     ASSERT_EQ(lt->getRanges()->size(), 1u) << name;
     EXPECT_EQ(exprText(lt->getRanges()->front()->getLeftExpr()), left) << name;
     EXPECT_EQ(exprText(lt->getRanges()->front()->getRightExpr()), right) << name;
-  }
-
-  // True if an error (or worse) is reported on 'line' of the source under test.
-  static bool errorOnLine(uint32_t line) {
-    for (const Event &event : m_session->getEventListener()->getEvents()) {
-      const EventDefinition *const info = hldb::findEventDefinition(hlc::getEventTable(), event.getType());
-      if ((info == nullptr) || (info->m_severity > EventSeverity::Error)) continue;
-      for (const EventArg &loc : event.getArguments()) {
-        if ((std::filesystem::path(std::string(loc.m_file)).filename() == "28.3.1--gate_in_generate.sv") &&
-            (loc.m_line == line)) {
-          return true;
-        }
-      }
-    }
-    return false;
   }
 
   static void expectClean() {
