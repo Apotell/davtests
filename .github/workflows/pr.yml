@@ -1,11 +1,32 @@
 name: 'PR Verification'
-run-name: "PR #${{ github.event.pull_request.number }} | ${{ github.ref_name }}"
+run-name: "PR #${{ github.event.pull_request.number || inputs.pr_number }} | ${{ github.ref_name }}${{ inputs.hlc_run_id && format(' | hlc run #{0}', inputs.hlc_run_number) || '' }}"
 
 concurrency:
   group: ${{ github.repository }}-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-on: [pull_request]
+# A manual run verifies a PR against a chosen build: by default the most recent build published to
+# Apotell/artifacts (as a pull_request run does), or, with hlc_run_id and hlc_run_number, the build
+# of that run of the hlc repository's main workflow (e.g. an unmerged hlc branch). Run it on the PR's
+# branch; pr_number names the PR whose changed files select the tests.
+on:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Number of the PR to verify (its changed files select the tests)'
+        required: true
+        type: string
+      hlc_run_id:
+        description: 'Run id of the hlc workflow run to take the build from (default: latest build in Apotell/artifacts)'
+        required: false
+        type: string
+        default: ''
+      hlc_run_number:
+        description: 'Run number of that hlc workflow run (names its artifacts); required with hlc_run_id'
+        required: false
+        type: string
+        default: ''
 
 env:
   PYTHON3_VERSION: '3.14'
@@ -17,13 +38,28 @@ jobs:
     name: "Preflight | ubuntu"
     runs-on: ubuntu-latest
     outputs:
+      pr_number: ${{ steps.pr.outputs.pr_number }}
       run_regression: ${{ steps.changes.outputs.run_regression }}
       build_run_id: ${{ steps.find-artifact.outputs.build_run_id }}
       build_run_number: ${{ steps.find-artifact.outputs.build_run_number }}
+      build_repository: ${{ steps.find-artifact.outputs.build_repository }}
 
     steps:
     - name: Checkout repository
       uses: actions/checkout@v6
+
+    # The PR under verification: the triggering PR, or the pr_number input of a manual run.
+    - name: Resolve PR number
+      id: pr
+      env:
+        PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+      run: |
+        if ! [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+          echo "::error::Invalid PR number: '$PR_NUMBER'"
+          exit 1
+        fi
+        echo "pr_number=$PR_NUMBER" >> $GITHUB_OUTPUT
+        echo "PR: #$PR_NUMBER"
 
     - name: Detect changed files
       id: changes
@@ -31,7 +67,7 @@ jobs:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
         # --paginate: the files endpoint returns 30 files per page by default.
-        changed=$(gh api --paginate "/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100" \
+        changed=$(gh api --paginate "/repos/${{ github.repository }}/pulls/${{ steps.pr.outputs.pr_number }}/files?per_page=100" \
           --jq '.[].filename')
         echo "Changed files:"
         echo "$changed"
@@ -43,18 +79,45 @@ jobs:
           echo "Regression skipped: no .hlc or tests/ files changed."
         fi
 
-    - name: Find most recent build artifact
+    # A manual run given hlc_run_id and hlc_run_number takes the build of that run of the hlc
+    # repository, which uploads the same artifact names; otherwise the most recent build published to
+    # Apotell/artifacts.
+    - name: Find build artifact
       id: find-artifact
       env:
         GH_TOKEN: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
+        HLC_RUN_ID: ${{ inputs.hlc_run_id }}
+        HLC_RUN_NUMBER: ${{ inputs.hlc_run_number }}
       run: |
+        if [ -n "$HLC_RUN_ID" ] || [ -n "$HLC_RUN_NUMBER" ]; then
+          if ! [[ "$HLC_RUN_ID" =~ ^[0-9]+$ && "$HLC_RUN_NUMBER" =~ ^[0-9]+$ ]]; then
+            echo "::error::hlc_run_id and hlc_run_number must both be given, as numbers."
+            exit 1
+          fi
+          # Check the pair names one run, so a typo fails here rather than at the download.
+          actual=$(gh api "/repos/Apotell/hlc/actions/runs/$HLC_RUN_ID" --jq '.run_number')
+          if [ "$actual" != "$HLC_RUN_NUMBER" ]; then
+            echo "::error::hlc run $HLC_RUN_ID has run number '$actual', not $HLC_RUN_NUMBER."
+            exit 1
+          fi
+          echo "build_repository=Apotell/hlc"      >> $GITHUB_OUTPUT
+          echo "build_run_id=$HLC_RUN_ID"          >> $GITHUB_OUTPUT
+          echo "build_run_number=$HLC_RUN_NUMBER"  >> $GITHUB_OUTPUT
+          echo "Repository: Apotell/hlc"
+          echo "Run ID    : $HLC_RUN_ID"
+          echo "Run number: $HLC_RUN_NUMBER"
+          exit 0
+        fi
+
         # .id            -> Apotell/artifacts run id, required by download-artifact
         # display_title  -> "hlc | #<run_number> | <run_id>"; parse run_number for artifact names
         read -r build_run_id build_run_number < <(gh api "/repos/Apotell/artifacts/actions/runs?status=completed&per_page=20" \
           --jq '[.workflow_runs[] | select(.conclusion == "success")] | first
                 | "\(.id) \(.display_title | split(" | ")[1] | ltrimstr("#"))"')
+        echo "build_repository=Apotell/artifacts" >> $GITHUB_OUTPUT
         echo "build_run_id=$build_run_id"         >> $GITHUB_OUTPUT
         echo "build_run_number=$build_run_number" >> $GITHUB_OUTPUT
+        echo "Repository: Apotell/artifacts"
         echo "Run ID    : $build_run_id"
         echo "Run number: $build_run_number"
 
@@ -69,7 +132,7 @@ jobs:
     env:
       build-artifact-name: hlc_ubuntu_release_${{ needs.preflight.outputs.build_run_number }}
       pyhldb-artifact-pattern: "pyhldb-*-linux_x86_64.whl"
-      regression-artifact-name: Regression_ubuntu_release_PR_${{ github.event.pull_request.number }}
+      regression-artifact-name: Regression_ubuntu_release_PR_${{ needs.preflight.outputs.pr_number }}
 
     steps:
     - name: Checkout repository
@@ -79,7 +142,7 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        gh api --paginate "/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100"  \
+        gh api --paginate "/repos/${{ github.repository }}/pulls/${{ needs.preflight.outputs.pr_number }}/files?per_page=100"  \
           --jq '.[].filename'                                                                       \
           | grep '^hlc/'                                                                            \
           | sed 's|^hlc/||'                                                                         \
@@ -105,7 +168,7 @@ jobs:
       with:
         name: ${{ env.build-artifact-name }}
         run-id: ${{ needs.preflight.outputs.build_run_id }}
-        repository: Apotell/artifacts
+        repository: ${{ needs.preflight.outputs.build_repository }}
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
 
     - name: Download artifact (pyhldb)
@@ -113,7 +176,7 @@ jobs:
       with:
         pattern: ${{ env.pyhldb-artifact-pattern }}
         run-id: ${{ needs.preflight.outputs.build_run_id }}
-        repository: Apotell/artifacts
+        repository: ${{ needs.preflight.outputs.build_repository }}
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
 
     - name: Extract build artifact
@@ -179,7 +242,7 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        gh api --paginate "/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100"  \
+        gh api --paginate "/repos/${{ github.repository }}/pulls/${{ needs.preflight.outputs.pr_number }}/files?per_page=100"  \
           --jq '.[].filename'                                                                       \
           | grep '^hlc/'                                                                            \
           | sed 's|^hlc/||'                                                                         \
@@ -220,7 +283,7 @@ jobs:
       with:
         name: ${{ env.build-artifact-name }}
         run-id: ${{ needs.preflight.outputs.build_run_id }}
-        repository: Apotell/artifacts
+        repository: ${{ needs.preflight.outputs.build_repository }}
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
 
     - name: Extract build artifact
@@ -296,7 +359,7 @@ jobs:
 
     env:
       build-artifact-name: hlc_ubuntu_release_${{ needs.preflight.outputs.build_run_number }}
-      regression-artifact-name: Regression_ubuntu_release_PR_${{ github.event.pull_request.number }}
+      regression-artifact-name: Regression_ubuntu_release_PR_${{ needs.preflight.outputs.pr_number }}
 
     steps:
     # The .hlc and test_*.cpp files are all the check needs; the golden logs under hlc/ are not.
@@ -314,7 +377,7 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       run: |
-        gh api --paginate "/repos/${{ github.repository }}/pulls/${{ github.event.pull_request.number }}/files?per_page=100"  \
+        gh api --paginate "/repos/${{ github.repository }}/pulls/${{ needs.preflight.outputs.pr_number }}/files?per_page=100"  \
           --jq '.[].filename'                                                                       \
           | { grep '^hlc/' || true; }                                                               \
           | sed 's|^hlc/||'                                                                         \
@@ -342,7 +405,7 @@ jobs:
       with:
         name: ${{ env.build-artifact-name }}
         run-id: ${{ needs.preflight.outputs.build_run_id }}
-        repository: Apotell/artifacts
+        repository: ${{ needs.preflight.outputs.build_repository }}
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
 
     # The installed event tables are all the check needs from the build.
@@ -427,7 +490,7 @@ jobs:
       if: ${{ !cancelled() && steps.event-check.outcome != 'skipped' }}
       uses: actions/upload-artifact@v7
       with:
-        name: event_check_PR_${{ github.event.pull_request.number }}
+        name: event_check_PR_${{ needs.preflight.outputs.pr_number }}
         path: |
           event_check.md
           event_check.csv
