@@ -67,8 +67,10 @@ TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsPropertyUndefined) {
 }
 
 TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsSequenceUndefined) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_TRUE(hasErrorOnLine(45)) << "26.6: sq was never imported into p2, so it is not exported";
+  const hldb::Event *const event = findEvent(EventType::CompUndefinedSequence, "sq");
+  ASSERT_NE(event, nullptr) << "26.6: sq was never imported into p2, so it is not exported";
+  ASSERT_FALSE(event->getArguments().empty());
+  EXPECT_EQ(event->getArguments().front().m_line, 45u);
 }
 
 TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsLetUndefined) {
@@ -92,8 +94,10 @@ TEST_F(PkgExportAssertionItemsUnreferencedErrTest, LetCallKeepsItsNameAndNamesNo
 }
 
 TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsCheckerUndefined) {
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_TRUE(hasErrorOnLine(47)) << "26.6: ck was never imported into p2, so it is not exported";
+  const hldb::Event *const event = findEvent(EventType::CompUndefinedChecker, "ck");
+  ASSERT_NE(event, nullptr) << "26.6: ck was never imported into p2, so it is not exported";
+  ASSERT_FALSE(event->getArguments().empty());
+  EXPECT_EQ(event->getArguments().front().m_line, 47u);
 }
 
 TEST_F(PkgExportAssertionItemsUnreferencedErrTest, P2ImportsNothing) {
