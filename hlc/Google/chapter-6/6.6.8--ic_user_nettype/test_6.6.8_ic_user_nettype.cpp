@@ -31,11 +31,9 @@
 //   - No errors: the whole file is legal
 // Checked only in an elaborated design (m_design->getElaborated()):
 //   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.17 detail 12)
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - CompilesWithoutErrors: HLC reports DL2510 for an imported nettype used as a port type
 // Not checked:
-//   - Resolved type of n1..n5r (a user nettype): there is no vpiNettypeNet constant in the
-//     HLDB headers (37.17 detail 11), so the expected value cannot be spelled -- model gap
+//   - Resolved type of n1..n5r (a user nettype, vpiNettypeNet): like n5w's, it is the type of the
+//     simulated net, known only after elaboration (23.3.3.7.1, 37.17 detail 12)
 //
 // Source under test (line numbers match the .sv file):
 //  17  /*

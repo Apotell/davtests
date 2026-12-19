@@ -28,11 +28,9 @@
 //     inside rlMod is itself an interconnect (interconnect port)
 //   - CHK5: inside rlMod, l1 (lMod).in is connected to iBus[0] and r1 (rMod).in to iBus[1]
 //   - No errors: 6.6.8 says the array is valid although its elements resolve to different types
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - CompilesWithoutErrors: HLC reports DL2510 for an imported nettype used as a port type
 // Not checked:
 //   - Per-element resolved net type (iBus[0] -> wire, iBus[1] -> nettype net): HLDB has no
-//     interconnect-array element objects (37.24 vpiElement), and no vpiNettypeNet constant -- model gap
+//     interconnect-array element objects (37.24 vpiElement) -- model gap
 //
 // Source under test (line numbers match the .sv file):
 //  17  /*
