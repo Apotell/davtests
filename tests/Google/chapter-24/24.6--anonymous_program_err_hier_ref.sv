@@ -32,3 +32,41 @@ package pkg;
     endfunction
   endprogram
 endpackage
+
+package pkg2;
+  program;
+    class reader;
+      function int get();
+        return other.value;  // ERR: a method of a class of an anonymous program, same rule
+      endfunction
+    endclass
+    class box;
+      int value;
+    endclass
+    function int unbox(box b);
+      return b.value;  // Legal: b is a class handle, b.value a member select
+    endfunction
+  endprogram
+endpackage
+
+program callee;
+  function int f(); return 1; endfunction
+  task t(); endtask
+endprogram
+
+package pkg3;
+  program;
+    function int call_f();
+      return callee.f();  // ERR: call into another program scope
+    endfunction
+    task call_t();
+      callee.t();  // ERR: call into another program scope
+    endtask
+    function int rooted_call();
+      return $root.callee.f();  // ERR: same, through $root
+    endfunction
+    function int rooted_value();
+      return $root.other.value;  // ERR: same, through $root
+    endfunction
+  endprogram
+endpackage
