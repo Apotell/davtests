@@ -368,7 +368,7 @@ TEST_F(InvalidTypeParamTest, TypeParameterWithoutDefaultIsError) {
   EXPECT_NE(findEvent(EventType::CompParameterNoDefault, "P", 2, 20), nullptr) << "parameter type P has no default";
 }
 
-// Interface #(1) intf();  -- 1 is not a data type (line 6).
+// Interface #(1) intf(); and the overrides of lines 7-9 -- a value is not a data type.
 TEST_F(InvalidTypeParamTest, ValueForTypeParameterIsError) {
   EXPECT_NE(findEvent(EventType::CompValueForTypeParameter, "P", 6, 17), nullptr)
       << "a type parameter is overridden with a value";
