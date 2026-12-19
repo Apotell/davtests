@@ -45,6 +45,8 @@
 // 21 (const-variable half), 22, 23, 24, 26, 28 (continuous-assignment half),
 // 29, 30, 31, and 32 are additionally implemented in HLC and pass --
 // see each row's own comment for what HLC checks.
+// Also checked, outside the catalog: a value parameter's default that names a net or a variable (6.20.2),
+// with the legal defaults built as parameters.
 // Rows 19 and 27 are blocked on genuine HLDB model gaps rather than being
 // simple post-pass omissions -- see each row's own comment. Row 20 remains
 // blocked on the separate, pre-existing CompMultiplyDefinedTypedef defect.
@@ -55,10 +57,19 @@
 #include <hlc/Tests/Test.h>
 #include <hldb/Utils.h>
 #include <hldb/design.h>
+#include <hldb/enum_const.h>
+#include <hldb/expr.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
+#include <hldb/parameter.h>
+#include <hldb/ref_obj.h>
+#include <hldb/ref_typespec.h>
+#include <hldb/type_parameter.h>
 #include <hldb/typedef.h>
+#include <hldb/typespec.h>
 #include <hldb/vpi_user.h>
+
+#include <string_view>
 
 namespace hlc {
 
@@ -527,6 +538,96 @@ TEST_F(Chapter6ErrorRulesTest, Row25_StatementBeforeDeclarationIsRejected) {
 // initialization runs once or on every entry.
 TEST_F(Chapter6ErrorRulesTest, StaticInitializerNeedsExplicitLifetime) {
   EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "r31_d", 279, 14), nullptr);
+}
+
+// IEEE 1800-2023 Sec 6.20.2 (p.127): "A value parameter (parameter, localparam, or specparam) can only be set to
+// an expression of literals, value parameters or local parameters, genvars, enumerated names, or a constant
+// function of these. Package references are allowed. Hierarchical names are not allowed." Sec 11.2.1: the
+// operands of a constant expression are constants, parameters, constant selects of parameters, constant
+// function calls and constant system function calls only. A variable and a net are none of them.
+TEST_F(Chapter6ErrorRulesTest, ParameterDefaultNamingAVariableIsRejected) {
+  // Line 389: "parameter int pdef_p1 = pdef_v;"
+  EXPECT_NE(findEvent(EventType::IllegalPropertyValue, 389, 27), nullptr)
+      << "a parameter's default cannot be a variable (IEEE 1800-2023 6.20.2)";
+}
+
+TEST_F(Chapter6ErrorRulesTest, LocalparamDefaultNamingANetIsRejected) {
+  // Line 390: "localparam int pdef_p2 = pdef_w;"
+  EXPECT_NE(findEvent(EventType::IllegalPropertyValue, 390, 28), nullptr)
+      << "a localparam's default cannot be a net (IEEE 1800-2023 6.20.2, 6.20.4)";
+}
+
+TEST_F(Chapter6ErrorRulesTest, ParameterDefaultNamingAStaticClassVariableIsRejected) {
+  // Line 391: "parameter int pdef_p3 = pdef_k::pdef_sv;" -- only a class-scoped parameter is a constant (8.25).
+  EXPECT_FALSE(findEvents(EventType::IllegalPropertyValue, 391).empty())
+      << "a static class variable is not a constant expression (IEEE 1800-2023 6.20.2, 11.2.1)";
+}
+
+// The rule holds for every operand of the default, not only for a default that is a bare name.
+TEST_F(Chapter6ErrorRulesTest, ParameterDefaultOperandNamingAVariableIsRejected) {
+  // Line 399: "parameter int pdef_p4 = pdef_v + 1;"
+  EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, "pdef_v", 399, 27), nullptr)
+      << "an operand of a parameter's default cannot be a variable (IEEE 1800-2023 6.20.2, 11.2.1)";
+}
+
+// IEEE 1800-2023 Sec 11.2.1: the arguments of a constant function call are constant expressions.
+TEST_F(Chapter6ErrorRulesTest, ParameterDefaultFunctionArgumentNamingANetIsRejected) {
+  // Line 400: "localparam int pdef_p5 = pdef_f(pdef_w);"
+  EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, "pdef_w", 400, 35), nullptr)
+      << "a constant function's argument cannot be a net (IEEE 1800-2023 11.2.1, 13.4.3)";
+}
+
+// IEEE 1800-2023 Sec 6.20.3 (p.128): "A parameter constant can also specify a data type, allowing modules,
+// interfaces, or programs to have ports and data objects whose type is set for each instance." The value of a
+// type parameter is a data type; a net, a variable or a value parameter is not one.
+TEST_F(Chapter6ErrorRulesTest, TypeParameterDefaultNamingAValueIsRejected) {
+  // Lines 401-403: "parameter type pdef_t1 = pdef_v;", "... pdef_t2 = pdef_w;", "... pdef_t3 = PDEF_Q;"
+  EXPECT_NE(findEvent(EventType::CompIllegalTypeParameterDefault, "pdef_v", 401, 28), nullptr)
+      << "a variable is not a data type (IEEE 1800-2023 6.20.3)";
+  EXPECT_NE(findEvent(EventType::CompIllegalTypeParameterDefault, "pdef_w", 402, 28), nullptr)
+      << "a net is not a data type (IEEE 1800-2023 6.20.3)";
+  EXPECT_NE(findEvent(EventType::CompIllegalTypeParameterDefault, "PDEF_Q", 403, 28), nullptr)
+      << "a value parameter is not a data type (IEEE 1800-2023 6.20.3)";
+}
+
+// The default of pdef_t4 (line 404) names the enum typedef pdef_e: it is bound to that type.
+TEST_F(Chapter6ErrorRulesTest, TypeParameterDefaultNamingATypeIsBound) {
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("pdef_m", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  const hldb::TypeParameter *const t4 = hldb::findByName<hldb::TypeParameter>("pdef_t4", module->getParameters());
+  ASSERT_NE(t4, nullptr) << "type parameter pdef_t4 not found";
+  ASSERT_NE(t4->getExpr(), nullptr) << "pdef_t4 has a default";
+  const hldb::Typespec *const ts = t4->getExpr()->getActual();
+  ASSERT_NE(ts, nullptr) << "pdef_t4's default is bound";
+  EXPECT_NE(ts->getAnyType(), hldb::AnyType::UnsupportedTypespec) << "pdef_e is a declared type";
+  EXPECT_EQ(ts->getName(), std::string_view("pdef_e"));
+}
+
+TEST_F(Chapter6ErrorRulesTest, LegalParameterDefaultsNameConstants) {
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("pdef_m", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  // Each default that names something is bound to a parameter or an enumerated name, never to a net or variable.
+  for (const std::string_view name : {"pdef_ok1", "pdef_ok3"}) {
+    const hldb::Parameter *const parameter = hldb::findByName<hldb::Parameter>(name, module->getParameters());
+    ASSERT_NE(parameter, nullptr) << name;
+    EXPECT_NE(hldb::getActual<hldb::Parameter>(parameter->getExpr()), nullptr)
+        << name << ": a localparam or a package constant (IEEE 1800-2023 6.20.2)";
+  }
+  const hldb::Parameter *const ok4 = hldb::findByName<hldb::Parameter>("pdef_ok4", module->getParameters());
+  ASSERT_NE(ok4, nullptr);
+  EXPECT_NE(hldb::getActual<hldb::EnumConst>(ok4->getExpr()), nullptr)
+      << "pdef_ok4: an enumerated name (IEEE 1800-2023 6.20.2)";
+  // The other defaults are built from their expressions: an operation of parameters and a constant function call.
+  const hldb::Parameter *const ok2 = hldb::findByName<hldb::Parameter>("pdef_ok2", module->getParameters());
+  ASSERT_NE(ok2, nullptr);
+  ASSERT_NE(ok2->getExpr(), nullptr);
+  EXPECT_EQ(ok2->getExpr()->getAnyType(), hldb::AnyType::Operation)
+      << "pdef_ok2: an expression of a parameter and a literal (IEEE 1800-2023 6.20.2)";
+  const hldb::Parameter *const ok5 = hldb::findByName<hldb::Parameter>("pdef_ok5", module->getParameters());
+  ASSERT_NE(ok5, nullptr);
+  ASSERT_NE(ok5->getExpr(), nullptr);
+  EXPECT_EQ(ok5->getExpr()->getAnyType(), hldb::AnyType::FuncCall)
+      << "pdef_ok5: a constant function call (IEEE 1800-2023 6.20.2, 13.4.3)";
 }
 
 }  // namespace hlc

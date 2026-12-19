@@ -370,3 +370,39 @@ endmodule
 // An input port declared with only a data type is a net (23.2.2.3).
 module r12b_port_m(input bit r12b_in, input logic r12b_in_ok);
 endmodule
+
+// 6.20.2, 11.2.1 | COMP (not a catalog row)
+// A value parameter's default is a constant expression: it can name a parameter, an enumerated name, a genvar,
+// a package item or a constant function, but not a net or a variable.
+package pdef_pkg;
+  localparam int PDEF_C = 2;
+endpackage
+class pdef_k;
+  static int pdef_sv = 3;
+endclass
+module pdef_m;
+  logic pdef_v;
+  wire pdef_w;
+  localparam int PDEF_Q = 3;
+  typedef enum {PDEF_A, PDEF_B} pdef_e;
+  function automatic int pdef_f(int pdef_x); return pdef_x; endfunction
+  parameter int pdef_p1 = pdef_v;                      // illegal - a variable
+  localparam int pdef_p2 = pdef_w;                     // illegal - a net
+  parameter int pdef_p3 = pdef_k::pdef_sv;             // illegal - a static class variable
+  parameter int pdef_ok1 = PDEF_Q;                     // legal - a localparam
+  parameter int pdef_ok2 = PDEF_Q + 1;                 // legal - an expression of parameters
+  parameter int pdef_ok3 = pdef_pkg::PDEF_C;           // legal - a package constant
+  parameter pdef_e pdef_ok4 = PDEF_B;                  // legal - an enumerated name
+  parameter int pdef_ok5 = pdef_f(2);                  // legal - a constant function
+  parameter int pdef_ok6 = $clog2(PDEF_Q);             // legal - a constant system function
+  parameter int pdef_ok7 = $bits(pdef_v);              // legal - $bits of a fixed-size type
+  parameter int pdef_p4 = pdef_v + 1;                  // illegal - a variable in an operation
+  localparam int pdef_p5 = pdef_f(pdef_w);             // illegal - a net as a function argument
+  parameter type pdef_t1 = pdef_v;                     // illegal - a variable, not a type
+  parameter type pdef_t2 = pdef_w;                     // illegal - a net, not a type
+  parameter type pdef_t3 = PDEF_Q;                     // illegal - a value parameter, not a type
+  parameter type pdef_t4 = pdef_e;                     // legal - a typedef
+  for (genvar pdef_g = 0; pdef_g < 2; pdef_g++) begin : pdef_b
+    localparam int PDEF_G = pdef_g;                    // legal - a genvar
+  end
+endmodule
