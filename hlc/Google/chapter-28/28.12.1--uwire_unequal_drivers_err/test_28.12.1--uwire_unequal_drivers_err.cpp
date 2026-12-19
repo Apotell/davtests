@@ -78,10 +78,8 @@
 
 #include <cstddef>
 #include <cstdint>
-#include <filesystem>
 #include <string>
 #include <string_view>
-#include <tuple>
 #include <utility>
 #include <vector>
 
@@ -93,11 +91,6 @@ class UwireUnequalDriversErrTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 
  public:
-  static const hldb::Design *design() { return m_design; }
-
-  static constexpr std::string_view kNotElaborated =
-      "checked only in an elaborated model: HLC builds a definition model, without instances";
-
   static const hldb::Module *getModule(std::string_view name) {
     return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
   }
@@ -130,38 +123,6 @@ class UwireUnequalDriversErrTest : public Test {
     return (m == nullptr) ? nullptr : hldb::findByName<hldb::Primitive>(name, m->getPrimitives());
   }
 
-  // The unnamed instance of primitive type 'primType' in 'mod' whose first terminal refers to 'first'.
-  static const hldb::Primitive *getUnnamedPrim(std::string_view mod, int32_t primType, std::string_view first) {
-    const hldb::Module *const m = getModule(mod);
-    if ((m == nullptr) || (m->getPrimitives() == nullptr)) return nullptr;
-    const hldb::Any *const decl = getDecl(mod, first);
-    for (const hldb::Primitive *const p : *m->getPrimitives()) {
-      if (!p->getName().empty() || (p->getPrimType() != primType)) continue;
-      if ((p->getPrimTerms() == nullptr) || p->getPrimTerms()->empty()) continue;
-      if (rootActual(p->getPrimTerms()->front()->getExpr()) == decl) return p;
-    }
-    return nullptr;
-  }
-
-  // Array of gate or switch instances 'name' of module 'mod'.
-  static const hldb::PrimitiveArray *getPrimArray(std::string_view mod, std::string_view name) {
-    const hldb::Module *const m = getModule(mod);
-    return (m == nullptr) ? nullptr : hldb::findByName<hldb::PrimitiveArray>(name, m->getPrimitiveArrays());
-  }
-
-  // The primitive that describes the elements of 'array'.
-  static const hldb::Primitive *arrayElem(const hldb::PrimitiveArray *array) {
-    if (array == nullptr) return nullptr;
-    if (const hldb::GateArray *const g = any_cast<hldb::GateArray>(array)) {
-      if (g->getGate() != nullptr) return g->getGate();
-    }
-    if (const hldb::SwitchArray *const s = any_cast<hldb::SwitchArray>(array)) {
-      if (s->getSwitchTran() != nullptr) return s->getSwitchTran();
-    }
-    if ((array->getPrimitives() != nullptr) && !array->getPrimitives()->empty()) return array->getPrimitives()->front();
-    return nullptr;
-  }
-
   // Text of a constant, a reference, or a min:typ:max expression.
   static std::string exprText(const hldb::Any *expr) {
     if (const hldb::Constant *const c = any_cast<hldb::Constant>(expr)) return std::string(c->getDecompile());
@@ -174,14 +135,6 @@ class UwireUnequalDriversErrTest : public Test {
       }
     }
     return "?";
-  }
-
-  // The delay expressions of a primitive, as text, in order.
-  static std::vector<std::string> delays(const hldb::Primitive *p) {
-    std::vector<std::string> result;
-    if ((p == nullptr) || (p->getDelays() == nullptr)) return result;
-    for (const hldb::Any *const d : *p->getDelays()) result.emplace_back(exprText(d));
-    return result;
   }
 
   // Terminals of 'p' in order: the declaration each refers to (empty name: not checked) and its direction.
@@ -200,50 +153,6 @@ class UwireUnequalDriversErrTest : public Test {
         EXPECT_EQ(rootActual(term->getExpr()), decl) << p->getName() << " terminal " << i;
       }
     }
-  }
-
-  // The values of a net or continuous-assignment delay, as text: a list of values, or a single value.
-  static std::vector<std::string> delayList(const hldb::Any *expr) {
-    std::vector<std::string> result;
-    if (expr == nullptr) return result;
-    if (const hldb::DelayTerm *const dt = any_cast<hldb::DelayTerm>(expr)) {
-      if (dt->getValues() != nullptr) {
-        for (const hldb::Any *const v : *dt->getValues()) result.emplace_back(exprText(v));
-      }
-      return result;
-    }
-    if (const hldb::Operation *const op = any_cast<hldb::Operation>(expr)) {
-      if ((op->getOpType() == vpiListOp) && (op->getOperands() != nullptr)) {
-        for (const hldb::Any *const o : *op->getOperands()) result.emplace_back(exprText(o));
-        return result;
-      }
-    }
-    result.emplace_back(exprText(expr));
-    return result;
-  }
-
-  // The continuous assignment (or net declaration assignment) of module 'mod' whose left side is 'lhs'.
-  static const hldb::ContAssign *getAssign(std::string_view mod, std::string_view lhs) {
-    const hldb::Module *const m = getModule(mod);
-    const hldb::Any *const decl = getDecl(mod, lhs);
-    if ((m == nullptr) || (decl == nullptr)) return nullptr;
-    if (m->getContAssigns() != nullptr) {
-      for (const hldb::ContAssign *const ca : *m->getContAssigns()) {
-        if (rootActual(ca->getLhs()) == decl) return ca;
-      }
-    }
-    if (const hldb::Net *const n = any_cast<hldb::Net>(decl)) {
-      if ((n->getContAssigns() != nullptr) && !n->getContAssigns()->empty()) return n->getContAssigns()->front();
-    }
-    return nullptr;
-  }
-
-  // 'expr' refers (through any selects) to the declaration 'name' of module 'mod', which must exist.
-  static ::testing::AssertionResult refersTo(const hldb::Any *expr, std::string_view mod, std::string_view name) {
-    const hldb::Any *const decl = getDecl(mod, name);
-    if (decl == nullptr) return ::testing::AssertionFailure() << "no declaration '" << name << "' in " << mod;
-    if (rootActual(expr) != decl) return ::testing::AssertionFailure() << "does not refer to '" << name << "'";
-    return ::testing::AssertionSuccess();
   }
 
   // Module 'mod' exists and spans the lines 'first' (module header) to 'last' (endmodule).
@@ -268,28 +177,6 @@ class UwireUnequalDriversErrTest : public Test {
     ASSERT_EQ(lt->getRanges()->size(), 1u) << name;
     EXPECT_EQ(exprText(lt->getRanges()->front()->getLeftExpr()), left) << name;
     EXPECT_EQ(exprText(lt->getRanges()->front()->getRightExpr()), right) << name;
-  }
-
-  // True if an error (or worse) is reported on 'line' of the source under test.
-  static bool errorOnLine(uint32_t line) {
-    for (const Event &event : m_session->getEventListener()->getEvents()) {
-      const EventDefinition *const info = hldb::findEventDefinition(hlc::getEventTable(), event.getType());
-      if ((info == nullptr) || (info->m_severity > EventSeverity::Error)) continue;
-      for (const EventArg &loc : event.getArguments()) {
-        if ((std::filesystem::path(std::string(loc.m_file)).filename() == "28.12.1--uwire_unequal_drivers_err.sv") &&
-            (loc.m_line == line)) {
-          return true;
-        }
-      }
-    }
-    return false;
-  }
-
-  static void expectClean() {
-    const EventListener::Stats stats = m_session->getEventListener()->getStats();
-    EXPECT_EQ(stats.m_fatals, 0);
-    EXPECT_EQ(stats.m_syntaxes, 0);
-    EXPECT_EQ(stats.m_errors, 0);
   }
 };
 
@@ -334,20 +221,25 @@ static std::string initOf(std::string_view mod, std::string_view name) {
                                                        : UwireUnequalDriversErrTest::exprText(v->getExpr());
 }
 
-// u1 has two drivers: the error is on u1 or on one of its continuous assignments.
+// u1 has two continuous assignments, whatever their strengths: the second is reported, the first
+// given as the other driver.
 TEST_F(UwireUnequalDriversErrTest, ErrorForAssignDrivers) {
-  GTEST_SKIP() << "HLC reports nothing when a uwire net has two drivers, as in uwire u; assign u = a; assign u = b; it "
-                  "shall be an error to connect any bit of a uwire net to more than one driver per IEEE 1800-2023 Sec "
-                  "6.6.2. Fix pending.";
-  EXPECT_TRUE(errorOnLine(26) || errorOnLine(27) || errorOnLine(28));
+  const Event *const event = findEvent(EventType::MultipleDriversOnUwire, "u1", 28, 29);
+  ASSERT_NE(event, nullptr);
+  const EventArg *const other = event->getArgument(1);
+  ASSERT_NE(other, nullptr);
+  EXPECT_EQ(other->m_line, 27u);
+  EXPECT_EQ(other->m_column, 25u);
 }
 
-// u2 has two drivers: the error is on u2 or on one of its gates.
+// u2 is the output of two gates: the second is reported, the first given as the other driver.
 TEST_F(UwireUnequalDriversErrTest, ErrorForGateDrivers) {
-  GTEST_SKIP() << "HLC reports nothing when a uwire net has two drivers, as in uwire u; assign u = a; assign u = b; it "
-                  "shall be an error to connect any bit of a uwire net to more than one driver per IEEE 1800-2023 Sec "
-                  "6.6.2. Fix pending.";
-  EXPECT_TRUE(errorOnLine(29) || errorOnLine(30) || errorOnLine(31));
+  const Event *const event = findEvent(EventType::MultipleDriversOnUwire, "u2", 31, 29);
+  ASSERT_NE(event, nullptr);
+  const EventArg *const other = event->getArgument(1);
+  ASSERT_NE(other, nullptr);
+  EXPECT_EQ(other->m_line, 30u);
+  EXPECT_EQ(other->m_column, 25u);
 }
 
 // The legal lines: module top, the uwire nets, and each driver as written.
