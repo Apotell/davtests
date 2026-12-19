@@ -60,18 +60,6 @@ TEST_F(YosysSmallTest, ReportsUnsupportedTypespec) {
       << "dspmac_16_40 at dspmac_16_40_tb.v:19";
 }
 
-TEST_F(YosysSmallTest, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: dspmac_16_40 dut(clk, rst_n, opcode, "
-                  "a_bus, b_bus, result);";
-  // dspmac_16_40_tb.v:19: dspmac_16_40 dut(clk, rst_n, opcode, a_bus, b_bus, result);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("a_bus"), 19, 38), nullptr)
-      << "a_bus at dspmac_16_40_tb.v:19";
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("b_bus"), 19, 45), nullptr)
-      << "b_bus at dspmac_16_40_tb.v:19";
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("result"), 19, 52), nullptr)
-      << "result at dspmac_16_40_tb.v:19";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

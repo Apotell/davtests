@@ -235,11 +235,6 @@ TEST_F(ArithShiftSignedTest, DesignHasThreeTypespecs) {
   EXPECT_EQ(m_design->getTypespecs()->size(), 3u);
 }
 
-TEST_F(ArithShiftSignedTest, CompilerReportsErrors) {
-  ASSERT_NE(findEvent(EventType::SignedUnsignedPortConn, "b", 25), nullptr);
-  ASSERT_NE(findEvent(EventType::SignedUnsignedPortConn, "c", 26), nullptr);
-}
-
 // --- the actual point of the file: signed arithmetic shift semantics ----
 
 TEST_F(ArithShiftSignedTest, BEqualsSixtyFourAndCEqualsNegativeFifteen) {

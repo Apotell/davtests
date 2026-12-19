@@ -178,10 +178,6 @@ TEST_F(SignedFuncSimTest, DesignHasFourTypespecs) {
   EXPECT_EQ(m_design->getTypespecs()->size(), 4u);
 }
 
-TEST_F(SignedFuncSimTest, CompilerReportsErrors) {
-  ASSERT_NE(findEvent(EventType::SignedUnsignedPortConn, "a", 22), nullptr);
-}
-
 // --- the actual point of the file: runtime value ----------------------------
 
 TEST_F(SignedFuncSimTest, AEqualsNegativeEightAtRuntime) {

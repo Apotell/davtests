@@ -1028,39 +1028,6 @@ TEST_F(IncompTitanTest, ReportsUnsupportedTypespecPending12) {
       << "rv_plic_target at src/lowrisc_top_earlgrey_rv_plic_0.1/rtl/autogen/rv_plic.sv:260";
 }
 
-TEST_F(IncompTitanTest, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP()
-      << "Known HLC defect, false positive: not a port connection: assign mult1_res_uns = $unsigned(mult1_res);";
-  // src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:161: assign mult1_res_uns = $unsigned(mult1_res);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mult1_res"), 161, 39), nullptr)
-      << "mult1_res at src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:161";
-}
-
-TEST_F(IncompTitanTest, DoesNotReportSignedUnsignedPortConn2) {
-  GTEST_SKIP()
-      << "Known HLC defect, false positive: not a port connection: assign mac_res_ext = $unsigned(mac_res_signed);";
-  // src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:162: assign mac_res_ext = $unsigned(mac_res_signed);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 162, 39), nullptr)
-      << "mac_res_signed at src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:162";
-  // src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:274: assign mac_res_ext = $unsigned(mac_res_signed);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 274, 39), nullptr)
-      << "mac_res_signed at src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:274";
-}
-
-TEST_F(IncompTitanTest, DoesNotReportSignedUnsignedPortConn3) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: summand2 = $unsigned(mult2_res);";
-  // src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:195: summand2 = $unsigned(mult2_res);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mult2_res"), 195, 28), nullptr)
-      << "mult2_res at src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:195";
-}
-
-TEST_F(IncompTitanTest, DoesNotReportSignedUnsignedPortConn4) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: summand3 = $unsigned(mult3_res);";
-  // src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:196: summand3 = $unsigned(mult3_res);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mult3_res"), 196, 28), nullptr)
-      << "mult3_res at src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:196";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

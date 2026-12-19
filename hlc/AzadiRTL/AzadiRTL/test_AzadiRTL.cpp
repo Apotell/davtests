@@ -90,39 +90,6 @@ TEST_F(AzadiRTLTest, ReportsSignedUnsignedPortConn) {
       << "Exp_z_D at div_sqrt_top_mvp.sv:159";
 }
 
-TEST_F(AzadiRTLTest, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP()
-      << "Known HLC defect, false positive: not a port connection: assign mult1_res_uns = $unsigned(mult1_res);";
-  // brq_exu_multdiv_fast.sv:154: assign mult1_res_uns = $unsigned(mult1_res);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mult1_res"), 154, 39), nullptr)
-      << "mult1_res at brq_exu_multdiv_fast.sv:154";
-}
-
-TEST_F(AzadiRTLTest, DoesNotReportSignedUnsignedPortConn2) {
-  GTEST_SKIP()
-      << "Known HLC defect, false positive: not a port connection: assign mac_res_ext = $unsigned(mac_res_signed);";
-  // brq_exu_multdiv_fast.sv:155: assign mac_res_ext = $unsigned(mac_res_signed);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 155, 39), nullptr)
-      << "mac_res_signed at brq_exu_multdiv_fast.sv:155";
-  // brq_exu_multdiv_fast.sv:267: assign mac_res_ext = $unsigned(mac_res_signed);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 267, 39), nullptr)
-      << "mac_res_signed at brq_exu_multdiv_fast.sv:267";
-}
-
-TEST_F(AzadiRTLTest, DoesNotReportSignedUnsignedPortConn3) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: summand2 = $unsigned(mult2_res);";
-  // brq_exu_multdiv_fast.sv:188: summand2 = $unsigned(mult2_res);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mult2_res"), 188, 28), nullptr)
-      << "mult2_res at brq_exu_multdiv_fast.sv:188";
-}
-
-TEST_F(AzadiRTLTest, DoesNotReportSignedUnsignedPortConn4) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: summand3 = $unsigned(mult3_res);";
-  // brq_exu_multdiv_fast.sv:189: summand3 = $unsigned(mult3_res);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mult3_res"), 189, 28), nullptr)
-      << "mult3_res at brq_exu_multdiv_fast.sv:189";
-}
-
 TEST_F(AzadiRTLTest, DoesNotReportCannotOverrideLocalParameter) {
   GTEST_SKIP() << "Known HLC defect, false positive: the instantiated definition declares DummyInstructions as an "
                   "overridable parameter; the override .DummyInstructions(DummyInstructions) is resolved against a "

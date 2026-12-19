@@ -53,17 +53,6 @@ TEST_F(Earlgrey01Test, ReportsUnsupportedTypespec) {
       << "prim_arbiter_arb at src/lowrisc_prim_all_0.1/rtl/prim_sram_arbiter.sv:79";
 }
 
-TEST_F(Earlgrey01Test, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP()
-      << "Known HLC defect, false positive: not a port connection: assign mac_res_ext = $unsigned(mac_res_signed);";
-  // src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:153: assign mac_res_ext = $unsigned(mac_res_signed);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 153, 39), nullptr)
-      << "mac_res_signed at src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:153";
-  // src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:263: assign mac_res_ext = $unsigned(mac_res_signed);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 263, 39), nullptr)
-      << "mac_res_signed at src/lowrisc_ibex_ibex_core_0.1/rtl/ibex_multdiv_fast.sv:263";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

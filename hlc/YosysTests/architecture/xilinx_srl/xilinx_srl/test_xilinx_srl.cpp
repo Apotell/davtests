@@ -34,15 +34,14 @@ class XilinxSrlTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
+// A signed actual connected to an unsigned port (or the reverse) is legal, the value being converted as
+// in an assignment (IEEE 1800-2023 23.3.3.8); HLC warns about the signedness difference. clk and in are
+// unsigned regs connected to 'input signed clk, in' of top.
 TEST_F(XilinxSrlTest, ReportsSignedUnsignedPortConn) {
   // line 23: .in(in),
   EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("in"), 23, 15), nullptr) << "in at line 23";
-}
-
-TEST_F(XilinxSrlTest, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: top uut ( .clk(clk),";
   // line 22: top uut ( .clk(clk),
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("clk"), 22, 15), nullptr) << "clk at line 22";
+  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("clk"), 22, 15), nullptr) << "clk at line 22";
 }
 
 }  // namespace hlc

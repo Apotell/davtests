@@ -52,17 +52,19 @@ TEST_F(SynthXilinxDspTest, ReportsCompMultiplyDefinedDesignUnit) {
       << "__test at synth_xilinx_dsp/ug901b.v:102";
 }
 
-TEST_F(SynthXilinxDspTest, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: datain,";
+// A signed actual connected to an unsigned port (or the reverse) is legal, the value being converted as
+// in an assignment (IEEE 1800-2023 23.3.3.8); HLC warns about the signedness difference.
+TEST_F(SynthXilinxDspTest, ReportsSignedUnsignedPortConn) {
   // synth_xilinx_dsp/ug901b.v:27: datain,
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("datain"), 27, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("datain"), 27, 2), nullptr)
       << "datain at synth_xilinx_dsp/ug901b.v:27";
 }
 
-TEST_F(SynthXilinxDspTest, DoesNotReportSignedUnsignedPortConn2) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: shifterout);";
+// A signed actual connected to an unsigned port (or the reverse) is legal, the value being converted as
+// in an assignment (IEEE 1800-2023 23.3.3.8); HLC warns about the signedness difference.
+TEST_F(SynthXilinxDspTest, ReportsSignedUnsignedPortConn2) {
   // synth_xilinx_dsp/ug901b.v:28: shifterout);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("shifterout"), 28, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("shifterout"), 28, 2), nullptr)
       << "shifterout at synth_xilinx_dsp/ug901b.v:28";
 }
 

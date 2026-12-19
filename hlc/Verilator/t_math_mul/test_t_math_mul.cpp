@@ -32,11 +32,11 @@ class TMathMulTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(TMathMulTest, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: sub sub (.in1(crc[15:0]), "
-                  ".in2(crc[31:16]), .out1(out1), .out2);";
+// A signed actual connected to an unsigned port (or the reverse) is legal, the value being converted as
+// in an assignment (IEEE 1800-2023 23.3.3.8); HLC warns about the signedness difference.
+TEST_F(TMathMulTest, ReportsSignedUnsignedPortConn) {
   // line 19: sub sub (.in1(crc[15:0]), .in2(crc[31:16]), .out1(out1), .out2);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("out1"), 19, 48), nullptr)
+  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("out1"), 19, 48), nullptr)
       << "out1 at line 19";
 }
 

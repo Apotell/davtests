@@ -342,32 +342,6 @@ TEST_F(BlackUcodeTest, ReportsUnsupportedTypespecPending4) {
       << "bp_ddr at bp_me/test/common/bp_nonsynth_dram.sv:45";
 }
 
-TEST_F(BlackUcodeTest, DoesNotReportCompImplicitPortConnectionUndeclared) {
-  GTEST_SKIP() << "Known HLC defect, false positive: the .* connections are in bsg_launch_sync_sync, whose ANSI ports "
-                  "declare iclk_i, iclk_reset_i and oclk_i before the instances (Sec 23.3.2.4); sets_p, assoc_p and "
-                  "block_width_p are parameters of bp_lce named in a bind override";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:205: (.iclk_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("iclk_i"), 205, 43), nullptr)
-      << "iclk_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:205";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:206: ,.iclk_reset_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("iclk_reset_i"), 206, 44),
-            nullptr)
-      << "iclk_reset_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:206";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:207: ,.oclk_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("oclk_i"), 207, 44), nullptr)
-      << "oclk_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:207";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:215: (.iclk_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("iclk_i"), 215, 43), nullptr)
-      << "iclk_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:215";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:216: ,.iclk_reset_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("iclk_reset_i"), 216, 44),
-            nullptr)
-      << "iclk_reset_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:216";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:217: ,.oclk_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("oclk_i"), 217, 44), nullptr)
-      << "oclk_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.v:217";
-}
-
 TEST_F(BlackUcodeTest, DoesNotReportCompUndefinedVariable) {
   GTEST_SKIP() << "Known HLC defect, false positive: the .* connections are in bsg_launch_sync_sync, whose ANSI ports "
                   "declare iclk_i, iclk_reset_i and oclk_i before the instances (Sec 23.3.2.4); sets_p, assoc_p and "

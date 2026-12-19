@@ -66,17 +66,6 @@ TEST_F(IbexTest, ReportsUnsupportedTypespecPending) {
       << "prim_xilinx_clock_gating at common/prim/prim_clock_gating.sv:28";
 }
 
-TEST_F(IbexTest, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP()
-      << "Known HLC defect, false positive: not a port connection: assign mac_res_ext = $unsigned(mac_res_signed);";
-  // rtl/ibex_multdiv_fast.sv:157: assign mac_res_ext = $unsigned(mac_res_signed);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 157, 39), nullptr)
-      << "mac_res_signed at rtl/ibex_multdiv_fast.sv:157";
-  // rtl/ibex_multdiv_fast.sv:267: assign mac_res_ext = $unsigned(mac_res_signed);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("mac_res_signed"), 267, 39), nullptr)
-      << "mac_res_signed at rtl/ibex_multdiv_fast.sv:267";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

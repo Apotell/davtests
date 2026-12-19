@@ -32,11 +32,11 @@ class HierarchyVTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(HierarchyVTest, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: submod #(-3'sd1, -3'sd1) foo (a, b, y1, "
-                  "y2, y3, y4);";
+// A signed actual connected to an unsigned port (or the reverse) is legal, the value being converted as
+// in an assignment (IEEE 1800-2023 23.3.3.8); HLC warns about the signedness difference.
+TEST_F(HierarchyVTest, ReportsSignedUnsignedPortConn) {
   // line 12: submod #(-3'sd1, -3'sd1) foo (a, b, y1, y2, y3, y4);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("b"), 12, 34), nullptr) << "b at line 12";
+  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("b"), 12, 34), nullptr) << "b at line 12";
 }
 
 }  // namespace hlc

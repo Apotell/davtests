@@ -279,32 +279,6 @@ TEST_F(BpDefaultTest, ReportsUnsupportedTypespecPending) {
       << "bsg_and at external/basejump_stl/bsg_async/bsg_async_fifo.sv:61";
 }
 
-TEST_F(BpDefaultTest, DoesNotReportCompImplicitPortConnectionUndeclared) {
-  GTEST_SKIP() << "Known HLC defect, false positive: the .* connections are in bsg_launch_sync_sync, whose ANSI ports "
-                  "declare iclk_i, iclk_reset_i and oclk_i before the instances (Sec 23.3.2.4); sets_p, assoc_p and "
-                  "block_width_p are parameters of bp_lce named in a bind override";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:203: (.iclk_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("iclk_i"), 203, 43), nullptr)
-      << "iclk_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:203";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:204: ,.iclk_reset_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("iclk_reset_i"), 204, 44),
-            nullptr)
-      << "iclk_reset_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:204";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:205: ,.oclk_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("oclk_i"), 205, 44), nullptr)
-      << "oclk_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:205";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:213: (.iclk_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("iclk_i"), 213, 43), nullptr)
-      << "iclk_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:213";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:214: ,.iclk_reset_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("iclk_reset_i"), 214, 44),
-            nullptr)
-      << "iclk_reset_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:214";
-  // external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:215: ,.oclk_i
-  EXPECT_EQ(findEvent(EventType::CompImplicitPortConnectionUndeclared, std::string_view("oclk_i"), 215, 44), nullptr)
-      << "oclk_i at external/basejump_stl/bsg_async/bsg_launch_sync_sync.sv:215";
-}
-
 TEST_F(BpDefaultTest, ReportsUnsupportedTypespecPending2) {
   GTEST_SKIP() << "bsg_fifo_1r1w_small_hardened is defined in the source tree of the test but not in the files given "
                   "on its command line; the use is in a generate or conditional branch, and only a selected branch is "

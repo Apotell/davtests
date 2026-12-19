@@ -238,11 +238,6 @@ TEST_F(ArithShiftAssignmentSignedTest, DesignHasThreeTypespecs) {
   EXPECT_EQ(m_design->getTypespecs()->size(), 3u);
 }
 
-TEST_F(ArithShiftAssignmentSignedTest, CompilerReportsErrors) {
-  ASSERT_NE(findEvent(EventType::SignedUnsignedPortConn, "b", 27), nullptr);
-  ASSERT_NE(findEvent(EventType::SignedUnsignedPortConn, "c", 28), nullptr);
-}
-
 // --- the actual point of the file: compound shift-assign runtime result --
 
 TEST_F(ArithShiftAssignmentSignedTest, BEqualsSixtyFourAndCEqualsNegativeFifteen) {

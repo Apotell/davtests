@@ -32,10 +32,11 @@ class Issue00210Test : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(Issue00210Test, DoesNotReportSignedUnsignedPortConn) {
-  GTEST_SKIP() << "Known HLC defect, false positive: not a port connection: top uut(a);";
+// A signed actual connected to an unsigned port (or the reverse) is legal, the value being converted as
+// in an assignment (IEEE 1800-2023 23.3.3.8); HLC warns about the signedness difference.
+TEST_F(Issue00210Test, ReportsSignedUnsignedPortConn) {
   // line 21: top uut(a);
-  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("a"), 21, 13), nullptr) << "a at line 21";
+  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("a"), 21, 13), nullptr) << "a at line 21";
 }
 
 }  // namespace hlc
