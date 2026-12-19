@@ -24,7 +24,8 @@
 //     default is allowed only in a parameter port list (6.20.1, A.10 footnote 22), so this is an
 //     error
 //   - 'Interface #(1) intf()' (line 6) overrides the type parameter P with the value 1: a type
-//     parameter can only be set to a data type (6.20.3), so this is an error
+//     parameter can only be set to a data type (6.20.3), so this is an error; so are the named
+//     override with a value, an operation and a system function call (lines 7-9)
 //   - The model: P is a type parameter of Interface; 'P x' declares variable x of type P; intf is an
 //     instance of Interface
 // Not checked:
@@ -37,15 +38,14 @@
 //    4  endinterface
 //    5  module top;
 //    6      Interface #(1) intf();
-//    7  endmodule
+//    7      Interface #(.P(2)) n();
+//    8      Interface #(.P(4 + 1)) o();
+//    9      Interface #(.P($bits(int))) b();
+//   10  endmodule
 
-#include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
-#include <hldb/Event.h>
-#include <hldb/EventDefinition.h>
 #include <hldb/Utils.h>
 #include <hldb/begin.h>
 #include <hldb/bit_select.h>
@@ -361,19 +361,6 @@ class InvalidTypeParamTest : public Test {
     *value = std::stoull(text, nullptr, base);
     return true;
   }
-
-  // True when an error (fatal, syntax or error severity) is reported at source line 'line'. Used only where
-  // HLC has no specific event for the rule the line breaks.
-  static bool errorOnLine(uint32_t line) {
-    const std::string at = ":" + std::to_string(line) + ":";
-    for (const hldb::Event &e : m_session->getEventListener()->getEvents()) {
-      const hldb::EventDefinition *const def = e.getDefinition();
-      if ((def == nullptr) || (def->m_severity > hldb::EventSeverity::Error)) continue;
-      const std::vector<std::string> text = hldb::renderEvent(e);
-      if (!text.empty() && (text.front().find(at) != std::string::npos)) return true;
-    }
-    return false;
-  }
 };
 
 // parameter type P;  -- no default outside a parameter port list (line 2).
@@ -383,7 +370,11 @@ TEST_F(InvalidTypeParamTest, TypeParameterWithoutDefaultIsError) {
 
 // Interface #(1) intf();  -- 1 is not a data type (line 6).
 TEST_F(InvalidTypeParamTest, ValueForTypeParameterIsError) {
-  EXPECT_TRUE(errorOnLine(6)) << "a type parameter is overridden with a value";
+  EXPECT_NE(findEvent(EventType::CompValueForTypeParameter, "P", 6, 17), nullptr)
+      << "a type parameter is overridden with a value";
+  EXPECT_NE(findEvent(EventType::CompValueForTypeParameter, "P", 7, 20), nullptr) << "named override with a value";
+  EXPECT_NE(findEvent(EventType::CompValueForTypeParameter, "P", 8, 20), nullptr) << "an operation is a value";
+  EXPECT_NE(findEvent(EventType::CompValueForTypeParameter, "P", 9, 20), nullptr) << "$bits(int) is a value";
 }
 
 // interface Interface; parameter type P; P x; endinterface  module top; Interface #(1) intf(); endmodule
