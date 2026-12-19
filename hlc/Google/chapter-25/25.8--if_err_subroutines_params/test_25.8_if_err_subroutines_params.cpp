@@ -26,10 +26,10 @@
 //   - ERR3 line 53: #(.W(8)) on a localparam -> CannotOverrideLocalParameter for W (a localparam cannot be
 //     overridden, 6.20.4, 23.10.2.1)
 //   - ERR4 line 55: #(.WIDTH(16)) -- p_if has no parameter WIDTH -> ElabUnknownParameterOverride for WIDTH
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - LocalparamOverrideIsRejected: HLC drops the override #(.W(8)) from u3's type and reports nothing (line 53).
-//   - UnknownParameterOverrideIsRejected: HLC reports no error for #(.WIDTH(16)), only a "failed to bind"
-//     developer warning (line 55).
+//   - ERR5 line 65: #(.B(5)) on a localparam of the parameter port list -> CannotOverrideLocalParameter for B
+//     (6.20.4: a declaration after the localparam keyword in a parameter port list is local); lpp_if's B is a
+//     local parameter and A is not, so the #(.A(5)) override on line 67 is legal
+//   - ERR6 line 69: #(.W(8)) again, at another instance -> CannotOverrideLocalParameter for W there too
 // Not checked:
 //   - The diagnostics' wording; the LRM requires an error, not a particular message
 //
@@ -75,10 +75,29 @@
 //  54    // ERR4
 //  55    p_if #(.WIDTH(16)) u4();
 //  56  endmodule
+//  57
+//  58  // ERR5: override of a localparam declared in a parameter port list
+//  59  interface lpp_if #(parameter int A = 1, localparam int B = 2);
+//  60    logic [A+B-1:0] d;
+//  61  endinterface
+//  62
+//  63  module top2;
+//  64    // ERR5
+//  65    lpp_if #(.B(5)) u5();
+//  66    // Legal: A is a parameter, not a local parameter
+//  67    lpp_if #(.A(5)) u6();
+//  68    // ERR6: the same override as ERR3, at another instance
+//  69    lp_if #(.W(8)) u7();
+//  70  endmodule
 // clang-format on
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+
+#include <hldb/Utils.h>
+#include <hldb/design.h>
+#include <hldb/interface.h>
+#include <hldb/parameter.h>
 
 namespace hlc {
 
@@ -102,17 +121,37 @@ TEST_F(IfErrSubroutinesParamsTest, TooManyArgumentsIsRejected) {
 
 // ERR3: lp_if #(.W(8)) u3();
 TEST_F(IfErrSubroutinesParamsTest, LocalparamOverrideIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 6.20.4 and 23.10.2.1: local parameters cannot be overridden, so"
-                  " lp_if #(.W(8)) is an error (W is a localparam). HLC drops the override from u3's type and"
-                  " reports nothing on line 53.";
-  EXPECT_NE(findEvent(EventType::CannotOverrideLocalParameter, "W", 53), nullptr) << "line 53: W is a localparam";
+  EXPECT_NE(findEvent(EventType::CannotOverrideLocalParameter, "W", 53, 11), nullptr) << "line 53: W is a localparam";
+}
+
+// ERR5: lpp_if #(.B(5)) u5();
+TEST_F(IfErrSubroutinesParamsTest, PortListLocalparamOverrideIsRejected) {
+  EXPECT_NE(findEvent(EventType::CannotOverrideLocalParameter, "B", 65, 12), nullptr)
+      << "line 65: B follows the localparam keyword in lpp_if's parameter port list";
+}
+
+// ERR6: lp_if #(.W(8)) u7();
+TEST_F(IfErrSubroutinesParamsTest, RepeatedLocalparamOverrideIsRejected) {
+  EXPECT_NE(findEvent(EventType::CannotOverrideLocalParameter, "W", 69, 11), nullptr)
+      << "line 69: W is a localparam, as on line 53";
+}
+
+// lpp_if #(parameter int A = 1, localparam int B = 2): A may be overridden (line 67), B may not (6.20.4).
+TEST_F(IfErrSubroutinesParamsTest, PortListLocalparamIsLocal) {
+  const hldb::Interface *const lpp = hldb::findByDefName<hldb::Interface>("lpp_if", m_design->getAllInterfaces());
+  ASSERT_NE(lpp, nullptr) << "interface lpp_if not found";
+  const hldb::Parameter *const a = hldb::findByName<hldb::Parameter>("A", lpp->getParameters());
+  ASSERT_NE(a, nullptr) << "parameter A not found";
+  EXPECT_FALSE(a->getLocalParam()) << "A is declared with the parameter keyword";
+  const hldb::Parameter *const b = hldb::findByName<hldb::Parameter>("B", lpp->getParameters());
+  ASSERT_NE(b, nullptr) << "parameter B not found";
+  EXPECT_TRUE(b->getLocalParam()) << "B is declared with the localparam keyword";
 }
 
 // ERR4: p_if #(.WIDTH(16)) u4();
 TEST_F(IfErrSubroutinesParamsTest, UnknownParameterOverrideIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 Sec 23.10.2.2: the name of the parameter shall be the name specified in the"
-                  " instantiated module, so p_if #(.WIDTH(16)) is an error (p_if has no WIDTH). HLC reports only a"
-                  " 'failed to bind' developer warning on line 55, no error.";
+  // IEEE 1800-2023 Sec 23.10.2.2: the name of the parameter shall be the name specified in the instantiated
+  // module, so p_if #(.WIDTH(16)) is an error (p_if has no WIDTH).
   EXPECT_NE(findEvent(EventType::ElabUnknownParameterOverride, "WIDTH", 55), nullptr)
       << "line 55: p_if has no parameter WIDTH";
 }

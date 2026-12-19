@@ -36,4 +36,5 @@ module top;
   sub #(10) s2();            // legal
   noparam #(5) n1();         // 5: no parameter to go to
   C #(int, byte) c;          // byte: no parameter to go to
+  sub #(10, 20) s3();        // the same 20 again: in error here too
 endmodule

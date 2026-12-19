@@ -21,6 +21,7 @@
 // and D are all local). So in "sub #(10, 20) s1()" (line 35) 10 goes to A and 20 has no parameter to go
 // to; "sub #(10) s2()" (36) is legal. Module noparam has no parameter, so the 5 of "noparam #(5) n1()"
 // (37) has none either, and class C has one, so the byte of "C #(int, byte) c" (38) has none.
+// "sub #(10, 20) s3()" (39) repeats s1, and its 20 is in error the same way.
 // Arguments: too_many_parameter_overrides.hlc
 
 #include <hlc/Events/EventType.h>
@@ -96,6 +97,11 @@ TEST_F(TooManyParameterOverridesTest, S2CarriesOnlyItsOwnOverride) {
   ASSERT_NE(a, nullptr);
   EXPECT_EQ(a->getName(), std::string_view("A"));
   EXPECT_EQ(valueOf(overrides->at(0)), std::string_view("10"));
+}
+
+// "sub #(10, 20) s3()" writes the same overrides as s1, and its 20 is in error just the same.
+TEST_F(TooManyParameterOverridesTest, S3TwentyIsReported) {
+  EXPECT_NE(findEvent(EventType::CompTooManyParameterOverrides, "sub", 39, 13), nullptr);
 }
 
 // Module noparam has no parameter: the 5 of "noparam #(5) n1()" has none to go to.

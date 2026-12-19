@@ -54,3 +54,17 @@ module top;
   // ERR4
   p_if #(.WIDTH(16)) u4();
 endmodule
+
+// ERR5: override of a localparam declared in a parameter port list
+interface lpp_if #(parameter int A = 1, localparam int B = 2);
+  logic [A+B-1:0] d;
+endinterface
+
+module top2;
+  // ERR5
+  lpp_if #(.B(5)) u5();
+  // Legal: A is a parameter, not a local parameter
+  lpp_if #(.A(5)) u6();
+  // ERR6: the same override as ERR3, at another instance
+  lp_if #(.W(8)) u7();
+endmodule
