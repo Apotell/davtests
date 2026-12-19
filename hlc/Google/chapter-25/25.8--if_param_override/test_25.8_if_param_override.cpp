@@ -30,9 +30,8 @@
 //   - CHK4: u4 #(.DW(32), .AW(10)) -- AW = 10, DW = 32 by name, in any order
 //   - CHK5: u5 #(10, 32) -- by position: AW = 10, DW = 32
 //   - No errors: the whole file is legal
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - NamedVsPositional: u3 #(.W(16)) reports the positional override of u2 #(16) (same value), so its
-//     ParamAssign::getConnByName() is false.
+//   - NamedVsPositional: u3 #(.W(16)) and u2 #(16) each keep their own override, by name and by
+//     position (ParamAssign::getConnByName())
 // Not checked:
 //   - Widths after substitution (elaboration)
 //

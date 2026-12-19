@@ -81,7 +81,7 @@
 // What is NOT checked and why:
 //   - "DW($bits(tlul_pkg::tl_h2d_t))": 'tl_h2d_t' is never declared
 //     anywhere in tlul_pkg (checked directly in the source above), so
-//     this parameter override must fail to bind (Sec 6.3) -- this file
+//     this qualified name names nothing (Sec 26.3) -- this file
 //     only checks that the failure is diagnosed, not any resulting value
 //     for 'DW', since the source itself never defines one that would
 //     resolve.
@@ -257,13 +257,13 @@ TEST_F(ForElabTest, EachGenTreeIterationHasOrGateNamedGate) {
 }
 
 // ---------------------------------------------------------------------------
-// Sec 6.3: "$bits(tlul_pkg::tl_h2d_t)" -- 'tl_h2d_t' is never declared in
-// tlul_pkg, so it must fail to bind
+// Sec 26.3: "$bits(tlul_pkg::tl_h2d_t)" -- 'tl_h2d_t' is never declared in
+// tlul_pkg, so the qualified name names nothing
 // ---------------------------------------------------------------------------
 
-TEST_F(ForElabTest, UndeclaredTypeTlH2dTFailsToBind) {
-  EXPECT_NE(findEvent(EventType::CompFailedToBind, "tl_h2d_t"), nullptr)
-      << "Sec 6.3: 'tlul_pkg::tl_h2d_t' is never declared anywhere in tlul_pkg";
+TEST_F(ForElabTest, UndeclaredTypeTlH2dTIsReported) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedPackageItem, "tl_h2d_t", 57, 32), nullptr)
+      << "Sec 26.3: 'tlul_pkg::tl_h2d_t' is never declared anywhere in tlul_pkg";
 }
 
 // IEEE 1800-2023 Sec 23.3.2.3: "It shall be an error if the name port_identifier has not been declared
