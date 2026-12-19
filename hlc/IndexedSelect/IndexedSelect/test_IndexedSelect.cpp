@@ -30,7 +30,7 @@
 //   - '$display("test");' directly inside a generate block is an error: only the elaboration system
 //     tasks $fatal, $error, $warning and $info may be module or generate items (A.1.4, 20.10.1)
 //   - items, items_if, items_prg: any other system task written as a module, interface or program
-//     item, or as the body of a generate if without begin-end, is an error at that call (A.1.4, A.1.6,
+//     item, in a generate region, or as the body of a generate if without begin-end, is an error at that call (A.1.4, A.1.6,
 //     A.1.7, A.4.2); '$info' as a module item and '$display' inside an initial procedure are legal
 // Not checked:
 //   - The loop bound after evaluation (FOO_REPL[0+:32] is 4): elaboration
@@ -61,18 +61,17 @@
 //   22    $finish;
 //   23    $info("legal");
 //   24    initial $display("procedural");
-//   25  endmodule
-//   26
-//   27  interface items_if;
-//   28    $display("in interface");
-//   29  endinterface
-//   30
-//   31  program items_prg;
-//   32    $display("in program");
-//   33  endprogram
+//   25    generate $display("region"); endgenerate
+//   26  endmodule
+//   27
+//   28  interface items_if;
+//   29    $display("in interface");
+//   30  endinterface
+//   31
+//   32  program items_prg;
+//   33    $display("in program");
+//   34  endprogram
 
-#include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -91,8 +90,8 @@
 #include <hldb/gen_if_else.h>
 #include <hldb/gen_region.h>
 #include <hldb/indexed_part_select.h>
-#include <hldb/initial.h>
 #include <hldb/indexed_range.h>
+#include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/interface.h>
 #include <hldb/interface_typespec.h>
@@ -452,19 +451,21 @@ TEST_F(IndexedSelectTest, LoopGenerate) {
 // $display("test"); as a generate item (line 12) is not allowed: A.1.4 permits only the elaboration
 // severity tasks there.
 TEST_F(IndexedSelectTest, DisplayAsGenerateItemIsError) {
-  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 12, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 12, 9), nullptr)
       << "$display is not a module or generate item";
 }
 
-// Outside procedural code only $fatal, $error, $warning and $info may be called (A.1.4 module_common_item,
-// A.1.6 interface_or_generate_item, A.1.7 program_generate_item, A.4.2 generate_block; 20.10.1).
+// Only $fatal, $error, $warning and $info may be module, interface, program or generate items (A.1.4 module_common_item,
+// A.1.6 interface_or_generate_item, A.1.7 program_generate_item, A.4.2 generate_region and generate_block;
+// 20.10.1).
 TEST_F(IndexedSelectTest, NonElaborationSystemTaskAsItemIsError) {
-  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 20, 3), nullptr) << "module item";
-  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 21, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 20, 3), nullptr) << "module item";
+  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 21, 10), nullptr)
       << "body of a generate if without begin-end";
-  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$finish", 22, 3), nullptr) << "module item";
-  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 28, 3), nullptr) << "interface item";
-  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 32, 3), nullptr) << "program item";
+  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$finish", 22, 3), nullptr) << "module item";
+  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 25, 12), nullptr) << "generate region item";
+  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 29, 3), nullptr) << "interface item";
+  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 33, 3), nullptr) << "program item";
 }
 
 // $info is an elaboration severity task, a legal module item (A.1.4); $display in an initial procedure

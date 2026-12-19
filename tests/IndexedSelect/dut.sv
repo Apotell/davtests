@@ -22,6 +22,7 @@ module items;
   $finish;
   $info("legal");
   initial $display("procedural");
+  generate $display("region"); endgenerate
 endmodule
 
 interface items_if;
