@@ -22,15 +22,16 @@
 // Checked:
 //   - The file is not legal IEEE 1800-2023, for two reasons:
 //     1) A.4.2: a generate_block exists only as the body of a generate construct; 'begin : foo'
-//     (line 37) inside a generate block and 'begin : bar2' (line 53) directly in the generate
-//     region are not generate_items -> a parser error (PaSyntaxError / PaReservedKeyword)
+//     (line 37) and 'begin : bar1' (line 41) inside a generate block, 'begin : bar2' (line 53)
+//     directly in the generate region and 'begin : baz' (line 57) inside it are not
+//     generate_items -> CompStandaloneGenerateBlock at each 'begin'
 //     2) 27.5: the declarations of an unnamed generate block cannot be referenced by hierarchical
 //     names from outside it, so 'assign genblk1.t', 'genblk1.foo.x1', 'genblk1.u' (lines 66-68)
 //     are illegal -> CompIllegalHierReference or UnresolvedHierPath
 //   - Model of the legal part: the unnamed 'if (1)' block is named genblk1 (27.6: first generate
 //     construct of top) and declares the wires t and u
 // Not checked:
-//   - The diagnostic codes are HLC's choice; each test accepts the codes HLC defines for the rule
+//   - The diagnostic code of rule 2 is HLC's choice; its test accepts the codes HLC defines for the rule
 //   - The bar2 / baz assigns (lines 69-72): they are only illegal through rule 1
 //
 // Source under test (line numbers match the .sv file):
@@ -275,10 +276,14 @@ class ImplicitGenBlockTest : public Test {
 
 // Rule 1: begin-end blocks that are not the body of a generate construct.
 TEST_F(ImplicitGenBlockTest, BareGenerateBlocksAreRejected) {
-  GTEST_SKIP() << "HLC accepts a begin-end block that is not the body of a generate construct "
-                  "(IEEE 1800-2023 A.4.2). Fix pending.";
-  EXPECT_TRUE(anyEvent({EventType::PaSyntaxError, EventType::PaReservedKeyword}, 37, 53))
-      << "lines 37-53: 'begin : foo' / 'begin : bar2' are not generate items (A.4.2)";
+  EXPECT_NE(findEvent(EventType::CompStandaloneGenerateBlock, "foo", 37, 25), nullptr)
+      << "'begin : foo' inside a generate block is not a generate item (A.4.2)";
+  EXPECT_NE(findEvent(EventType::CompStandaloneGenerateBlock, "bar1", 41, 33), nullptr)
+      << "'begin : bar1' inside a generate block is not a generate item (A.4.2)";
+  EXPECT_NE(findEvent(EventType::CompStandaloneGenerateBlock, "bar2", 53, 17), nullptr)
+      << "'begin : bar2' directly in a generate region is not a generate item (A.4.2)";
+  EXPECT_NE(findEvent(EventType::CompStandaloneGenerateBlock, "baz", 57, 25), nullptr)
+      << "'begin : baz' inside a generate block is not a generate item (A.4.2)";
 }
 
 // Rule 2: assign genblk1.t = 1; assign genblk1.foo.x1 = 1; assign genblk1.u = 1;
