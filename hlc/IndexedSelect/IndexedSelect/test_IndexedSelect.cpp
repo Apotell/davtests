@@ -28,7 +28,10 @@
 //   - The generate region holds one loop generate (27.4) with the condition i < FOO_REPL[0+:32]
 //     (i bound to the genvar) and the named block genfoo
 //   - '$display("test");' directly inside a generate block is an error: only the elaboration system
-//     tasks $fatal, $error, $warning and $info may be module or generate items (A.1.4, 20.11)
+//     tasks $fatal, $error, $warning and $info may be module or generate items (A.1.4, 20.10.1)
+//   - items, items_if, items_prg: any other system task written as a module, interface or program
+//     item, or as the body of a generate if without begin-end, is an error at that call (A.1.4, A.1.6,
+//     A.1.7, A.4.2); '$info' as a module item and '$display' inside an initial procedure are legal
 // Not checked:
 //   - The loop bound after evaluation (FOO_REPL[0+:32] is 4): elaboration
 //   - The number of genfoo blocks created: elaboration
@@ -51,13 +54,28 @@
 //   15
 //   16
 //   17  endmodule
+//   18
+//   19  module items;
+//   20    $display("item");
+//   21    if (1) $display("bare");
+//   22    $finish;
+//   23    $info("legal");
+//   24    initial $display("procedural");
+//   25  endmodule
+//   26
+//   27  interface items_if;
+//   28    $display("in interface");
+//   29  endinterface
+//   30
+//   31  program items_prg;
+//   32    $display("in program");
+//   33  endprogram
 
 #include <hlc/Common/Session.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
-#include <hldb/Event.h>
-#include <hldb/EventDefinition.h>
 #include <hldb/Utils.h>
 #include <hldb/begin.h>
 #include <hldb/bit_select.h>
@@ -73,6 +91,7 @@
 #include <hldb/gen_if_else.h>
 #include <hldb/gen_region.h>
 #include <hldb/indexed_part_select.h>
+#include <hldb/initial.h>
 #include <hldb/indexed_range.h>
 #include <hldb/int_typespec.h>
 #include <hldb/interface.h>
@@ -373,19 +392,6 @@ class IndexedSelectTest : public Test {
     *value = std::stoull(text, nullptr, base);
     return true;
   }
-
-  // True when an error (fatal, syntax or error severity) is reported at source line 'line'. Used only where
-  // HLC has no specific event for the rule the line breaks.
-  static bool errorOnLine(uint32_t line) {
-    const std::string at = ":" + std::to_string(line) + ":";
-    for (const hldb::Event &e : m_session->getEventListener()->getEvents()) {
-      const hldb::EventDefinition *const def = e.getDefinition();
-      if ((def == nullptr) || (def->m_severity > hldb::EventSeverity::Error)) continue;
-      const std::vector<std::string> text = hldb::renderEvent(e);
-      if (!text.empty() && (text.front().find(at) != std::string::npos)) return true;
-    }
-    return false;
-  }
 };
 
 // parameter FOO=3;
@@ -446,9 +452,36 @@ TEST_F(IndexedSelectTest, LoopGenerate) {
 // $display("test"); as a generate item (line 12) is not allowed: A.1.4 permits only the elaboration
 // severity tasks there.
 TEST_F(IndexedSelectTest, DisplayAsGenerateItemIsError) {
-  GTEST_SKIP() << "HLC accepts $display as a generate item; only elaboration system tasks are allowed there "
-                  "(IEEE 1800-2023 20.11, A.1.4). Fix pending.";
-  EXPECT_TRUE(errorOnLine(12)) << "$display is not a module or generate item";
+  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 12, 9), nullptr)
+      << "$display is not a module or generate item";
+}
+
+// Outside procedural code only $fatal, $error, $warning and $info may be called (A.1.4 module_common_item,
+// A.1.6 interface_or_generate_item, A.1.7 program_generate_item, A.4.2 generate_block; 20.10.1).
+TEST_F(IndexedSelectTest, NonElaborationSystemTaskAsItemIsError) {
+  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 20, 3), nullptr) << "module item";
+  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 21, 10), nullptr)
+      << "body of a generate if without begin-end";
+  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$finish", 22, 3), nullptr) << "module item";
+  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 28, 3), nullptr) << "interface item";
+  EXPECT_NE(findEvent(EventType::CompNonElaborationSystemTask, "$display", 32, 3), nullptr) << "program item";
+}
+
+// $info is an elaboration severity task, a legal module item (A.1.4); $display in an initial procedure
+// is a statement (A.6.9).
+TEST_F(IndexedSelectTest, ElaborationSeverityTaskAsItemIsKept) {
+  const hldb::Module *const items = getModule("items");
+  ASSERT_NE(items, nullptr);
+  const hldb::SysTaskCall *const info = hldb::findByName<hldb::SysTaskCall>("$info", items->getSysTaskCalls());
+  ASSERT_NE(info, nullptr) << "$info is a module item of items";
+  EXPECT_EQ(info->getParent(), items);
+  ASSERT_NE(items->getProcesses(), nullptr);
+  ASSERT_EQ(items->getProcesses()->size(), 1u);
+  const hldb::Initial *const initial = any_cast<hldb::Initial>(items->getProcesses()->front());
+  ASSERT_NE(initial, nullptr) << "the initial procedure";
+  const hldb::SysTaskCall *const display = any_cast<hldb::SysTaskCall>(initial->getStmt());
+  ASSERT_NE(display, nullptr) << "$display is the initial procedure's statement";
+  EXPECT_EQ(display->getName(), std::string_view("$display"));
 }
 
 }  // namespace hlc
