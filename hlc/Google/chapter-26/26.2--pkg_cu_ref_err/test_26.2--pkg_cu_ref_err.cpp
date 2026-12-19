@@ -16,19 +16,14 @@
 
 // IEEE 1800-2023 Sec 26.2: "A package shall not refer to items defined in the compilation-unit
 // scope." Line 27, "int x = g;", refers from package p to the compilation-unit variable g
-// declared on line 24.
+// declared on line 24; line 28, "int z = $unit::g;", names it through $unit::, which only
+// disambiguates (Sec 3.12.1).
 // Source: tests/Google/chapter-26/26.2--pkg_cu_ref_err.sv
 
-#include <hlc/Common/Session.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
-#include <hldb/Event.h>
-#include <hldb/EventDefinition.h>
-
 #include <gtest/gtest.h>
-
-#include <cstdint>
 
 namespace hlc {
 
@@ -36,33 +31,13 @@ class PkgCuRefErrTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "26.2--pkg_cu_ref_err.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
-
- protected:
-  // True if an error-or-worse event has an argument on 'line'.
-  static bool hasErrorOnLine(uint32_t line) {
-    for (const hldb::Event &e : m_session->getEventListener()->getEvents()) {
-      const hldb::EventDefinition *const def = e.getDefinition();
-      if ((def == nullptr) || (def->m_severity > hldb::EventSeverity::Error)) continue;
-      for (const hldb::EventArg &arg : e.getArguments()) {
-        if (arg.m_line == line) return true;
-      }
-    }
-    return false;
-  }
 };
 
 TEST_F(PkgCuRefErrTest, ReportsErrorOnReferenceToCompilationUnitItem) {
-  GTEST_SKIP() << "HLC accepts a reference from a package to a compilation-unit variable; "
-                  "should be an error per IEEE 1800-2023 Sec 26.2. Fix pending.";
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_TRUE(hasErrorOnLine(27)) << "26.2: package p shall not refer to the compilation-unit variable g";
-}
-
-TEST_F(PkgCuRefErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts a reference from a package to a compilation-unit variable; "
-                  "should be an error per IEEE 1800-2023 Sec 26.2. Fix pending.";
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_GE(m_session->getEventListener()->getStats().m_errors, 1);
+  EXPECT_NE(findEvent(EventType::CompPackageRefersToUnitItem, "g", 27, 11), nullptr)
+      << "26.2: package p shall not refer to the compilation-unit variable g";
+  EXPECT_NE(findEvent(EventType::CompPackageRefersToUnitItem, "g", 28, 18), nullptr)
+      << "26.2: $unit::g still refers to a compilation-unit item";
 }
 
 }  // namespace hlc

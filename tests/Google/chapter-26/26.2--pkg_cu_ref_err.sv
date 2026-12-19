@@ -25,4 +25,5 @@ int g;
 
 package p;
   int x = g;
+  int z = $unit::g;
 endpackage
