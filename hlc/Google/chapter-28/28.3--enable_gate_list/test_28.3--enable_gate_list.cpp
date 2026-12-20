@@ -23,7 +23,7 @@
 // (three values, one value, two min:typ:max values) of its declaration and its own three terminals.
 // Source: tests/Google/chapter-28/28.3--enable_gate_list.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

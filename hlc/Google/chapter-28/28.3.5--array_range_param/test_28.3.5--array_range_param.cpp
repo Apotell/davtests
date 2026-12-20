@@ -30,7 +30,7 @@
 // counts in an elaborated model.
 // Source: tests/Google/chapter-28/28.3.5--array_range_param.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

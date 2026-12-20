@@ -29,7 +29,7 @@
 // p-channel control.
 // Source: tests/Google/chapter-28/28.9--cmos_terminal_exprs.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

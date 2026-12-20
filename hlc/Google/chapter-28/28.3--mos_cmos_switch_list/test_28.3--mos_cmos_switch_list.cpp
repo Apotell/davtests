@@ -30,7 +30,7 @@
 // directions, and an unnamed instance has no name.
 // Source: tests/Google/chapter-28/28.3--mos_cmos_switch_list.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

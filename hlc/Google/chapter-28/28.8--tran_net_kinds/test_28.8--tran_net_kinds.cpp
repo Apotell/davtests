@@ -24,7 +24,7 @@
 // terminal net and the terminals of each switch.
 // Source: tests/Google/chapter-28/28.8--tran_net_kinds.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

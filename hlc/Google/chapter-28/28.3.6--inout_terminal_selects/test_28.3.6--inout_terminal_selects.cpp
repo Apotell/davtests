@@ -24,7 +24,7 @@
 // array of tranif1 on 2-bit vectors: each terminal expression and the terminal directions.
 // Source: tests/Google/chapter-28/28.3.6--inout_terminal_selects.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

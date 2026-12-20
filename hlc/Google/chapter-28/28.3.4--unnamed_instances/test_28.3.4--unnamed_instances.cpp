@@ -22,7 +22,7 @@
 // an unnamed and gate on the same nets are two separate instances.
 // Source: tests/Google/chapter-28/28.3.4--unnamed_instances.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -27,7 +27,7 @@
 // highz1 in all four allowed orders: strength0 and strength1 of each (vpiHiZ for highz).
 // Source: tests/Google/chapter-28/28.11--assign_strength_levels.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

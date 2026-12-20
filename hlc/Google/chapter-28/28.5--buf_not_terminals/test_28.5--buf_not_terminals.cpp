@@ -25,7 +25,7 @@
 // last, and (skipped: HLC gap) every other terminal an output.
 // Source: tests/Google/chapter-28/28.5--buf_not_terminals.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

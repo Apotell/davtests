@@ -26,7 +26,7 @@
 // inputs in order; the delay (2, 3) of an eight-input and is the delay of a two-input and.
 // Source: tests/Google/chapter-28/28.4--n_input_wide.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

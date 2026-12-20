@@ -27,7 +27,7 @@
 // range, the element type, its strength or delay, and its terminals.
 // Source: tests/Google/chapter-28/28.3.5--array_all_categories.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

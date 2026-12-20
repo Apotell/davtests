@@ -23,7 +23,7 @@
 // array oa[1:0] and the single gate os declared in one list.
 // Source: tests/Google/chapter-28/28.3.2--strength_on_array.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -26,7 +26,7 @@
 // bitwise and logical operations) and the terminal directions.
 // Source: tests/Google/chapter-28/28.6--three_state_terminal_exprs.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

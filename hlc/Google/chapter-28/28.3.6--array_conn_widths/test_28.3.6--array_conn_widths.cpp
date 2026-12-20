@@ -25,7 +25,7 @@
 // concatenations, bit-select, scalar), and the per-instance bits in an elaborated model.
 // Source: tests/Google/chapter-28/28.3.6--array_conn_widths.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

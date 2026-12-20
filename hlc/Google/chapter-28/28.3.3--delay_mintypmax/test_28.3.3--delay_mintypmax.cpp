@@ -23,7 +23,7 @@
 // min:typ:max value.
 // Source: tests/Google/chapter-28/28.3.3--delay_mintypmax.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

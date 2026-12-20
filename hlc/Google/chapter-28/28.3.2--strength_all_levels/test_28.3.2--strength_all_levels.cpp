@@ -24,7 +24,7 @@
 // of the gate (VPI drive constants).
 // Source: tests/Google/chapter-28/28.3.2--strength_all_levels.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

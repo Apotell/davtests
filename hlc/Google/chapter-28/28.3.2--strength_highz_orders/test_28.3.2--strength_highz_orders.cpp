@@ -24,7 +24,7 @@
 // of Table 28-2 gives vpiHiZ for the highz part and the drive level of the other part.
 // Source: tests/Google/chapter-28/28.3.2--strength_highz_orders.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -27,7 +27,7 @@
 // and is the third terminal, an input; the first terminal is inout.
 // Source: tests/Google/chapter-28/28.8--tranif_control_kinds.sv
 
-#include <hlc/Common/Session.h>
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
