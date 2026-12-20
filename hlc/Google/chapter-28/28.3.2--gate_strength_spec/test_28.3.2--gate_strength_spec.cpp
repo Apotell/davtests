@@ -1,0 +1,233 @@
+/*
+ Copyright 2020 Apotell
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+ http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+
+// IEEE 1800-2023 Sec 28.3.2: a drive strength on a gate other than pullup/pulldown has a strength1
+// and a strength0, in either order, separated by a comma in parentheses; strength1 is one of
+//   supply1
+// strong1 pull1 weak1 (or highz1), strength0 one of supply0 strong0 pull0 weak0 (or highz0). highz1
+// makes the gate output z in place of 1 (LRM example: nor (highz1,strong0) n1(out1,in1,in2)). "In
+// the absence of a strength specification, the instances shall have the default strengths strong1
+//   and
+// strong0." Checked: strength0/strength1 of every instance (VPI drive constants, vpiHiZ for highz),
+// and that the strength stays separate from the delay that follows it.
+// Source: tests/Google/chapter-28/28.3.2--gate_strength_spec.sv
+
+#include <hlc/Common/Session.h>
+#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
+#include <hlc/Tests/Test.h>
+
+#include <hldb/Utils.h>
+#include <hldb/always.h>
+#include <hldb/any.h>
+#include <hldb/array_typespec.h>
+#include <hldb/assignment.h>
+#include <hldb/begin.h>
+#include <hldb/bit_select.h>
+#include <hldb/bit_typespec.h>
+#include <hldb/constant.h>
+#include <hldb/cont_assign.h>
+#include <hldb/delay_control.h>
+#include <hldb/delay_term.h>
+#include <hldb/design.h>
+#include <hldb/foreach_stmt.h>
+#include <hldb/function.h>
+#include <hldb/gate.h>
+#include <hldb/gate_array.h>
+#include <hldb/initial.h>
+#include <hldb/io_decl.h>
+#include <hldb/logic_typespec.h>
+#include <hldb/module.h>
+#include <hldb/module_typespec.h>
+#include <hldb/named_argument.h>
+#include <hldb/net.h>
+#include <hldb/operation.h>
+#include <hldb/param_assign.h>
+#include <hldb/parameter.h>
+#include <hldb/part_select.h>
+#include <hldb/port.h>
+#include <hldb/prim_term.h>
+#include <hldb/primitive.h>
+#include <hldb/primitive_array.h>
+#include <hldb/range.h>
+#include <hldb/real_typespec.h>
+#include <hldb/ref_instance.h>
+#include <hldb/ref_obj.h>
+#include <hldb/ref_typespec.h>
+#include <hldb/select.h>
+#include <hldb/sv_vpi_user.h>
+#include <hldb/switch_array.h>
+#include <hldb/switch_tran.h>
+#include <hldb/typedef.h>
+#include <hldb/typespec.h>
+#include <hldb/variable.h>
+#include <hldb/vpi_user.h>
+
+#include <gtest/gtest.h>
+
+#include <cstddef>
+#include <cstdint>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+namespace hlc {
+
+class GateStrengthSpecTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "28.3.2--gate_strength_spec.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ public:
+  static const hldb::Module *getModule(std::string_view name) {
+    return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
+  }
+
+  // Net, variable or port 'name' declared in module 'mod'.
+  static const hldb::Any *getDecl(std::string_view mod, std::string_view name) {
+    const hldb::Module *const m = getModule(mod);
+    if (m == nullptr) return nullptr;
+    if (const hldb::Net *const n = hldb::findByName<hldb::Net>(name, m->getNets())) return n;
+    if (const hldb::Variable *const v = hldb::findByName<hldb::Variable>(name, m->getVariables())) return v;
+    return hldb::findByName<hldb::Port>(name, m->getPorts());
+  }
+
+  // Strips every select and returns what the innermost reference is bound to.
+  static const hldb::Any *rootActual(const hldb::Any *expr) {
+    while (expr != nullptr) {
+      if (const hldb::Select *const sel = any_cast<hldb::Select>(expr)) {
+        expr = sel->getPrefix();
+        continue;
+      }
+      if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr)) return ref->getActual();
+      return nullptr;
+    }
+    return nullptr;
+  }
+
+  // Named gate or switch instance 'name' of module 'mod'.
+  static const hldb::Primitive *getPrim(std::string_view mod, std::string_view name) {
+    const hldb::Module *const m = getModule(mod);
+    return (m == nullptr) ? nullptr : hldb::findByName<hldb::Primitive>(name, m->getPrimitives());
+  }
+
+  // Text of a constant, a reference, or a min:typ:max expression.
+  static std::string exprText(const hldb::Any *expr) {
+    if (const hldb::Constant *const c = any_cast<hldb::Constant>(expr)) return std::string(c->getDecompile());
+    if (const hldb::RefObj *const r = any_cast<hldb::RefObj>(expr)) return std::string(r->getName());
+    if (const hldb::Operation *const op = any_cast<hldb::Operation>(expr)) {
+      if ((op->getOpType() == vpiMinTypMaxOp) && (op->getOperands() != nullptr)) {
+        std::string text;
+        for (const hldb::Any *const o : *op->getOperands()) text += (text.empty() ? "" : ":") + exprText(o);
+        return text;
+      }
+    }
+    return "?";
+  }
+
+  // The delay expressions of a primitive, as text, in order.
+  static std::vector<std::string> delays(const hldb::Primitive *p) {
+    std::vector<std::string> result;
+    if ((p == nullptr) || (p->getDelays() == nullptr)) return result;
+    for (const hldb::Any *const d : *p->getDelays()) result.emplace_back(exprText(d));
+    return result;
+  }
+
+  // Terminals of 'p' in order: the declaration each refers to (empty name: not checked) and its direction.
+  static void expectTerms(const hldb::Primitive *p, std::string_view mod,
+                          const std::vector<std::pair<std::string_view, int32_t>> &terms) {
+    ASSERT_NE(p, nullptr);
+    ASSERT_NE(p->getPrimTerms(), nullptr) << p->getName();
+    ASSERT_EQ(p->getPrimTerms()->size(), terms.size()) << p->getName();
+    for (size_t i = 0; i < terms.size(); ++i) {
+      const hldb::PrimTerm *const term = p->getPrimTerms()->at(i);
+      EXPECT_EQ(term->getTermIndex(), static_cast<int32_t>(i)) << p->getName() << " terminal " << i;
+      EXPECT_EQ(term->getDirection(), terms[i].second) << p->getName() << " terminal " << i;
+      if (!terms[i].first.empty()) {
+        const hldb::Any *const decl = getDecl(mod, terms[i].first);
+        ASSERT_NE(decl, nullptr) << terms[i].first;
+        EXPECT_EQ(rootActual(term->getExpr()), decl) << p->getName() << " terminal " << i;
+      }
+    }
+  }
+
+  static void expectClean() {
+    const EventListener::Stats stats = m_session->getEventListener()->getStats();
+    EXPECT_EQ(stats.m_fatals, 0);
+    EXPECT_EQ(stats.m_syntaxes, 0);
+    EXPECT_EQ(stats.m_errors, 0);
+  }
+};
+
+struct Strength {
+  const char *m_name;
+  int32_t m_strength0;
+  int32_t m_strength1;
+};
+
+// CHK1-CHK5: strength0 and strength1 of every instance.
+TEST_F(GateStrengthSpecTest, Strengths) {
+  const Strength cases[] = {{"s01", vpiStrongDrive, vpiWeakDrive},  {"s10", vpiSupplyDrive, vpiPullDrive},
+                            {"n1", vpiStrongDrive, vpiHiZ},         {"hz0", vpiHiZ, vpiPullDrive},
+                            {"wb", vpiWeakDrive, vpiWeakDrive},     {"sn", vpiPullDrive, vpiSupplyDrive},
+                            {"b0", vpiWeakDrive, vpiStrongDrive},   {"b1", vpiPullDrive, vpiPullDrive},
+                            {"n0", vpiSupplyDrive, vpiSupplyDrive}, {"nf1", vpiStrongDrive, vpiWeakDrive},
+                            {"sd", vpiWeakDrive, vpiPullDrive}};
+  for (const Strength &s : cases) {
+    const hldb::Primitive *const p = getPrim("top", s.m_name);
+    ASSERT_NE(p, nullptr) << s.m_name;
+    EXPECT_EQ(p->getStrength0(), s.m_strength0) << s.m_name;
+    EXPECT_EQ(p->getStrength1(), s.m_strength1) << s.m_name;
+  }
+}
+
+// CHK4: "In the absence of a strength specification, the instances shall have the default strengths
+// strong1 and strong0."
+TEST_F(GateStrengthSpecTest, DefaultStrengthIsStrong) {
+  const hldb::Primitive *const p = getPrim("top", "dflt");
+  ASSERT_NE(p, nullptr);
+  EXPECT_EQ(p->getStrength0(), vpiStrongDrive);
+  EXPECT_EQ(p->getStrength1(), vpiStrongDrive);
+}
+
+// CHK2: the LRM nor n1 keeps its type and terminals.
+TEST_F(GateStrengthSpecTest, OpenCollectorNor) {
+  const hldb::Primitive *const p = getPrim("top", "n1");
+  ASSERT_NE(p, nullptr);
+  EXPECT_EQ(p->getPrimType(), vpiNorPrim);
+  expectTerms(p, "top", {{"out1", vpiOutput}, {"in1", vpiInput}, {"in2", vpiInput}});
+}
+
+// CHK5: "The strength specification shall follow the gate type keyword and precede any delay
+// specification."
+TEST_F(GateStrengthSpecTest, StrengthThenDelay) {
+  const hldb::Primitive *const p = getPrim("top", "sd");
+  ASSERT_NE(p, nullptr);
+  EXPECT_EQ(p->getPrimType(), vpiNandPrim);
+  EXPECT_EQ(delays(p), std::vector<std::string>({"3", "4"}));
+  expectTerms(p, "top", {{"o11", vpiOutput}, {"a", vpiInput}, {"b", vpiInput}});
+}
+
+// The whole file is legal, so compilation reports no fatal, syntax or error event.
+TEST_F(GateStrengthSpecTest, CompilesWithoutErrors) { expectClean(); }
+
+}  // namespace hlc
+
+int main(int argc, char **argv) {
+  testing::InitGoogleTest(&argc, argv);
+  return RUN_ALL_TESTS();
+}
