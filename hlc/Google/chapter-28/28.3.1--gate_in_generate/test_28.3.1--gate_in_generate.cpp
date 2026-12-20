@@ -204,14 +204,10 @@ static const T *genStmt(size_t index) {
   return any_cast<T>(m->getGenStmts()->at(index));
 }
 
-// The gate or switch 'name' among the items of generate block 'block'.
+// The gate or switch 'name' among the primitives of generate block 'block' (Sec 37.85: a generate
+// scope lists its primitives in vpiPrimitive, not as statements).
 static const hldb::Primitive *blockPrim(const hldb::GenBlock *block, std::string_view name) {
-  if ((block == nullptr) || (block->getStmts() == nullptr)) return nullptr;
-  for (const hldb::Any *const item : *block->getStmts()) {
-    const hldb::Primitive *const p = any_cast<hldb::Primitive>(item);
-    if ((p != nullptr) && (p->getName() == name)) return p;
-  }
-  return nullptr;
+  return (block == nullptr) ? nullptr : hldb::findByName<hldb::Primitive>(name, block->getPrimitives());
 }
 
 static const hldb::GenBlock *ifBlock() {
