@@ -1,0 +1,293 @@
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+VERSION: 1.84
+COMMAND: -wd ../../../../tests/Google/chapter-28 -timescale=1ns/1ns -d ast -d db 28.4--n_input_output_not_lvalue_err.sv -nobuiltin -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/Google/chapter-28/28.4--n_input_output_not_lvalue_err
+[INF:CM5022] Creating log file "$Output/hlc.log".
+[INF:PP5223] Preprocessing source file "$Source01/28.4--n_input_output_not_lvalue_err.sv".
+[INF:PA5502] Parsing source file "$Source01/28.4--n_input_output_not_lvalue_err.sv".
+[SNT:PA5508] $Source01/28.4--n_input_output_not_lvalue_err.sv:26:11: Syntax error: missing ',' at '&',
+               and g1(a & b, a, b);  // ERR1
+                        ^-- $Source01/28.4--n_input_output_not_lvalue_err.sv:26:11:.
+[SNT:PA5508] $Source01/28.4--n_input_output_not_lvalue_err.sv:27:9: Syntax error: mismatched input '1'b0' expecting {'type', 'local', '{', 'byte', 'shortint', 'int', 'longint', 'integer', 'time', DOLLAR_UNIT, ''', 'this', DOLLAR_ROOT, 'randomize', 'sample', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER},
+               xor g2(1'b0, a, b);  // ERR2
+                      ^-- $Source01/28.4--n_input_output_not_lvalue_err.sv:27:9:.
+AST_DEBUG_BEGIN
+Count: 70
+LIB: work
+FILE<0>:$Source01/28.4--n_input_output_not_lvalue_err.sv
+n<$Source01/28.4--n_input_output_not_lvalue_err.sv> u<69> t<Top_level_rule> c<1> l<24:1> el<29:1>
+  n<> u<1> t<Null_rule> p<69> s<2> l<24:1> el<24:1>
+  n</*\n Copyright 2020 Apotell\n\n Licensed under the Apache License, Version 2.0 (the "License");\n you may not use this file except in compliance with the License.\n You may obtain a copy of the License at\n\n http://www.apache.org/licenses/LICENSE-2.0\n\n Unless required by applicable law or agreed to in writing, software\n distributed under the License is distributed on an "AS IS" BASIS,\n WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n See the License for the specific language governing permissions and\n limitations under the License.\n*/> u<2> t<BLOCK_COMMENT> p<69> s<3> l<24:1> el<28:10>
+  n</*\n:name: n_input_output_not_lvalue_err\n:description: an and gate whose output is an operation and an xor gate whose output is a constant\n:should_fail_because: the first terminal of an n-input gate is the output, an output_terminal, which is a net_lvalue\n:tags: 28.4 28.3.6\n*/> u<3> t<BLOCK_COMMENT> p<69> s<68> l<24:1> el<28:10>
+  n<> u<68> t<Source_text> p<69> c<67> l<24:1> el<28:10>
+    n<> u<67> t<Description> p<68> c<66> l<24:1> el<28:10>
+      n<> u<66> t<Module_declaration> p<67> c<7> l<24:1> el<28:10>
+        n<> u<7> t<Module_ansi_header> p<66> c<4> s<20> l<24:1> el<24:12>
+          n<module> u<4> t<MODULE> p<7> s<5> l<24:1> el<24:7>
+          n<top> u<5> t<SIMPLE_IDENTIFIER> p<7> s<6> l<24:8> el<24:11>
+          n<> u<6> t<Package_import_declaration_list> p<7> l<24:11> el<24:11>
+        n<> u<20> t<Non_port_module_item> p<66> c<19> s<46> l<25:3> el<25:13>
+          n<> u<19> t<Module_or_generate_item> p<20> c<18> l<25:3> el<25:13>
+            n<> u<18> t<Module_common_item> p<19> c<17> l<25:3> el<25:13>
+              n<> u<17> t<Module_or_generate_item_declaration> p<18> c<16> l<25:3> el<25:13>
+                n<> u<16> t<Package_or_generate_item_declaration> p<17> c<15> l<25:3> el<25:13>
+                  n<> u<15> t<Net_declaration> p<16> c<8> l<25:3> el<25:13>
+                    n<> u<8> t<WIRE> p<15> s<9> l<25:3> el<25:7>
+                    n<> u<9> t<Data_type_or_implicit> p<15> s<14> l<25:8> el<25:8>
+                    n<> u<14> t<Net_decl_assignment_list> p<15> c<11> l<25:8> el<25:12>
+                      n<> u<11> t<Net_decl_assignment> p<14> c<10> s<13> l<25:8> el<25:9>
+                        n<a> u<10> t<SIMPLE_IDENTIFIER> p<11> l<25:8> el<25:9>
+                      n<> u<13> t<Net_decl_assignment> p<14> c<12> l<25:11> el<25:12>
+                        n<b> u<12> t<SIMPLE_IDENTIFIER> p<13> l<25:11> el<25:12>
+        n<> u<46> t<Non_port_module_item> p<66> c<45> s<47> l<26:3> el<26:23>
+          n<> u<45> t<Module_or_generate_item> p<46> c<44> l<26:3> el<26:23>
+            n<> u<44> t<Gate_instantiation> p<45> c<21> l<26:3> el<26:23>
+              n<> u<21> t<AND> p<44> s<43> l<26:3> el<26:6>
+              n<> u<43> t<N_input_gate_instance> p<44> c<23> l<26:7> el<26:22>
+                n<> u<23> t<Name_of_instance> p<43> c<22> s<28> l<26:7> el<26:9>
+                  n<g1> u<22> t<SIMPLE_IDENTIFIER> p<23> l<26:7> el<26:9>
+                n<> u<28> t<Net_lvalue> p<43> c<25> s<34> l<26:10> el<26:11>
+                  n<> u<25> t<Ps_or_hierarchical_identifier> p<28> c<24> s<27> l<26:10> el<26:11>
+                    n<a> u<24> t<SIMPLE_IDENTIFIER> p<25> l<26:10> el<26:11>
+                  n<> u<27> t<Constant_select> p<28> c<26> l<26:12> el<26:12>
+                    n<> u<26> t<Constant_bit_select> p<27> l<26:12> el<26:12>
+                n<> u<34> t<Expression> p<43> c<33> s<38> l<26:12> el<26:15>
+                  n<> u<33> t<UnaryOp_BitwAnd> p<34> s<32> l<26:12> el<26:13>
+                  n<> u<32> t<Expression> p<34> c<31> l<26:14> el<26:15>
+                    n<> u<31> t<Primary> p<32> c<30> l<26:14> el<26:15>
+                      n<> u<30> t<Primary_literal> p<31> c<29> l<26:14> el<26:15>
+                        n<b> u<29> t<SIMPLE_IDENTIFIER> p<30> l<26:14> el<26:15>
+                n<> u<38> t<Expression> p<43> c<37> s<42> l<26:17> el<26:18>
+                  n<> u<37> t<Primary> p<38> c<36> l<26:17> el<26:18>
+                    n<> u<36> t<Primary_literal> p<37> c<35> l<26:17> el<26:18>
+                      n<a> u<35> t<SIMPLE_IDENTIFIER> p<36> l<26:17> el<26:18>
+                n<> u<42> t<Expression> p<43> c<41> l<26:20> el<26:21>
+                  n<> u<41> t<Primary> p<42> c<40> l<26:20> el<26:21>
+                    n<> u<40> t<Primary_literal> p<41> c<39> l<26:20> el<26:21>
+                      n<b> u<39> t<SIMPLE_IDENTIFIER> p<40> l<26:20> el<26:21>
+        n<// ERR1> u<47> t<LINE_COMMENT> p<66> s<63> l<26:25> el<26:32>
+        n<> u<63> t<Non_port_module_item> p<66> c<62> s<64> l<27:3> el<27:22>
+          n<> u<62> t<Module_or_generate_item> p<63> c<61> l<27:3> el<27:22>
+            n<> u<61> t<Gate_instantiation> p<62> c<48> l<27:3> el<27:22>
+              n<> u<48> t<XOR> p<61> s<60> l<27:3> el<27:6>
+              n<> u<60> t<N_input_gate_instance> p<61> c<50> l<27:7> el<27:21>
+                n<> u<50> t<Name_of_instance> p<60> c<49> s<51> l<27:7> el<27:9>
+                  n<g2> u<49> t<SIMPLE_IDENTIFIER> p<50> l<27:7> el<27:9>
+                n<> u<51> t<Net_lvalue> p<60> s<55> l<27:10> el<27:14>
+                n<> u<55> t<Expression> p<60> c<54> s<59> l<27:16> el<27:17>
+                  n<> u<54> t<Primary> p<55> c<53> l<27:16> el<27:17>
+                    n<> u<53> t<Primary_literal> p<54> c<52> l<27:16> el<27:17>
+                      n<a> u<52> t<SIMPLE_IDENTIFIER> p<53> l<27:16> el<27:17>
+                n<> u<59> t<Expression> p<60> c<58> l<27:19> el<27:20>
+                  n<> u<58> t<Primary> p<59> c<57> l<27:19> el<27:20>
+                    n<> u<57> t<Primary_literal> p<58> c<56> l<27:19> el<27:20>
+                      n<b> u<56> t<SIMPLE_IDENTIFIER> p<57> l<27:19> el<27:20>
+        n<// ERR2> u<64> t<LINE_COMMENT> p<66> s<65> l<27:24> el<27:31>
+        n<> u<65> t<ENDMODULE> p<66> l<28:1> el<28:10>
+AST_DEBUG_END
+[INF:CP5804] $Source01/28.4--n_input_output_not_lvalue_err.sv:24:1: Compile module "top".
+[INF:CM5028] Using global timescale: "1ns/1ns".
+[NTE:EL6904] $Source01/28.4--n_input_output_not_lvalue_err.sv:24:1: Top level module "top".
+====== HLDB =======
+Design name:unnamed:
+  vpiName: unnamed
+  vpiSourceFile (1 items):
+    SourceFile name:28.4--n_input_output_not_lvalue_err.sv file:$Source01/28.4--n_input_output_not_lvalue_err.sv:
+      vpiParent: Design name:unnamed
+      vpiName: "28.4--n_input_output_not_lvalue_err.sv"
+      vpiPreprocFile: "$Output/lib/work/28.4--n_input_output_not_lvalue_err.sv"
+      vpiPreprocTaken: true
+  vpiUnit (1 items):
+    Unit:
+      vpiParent: Design name:unnamed
+      vpiSourceFile (1 items):
+        SourceFile name:28.4--n_input_output_not_lvalue_err.sv:
+  vpiAllModules (1 items):
+    Module name:top file:$Source01/28.4--n_input_output_not_lvalue_err.sv start:24:1 end:28:10:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:top start:24:8 end:24:11:
+      vpiFullName: top
+      vpiTypespec (1 items):
+        LogicTypespec:
+          vpiParent: Module name:top
+          vpiScalar: true
+      vpiDefName: top
+      vpiDefNetType: wire (1)
+      vpiDefFile: "$Source01/28.4--n_input_output_not_lvalue_err.sv"
+      vpiDefLineNo: 24
+      vpiDefDelayMode: none (1)
+      vpiTimePrecision: -9
+      vpiTimeUnit: -9
+      vpiUnconnDrive: highz (1)
+      vpiLibrary RefObj name:work start:24:8 end:24:11:
+        vpiParent: Module name:top
+        vpiName: work
+        vpiFullName: top.work
+        vpiActual: Library name:work
+      vpiCell: top
+      vpiNet (2 items):
+        Net name:a start:25:8 end:25:9:
+          vpiParent: Module name:top
+          vpiName: a
+          vpiFullName: top.a
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec:
+            vpiParent: Net name:a
+            vpiFullName: top.a
+            vpiActual: LogicTypespec
+        Net name:b start:25:11 end:25:12:
+          vpiParent: Module name:top
+          vpiName: b
+          vpiFullName: top.b
+          vpiConstantSelect: true
+          vpiNetType: wire (1)
+          vpiTypespec RefTypespec:
+            vpiParent: Net name:b
+            vpiFullName: top.b
+            vpiActual: LogicTypespec
+      vpiUnit: Unit
+      vpiPrimitive (2 items):
+        Gate name:g1 start:26:7 end:26:9:
+          vpiParent: Module name:top
+          vpiName: g1
+          vpiFullName: top.g1
+          vpiDefName Identifier name:and start:26:3 end:26:6:
+          vpiPrimType: and (1)
+          vpiStrength0: strong (64)
+          vpiStrength1: strong (64)
+          vpiPrimTerm (4 items):
+            PrimTerm start:26:10 end:26:11:
+              vpiParent: Gate name:g1
+              vpiDirection: output (2)
+              vpiExpr RefObj name:a start:26:10 end:26:11:
+                vpiParent: PrimTerm
+                vpiName: a
+                vpiFullName: top.g1.a
+                vpiActual: Net name:a
+            PrimTerm start:26:12 end:26:15:
+              vpiParent: Gate name:g1
+              vpiDirection: input (1)
+              vpiTermIndex: 1
+              vpiExpr Operation start:26:12 end:26:15:
+                vpiParent: PrimTerm
+                vpiOpType: unary and (5)
+                vpiOperand (1 items):
+                  RefObj name:b start:26:14 end:26:15:
+                    vpiParent: Operation
+                    vpiName: b
+                    vpiFullName: top.g1.b
+                    vpiActual: Net name:b
+            PrimTerm start:26:17 end:26:18:
+              vpiParent: Gate name:g1
+              vpiDirection: input (1)
+              vpiTermIndex: 2
+              vpiExpr RefObj name:a start:26:17 end:26:18:
+                vpiParent: PrimTerm
+                vpiName: a
+                vpiFullName: top.g1.a
+                vpiActual: Net name:a
+            PrimTerm start:26:20 end:26:21:
+              vpiParent: Gate name:g1
+              vpiDirection: input (1)
+              vpiTermIndex: 3
+              vpiExpr RefObj name:b start:26:20 end:26:21:
+                vpiParent: PrimTerm
+                vpiName: b
+                vpiFullName: top.g1.b
+                vpiActual: Net name:b
+        Gate name:g2 start:27:7 end:27:9:
+          vpiParent: Module name:top
+          vpiName: g2
+          vpiFullName: top.g2
+          vpiDefName Identifier name:xor start:27:3 end:27:6:
+          vpiPrimType: xor (5)
+          vpiStrength0: strong (64)
+          vpiStrength1: strong (64)
+          vpiPrimTerm (3 items):
+            PrimTerm start:27:10 end:27:14:
+              vpiParent: Gate name:g2
+              vpiDirection: output (2)
+            PrimTerm start:27:16 end:27:17:
+              vpiParent: Gate name:g2
+              vpiDirection: input (1)
+              vpiTermIndex: 1
+              vpiExpr RefObj name:a start:27:16 end:27:17:
+                vpiParent: PrimTerm
+                vpiName: a
+                vpiFullName: top.g2.a
+                vpiActual: Net name:a
+            PrimTerm start:27:19 end:27:20:
+              vpiParent: Gate name:g2
+              vpiDirection: input (1)
+              vpiTermIndex: 2
+              vpiExpr RefObj name:b start:27:19 end:27:20:
+                vpiParent: PrimTerm
+                vpiName: b
+                vpiFullName: top.g2.b
+                vpiActual: Net name:b
+  vpiTypespec (1 items):
+    ModuleTypespec name:top:
+      vpiParent: Design name:unnamed
+      vpiName Identifier name:top start:24:8 end:24:11:
+      vpiDefName: top
+      vpiModule: Module name:top
+  vpiLibrary (1 items):
+    Library name:work:
+      vpiParent: Design name:unnamed
+      vpiName: work
+===================
+[  FATAL] : 0
+[ SYNTAX] : 2
+[  ERROR] : 0
+[WARNING] : 0
+[   NOTE] : 1
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+Environment:
+      test-name: Google/chapter-28/28.4--n_input_output_not_lvalue_err
+   test-dirpath: ${HLC_DIR}/regression/Google/chapter-28/28.4--n_input_output_not_lvalue_err
+  hldb-filepath: ${HLC_DIR}/regression/Google/chapter-28/28.4--n_input_output_not_lvalue_err/design.hldb
+mounts-filepath: ${HLC_DIR}/regression/Google/chapter-28/28.4--n_input_output_not_lvalue_err/mounts.json
+
+
+{'result': {'coverage': 100.0,
+            'error_count': 0,
+            'file_count': 1,
+            'files': {'$Output/lib/work/28.4--n_input_output_not_lvalue_err.sv': {'post_len': 0,
+                                                                                  'pre_len': 69}},
+            'post_len': 0,
+            'pre_len': 69,
+            'test_name': 'Google/chapter-28/28.4--n_input_output_not_lvalue_err'}}
+
++---------------------------------------------------------+----------+-----------+
+| INPUT                                                   |   PRELEN |   POSTLEN |
++=========================================================+==========+===========+
+| $Output/lib/work/28.4--n_input_output_not_lvalue_err.sv |       69 |         0 |
++=========================================================+==========+===========+
+|                                                         |       69 |         0 |
++---------------------------------------------------------+----------+-----------+
+
+[   ERROR] : 0
+[COVERAGE] : 100.0
+
+
+#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**#**
+
+COMMAND: ${HLC_DIR}/regression/Google/chapter-28/28.4--n_input_output_not_lvalue_err/design.hldb ${HLC_DIR}/regression/Google/chapter-28/28.4--n_input_output_not_lvalue_err/reduced.hldb
+
+==================== BEGIN REDUCTION RESULT ====================
+Name                            Before   After   Added   Removed
+----------------------------------------------------------------
+----------------------------------------------------------------
+Others                              32      32       0         0
+----------------------------------------------------------------
+                                    32      32       0         0
+===================== END REDUCTION RESULT =====================
