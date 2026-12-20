@@ -20,7 +20,7 @@
 :tags: 27.2 27.4
 */
 
-module m(input logic clk, a, output logic y, z);
+module m(input logic clk, a, output logic y, output wire z);
   genvar i;
   for (i = 0; i < 2; i++) begin : g
     wire w;
