@@ -14,15 +14,22 @@
  limitations under the License.
 */
 
-// Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
-// Arguments: 24.3--program_err_timeunit_mismatch.hlc
-// Source: tests/Google/chapter-24/24.3--program_err_timeunit_mismatch.sv
+// A timeunit declaration repeated in a program with a different value (IEEE 1800-2023 Sec 24.3, Sec 3.14.2.2):
 //
-// CompProgramObsoleteUsage: HLC warns on every program declaration (Clause 24). This is advisory: the
-// standard does not deprecate programs.
-// CompIllegalTimescale: a repeated timeunit declaration shall match the previous one in the same time
-// scope (Syntax 24-1, footnote).
+//   program test;
+//     timeunit 1ns;
+//     int count;
+//     timeunit 10ns;  // ERR
+//     initial count = 1;
+//   endprogram
+//
+// A timeunits_declaration among the program items shall repeat and match a previous timeunits declaration
+// in the same time scope (footnote 3 of Syntax 24-1). 10ns does not match 1ns, so the source shall be
+// rejected at the second declaration.
+//
+// Source: tests/Google/chapter-24/24.3--program_err_timeunit_mismatch.sv
 
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -36,15 +43,17 @@ class ProgramErrTimeunitMismatchTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
+TEST_F(ProgramErrTimeunitMismatchTest, ReportsMismatchedTimeunit) {
+  // line 27: timeunit 10ns;
+  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, std::string_view("test"), 27, 3), nullptr)
+      << "timeunit 10ns does not match the earlier timeunit 1ns";
+}
+
 TEST_F(ProgramErrTimeunitMismatchTest, ReportsCompProgramObsoleteUsage) {
+  // HLC's own advisory warning on a program declaration; not a rule of the standard.
   // line 24: program test;
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 24, 9), nullptr)
       << "test at line 24";
-}
-
-TEST_F(ProgramErrTimeunitMismatchTest, ReportsCompIllegalTimescale) {
-  // line 27: timeunit 10ns; // ERR: does not match the previous timeunit
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, std::string_view("test"), 27, 3), nullptr) << "test at line 27";
 }
 
 }  // namespace hlc

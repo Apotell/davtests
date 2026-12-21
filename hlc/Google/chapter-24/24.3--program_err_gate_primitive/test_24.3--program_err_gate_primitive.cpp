@@ -14,13 +14,20 @@
  limitations under the License.
 */
 
-// Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
-// Arguments: 24.3--program_err_gate_primitive.hlc
-// Source: tests/Google/chapter-24/24.3--program_err_gate_primitive.sv
+// A construct that is illegal in a program (IEEE 1800-2023 Sec 24.3):
 //
-// CompProgramObsoleteUsage: HLC warns on every program declaration (Clause 24). This is advisory: the
-// standard does not deprecate programs.
+//   program test (input logic a, input logic b, output wire y);
+//     and g1 (y, a, b);  // ERR
+//   endprogram
+//
+// A gate instance is not a program item: a program shall not contain primitives (IEEE 1800-2023 Sec 24.3;
+// Syntax 24-1 has no gate_instantiation).
+// The grammar of a program has no such item, so the source shall be rejected with a syntax error at
+// the illegal item.
+//
+// Source: tests/Google/chapter-24/24.3--program_err_gate_primitive.sv
 
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -34,7 +41,13 @@ class ProgramErrGatePrimitiveTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
+TEST_F(ProgramErrGatePrimitiveTest, ReportsSyntaxErrorOnGateInstance) {
+  // line 25: and g1 (y, a, b);
+  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 2), nullptr) << "syntax error at line 25";
+}
+
 TEST_F(ProgramErrGatePrimitiveTest, ReportsCompProgramObsoleteUsage) {
+  // HLC's own advisory warning on a program declaration; not a rule of the standard.
   // line 24: program test (input logic a, input logic b, output wire y);
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 24, 9), nullptr)
       << "test at line 24";

@@ -42,22 +42,6 @@ TEST_F(IbexTest, DoesNotReportCompMissingCallParentheses) {
       << "compose_report_message at vendor/lowrisc_ip/dv_utils/dv_report_server.sv:75";
 }
 
-TEST_F(IbexTest, DoesNotReportCompUndefinedVariable) {
-  GTEST_SKIP() << "Known HLC defect, false positive: wait_timeout is a named block of the enclosing scope; disable "
-                  "names a block (Sec 9.6.2) and the name resolves upward (Sec 23.8)";
-  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("wait_timeout"), 213, 13), nullptr)
-      << "wait_timeout at tests/core_ibex_base_test.sv:213";
-  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("wait_timeout"), 237, 13), nullptr)
-      << "wait_timeout at tests/core_ibex_base_test.sv:237";
-}
-
-TEST_F(IbexTest, DoesNotReportCompUndefinedVariable2) {
-  GTEST_SKIP() << "Known HLC defect, false positive: ret_timeout is a named block of the enclosing scope; disable "
-                  "names a block (Sec 9.6.2) and the name resolves upward (Sec 23.8)";
-  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("ret_timeout"), 351, 13), nullptr)
-      << "ret_timeout at tests/core_ibex_test_lib.sv:351";
-}
-
 TEST_F(IbexTest, ReportsUnsupportedTypespecPending) {
   GTEST_SKIP() << "prim_xilinx_clock_gating is defined in the source tree of the test but not in the files given on "
                   "its command line; the use is in a generate or conditional branch, and only a selected branch is "

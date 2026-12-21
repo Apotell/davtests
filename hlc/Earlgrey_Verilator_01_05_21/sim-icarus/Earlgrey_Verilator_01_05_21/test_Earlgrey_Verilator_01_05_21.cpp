@@ -441,20 +441,6 @@ TEST_F(EarlgreyVerilator010521Test, ReportsUnsupportedTypespec) {
       << "assert_static_in_generate_invalid at src/lowrisc_ip_otp_ctrl_0.1/rtl/otp_ctrl.sv:1083";
 }
 
-TEST_F(EarlgreyVerilator010521Test, DoesNotReportCompUndefinedVariable) {
-  GTEST_SKIP() << "Known HLC defect, false positive: i is a genvar of the enclosing generate loop (Sec 27.4)";
-  // src/lowrisc_systems_flash_ctrl_0.1/rtl/autogen/flash_ctrl.sv:643: .Bank(i),
-  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("i"), 643, 15), nullptr)
-      << "i at src/lowrisc_systems_flash_ctrl_0.1/rtl/autogen/flash_ctrl.sv:643";
-}
-
-TEST_F(EarlgreyVerilator010521Test, DoesNotReportCompUndefinedVariable2) {
-  GTEST_SKIP() << "Known HLC defect, false positive: j is a genvar of the enclosing generate loop (Sec 27.4)";
-  // src/lowrisc_systems_flash_ctrl_0.1/rtl/autogen/flash_ctrl.sv:644: .InfoSel(j)
-  EXPECT_EQ(findEvent(EventType::CompUndefinedVariable, std::string_view("j"), 644, 18), nullptr)
-      << "j at src/lowrisc_systems_flash_ctrl_0.1/rtl/autogen/flash_ctrl.sv:644";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -14,13 +14,25 @@
  limitations under the License.
 */
 
-// Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
-// Arguments: 24.3--program_err_import_without_ports.hlc
-// Source: tests/Google/chapter-24/24.3--program_err_import_without_ports.sv
+// A construct that is illegal in a program (IEEE 1800-2023 Sec 24.3):
 //
-// CompProgramObsoleteUsage: HLC warns on every program declaration (Clause 24). This is advisory: the
-// standard does not deprecate programs.
+//   package pkg;
+//     localparam int N = 1;
+//   endpackage
+//
+//   program test import pkg::*;;  // ERR
+//     initial $display("%0d", N);
+//   endprogram
+//
+// A package import declaration in a program_ansi_header shall be followed by a parameter_port_list or a
+// list_of_port_declarations, or both (IEEE 1800-2023 Sec 24.3, footnote 1 of Syntax 24-1). Here the
+// import is followed by neither.
+// The standard requires the source to be rejected but names no specific message, so the test checks
+// that the compilation reports an error.
+//
+// Source: tests/Google/chapter-24/24.3--program_err_import_without_ports.sv
 
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -34,8 +46,17 @@ class ProgramErrImportWithoutPortsTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
+TEST_F(ProgramErrImportWithoutPortsTest, ReportsImportNotFollowedByPorts) {
+  GTEST_SKIP()
+      << "HLC accepts a package import in a program header that is followed by neither a parameter port list n"
+         "or a port list; footnote 1 of Syntax 24-1 (IEEE 1800-2023 Sec 24.3) requires one of them. Fix pending.";
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_GT(stats.m_errors + stats.m_syntaxes, 0) << "the source shall be rejected";
+}
+
 TEST_F(ProgramErrImportWithoutPortsTest, ReportsCompProgramObsoleteUsage) {
-  // line 28: program test import pkg::*;; // ERR: import not followed by parameters or ports
+  // HLC's own advisory warning on a program declaration; not a rule of the standard.
+  // line 28: program test import pkg::*;;
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 28, 9), nullptr)
       << "test at line 28";
 }

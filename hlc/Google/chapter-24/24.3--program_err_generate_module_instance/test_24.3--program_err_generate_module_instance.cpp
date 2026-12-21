@@ -14,13 +14,26 @@
  limitations under the License.
 */
 
-// Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
-// Arguments: 24.3--program_err_generate_module_instance.hlc
-// Source: tests/Google/chapter-24/24.3--program_err_generate_module_instance.sv
+// A construct that is illegal in a program (IEEE 1800-2023 Sec 24.3):
 //
-// CompProgramObsoleteUsage: HLC warns on every program declaration (Clause 24). This is advisory: the
-// standard does not deprecate programs.
+//   module leaf;
+//   endmodule
+//
+//   program test;
+//     if (1) begin : g_one
+//       leaf u_leaf ();  // ERR
+//     end
+//   endprogram
+//
+// A program_generate_item shall not include any item that is illegal in a program (IEEE 1800-2023
+// Sec 24.3, footnote 5 of Syntax 24-1), and a program shall not contain instances of modules. The module
+// instance inside the conditional generate block of the program is therefore illegal.
+// The standard requires the source to be rejected but names no specific message, so the test checks
+// that the compilation reports an error.
+//
+// Source: tests/Google/chapter-24/24.3--program_err_generate_module_instance.sv
 
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -34,7 +47,16 @@ class ProgramErrGenerateModuleInstanceTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
+TEST_F(ProgramErrGenerateModuleInstanceTest, ReportsModuleInstanceInProgramGenerateBlock) {
+  GTEST_SKIP()
+      << "HLC accepts a module instance inside a generate block of a program; an item illegal in a program is "
+         "illegal in a program_generate_item (IEEE 1800-2023 Sec 24.3, footnote 5 of Syntax 24-1). Fix pending.";
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_GT(stats.m_errors + stats.m_syntaxes, 0) << "the source shall be rejected";
+}
+
 TEST_F(ProgramErrGenerateModuleInstanceTest, ReportsCompProgramObsoleteUsage) {
+  // HLC's own advisory warning on a program declaration; not a rule of the standard.
   // line 27: program test;
   EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 27, 9), nullptr)
       << "test at line 27";
