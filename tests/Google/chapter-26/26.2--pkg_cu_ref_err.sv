@@ -25,4 +25,14 @@ int g;
 
 package p;
   int x = g;
+  int z = $unit::g;
 endpackage
+
+// Legal: the override is written in the compilation unit, not in the package.
+package pq;
+  class registry #(type T = int);
+  endclass
+endpackage
+class my_test;
+  typedef pq::registry #(my_test) type_id;
+endclass

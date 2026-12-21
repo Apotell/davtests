@@ -19,16 +19,10 @@
 // is such a net declaration inside package p.
 // Source: tests/Google/chapter-26/26.2--pkg_net_cont_assign_err.sv
 
-#include <hlc/Common/ISession.h>
-#include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
-#include <hldb/Event.h>
-#include <hldb/EventDefinition.h>
-
 #include <gtest/gtest.h>
-
-#include <cstdint>
 
 namespace hlc {
 
@@ -36,33 +30,11 @@ class PkgNetContAssignErrTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "26.2--pkg_net_cont_assign_err.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
-
- protected:
-  // True if an error-or-worse event has an argument on 'line'.
-  static bool hasErrorOnLine(uint32_t line) {
-    for (const hldb::Event &e : m_session->getEventListener()->getEvents()) {
-      const hldb::EventDefinition *const def = e.getDefinition();
-      if ((def == nullptr) || (def->m_severity > hldb::EventSeverity::Error)) continue;
-      for (const hldb::EventArg &arg : e.getArguments()) {
-        if (arg.m_line == line) return true;
-      }
-    }
-    return false;
-  }
 };
 
 TEST_F(PkgNetContAssignErrTest, ReportsErrorOnNetDeclAssignment) {
-  GTEST_SKIP() << "HLC accepts a net declaration assignment ('wire w = 1'b1;') inside a package; "
-                  "should be an error per IEEE 1800-2023 Sec 26.2. Fix pending.";
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_TRUE(hasErrorOnLine(25)) << "26.2: 'wire w = 1'b1;' in a package is illegal";
-}
-
-TEST_F(PkgNetContAssignErrTest, CompilerReportsAnError) {
-  GTEST_SKIP() << "HLC accepts a net declaration assignment ('wire w = 1'b1;') inside a package; "
-                  "should be an error per IEEE 1800-2023 Sec 26.2. Fix pending.";
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_GE(m_session->getEventListener()->getStats().m_errors, 1);
+  EXPECT_NE(findEvent(EventType::CompPackageNetDeclAssign, "w", 25, 8), nullptr)
+      << "26.2: a package shall not contain a net declaration assignment";
 }
 
 }  // namespace hlc
