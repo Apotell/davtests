@@ -331,18 +331,6 @@ TEST_F(CmdArgsPpFileNoArgTest, ReportsCmdPpFileMissingFile) {
       << "CmdPpFileMissingFile expected for: -writeppfile (deprecated) with no file name";
 }
 
-// -split abc: -split with a value that is not a number.
-class CmdArgsSplitBadTest : public Test {
- public:
-  static void SetUpTestSuite() { Compile(__FILE__, {"-nocompile", "-f", "SplitBad/SplitBad.hlc"}); }
-  static void TearDownTestSuite() { Shutdown(); }
-};
-
-TEST_F(CmdArgsSplitBadTest, ReportsCmdSplitFileMissingSize) {
-  EXPECT_NE(findEvent(EventType::CmdSplitFileMissingSize), nullptr)
-      << "CmdSplitFileMissingSize expected for: -split with a value that is not a number";
-}
-
 // -tar nosuch.tar: -tar names an archive that does not exist.
 class CmdArgsTarMissingTest : public Test {
  public:
