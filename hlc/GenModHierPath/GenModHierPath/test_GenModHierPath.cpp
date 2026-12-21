@@ -216,7 +216,8 @@ TEST_F(GenModHierPathTest, ReadmemhArgumentIsHierPathToArray) {
   ASSERT_EQ(call->getArguments()->size(), 1u);
   const hldb::RefObj *const arg = (*call->getArguments())[0]->getHighConn<hldb::RefObj>();
   ASSERT_NE(arg, nullptr) << "'body.ram.array' should be a RefObj hierarchical reference";
-  EXPECT_EQ(arg->getName(), std::string_view("body.ram.array"));
+  EXPECT_EQ(arg->getName(), std::string_view("array"));
+  EXPECT_EQ(arg->getDecompile(), std::string_view("body.ram.array"));
 
   ASSERT_NE(arg->getPathElems(), nullptr) << "'body.ram.array' should carry its dotted path elements";
   ASSERT_EQ(arg->getPathElems()->size(), 3u) << "path should be 'body' -> 'ram' -> 'array'";

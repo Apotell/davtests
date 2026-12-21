@@ -172,14 +172,16 @@ TEST_F(UnpackedSliceTest, FifthStmtWritesThreeBitSliceArrBFiveThreeFromArrATwoZe
   EXPECT_TRUE(assign->getBlocking());
   const hldb::PartSelect *const lhs = assign->getLhs<hldb::PartSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "arr_b[5:3]");
+  EXPECT_EQ(lhs->getName(), std::string_view("arr_b"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("arr_b[5:3]"));
   EXPECT_EQ(lhs->getPrefix<hldb::RefObj>()->getName(), "arr_b");
   ASSERT_NE(lhs->getRange(), nullptr);
   EXPECT_EQ(lhs->getRange()->getLeftExpr<hldb::Constant>()->getDecompile(), "5");
   EXPECT_EQ(lhs->getRange()->getRightExpr<hldb::Constant>()->getDecompile(), "3");
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getName(), "arr_a[2:0]");
+  EXPECT_EQ(rhs->getName(), std::string_view("arr_a"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("arr_a[2:0]"));
   EXPECT_EQ(rhs->getPrefix<hldb::RefObj>()->getName(), "arr_a");
   ASSERT_NE(rhs->getRange(), nullptr);
   EXPECT_EQ(rhs->getRange()->getLeftExpr<hldb::Constant>()->getDecompile(), "2");

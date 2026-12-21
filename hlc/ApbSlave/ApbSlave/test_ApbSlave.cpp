@@ -363,7 +363,8 @@ TEST_F(ApbSlaveTest, WEnableItemWritesMemAtPaddr) {
 
   const hldb::BitSelect *const lhs = write->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr) << "'mem[paddr]' lhs should be a BitSelect";
-  EXPECT_EQ(lhs->getName(), "mem[paddr]");
+  EXPECT_EQ(lhs->getName(), std::string_view("mem"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("mem[paddr]"));
   ASSERT_NE(lhs->getPrefix(), nullptr);
   const hldb::RefObj *const prefix = any_cast<hldb::RefObj>(lhs->getPrefix());
   ASSERT_NE(prefix, nullptr);
@@ -400,7 +401,8 @@ TEST_F(ApbSlaveTest, REnableItemReadsMemAtPaddr) {
 
   const hldb::BitSelect *const rhs = read->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr) << "'mem[paddr]' rhs should be a BitSelect";
-  EXPECT_EQ(rhs->getName(), "mem[paddr]");
+  EXPECT_EQ(rhs->getName(), std::string_view("mem"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("mem[paddr]"));
 }
 
 // --- apb_slave_unit_test: wildcard instance / task signature ---------------

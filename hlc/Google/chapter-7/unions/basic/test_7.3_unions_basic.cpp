@@ -201,7 +201,8 @@ TEST_F(UnionsBasicTest, FirstStmtAssignsDecimalOneFourZeroToUnV1) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view("un.v1"));
+  EXPECT_EQ(lhs->getName(), std::string_view("v1"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("un.v1"));
   ASSERT_NE(lhs->getPathElems(), nullptr);
   ASSERT_EQ(lhs->getPathElems()->size(), 2u);
   EXPECT_NE(any_cast<hldb::RefObj>(lhs->getPathElems()->at(0))->getActual<hldb::Variable>(), nullptr);
@@ -226,7 +227,8 @@ TEST_F(UnionsBasicTest, SecondStmtDisplaysUnV1) {
   ASSERT_NE(arg1, nullptr);
   ASSERT_NE(arg1->getHighConn<hldb::RefObj>(), nullptr);
   EXPECT_EQ(arg0->getHighConn<hldb::Constant>()->getValue(), std::string_view(":assert: (%d == 140)"));
-  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("un.v1"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("v1"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getDecompile(), std::string_view("un.v1"));
 }
 
 TEST_F(UnionsBasicTest, ThirdStmtDisplaysUnV2) {
@@ -241,7 +243,8 @@ TEST_F(UnionsBasicTest, ThirdStmtDisplaysUnV2) {
   EXPECT_EQ(arg0->getHighConn<hldb::Constant>()->getValue(), std::string_view(":assert: (%d == 12)"));
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("un.v2"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("v2"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getDecompile(), std::string_view("un.v2"));
 }
 
 // --- design-level typespecs / compiler diagnostics ----

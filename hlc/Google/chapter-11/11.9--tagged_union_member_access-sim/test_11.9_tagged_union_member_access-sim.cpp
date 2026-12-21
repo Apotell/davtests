@@ -161,7 +161,8 @@ TEST_F(TaggedUnionMemberAccessSimTest, SecondStatementReadsAdotValidIntoB) {
 
   const hldb::RefObj *const path = assign->getRhs<hldb::RefObj>();
   ASSERT_NE(path, nullptr);
-  EXPECT_EQ(path->getName(), "a.Valid");
+  EXPECT_EQ(path->getName(), std::string_view("Valid"));
+  EXPECT_EQ(path->getDecompile(), std::string_view("a.Valid"));
   ASSERT_NE(path->getPathElems(), nullptr);
   ASSERT_EQ(path->getPathElems()->size(), 2u);
   EXPECT_EQ(any_cast<hldb::RefObj>(path->getPathElems()->at(0))->getName(), "a");

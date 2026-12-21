@@ -166,7 +166,8 @@ TEST_F(UnpackedStructBasicTest, FirstStmtAssignsHexFiveToPOneLo) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view("p1.lo"));
+  EXPECT_EQ(lhs->getName(), std::string_view("lo"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("p1.lo"));
   ASSERT_NE(lhs->getPathElems(), nullptr);
   ASSERT_EQ(lhs->getPathElems()->size(), 2u);
   EXPECT_NE(any_cast<hldb::RefObj>(lhs->getPathElems()->at(0))->getActual<hldb::Variable>(), nullptr);
@@ -185,7 +186,8 @@ TEST_F(UnpackedStructBasicTest, SecondStmtAssignsHexAToPOneHi) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view("p1.hi"));
+  EXPECT_EQ(lhs->getName(), std::string_view("hi"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("p1.hi"));
   ASSERT_NE(lhs->getPathElems(), nullptr);
   ASSERT_EQ(lhs->getPathElems()->size(), 2u);
   EXPECT_NE(any_cast<hldb::RefObj>(lhs->getPathElems()->at(0))->getActual<hldb::Variable>(), nullptr);
@@ -214,12 +216,14 @@ TEST_F(UnpackedStructBasicTest, ThirdStmtDisplaysHiAndLoFields) {
   ASSERT_NE(arg1, nullptr);
   const hldb::RefObj *const hi = arg1->getHighConn<hldb::RefObj>();
   ASSERT_NE(hi, nullptr);
-  EXPECT_EQ(hi->getName(), std::string_view("p1.hi"));
+  EXPECT_EQ(hi->getName(), std::string_view("hi"));
+  EXPECT_EQ(hi->getDecompile(), std::string_view("p1.hi"));
   const hldb::NamedArgument *const arg2 = disp->getArguments()->at(2);
   ASSERT_NE(arg2, nullptr);
   const hldb::RefObj *const lo = arg2->getHighConn<hldb::RefObj>();
   ASSERT_NE(lo, nullptr);
-  EXPECT_EQ(lo->getName(), std::string_view("p1.lo"));
+  EXPECT_EQ(lo->getName(), std::string_view("lo"));
+  EXPECT_EQ(lo->getDecompile(), std::string_view("p1.lo"));
 }
 
 // --- design-level typespecs / compiler diagnostics ----

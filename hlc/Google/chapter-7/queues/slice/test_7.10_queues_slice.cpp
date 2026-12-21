@@ -352,7 +352,8 @@ TEST_F(QueuesSliceTest, FirstSliceAssignmentIsRAssignedQTwoToFour) {
 
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[2:4]' should be a PartSelect";
-  EXPECT_EQ(rhs->getName(), "q[2:4]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[2:4]"));
   const hldb::RefObj *const prefix = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "q");
@@ -380,7 +381,8 @@ TEST_F(QueuesSliceTest, SecondSliceAssignmentIsRAssignedQFourToTwo) {
   ASSERT_NE(assign, nullptr) << "'r = q[4:2]' should be an Assignment";
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[4:2]' should still be a PartSelect even though left > right";
-  EXPECT_EQ(rhs->getName(), "q[4:2]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[4:2]"));
 
   ASSERT_NE(rhs->getRange(), nullptr);
   const hldb::Constant *const left = rhs->getRange()->getLeftExpr<hldb::Constant>();
@@ -404,7 +406,8 @@ TEST_F(QueuesSliceTest, ThirdSliceAssignmentIsRAssignedQTwoToTwo) {
   ASSERT_NE(assign, nullptr) << "'r = q[2:2]' should be an Assignment";
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[2:2]' should be a PartSelect";
-  EXPECT_EQ(rhs->getName(), "q[2:2]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[2:2]"));
 
   ASSERT_NE(rhs->getRange(), nullptr);
   const hldb::Constant *const left = rhs->getRange()->getLeftExpr<hldb::Constant>();
@@ -428,7 +431,8 @@ TEST_F(QueuesSliceTest, FourthSliceAssignmentIsRAssignedQNegativeTwoToTwo) {
   ASSERT_NE(assign, nullptr) << "'r = q[-2:2]' should be an Assignment";
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[-2:2]' should be a PartSelect";
-  EXPECT_EQ(rhs->getName(), "q[-2:2]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[-2:2]"));
   const hldb::RefObj *const prefix = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "q");
@@ -461,7 +465,8 @@ TEST_F(QueuesSliceTest, FifthSliceAssignmentIsRAssignedQTwoToTen) {
   ASSERT_NE(assign, nullptr) << "'r = q[2:10]' should be an Assignment";
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[2:10]' should be a PartSelect";
-  EXPECT_EQ(rhs->getName(), "q[2:10]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[2:10]"));
 
   ASSERT_NE(rhs->getRange(), nullptr);
   const hldb::Constant *const left = rhs->getRange()->getLeftExpr<hldb::Constant>();

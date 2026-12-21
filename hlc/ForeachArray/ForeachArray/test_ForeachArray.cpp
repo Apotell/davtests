@@ -141,7 +141,8 @@ TEST_F(ForeachArrayTest, BodyIsDirectlyAssignArrayIEqualsI) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view{"array[i]"});
+  EXPECT_EQ(lhs->getName(), std::string_view("array"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view{"array[i]"});
   ASSERT_NE(assign->getRhs(), nullptr);
   const hldb::RefObj *const rhs = assign->getRhs<hldb::RefObj>();
   ASSERT_NE(rhs, nullptr) << "RHS 'i' should be a RefObj";

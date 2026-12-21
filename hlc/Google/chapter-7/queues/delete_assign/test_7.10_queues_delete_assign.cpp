@@ -332,7 +332,8 @@ TEST_F(QueuesDeleteAssignTest, DeleteBySliceAssignmentRhsIsQOneToDollarPartSelec
   ASSERT_NE(assign, nullptr);
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[1:$]' should be a PartSelect";
-  EXPECT_EQ(rhs->getName(), "q[1:$]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[1:$]"));
 
   const hldb::RefObj *const prefix = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);

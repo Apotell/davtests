@@ -237,7 +237,7 @@ class IcSelectsInConnectionsTest : public Test {
   }
 };
 
-static std::string_view decompile(const hldb::Any *e) {
+static std::string_view constantText(const hldb::Any *e) {
   const hldb::Constant *const c = any_cast<hldb::Constant>(e);
   return (c == nullptr) ? std::string_view() : c->getDecompile();
 }
@@ -260,7 +260,7 @@ TEST_F(IcSelectsInConnectionsTest, BitSelects) {
   for (const std::pair<const char *, const char *> &conn : conns) {
     const hldb::BitSelect *const sel = any_cast<hldb::BitSelect>(getHighConn(getInst(top, conn.first), "p"));
     ASSERT_NE(sel, nullptr) << conn.first << ".p should be a bit select of w";
-    EXPECT_EQ(decompile(sel->getIndex()), std::string_view(conn.second));
+    EXPECT_EQ(constantText(sel->getIndex()), std::string_view(conn.second));
     EXPECT_EQ(getRootActual(sel), getNet(top, "w"));
   }
 }
@@ -272,8 +272,8 @@ TEST_F(IcSelectsInConnectionsTest, PartSelect) {
   const hldb::PartSelect *const ps = any_cast<hldb::PartSelect>(getHighConn(getInst(top, "u2"), "p"));
   ASSERT_NE(ps, nullptr) << "u2.p should be the part select w[3:2]";
   ASSERT_NE(ps->getRange(), nullptr);
-  EXPECT_EQ(decompile(ps->getRange()->getLeftExpr()), std::string_view("3"));
-  EXPECT_EQ(decompile(ps->getRange()->getRightExpr()), std::string_view("2"));
+  EXPECT_EQ(constantText(ps->getRange()->getLeftExpr()), std::string_view("3"));
+  EXPECT_EQ(constantText(ps->getRange()->getRightExpr()), std::string_view("2"));
   EXPECT_EQ(getRootActual(ps), getNet(top, "w"));
 }
 
@@ -285,8 +285,8 @@ TEST_F(IcSelectsInConnectionsTest, IndexedPartSelect) {
   ASSERT_NE(ips, nullptr) << "u3.p should be the indexed part select w[4 +: 4]";
   ASSERT_NE(ips->getRange(), nullptr);
   EXPECT_EQ(ips->getRange()->getIndexedPartSelectType(), vpiPosIndexed);
-  EXPECT_EQ(decompile(ips->getRange()->getBaseExpr()), std::string_view("4"));
-  EXPECT_EQ(decompile(ips->getRange()->getWidthExpr()), std::string_view("4"));
+  EXPECT_EQ(constantText(ips->getRange()->getBaseExpr()), std::string_view("4"));
+  EXPECT_EQ(constantText(ips->getRange()->getWidthExpr()), std::string_view("4"));
   EXPECT_EQ(getRootActual(ips), getNet(top, "w"));
 }
 

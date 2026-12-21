@@ -294,7 +294,8 @@ TEST_F(ForLoopBindTest, ForCbBodyIsCbFnameEqualsOne) {
   ASSERT_NE(assign, nullptr) << "'cb.fname = 1;' should be an Assignment";
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view{"cb.fname"});
+  EXPECT_EQ(lhs->getName(), std::string_view("fname"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view{"cb.fname"});
   ASSERT_NE(assign->getRhs(), nullptr);
   const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
   ASSERT_NE(rhs, nullptr) << "'= 1' RHS should be a Constant";

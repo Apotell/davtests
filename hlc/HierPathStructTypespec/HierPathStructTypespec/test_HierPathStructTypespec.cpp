@@ -160,7 +160,8 @@ TEST_F(HierPathStructTypespecTest, GenIfConditionUsesBitsOnFourElemHierPath) {
   const hldb::NamedArgument *const arg0 = bits->getArguments()->at(0);
   const hldb::RefObj *const arg = arg0->getHighConn<hldb::RefObj>();
   ASSERT_NE(arg, nullptr);
-  EXPECT_EQ(arg->getName(), std::string_view("hw2reg.status.fifo_depth.d"));
+  EXPECT_EQ(arg->getName(), std::string_view("d"));
+  EXPECT_EQ(arg->getDecompile(), std::string_view("hw2reg.status.fifo_depth.d"));
   ASSERT_NE(arg->getPathElems(), nullptr);
   ASSERT_EQ(arg->getPathElems()->size(), 4u) << "expected hw2reg -> status -> fifo_depth -> d";
 }

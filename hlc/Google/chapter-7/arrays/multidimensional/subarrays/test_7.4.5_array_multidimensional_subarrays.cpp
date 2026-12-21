@@ -233,17 +233,20 @@ TEST_F(MultiDimSubarraysTest, FirstAssignmentSetsAZeroTwoZeroToFive) {
 
   const hldb::BitSelect *const outer = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(outer, nullptr);
-  EXPECT_EQ(outer->getName(), "A[0][2][0]");
+  EXPECT_EQ(outer->getName(), std::string_view("A"));
+  EXPECT_EQ(outer->getDecompile(), std::string_view("A[0][2][0]"));
   EXPECT_EQ(outer->getIndex<hldb::Constant>()->getDecompile(), "0");
 
   const hldb::BitSelect *const mid = outer->getPrefix<hldb::BitSelect>();
   ASSERT_NE(mid, nullptr);
-  EXPECT_EQ(mid->getName(), "A[0][2]");
+  EXPECT_EQ(mid->getName(), std::string_view("A"));
+  EXPECT_EQ(mid->getDecompile(), std::string_view("A[0][2]"));
   EXPECT_EQ(mid->getIndex<hldb::Constant>()->getDecompile(), "2");
 
   const hldb::BitSelect *const inner = mid->getPrefix<hldb::BitSelect>();
   ASSERT_NE(inner, nullptr);
-  EXPECT_EQ(inner->getName(), "A[0]");
+  EXPECT_EQ(inner->getName(), std::string_view("A"));
+  EXPECT_EQ(inner->getDecompile(), std::string_view("A[0]"));
   EXPECT_EQ(inner->getIndex<hldb::Constant>()->getDecompile(), "0");
 
   const hldb::RefObj *const ref = inner->getPrefix<hldb::RefObj>();
@@ -273,11 +276,13 @@ TEST_F(MultiDimSubarraysTest, SecondThirdFourthAssignmentsSetAZeroTwoOneThroughT
     ASSERT_NE(assign, nullptr);
     const hldb::BitSelect *const outer = assign->getLhs<hldb::BitSelect>();
     ASSERT_NE(outer, nullptr);
-    EXPECT_EQ(outer->getName(), expectedNames[i]);
+    EXPECT_EQ(outer->getName(), std::string_view("A"));
+    EXPECT_EQ(outer->getDecompile(), expectedNames[i]);
     EXPECT_EQ(outer->getIndex<hldb::Constant>()->getDecompile(), expectedOuterIndex[i]);
     const hldb::BitSelect *const mid = outer->getPrefix<hldb::BitSelect>();
     ASSERT_NE(mid, nullptr);
-    EXPECT_EQ(mid->getName(), "A[0][2]");
+    EXPECT_EQ(mid->getName(), std::string_view("A"));
+    EXPECT_EQ(mid->getDecompile(), std::string_view("A[0][2]"));
     const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
     ASSERT_NE(rhs, nullptr);
     EXPECT_EQ(rhs->getDecompile(), expectedRhs[i]);
@@ -297,11 +302,13 @@ TEST_F(MultiDimSubarraysTest, FifthAssignmentCopiesAZeroTwoIntoBOneOne) {
 
   const hldb::BitSelect *const lhsOuter = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhsOuter, nullptr);
-  EXPECT_EQ(lhsOuter->getName(), "B[1][1]");
+  EXPECT_EQ(lhsOuter->getName(), std::string_view("B"));
+  EXPECT_EQ(lhsOuter->getDecompile(), std::string_view("B[1][1]"));
   EXPECT_EQ(lhsOuter->getIndex<hldb::Constant>()->getDecompile(), "1");
   const hldb::BitSelect *const lhsInner = lhsOuter->getPrefix<hldb::BitSelect>();
   ASSERT_NE(lhsInner, nullptr);
-  EXPECT_EQ(lhsInner->getName(), "B[1]");
+  EXPECT_EQ(lhsInner->getName(), std::string_view("B"));
+  EXPECT_EQ(lhsInner->getDecompile(), std::string_view("B[1]"));
   EXPECT_EQ(lhsInner->getIndex<hldb::Constant>()->getDecompile(), "1");
   const hldb::RefObj *const lhsRef = lhsInner->getPrefix<hldb::RefObj>();
   ASSERT_NE(lhsRef, nullptr);
@@ -310,11 +317,13 @@ TEST_F(MultiDimSubarraysTest, FifthAssignmentCopiesAZeroTwoIntoBOneOne) {
 
   const hldb::BitSelect *const rhsOuter = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhsOuter, nullptr) << "A[0][2] on the rhs should itself be a BitSelect (a whole subarray)";
-  EXPECT_EQ(rhsOuter->getName(), "A[0][2]");
+  EXPECT_EQ(rhsOuter->getName(), std::string_view("A"));
+  EXPECT_EQ(rhsOuter->getDecompile(), std::string_view("A[0][2]"));
   EXPECT_EQ(rhsOuter->getIndex<hldb::Constant>()->getDecompile(), "2");
   const hldb::BitSelect *const rhsInner = rhsOuter->getPrefix<hldb::BitSelect>();
   ASSERT_NE(rhsInner, nullptr);
-  EXPECT_EQ(rhsInner->getName(), "A[0]");
+  EXPECT_EQ(rhsInner->getName(), std::string_view("A"));
+  EXPECT_EQ(rhsInner->getDecompile(), std::string_view("A[0]"));
   EXPECT_EQ(rhsInner->getIndex<hldb::Constant>()->getDecompile(), "0");
   const hldb::RefObj *const rhsRef = rhsInner->getPrefix<hldb::RefObj>();
   ASSERT_NE(rhsRef, nullptr);
@@ -357,14 +366,17 @@ TEST_F(MultiDimSubarraysTest, DisplayArgumentsAreBOneOneZeroThroughThree) {
     ASSERT_NE(outerArg, nullptr);
     const hldb::BitSelect *const outer = outerArg->getHighConn<hldb::BitSelect>();
     ASSERT_NE(outer, nullptr);
-    EXPECT_EQ(outer->getName(), expectedNames[i]);
+    EXPECT_EQ(outer->getName(), std::string_view("B"));
+    EXPECT_EQ(outer->getDecompile(), expectedNames[i]);
     EXPECT_EQ(outer->getIndex<hldb::Constant>()->getDecompile(), expectedOuterIndex[i]);
     const hldb::BitSelect *const mid = outer->getPrefix<hldb::BitSelect>();
     ASSERT_NE(mid, nullptr);
-    EXPECT_EQ(mid->getName(), "B[1][1]");
+    EXPECT_EQ(mid->getName(), std::string_view("B"));
+    EXPECT_EQ(mid->getDecompile(), std::string_view("B[1][1]"));
     const hldb::BitSelect *const inner = mid->getPrefix<hldb::BitSelect>();
     ASSERT_NE(inner, nullptr);
-    EXPECT_EQ(inner->getName(), "B[1]");
+    EXPECT_EQ(inner->getName(), std::string_view("B"));
+    EXPECT_EQ(inner->getDecompile(), std::string_view("B[1]"));
     const hldb::RefObj *const ref = inner->getPrefix<hldb::RefObj>();
     ASSERT_NE(ref, nullptr);
     EXPECT_EQ(ref->getName(), "B");

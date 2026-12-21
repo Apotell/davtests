@@ -155,7 +155,8 @@ TEST_F(MemoriesReadWriteTest, FirstStmtAssignsZeroToMemFive) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "mem[5]");
+  EXPECT_EQ(lhs->getName(), std::string_view("mem"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("mem[5]"));
   EXPECT_EQ(lhs->getPrefix<hldb::RefObj>()->getName(), "mem");
   EXPECT_NE(lhs->getPrefix<hldb::RefObj>()->getActual<hldb::Variable>(), nullptr);
   EXPECT_EQ(lhs->getIndex<hldb::Constant>()->getDecompile(), "5");
@@ -193,7 +194,8 @@ TEST_F(MemoriesReadWriteTest, ThirdStmtAssignsFiveToMemFive) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "mem[5]");
+  EXPECT_EQ(lhs->getName(), std::string_view("mem"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("mem[5]"));
   EXPECT_EQ(lhs->getIndex<hldb::Constant>()->getDecompile(), "5");
   const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
   ASSERT_NE(rhs, nullptr);

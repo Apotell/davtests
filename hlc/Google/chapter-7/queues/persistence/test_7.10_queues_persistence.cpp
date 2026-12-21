@@ -430,7 +430,8 @@ TEST_F(QueuesPersistenceTest, FirstInitialFifthStmtIsFunCallWithQAtOne) {
   ASSERT_NE(arg0, nullptr);
   const hldb::BitSelect *const arg = arg0->getHighConn<hldb::BitSelect>();
   ASSERT_NE(arg, nullptr) << "the 'ref' argument should be the BitSelect 'q[1]'";
-  EXPECT_EQ(arg->getName(), "q[1]");
+  EXPECT_EQ(arg->getName(), std::string_view("q"));
+  EXPECT_EQ(arg->getDecompile(), std::string_view("q[1]"));
   const hldb::RefObj *const prefix = arg->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "q");
@@ -471,7 +472,8 @@ TEST_F(QueuesPersistenceTest, SecondInitialFirstStmtIsDelayedDisplayOfQAtOne) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const sel = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "q[1]");
+  EXPECT_EQ(sel->getName(), std::string_view("q"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("q[1]"));
   EXPECT_EQ(sel->getIndex<hldb::Constant>()->getDecompile(), "1");
 }
 

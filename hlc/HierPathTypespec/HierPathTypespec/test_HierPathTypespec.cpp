@@ -133,7 +133,8 @@ TEST_F(HierPathTypespecTest, FirstContAssignLhsIsIndexThenMemberHierPath) {
   ASSERT_NE(ca->getLhs(), nullptr);
   const hldb::RefObj *const lhs = ca->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view("c[1].x"));
+  EXPECT_EQ(lhs->getName(), std::string_view("x"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("c[1].x"));
   ASSERT_NE(lhs->getPathElems(), nullptr);
   ASSERT_EQ(lhs->getPathElems()->size(), 2u) << "expected c[1] -> x";
 
@@ -175,7 +176,8 @@ TEST_F(HierPathTypespecTest, SecondContAssignRhsIsSameHierPathShape) {
   ASSERT_NE(ca->getRhs(), nullptr);
   const hldb::RefObj *const rhs = ca->getRhs<hldb::RefObj>();
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getName(), std::string_view("c[1].x"));
+  EXPECT_EQ(rhs->getName(), std::string_view("x"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("c[1].x"));
   ASSERT_NE(rhs->getPathElems(), nullptr);
   EXPECT_EQ(rhs->getPathElems()->size(), 2u);
 }

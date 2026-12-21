@@ -154,7 +154,8 @@ TEST_F(ArrayAddressingTest, AssignmentRhsIsBitSelectMemOfOneTwentyThree) {
 
   const hldb::BitSelect *const sel = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "mem[123]");
+  EXPECT_EQ(sel->getName(), std::string_view("mem"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("mem[123]"));
   EXPECT_EQ(sel->getPrefix<hldb::RefObj>()->getName(), "mem");
   EXPECT_NE(sel->getPrefix<hldb::RefObj>()->getActual<hldb::Variable>(), nullptr);
   ASSERT_NE(sel->getIndex<hldb::Constant>(), nullptr);

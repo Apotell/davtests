@@ -348,14 +348,16 @@ TEST_F(ExponTimeIfElseGenTest, FirstBranchBodyIsAlwaysFFWithGuardedNonBlockingAs
 
   const hldb::BitSelect *const lhs = any_cast<hldb::BitSelect>(nba->getLhs());
   ASSERT_NE(lhs, nullptr) << "'foo_bar_4[i]' should be a BitSelect";
-  EXPECT_EQ(lhs->getName(), "foo_bar_4[i]");
+  EXPECT_EQ(lhs->getName(), std::string_view("foo_bar_4"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("foo_bar_4[i]"));
   const hldb::RefObj *const lhsIndex = any_cast<hldb::RefObj>(lhs->getIndex());
   ASSERT_NE(lhsIndex, nullptr);
   EXPECT_EQ(lhsIndex->getName(), "i");
 
   const hldb::BitSelect *const rhs = any_cast<hldb::BitSelect>(nba->getRhs());
   ASSERT_NE(rhs, nullptr) << "'foo_bar_4[i+1]' should be a BitSelect";
-  EXPECT_EQ(rhs->getName(), "foo_bar_4[i + 1]");
+  EXPECT_EQ(rhs->getName(), std::string_view("foo_bar_4"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("foo_bar_4[i + 1]"));
   const hldb::Operation *const rhsIndex = any_cast<hldb::Operation>(rhs->getIndex());
   ASSERT_NE(rhsIndex, nullptr) << "'i+1' should be an Operation";
   EXPECT_EQ(rhsIndex->getOpType(), vpiAddOp);

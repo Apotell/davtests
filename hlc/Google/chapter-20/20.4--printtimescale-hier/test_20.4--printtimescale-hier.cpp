@@ -227,7 +227,8 @@ TEST_F(PrintTimescaleHierTaskTest, PrintTimescaleCallHasOneHierPathArgument) {
 
   const hldb::RefObj *const arg = getHierPathArg();
   ASSERT_NE(arg, nullptr) << "'mod0.m' should be a RefObj hierarchical reference";
-  EXPECT_EQ(arg->getName(), "mod0.m");
+  EXPECT_EQ(arg->getName(), std::string_view("m"));
+  EXPECT_EQ(arg->getDecompile(), std::string_view("mod0.m"));
 }
 
 TEST_F(PrintTimescaleHierTaskTest, HierPathArgHasPathElemsModZeroThenM) {

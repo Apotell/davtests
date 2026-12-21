@@ -167,8 +167,16 @@
 
 namespace hlc {
 namespace {
-bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view name) {
-  return (op != nullptr) && (hldb::findByName<hldb::RefObj>(name, op->getOperands()));
+// Whether an operand is a reference written as `text`: a path (dif.clk) is told by its text, its
+// name being only that of its last element (clk).
+bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view text) {
+  if ((op == nullptr) || (op->getOperands() == nullptr)) return false;
+  for (const hldb::Any *const operand : *op->getOperands()) {
+    if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(operand)) {
+      if (ref->getDecompile() == text) return true;
+    }
+  }
+  return false;
 }
 
 const hldb::Operation *FindOperationByOpType(const hldb::Any *root, int32_t opType) {
@@ -250,7 +258,7 @@ TEST_F(AssumePropertyUvmFailTest, PropertySpecHasPosedgeClockingEvent) {
   const hldb::Operation *const clockOp = spec->getClockingEvent<hldb::Operation>();
   ASSERT_NE(clockOp, nullptr) << "the clocking event should be an Operation";
   EXPECT_EQ(clockOp->getOpType(), vpiPosedgeOp);
-  EXPECT_TRUE(OperandsContainNamedRef(clockOp, std::string_view("dif.clk"))) << "the posedge operand should reference 'clk'";
+  EXPECT_TRUE(OperandsContainNamedRef(clockOp, std::string_view("dif.clk"))) << "the posedge operand should reference 'dif.clk'";
 
   EXPECT_EQ(spec->getDisableCondition(), nullptr) << "no 'disable iff' was written";
 }

@@ -373,7 +373,8 @@ TEST_F(ArrayLocatorUniqueTest, SecondDisplayThreeArgsAreQiBitSelectsZeroOneTwo) 
     ASSERT_NE(selArg, nullptr);
     const hldb::BitSelect *const sel = selArg->getHighConn<hldb::BitSelect>();
     ASSERT_NE(sel, nullptr);
-    EXPECT_EQ(sel->getName(), kNames[i]);
+    EXPECT_EQ(sel->getName(), std::string_view("qi"));
+    EXPECT_EQ(sel->getDecompile(), kNames[i]);
     const hldb::RefObj *const prefix = sel->getPrefix<hldb::RefObj>();
     ASSERT_NE(prefix, nullptr);
     EXPECT_EQ(prefix->getName(), "qi");

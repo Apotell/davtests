@@ -182,7 +182,8 @@ TEST_F(MultiDimCopyTest, FirstAssignmentSetsArrAOneToDeadbeef) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "arr_a[1]");
+  EXPECT_EQ(lhs->getName(), std::string_view("arr_a"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("arr_a[1]"));
   const hldb::RefObj *const prefix = lhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "arr_a");
@@ -217,7 +218,8 @@ TEST_F(MultiDimCopyTest, FirstDisplayAssertsArrAOneIsDeadbeef) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const arg = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(arg, nullptr);
-  EXPECT_EQ(arg->getName(), "arr_a[1]");
+  EXPECT_EQ(arg->getName(), std::string_view("arr_a"));
+  EXPECT_EQ(arg->getDecompile(), std::string_view("arr_a[1]"));
   EXPECT_EQ(arg->getPrefix<hldb::RefObj>()->getName(), "arr_a");
 }
 
@@ -233,12 +235,14 @@ TEST_F(MultiDimCopyTest, SecondAssignmentCopiesArrAOneIntoArrBTwo) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "arr_b[2]");
+  EXPECT_EQ(lhs->getName(), std::string_view("arr_b"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("arr_b[2]"));
   EXPECT_EQ(lhs->getPrefix<hldb::RefObj>()->getName(), "arr_b");
   EXPECT_EQ(lhs->getIndex<hldb::Constant>()->getDecompile(), "2");
   const hldb::BitSelect *const rhs = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr) << "arr_a[1] on the rhs should itself be a BitSelect, not a plain RefObj";
-  EXPECT_EQ(rhs->getName(), "arr_a[1]");
+  EXPECT_EQ(rhs->getName(), std::string_view("arr_a"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("arr_a[1]"));
   const hldb::RefObj *const rhsPrefix = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(rhsPrefix, nullptr);
   EXPECT_EQ(rhsPrefix->getName(), "arr_a");
@@ -264,7 +268,8 @@ TEST_F(MultiDimCopyTest, SecondDisplayAssertsArrBTwoIsDeadbeef) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const arg = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(arg, nullptr);
-  EXPECT_EQ(arg->getName(), "arr_b[2]");
+  EXPECT_EQ(arg->getName(), std::string_view("arr_b"));
+  EXPECT_EQ(arg->getDecompile(), std::string_view("arr_b[2]"));
 }
 
 // --- design-level typespecs / compiler diagnostics ----

@@ -140,7 +140,8 @@ TEST_F(ForeachClassTest, ForeachArrayIsClassMemberPath) {
   ASSERT_NE(fe, nullptr);
   const hldb::RefObj *const arr = fe->getVariable<hldb::RefObj>();
   ASSERT_NE(arr, nullptr) << "12.7.3: foreach shall name the array being iterated";
-  EXPECT_EQ(arr->getName(), std::string_view{"top_map.m_mems_by_offset"});
+  EXPECT_EQ(arr->getName(), std::string_view("m_mems_by_offset"));
+  EXPECT_EQ(arr->getDecompile(), std::string_view{"top_map.m_mems_by_offset"});
   ASSERT_NE(arr->getPathElems(), nullptr);
   ASSERT_EQ(arr->getPathElems()->size(), 2u);
   const hldb::RefObj *const handle = any_cast<hldb::RefObj>(arr->getPathElems()->at(0));

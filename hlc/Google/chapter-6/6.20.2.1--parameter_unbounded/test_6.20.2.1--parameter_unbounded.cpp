@@ -379,7 +379,8 @@ TEST_F(ParameterUnboundedTest, Assignment_Lhs_IsPartSelect) {
 TEST_F(ParameterUnboundedTest, Assignment_Lhs_NameIsASlice) {
   const auto *ps = getPartSelect(m_design);
   ASSERT_NE(ps, nullptr);
-  EXPECT_EQ(ps->getName(), "a[0:p]") << "PartSelect name must be 'a[0:p]'";
+  EXPECT_EQ(ps->getName(), std::string_view("a"));
+  EXPECT_EQ(ps->getDecompile(), std::string_view("a[0:p]")) << "PartSelect name must be 'a[0:p]'";
 }
 
 // ===========================================================================

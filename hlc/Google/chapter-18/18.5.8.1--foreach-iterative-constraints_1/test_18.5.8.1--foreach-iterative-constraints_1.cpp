@@ -232,9 +232,10 @@ TEST_F(ForeachIterativeConstraints1Test, BodyShouldBeBiEq5ButIsDropped) {
   EXPECT_EQ(op->getOpType(), vpiEqOp);
   ASSERT_NE(op->getOperands(), nullptr);
   ASSERT_EQ(op->getOperands()->size(), 2u);
-  const hldb::Any *const lhs = op->getOperands()->at(0);
+  const hldb::Expr *const lhs = any_cast<hldb::Expr>(op->getOperands()->at(0));
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "B[i]");
+  EXPECT_EQ(lhs->getName(), std::string_view("B"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("B[i]"));
   const hldb::RefObj *const iRef = any_cast<hldb::RefObj>(selectIndex(lhs));
   ASSERT_NE(iRef, nullptr) << "lhs must be B[<ref to i>]";
   EXPECT_EQ(iRef->getName(), "i");

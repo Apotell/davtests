@@ -146,7 +146,8 @@ TEST_F(MultiDimArrayAddressingSimTest, FirstStatementWritesOneTwentyFiveIntoNest
 
   const hldb::BitSelect *const outer = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(outer, nullptr) << "'mem[123][2] = 125' should have a nested BitSelect lhs";
-  EXPECT_EQ(outer->getName(), "mem[123][2]");
+  EXPECT_EQ(outer->getName(), std::string_view("mem"));
+  EXPECT_EQ(outer->getDecompile(), std::string_view("mem[123][2]"));
   EXPECT_EQ(outer->getIndex<hldb::Constant>()->getDecompile(), "2");
   const hldb::BitSelect *const inner = outer->getPrefix<hldb::BitSelect>();
   ASSERT_NE(inner, nullptr);
@@ -170,7 +171,8 @@ TEST_F(MultiDimArrayAddressingSimTest, SecondStatementReadsNestedBitSelectIntoA)
 
   const hldb::BitSelect *const rhs = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getName(), "mem[123][2]");
+  EXPECT_EQ(rhs->getName(), std::string_view("mem"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("mem[123][2]"));
 }
 
 TEST_F(MultiDimArrayAddressingSimTest, ThirdStatementDisplaysExpectedAValue) {

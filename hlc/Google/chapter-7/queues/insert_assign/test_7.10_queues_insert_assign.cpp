@@ -288,7 +288,8 @@ TEST_F(QueuesInsertAssignTest, InsertAssignmentHeadSliceIsQZeroToOne) {
 
   const hldb::PartSelect *const head = any_cast<hldb::PartSelect>(rhs->getOperands()->at(0));
   ASSERT_NE(head, nullptr) << "operand[0] 'q[0:1]' (indices before the insertion point) should be a PartSelect";
-  EXPECT_EQ(head->getName(), "q[0:1]");
+  EXPECT_EQ(head->getName(), std::string_view("q"));
+  EXPECT_EQ(head->getDecompile(), std::string_view("q[0:1]"));
   ExpectQPartSelect(head, "0", "1");
 }
 
@@ -317,7 +318,8 @@ TEST_F(QueuesInsertAssignTest, InsertAssignmentTailSliceIsQTwoToDollar) {
 
   const hldb::PartSelect *const tail = any_cast<hldb::PartSelect>(rhs->getOperands()->at(2));
   ASSERT_NE(tail, nullptr) << "operand[2] 'q[2:$]' (indices from the insertion point onward) should be a PartSelect";
-  EXPECT_EQ(tail->getName(), "q[2:$]");
+  EXPECT_EQ(tail->getName(), std::string_view("q"));
+  EXPECT_EQ(tail->getDecompile(), std::string_view("q[2:$]"));
   ExpectQPartSelect(tail, "2", "$");
 
   const hldb::Constant *const right = tail->getRange()->getRightExpr<hldb::Constant>();
@@ -379,7 +381,8 @@ TEST_F(QueuesInsertAssignTest, FourthStmtDisplayAssertsQAtTwoIsTen) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const sel = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(sel, nullptr) << "'q[2]' should be a BitSelect -- confirms the newly inserted element lands at index 2";
-  EXPECT_EQ(sel->getName(), "q[2]");
+  EXPECT_EQ(sel->getName(), std::string_view("q"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("q[2]"));
   const hldb::RefObj *const prefix = sel->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "q");

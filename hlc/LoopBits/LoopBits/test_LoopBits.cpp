@@ -266,7 +266,8 @@ TEST_F(LoopBitsTest, HierarchicalContAssignInBlockBBindsToModuleX) {
   ASSERT_NE(ca, nullptr) << "block b should contain 'assign Module.x = 1'sb1;'";
   const hldb::RefObj *const lhs = ca->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "Module.x");
+  EXPECT_EQ(lhs->getName(), std::string_view("x"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("Module.x"));
   const hldb::Module *const m = getModule("Module");
   ASSERT_NE(m, nullptr);
   ASSERT_NE(lhs->getActual(), nullptr);
@@ -286,7 +287,8 @@ TEST_F(LoopBitsTest, DisplayHierarchicalRefModuleABYBinds) {
   const hldb::NamedArgument *const arg = d->getArguments()->at(4);
   const hldb::RefObj *const ref = arg->getHighConn<hldb::RefObj>();
   ASSERT_NE(ref, nullptr);
-  EXPECT_EQ(ref->getName(), "Module.a.b.y");
+  EXPECT_EQ(ref->getName(), std::string_view("y"));
+  EXPECT_EQ(ref->getDecompile(), std::string_view("Module.a.b.y"));
   ASSERT_NE(ref->getActual(), nullptr) << "23.6: 'Module.a.b.y' names net y in generate block a.b";
   EXPECT_EQ(ref->getActual()->getAnyType(), hldb::AnyType::Net);
   EXPECT_EQ(ref->getActual()->getName(), "y");
@@ -300,7 +302,8 @@ TEST_F(LoopBitsTest, DisplayHierarchicalRefModuleXBinds) {
   const hldb::NamedArgument *const arg = d->getArguments()->at(2);
   const hldb::RefObj *const ref = arg->getHighConn<hldb::RefObj>();
   ASSERT_NE(ref, nullptr);
-  EXPECT_EQ(ref->getName(), "Module.x");
+  EXPECT_EQ(ref->getName(), std::string_view("x"));
+  EXPECT_EQ(ref->getDecompile(), std::string_view("Module.x"));
   const hldb::Module *const m = getModule("Module");
   ASSERT_NE(m, nullptr);
   ASSERT_NE(ref->getActual(), nullptr);

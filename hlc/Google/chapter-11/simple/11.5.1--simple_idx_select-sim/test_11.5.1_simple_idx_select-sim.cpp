@@ -106,7 +106,8 @@ TEST_F(SimpleIdxSelectSimTest, ContAssignIsBitSelectAOfTwo) {
   EXPECT_EQ(ca->getLhs<hldb::RefObj>()->getName(), "b");
   const hldb::BitSelect *const sel = ca->getRhs<hldb::BitSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "a[2]");
+  EXPECT_EQ(sel->getName(), std::string_view("a"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("a[2]"));
   EXPECT_EQ(sel->getPrefix<hldb::RefObj>()->getName(), "a");
   EXPECT_EQ(sel->getIndex<hldb::Constant>()->getDecompile(), "2");
 }

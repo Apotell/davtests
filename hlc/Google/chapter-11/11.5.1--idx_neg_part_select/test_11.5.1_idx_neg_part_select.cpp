@@ -150,7 +150,8 @@ TEST_F(IdxNegPartSelectTest, AssignmentRhsIsNegIndexedElevenMinusFour) {
 
   const hldb::IndexedPartSelect *const sel = assign->getRhs<hldb::IndexedPartSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "a[11-:4]");
+  EXPECT_EQ(sel->getName(), std::string_view("a"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("a[11-:4]"));
   EXPECT_EQ(sel->getPrefix<hldb::RefObj>()->getName(), "a");
   const hldb::IndexedRange *const selRange = sel->getRange();
   ASSERT_NE(selRange, nullptr);

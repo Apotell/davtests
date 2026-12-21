@@ -173,15 +173,13 @@
 
 namespace hlc {
 namespace {
-bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view name) {
-  if (op == nullptr || op->getOperands() == nullptr) {
-    return false;
-  }
+// Whether an operand is a reference written as `text`: a path (dif.clk) is told by its text, its
+// name being only that of its last element (clk).
+bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view text) {
+  if ((op == nullptr) || (op->getOperands() == nullptr)) return false;
   for (const hldb::Any *const operand : *op->getOperands()) {
     if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(operand)) {
-      if (ref->getName() == name) {
-        return true;
-      }
+      if (ref->getDecompile() == text) return true;
     }
   }
   return false;
@@ -279,7 +277,7 @@ TEST_F(ExpectUvmFailTest, ExpectStmtPropertySpecHasPosedgeClockingEvent) {
   const hldb::Operation *const clockOp = any_cast<hldb::Operation>(spec->getClockingEvent());
   ASSERT_NE(clockOp, nullptr) << "the clocking event should be an Operation";
   EXPECT_EQ(clockOp->getOpType(), vpiPosedgeOp);
-  EXPECT_TRUE(OperandsContainNamedRef(clockOp, std::string_view("dif.clk"))) << "the posedge operand should reference 'clk'";
+  EXPECT_TRUE(OperandsContainNamedRef(clockOp, std::string_view("dif.clk"))) << "the posedge operand should reference 'dif.clk'";
 }
 
 TEST_F(ExpectUvmFailTest, PropertyExprIsCycleDelayOfTwoOfReadAndWrite) {

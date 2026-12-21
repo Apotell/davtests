@@ -280,7 +280,8 @@ TEST_F(QueuesPopFrontAssignTest, FourthStmtAssignmentIsBlockingRAssignedQAtZero)
 
   const hldb::BitSelect *const rhs = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[0]' should be a BitSelect";
-  EXPECT_EQ(rhs->getName(), "q[0]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[0]"));
   const hldb::RefObj *const prefix = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "q");
@@ -311,7 +312,8 @@ TEST_F(QueuesPopFrontAssignTest, FifthStmtAssignmentRhsIsQOneToDollarPartSelect)
   ASSERT_NE(assign, nullptr);
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[1:$]' should be a PartSelect";
-  EXPECT_EQ(rhs->getName(), "q[1:$]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[1:$]"));
 
   const hldb::RefObj *const prefix = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
@@ -407,7 +409,8 @@ TEST_F(QueuesPopFrontAssignTest, EighthStmtDisplayAssertsQAtZeroEqualsThree) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const sel = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(sel, nullptr) << "'q[0]' should be a BitSelect -- confirms the new front element after the pop";
-  EXPECT_EQ(sel->getName(), "q[0]");
+  EXPECT_EQ(sel->getName(), std::string_view("q"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("q[0]"));
   const hldb::RefObj *const prefix = sel->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "q");

@@ -134,7 +134,8 @@ TEST_F(NonIdxPartSelectSimTest, AssignmentRhsIsElevenToEightPartSelect) {
 
   const hldb::PartSelect *const sel = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "a[11:8]");
+  EXPECT_EQ(sel->getName(), std::string_view("a"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("a[11:8]"));
   EXPECT_EQ(sel->getPrefix<hldb::RefObj>()->getName(), "a");
   ASSERT_NE(sel->getRange(), nullptr);
   EXPECT_EQ(sel->getRange()->getLeftExpr<hldb::Constant>()->getDecompile(), "11");

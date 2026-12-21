@@ -156,7 +156,8 @@ TEST_F(HierPathUnpackedTest, ParamP2ValueIsBitsOfADotPairZero) {
   const hldb::NamedArgument *const arg0 = bits->getArguments()->at(0);
   const hldb::RefObj *const arg = arg0->getHighConn<hldb::RefObj>();
   ASSERT_NE(arg, nullptr);
-  EXPECT_EQ(arg->getName(), std::string_view("a.pair[0]"));
+  EXPECT_EQ(arg->getName(), std::string_view("pair"));
+  EXPECT_EQ(arg->getDecompile(), std::string_view("a.pair[0]"));
   ASSERT_NE(arg->getPathElems(), nullptr);
   ASSERT_EQ(arg->getPathElems()->size(), 2u) << "expected a -> pair[0]";
 }

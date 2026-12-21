@@ -108,7 +108,8 @@ TEST_F(SimpleIdxNegPartSelectSimTest, ContAssignIsANegIndexedFifteenMinusFour) {
   EXPECT_EQ(ca->getLhs<hldb::RefObj>()->getName(), "b");
   const hldb::IndexedPartSelect *const sel = ca->getRhs<hldb::IndexedPartSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "a[15-:4]");
+  EXPECT_EQ(sel->getName(), std::string_view("a"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("a[15-:4]"));
   EXPECT_EQ(sel->getPrefix<hldb::RefObj>()->getName(), "a");
   const hldb::IndexedRange *const selRange = sel->getRange();
   ASSERT_NE(selRange, nullptr);

@@ -160,7 +160,8 @@ TEST_F(Nonexistent, FirstStmtAssignsArr10To10) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "arr[10]");
+  EXPECT_EQ(lhs->getName(), std::string_view("arr"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("arr[10]"));
   const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getDecompile(), "10");
@@ -224,7 +225,8 @@ TEST_F(Nonexistent, FourthStmtAssignsRFromArr9) {
   EXPECT_EQ(lhs->getName(), "r");
   const hldb::BitSelect *const rhs = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getName(), "arr[9]");
+  EXPECT_EQ(rhs->getName(), std::string_view("arr"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("arr[9]"));
 }
 
 TEST_F(Nonexistent, FifthStmtIsDisplayEndMarker) {

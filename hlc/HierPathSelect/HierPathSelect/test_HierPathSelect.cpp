@@ -138,7 +138,8 @@ TEST_F(HierPathSelectTest, LhsIsHierPathThenBitSelect) {
   // the struct member, index 1).
   const hldb::RefObj *const path = ca->getLhs<hldb::RefObj>();
   ASSERT_NE(path, nullptr) << "'read_buf.q[1]' LHS should be a hierarchical path RefObj";
-  EXPECT_EQ(path->getName(), std::string_view{"read_buf.q[1]"});
+  EXPECT_EQ(path->getName(), std::string_view("q"));
+  EXPECT_EQ(path->getDecompile(), std::string_view{"read_buf.q[1]"});
   ASSERT_NE(path->getPathElems(), nullptr);
   ASSERT_EQ(path->getPathElems()->size(), 2u);
   const hldb::RefObj *const head = any_cast<hldb::RefObj>(path->getPathElems()->at(0));

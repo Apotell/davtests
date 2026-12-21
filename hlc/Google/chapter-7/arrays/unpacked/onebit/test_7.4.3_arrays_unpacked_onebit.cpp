@@ -215,12 +215,14 @@ TEST_F(UnpackedOnebitTest, FifthStmtWritesSingleBitArrBFiveFromArrATwo) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "arr_b[5]");
+  EXPECT_EQ(lhs->getName(), std::string_view("arr_b"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("arr_b[5]"));
   EXPECT_EQ(lhs->getPrefix<hldb::RefObj>()->getName(), "arr_b");
   EXPECT_EQ(lhs->getIndex<hldb::Constant>()->getDecompile(), "5");
   const hldb::BitSelect *const rhs = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getName(), "arr_a[2]");
+  EXPECT_EQ(rhs->getName(), std::string_view("arr_a"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("arr_a[2]"));
   EXPECT_EQ(rhs->getPrefix<hldb::RefObj>()->getName(), "arr_a");
   EXPECT_EQ(rhs->getIndex<hldb::Constant>()->getDecompile(), "2");
 }

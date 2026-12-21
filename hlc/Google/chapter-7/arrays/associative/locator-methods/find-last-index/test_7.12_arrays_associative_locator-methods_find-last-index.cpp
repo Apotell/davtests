@@ -359,7 +359,8 @@ TEST_F(ArrayLocatorFindLastIndexTest, SecondDisplaySecondArgIsQiBitSelectZero) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const sel = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "qi[0]");
+  EXPECT_EQ(sel->getName(), std::string_view("qi"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("qi[0]"));
   const hldb::RefObj *const prefix = sel->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "qi");
