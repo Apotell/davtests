@@ -15,3 +15,20 @@ endgenerate
 
 
 endmodule
+
+module items;
+  $display("item");
+  if (1) $display("bare");
+  $finish;
+  $info("legal");
+  initial $display("procedural");
+  generate $display("region"); endgenerate
+endmodule
+
+interface items_if;
+  $write("interface item");
+endinterface
+
+program items_prog;
+  $display("program item");
+endprogram
