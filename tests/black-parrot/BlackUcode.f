@@ -6,7 +6,7 @@
 // variables expanded, C++ sources left out), then the wrapper and testbench
 // it generates (generated/e_bp_multicore_1_cce_ucode_cfg/). Options are the default HDL_PARAMS and
 // HDL_DEFINES of bp_tethered/Makefile.params, the top and the arguments
-// runsurelog*.sh passed; Verilator-only options are left out.
+// the upstream run scripts passed; Verilator-only options are left out.
 // Paths are relative to this file.
 
 -sverilog

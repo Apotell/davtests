@@ -15,7 +15,7 @@
 */
 
 // Validates that signed integer literals and negated constants are parsed and
-// stored correctly in UHDM.
+// stored correctly in HLDB.
 //
 // SV source (module top):
 //   logic  [7:0] a;
@@ -29,7 +29,7 @@
 //     d = 16'sd?;   // signed decimal constant with Z value
 //   end
 //
-// UHDM representation:
+// HLDB representation:
 //   Negated literals (-8'd6, -4'sd15) -> RHS is Operation, vpiOpType: minus (1)
 //     The Operation holds the positive Constant as its sole operand.
 //   Non-negated literals (4'shf, 16'sd?) -> RHS is Constant directly.

@@ -14,16 +14,16 @@
  limitations under the License.
 */
 
-// Validates nested replication assignment-patterns in UHDM:
+// Validates nested replication assignment-patterns in HLDB:
 //   int n[1:2][1:6] = '{2{'{3{4, 5}}}};
 // `n` has no net-type keyword, so per IEEE 1800-2023 Sec 6.7/6.8 it is a
 // variable_declaration, not a net_declaration.
 //
-// Replication pattern encoding rule (verified from UHDM dump):
+// Replication pattern encoding rule (verified from HLDB dump):
 //   '{N{v1, v2, ...}} -> AssignPatternOp where operand[0] is the count N
 //                       and operand[1..k] are the replicated values.
 //
-// UHDM tree:
+// HLDB tree:
 //   Variable n -> outer ArrayTypespec[1:2] -> inner ArrayTypespec[1:6] -> IntTypespec
 //   Value = AssignPatternOp(75):
 //             [0] Constant "2"          <- outer replication count

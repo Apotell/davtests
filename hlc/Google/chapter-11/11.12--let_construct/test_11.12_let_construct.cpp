@@ -41,7 +41,7 @@
 //   HLC represents:
 //     - the let declaration "op" as a LetDecl: getName() == "op",
 //       getSeqFormalDecls() holding one SeqFormalDecl per formal port
-//       (x, y, z -- UHDM reuses the sequence-formal-argument class for
+//       (x, y, z -- HLDB reuses the sequence-formal-argument class for
 //       let formals), getExpr() the let body expression tree
 //     - each use of "op(...)" as a LetExpr: getLetDecl() pointing back
 //       to the LetDecl above, getArguments() holding the actual

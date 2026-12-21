@@ -30,25 +30,25 @@
 //
 // String literal (ss.5.9):
 //   * A quoted string "foo" or "bar" is a string literal.
-//   * In UHDM, a string literal is a Constant with constType vpiStringConst (6).
+//   * In HLDB, a string literal is a Constant with constType vpiStringConst (6).
 //   * This applies regardless of whether the parameter has an explicit type.
 //
 // String type (ss.6.16):
 //   * 'string' is a built-in variable-size string data type.
 //   * 'localparam string s2' explicitly declares s2 with type string.
-//   * UHDM represents the explicit 'string' type as a StringTypespec on
+//   * HLDB represents the explicit 'string' type as a StringTypespec on
 //     the parameter's typespec field.
 //
 // Note on s1 (implicit type):
 //   * 'localparam s1 = "foo"' has no explicit type keyword. The spec says the
 //     parameter takes the type of its right-hand side expression (ss.6.20.2).
 //     The RHS "foo" is a string literal so the spec implies type string, but
-//     Surelog assigns an implicit LogicTypespec at this point. The typespec of
+//     HLC assigns an implicit LogicTypespec at this point. The typespec of
 //     s1 is therefore implementation-defined and is not tested here. Only the
 //     RHS constant type (vpiStringConst) is tested for s1, which IS
 //     spec-grounded via ss.5.9.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 2 items)

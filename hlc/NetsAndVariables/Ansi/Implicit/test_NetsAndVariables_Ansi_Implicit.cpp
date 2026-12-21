@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/Ansi/Implicit.sv.
+// Validates the HLDB graph produced for tests/NetsAndVariables/Ansi/Implicit.sv.
 //
 // Checked:
 //   - explicit_wire (declared as wire) is in getNets() with vpiWire type and

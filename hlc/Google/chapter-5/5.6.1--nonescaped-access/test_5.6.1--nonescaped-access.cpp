@@ -20,7 +20,7 @@
 // and then references it without the backslash in a continuous assign:
 //   assign reference_test = cpu3;
 //
-// UHDM structure:
+// HLDB structure:
 //   Variable "cpu3"           -- escaped decl stored without backslash
 //   Net "reference_test"      -- explicit wire declaration
 //   ContAssign:
@@ -90,7 +90,7 @@ TEST_F(NonescapedAccess, OneVariableAndOneNetExist) {
 }
 
 TEST_F(NonescapedAccess, VariableCpu3ExistsWithoutBackslash) {
-  // \cpu3 is declared with backslash but stored in UHDM as plain "cpu3".
+  // \cpu3 is declared with backslash but stored in HLDB as plain "cpu3".
   const hldb::Module *const m = getTop(m_design);
   ASSERT_NE(m, nullptr);
   EXPECT_NE(hldb::findByName<hldb::Variable>("cpu3", m->getVariables()), nullptr)

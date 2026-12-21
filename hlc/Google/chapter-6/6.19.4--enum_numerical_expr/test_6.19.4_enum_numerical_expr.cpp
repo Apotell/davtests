@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using enum in a numerical expression:
+// Validates the HLDB graph for a module using enum in a numerical expression:
 //   module top();
 //     typedef enum {a, b, c, d} e;
 //     initial begin

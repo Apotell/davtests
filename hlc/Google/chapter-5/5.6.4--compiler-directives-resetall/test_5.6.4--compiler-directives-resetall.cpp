@@ -23,14 +23,14 @@
 //   endmodule
 //
 // `resetall resets all active compiler directives (timescale, celldefine,
-// default_nettype, etc.) to their defaults.  It produces no UHDM nodes.
+// default_nettype, etc.) to their defaults.  It produces no HLDB nodes.
 //
 // Per IEEE 1800-2023 Sec 22 (`resetall directive), one of the directives
 // reset is `default_nettype, whose default value is wire.  So after
 // `resetall, the active net type for subsequent implicit declarations is
 // wire (vpiWire), not none.
 //
-// UHDM structure:
+// HLDB structure:
 //   Module name:ts  -- empty, defNetType: wire
 
 #include <hlc/Common/ISession.h>

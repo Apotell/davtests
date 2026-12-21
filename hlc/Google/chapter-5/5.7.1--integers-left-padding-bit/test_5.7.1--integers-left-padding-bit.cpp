@@ -15,7 +15,7 @@
 */
 
 // Validates that single-bit fill constants ('0, '1, 'x, 'z) are parsed and
-// stored correctly in UHDM.
+// stored correctly in HLDB.
 //
 // SV source (module top):
 //   logic [15:0] a, b, c, d;
@@ -26,7 +26,7 @@
 //     d = 'z;   // fill all 16 bits with z
 //   end
 //
-// UHDM representation:
+// HLDB representation:
 //   '0, '1, 'x, 'z -> Constant, vpiConstType: binary (3), vpiSize: 1
 //     Decompile: "'0" / "'1" / "'x" / "'z"
 //

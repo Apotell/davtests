@@ -31,7 +31,7 @@
 //   "else if", and no trailing "else", so the whole construct reduces to
 //   a single "if (a) b = 1;" with nothing following. This should build a
 //   plain if-statement object with no else branch at all (a different
-//   UHDM type than the if-else case, see if_stmt.h vs if_else.h).
+//   HLDB type than the if-else case, see if_stmt.h vs if_else.h).
 //
 //   Also (IEEE 1800-2023 6.7/6.8): "wire" is a net_type keyword (6.7) so
 //   "wire a" must be a Net; "reg" is an integer_vector_type keyword

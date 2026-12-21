@@ -26,7 +26,7 @@
 //
 // Local parameter (ss.6.20.4):
 //   * 'localparam' declares a constant that cannot be changed at instantiation.
-//   * UHDM represents it as a Parameter node with getLocalParam() == true.
+//   * HLDB represents it as a Parameter node with getLocalParam() == true.
 //   * The value is stored on the Parameter itself (Parameter::getExpr()).
 //
 // Explicit 'int unsigned' type (ss.6.11.2):
@@ -38,7 +38,7 @@
 //   * The value Constant carries constType vpiIntConst (7), reflecting that
 //     the value is interpreted as an unsigned integer.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 1 item)

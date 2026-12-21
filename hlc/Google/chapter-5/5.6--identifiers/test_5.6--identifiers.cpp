@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates that all legal SV identifier forms are accepted and appear in UHDM:
+// Validates that all legal SV identifier forms are accepted and appear in HLDB:
 //   reg shiftreg_a;      -- underscore in middle
 //   reg busa_index;      -- underscore in middle
 //   reg error_condition; -- underscore in middle
@@ -24,7 +24,7 @@
 //   reg sensitive;       -- lowercase
 //   reg Sensitive;       -- uppercase start (case-distinct from 'sensitive')
 //
-// UHDM: Module name:identifiers with 8 Variable nodes, all LogicTypespec.
+// HLDB: Module name:identifiers with 8 Variable nodes, all LogicTypespec.
 // Case sensitivity: 'sensitive' and 'Sensitive' are distinct variables.
 
 #include <hlc/Common/ISession.h>

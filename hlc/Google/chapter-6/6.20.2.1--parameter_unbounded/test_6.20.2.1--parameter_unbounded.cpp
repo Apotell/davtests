@@ -30,7 +30,7 @@
 // value as a Constant with vpiConstType = vpiUnbounded (11) and
 // vpiDecompile = "$".
 //
-// -- UHDM tree (from log) ----
+// -- HLDB tree (from log) ----
 //
 //   Module name:top
 //   |-- vpiParameter (1 item)
@@ -175,7 +175,7 @@ TEST_F(ParameterUnboundedTest, Parameter_Expr_IsConstant) {
 }
 
 TEST_F(ParameterUnboundedTest, Parameter_Expr_IsUnbounded) {
-  // Sec 6.20.2.1: '$' is the unbounded value; Surelog represents it as a
+  // Sec 6.20.2.1: '$' is the unbounded value; HLC represents it as a
   // Constant with vpiConstType = vpiUnbounded (11).
   const hldb::Parameter *pa = getParameter(m_design);
   ASSERT_NE(pa, nullptr);
@@ -221,7 +221,7 @@ TEST_F(ParameterUnboundedTest, Net_clk_HasLogicTypespec) {
 }
 
 TEST_F(ParameterUnboundedTest, Net_clk_InitialValueIsZero) {
-  // 'wire clk = 0' -- Surelog stores the initializer as vpiValue Constant.
+  // 'wire clk = 0' -- HLC stores the initializer as vpiValue Constant.
   const auto *net = getNet(m_design, "clk");
   ASSERT_NE(net, nullptr);
   const auto *c = net->getValue<hldb::Constant>();

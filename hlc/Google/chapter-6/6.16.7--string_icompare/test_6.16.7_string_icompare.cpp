@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.icompare():
+// Validates the HLDB graph for a module using string.icompare():
 //   module top();
 //     string a = "Test";
 //     string b = "TEST";
@@ -43,7 +43,7 @@
 //   - 'c' does NOT get a pre-evaluated constant value -- HLDB stores the
 //     unevaluated call expression only
 //   - icompare returns 0 for equal (case-insensitive "Test"=="TEST") but this
-//     is a runtime result invisible to UHDM -- kept as a real assertion for
+//     is a runtime result invisible to HLDB -- kept as a real assertion for
 //     when HLC adds compile-time evaluation of string methods
 
 #include <hlc/Common/ISession.h>

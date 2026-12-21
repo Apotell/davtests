@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/NonAnsi/Ports.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/NonAnsi/Ports.sv,
 // split out of the combined NetsAndVariablesNonAnsi.sv suite so the
 // non-ANSI port testing point stands on its own.
 //

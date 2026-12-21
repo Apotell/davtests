@@ -28,7 +28,7 @@
 //     $display("one line");
 //   end
 //
-// UHDM representation:
+// HLDB representation:
 //   One $display SysTaskCall with one Constant argument:
 //     constType = vpiStringConst (6)
 //     size      = 64   -- "one line" = 8 characters x 8 bits = 64 bits (correct)
@@ -36,7 +36,7 @@
 //     typespec  = StringTypespec
 //
 // Note on size correctness:
-//   Unlike Sec 5.9.1 escape-sequence strings (which Surelog stores verbatim and
+//   Unlike Sec 5.9.1 escape-sequence strings (which HLC stores verbatim and
 //   gets the wrong size), plain strings with no escape sequences are sized
 //   correctly. "one line" has 8 characters so size=64 is the spec-correct
 //   value. All tests below PASS.
@@ -141,7 +141,7 @@ TEST_F(StringBasics, Argument_IsStringConstType) {
 // ----
 // Sec 5.9: size = 8 x number of characters.
 // "one line" = 8 characters -> 8 x 8 = 64 bits.
-// No escape sequences -- Surelog correctly computes the size (64).
+// No escape sequences -- HLC correctly computes the size (64).
 // ----
 TEST_F(StringBasics, Argument_SizeIs64PerSpec) {
   const hldb::Constant *const c = getStringArg(m_design);
@@ -150,7 +150,7 @@ TEST_F(StringBasics, Argument_SizeIs64PerSpec) {
 }
 
 // ----
-// Sec 5.9: the string value stored in UHDM must match the source characters.
+// Sec 5.9: the string value stored in HLDB must match the source characters.
 // vpiValue returns the raw string content without surrounding double quotes.
 // ----
 TEST_F(StringBasics, Argument_ValueIsOneLine) {
@@ -168,7 +168,7 @@ TEST_F(StringBasics, Argument_HasStringTypespec) {
   ASSERT_NE(c, nullptr);
   ASSERT_NE(c->getTypespec(), nullptr) << "string constant has no typespec";
   EXPECT_NE(c->getTypespec()->getActual<hldb::StringTypespec>(), nullptr)
-      << "Sec 5.9: string literal must have a StringTypespec in UHDM";
+      << "Sec 5.9: string literal must have a StringTypespec in HLDB";
 }
 
 }  // namespace hlc

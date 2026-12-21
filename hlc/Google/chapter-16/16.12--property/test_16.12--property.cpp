@@ -38,7 +38,7 @@
 // 'interconnect', or is a user-defined nettype -- per sec. 6.7/6.8 both are
 // plain variables, not nets, regardless of the module's default nettype.
 //
-// -- UHDM tree for Assert[0] ----
+// -- HLDB tree for Assert[0] ----
 //
 //   Assert[0]
 //   +-- PropertySpec
@@ -48,7 +48,7 @@
 //           +-- operands[0]  RefObj("a")
 //           +-- operands[1]  Constant("1", uIntConst=9)
 //
-// -- UHDM tree for Assert[1] ----
+// -- HLDB tree for Assert[1] ----
 //
 //   Assert[1]
 //   +-- PropertySpec  (no clockingEvent at this level -- see below)

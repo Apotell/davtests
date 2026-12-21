@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.toupper():
+// Validates the HLDB graph for a module using string.toupper():
 //   module top();
 //     string a = "Test";
 //     string b = a.toupper();

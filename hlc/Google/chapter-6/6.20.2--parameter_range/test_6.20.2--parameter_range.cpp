@@ -36,9 +36,9 @@
 //   * The size specifier '16' sets the bit-width explicitly.  This is what
 //     the description calls the "implied range": the parameter has a known
 //     16-bit vector range [15:0] derived from the size of its default value.
-//   * The hex base specifier 'h' is represented in UHDM as vpiHexConst (5).
+//   * The hex base specifier 'h' is represented in HLDB as vpiHexConst (5).
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 1 item)

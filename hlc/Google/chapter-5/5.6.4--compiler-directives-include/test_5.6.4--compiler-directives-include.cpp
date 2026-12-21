@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates that the `include compiler directive is recorded in UHDM and that
+// Validates that the `include compiler directive is recorded in HLDB and that
 // including an empty file does not affect the compiled module.
 //
 // SV source:
@@ -22,7 +22,7 @@
 //   module empty();
 //   endmodule
 //
-// UHDM structure:
+// HLDB structure:
 //   SourceFile
 //     vpiIncludes (1 item): SourceFile name:"/dev/null"
 //   Module name:empty  -- one empty module, no nets, no processes
@@ -78,7 +78,7 @@ TEST_F(CompilerDirectivesInclude, OneIncludeRecorded) {
 }
 
 TEST_F(CompilerDirectivesInclude, IncludedFileNameContainsNull) {
-  // The SV uses `include "/dev/null".  The exact name stored by Surelog is
+  // The SV uses `include "/dev/null".  The exact name stored by HLC is
   // platform-dependent ("/dev/null" on Unix), but it will always contain
   // "null" as part of the path.
   const hldb::SourceFile *const sf = getSourceFile(m_design);

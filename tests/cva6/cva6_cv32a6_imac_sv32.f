@@ -1,8 +1,8 @@
 // CVA6 core, configuration cv32a6_imac_sv32
 // (32-bit, Sv32 MMU, no FPU).
 //
-// The source list chipsalliance/uhdm2rtlil sweeps through Surelog -> UHDM ->
-// Yosys (test/cva6_equiv/cva6.flist, generated from the cva6_combined.flist
+// The source list of chipsalliance/uhdm2rtlil's CVA6 equivalence sweep
+// (test/cva6_equiv/cva6.flist, generated from the cva6_combined.flist
 // that CVA6's own build writes), with its path placeholder removed. Only
 // the configuration package differs between the cva6_*.f lists, as in that
 // sweep. Source revisions: VENDORED.txt. Paths are relative to this file.

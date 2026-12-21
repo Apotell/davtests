@@ -25,13 +25,13 @@
 //
 // A parameter declared without an explicit type and initialised with an
 // unsized decimal integer literal (IEEE 1800-2017 Sec 6.20.2, Sec 5.7.1):
-//   - Has an inferred LogicTypespec (Surelog default for untyped parameters).
+//   - Has an inferred LogicTypespec (HLC default for untyped parameters).
 //   - Its default value "123" is an unsigned integer constant
 //     (vpiConstType = vpiIntConst = 7) with size 64.
 //   - The default value is held by the Parameter itself (vpiExpr); a
 //     declaration creates no ParamAssign (those are for overrides only).
 //
-// -- UHDM tree (from log) ----
+// -- HLDB tree (from log) ----
 //
 //   Design name:unnamed
 //   `-- vpiAllModules (1 item)
@@ -151,7 +151,7 @@ TEST_F(ParameterTest, Parameter_Rhs_ValueIs_123) {
 
 // IEEE 1800-2017 Sec 6.20.2: an untyped parameter takes its size from the
 // constant expression. An unsized decimal literal uses the host integer
-// width; Surelog represents this as 64 bits.
+// width; HLC represents this as 64 bits.
 TEST_F(ParameterTest, Parameter_Rhs_SizeIs64) {
   const hldb::Parameter *pa = getParameter(m_design);
   ASSERT_NE(pa, nullptr);

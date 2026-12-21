@@ -15,12 +15,12 @@
 */
 
 // Validates that the `__FILE__ and `__LINE__ compiler directives are expanded
-// by the preprocessor and appear in UHDM as resolved constant values.
+// by the preprocessor and appear in HLDB as resolved constant values.
 //
 // SV source (line 17):
 //   initial $display("At %s @ %d\n", `__FILE__, `__LINE__);
 //
-// UHDM structure:
+// HLDB structure:
 //   Module name:directives
 //     Initial
 //       vpiStmt: SysTaskCall "$display"

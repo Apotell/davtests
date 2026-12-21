@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/DefaultNettypeWor.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/DefaultNettypeWor.sv,
 // split out of the former combined DefaultNettypeNetTypes.sv suite so the
 // 'wor' `default_nettype testing point stands on its own.
 //

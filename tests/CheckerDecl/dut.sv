@@ -1,5 +1,5 @@
 // =============================================================================
-// Surelog checker_declaration DUT
+// checker_declaration DUT
 // Exercises every grammar production in IEEE 1800-2017 §17 / Annex A
 // =============================================================================
 

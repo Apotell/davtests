@@ -27,7 +27,7 @@
 // `ifdef TEST_VAR is false, the `else branch is taken, and the bare text
 // "TEST_VAR parsed not correctly from template" causes a syntax error.
 //
-// UHDM: no module nodes -- the file contains no module declaration at all,
+// HLDB: no module nodes -- the file contains no module declaration at all,
 // and the syntax error in the `else branch leaves no compilable content.
 // The design contains only the SourceFile entry.
 
@@ -49,7 +49,7 @@ class CompilerDirectivesPreprocessorMacro0 : public Test {
 
 // ----
 // Without TEST_VAR defined, the `else branch is taken and produces a syntax
-// error.  The file has no module declaration, so no modules reach UHDM.
+// error.  The file has no module declaration, so no modules reach HLDB.
 // ----
 TEST_F(CompilerDirectivesPreprocessorMacro0, DesignHasNoModules) {
   EXPECT_TRUE(!m_design->getAllModules() || m_design->getAllModules()->empty())

@@ -82,7 +82,7 @@
 //   - Every runtime ":assert:" value in the source (i's value and $time
 //     at each step) -- HLC is an elaborator with no simulator (see
 //     .claude/hlc_overview.md), so no post-elaboration/runtime value can
-//     be observed on the UHDM graph. A real (currently-failing) assertion
+//     be observed on the HLDB graph. A real (currently-failing) assertion
 //     for the final value of "i" is kept below rather than skipped
 //     outright, per this project's not-checked-skip-test pattern.
 
@@ -245,7 +245,7 @@ TEST_F(EventControlSimTest, AlwaysBlockIsSensitiveToE) {
 TEST_F(EventControlSimTest, IFinalValueShouldBeThreeButHlcCannotSimulate) {
   GTEST_SKIP() << "HLC has no simulator (see .claude/hlc_overview.md); the source's runtime "
                   ":assert: checks (i reaching 1, 2, then 3, and $time reaching 5, 10, 12, 15) "
-                  "cannot be observed on the compiled UHDM graph.";
+                  "cannot be observed on the compiled HLDB graph.";
 
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);

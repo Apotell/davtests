@@ -33,7 +33,7 @@
 //   * Default value is a constant_expression (ss.11.2.1).
 //   * A constant_expression may reference previously-declared parameters in
 //     the same scope (ss.6.20.2).
-//   * 'parameter p2 = p1 * 3' is a dependent parameter: UHDM preserves the
+//   * 'parameter p2 = p1 * 3' is a dependent parameter: HLDB preserves the
 //     expression tree as Operation{vpiMultOp(25)}, not a folded constant.
 //
 // (B) Typed parameters (p3-p6) -- ss.6.20.2 + ss.6.11:
@@ -51,7 +51,7 @@
 //     the correct bit-width was understood: each class maps to exactly one
 //     width mandated by ss.6.11.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 6 items)

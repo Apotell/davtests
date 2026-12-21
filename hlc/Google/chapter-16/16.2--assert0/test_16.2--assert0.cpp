@@ -18,7 +18,7 @@
 // assertion.
 //
 // All expected values are derived from sec. 16.4 of the spec and the SV
-// source. No expected value is taken from the UHDM log.
+// source. No expected value is taken from the HLDB log.
 //
 // -- sec. 16.4 rules under test ----
 //
@@ -58,7 +58,7 @@
 //   logic a = 1;
 //   assert #0 (a != 0);      <- module-level deferred immediate assertion
 //
-// -- Spec-correct UHDM ----
+// -- Spec-correct HLDB ----
 //   Variable 'a': LogicTypespec, inline value = 1
 //   Module::getAssertions()[0] = ImmediateAssert {    // Rule 3
 //     isDeferred = true,            // Rule 1 -- '#0' form
@@ -244,7 +244,7 @@ TEST_F(DeferredAssertTest, Assert_ExprStmt_HasTwoOperands) {
 }
 
 TEST_F(DeferredAssertTest, Assert_LeftOperand_IsRefObj) {
-  // A signal reference in an expression is a RefObj in UHDM.
+  // A signal reference in an expression is a RefObj in HLDB.
   const auto *op = getOperation(m_design);
   ASSERT_NE(op, nullptr);
   ASSERT_GE(op->getOperands()->size(), 1u);

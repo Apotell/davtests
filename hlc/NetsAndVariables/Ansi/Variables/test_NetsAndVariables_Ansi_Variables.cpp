@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/Ansi/Variables.sv:
+// Validates the HLDB graph produced for tests/NetsAndVariables/Ansi/Variables.sv:
 // every standard variable keyword (logic, reg, bit, int, integer, shortint,
 // longint, byte, time, real, realtime, string, chandle, event, enum, packed
 // vectors), split out of the combined NetsAndVariablesAnsi.sv suite so

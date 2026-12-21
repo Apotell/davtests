@@ -14,10 +14,10 @@
  limitations under the License.
 */
 
-// Validates an attribute on a ternary-operator branch in UHDM:
+// Validates an attribute on a ternary-operator branch in HLDB:
 //   a = b ? (* no_glitch *) c : d;
 //
-// UHDM structure:
+// HLDB structure:
 //   Assignment (blocking)
 //     LHS: RefObj "a"
 //     RHS: Operation (vpiConditionOp = 32)

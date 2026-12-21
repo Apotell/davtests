@@ -82,7 +82,7 @@ HLDB headers live in `build/include/hldb/`. **Always read the actual header befo
 
 Common construct-to-object mappings:
 
-| SV construct | UHDM object | Header |
+| SV construct | HLDB object | Header |
 |---|---|---|
 | `sequence seq_name; ...; endsequence` | `SequenceDecl` | `sequence_decl.h` |
 | `property prop_name; ...; endproperty` | `PropertyDecl` | `property_decl.h` |
@@ -91,9 +91,9 @@ Common construct-to-object mappings:
 | `a ##1 b` / `##N expr` | `Operation` with `vpiUnaryCycleDelayOp` | `operation.h` |
 | reference to a named decl | `RefObj` | `ref_obj.h` |
 
-UHDM field names map to accessor methods by dropping the `vpi` prefix and lowercasing the first letter:
+HLDB field names map to accessor methods by dropping the `vpi` prefix and lowercasing the first letter:
 
-| UHDM field | C++ method |
+| HLDB field | C++ method |
 |---|---|
 | `vpiSequenceDecl` | `getSequenceDecls()` |
 | `vpiPropertyDecl` | `getPropertyDecls()` |
@@ -109,7 +109,7 @@ UHDM field names map to accessor methods by dropping the `vpi` prefix and lowerc
 
 Collection accessors return `XxxCollection*` (nullptr when absent).
 Scalar object accessors return `T*` (nullptr when absent).
-All UHDM classes also expose a template getter for direct downcasting:
+All HLDB classes also expose a template getter for direct downcasting:
 ```cpp
 seq->getExpr<hldb::Operation>()          // equivalent to any_cast<hldb::Operation>(seq->getExpr())
 found->getProperty<hldb::PropertySpec>() // etc.

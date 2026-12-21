@@ -15,7 +15,7 @@
 */
 
 // Validates that unsized integer literals in decimal, hexadecimal, and octal
-// bases are parsed and stored correctly in UHDM.
+// bases are parsed and stored correctly in HLDB.
 //
 // SV source (module top):
 //   logic [31:0] a;
@@ -25,12 +25,12 @@
 //     a = 'o7460;    // unsized octal
 //   end
 //
-// UHDM representation and size semantics:
+// HLDB representation and size semantics:
 //   659      -> constType: unsigned int (9), size: 64  (default integer width)
 //   'h 837FF -> constType: hexadecimal (5),  size: -1  (truly unsized)
 //   'o7460   -> constType: octal (4),         size: -1  (truly unsized)
 //
-// The asymmetry: bare decimal constants are assigned size 64 (Surelog's default
+// The asymmetry: bare decimal constants are assigned size 64 (HLC's default
 // integer width), while base-prefixed unsized constants ('h, 'o, 'b) use -1.
 // The space in 'h 837FF is stripped; getValue() and getDecompile() both show
 // the compact form without whitespace.
@@ -121,7 +121,7 @@ TEST_F(IntegersUnsized, AllAssignmentsAreBlocking) {
 
 // ----
 // a = 659  -- bare unsized decimal constant
-// Stored as unsigned int (9) with size 64 (Surelog's default integer width).
+// Stored as unsigned int (9) with size 64 (HLC's default integer width).
 // This differs from base-prefixed unsized constants which use size -1.
 // ----
 TEST_F(IntegersUnsized, DecimalConstType) {
@@ -133,7 +133,7 @@ TEST_F(IntegersUnsized, DecimalConstType) {
 }
 
 TEST_F(IntegersUnsized, DecimalSizeIs64) {
-  // Bare decimal is sized to 64 by Surelog (default integer width), not -1
+  // Bare decimal is sized to 64 by HLC (default integer width), not -1
   const hldb::Assignment *const assign = getAssignment(m_design, 0);
   ASSERT_NE(assign, nullptr);
   const auto *c = assign->getRhs<hldb::Constant>();

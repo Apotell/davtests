@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/NonAnsi/Instantiation.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/NonAnsi/Instantiation.sv,
 // split out of the combined NetsAndVariablesNonAnsi.sv suite so top_nonansi's
 // instantiation testing point stands on its own. The module, program,
 // interface and class it instantiates are duplicated into this file (see

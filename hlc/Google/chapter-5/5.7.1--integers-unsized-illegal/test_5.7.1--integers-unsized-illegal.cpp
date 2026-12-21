@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates Surelog's recovery behaviour for the illegal literal '4af'.
+// Validates HLC's recovery behaviour for the illegal literal '4af'.
 //
 // SV source (module top):
 //   logic [31:0] a;
@@ -79,7 +79,7 @@ static const hldb::Begin *getBegin(const hldb::Design *d) {
 // Unlike hard-syntax-error cases, '4af' is recovered -- the module compiles.
 // ----
 TEST_F(IntegersUnsizedIllegal, ModuleExists) {
-  ASSERT_NE(getTop(m_design), nullptr) << "module 'top' should exist -- Surelog recovers '4af' as a "
+  ASSERT_NE(getTop(m_design), nullptr) << "module 'top' should exist -- HLC recovers '4af' as a "
                                           "time literal rather than issuing a hard syntax error";
 }
 
@@ -119,7 +119,7 @@ TEST_F(IntegersUnsizedIllegal, AssignmentIsBlocking) {
 
 // ----
 // RHS recovery: '4af' parsed as time literal; only the integer part '4'
-// reaches UHDM as an unsigned-int constant.  The 'af' time-unit is dropped.
+// reaches HLDB as an unsigned-int constant.  The 'af' time-unit is dropped.
 // ----
 TEST_F(IntegersUnsizedIllegal, RhsIsConstant) {
   const hldb::Begin *const begin = getBegin(m_design);

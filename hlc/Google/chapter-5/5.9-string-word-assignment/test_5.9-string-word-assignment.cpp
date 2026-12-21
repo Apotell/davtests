@@ -33,9 +33,9 @@
 //
 // -- Variable 'a' ----
 //   Declaration:  bit [8*3-1:0]  -- expression-based packed dimension.
-//   UHDM type:    BitTypespec with range left = subtract(multiply(8,3), 1).
+//   HLDB type:    BitTypespec with range left = subtract(multiply(8,3), 1).
 //                 The expression is stored unevaluated as an Operation tree;
-//                 Surelog does not fold it to the literal constant 23.
+//                 HLC does not fold it to the literal constant 23.
 //   Value:        Constant { constType: string (6), size: 24, value: "hi0" }
 //
 //   Sec 5.9 packing: "hi0" = 3 chars x 8 = 24 bits.
@@ -44,7 +44,7 @@
 //
 // -- Variable 'b' ----
 //   Declaration:  byte b[3:0]  -- unpacked array of 4 byte elements.
-//   UHDM type:    ArrayTypespec { static, unpacked, range [3:0],
+//   HLDB type:    ArrayTypespec { static, unpacked, range [3:0],
 //                                 elemTypespec -> ByteTypespec }
 //   Value:        Constant { constType: string (6), size: 24, value: "hi2" }
 //
@@ -54,10 +54,10 @@
 //                   b[2] = 'h' (0x68)
 //                   b[1] = 'i' (0x69)
 //                   b[0] = '2' (0x32)
-//                 UHDM stores the source string (24 bits), not the padded storage.
+//                 HLDB stores the source string (24 bits), not the padded storage.
 //                 size=24 < 32 confirms the padding case -- it is a simulator semantic.
 //
-// All tests PASS. No Surelog bugs for this SV file.
+// All tests PASS. No HLC bugs for this SV file.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -148,9 +148,9 @@ TEST_F(StringWordAssignment, VariableA_HasBitTypespec) {
 }
 
 // ----
-// Range left = 8*3-1: verify the full expression tree stored by Surelog.
+// Range left = 8*3-1: verify the full expression tree stored by HLC.
 //
-// The source writes [8*3-1:0]. Surelog stores this unevaluated as:
+// The source writes [8*3-1:0]. HLC stores this unevaluated as:
 //   subtract (opType=11)
 //     multiply (opType=25)
 //       Constant "8"
@@ -231,7 +231,7 @@ TEST_F(StringWordAssignment, VariableA_RangeRight_Is0) {
 //   bits [15: 8] = 'i' (0x69)
 //   bits [ 7: 0] = '0' (0x30)
 //
-// UHDM represents the entire string as one Constant node (not bit-by-bit).
+// HLDB represents the entire string as one Constant node (not bit-by-bit).
 // The size=24 confirms the exact fit. The value "hi0" confirms all 3 chars
 // are preserved in order. The decompile confirms the full source representation.
 // ----
@@ -328,7 +328,7 @@ TEST_F(StringWordAssignment, VariableB_ArrayTypespec_RangeRight_Is0) {
 //   b[1] = 'i' (0x69)
 //   b[0] = '2' (0x32)
 //
-// UHDM stores the source string constant (24 bits), not the padded storage.
+// HLDB stores the source string constant (24 bits), not the padded storage.
 // The per-element zero-padding is a simulator elaboration semantic.
 // size=24 < 32 is the indicator that padding applies for b[3].
 // ----

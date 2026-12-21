@@ -55,7 +55,7 @@
 //
 //   b ##1 a [=2:10] ##1 b  is  (b ##1 a [=2:10]) ##1 b
 //
-// -- UHDM tree for seq ----
+// -- HLDB tree for seq ----
 //
 //   ClockedSeq
 //   +-- clockingEvent  Operation { posedgeOp(39) }

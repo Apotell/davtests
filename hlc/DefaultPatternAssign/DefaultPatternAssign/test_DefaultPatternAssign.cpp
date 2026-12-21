@@ -37,7 +37,7 @@
 //   * `int'{default: 1}` is an assignment_pattern_expression: an
 //     assignment_pattern preceded by a cast to `int`.
 //   * A single `default: 1` entry is a structure_pattern_key (the
-//     `default` keyword) mapped to the constant 1, represented in UHDM as
+//     `default` keyword) mapped to the constant 1, represented in HLDB as
 //     an Operation (vpiAssignmentPatternOp) whose sole operand is a
 //     TaggedPattern with tag = RefObj "default" and pattern = Constant "1".
 //   * The leading `int` is the assignment_pattern_expression_type -- it

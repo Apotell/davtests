@@ -40,8 +40,8 @@
 //     a = 236.123_763_e-12; // assignment 8 -- underscores must be ignored
 //   end
 //
-// KNOWN SURELOG BUG (assignment 8):
-//   The underscore immediately before the exponent causes Surelog to evaluate
+// KNOWN HLC BUG (assignment 8):
+//   The underscore immediately before the exponent causes HLC to evaluate
 //   the value as 0. The spec-correct value is 236.123763e-12 = 2.36123763e-10.
 //   Test AssignmentI_UnderscoresIgnoredPerSpec will FAIL until this is fixed.
 
@@ -183,7 +183,7 @@ TEST_F(RealConstants, AllAssignmentsAreBlocking) {
 
 // ----
 // IEEE 1800-2017 Sec 5.7.2: real literal constants are IEEE 754 double-precision.
-// In UHDM: constType = vpiRealConst (2), size = 64 (bits).
+// In HLDB: constType = vpiRealConst (2), size = 64 (bits).
 // All 9 literals in the source file are valid per Sec 5.7.2.
 // ----
 TEST_F(RealConstants, AllRhsAreRealConstType) {
@@ -286,7 +286,7 @@ TEST_F(RealConstants, AssignmentI_UnderscoresIgnoredPerSpec) {
   // 236.123_763_e-12 with underscores stripped = 236.123763e-12 = 2.36123763e-10
   EXPECT_NEAR(std::stod(std::string(c->getValue())), 236.123763e-12, 1e-22)
       << "Sec 5.7.2: underscores must be ignored -- 236.123_763_e-12 should "
-         "equal 2.36123763e-10, not 0 (Surelog bug)";
+         "equal 2.36123763e-10, not 0 (HLC bug)";
 }
 
 }  // namespace hlc

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.tolower():
+// Validates the HLDB graph for a module using string.tolower():
 //   module top();
 //     string a = "Test";
 //     string b = a.tolower();

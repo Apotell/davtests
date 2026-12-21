@@ -15,14 +15,14 @@
 */
 
 // Validates that the `timescale directive is parsed and its values are
-// applied to the module that follows it in UHDM.
+// applied to the module that follows it in HLDB.
 //
 // SV source:
 //   `timescale 1 ns / 1 ps
 //   module ts();
 //   endmodule
 //
-// UHDM encodes time values as powers-of-10 exponents (SI notation):
+// HLDB encodes time values as powers-of-10 exponents (SI notation):
 //   1 ns = 10^-9  -> vpiTimeUnit      = -9
 //   1 ps = 10^-12 -> vpiTimePrecision = -12
 //

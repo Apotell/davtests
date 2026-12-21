@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/NonAnsi/Class.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/NonAnsi/Class.sv,
 // split out of the combined NetsAndVariablesNonAnsi.sv suite so the
 // file-scope class testing point stands on its own.
 //

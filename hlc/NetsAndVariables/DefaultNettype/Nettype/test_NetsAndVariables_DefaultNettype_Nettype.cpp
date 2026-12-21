@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/DefaultNettype.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/DefaultNettype.sv,
 // which demonstrates the `default_nettype compiler directive across 'wire',
 // 'tri' and 'none'.
 //

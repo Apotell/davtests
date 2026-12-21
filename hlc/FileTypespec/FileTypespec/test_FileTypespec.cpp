@@ -42,7 +42,7 @@
 // compilation-unit ("$unit") scope (IEEE 1800-2023 Sec 3.12.2), each
 // referencing member types declared inside separate packages
 // ('fooes::classes', 'foo_flags::common_flags_t'). 'top' then uses the
-// unit-scoped 'top_flag_t' unqualified for both of its ports. UHDM records
+// unit-scoped 'top_flag_t' unqualified for both of its ports. HLDB records
 // compilation-unit scope typedefs directly under Design
 // (Design::getTypedefs()), not under any Module or Package.
 

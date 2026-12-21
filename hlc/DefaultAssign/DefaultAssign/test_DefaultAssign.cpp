@@ -30,7 +30,7 @@
 // pattern key (IEEE 1800-2023 Sec 10.9.1 / Table 10-13, "the value
 // following 'default:' is used to assign every remaining element"). Per
 // Sec 11.4.12.4 / Annex A.8.3, an assignment pattern parses as an
-// 'assignment_pattern' and is represented in UHDM as an Operation with
+// 'assignment_pattern' and is represented in HLDB as an Operation with
 // vpiOpType == vpiAssignmentPatternOp.
 //
 // Note: 'dut' declares two module-scope items named "data" -- a variable

@@ -33,12 +33,12 @@
 // Real number literals (ss.5.7.2):
 //   * A real constant requires a decimal point with digits on both sides.
 //   * '4.76' is a fixed-point real literal.
-//   * In UHDM the constant is tagged with constType vpiRealConst (2).
+//   * In HLDB the constant is tagged with constType vpiRealConst (2).
 //   * Real constants follow IEEE 754 double-precision format (64-bit).
 //     The size field on the Constant node is not set by the source literal
 //     (unlike sized integer constants), so it is not tested here.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 1 item)
@@ -134,7 +134,7 @@ TEST_F(ParameterRealTest, P_RhsIsConstant) {
   EXPECT_NE(pa->getExpr<hldb::Constant>(), nullptr) << "'p = 4.76': RHS must be a Constant";
 }
 
-// ss.5.7.2: '4.76' is a real number literal; UHDM encodes this as
+// ss.5.7.2: '4.76' is a real number literal; HLDB encodes this as
 // vpiRealConst (2) in the Constant's constType field.
 TEST_F(ParameterRealTest, P_Rhs_ConstType_IsReal) {
   const hldb::Constant *c = getRhsConst(m_design, "p");

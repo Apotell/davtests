@@ -151,7 +151,7 @@ TEST_F(EnumTypeCheckingInvTest, AssignmentRhsIsIntegerConstant) {
   EXPECT_EQ(lhs->getName(), std::string_view("val"));
   // rhs is a Constant "1" -- NOT a RefObj -> EnumConst
   const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
-  ASSERT_NE(rhs, nullptr) << "invalid assignment rhs should be stored as Constant in UHDM";
+  ASSERT_NE(rhs, nullptr) << "invalid assignment rhs should be stored as Constant in HLDB";
   EXPECT_EQ(rhs->getConstType(), vpiIntConst);
   EXPECT_EQ(rhs->getDecompile(), std::string_view("1"));
   EXPECT_EQ(assign->getRhs<hldb::RefObj>(), nullptr) << "rhs is an integer literal, not a RefObj -> EnumConst";

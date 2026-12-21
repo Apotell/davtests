@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.substr():
+// Validates the HLDB graph for a module using string.substr():
 //   module top();
 //     string a = "Test";
 //     string b = a.substr(1, 2);

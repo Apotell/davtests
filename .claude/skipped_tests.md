@@ -186,7 +186,7 @@ construct into its own `.sv` file and assert the diagnostic, like the sibling
 
 HLC reports errors on legal code: spurious null-actual errors
 (`HierPathInterfBlock`, `HierPathTfArg`), spurious multiple-contassign and
-"not yet implemented" errors (`PreprocUhdmCov`).
+"not yet implemented" errors (`PreprocCov`).
 
 ### 3.10 Unmodeled feature (2)
 
@@ -227,7 +227,7 @@ HLC reports errors on legal code: spurious null-actual errors
   expected behavior required by `test_writing_guide.md`: `DefaultAssign`
   ("Linting errors aren't reported yet!"), `ForeachClass` ("Error reporting
   needs work..."), `5.8-time-literals` ("Only valid for elaborated model"),
-  `PackageDpi`, `PackageFuncCall`, `PreprocUhdmCov`, `sequence15`,
+  `PackageDpi`, `PackageFuncCall`, `PreprocCov`, `sequence15`,
   `InterfaceIdentifiers`.
 
 ---
@@ -492,7 +492,7 @@ Paths are relative to the davtests repo root.
 
 - `hlc/HierPathInterfBlock/HierPathInterfBlock/test_HierPathInterfBlock.cpp`: `CompilerReportsZeroErrors`
 - `hlc/HierPathTfArg/HierPathTfArg/test_HierPathTfArg.cpp`: `CompilerReportsZeroErrors`
-- `hlc/PreprocUhdmCov/PreprocUhdmCov/test_PreprocUhdmCov.cpp`: `NoSpuriousMultipleContAssignOnA`, `PrimSubregInstantiationDoesNotReportUnsupportedTypespec`
+- `hlc/PreprocCov/PreprocCov/test_PreprocCov.cpp`: `NoSpuriousMultipleContAssignOnA`, `PrimSubregInstantiationDoesNotReportUnsupportedTypespec`
 
 ### A.10 Unmodeled feature
 

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/NonAnsi/Modport.sv.
+// Validates the HLDB graph produced for tests/NetsAndVariables/NonAnsi/Modport.sv.
 //
 // Checked:
 //   - nets_and_variables_modport_if_nonansi exists, with net mp_net and

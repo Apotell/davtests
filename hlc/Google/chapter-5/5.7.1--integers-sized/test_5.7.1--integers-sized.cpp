@@ -15,7 +15,7 @@
 */
 
 // Validates that sized integer literals of various bases (binary, decimal,
-// hexadecimal) including X/Z values are parsed and stored correctly in UHDM.
+// hexadecimal) including X/Z values are parsed and stored correctly in HLDB.
 //
 // SV source (module top):
 //   logic  [3:0] a;   logic  [4:0] b;   logic [ 2:0] c;
@@ -28,7 +28,7 @@
 //     e = 16'hz;    // 16-bit high-impedance hex
 //   end
 //
-// UHDM stores each RHS as a Constant with:
+// HLDB stores each RHS as a Constant with:
 //   vpiConstType: binary(3) / decimal(1) / hexadecimal(5)
 //   vpiSize:      the explicit bit-width from the literal
 //   getValue():   the digit string as written (e.g. "1001", "01x", "x", "z")

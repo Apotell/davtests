@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/Ansi/Ports.sv.
+// Validates the HLDB graph produced for tests/NetsAndVariables/Ansi/Ports.sv.
 //
 // Checked:
 //   - nets_and_variables_test has six ports: clk, a, b (input logic), c (input,

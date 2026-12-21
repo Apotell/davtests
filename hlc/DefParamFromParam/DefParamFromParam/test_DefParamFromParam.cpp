@@ -19,7 +19,7 @@
 // (rather than a literal constant).
 //
 // All expected values are derived from sec. 23.10 of the spec and the SV
-// source. No expected value is taken from the UHDM log, except for the
+// source. No expected value is taken from the HLDB log, except for the
 // narrow, documented confirmation that HLC currently fails to bind the
 // defparam's hierarchical left-hand side (see the GTEST_SKIP() below) --
 // that failure is a known gap, not something this file asserts as correct.

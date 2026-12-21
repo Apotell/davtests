@@ -28,19 +28,19 @@
 //   * 'type T = real' declares a type parameter T whose default type is 'real'.
 //   * The 'type' keyword distinguishes it from a value parameter (ss.6.20.2).
 //   * A type parameter is overridable at instantiation; it is NOT a localparam.
-//   * UHDM represents it as a TypeParameter node (distinct from Parameter).
+//   * HLDB represents it as a TypeParameter node (distinct from Parameter).
 //   * The default type expression is a RefTypespec resolving to RealTypespec,
 //     matching the declared default 'real' (ss.6.12.1).
 //
 // Variable using a type parameter (ss.6.20.3 + ss.6.8):
 //   * A type parameter may be used as a data type inside the module body.
 //   * 'T num = 0.0' declares a variable whose type is the type parameter T.
-//   * In UHDM the variable's typespec is a RefTypespec pointing to the
+//   * In HLDB the variable's typespec is a RefTypespec pointing to the
 //     TypeParameter node named "T".
 //   * The initial value '0.0' is a real constant (ss.5.7.2), stored as a
 //     Constant node with constType vpiRealConst (2) in the variable's expr.
 //
-// -- UHDM tree ----
+// -- HLDB tree ----
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 1 item)
@@ -215,7 +215,7 @@ TEST_F(ParameterTypeTest, Num_Typespec_RefersToT) {
 
 // ss.6.8: 'T num = 0.0' provides an initial value; the variable's initial
 // value expression must be non-null.
-// NOTE: Surelog stores the initial value in Variable::getValue(), not getExpr().
+// NOTE: HLC stores the initial value in Variable::getValue(), not getExpr().
 TEST_F(ParameterTypeTest, Num_InitValueExists) {
   const hldb::Variable *v = getVar(m_design, "num");
   ASSERT_NE(v, nullptr);

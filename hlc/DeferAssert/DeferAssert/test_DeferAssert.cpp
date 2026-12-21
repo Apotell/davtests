@@ -18,7 +18,7 @@
 // assertion, in its PROCEDURAL form (inside an initial process).
 //
 // All expected values are derived from sec. 16.4 of the spec and the SV
-// source. No expected value is taken from the UHDM log.
+// source. No expected value is taken from the HLDB log.
 //
 // -- sec. 16.4 rules under test ----
 //
@@ -50,7 +50,7 @@
 //   logic a = 1;
 //   initial assert #0 (a != 0);
 //
-// -- Spec-correct UHDM ----
+// -- Spec-correct HLDB ----
 //   Variable 'a': LogicTypespec, inline value = 1
 //   Initial:
 //     stmt = ImmediateAssert {         // Rule 3 -- direct stmt, no Begin
@@ -230,7 +230,7 @@ TEST_F(DeferAssertTest, Assert_ExprHasTwoOperands) {
 }
 
 TEST_F(DeferAssertTest, Assert_LeftOperand_IsRefObj) {
-  // A signal reference in an expression is a RefObj in UHDM.
+  // A signal reference in an expression is a RefObj in HLDB.
   const auto *op = getOperation(m_design);
   ASSERT_NE(op, nullptr);
   ASSERT_GE(op->getOperands()->size(), 1u);

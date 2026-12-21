@@ -14,11 +14,11 @@
  limitations under the License.
 */
 
-// Validates UHDM representation of a built-in array method call:
+// Validates HLDB representation of a built-in array method call:
 //   reg [7:0] array [3];
 //   $display("Array size %d\n", array.size());
 //
-// UHDM structure:
+// HLDB structure:
 //   Variable "array" -> ArrayTypespec (static)
 //     Range: vpiLeftRange = Operation(subtract, opType=11) with Constant "3"
 //     ElemTypespec -> LogicTypespec [7:0]

@@ -21,7 +21,7 @@
 //    (e.g., 2.0e10) shall be real."
 //
 // The 'real' keyword declares an IEEE 754 double-precision scalar variable.
-// In UHDM, variable 'a' must carry a RealTypespec -- not a LogicTypespec (used for
+// In HLDB, variable 'a' must carry a RealTypespec -- not a LogicTypespec (used for
 // 'logic') or IntegerTypespec (used for the 'integer' keyword).
 //
 // SV source:
@@ -29,7 +29,7 @@
 //     real a;
 //   endmodule
 //
-// UHDM:
+// HLDB:
 //   Module top
 //     Variable a -> RefTypespec -> RealTypespec
 //   RealTypespec has no packed dimension ranges (real is a scalar type).
@@ -84,8 +84,8 @@ TEST_F(RealToken, ModuleHasNoNets) {
 }
 
 // ----
-// Sec 5.7.2: the 'real' keyword must produce a RealTypespec in UHDM.
-// A LogicTypespec or IntegerTypespec would indicate Surelog misidentified
+// Sec 5.7.2: the 'real' keyword must produce a RealTypespec in HLDB.
+// A LogicTypespec or IntegerTypespec would indicate HLC misidentified
 // the type.
 // ----
 TEST_F(RealToken, VariableA_HasRealTypespec) {
@@ -99,7 +99,7 @@ TEST_F(RealToken, VariableA_HasRealTypespec) {
 
 // ----
 // Sec 5.7.2: 'real' is IEEE 754 double-precision -- a scalar type with no packed
-// dimension. Surelog must not attach any typespec other than RealTypespec.
+// dimension. HLC must not attach any typespec other than RealTypespec.
 // ----
 TEST_F(RealToken, VariableA_TypespecIsNotLogic) {
   const hldb::Variable *const var = getVariableA(m_design);

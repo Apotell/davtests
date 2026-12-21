@@ -33,7 +33,7 @@
 //   if-else form. "If there is an else statement and the cond_predicate
 //   expression is false, the else statement shall be executed." Unlike
 //   12.4--if.sv (no else), this must build an if-else object (a
-//   different UHDM type from the plain if-statement), with a populated
+//   different HLDB type from the plain if-statement), with a populated
 //   else branch.
 //
 //   Also (IEEE 1800-2023 6.7/6.8): "wire" is a net_type keyword so

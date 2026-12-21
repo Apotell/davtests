@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a typedef'd enum whose enumeration
+// Validates the HLDB graph for a typedef'd enum whose enumeration
 // constants are each explicitly assigned a value built from a
 // concatenation of sized literals:
 //   module top;

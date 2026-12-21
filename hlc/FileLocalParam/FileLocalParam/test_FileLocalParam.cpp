@@ -35,7 +35,7 @@
 // constant: it is visible without qualification everywhere in the same
 // compilation unit (here, to 'module top'), but per Sec 6.20.4 it is never
 // overridable at instantiation, matching the general 'localparam' rule.
-// UHDM represents compilation-unit scope items directly under Design
+// HLDB represents compilation-unit scope items directly under Design
 // (Design::getParameters()), not under any Module.
 
 #include <hlc/Common/ISession.h>

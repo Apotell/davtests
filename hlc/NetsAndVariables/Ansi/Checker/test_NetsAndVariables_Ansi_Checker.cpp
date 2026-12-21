@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/Ansi/Checker.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/Ansi/Checker.sv,
 // split out of the combined NetsAndVariablesAnsi.sv suite so the file-scope
 // checker testing point stands on its own.
 //

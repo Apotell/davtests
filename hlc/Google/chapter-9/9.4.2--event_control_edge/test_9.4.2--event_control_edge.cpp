@@ -63,7 +63,7 @@
 //     Left as an open item until such a constant is confirmed.
 //   - Runtime toggling behavior of "a" on a clk transition -- HLC is an
 //     elaborator with no simulator (see .claude/hlc_overview.md), so no
-//     post-elaboration/runtime value can be observed on the UHDM graph.
+//     post-elaboration/runtime value can be observed on the HLDB graph.
 
 #include <hlc/Tests/Test.h>
 
@@ -204,7 +204,7 @@ TEST_F(EventControlEdgeTest, ControlledStatementIsBlockingBitNegAssignment) {
 TEST_F(EventControlEdgeTest, RuntimeToggleShouldFlipAButHlcCannotSimulate) {
   GTEST_SKIP() << "HLC has no simulator (see .claude/hlc_overview.md); the effect of a 'clk' "
                   "transition toggling 'a' via '~a' can only be observed at runtime, not on "
-                  "the elaborated UHDM graph.";
+                  "the elaborated HLDB graph.";
 
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("block_tb", m_design->getAllModules());
   ASSERT_NE(top, nullptr);

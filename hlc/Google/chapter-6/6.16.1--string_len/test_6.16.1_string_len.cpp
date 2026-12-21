@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.len():
+// Validates the HLDB graph for a module using string.len():
 //   module top();
 //     string a = "Test";
 //     int b = a.len();

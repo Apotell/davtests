@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.hextoa():
+// Validates the HLDB graph for a module using string.hextoa():
 //   module top();
 //     string a;
 //     initial

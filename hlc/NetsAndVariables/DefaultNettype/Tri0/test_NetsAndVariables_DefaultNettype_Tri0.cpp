@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/DefaultNettypeTri0.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/DefaultNettypeTri0.sv,
 // split out of the former combined DefaultNettypeNetTypes.sv suite so the
 // 'tri0' `default_nettype testing point stands on its own.
 //

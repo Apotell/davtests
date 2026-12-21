@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.atohex():
+// Validates the HLDB graph for a module using string.atohex():
 //   module top();
 //     string a = "0xff";
 //     int b = a.atohex();

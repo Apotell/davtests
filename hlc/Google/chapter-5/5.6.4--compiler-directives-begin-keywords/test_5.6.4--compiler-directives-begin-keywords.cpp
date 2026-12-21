@@ -24,7 +24,7 @@
 //   endmodule
 //   `end_keywords
 //
-// UHDM structure:
+// HLDB structure:
 //   Module name:b_kw
 //     vpiVariable (1 item): Variable "logic"  <- legal identifier under 1364-2001 rules
 //

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/Var.sv, which
+// Validates the HLDB graph produced for tests/NetsAndVariables/Var.sv, which
 // demonstrates the SystemVerilog 'var' keyword (an explicit variable
 // declaration, never a net).
 //

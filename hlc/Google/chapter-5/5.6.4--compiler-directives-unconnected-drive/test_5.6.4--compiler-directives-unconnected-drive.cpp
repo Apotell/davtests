@@ -15,7 +15,7 @@
 */
 
 // Validates that `unconnected_drive and `nounconnected_drive compiler
-// directives are accepted without error and produce no UHDM nodes.
+// directives are accepted without error and produce no HLDB nodes.
 //
 // SV source:
 //   `unconnected_drive pull1   // set pull-up on unconnected input ports
@@ -25,7 +25,7 @@
 //
 // `unconnected_drive specifies the pull strength applied to unconnected
 // input port nets.  `nounconnected_drive cancels it.  Both are compiler
-// hints with no structural UHDM representation -- they produce no nodes
+// hints with no structural HLDB representation -- they produce no nodes
 // beyond the clean empty module.
 
 #include <hlc/Common/ISession.h>

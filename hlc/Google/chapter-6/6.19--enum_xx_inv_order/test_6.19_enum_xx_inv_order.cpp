@@ -44,7 +44,7 @@
 //   - module top has no Nets and exactly 1 Variable "val"
 //   - anonymous EnumTypespec with explicit base IntegerTypespec
 //   - 3 consts: a (vpiIntConst "0"), b ({32{1'bx}} = vpiMultiConcatOp),
-//     c (no value -- unassigned after x-value has no vpiValue in UHDM)
+//     c (no value -- unassigned after x-value has no vpiValue in HLDB)
 //   - "val" has typespec resolving to EnumTypespec, no initial value
 //   - top has no processes
 //   - THE POINT OF THIS FILE: the compiler should report at least one
@@ -167,7 +167,7 @@ TEST_F(EnumXxInvOrderTest, ConstCHasNoValue) {
   const hldb::EnumConst *const c = e->getEnumConsts()->at(2);
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getName(), std::string_view("c"));
-  EXPECT_EQ(c->getValue(), nullptr) << "c is unassigned after an x-value -- it has no vpiValue in UHDM";
+  EXPECT_EQ(c->getValue(), nullptr) << "c is unassigned after an x-value -- it has no vpiValue in HLDB";
 }
 
 // ---------------------------------------------------------------------------

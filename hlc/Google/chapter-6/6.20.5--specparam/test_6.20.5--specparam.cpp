@@ -27,13 +27,13 @@
 //   * Declared inside a module (or specify block) with the 'specparam' keyword.
 //   * Used to specify timing and delay values; not overridable at instantiation.
 //   * A specparam is NOT a module parameter or localparam. It is a distinct
-//     node type: UHDM represents it as a SpecParam, found via
+//     node type: HLDB represents it as a SpecParam, found via
 //     Module::getSpecParams(), NOT in Module::getParameters().
 //   * The value '50' is a constant_expression (ss.11.2.1) stored directly in
 //     SpecParam::getExprs() as a Constant node. There is no ParamAssign
 //     indirection for specparams.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters()   -- NULL (no parameters declared)

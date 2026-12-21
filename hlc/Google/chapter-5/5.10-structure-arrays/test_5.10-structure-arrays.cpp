@@ -15,7 +15,7 @@
 */
 
 // Validates that an array of structs (ms_t ms[1:0]) with an assignment-pattern
-// initializer is correctly represented in the UHDM graph.
+// initializer is correctly represented in the HLDB graph.
 // SV: typedef struct { int a; int b; } ms_t;  ms_t ms[1:0] = '{'{0,0}, '{1,1}};
 // `ms_t ms[1:0]` has no net-type keyword, so per IEEE 1800-2023 Sec 6.7/6.8 it
 // is a variable_declaration, not a net_declaration.

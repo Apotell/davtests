@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.putc():
+// Validates the HLDB graph for a module using string.putc():
 //   module top();
 //     string a = "Test";
 //     initial a.putc(2, "B");

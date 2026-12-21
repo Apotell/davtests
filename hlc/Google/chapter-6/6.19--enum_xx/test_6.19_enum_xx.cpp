@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using an enum with x values:
+// Validates the HLDB graph for a module using an enum with x values:
 //   module top();
 //     enum integer {a=0, b={32{1'bx}}, c=1} val;
 //   endmodule

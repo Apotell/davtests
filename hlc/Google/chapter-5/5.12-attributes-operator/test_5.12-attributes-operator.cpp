@@ -14,10 +14,10 @@
  limitations under the License.
 */
 
-// Validates an attribute on a binary-operator operand in UHDM:
+// Validates an attribute on a binary-operator operand in HLDB:
 //   a = b + (* mode = "cla" *) c;
 //
-// UHDM structure:
+// HLDB structure:
 //   Assignment (blocking)
 //     LHS: RefObj "a"
 //     RHS: Operation (vpiAddOp = 24)

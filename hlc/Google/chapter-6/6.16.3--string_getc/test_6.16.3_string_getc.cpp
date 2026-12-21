@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.getc():
+// Validates the HLDB graph for a module using string.getc():
 //   module top();
 //     string a = "Test";
 //     byte b = a.getc(2);

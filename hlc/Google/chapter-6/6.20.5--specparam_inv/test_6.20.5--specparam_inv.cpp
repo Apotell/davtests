@@ -44,7 +44,7 @@
 //   * This documents that specparam names do NOT resolve as SpecParam nodes in
 //     parameter expressions -- they stay unresolved references.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top  [ERROR: CP5882 on line 19]
 //   +-- getParameters() (AnyCollection, 1 item)

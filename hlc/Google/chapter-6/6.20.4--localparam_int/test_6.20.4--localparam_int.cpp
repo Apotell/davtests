@@ -26,7 +26,7 @@
 //
 // Local parameter (ss.6.20.4):
 //   * 'localparam' declares a constant that cannot be changed at instantiation.
-//   * UHDM represents it as a Parameter node with getLocalParam() == true.
+//   * HLDB represents it as a Parameter node with getLocalParam() == true.
 //   * The value is stored on the Parameter itself (Parameter::getExpr()).
 //
 // Explicit 'int' type (ss.6.11.2):
@@ -35,7 +35,7 @@
 //   * Declaring 'localparam int p' attaches an IntTypespec to the parameter.
 //   * 'int' is a signed type; IntTypespec::getSigned() must return true.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 1 item)

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for an enumeration constant used inside an
+// Validates the HLDB graph for an enumeration constant used inside an
 // assignment-pattern parameter default value, propagated as a parameter
 // override through two levels of module instantiation, and finally cast
 // to 'int' -- a chain that requires elaboration-time (constant)
@@ -45,7 +45,7 @@
 //     declares a named enumeration type with one constant "ENUM_ITEM".
 //   - Sec 5.10 ("Assignment pattern expressions"): "'{a: ENUM_ITEM, b: '1}"
 //     is a structure assignment pattern whose "a" key is bound to a
-//     reference to the enum constant "ENUM_ITEM" -- represented in UHDM
+//     reference to the enum constant "ENUM_ITEM" -- represented in HLDB
 //     as an Operation (vpiAssignmentPatternOp) whose operands are
 //     TaggedPattern entries; the "a" entry's pattern is a RefObj that
 //     must resolve to the module-local EnumConst "ENUM_ITEM" (not a

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/NonAnsi/Behavior.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/NonAnsi/Behavior.sv,
 // split out of the combined NetsAndVariablesNonAnsi.sv suite so continuous
 // assignments and process coverage stand on their own.
 //

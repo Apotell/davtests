@@ -15,7 +15,7 @@
 */
 
 // Validates that `default_nettype directives are recognised and that their
-// effect is visible in UHDM via the vpiDefNetType property.
+// effect is visible in HLDB via the vpiDefNetType property.
 //
 // SV source:
 //   `default_nettype wire   // directive 1: switch to wire
@@ -23,7 +23,7 @@
 //   module dn();
 //   endmodule
 //
-// UHDM observations:
+// HLDB observations:
 //   SourceFile::getDefNetType() == 1  (wire) -- first directive in the file
 //   Module::getDefNetType()    == 12 (none) -- last active directive at
 //                                              module compile time

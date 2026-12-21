@@ -14,17 +14,17 @@
  limitations under the License.
 */
 
-// Validates that both comment forms are accepted and stripped from UHDM:
+// Validates that both comment forms are accepted and stripped from HLDB:
 //   /* multi
 //      line
 //      comment
 //    */
 //   // single line comment
 //
-// UHDM structure:
+// HLDB structure:
 //   Module name:empty -- no nets, no processes, no attributes
 //
-// Comments leave no trace in the UHDM tree; this test verifies compilation
+// Comments leave no trace in the HLDB tree; this test verifies compilation
 // succeeds and the resulting module is empty.
 
 #include <hlc/Common/ISession.h>

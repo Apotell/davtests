@@ -26,13 +26,13 @@
 //   module ncd();   // ordinary module
 //   endmodule
 //
-// UHDM structure:
+// HLDB structure:
 //   vpiAllModules (2 items):
 //     Module name:cd   -- the celldefine-wrapped module
 //     Module name:ncd  -- the plain module
 //
-// Note: `celldefine is a compiler hint for SDF timing tools; Surelog accepts
-// it without error but the cell-flag distinction is not surfaced in UHDM.
+// Note: `celldefine is a compiler hint for SDF timing tools; HLC accepts
+// it without error but the cell-flag distinction is not surfaced in HLDB.
 // Both modules appear as structurally identical empty Module nodes.
 
 #include <hlc/Common/ISession.h>

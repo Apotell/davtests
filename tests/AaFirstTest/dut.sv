@@ -1,4 +1,4 @@
-// Fist very simple test of the Surelog regression
+// First very simple test of the HLC regression
 
 module top(input logic a);
 

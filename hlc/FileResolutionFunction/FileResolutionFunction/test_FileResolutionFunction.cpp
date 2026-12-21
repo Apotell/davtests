@@ -31,7 +31,7 @@
 // declaration that references it, so this also exercises forward
 // reference resolution within the same compilation unit.
 //
-// UHDM models a nettype_declaration as a Typedef with getIsNettype() true
+// HLDB models a nettype_declaration as a Typedef with getIsNettype() true
 // and getResolutionFunc() populated with a RefObj to the resolution
 // function (hldb/typedef.h), rather than as a dedicated "Nettype" class.
 

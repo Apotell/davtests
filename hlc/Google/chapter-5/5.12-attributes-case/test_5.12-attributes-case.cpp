@@ -14,14 +14,14 @@
  limitations under the License.
 */
 
-// Validates three forms of case-statement attribute annotation in UHDM:
+// Validates three forms of case-statement attribute annotation in HLDB:
 //
 //   (* full_case, parallel_case *)   case (a) ...   endcase
 //   (* full_case = 1 *)
 //   (* parallel_case = 1 *)          case (a) ...   endcase
 //   (* full_case, parallel_case = 0 *) case (a) ...   endcase
 //
-// Attribute attachment rules (confirmed from UHDM dump):
+// Attribute attachment rules (confirmed from HLDB dump):
 //   - "flag" attribute (no = value):     getValue() returns nullptr
 //   - "value" attribute (= expr):        getValue() returns Constant
 //   - parallel_case bare/valued attrs attach to the parent Begin scope;

@@ -15,10 +15,10 @@
 */
 
 // Validates that all legal escaped-identifier forms are accepted and appear
-// in UHDM.  In SV, an escaped identifier begins with '\' and ends at the
+// in HLDB.  In SV, an escaped identifier begins with '\' and ends at the
 // first whitespace; the backslash is NOT part of the identifier name.
 //
-//   SV source           -> UHDM variable name
+//   SV source           -> HLDB variable name
 //   \busa+index         -> "busa+index"
 //   \-clock             -> "-clock"
 //   \***error-condition*** -> "***error-condition***"
@@ -26,7 +26,7 @@
 //   \{a,b}              -> "{a,b}"
 //   \a*(b+c)            -> "a*(b+c)"
 //
-// UHDM: Module name:identifiers with 6 Variable nodes, all LogicTypespec.
+// HLDB: Module name:identifiers with 6 Variable nodes, all LogicTypespec.
 // No syntax errors -- escaped identifiers may contain any printable character.
 
 #include <hlc/Common/ISession.h>

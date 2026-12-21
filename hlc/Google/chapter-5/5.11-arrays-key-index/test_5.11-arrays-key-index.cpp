@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates array assignment-pattern with mixed key types in UHDM:
+// Validates array assignment-pattern with mixed key types in HLDB:
 //   typedef int triple [1:3];
 //   triple b = '{1:1, default:0};
 // Key type mapping:

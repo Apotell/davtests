@@ -14,10 +14,10 @@
  limitations under the License.
 */
 
-// Validates that a bare system function call compiles and appears in UHDM:
+// Validates that a bare system function call compiles and appears in HLDB:
 //   initial $display("hello world");
 //
-// UHDM structure:
+// HLDB structure:
 //   Module name:systemfn
 //     Initial
 //       vpiStmt: SysTaskCall "$display"   <- direct stmt, NO Begin wrapper

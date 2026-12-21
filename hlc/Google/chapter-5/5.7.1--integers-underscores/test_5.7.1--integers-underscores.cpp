@@ -15,8 +15,8 @@
 */
 
 // Validates that underscore separators in integer literals and extra whitespace
-// between the size, base, and value tokens are stripped by Surelog before
-// storage in UHDM.
+// between the size, base, and value tokens are stripped by HLC before
+// storage in HLDB.
 //
 // SV source (module top):
 //   logic [31:0] a;   logic [15:0] b;   logic [31:0] c;
@@ -26,7 +26,7 @@
 //     c = 32 'h 12ab_f001;          // 32-bit hex with spaces and underscore
 //   end
 //
-// UHDM strips all underscores and collapses all whitespace:
+// HLDB strips all underscores and collapses all whitespace:
 //   a -> constType: unsigned int (9), size: 64, getValue(): "27195000"
 //       getDecompile(): "27195000"
 //   b -> constType: binary (3), size: 16, getValue(): "0011010100011111"
@@ -34,7 +34,7 @@
 //   c -> constType: hexadecimal (5), size: 32, getValue(): "12abf001"
 //       getDecompile(): "32'h12abf001"
 //
-// Note: unsized decimal constants are stored with size 64 (Surelog's default
+// Note: unsized decimal constants are stored with size 64 (HLC's default
 // integer width), NOT -1 like unsized hex/binary literals.
 
 #include <hlc/Common/ISession.h>
@@ -134,7 +134,7 @@ TEST_F(IntegersUnderscores, AssignmentA_ConstType) {
 }
 
 TEST_F(IntegersUnderscores, AssignmentA_SizeIs64) {
-  // Unsized decimal is given Surelog's default 64-bit integer width, not -1
+  // Unsized decimal is given HLC's default 64-bit integer width, not -1
   const hldb::Assignment *const assign = getAssignment(m_design, 0);
   ASSERT_NE(assign, nullptr);
   const auto *c = assign->getRhs<hldb::Constant>();
@@ -200,7 +200,7 @@ TEST_F(IntegersUnderscores, AssignmentB_UnderscoresStripped_getDecompile) {
 
 // ----
 // c = 32 'h 12ab_f001  -- 32-bit hex with internal spaces and underscore
-// Both whitespace and underscores are collapsed/stripped in UHDM output.
+// Both whitespace and underscores are collapsed/stripped in HLDB output.
 // ----
 TEST_F(IntegersUnderscores, AssignmentC_ConstType) {
   const hldb::Assignment *const assign = getAssignment(m_design, 2);

@@ -15,7 +15,7 @@
 */
 
 // Validates that unsized hexadecimal literals containing X/Z digits are parsed
-// correctly and stored in UHDM with their raw values (no left-padding applied
+// correctly and stored in HLDB with their raw values (no left-padding applied
 // at compile time).
 //
 // SV source (module top):
@@ -31,7 +31,7 @@
 //     g = 'hz;     // yields {85{1'hz}}    when left-padded to 85 bits
 //   end
 //
-// Left-padding is a simulation-time elaboration concept; UHDM stores the raw
+// Left-padding is a simulation-time elaboration concept; HLDB stores the raw
 // constant text exactly as written.  All 7 constants have:
 //   vpiConstType: hexadecimal (5)
 //   vpiSize:      -1           (unsized -- no explicit bit-width prefix)
@@ -165,7 +165,7 @@ TEST_F(IntegersLeftPadding, AllRhsConstantsAreUnsized) {
 }
 
 // ----
-// Individual assignment RHS values -- raw hex digits as stored by UHDM.
+// Individual assignment RHS values -- raw hex digits as stored by HLDB.
 // Left-padding to the LHS width ('h x -> xxx for 12-bit) is a simulation-time
 // concept and is NOT applied here.
 // ----
@@ -233,7 +233,7 @@ TEST_F(IntegersLeftPadding, AssignmentG_getValue) {
 }
 
 // ----
-// Decompile forms -- UHDM reconstructs the full unsized 'h<digits> notation.
+// Decompile forms -- HLDB reconstructs the full unsized 'h<digits> notation.
 // ----
 TEST_F(IntegersLeftPadding, AssignmentA_getDecompile) {
   const hldb::Assignment *const assign = getAssignment(m_design, 0);

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using the enum name() method:
+// Validates the HLDB graph for a module using the enum name() method:
 //   module top();
 //     typedef enum {a, b, c, d} e;
 //     initial begin

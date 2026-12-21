@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/Ansi/Assertion.sv.
+// Validates the HLDB graph produced for tests/NetsAndVariables/Ansi/Assertion.sv.
 //
 // Checked:
 //   - nets_and_variables_assertion exists with three input ports

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using a typedef enum:
+// Validates the HLDB graph for a module using a typedef enum:
 //   module top();
 //     typedef enum {a, b, c} e;
 //     e val;
@@ -32,7 +32,7 @@
 // Checked:
 //   - design has module top with 1 variable ('val')
 //   - variable 'val' RefTypespec name is "e"
-//   - variable 'val' RefTypespec vpiActual resolves to LogicTypespec (enum base type in UHDM)
+//   - variable 'val' RefTypespec vpiActual resolves to LogicTypespec (enum base type in HLDB)
 //   - module owns a TypedefTypespec named "e"
 //   - TypedefTypespec 'e' alias RefTypespec vpiActual resolves to EnumTypespec
 //   - EnumTypespec has 3 consts: a, b, c

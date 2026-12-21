@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.atoreal():
+// Validates the HLDB graph for a module using string.atoreal():
 //   module top();
 //     string a = "4.76";
 //     real b = a.atoreal();

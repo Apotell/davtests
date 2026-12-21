@@ -48,7 +48,7 @@
 //
 // Not checked:
 //   - SysFuncCall::getFuncType() (not set by HLC for $display)
-//   - Assignment LHS (vpiLhs not in UHDM dump)
+//   - Assignment LHS (vpiLhs not in HLDB dump)
 //   - variable boolean flags (same as basic.sv -- all false; see 7.5_test_basic.cpp)
 
 #include <hlc/Common/ISession.h>

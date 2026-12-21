@@ -41,10 +41,10 @@
 //     c = "c";            // assignment 2 -- string "c" to logic [7:0]
 //   end
 //
-// UHDM representation:
+// HLDB representation:
 //   All three RHS string literals: constType = vpiStringConst (6), size = 8.
 //   The LHS variables carry their declared typespecs (ByteTypespec, BitTypespec,
-//   LogicTypespec), which Surelog correctly distinguishes.
+//   LogicTypespec), which HLC correctly distinguishes.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -120,7 +120,7 @@ TEST_F(StringAssignment, ModuleHasNoNets) {
 }
 
 // ----
-// Sec 5.9: integral type declarations -- each type has a distinct UHDM typespec.
+// Sec 5.9: integral type declarations -- each type has a distinct HLDB typespec.
 // byte -> ByteTypespec, bit [7:0] -> BitTypespec, logic [7:0] -> LogicTypespec.
 // ----
 TEST_F(StringAssignment, VariableA_HasByteTypespec) {
@@ -149,7 +149,7 @@ TEST_F(StringAssignment, VariableC_HasLogicTypespec) {
 
 // ----
 // Sec 5.9: 'byte' is an implicit 8-bit type -- no explicit packed dimension is
-// needed in the source, so ByteTypespec carries no range in UHDM.
+// needed in the source, so ByteTypespec carries no range in HLDB.
 // This distinguishes 'byte a' from 'bit signed [7:0] a'.
 // ----
 TEST_F(StringAssignment, VariableA_ByteTypespec_HasNoExplicitRange) {
@@ -160,7 +160,7 @@ TEST_F(StringAssignment, VariableA_ByteTypespec_HasNoExplicitRange) {
   ASSERT_NE(bt, nullptr);
   EXPECT_TRUE(!bt->getRanges() || bt->getRanges()->empty())
       << "Sec 5.9: 'byte' is an implicit 8-bit keyword type with no explicit "
-         "packed dimension range in UHDM";
+         "packed dimension range in HLDB";
 }
 
 // ----

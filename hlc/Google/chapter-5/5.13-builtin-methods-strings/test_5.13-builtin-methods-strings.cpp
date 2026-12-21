@@ -14,11 +14,11 @@
  limitations under the License.
 */
 
-// Validates UHDM representation of a built-in string method call:
+// Validates HLDB representation of a built-in string method call:
 //   string a = "test";
 //   $display("length check: %d\n", a.len());
 //
-// UHDM structure:
+// HLDB structure:
 //   Variable "a" -> StringTypespec
 //     vpiValue: Constant (vpiStringConst=6), getValue()="test"
 //   Initial -> Begin

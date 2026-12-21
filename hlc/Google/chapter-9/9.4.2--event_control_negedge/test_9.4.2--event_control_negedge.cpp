@@ -175,7 +175,7 @@ TEST_F(EventControlNegedgeTest, ControlledStatementIsBlockingBitNegAssignment) {
 TEST_F(EventControlNegedgeTest, RuntimeToggleShouldFlipAButHlcCannotSimulate) {
   GTEST_SKIP() << "HLC has no simulator (see .claude/hlc_overview.md); the effect of a negedge "
                   "toggling 'a' via '~a' can only be observed at runtime, not on the elaborated "
-                  "UHDM graph.";
+                  "HLDB graph.";
 
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("block_tb", m_design->getAllModules());
   ASSERT_NE(top, nullptr);

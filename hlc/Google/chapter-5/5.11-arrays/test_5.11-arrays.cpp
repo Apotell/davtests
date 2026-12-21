@@ -14,11 +14,11 @@
  limitations under the License.
 */
 
-// Validates a 2D int array with a mixed initializer in UHDM:
+// Validates a 2D int array with a mixed initializer in HLDB:
 //   int n[1:2][1:3] = '{'{0,1,2}, '{3{4}}};
 // `n` has no net-type keyword, so per IEEE 1800-2023 Sec 6.7/6.8 it is a
 // variable_declaration, not a net_declaration.
-// UHDM structure:
+// HLDB structure:
 //   Variable n -> outer ArrayTypespec[1:2]
 //               `- elemTypespec -> inner ArrayTypespec[1:3]
 //                                      `- elemTypespec -> IntTypespec

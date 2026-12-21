@@ -47,12 +47,12 @@
 //
 // Class type (ss.8):
 //   * 'test_cls' is a user-defined class declared inside the module.
-//   * UHDM represents the class declaration as a ClassDefn node in
+//   * HLDB represents the class declaration as a ClassDefn node in
 //     Module::getClassDefns().
 //   * The type of 'test_obj' resolves to a ClassTypespec pointing to the
 //     ClassDefn for 'test_cls'.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getClassDefns() (ClassDefnCollection, 1 item)
@@ -143,7 +143,7 @@ TEST_F(ConstTest, ClassDefnCount) {
   EXPECT_EQ(m->getClassDefns()->size(), 1u) << "module 'top' declares exactly one class: test_cls";
 }
 
-// ss.8: the class is named 'test_cls'; UHDM uses the fully-qualified form
+// ss.8: the class is named 'test_cls'; HLDB uses the fully-qualified form
 // 'test_cls'.
 TEST_F(ConstTest, TestCls_Exists) {
   EXPECT_NE(getClassDefn(m_design, "test_cls"), nullptr)

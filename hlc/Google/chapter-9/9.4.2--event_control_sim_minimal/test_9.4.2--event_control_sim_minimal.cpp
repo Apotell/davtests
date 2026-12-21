@@ -208,7 +208,7 @@ TEST_F(EventControlSimMinimalTest, AlwaysBlockIsSensitiveToE) {
 TEST_F(EventControlSimMinimalTest, IFinalValueShouldBeOneButHlcCannotSimulate) {
   GTEST_SKIP() << "HLC has no simulator (see .claude/hlc_overview.md); the source's runtime "
                   ":assert: checks (i reaching 1, $time reaching 5) cannot be observed on the "
-                  "compiled UHDM graph.";
+                  "compiled HLDB graph.";
 
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);

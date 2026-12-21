@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates UHDM attribute attachment for variable declarations:
+// Validates HLDB attribute attachment for variable declarations:
 //   (* fsm_state *)   logic [7:0] a;
 //   (* fsm_state=1 *) logic [7:0] b;
 //   (* fsm_state=0 *) logic [7:0] c;

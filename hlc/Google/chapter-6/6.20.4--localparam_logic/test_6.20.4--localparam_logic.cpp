@@ -42,7 +42,7 @@
 //   * The RHS is an Operation node with opType vpiLShiftOp (22), not a
 //     plain Constant, because it is a compound expression.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 2 items)

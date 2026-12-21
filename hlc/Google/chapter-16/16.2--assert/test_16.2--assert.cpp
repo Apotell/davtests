@@ -17,8 +17,8 @@
 // Spec-based validation of IEEE 1800-2023 sec. 16.2 simple immediate assertion.
 //
 // All expected values are derived from sec. 16.2 of the spec and the SV source.
-// No expected value is taken from the UHDM log. Failing tests document
-// Surelog bugs.
+// No expected value is taken from the HLDB log. Failing tests document
+// HLC bugs.
 //
 // -- sec. 16.2 rules under test ----
 //
@@ -49,7 +49,7 @@
 //   logic a = 1;
 //   initial assert (a != 0) $display("pass") else $display("fail");
 //
-// -- Spec-correct UHDM ----
+// -- Spec-correct HLDB ----
 //   Net 'a': LogicTypespec, inline value = 1
 //   Initial:
 //     stmt = ImmediateAssert {
@@ -153,7 +153,7 @@ TEST_F(ImmediateAssertTest, VariableA_HasLogicTypespec) {
   // 'logic a' has no net-type keyword (wire/tri/etc.), is not 'interconnect',
   // and is not a user-defined nettype, so per sec. 6.7/6.8 it must be a
   // Variable, not a Net, regardless of the module's default nettype.
-  // UHDM must represent it as LogicTypespec.
+  // HLDB must represent it as LogicTypespec.
   const hldb::Variable *const var = getVariableA(m_design);
   ASSERT_NE(var, nullptr) << "variable 'a' not found";
   ASSERT_NE(var->getTypespec(), nullptr) << "variable 'a' has no typespec";
@@ -195,7 +195,7 @@ TEST_F(ImmediateAssertTest, InitialHasDirectImmediateAssert) {
 // ----
 TEST_F(ImmediateAssertTest, Assert_IsNotDeferred) {
   // sec. 16.2: 'assert (expr)' without '#0' is simple. Deferred form requires
-  // '#0'. If Surelog sets isDeferred=true, it misclassified the assert.
+  // '#0'. If HLC sets isDeferred=true, it misclassified the assert.
   const hldb::ImmediateAssert *const ia = getAssert(m_design);
   ASSERT_NE(ia, nullptr);
   EXPECT_FALSE(ia->getIsDeferred()) << "sec. 16.2 Rule 1: simple 'assert (expr)' must have isDeferred=false; "
@@ -204,7 +204,7 @@ TEST_F(ImmediateAssertTest, Assert_IsNotDeferred) {
 
 TEST_F(ImmediateAssertTest, Assert_IsNotFinal) {
   // sec. 16.2: 'assert (expr)' without 'final' evaluates in the active region.
-  // If Surelog sets isFinal=true, it misclassified the timing region.
+  // If HLC sets isFinal=true, it misclassified the timing region.
   const hldb::ImmediateAssert *const ia = getAssert(m_design);
   ASSERT_NE(ia, nullptr);
   EXPECT_FALSE(ia->getIsFinal()) << "sec. 16.2 Rule 1: 'assert (expr)' without 'final' must have isFinal=false";
@@ -241,7 +241,7 @@ TEST_F(ImmediateAssertTest, Assert_ExpressionHasTwoOperands) {
 }
 
 TEST_F(ImmediateAssertTest, Assert_LeftOperand_IsRefObj) {
-  // A signal reference in an expression is a RefObj in UHDM.
+  // A signal reference in an expression is a RefObj in HLDB.
   const hldb::ImmediateAssert *const ia = getAssert(m_design);
   ASSERT_NE(ia, nullptr);
   const auto *op = ia->getExpr<hldb::Operation>();
@@ -287,7 +287,7 @@ TEST_F(ImmediateAssertTest, Assert_RightOperand_ValueIsZero) {
 // sec. 16.2 Rule 3: pass action block -- $display("pass").
 // The pass action executes when the assertion expression evaluates to true.
 // sec. 16.2 allows a single statement without begin...end as the action block.
-// $display is a system task call represented as SysTaskCall in UHDM.
+// $display is a system task call represented as SysTaskCall in HLDB.
 // ----
 TEST_F(ImmediateAssertTest, Assert_PassActionBlock_Exists) {
   // sec. 16.2: 'assert (expr) stmt' -- the statement after the expression is
@@ -299,7 +299,7 @@ TEST_F(ImmediateAssertTest, Assert_PassActionBlock_Exists) {
 }
 
 TEST_F(ImmediateAssertTest, Assert_PassActionBlock_IsSysTaskcCall) {
-  // $display is a system call -- represented as SysTaskCall in UHDM.
+  // $display is a system call -- represented as SysTaskCall in HLDB.
   const hldb::ImmediateAssert *const ia = getAssert(m_design);
   ASSERT_NE(ia, nullptr);
   EXPECT_NE(ia->getStmt<hldb::SysTaskCall>(), nullptr)

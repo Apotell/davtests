@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates three forms of struct assignment pattern in UHDM:
+// Validates three forms of struct assignment pattern in HLDB:
 //   ms = '{0, 1}                  -> positional: 2 Constants
 //   ms = '{default:1, int:1}      -> keyed: TaggedPattern(RefObj "default"), TaggedPattern(RefTypespec int)
 //   ms = '{int:0, int:1}          -> keyed: 2 TaggedPatterns with RefTypespec int tags

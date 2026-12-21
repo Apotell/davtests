@@ -34,7 +34,7 @@
 //     default value on the Parameter itself (Parameter::getExpr()), exactly as
 //     for body-declared parameters.
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 1 item)

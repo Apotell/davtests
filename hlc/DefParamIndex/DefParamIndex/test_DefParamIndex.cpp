@@ -19,7 +19,7 @@
 // generate-for instance array ('bar[0]', 'bar[1]').
 //
 // All expected values are derived from sec. 23.10 / sec. 27.4 of the spec
-// and the SV source. No expected value is taken from the UHDM log.
+// and the SV source. No expected value is taken from the HLDB log.
 //
 // -- sec. 23.10 / sec. 27.4 rules under test ----
 //

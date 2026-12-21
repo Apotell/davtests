@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/Ansi/NetKeywords.sv:
+// Validates the HLDB graph produced for tests/NetsAndVariables/Ansi/NetKeywords.sv:
 // every standard net keyword (wire, tri, tri0, tri1, wand, wor, triand,
 // trior, supply0, supply1, uwire) and packed net buses, split out of the
 // combined NetsAndVariablesAnsi.sv suite so net-keyword coverage stands on

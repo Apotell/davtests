@@ -89,7 +89,7 @@
 //     true, the block is elaborated: a GenScope containing an instance
 //     "good" of module "GOOD" must exist under module "top".
 //
-// -- UHDM tree (abbreviated) ---------------------------------------------------
+// -- HLDB tree (abbreviated) ---------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection)

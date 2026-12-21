@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates that the 'integer' variable type is parsed and represented in UHDM
+// Validates that the 'integer' variable type is parsed and represented in HLDB
 // with an IntegerTypespec marked as signed.
 //
 // SV source:
@@ -23,7 +23,7 @@
 //   endmodule
 //
 // The SV 'integer' keyword declares a 32-bit signed 2's-complement variable.
-// In UHDM the variable 'a' carries a RefTypespec whose actual typespec is an
+// In HLDB the variable 'a' carries a RefTypespec whose actual typespec is an
 // IntegerTypespec with vpiSigned: true.  This is distinct from 'logic' which
 // produces a LogicTypespec, and from 'int' (SystemVerilog 2-state type).
 

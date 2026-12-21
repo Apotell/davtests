@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates IEEE 1800-2023 Ch.30 specify block UHDM model produced by
+// Validates IEEE 1800-2023 Ch.30 specify block HLDB model produced by
 // HLC for the module in dut.sv.
 //
 // dut.sv's specify block produces 61 stmts total:

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/NonAnsi/Implicit.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/NonAnsi/Implicit.sv,
 // split out of the combined NetsAndVariablesNonAnsi.sv suite so implicit-net
 // handling stands on its own.
 //

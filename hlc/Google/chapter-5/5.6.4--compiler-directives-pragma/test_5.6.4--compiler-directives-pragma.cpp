@@ -24,11 +24,11 @@
 //   `pragma protect end
 //   endmodule
 //
-// UHDM structure:
+// HLDB structure:
 //   Module name:ts
 //     vpiNet (1 item): Net "protected_wire"  vpiNetType: wire (1)
 //
-// Key assertion: `pragma protect / `pragma protect end produce no UHDM nodes
+// Key assertion: `pragma protect / `pragma protect end produce no HLDB nodes
 // of their own; the wire declaration inside the region is compiled as normal.
 
 #include <hlc/Common/ISession.h>

@@ -18,7 +18,7 @@
 // concurrent assertion.
 //
 // All expected values are derived from sec. 16.7 of the spec and the SV
-// source. No expected value is taken from the UHDM log.
+// source. No expected value is taken from the HLDB log.
 //
 // -- sec. 16.7 rules under test ----
 //
@@ -37,7 +37,7 @@
 //   -> SequenceDecl::getSeqFormalDecls() must be null.
 //
 // Rule 3 -- The sequence body '@(posedge clk) a ##1 b' is a clocked sequence
-//   expression. UHDM represents this as a ClockedSeq node:
+//   expression. HLDB represents this as a ClockedSeq node:
 //     ClockedSeq::getClockingEvent() -> Operation (vpiPosedgeOp) with RefObj 'clk'
 //     ClockedSeq::getSequenceExpr()  -> Operation (vpiCycleDelayOp)
 //       operands: [RefObj("a"), Constant("1"), RefObj("b")]
@@ -71,7 +71,7 @@
 //   endsequence
 //   assert property (seq);
 //
-// -- Spec-correct UHDM ----
+// -- Spec-correct HLDB ----
 //   Module 'top':
 //     Variables: clk, a, b -- all LogicTypespec
 //     SequenceDecls[0]: SequenceDecl {              // Rule 1
@@ -266,7 +266,7 @@ TEST_F(NamedSequenceTest, SeqDecl_HasBodyExpression) {
 
 TEST_F(NamedSequenceTest, SeqDecl_BodyExpr_IsClockedSeq) {
   // sec. 16.7: '@(posedge clk) a ##1 b' is a clocked sequence expression.
-  // UHDM represents this as a ClockedSeq node.
+  // HLDB represents this as a ClockedSeq node.
   const auto *sd = getSeqDecl(m_design);
   ASSERT_NE(sd, nullptr);
   EXPECT_NE(sd->getExpr<hldb::ClockedSeq>(), nullptr)
@@ -321,7 +321,7 @@ TEST_F(NamedSequenceTest, SeqDecl_ClockedSeq_ClockingEvent_OperandIsClk) {
 // ----
 // sec. 16.7 Rule 3: sequence expression 'a ##1 b'.
 // '##1' is the binary cycle delay -- one clock cycle between 'a' and 'b'.
-// UHDM: Operation with opType vpiCycleDelayOp(71), 3 operands:
+// HLDB: Operation with opType vpiCycleDelayOp(71), 3 operands:
 //   [0] RefObj("a")   -- left sequence expression
 //   [1] Constant("1") -- the delay amount
 //   [2] RefObj("b")   -- right sequence expression

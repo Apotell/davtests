@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module with an anonymous enum:
+// Validates the HLDB graph for a module with an anonymous enum:
 //   module top();
 //     enum {a, b, c} val;
 //   endmodule

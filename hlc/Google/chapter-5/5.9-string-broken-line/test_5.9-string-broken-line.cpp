@@ -36,14 +36,14 @@
 //
 // Spec-correct string = "broken               line" = 25 characters = 200 bits.
 //
-// KNOWN SURELOG BUG:
-//   Surelog does not treat backslash-newline as a line continuation. Instead it
+// KNOWN HLC BUG:
+//   HLC does not treat backslash-newline as a line continuation. Instead it
 //   stores the backslash and the newline as literal characters in the string
 //   value, producing a 27-character string (7 + 1 backslash + 1 newline +
 //   18 continuation chars = 27 chars = 216 bits).
 //
 //   The two size and value tests below (Argument_SizePerSpec,
-//   Argument_ValuePerSpec) FAIL until Surelog implements Sec 5.9 line continuation.
+//   Argument_ValuePerSpec) FAIL until HLC implements Sec 5.9 line continuation.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -135,7 +135,7 @@ TEST_F(StringBrokenLine, DisplayCallHasOneArgument) {
 
 // ----
 // Sec 5.9: the string argument structural properties -- these pass regardless of
-// whether Surelog handles line continuation correctly.
+// whether HLC handles line continuation correctly.
 // ----
 TEST_F(StringBrokenLine, Argument_IsStringConstType) {
   const hldb::Constant *const c = getStringArg(m_design);
@@ -148,7 +148,7 @@ TEST_F(StringBrokenLine, Argument_HasStringTypespec) {
   ASSERT_NE(c, nullptr);
   ASSERT_NE(c->getTypespec(), nullptr) << "string constant has no typespec";
   EXPECT_NE(c->getTypespec()->getActual<hldb::StringTypespec>(), nullptr)
-      << "Sec 5.9: string literal must have a StringTypespec in UHDM";
+      << "Sec 5.9: string literal must have a StringTypespec in HLDB";
 }
 
 // ----
@@ -160,7 +160,7 @@ TEST_F(StringBrokenLine, Argument_HasStringTypespec) {
 //   + "line"       (4 chars)
 //   = 25 chars x 8 bits = 200 bits.
 //
-// SURELOG BUG: Surelog stores the backslash and the newline as literal
+// HLC BUG: HLC stores the backslash and the newline as literal
 // characters rather than treating them as a line continuation. It produces a
 // 27-character string (7 + 1 + 1 + 18 = 27 chars = 216 bits).
 // ----
@@ -170,7 +170,7 @@ TEST_F(StringBrokenLine, Argument_SizePerSpec) {
   // Sec 5.9: "broken " (7) + 14 spaces + "line" (4) = 25 chars = 200 bits.
   EXPECT_EQ(c->getSize(), 200) << "Sec 5.9: backslash-newline is a line continuation -- \\ and \\n must be "
                                   "stripped. Result: 25 chars = 200 bits. "
-                                  "Surelog bug: stores \\ and \\n verbatim, gives 27 chars = 216 bits";
+                                  "HLC bug: stores \\ and \\n verbatim, gives 27 chars = 216 bits";
 }
 
 TEST_F(StringBrokenLine, Argument_ValuePerSpec) {
@@ -181,7 +181,7 @@ TEST_F(StringBrokenLine, Argument_ValuePerSpec) {
   const std::string spec_correct = "broken " + std::string(14, ' ') + "line";
   EXPECT_EQ(c->getValue(), spec_correct) << "Sec 5.9: backslash-newline line continuation must be stripped from "
                                             "the string value. Expected: \"broken               line\" (25 chars). "
-                                            "Surelog bug: getValue() includes the literal \\ and newline character";
+                                            "HLC bug: getValue() includes the literal \\ and newline character";
 }
 
 }  // namespace hlc

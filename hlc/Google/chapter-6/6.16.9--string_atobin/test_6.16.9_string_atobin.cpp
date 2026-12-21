@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using string.atobin():
+// Validates the HLDB graph for a module using string.atobin():
 //   module top();
 //     string a = "10101";
 //     int b = a.atobin();

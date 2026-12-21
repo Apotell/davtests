@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/Ansi/Program.sv.
+// Validates the HLDB graph produced for tests/NetsAndVariables/Ansi/Program.sv.
 //
 // Checked:
 //   - nets_and_variables_program exists with three ports (a, b input;

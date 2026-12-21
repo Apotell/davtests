@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates structure replication assignment patterns in UHDM:
+// Validates structure replication assignment patterns in HLDB:
 //   struct{int X,Y,Z;} XYZ = '{3{1}};               -> assign pattern [count=3, val=1]
 //   typedef struct{int a,b[4];} ab_t;
 //   ab_t v1[1:0][2:0]; v1 = '{2{'{3{'{a,'{2{b,c}}}}}}};

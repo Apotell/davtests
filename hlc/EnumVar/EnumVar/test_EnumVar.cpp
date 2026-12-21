@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for enum-typed variables declared via
+// Validates the HLDB graph for enum-typed variables declared via
 // package-scoped typedef names, one directly and one through a further
 // typedef alias:
 //   package pkg;

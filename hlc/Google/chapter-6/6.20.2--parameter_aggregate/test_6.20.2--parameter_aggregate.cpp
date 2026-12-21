@@ -25,14 +25,14 @@
 //
 // A parameter with an explicit aggregate type:
 //   - `logic [31:0] p [3:0]` -- static unpacked array of 4 elements, each a
-//     32-bit logic vector. Surelog models this as ArrayTypespec whose
+//     32-bit logic vector. HLC models this as ArrayTypespec whose
 //     element typespec is LogicTypespec with packed range [31:0].
 //   - `'{1, 2, 3, 4}` -- assignment pattern literal (IEEE 1800-2017 Sec 10.9.1).
-//     Surelog models this as an Operation with vpiOpType = vpiAssignmentPatternOp (75)
+//     HLC models this as an Operation with vpiOpType = vpiAssignmentPatternOp (75)
 //     and four Constant operands, one per element.
 //   - Each element literal is an unsized unsigned integer (vpiIntConst = 7).
 //
-// -- UHDM tree (from log) ----
+// -- HLDB tree (from log) ----
 //
 //   Module name:top
 //   `-- vpiParameter (1 item)
@@ -234,7 +234,7 @@ TEST_F(ParameterAggregateTest, Parameter_NameIsP) {
 }
 
 // IEEE 1800-2017 Sec 10.9.1: '{...}' is an assignment pattern expression.
-// Surelog models this as an Operation with vpiAssignmentPatternOp (75).
+// HLC models this as an Operation with vpiAssignmentPatternOp (75).
 TEST_F(ParameterAggregateTest, Parameter_Expr_IsOperation) {
   const hldb::Parameter *pa = getParameter(m_design);
   ASSERT_NE(pa, nullptr);

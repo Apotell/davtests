@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module using an inline enum with a range
+// Validates the HLDB graph for a module using an inline enum with a range
 // sequence:
 //   module top();
 //     enum {start=10, stop[11:13]} e;

@@ -1,7 +1,7 @@
 // BlackParrot, configuration e_bp_unicore_cfg, top wrapper.
 //
-// sv-tests' black-parrot core test (generators/black-parrot), the design
-// Surelog -> UHDM -> Yosys is swept on: bp_top/syn/flist.vcs with its
+// The design of sv-tests' black-parrot core test (generators/black-parrot):
+// bp_top/syn/flist.vcs with its
 // $BP_*_DIR variables expanded and its +define+ lines dropped, then the
 // wrapper for this configuration (wrappers/bp_unicore.sv). Source revisions:
 // VENDORED.txt. Paths are relative to this file.

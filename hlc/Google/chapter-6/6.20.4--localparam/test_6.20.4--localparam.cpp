@@ -29,12 +29,12 @@
 //     This is the defining distinction from 'parameter' (ss.6.20.2):
 //     a localparam is NOT overridable.
 //   * 'localparam p = 123' declares a local constant p with value 123.
-//   * UHDM represents a localparam as a Parameter node with
+//   * HLDB represents a localparam as a Parameter node with
 //     vpiLocalParam == true (getLocalParam() returns true).
 //   * The default value is a constant_expression (ss.11.2.1), held by the
 //     Parameter itself (Parameter::getExpr()).
 //
-// -- UHDM tree ----------------------------------------------------------------
+// -- HLDB tree ----------------------------------------------------------------
 //
 //   Module name:top
 //   +-- getParameters() (AnyCollection, 1 item)
@@ -111,7 +111,7 @@ TEST_F(LocalparamTest, ParameterCount) {
 TEST_F(LocalparamTest, P_Exists) { EXPECT_NE(getParameter(m_design, "p"), nullptr) << "'p' not found in parameters"; }
 
 // ss.6.20.4: THE defining rule -- a localparam is NOT overridable at
-// instantiation. UHDM encodes this as vpiLocalParam == true.
+// instantiation. HLDB encodes this as vpiLocalParam == true.
 TEST_F(LocalparamTest, P_IsLocalParam) {
   const hldb::Parameter *p = getParameter(m_design, "p");
   ASSERT_NE(p, nullptr);

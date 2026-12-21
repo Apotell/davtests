@@ -23,9 +23,9 @@
 //   endmodule
 //
 // The `line directive resets the compiler's internal source-location counter
-// (line number + filename) used for diagnostics.  It produces no UHDM nodes.
+// (line number + filename) used for diagnostics.  It produces no HLDB nodes.
 //
-// UHDM structure:
+// HLDB structure:
 //   Module name:directives  -- one empty module, no nets, no processes
 
 #include <hlc/Common/ISession.h>

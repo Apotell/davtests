@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph produced for tests/NetsAndVariables/Ansi/SecondModule.sv,
+// Validates the HLDB graph produced for tests/NetsAndVariables/Ansi/SecondModule.sv,
 // split out of the combined NetsAndVariablesAnsi.sv suite so the second
 // module's interface/class instantiation testing point stands on its own.
 // The interface and class it instantiates are duplicated into this file

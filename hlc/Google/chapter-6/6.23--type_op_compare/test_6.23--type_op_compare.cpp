@@ -109,7 +109,7 @@ static const hldb::TypeParameter *getTypeParameter(const hldb::Design *d, std::s
 // ss.6.23: all constructs in this file (type() in parameter default, case
 // selector, and comparison operators) are valid per the spec. The compiler
 // must produce no syntax errors.
-// NOTE: if this test fails, Surelog rejects valid ss.6.23 syntax.
+// NOTE: if this test fails, HLC rejects valid ss.6.23 syntax.
 TEST_F(TypeOpCompareTest, Compiler_NoSyntaxErrors) {
   EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_syntaxes, 0) << "ss.6.23: this SV file is valid -- 'case (type(T))', "

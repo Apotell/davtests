@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Validates the UHDM graph for a module with an enum-typed variable
+// Validates the HLDB graph for a module with an enum-typed variable
 // declared directly from an inline (non-typedef'd) enum type:
 //   module top();
 //     enum logic [2:0] {

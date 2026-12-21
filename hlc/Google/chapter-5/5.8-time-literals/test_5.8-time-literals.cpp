@@ -32,7 +32,7 @@
 //     a = 2.1ms; // assignment 6 -- real time literal
 //   end
 //
-// UHDM module timescale: vpiTimeUnit = -10 (100ps), vpiTimePrecision = -11 (10ps)
+// HLDB module timescale: vpiTimeUnit = -10 (100ps), vpiTimePrecision = -11 (10ps)
 //
 // Spec-correct scaled values (literal / 100ps, rounded to nearest 0.1 unit):
 //   1fs  -> 1e-15 / 100e-12 = 1e-5   -> 0
@@ -43,11 +43,11 @@
 //   1s   -> 1     / 100e-12 = 1e10   -> 10000000000
 //   2.1ms -> 2.1e-3 / 100e-12 = 2.1e7 -> 21000000
 //
-// KNOWN SURELOG BUG (all 7 assignments):
-//   Surelog ignores time units entirely and stores only the raw numeric part
-//   of each literal. All 6 integer time literals produce "1" in UHDM; the
+// KNOWN HLC BUG (all 7 assignments):
+//   HLC ignores time units entirely and stores only the raw numeric part
+//   of each literal. All 6 integer time literals produce "1" in HLDB; the
 //   real time literal produces "2.1". The scaling tests (Assignment*_ScaledPerSpec)
-//   will FAIL until Surelog implements Sec 5.8 scaling.
+//   will FAIL until HLC implements Sec 5.8 scaling.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -121,14 +121,14 @@ TEST_F(TimeLiterals, ModuleHasNoNets) {
 
 // ----
 // Sec 5.8: the 'time' keyword declares a 64-bit unsigned simulation-time type.
-// UHDM must represent it as TimeTypespec, not LogicTypespec or RealTypespec.
+// HLDB must represent it as TimeTypespec, not LogicTypespec or RealTypespec.
 // ----
 TEST_F(TimeLiterals, VariableA_HasTimeTypespec) {
   const hldb::Variable *const var = getVariableA(m_design);
   ASSERT_NE(var, nullptr);
   ASSERT_NE(var->getTypespec(), nullptr) << "variable 'a' has no typespec";
   EXPECT_NE(var->getTypespec()->getActual<hldb::TimeTypespec>(), nullptr)
-      << "Sec 5.8: 'time a' must produce a TimeTypespec in UHDM";
+      << "Sec 5.8: 'time a' must produce a TimeTypespec in HLDB";
 }
 
 // ----
@@ -186,7 +186,7 @@ TEST_F(TimeLiterals, IntegerTimeLiterals_SizeIs32) {
 // Sec 5.8 scaling: value = literal_in_seconds / time_unit, rounded to precision.
 // timescale 100ps/10ps -> unit=100ps, precision step=0.1 units.
 //
-// SURELOG BUG: Surelog ignores the time unit and stores only the raw numeric
+// HLC BUG: HLC ignores the time unit and stores only the raw numeric
 // part. getValue() returns "1" for all 6 integer literals instead of the
 // scaled integer. All tests below will FAIL until the bug is fixed.
 // ----
@@ -197,7 +197,7 @@ TEST_F(TimeLiterals, Assignment0_1fs_ScaledPerSpec) {
   const auto *c = getAssignment(m_design, 0)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 0LL)
-      << "Sec 5.8: 1fs / 100ps = 1e-5, rounds to 0 -- Surelog bug: unit ignored, "
+      << "Sec 5.8: 1fs / 100ps = 1e-5, rounds to 0 -- HLC bug: unit ignored, "
          "stores 1";
 }
 
@@ -207,7 +207,7 @@ TEST_F(TimeLiterals, Assignment1_1ps_ScaledPerSpec) {
   const auto *c = getAssignment(m_design, 1)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 0LL)
-      << "Sec 5.8: 1ps / 100ps = 0.01, rounds to 0 -- Surelog bug: unit ignored, "
+      << "Sec 5.8: 1ps / 100ps = 0.01, rounds to 0 -- HLC bug: unit ignored, "
          "stores 1";
 }
 
@@ -217,7 +217,7 @@ TEST_F(TimeLiterals, Assignment2_1ns_ScaledPerSpec) {
   const auto *c = getAssignment(m_design, 2)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 10LL)
-      << "Sec 5.8: 1ns / 100ps = 10 -- Surelog bug: unit ignored, stores 1";
+      << "Sec 5.8: 1ns / 100ps = 10 -- HLC bug: unit ignored, stores 1";
 }
 
 // a = 1us -- 1e-6s / 100e-12s = 10000
@@ -226,7 +226,7 @@ TEST_F(TimeLiterals, Assignment3_1us_ScaledPerSpec) {
   const auto *c = getAssignment(m_design, 3)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 10000LL)
-      << "Sec 5.8: 1us / 100ps = 10000 -- Surelog bug: unit ignored, stores 1";
+      << "Sec 5.8: 1us / 100ps = 10000 -- HLC bug: unit ignored, stores 1";
 }
 
 // a = 1ms -- 1e-3s / 100e-12s = 10000000
@@ -235,7 +235,7 @@ TEST_F(TimeLiterals, Assignment4_1ms_ScaledPerSpec) {
   const auto *c = getAssignment(m_design, 4)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 10000000LL)
-      << "Sec 5.8: 1ms / 100ps = 10000000 -- Surelog bug: unit ignored, stores 1";
+      << "Sec 5.8: 1ms / 100ps = 10000000 -- HLC bug: unit ignored, stores 1";
 }
 
 // a = 1s -- 1s / 100e-12s = 10000000000
@@ -244,7 +244,7 @@ TEST_F(TimeLiterals, Assignment5_1s_ScaledPerSpec) {
   const auto *c = getAssignment(m_design, 5)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 10000000000LL)
-      << "Sec 5.8: 1s / 100ps = 1e10 -- Surelog bug: unit ignored, stores 1";
+      << "Sec 5.8: 1s / 100ps = 1e10 -- HLC bug: unit ignored, stores 1";
 }
 
 // ----
@@ -265,13 +265,13 @@ TEST_F(TimeLiterals, RealTimeLiteral_SizeIs64) {
 }
 
 // a = 2.1ms -- 2.1e-3s / 100e-12s = 21000000
-// SURELOG BUG: unit ignored, stores 2.1 instead of 21000000.
+// HLC BUG: unit ignored, stores 2.1 instead of 21000000.
 TEST_F(TimeLiterals, Assignment6_2p1ms_ScaledPerSpec) {
   GTEST_SKIP() << "Only valid for elaborated model";
   const auto *c = getAssignment(m_design, 6)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_NEAR(std::stod(std::string(c->getValue())), 21000000.0, 0.5)
-      << "Sec 5.8: 2.1ms / 100ps = 21000000 -- Surelog bug: unit ignored, "
+      << "Sec 5.8: 2.1ms / 100ps = 21000000 -- HLC bug: unit ignored, "
          "stores 2.1";
 }
 
