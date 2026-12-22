@@ -14,12 +14,18 @@
  limitations under the License.
 */
 
-// Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
-// Arguments: empty_v.hlc
+// An empty source file (IEEE 1800-2023 Sec A.1.2: source_text ::= [ timeunits_declaration ] { description }).
 //
+// The file is legal and describes nothing.
+//
+// Source: tests/Zachjs/lib/empty.v
 
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+#include <hldb/Utils.h>
+#include <hldb/design.h>
+#include <hldb/module.h>
 
 #include <gtest/gtest.h>
 
@@ -31,10 +37,22 @@ class EmptyVTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(EmptyVTest, DoesNotReportPaInvalidVobjectLocation) {
-  GTEST_SKIP() << "Known HLC defect, not asserted: an internal consistency check of the parse tree, not a rule of the "
-                  "standard; an empty source file is legal (Sec 3.12.1)";
-  EXPECT_EQ(findEvent(EventType::PaInvalidVobjectLocation), nullptr) << "reported without a position";
+TEST_F(EmptyVTest, CompilesWithoutErrors) {
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_fatals, 0);
+  EXPECT_EQ(stats.m_syntaxes, 0);
+  EXPECT_EQ(stats.m_errors, 0);
+}
+
+TEST_F(EmptyVTest, ReportsNoWarning) {
+  GTEST_SKIP() << "Known HLC defect: HLC reports PaInvalidVobjectLocation, an internal check of its parse tree without "
+                  "a position, for an empty file, which is legal (Sec A.1.2)";
+  // An empty file has nothing to diagnose.
+  EXPECT_EQ(m_session->getEventListener()->getStats().m_warnings, 0);
+}
+
+TEST_F(EmptyVTest, DesignHasNoModule) {
+  EXPECT_TRUE((m_design->getAllModules() == nullptr) || m_design->getAllModules()->empty());
 }
 
 }  // namespace hlc

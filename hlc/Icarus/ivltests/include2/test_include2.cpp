@@ -14,15 +14,24 @@
  limitations under the License.
 */
 
-// Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
-// Arguments: include2.hlc
-// Source: tests/Icarus/ivltests/include2.v
+// An include of a file that cannot be found (IEEE 1800-2023 Sec 22.4):
 //
-// PpCannotOpenIncludeFile: the file named by `include is found neither relative to the including file
-// nor in the include directories given on the command line (Sec 22.4).
+//   `include "ivltests/include1.v"  // line 22
+//
+// The test is compiled with -wd tests/Icarus/ivltests +incdir+., so "ivltests/include1.v" is looked up as
+// tests/Icarus/ivltests/ivltests/include1.v, which does not exist (the source was written for a run from tests/Icarus).
+// An include whose file cannot be found shall be reported:
+// - PpCannotOpenIncludeFile at the `include directive.
+// Nothing else is left in the source, so the design has no module.
+//
+// Source: tests/Icarus/ivltests/include2.v
 
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+#include <hldb/Utils.h>
+#include <hldb/design.h>
+#include <hldb/module.h>
 
 #include <gtest/gtest.h>
 
@@ -38,6 +47,11 @@ TEST_F(Include2Test, ReportsPpCannotOpenIncludeFile) {
   // line 22: `include "ivltests/include1.v"
   EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("ivltests/include1.v"), 22, 1), nullptr)
       << "ivltests/include1.v at line 22";
+}
+
+TEST_F(Include2Test, DesignHasNoModule) {
+  // The only content of the source is the include that cannot be read.
+  EXPECT_TRUE((m_design->getAllModules() == nullptr) || m_design->getAllModules()->empty());
 }
 
 }  // namespace hlc

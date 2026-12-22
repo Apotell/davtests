@@ -14,15 +14,24 @@
  limitations under the License.
 */
 
-// Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
-// Arguments: typedef_test_28__bad.hlc
-// Source: tests/Google/generic/typedef/typedef_test_28__bad.sv
+// A forward typedef that is never completed (IEEE 1800-2023 Sec 6.18):
 //
-// UnsupportedTypespec: the named type, module, interface or class is declared nowhere in the compiled
-// sources, so the declaration or instance that uses it cannot be resolved.
+//   typedef missing_forward_typedef;          // line 23
+//   module test;
+//   endmodule
+//
+// The type of a forward typedef shall be defined in the same local scope; it is an error if the type
+// identifier does not resolve to a data type (Sec 6.18). The source shall be rejected:
+// - UnsupportedTypespec: a type name shall resolve to a declared type (Sec 6.18, Sec 26.3).
+//
+// Source: tests/Google/generic/typedef/typedef_test_28__bad.sv
 
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+#include <hldb/Utils.h>
+#include <hldb/design.h>
+#include <hldb/unit.h>
 
 #include <gtest/gtest.h>
 

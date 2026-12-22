@@ -14,16 +14,31 @@
  limitations under the License.
 */
 
-// Diagnostics HLC reports for the source of this test, each checked against IEEE 1800-2023.
-// Arguments: class_member_test_42.hlc
-// Source: tests/Google/generic/member/class_member_test_42.sv
+// A class constructor with a virtual interface argument (IEEE 1800-2023 Sec 8.3, Sec 8.7):
 //
-// CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
-// CompUndefinedMember: this.<name> shall name a property or method of the class (Sec 8.11); the class
-// declares no such member.
+//   class constructible;
+//   function new (string name, virtual time_if vif);   // line 7
+//     this.name = name;                                // line 8
+//   endfunction
+//   endclass
+//
+// The source declares no interface time_if and no property name, so it shall be rejected:
+// - CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
+// - CompUndefinedMember: this.name shall name a property or method of the class (Sec 8.11); the argument
+//   name is not a member.
+//
+// Source: tests/Google/generic/member/class_member_test_42.sv
 
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+#include <hldb/Utils.h>
+#include <hldb/class_defn.h>
+#include <hldb/design.h>
+#include <hldb/function.h>
+#include <hldb/interface_typespec.h>
+#include <hldb/unit.h>
+#include <hldb/variable.h>
 
 #include <gtest/gtest.h>
 
@@ -33,6 +48,16 @@ class ClassMemberTest42Test : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "class_member_test_42.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  // The class 'name' declared in a compilation unit of the design, or nullptr.
+  static const hldb::ClassDefn *getClass(std::string_view name) {
+    if (m_design->getUnits() == nullptr) return nullptr;
+    for (const hldb::Unit *const unit : *m_design->getUnits()) {
+      if (const hldb::ClassDefn *const c = hldb::findByDefName<hldb::ClassDefn>(name, unit->getClassDefns())) return c;
+    }
+    return nullptr;
+  }
 };
 
 TEST_F(ClassMemberTest42Test, ReportsCompUndefinedInterface) {
@@ -44,6 +69,29 @@ TEST_F(ClassMemberTest42Test, ReportsCompUndefinedInterface) {
 TEST_F(ClassMemberTest42Test, ReportsCompUndefinedMember) {
   // line 8: this.name = name;
   EXPECT_NE(findEvent(EventType::CompUndefinedMember, std::string_view("name"), 8, 8), nullptr) << "name at line 8";
+}
+
+TEST_F(ClassMemberTest42Test, ConstructorDeclaresItsArguments) {
+  const hldb::ClassDefn *const c = getClass("constructible");
+  ASSERT_NE(c, nullptr) << "class 'constructible' not found";
+  const hldb::Function *const ctor = hldb::findByName<hldb::Function>("new", c->getMethods());
+  ASSERT_NE(ctor, nullptr) << "constructor 'new' not found";
+  {
+    const hldb::Variable *const arg = hldb::findByName<hldb::Variable>("name", ctor->getVariables());
+    EXPECT_NE(arg, nullptr) << "argument 'name' of new not found";
+  }
+  {
+    const hldb::Variable *const arg = hldb::findByName<hldb::Variable>("vif", ctor->getVariables());
+    EXPECT_NE(arg, nullptr) << "argument 'vif' of new not found";
+  }
+
+  // vif is declared with a virtual interface type (Sec 25.9).
+  const hldb::Variable *const vif = hldb::findByName<hldb::Variable>("vif", ctor->getVariables());
+  ASSERT_NE(vif, nullptr);
+  const hldb::InterfaceTypespec *const ts = hldb::getTypespec<hldb::InterfaceTypespec>(vif);
+  ASSERT_NE(ts, nullptr) << "vif shall have an interface type";
+  EXPECT_TRUE(ts->getVirtual());
+  EXPECT_EQ(ts->getDefName(), std::string_view("time_if"));
 }
 
 }  // namespace hlc
