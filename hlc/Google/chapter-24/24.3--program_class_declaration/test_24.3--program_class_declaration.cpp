@@ -105,19 +105,6 @@ TEST_F(ProgramClassDeclarationTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramClassDeclarationTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramClassDeclarationTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 9), nullptr)
-      << "test at line 23";
-}
-
 TEST_F(ProgramClassDeclarationTest, ClassIsDeclaredInTheProgram) {
   const hldb::ClassDefn *const packet = getPacket();
   ASSERT_NE(packet, nullptr) << "class 'packet' not found in program 'test'";
@@ -167,6 +154,7 @@ TEST_F(ProgramClassDeclarationTest, VariablePIsOfClassPacket) {
   ASSERT_NE(p, nullptr) << "variable 'p' not found";
   const hldb::ClassTypespec *const ts = hldb::getTypespec<hldb::ClassTypespec>(p);
   ASSERT_NE(ts, nullptr) << "p shall be a class handle";
+  ASSERT_NE(getPacket(), nullptr) << "class 'packet' not found";
   EXPECT_EQ(ts->getClassDefn(), getPacket());
 }
 
@@ -188,7 +176,9 @@ TEST_F(ProgramClassDeclarationTest, InitialConstructsAnObject) {
   EXPECT_EQ(call->getName(), std::string_view("new"));
   const hldb::ClassDefn *const packet = getPacket();
   ASSERT_NE(packet, nullptr);
-  EXPECT_EQ(call->getTaskFunc(), hldb::findByName<hldb::Function>("new", packet->getMethods()));
+  const hldb::Function *const constructor = hldb::findByName<hldb::Function>("new", packet->getMethods());
+  ASSERT_NE(constructor, nullptr) << "constructor 'new' of class packet not found";
+  EXPECT_EQ(call->getTaskFunc(), constructor);
 }
 
 TEST_F(ProgramClassDeclarationTest, InitialDisplaysTheProperty) {

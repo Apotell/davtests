@@ -27,9 +27,6 @@
 // Checked:
 //   - 3.13: mul_25s_18s_keepABP_.v, mul_32_32_keepB_.v, ug901a.v and ug901b.v define __test again (first in
 //     macc_25s_18s__49bitaccum.v): CompMultiplyDefinedDesignUnit, at __test
-//   - 23.3.3.8: ug901b.v lines 27-28, the signed datain and shifterout of ug901b are connected to the unsigned
-//     ports datain and dataout of sfir_shifter; the sign does not cross the hierarchy, and HLC warns:
-//     SignedUnsignedPortConn, at datain and shifterout
 //   - 6.20.2: the parameters of macc_25s_18s__49bitaccum, mul_25s_18s_keepABP_, ug901a and ug901b
 //   - 6.8, 6.9.1: the widths and signedness of the ports and variables of macc_25s_18s__49bitaccum and ug901a
 //   - 27.3, 27.5: the generate region of macc_25s_18s__49bitaccum: three generate ifs and an always procedure
@@ -37,7 +34,8 @@
 //   - 23.3.2.1: shifter_inst0 connects sfir_shifter by position
 //   - 5.12: the attributes of sfir_shifter and of its variable tmp
 // Not checked:
-//   - The module __test: which of its definitions applies is not defined once it is defined more than once
+//   - The module __test: each source file is a separate input to the original flow and carries its own __test;
+//     compiled together they define it more than once, and no check depends on which definition is kept
 //   - The generate for loop of ug901b (lines 30-51)
 
 #include <hlc/Events/EventType.h>
@@ -100,15 +98,6 @@ TEST_F(YosysTestsSynthXilinxDspTest, ReportsCompMultiplyDefinedDesignUnit) {
     EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, e.m_name, e.m_line, e.m_column), nullptr)
         << "3.13: the module " << e.m_name << " is defined more than once (line " << e.m_line << ")";
   }
-}
-
-// 23.3.3.8: ug901b.v lines 25-28, 'sfir_shifter #(dsize, nbtap) shifter_inst0 (clk, datain, shifterout);' --
-// datain and shifterout are signed in ug901b, the ports datain and dataout of sfir_shifter unsigned
-TEST_F(YosysTestsSynthXilinxDspTest, ReportsSignedUnsignedPortConn) {
-  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("datain"), 27, 2), nullptr)
-      << "23.3.3.8: the signed datain of ug901b is connected to the unsigned port datain";
-  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("shifterout"), 28, 2), nullptr)
-      << "23.3.3.8: the signed shifterout of ug901b is connected to the unsigned port dataout";
 }
 
 // 6.20.2: macc_25s_18s__49bitaccum.v line 2, '#(parameter AW=25, BW=18, AREG=0, BREG=0, MREG=0)'

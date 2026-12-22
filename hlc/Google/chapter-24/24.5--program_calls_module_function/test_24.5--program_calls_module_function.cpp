@@ -83,12 +83,6 @@ TEST_F(ProgramCallsModuleFunctionTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramCallsModuleFunctionTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 27: program p;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p"), 27, 11), nullptr) << "p at line 27";
-}
-
 TEST_F(ProgramCallsModuleFunctionTest, ModuleFunctionReturns42) {
   const hldb::Module *const module = getTop();
   ASSERT_NE(module, nullptr) << "module 'top' not found";
@@ -114,8 +108,9 @@ TEST_F(ProgramCallsModuleFunctionTest, ProgramCallsTheModuleFunction) {
   ASSERT_EQ(display->getArguments()->size(), 2u);
   const hldb::TFCall *const call = display->getArguments()->at(1)->getHighConn<hldb::TFCall>();
   ASSERT_NE(call, nullptr) << "the second argument shall be a call";
-  EXPECT_EQ(call->getTaskFunc(), hldb::findByName<hldb::Function>("answer", module->getTaskFuncs()))
-      << "top.answer() shall call the function answer of module top";
+  const hldb::Function *const answer = hldb::findByName<hldb::Function>("answer", module->getTaskFuncs());
+  ASSERT_NE(answer, nullptr) << "function 'answer' not found";
+  EXPECT_EQ(call->getTaskFunc(), answer) << "top.answer() shall call the function answer of module top";
 }
 
 }  // namespace hlc

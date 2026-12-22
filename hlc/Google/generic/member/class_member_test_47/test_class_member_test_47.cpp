@@ -30,8 +30,8 @@
 // type.
 // - CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
 // - CompMultiplyDefinedTypedef: harness_if and foo_if are each declared twice in the class (Sec 3.13).
-// - CompUndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
-// implicit net is never created for these uses (Sec 6.10). N is such a name.
+// N, the parameter override of the undeclared blah_if, could name a type or a value, so no particular
+// report is checked for it.
 //
 // Source: tests/Google/generic/member/class_member_test_47.sv
 
@@ -95,13 +95,6 @@ TEST_F(ClassMemberTest47Test, ReportsCompMultiplyDefinedTypedef) {
       << "harness_if at line 10";
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTypedef, std::string_view("foo_if"), 12, 1), nullptr)
       << "foo_if at line 12";
-}
-
-TEST_F(ClassMemberTest47Test, ReportsCompUndefinedVariable) {
-  // line 11: typedef virtual blah_if#(N) foo_if;
-  // line 12: typedef virtual blah_if#(N).modport_id foo_if;
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("N"), 11, 26), nullptr) << "N at line 11";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("N"), 12, 26), nullptr) << "N at line 12";
 }
 
 TEST_F(ClassMemberTest47Test, ClassDeclaresTheTypedefs) {

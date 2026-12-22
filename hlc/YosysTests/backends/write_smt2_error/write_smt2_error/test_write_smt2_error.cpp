@@ -17,28 +17,27 @@
 // Tests for tests/YosysTests/backends/write_smt2_error
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: four definitions each of a tristate module and of top.
+// What to check: a tristate module and a module top instantiating it.
 // Source under test: tests/YosysTests/backends/common.v (58 lines),
-// tests/YosysTests/backends/write_smt2_error/top.v (37 lines),
-// tests/YosysTests/backends/write_smt2_error/top1.v (37 lines),
-// tests/YosysTests/backends/write_smt2_error/top2.v (39 lines),
-// tests/YosysTests/backends/write_smt2_error/top3.v (39 lines); the lines checked are quoted with each test.
+// tests/YosysTests/backends/write_smt2_error/top.v (37 lines); the lines checked are quoted with each test.
+// (top1.v, top2.v and top3.v in the same directory are alternative definitions of tristate and top, each a
+// separate input to the original flow, and are not compiled.)
 // Checked:
-//   - 3.13: top1.v, top2.v and top3.v line 1, 'module tristate', and top1.v line 24, top2.v and top3.v line 26,
-//     'module top' -- both are also defined in top.v: CompMultiplyDefinedDesignUnit
+//   - 23.2.2.3: the ports of tristate (non-ANSI style), its net io and its three continuous assignments
+//   - 23.2.2.1: the ports of top; 23.3.2.2: u_tri connects tristate by name
 //   - common.v: the checker modules assert_equal, assert_dff, assert_tri, assert_Z, assert_comb take inputs and
 //     hold one always procedure
-// Not checked:
-//   - The contents of tristate and top: their definitions differ, and which one applies is not defined once a
-//     module is defined more than once
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
+#include <hldb/net.h>
 #include <hldb/port.h>
 #include <hldb/process_stmt.h>
 #include <hldb/ref_instance.h>
@@ -67,22 +66,82 @@ class YosysTestsWriteSmt2ErrorTest : public Test {
   }
 };
 
-// 3.13: top1.v, top2.v and top3.v line 1, 'module tristate', and top1.v line 24, top2.v and top3.v line 26, 'module
-// top' -- both are also defined in top.v.
-TEST_F(YosysTestsWriteSmt2ErrorTest, ReportsCompMultiplyDefinedDesignUnit) {
+// 23.2.2.3: top.v lines 1-6, 'module tristate (en, i, o); input en; input i; output [1:0] o; wire [1:0] io;'
+// and lines 8-13 (BUG is not defined), three continuous assignments.
+TEST_F(YosysTestsWriteSmt2ErrorTest, TristatePorts) {
+  const hldb::Module *const module = getModule("tristate");
+  ASSERT_NE(module, nullptr) << "23.2: module 'tristate' not found";
   struct Expected {
     std::string_view m_name;
-    uint32_t m_line;
-    uint16_t m_column;
+    int32_t m_direction;
+    uint64_t m_width;
   };
   const Expected expected[] = {
-      {"tristate", 1, 1},
-      {"top", 24, 1},
-      {"top", 26, 1},
+      {"en", vpiInput, 1},
+      {"i", vpiInput, 1},
+      {"o", vpiOutput, 2},
   };
-  for (const Expected &e : expected) {
-    EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, e.m_name, e.m_line, e.m_column), nullptr)
-        << "3.13: the module " << e.m_name << " is defined more than once (line " << e.m_line << ")";
+  ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: tristate has no port";
+  ASSERT_EQ(module->getPorts()->size(), 3u) << "23.2.2: tristate has 3 ports";
+  for (size_t i = 0; i < 3u; ++i) {
+    const hldb::Port *const port = module->getPorts()->at(i);
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " of tristate";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2.3: the direction of " << expected[i].m_name;
+    // 23.2.2.3: a port declared without a net or variable type is a net of the default net type.
+    const hldb::Net *const net = hldb::findByName<hldb::Net>(expected[i].m_name, module->getNets());
+    ASSERT_NE(net, nullptr) << "23.2.2.3: " << expected[i].m_name << " is a net";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), expected[i].m_width) << "6.9.1: the width of " << expected[i].m_name;
+  }
+  const hldb::Net *const io = hldb::findByName<hldb::Net>("io", module->getNets());
+  ASSERT_NE(io, nullptr) << "6.7: net 'io' not found";
+  EXPECT_EQ(hldb::getBitWidth(io).value_or(0), 2u) << "6.9.1: io is 2 bits wide";
+  ASSERT_NE(module->getContAssigns(), nullptr) << "10.3: tristate has no continuous assignment";
+  EXPECT_EQ(module->getContAssigns()->size(), 3u) << "10.3: tristate has three continuous assignments";
+}
+
+// 23.2.2.1, 23.3.2.2: top.v lines 24-35, 'module top ( input en, input a, inout [1:0] b, output [1:0] c );
+// tristate u_tri ( .en (en ), .i (a ), .o (c ) );'
+TEST_F(YosysTestsWriteSmt2ErrorTest, TopPortsAndInstance) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  struct Expected {
+    std::string_view m_name;
+    int32_t m_direction;
+  };
+  const Expected expected[] = {
+      {"en", vpiInput},
+      {"a", vpiInput},
+      {"b", vpiInout},
+      {"c", vpiOutput},
+  };
+  ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: top has no port";
+  ASSERT_EQ(module->getPorts()->size(), 4u) << "23.2.2: top has 4 ports";
+  for (size_t i = 0; i < 4u; ++i) {
+    const hldb::Port *const port = module->getPorts()->at(i);
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " of top";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2.1: the direction of " << expected[i].m_name;
+  }
+  const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("u_tri", module->getRefInstances());
+  ASSERT_NE(instance, nullptr) << "23.3.2: instance 'u_tri' not found";
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+  ASSERT_NE(type, nullptr) << "23.3.2: the type of 'u_tri' is not a module";
+  EXPECT_EQ(type->getDefName(), std::string_view("tristate")) << "23.3.2: u_tri is an instance of tristate";
+  EXPECT_EQ(type->getModule(), getModule("tristate")) << "23.3.2: u_tri binds to the definition of tristate";
+  ASSERT_NE(instance->getArguments(), nullptr) << "23.3.2: u_tri has no connection";
+  ASSERT_EQ(instance->getArguments()->size(), 3u) << "23.3.2.2: 3 connections by name";
+  struct Connection {
+    std::string_view m_formal;
+    std::string_view m_actual;
+  };
+  const Connection connections[] = {{"en", "en"}, {"i", "a"}, {"o", "c"}};
+  for (const Connection &c : connections) {
+    const hldb::NamedArgument *const argument = getArgument(instance, c.m_formal);
+    ASSERT_NE(argument, nullptr) << "23.3.2.2: ." << c.m_formal << " is not connected";
+    EXPECT_TRUE(argument->getConnByName()) << "23.3.2.2: ." << c.m_formal << " is a connection by name";
+    const hldb::Net *const expectedNet = hldb::findByName<hldb::Net>(c.m_actual, module->getNets());
+    ASSERT_NE(expectedNet, nullptr) << "23.2.2.1: net '" << c.m_actual << "' not found";
+    EXPECT_EQ(hldb::getActual<hldb::Net>(argument->getHighConn()), expectedNet)
+        << "23.3.2.2: ." << c.m_formal << " connects the net " << c.m_actual;
   }
 }
 

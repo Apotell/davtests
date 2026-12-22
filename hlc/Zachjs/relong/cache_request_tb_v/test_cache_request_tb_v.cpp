@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// An instance of an undefined module, connected by name (IEEE 1800-2023 Sec 23.3.2):
+// An instance of a module defined in another file, connected by name (IEEE 1800-2023 Sec 23.3.2):
 //
 //   `default_nettype none
 //   module top;
@@ -22,9 +22,8 @@
 //     CacheHelper dut(.index(index), .offset(offset), .flatRequest(flatRequest));   // line 10
 //     assign {index, offset} = dataIn[9:0];                                         // line 16
 //
-// An instance shall name a module, interface, program or checker that is defined (Sec 23.3.2); the
-// definition is in a separate file of the test suite, not compiled with this test.
-// - UnsupportedTypespec for CacheHelper at line 10.
+// The definition is in relong/cache_request.sv, compiled with this test: module names are global (Sec 3.13),
+// so the instance resolves to that definition (Sec 23.3.2).
 //
 // Source: tests/Zachjs/relong/cache_request_tb.v
 
@@ -36,12 +35,12 @@
 #include <hldb/cont_assign.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
 #include <hldb/operation.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -80,12 +79,6 @@ class CacheRequestTbVTest : public Test {
   }
 };
 
-TEST_F(CacheRequestTbVTest, ReportsUnsupportedTypespec) {
-  // line 10: CacheHelper dut(
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("CacheHelper"), 10, 5), nullptr)
-      << "CacheHelper at line 10";
-}
-
 TEST_F(CacheRequestTbVTest, DeclarationsOfTop) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr) << "module 'top' not found";
@@ -101,9 +94,10 @@ TEST_F(CacheRequestTbVTest, InstanceDut) {
   ASSERT_NE(top, nullptr);
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("dut", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'dut' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "the type of 'dut' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("CacheHelper"));
+  ASSERT_NE(type->getModule(), nullptr) << "CacheHelper";
+  EXPECT_EQ(type->getModule()->getDefName(), std::string_view("CacheHelper"));
   ASSERT_NE(instance->getArguments(), nullptr);
   EXPECT_EQ(instance->getArguments()->size(), 3u);
   {

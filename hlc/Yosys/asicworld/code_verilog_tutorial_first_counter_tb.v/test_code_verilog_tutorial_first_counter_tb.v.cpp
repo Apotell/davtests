@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// A testbench of an undefined module, connected by position (IEEE 1800-2023 Sec 23.3.2):
+// A testbench of first_counter, connected by position (IEEE 1800-2023 Sec 23.3.2):
 //
 //   `define outfile "foo.txt"
 //   module testbench();
@@ -22,12 +22,11 @@
 //     wire [3:0] counter_out;
 //     integer file;
 //     first_counter U_counter (clock, reset, enable, counter_out);   // lines 32-37
-// The ports are connected by position (Sec 23.3.2.1); with no definition the port names are unknown, so a
-// connection carries no port name.
 //
-// An instance shall name a module, interface, program or checker that is defined (Sec 23.3.2); the
-// definition is in a separate file of the test suite, not compiled with this test.
-// - UnsupportedTypespec for first_counter at line 32.
+// The definition of first_counter (code_verilog_tutorial_first_counter.v) is compiled with the testbench,
+// so U_counter is an instance of module first_counter, and its connections bind by position to the ports
+// of first_counter, in the order of its port list (Sec 23.3.2.1):
+//   module first_counter (clock, reset, enable, counter_out);
 //
 // Source: tests/Yosys/asicworld/code_verilog_tutorial_first_counter_tb.v
 
@@ -39,12 +38,13 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
+#include <hldb/port.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/typespec.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -97,12 +97,6 @@ class YosysFirstCounterTbVTest : public Test {
   }
 };
 
-TEST_F(YosysFirstCounterTbVTest, ReportsUnsupportedTypespec) {
-  // line 32: first_counter ...(
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("first_counter"), 32, 1), nullptr)
-      << "first_counter at line 32";
-}
-
 TEST_F(YosysFirstCounterTbVTest, VariableInitializers) {
   // line 5
   const hldb::Module *const top = getTop();
@@ -128,11 +122,23 @@ TEST_F(YosysFirstCounterTbVTest, InstanceUCounter) {
   ASSERT_NE(top, nullptr);
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("U_counter", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'U_counter' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
-  ASSERT_NE(type, nullptr) << "the type of 'U_counter' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("first_counter"));
+  const hldb::Module *const definition =
+      hldb::findByDefName<hldb::Module>("first_counter", m_design->getAllModules());
+  ASSERT_NE(definition, nullptr) << "module 'first_counter' not found";
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+  ASSERT_NE(type, nullptr) << "23.3.2: U_counter shall be an instance of a module";
+  EXPECT_EQ(type->getDefName(), std::string_view("first_counter"));
+  EXPECT_EQ(type->getModule(), definition) << "23.3.2: U_counter is an instance of first_counter";
   ASSERT_NE(instance->getArguments(), nullptr);
   ASSERT_EQ(instance->getArguments()->size(), 4u);
+  ASSERT_NE(definition->getPorts(), nullptr);
+  ASSERT_EQ(definition->getPorts()->size(), 4u);
+  // 23.3.2.1: the i-th connection binds to the i-th port of first_counter.
+  for (size_t i = 0; i < 4; ++i) {
+    EXPECT_EQ(hldb::getActual<hldb::Port>(instance->getArguments()->at(i)->getLowConn()),
+              definition->getPorts()->at(i))
+        << "23.3.2.1: connection " << i;
+  }
   {
     // Connection by position 0: clock.
     const hldb::NamedArgument *const argument = instance->getArguments()->at(0);

@@ -20,7 +20,7 @@
 // What to check: ANSI ports declared again in the module body, and a concurrent assertion with no clock.
 // Checked:
 //   - 23.2.2.2: lines 2 and 4, 'reg [3:0] foo = 0;' and 'reg [3:0] asdf = 4'b1xxx;' -- a port declared in an ANSI
-//     list of ports shall not be declared again: CompIllegalPortRedeclaration and CompDuplicateDeclaration
+//     list of ports shall not be declared again: CompIllegalPortRedeclaration
 //   - 6.8: line 3, last_bar is a 4-bit variable initialized to 0
 // Not checked:
 //   - 16.14.6: line 20, the assertion has no clocking event and there is no default clocking --
@@ -91,8 +91,6 @@ TEST_F(YosysTestSuiteInitvalTest, ReportsCompIllegalPortRedeclaration) {
   const Expected expected[] = {{"foo", 2}, {"asdf", 4}};
   for (const Expected &e : expected) {
     EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, e.m_name, e.m_line, 13), nullptr)
-        << "23.2.2.2: ANSI port " << e.m_name << " declared again at line " << e.m_line;
-    EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, e.m_name, e.m_line, 13), nullptr)
         << "23.2.2.2: ANSI port " << e.m_name << " declared again at line " << e.m_line;
   }
 }

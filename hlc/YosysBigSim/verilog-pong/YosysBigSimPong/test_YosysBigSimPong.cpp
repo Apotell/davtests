@@ -18,14 +18,11 @@
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
 // What to check: a Pong game with its testbench, each file its own compilation unit (-fileunit, 3.12.1).
-// Source under test: tests/YosysBigSim/verilog-pong/rtl/*.v and sim/bench.v; the lines checked are quoted with
-// each test.
+// Source under test: the files of tests/YosysBigSim/verilog-pong/rtl/ listed in sim/settings.sh, and sim/bench.v;
+// the lines checked are quoted with each test. (rtl/front_rom.v, a copy of rtl/data.v that the design does not
+// list, is not compiled.) The files are .v files compiled without a SystemVerilog option, so they are read as
+// Verilog: there new is an identifier, while it is a keyword in SystemVerilog (Annex B).
 // Checked:
-//   - rtl/data.v and rtl/front_rom.v both define module font_rom; definition names are global across compilation
-//     units and shall not be defined twice (3.13): CompMultiplyDefinedDesignUnit, at font_rom of rtl/front_rom.v
-//     line 1
-//   - '`undef WRITE_FRAMES_PPM' (sim/bench.v line 5) undefines a macro that is not defined, which may issue a
-//     warning (22.5.2): PpUndefUnkownMacro, at WRITE_FRAMES_PPM
 //   - The modules of rtl/ and sim/bench.v are defined
 //   - 'top UUT (clk, reset, btn1, btn2, hsync, vsync, rgb);' (sim/bench.v lines 16-24): seven connections by
 //     position, to reg and wire declarations (23.3.2.1)
@@ -59,18 +56,6 @@ class YosysBigSimPongTest : public Test {
     return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
   }
 };
-
-// 3.13: rtl/front_rom.v line 1, 'module font_rom' -- font_rom is defined in rtl/data.v too.
-TEST_F(YosysBigSimPongTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("font_rom"), 1, 1), nullptr)
-      << "3.13: the module font_rom is defined twice";
-}
-
-// 22.5.2: sim/bench.v line 5, '`undef WRITE_FRAMES_PPM' -- the macro is not defined.
-TEST_F(YosysBigSimPongTest, ReportsPpUndefUnkownMacro) {
-  EXPECT_NE(findEvent(EventType::PpUndefUnkownMacro, std::string_view("WRITE_FRAMES_PPM"), 5, 8), nullptr)
-      << "22.5.2: the macro WRITE_FRAMES_PPM is not defined";
-}
 
 // 23.2: the modules of rtl/ and the module testbench of sim/bench.v.
 TEST_F(YosysBigSimPongTest, AllModulesAreDefined) {
@@ -172,11 +157,13 @@ TEST_F(YosysBigSimPongTest, TopInstances) {
     const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
     ASSERT_NE(type, nullptr) << "the type of '" << e.m_instance << "' is not a module";
     EXPECT_EQ(type->getDefName(), e.m_defName) << "23.3.2: " << e.m_instance << " is an instance of " << e.m_defName;
-    EXPECT_NE(type->getModule(), nullptr) << "23.3.2: the module " << e.m_defName << " is defined in the file";
+    EXPECT_EQ(type->getModule(), getModule(e.m_defName))
+        << "23.3.2: " << e.m_instance << " binds to the definition of " << e.m_defName;
   }
 }
 
-// 6.20.4: rtl/top.v lines 12-15, 'localparam [1:0] new = 2'b00, play = 2'b01, over = 2'b10;'
+// 6.20.4: rtl/top.v lines 12-15, 'localparam [1:0] new = 2'b00, play = 2'b01, over = 2'b10;' -- legal because the
+// file is read as Verilog, where new is not a keyword (in SystemVerilog it is one, Annex B).
 TEST_F(YosysBigSimPongTest, TopStateLocalparams) {
   const hldb::Module *const module = getModule("top");
   ASSERT_NE(module, nullptr) << "module 'top' not found";

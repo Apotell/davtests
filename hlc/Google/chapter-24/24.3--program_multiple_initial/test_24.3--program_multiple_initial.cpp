@@ -42,6 +42,8 @@
 
 #include <gtest/gtest.h>
 
+#include <string_view>
+#include <utility>
 #include <vector>
 
 namespace hlc {
@@ -75,45 +77,29 @@ TEST_F(ProgramMultipleInitialTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramMultipleInitialTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramMultipleInitialTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 9), nullptr)
-      << "test at line 23";
-}
-
 TEST_F(ProgramMultipleInitialTest, HasTwoInitialProcedures) {
   const hldb::Program *const program = getProgram();
   ASSERT_NE(program, nullptr) << "program 'test' not found";
   const std::vector<const hldb::Initial *> initials = getInitials(program);
   ASSERT_EQ(initials.size(), 2u);
-  {
-    const hldb::Assignment *const assign = initials[0]->getStmt<hldb::Assignment>();
-    ASSERT_NE(assign, nullptr);
+
+  // Each initial procedure is identified by the variable it assigns, not by its position in the model.
+  const std::pair<std::string_view, std::string_view> expected[] = {{"a", "1"}, {"b", "2"}};
+  for (const std::pair<std::string_view, std::string_view> &entry : expected) {
+    const hldb::Variable *const variable = hldb::findByName<hldb::Variable>(entry.first, program->getVariables());
+    ASSERT_NE(variable, nullptr) << "variable '" << entry.first << "' not found";
+    const hldb::Assignment *assign = nullptr;
+    for (const hldb::Initial *const initial : initials) {
+      const hldb::Assignment *const candidate = initial->getStmt<hldb::Assignment>();
+      if ((candidate != nullptr) && (hldb::getActual<hldb::Variable>(candidate->getLhs()) == variable)) {
+        assign = candidate;
+      }
+    }
+    ASSERT_NE(assign, nullptr) << "no initial procedure assigns '" << entry.first << "'";
     EXPECT_TRUE(assign->getBlocking());
-    EXPECT_NE(hldb::getActual<hldb::Variable>(assign->getLhs()), nullptr);
-    EXPECT_EQ(hldb::getActual<hldb::Variable>(assign->getLhs()),
-              hldb::findByName<hldb::Variable>("a", program->getVariables()));
     const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
-    ASSERT_NE(rhs, nullptr) << "a shall be assigned a constant";
-    EXPECT_EQ(rhs->getDecompile(), std::string_view("1"));
-  }
-  {
-    const hldb::Assignment *const assign = initials[1]->getStmt<hldb::Assignment>();
-    ASSERT_NE(assign, nullptr);
-    EXPECT_TRUE(assign->getBlocking());
-    EXPECT_NE(hldb::getActual<hldb::Variable>(assign->getLhs()), nullptr);
-    EXPECT_EQ(hldb::getActual<hldb::Variable>(assign->getLhs()),
-              hldb::findByName<hldb::Variable>("b", program->getVariables()));
-    const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
-    ASSERT_NE(rhs, nullptr) << "b shall be assigned a constant";
-    EXPECT_EQ(rhs->getDecompile(), std::string_view("2"));
+    ASSERT_NE(rhs, nullptr) << entry.first << " shall be assigned a constant";
+    EXPECT_EQ(rhs->getDecompile(), entry.second);
   }
 }
 

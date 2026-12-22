@@ -54,13 +54,6 @@ TEST_F(ProgramErrImportWithoutPortsTest, ReportsImportNotFollowedByPorts) {
   EXPECT_GT(stats.m_errors + stats.m_syntaxes, 0) << "the source shall be rejected";
 }
 
-TEST_F(ProgramErrImportWithoutPortsTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 28: program test import pkg::*;;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 28, 9), nullptr)
-      << "test at line 28";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -95,12 +95,6 @@ TEST_F(ProgramNestedInInterfaceTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramNestedInInterfaceTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 25: program p;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p"), 25, 11), nullptr) << "p at line 25";
-}
-
 TEST_F(ProgramNestedInInterfaceTest, ProgramIsNestedInTheInterface) {
   const hldb::Interface *const bus_if = getInterface();
   ASSERT_NE(bus_if, nullptr) << "interface 'bus_if' not found";
@@ -131,6 +125,7 @@ TEST_F(ProgramNestedInInterfaceTest, TopInstantiatesTheInterface) {
   ASSERT_NE(b, nullptr) << "instance 'b' not found";
   const hldb::InterfaceTypespec *const ts = hldb::getTypespec<hldb::InterfaceTypespec>(b);
   ASSERT_NE(ts, nullptr) << "instance 'b' shall be an instance of an interface";
+  ASSERT_NE(getInterface(), nullptr) << "interface 'bus_if' not found";
   EXPECT_EQ(ts->getInterface(), getInterface());
 }
 

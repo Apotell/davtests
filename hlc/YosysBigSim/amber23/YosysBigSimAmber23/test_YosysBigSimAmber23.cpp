@@ -19,12 +19,11 @@
 //
 // What to check: the Amber 23 ARM core with its testbench, each file its own compilation unit (-fileunit, 3.12.1).
 // Source under test: tests/YosysBigSim/amber23/rtl/*.v and sim/bench.v; the lines checked are quoted with each
-// test.
+// test. The files of rtl/ that hold no module (a23_functions.v, a23_localparams.v, global_defines.v,
+// a23_config_defines.v, memory_configuration.v, debug_functions.v) are only `include'd by the others and are not
+// compiled on their own.
 // Checked:
-//   - rtl/a23_functions.v is meant to be included in a module after rtl/a23_localparams.v; compiled on its own,
-//     its functions use names its compilation unit does not declare (the localparams USR, SVC, IRQ, FIRQ, OH_*,
-//     and the condition codes AL, EQ, ... LE; lines 87-153), which is an error (23.9): CompUndefinedVariable, at
-//     each name
+//   - 22.4: the localparams included into a23_decode are its local parameters
 //   - The seventeen modules of rtl/ and sim/bench.v are defined
 //   - sim/bench.v: A23_BIT_PORTS is not defined, so the `else branch instantiates the core by position (lines
 //     156-171): 'a23_core UUT (clk, i_irq, ...);' -- fourteen connections, to reg and wire declarations (23.3.2.1)
@@ -41,6 +40,7 @@
 #include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
+#include <hldb/parameter.h>
 #include <hldb/ref_instance.h>
 #include <hldb/variable.h>
 
@@ -57,26 +57,14 @@ class YosysBigSimAmber23Test : public Test {
   }
 };
 
-// 23.9: rtl/a23_functions.v lines 87-153, compiled as its own compilation unit, uses names it does not declare.
-TEST_F(YosysBigSimAmber23Test, ReportsCompUndefinedVariable) {
-  struct Expected {
-    std::string_view m_name;
-    uint32_t m_line;
-    uint16_t m_column;
-  };
-  const Expected expected[] = {
-      {"SVC", 88, 28},     {"OH_SVC", 88, 43}, {"IRQ", 89, 28},  {"OH_IRQ", 89, 43}, {"FIRQ", 90, 28},
-      {"OH_FIRQ", 90, 43}, {"OH_USR", 91, 43}, {"USR", 102, 24}, {"SVC", 103, 24},   {"IRQ", 104, 24},
-      {"FIRQ", 105, 24},   {"AL", 136, 33},    {"EQ", 137, 33},  {"NE", 138, 33},    {"CS", 139, 33},
-      {"CC", 140, 33},     {"MI", 141, 33},    {"PL", 142, 33},  {"VS", 143, 33},    {"VC", 144, 33},
-      {"HI", 146, 33},     {"LS", 147, 33},    {"GE", 149, 33},  {"LT", 150, 33},    {"GT", 152, 33},
-      {"LE", 153, 33},
-  };
-  for (const Expected &e : expected) {
-    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, e.m_name, e.m_line, e.m_column), nullptr)
-        << "23.9: " << e.m_name << " (rtl/a23_functions.v line " << e.m_line
-        << ") is declared nowhere in the compilation unit";
-  }
+// 22.4, 6.20.4: rtl/a23_decode.v line 133, '`include "a23_localparams.v"' inside the module -- the included
+// localparam declarations (e.g. 'localparam [3:0] REGOP = 4'h0,') become local parameters of a23_decode.
+TEST_F(YosysBigSimAmber23Test, IncludedLocalparamsBelongToTheModule) {
+  const hldb::Module *const module = getModule("a23_decode");
+  ASSERT_NE(module, nullptr) << "module 'a23_decode' not found";
+  const hldb::Parameter *const parameter = hldb::findByName<hldb::Parameter>("REGOP", module->getParameters());
+  ASSERT_NE(parameter, nullptr) << "22.4: the included localparam REGOP is declared in a23_decode";
+  EXPECT_TRUE(parameter->getLocalParam()) << "6.20.4: REGOP is a local parameter";
 }
 
 // 23.2: one module per file of rtl/, and the module testbench of sim/bench.v.

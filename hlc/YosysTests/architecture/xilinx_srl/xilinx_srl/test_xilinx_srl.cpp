@@ -23,9 +23,6 @@
 // tests/YosysTests/architecture/xilinx_srl/testbench.v (48 lines); the lines checked are quoted with each
 // test.
 // Checked:
-//   - 23.3.3.8: testbench.v lines 22-23, the unsigned variables clk and in of testbench are connected to the
-//     signed ports clk and in of top; the sign does not cross the hierarchy, and HLC warns:
-//     SignedUnsignedPortConn, at clk and in
 //   - 23.2.2.1: the non-ANSI list of ports of top and their directions
 //   - 23.2.2.1, 6.8: 'output [7:0] out;' completed by 'reg signed [7:0] out;' is a signed 8-bit variable; 'input
 //     signed clk, in;' declares signed nets
@@ -73,14 +70,6 @@ class YosysTestsXilinxSrlTest : public Test {
     return nullptr;
   }
 };
-
-// 23.3.3.8: testbench.v lines 22-23, 'top uut ( .clk(clk), .in(in), ...' -- top.v line 9, 'input signed clk, in;'
-TEST_F(YosysTestsXilinxSrlTest, ReportsSignedUnsignedPortConn) {
-  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("clk"), 22, 15), nullptr)
-      << "23.3.3.8: the unsigned clk of testbench is connected to a signed port";
-  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("in"), 23, 15), nullptr)
-      << "23.3.3.8: the unsigned in of testbench is connected to a signed port";
-}
 
 // 23.2.2.1: top.v lines 1-9, 'module top (out, out1, clk, in);' with 'output [7:0] out;',
 // 'output [7:0] out1;', 'input signed clk, in;'

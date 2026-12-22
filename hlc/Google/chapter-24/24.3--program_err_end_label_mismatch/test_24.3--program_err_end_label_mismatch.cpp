@@ -48,12 +48,6 @@ class ProgramErrEndLabelMismatchTest : public Test {
   }
 };
 
-TEST_F(ProgramErrEndLabelMismatchTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
 TEST_F(ProgramErrEndLabelMismatchTest, EndLabelIsAsWritten) {
   GTEST_SKIP() << "HLC does not record the end label of a program (getEndLabel() is empty); the "
                   "label written after endprogram belongs to the program (IEEE 1800-2023 Sec 24.3, "
@@ -69,13 +63,6 @@ TEST_F(ProgramErrEndLabelMismatchTest, ReportsUnmatchedEndLabel) {
                   "Sec 24.3, Syntax 24-1). Fix pending.";
   EXPECT_NE(findEvent(EventType::CompUnmatchedLabel, std::string_view("test")), nullptr)
       << "end label 'other' does not match program 'test'";
-}
-
-TEST_F(ProgramErrEndLabelMismatchTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 24: program test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 24, 9), nullptr)
-      << "test at line 24";
 }
 
 }  // namespace hlc

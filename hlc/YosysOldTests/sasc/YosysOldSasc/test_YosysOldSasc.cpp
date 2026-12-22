@@ -14,29 +14,30 @@
  limitations under the License.
 */
 
-// Tests for tests/YosysOldTests/sasc/cache/synth.v, tests/YosysOldTests/sasc/rtl/*.v
+// Tests for tests/YosysOldTests/sasc/rtl/*.v
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: a serial controller given both as RTL and as a synthesized netlist, each file its own compilation unit
-// (-fileunit, 3.12.1). Source under test: tests/YosysOldTests/sasc/cache/synth.v and rtl/*.v; the lines checked are
-// quoted with each test. Checked:
-//   - cache/synth.v defines sasc_fifo4 and sasc_top, and rtl/sasc_fifo4.v and rtl/sasc_top.v define them again;
-//     definition names are global across compilation units and shall not be defined twice (3.13):
-//     CompMultiplyDefinedDesignUnit, at sasc_fifo4 (rtl/sasc_fifo4.v line 63) and sasc_top (rtl/sasc_top.v line
-//     73)
+// What to check: a serial controller, each file its own compilation unit (-fileunit, 3.12.1). Source under test:
+// tests/YosysOldTests/sasc/rtl/*.v; the lines checked are quoted with each test. cache/synth.v, the netlist synthesized
+// from the same RTL, is not compiled: it defines sasc_fifo4 and sasc_top again, and a definition name shall not be
+// defined twice (3.13). Checked:
 //   - The modules sasc_brg, sasc_fifo4 and sasc_top are defined
-//   - sasc_top instantiates sasc_fifo4 twice, as tx_fifo and rx_fifo
+//   - The ports of sasc_top, in declaration order, with their directions
+//   - sasc_top instantiates sasc_fifo4 twice, as tx_fifo and rx_fifo, bound to the definition of sasc_fifo4
 // Not checked:
-//   - The netlist of cache/synth.v beyond its module definitions
+//   - The bodies of the modules beyond the above
 
-#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
+#include <hldb/port.h>
 #include <hldb/ref_instance.h>
+#include <hldb/vpi_user.h>
+
+#include <iterator>
 
 namespace hlc {
 
@@ -51,18 +52,35 @@ class YosysOldSascTest : public Test {
   }
 };
 
-// 3.13: the second definitions, in rtl/.
-TEST_F(YosysOldSascTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("sasc_fifo4"), 63, 1), nullptr)
-      << "3.13: the module sasc_fifo4 is defined twice";
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("sasc_top"), 73, 1), nullptr)
-      << "3.13: the module sasc_top is defined twice";
-}
-
-// 23.2: the modules of rtl/ (and of cache/synth.v).
+// 23.2: the modules of rtl/.
 TEST_F(YosysOldSascTest, AllModulesAreDefined) {
   for (std::string_view name : {"sasc_brg", "sasc_fifo4", "sasc_top"}) {
     EXPECT_NE(getModule(name), nullptr) << "module '" << name << "' not found";
+  }
+}
+
+// 23.2.2.1: 'module sasc_top(clk, rst, rxd_i, txd_o, cts_i, rts_o, sio_ce, sio_ce_x4, din_i, dout_o, re_i, we_i,
+// full_o, empty_o);' with 'input clk; ... output full_o, empty_o;'. The port list sets the order.
+TEST_F(YosysOldSascTest, TopPorts) {
+  const hldb::Module *const module = getModule("sasc_top");
+  ASSERT_NE(module, nullptr) << "module 'sasc_top' not found";
+  struct Expected {
+    std::string_view m_name;
+    int32_t m_direction;
+  };
+  const Expected expected[] = {
+      {"clk", vpiInput},     {"rst", vpiInput},       {"rxd_i", vpiInput},  {"txd_o", vpiOutput},
+      {"cts_i", vpiInput},   {"rts_o", vpiOutput},    {"sio_ce", vpiInput}, {"sio_ce_x4", vpiInput},
+      {"din_i", vpiInput},   {"dout_o", vpiOutput},   {"re_i", vpiInput},   {"we_i", vpiInput},
+      {"full_o", vpiOutput}, {"empty_o", vpiOutput},
+  };
+  const auto *const ports = module->getPorts();
+  ASSERT_NE(ports, nullptr) << "sasc_top has no ports";
+  ASSERT_EQ(ports->size(), std::size(expected));
+  for (size_t i = 0; i < std::size(expected); ++i) {
+    const hldb::Port *const port = ports->at(i);
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "port #" << i;
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "port '" << expected[i].m_name << "'";
   }
 }
 
@@ -85,7 +103,8 @@ TEST_F(YosysOldSascTest, TopInstantiatesTheFifos) {
     const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
     ASSERT_NE(type, nullptr) << "the type of '" << e.m_instance << "' is not a module";
     EXPECT_EQ(type->getDefName(), e.m_defName) << "23.3.2: " << e.m_instance << " is an instance of " << e.m_defName;
-    EXPECT_NE(type->getModule(), nullptr) << "23.3.2: the module " << e.m_defName << " is defined in the file";
+    EXPECT_EQ(type->getModule(), getModule(e.m_defName))
+        << "23.3.2: " << e.m_instance << " binds to the definition of " << e.m_defName;
   }
 }
 

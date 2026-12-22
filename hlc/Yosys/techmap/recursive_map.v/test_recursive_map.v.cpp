@@ -20,9 +20,11 @@
 // What to check: a module that instantiates itself unconditionally.
 // Checked:
 //   - 'sub _TECHMAP_REPLACE_ ();' (line 2): with no generate condition to stop it, the self-instantiation makes
-//     the hierarchy infinite: ElabInstantiationLoop, at sub
-//   - sub, being instantiated, is not a top-level module (23.3.1), so the design has none: ElabNoTopLevelModule (a
-//     warning, with no name)
+//     the hierarchy infinite. 27.5 allows a module to instantiate itself only through a generate construct whose
+//     parameters make the recursion terminate, 'resulting in a legitimate model hierarchy'; this one never
+//     terminates: ElabInstantiationLoop, at sub
+//   - sub, being instantiated, is not a top-level module (23.3.1, 27.5), so the design has none, while 23.3.1
+//     requires 'A design shall contain at least one top-level module': ElabNoTopLevelModule (no name)
 //   - 'bar f0();' (line 3) names a module that is defined nowhere, which is an error (23.3.2):
 //     UnsupportedTypespec, at bar
 //   - _TECHMAP_REPLACE_ is an instance of sub itself
@@ -55,13 +57,15 @@ class YosysRecursiveMapVTest : public Test {
   }
 };
 
-// 23.3.1, 27.5: line 2, 'sub _TECHMAP_REPLACE_ ();' -- sub instantiates itself with no condition.
+// 27.5: line 2, 'sub _TECHMAP_REPLACE_ ();' -- sub instantiates itself with no generate condition, so the
+// recursion cannot terminate and the hierarchy is infinite, not a legitimate model hierarchy.
 TEST_F(YosysRecursiveMapVTest, ReportsElabInstantiationLoop) {
   EXPECT_NE(findEvent(EventType::ElabInstantiationLoop, std::string_view("sub"), 2, 9), nullptr)
       << "sub instantiates itself unconditionally, an infinite hierarchy";
 }
 
-// 23.3.1: the only module is instantiated (by itself), so no module is a top-level module.
+// 23.3.1: the only module is instantiated (by itself), so no module is a top-level module, and 'A design shall
+// contain at least one top-level module' is violated.
 TEST_F(YosysRecursiveMapVTest, ReportsElabNoTopLevelModule) {
   EXPECT_NE(findEvent(EventType::ElabNoTopLevelModule), nullptr) << "23.3.1: sub is instantiated, so there is no top";
   EXPECT_EQ(getTopLevelCount(), 0u) << "23.3.1: no module is instantiated nowhere";

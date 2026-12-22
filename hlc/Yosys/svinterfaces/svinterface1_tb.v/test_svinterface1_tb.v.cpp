@@ -17,14 +17,13 @@
 // Tests for tests/Yosys/svinterfaces/svinterface1_tb.v
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: a testbench of a module that is not defined in this compilation, connected by name.
+// What to check: a testbench of TopModule, connected by name. The definition of TopModule (svinterface1.sv)
+// is compiled with this file.
 // Checked:
-//   - 'TopModule u_dut (...);' (line 15) names a module that is defined nowhere in the compilation, which is an
-//     error (23.3.2): UnsupportedTypespec, at TopModule
+//   - 'TopModule u_dut (...);' (line 15) is an instance of module TopModule (23.3.2)
 //   - The variables of the testbench, with their widths (6.11), and outfile an integer variable (6.11.2)
-//   - The 7 connections by name of u_dut, each to the variable of the same name (23.3.2.2)
-// Not checked:
-//   - The ports of TopModule, which is defined in a separate file of the test suite, not compiled here
+//   - The 7 connections by name of u_dut, each to the port of TopModule with that name and to the variable
+//     of the same name (23.3.2.2)
 //
 // Source under test (line numbers match the .v file):
 //    1  `timescale 1ns/10ps
@@ -85,19 +84,19 @@
 //   56
 //   57  endmodule
 
-#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
+#include <hldb/port.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/typespec.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -140,12 +139,6 @@ class YosysSvinterface1TbVTest : public Test {
   }
 };
 
-// 23.3.2: line 15, 'TopModule u_dut (...);' -- TopModule is not defined in this compilation.
-TEST_F(YosysSvinterface1TbVTest, ReportsUnsupportedTypespec) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("TopModule"), 15, 3), nullptr)
-      << "23.3.2: the module TopModule instantiated at line 15 is not defined";
-}
-
 // 6.11: the variables of the testbench, logic vectors and the integer outfile.
 TEST_F(YosysSvinterface1TbVTest, DeclarationsOfTop) {
   const hldb::Module *const top = getTop();
@@ -166,11 +159,22 @@ TEST_F(YosysSvinterface1TbVTest, InstanceUDut) {
   ASSERT_NE(top, nullptr);
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("u_dut", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'u_dut' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
-  ASSERT_NE(type, nullptr) << "the type of 'u_dut' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("TopModule")) << "23.3.2: u_dut is an instance of TopModule";
+  const hldb::Module *const definition = hldb::findByDefName<hldb::Module>("TopModule", m_design->getAllModules());
+  ASSERT_NE(definition, nullptr) << "module 'TopModule' not found";
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+  ASSERT_NE(type, nullptr) << "23.3.2: u_dut shall be an instance of a module";
+  EXPECT_EQ(type->getDefName(), std::string_view("TopModule"));
+  EXPECT_EQ(type->getModule(), definition) << "23.3.2: u_dut is an instance of TopModule";
   ASSERT_NE(instance->getArguments(), nullptr);
   ASSERT_EQ(instance->getArguments()->size(), 7u) << "23.3.2: 7 port connections";
+  // 23.3.2.2: each named connection binds to the port of TopModule with that name.
+  for (std::string_view formal : {"clk", "rst", "outOther", "sig", "flip", "passThrough", "sig_out"}) {
+    const hldb::NamedArgument *const argument = getArgument(instance, formal);
+    ASSERT_NE(argument, nullptr) << "." << formal << " not connected";
+    const hldb::Port *const port = hldb::findByName<hldb::Port>(formal, definition->getPorts());
+    ASSERT_NE(port, nullptr) << "port '" << formal << "' of TopModule not found";
+    EXPECT_EQ(hldb::getActual<hldb::Port>(argument->getLowConn()), port) << "23.3.2.2: ." << formal;
+  }
   {
     const hldb::NamedArgument *const argument = getArgument(instance, "clk");
     ASSERT_NE(argument, nullptr) << ".clk not connected";

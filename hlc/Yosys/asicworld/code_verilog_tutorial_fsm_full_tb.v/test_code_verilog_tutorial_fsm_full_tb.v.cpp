@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// A testbench of an undefined module, connected by position (IEEE 1800-2023 Sec 23.3.2):
+// A testbench of fsm_full, connected by position (IEEE 1800-2023 Sec 23.3.2):
 //
 //   `define outfile "foo.txt"
 //   module testbench();
@@ -23,12 +23,11 @@
 //     wire gnt_0 , gnt_1 , gnt_2 , gnt_3 ;
 //     integer file;
 //     fsm_full U_fsm_full(clock, reset, req_0, ..., req_3, gnt_0, ..., gnt_3);   // lines 42-53
-// The ports are connected by position (Sec 23.3.2.1); with no definition the port names are unknown, so a
-// connection carries no port name.
 //
-// An instance shall name a module, interface, program or checker that is defined (Sec 23.3.2); the
-// definition is in a separate file of the test suite, not compiled with this test.
-// - UnsupportedTypespec for fsm_full at line 42.
+// The definition of fsm_full (code_verilog_tutorial_fsm_full.v) is compiled with the testbench, so
+// U_fsm_full is an instance of module fsm_full, and its connections bind by position to the ports of
+// fsm_full, in the order of its port list (Sec 23.3.2.1):
+//   module fsm_full (clock, reset, req_0, req_1, req_2, req_3, gnt_0, gnt_1, gnt_2, gnt_3);
 //
 // Source: tests/Yosys/asicworld/code_verilog_tutorial_fsm_full_tb.v
 
@@ -40,12 +39,13 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
+#include <hldb/port.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/typespec.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -98,12 +98,6 @@ class YosysFsmFullTbVTest : public Test {
   }
 };
 
-TEST_F(YosysFsmFullTbVTest, ReportsUnsupportedTypespec) {
-  // line 42: fsm_full ...(
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("fsm_full"), 42, 1), nullptr)
-      << "fsm_full at line 42";
-}
-
 TEST_F(YosysFsmFullTbVTest, VariableInitializers) {
   // line 3
   const hldb::Module *const top = getTop();
@@ -133,11 +127,22 @@ TEST_F(YosysFsmFullTbVTest, InstanceUFsmFull) {
   ASSERT_NE(top, nullptr);
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("U_fsm_full", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'U_fsm_full' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
-  ASSERT_NE(type, nullptr) << "the type of 'U_fsm_full' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("fsm_full"));
+  const hldb::Module *const definition = hldb::findByDefName<hldb::Module>("fsm_full", m_design->getAllModules());
+  ASSERT_NE(definition, nullptr) << "module 'fsm_full' not found";
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+  ASSERT_NE(type, nullptr) << "23.3.2: U_fsm_full shall be an instance of a module";
+  EXPECT_EQ(type->getDefName(), std::string_view("fsm_full"));
+  EXPECT_EQ(type->getModule(), definition) << "23.3.2: U_fsm_full is an instance of fsm_full";
   ASSERT_NE(instance->getArguments(), nullptr);
   ASSERT_EQ(instance->getArguments()->size(), 10u);
+  ASSERT_NE(definition->getPorts(), nullptr);
+  ASSERT_EQ(definition->getPorts()->size(), 10u);
+  // 23.3.2.1: the i-th connection binds to the i-th port of fsm_full.
+  for (size_t i = 0; i < 10; ++i) {
+    EXPECT_EQ(hldb::getActual<hldb::Port>(instance->getArguments()->at(i)->getLowConn()),
+              definition->getPorts()->at(i))
+        << "23.3.2.1: connection " << i;
+  }
   {
     // Connection by position 0: clock.
     const hldb::NamedArgument *const argument = instance->getArguments()->at(0);

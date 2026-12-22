@@ -94,19 +94,6 @@ TEST_F(ProgramDataDeclarationsTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramDataDeclarationsTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramDataDeclarationsTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 9), nullptr)
-      << "test at line 23";
-}
-
 TEST_F(ProgramDataDeclarationsTest, EnumTypedefStateT) {
   const hldb::Program *const program = getProgram();
   ASSERT_NE(program, nullptr) << "program 'test' not found";
@@ -196,7 +183,9 @@ TEST_F(ProgramDataDeclarationsTest, VariableStateIsOfTypeStateT) {
   ASSERT_NE(state, nullptr) << "variable 'state' not found";
   const hldb::TypedefTypespec *const ts = hldb::getTypespec<hldb::TypedefTypespec>(state);
   ASSERT_NE(ts, nullptr) << "state shall be declared with the typedef";
-  EXPECT_EQ(ts->getTypedef(), hldb::findByName<hldb::Typedef>("state_t", program->getTypedefs()));
+  const hldb::Typedef *const typedefState = hldb::findByName<hldb::Typedef>("state_t", program->getTypedefs());
+  ASSERT_NE(typedefState, nullptr) << "typedef 'state_t' not found";
+  EXPECT_EQ(ts->getTypedef(), typedefState);
 }
 
 TEST_F(ProgramDataDeclarationsTest, VariableVecRangeIsMMinusOneToZero) {
@@ -231,7 +220,11 @@ TEST_F(ProgramDataDeclarationsTest, NetW) {
   const hldb::Net *const w = hldb::findByName<hldb::Net>("w", program->getNets());
   ASSERT_NE(w, nullptr) << "net 'w' not found";
   EXPECT_EQ(w->getNetType(), vpiWire);
-  EXPECT_EQ(hldb::findByName<hldb::Variable>("w", program->getVariables()), nullptr) << "w is a net, not a variable";
+  // A net declared without a data type is of type logic (Sec 6.7.1); with no packed dimension it is a
+  // scalar, one bit wide.
+  const hldb::LogicTypespec *const ts = hldb::getTypespec<hldb::LogicTypespec>(w);
+  ASSERT_NE(ts, nullptr) << "wire w shall be of type logic";
+  EXPECT_TRUE(hldb::isScalar(ts)) << "wire w has no packed dimension";
 }
 
 TEST_F(ProgramDataDeclarationsTest, InitialAssignsStateAndVec) {

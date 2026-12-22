@@ -21,6 +21,8 @@
 // Checked:
 //   - 'TopModule u_dut (...);' (line 21) names a module that is defined nowhere in the compilation, which is an
 //     error (23.3.2): UnsupportedTypespec, at TopModule
+//     (on purpose: no TopModule of the test suite has the ports named \interfaceInstanceAtTop.setting and so on;
+//     such names exist only in the netlist a synthesis tool writes for svinterface_at_top.sv)
 //   - The variables of the testbench, with their widths (6.11), and outfile an integer variable (6.11.2)
 //   - The 11 connections by name of u_dut, each to the variable of the same name (23.3.2.2)
 //   - The ports named by escaped identifiers are named without the backslash and the terminating white space

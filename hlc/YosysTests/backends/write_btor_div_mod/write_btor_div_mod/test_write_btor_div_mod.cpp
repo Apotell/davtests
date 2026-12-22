@@ -17,21 +17,18 @@
 // Tests for tests/YosysTests/backends/write_btor_div_mod
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: two definitions of top, one with division and modulo, and a testbench.
+// What to check: a module top with division and modulo, and a testbench.
 // Source under test: tests/YosysTests/backends/common.v (58 lines),
 // tests/YosysTests/backends/write_btor_div_mod/top.v (38 lines),
-// tests/YosysTests/backends/write_btor_div_mod/top_clean.v (27 lines),
 // tests/YosysTests/backends/write_btor_div_mod/testbench.v (37 lines); the lines checked are quoted with each
-// test.
+// test. (top_clean.v in the same directory is an alternative definition of top and is not compiled.)
 // Checked:
-//   - 3.13: top_clean.v line 1, 'module top' -- top is also defined in top.v: CompMultiplyDefinedDesignUnit
+//   - 23.2.2.1, 6.5: the ports of top, its output reg ports and body regs are variables
+//   - 9.2, 10.3: top holds one initial procedure, two always procedures and one continuous assignment
 //   - 23.3.2.2: testbench.v, uut connects top by name: bit-selects of in and the nets out and carryout
 //   - 6.7, 6.8: the declarations of testbench and the initializers of patt_out and patt_carry_out
 //   - common.v: the checker modules assert_equal, assert_dff, assert_tri, assert_Z, assert_comb take inputs and
 //     hold one always procedure
-// Not checked:
-//   - The contents of top: its definitions differ, and which one applies is not defined once it is defined more
-//     than once
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -74,10 +71,50 @@ class YosysTestsWriteBtorDivModTest : public Test {
   }
 };
 
-// 3.13: top_clean.v line 1, 'module top' -- top is also defined in top.v.
-TEST_F(YosysTestsWriteBtorDivModTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
-      << "3.13: the module top is defined more than once";
+// 23.2.2.1: top.v lines 1-10, 'module top ( input x, input y, input cin, output reg A, output reg cout,
+// output reg B,C );' and lines 12-14, 'reg ASSERT = 1;', '(* anyconst *) reg foo;', '(* anyseq *) reg too;'
+TEST_F(YosysTestsWriteBtorDivModTest, TopPorts) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  struct Expected {
+    std::string_view m_name;
+    int32_t m_direction;
+  };
+  const Expected expected[] = {
+      {"x", vpiInput}, {"y", vpiInput}, {"cin", vpiInput}, {"A", vpiOutput},
+      {"cout", vpiOutput}, {"B", vpiOutput}, {"C", vpiOutput},
+  };
+  ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: top has no port";
+  ASSERT_EQ(module->getPorts()->size(), 7u) << "23.2.2: top has 7 ports";
+  for (size_t i = 0; i < 7u; ++i) {
+    const hldb::Port *const port = module->getPorts()->at(i);
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " of top";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2.1: the direction of " << expected[i].m_name;
+  }
+  // 23.2.2.1, 6.5: 'output reg' declares a variable port; reg declares a variable.
+  for (std::string_view name : {"A", "cout", "B", "C", "ASSERT", "foo", "too"}) {
+    EXPECT_NE(hldb::findByName<hldb::Variable>(name, module->getVariables()), nullptr)
+        << "6.5: " << name << " is a variable";
+  }
+}
+
+// 9.2, 10.3: top.v lines 19-34 (BUG is not defined), 'initial begin ... end', two 'always @(posedge x)'
+// procedures and 'assign {B,C} = {cout,A} << 1;'
+TEST_F(YosysTestsWriteBtorDivModTest, TopProcedures) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  size_t initials = 0;
+  size_t always = 0;
+  if (module->getProcesses() != nullptr) {
+    for (const hldb::Process *const process : *module->getProcesses()) {
+      if (process->getAnyType() == hldb::AnyType::Initial) ++initials;
+      if (process->getAnyType() == hldb::AnyType::Always) ++always;
+    }
+  }
+  EXPECT_EQ(initials, 1u) << "9.2.1: top has one initial procedure";
+  EXPECT_EQ(always, 2u) << "9.2.2: top has two always procedures";
+  ASSERT_NE(module->getContAssigns(), nullptr) << "10.3: top has no continuous assignment";
+  EXPECT_EQ(module->getContAssigns()->size(), 1u) << "10.3: top has one continuous assignment";
 }
 
 // 23.3.2.2: testbench.v lines 21-27, 'top uut (.x(in[0]), .y(in[1]), .cin(in[2]), .A(out),
@@ -90,7 +127,7 @@ TEST_F(YosysTestsWriteBtorDivModTest, TestbenchUut) {
   const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "23.3.2: the type of 'uut' is not a module";
   EXPECT_EQ(type->getDefName(), std::string_view("top")) << "23.3.2: uut is an instance of top";
-  EXPECT_NE(type->getModule(), nullptr) << "23.3.2: the module top is defined";
+  EXPECT_EQ(type->getModule(), getModule("top")) << "23.3.2: uut binds to the definition of top";
   ASSERT_NE(instance->getArguments(), nullptr) << "23.3.2: uut has no connection";
   ASSERT_EQ(instance->getArguments()->size(), 5u) << "23.3.2.2: 5 connections by name";
   {

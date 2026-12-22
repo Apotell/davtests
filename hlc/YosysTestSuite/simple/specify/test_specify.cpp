@@ -68,6 +68,7 @@
 #include <hldb/design.h>
 #include <hldb/mod_path.h>
 #include <hldb/module.h>
+#include <hldb/path_term.h>
 #include <hldb/spec_param.h>
 #include <hldb/vpi_user.h>
 
@@ -82,12 +83,23 @@ class YosysTestSuiteSpecifyVTest : public Test {
   static const hldb::Module *getTop() {
     return hldb::findByDefName<hldb::Module>("test_specify", m_design->getAllModules());
   }
-  // The module paths of the module, in source order (the order of the specify items).
-  static const hldb::ModPath *getPath(size_t index) {
+  // The name of the terminal of a path whose terminal list holds exactly one terminal, else empty.
+  static std::string_view getTerminalName(const hldb::PathTermCollection *terminals) {
+    if ((terminals == nullptr) || (terminals->size() != 1u)) return {};
+    const hldb::Expr *const expr = terminals->front()->getExpr();
+    return (expr == nullptr) ? std::string_view() : expr->getName();
+  }
+  // The module path from A to B that starts at 'line'. All five paths of the module connect A to B, so the
+  // terminal names alone cannot tell them apart; the line can.
+  static const hldb::ModPath *getPathAt(uint32_t line) {
     const hldb::Module *const module = getTop();
-    if ((module == nullptr) || (module->getModPaths() == nullptr) || (index >= module->getModPaths()->size()))
-      return nullptr;
-    return module->getModPaths()->at(index);
+    if ((module == nullptr) || (module->getModPaths() == nullptr)) return nullptr;
+    for (const hldb::ModPath *const path : *module->getModPaths()) {
+      if ((path->getStartLine() == line) && (getTerminalName(path->getPathInTerms()) == std::string_view("A")) &&
+          (getTerminalName(path->getPathOutTerms()) == std::string_view("B")))
+        return path;
+    }
+    return nullptr;
   }
 };
 
@@ -121,8 +133,10 @@ TEST_F(YosysTestSuiteSpecifyVTest, FiveParallelPaths) {
   ASSERT_NE(module, nullptr) << "module 'test_specify' not found";
   ASSERT_NE(module->getModPaths(), nullptr);
   ASSERT_EQ(module->getModPaths()->size(), 5u) << "30.3: five module paths";
-  for (const hldb::ModPath *const path : *module->getModPaths()) {
-    EXPECT_EQ(path->getPathType(), vpiPathParallel) << "30.4.2: '=>' at line " << path->getStartLine();
+  for (uint32_t line : {9u, 10u, 11u, 12u, 16u}) {
+    const hldb::ModPath *const path = getPathAt(line);
+    ASSERT_NE(path, nullptr) << "30.3: no path from A to B at line " << line;
+    EXPECT_EQ(path->getPathType(), vpiPathParallel) << "30.4.2: '=>' at line " << line;
   }
 }
 
@@ -131,9 +145,8 @@ TEST_F(YosysTestSuiteSpecifyVTest, DelayCounts) {
   const uint32_t lines[] = {9, 10, 11, 12, 16};
   const size_t counts[] = {1, 2, 3, 6, 12};
   for (size_t i = 0; i < 5; ++i) {
-    const hldb::ModPath *const path = getPath(i);
-    ASSERT_NE(path, nullptr) << "path " << i;
-    EXPECT_EQ(path->getStartLine(), lines[i]) << "path " << i;
+    const hldb::ModPath *const path = getPathAt(lines[i]);
+    ASSERT_NE(path, nullptr) << "no path from A to B at line " << lines[i];
     ASSERT_NE(path->getDelays(), nullptr) << "line " << lines[i];
     EXPECT_EQ(path->getDelays()->size(), counts[i]) << "30.5.1: the delay values of the path at line " << lines[i];
   }
@@ -141,10 +154,10 @@ TEST_F(YosysTestSuiteSpecifyVTest, DelayCounts) {
 
 // 30.4.3: line 10, '(A- => B)' is a negative path; line 11, '(A+ => B)' a positive one.
 TEST_F(YosysTestSuiteSpecifyVTest, Polarities) {
-  const hldb::ModPath *const negative = getPath(1);
+  const hldb::ModPath *const negative = getPathAt(10);
   ASSERT_NE(negative, nullptr) << "path at line 10";
   EXPECT_EQ(negative->getPolarity(), vpiNegative) << "30.4.3: '-' before '=>' makes the path negative";
-  const hldb::ModPath *const positive = getPath(2);
+  const hldb::ModPath *const positive = getPathAt(11);
   ASSERT_NE(positive, nullptr) << "path at line 11";
   EXPECT_EQ(positive->getPolarity(), vpiPositive) << "30.4.3: '+' before '=>' makes the path positive";
 }

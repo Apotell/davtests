@@ -161,7 +161,8 @@ TEST_F(YosysTestSuiteRegWireErrorSvTest, ReportsCompMultipleAssigningProcesses) 
 }
 
 // 23.2.2.3, 6.5: o_reg, a port with no other declaration, is a net; o_wire, redeclared logic, a variable;
-// 'wire mw1[0:1]' declares nets, 'reg mr1[0:1]' and 'logic ml1[0:1]' variables (element widths).
+// 'wire mw1[0:1]' declares an unpacked array of nets, 'reg mr1[0:1]' and 'logic ml1[0:1]' unpacked arrays of
+// variables (7.4.2): two elements of 1 bit each (getBitWidth() gives the width of one element).
 TEST_F(YosysTestSuiteRegWireErrorSvTest, NetsAndVariables) {
   const hldb::Module *const module = getModule("test");
   ASSERT_NE(module, nullptr) << "module 'test' not found";
@@ -182,21 +183,24 @@ TEST_F(YosysTestSuiteRegWireErrorSvTest, NetsAndVariables) {
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("mw1", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'mw1' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: mw1 is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1, 7.4: each element of mw1 is 1 bit wide";
+    EXPECT_EQ(hldb::getArrayLength(net).value_or(0), 2u) << "7.4.2: mw1[0:1] has two elements";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("mw1", module->getVariables()), nullptr)
         << "6.5: mw1 is a net, not a variable";
   }
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("mw2", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'mw2' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: mw2 is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1, 7.4: each element of mw2 is 1 bit wide";
+    EXPECT_EQ(hldb::getArrayLength(net).value_or(0), 2u) << "7.4.2: mw2[0:1] has two elements";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("mw2", module->getVariables()), nullptr)
         << "6.5: mw2 is a net, not a variable";
   }
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("mw3", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'mw3' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: mw3 is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1, 7.4: each element of mw3 is 1 bit wide";
+    EXPECT_EQ(hldb::getArrayLength(net).value_or(0), 2u) << "7.4.2: mw3[0:1] has two elements";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("mw3", module->getVariables()), nullptr)
         << "6.5: mw3 is a net, not a variable";
   }
@@ -217,13 +221,15 @@ TEST_F(YosysTestSuiteRegWireErrorSvTest, NetsAndVariables) {
   {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("mr1", module->getVariables());
     ASSERT_NE(variable, nullptr) << "variable 'mr1' not found";
-    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: mr1 is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1, 7.4: each element of mr1 is 1 bit wide";
+    EXPECT_EQ(hldb::getArrayLength(variable).value_or(0), 2u) << "7.4.2: mr1[0:1] has two elements";
     EXPECT_EQ(hldb::findByName<hldb::Net>("mr1", module->getNets()), nullptr) << "6.5: mr1 is a variable, not a net";
   }
   {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("ml1", module->getVariables());
     ASSERT_NE(variable, nullptr) << "variable 'ml1' not found";
-    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: ml1 is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1, 7.4: each element of ml1 is 1 bit wide";
+    EXPECT_EQ(hldb::getArrayLength(variable).value_or(0), 2u) << "7.4.2: ml1[0:1] has two elements";
     EXPECT_EQ(hldb::findByName<hldb::Net>("ml1", module->getNets()), nullptr) << "6.5: ml1 is a variable, not a net";
   }
 }

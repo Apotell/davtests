@@ -17,15 +17,14 @@
 // Tests for tests/YosysTests/backends/write_btor_fsm
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: two identical definitions of a state machine top, and a testbench.
+// What to check: a state machine top, and a testbench.
 // Source under test: tests/YosysTests/backends/common.v (58 lines),
 // tests/YosysTests/backends/write_btor_fsm/top.v (92 lines),
-// tests/YosysTests/backends/write_btor_fsm/top_clean.v (92 lines),
 // tests/YosysTests/backends/write_btor_fsm/testbench.v (72 lines); the lines checked are quoted with each
-// test.
+// test. (top_clean.v in the same directory is an alternative definition of top and is not compiled.)
 // Checked:
-//   - 3.13: top_clean.v line 1, 'module top' -- top is also defined in top.v: CompMultiplyDefinedDesignUnit
-//   - 6.20.2: the state parameters S0 to S14 of top (both definitions are the same)
+//   - 23.2.2.1: the ports of top
+//   - 6.20.2: the state parameters S0 to S14 of top
 //   - 6.8: the variables ns, st and count of top
 //   - 9.3.4, 12.5: the always procedure NextstProc: a named block holding a case statement with fourteen items and
 //     a default
@@ -78,10 +77,26 @@ class YosysTestsWriteBtorFsmTest : public Test {
   }
 };
 
-// 3.13: top_clean.v line 1, 'module top' -- top is also defined in top.v.
-TEST_F(YosysTestsWriteBtorFsmTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
-      << "3.13: the module top is defined more than once";
+// 23.2.2.1: top.v lines 1-10, 'module top ( input clk, input rst, input en, input a, input b, output s,
+// output bs, output f );'
+TEST_F(YosysTestsWriteBtorFsmTest, TopPorts) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  struct Expected {
+    std::string_view m_name;
+    int32_t m_direction;
+  };
+  const Expected expected[] = {
+      {"clk", vpiInput}, {"rst", vpiInput}, {"en", vpiInput},  {"a", vpiInput},
+      {"b", vpiInput},   {"s", vpiOutput},  {"bs", vpiOutput}, {"f", vpiOutput},
+  };
+  ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: top has no port";
+  ASSERT_EQ(module->getPorts()->size(), 8u) << "23.2.2: top has 8 ports";
+  for (size_t i = 0; i < 8u; ++i) {
+    const hldb::Port *const port = module->getPorts()->at(i);
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " of top";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2.1: the direction of " << expected[i].m_name;
+  }
 }
 
 // 6.20.2: top.v line 13, 'parameter S0 = 4'b0000, S1 = 4'b0001, ..., S14 = 4'b1110;'
@@ -198,7 +213,7 @@ TEST_F(YosysTestsWriteBtorFsmTest, TestbenchUut) {
   const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "23.3.2: the type of 'uut' is not a module";
   EXPECT_EQ(type->getDefName(), std::string_view("top")) << "23.3.2: uut is an instance of top";
-  EXPECT_NE(type->getModule(), nullptr) << "23.3.2: the module top is defined";
+  EXPECT_EQ(type->getModule(), getModule("top")) << "23.3.2: uut binds to the definition of top";
   ASSERT_NE(instance->getArguments(), nullptr) << "23.3.2: uut has no connection";
   ASSERT_EQ(instance->getArguments()->size(), 8u) << "23.3.2.2: 8 connections by name";
   {

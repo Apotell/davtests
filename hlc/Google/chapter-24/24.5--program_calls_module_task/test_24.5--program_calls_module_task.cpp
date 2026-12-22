@@ -87,12 +87,6 @@ TEST_F(ProgramCallsModuleTaskTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramCallsModuleTaskTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 31: program p;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p"), 31, 11), nullptr) << "p at line 31";
-}
-
 TEST_F(ProgramCallsModuleTaskTest, ModuleTaskHasThreeStatements) {
   const hldb::Module *const module = getTop();
   ASSERT_NE(module, nullptr) << "module 'top' not found";
@@ -129,8 +123,9 @@ TEST_F(ProgramCallsModuleTaskTest, ProgramCallsTheModuleTask) {
   ASSERT_EQ(initials.size(), 1u);
   const hldb::TFCall *const call = initials[0]->getStmt<hldb::TFCall>();
   ASSERT_NE(call, nullptr) << "initial shall call a task";
-  EXPECT_EQ(call->getTaskFunc(), hldb::findByName<hldb::Task>("T", module->getTaskFuncs()))
-      << "top.T() shall call the task T of module top";
+  const hldb::Task *const task = hldb::findByName<hldb::Task>("T", module->getTaskFuncs());
+  ASSERT_NE(task, nullptr) << "task 'T' not found";
+  EXPECT_EQ(call->getTaskFunc(), task) << "top.T() shall call the task T of module top";
 }
 
 }  // namespace hlc

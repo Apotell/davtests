@@ -80,12 +80,6 @@ TEST_F(ProgramHierRefProgramToProgramTest, ProgramsAreNestedInTop) {
   EXPECT_NE(getNested("p2"), nullptr) << "program 'p2' not found in module top";
 }
 
-TEST_F(ProgramHierRefProgramToProgramTest, ReportsCompProgramObsoleteUsageOnP1) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 24: program p1;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p1"), 24, 11), nullptr) << "p1 at line 24";
-}
-
 TEST_F(ProgramHierRefProgramToProgramTest, P1AssignsSeven) {
   const hldb::Program *const p1 = getNested("p1");
   ASSERT_NE(p1, nullptr) << "program 'p1' not found in module top";

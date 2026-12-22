@@ -83,12 +83,6 @@ TEST_F(ProgramReadsDesignSignalTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramReadsDesignSignalTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 26: program p;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p"), 26, 11), nullptr) << "p at line 26";
-}
-
 TEST_F(ProgramReadsDesignSignalTest, ModuleInitialSetsFlag) {
   const hldb::Module *const module = getTop();
   ASSERT_NE(module, nullptr) << "module 'top' not found";

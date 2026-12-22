@@ -22,16 +22,18 @@
 // Checked:
 //   - Three files include files that are not part of the test suite (22.4): '`include "fastfir.vh"' and '`include
 //     "firtap.vh"' (fastfir_dynamictaps.v and fastfir_fixedtaps.v lines 20-21), '`include "slowfil.vh"'
-//     (slowfil_fixedtaps.v line 21): PpCannotOpenIncludeFile, at each file name
+//     (slowfil_fixedtaps.v line 21): PpCannotOpenIncludeFile, once in each including file, at each file name
 //   - slowfil_srl_fixedtaps.v includes slowfil_srl.vh, which defines slowfil_srl a second time (slowfil_srl.v
 //     defines it too); definition names shall not be defined twice (3.13): CompMultiplyDefinedDesignUnit, at
-//     slowfil_srl.vh line 49
+//     line 49 (the same line in both files)
 //   - smplfir.v: 'o_val <= i_val + delayed;' (line 63) assigns o_val, declared 'output wire', and a procedural
 //     assignment shall not assign a net (10.4): IllegalWireLhs, at o_val
 //   - The nineteen modules are defined, and o_val of smplfir is a 16-bit net
 // Not checked:
 //   - The filters themselves, beyond the module definitions
+//   - Which of the two definitions of slowfil_srl is kept: no check depends on it
 
+#include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -55,17 +57,37 @@ class YosysDspTest : public Test {
   }
 };
 
-// 22.4: lines 20-21, '`include' of files that are not in the test suite.
+// 22.4: lines 20-21, '`include' of files that are not in the test suite. Two files include fastfir.vh and
+// firtap.vh at the same lines, so each report is told apart by the file holding the '`include'.
 TEST_F(YosysDspTest, ReportsPpCannotOpenIncludeFile) {
-  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("fastfir.vh"), 20, 1), nullptr)
-      << "22.4: the included file fastfir.vh does not exist";
-  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("firtap.vh"), 21, 1), nullptr)
-      << "22.4: the included file firtap.vh does not exist";
-  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("slowfil.vh"), 21, 1), nullptr)
-      << "22.4: the included file slowfil.vh does not exist";
+  struct Expected {
+    std::string_view m_file;
+    std::string_view m_name;
+    uint32_t m_line;
+  };
+  const Expected expected[] = {
+      {"fastfir_dynamictaps.v", "fastfir.vh", 20}, {"fastfir_dynamictaps.v", "firtap.vh", 21},
+      {"fastfir_fixedtaps.v", "fastfir.vh", 20},   {"fastfir_fixedtaps.v", "firtap.vh", 21},
+      {"slowfil_fixedtaps.v", "slowfil.vh", 21},
+  };
+  for (const Expected &e : expected) {
+    size_t count = 0;
+    for (const Event *const event : findEvents(EventType::PpCannotOpenIncludeFile, e.m_line, 1)) {
+      const EventArg *const where = event->getArgument(0);
+      if ((where == nullptr) || (std::string_view(where->m_value) != e.m_name)) continue;
+      const std::string_view file(where->m_file);
+      if ((file.size() > e.m_file.size()) && (file.substr(file.size() - e.m_file.size()) == e.m_file) &&
+          ((file[file.size() - e.m_file.size() - 1] == '/') || (file[file.size() - e.m_file.size() - 1] == '\\'))) {
+        ++count;
+      }
+    }
+    EXPECT_EQ(count, 1u) << "22.4: the file " << e.m_name << " included at " << e.m_file << " line " << e.m_line
+                         << " does not exist";
+  }
 }
 
-// 3.13: slowfil_srl.vh line 49, 'module slowfil_srl' -- slowfil_srl.v defines it too.
+// 3.13: line 49, 'module slowfil_srl', in both slowfil_srl.v and slowfil_srl.vh (included by
+// slowfil_srl_fixedtaps.v).
 TEST_F(YosysDspTest, ReportsCompMultiplyDefinedDesignUnit) {
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("slowfil_srl"), 49, 1), nullptr)
       << "3.13: the module slowfil_srl is defined twice";

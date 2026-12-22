@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// A testbench of an undefined module, connected by name (IEEE 1800-2023 Sec 23.3.2):
+// A testbench of the counter, connected by name (IEEE 1800-2023 Sec 23.3.2):
 //
 //   `define outfile "fake.log"
 //   module testbench;
@@ -27,9 +27,10 @@
 //     event reset_done;                                                        // line 57
 //     reg [3:0] count_compare;
 //
-// An instance shall name a module, interface, program or checker that is defined (Sec 23.3.2); the
-// definition is in a separate file of the test suite, not compiled with this test.
-// - UnsupportedTypespec for counter at line 26.
+// The definition of counter (code_verilog_tutorial_counter.v) is compiled with the testbench, so U0 is an
+// instance of module counter, and each named connection binds to the port of counter with that name
+// (Sec 23.3.2.2):
+//   module counter (clk, reset, enable, count);
 //
 // Source: tests/Yosys/asicworld/code_verilog_tutorial_counter_tb.v
 
@@ -41,13 +42,14 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/named_event.h>
 #include <hldb/net.h>
+#include <hldb/port.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/typespec.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -100,12 +102,6 @@ class YosysCounterTbVTest : public Test {
   }
 };
 
-TEST_F(YosysCounterTbVTest, ReportsUnsupportedTypespec) {
-  // line 26: counter ...(
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("counter"), 26, 1), nullptr)
-      << "counter at line 26";
-}
-
 TEST_F(YosysCounterTbVTest, VariableInitializers) {
   // lines 22, 24
   const hldb::Module *const top = getTop();
@@ -134,11 +130,22 @@ TEST_F(YosysCounterTbVTest, InstanceU0) {
   ASSERT_NE(top, nullptr);
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("U0", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'U0' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
-  ASSERT_NE(type, nullptr) << "the type of 'U0' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("counter"));
+  const hldb::Module *const counter = hldb::findByDefName<hldb::Module>("counter", m_design->getAllModules());
+  ASSERT_NE(counter, nullptr) << "module 'counter' not found";
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+  ASSERT_NE(type, nullptr) << "23.3.2: U0 shall be an instance of a module";
+  EXPECT_EQ(type->getDefName(), std::string_view("counter"));
+  EXPECT_EQ(type->getModule(), counter) << "23.3.2: U0 is an instance of counter";
   ASSERT_NE(instance->getArguments(), nullptr);
   ASSERT_EQ(instance->getArguments()->size(), 4u);
+  // 23.3.2.2: each named connection binds to the port of counter with that name.
+  for (std::string_view formal : {"clk", "reset", "enable", "count"}) {
+    const hldb::NamedArgument *const argument = getArgument(instance, formal);
+    ASSERT_NE(argument, nullptr) << "." << formal << " not connected";
+    const hldb::Port *const port = hldb::findByName<hldb::Port>(formal, counter->getPorts());
+    ASSERT_NE(port, nullptr) << "port '" << formal << "' of counter not found";
+    EXPECT_EQ(hldb::getActual<hldb::Port>(argument->getLowConn()), port) << "23.3.2.2: ." << formal;
+  }
   {
     const hldb::NamedArgument *const argument = getArgument(instance, "clk");
     ASSERT_NE(argument, nullptr) << ".clk not connected";

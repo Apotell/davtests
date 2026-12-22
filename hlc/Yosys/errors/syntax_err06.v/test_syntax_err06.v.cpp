@@ -58,6 +58,8 @@ TEST_F(YosysSyntaxErr06VTest, ReportsCompUnmatchedLabel) {
   ASSERT_NE(event, nullptr) << "label1 at line 3";
   ASSERT_GE(event->getArguments().size(), 2u);
   EXPECT_EQ(event->getArguments()[1].m_line, 4u) << "the closing label is at line 4";
+  EXPECT_EQ(event->getArguments()[1].m_column, 6u) << "the closing label is at line 4, column 6";
+  EXPECT_EQ(event->getArguments()[1].m_value, std::string("label2")) << "9.3.4: the closing label is label2";
 }
 
 TEST_F(YosysSyntaxErr06VTest, InitialHoldsBlockLabel1) {

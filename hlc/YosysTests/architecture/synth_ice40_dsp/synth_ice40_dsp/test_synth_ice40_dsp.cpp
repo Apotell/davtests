@@ -30,7 +30,8 @@
 //   - 5.12: (* top *) belongs to each multiplier, (* keep *) to the declaration it precedes
 //   - 27.5: the generate region holds three generate ifs, on AREG, BREG and PREG
 // Not checked:
-//   - The module __test: which of its two definitions applies is not defined once it is defined twice
+//   - The module __test: each source file is a separate input to the original flow and carries its own __test;
+//     compiled together they define it twice, and no check depends on which definition is kept
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

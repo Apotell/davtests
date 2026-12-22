@@ -119,13 +119,6 @@ TEST_F(ProgramExternNonansiTest, InitialAssignsAToB) {
   EXPECT_EQ(hldb::getActual<hldb::Net>(assign->getRhs()), hldb::findByName<hldb::Net>("a", def->getNets()));
 }
 
-TEST_F(ProgramExternNonansiTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 25: program test (a, b);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 25, 9), nullptr)
-      << "test at line 25";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -44,13 +44,6 @@ TEST_F(EmptyVTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(EmptyVTest, ReportsNoWarning) {
-  GTEST_SKIP() << "Known HLC defect: HLC reports PaInvalidAstNodeLocation, an internal check of its parse tree without "
-                  "a position, for an empty file, which is legal (Sec A.1.2)";
-  // An empty file has nothing to diagnose.
-  EXPECT_EQ(m_session->getEventListener()->getStats().m_warnings, 0);
-}
-
 TEST_F(EmptyVTest, DesignHasNoModule) {
   EXPECT_TRUE((m_design->getAllModules() == nullptr) || m_design->getAllModules()->empty());
 }

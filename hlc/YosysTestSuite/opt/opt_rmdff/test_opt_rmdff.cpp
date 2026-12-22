@@ -26,7 +26,8 @@
 //   - remove0 (line 2): its three ordered-as-written named parameter overrides (23.10.2.2)
 //   - (* init = ... *) wire Q1, Q4, Q29: the attribute belongs to the net declaration it precedes (5.12)
 // Not checked:
-//   - The ports and parameters of the cells, which are defined in a separate file of the test suite
+//   - The ports and parameters of the cells: they belong to the internal cell library of a synthesis tool,
+//     which this test does not compile
 //
 // Source under test (line numbers match the .v file):
 //    1  module opt_rmdff_test (input C, input D, input E, output [29:0] Q);

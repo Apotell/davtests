@@ -86,6 +86,24 @@ class ProgramTaskFunctionTest : public Test {
     return (program == nullptr) ? nullptr : hldb::findByName<hldb::Task>("wait_cycles", program->getTaskFuncs());
   }
 
+  // Whether the reference ref resolves to the argument 'name' of subroutine (Sec 13.3): its io declaration,
+  // or the variable that holds the argument, declared in that subroutine.
+  static ::testing::AssertionResult refersToArgument(const hldb::Any *ref, std::string_view name,
+                                                     const hldb::Any *subroutine) {
+    const hldb::Any *const actual = hldb::getActual(ref);
+    if (actual == nullptr) return ::testing::AssertionFailure() << "'" << name << "' is not resolved";
+    if ((actual->getAnyType() != hldb::AnyType::IODecl) && (actual->getAnyType() != hldb::AnyType::Variable)) {
+      return ::testing::AssertionFailure() << "'" << name << "' does not resolve to an argument";
+    }
+    if (actual->getName() != name) {
+      return ::testing::AssertionFailure() << "'" << name << "' resolves to '" << actual->getName() << "'";
+    }
+    if (actual->getParent() != subroutine) {
+      return ::testing::AssertionFailure() << "'" << name << "' does not resolve to an argument of the subroutine";
+    }
+    return ::testing::AssertionSuccess();
+  }
+
   // The initial procedures of the program, in source order.
   template <typename T> static std::vector<const hldb::Initial *> getInitials(const T *scope) {
     std::vector<const hldb::Initial *> initials;
@@ -105,19 +123,6 @@ TEST_F(ProgramTaskFunctionTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramTaskFunctionTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramTaskFunctionTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 9), nullptr)
-      << "test at line 23";
-}
-
 TEST_F(ProgramTaskFunctionTest, FunctionAddReturnsASum) {
   const hldb::Function *const add = getAdd();
   ASSERT_NE(add, nullptr) << "function 'add' not found";
@@ -135,12 +140,8 @@ TEST_F(ProgramTaskFunctionTest, FunctionAddReturnsASum) {
   EXPECT_EQ(sum->getOpType(), vpiAddOp);
   ASSERT_NE(sum->getOperands(), nullptr);
   ASSERT_EQ(sum->getOperands()->size(), 2u);
-  EXPECT_NE(hldb::getActual<hldb::Variable>(sum->getOperands()->at(0)), nullptr);
-  EXPECT_EQ(hldb::getActual<hldb::Variable>(sum->getOperands()->at(0)),
-            hldb::findByName<hldb::Variable>("a", add->getVariables()));
-  EXPECT_NE(hldb::getActual<hldb::Variable>(sum->getOperands()->at(1)), nullptr);
-  EXPECT_EQ(hldb::getActual<hldb::Variable>(sum->getOperands()->at(1)),
-            hldb::findByName<hldb::Variable>("b", add->getVariables()));
+  EXPECT_TRUE(refersToArgument(sum->getOperands()->at(0), "a", add));
+  EXPECT_TRUE(refersToArgument(sum->getOperands()->at(1), "b", add));
 }
 
 TEST_F(ProgramTaskFunctionTest, TaskWaitCyclesRepeatsADelay) {
@@ -153,9 +154,7 @@ TEST_F(ProgramTaskFunctionTest, TaskWaitCyclesRepeatsADelay) {
   EXPECT_EQ(task->getIODecls()->at(0)->getDirection(), vpiInput);
   const hldb::Repeat *const loop = task->getStmt<hldb::Repeat>();
   ASSERT_NE(loop, nullptr) << "wait_cycles shall hold a repeat loop";
-  EXPECT_NE(hldb::getActual<hldb::Variable>(loop->getCondition()), nullptr);
-  EXPECT_EQ(hldb::getActual<hldb::Variable>(loop->getCondition()),
-            hldb::findByName<hldb::Variable>("n", task->getVariables()));
+  EXPECT_TRUE(refersToArgument(loop->getCondition(), "n", task));
   EXPECT_NE(loop->getStmt<hldb::DelayControl>(), nullptr) << "the loop body is #1";
 }
 
@@ -189,6 +188,7 @@ TEST_F(ProgramTaskFunctionTest, InitialCallsTheTaskThenTheFunction) {
   ASSERT_EQ(block->getStmts()->size(), 2u);
   const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(block->getStmts()->at(0));
   ASSERT_NE(call, nullptr) << "wait_cycles(2) shall be a task call";
+  ASSERT_NE(getWaitCycles(), nullptr) << "task 'wait_cycles' not found";
   EXPECT_EQ(call->getTaskFunc(), getWaitCycles());
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 1u);
@@ -201,6 +201,7 @@ TEST_F(ProgramTaskFunctionTest, InitialCallsTheTaskThenTheFunction) {
   ASSERT_EQ(display->getArguments()->size(), 2u);
   const hldb::FuncCall *const sum = display->getArguments()->at(1)->getHighConn<hldb::FuncCall>();
   ASSERT_NE(sum, nullptr) << "add(1, 2) shall be a function call";
+  ASSERT_NE(getAdd(), nullptr) << "function 'add' not found";
   EXPECT_EQ(sum->getTaskFunc(), getAdd());
   ASSERT_NE(sum->getArguments(), nullptr);
   EXPECT_EQ(sum->getArguments()->size(), 2u);

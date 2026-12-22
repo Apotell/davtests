@@ -37,8 +37,10 @@
 #include <hldb/design.h>
 #include <hldb/function.h>
 #include <hldb/interface_typespec.h>
+#include <hldb/io_decl.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
@@ -92,6 +94,15 @@ TEST_F(ClassMemberTest42Test, ConstructorDeclaresItsArguments) {
   ASSERT_NE(ts, nullptr) << "vif shall have an interface type";
   EXPECT_TRUE(ts->getVirtual());
   EXPECT_EQ(ts->getDefName(), std::string_view("time_if"));
+
+  // An argument declared without a direction, with no earlier argument to inherit one from, is an input
+  // (Sec 13.4, Sec 13.3).
+  ASSERT_NE(ctor->getIODecls(), nullptr);
+  for (std::string_view name : {"name", "vif"}) {
+    const hldb::IODecl *const io = hldb::findByName<hldb::IODecl>(name, ctor->getIODecls());
+    ASSERT_NE(io, nullptr) << "argument '" << name << "' of new not found";
+    EXPECT_EQ(io->getDirection(), vpiInput) << name;
+  }
 }
 
 }  // namespace hlc

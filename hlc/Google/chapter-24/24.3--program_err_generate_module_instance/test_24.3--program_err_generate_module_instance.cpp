@@ -55,13 +55,6 @@ TEST_F(ProgramErrGenerateModuleInstanceTest, ReportsModuleInstanceInProgramGener
   EXPECT_GT(stats.m_errors + stats.m_syntaxes, 0) << "the source shall be rejected";
 }
 
-TEST_F(ProgramErrGenerateModuleInstanceTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 27: program test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 27, 9), nullptr)
-      << "test at line 27";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// An instance of an undefined module, connected by name (IEEE 1800-2023 Sec 23.3.2):
+// An instance of a module defined in another file, connected by name (IEEE 1800-2023 Sec 23.3.2):
 //
 //   `default_nettype none
 //   module top;
@@ -23,9 +23,8 @@
 //     reg [4:0] _a;
 //     assign a = _a[3:0];                 // line 14
 //
-// An instance shall name a module, interface, program or checker that is defined (Sec 23.3.2); the
-// definition is in a separate file of the test suite, not compiled with this test.
-// - UnsupportedTypespec for Example at line 8.
+// The definition is in relong/gen_struct.sv, compiled with this test: module names are global (Sec 3.13),
+// so the instance resolves to that definition (Sec 23.3.2).
 // Every name is declared, so `default_nettype none causes no error (Sec 22.8).
 //
 // Source: tests/Zachjs/relong/gen_struct_tb.v
@@ -39,6 +38,7 @@
 #include <hldb/cont_assign.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
 #include <hldb/part_select.h>
@@ -46,7 +46,6 @@
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/typespec.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -89,12 +88,6 @@ class GenStructTbVTest : public Test {
   }
 };
 
-TEST_F(GenStructTbVTest, ReportsUnsupportedTypespec) {
-  // line 8: Example dut(
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("Example"), 8, 5), nullptr)
-      << "Example at line 8";
-}
-
 TEST_F(GenStructTbVTest, DeclarationsOfTop) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
@@ -109,9 +102,10 @@ TEST_F(GenStructTbVTest, InstanceDut) {
   ASSERT_NE(top, nullptr);
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("dut", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'dut' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "the type of 'dut' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("Example"));
+  ASSERT_NE(type->getModule(), nullptr) << "Example";
+  EXPECT_EQ(type->getModule()->getDefName(), std::string_view("Example"));
   ASSERT_NE(instance->getArguments(), nullptr);
   ASSERT_EQ(instance->getArguments()->size(), 2u);
   {

@@ -88,19 +88,6 @@ TEST_F(ProgramGenerateLoopTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramGenerateLoopTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramGenerateLoopTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 9), nullptr)
-      << "test at line 23";
-}
-
 TEST_F(ProgramGenerateLoopTest, ValsIsAnUnpackedArrayOfInt) {
   const hldb::Variable *const vals = getVals();
   ASSERT_NE(vals, nullptr) << "variable 'vals' not found";
@@ -126,7 +113,9 @@ TEST_F(ProgramGenerateLoopTest, ValsRangeIsZeroToThree) {
   const hldb::Constant *const left = range->getLeftExpr<hldb::Constant>();
   ASSERT_NE(left, nullptr) << "[4] shall have the left bound 0";
   EXPECT_EQ(left->getDecompile(), std::string_view("0"));
-  ASSERT_NE(range->getRightExpr(), nullptr) << "[4] shall have the right bound 3";
+  const hldb::Constant *const right = range->getRightExpr<hldb::Constant>();
+  ASSERT_NE(right, nullptr) << "[4] shall have the right bound 3";
+  EXPECT_EQ(right->getDecompile(), std::string_view("3"));
 }
 
 TEST_F(ProgramGenerateLoopTest, LoopDeclaresGenvarI) {

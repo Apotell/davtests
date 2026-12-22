@@ -49,13 +49,6 @@ TEST_F(ProgramErrModuleInstanceTest, ReportsSyntaxErrorOnModuleInstance) {
   EXPECT_NE(findEvent(EventType::PaSyntaxError, 28, 2), nullptr) << "syntax error at line 28";
 }
 
-TEST_F(ProgramErrModuleInstanceTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 27: program test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 27, 9), nullptr)
-      << "test at line 27";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

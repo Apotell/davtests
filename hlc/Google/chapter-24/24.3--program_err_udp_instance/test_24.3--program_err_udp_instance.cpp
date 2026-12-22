@@ -53,13 +53,6 @@ TEST_F(ProgramErrUdpInstanceTest, ReportsSyntaxErrorOnUdpInstance) {
   EXPECT_NE(findEvent(EventType::PaSyntaxError, 32, 2), nullptr) << "syntax error at line 32";
 }
 
-TEST_F(ProgramErrUdpInstanceTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 31: program test (input logic a, output wire y);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 31, 9), nullptr)
-      << "test at line 31";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

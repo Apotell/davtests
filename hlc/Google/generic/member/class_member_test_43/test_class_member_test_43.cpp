@@ -29,7 +29,8 @@
 // name no type.
 // - CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
 // - CompUndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
-// implicit net is never created for these uses (Sec 6.10). M, N and K are such names.
+// implicit net is never created for these uses (Sec 6.10). K, in the range of b, is such a name. M and N, the
+// overrides of the undeclared baz, could name types or values, so no particular report is checked for them.
 // - CompUndefinedMember: this.name shall name a property or method of the class (Sec 8.11).
 //
 // Source: tests/Google/generic/member/class_member_test_43.sv
@@ -42,8 +43,10 @@
 #include <hldb/design.h>
 #include <hldb/function.h>
 #include <hldb/interface_typespec.h>
+#include <hldb/io_decl.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
@@ -82,8 +85,6 @@ TEST_F(ClassMemberTest43Test, ReportsCompUndefinedInterface) {
 
 TEST_F(ClassMemberTest43Test, ReportsCompUndefinedVariable) {
   // line 9: baz#(M,N)::foo bar, bit [K:0] b);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("M"), 9, 10), nullptr) << "M at line 9";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("N"), 9, 12), nullptr) << "N at line 9";
   EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("K"), 9, 30), nullptr) << "K at line 9";
 }
 
@@ -121,6 +122,15 @@ TEST_F(ClassMemberTest43Test, ConstructorDeclaresItsArguments) {
   ASSERT_NE(ts, nullptr) << "vif shall have an interface type";
   EXPECT_TRUE(ts->getVirtual());
   EXPECT_EQ(ts->getDefName(), std::string_view("time_if"));
+
+  // An argument declared without a direction, with no earlier argument to inherit one from, is an input
+  // (Sec 13.4, Sec 13.3).
+  ASSERT_NE(ctor->getIODecls(), nullptr);
+  for (std::string_view name : {"name", "vif", "bar", "b"}) {
+    const hldb::IODecl *const io = hldb::findByName<hldb::IODecl>(name, ctor->getIODecls());
+    ASSERT_NE(io, nullptr) << "argument '" << name << "' of new not found";
+    EXPECT_EQ(io->getDirection(), vpiInput) << name;
+  }
 }
 
 }  // namespace hlc

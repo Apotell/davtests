@@ -80,13 +80,6 @@ TEST_F(ProgramNestedInModuleTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramNestedInModuleTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 25: program p1;   line 28: program p2;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p1"), 25, 11), nullptr) << "p1 at line 25";
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p2"), 28, 11), nullptr) << "p2 at line 28";
-}
-
 TEST_F(ProgramNestedInModuleTest, ModuleHasTwoNestedPrograms) {
   const hldb::Module *const module = getModule();
   ASSERT_NE(module, nullptr) << "module 'test' not found";
