@@ -159,6 +159,9 @@ int main(int argc, char **argv) {
 }
 ```
 
+The `main()` is required: nothing links `gtest_main`, so a file without it compiles but fails to
+link. Copying only the fixture and the tests out of another file is how it goes missing.
+
 `m_session`, `m_unit` and `m_design` are static members inherited from `Test`. The session is
 the only entry point into hlc: diagnostics come from `m_session->getEventListener()`.
 
@@ -268,6 +271,15 @@ Depending on the construct under test, also check properties like `getScalared()
 
 - **Test class naming.** Test class names must be suffixed with `Test`
   (e.g. `class InterfaceIdentifiersTest : public Test`).
+## Before handing a new test file over
+
+Check that it is complete:
+
+- the Apache 2.0 header (below);
+- the fixture of Step 4, with the `.hlc` file it compiles next to the test;
+- `int main(int argc, char **argv)` calling `testing::InitGoogleTest` and `RUN_ALL_TESTS()`, last in
+  the file, outside `namespace hlc` -- no library supplies one;
+- a file name that does not collide with another `test_*.cpp` (see above).
 
 ## License header
 

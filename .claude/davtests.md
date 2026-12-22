@@ -23,12 +23,19 @@ davtests/
 - GTest sourced from `third_party/googletest` submodule (`add_subdirectory` with `EXCLUDE_FROM_ALL`).
 - `find_package(HLC REQUIRED HINTS "${BUILD_DIR}")` — scoped hint, does not mutate `CMAKE_PREFIX_PATH`.
 - `file(GLOB_RECURSE ... CONFIGURE_DEPENDS "hlc/test_*.cpp")` — finds test sources at any nesting depth.
-- Each test source builds into one executable linked against:
-  - `hlc::hlc` (transitively brings in all HLC deps)
-  - `GTest::gtest`, `GTest::gmock`, `GTest::gtest_main`
-  - `Threads::Threads`
-  - `dl` on Linux only
-- The `Test` fixture's implementation is not compiled here -- it is part of the installed hlc libraries (`hlc::hlc`); only `hlc/Tests/Test.h` is included.
+- Each test source builds into one executable linked against `davtests_common` only, which is
+  `hlc::hlc_test` (the shared test library: hlc, the `Test` fixture and `GTest::gtest`).
+- **No `gtest_main` is linked.** Every `test_*.cpp` must define its own `main()`, as the last thing
+  in the file, outside `namespace hlc`:
+  ```cpp
+  int main(int argc, char **argv) {
+    testing::InitGoogleTest(&argc, argv);
+    return RUN_ALL_TESTS();
+  }
+  ```
+  A file without it compiles but fails to link (unresolved `main`). Check for it before handing a
+  new test file over.
+- The `Test` fixture's implementation is not compiled here -- it is part of the installed `hlc::hlc_test`; only `hlc/Tests/Test.h` is included.
 
 ## Updating the build symlink
 
