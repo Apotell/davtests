@@ -17,31 +17,28 @@
 // Tests for tests/YosysTests/backends/write_firrtl_error
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: four definitions of top, one of them with inout ports assigned in procedures.
+// What to check: a module top with inout ports assigned in procedures.
 // Source under test: tests/YosysTests/backends/common.v (58 lines),
-// tests/YosysTests/backends/write_firrtl_error/top.v (52 lines),
-// tests/YosysTests/backends/write_firrtl_error/top1.v (52 lines),
-// tests/YosysTests/backends/write_firrtl_error/top2.v (52 lines),
-// tests/YosysTests/backends/write_firrtl_error/top3.v (27 lines); the lines checked are quoted with each test.
+// tests/YosysTests/backends/write_firrtl_error/top2.v (52 lines); the lines checked are quoted with each test.
+// (top.v, top1.v and top3.v in the same directory are alternative definitions of top, each a separate input to
+// the original flow, and are not compiled.)
 // Checked:
-//   - 3.13: top1.v, top2.v and top3.v line 1, 'module top' -- top is also defined in top.v:
-//     CompMultiplyDefinedDesignUnit
+//   - 23.2.2.1, 23.2.2.3: the ports of top; q_a and q_b are inout nets
 //   - 23.2.2.3, 10.4: top2.v line 6, 'inout reg [7:0] q_a, q_b' -- an inout port declared without a port kind is a
 //     net, so the procedural assignments to q_a and q_b (lines 12-13, 26, 30, 44, 48) are illegal: IllegalWireLhs,
 //     at q_a and q_b
 //   - common.v: the checker modules assert_equal, assert_dff, assert_tri, assert_Z, assert_comb take inputs and
 //     hold one always procedure
-// Not checked:
-//   - The contents of top: its definitions differ, and which one applies is not defined once it is defined more
-//     than once
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
+#include <hldb/net.h>
 #include <hldb/port.h>
 #include <hldb/process_stmt.h>
 #include <hldb/ref_instance.h>
@@ -70,10 +67,33 @@ class YosysTestsWriteFirrtlErrorTest : public Test {
   }
 };
 
-// 3.13: top1.v, top2.v and top3.v line 1, 'module top' -- top is also defined in top.v.
-TEST_F(YosysTestsWriteFirrtlErrorTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
-      << "3.13: the module top is defined more than once";
+// 23.2.2.1: top2.v lines 1-7, 'module top ( input [7:0] data_a, data_b, input [6:1] addr_a, addr_b,
+// input we_a, we_b, re_a, re_b, clka, clkb, inout reg [7:0] q_a, q_b );'
+TEST_F(YosysTestsWriteFirrtlErrorTest, TopPorts) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  struct Expected {
+    std::string_view m_name;
+    int32_t m_direction;
+  };
+  const Expected expected[] = {
+      {"data_a", vpiInput}, {"data_b", vpiInput}, {"addr_a", vpiInput}, {"addr_b", vpiInput},
+      {"we_a", vpiInput},   {"we_b", vpiInput},   {"re_a", vpiInput},   {"re_b", vpiInput},
+      {"clka", vpiInput},   {"clkb", vpiInput},   {"q_a", vpiInout},    {"q_b", vpiInout},
+  };
+  ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: top has no port";
+  ASSERT_EQ(module->getPorts()->size(), 12u) << "23.2.2: top has 12 ports";
+  for (size_t i = 0; i < 12u; ++i) {
+    const hldb::Port *const port = module->getPorts()->at(i);
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " of top";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2.1: the direction of " << expected[i].m_name;
+  }
+  // 23.2.2.3: an inout port declared without a port kind is a net.
+  for (std::string_view name : {"q_a", "q_b"}) {
+    const hldb::Net *const net = hldb::findByName<hldb::Net>(name, module->getNets());
+    ASSERT_NE(net, nullptr) << "23.2.2.3: " << name << " is a net";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 8u) << "6.9.1: " << name << " is 8 bits wide";
+  }
 }
 
 // 23.2.2.3, 10.4: top2.v line 6, 'inout reg [7:0] q_a, q_b' -- with the port kind omitted, an inout port

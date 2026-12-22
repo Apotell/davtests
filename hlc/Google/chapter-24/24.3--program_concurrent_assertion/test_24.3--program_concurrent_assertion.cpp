@@ -77,19 +77,6 @@ TEST_F(ProgramConcurrentAssertionTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramConcurrentAssertionTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramConcurrentAssertionTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program test (input logic clk, input logic req, input logic gnt);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 9), nullptr)
-      << "test at line 23";
-}
-
 TEST_F(ProgramConcurrentAssertionTest, PropertyIsClockedOnPosedgeClk) {
   const hldb::Program *const program = getProgram();
   ASSERT_NE(program, nullptr) << "program 'test' not found";
@@ -156,6 +143,7 @@ TEST_F(ProgramConcurrentAssertionTest, AssertionInstantiatesTheProperty) {
   ASSERT_NE(spec, nullptr);
   const hldb::PropertyInst *const inst = spec->getPropertyExpr<hldb::PropertyInst>();
   ASSERT_NE(inst, nullptr) << "assert property (p_req_gnt) shall instantiate the named property";
+  ASSERT_NE(getPropertyDecl(), nullptr) << "property 'p_req_gnt' not found";
   EXPECT_EQ(inst->getPropertyDecl(), getPropertyDecl());
 }
 

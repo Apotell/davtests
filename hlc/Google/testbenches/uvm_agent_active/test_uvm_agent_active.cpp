@@ -90,10 +90,10 @@ class UvmAgentActiveTest : public Test {
 };
 
 TEST_F(UvmAgentActiveTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "HLC reports errors inside the UVM library compiled with this source, and an illegal assignment to "
-                  "data at line 213, which is legal: a nonblocking assignment may target a class property (IEEE "
-                  "1800-2023 Sec 10.4.2 forbids it only for automatic variables and elements of dynamically sized "
-                  "arrays). Fix pending.";
+  GTEST_SKIP() << "HLC reports errors inside the UVM library compiled with this source, none in the testbench "
+                  "itself: calls written without empty parentheses (\"Empty parentheses required\", see IEEE 1800-2023 "
+                  "Sec 13.5.5), accesses to the non-static member m_sequencer, and references it leaves unbound. "
+                  "Fix pending.";
 
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);

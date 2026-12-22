@@ -126,9 +126,9 @@ TEST_F(DriveStrengthTest, DriveStrengths) {
   // line 67:  assign (weak1, weak0) we1su0 = 1'b1;
   expectAssign(67, "we1su0", vpiWeakDrive, vpiWeakDrive);
   // line 74:  assign (highz1, strong0) hz1su0 = 1'b1;
-  expectAssign(74, "hz1su0", vpiHighZ, vpiStrongDrive);
+  expectAssign(74, "hz1su0", vpiHiZ, vpiStrongDrive);
   // line 109: assign (strong1, highz0) su1hz0 = 1'b0;
-  expectAssign(109, "su1hz0", vpiStrongDrive, vpiHighZ);
+  expectAssign(109, "su1hz0", vpiStrongDrive, vpiHiZ);
 }
 
 TEST_F(DriveStrengthTest, BugFixBlockIsCompiled) {

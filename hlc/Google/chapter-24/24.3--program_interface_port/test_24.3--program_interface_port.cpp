@@ -80,19 +80,6 @@ TEST_F(ProgramInterfacePortTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramInterfacePortTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramInterfacePortTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 27: program test (interface device_ifc);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 27, 9), nullptr)
-      << "test at line 27";
-}
-
 TEST_F(ProgramInterfacePortTest, DeviceIfcIsAGenericInterfacePort) {
   const hldb::Program *const program = getProgram();
   ASSERT_NE(program, nullptr) << "program 'test' not found";
@@ -116,6 +103,7 @@ TEST_F(ProgramInterfacePortTest, InstanceConnectsTheInterfaceInstance) {
   ASSERT_NE(b, nullptr) << "interface instance 'b' not found";
   const hldb::InterfaceTypespec *const bType = hldb::getTypespec<hldb::InterfaceTypespec>(b);
   ASSERT_NE(bType, nullptr);
+  ASSERT_NE(getBusIf(), nullptr) << "interface 'bus_if' not found";
   EXPECT_EQ(bType->getInterface(), getBusIf());
 
   const hldb::RefInstance *const t = hldb::findByName<hldb::RefInstance>("t", top->getRefInstances());

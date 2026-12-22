@@ -72,6 +72,24 @@ class ProgramLifetimeAutomaticTest : public Test {
     const hldb::Program *const program = getProgram();
     return (program == nullptr) ? nullptr : hldb::findByName<hldb::Function>("twice", program->getTaskFuncs());
   }
+
+  // Whether the reference ref resolves to the argument 'name' of subroutine (Sec 13.3): its io declaration,
+  // or the variable that holds the argument, declared in that subroutine.
+  static ::testing::AssertionResult refersToArgument(const hldb::Any *ref, std::string_view name,
+                                                     const hldb::Any *subroutine) {
+    const hldb::Any *const actual = hldb::getActual(ref);
+    if (actual == nullptr) return ::testing::AssertionFailure() << "'" << name << "' is not resolved";
+    if ((actual->getAnyType() != hldb::AnyType::IODecl) && (actual->getAnyType() != hldb::AnyType::Variable)) {
+      return ::testing::AssertionFailure() << "'" << name << "' does not resolve to an argument";
+    }
+    if (actual->getName() != name) {
+      return ::testing::AssertionFailure() << "'" << name << "' resolves to '" << actual->getName() << "'";
+    }
+    if (actual->getParent() != subroutine) {
+      return ::testing::AssertionFailure() << "'" << name << "' does not resolve to an argument of the subroutine";
+    }
+    return ::testing::AssertionSuccess();
+  }
 };
 
 TEST_F(ProgramLifetimeAutomaticTest, CompilesWithoutErrors) {
@@ -79,19 +97,6 @@ TEST_F(ProgramLifetimeAutomaticTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
-}
-
-TEST_F(ProgramLifetimeAutomaticTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramLifetimeAutomaticTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program automatic test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 19), nullptr)
-      << "test at line 23";
 }
 
 TEST_F(ProgramLifetimeAutomaticTest, ProgramIsAutomatic) {
@@ -132,8 +137,8 @@ TEST_F(ProgramLifetimeAutomaticTest, FunctionBody) {
   ASSERT_NE(body, nullptr);
   ASSERT_NE(body->getStmts(), nullptr);
   ASSERT_EQ(body->getStmts()->size(), 2u);
-  const hldb::Variable *const x = hldb::findByName<hldb::Variable>("x", twice->getVariables());
   const hldb::Variable *const y = hldb::findByName<hldb::Variable>("y", twice->getVariables());
+  ASSERT_NE(y, nullptr) << "variable 'y' not found";
 
   // y = 2 * x;
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(body->getStmts()->at(0));
@@ -147,7 +152,7 @@ TEST_F(ProgramLifetimeAutomaticTest, FunctionBody) {
   const hldb::Constant *const two = any_cast<hldb::Constant>(product->getOperands()->at(0));
   ASSERT_NE(two, nullptr);
   EXPECT_EQ(two->getDecompile(), std::string_view("2"));
-  EXPECT_EQ(hldb::getActual<hldb::Variable>(product->getOperands()->at(1)), x);
+  EXPECT_TRUE(refersToArgument(product->getOperands()->at(1), "x", twice));
 
   // return y;
   const hldb::ReturnStmt *const ret = any_cast<hldb::ReturnStmt>(body->getStmts()->at(1));
@@ -170,6 +175,7 @@ TEST_F(ProgramLifetimeAutomaticTest, InitialDisplaysTwiceOfThree) {
   ASSERT_NE(arg, nullptr);
   const hldb::FuncCall *const call = arg->getHighConn<hldb::FuncCall>();
   ASSERT_NE(call, nullptr) << "twice(3) shall be a function call";
+  ASSERT_NE(getTwice(), nullptr) << "function 'twice' not found";
   EXPECT_EQ(call->getTaskFunc(), getTwice());
   ASSERT_NE(call->getArguments(), nullptr);
   ASSERT_EQ(call->getArguments()->size(), 1u);

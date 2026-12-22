@@ -20,8 +20,9 @@
 // What to check: a memory techmap: escaped module names, and a generator module that instantiates itself under a
 // generate condition. Source under test: tests/YosysTestSuite/techmap/mem_simple_4x1_map.v (152 lines); the lines
 // checked are quoted with each test. Checked:
-//   - 'MEM4X1 _TECHMAP_REPLACE_ (...);' (line 141) names a cell of the target library, defined nowhere in the
-//     compilation, which is an error (23.3.2): UnsupportedTypespec, at MEM4X1
+//   - 'MEM4X1 _TECHMAP_REPLACE_ (...);' (line 141) names the cell of the target library, defined in
+//     mem_simple_4x1_cells.v, which is compiled with this file; MEM4X1 is instantiated, so it is not a
+//     top-level module (23.3.1)
 //   - The modules \$mem and \$__mem_4x1_generator are defined, named without the backslash (5.6.1)
 //   - $mem is instantiated nowhere, so it is a top-level module; the generator is instantiated in $mem (23.3.1)
 //   - The parameters and ports of both modules; RD_DATA is declared 'output reg', a variable (23.2.2.3)
@@ -29,7 +30,6 @@
 //   - The self-instantiation of the generator, which is legal under a generate condition (27.5): it needs
 //     elaboration
 
-#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -54,10 +54,12 @@ class YosysTestSuiteMemSimple4x1MapVTest : public Test {
   }
 };
 
-// 23.3.2: line 141, 'MEM4X1 _TECHMAP_REPLACE_ (...);' -- MEM4X1 is not defined in this compilation.
-TEST_F(YosysTestSuiteMemSimple4x1MapVTest, ReportsUnsupportedTypespec) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("MEM4X1"), 141, 5), nullptr)
-      << "23.3.2: the module MEM4X1 instantiated at line 141 is not defined";
+// 23.3.1: line 141, 'MEM4X1 _TECHMAP_REPLACE_ (...);' -- MEM4X1 (mem_simple_4x1_cells.v) is instantiated in
+// the generator, so it is not a top-level module.
+TEST_F(YosysTestSuiteMemSimple4x1MapVTest, Mem4x1IsInstantiatedInTheGenerator) {
+  const hldb::Module *const cell = getModule("MEM4X1");
+  ASSERT_NE(cell, nullptr) << "module 'MEM4X1' not found";
+  EXPECT_FALSE(isTopLevel(cell)) << "23.3.1: MEM4X1 is instantiated in $__mem_4x1_generator";
 }
 
 // 5.6.1: line 2, 'module \$mem', and line 97, 'module \$__mem_4x1_generator' -- escaped names.

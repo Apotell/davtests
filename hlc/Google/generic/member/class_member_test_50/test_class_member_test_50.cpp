@@ -24,8 +24,8 @@
 //
 // The source shall be rejected:
 // - CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
-// - CompUndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
-// implicit net is never created for these uses (Sec 6.10). J, K and the value N of the override .N(N) are such names.
+// J, K and the value N of .N(N), the parameter overrides of undeclared interfaces, could name types or values, so
+// no particular report is checked for them.
 //
 // Source: tests/Google/generic/member/class_member_test_50.sv
 
@@ -69,14 +69,6 @@ TEST_F(ClassMemberTest50Test, ReportsCompUndefinedInterface) {
       << "foo_if at line 8";
   EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("disinterface"), 9, 9), nullptr)
       << "disinterface at line 9";
-}
-
-TEST_F(ClassMemberTest50Test, ReportsCompUndefinedVariable) {
-  // line 8: virtual interface foo_if #(J,K) bar_if, baz_if;
-  // line 9: virtual disinterface#(.N(N)).some_mod_port blinterface;
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("J"), 8, 28), nullptr) << "J at line 8";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("K"), 8, 30), nullptr) << "K at line 8";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("N"), 9, 26), nullptr) << "N at line 9";
 }
 
 TEST_F(ClassMemberTest50Test, PropertiesHaveVirtualInterfaceTypes) {

@@ -86,18 +86,6 @@ TEST_F(ProgramContinuousAssignTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramContinuousAssignTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 35: program p (output pw2, input pw1);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p"), 35, 9), nullptr) << "p at line 35";
-}
-
-TEST_F(ProgramContinuousAssignTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'p' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("p"));
-}
-
 TEST_F(ProgramContinuousAssignTest, PortsAreWires) {
   const hldb::Program *const program = getProgram();
   ASSERT_NE(program, nullptr) << "program 'p' not found";

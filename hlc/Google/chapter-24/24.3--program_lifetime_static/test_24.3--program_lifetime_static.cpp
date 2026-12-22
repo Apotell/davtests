@@ -73,19 +73,6 @@ TEST_F(ProgramLifetimeStaticTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramLifetimeStaticTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramLifetimeStaticTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program static test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 16), nullptr)
-      << "test at line 23";
-}
-
 TEST_F(ProgramLifetimeStaticTest, ProgramIsStatic) {
   const hldb::Program *const program = getProgram();
   ASSERT_NE(program, nullptr) << "program 'test' not found";

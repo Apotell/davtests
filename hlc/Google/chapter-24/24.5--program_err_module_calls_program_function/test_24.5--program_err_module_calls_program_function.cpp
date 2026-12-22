@@ -84,12 +84,6 @@ TEST_F(ProgramErrModuleCallsProgramFunctionTest, ReportsModuleCallingProgramFunc
   EXPECT_GT(stats.m_errors + stats.m_syntaxes, 0) << "the source shall be rejected";
 }
 
-TEST_F(ProgramErrModuleCallsProgramFunctionTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 25: program p;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p"), 25, 11), nullptr) << "p at line 25";
-}
-
 TEST_F(ProgramErrModuleCallsProgramFunctionTest, CallTargetsTheProgramFunction) {
   // The call the error is about: p.value() in module top names the function value of program p.
   const hldb::Module *const module = getTop();
@@ -104,7 +98,9 @@ TEST_F(ProgramErrModuleCallsProgramFunctionTest, CallTargetsTheProgramFunction) 
   ASSERT_EQ(display->getArguments()->size(), 2u);
   const hldb::TFCall *const call = display->getArguments()->at(1)->getHighConn<hldb::TFCall>();
   ASSERT_NE(call, nullptr) << "the second argument shall be a call";
-  EXPECT_EQ(call->getTaskFunc(), hldb::findByName<hldb::Function>("value", p->getTaskFuncs()));
+  const hldb::Function *const value = hldb::findByName<hldb::Function>("value", p->getTaskFuncs());
+  ASSERT_NE(value, nullptr) << "function 'value' not found";
+  EXPECT_EQ(call->getTaskFunc(), value);
 }
 
 }  // namespace hlc

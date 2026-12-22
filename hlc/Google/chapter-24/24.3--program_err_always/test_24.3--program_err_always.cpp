@@ -47,13 +47,6 @@ TEST_F(ProgramErrAlwaysTest, ReportsSyntaxErrorOnAlways) {
   EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 2), nullptr) << "syntax error at line 26";
 }
 
-TEST_F(ProgramErrAlwaysTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 24: program test (input logic clk);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 24, 9), nullptr)
-      << "test at line 24";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

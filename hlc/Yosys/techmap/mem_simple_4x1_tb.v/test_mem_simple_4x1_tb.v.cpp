@@ -17,15 +17,13 @@
 // Tests for tests/Yosys/techmap/mem_simple_4x1_tb.v
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: a testbench of a module not defined in this compilation, connected by position.
+// What to check: a testbench of module uut, connected by position. The definition of uut
+// (mem_simple_4x1_uut.v, 'module uut (clk, rst, out, counter);') is compiled with this file.
 // Checked:
-//   - 'uut uut (clk, rst, out, counter);' (line 7) names a module that is defined nowhere in the compilation,
-//     which is an error (23.3.2): UnsupportedTypespec, at uut
+//   - 'uut uut (clk, rst, out, counter);' (line 7) is an instance of module uut (23.3.2)
 //   - clk and rst are variables, out and counter nets, with their widths (6.5)
-//   - The four connections by position of uut, in order (23.3.2.1)
+//   - The four connections by position of uut bind, in order, to the ports of uut (23.3.2.1)
 //   - Three initial procedures and one always procedure (9.2)
-// Not checked:
-//   - The ports of uut, which is defined in a separate file of the test suite, not compiled here
 //
 // Source under test (line numbers match the .v file):
 //    1  module tb;
@@ -58,18 +56,18 @@
 //   28
 //   29  endmodule
 
-#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
+#include <hldb/port.h>
 #include <hldb/process_stmt.h>
 #include <hldb/ref_instance.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 
 namespace hlc {
@@ -84,12 +82,6 @@ class YosysMemSimple4x1TbVTest : public Test {
     return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
   }
 };
-
-// 23.3.2: line 7, 'uut uut (clk, rst, out, counter);' -- uut is not defined in this compilation.
-TEST_F(YosysMemSimple4x1TbVTest, ReportsUnsupportedTypespec) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("uut"), 7, 1), nullptr)
-      << "23.3.2: the module uut instantiated at line 7 is not defined";
-}
 
 // 6.5: lines 3-5, 'reg clk, rst; wire [7:0] out; wire [4:0] counter;'
 TEST_F(YosysMemSimple4x1TbVTest, Declarations) {
@@ -123,18 +115,28 @@ TEST_F(YosysMemSimple4x1TbVTest, Declarations) {
   }
 }
 
-// 23.3.2.1: line 7, 'uut uut (clk, rst, out, counter);' -- connected by position; with no definition the
-// port names are unknown.
+// 23.3.2.1: line 7, 'uut uut (clk, rst, out, counter);' -- connected by position to the ports of uut,
+// 'module uut (clk, rst, out, counter);'.
 TEST_F(YosysMemSimple4x1TbVTest, InstanceUut) {
   const hldb::Module *const module = getModule("tb");
   ASSERT_NE(module, nullptr) << "module 'tb' not found";
+  const hldb::Module *const definition = getModule("uut");
+  ASSERT_NE(definition, nullptr) << "module 'uut' not found";
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("uut", module->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'uut' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
-  ASSERT_NE(type, nullptr) << "the type of 'uut' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("uut")) << "23.3.2: the instance uut is an instance of uut";
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+  ASSERT_NE(type, nullptr) << "23.3.2: the instance uut shall be an instance of a module";
+  EXPECT_EQ(type->getDefName(), std::string_view("uut"));
+  EXPECT_EQ(type->getModule(), definition) << "23.3.2: the instance uut is an instance of module uut";
   ASSERT_NE(instance->getArguments(), nullptr);
   ASSERT_EQ(instance->getArguments()->size(), 4u) << "23.3.2.1: four connections by position";
+  ASSERT_NE(definition->getPorts(), nullptr);
+  ASSERT_EQ(definition->getPorts()->size(), 4u);
+  for (size_t i = 0; i < 4; ++i) {
+    EXPECT_EQ(hldb::getActual<hldb::Port>(instance->getArguments()->at(i)->getLowConn()),
+              definition->getPorts()->at(i))
+        << "23.3.2.1: position " << i << " binds to port " << i << " of uut";
+  }
   const hldb::Variable *const clk = hldb::findByName<hldb::Variable>("clk", module->getVariables());
   ASSERT_NE(clk, nullptr);
   EXPECT_EQ(hldb::getActual<hldb::Variable>(instance->getArguments()->at(0)->getHighConn()), clk)

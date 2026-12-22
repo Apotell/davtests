@@ -23,7 +23,7 @@
 // Checked:
 //   - The file compiles without errors: out of f3_test and f5_test is a net (a port declared without a data type
 //     is a net of the default net type, 23.2.2.3) and a net may be driven by several continuous assignments (6.5);
-//     only a variable may not (10.3.2)
+//     only a variable may not (also 6.5)
 //   - The nine modules f1_test to f9_test are defined
 //   - f3_test (lines 55-61): out is a wire driven by the two continuous assignments of lines 59-60
 //   - f5_test (lines 68-78): the parameters p1 = 10 and p2 = 5, and the four continuous assignments to out
@@ -70,11 +70,11 @@ class YosysTestParse2synthtransVTest : public Test {
   }
 };
 
-// 6.5, 10.3.2: the file is legal; a net may be driven by several continuous assignments.
+// 6.5: the file is legal; a net may be driven by several continuous assignments.
 TEST_F(YosysTestParse2synthtransVTest, CompilesWithoutErrors) {
   GTEST_SKIP() << "Known HLC defect, false positive: HLC reports MultipleContAssign on the net out of f3_test (line "
                   "59) and of f5_test (lines 74-77), although a net may be driven by several continuous assignments "
-                  "(Sec 6.5); only a variable may not (Sec 10.3.2). Fix pending.";
+                  "(Sec 6.5); only a variable may not (also Sec 6.5). Fix pending.";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);

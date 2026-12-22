@@ -26,15 +26,14 @@
 //                `ifdef / `ifndef / `elsif / `else ladders     // lines 27-135
 //              end
 //
-// - PpUndefUnkownMacro (warning): the first `undef RESULT runs before RESULT is defined; Sec 22.5.2
-//   allows a warning for it. Later includes undefine a defined RESULT, so only one is reported.
+// - The first `undef RESULT runs before RESULT is defined; Sec 22.5.2 allows (does not require) a
+//   warning for it, so none is checked.
 // - The five $display(`RESULT) print 1, 0, 0, 1, 0: INCLUDED is defined by the first include and
 //   undefined again at line 21.
 // - Every ladder selects exactly one GOOD and no BAD: 12 GOOD expansions in all.
 //
 // Source: tests/Zachjs/lex/cond.sv
 
-#include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -83,19 +82,6 @@ class CondSvTest : public Test {
     return arguments;
   }
 };
-
-TEST_F(CondSvTest, ReportsPpUndefUnkownMacro) {
-  // cond.vh line 1: `undef RESULT
-  EXPECT_NE(findEvent(EventType::PpUndefUnkownMacro, std::string_view("RESULT"), 1, 8), nullptr) << "RESULT at line 1";
-}
-
-TEST_F(CondSvTest, UndefNotesTheIncludes) {
-  const Event *const event = findEvent(EventType::PpUndefUnkownMacro, std::string_view("RESULT"), 1, 8);
-  ASSERT_NE(event, nullptr);
-  ASSERT_EQ(event->getNotes().size(), 1u);
-  // In file included from cond.sv:15
-  EXPECT_EQ(event->getNotes()[0].m_line, 15u);
-}
 
 TEST_F(CondSvTest, CompilesWithoutErrors) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();

@@ -19,19 +19,16 @@
 //
 // What to check: small designs and their testbenches, each file its own compilation unit (-fileunit, 3.12.1).
 // Source under test: tests/YosysSmall/*.v; the lines checked are quoted with each test.
+// dspmac_16_40_tb.v is not compiled: the module it tests (dspmac_16_40) and the file it includes (constants.vams)
+// are not part of the test suite.
 // Checked:
-//   - cic5_tb.v, dspmac_16_40_tb.v and pwm256_tb.v each define module tb; definition names are global across
-//     compilation units and shall not be defined twice (3.13): CompMultiplyDefinedDesignUnit, at tb (line 6 of
-//     dspmac_16_40_tb.v and of pwm256_tb.v)
-//   - dspmac_16_40_tb.v: '`include "constants.vams"' (line 4) names a file that is not part of the test suite
-//     (22.4): PpCannotOpenIncludeFile, at constants.vams
-//   - dspmac_16_40_tb.v: 'dspmac_16_40 dut(...);' (line 19) names a module defined nowhere (23.3.2):
-//     UnsupportedTypespec, at dspmac_16_40
+//   - cic5_tb.v and pwm256_tb.v each define module tb; definition names are global across compilation units and
+//     shall not be defined twice (3.13): CompMultiplyDefinedDesignUnit, at tb (pwm256_tb.v line 6)
 //   - The modules cic5, crc32, latch, pwm256 and tb are defined; dout of latch is a variable, din and gate nets;
 //     the ports of crc32 in list order
 // Not checked:
-//   - SignedUnsignedPortConn on the signed actuals of dut: dspmac_16_40 is not defined, so it has no ports whose
-//     signedness could differ (a false positive)
+//   - Which of the two definitions of tb is kept: each testbench is a separate simulation input, and no check
+//     depends on it
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -58,22 +55,10 @@ class YosysSmallTest : public Test {
   }
 };
 
-// 3.13: dspmac_16_40_tb.v line 6 and pwm256_tb.v line 6, 'module tb' -- cic5_tb.v defines tb first.
+// 3.13: pwm256_tb.v line 6, 'module tb' -- cic5_tb.v (line 8) defines tb first.
 TEST_F(YosysSmallTest, ReportsCompMultiplyDefinedDesignUnit) {
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("tb"), 6, 1), nullptr)
       << "3.13: the module tb is defined again";
-}
-
-// 22.4: dspmac_16_40_tb.v line 4, '`include "constants.vams"' -- not in the test suite.
-TEST_F(YosysSmallTest, ReportsPpCannotOpenIncludeFile) {
-  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("constants.vams"), 4, 1), nullptr)
-      << "22.4: the included file constants.vams does not exist";
-}
-
-// 23.3.2: dspmac_16_40_tb.v line 19, 'dspmac_16_40 dut(...);' -- dspmac_16_40 is defined nowhere.
-TEST_F(YosysSmallTest, ReportsUnsupportedTypespec) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dspmac_16_40"), 19, 1), nullptr)
-      << "23.3.2: the module dspmac_16_40 instantiated at line 19 is not defined";
 }
 
 // 23.2: one module per file.

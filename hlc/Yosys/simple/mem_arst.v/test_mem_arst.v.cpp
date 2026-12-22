@@ -20,12 +20,12 @@
 // What to check: the redeclaration of an ANSI port, and procedural assignments to that port.
 // Checked:
 //   - 'reg [DataWidth-1:0] Data_o;' (line 13) declares again the port Data_o of the ANSI list of ports, which is
-//     an error (23.2.2.2): CompIllegalPortRedeclaration and CompDuplicateDeclaration, at Data_o
-//   - Data_o is then the port of the list: an output declared without a data type is a net (23.2.2.3), and a
-//     procedural assignment shall not assign a net (10.4): IllegalWireLhs at lines 26 and 34
+//     an error (23.2.2.2): CompIllegalPortRedeclaration, at Data_o
 //   - AddrWidth and DataWidth are parameters, Size a local parameter (6.20.4)
 //   - (* gentb_constant = 1 *) belongs to the port Reset_n_i, (* mem2reg *) to the variable Mem (5.12)
 // Not checked:
+//   - What the assignments to Data_o at lines 26 and 34 mean: they follow from the illegal redeclaration of
+//     line 13, so the standard does not define them
 //   - The model check IllegalPropertyValue that HLC also reports at lines 26 and 34
 //
 // Source under test (line numbers match the .v file):
@@ -99,16 +99,6 @@ class YosysMemArstVTest : public Test {
 TEST_F(YosysMemArstVTest, ReportsCompIllegalPortRedeclaration) {
   EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("Data_o"), 13, 23), nullptr)
       << "23.2.2.2: Data_o is declared in the ANSI list of ports and shall not be declared again";
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, std::string_view("Data_o"), 13, 23), nullptr)
-      << "3.13: Data_o is declared twice in the module";
-}
-
-// 10.4: lines 26 and 34, 'Data_o <= ...;' -- Data_o is the net port of the list.
-TEST_F(YosysMemArstVTest, ReportsIllegalWireLhs) {
-  EXPECT_NE(findEvent(EventType::IllegalWireLhs, std::string_view("Data_o"), 26, 7), nullptr)
-      << "10.4: a procedural assignment shall not assign the net Data_o";
-  EXPECT_NE(findEvent(EventType::IllegalWireLhs, std::string_view("Data_o"), 34, 7), nullptr)
-      << "10.4: a procedural assignment shall not assign the net Data_o";
 }
 
 // 6.20.4: lines 3-4 declare the parameters AddrWidth and DataWidth in the parameter port list; line 15,

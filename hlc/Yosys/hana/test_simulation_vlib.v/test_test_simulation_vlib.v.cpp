@@ -17,15 +17,13 @@
 // Tests for tests/Yosys/hana/test_simulation_vlib.v
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: instances of cells that are not defined in this compilation, connected by name.
+// What to check: instances of library cells, connected by name. The cells (BUF, DIV1, AND2, MUX2, FF,
+// VCC) are defined in hana_vlib.v, which is compiled with this file.
 // Checked:
-//   - Each of the 17 instances names a module that is defined nowhere in the compilation, which is an error
-//     (23.3.2): UnsupportedTypespec, at the cell name
-//   - synth_DIV (line 11): its type names DIV1, and its four named connections bind to the nets of f1_test
+//   - synth_DIV (line 11): an instance of module DIV1 (23.3.2); its four named connections bind to the ports
+//     of DIV1 with those names (23.3.2.2) and to the nets of f1_test
 //   - synth_AND (line 38): '.in({synth_net_0, synth_net_1})' connects a concatenation of two nets (11.4.12)
-//   - f2_test (lines 38-63): each instance names its cell
-// Not checked:
-//   - The ports of the cells, which are defined in a separate file of the test suite, not compiled here
+//   - f2_test (lines 38-63): each instance is an instance of the module defining its cell (23.3.2)
 //
 // Source under test (line numbers match the .v file):
 //    1  // test_simulation_mod_1_xx.v
@@ -94,18 +92,18 @@
 //   64  endmodule
 //   65
 
-#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
 #include <hldb/operation.h>
+#include <hldb/port.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/vpi_user.h>
 
 namespace hlc {
@@ -130,53 +128,18 @@ class YosysTestSimulationVlibVTest : public Test {
   }
 };
 
-// 23.3.2: an instance names a module that is defined; none of the cells is defined in this compilation.
-TEST_F(YosysTestSimulationVlibVTest, ReportsUnsupportedTypespec) {
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("BUF"), 9, 1), nullptr)
-      << "23.3.2: the cell BUF instantiated at line 9 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("DIV1"), 11, 1), nullptr)
-      << "23.3.2: the cell DIV1 instantiated at line 11 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("AND2"), 38, 1), nullptr)
-      << "23.3.2: the cell AND2 instantiated at line 38 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("AND2"), 40, 1), nullptr)
-      << "23.3.2: the cell AND2 instantiated at line 40 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("AND2"), 42, 1), nullptr)
-      << "23.3.2: the cell AND2 instantiated at line 42 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("AND2"), 44, 1), nullptr)
-      << "23.3.2: the cell AND2 instantiated at line 44 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("BUF"), 46, 1), nullptr)
-      << "23.3.2: the cell BUF instantiated at line 46 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("BUF"), 47, 1), nullptr)
-      << "23.3.2: the cell BUF instantiated at line 47 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("BUF"), 49, 1), nullptr)
-      << "23.3.2: the cell BUF instantiated at line 49 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("BUF"), 51, 1), nullptr)
-      << "23.3.2: the cell BUF instantiated at line 51 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("MUX2"), 52, 1), nullptr)
-      << "23.3.2: the cell MUX2 instantiated at line 52 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("MUX2"), 54, 1), nullptr)
-      << "23.3.2: the cell MUX2 instantiated at line 54 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("FF"), 57, 1), nullptr)
-      << "23.3.2: the cell FF instantiated at line 57 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("VCC"), 58, 1), nullptr)
-      << "23.3.2: the cell VCC instantiated at line 58 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("VCC"), 60, 1), nullptr)
-      << "23.3.2: the cell VCC instantiated at line 60 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("VCC"), 61, 1), nullptr)
-      << "23.3.2: the cell VCC instantiated at line 61 is not defined";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("VCC"), 63, 1), nullptr)
-      << "23.3.2: the cell VCC instantiated at line 63 is not defined";
-}
-
 // 23.3.2.2: line 11, 'DIV1 synth_DIV(.in1(in1), .in2(in2), .rem(synth_net_0), .out(synth_net_1));'
 TEST_F(YosysTestSimulationVlibVTest, InstanceSynthDiv) {
   const hldb::Module *const module = getModule("f1_test");
   ASSERT_NE(module, nullptr) << "module 'f1_test' not found";
+  const hldb::Module *const div1 = getModule("DIV1");
+  ASSERT_NE(div1, nullptr) << "module 'DIV1' not found";
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("synth_DIV", module->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'synth_DIV' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
-  ASSERT_NE(type, nullptr) << "the type of synth_DIV is not resolved, since DIV1 is not defined";
-  EXPECT_EQ(type->getName(), std::string_view("DIV1")) << "23.3.2: synth_DIV is an instance of DIV1";
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+  ASSERT_NE(type, nullptr) << "23.3.2: synth_DIV shall be an instance of a module";
+  EXPECT_EQ(type->getDefName(), std::string_view("DIV1"));
+  EXPECT_EQ(type->getModule(), div1) << "23.3.2: synth_DIV is an instance of DIV1";
   ASSERT_NE(instance->getArguments(), nullptr);
   ASSERT_EQ(instance->getArguments()->size(), 4u) << "23.3.2.2: four connections by name";
   for (const std::pair<std::string_view, std::string_view> &expected :
@@ -186,6 +149,10 @@ TEST_F(YosysTestSimulationVlibVTest, InstanceSynthDiv) {
         {"out", "synth_net_1"}}) {
     const hldb::NamedArgument *const argument = getArgument(instance, expected.first);
     ASSERT_NE(argument, nullptr) << "." << expected.first << " not connected";
+    const hldb::Port *const port = hldb::findByName<hldb::Port>(expected.first, div1->getPorts());
+    ASSERT_NE(port, nullptr) << "port '" << expected.first << "' of DIV1 not found";
+    EXPECT_EQ(hldb::getActual<hldb::Port>(argument->getLowConn()), port)
+        << "23.3.2.2: ." << expected.first << " binds to the port " << expected.first << " of DIV1";
     const hldb::Net *const net = hldb::findByName<hldb::Net>(expected.second, module->getNets());
     ASSERT_NE(net, nullptr) << "net '" << expected.second << "' not found";
     EXPECT_EQ(hldb::getActual<hldb::Net>(argument->getHighConn()), net)
@@ -214,7 +181,7 @@ TEST_F(YosysTestSimulationVlibVTest, ConcatenationConnection) {
   EXPECT_EQ(hldb::getActual<hldb::Net>(concat->getOperands()->at(1)), net1) << "operand 1 is synth_net_1";
 }
 
-// 23.3.2: lines 38-63, each instance of f2_test names its cell.
+// 23.3.2: lines 38-63, each instance of f2_test is an instance of the module defining its cell.
 TEST_F(YosysTestSimulationVlibVTest, AllInstancesOfF2) {
   const hldb::Module *const module = getModule("f2_test");
   ASSERT_NE(module, nullptr) << "module 'f2_test' not found";
@@ -230,9 +197,12 @@ TEST_F(YosysTestSimulationVlibVTest, AllInstancesOfF2) {
   for (const Expected &e : expected) {
     const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>(e.m_name, module->getRefInstances());
     ASSERT_NE(instance, nullptr) << "instance '" << e.m_name << "' not found";
-    const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
-    ASSERT_NE(type, nullptr) << e.m_name;
-    EXPECT_EQ(type->getName(), e.m_cell) << "23.3.2: " << e.m_name << " is an instance of " << e.m_cell;
+    const hldb::Module *const cell = getModule(e.m_cell);
+    ASSERT_NE(cell, nullptr) << "module '" << e.m_cell << "' not found";
+    const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+    ASSERT_NE(type, nullptr) << "23.3.2: " << e.m_name << " shall be an instance of a module";
+    EXPECT_EQ(type->getDefName(), e.m_cell) << e.m_name;
+    EXPECT_EQ(type->getModule(), cell) << "23.3.2: " << e.m_name << " is an instance of " << e.m_cell;
   }
 }
 

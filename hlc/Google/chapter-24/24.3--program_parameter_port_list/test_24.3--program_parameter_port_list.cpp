@@ -71,6 +71,26 @@ class ProgramParameterPortListTest : public Test {
     const hldb::Module *const module = getTop();
     return (module == nullptr) ? nullptr : hldb::findByName<hldb::RefInstance>(name, module->getRefInstances());
   }
+
+  // The program test as declared, with its default parameter values: the one program named test that
+  // is not the program the instance t is bound to, since that one carries the override W = 8. Null when
+  // there is no such program, or more than one.
+  static const hldb::Program *getDeclaredProgram() {
+    const hldb::Program *specialized = nullptr;
+    if (const hldb::RefInstance *const t = getInstance("t")) {
+      if (const hldb::ProgramTypespec *const ts = hldb::getTypespec<hldb::ProgramTypespec>(t)) {
+        specialized = ts->getProgram();
+      }
+    }
+    if (m_design->getAllPrograms() == nullptr) return nullptr;
+    std::vector<const hldb::Program *> candidates;
+    for (const hldb::Program *const program : *m_design->getAllPrograms()) {
+      if ((program->getDefName() == std::string_view("test")) && (program != specialized)) {
+        candidates.emplace_back(program);
+      }
+    }
+    return (candidates.size() == 1u) ? candidates.front() : nullptr;
+  }
 };
 
 TEST_F(ProgramParameterPortListTest, CompilesWithoutErrors) {
@@ -80,22 +100,9 @@ TEST_F(ProgramParameterPortListTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramParameterPortListTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramParameterPortListTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program test #(parameter int W = 4) (input logic [W-1:0] d);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 9), nullptr)
-      << "test at line 23";
-}
-
 TEST_F(ProgramParameterPortListTest, DefaultOfWIsFour) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
+  const hldb::Program *const program = getDeclaredProgram();
+  ASSERT_NE(program, nullptr) << "program 'test' as declared (apart from the one instance t is bound to) not found";
   const hldb::Parameter *const W = hldb::findByName<hldb::Parameter>("W", program->getParameters());
   ASSERT_NE(W, nullptr) << "parameter 'W' not found";
   EXPECT_FALSE(W->getLocalParam());

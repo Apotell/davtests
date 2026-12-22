@@ -14,24 +14,31 @@
  limitations under the License.
 */
 
-// An include of a file that cannot be found (IEEE 1800-2023 Sec 22.4):
+// An include written relative to the parent of the working directory (IEEE 1800-2023 Sec 22.4):
 //
-//   `include "ivltests/else3.v"  // line 22
+//   `include "ivltests/else3.v"  // line 22 of include1.v
 //
-// The test is compiled with -wd tests/Icarus/ivltests +incdir+., so "ivltests/else3.v" is looked up as
-// tests/Icarus/ivltests/ivltests/else3.v, which does not exist (the source was written for a run from tests/Icarus).
-// An include whose file cannot be found shall be reported:
-// - PpCannotOpenIncludeFile at the `include directive.
-// Nothing else is left in the source, so the design has no module.
+// else3.v holds:
+//   module ifdef1; reg error;
+//     `ifdef DOUBLE initial ... `else `ifdef NOCODE initial ... `else initial ... `endif `endif
+//     initial begin ... end
+//   endmodule
+//
+// The source was written for a run from tests/Icarus; the test is compiled with -wd tests/Icarus and
+// +incdir+., so "ivltests/..." is found through the include directory ".". The included text replaces the
+// directive (Sec 22.4), so the design holds module ifdef1. Neither DOUBLE nor NOCODE is defined, so only the
+// last `else branch is compiled (Sec 22.6): ifdef1 has two initial procedures.
 //
 // Source: tests/Icarus/ivltests/include1.v
 
-#include <hlc/Events/EventListener.h>
-#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/process_stmt.h>
+#include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
@@ -43,15 +50,23 @@ class Include1Test : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(Include1Test, ReportsPpCannotOpenIncludeFile) {
-  // line 22: `include "ivltests/else3.v"
-  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("ivltests/else3.v"), 22, 1), nullptr)
-      << "ivltests/else3.v at line 22";
+TEST_F(Include1Test, IncludedModuleIsCompiled) {
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("ifdef1", m_design->getAllModules());
+  ASSERT_NE(module, nullptr) << "module 'ifdef1' (from else3.v) not found";
+  const hldb::Variable *const error = hldb::findByName<hldb::Variable>("error", module->getVariables());
+  ASSERT_NE(error, nullptr) << "reg 'error' not found";
+  EXPECT_EQ(hldb::getBitWidth(error).value_or(0), 1u);
 }
 
-TEST_F(Include1Test, DesignHasNoModule) {
-  // The only content of the source is the include that cannot be read.
-  EXPECT_TRUE((m_design->getAllModules() == nullptr) || m_design->getAllModules()->empty());
+TEST_F(Include1Test, OnlyTheActiveBranchIsCompiled) {
+  // The `else branch of `ifdef NOCODE, plus the initial after the conditional.
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("ifdef1", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  ASSERT_NE(module->getProcesses(), nullptr);
+  EXPECT_EQ(module->getProcesses()->size(), 2u);
+  for (const hldb::Process *const process : *module->getProcesses()) {
+    EXPECT_EQ(process->getAnyType(), hldb::AnyType::Initial);
+  }
 }
 
 }  // namespace hlc

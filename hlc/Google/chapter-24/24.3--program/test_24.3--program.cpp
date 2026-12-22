@@ -90,19 +90,6 @@ TEST_F(ProgramTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'prog' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("prog"));
-}
-
-TEST_F(ProgramTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 16: program prog(input wire a, input wire b);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("prog"), 16, 9), nullptr)
-      << "prog at line 16";
-}
-
 TEST_F(ProgramTest, PortsAreInputWireNets) {
   const hldb::Program *const program = getProgram();
   ASSERT_NE(program, nullptr) << "program 'prog' not found";

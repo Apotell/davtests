@@ -17,25 +17,20 @@
 // Tests for tests/YosysTests/backends/write_firrtl_shift
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: two definitions of top, one with signed shifts, and a testbench.
+// What to check: a module top with signed shifts, and a testbench.
 // Source under test: tests/YosysTests/backends/common.v (58 lines),
 // tests/YosysTests/backends/write_firrtl_shift/top.v (21 lines),
-// tests/YosysTests/backends/write_firrtl_shift/top_clean.v (27 lines),
 // tests/YosysTests/backends/write_firrtl_shift/testbench.v (37 lines); the lines checked are quoted with each
-// test.
+// test. (top_clean.v in the same directory is an alternative definition of top and is not compiled.)
 // Checked:
-//   - 3.13: top_clean.v line 1, 'module top' -- top is also defined in top.v: CompMultiplyDefinedDesignUnit
-//   - 23.3.2.2: testbench.v, uut connects top by name: bit-selects of in and the nets out and carryout; the
+//   - 23.2.2.1: the ports of top, signed nets
+//   - 10.3: top.v lines 14-16 (BUG is not defined), three continuous assignments
+//   - 23.3.2.2: testbench.v, uut connects top by name: bit-selects of in and the nets out and carryout (23.3.3.8:
+//     the unsigned out and carryout may connect to the signed ports; the sign does not cross the hierarchy); the
 //     checkers are instances of assert_tri with .en(1'b1)
 //   - 6.7, 6.8: the declarations of testbench and the initializers of patt_out and patt_carry_out
-//   - 23.3.3.8: testbench.v lines 25-26, the unsigned out and carryout of testbench are connected to the ports A
-//     and cout of top, signed in its first definition (top.v lines 7-8); the sign does not cross the hierarchy,
-//     and HLC warns: SignedUnsignedPortConn, at out and carryout
 //   - common.v: the checker modules assert_equal, assert_dff, assert_tri, assert_Z, assert_comb take inputs and
 //     hold one always procedure
-// Not checked:
-//   - The contents of top: its definitions differ, and which one applies is not defined once it is defined more
-//     than once
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -78,19 +73,41 @@ class YosysTestsWriteFirrtlShiftTest : public Test {
   }
 };
 
-// 3.13: top_clean.v line 1, 'module top' -- top is also defined in top.v.
-TEST_F(YosysTestsWriteFirrtlShiftTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
-      << "3.13: the module top is defined more than once";
+// 23.2.2.1: top.v lines 1-10, 'module top ( input signed x, input signed y, input signed cin,
+// output signed A, output signed cout, output signed B,C );'
+TEST_F(YosysTestsWriteFirrtlShiftTest, TopPorts) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  struct Expected {
+    std::string_view m_name;
+    int32_t m_direction;
+  };
+  const Expected expected[] = {
+      {"x", vpiInput}, {"y", vpiInput}, {"cin", vpiInput}, {"A", vpiOutput},
+      {"cout", vpiOutput}, {"B", vpiOutput}, {"C", vpiOutput},
+  };
+  ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: top has no port";
+  ASSERT_EQ(module->getPorts()->size(), 7u) << "23.2.2: top has 7 ports";
+  for (size_t i = 0; i < 7u; ++i) {
+    const hldb::Port *const port = module->getPorts()->at(i);
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " of top";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2.1: the direction of " << expected[i].m_name;
+    // 23.2.2.1: a port declared without a net or variable type is a net of the default net type.
+    const hldb::Net *const net = hldb::findByName<hldb::Net>(expected[i].m_name, module->getNets());
+    ASSERT_NE(net, nullptr) << "23.2.2.1: " << expected[i].m_name << " is a net";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: " << expected[i].m_name << " is 1 bit wide";
+    EXPECT_TRUE(hldb::getSigned(hldb::getTypespec(net))) << "6.9.1: " << expected[i].m_name << " is signed";
+  }
 }
 
-// 23.3.3.8: testbench.v lines 25-26, '.A(out), .cout(carryout)' -- top.v lines 7-8, 'output signed A,',
-// 'output signed cout,' (the first definition of top).
-TEST_F(YosysTestsWriteFirrtlShiftTest, ReportsSignedUnsignedPortConn) {
-  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("out"), 25, 2), nullptr)
-      << "23.3.3.8: the unsigned out of testbench is connected to the signed port A of top";
-  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("carryout"), 26, 2), nullptr)
-      << "23.3.3.8: the unsigned carryout of testbench is connected to the signed port cout of top";
+// 10.3: top.v lines 14-16 (BUG is not defined), 'assign A = y >> x;', 'assign cout = y + A >>> y;',
+// 'assign {B,C} = {cout,A} << 1;'
+TEST_F(YosysTestsWriteFirrtlShiftTest, TopContinuousAssignments) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  ASSERT_NE(module->getContAssigns(), nullptr) << "10.3: top has no continuous assignment";
+  EXPECT_EQ(module->getContAssigns()->size(), 3u) << "10.3: top has three continuous assignments";
+  EXPECT_TRUE((module->getProcesses() == nullptr) || module->getProcesses()->empty()) << "9.2: top has no procedure";
 }
 
 // 23.3.2.2: testbench.v lines 21-27, 'top uut (.x(in[0]), .y(in[1]), .cin(in[2]), .A(out),
@@ -103,7 +120,7 @@ TEST_F(YosysTestsWriteFirrtlShiftTest, TestbenchUut) {
   const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "23.3.2: the type of 'uut' is not a module";
   EXPECT_EQ(type->getDefName(), std::string_view("top")) << "23.3.2: uut is an instance of top";
-  EXPECT_NE(type->getModule(), nullptr) << "23.3.2: the module top is defined";
+  EXPECT_EQ(type->getModule(), getModule("top")) << "23.3.2: uut binds to the definition of top";
   ASSERT_NE(instance->getArguments(), nullptr) << "23.3.2: uut has no connection";
   ASSERT_EQ(instance->getArguments()->size(), 5u) << "23.3.2.2: 5 connections by name";
   {

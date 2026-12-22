@@ -17,30 +17,26 @@
 // Tests for tests/YosysTests/backends/write_edif_error
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: four definitions of top and three of a black box bb, and a testbench.
+// What to check: a module top instantiating a black box bb, and a testbench.
 // Source under test: tests/YosysTests/backends/common.v (58 lines),
 // tests/YosysTests/backends/write_edif_error/top.v (41 lines),
-// tests/YosysTests/backends/write_edif_error/top2.v (52 lines),
-// tests/YosysTests/backends/write_edif_error/top3.v (44 lines),
-// tests/YosysTests/backends/write_edif_error/top4.v (46 lines),
 // tests/YosysTests/backends/write_edif_error/testbench.v (37 lines); the lines checked are quoted with each
-// test.
+// test. (top2.v, top3.v and top4.v in the same directory are alternative definitions of top and bb, each a
+// separate input to the original flow, and are not compiled.)
 // Checked:
-//   - 3.13: top2.v, top3.v and top4.v line 1, 'module top', and top3.v and top4.v line 36, '(* black_box *) module
-//     bb' -- top and bb are also defined in top.v: CompMultiplyDefinedDesignUnit
+//   - 23.2.2.1: the ports of top and bb; 5.12: bb carries the attribute black_box
+//   - 23.3.2: top.v line 29, 'bb ubb (cin,y,x,bb_out);' is an instance of bb
 //   - 23.3.2.2: testbench.v, uut connects top by name: bit-selects of in and the nets out and carryout
 //   - 6.7, 6.8: the declarations of testbench and the initializers of patt_out and patt_carry_out
 //   - common.v: the checker modules assert_equal, assert_dff, assert_tri, assert_Z, assert_comb take inputs and
 //     hold one always procedure
-// Not checked:
-//   - The contents of top and bb: their definitions differ, and which one applies is not defined once a module is
-//     defined more than once
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
+#include <hldb/attribute.h>
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
@@ -77,22 +73,70 @@ class YosysTestsWriteEdifErrorTest : public Test {
   }
 };
 
-// 3.13: top2.v, top3.v and top4.v line 1, 'module top', and top3.v and top4.v line 36, '(* black_box *) module bb' --
-// top and bb are also defined in top.v.
-TEST_F(YosysTestsWriteEdifErrorTest, ReportsCompMultiplyDefinedDesignUnit) {
+// 23.2.2.1: top.v lines 1-9, 'module top ( input x, input y, input cin, output reg A, output reg cout );'
+TEST_F(YosysTestsWriteEdifErrorTest, TopPorts) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
   struct Expected {
     std::string_view m_name;
-    uint32_t m_line;
-    uint16_t m_column;
+    int32_t m_direction;
   };
   const Expected expected[] = {
-      {"top", 1, 1},
-      {"bb", 36, 1},
+      {"x", vpiInput}, {"y", vpiInput}, {"cin", vpiInput}, {"A", vpiOutput}, {"cout", vpiOutput},
   };
-  for (const Expected &e : expected) {
-    EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, e.m_name, e.m_line, e.m_column), nullptr)
-        << "3.13: the module " << e.m_name << " is defined more than once (line " << e.m_line << ")";
+  ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: top has no port";
+  ASSERT_EQ(module->getPorts()->size(), 5u) << "23.2.2: top has 5 ports";
+  for (size_t i = 0; i < 5u; ++i) {
+    const hldb::Port *const port = module->getPorts()->at(i);
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " of top";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2.1: the direction of " << expected[i].m_name;
   }
+  // 23.2.2.1, 6.5: 'output reg' declares a variable port.
+  for (std::string_view name : {"A", "cout"}) {
+    EXPECT_NE(hldb::findByName<hldb::Variable>(name, module->getVariables()), nullptr)
+        << "6.5: " << name << " is a variable";
+  }
+  // 6.7: line 11, 'wire bb_out;'
+  EXPECT_NE(hldb::findByName<hldb::Net>("bb_out", module->getNets()), nullptr) << "6.7: bb_out is a net";
+}
+
+// 23.3.2: top.v line 29, 'bb ubb (cin,y,x,bb_out);'
+TEST_F(YosysTestsWriteEdifErrorTest, TopBlackBoxInstance) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("ubb", module->getRefInstances());
+  ASSERT_NE(instance, nullptr) << "23.3.2: instance 'ubb' not found";
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+  ASSERT_NE(type, nullptr) << "23.3.2: the type of 'ubb' is not a module";
+  EXPECT_EQ(type->getDefName(), std::string_view("bb")) << "23.3.2: ubb is an instance of bb";
+  EXPECT_EQ(type->getModule(), getModule("bb")) << "23.3.2: ubb binds to the definition of bb";
+  ASSERT_NE(instance->getArguments(), nullptr) << "23.3.2: ubb has no connection";
+  EXPECT_EQ(instance->getArguments()->size(), 4u) << "23.3.2.1: 4 connections by order";
+}
+
+// 23.2.2.3, 5.12: top.v lines 33-37, '(* black_box *) module bb(in1, in2, clk, out1); input in1; input in2;
+// input clk; output reg out1;'
+TEST_F(YosysTestsWriteEdifErrorTest, BlackBoxPorts) {
+  const hldb::Module *const module = getModule("bb");
+  ASSERT_NE(module, nullptr) << "23.2: module 'bb' not found";
+  struct Expected {
+    std::string_view m_name;
+    int32_t m_direction;
+  };
+  const Expected expected[] = {
+      {"in1", vpiInput}, {"in2", vpiInput}, {"clk", vpiInput}, {"out1", vpiOutput},
+  };
+  ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: bb has no port";
+  ASSERT_EQ(module->getPorts()->size(), 4u) << "23.2.2: bb has 4 ports";
+  for (size_t i = 0; i < 4u; ++i) {
+    const hldb::Port *const port = module->getPorts()->at(i);
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " of bb";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2.3: the direction of " << expected[i].m_name;
+  }
+  EXPECT_NE(hldb::findByName<hldb::Variable>("out1", module->getVariables()), nullptr)
+      << "6.5: 'output reg out1' declares a variable";
+  EXPECT_NE(hldb::findByName<hldb::Attribute>("black_box", module->getAttributes()), nullptr)
+      << "5.12: the attribute black_box is attached to the declaration of bb";
 }
 
 // 23.3.2.2: testbench.v lines 21-27, 'top uut (.x(in[0]), .y(in[1]), .cin(in[2]), .A(out),
@@ -105,7 +149,7 @@ TEST_F(YosysTestsWriteEdifErrorTest, TestbenchUut) {
   const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "23.3.2: the type of 'uut' is not a module";
   EXPECT_EQ(type->getDefName(), std::string_view("top")) << "23.3.2: uut is an instance of top";
-  EXPECT_NE(type->getModule(), nullptr) << "23.3.2: the module top is defined";
+  EXPECT_EQ(type->getModule(), getModule("top")) << "23.3.2: uut binds to the definition of top";
   ASSERT_NE(instance->getArguments(), nullptr) << "23.3.2: uut has no connection";
   ASSERT_EQ(instance->getArguments()->size(), 5u) << "23.3.2.2: 5 connections by name";
   {

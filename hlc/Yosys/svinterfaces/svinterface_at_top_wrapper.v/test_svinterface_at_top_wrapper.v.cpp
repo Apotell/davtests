@@ -21,6 +21,8 @@
 // Checked:
 //   - 'TopModule u_dut (...);' (line 19) names a module that is defined nowhere in the compilation, which is an
 //     error (23.3.2): UnsupportedTypespec, at TopModule
+//     (on purpose: no TopModule of the test suite has the ports named \interfaceInstanceAtTop.setting and so on;
+//     such names exist only in the netlist a synthesis tool writes for svinterface_at_top.sv)
 //   - The eleven ANSI ports, in list order, with their directions (23.2.2.2)
 //   - An ANSI input declared with a data type but no port kind is a net of the default net type; an output
 //     declared with an explicit data type is a variable (23.2.2.3)

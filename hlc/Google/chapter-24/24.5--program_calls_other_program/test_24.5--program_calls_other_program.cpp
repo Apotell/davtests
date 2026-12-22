@@ -85,13 +85,6 @@ TEST_F(ProgramCallsOtherProgramTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramCallsOtherProgramTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 24: program p1;   line 29: program p2;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p1"), 24, 11), nullptr) << "p1 at line 24";
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p2"), 29, 11), nullptr) << "p2 at line 29";
-}
-
 TEST_F(ProgramCallsOtherProgramTest, FunctionValueOfP1Returns3) {
   const hldb::Program *const p1 = getNested("p1");
   ASSERT_NE(p1, nullptr) << "program 'p1' shall be nested in module top";
@@ -117,8 +110,9 @@ TEST_F(ProgramCallsOtherProgramTest, P2CallsTheFunctionOfP1) {
   ASSERT_EQ(display->getArguments()->size(), 2u);
   const hldb::TFCall *const call = display->getArguments()->at(1)->getHighConn<hldb::TFCall>();
   ASSERT_NE(call, nullptr) << "the second argument shall be a call";
-  EXPECT_EQ(call->getTaskFunc(), hldb::findByName<hldb::Function>("value", p1->getTaskFuncs()))
-      << "p1.value() shall call the function value of program p1";
+  const hldb::Function *const value = hldb::findByName<hldb::Function>("value", p1->getTaskFuncs());
+  ASSERT_NE(value, nullptr) << "function 'value' not found";
+  EXPECT_EQ(call->getTaskFunc(), value) << "p1.value() shall call the function value of program p1";
 }
 
 }  // namespace hlc

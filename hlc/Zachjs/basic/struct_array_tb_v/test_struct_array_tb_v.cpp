@@ -14,15 +14,14 @@
  limitations under the License.
 */
 
-// An instance of an undefined module, connected by position (IEEE 1800-2023 Sec 23.3.2):
+// An instance of a module defined in another file, connected by position (IEEE 1800-2023 Sec 23.3.2):
 //
 //   module top;
 //     reg [56-1:0] in; reg [2:0] select; wire a; wire [3:0] b; wire [1:0] c;
 //     Unpacker unpacker(in, select, a, b, c);     // line 9
 //
-// An instance shall name a module, interface, program or checker that is defined (Sec 23.3.2); the
-// definition is in a separate file of the test suite, not compiled with this test.
-// - UnsupportedTypespec for Unpacker at line 9.
+// The definition is in basic/struct_array.sv, compiled with this test: module names are global (Sec 3.13),
+// so the instance resolves to that definition (Sec 23.3.2).
 //
 // Source: tests/Zachjs/basic/struct_array_tb.v
 
@@ -33,11 +32,11 @@
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -76,12 +75,6 @@ class StructArrayTbVTest : public Test {
   }
 };
 
-TEST_F(StructArrayTbVTest, ReportsUnsupportedTypespec) {
-  // line 9: Unpacker unpacker(in, select, a, b, c);
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("Unpacker"), 9, 5), nullptr)
-      << "Unpacker at line 9";
-}
-
 TEST_F(StructArrayTbVTest, DeclarationsOfTop) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr) << "module 'top' not found";
@@ -98,9 +91,10 @@ TEST_F(StructArrayTbVTest, InstanceUnpacker) {
   ASSERT_NE(top, nullptr);
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("unpacker", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'unpacker' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "the type of 'unpacker' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("Unpacker"));
+  ASSERT_NE(type->getModule(), nullptr) << "Unpacker";
+  EXPECT_EQ(type->getModule()->getDefName(), std::string_view("Unpacker"));
   ASSERT_NE(instance->getArguments(), nullptr);
   ASSERT_EQ(instance->getArguments()->size(), 5u);
   // Connection by position 0: in.

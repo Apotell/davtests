@@ -46,13 +46,6 @@ TEST_F(ProgramErrGatePrimitiveTest, ReportsSyntaxErrorOnGateInstance) {
   EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 2), nullptr) << "syntax error at line 25";
 }
 
-TEST_F(ProgramErrGatePrimitiveTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 24: program test (input logic a, input logic b, output wire y);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 24, 9), nullptr)
-      << "test at line 24";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

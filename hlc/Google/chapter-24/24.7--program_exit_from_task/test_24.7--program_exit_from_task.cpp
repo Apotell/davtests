@@ -74,19 +74,6 @@ TEST_F(ProgramExitFromTaskTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramExitFromTaskTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramExitFromTaskTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 23: program test;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 23, 9), nullptr)
-      << "test at line 23";
-}
-
 TEST_F(ProgramExitFromTaskTest, TaskStopAllCallsExit) {
   const hldb::Program *const program = getProgram();
   ASSERT_NE(program, nullptr) << "program 'test' not found";
@@ -105,7 +92,9 @@ TEST_F(ProgramExitFromTaskTest, InitialCallsStopAll) {
   ASSERT_EQ(initials.size(), 1u);
   const hldb::TaskCall *const call = initials[0]->getStmt<hldb::TaskCall>();
   ASSERT_NE(call, nullptr) << "initial shall call a task";
-  EXPECT_EQ(call->getTaskFunc(), hldb::findByName<hldb::Task>("stop_all", program->getTaskFuncs()));
+  const hldb::Task *const task = hldb::findByName<hldb::Task>("stop_all", program->getTaskFuncs());
+  ASSERT_NE(task, nullptr) << "task 'stop_all' not found";
+  EXPECT_EQ(call->getTaskFunc(), task);
 }
 
 }  // namespace hlc

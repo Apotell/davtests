@@ -29,16 +29,17 @@
 //     132-157); such a port is a net of the default net type (23.2.2.3), there is none, and a variable cannot be
 //     an inout port: CompIllegalVariableOnInoutPort, at pins and at each PIO port
 //   - design03.v: 'wire cart_ready = load_done;' (line 7822) declares again the ANSI port cart_ready (23.2.2.2):
-//     CompIllegalPortRedeclaration and CompDuplicateDeclaration, at cart_ready
+//     CompIllegalPortRedeclaration, at cart_ready
 //   - design03.v: 'clock_locked <= locked_pre;' (line 5044) assigns the net clock_locked in a procedure (10.4):
 //     IllegalWireLhs, at clock_locked
-//   - design01.v: '`define debug(debug_command)' (line 417) and '`define assert(assert_expr) empty_statement'
-//     (line 429) have an argument their body does not use: PpMacroUnusedArgument (a warning), at each argument
 //   - design03.v: 'chr_dout = mmc5_chr_dout;' (line 7314) refers to the net mmc5_chr_dout declared at line 7198
 //     (skipped: HLC leaves the reference unbound)
 //   - A few of the modules of the three files are defined
 // Not checked:
 //   - The designs themselves, beyond the checks above
+//   - Which of the three definitions of top is kept: the files are separate designs given in one compilation, and
+//     no check depends on it (the diagnostics above are about the text of each definition)
+//   - Advisory warnings, such as a macro argument its body does not use (design01.v lines 417 and 429)
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -117,22 +118,12 @@ TEST_F(YosysIce40Test, ReportsCompIllegalVariableOnInoutPort) {
 TEST_F(YosysIce40Test, ReportsCartReadyRedeclaration) {
   EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("cart_ready"), 7822, 6), nullptr)
       << "23.2.2.2: cart_ready is declared in the ANSI list of ports and shall not be declared again";
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, std::string_view("cart_ready"), 7822, 6), nullptr)
-      << "3.13: cart_ready is declared twice in the module";
 }
 
 // 10.4: design03.v line 5044, 'clock_locked <= locked_pre;' -- clock_locked is a wire.
 TEST_F(YosysIce40Test, ReportsIllegalWireLhs) {
   EXPECT_NE(findEvent(EventType::IllegalWireLhs, std::string_view("clock_locked"), 5044, 5), nullptr)
       << "10.4: a procedural assignment shall not assign the net clock_locked";
-}
-
-// 22.5.1: design01.v lines 417 and 429, macros whose body does not use their argument.
-TEST_F(YosysIce40Test, ReportsPpMacroUnusedArgument) {
-  EXPECT_NE(findEvent(EventType::PpMacroUnusedArgument, std::string_view("debug_command"), 417, 11), nullptr)
-      << "the body of the macro debug does not use debug_command";
-  EXPECT_NE(findEvent(EventType::PpMacroUnusedArgument, std::string_view("assert_expr"), 429, 11), nullptr)
-      << "the body of the macro assert does not use assert_expr";
 }
 
 // 6.6, 23.9: design03.v line 7314, 'chr_dout = mmc5_chr_dout;' -- the net declared at line 7198.

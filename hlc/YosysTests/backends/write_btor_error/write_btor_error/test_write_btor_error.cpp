@@ -17,20 +17,17 @@
 // Tests for tests/YosysTests/backends/write_btor_error
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: three definitions of top with a dual-port RAM, and a module top2.
+// What to check: two modules top and top2 with a dual-port RAM.
 // Source under test: tests/YosysTests/backends/common.v (58 lines),
-// tests/YosysTests/backends/write_btor_error/top.v (52 lines),
-// tests/YosysTests/backends/write_btor_error/top2.v (52 lines),
 // tests/YosysTests/backends/write_btor_error/top3.v (105 lines); the lines checked are quoted with each test.
+// (top.v and top2.v in the same directory are alternative definitions of top, each a separate input to the
+// original flow, and are not compiled.)
 // Checked:
-//   - 3.13: top2.v and top3.v line 1, 'module top' -- top is also defined in top.v: CompMultiplyDefinedDesignUnit
-//   - 23.2.2, 6.5: the ports of top2 (top3.v lines 54-60): data_a to clk are nets, q_a and q_b 8-bit variables
-//   - 9.2: top2 has an initial and two always procedures
+//   - 23.2.2: the ports of top (top3.v lines 1-7) and top2 (top3.v lines 54-60)
+//   - 6.5: in top2, data_a to clk are nets, q_a and q_b 8-bit variables
+//   - 9.2: top and top2 each have an initial and two always procedures
 //   - common.v: the checker modules assert_equal, assert_dff, assert_tri, assert_Z, assert_comb take inputs and
 //     hold one always procedure
-// Not checked:
-//   - The contents of top: its definitions differ, and which one applies is not defined once it is defined more
-//     than once
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -70,32 +67,30 @@ class YosysTestsWriteBtorErrorTest : public Test {
   }
 };
 
-// 3.13: top2.v and top3.v line 1, 'module top' -- top is also defined in top.v.
-TEST_F(YosysTestsWriteBtorErrorTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 1, 1), nullptr)
-      << "3.13: the module top is defined more than once";
-}
-
-// 23.2.2: top3.v lines 54-60, 'module top2 (input [7:0] data_a, data_b, input [6:1] addr_a, addr_b,
-// input we_a, we_b, re_a, re_b, clk, output reg [7:0] q_a, q_b);'
+// 23.2.2: top3.v lines 1-7, 'module top (...)' and lines 54-60, 'module top2 (input [7:0] data_a, data_b,
+// input [6:1] addr_a, addr_b, input we_a, we_b, re_a, re_b, clk, output reg [7:0] q_a, q_b);' -- both modules
+// have the same list of ports.
 TEST_F(YosysTestsWriteBtorErrorTest, Top2Ports) {
-  const hldb::Module *const module = getModule("top2");
-  ASSERT_NE(module, nullptr) << "module 'top2' not found";
-  struct Expected {
-    std::string_view m_name;
-    int32_t m_direction;
-  };
-  const Expected expected[] = {
-      {"data_a", vpiInput}, {"data_b", vpiInput}, {"addr_a", vpiInput}, {"addr_b", vpiInput},
-      {"we_a", vpiInput},   {"we_b", vpiInput},   {"re_a", vpiInput},   {"re_b", vpiInput},
-      {"clk", vpiInput},    {"q_a", vpiOutput},   {"q_b", vpiOutput},
-  };
-  ASSERT_NE(module->getPorts(), nullptr);
-  ASSERT_EQ(module->getPorts()->size(), 11u) << "23.2.2: 11 ports";
-  for (size_t i = 0; i < 11u; ++i) {
-    const hldb::Port *const port = module->getPorts()->at(i);
-    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " in the list of ports";
-    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2: the direction of " << expected[i].m_name;
+  for (std::string_view name : {"top", "top2"}) {
+    const hldb::Module *const module = getModule(name);
+    ASSERT_NE(module, nullptr) << "module '" << name << "' not found";
+    struct Expected {
+      std::string_view m_name;
+      int32_t m_direction;
+    };
+    const Expected expected[] = {
+        {"data_a", vpiInput}, {"data_b", vpiInput}, {"addr_a", vpiInput}, {"addr_b", vpiInput},
+        {"we_a", vpiInput},   {"we_b", vpiInput},   {"re_a", vpiInput},   {"re_b", vpiInput},
+        {"clk", vpiInput},    {"q_a", vpiOutput},   {"q_b", vpiOutput},
+    };
+    ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: " << name << " has no port";
+    ASSERT_EQ(module->getPorts()->size(), 11u) << "23.2.2: 11 ports in " << name;
+    for (size_t i = 0; i < 11u; ++i) {
+      const hldb::Port *const port = module->getPorts()->at(i);
+      EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " of " << name;
+      EXPECT_EQ(port->getDirection(), expected[i].m_direction)
+          << "23.2.2: the direction of " << expected[i].m_name << " in " << name;
+    }
   }
 }
 
@@ -146,7 +141,8 @@ TEST_F(YosysTestsWriteBtorErrorTest, Top2Declarations) {
   }
 }
 
-// 9.2.1, 9.2.2: top3.v lines 64-103, 'initial begin ... end' and two 'always @ (posedge clk)'.
+// 9.2.1, 9.2.2: top3.v lines 11-50 and 64-103, 'initial begin ... end' and two 'always @ (posedge clk)' in each
+// of top and top2.
 TEST_F(YosysTestsWriteBtorErrorTest, Top2Procedures) {
   struct Expected {
     std::string_view m_module;
@@ -154,6 +150,7 @@ TEST_F(YosysTestsWriteBtorErrorTest, Top2Procedures) {
     size_t m_always;
   };
   const Expected expected[] = {
+      {"top", 1, 2},
       {"top2", 1, 2},
   };
   for (const Expected &e : expected) {

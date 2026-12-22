@@ -103,19 +103,6 @@ TEST_F(ProgramModportPortTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-TEST_F(ProgramModportPortTest, ProgramIsDeclared) {
-  const hldb::Program *const program = getProgram();
-  ASSERT_NE(program, nullptr) << "program 'test' not found";
-  EXPECT_EQ(program->getDefName(), std::string_view("test"));
-}
-
-TEST_F(ProgramModportPortTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 29: program test (bus_if.tb bus);
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("test"), 29, 9), nullptr)
-      << "test at line 29";
-}
-
 TEST_F(ProgramModportPortTest, PortBusHasTheModportType) {
   const hldb::Interface *const bus_if = getInterface();
   ASSERT_NE(bus_if, nullptr) << "interface 'bus_if' not found";

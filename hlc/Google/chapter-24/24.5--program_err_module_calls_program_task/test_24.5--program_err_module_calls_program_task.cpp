@@ -82,12 +82,6 @@ TEST_F(ProgramErrModuleCallsProgramTaskTest, ReportsModuleCallingProgramTask) {
   EXPECT_GT(stats.m_errors + stats.m_syntaxes, 0) << "the source shall be rejected";
 }
 
-TEST_F(ProgramErrModuleCallsProgramTaskTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 25: program p;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p"), 25, 11), nullptr) << "p at line 25";
-}
-
 TEST_F(ProgramErrModuleCallsProgramTaskTest, CallTargetsTheProgramTask) {
   // The call the error is about: p.go() in module top names the task go of program p.
   const hldb::Module *const module = getTop();
@@ -98,7 +92,9 @@ TEST_F(ProgramErrModuleCallsProgramTaskTest, CallTargetsTheProgramTask) {
   ASSERT_EQ(initials.size(), 1u);
   const hldb::TFCall *const call = initials[0]->getStmt<hldb::TFCall>();
   ASSERT_NE(call, nullptr) << "initial shall call a task";
-  EXPECT_EQ(call->getTaskFunc(), hldb::findByName<hldb::Task>("go", p->getTaskFuncs()));
+  const hldb::Task *const go = hldb::findByName<hldb::Task>("go", p->getTaskFuncs());
+  ASSERT_NE(go, nullptr) << "task 'go' not found";
+  EXPECT_EQ(call->getTaskFunc(), go);
 }
 
 }  // namespace hlc

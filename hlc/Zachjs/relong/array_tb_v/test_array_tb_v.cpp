@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Parameterized instances of undefined modules (IEEE 1800-2023 Sec 23.3.2, Sec 23.10.2):
+// Parameterized instances of modules defined in another file (IEEE 1800-2023 Sec 23.3.2, Sec 23.10.2):
 //
 //   `default_nettype none
 //   module top;
@@ -23,9 +23,8 @@
 //     wire [7:0] result;
 //     ArrayOrReduction #(.SIZE(4), .WIDTH(8)) reduction(.inputs(arrayData), .result(result));  // line 19
 //
-// An instance shall name a module, interface, program or checker that is defined (Sec 23.3.2); the
-// definition is in a separate file of the test suite, not compiled with this test.
-// - UnsupportedTypespec for Array (line 9) and ArrayOrReduction (line 19).
+// The definition is in relong/array.sv, compiled with this test: module names are global (Sec 3.13),
+// so the instance resolves to that definition (Sec 23.3.2).
 //
 // Source: tests/Zachjs/relong/array_tb.v
 
@@ -37,12 +36,13 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
 #include <hldb/param_assign.h>
+#include <hldb/parameter.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -79,15 +79,24 @@ class ArrayTbVTest : public Test {
     }
     return nullptr;
   }
+  // The named override of parameter 'formal' on 'type': its lhs names (and binds to) the parameter of
+  // the module, and its rhs is the constant 'value'.
+  static void expectOverride(const hldb::ModuleTypespec *type, std::string_view formal, std::string_view value) {
+    const hldb::ParamAssign *found = nullptr;
+    for (const hldb::ParamAssign *const assign : *type->getParamAssigns()) {
+      const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
+      if ((lhs != nullptr) && (lhs->getName() == formal)) found = assign;
+    }
+    ASSERT_NE(found, nullptr) << "no override of " << formal;
+    EXPECT_TRUE(found->getConnByName()) << formal;
+    const hldb::Parameter *const parameter = hldb::getActual<hldb::Parameter>(found->getLhs());
+    ASSERT_NE(parameter, nullptr) << formal << " does not bind to a parameter";
+    EXPECT_EQ(parameter->getName(), formal);
+    const hldb::Constant *const rhs = found->getRhs<hldb::Constant>();
+    ASSERT_NE(rhs, nullptr) << formal;
+    EXPECT_EQ(rhs->getDecompile(), value) << formal;
+  }
 };
-
-TEST_F(ArrayTbVTest, ReportsUnsupportedTypespec) {
-  // line 9:  Array #(.ELEMENTS(4), .WIDTH(8)) arrayInstance(
-  // line 19: ArrayOrReduction #(.SIZE(4), .WIDTH(8)) reduction(
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("Array"), 9, 5), nullptr) << "Array at line 9";
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("ArrayOrReduction"), 19, 5), nullptr)
-      << "ArrayOrReduction at line 19";
-}
 
 TEST_F(ArrayTbVTest, DeclarationsOfTop) {
   const hldb::Module *const top = getTop();
@@ -108,9 +117,10 @@ TEST_F(ArrayTbVTest, InstanceArray) {
   const hldb::RefInstance *const instance =
       hldb::findByName<hldb::RefInstance>("arrayInstance", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'arrayInstance' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "the type of 'arrayInstance' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("Array"));
+  ASSERT_NE(type->getModule(), nullptr) << "Array";
+  EXPECT_EQ(type->getModule()->getDefName(), std::string_view("Array"));
   ASSERT_NE(instance->getArguments(), nullptr);
   EXPECT_EQ(instance->getArguments()->size(), 6u);
   {
@@ -175,9 +185,10 @@ TEST_F(ArrayTbVTest, InstanceReduction) {
   ASSERT_NE(top, nullptr);
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("reduction", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'reduction' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "the type of 'reduction' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("ArrayOrReduction"));
+  ASSERT_NE(type->getModule(), nullptr) << "ArrayOrReduction";
+  EXPECT_EQ(type->getModule()->getDefName(), std::string_view("ArrayOrReduction"));
   ASSERT_NE(instance->getArguments(), nullptr);
   EXPECT_EQ(instance->getArguments()->size(), 2u);
   {
@@ -201,64 +212,29 @@ TEST_F(ArrayTbVTest, InstanceReduction) {
 }
 
 TEST_F(ArrayTbVTest, ParameterOverrides) {
+  // Named parameter assignments (Sec 23.10.2.2): each one overrides the parameter of that name.
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   {
     const hldb::RefInstance *const instance =
         hldb::findByName<hldb::RefInstance>("arrayInstance", top->getRefInstances());
     ASSERT_NE(instance, nullptr);
-    const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
-    ASSERT_NE(type, nullptr);
+    const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+    ASSERT_NE(type, nullptr) << "the type of 'arrayInstance' does not resolve";
     ASSERT_NE(type->getParamAssigns(), nullptr);
-    ASSERT_EQ(type->getParamAssigns()->size(), 2u);
-    {
-      const hldb::ParamAssign *const assign = type->getParamAssigns()->at(0);
-      EXPECT_TRUE(assign->getConnByName());
-      const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
-      ASSERT_NE(lhs, nullptr);
-      EXPECT_EQ(lhs->getName(), std::string_view("ELEMENTS"));
-      const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
-      ASSERT_NE(rhs, nullptr) << "ELEMENTS";
-      EXPECT_EQ(rhs->getDecompile(), std::string_view("4"));
-    }
-    {
-      const hldb::ParamAssign *const assign = type->getParamAssigns()->at(1);
-      EXPECT_TRUE(assign->getConnByName());
-      const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
-      ASSERT_NE(lhs, nullptr);
-      EXPECT_EQ(lhs->getName(), std::string_view("WIDTH"));
-      const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
-      ASSERT_NE(rhs, nullptr) << "WIDTH";
-      EXPECT_EQ(rhs->getDecompile(), std::string_view("8"));
-    }
+    EXPECT_EQ(type->getParamAssigns()->size(), 2u);
+    expectOverride(type, "ELEMENTS", "4");
+    expectOverride(type, "WIDTH", "8");
   }
   {
     const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("reduction", top->getRefInstances());
     ASSERT_NE(instance, nullptr);
-    const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
-    ASSERT_NE(type, nullptr);
+    const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
+    ASSERT_NE(type, nullptr) << "the type of 'reduction' does not resolve";
     ASSERT_NE(type->getParamAssigns(), nullptr);
-    ASSERT_EQ(type->getParamAssigns()->size(), 2u);
-    {
-      const hldb::ParamAssign *const assign = type->getParamAssigns()->at(0);
-      EXPECT_TRUE(assign->getConnByName());
-      const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
-      ASSERT_NE(lhs, nullptr);
-      EXPECT_EQ(lhs->getName(), std::string_view("SIZE"));
-      const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
-      ASSERT_NE(rhs, nullptr) << "SIZE";
-      EXPECT_EQ(rhs->getDecompile(), std::string_view("4"));
-    }
-    {
-      const hldb::ParamAssign *const assign = type->getParamAssigns()->at(1);
-      EXPECT_TRUE(assign->getConnByName());
-      const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
-      ASSERT_NE(lhs, nullptr);
-      EXPECT_EQ(lhs->getName(), std::string_view("WIDTH"));
-      const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
-      ASSERT_NE(rhs, nullptr) << "WIDTH";
-      EXPECT_EQ(rhs->getDecompile(), std::string_view("8"));
-    }
+    EXPECT_EQ(type->getParamAssigns()->size(), 2u);
+    expectOverride(type, "SIZE", "4");
+    expectOverride(type, "WIDTH", "8");
   }
 }
 

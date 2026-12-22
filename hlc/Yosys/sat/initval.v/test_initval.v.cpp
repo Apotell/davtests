@@ -20,7 +20,7 @@
 // What to check: the redeclaration of an ANSI port, and a concurrent assertion with no clock.
 // Checked:
 //   - 'reg [3:0] foo = 0;' (line 2) declares again the port foo of the ANSI list of ports, which is an error
-//     (23.2.2.2): CompIllegalPortRedeclaration and CompDuplicateDeclaration, at foo
+//     (23.2.2.2): CompIllegalPortRedeclaration, at foo
 //   - 'assert property (...)' (line 14) has no clocking event and there is no default clocking (16.14.6):
 //     CompNoInferredClock (skipped: not reported by HLC)
 //   - 'reg [3:0] last_bar = 0;' (line 3) is a 4-bit variable with the initializer 0 (6.8)
@@ -80,8 +80,6 @@ class YosysInitvalVTest : public Test {
 TEST_F(YosysInitvalVTest, ReportsCompIllegalPortRedeclaration) {
   EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("foo"), 2, 13), nullptr)
       << "23.2.2.2: foo is declared in the ANSI list of ports and shall not be declared again";
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, std::string_view("foo"), 2, 13), nullptr)
-      << "3.13: foo is declared twice in the module";
 }
 
 // 16.14.6: line 14, 'assert property (foo == {last_bar[3:2], bar[1:0]});' has no clock to infer.

@@ -30,7 +30,10 @@
 //   - The parameters of cam_bram_top and their defaults (6.20.2)
 // Not checked:
 //   - The memories themselves, beyond the module definitions
+//   - Which of the two definitions of priority_encoder is kept: the two tops are separate designs given in one
+//     compilation, and no check depends on it
 
+#include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -47,6 +50,9 @@
 #include <hldb/parameter.h>
 #include <hldb/ref_instance.h>
 #include <hldb/vpi_user.h>
+
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -68,8 +74,16 @@ class YosysCamTest : public Test {
 
 // 3.13: priority_encoder.vh line 32, 'module priority_encoder', included a second time.
 TEST_F(YosysCamTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, 32, 1), nullptr)
-      << "3.13: the module priority_encoder is defined twice";
+  // The name reported may carry the definition's parameters ("priority_encoder #(...)"), so only its definition
+  // name is matched.
+  bool found = false;
+  for (const Event *const event : findEvents(EventType::CompMultiplyDefinedDesignUnit, 32, 1)) {
+    const std::vector<EventArg> &arguments = event->getArguments();
+    if (!arguments.empty() && (std::string_view(arguments.front().m_value).substr(0, 16) == "priority_encoder")) {
+      found = true;
+    }
+  }
+  EXPECT_TRUE(found) << "3.13: the module priority_encoder is defined twice";
 }
 
 // 23.2: the two top modules and the modules of the included files.

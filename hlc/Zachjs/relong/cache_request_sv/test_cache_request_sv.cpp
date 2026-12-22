@@ -96,9 +96,10 @@ class CacheRequestSvTest : public Test {
 };
 
 TEST_F(CacheRequestSvTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "Known HLC defect, false positives: HLC reports UnsupportedTypespec for BadTypeLayout (line 42) in a "
-                  "generate block whose condition is false (Sec 27.5), and CompFailedToBind for the member keys of the "
-                  "assignment pattern at lines 48-55 (Sec 10.9.2)";
+  GTEST_SKIP() << "Known HLC defect, false positive: HLC reports the error UnsupportedTypespec for BadTypeLayout "
+                  "(line 42), instantiated in the generate block whose condition is false; only the selected generate "
+                  "block is instantiated into the model (Sec 27.2, Sec 27.5). HLC also warns CompFailedToBind for the "
+                  "member keys of the assignment pattern at lines 48-55, which name struct members (Sec 10.9.2)";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
@@ -196,8 +197,11 @@ TEST_F(CacheRequestSvTest, RequestIsAssignedFromTheFunction) {
   ASSERT_NE(request, nullptr);
   ASSERT_NE(module->getContAssigns(), nullptr);
   ASSERT_EQ(module->getContAssigns()->size(), 2u);
-  const hldb::ContAssign *const first = module->getContAssigns()->at(0);
-  EXPECT_EQ(hldb::getActual<hldb::Variable>(first->getLhs()), request);
+  const hldb::ContAssign *first = nullptr;
+  for (const hldb::ContAssign *const assign : *module->getContAssigns()) {
+    if (hldb::getActual<hldb::Variable>(assign->getLhs()) == request) first = assign;
+  }
+  ASSERT_NE(first, nullptr) << "no continuous assignment to request";
   const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(first->getRhs());
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getTaskFunc(), hldb::findByName<hldb::Function>("readRequestManual", module->getTaskFuncs()));

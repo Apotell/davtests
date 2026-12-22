@@ -23,8 +23,9 @@
 //   );
 //   endmodule
 //
-// Only an output variable port can be initialized and only an input port can have a default value
-// (Sec 23.2.2.4, Sec 23.2.2.3); an interface port is neither:
+// "It shall be illegal to initialize a port that is not a variable output port or to specify a default value for a
+// port that is not an input port" (Sec 23.2.2.2, footnote of Syntax 23-4); "Defaults can be specified only for
+// input ports" (Sec 23.2.2.4). An interface port is neither:
 // - CompIllegalPortInitializer for x at line 5.
 //
 // Source: tests/Yosys/errors/syntax_err12.v
@@ -53,7 +54,8 @@ class YosysSyntaxErr12VTest : public Test {
 
 TEST_F(YosysSyntaxErr12VTest, ReportsCompIllegalPortInitializer) {
   // line 5: iface x = 1'b0
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("x"), 5, 13), nullptr) << "x at line 5";
+  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("x"), 5, 13), nullptr)
+      << "23.2.2.4: x is an interface port and cannot have a default";
 }
 
 TEST_F(YosysSyntaxErr12VTest, PortXIsAnInterfacePort) {

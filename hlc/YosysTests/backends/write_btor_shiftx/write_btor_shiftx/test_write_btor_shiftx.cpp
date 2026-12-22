@@ -17,24 +17,19 @@
 // Tests for tests/YosysTests/backends/write_btor_shiftx
 // Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// What to check: two definitions of top that index a lookup table, and a testbench.
+// What to check: a module top that indexes a lookup table, and a testbench.
 // Source under test: tests/YosysTests/backends/common.v (58 lines),
 // tests/YosysTests/backends/write_btor_shiftx/top.v (23 lines),
-// tests/YosysTests/backends/write_btor_shiftx/top_clean.v (23 lines),
 // tests/YosysTests/backends/write_btor_shiftx/testbench.v (39 lines); the lines checked are quoted with each
-// test.
+// test. (top_clean.v in the same directory is an alternative definition of top and is not compiled.)
 // Checked:
-//   - 3.13: top_clean.v line 4, 'module top(a, y);' -- top is also defined in top.v: CompMultiplyDefinedDesignUnit
-//   - 23.3.2.2: testbench.v, uut connects top by name to in and out
+//   - 23.2.2.1, 23.2.2.3: the ports a and y of top, signed nets declared in non-ANSI style
+//   - 6.8, 6.11: the variables i, j and lut of top
+//   - 23.3.2.2: testbench.v, uut connects top by name to in and out (23.3.3.8: the unsigned in and out may
+//     connect to the signed ports; the sign does not cross the hierarchy)
 //   - 6.7, 6.8, 6.11: the declarations of testbench, i and j integers
-//   - 23.3.3.8: testbench.v lines 19-20, the unsigned in and out of testbench are connected to the ports a and y
-//     of top, signed in its first definition (top.v lines 6-7); the sign does not cross the hierarchy, and HLC
-//     warns: SignedUnsignedPortConn, at in and out
 //   - common.v: the checker modules assert_equal, assert_dff, assert_tri, assert_Z, assert_comb take inputs and
 //     hold one always procedure
-// Not checked:
-//   - The contents of top: its definitions differ, and which one applies is not defined once it is defined more
-//     than once
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -76,19 +71,47 @@ class YosysTestsWriteBtorShiftxTest : public Test {
   }
 };
 
-// 3.13: top_clean.v line 4, 'module top(a, y);' -- top is also defined in top.v.
-TEST_F(YosysTestsWriteBtorShiftxTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 4, 1), nullptr)
-      << "3.13: the module top is defined more than once";
+// 23.2.2.1, 23.2.2.3: top.v lines 4-7, 'module top(a, y);', 'input signed [4:0] a;', 'output signed y;'
+TEST_F(YosysTestsWriteBtorShiftxTest, TopPorts) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  ASSERT_NE(module->getPorts(), nullptr) << "23.2.2: top has no port";
+  ASSERT_EQ(module->getPorts()->size(), 2u) << "23.2.2: top has 2 ports";
+  EXPECT_EQ(module->getPorts()->at(0)->getName(), std::string_view("a")) << "23.2.2: port 0 of top";
+  EXPECT_EQ(module->getPorts()->at(0)->getDirection(), vpiInput) << "23.2.2.1: a is an input";
+  EXPECT_EQ(module->getPorts()->at(1)->getName(), std::string_view("y")) << "23.2.2: port 1 of top";
+  EXPECT_EQ(module->getPorts()->at(1)->getDirection(), vpiOutput) << "23.2.2.1: y is an output";
+  {
+    // 23.2.2.1: a port declared without a net or variable type is a net (the default net type, wire).
+    const hldb::Net *const net = hldb::findByName<hldb::Net>("a", module->getNets());
+    ASSERT_NE(net, nullptr) << "23.2.2.1: net 'a' not found";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 5u) << "6.9.1: a is 5 bits wide";
+    EXPECT_TRUE(hldb::getSigned(hldb::getTypespec(net))) << "6.9.1: a is declared signed";
+  }
+  {
+    const hldb::Net *const net = hldb::findByName<hldb::Net>("y", module->getNets());
+    ASSERT_NE(net, nullptr) << "23.2.2.1: net 'y' not found";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: y is 1 bit wide";
+    EXPECT_TRUE(hldb::getSigned(hldb::getTypespec(net))) << "6.9.1: y is declared signed";
+  }
 }
 
-// 23.3.3.8: testbench.v lines 19-20, '.a(in), .y(out)' -- top.v lines 6-7, 'input signed [4:0] a;',
-// 'output signed y;' (the first definition of top).
-TEST_F(YosysTestsWriteBtorShiftxTest, ReportsSignedUnsignedPortConn) {
-  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("in"), 19, 2), nullptr)
-      << "23.3.3.8: the unsigned in of testbench is connected to the signed port a of top";
-  EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("out"), 20, 2), nullptr)
-      << "23.3.3.8: the unsigned out of testbench is connected to the signed port y of top";
+// 6.8, 6.11: top.v lines 9-10, 'integer i = 0, j = 0;', 'reg [31:0] lut;'
+TEST_F(YosysTestsWriteBtorShiftxTest, TopVariables) {
+  const hldb::Module *const module = getModule("top");
+  ASSERT_NE(module, nullptr) << "23.2: module 'top' not found";
+  for (std::string_view name : {"i", "j"}) {
+    const hldb::Variable *const variable = hldb::findByName<hldb::Variable>(name, module->getVariables());
+    ASSERT_NE(variable, nullptr) << "6.11: variable '" << name << "' not found";
+    const hldb::Typespec *const typespec = hldb::getTypespec(variable);
+    ASSERT_NE(typespec, nullptr) << "6.11: " << name << " has no type";
+    EXPECT_EQ(typespec->getAnyType(), hldb::AnyType::IntegerTypespec) << "6.11: " << name << " is an integer";
+    EXPECT_TRUE(hldb::getSigned(typespec)) << "6.11: an integer is signed";
+  }
+  const hldb::Variable *const lut = hldb::findByName<hldb::Variable>("lut", module->getVariables());
+  ASSERT_NE(lut, nullptr) << "6.8: variable 'lut' not found";
+  EXPECT_EQ(hldb::getBitWidth(lut).value_or(0), 32u) << "6.9.1: lut is 32 bits wide";
+  EXPECT_FALSE(hldb::getSigned(hldb::getTypespec(lut))) << "6.9.1: lut is unsigned";
 }
 
 // 23.3.2.2: testbench.v lines 18-21, 'top uut (.a(in), .y(out));'
@@ -100,7 +123,7 @@ TEST_F(YosysTestsWriteBtorShiftxTest, TestbenchUut) {
   const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "23.3.2: the type of 'uut' is not a module";
   EXPECT_EQ(type->getDefName(), std::string_view("top")) << "23.3.2: uut is an instance of top";
-  EXPECT_NE(type->getModule(), nullptr) << "23.3.2: the module top is defined";
+  EXPECT_EQ(type->getModule(), getModule("top")) << "23.3.2: uut binds to the definition of top";
   ASSERT_NE(instance->getArguments(), nullptr) << "23.3.2: uut has no connection";
   ASSERT_EQ(instance->getArguments()->size(), 2u) << "23.3.2.2: 2 connections by name";
   {

@@ -53,12 +53,6 @@ TEST_F(ProgramErrSignalRefFromModuleTest, ReportsProgramSignalReferencedFromModu
   EXPECT_GT(stats.m_errors + stats.m_syntaxes, 0) << "the source shall be rejected";
 }
 
-TEST_F(ProgramErrSignalRefFromModuleTest, ReportsCompProgramObsoleteUsage) {
-  // HLC's own advisory warning on a program declaration; not a rule of the standard.
-  // line 25: program p;
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, std::string_view("p"), 25, 11), nullptr) << "p at line 25";
-}
-
 }  // namespace hlc
 
 int main(int argc, char **argv) {

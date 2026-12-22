@@ -14,16 +14,15 @@
  limitations under the License.
 */
 
-// An instance of an undefined module, connected by position (IEEE 1800-2023 Sec 23.3.2):
+// An instance of a module defined in another file, connected by position (IEEE 1800-2023 Sec 23.3.2):
 //
 //   module top;
 //     wire [0:54] data; reg clock;
 //     foo f(clock, data);                 // line 4
 //     initial begin : foo ... end         // line 11, a block named like the module
 //
-// An instance shall name a module, interface, program or checker that is defined (Sec 23.3.2); the
-// definition is in a separate file of the test suite, not compiled with this test.
-// - UnsupportedTypespec for foo at line 4.
+// The definition is in basic/multipack_port.sv, compiled with this test: module names are global (Sec 3.13),
+// so the instance resolves to that definition (Sec 23.3.2).
 // A block name and a module name live in different name spaces (Sec 3.13), so the block foo is legal.
 //
 // Source: tests/Zachjs/basic/multipack_port_tb.v
@@ -36,12 +35,12 @@
 #include <hldb/begin.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
 #include <hldb/process_stmt.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -80,11 +79,6 @@ class MultipackPortTbVTest : public Test {
   }
 };
 
-TEST_F(MultipackPortTbVTest, ReportsUnsupportedTypespec) {
-  // line 4: foo f(clock, data);
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("foo"), 4, 5), nullptr) << "foo at line 4";
-}
-
 TEST_F(MultipackPortTbVTest, DeclarationsOfTop) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr) << "module 'top' not found";
@@ -98,9 +92,10 @@ TEST_F(MultipackPortTbVTest, InstanceF) {
   ASSERT_NE(top, nullptr);
   const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>("f", top->getRefInstances());
   ASSERT_NE(instance, nullptr) << "instance 'f' not found";
-  const hldb::UnsupportedTypespec *const type = hldb::getTypespec<hldb::UnsupportedTypespec>(instance);
+  const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
   ASSERT_NE(type, nullptr) << "the type of 'f' does not resolve";
-  EXPECT_EQ(type->getName(), std::string_view("foo"));
+  ASSERT_NE(type->getModule(), nullptr) << "foo";
+  EXPECT_EQ(type->getModule()->getDefName(), std::string_view("foo"));
   ASSERT_NE(instance->getArguments(), nullptr);
   ASSERT_EQ(instance->getArguments()->size(), 2u);
   // Connection by position 0: clock.
