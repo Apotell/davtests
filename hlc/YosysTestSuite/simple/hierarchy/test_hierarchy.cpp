@@ -21,7 +21,7 @@
 // Checked:
 //   - The file compiles without errors
 //   - 'submod #(-3'sd1, -3'sd1) foo (a, b, y1, y2, y3, y4);' (line 12) connects the signed b of top to the
-//     unsigned port b of submod; the connection is legal (23.3.3.7) but the value is no longer signed, and HLC
+//     unsigned port b of submod; the connection is legal (23.3.3.8) but the value is no longer signed, and HLC
 //     warns: SignedUnsignedPortConn, at b
 //   - (* top *) and (* gentb_skip *) belong to the module declarations they precede (5.12)
 //   - The two ordered overrides of foo bind by position to the parameters c and d of submod (23.10.2.1)
@@ -94,10 +94,10 @@ TEST_F(YosysTestSuiteHierarchyVTest, CompilesWithoutErrors) {
   EXPECT_EQ(stats.m_errors, 0);
 }
 
-// 23.3.3.7: line 12, 'submod #(-3'sd1, -3'sd1) foo (a, b, y1, y2, y3, y4);' -- b is signed in top only.
+// 23.3.3.8: line 12, 'submod #(-3'sd1, -3'sd1) foo (a, b, y1, y2, y3, y4);' -- b is signed in top only.
 TEST_F(YosysTestSuiteHierarchyVTest, ReportsSignedUnsignedPortConn) {
   EXPECT_NE(findEvent(EventType::SignedUnsignedPortConn, std::string_view("b"), 12, 34), nullptr)
-      << "23.3.3.7: the signed b of top is connected to the unsigned port b of submod";
+      << "23.3.3.8: the signed b of top is connected to the unsigned port b of submod";
 }
 
 // 5.12: '(* top *) module top' and '(* gentb_skip *) module submod' -- each attribute belongs to the
