@@ -65,11 +65,11 @@ class HierPathContTest : public Test {
     return hldb::findByDefName<hldb::Module>("unsized_single_bit_1", m_design->getAllModules());
   }
 
-  static const hldb::ContAssign *findContAssignByLhsName(const hldb::Module *top, std::string_view lhsName) {
+  static const hldb::ContAssign *findContAssignByLhsText(const hldb::Module *top, std::string_view lhsText) {
     if ((top == nullptr) || (top->getContAssigns() == nullptr)) return nullptr;
     for (const hldb::ContAssign *const ca : *top->getContAssigns()) {
       const hldb::RefObj *const lhs = ca->getLhs<hldb::RefObj>();
-      if ((lhs != nullptr) && (lhs->getName() == lhsName)) return ca;
+      if ((lhs != nullptr) && (lhs->getDecompile() == lhsText)) return ca;
     }
     return nullptr;
   }
@@ -87,13 +87,14 @@ TEST_F(HierPathContTest, ModuleHasFourContAssigns) {
 TEST_F(HierPathContTest, Out3ADotHierPathLhsResolvesToStructMember) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
-  const hldb::ContAssign *const ca = findContAssignByLhsName(top, "out3.a");
+  const hldb::ContAssign *const ca = findContAssignByLhsText(top, "out3.a");
   ASSERT_NE(ca, nullptr) << "continuous assignment 'out3.a = ...' not found";
 
   const hldb::RefObj *const lhs = ca->getLhs<hldb::RefObj>();
   ASSERT_NE(ca->getLhs(), nullptr);
   ASSERT_NE(lhs, nullptr) << "lhs of 'out3.a = ...' is not a RefObj hierarchical path";
-  EXPECT_EQ(lhs->getName(), std::string_view{"out3.a"});
+  EXPECT_EQ(lhs->getName(), std::string_view{"a"});
+  EXPECT_EQ(lhs->getDecompile(), std::string_view{"out3.a"});
 
   ASSERT_NE(lhs->getPathElems(), nullptr);
   ASSERT_EQ(lhs->getPathElems()->size(), 2u);
@@ -109,7 +110,7 @@ TEST_F(HierPathContTest, Out3ADotHierPathLhsResolvesToStructMember) {
 TEST_F(HierPathContTest, Out4EqualsOut3UsesPlainNonHierRefToOut3) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
-  const hldb::ContAssign *const ca = findContAssignByLhsName(top, "out4");
+  const hldb::ContAssign *const ca = findContAssignByLhsText(top, "out4");
   ASSERT_NE(ca, nullptr) << "continuous assignment 'out4 = (out3 == '1)' not found";
 
   const hldb::Operation *const eq = ca->getRhs<hldb::Operation>();

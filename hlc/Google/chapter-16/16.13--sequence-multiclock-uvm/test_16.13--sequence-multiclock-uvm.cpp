@@ -185,7 +185,7 @@ bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view name) {
   }
   for (const hldb::Any *const operand : *op->getOperands()) {
     if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(operand)) {
-      if (ref->getName() == name) {
+      if (ref->getDecompile() == name) {
         return true;
       }
 
