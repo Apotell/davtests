@@ -16,95 +16,74 @@ VERSION: 1.84
 COMMAND: -mt 0 -d dbstats -d cache -writepp -o ${HLC_DIR}/regression/CmdArgs/VerilogFileMissing -wd ../../../tests/CmdArgs top.sv nosuch.sv
   ------------ HLC HELP --------------
 
-STANDARD VERILOG COMMAND LINE:
+STANDARD SYSTEMVERILOG COMMAND LINE:
   -f <file>             Accepts a file containing command line arguments
   -v <file>             Library file
   -y <path>             Library directory
   +incdir+<dir>[+<dir>...]
                         Specifies include paths
   -Idir                 Specifies include paths
-  +libext+<extname>+... Specifies the library extensions,  default is .v+.sv
+  +libext+<extname>+... Specifies the library extensions, default is .v
   <file>.v              Verilog File
   <file>.sv             SystemVerilog File
   +define+<name>=<value>[+<name>=<value>...]
-                        Defines a macro and optionally its value
+                        Defines a macro and optionally its value, and a variable of the same name
+                        (see NOTES)
+  -D<name>=<value>      Same as +define+<name>=<value>
   -L <libName>          Defines library compilation order
   -map <mapFile>        Specifies a library mapping file (multiple -map options supported)
-  -cfgfile <confiFile>  Specifies a configuration file (multiple -cfgFile options supported)
+  -cfgfile <cfgFile>    Specifies a configuration file (multiple -cfgfile options supported)
   -cfg <configName>     Specifies a configuration to use (multiple -cfg options supported)
-  -Dvar=value           Same as env var definition for -f files var substitution
-  -Pparameter=value     Top level parameter override
-  -pvalue+parameter=value
-                        Top level parameter override
   -sverilog/-sv         Forces all files to be parsed as SystemVerilog files
   -sv <file>            Forces the following file to be parsed as SystemVerilog file
-
-EDA TOOLS COMPATIBILITY OPTIONS:
-  -cmd_ign <cmd> <argc>    Ignore <cmd> when encountered and drop <argc> arguments
-  -cmd_ren <flag1> <flag2> Rename <flag1> into <flag2> when encountered
-  -cmd_mrg <flag1> <flag2> Merge <flag1> argument into a unified <flag2> '+' argument when encountered
+  -tar <archive>        Reads the source files from a tar archive; source file arguments are paths
+                        relative to the archive root
 
 FLOWS OPTIONS:
   -fileunit             Compiles each Verilog file as an independent compilation unit
-  -parse                Parse/Compile/Elaborate the files after pre-processing step
-  -nocomp, -nocompile   Turns off Compilation
-  -parseonly            Only Parses, reloads Preprocessor saved db
-  -nodb                 No db write
+  -noparse              Stops after preprocessing (no parsing, no compilation)
+  -nocompile            Stops after parsing (no compilation)
+  -nodb                 Does not write the design database
   -n <name>             Design name, printed in the log header next to COMMAND
-  -top/--top-module <module>
-                        Top level module for elaboration (multiple cmds ok)
-  -bb_mod <module>      Blackbox module (multiple cmds ok, ex: -bb_mod work@top)
-  -bb_inst <instance>   Blackbox instance (multiple cmds ok, ex: -bb_inst work@top.u1)
-  --enable-feature=<feature>
-  --disable-feature=<feature>
-    Features: parametersubstitution Enables substitution of assignment patterns in parameters
-              letexprsubstitution   Enables Let expr substitution (Inlining)
+  -top/--top-module <name>
+                        Top-level module or program (multiple allowed); by default every module and
+                        program that is not instantiated is a top level
   -mt/--threads <nb_max_threads>
                         0 up to 512 max threads; 0 (the default) uses multiple threads, up to one per core,
                         only if there's enough work to justify it; 1 forces single-threaded; "max" always
                         uses one thread per core on the host
-  -split <line number>  Split files or modules larger than specified line number for multi thread compilation
   -timescale=<timescale>
                         Specifies the overall timescale
-  -nobuiltin            Do not parse SV builtin classes (array, semaphore, ...)
+  -nobuiltin            Do not parse SV builtin classes (mailbox, process, semaphore)
 
 TRACES OPTIONS:
-  -d <int|tag>          Debug <level> 1-4, lib, ast, lib_ast, sp_ast, pp_ast, pa_ast,
-                        inst, directives, db, cache, vpi_ids, builtins, fsconfig,
-                        antlr (parser profile: SLL bails, full context decisions,
-                        prediction stats; only with -profile)
   -nostdout             Mutes Standard output
   -verbose              Gives verbose processing information
   -profile              Gives Profiling information
+  -dbformat <yaml|dump|json|xml>
+                        Format of the design database dump (-d db), default is yaml
 
 OUTPUT OPTIONS:
   -o/-odir/--Mdir <dir> Specifies the output directory, default is ./
-  -writepp              Writes out Preprocessor output
-  -lineoffsetascomments Writes the preprocessor line offsets as comments as opposed as parser directives
   -nocache              Default allows to read/write cache, this option prevents both
   -noreadcache          Default allows reading/writing cache, this option prevents reading
   -nowritecache         Default allows reading/writing cache, this option prevents writing
   -cache <dir>          Specifies the cache directory, default is 'cache' under output directory
   -conf <path>          Specifies the hlc.conf file to load, default is next to the executable
-  -nohash               Treat cache as always valid (no timestamp/dependancy check)
-  -createcache          Create cache for precompiled packages
   -filterdirectives     Filters out simple directives like `default_nettype in pre-processor's output
   -filterprotected      Filters out protected regions in pre-processor's output
   -filtercomments       Filters out comments in pre-processor's output
-  -outputlineinfo       Outputs SLline directives in pre-processor's output
   -noinfo               Filters out INFO messages
   -nonote               Filters out NOTE messages
   -nowarning            Filters out WARNING messages
-  -synth                Reports non-synthesizable constructs. Honors
-                        // pragma translate_off
-                        // pragma translate_on
   -wd <dir>             Internally change directory to <dir>. Relative paths are w.r.t. current working
                         directory. All following relative paths using -cd option are w.r.t. this directory.
                         Defaults to the current working directory.
   -cd <dir>             Internally change directory to relative <dir>. This should only be
                         relative and is w.r.t. last -wd option or current working directory.
-  -gc                   Enable garbage collection during save.
-  -nogc                 Disable garbage collection during save.
+  -gc                   Removes objects no longer referenced from the design before it is checked
+                        and saved (the default)
+  -nogc                 Keeps them
   --help                This help
   --version             HLC version
 
@@ -122,6 +101,11 @@ NOTES:
             directory arguments are also used to compute the absolute root (all sources, includes, libraries,
             etc are under this absolute root) for the FileSystem (which in turn is used to organize the output
             directory).
+  Variables: ${NAME}, $(NAME) and $NAME/ in an argument, on the command line or in a -f file, are
+            replaced by the value of NAME. Arguments are read in order, each -f file's in place of the -f,
+            and a -D or +define+ defines NAME for the arguments after it; a name that is not defined is
+            looked up in the environment, and is empty when it is not there either. The last definition
+            of a macro wins; a definition that changes the value is reported.
 ********************************************************************************
 *                    End HLC SystemVerilog Compiler/Linter                     *
 ********************************************************************************
