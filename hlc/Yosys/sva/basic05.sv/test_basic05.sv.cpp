@@ -14,31 +14,44 @@
  limitations under the License.
 */
 
-// Labeled concurrent assertions in a module with an instance of an undefined module (IEEE 1800-2023
-// Sec 16.14, Sec 23.3.2):
+// Tests for tests/Yosys/sva/basic05.sv
+// Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-//   module top (input logic clock, ctrl);
-//     logic read, write, ready;
-//     demo uut (.clock(clock), .ctrl(ctrl));                      // line 4
-//     assign read = uut.read; assign write = uut.write; assign ready = uut.ready;
-//     a_rw: assert property ( @(posedge clock) !(read && write) );   // line 13
-//   `ifdef FAIL
-//     a_wr: assert property ( @(posedge clock) write |-> ready );
-//   `else
-//     a_wr: assert property ( @(posedge clock) write |=> ready );    // line 17: FAIL is not defined
-//   `endif
-//   endmodule
+// What to check: labeled concurrent assertions, and an instance of a module that is not defined in this compilation.
+// Checked:
+//   - 'demo uut (...);' (line 4) names a module that is defined nowhere in the compilation, which is an error
+//     (23.3.2): UnsupportedTypespec, at demo
+//   - a_rw (line 13): clocked on posedge clock, with the property !(read && write) (16.14.1)
+//   - a_wr: FAIL is not defined, so the `else branch is compiled (22.6): the assertion of line 17, clocked on
+//     posedge clock, with the property write |=> ready (16.12.7)
+//   - read, write and ready are logic variables; clock and ctrl are the two ports, in list order
+// Not checked:
+//   - The hierarchical names into uut (lines 9-11), which name objects of the undefined module
 //
-// An instance shall name a module, interface, program or checker that is defined (Sec 23.3.2); the
-// definition is in a separate file of the test suite, not compiled with this test.
-// - UnsupportedTypespec for demo at line 4.
-// The hierarchical names into uut name objects of the undefined module; they are not checked.
-//
-// Source: tests/Yosys/sva/basic05.sv
+// Source under test (line numbers match the .sv file):
+//    1  module top (input logic clock, ctrl);
+//    2      logic read, write, ready;
+//    3
+//    4      demo uut (
+//    5          .clock(clock),
+//    6          .ctrl(ctrl)
+//    7      );
+//    8
+//    9      assign read = uut.read;
+//   10      assign write = uut.write;
+//   11      assign ready = uut.ready;
+//   12
+//   13      a_rw: assert property ( @(posedge clock) !(read && write) );
+//   14  `ifdef FAIL
+//   15      a_wr: assert property ( @(posedge clock) write |-> ready );
+//   16  `else
+//   17      a_wr: assert property ( @(posedge clock) write |=> ready );
+//   18  `endif
+//   19  endmodule
 
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+
 #include <hldb/Utils.h>
 #include <hldb/assert_stmt.h>
 #include <hldb/concurrent_assertions.h>
@@ -51,8 +64,6 @@
 #include <hldb/typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
-
-#include <gtest/gtest.h>
 
 namespace hlc {
 
@@ -84,28 +95,31 @@ class YosysBasic05SvTest : public Test {
   }
 };
 
+// 23.3.2: line 4, 'demo uut (...);' -- demo is not defined in this compilation.
 TEST_F(YosysBasic05SvTest, ReportsUnsupportedTypespec) {
-  // line 4: demo uut (
-  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("demo"), 4, 2), nullptr) << "demo at line 4";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("demo"), 4, 2), nullptr)
+      << "23.3.2: the module demo instantiated at line 4 is not defined";
 }
 
+// 16.14.1: line 13, 'a_rw: assert property ( @(posedge clock) !(read && write) );'
 TEST_F(YosysBasic05SvTest, AssertionReadWrite) {
-  // line 13: a_rw: assert property ( @(posedge clock) !(read && write) );
   const hldb::Assert *const assertion = getAssertion("a_rw");
-  ASSERT_NE(assertion, nullptr) << "assertion 'a_rw' not found";
+  ASSERT_NE(assertion, nullptr) << "16.14: the concurrent assertion labeled a_rw";
   expectClockedProperty(assertion, vpiNotOp);
 }
 
+// 22.6, 16.12.7: line 17, 'a_wr: assert property ( @(posedge clock) write |=> ready );' -- FAIL is not
+// defined, so the `else branch is the one compiled.
 TEST_F(YosysBasic05SvTest, AssertionWriteReadyTakesTheElseBranch) {
-  // line 17: a_wr: assert property ( @(posedge clock) write |=> ready ); FAIL is not defined.
   const hldb::Assert *const assertion = getAssertion("a_wr");
-  ASSERT_NE(assertion, nullptr) << "assertion 'a_wr' not found";
-  EXPECT_EQ(assertion->getStartLine(), 17u);
+  ASSERT_NE(assertion, nullptr) << "16.14: the concurrent assertion labeled a_wr";
+  EXPECT_EQ(assertion->getStartLine(), 17u) << "22.6: FAIL is not defined, so a_wr is the one of the `else branch";
   expectClockedProperty(assertion, vpiNonOverlapImplyOp);
 }
 
+// 23.2.2.2, 6.11: line 1, 'module top (input logic clock, ctrl);' and line 2, 'logic read, write, ready;' --
+// two ports and three variables.
 TEST_F(YosysBasic05SvTest, Declarations) {
-  // module top (input logic clock, ctrl); logic read, write, ready;
   const hldb::Module *const module = getTop();
   ASSERT_NE(module, nullptr) << "module 'top' not found";
   for (std::string_view name : {"read", "write", "ready"}) {
@@ -113,12 +127,12 @@ TEST_F(YosysBasic05SvTest, Declarations) {
     ASSERT_NE(variable, nullptr) << "variable '" << name << "' not found";
     const hldb::Typespec *const typespec = hldb::getTypespec(variable);
     ASSERT_NE(typespec, nullptr) << name;
-    EXPECT_EQ(typespec->getAnyType(), hldb::AnyType::LogicTypespec) << name;
+    EXPECT_EQ(typespec->getAnyType(), hldb::AnyType::LogicTypespec) << "6.11: " << name << " is declared logic";
   }
   ASSERT_NE(module->getPorts(), nullptr);
-  ASSERT_EQ(module->getPorts()->size(), 2u);
-  EXPECT_EQ(module->getPorts()->at(0)->getName(), std::string_view("clock"));
-  EXPECT_EQ(module->getPorts()->at(1)->getName(), std::string_view("ctrl"));
+  ASSERT_EQ(module->getPorts()->size(), 2u) << "23.2.2.2: two ports";
+  EXPECT_EQ(module->getPorts()->at(0)->getName(), std::string_view("clock")) << "23.2.2.2: port 0";
+  EXPECT_EQ(module->getPorts()->at(1)->getName(), std::string_view("ctrl")) << "23.2.2.2: port 1";
 }
 
 }  // namespace hlc

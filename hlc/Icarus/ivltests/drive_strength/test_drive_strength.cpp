@@ -113,7 +113,7 @@ TEST_F(DriveStrengthTest, EachNetHasTwoContinuousAssignments) {
     ++counts[net->getName()];
   }
   EXPECT_EQ(counts.size(), 25u);
-  for (const auto &[name, count] : counts) EXPECT_EQ(count, 2) << name;
+  for (const std::pair<const std::string_view, int32_t> &entry : counts) EXPECT_EQ(entry.second, 2) << entry.first;
 }
 
 TEST_F(DriveStrengthTest, DriveStrengths) {

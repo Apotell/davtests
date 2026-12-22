@@ -14,52 +14,32 @@
  limitations under the License.
 */
 
-// A memory techmap with a recursive generator module (IEEE 1800-2023 Sec 23.2, Sec 27.5):
+// Tests for tests/Yosys/techmap/mem_simple_4x1_map.v
+// Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-//   module \$mem (RD_CLK, RD_EN, RD_ADDR, RD_DATA, WR_CLK, WR_EN, WR_ADDR, WR_DATA);
-//     parameter MEMID = ""; parameter SIZE = 256; parameter OFFSET = 0; parameter ABITS = 8;
-//     parameter WIDTH = 8; ... parameter RD_PORTS = 1; ... parameter WR_PORTS = 1; ...
-//     input [RD_PORTS-1:0] RD_CLK; ... output reg [RD_PORTS*WIDTH-1:0] RD_DATA; ...
-//     generate for (i = 0; i < WIDTH; i=i+1) begin:slice
-//       \$__mem_4x1_generator #(.ABITS(ABITS), .SIZE(SIZE)) bit_slice (...);
-//     end endgenerate
-//   endmodule
-//   module \$__mem_4x1_generator (CLK, RD_ADDR, RD_DATA, WR_ADDR, WR_DATA, WR_EN);
-//     parameter ABITS = 4; parameter SIZE = 16;
-//     generate if (ABITS > 4) begin ... \$__mem_4x1_generator #(...) part_high (...); ...
-//     end else begin
-//       MEM4X1 _TECHMAP_REPLACE_ (...);   // line 141
-//     end endgenerate
-//   endmodule
-//
-// The generator instantiates itself only under a generate condition, which is legal (Sec 27.5). The
-// escaped module names are named without the backslash (Sec 5.6.1). MEM4X1 is a cell of the target
-// library and is not defined: An instance shall name a module, interface, program or checker that is defined
-// (Sec 23.3.2).
-// - UnsupportedTypespec for MEM4X1 at line 141.
-//
-// Source: tests/Yosys/techmap/mem_simple_4x1_map.v
+// What to check: a memory techmap: escaped module names, and a generator module that instantiates itself under a
+// generate condition. Source under test: tests/Yosys/techmap/mem_simple_4x1_map.v (152 lines); the lines checked are
+// quoted with each test. Checked:
+//   - 'MEM4X1 _TECHMAP_REPLACE_ (...);' (line 141) names a cell of the target library, defined nowhere in the
+//     compilation, which is an error (23.3.2): UnsupportedTypespec, at MEM4X1
+//   - The modules \$mem and \$__mem_4x1_generator are defined, named without the backslash (5.6.1)
+//   - $mem is instantiated nowhere, so it is a top-level module; the generator is instantiated in $mem (23.3.1)
+//   - The parameters and ports of both modules; RD_DATA is declared 'output reg', a variable (23.2.2.3)
+// Not checked:
+//   - The self-instantiation of the generator, which is legal under a generate condition (27.5): it needs
+//     elaboration
 
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
-#include <hldb/ExprEval.h>
+
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
-#include <hldb/module_typespec.h>
-#include <hldb/named_argument.h>
-#include <hldb/net.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
-#include <hldb/ref_instance.h>
-#include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
-
-#include <gtest/gtest.h>
 
 namespace hlc {
 
@@ -74,31 +54,31 @@ class YosysMemSimple4x1MapVTest : public Test {
   }
 };
 
+// 23.3.2: line 141, 'MEM4X1 _TECHMAP_REPLACE_ (...);' -- MEM4X1 is not defined in this compilation.
 TEST_F(YosysMemSimple4x1MapVTest, ReportsUnsupportedTypespec) {
-  // line 141: MEM4X1 _TECHMAP_REPLACE_ (
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("MEM4X1"), 141, 5), nullptr)
-      << "MEM4X1 at line 141";
+      << "23.3.2: the module MEM4X1 instantiated at line 141 is not defined";
 }
 
+// 5.6.1: line 2, 'module \$mem', and line 97, 'module \$__mem_4x1_generator' -- escaped names.
 TEST_F(YosysMemSimple4x1MapVTest, AllModulesAreDefined) {
-  // module \$mem (line 2), module \$__mem_4x1_generator (line 97).
   for (std::string_view name : {"$mem", "$__mem_4x1_generator"}) {
     EXPECT_NE(getModule(name), nullptr) << "module '" << name << "' not found";
   }
 }
 
+// 23.3.1: $mem is instantiated nowhere; the generator is instantiated in $mem.
 TEST_F(YosysMemSimple4x1MapVTest, MemIsTheOnlyTopLevelModule) {
-  // $mem is instantiated nowhere; the generator is instantiated in $mem (Sec 23.3.1).
   const hldb::Module *const mem = getModule("$mem");
-  ASSERT_NE(mem, nullptr);
-  EXPECT_TRUE(isTopLevel(mem));
+  ASSERT_NE(mem, nullptr) << "module '$mem' not found";
+  EXPECT_TRUE(isTopLevel(mem)) << "23.3.1: $mem is instantiated nowhere, so it is a top-level module";
   const hldb::Module *const generator = getModule("$__mem_4x1_generator");
-  ASSERT_NE(generator, nullptr);
-  EXPECT_FALSE(isTopLevel(generator));
+  ASSERT_NE(generator, nullptr) << "module '$__mem_4x1_generator' not found";
+  EXPECT_FALSE(isTopLevel(generator)) << "23.3.1: the generator is instantiated in $mem";
 }
 
+// 6.20.2: lines 3-15, the parameters of $mem and their defaults.
 TEST_F(YosysMemSimple4x1MapVTest, ParametersOfMem) {
-  // lines 3-15
   const hldb::Module *const module = getModule("$mem");
   ASSERT_NE(module, nullptr) << "module '$mem' not found";
   struct Expected {
@@ -112,15 +92,15 @@ TEST_F(YosysMemSimple4x1MapVTest, ParametersOfMem) {
   for (const Expected &e : expected) {
     const hldb::Parameter *const parameter = hldb::findByName<hldb::Parameter>(e.m_name, module->getParameters());
     ASSERT_NE(parameter, nullptr) << "parameter '" << e.m_name << "' not found";
-    EXPECT_FALSE(parameter->getLocalParam()) << e.m_name;
+    EXPECT_FALSE(parameter->getLocalParam()) << "6.20.4: " << e.m_name << " is not a local parameter";
     const hldb::Constant *const value = parameter->getExpr<hldb::Constant>();
     ASSERT_NE(value, nullptr) << e.m_name << " has no constant default";
-    EXPECT_EQ(value->getDecompile(), e.m_value) << e.m_name;
+    EXPECT_EQ(value->getDecompile(), e.m_value) << "6.20.2: the default value of " << e.m_name;
   }
 }
 
+// 23.2.2.1: line 2, the list of ports of $mem; lines 19-27, their directions.
 TEST_F(YosysMemSimple4x1MapVTest, PortsOfMem) {
-  // line 2 and lines 19-27
   const hldb::Module *const module = getModule("$mem");
   ASSERT_NE(module, nullptr) << "module '$mem' not found";
   struct Expected {
@@ -132,24 +112,24 @@ TEST_F(YosysMemSimple4x1MapVTest, PortsOfMem) {
       {"WR_CLK", vpiInput}, {"WR_EN", vpiInput}, {"WR_ADDR", vpiInput}, {"WR_DATA", vpiInput},
   };
   ASSERT_NE(module->getPorts(), nullptr);
-  ASSERT_EQ(module->getPorts()->size(), 8u);
+  ASSERT_EQ(module->getPorts()->size(), 8u) << "23.2.2: 8 ports";
   for (size_t i = 0; i < 8u; ++i) {
     const hldb::Port *const port = module->getPorts()->at(i);
-    EXPECT_EQ(port->getName(), expected[i].m_name) << "port " << i;
-    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << expected[i].m_name;
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " in the list of ports";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2: the direction of " << expected[i].m_name;
   }
 }
 
+// 23.2.2.3: line 22, 'output reg [RD_PORTS*WIDTH-1:0] RD_DATA;'
 TEST_F(YosysMemSimple4x1MapVTest, RdDataIsAVariable) {
-  // line 22: output reg [RD_PORTS*WIDTH-1:0] RD_DATA;
   const hldb::Module *const mem = getModule("$mem");
-  ASSERT_NE(mem, nullptr);
+  ASSERT_NE(mem, nullptr) << "module '$mem' not found";
   EXPECT_NE(hldb::findByName<hldb::Variable>("RD_DATA", mem->getVariables()), nullptr)
-      << "variable 'RD_DATA' not found";
+      << "23.2.2.3: RD_DATA is declared with the data type reg, so it is a variable";
 }
 
+// 6.20.2: lines 98-99, the parameters of the generator and their defaults.
 TEST_F(YosysMemSimple4x1MapVTest, ParametersOfTheGenerator) {
-  // lines 98-99
   const hldb::Module *const module = getModule("$__mem_4x1_generator");
   ASSERT_NE(module, nullptr) << "module '$__mem_4x1_generator' not found";
   struct Expected {
@@ -163,15 +143,15 @@ TEST_F(YosysMemSimple4x1MapVTest, ParametersOfTheGenerator) {
   for (const Expected &e : expected) {
     const hldb::Parameter *const parameter = hldb::findByName<hldb::Parameter>(e.m_name, module->getParameters());
     ASSERT_NE(parameter, nullptr) << "parameter '" << e.m_name << "' not found";
-    EXPECT_FALSE(parameter->getLocalParam()) << e.m_name;
+    EXPECT_FALSE(parameter->getLocalParam()) << "6.20.4: " << e.m_name << " is not a local parameter";
     const hldb::Constant *const value = parameter->getExpr<hldb::Constant>();
     ASSERT_NE(value, nullptr) << e.m_name << " has no constant default";
-    EXPECT_EQ(value->getDecompile(), e.m_value) << e.m_name;
+    EXPECT_EQ(value->getDecompile(), e.m_value) << "6.20.2: the default value of " << e.m_name;
   }
 }
 
+// 23.2.2.1: line 97, the list of ports of the generator; lines 101-103, their directions.
 TEST_F(YosysMemSimple4x1MapVTest, PortsOfTheGenerator) {
-  // line 97 and lines 101-103
   const hldb::Module *const module = getModule("$__mem_4x1_generator");
   ASSERT_NE(module, nullptr) << "module '$__mem_4x1_generator' not found";
   struct Expected {
@@ -183,11 +163,11 @@ TEST_F(YosysMemSimple4x1MapVTest, PortsOfTheGenerator) {
       {"WR_ADDR", vpiInput}, {"WR_DATA", vpiInput}, {"WR_EN", vpiInput},
   };
   ASSERT_NE(module->getPorts(), nullptr);
-  ASSERT_EQ(module->getPorts()->size(), 6u);
+  ASSERT_EQ(module->getPorts()->size(), 6u) << "23.2.2: 6 ports";
   for (size_t i = 0; i < 6u; ++i) {
     const hldb::Port *const port = module->getPorts()->at(i);
-    EXPECT_EQ(port->getName(), expected[i].m_name) << "port " << i;
-    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << expected[i].m_name;
+    EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " in the list of ports";
+    EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2: the direction of " << expected[i].m_name;
   }
 }
 

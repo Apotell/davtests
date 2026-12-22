@@ -14,40 +14,31 @@
  limitations under the License.
 */
 
-// The openMSP430 core with its testbench, each file its own compilation unit (-fileunit;
-// IEEE 1800-2023 Sec 3.12.1).
+// Tests for tests/YosysBigSim/openmsp430/rtl/*.v, tests/YosysBigSim/openmsp430/sim/bench.v
+// Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// Every module includes rtl/openMSP430_defines.v, which starts by including rtl/openMSP430_undefines.v
-// (line 46) to clear its macros before defining them. Six of its `undef directives are unconditional
-// and come before the macro is defined:
-//   `undef PMEM_CUSTOM_AWIDTH   // rtl/openMSP430_undefines.v line 249
-//   ...
-//   `undef PER_CUSTOM_SIZE      // line 254
-// Undefining a macro that is not defined may issue a warning (Sec 22.5.2):
-// - PpUndefUnkownMacro (warning) for each of the six macros.
-//
-// sim/bench.v: openMSP430 UUT (...);   // line 60
-//
-// Source: tests/YosysBigSim/openmsp430/rtl/*.v, tests/YosysBigSim/openmsp430/sim/bench.v
+// What to check: the openMSP430 core with its testbench, each file its own compilation unit (-fileunit, 3.12.1).
+// Source under test: tests/YosysBigSim/openmsp430/rtl/*.v and sim/bench.v; the lines checked are quoted with
+// each test.
+// Checked:
+//   - Every module includes rtl/openMSP430_defines.v, which includes rtl/openMSP430_undefines.v (line 46) to clear
+//     its macros before defining them; six of its `undef directives (lines 249-254) are unconditional and come
+//     before the macro is defined. Undefining a macro that is not defined may issue a warning (22.5.2):
+//     PpUndefUnkownMacro, at each macro
+//   - The fifteen modules of the files compiled are defined
+//   - 'openMSP430 UUT (...);' (sim/bench.v line 60) is an instance of the core
+//   - The core instantiates its units: clock module, frontend, execution unit, memory backbone, SFR
+// Not checked:
+//   - The rest of the core, beyond its module definitions
 
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
-#include <hldb/ExprEval.h>
+
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
-#include <hldb/named_argument.h>
-#include <hldb/net.h>
-#include <hldb/port.h>
 #include <hldb/ref_instance.h>
-#include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
-#include <hldb/variable.h>
-#include <hldb/vpi_user.h>
-
-#include <gtest/gtest.h>
 
 namespace hlc {
 
@@ -62,8 +53,8 @@ class YosysBigSimOpenMspTest : public Test {
   }
 };
 
+// 22.5.2: rtl/openMSP430_undefines.v lines 249-254, '`undef' of macros that are not defined yet.
 TEST_F(YosysBigSimOpenMspTest, ReportsPpUndefUnkownMacro) {
-  // rtl/openMSP430_undefines.v lines 249-254
   struct Expected {
     std::string_view m_name;
     uint32_t m_line;
@@ -75,12 +66,12 @@ TEST_F(YosysBigSimOpenMspTest, ReportsPpUndefUnkownMacro) {
   };
   for (const Expected &e : expected) {
     EXPECT_NE(findEvent(EventType::PpUndefUnkownMacro, e.m_name, e.m_line, e.m_column), nullptr)
-        << e.m_name << " at line " << e.m_line;
+        << "22.5.2: the macro " << e.m_name << " undefined at line " << e.m_line << " is not defined";
   }
 }
 
+// 23.2: the modules of the files compiled, and the module testbench of sim/bench.v.
 TEST_F(YosysBigSimOpenMspTest, AllModulesAreDefined) {
-  // the modules of the files compiled, and the testbench of sim/bench.v.
   for (std::string_view name :
        {"openMSP430", "omsp_clock_module", "omsp_dbg", "omsp_execution_unit", "omsp_frontend", "omsp_mem_backbone",
         "omsp_multiplier", "omsp_sfr", "omsp_watchdog", "omsp_alu", "omsp_dbg_uart", "omsp_register_file",
@@ -89,8 +80,8 @@ TEST_F(YosysBigSimOpenMspTest, AllModulesAreDefined) {
   }
 }
 
+// 23.3.2: sim/bench.v line 60, 'openMSP430 UUT (...);'
 TEST_F(YosysBigSimOpenMspTest, TestbenchInstantiatesTheCore) {
-  // sim/bench.v line 60: openMSP430 UUT (...);
   const hldb::Module *const module = getModule("testbench");
   ASSERT_NE(module, nullptr) << "module 'testbench' not found";
   struct Expected {
@@ -106,13 +97,13 @@ TEST_F(YosysBigSimOpenMspTest, TestbenchInstantiatesTheCore) {
     ASSERT_NE(instance, nullptr) << "instance '" << e.m_instance << "' not found";
     const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
     ASSERT_NE(type, nullptr) << "the type of '" << e.m_instance << "' is not a module";
-    EXPECT_EQ(type->getDefName(), e.m_defName) << e.m_instance;
-    EXPECT_NE(type->getModule(), nullptr) << "the type of '" << e.m_instance << "' names no definition";
+    EXPECT_EQ(type->getDefName(), e.m_defName) << "23.3.2: " << e.m_instance << " is an instance of " << e.m_defName;
+    EXPECT_NE(type->getModule(), nullptr) << "23.3.2: the module " << e.m_defName << " is defined in the file";
   }
 }
 
+// 23.3.2: rtl/openMSP430.v, the core instantiates its units.
 TEST_F(YosysBigSimOpenMspTest, CoreSubmodules) {
-  // rtl/openMSP430.v: the core instantiates its units.
   const hldb::Module *const module = getModule("openMSP430");
   ASSERT_NE(module, nullptr) << "module 'openMSP430' not found";
   struct Expected {
@@ -132,8 +123,8 @@ TEST_F(YosysBigSimOpenMspTest, CoreSubmodules) {
     ASSERT_NE(instance, nullptr) << "instance '" << e.m_instance << "' not found";
     const hldb::ModuleTypespec *const type = hldb::getTypespec<hldb::ModuleTypespec>(instance);
     ASSERT_NE(type, nullptr) << "the type of '" << e.m_instance << "' is not a module";
-    EXPECT_EQ(type->getDefName(), e.m_defName) << e.m_instance;
-    EXPECT_NE(type->getModule(), nullptr) << "the type of '" << e.m_instance << "' names no definition";
+    EXPECT_EQ(type->getDefName(), e.m_defName) << "23.3.2: " << e.m_instance << " is an instance of " << e.m_defName;
+    EXPECT_NE(type->getModule(), nullptr) << "23.3.2: the module " << e.m_defName << " is defined in the file";
   }
 }
 

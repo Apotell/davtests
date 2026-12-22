@@ -14,61 +14,44 @@
  limitations under the License.
 */
 
-// Three iCE40 designs, each file its own compilation unit (-fileunit; IEEE 1800-2023 Sec 3.12.1).
+// Tests for tests/YosysIce40/design01.v, design02.v, design03.v
+// Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// Each file defines a module top. Definition names are global across compilation units and shall
-// not be defined twice (Sec 3.13):
-// - CompMultiplyDefinedDesignUnit for top at design02.v line 122 and design03.v line 4992.
-//
-// The iCE40 cells (SB_IO, SB_PLL40_CORE, SB_RAM40_4K, SB_LUT4, SB_WARMBOOT, SB_SPRAM256KA, SB_GB) are
-// cells of the target library and are not defined. An instance shall name a module, interface, program or checker that
-// is defined (Sec 23.3.2).
-// - UnsupportedTypespec for each instance of a cell.
-//
-// design02.v starts with `default_nettype none, and declares inout ports without a port kind:
-//   module ioport(input clk, inout [7:0] pins, ...);                  // line 73
-//   module top(..., inout PIO1_02, ..., inout PIO2_17, ...);          // lines 132-157
-// An inout port without a port kind is a net of the default net type (Sec 23.2.2.3); with
-// `default_nettype none there is none, and a port of a variable kind cannot be an inout port:
-// - CompIllegalVariableOnInoutPort for pins and for each PIO port.
-//
-// design03.v:
-//   module top(..., output cart_ready, ...);   ...   wire cart_ready = load_done;   // lines 7797, 7822
-// A port declared in an ANSI list of ports shall not be declared again in the module (Sec 23.2.2.2):
-// - CompIllegalPortRedeclaration and CompDuplicateDeclaration for cart_ready at line 7822.
-//   wire clock_locked; always @(posedge clock) clock_locked <= locked_pre;   // lines 5041-5044
-// A procedural assignment shall not have a net as its lhs (Sec 10.4):
-// - IllegalWireLhs for clock_locked at line 5044.
-//
-// design01.v defines macros with an argument their body does not use (the `else branches):
-//   `define debug(debug_command)          // line 417
-//   `define assert(assert_expr) empty_statement   // line 429
-// - PpMacroUnusedArgument (warning) for debug_command and assert_expr.
-//
-// Source: tests/YosysIce40/design01.v, design02.v, design03.v
+// What to check: three iCE40 designs, each file its own compilation unit (-fileunit, 3.12.1).
+// Source under test: tests/YosysIce40/design01.v, design02.v and design03.v; the lines checked are quoted with
+// each test.
+// Checked:
+//   - Each file defines a module top; definition names are global across compilation units and shall not be
+//     defined twice (3.13): CompMultiplyDefinedDesignUnit, at top of design02.v line 122 and design03.v line 4992
+//   - The iCE40 cells (SB_IO, SB_PLL40_CORE, SB_RAM40_4K, SB_LUT4, SB_WARMBOOT, SB_SPRAM256KA, SB_GB) are cells of
+//     the target library, defined nowhere (23.3.2): UnsupportedTypespec, at each instance of a cell
+//   - design02.v starts with `default_nettype none and declares inout ports without a port kind (line 73, lines
+//     132-157); such a port is a net of the default net type (23.2.2.3), there is none, and a variable cannot be
+//     an inout port: CompIllegalVariableOnInoutPort, at pins and at each PIO port
+//   - design03.v: 'wire cart_ready = load_done;' (line 7822) declares again the ANSI port cart_ready (23.2.2.2):
+//     CompIllegalPortRedeclaration and CompDuplicateDeclaration, at cart_ready
+//   - design03.v: 'clock_locked <= locked_pre;' (line 5044) assigns the net clock_locked in a procedure (10.4):
+//     IllegalWireLhs, at clock_locked
+//   - design01.v: '`define debug(debug_command)' (line 417) and '`define assert(assert_expr) empty_statement'
+//     (line 429) have an argument their body does not use: PpMacroUnusedArgument (a warning), at each argument
+//   - design03.v: 'chr_dout = mmc5_chr_dout;' (line 7314) refers to the net mmc5_chr_dout declared at line 7198
+//     (skipped: HLC leaves the reference unbound)
+//   - A few of the modules of the three files are defined
+// Not checked:
+//   - The designs themselves, beyond the checks above
 
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
-#include <hldb/ExprEval.h>
+
 #include <hldb/Utils.h>
 #include <hldb/assignment.h>
 #include <hldb/begin.h>
 #include <hldb/design.h>
 #include <hldb/event_control.h>
 #include <hldb/module.h>
-#include <hldb/module_typespec.h>
-#include <hldb/named_argument.h>
 #include <hldb/net.h>
-#include <hldb/port.h>
 #include <hldb/process_stmt.h>
-#include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
-#include <hldb/variable.h>
-#include <hldb/vpi_user.h>
-
-#include <gtest/gtest.h>
 
 namespace hlc {
 
@@ -83,16 +66,16 @@ class YosysIce40Test : public Test {
   }
 };
 
+// 3.13: design02.v line 122 and design03.v line 4992, 'module top' -- design01.v defines top first.
 TEST_F(YosysIce40Test, ReportsCompMultiplyDefinedDesignUnit) {
-  // design02.v line 122 and design03.v line 4992: module top
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 122, 1), nullptr)
-      << "top at line 122";
+      << "3.13: the module top is defined again in design02.v";
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 4992, 1), nullptr)
-      << "top at line 4992";
+      << "3.13: the module top is defined again in design03.v";
 }
 
+// 23.3.2: the instances of the iCE40 cells in design01.v, design02.v and design03.v.
 TEST_F(YosysIce40Test, ReportsUnsupportedTypespec) {
-  // the instances of the iCE40 cells in design01.v, design02.v and design03.v
   struct Expected {
     std::string_view m_name;
     uint32_t m_line;
@@ -106,12 +89,12 @@ TEST_F(YosysIce40Test, ReportsUnsupportedTypespec) {
   };
   for (const Expected &e : expected) {
     EXPECT_NE(findEvent(EventType::UnsupportedTypespec, e.m_name, e.m_line, e.m_column), nullptr)
-        << e.m_name << " at line " << e.m_line;
+        << "23.3.2: the module " << e.m_name << " instantiated at line " << e.m_line << " is not defined";
   }
 }
 
+// 23.2.2.3, 22.8: design02.v, the inout ports without a port kind under `default_nettype none.
 TEST_F(YosysIce40Test, ReportsCompIllegalVariableOnInoutPort) {
-  // design02.v: the inout ports under `default_nettype none
   struct Expected {
     std::string_view m_name;
     uint32_t m_line;
@@ -126,37 +109,38 @@ TEST_F(YosysIce40Test, ReportsCompIllegalVariableOnInoutPort) {
   };
   for (const Expected &e : expected) {
     EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInoutPort, e.m_name, e.m_line, e.m_column), nullptr)
-        << e.m_name << " at line " << e.m_line;
+        << "23.2.2.3: the inout port " << e.m_name << " (line " << e.m_line << ") has no net type to take";
   }
 }
 
+// 23.2.2.2: design03.v line 7822, 'wire cart_ready = load_done;' redeclares the ANSI port cart_ready.
 TEST_F(YosysIce40Test, ReportsCartReadyRedeclaration) {
-  // design03.v line 7822: wire cart_ready = load_done;
   EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("cart_ready"), 7822, 6), nullptr)
-      << "cart_ready at line 7822";
+      << "23.2.2.2: cart_ready is declared in the ANSI list of ports and shall not be declared again";
   EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, std::string_view("cart_ready"), 7822, 6), nullptr)
-      << "cart_ready at line 7822";
+      << "3.13: cart_ready is declared twice in the module";
 }
 
+// 10.4: design03.v line 5044, 'clock_locked <= locked_pre;' -- clock_locked is a wire.
 TEST_F(YosysIce40Test, ReportsIllegalWireLhs) {
-  // design03.v line 5044: clock_locked <= locked_pre;
   EXPECT_NE(findEvent(EventType::IllegalWireLhs, std::string_view("clock_locked"), 5044, 5), nullptr)
-      << "clock_locked at line 5044";
+      << "10.4: a procedural assignment shall not assign the net clock_locked";
 }
 
+// 22.5.1: design01.v lines 417 and 429, macros whose body does not use their argument.
 TEST_F(YosysIce40Test, ReportsPpMacroUnusedArgument) {
-  // design01.v lines 417 and 429
   EXPECT_NE(findEvent(EventType::PpMacroUnusedArgument, std::string_view("debug_command"), 417, 11), nullptr)
-      << "debug_command at line 417";
+      << "the body of the macro debug does not use debug_command";
   EXPECT_NE(findEvent(EventType::PpMacroUnusedArgument, std::string_view("assert_expr"), 429, 11), nullptr)
-      << "assert_expr at line 429";
+      << "the body of the macro assert does not use assert_expr";
 }
 
+// 6.6, 23.9: design03.v line 7314, 'chr_dout = mmc5_chr_dout;' -- the net declared at line 7198.
 TEST_F(YosysIce40Test, Mmc5ChrDoutBindsToTheNet) {
   GTEST_SKIP() << "Known HLC defect, false positive: in module MultiMapper of design03.v, wire [7:0] mmc5_chr_dout is "
                   "declared at line 7198 and used at line 7314 (chr_dout = mmc5_chr_dout; in an always @* block), but "
                   "HLC reports it as an undefined variable: the net is missing from the model of MultiMapper, so the "
-                  "reference stays unbound (Sec 6.6, Sec 23.9).";
+                  "reference stays unbound (Sec 6.6, Sec 23.9). Fix pending.";
   const hldb::Module *const module = getModule("MultiMapper");
   ASSERT_NE(module, nullptr) << "module 'MultiMapper' not found";
   const hldb::Net *const net = hldb::findByName<hldb::Net>("mmc5_chr_dout", module->getNets());
@@ -174,11 +158,11 @@ TEST_F(YosysIce40Test, Mmc5ChrDoutBindsToTheNet) {
     }
   }
   ASSERT_NE(use, nullptr) << "chr_dout = mmc5_chr_dout; not found";
-  EXPECT_EQ(hldb::getActual<hldb::Net>(use), net);
+  EXPECT_EQ(hldb::getActual<hldb::Net>(use), net) << "23.9: mmc5_chr_dout names the net declared in MultiMapper";
 }
 
+// 23.2: a few of the modules of design01.v, design02.v and design03.v.
 TEST_F(YosysIce40Test, AllModulesAreDefined) {
-  // a few of the modules of design01.v, design02.v and design03.v.
   for (std::string_view name : {"ioport", "outpin", "inpin", "picosoc", "picorv32", "j1", "NES", "MultiMapper"}) {
     EXPECT_NE(getModule(name), nullptr) << "module '" << name << "' not found";
   }

@@ -14,30 +14,68 @@
  limitations under the License.
 */
 
-// Case statements in combinational procedures (IEEE 1800-2023 Sec 12.5):
+// Tests for tests/Yosys/various/pmux2shiftx.v
+// Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-//   module pmux2shiftx_test (
-//     input [2:0] S1, input [5:0] S2, input [1:0] S3,
-//     input [9:0] A, B, C, D, D, E, F, G, H,   // line 5: D is declared twice
-//     input [9:0] I, J, K, L, M, N, O, P, Q,
-//     output reg [9:0] X);
-//     always @* begin case (S1) ... 8 items ... endcase case (S2) ... 6 items ... endcase
-//                     case (S3) ... 3 items ... endcase end
-//   endmodule
-//   module issue01135(input [7:0] i, output o);
-//     always @* case (i[6:3]) 4: o <= i[0]; 3: o <= i[2]; 7: o <= i[3]; default: o <= 1'b0; endcase
-//   endmodule                                  // lines 39-42
+// What to check: case statements in combinational procedures, a port declared twice, and procedural assignments to a
+// net. Checked:
+//   - 'input [9:0] A, B, C, D, D, ...' (line 5) declares the port D twice, which is an error (23.2.2.2, 3.13):
+//     CompDuplicatePortName, at D (skipped: not reported by HLC)
+//   - 'o <= ...;' (lines 39-42) assigns o, a port declared without a data type and so a net (23.2.2.3), and a
+//     procedural assignment shall not assign a net (10.4): IllegalWireLhs, at o
+//   - 'output reg [9:0] X' (line 7) declares a 10-bit variable
+//   - The always procedure of pmux2shiftx_test holds three case statements, with 8, 6 and 3 items (12.5)
+//   - The case statement of issue01135 has three items and a default item, an item with no expression (12.5)
 //
-// A port name shall not be declared twice in the list of ports (Sec 23.2.2.2):
-// - CompDuplicatePortName for D at line 5 (not reported by HLC, see the skipped test).
-// A procedural assignment shall not have a net as its lhs (Sec 10.4); o is a net (Sec 23.2.2.3):
-// - IllegalWireLhs for o at lines 39, 40, 41 and 42.
-//
-// Source: tests/Yosys/various/pmux2shiftx.v
+// Source under test (line numbers match the .v file):
+//    1  module pmux2shiftx_test (
+//    2      input [2:0] S1,
+//    3      input [5:0] S2,
+//    4      input [1:0] S3,
+//    5      input [9:0] A, B, C, D, D, E, F, G, H,
+//    6      input [9:0] I, J, K, L, M, N, O, P, Q,
+//    7      output reg [9:0] X
+//    8  );
+//    9      always @* begin
+//   10          case (S1)
+//   11              3'd 0: X = A;
+//   12              3'd 1: X = B;
+//   13              3'd 2: X = C;
+//   14              3'd 3: X = D;
+//   15              3'd 4: X = E;
+//   16              3'd 5: X = F;
+//   17              3'd 6: X = G;
+//   18              3'd 7: X = H;
+//   19          endcase
+//   20          case (S2)
+//   21              6'd 45: X = I;
+//   22              6'd 47: X = J;
+//   23              6'd 49: X = K;
+//   24              6'd 55: X = L;
+//   25              6'd 57: X = M;
+//   26              6'd 59: X = N;
+//   27          endcase
+//   28          case (S3)
+//   29              2'd 1: X = O;
+//   30              2'd 2: X = P;
+//   31              2'd 3: X = Q;
+//   32          endcase
+//   33      end
+//   34  endmodule
+//   35
+//   36  module issue01135(input [7:0] i, output o);
+//   37  always @*
+//   38  case (i[6:3])
+//   39      4: o <= i[0];
+//   40      3: o <= i[2];
+//   41      7: o <= i[3];
+//   42      default: o <= 1'b0;
+//   43  endcase
+//   44  endmodule
 
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/always.h>
@@ -47,18 +85,9 @@
 #include <hldb/design.h>
 #include <hldb/event_control.h>
 #include <hldb/module.h>
-#include <hldb/module_typespec.h>
-#include <hldb/named_argument.h>
 #include <hldb/net.h>
-#include <hldb/port.h>
 #include <hldb/process_stmt.h>
-#include <hldb/ref_instance.h>
-#include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
-#include <hldb/vpi_user.h>
-
-#include <gtest/gtest.h>
 
 #include <vector>
 
@@ -94,15 +123,17 @@ class YosysPmux2shiftxVTest : public Test {
   }
 };
 
+// 23.2.2.2, 3.13: line 5, 'input [9:0] A, B, C, D, D, E, F, G, H,' -- D is declared twice.
 TEST_F(YosysPmux2shiftxVTest, ReportsCompDuplicatePortName) {
-  GTEST_SKIP() << "Known HLC gap: the port D is declared twice in the ANSI list of ports of pmux2shiftx_test (input "
-                  "[9:0] A, B, C, D, D, ...), which is illegal (Sec 23.2.2.2, Sec 3.13), but HLC reports nothing.";
-  // line 5: input [9:0] A, B, C, D, D, E, F, G, H,
-  EXPECT_NE(findEvent(EventType::CompDuplicatePortName, std::string_view("D")), nullptr) << "D at line 5";
+  GTEST_SKIP()
+      << "Known HLC gap: the port D is declared twice in the ANSI list of ports of pmux2shiftx_test (input "
+         "[9:0] A, B, C, D, D, ...), which is illegal (Sec 23.2.2.2, Sec 3.13), but HLC reports nothing. Fix pending.";
+  EXPECT_NE(findEvent(EventType::CompDuplicatePortName, std::string_view("D")), nullptr)
+      << "23.2.2.2: the port D is declared twice in the list of ports (line 5)";
 }
 
+// 10.4: lines 39-42, 'o <= ...;' -- o is a port declared without a data type, so a net.
 TEST_F(YosysPmux2shiftxVTest, ReportsIllegalWireLhs) {
-  // lines 39-42: o <= ...;
   struct Expected {
     std::string_view m_name;
     uint32_t m_line;
@@ -116,43 +147,45 @@ TEST_F(YosysPmux2shiftxVTest, ReportsIllegalWireLhs) {
   };
   for (const Expected &e : expected) {
     EXPECT_NE(findEvent(EventType::IllegalWireLhs, e.m_name, e.m_line, e.m_column), nullptr)
-        << e.m_name << " at line " << e.m_line;
+        << "10.4: a procedural assignment shall not assign the net o (line " << e.m_line << ")";
   }
 }
 
+// 23.2.2.2: line 7, 'output reg [9:0] X'
 TEST_F(YosysPmux2shiftxVTest, XIsAVariable) {
-  // line 7: output reg [9:0] X;
   const hldb::Module *const module = getModule("pmux2shiftx_test");
-  ASSERT_NE(module, nullptr);
+  ASSERT_NE(module, nullptr) << "module 'pmux2shiftx_test' not found";
   const hldb::Variable *const x = hldb::findByName<hldb::Variable>("X", module->getVariables());
-  ASSERT_NE(x, nullptr) << "variable 'X' not found";
-  EXPECT_EQ(hldb::getBitWidth(x).value_or(0), 10u);
+  ASSERT_NE(x, nullptr) << "23.2.2.3: X is declared with the data type reg, so it is a variable";
+  EXPECT_EQ(hldb::getBitWidth(x).value_or(0), 10u) << "6.9.1: [9:0] is 10 bits";
 }
 
+// 12.5: lines 10-32, 'case (S1)' with 8 items, 'case (S2)' with 6, 'case (S3)' with 3.
 TEST_F(YosysPmux2shiftxVTest, ThreeCaseStatements) {
-  // lines 10-32: case (S1) with 8 items, case (S2) with 6, case (S3) with 3.
   const hldb::Module *const module = getModule("pmux2shiftx_test");
-  ASSERT_NE(module, nullptr);
+  ASSERT_NE(module, nullptr) << "module 'pmux2shiftx_test' not found";
   const std::vector<const hldb::CaseStmt *> cases = getCases(module);
-  ASSERT_EQ(cases.size(), 3u);
+  ASSERT_EQ(cases.size(), 3u) << "12.5: three case statements in the always procedure";
   const size_t items[] = {8, 6, 3};
   for (size_t i = 0; i < 3; ++i) {
     ASSERT_NE(cases[i]->getCaseItems(), nullptr) << "case " << i;
-    EXPECT_EQ(cases[i]->getCaseItems()->size(), items[i]) << "case " << i;
+    EXPECT_EQ(cases[i]->getCaseItems()->size(), items[i]) << "12.5: the items of case statement " << i;
   }
 }
 
+// 12.5: lines 38-43, 'case (i[6:3])' with three items and a default item (an item with no expression).
 TEST_F(YosysPmux2shiftxVTest, Issue01135CaseWithDefault) {
-  // lines 38-43: case (i[6:3]) with three items and a default item (an item without expressions).
   const hldb::Module *const module = getModule("issue01135");
-  ASSERT_NE(module, nullptr);
-  EXPECT_NE(hldb::findByName<hldb::Net>("o", module->getNets()), nullptr) << "net 'o' not found";
+  ASSERT_NE(module, nullptr) << "module 'issue01135' not found";
+  EXPECT_NE(hldb::findByName<hldb::Net>("o", module->getNets()), nullptr)
+      << "23.2.2.3: the port o is declared without a data type, so it is a net";
   const std::vector<const hldb::CaseStmt *> cases = getCases(module);
-  ASSERT_EQ(cases.size(), 1u);
+  ASSERT_EQ(cases.size(), 1u) << "12.5: one case statement";
   ASSERT_NE(cases[0]->getCaseItems(), nullptr);
-  ASSERT_EQ(cases[0]->getCaseItems()->size(), 4u);
+  ASSERT_EQ(cases[0]->getCaseItems()->size(), 4u) << "12.5: three items and the default item";
   const hldb::CaseItem *const fallback = cases[0]->getCaseItems()->at(3);
-  EXPECT_TRUE((fallback->getExprs() == nullptr) || fallback->getExprs()->empty()) << "the last item is not default";
+  EXPECT_TRUE((fallback->getExprs() == nullptr) || fallback->getExprs()->empty())
+      << "12.5: the last item is the default item, which has no expression";
 }
 
 }  // namespace hlc

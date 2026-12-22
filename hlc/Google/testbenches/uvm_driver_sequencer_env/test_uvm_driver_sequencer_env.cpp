@@ -102,11 +102,12 @@ TEST_F(UvmDriverSequencerEnvTest, CompilesWithoutErrors) {
 }
 
 TEST_F(UvmDriverSequencerEnvTest, InterfaceModportsGiveDirections) {
-  const struct {
+  struct Expected {
     const char *m_interface;
     int32_t m_dataDirection;
-  } expected[] = {{"input_if", vpiInput}, {"output_if", vpiOutput}};
-  for (const auto &e : expected) {
+  };
+  const Expected expected[] = {{"input_if", vpiInput}, {"output_if", vpiOutput}};
+  for (const Expected &e : expected) {
     const hldb::Interface *const itf = getInterface(e.m_interface);
     ASSERT_NE(itf, nullptr) << "interface '" << e.m_interface << "' not found";
     const hldb::Modport *const port = hldb::findByName<hldb::Modport>("port", itf->getModports());
@@ -137,15 +138,16 @@ TEST_F(UvmDriverSequencerEnvTest, DutPortsUseTheModports) {
 }
 
 TEST_F(UvmDriverSequencerEnvTest, ClassesExtendTheUvmBaseClasses) {
-  const struct {
+  struct Expected {
     const char *m_class;
     const char *m_base;
-  } expected[] = {{"packet_in", "uvm_sequence_item"},
-                  {"sequence_in", "uvm_sequence"},
-                  {"sequencer", "uvm_sequencer"},
-                  {"driver", "uvm_driver"},
-                  {"env", "uvm_env"}};
-  for (const auto &e : expected) {
+  };
+  const Expected expected[] = {{"packet_in", "uvm_sequence_item"},
+                               {"sequence_in", "uvm_sequence"},
+                               {"sequencer", "uvm_sequencer"},
+                               {"driver", "uvm_driver"},
+                               {"env", "uvm_env"}};
+  for (const Expected &e : expected) {
     const hldb::ClassDefn *const c = getClass(e.m_class);
     ASSERT_NE(c, nullptr) << "class '" << e.m_class << "' not found";
     const hldb::ClassDefn *const base = getBase(c);
@@ -177,11 +179,12 @@ TEST_F(UvmDriverSequencerEnvTest, ReportPhaseAssignsThePropertyData) {
 TEST_F(UvmDriverSequencerEnvTest, TopInstantiatesTheInterfacesAndDut) {
   const hldb::Module *const top = getModule("top");
   ASSERT_NE(top, nullptr) << "module 'top' not found";
-  const struct {
+  struct Expected {
     const char *m_instance;
     const char *m_definition;
-  } expected[] = {{"in", "input_if"}, {"out", "output_if"}, {"d", "dut"}};
-  for (const auto &e : expected) {
+  };
+  const Expected expected[] = {{"in", "input_if"}, {"out", "output_if"}, {"d", "dut"}};
+  for (const Expected &e : expected) {
     const hldb::RefInstance *const instance = hldb::findByName<hldb::RefInstance>(e.m_instance, top->getRefInstances());
     ASSERT_NE(instance, nullptr) << "instance '" << e.m_instance << "' not found";
     ASSERT_NE(instance->getTypespec(), nullptr) << e.m_instance;

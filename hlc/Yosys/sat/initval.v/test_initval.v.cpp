@@ -14,28 +14,39 @@
  limitations under the License.
 */
 
-// The redeclaration of an ANSI port, and a concurrent assertion with no clock (IEEE 1800-2023
-// Sec 23.2.2.2, Sec 16.14.6):
+// Tests for tests/Yosys/sat/initval.v
+// Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-//   module test(input clk, input [3:0] bar, output [3:0] foo);
-//     reg [3:0] foo = 0;           // line 2
-//     reg [3:0] last_bar = 0;
-//     always @* foo[1:0] <= bar[1:0];
-//     always @(posedge clk) foo[3:2] <= bar[3:2];
-//     always @(posedge clk) last_bar <= bar;
-//     assert property (foo == {last_bar[3:2], bar[1:0]});   // line 14
-//   endmodule
+// What to check: the redeclaration of an ANSI port, and a concurrent assertion with no clock.
+// Checked:
+//   - 'reg [3:0] foo = 0;' (line 2) declares again the port foo of the ANSI list of ports, which is an error
+//     (23.2.2.2): CompIllegalPortRedeclaration and CompDuplicateDeclaration, at foo
+//   - 'assert property (...)' (line 14) has no clocking event and there is no default clocking (16.14.6):
+//     CompNoInferredClock (skipped: not reported by HLC)
+//   - 'reg [3:0] last_bar = 0;' (line 3) is a 4-bit variable with the initializer 0 (6.8)
+// Not checked:
+//   - The always procedures of lines 5-12
 //
-// A port declared in an ANSI list of ports shall not be declared again in the module (Sec 23.2.2.2):
-// - CompIllegalPortRedeclaration and CompDuplicateDeclaration for foo at line 2.
-// The concurrent assertion has no clocking event and there is no default clocking (Sec 16.14.6):
-// - CompNoInferredClock at line 14 (not reported by HLC: skipped).
-//
-// Source: tests/Yosys/sat/initval.v
+// Source under test (line numbers match the .v file):
+//    1  module test(input clk, input [3:0] bar, output [3:0] foo);
+//    2    reg [3:0] foo = 0;
+//    3    reg [3:0] last_bar = 0;
+//    4
+//    5    always @*
+//    6      foo[1:0] <= bar[1:0];
+//    7
+//    8    always @(posedge clk)
+//    9      foo[3:2] <= bar[3:2];
+//   10
+//   11    always @(posedge clk)
+//   12      last_bar <= bar;
+//   13
+//   14    assert property (foo == {last_bar[3:2], bar[1:0]});
+//   15  endmodule
 
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
@@ -43,8 +54,6 @@
 #include <hldb/module.h>
 #include <hldb/typespec.h>
 #include <hldb/variable.h>
-
-#include <gtest/gtest.h>
 
 namespace hlc {
 
@@ -67,31 +76,33 @@ class YosysInitvalVTest : public Test {
   }
 };
 
+// 23.2.2.2: line 2, 'reg [3:0] foo = 0;' redeclares the ANSI port foo.
 TEST_F(YosysInitvalVTest, ReportsCompIllegalPortRedeclaration) {
-  // line 2: reg [3:0] foo = 0;
   EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("foo"), 2, 13), nullptr)
-      << "foo at line 2";
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, std::string_view("foo"), 2, 13), nullptr) << "foo at line 2";
+      << "23.2.2.2: foo is declared in the ANSI list of ports and shall not be declared again";
+  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, std::string_view("foo"), 2, 13), nullptr)
+      << "3.13: foo is declared twice in the module";
 }
 
+// 16.14.6: line 14, 'assert property (foo == {last_bar[3:2], bar[1:0]});' has no clock to infer.
 TEST_F(YosysInitvalVTest, ReportsCompNoInferredClock) {
   GTEST_SKIP() << "Known HLC defect: HLC does not report the concurrent assertion at line 14, which has no clocking "
                   "event and no default clocking (IEEE 1800-2023 Sec 16.14.6); it does report the same case in a "
-                  "module without the port redeclaration";
-  // line 14: assert property (foo == {last_bar[3:2], bar[1:0]});
-  EXPECT_NE(findEvent(EventType::CompNoInferredClock, 14, 3), nullptr) << "assert property at line 14";
+                  "module without the port redeclaration. Fix pending.";
+  EXPECT_NE(findEvent(EventType::CompNoInferredClock, 14, 3), nullptr)
+      << "16.14.6: the assertion at line 14 has no clocking event and there is no default clocking";
 }
 
+// 6.8: line 3, 'reg [3:0] last_bar = 0;'
 TEST_F(YosysInitvalVTest, LastBarHasAnInitializer) {
-  // line 3: reg [3:0] last_bar = 0;
   const hldb::Module *const module = getTop();
   ASSERT_NE(module, nullptr) << "module 'test' not found";
   expectVariable(module, "last_bar", 4);
   const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("last_bar", module->getVariables());
   ASSERT_NE(variable, nullptr);
   const hldb::Constant *const init = variable->getExpr<hldb::Constant>();
-  ASSERT_NE(init, nullptr);
-  EXPECT_EQ(init->getDecompile(), std::string_view("0"));
+  ASSERT_NE(init, nullptr) << "6.8: last_bar is declared with an initializer";
+  EXPECT_EQ(init->getDecompile(), std::string_view("0")) << "6.8: the initializer of last_bar";
 }
 
 }  // namespace hlc

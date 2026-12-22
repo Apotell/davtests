@@ -14,39 +14,62 @@
  limitations under the License.
 */
 
-// Module paths whose terminals are not declared (IEEE 1800-2023 Sec 30.3, Sec 30.5.1):
+// Tests for tests/Yosys/simple/specify.v
+// Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-//   module test_specify;
-//   specparam a=1;
-//   specify endspecify
-//   specify
-//   (A => B) = ( 1 ) ;                                           // line 9
-//   (A- => B) = ( 1,2 ) ;                                        // line 10
-//   (A+ => B) = ( 1,2,3 ) ;                                      // line 11
-//   (A => B) = ( 1.1, 2, 3, 4, 5.5, 6.6 ) ;                      // line 12
-//   (A => B) = ( 1.1, 2, 3, 4, 5.5, 6.6 , 7.7, 8.8, 9, 10.1, 11, 12 ) ;   // line 16
-//   specparam b=1; specparam [1:2] asasa=1;
-//   endspecify
-//   specify specparam c=1:2:3; endspecify
-//   endmodule
+// What to check: module paths whose terminals are declared nowhere, with one to twelve delay values.
+// Checked:
+//   - The source and destination of a module path shall be ports of the module (30.3); the module has no port and
+//     A and B are declared nowhere: CompUndefinedVariable for A and B in each of the five paths
+//   - The five paths are parallel paths (30.4.2)
+//   - Their delays: one, two, three, six and twelve values (30.5.1)
+//   - (A- => B) is a negative path, (A+ => B) a positive one (30.4.3)
+//   - 'specparam a=1;' (line 3) is a specparam of the module (6.20.5)
+//   - The specparams of the specify blocks, b and asasa (lines 22-23) and c (line 27), are specparams of the
+//     module too (6.20.5, 37.10) (skipped: HLC leaves them out)
 //
-// The source and destination of a module path shall be ports of the module (Sec 30.3); the module has
-// no port and A and B are declared nowhere:
-// - CompUndefinedVariable for A and B in each of the five paths.
-//
-// Source: tests/Yosys/simple/specify.v
+// Source under test (line numbers match the .v file):
+//    1  module test_specify;
+//    2
+//    3  specparam a=1;
+//    4
+//    5  specify
+//    6  endspecify
+//    7
+//    8  specify
+//    9  (A => B) = ( 1 ) ;
+//   10  (A- => B) = ( 1,2 ) ;
+//   11  (A+ => B) = ( 1,2,3 ) ;
+//   12  (A => B) = (
+//   13   1.1, 2, 3,
+//   14   4, 5.5, 6.6
+//   15  ) ;
+//   16  (A => B) = (
+//   17   1.1, 2, 3,
+//   18   4, 5.5, 6.6 ,
+//   19   7.7, 8.8, 9,
+//   20   10.1, 11, 12
+//   21  ) ;
+//   22  specparam b=1;
+//   23  specparam [1:2] asasa=1;
+//   24  endspecify
+//   25
+//   26  specify
+//   27  specparam c=1:2:3;
+//   28  endspecify
+//   29
+//   30  endmodule
+//   31
 
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/mod_path.h>
 #include <hldb/module.h>
 #include <hldb/spec_param.h>
 #include <hldb/vpi_user.h>
-
-#include <gtest/gtest.h>
 
 namespace hlc {
 
@@ -68,32 +91,43 @@ class YosysSpecifyVTest : public Test {
   }
 };
 
+// 30.3: lines 9-16, the terminals of a module path are ports of the module; A and B are declared nowhere.
 TEST_F(YosysSpecifyVTest, ReportsCompUndefinedVariable) {
-  // A and B in each path.
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 9, 2), nullptr) << "A at line 9";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 9, 7), nullptr) << "B at line 9";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 10, 2), nullptr) << "A at line 10";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 10, 8), nullptr) << "B at line 10";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 11, 2), nullptr) << "A at line 11";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 11, 8), nullptr) << "B at line 11";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 12, 2), nullptr) << "A at line 12";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 12, 7), nullptr) << "B at line 12";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 16, 2), nullptr) << "A at line 16";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 16, 7), nullptr) << "B at line 16";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 9, 2), nullptr)
+      << "30.3: the path terminal A (line 9) is declared nowhere";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 9, 7), nullptr)
+      << "30.3: the path terminal B (line 9) is declared nowhere";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 10, 2), nullptr)
+      << "30.3: the path terminal A (line 10) is declared nowhere";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 10, 8), nullptr)
+      << "30.3: the path terminal B (line 10) is declared nowhere";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 11, 2), nullptr)
+      << "30.3: the path terminal A (line 11) is declared nowhere";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 11, 8), nullptr)
+      << "30.3: the path terminal B (line 11) is declared nowhere";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 12, 2), nullptr)
+      << "30.3: the path terminal A (line 12) is declared nowhere";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 12, 7), nullptr)
+      << "30.3: the path terminal B (line 12) is declared nowhere";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 16, 2), nullptr)
+      << "30.3: the path terminal A (line 16) is declared nowhere";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 16, 7), nullptr)
+      << "30.3: the path terminal B (line 16) is declared nowhere";
 }
 
+// 30.4.2: lines 9-16, each '(A => B)' path is a parallel path.
 TEST_F(YosysSpecifyVTest, FiveParallelPaths) {
   const hldb::Module *const module = getTop();
   ASSERT_NE(module, nullptr) << "module 'test_specify' not found";
   ASSERT_NE(module->getModPaths(), nullptr);
-  ASSERT_EQ(module->getModPaths()->size(), 5u);
+  ASSERT_EQ(module->getModPaths()->size(), 5u) << "30.3: five module paths";
   for (const hldb::ModPath *const path : *module->getModPaths()) {
-    EXPECT_EQ(path->getPathType(), vpiPathParallel) << "line " << path->getStartLine();
+    EXPECT_EQ(path->getPathType(), vpiPathParallel) << "30.4.2: '=>' at line " << path->getStartLine();
   }
 }
 
+// 30.5.1: lines 9-16, one, two, three, six and twelve path delay expressions.
 TEST_F(YosysSpecifyVTest, DelayCounts) {
-  // Sec 30.5.1: one, two, three, six and twelve path delay expressions.
   const uint32_t lines[] = {9, 10, 11, 12, 16};
   const size_t counts[] = {1, 2, 3, 6, 12};
   for (size_t i = 0; i < 5; ++i) {
@@ -101,38 +135,38 @@ TEST_F(YosysSpecifyVTest, DelayCounts) {
     ASSERT_NE(path, nullptr) << "path " << i;
     EXPECT_EQ(path->getStartLine(), lines[i]) << "path " << i;
     ASSERT_NE(path->getDelays(), nullptr) << "line " << lines[i];
-    EXPECT_EQ(path->getDelays()->size(), counts[i]) << "line " << lines[i];
+    EXPECT_EQ(path->getDelays()->size(), counts[i]) << "30.5.1: the delay values of the path at line " << lines[i];
   }
 }
 
+// 30.4.3: line 10, '(A- => B)' is a negative path; line 11, '(A+ => B)' a positive one.
 TEST_F(YosysSpecifyVTest, Polarities) {
-  // line 10: (A- => B) is a negative path, line 11: (A+ => B) a positive one (Sec 30.4.3).
   const hldb::ModPath *const negative = getPath(1);
-  ASSERT_NE(negative, nullptr);
-  EXPECT_EQ(negative->getPolarity(), vpiNegative);
+  ASSERT_NE(negative, nullptr) << "path at line 10";
+  EXPECT_EQ(negative->getPolarity(), vpiNegative) << "30.4.3: '-' before '=>' makes the path negative";
   const hldb::ModPath *const positive = getPath(2);
-  ASSERT_NE(positive, nullptr);
-  EXPECT_EQ(positive->getPolarity(), vpiPositive);
+  ASSERT_NE(positive, nullptr) << "path at line 11";
+  EXPECT_EQ(positive->getPolarity(), vpiPositive) << "30.4.3: '+' before '=>' makes the path positive";
 }
 
+// 6.20.5: line 3, 'specparam a=1;' -- a module item.
 TEST_F(YosysSpecifyVTest, SpecParamOfTheModule) {
-  // line 3: specparam a=1; a module item (Sec 6.20.5).
   const hldb::Module *const module = getTop();
-  ASSERT_NE(module, nullptr);
+  ASSERT_NE(module, nullptr) << "module 'test_specify' not found";
   const hldb::SpecParam *const a = hldb::findByName<hldb::SpecParam>("a", module->getSpecParams());
-  ASSERT_NE(a, nullptr) << "specparam 'a' not found";
+  ASSERT_NE(a, nullptr) << "6.20.5: a is a specparam of the module";
 }
 
+// 6.20.5: lines 22-23, 'specparam b=1; specparam [1:2] asasa=1;'; line 27, 'specparam c=1:2:3;'
 TEST_F(YosysSpecifyVTest, SpecParamsOfTheSpecifyBlocks) {
   GTEST_SKIP() << "Known HLC defect: the specparams declared in a specify block (b, asasa, c) are not in the module, "
                   "which holds every specparam it declares, in a specify block or not (IEEE 1800-2023 Sec 6.20.5, Sec "
-                  "37.10)";
-  // lines 22-23: specparam b=1; specparam [1:2] asasa=1;  line 27: specparam c=1:2:3;
+                  "37.10). Fix pending.";
   const hldb::Module *const module = getTop();
-  ASSERT_NE(module, nullptr);
+  ASSERT_NE(module, nullptr) << "module 'test_specify' not found";
   for (std::string_view name : {"b", "asasa", "c"}) {
     EXPECT_NE(hldb::findByName<hldb::SpecParam>(name, module->getSpecParams()), nullptr)
-        << "specparam '" << name << "' not found";
+        << "6.20.5, 37.10: the specparam " << name << " of a specify block is a specparam of the module";
   }
 }
 

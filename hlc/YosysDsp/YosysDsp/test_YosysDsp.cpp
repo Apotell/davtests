@@ -14,42 +14,33 @@
  limitations under the License.
 */
 
-// Digital filters, each file its own compilation unit (-fileunit; IEEE 1800-2023 Sec 3.12.1).
+// Tests for tests/YosysDsp/*.v
+// Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-// Three files include files that are not part of the test suite (Sec 22.4):
-//   `include "fastfir.vh"   // fastfir_dynamictaps.v and fastfir_fixedtaps.v line 20
-//   `include "firtap.vh"    // fastfir_dynamictaps.v and fastfir_fixedtaps.v line 21
-//   `include "slowfil.vh"   // slowfil_fixedtaps.v line 21
-// - PpCannotOpenIncludeFile for each.
-//
-// slowfil_srl_fixedtaps.v includes slowfil_srl.vh, which defines slowfil_srl a second time (slowfil_srl.v
-// defines it too). Definition names shall not be defined twice (Sec 3.13):
-// - CompMultiplyDefinedDesignUnit for slowfil_srl at slowfil_srl.vh line 49.
-//
-// smplfir.v: output wire [(OW-1):0] o_val; ... always @(posedge i_clk) if (i_ce) o_val <= i_val + delayed;
-// A procedural assignment shall not have a net as its lhs (Sec 10.4):
-// - IllegalWireLhs for o_val at line 63.
-//
-// Source: tests/YosysDsp/*.v
+// What to check: digital filters, each file its own compilation unit (-fileunit, 3.12.1).
+// Source under test: tests/YosysDsp/*.v; the lines checked are quoted with each test.
+// Checked:
+//   - Three files include files that are not part of the test suite (22.4): '`include "fastfir.vh"' and '`include
+//     "firtap.vh"' (fastfir_dynamictaps.v and fastfir_fixedtaps.v lines 20-21), '`include "slowfil.vh"'
+//     (slowfil_fixedtaps.v line 21): PpCannotOpenIncludeFile, at each file name
+//   - slowfil_srl_fixedtaps.v includes slowfil_srl.vh, which defines slowfil_srl a second time (slowfil_srl.v
+//     defines it too); definition names shall not be defined twice (3.13): CompMultiplyDefinedDesignUnit, at
+//     slowfil_srl.vh line 49
+//   - smplfir.v: 'o_val <= i_val + delayed;' (line 63) assigns o_val, declared 'output wire', and a procedural
+//     assignment shall not assign a net (10.4): IllegalWireLhs, at o_val
+//   - The nineteen modules are defined, and o_val of smplfir is a 16-bit net
+// Not checked:
+//   - The filters themselves, beyond the module definitions
 
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
-#include <hldb/module_typespec.h>
-#include <hldb/named_argument.h>
 #include <hldb/net.h>
-#include <hldb/port.h>
-#include <hldb/ref_instance.h>
-#include <hldb/ref_obj.h>
-#include <hldb/unsupported_typespec.h>
 #include <hldb/variable.h>
-#include <hldb/vpi_user.h>
-
-#include <gtest/gtest.h>
 
 namespace hlc {
 
@@ -64,29 +55,30 @@ class YosysDspTest : public Test {
   }
 };
 
+// 22.4: lines 20-21, '`include' of files that are not in the test suite.
 TEST_F(YosysDspTest, ReportsPpCannotOpenIncludeFile) {
-  // lines 20-21
   EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("fastfir.vh"), 20, 1), nullptr)
-      << "fastfir.vh at line 20";
+      << "22.4: the included file fastfir.vh does not exist";
   EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("firtap.vh"), 21, 1), nullptr)
-      << "firtap.vh at line 21";
+      << "22.4: the included file firtap.vh does not exist";
   EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, std::string_view("slowfil.vh"), 21, 1), nullptr)
-      << "slowfil.vh at line 21";
+      << "22.4: the included file slowfil.vh does not exist";
 }
 
+// 3.13: slowfil_srl.vh line 49, 'module slowfil_srl' -- slowfil_srl.v defines it too.
 TEST_F(YosysDspTest, ReportsCompMultiplyDefinedDesignUnit) {
-  // slowfil_srl.vh line 49: module slowfil_srl
   EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("slowfil_srl"), 49, 1), nullptr)
-      << "slowfil_srl at line 49";
+      << "3.13: the module slowfil_srl is defined twice";
 }
 
+// 10.4: smplfir.v line 63, 'o_val <= i_val + delayed;' -- o_val is declared 'output wire'.
 TEST_F(YosysDspTest, ReportsIllegalWireLhs) {
-  // smplfir.v line 63: o_val <= i_val + delayed;
-  EXPECT_NE(findEvent(EventType::IllegalWireLhs, std::string_view("o_val"), 63, 4), nullptr) << "o_val at line 63";
+  EXPECT_NE(findEvent(EventType::IllegalWireLhs, std::string_view("o_val"), 63, 4), nullptr)
+      << "10.4: a procedural assignment shall not assign the net o_val";
 }
 
+// 23.2: one module per file.
 TEST_F(YosysDspTest, AllModulesAreDefined) {
-  // one module per file.
   for (std::string_view name :
        {"boxcar", "delayw", "dspswitch", "fastfir", "fastfir_dynamictaps", "fastfir_fixedtaps", "firtap", "genericfir",
         "iiravg", "lfsr", "lfsr_fib", "lfsr_gal", "shalfband", "slowfil", "slowfil_fixedtaps", "slowfil_srl",
@@ -95,16 +87,16 @@ TEST_F(YosysDspTest, AllModulesAreDefined) {
   }
 }
 
+// 23.2.2.3: smplfir.v line 52, 'output wire [(OW-1):0] o_val;' with the parameter OW = IW+1 = 16.
 TEST_F(YosysDspTest, SmplfirOValIsANet) {
-  // smplfir.v line 52: output wire [(OW-1):0] o_val; with parameter OW = IW+1 = 16.
   const hldb::Module *const module = getModule("smplfir");
   ASSERT_NE(module, nullptr) << "module 'smplfir' not found";
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("o_val", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'o_val' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 16u) << "o_val";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 16u) << "6.9.1: o_val is 16 bits wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("o_val", module->getVariables()), nullptr)
-        << "o_val is a net, not a variable";
+        << "6.5: o_val is a net, not a variable";
   }
 }
 

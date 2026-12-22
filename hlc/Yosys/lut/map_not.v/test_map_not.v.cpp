@@ -14,25 +14,28 @@
  limitations under the License.
 */
 
-// Port declarations in a module whose list of ports is empty (IEEE 1800-2023 Sec 23.2.2.1):
+// Tests for tests/Yosys/lut/map_not.v
+// Expected results follow IEEE 1800-2023; they are not taken from any HLC output.
 //
-//   module top();
-//       input a;
-//       output y;
-//       assign y = ~a;
-//   endmodule
+// What to check: port declarations in a module whose list of ports is empty.
+// Checked:
+//   - 'module top();' declares an empty list of ports, so the port declarations of a, y name no port of the list,
+//     which is an error (23.2.2.1): CompPortDeclarationNotInPortList, at each name
+//   - The continuous assignment of line 4 and its operation (vpiBitNegOp)
+// Not checked:
+//   - The names of the continuous assignment reported as undefined: HLC drops a port declaration that names no
+//     port, so that follows from the errors above
 //
-// A port declaration of a module declared with a list of ports shall name a port of that list
-// (Sec 23.2.2.1); the list of top is empty:
-// - CompPortDeclarationNotInPortList for a, y.
-// HLC also reports the names used in the continuous assignment as undefined, since it drops a port
-// declaration that names no port; that follows from the errors above and is not checked here.
-//
-// Source: tests/Yosys/lut/map_not.v
+// Source under test (line numbers match the .v file):
+//    1  module top();
+//    2      input a;
+//    3      output y;
+//    4      assign y = ~a;
+//    5  endmodule
 
-#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+
 #include <hldb/Utils.h>
 #include <hldb/cont_assign.h>
 #include <hldb/design.h>
@@ -40,8 +43,6 @@
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
 #include <hldb/vpi_user.h>
-
-#include <gtest/gtest.h>
 
 namespace hlc {
 
@@ -54,30 +55,30 @@ class YosysMapNotVTest : public Test {
   static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
 };
 
+// 23.2.2.1: lines 2-3, a port declaration shall name a port of the list of ports, and the list is empty.
 TEST_F(YosysMapNotVTest, ReportsCompPortDeclarationNotInPortList) {
-  // lines 2-3
   EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("a"), 2, 11), nullptr)
-      << "a at line 2";
+      << "23.2.2.1: a (line 2) is not in the list of ports of top";
   EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("y"), 3, 12), nullptr)
-      << "y at line 3";
+      << "23.2.2.1: y (line 3) is not in the list of ports of top";
 }
 
+// 10.3.2, 11.4: line 4, 'assign y = ~a;'
 TEST_F(YosysMapNotVTest, ContinuousAssignment) {
-  // line 4: assign y = ~a;
   const hldb::Module *const top = getTop();
-  ASSERT_NE(top, nullptr);
+  ASSERT_NE(top, nullptr) << "module 'top' not found";
   ASSERT_NE(top->getContAssigns(), nullptr);
-  ASSERT_EQ(top->getContAssigns()->size(), 1u);
+  ASSERT_EQ(top->getContAssigns()->size(), 1u) << "10.3.2: one continuous assignment";
   const hldb::ContAssign *const assign = top->getContAssigns()->at(0);
   const hldb::Operation *const operation = assign->getRhs<hldb::Operation>();
-  ASSERT_NE(operation, nullptr);
-  EXPECT_EQ(operation->getOpType(), vpiBitNegOp);
+  ASSERT_NE(operation, nullptr) << "the rhs is an operation";
+  EXPECT_EQ(operation->getOpType(), vpiBitNegOp) << "11.4: the operator of the rhs";
   ASSERT_NE(operation->getOperands(), nullptr);
-  ASSERT_EQ(operation->getOperands()->size(), 1u);
+  ASSERT_EQ(operation->getOperands()->size(), 1u) << "11.4: the operands of the rhs";
   {
     const hldb::RefObj *const operand = any_cast<hldb::RefObj>(operation->getOperands()->at(0));
-    ASSERT_NE(operand, nullptr) << "operand 0";
-    EXPECT_EQ(operand->getName(), std::string_view("a"));
+    ASSERT_NE(operand, nullptr) << "operand 0 is a reference";
+    EXPECT_EQ(operand->getName(), std::string_view("a")) << "operand 0";
   }
 }
 
