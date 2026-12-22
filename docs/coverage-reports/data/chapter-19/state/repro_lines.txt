@@ -1,0 +1,224 @@
+## r01_covergroup_scopes
+## r02_covergroup_extends
+12: covergroup extends g1; // legal: g1 is declared in base
+21: covergroup extends g2; // error: no base class
+27: covergroup extends g3; // error: base declares no g3
+36: covergroup extends cg; // error: extends outside a class
+## r03_covergroup_formals
+7: covergroup cg2(inout int x); // error: inout formal
+10: covergroup cg3(ref int y); // legal: ref acts as const ref
+13: covergroup cg4(ref logic ck) @(posedge ck); // legal: event uses a formal
+16: cg1 c1 = new(1); // legal: hi has a default
+17: cg1 c2 = new(); // error: lo has no default
+18: cg3 c3 = new(w); // legal
+19: cg4 c4 = new(clk); // legal
+21: initial r = c1.lo; // error: formal read by hierarchical name
+## r04_coverage_events
+8: covergroup cg1 @@(begin t); // legal
+11: covergroup cg2 @@(end f or begin t); // legal
+15: type_option.strobe = 1; // legal
+18: covergroup cg4 with function sample(int s); // legal
+21: covergroup cg5 @@(begin nosuch); // control: no task nosuch
+## r05_class_covergroups
+10: cg = new; // legal
+11: cg2 = new; // legal: second covergroup
+14: cg = new; // error: assigned outside new()
+21: coverpoint secret; // legal: covers a local property
+30: coverpoint secret; // error: new model for a local base property
+40: option.weight = w; // legal: option from an argument
+50: initial c.cg = null; // error: assigned outside new()
+## r06_coverpoint_types
+6: cp1 : coverpoint a; // legal
+7: bit [3:0] cp2 : coverpoint a; // legal: explicit type
+8: real cp3 : coverpoint r { bins b = {[0.0:1.0]}; } // legal
+9: cp4 : coverpoint r { bins b = {[0.0:1.0]}; } // legal: inferred real
+10: string cp5 : coverpoint s; // error: string type
+11: cp6 : coverpoint s; // error: inferred string
+12: real cp7 : coverpoint r; // error: real, no bins
+13: cp8 : coverpoint r; // error: real, no bins
+14: int cp9 : coverpoint s; // error: string to int
+## r07_coverpoint_labels
+4: coverpoint x; // legal: coverpoint x
+5: x : coverpoint y; // error: label x already exists
+6: b : coverpoint y; // legal
+7: cx : coverpoint x; // legal
+8: option.weight = c; // legal
+9: bit [7:0] d : coverpoint y[31:24]; // legal
+11: option.weight = 2; // legal
+13: cross x, y { // legal: implicit coverpoint y
+16: b : cross y, x; // error: label b already exists
+## r08_syntax_rules
+5: e.option.weight = 2; // error: syntax error
+8: bit [3:0] coverpoint v; // error: type without a label
+12: bins s[] = default sequence; // error: [] on default sequence
+17: cross cpv, v + w; // error: expression in a cross
+## r09_covergroup_expressions
+19: bins b1 = {[0:f_ok(lim)]}; // legal
+20: bins b2 = {[0:f_cref(lim)]}; // legal: const ref
+21: bins b3 = {[0:f_ref(lim)]}; // error: ref argument
+22: bins b4 = {[0:f_out(lim, g)]}; // error: output argument
+23: bins b5 = {[0:g]}; // error: non-constant variable
+24: bins b6 = {[0:rv]}; // error: ref formal
+## r10_class_constants
+8: coverpoint a { bins b = {[0:lim]}; } // legal
+11: lim = 5; // legal: before cg = new
+23: lim = 5; // error: after the constructor call
+34: lim = 5; // error: in a loop with the call
+42: coverpoint a { bins b = {[0:G::glim]}; } // error: constant of another class
+## r11_value_bins
+6: bins a = { [0:63],65 }; // legal
+7: bins b[] = { [127:150],[148:191] }; // legal: duplicates kept
+8: bins c[] = { 200,201,202 }; // legal
+9: bins d = { [1000:$] }; // legal: $
+10: bins e[4] = { [300:399] }; // legal: fixed number
+11: bins others[] = default; // legal
+14: bins a1 = { [1.0:3.0] }; // legal
+15: bins a2[] = { [1.0:3.0], 7.5 }; // legal
+16: bins a4 = { [$:0.0] }; // legal
+17: bins a5[3] = { [10.0:20.0] }; // legal
+18: bins d1 = default; // legal
+22: bins d2[] = default; // error: real default array
+## r12_with_and_set_bins
+9: bins mod3[] = {[0:255]} with (item % 3 == 0); // legal
+10: bins even[] = cpa with (item % 2 == 0); // legal: own name
+11: bins bad[] = cpb with (item > 1); // error: other coverpoint
+12: bins s1[] = sq; // legal: queue
+13: bins s2 = sf; // legal: fixed array
+14: bins s3 = sa; // error: associative array
+18: bins rb = {[0.0:10.0]} with (item > 1.0); // error: with on real bins
+## r13_transition_bins
+6: bins t1 = (1 => 2 => 3); // legal
+7: bins t2[] = (1,5 => 6,7); // legal
+8: bins t3 = (3 [*3]); // legal
+9: bins t4 = (3 [-> 2] => 1); // legal: single bin
+10: bins t5 = (1 => 3 [=2] => 4); // legal: single bin
+11: bins sq = default sequence; // legal
+12: bins e1[] = (3 [=2]); // error: [] with unbounded length
+13: bins e2[] = (3 [-> 2]); // error: [] with unbounded length
+14: bins e3 = (3 [*0]); // error: length 0
+18: bins rt = (1.0 => 2.0); // error: real transition bin
+## r14_wildcard_bins
+6: wildcard bins g12_15 = { 4'b11?? }; // legal
+7: wildcard bins t = (4'b000x => 4'b001x); // legal: wildcard transition
+8: bins xz = { 4'b10xz }; // legal: 4-state value
+12: wildcard bins w = { [2.0:3.0] }; // error: wildcard on real
+## r15_ignore_illegal_bins
+5: ignore_bins i1 = {7, 8}; // legal
+6: ignore_bins i2 = (1 => 2 => 3); // legal
+7: illegal_bins l1 = {9, 10}; // legal
+8: illegal_bins l2 = (4 => 5); // legal
+9: ignore_bins i3 = (3 [=2]); // error: unbounded length
+10: illegal_bins l3 = (3 [-> 2]); // error: unbounded length
+11: ignore_bins i4 = default; // error: default bin ignored
+## r16_value_resolution
+6: bins b1 = { 1, [2:5], [6:10]}; // warning: [6:10]
+7: bins b2 = {-1, [1:10], 15}; // warning: -1, [1:10], 15
+10: bins b3 = { 1, [2:5], [6:10]}; // warning: [2:5], [6:10]
+11: bins b4 = {-1, [1:10], 15}; // warning: [1:10], 15
+12: bins b5 = { 1, 2, 3 }; // control: no warning
+## r17_cross_rules
+8: x1 : cross cpa, cpb; // legal
+9: x2 : cross a, b; // legal: integral variables
+10: x3 : cross cpa, rp; // legal: coverpoint of a real
+11: x4 : cross cpa, r; // error: real variable
+15: x5 : cross cpc, cpa; // error: cpa belongs to cg1
+20: initial cov = c1.x1.get_coverage(); // legal
+## r18_cross_bins
+18: bins c1 = ! binsof(cpa) intersect {[100:200]}; // legal
+19: bins c2 = binsof(cpa.a2) || binsof(cpb.b2); // legal
+20: bins c3 = binsof(cpa.a1) && binsof(cpb.b4); // legal
+21: ignore_bins ig = binsof(cpa.a3) && binsof(cpb.b1); // legal
+22: illegal_bins il = binsof(cpa.a4) && binsof(cpb.b3); // legal
+23: bins bad = binsof(cpa.a9); // control: no bin a9
+## r19_cross_with
+7: bins eq = binsof(cpa) with (cpa == cpb); // legal
+8: bins eq2 = x1 with (cpa == cpb) matches 2; // legal
+9: bins any = x1 with (cpa > cpb) matches $; // legal
+10: bins bad1 = x2 with (cpa == cpb); // error: another cross
+11: bins bad2 = x1 with (cpa < cpb) matches 0; // error: not positive
+## r20_cross_set_types
+11: bins one = myFunc1(cg_lim); // legal
+12: bins two = '{ '{1,2}, '{3,4} }; // legal
+13: bins three = myFunc1(cg_lim) matches 2; // legal
+17: CrossValType cv; // error: type local to the cross
+18: initial void'(cg_inst.aXb.myFunc1(1)); // error: function local to the cross
+## r21_instance_options
+4: option.per_instance = 1; // legal
+5: option.comment = instComment; // legal
+6: option.goal = 90; // legal
+7: option.goal = 95; // error: goal set twice
+9: option.auto_bin_max = 128; // legal
+10: option.per_instance = 1; // error: covergroup only
+11: option.cross_num_print_missing = 2; // error: not a coverpoint option
+12: option.name = "a"; // error: covergroup only
+15: option.weight = w; // legal
+16: option.get_inst_coverage = 1; // error: covergroup only
+19: option.weight = -1; // error: negative weight
+22: option.cross_retain_auto_bins = 1; // legal
+23: option.auto_bin_max = 4; // error: not a cross option
+24: option.detect_overlap = 1; // error: not a cross option
+## r22_type_options
+4: type_option.comment = "Coverage model"; // legal
+5: type_option.strobe = 1; // legal
+6: type_option.merge_instances = 1; // legal
+7: type_option.real_interval = 0.5; // legal
+9: type_option.weight = 3; // legal
+10: type_option.strobe = 1; // error: covergroup only
+13: type_option.weight = w; // error: not constant
+16: type_option.merge_instances = 1; // error: covergroup only
+17: type_option.real_interval = 2.0; // error: not a cross option
+## r23_coverage_methods
+10: cv1.sample(); // legal
+11: r = cv1.get_coverage(); // legal
+12: r = cv1.get_inst_coverage(covered, total); // legal
+13: r = cv1.cx.get_inst_coverage(covered, total); // legal
+14: r = cg::cx::get_coverage(covered, total); // legal
+15: r = cg::get_coverage(); // legal
+16: cv1.set_inst_name("cv1"); // legal
+17: cv1.cx.start(); // legal
+18: cv1.cxx.stop(); // legal
+19: r = cg::get_inst_coverage(); // error: needs the . operator
+20: cv1.cx.sample(); // error: covergroup only
+21: cv1.cx.set_inst_name("x"); // error: covergroup only
+## r24_sample_override
+4: covergroup p_cg with function sample(bit a, int x); // legal
+10: coverpoint y iff (s); // legal: guard
+11: option.weight = y; // error: sample formal in an option
+13: covergroup C1 (int v) with function sample (int v, bit b); // error: v twice
+15: option.per_instance = b; // error: b only for a coverpoint
+16: option.weight = v; // error: v is ambiguous
+18: covergroup g3 with function sample(output int o); // error: output
+23: @(posedge clk) (a, x = b) ##1 (c, cg1.sample(a, x)); // legal
+28: cg1.sample(d, j); // legal
+## r25_coverage_system_tasks
+4: $set_coverage_db_name("cov.db"); // legal
+5: $load_coverage_db("cov.db"); // legal
+6: r = $get_coverage(); // legal
+## r26_option_members
+11: c.option.comment = "A comment"; // legal
+12: c.cp.option.weight = 3; // legal
+13: cg::type_option.comment = "All cg"; // legal
+14: cg::cp::type_option.weight = 3; // legal
+15: s = c.option.name; // legal
+16: w = c.cp.option.auto_bin_max; // legal
+17: w = c.x.option.cross_num_print_missing; // legal
+18: c.option.per_instance = 0; // error: definition only
+19: c.cp.option.auto_bin_max = 4; // error: definition only
+20: cg::type_option.strobe = 0; // error: definition only
+21: w = c.cp.option.cross_num_print_missing; // error: not a coverpoint member
+22: w = c.x.option.auto_bin_max; // error: not a cross member
+## r27_tolerance_bins
+6: bins a2[] = { [1.0:3.0], 7.5, [8.5+/-0.1] }; // legal
+7: bins a3 = { [9.0+%-5.0] }; // legal
+10: bins t = { [100+/-5] }; // legal
+## r28_legal_transitions
+5: bins t1 = (1 => 2 => 3); // legal
+10: bins t2[] = (1,5 => 6,7); // legal
+11: bins t3 = (3 [*3]); // legal
+12: bins t4 = (3 [-> 2] => 1); // legal
+13: bins t5 = (1 => 3 [=2] => 4); // legal
+14: bins sq = default sequence; // legal
+## r29_legal_cross_with
+7: bins eq = binsof(cpa) with (cpa == cpb); // legal
+14: bins eq2 = x1 with (cpa == cpb) matches 2; // legal
+15: bins any = x1 with (cpa > cpb) matches $; // legal

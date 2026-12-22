@@ -1,0 +1,6 @@
+## 2. Test inventory
+
+One row per test program, in the order of section 3: 46 programs, 391 cases, none skipped. **Asserts, in line with the LRM** quotes up to three fixture lines that hold the call under test, then names the passing cases (the first 8, with a count of the rest); cases on the module, its initial block and the `$display` around the call, and the case on the error count, are counted, not named. **Asserts against or differently from the LRM** is a case whose expectation contradicts the standard, or a test header that numbers or quotes the standard wrongly. **HLC messages in the run log** quotes every error and warning HLC printed in the 2026-12-18 run for the fixture, with the `$Source0N/<fixture>.sv` path cut to line:column; “none” means 0 errors and 0 warnings. Every `.hlc` file passes `-timescale=1ns/1ns -d ast -d db -nobuiltin` (OBS-4). Ten fixtures declare a variable with an initializer inside an initial block, which 6.21 makes illegal without `static`; their cases expect HLC's error (OBS-1). **Known issues** points to section 4: BUG = HLC defect, TEST = test defect, OBS = observation.
+
+| Program · cases | Asserts, in line with the LRM | Asserts against or differently from the LRM | HLC messages in the run log | Known issues |
+|---|---|---|---|---|

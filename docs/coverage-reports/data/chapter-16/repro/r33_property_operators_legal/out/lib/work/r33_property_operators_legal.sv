@@ -1,0 +1,31 @@
+module top;
+  logic clk, a, b, c;
+  p01: assert property (@(posedge clk) not a);
+  p02: assert property (@(posedge clk) a or b);
+  p03: assert property (@(posedge clk) a and b);
+  p04: assert property (@(posedge clk) if (a) b else c);
+  p05: assert property (@(posedge clk) a |-> b);
+  p06: assert property (@(posedge clk) a |=> b);
+  p07: assert property (@(posedge clk) a implies b);
+  p08: assert property (@(posedge clk) a iff b);
+  p09: assert property (@(posedge clk) a #-# b);
+  p10: assert property (@(posedge clk) a #=# b);
+  p11: assert property (@(posedge clk) nexttime [2] a);
+  p12: assert property (@(posedge clk) s_nexttime a);
+  p13: assert property (@(posedge clk) always [1:3] a);
+  p14: assert property (@(posedge clk) s_always [1:3] a);
+  p15: assert property (@(posedge clk) a until b);
+  p16: assert property (@(posedge clk) a s_until b);
+  p17: assert property (@(posedge clk) a until_with b);
+  p18: assert property (@(posedge clk) a s_until_with b);
+  p19: assert property (@(posedge clk) eventually [1:3] a);
+  p20: assert property (@(posedge clk) s_eventually a);
+  p21: assert property (@(posedge clk) accept_on (c) a |=> b);
+  p22: assert property (@(posedge clk) reject_on (c) a |=> b);
+  p23: assert property (@(posedge clk) sync_accept_on (c) a |=> b);
+  p24: assert property (@(posedge clk) sync_reject_on (c) a |=> b);
+  p25: assert property (@(posedge clk) strong(a ##1 b));
+  p26: assert property (@(posedge clk) weak(a ##1 b));
+  property p_case(logic [1:0] v); case (v) 2'd0: a; 2'd1, 2'd2: b; default: c; endcase endproperty
+  p27: assert property (@(posedge clk) p_case(2'd1));
+endmodule

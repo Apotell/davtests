@@ -1,0 +1,8 @@
+## 2. Test inventory
+
+One row per test program, in clause order: 79 programs, 231 cases (192 PASS, 32 FAIL, 7 SKIPPED), and 10 programs that do not build, whose cases are not counted. **Asserts, in line with the LRM** starts with the fixture's own description (its `:description:` line), then names the cases by result: the passing cases, the failing and skipped cases with the finding that explains them, and, for a program that does not build, the cases its source holds. A case on the module, a binding or the error count is named, not described; a rule of another clause that a program asserts is named in the cell and listed at the end of section 1. **Asserts against or differently from the LRM** is a case whose expectation contradicts the standard or whose skip hides a bug; no passing or failing case in this chapter has a wrong expectation. **HLC messages in the run log** quotes every error and warning HLC printed in the 2026-12-18 run for the fixture, with the `$Source01/<fixture>.sv` path cut to line:column; "none" means 0 errors and 0 warnings. Every `.hlc` file passes `-timescale=1ns/1ns -d ast -d db`, and two (26.2--package-decl and 26.3--package-ref) also pass `-nobuiltin`, so no program prints the PA5506 warning. **Known issues** points to section 4: BUG = HLC defect, TEST = test defect, OBS = observation. Cases are passed/total.
+
+For a failing case in this chapter the run log shows no HLC message at all: HLC 1.84 accepts the fixture, so the case that expects an error or a binding fails on an HLC bug (section 4), not on a wrong expectation.
+
+| Program · cases | Asserts, in line with the LRM | Asserts against or differently from the LRM | HLC messages in the run log | Known issues |
+|---|---|---|---|---|

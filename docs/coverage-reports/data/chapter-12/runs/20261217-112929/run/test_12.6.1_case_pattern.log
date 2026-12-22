@@ -1,0 +1,130 @@
+[==========] Running 12 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 12 tests from CasePatternTest
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+
+VERSION: 1.84
+
+COMMAND: -wd D:/Apotelle/davtests/out/master-wt/hlc/Google/chapter-12/12.6.1--case_pattern -o C:\Users\pmjan\AppData\Local\Temp\hlc_test_test_12.6.1_case_pattern_1797487208417 -f 12.6.1--case_pattern.hlc -nostdout
+
+[INF:CM5022] Creating log file "$Output/hlc.log".
+
+[INF:PP5223] Preprocessing source file "$Source01/12.6.1--case_pattern.sv".
+
+[INF:PA5502] Parsing source file "$Source01/12.6.1--case_pattern.sv".
+
+[INF:CP5804] $Source01/12.6.1--case_pattern.sv:15:1: Compile module "case_tb".
+
+[INF:CM5028] Using global timescale: "1ns/1ns".
+
+[NTE:EL6904] $Source01/12.6.1--case_pattern.sv:15:1: Top level module "case_tb".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:31:16: Failed to bind "v".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:32:10: Failed to bind "a".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:32:40: Failed to bind "v".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:33:10: Failed to bind "a".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:33:46: Failed to bind "v1".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:33:50: Failed to bind "v2".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:34:10: Failed to bind "b".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:34:46: Failed to bind "v1".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:34:50: Failed to bind "v2".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:35:10: Failed to bind "c".
+
+[WRN:DV8514] $Source01/12.6.1--case_pattern.sv:35:40: Failed to bind "v".
+
+[ERR:CP5828] $Source01/12.6.1--case_pattern.sv:31:16: Undefined variable "v".
+
+[ RUN      ] CasePatternTest.ModuleExists
+[       OK ] CasePatternTest.ModuleExists (0 ms)
+[ RUN      ] CasePatternTest.ModuleHasNoNetsAndOneVariableTmp
+[       OK ] CasePatternTest.ModuleHasNoNetsAndOneVariableTmp (0 ms)
+[ RUN      ] CasePatternTest.CaseStmtExistsWithExactTypeAndMatchesQualifier
+[       OK ] CasePatternTest.CaseStmtExistsWithExactTypeAndMatchesQualifier (0 ms)
+[ RUN      ] CasePatternTest.CaseExpressionVIsUndeclaredAndFailsToBind
+[       OK ] CasePatternTest.CaseExpressionVIsUndeclaredAndFailsToBind (0 ms)
+[ RUN      ] CasePatternTest.ExactlyFourCaseItems
+[       OK ] CasePatternTest.ExactlyFourCaseItems (0 ms)
+[ RUN      ] CasePatternTest.FirstItemIsTaggedAWithIdentifierVAndConstantZero
+[       OK ] CasePatternTest.FirstItemIsTaggedAWithIdentifierVAndConstantZero (0 ms)
+[ RUN      ] CasePatternTest.FirstItemDisplayReferencesPatternBoundV
+D:/Apotelle/davtests/out/master-wt/hlc/Google/chapter-12/12.6.1--case_pattern/test_12.6.1_case_pattern.cpp(245): Skipped
+Confirmed HLC bug -- verified by running this test with the skip removed (fails as expected): IEEE 1800-2023 12.6.1 requires the 'v' in this item's $display to resolve to the AnyPattern declared by 'tagged a '{.v, 0}', but HLC never binds a pattern-identifier reference back to its declaring pattern -- the AnyPattern node exists in the tree, but nothing wires the $display's RefObj to it. Tracked, not yet fixed by the compiler.
+
+[  SKIPPED ] CasePatternTest.FirstItemDisplayReferencesPatternBoundV (0 ms)
+[ RUN      ] CasePatternTest.SecondItemIsTaggedAWithIdentifiersV1V2
+[       OK ] CasePatternTest.SecondItemIsTaggedAWithIdentifiersV1V2 (0 ms)
+[ RUN      ] CasePatternTest.ThirdItemIsTaggedBWithIdentifiersV1V2
+[       OK ] CasePatternTest.ThirdItemIsTaggedBWithIdentifiersV1V2 (0 ms)
+[ RUN      ] CasePatternTest.FourthItemIsTaggedCWithConstantZeroAndIdentifierV
+[       OK ] CasePatternTest.FourthItemIsTaggedCWithConstantZeroAndIdentifierV (0 ms)
+[ RUN      ] CasePatternTest.FourthItemDisplayReferencesPatternBoundV
+D:/Apotelle/davtests/out/master-wt/hlc/Google/chapter-12/12.6.1--case_pattern/test_12.6.1_case_pattern.cpp(293): Skipped
+Confirmed HLC bug -- verified by running this test with the skip removed (fails as expected): same pattern-identifier binding gap as FirstItemDisplayReferencesPatternBoundV, confirmed here for item 4's 'tagged c '{0, .v}' pattern too -- not a one-off, the binding step is missing for every pattern-bound identifier in this file. Tracked, not yet fixed by the compiler.
+
+[  SKIPPED ] CasePatternTest.FourthItemDisplayReferencesPatternBoundV (0 ms)
+[ RUN      ] CasePatternTest.NoContinuousAssigns
+[       OK ] CasePatternTest.NoContinuousAssigns (0 ms)
+================================================================================
+PROFILE
+================================================================================
+Timings:
+  AstPreprocessing                                 0 ms       1 call(s)         0 ms/call
+  Check compile                                    0 ms       1 call(s)         0 ms/call
+  Compilation                                      2 ms       1 call(s)         2 ms/call
+  Compilation:Directives                           0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder                         0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:First pass              0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Morph calls             0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Morph nettype variables         0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Report errors           0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Resolve class typedefs         0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Retry pass              0 ms       1 call(s)         0 ms/call
+  Compilation:Partition                            0 ms       1 call(s)         0 ms/call
+  Compilation:Phase1                               0 ms       1 call(s)         0 ms/call
+  Compilation:Phase2                               0 ms       1 call(s)         0 ms/call
+  Compilation:Phase3                               0 ms       1 call(s)         0 ms/call
+  Garbage collect after linting                    0 ms       1 call(s)         0 ms/call
+  Garbage collect before linting                   0 ms       1 call(s)         0 ms/call
+  Lint                                             0 ms       1 call(s)         0 ms/call
+  Merge events                                     0 ms       1 call(s)         0 ms/call
+  Parse map files                                  0 ms       1 call(s)         0 ms/call
+  Parsing                                        314 ms       1 call(s)       314 ms/call
+  Parsing:SLL                                    306 ms       1 call(s)       306 ms/call
+  Preprocessing                                   15 ms       1 call(s)        15 ms/call
+  Prune typespecs after linting                    0 ms       1 call(s)         0 ms/call
+  Prune typespecs before linting                   0 ms       1 call(s)         0 ms/call
+  Reachability                                     0 ms       1 call(s)         0 ms/call
+  Scan libraries                                   0 ms       1 call(s)         0 ms/call
+  Total                                          331 ms
+--------------------------------------------------------------------------------
+Cache:
+  PPCache:AstPp                                  0 hits         1 misses     0.0% hit rate
+  PPCache:SourcePp                               0 hits         1 misses     0.0% hit rate
+  ParseCache                                     0 hits         1 misses     0.0% hit rate
+================================================================================
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+[----------] 12 tests from CasePatternTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 12 tests from 1 test suite ran. (348 ms total)
+[  PASSED  ] 10 tests.
+[  SKIPPED ] 2 tests, listed below:
+[  SKIPPED ] CasePatternTest.FirstItemDisplayReferencesPatternBoundV
+[  SKIPPED ] CasePatternTest.FourthItemDisplayReferencesPatternBoundV

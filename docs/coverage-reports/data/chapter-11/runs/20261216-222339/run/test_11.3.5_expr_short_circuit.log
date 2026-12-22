@@ -1,0 +1,100 @@
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from ExprShortCircuitTest
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+
+VERSION: 1.84
+
+COMMAND: -wd D:/Apotelle/davtests/out/master-wt/hlc/Google/chapter-11/11.3.5--expr_short_circuit -o C:\Users\pmjan\AppData\Local\Temp\hlc_test_test_11.3.5_expr_short_circuit_1797440064320 -f 11.3.5--expr_short_circuit.hlc -nostdout
+
+[INF:CM5022] Creating log file "$Output/hlc.log".
+
+[INF:PP5223] Preprocessing source file "$Source01/11.3.5--expr_short_circuit.sv".
+
+[INF:PA5502] Parsing source file "$Source01/11.3.5--expr_short_circuit.sv".
+
+[INF:CP5804] $Source01/11.3.5--expr_short_circuit.sv:16:1: Compile module "top".
+
+[INF:CM5028] Using global timescale: "1ns/1ns".
+
+[NTE:EL6904] $Source01/11.3.5--expr_short_circuit.sv:16:1: Top level module "top".
+
+[ RUN      ] ExprShortCircuitTest.ModuleExists
+[       OK ] ExprShortCircuitTest.ModuleExists (0 ms)
+[ RUN      ] ExprShortCircuitTest.ModuleHasFourLogicVariablesWithExpectedInitialValues
+[       OK ] ExprShortCircuitTest.ModuleHasFourLogicVariablesWithExpectedInitialValues (0 ms)
+[ RUN      ] ExprShortCircuitTest.ModuleHasNoNets
+[       OK ] ExprShortCircuitTest.ModuleHasNoNets (0 ms)
+[ RUN      ] ExprShortCircuitTest.FunctionFunHasOneLogicInputAndIntReturn
+[       OK ] ExprShortCircuitTest.FunctionFunHasOneLogicInputAndIntReturn (0 ms)
+[ RUN      ] ExprShortCircuitTest.FunctionFunBodyDisplaysFalseAssertThenReturnsItsArg
+[       OK ] ExprShortCircuitTest.FunctionFunBodyDisplaysFalseAssertThenReturnsItsArg (0 ms)
+[ RUN      ] ExprShortCircuitTest.InitialBlockHasTwoStatements
+[       OK ] ExprShortCircuitTest.InitialBlockHasTwoStatements (0 ms)
+[ RUN      ] ExprShortCircuitTest.AssignmentRhsIsLogAndOfAAndLogOrOfBAndFunCall
+[       OK ] ExprShortCircuitTest.AssignmentRhsIsLogAndOfAAndLogOrOfBAndFunCall (0 ms)
+[ RUN      ] ExprShortCircuitTest.SecondStatementDisplaysExpectedDValue
+[       OK ] ExprShortCircuitTest.SecondStatementDisplaysExpectedDValue (0 ms)
+[ RUN      ] ExprShortCircuitTest.DesignHasThreeTypespecs
+[       OK ] ExprShortCircuitTest.DesignHasThreeTypespecs (0 ms)
+[ RUN      ] ExprShortCircuitTest.CompilerReportsZeroErrors
+[       OK ] ExprShortCircuitTest.CompilerReportsZeroErrors (0 ms)
+[ RUN      ] ExprShortCircuitTest.FunMustNeverExecuteBecauseAAndBAreBothTrue
+D:/Apotelle/davtests/out/master-wt/hlc/Google/chapter-11/11.3.5--expr_short_circuit/test_11.3.5_expr_short_circuit.cpp(314): Skipped
+IEEE 1800-2017 11.3.5: for 'a && (b || fun(c))' with a=1, b=1, the right operand of && (namely '(b || fun(c))') IS evaluated since a is true, but within it the right operand of || (namely 'fun(c)') must NOT be evaluated since b is already true. fun()'s own body calls $display(":assert: (False)") -- that string is never supposed to print, and d should end up == 1. HLC is a static compiler/elaborator: neither Function nor FuncCall carries any 'was invoked' / 'call count' field in the object model (confirmed against function.h, task_func.h, func_call.h, tf_call.h) for a currently-unskipped assertion to check -- this is a genuine simulation-only gap, not a shortcut. If simulation support is ever added, replace this with a real check that ":assert: (False)" never printed and that the final value of d is 1.
+
+[  SKIPPED ] ExprShortCircuitTest.FunMustNeverExecuteBecauseAAndBAreBothTrue (1 ms)
+================================================================================
+PROFILE
+================================================================================
+Timings:
+  AstPreprocessing                                 0 ms       1 call(s)         0 ms/call
+  Check compile                                    0 ms       1 call(s)         0 ms/call
+  Compilation                                      2 ms       1 call(s)         2 ms/call
+  Compilation:Directives                           0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder                         0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:First pass              0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Morph calls             0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Morph nettype variables         0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Report errors           0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Resolve class typedefs         0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Retry pass              0 ms       1 call(s)         0 ms/call
+  Compilation:Partition                            0 ms       1 call(s)         0 ms/call
+  Compilation:Phase1                               0 ms       1 call(s)         0 ms/call
+  Compilation:Phase2                               1 ms       1 call(s)         1 ms/call
+  Compilation:Phase3                               0 ms       1 call(s)         0 ms/call
+  Garbage collect after linting                    0 ms       1 call(s)         0 ms/call
+  Garbage collect before linting                   1 ms       1 call(s)         1 ms/call
+  Lint                                             0 ms       1 call(s)         0 ms/call
+  Merge events                                     0 ms       1 call(s)         0 ms/call
+  Parse map files                                  0 ms       1 call(s)         0 ms/call
+  Parsing                                        653 ms       1 call(s)       653 ms/call
+  Parsing:SLL                                    615 ms       1 call(s)       615 ms/call
+  Preprocessing                                   13 ms       1 call(s)        13 ms/call
+  Prune typespecs after linting                    0 ms       1 call(s)         0 ms/call
+  Prune typespecs before linting                   0 ms       1 call(s)         0 ms/call
+  Reachability                                     0 ms       1 call(s)         0 ms/call
+  Scan libraries                                   0 ms       1 call(s)         0 ms/call
+  Total                                          669 ms
+--------------------------------------------------------------------------------
+Cache:
+  PPCache:AstPp                                  0 hits         1 misses     0.0% hit rate
+  PPCache:SourcePp                               0 hits         1 misses     0.0% hit rate
+  ParseCache                                     0 hits         1 misses     0.0% hit rate
+================================================================================
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+[----------] 11 tests from ExprShortCircuitTest (1 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (695 ms total)
+[  PASSED  ] 10 tests.
+[  SKIPPED ] 1 test, listed below:
+[  SKIPPED ] ExprShortCircuitTest.FunMustNeverExecuteBecauseAAndBAreBothTrue

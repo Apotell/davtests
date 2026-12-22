@@ -1,0 +1,45 @@
+## 3. Build and run
+
+All 82 programs built with 0 errors, and each test executable exited with code 0. Of the 732 cases, 711 PASS, 0 FAIL and 21 SKIPPED. No case needs a simulator: all 21 skips wait for an HLC fix or a test change. Programs are counted under their IEEE 1800-2023 subclause; the 7 programs whose names carry no clause number are counted by their fixture (section 7): defs, dummy\_include, include\_empty\_macro and recursive\_include under 22.4, reserved\_macro\_name under 22.5.1, illegal\_elseif under 22.6 and illegal\_protect\_pragma under 22.11 (TEST-4). BUILD ERROR and CRASH are 0 in every row. No subclause has a failing case.
+
+| Clause | Programs | Cases | PASS | FAIL | SKIPPED |
+|---|---|---|---|---|---|
+| 22.3 | 3 | 33 | 33 | 0 | 0 |
+| 22.4 | 11 | 92 | 90 | 0 | 2 |
+| 22.5.1 | 30 | 327 | 308 | 0 | 19 |
+| 22.5.2 | 2 | 16 | 16 | 0 | 0 |
+| 22.5.3 | 2 | 14 | 14 | 0 | 0 |
+| 22.6 | 4 | 29 | 29 | 0 | 0 |
+| 22.7 | 6 | 44 | 44 | 0 | 0 |
+| 22.8 | 2 | 18 | 18 | 0 | 0 |
+| 22.9 | 5 | 26 | 26 | 0 | 0 |
+| 22.10 | 3 | 14 | 14 | 0 | 0 |
+| 22.11 | 7 | 74 | 74 | 0 | 0 |
+| 22.12 | 7 | 45 | 45 | 0 | 0 |
+| **Total** | **82** | **732** | **711** | **0** | **21** |
+
+Two groups of passing cases lock in or hide a defect. Two cases of 22.5.1--define-expansion\_24 pass because they expect the macro text substituted inside a string literal (BUG-3, TEST-2). The 6 programs 22.8--default\_nettype, 22.8--default\_nettype-redefinition, 22.9--unconnected\_drive-basic, 22.9--unconnected\_drive-basic-2, 22.10--celldefine-basic-1 and 22.10--celldefine-basic-2 pass without checking the effect of their directive (TEST-3). The bugs that only a repro shows (section 4) are in no test's run log. Section 2 names them per program, with HLC's messages.
+
+### Failed tests
+
+None.
+
+### Skipped tests
+
+**Caused by HLC bugs** (19). Each skip is an unconditional {{GTEST_SKIP()}} that waits for an HLC fix; each has a repro or a model dump (section 4). The skip message of the first row is cut where it names an HLC internal class.
+
+| Program | Test | Skip message | What the log shows |
+|---|---|---|---|
+| 22.4--check\_included\_definitions | FirstDisplayKeepsMacroTextInsideString | {{Known HLC gap: Sec 22.5.1 "Macro substitution and argument substitution shall not occur within string literals", but (HLC internal name cut) expands `TWO_PLUS_TWO inside the string.}} | The string {{":assert:(`TWO_PLUS_TWO == 5)"}} reaches the model as {{":assert:(5 == 5)"}} (dump line 179); r46 shows the same on a minimal source (BUG-3) |
+| 22.4--include\_two\_in\_one\_line | SameLineIncludeIsAnErrorOnLine8 | {{Known HLC gap: Sec 22.4 "Only white space or a comment may appear on the same line as the `include compiler directive" is not checked; no diagnostic exists for it.}} | Line 8 gets only the two PP5202 errors for the angle-bracket files; r47 (two {{`include}} of an existing file on one line) and r48 (code after an {{`include}}) give 0 errors (BUG-2) |
+| 22.5.1--define-expansion\_1, 22.5.1--define-expansion\_2, 22.5.1--define-expansion\_3, 22.5.1--define-expansion\_4, 22.5.1--define-expansion\_5 | ExpansionIsAnInitialWithOneDisplay | {{HLC Bug: Position for objects inside a macro aren't correct. Fix pending.}} | The Initial made from {{`D(...)}} at line 18 is at 16:16, in the macro text (22.5.1--define-expansion\_1 dump line 150); r07 shows the same for constants (BUG-4) |
+| 22.5.1--define-expansion\_9, 22.5.1--define-expansion\_10, 22.5.1--define-expansion\_11, 22.5.1--define-expansion\_13 | ExpandedCodeCarriesTheUsageLine | {{HLC Gap: Location information for models embedded inside macros is wrong}} | The Initial is at 16:29 for a usage at 18:1 (22.5.1--define-expansion\_10 dump line 151) (BUG-4) |
+| 22.5.1--define-expansion\_14, 22.5.1--define-expansion\_15, 22.5.1--define-expansion\_16, 22.5.1--define-expansion\_17 | ExpandedCodeCarriesTheUsageLine | {{HLC Gap: Location information for models embedded inside macros is wrong}} | The skip message says the locations of objects inside macros are wrong; the dumps of 22.5.1--define-expansion\_1 and 22.5.1--define-expansion\_10 show the Initial in the macro text, not at the usage line (BUG-4) |
+| 22.5.1--define-expansion\_19, 22.5.1--define-expansion\_24, 22.5.1--define-expansion\_25, 22.5.1--define-expansion\_26 | ExpandedCodeCarriesTheUsageLine | {{HLC Gap: Location information for models embedded inside macros is wrong}} | The skip message says the locations of objects inside macros are wrong; the dumps of 22.5.1--define-expansion\_1 and 22.5.1--define-expansion\_10 show the Initial in the macro text, not at the usage line (BUG-4) |
+
+**Other skips** (2), unconditional and not waiting for an HLC fix (TEST-1).
+
+| Program | Test | Skip message | What the log shows |
+|---|---|---|---|
+| 22.5.1--define-expansion\_6 | IllegalUsageIsStillRecorded | {{HLC Task: Improve recovery from parse errors.}} | After the error PP5210, the dump already holds the usage the case checks: a PreprocMacroInstance named D at 19:1 with one argument, "msg1" (dump lines 86-91). The case body was not run, so whether it would pass is UNVERIFIED (TEST-1) |
+| 22.5.1--define-expansion\_7 | IllegalUsageIsStillRecorded | {{HLC Task: Improve recovery from parse errors.}} | The dump holds a PreprocMacroInstance named D at 18:1 with one empty argument (dump lines 72-77), which is what the case checks. The case body was not run (TEST-1) |

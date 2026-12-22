@@ -1,0 +1,50 @@
+import re
+EV='D:/Apotelle/davtests/out/coverage-report/chapter-21'
+sk=open(f'{EV}/runs/20261218-183102/skeleton.md',encoding='utf-8').read().split('\n')
+rows={}
+for l in sk[2:]:
+    if not l.startswith('|'): continue
+    c=[x.strip() for x in l.strip().strip('|').split(' | ')]
+    m=re.match(r'(\S+) · (\d+)/(\d+)',c[0]); rows[m.group(1)]=(c[0],int(m.group(3)),c[3])
+V621='LocalValInitializerWithoutLifetimeIsReported (the 6.21 rule, section 1 last row)'
+D={}
+def add(p,fix,names,against='none',issues='none',extra=''):
+    D[p]=(fix,names,against,issues,extra)
+add('21.2--display','Fixture: line 19 `int val = 1234;`, line 20 `$display(val);`',['OnlyStatementIsASysTaskCallNamedDisplay','DisplayCallTakesExactlyOneArgument','DisplayArgumentIsRefObjValBoundToTheBlockLocalDeclaration','ValInitialValueIsConstant1234',V621],issues='• OBS-1')
+add('21.2--display-boh','Fixture: line 19 `int val = 1234;`, lines 20-22 `$displayb(val);`, `$displayo(val);`, `$displayh(val);`',['ThreeCallsKeepTheirDistinctRadixTaskNamesInSourceOrder','EachRadixCallIsNotUserDefined','EachRadixCallPassesTheSingleSharedValDeclaration',V621],issues='• OBS-1')
+add('21.2--write','Fixture: line 19 `int val = 1234;`, line 20 `$write(val);`',['InitialBlockHasOneStatementWritingVal','InitialBlockDeclaresIntValInitializedTo1234',V621],against='WriteOmitsTheTrailingNewlineDisplayWouldAdd is an unconditional `GTEST_SKIP()` for a run-time rule (21.2.1: $write does not append a new line); it can never pass or fail in a static run (TEST-1)',issues='• TEST-1 • OBS-1')
+add('21.2--write-boh','Fixture: line 19 `int val = 1234;`, lines 20-22 `$writeb(val);`, `$writeo(val);`, `$writeh(val);`',['WriteTasksAreWritebWriteoWritehInSourceOrder','EachWriteTaskTakesValAsItsOnlyArgumentWithNoFormatString',V621],issues='• OBS-1')
+add('21.2--strobe','Fixture: lines 21-26 `always @(posedge clk)` with `$strobe(a);`, `$strobeb(a);`, `$strobeo(a);`, `$strobeh(a);`',['FourStrobeVariantsCalledInSourceOrder','StrobeVariantsAreRecognizedStrobedMonitoringTasks','AlwaysIsEdgeTriggeredOnPosedgeClk','BodyIsAnUnnamedBeginWithFourStatements'],against='TopIsTheDesignsOnlyRootModule checks the top-level module (23.3.1) only when the model is elaborated; in this run it checked nothing, so its elaborated half is UNVERIFIED',issues='none')
+add('21.2--monitor','Fixture: lines 21-26 `$monitoron;`, `$monitor(a);`, `$monitorb(a);`, `$monitoro(a);`, `$monitorh(a);`, `$monitoroff;`',['MonitorFamilyIsRecordedByNameInSourceOrder','EveryFormattedMonitorCallReferencesTheModuleVariableA','SingleInitialWrapsAnUnnamedSequentialBlockOfSixStatements','DeclaresOneSignedIntVariableNamedA'])
+add('21.3--file','Fixture: line 20 `fd = $fopen("tmp.txt", "w");`, line 21 `$fclose(fd);`',['FirstStatementAssignsFopenResultToFd','SecondStatementIsFcloseSysTaskCall','OpenAndCloseShareOneDescriptorObject','BeginScopeOwnsTheIntVariableFd'])
+add('21.3--fdisplay','Fixture: line 22 `fd = $fopen("tmp.txt", "w");`, line 23 `$fdisplay(fd, str);`, final block `$fclose(fd);`',['FdisplayCallPassesDescriptorThenStringVariable','FopenAssignmentIsBlockingIntoFd','AssignmentRhsIsFopenSysFuncCallWithFilenameAndMode','FinalStmtIsDirectlyAnFcloseSysTaskCall'])
+add('21.3--fdisplay-boh','Fixture: lines 23-25 `$fdisplayb(fd, str);`, `$fdisplayo(fd, str);`, `$fdisplayh(fd, str);`',['FdisplayTasksAreBOHInSourceOrder','EachFdisplayTakesDescriptorThenValueAndNoFormatString','FirstStatementAssignsFopenResultToFd','FinalProcessClosesFdDirectlyWithNoBeginWrapper'])
+add('21.3--fmonitor','Fixture: lines 25-28 `$fmonitor(fd, a);`, `$fmonitorb(fd, a);`, `$fmonitoro(fd, a);`, `$fmonitorh(fd, a);`',['SecondStatementIsPlainFmonitor','ThirdStatementIsFmonitorB','FourthStatementIsFmonitorO','FifthStatementIsFmonitorH','FourFmonitorVariantsHaveFourDistinctNames'])
+add('21.3--fstrobe','Fixture: lines 23-28 `always @(posedge clk)` with four `$fstrobe(fd, a);`; line 31 `fd = $fopen("tmp.txt", "w");` in an initial block',['FstrobeArgumentsAreDescriptorThenSignal','TheFourStrobesAreFourDistinctNodes','AlwaysIsTriggeredByPosedgeOfClk','InitialBodyAssignsFopenResultToFd'])
+add('21.3--fwrite','Fixture: line 23 `$fwrite(fd, str);`',['SecondStatementIsFwriteSysTaskCall','FwriteArgumentsAreDescriptorThenValue','FwriteWritesTheStringVariableNotItsLiteral'])
+add('21.3--fwrite-boh','Fixture: lines 23-25 `$fwriteb(fd, str);`, `$fwriteo(fd, str);`, `$fwriteh(fd, str);`',['SecondStatementIsFwriteB','ThirdStatementIsFwriteO','FourthStatementIsFwriteH','TheThreeVariantsHaveThreeDistinctNames','EachVariantTakesDescriptorThenTheStringVariable'])
+add('21.3--fgetc','Fixture: line 23 `c = $fgetc(fd);`',['FgetcAssignmentIsBlockingIntoC','FgetcRhsIsSysFuncCallOnTheDescriptor','FopenRhsIsSysFuncCallWithFilenameAndMode'],against='The header cites `Sec 21.3.4 "Reading data from a file"`, the parent of 21.3.4.1 where `$fgetc` is described; this is not a wrong number',issues='none')
+add('21.3--ungetc','Fixture: line 22 `$ungetc(123, fd);`, line 23 `$display(":assert: (%d == %d)", 123, $fgetc(fd));`',['SecondStatementIsUngetcSysFuncCall','UngetcArgumentsAreCharacterThenDescriptor','DisplayComparesLiteral123AgainstFgetc','FgetcTakesTheDescriptorAlone'],against='The header cites `Sec 21.3.5 "File positioning"` for `$ungetc` and `Sec 21.3.4.3 "Reading a character at a time - $fgetc"`; in IEEE 1800-2023 both are 21.3.4.1 (TEST-2)',issues='• TEST-2')
+add('21.3--fgets','Fixture: line 23 `$fgets(tmp, fd);`',['SecondStatementIsFgetsSysFuncCall','FgetsArgumentsAreDestinationThenDescriptor','FgetsDestinationAndDescriptorAreNotSwapped','VariableTmpIsAStringAndNotAnInt'],against='The header cites `Sec 21.3.4.1` for `$fscanf` when it contrasts the argument order; `$fscanf` is in 21.3.4.3 (TEST-2)',issues='• TEST-2')
+add('21.3--fscanf','Fixture: line 23 `$fscanf(fd, "%d", c);`',['SecondStatementIsFscanfSysFuncCall','FscanfArgumentsAreDescriptorFormatThenDestination','FscanfDescriptorAndDestinationAreNotSwapped','VariablesFdAndCAreDistinctSignedInts'],against='The header and messages cite `Sec 21.3.4.1 "Reading formatted data"`; in IEEE 1800-2023 `$fscanf` is 21.3.4.3 (TEST-2)',issues='• TEST-2')
+add('21.3--sscanf','Fixture: line 22 `$sscanf(str, "%d", c);`, line 23 `$display(":assert: (%d == %s)", c, str);`',['FirstStatementIsSscanfSysFuncCall','SscanfArgumentsAreSourceFormatThenDestination','SscanfSourceAndDestinationAreNotSwapped','DisplayFormatsCThenStrAgainstTheAssertText'],against='The header and messages cite `Sec 21.3.4.1 "Reading formatted data"`; in IEEE 1800-2023 `$sscanf` is 21.3.4.3 (TEST-2)',issues='• TEST-2')
+add('21.3--fread','Fixture: line 23 `$fread(c, fd);`',['SecondStatementIsFreadSysFuncCall','FreadArgumentsAreDestinationThenDescriptor','VariablesFdAndCAreDistinctSignedInts'])
+add('21.3--fpos','Fixture: lines 21-25 `$ftell(fd)` in `$display` calls and `$fseek(fd, 12, 0);`, `$rewind(fd);`',['FseekIsASysFuncCallInStatementPosition','FseekArgumentsAreFdOffsetTwelveAndWhenceZero','RewindIsItsOwnCallOnFd','DisplayAfterOpenExpectsPositionZero (checks the format string text only)'])
+add('21.3--fflush','Fixture: line 21 `$fflush();`',['FflushStatementIsATaskCallNamedFflush','FflushCallIsAZeroArgumentSysTaskCall','FflushTakesNoOperandWhileFcloseTakesOne'])
+add('21.3--ferror','Fixture: line 23 `errno = $ferror(fd, str);`',['FerrorRhsIsSysFuncCallOnDescriptorAndStringVariable','FerrorAssignmentIsBlockingIntoLocalErrno','DisplayErrnoPassesTheIntegerVariable','DisplayStrPassesTheStringVariable','ErrnoIsASignedIntegerAndNotAnInt'])
+add('21.3--feof','Fixture: line 21 `$display($feof(fd));`',['DisplayArgumentIsFeofSysFuncCallOnFd','DisplayCallTakesExactlyOneComputedValue','FcloseCallClosesTheSameDescriptor'])
+add('21.4--readmemb','Fixture: line 18 `logic [31:0] mem0 [1023:0];`, line 22 `$readmemb(fname0, mem0);`',['InitialBodyStatementIsReadmembSysTaskCall','ReadmembArgumentsAreFilenameThenMemory','ReadmembFilenameAndMemoryAreNotSwapped','Mem0IsAThousandTwentyFourDeepArrayOfThirtyTwoBitLogic'])
+add('21.4--readmemh','Fixture: line 18 `logic [31:0] mem1 [1023:0];`, line 22 `$readmemh(fname1, mem1);`',['InitialBodyStatementIsReadmemhAndNotReadmemb','ReadmemhArgumentsAreFilenameThenMemory','ReadmemhFilenameAndMemoryAreNotSwapped','Mem1IsAThousandTwentyFourDeepArrayOfThirtyTwoBitLogic'])
+add('21.6--test','Fixture: line 19 `if ($test$plusargs("TEST")) $display("TEST argument found");` with an else branch',['IfConditionIsTestPlusargsOnTheStringTEST','StatementIsAnUnqualifiedIfElse','ThenBranchDisplaysArgumentFound','ElseBranchDisplaysArgumentNotFound'])
+add('21.6--value','Fixture: line 21 `if ($value$plusargs("TEST=%d", i)) $display("i=%d", i);` with an else branch',['IfConditionIsValuePlusargsMatchingTestEqualsPercentD','ValuePlusargsSecondArgumentIsTheDestinationVariable','ThenBranchDisplaysTheExtractedValue','ElseBranchDisplaysTestNotFound'])
+add('21.7--dumpfile','Fixture: lines 21-33 `$dumpfile("out.vcd");`, `$dumpvars;`, `$dumplimit(1024*1024);`, `#200 $dumpoff;`, `#800 $dumpon;`, `#100 $dumpflush;`, `#300 $dumpall;` between assignments of i',['DumpfileNamesOutVcd','DumpvarsIsCalledWithNoArguments','DumplimitArgumentIsTheWrittenMultiplication','TheFourDelayedDumpTasksAreOffOnFlushAll','AllSevenVcdRoutinesAreTasksWithSevenDistinctNames'])
+add('21.7--dumpports','Fixture: lines 22-33 `$dumpports(top, fname);`, `$dumpportslimit(1024*1024, fname);`, `#200 $dumpportsoff(fname);`, `#800 $dumpportson(fname);`, `#100 $dumpportsflush(fname);`, `#300 $dumpportsall(fname);`',['DumpportsNamesTheTopScopeAndTheFile','DumpportslimitTakesTheWrittenMultiplicationThenTheFile','TheFourDelayedDumpportsCallsAreOffOnFlushAll','AllSixRoutinesAreDistinctTasksSharingOneFilenameVariable'])
+out=[]
+for p,(c1,tot,msg) in rows.items():
+    fix,names,against,issues,extra=D[p]
+    k=tot-len(names)
+    cases='Cases: '+', '.join(names)+f' and {k} more on the module, its variables and the statement structure'
+    out.append(f'| {c1} | {fix} • {cases} | {against} | {msg} | {issues} |')
+assert set(D)==set(rows),(set(D)^set(rows))
+open('s2_rows.md','w',encoding='utf-8').write('\n'.join(out)+'\n')
+print(len(out))

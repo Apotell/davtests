@@ -1,0 +1,28 @@
+## 7. Decisions and open items
+
+| Topic | Decision | Effect on this report |
+|---|---|---|
+| Coverage sheet | A reference for topic names only; its chapter 22 heading has no rows | Scope and statuses come from the IEEE 1800-2023 text of clause 22 and the 2026-12-18 run |
+| Subclause list | The outline script found only 11 headings of clause 22, because it misses titles that start with a backtick; this report uses the 26 headings of the clause text (22.1 to 22.14.8) | Sections 1 and 5 cover 22.3 to 22.13 and 22.14 although the outline omits them |
+| Elaborated model | It comes from an HLC option whose name is still unknown; HLC's default flow builds the definition model only | 41 cases in 37 programs are UNVERIFIED, and so is the module time unit and precision of 22.7; every bug was seen in the default flow |
+| Rules no test asserts | A repro decides: Not tested when HLC is right, Not supported or Partially supported when it is wrong. Every directive error case has its own repro, with a control line where one exists | 50 repros (r01 to r50). 36 of the 93 requirements are Not tested, and 9 of the 12 bugs are shown by repros alone |
+| Clause numbers | Programs keep their own numbers; the 7 unnumbered programs are counted by their fixture: defs, dummy\_include, include\_empty\_macro and recursive\_include under 22.4, reserved\_macro\_name under 22.5.1, illegal\_elseif under 22.6 and illegal\_protect\_pragma under 22.11, which tests 34.3 | Section 3 counts by these subclauses; TEST-4 asks for names with clause numbers |
+| Skipped cases | A skip that waits for an HLC fix needs a repro or a dump; a skip that waits for nothing is a TEST defect | BUG-2, BUG-3 and BUG-4 explain 19 skips; TEST-1 covers the other 2 |
+| Suite commit | origin/master has newer commits that change 115 files of this chapter's tests and fixtures; they were not built | The report stays on bd6dd7023 with HLC 1.84 |
+| Fixtures | The repository is not changed; the fix goes in the TEST table | TEST-1 to TEST-4 give the fixes |
+| 34.3 row | The 34.3 rule that illegal\_protect\_pragma asserts is listed after the clause 22 rows of section 1 and not counted with them | 1 row |
+| Interpretations | Kept for now, each marked "(interpretation)" and listed below | 3 interpretations |
+| Platform | Windows results only, for now | All results come from Windows 11; BUG-1 (absolute path) may depend on the platform |
+
+**Inputs needed**
+
+- The name of the HLC option that produces the elaborated model, to run the 41 elaboration-only cases, to check the time unit and precision of 22.7, and to confirm that it changes none of BUG-1 to BUG-12.
+- Confirmation of the three interpretations below, or a different reading. BUG-4 is the one that matters most: 17 skipped programs wait for it.
+- Whether to build and run the newer suite commits (115 files of this chapter), and which HLC version they need.
+- A Linux run of BUG-1, to learn whether an absolute-path {{`include}} fails on every platform.
+
+**Interpretations kept for now**
+
+- 22.5.1 and 22.13 do not say where the model locates an object made from macro text. This report reads 22.13 ("{{`__LINE__}} expands to the current input line number") and Annex K (vpiLineNo: "line number where the object is used") as putting it at the macro usage, so BUG-4 is a bug (interpretation); the 17 skipped programs hold the same reading.
+- Syntax 22-5 derives {{`else}} and {{`elsif}} only inside an {{`ifdef}} or {{`ifndef}} construct, {{`endif}} only as its end, and {{`elsif}} only before {{`else}}. This report reads whatever the syntax does not derive as illegal, so a lone {{`else}}, a lone {{`endif}} and an {{`elsif}} after {{`else}} are BUG-6 (interpretation).
+- 22.14 says the directives "shall be used in a pair with {{`begin_keywords}} appearing first and {{`end_keywords}} appearing sometime later". This report reads it as making an unpaired {{`end_keywords}} or {{`begin_keywords}} an error, so r38 and r39 are BUG-12 (interpretation).

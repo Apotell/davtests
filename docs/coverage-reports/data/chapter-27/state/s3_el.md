@@ -1,0 +1,8 @@
+| 27.4--gen\_for\_genvar\_x\_err | ReportsError | Sec 27.3 evaluates generate schemes during elaboration. HLC builds the definition model only (no elaborated hierarchy); this check needs the elaborated model. |
+| 27.4--gen\_for\_nonterminating\_err | ReportsError | Sec 27.3 evaluates generate schemes during elaboration. HLC builds the definition model only (no elaborated hierarchy); this check needs the elaborated model. |
+| 27.4--gen\_for\_unnamed\_single\_item | BlockExternalNameIsGenblk1 | Sec 27.6 names the generate block instances. HLC builds the definition model only (no elaborated hierarchy); this check needs the elaborated model. |
+| 27.5--gen\_recursive\_instance | OnlyTopIsTopLevel | Top-level modules (Sec 23.3.1) are known only after elaboration. HLC builds the definition model only (no elaborated hierarchy); this check needs the elaborated model. |
+| 27.6--gen\_external\_names | ExternalNames | Sec 27.6 names the generate block instances. HLC builds the definition model only (no elaborated hierarchy); this check needs the elaborated model. |
+| 27.6--gen\_external\_names\_case | ExternalNames | Sec 27.6 names the generate block instances. HLC builds the definition model only (no elaborated hierarchy); this check needs the elaborated model. |
+| 27.6--gen\_external\_names\_conflict | ExternalNameIsGenblk01 | Sec 27.6 names the generate block instances. HLC builds the definition model only (no elaborated hierarchy); this check needs the elaborated model. |
+| 27.6--gen\_external\_names\_two\_zeros | ExternalNameIsGenblk001 | Sec 27.6 names the generate block instances. HLC builds the definition model only (no elaborated hierarchy); this check needs the elaborated model. |

@@ -1,0 +1,14 @@
+## 6. What is NOT checked
+
+The behaviours below are HLDB model conventions or out of scope, so no test and no finding treats them as failures.
+
+| Behavior | Where seen | Why it is not a failure |
+|---|---|---|
+| Elaboration-only checks: 41 cases in 37 programs run only when the model is elaborated (TopIsTheOnlyTopLevelInstance, NoOtherDesignObjectsDeclared, and six cases of 22.7--timescale-module on the time unit, precision and parameter value) | 37 programs, for example 22.3--resetall\_basic and 22.7--timescale-module | The elaborating option is unknown, so no run produced an elaborated model and the cases passed on their non-elaborated branch; their results are UNVERIFIED (OBS-3), not failures |
+| Implicit nets before elaboration: the cases accept either no net or the implicit nets | 22.5.1--define-expansion\_20 (ImplicitNetsBeforeElaboration), 22.6--ifdef-behavioral (PortNetsBeforeElaboration), 22.6--ifdef-nested (PortNetBeforeElaboration) | Implicit nets are not created in the definition model by project decision, so both outcomes are accepted |
+| The {{:assert:}} claims in the fixtures' {{$display}} formats, for example {{":assert:(`TWO_PLUS_TWO == 5)"}} | 22.4--check\_included\_definitions, 22.5.1--define\_and\_resetall | They are checks for a simulator; the tests check the string as a constant, never its claim |
+| What a directive does to a simulation: pulling up or down unconnected ports (22.9), tagging cell modules for PLI routines (22.10), the effect of a time unit on delays (22.7), the meaning of a pragma | 22.7 to 22.11 | Only a simulator or an elaborated model shows them; the tests and repros check that the directive is accepted and kept in the module |
+| The macro instances and the {{`line}} and {{`pragma}} directives are objects of the source file in the model: a nested macro usage is a child of the outer usage, and a {{`line}} is held as a constant holding its text | Repro r12 dump lines 52-61, r33 dump lines 29-34, 22.12--line-complex | How the definition model holds a preprocessor directive is HLC's choice; no information is lost |
+| The keyword lists of 22.14.2 to 22.14.8 other than the words logic and interface | 22.14.2 to 22.14.8 | No test checks a list, and a repro per keyword was out of scope; the rows are Not tested |
+| The warning {{[WRN:PA5506] No timescale set}} of programs run without {{-timescale}} | The 5 unnumbered error programs of TEST-4 | It is a consequence of the missing option, not a finding about clause 22 |
+| The {{[NTE:EL6904]}} notes about top-level modules | Every program | Notes, not errors or warnings; section 2 leaves them out |

@@ -1,0 +1,4 @@
+| Program · cases | Asserts, in line with the LRM | Asserts against or differently from the LRM | HLC messages in the run log | Known issues |
+|---|---|---|---|---|
+| 28.3--ic_err_instance_array · 5/5 | ? | ? | `[NTE:CP5810] 30:25: Implicit port type (wire) for "p".` • `[NTE:CP5810] 33:31: Implicit port type (wire) for "p".` • `[NTE:CP5810] 36:31: Implicit port type (wire) for "p".` • `[ERR:CP6009] 41:16: Interconnect "q" has 8 bits for an instance array of 4 instances.` • `[ERR:CP6009] 50:17: Interconnect "n1" has 8 bits for an instance array of 4 instances.` • `[ERR:CP6009] 52:17: Interconnect "n2" has 3 bits for an instance array of 4 instances.` • `[ERR:CP6009] 54:17: Interconnect "n3" has 6 bits for an instance array of 2 instances.` | ? |
+| 28.3--ic_instance_array · 8/8 | ? | ? | `[NTE:CP5810] 30:28: Implicit port type (wire) for "p".` • `[NTE:CP5810] 33:27: Implicit port type (wire) for "out".` | ? |

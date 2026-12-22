@@ -1,0 +1,112 @@
+[==========] Running 4 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 4 tests from IfErrSubroutinesParamsTest
+********************************************************************************
+*                   Begin HLC SystemVerilog Compiler/Linter                    *
+********************************************************************************
+
+Copyright (c) 2020 Apotell,
+http://www.apache.org/licenses/LICENSE-2.0
+
+VERSION: 1.84
+
+COMMAND: -wd D:/Apotelle/davtests/out/master-wt/hlc/Google/chapter-25/25.8--if_err_subroutines_params -o C:\Users\pmjan\AppData\Local\Temp\hlc_test_test_25.8_if_err_subroutines_params_1797599002222 -f 25.8--if_err_subroutines_params.hlc -nostdout
+
+[INF:CM5022] Creating log file "$Output/hlc.log".
+
+[INF:PP5223] Preprocessing source file "$Source01/25.8--if_err_subroutines_params.sv".
+
+[INF:PP5223] Preprocessing source file "$Scratch/builtin.sv".
+
+[INF:PA5502] Parsing source file "$Source01/25.8--if_err_subroutines_params.sv".
+
+[INF:PA5502] Parsing source file "$Scratch/builtin.sv".
+
+[INF:CP5805] $Source01/25.8--if_err_subroutines_params.sv:30:1: Compile interface "tf_if".
+
+[INF:CP5805] $Source01/25.8--if_err_subroutines_params.sv:36:1: Compile interface "lp_if".
+
+[INF:CP5805] $Source01/25.8--if_err_subroutines_params.sv:41:1: Compile interface "p_if".
+
+[INF:CP5804] $Source01/25.8--if_err_subroutines_params.sv:45:1: Compile module "top".
+
+[INF:CM5028] Using global timescale: "1ns/1ns".
+
+[NTE:EL6904] $Source01/25.8--if_err_subroutines_params.sv:45:1: Top level module "top".
+
+[WRN:DV8514] $Source01/25.8--if_err_subroutines_params.sv:49:16: Failed to bind "no_such_func".
+
+[WRN:DV8514] $Source01/25.8--if_err_subroutines_params.sv:55:11: Failed to bind "WIDTH".
+
+[ERR:CP6004] $Source01/25.8--if_err_subroutines_params.sv:49:11: Interface "tf_if" declares no "no_such_func".
+
+[ERR:DV8504] $Source01/25.8--if_err_subroutines_params.sv:49:11: Null Actual: id:120, type:SubroutineCall, name:no_such_func, relation:vpiStmt.
+
+[ERR:CP6005] $Source01/25.8--if_err_subroutines_params.sv:51:29: Call to "twice" has more arguments than its 1 formal arguments.
+
+[ RUN      ] IfErrSubroutinesParamsTest.UndeclaredFunctionIsRejected
+[       OK ] IfErrSubroutinesParamsTest.UndeclaredFunctionIsRejected (0 ms)
+[ RUN      ] IfErrSubroutinesParamsTest.TooManyArgumentsIsRejected
+[       OK ] IfErrSubroutinesParamsTest.TooManyArgumentsIsRejected (0 ms)
+[ RUN      ] IfErrSubroutinesParamsTest.LocalparamOverrideIsRejected
+D:/Apotelle/davtests/out/master-wt/hlc/Google/chapter-25/25.8--if_err_subroutines_params/test_25.8_if_err_subroutines_params.cpp(105): Skipped
+IEEE 1800-2023 Sec 6.20.4 and 23.10.2.1: local parameters cannot be overridden, so lp_if #(.W(8)) is an error (W is a localparam). HLC drops the override from u3's type and reports nothing on line 53.
+
+[  SKIPPED ] IfErrSubroutinesParamsTest.LocalparamOverrideIsRejected (0 ms)
+[ RUN      ] IfErrSubroutinesParamsTest.UnknownParameterOverrideIsRejected
+D:/Apotelle/davtests/out/master-wt/hlc/Google/chapter-25/25.8--if_err_subroutines_params/test_25.8_if_err_subroutines_params.cpp(113): Skipped
+IEEE 1800-2023 Sec 23.10.2.2: the name of the parameter shall be the name specified in the instantiated module, so p_if #(.WIDTH(16)) is an error (p_if has no WIDTH). HLC reports only a 'failed to bind' developer warning on line 55, no error.
+
+[  SKIPPED ] IfErrSubroutinesParamsTest.UnknownParameterOverrideIsRejected (0 ms)
+================================================================================
+PROFILE
+================================================================================
+Timings:
+  AstPreprocessing                                 0 ms       1 call(s)         0 ms/call
+  Check compile                                    0 ms       1 call(s)         0 ms/call
+  Compilation                                      7 ms       1 call(s)         7 ms/call
+  Compilation:Directives                           0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder                         1 ms       1 call(s)         1 ms/call
+  Compilation:ObjectBinder:First pass              0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Morph calls             0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Morph nettype variables         0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Report errors           0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Resolve class typedefs         0 ms       1 call(s)         0 ms/call
+  Compilation:ObjectBinder:Retry pass              0 ms       2 call(s)         0 ms/call
+  Compilation:Partition                            0 ms       1 call(s)         0 ms/call
+  Compilation:Phase1                               0 ms       1 call(s)         0 ms/call
+  Compilation:Phase2                               5 ms       1 call(s)         5 ms/call
+  Compilation:Phase3                               0 ms       1 call(s)         0 ms/call
+  Garbage collect after linting                    0 ms       1 call(s)         0 ms/call
+  Garbage collect before linting                   1 ms       1 call(s)         1 ms/call
+  Lint                                             0 ms       1 call(s)         0 ms/call
+  Mark builtins                                    0 ms       1 call(s)         0 ms/call
+  Merge events                                     0 ms       1 call(s)         0 ms/call
+  Parse map files                                  0 ms       1 call(s)         0 ms/call
+  Parsing                                        324 ms       1 call(s)       324 ms/call
+  Parsing:SLL                                    614 ms       2 call(s)       307 ms/call
+  Preprocessing                                   10 ms       1 call(s)        10 ms/call
+  Prune typespecs after linting                    0 ms       1 call(s)         0 ms/call
+  Prune typespecs before linting                   2 ms       1 call(s)         2 ms/call
+  Reachability                                     0 ms       1 call(s)         0 ms/call
+  Scan libraries                                   0 ms       1 call(s)         0 ms/call
+  Seed builtins                                    4 ms       1 call(s)         4 ms/call
+  Total                                          348 ms
+--------------------------------------------------------------------------------
+Cache:
+  PPCache:AstPp                                  0 hits         1 misses     0.0% hit rate
+  PPCache:SourcePp                               0 hits         1 misses     0.0% hit rate
+  ParseCache                                     0 hits         2 misses     0.0% hit rate
+================================================================================
+********************************************************************************
+*                    End HLC SystemVerilog Compiler/Linter                     *
+********************************************************************************
+
+[----------] 4 tests from IfErrSubroutinesParamsTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 4 tests from 1 test suite ran. (360 ms total)
+[  PASSED  ] 2 tests.
+[  SKIPPED ] 2 tests, listed below:
+[  SKIPPED ] IfErrSubroutinesParamsTest.LocalparamOverrideIsRejected
+[  SKIPPED ] IfErrSubroutinesParamsTest.UnknownParameterOverrideIsRejected

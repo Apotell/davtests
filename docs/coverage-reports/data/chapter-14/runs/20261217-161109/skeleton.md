@@ -1,0 +1,10 @@
+| Program · cases | Asserts, in line with the LRM | Asserts against or differently from the LRM | HLC messages in the run log | Known issues |
+|---|---|---|---|---|
+| 14.3--clocking-block · 8/8 | ? | ? | none | ? |
+| 14.3--clocking-block-signals · 9/9 | ? | ? | none | ? |
+| 14.3--clocking-block-signals-error · 5/5 | ? | ? | `[NTE:CP5810] 17:39: Implicit port type (wire) for "b".` • `[NTE:CP5810] 17:49: Implicit port type (wire) for "c".` • `[ERR:DL2507] 27:2: Illegal lhs of type wire "b".` • `[ERR:DL2516] 27:2: Model property "Assignment/vpiLhs" has an invalid value of type "RefObj".` • `[ERR:DL2507] 28:2: Illegal lhs of type wire "c".` • `[ERR:DL2516] 28:2: Model property "Assignment/vpiLhs" has an invalid value of type "RefObj".` | ? |
+| 14.3--default-clocking-block · 8/8 | ? | ? | none | ? |
+| 14.3--global-clocking-block · 7/7 | ? | ? | none | ? |
+| illegal_delay · 5/5 | ? | ? | `[ERR:CP5951] 20:5: Illegal delay in no_def.` • `[ERR:CP5951] 32:16: Illegal delay in cb.data.` • `[ERR:CP5951] 40:5: Illegal delay in no_def_expr.` • `[ERR:CP5951] 41:5: Illegal delay in no_def_expr.` | ? |
+| illegal_clocking_declaration · 9/9 | ? | ? | `[ERR:CP5952] 20:3: Illegal clocking block declaration: cb2.` • `[ERR:CP5952] 25:3: Illegal clocking block declaration: g2.` • `[ERR:CP5952] 31:20: Illegal clocking block declaration: other.` • `[ERR:CP5952] 37:3: Illegal clocking block declaration: late.` • `[ERR:CP5952] 47:3: Illegal clocking block declaration: ib.` • `[WRN:CP5815] 50:9: Using programs is discouraged "p_two_default", programs are obsoleted by UVM.` • `[ERR:CP5952] 52:3: Illegal clocking block declaration: pb.` • `[ERR:CP5952] 57:3: Illegal clocking block declaration: kb.` • `[ERR:CP5952] 59:3: Illegal clocking block declaration: kg2.` | ? |
+| undefined_clocking_block · 6/6 | ? | ? | `[ERR:CP5813] 19:20: Undefined clocking block: "nocb".` • `[ERR:CP5813] 31:20: Undefined clocking block: "other".` • `[ERR:CP5813] 37:20: Undefined clocking block: "inone".` • `[ERR:CP5813] 43:20: Undefined clocking block: "cnone".` | ? |
