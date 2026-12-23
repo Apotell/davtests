@@ -84,7 +84,7 @@ class TestMosStrengthReductionTest : public Test {
 TEST_F(TestMosStrengthReductionTest, CompilesWithoutErrors) {
   GTEST_SKIP() << "Known HLC defect, false positive: HLC reports the error MultipleContAssign on st1st0 (line 131), "
                   "although a net may be driven by several continuous assignments (Sec 6.5). Its warnings "
-                  "CompFailedToBind on o (lines 163, 171, 179) are the gap checked by ImplicitNetO";
+                  "FailedToBind on o (lines 163, 171, 179) are the gap checked by ImplicitNetO";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);

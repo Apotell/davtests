@@ -81,7 +81,7 @@ TEST_F(Chapter35ErrorRulesTest, Row1108_LinkageNameThatIsNotACIdentifierIsReject
                   "escaped name is rejected the same way -- so the syntax errors on this line are a "
                   "grammar gap, not this rule. IEEE 1800-2023 35.4 requires the stripped linkage "
                   "name to be a valid C identifier";
-  EXPECT_NE(findEvent(EventType::CompIllegalDpiDeclaration, "init[1]", 14, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "init[1]", 14, 18), nullptr)
       << "a DPI linkage name must be a valid C identifier (IEEE 1800-2023 35.4)";
 }
 
@@ -93,7 +93,7 @@ TEST_F(Chapter35ErrorRulesTest, Row1109_SameCIdentifierMustUseSameDpiVersionStri
   // All declarations using the same c_identifier shall be declared with the
   // same DPI version string; r1109_m uses "DPI-C" and r1109_n uses "DPI"
   // for the same c_identifier 'r1109_f'.
-  EXPECT_NE(findEvent(EventType::CompIllegalDpiDeclaration, "r1109_n"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "r1109_n"), nullptr)
       << "mixing the deprecated 'DPI' and 'DPI-C' spec strings for one c_identifier is illegal (IEEE 1800-2023 35.4)";
 }
 
@@ -104,7 +104,7 @@ TEST_F(Chapter35ErrorRulesTest, Row1123_DeprecatedDpiSpecStringIsDiagnosed) {
   // Use of the deprecated dpi_spec_string "DPI" shall generate a
   // compile-time warning or error stating that "DPI" is deprecated and
   // should be replaced with "DPI-C".
-  EXPECT_NE(findEvent(EventType::CompIllegalDpiDeclaration, "r1123_f"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "r1123_f"), nullptr)
       << "the deprecated 'DPI' spec string must be diagnosed (IEEE 1800-2023 35.5.4)";
 }
 
@@ -113,7 +113,7 @@ TEST_F(Chapter35ErrorRulesTest, Row1123_DeprecatedDpiSpecStringIsDiagnosed) {
 // c_identifier, so the `import "DPI"` of r1109_f in r1109_n (line 25) is diagnosed on its own, as
 // the one in r1123_m is. (The mixed "DPI"/"DPI-C" rule of row 1109 is a separate requirement.)
 TEST_F(Chapter35ErrorRulesTest, DeprecatedDpiSpecStringOfRow1109ImportIsDiagnosed) {
-  ASSERT_NE(findEvent(EventType::CompIllegalDpiDeclaration, "r1109_f", 25, 3), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalDpiDeclaration, "r1109_f", 25, 3), nullptr)
       << "35.5.4: the deprecated 'DPI' spec string on the r1109_f import must be diagnosed";
 }
 

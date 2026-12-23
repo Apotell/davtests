@@ -37,11 +37,11 @@ class ReachabilityTopMissingTest : public Test {
 };
 
 TEST_F(ReachabilityTopMissingTest, MissingTopLevelIsReported) {
-  EXPECT_NE(findEvent(EventType::ElabTopLevelDoesNotExist, "nosuch"), nullptr);
+  EXPECT_NE(findEvent(EventType::TopLevelDoesNotExist, "nosuch"), nullptr);
 }
 
 TEST_F(ReachabilityTopMissingTest, NoTopLevelModuleIsReported) {
-  EXPECT_NE(findEvent(EventType::ElabNoTopLevelModule), nullptr);
+  EXPECT_NE(findEvent(EventType::NoTopLevelModule), nullptr);
 }
 
 TEST_F(ReachabilityTopMissingTest, NothingIsTopLevel) { EXPECT_EQ(getTopLevelCount(), 0u); }
@@ -54,10 +54,10 @@ TEST_F(ReachabilityTopMissingTest, ImplicitTopLevelIsNotUsed) {
 }
 
 TEST_F(ReachabilityTopMissingTest, ProgramReportsObsoleteUsage) {
-  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
   // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "prog", 107, 9), nullptr)
-      << "CompProgramObsoleteUsage for 'prog' at 107:9 not found";
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "prog", 107, 9), nullptr)
+      << "ProgramObsoleteUsage for 'prog' at 107:9 not found";
 }
 
 }  // namespace hlc

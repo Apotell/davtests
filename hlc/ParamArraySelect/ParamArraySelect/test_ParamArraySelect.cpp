@@ -143,9 +143,9 @@
 // it is intentionally not skipped or relaxed.
 //
 // KNOWN COMPILER BUG (parameter size cast read as a type), not a defect in
-// this test: HLC reports [ERR:DL2510] Unsupported typespec "OtpByteAddrWidth"
+// this test: HLC reports UnsupportedTypespec "OtpByteAddrWidth"
 // for 'OtpByteAddrWidth'(PartEnd - 4)', treating the parameter as a type
-// name, and then two [ERR:DL2516] "'vpiStmt' property value has invalid
+// name, and then two IllegalPropertyValue "'vpiStmt' property value has invalid
 // objects" errors on the gen_part_sel block that holds the cast.
 // ParameterCastSizeIsNotReportedAsAType is expected to fail until HLC is
 // fixed; it is intentionally not skipped or relaxed.

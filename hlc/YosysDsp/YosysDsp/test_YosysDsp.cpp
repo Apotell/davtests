@@ -22,9 +22,9 @@
 // Checked:
 //   - Three files include files that are not part of the test suite (22.4): '`include "fastfir.vh"' and '`include
 //     "firtap.vh"' (fastfir_dynamictaps.v and fastfir_fixedtaps.v lines 20-21), '`include "slowfil.vh"'
-//     (slowfil_fixedtaps.v line 21): PpCannotOpenIncludeFile, once in each including file, at each file name
+//     (slowfil_fixedtaps.v line 21): CannotOpenIncludeFile, once in each including file, at each file name
 //   - slowfil_srl_fixedtaps.v includes slowfil_srl.vh, which defines slowfil_srl a second time (slowfil_srl.v
-//     defines it too); definition names shall not be defined twice (3.13): CompMultiplyDefinedDesignUnit, at
+//     defines it too); definition names shall not be defined twice (3.13): MultiplyDefinedDesignUnit, at
 //     line 49 (the same line in both files)
 //   - smplfir.v: 'o_val <= i_val + delayed;' (line 63) assigns o_val, declared 'output wire', and a procedural
 //     assignment shall not assign a net (10.4): IllegalWireLhs, at o_val
@@ -59,7 +59,7 @@ class YosysDspTest : public Test {
 
 // 22.4: lines 20-21, '`include' of files that are not in the test suite. Two files include fastfir.vh and
 // firtap.vh at the same lines, so each report is told apart by the file holding the '`include'.
-TEST_F(YosysDspTest, ReportsPpCannotOpenIncludeFile) {
+TEST_F(YosysDspTest, ReportsCannotOpenIncludeFile) {
   struct Expected {
     std::string_view m_file;
     std::string_view m_name;
@@ -72,7 +72,7 @@ TEST_F(YosysDspTest, ReportsPpCannotOpenIncludeFile) {
   };
   for (const Expected &e : expected) {
     size_t count = 0;
-    for (const Event *const event : findEvents(EventType::PpCannotOpenIncludeFile, e.m_line, 1)) {
+    for (const Event *const event : findEvents(EventType::CannotOpenIncludeFile, e.m_line, 1)) {
       const EventArg *const where = event->getArgument(0);
       if ((where == nullptr) || (std::string_view(where->m_value) != e.m_name)) continue;
       const std::string_view file(where->m_file);
@@ -88,8 +88,8 @@ TEST_F(YosysDspTest, ReportsPpCannotOpenIncludeFile) {
 
 // 3.13: line 49, 'module slowfil_srl', in both slowfil_srl.v and slowfil_srl.vh (included by
 // slowfil_srl_fixedtaps.v).
-TEST_F(YosysDspTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("slowfil_srl"), 49, 1), nullptr)
+TEST_F(YosysDspTest, ReportsMultiplyDefinedDesignUnit) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, std::string_view("slowfil_srl"), 49, 1), nullptr)
       << "3.13: the module slowfil_srl is defined twice";
 }
 

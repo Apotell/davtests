@@ -36,7 +36,7 @@ class IfModportImportUndefinedErrTest : public Test {
 
 TEST_F(IfModportImportUndefinedErrTest, ReportsUndefinedImportedSubroutine) {
   // Line 25: "modport target (import targetRead);" -- targetRead starts at column 26.
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedSubroutine, "targetRead", 25, 26), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedSubroutine, "targetRead", 25, 26), nullptr);
 }
 
 TEST_F(IfModportImportUndefinedErrTest, CompilerReportsAnError) {

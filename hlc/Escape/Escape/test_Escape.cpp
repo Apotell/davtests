@@ -85,7 +85,7 @@ TEST_F(EscapeTest, DesignCompiles) { ASSERT_NE(m_design, nullptr); }
 // shall only be made to names already defined in the compilation unit." uvm_env is not defined in
 // this compilation (no file declares it), so the base class of env is undefined.
 TEST_F(EscapeTest, ReportsTheUndefinedBaseClass) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, "uvm_env", 8, 19), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, "uvm_env", 8, 19), nullptr);
 }
 
 TEST_F(EscapeTest, ModulesArePresent) {
@@ -125,11 +125,11 @@ TEST_F(EscapeTest, EscapedInstanceNameDoesNotContainBackslash) {
 // declaration". "bottom3 u2 (a[0], b);" (top.v:21) passes two ordered connections to
 // "module bottom3 ();", whose header is one port with an empty expression; the second
 // connection, b at 21:20, has no port to connect to. Its port side also stays unnamed
-// (LintInvalidName, no location).
+// (InvalidName, no location).
 TEST_F(EscapeTest, OrderedConnectionPastLastPortIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompTooManyPortConnections, "u2", 21, 20), nullptr)
+  EXPECT_NE(findEvent(EventType::TooManyPortConnections, "u2", 21, 20), nullptr)
       << "23.3.2.1: b is a second ordered connection to bottom3, which has one port";
-  EXPECT_NE(findEvent(EventType::LintInvalidName), nullptr)
+  EXPECT_NE(findEvent(EventType::InvalidName), nullptr)
       << "the port side of the connection past the last port of bottom3 is unnamed";
 }
 
@@ -140,22 +140,22 @@ TEST_F(EscapeTest, OrderedConnectionPastLastPortIsRejected) {
 // and b.
 TEST_F(EscapeTest, WildcardConnectionOfUndeclaredNamesIsAnError) {
   for (const std::string_view port : {"clock", "select", "data"}) {
-    EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, port, 23, 28), nullptr) << port;
+    EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, port, 23, 28), nullptr) << port;
   }
 }
 
 TEST_F(EscapeTest, UnresolvedNamesAreReported) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "top", 15, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, "top", 15, 1), nullptr)
       << "a module name is declared twice in the same name space (IEEE 1800-2023 3.13)";
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "bottom1", 21, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, "bottom1", 21, 1), nullptr)
       << "a module name is declared twice in the same name space (IEEE 1800-2023 3.13)";
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "bottom2", 26, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, "bottom2", 26, 1), nullptr)
       << "a module name is declared twice in the same name space (IEEE 1800-2023 3.13)";
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "bottom3", 46, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, "bottom3", 46, 1), nullptr)
       << "a module name is declared twice in the same name space (IEEE 1800-2023 3.13)";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "uvm_phase", 11, 31), nullptr)
       << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "add_sub_if", 13, 37), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, "add_sub_if", 13, 37), nullptr)
       << "the interface is declared nowhere in the compiled sources (IEEE 1800-2023 25.3)";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "ddr", 62, 2), nullptr)
       << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";

@@ -172,7 +172,7 @@
 //     - the compilation as a whole reports at least one error
 //     - no fatal, syntax or error diagnostic points anywhere else in this
 //       file: every other line is legal
-//     - no CompUndefinedVariable for the names that ARE declared: obj,
+//     - no UndefinedVariable for the names that ARE declared: obj,
 //       name, parent, phase, environment
 //
 // Reduction and elaboration: nothing in this file reduces or elaborates.
@@ -203,12 +203,12 @@
 //
 // KNOWN FAILURE (errors on legal lines), not a defect in this test:
 // NoErrorOnTheLegalLinesOfThisFile is expected to fail. HLC reports:
-//   - IllegalPropertyValue (2038) at line 23, column 18 -- the '{' of
+//   - IllegalPropertyValue at line 23, column 18 -- the '{' of
 //     the legal 'constraint c { b > 5 && b < 12; }' (18.5). The model HLC
 //     builds for it is correct (ClassAHasOneConstraintBlockC and
 //     ConstraintCIsBGreaterThan5AndBLessThan12 pass). HLC bug; remains when
 //     uvm_pkg.sv is compiled.
-//   - LN7705 "Null Actual" at lines 39, 49 and 60 (raise_objection,
+//   - NullActual at lines 39, 49 and 60 (raise_objection,
 //     drop_objection, run_test) -- a consequence of uvm_pkg not being
 //     compiled (see above).
 //
@@ -1158,7 +1158,7 @@ TEST_F(BehaviorOfRandomizationMethods5Test, InitialCallsRunTestFromUvmPkg) {
 // IEEE 1800-2023 18.6.3 (p.551): "The randomize() method is built-in and cannot be overridden."
 // The class declares `function void randomize();` on line 25, column 5.
 TEST_F(BehaviorOfRandomizationMethods5Test, RandomizeOverrideIsReportedAsError) {
-  EXPECT_NE(findEvent(EventType::CompCannotRedefineBuiltinMethod, "randomize", 25, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::CannotRedefineBuiltinMethod, "randomize", 25, 5), nullptr)
       << "18.6.3: \"The randomize() method is built-in and cannot be overridden.\" -- the declaration on "
          "line 25 must be reported";
 }
@@ -1193,9 +1193,9 @@ TEST_F(BehaviorOfRandomizationMethods5Test, NoErrorOnTheLegalLinesOfThisFile) {
 }
 
 TEST_F(BehaviorOfRandomizationMethods5Test, UnqualifiedClassMemberIsUndefinedInModule) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 43, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "b", 43, 10), nullptr)
       << "IEEE 1800-2023 23.9: b is a class member, not visible unqualified in the module";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 43, 19), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "b", 43, 19), nullptr)
       << "IEEE 1800-2023 23.9: b is a class member, not visible unqualified in the module";
 }
 

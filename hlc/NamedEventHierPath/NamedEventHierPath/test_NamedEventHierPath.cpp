@@ -35,7 +35,7 @@
 //     'rhs' (13.5: default direction input).
 //   - 'uvm_object' is never declared (this file is compiled with
 //     -nobuiltin and no UVM package), so the argument type cannot be
-//     resolved: a CompFailedToBind diagnostic naming 'uvm_object' is
+//     resolved: a FailedToBind diagnostic naming 'uvm_object' is
 //     expected.
 //   - A.2.6 / 13.4: the function body has one block_item_declaration
 //     ('uvm_event_base e;', a local variable of class type) followed by a

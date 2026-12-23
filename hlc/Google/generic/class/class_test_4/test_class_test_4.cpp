@@ -355,19 +355,18 @@ TEST_F(ClassTest4Test, Lines17To18ModuleIsAccepted) { EXPECT_EQ(eventsOnLines(kM
 // The class is declared once, extends nothing, and endclass has no label, so
 // none of these diagnostics applies, at any severity.
 TEST_F(ClassTest4Test, ReportsNoClassDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedClass), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUndefinedBaseClass), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUnmatchedLabel), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedClass), nullptr);
+  EXPECT_EQ(findEvent(EventType::UndefinedBaseClass), nullptr);
+  EXPECT_EQ(findEvent(EventType::UnmatchedLabel), nullptr);
 }
 
 // The class and the module are each declared once, nothing is instantiated,
 // and test is a top-level module (23.3.1), so none of these diagnostics
 // applies, at any severity.
 TEST_F(ClassTest4Test, ReportsNoDesignHierarchyDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedDesignUnit), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabMultiplyDefinedModule), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabNoModuleDefinition), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabNoTopLevelModule), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedDesignUnit), nullptr);
+  EXPECT_EQ(findEvent(EventType::NoModuleDefinition), nullptr);
+  EXPECT_EQ(findEvent(EventType::NoTopLevelModule), nullptr);
 }
 
 // ---------------------------------------------------------------------------

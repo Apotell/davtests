@@ -92,9 +92,9 @@ TEST_F(Chapter3ErrorRulesTest, Row2_ProgramCannotContainModuleInstanceOrAlways) 
   // subroutine definitions, object instances and initial/final procedures.
   // Both offending items sit in 3--error_rules.sv: the module instance on line
   // 103, the always procedure on line 104.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 103, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 103, 2), nullptr)
       << "a module instance inside a program block is illegal (IEEE 1800-2023 3.4)";
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 104, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 104, 2), nullptr)
       << "an always procedure inside a program block is illegal (IEEE 1800-2023 3.4)";
 }
 
@@ -104,13 +104,13 @@ TEST_F(Chapter3ErrorRulesTest, Row3_PrimitiveCannotInstantiateAnotherBuildingBlo
   // catalog row 3 | 3.11 | PARSE
   // Primitives are leaves in the hierarchy tree. The illegal instantiation is
   // on line 24 of 3--error_rules_inv2.sv.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 24, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 24, 2), nullptr)
       << "a primitive cannot instantiate another building block (IEEE 1800-2023 3.11)";
 }
 
 // --- row 4: no forward references in a compilation unit (3.12.1) ------------
 
-TEST_F(Chapter3ErrorRulesTest, Row4_ForwardReferenceInCompilationUnitIsRejected) {
+TEST_F(Chapter3ErrorRulesTest, Row4_UseBeforeDeclarationInCompilationUnitIsRejected) {
   // catalog row 4 | 3.12.1 | COMP
   // "Other than for task and function names (see 23.8.1), references shall only
   // be made to names already defined in the compilation unit. The use of an
@@ -118,9 +118,9 @@ TEST_F(Chapter3ErrorRulesTest, Row4_ForwardReferenceInCompilationUnitIsRejected)
   // add the ability to refer to later compilation-unit items."
   // Both offending references are in 3--error_rules.sv: the plain one on line
   // 23, the $unit::-prefixed one on line 24. 'r4_b' is declared on line 26.
-  EXPECT_NE(findEvent(EventType::CompForwardReferenceInCompilationUnit, "r4_b", 23, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, "r4_b", 23, 11), nullptr)
       << "a forward reference to a compilation-unit variable must be diagnosed";
-  EXPECT_NE(findEvent(EventType::CompForwardReferenceInCompilationUnit, "r4_b", 24, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, "r4_b", 24, 18), nullptr)
       << "the $unit:: prefix does not license a forward reference (IEEE 1800-2023 3.12.1)";
 }
 
@@ -133,22 +133,16 @@ TEST_F(Chapter3ErrorRulesTest, Row5_DefinitionsNameSpaceReuseIsRejected) {
   // interface 'r5_dup' after module 'r5_dup' is illegal in any compilation
   // unit. HLC diagnoses it once every file's design elements are known --
   // like row 6's package-name-space check -- so the recorded category is
-  // COMP, not LINT. Note the same severity
-  // gap row 6 documents: CompMultiplyDefinedDesignUnit is registered at
-  // WARNING while 3.13 says "shall not"; this asserts the violation is
-  // reported at all.
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "r5_dup"), nullptr)
+  // COMP, not LINT.
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, "r5_dup"), nullptr)
       << "a name in the definitions name space cannot be reused (IEEE 1800-2023 3.13)";
 }
 
 TEST_F(Chapter3ErrorRulesTest, Row6_PackageNameSpaceReuseIsDiagnosed) {
   // catalog row 6 | 3.13 | COMP
-  // This is the one name-space rule of the four that HLC does catch. Note the
-  // severity gap: the event definitions register CompMultiplyDefinedPackage at
-  // WARNING level, while 3.13 states the redeclaration is illegal. The
-  // assertion here is that the violation is reported at all; the severity is
-  // tracked separately in the catalog.
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedPackage, "r6_p"), nullptr)
+  // IEEE 1800-2023 3.13(b): packages have a name space of their own, in which
+  // a name is declared once; r6_p is declared twice.
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedPackage, "r6_p"), nullptr)
       << "a package name cannot be reused in the package name space (IEEE 1800-2023 3.13)";
 }
 
@@ -165,7 +159,7 @@ TEST_F(Chapter3ErrorRulesTest, Row7_AttributeNameIsNotVisibleOutsideAttributeNam
   // instantiation (a ParamAssign's lhs), so it rejected legal designs. Reporting
   // this soundly needs the inverse formulation -- classify the positions where a
   // name must denote a declared object -- which is its own piece of work.
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "r7_fsm_state"), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "r7_fsm_state"), nullptr)
       << "an attribute name is not visible as an ordinary identifier (IEEE 1800-2023 3.13)";
 }
 
@@ -175,7 +169,7 @@ TEST_F(Chapter3ErrorRulesTest, Row8_RedeclarationInSameNameSpaceIsRejected) {
   // a second one, which is correct only for 3.13(g)'s port reintroduction; any
   // other redeclaration is reported. Note the severity gap: the error code is
   // registered at WARNING while 3.13 says "shall be illegal".
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedVariable, "a", 57, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedVariable, "a", 57, 7), nullptr)
       << "'a' is declared twice in the same name space (IEEE 1800-2023 3.13)";
 }
 
@@ -186,7 +180,7 @@ TEST_F(Chapter3ErrorRulesTest, Row9_PrecisionCoarserThanUnitIsRejected) {
   // Time unit and precision are base-10 exponents of one second, so "at least as
   // precise" means precision <= unit; r9_m's 'timeunit 1ns / 1us' is -9 / -6.
   // HLC checks this on the declaration that states both values.
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "r9_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "r9_m"), nullptr)
       << "time precision cannot be coarser than the time unit (IEEE 1800-2023 3.14)";
 }
 
@@ -195,7 +189,7 @@ TEST_F(Chapter3ErrorRulesTest, Row10_MismatchedRepeatedTimeunitIsRejected) {
   // A repeat is allowed only if it matches the earlier timeunit declaration in
   // the same design element. A value inherited from `timescale is not a
   // declaration, so overriding a directive stays legal.
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "r10_m", 73, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "r10_m", 73, 3), nullptr)
       << "a repeated timeunit must match the first declaration (IEEE 1800-2023 3.14.2.2)";
 }
 
@@ -204,7 +198,7 @@ TEST_F(Chapter3ErrorRulesTest, Row11_TimeunitAfterOtherItemsIsRejected) {
   // The grammar already distinguishes the two placements: a leading declaration is
   // a direct child of the module, a later one is wrapped as an ordinary module
   // item, so the placement is decidable from the syntax alone.
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "r11_m", 80, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "r11_m", 80, 3), nullptr)
       << "timeunit must precede all other items in the time scope (IEEE 1800-2023 3.14.2.2)";
 }
 
@@ -217,7 +211,7 @@ TEST_F(Chapter3ErrorRulesTest, Row12_MixedTimescaleAndNoTimescaleElementsAreReje
                   "`timescale, contrary to IEEE 1800-2023 22.3, so the mixed condition is not even "
                   "represented in the model. There is no dedicated event code for this "
                   "rule yet, so the assertion below names the nearest existing one";
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "r12_b"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "r12_b"), nullptr)
       << "either all design elements carry a timescale or none do (IEEE 1800-2023 3.14.2.3)";
 }
 
@@ -229,27 +223,15 @@ TEST_F(Chapter3ErrorRulesTest, Row13_StepCannotSetTheTimeUnit) {
   // unit, so 1step, 1ns and 1foo are indistinguishable to it. The unit table is
   // semantic, so this is checked during compilation and the category is COMP, not
   // PARSE. ('#1step' as a delay stays legal; it is a separate token.)
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "r13_m", 87, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "r13_m", 87, 3), nullptr)
       << "'step' cannot set the time unit or precision (IEEE 1800-2023 3.14.3)";
 }
 
-// HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+// HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
 // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
 TEST_F(Chapter3ErrorRulesTest, ProgramReportsObsoleteUsage) {
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "r2_prog", 102, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "r2_prog", 102, 9), nullptr)
       << "program r2_prog (3--error_rules.sv:102)";
-}
-
-TEST_F(Chapter3ErrorRulesTest, Row6_DuplicatePackageNameCollides) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "r6_p"), nullptr)
-      << "IEEE 1800-2023 3.13(a): package names share one name space; r6_p is declared twice";
-}
-
-TEST_F(Chapter3ErrorRulesTest, ReportsCompUsedBeforeDeclared) {
-  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("r4_b"), 23, 11), nullptr)
-      << "r4_b at 3--error_rules.sv:23";
-  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("r4_b"), 24, 18), nullptr)
-      << "r4_b at 3--error_rules.sv:24";
 }
 
 }  // namespace hlc

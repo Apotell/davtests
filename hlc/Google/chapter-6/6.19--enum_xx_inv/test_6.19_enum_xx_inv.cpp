@@ -205,7 +205,7 @@ TEST_F(EnumXxInvTest, NoProcesses) {
 // ---------------------------------------------------------------------------
 TEST_F(EnumXxInvTest, CompilerShouldRejectXValueOn2StateEnumButDoesNot) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalEnumValue), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalEnumValue), nullptr)
       << "IEEE 1800-2023 6.19: enumerator 'b' is given an x value while the enum has an "
          "explicit 2-state base type.";
 }

@@ -21,13 +21,13 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1: 'endinterface : other_if' on e1_if -> CompUnmatchedLabel naming e1_if at 32:11 (25.3: the
+//   - ERR1: 'endinterface : other_if' on e1_if -> UnmatchedLabel naming e1_if at 32:11 (25.3: the
 //     end label shall match the interface name)
-//   - ERR2: e2_if declared twice -> CompMultiplyDefinedDesignUnit naming e2_if (3.13: one definitions
+//   - ERR2: e2_if declared twice -> MultiplyDefinedDesignUnit naming e2_if (3.13: one definitions
 //     name space)
-//   - ERR3: interface and module both named e3_name -> CompMultiplyDefinedDesignUnit naming e3_name
-//   - ERR4: logic a declared twice in e4_if -> CompMultiplyDefinedVariable naming a at 56:9
-//   - ERR5: module e5_leaf instantiated inside e5_if -> CompIllegalInstantiation naming u_leaf at 64:11
+//   - ERR3: interface and module both named e3_name -> MultiplyDefinedDesignUnit naming e3_name
+//   - ERR4: logic a declared twice in e4_if -> MultiplyDefinedVariable naming a at 56:9
+//   - ERR5: module e5_leaf instantiated inside e5_if -> IllegalInstantiation naming u_leaf at 64:11
 //     (25.3: modules can neither be declared nor instantiated in interfaces)
 // Not checked:
 //   - The diagnostic codes are HLC's choice; each test uses the code HLC defines for that rule
@@ -141,30 +141,30 @@ class IfErrDeclarationsTest : public Test {
 
 // ERR1: interface e1_if; ... endinterface : other_if
 TEST_F(IfErrDeclarationsTest, MismatchedEndLabelIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompUnmatchedLabel, "e1_if", 32, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::UnmatchedLabel, "e1_if", 32, 11), nullptr)
       << "label other_if does not match e1_if";
 }
 
 // ERR2: interface e2_if; ... endinterface (twice)
 TEST_F(IfErrDeclarationsTest, DoubleInterfaceDeclarationIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "e2_if"), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, "e2_if"), nullptr)
       << "e2_if is declared twice in the definitions name space";
 }
 
 // ERR3: interface e3_name; and module e3_name;
 TEST_F(IfErrDeclarationsTest, InterfaceAndModuleSameNameIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "e3_name"), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, "e3_name"), nullptr)
       << "modules and interfaces share the definitions name space";
 }
 
 // ERR4: logic a; logic a; inside e4_if
 TEST_F(IfErrDeclarationsTest, DuplicateSignalIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedVariable, "a", 56, 9), nullptr) << "a is declared twice in e4_if";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedVariable, "a", 56, 9), nullptr) << "a is declared twice in e4_if";
 }
 
 // ERR5: e5_leaf u_leaf(); inside interface e5_if
 TEST_F(IfErrDeclarationsTest, ModuleInstanceInInterfaceIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInstantiation, "u_leaf", 64, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInstantiation, "u_leaf", 64, 11), nullptr)
       << "a module cannot be instantiated in an interface";
 }
 

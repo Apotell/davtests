@@ -320,7 +320,7 @@ TEST_F(DisplayTest, DisplayArgumentIsRefObjValBoundToTheBlockLocalDeclaration) {
 // static by default, and an explicit static keyword is required when its declaration has an initialization value.
 // "int val = 1234;" has neither "static" nor "automatic", so it is an error as written.
 TEST_F(DisplayTest, LocalValInitializerWithoutLifetimeIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 19, 6), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "val", 19, 6), nullptr);
 }
 
 }  // namespace hlc

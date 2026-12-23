@@ -36,7 +36,7 @@
 //
 //   CompletePortDeclarationIsAccepted   no fatal, syntax or error
 //                                       diagnostic on lines 20-21
-//   NetRedeclarationIsAnError           CompIllegalCompletePortRedeclaration
+//   NetRedeclarationIsAnError           IllegalCompletePortRedeclaration
 //                                       for a on line 22
 //   NoErrorAfterTheRedeclaration        none on line 23 or later
 //
@@ -113,7 +113,7 @@ TEST_F(NonAnsiCompletePortRedeclaredTest, CompletePortDeclarationIsAccepted) {
 TEST_F(NonAnsiCompletePortRedeclaredTest, NetRedeclarationIsAnError) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalCompletePortRedeclaration, "a", kRedeclarationLine), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalCompletePortRedeclaration, "a", kRedeclarationLine), nullptr);
 }
 
 TEST_F(NonAnsiCompletePortRedeclaredTest, NoErrorAfterTheRedeclaration) {

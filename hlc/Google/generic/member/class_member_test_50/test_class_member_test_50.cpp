@@ -23,7 +23,7 @@
 //   endclass
 //
 // The source shall be rejected:
-// - CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
+// - UndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
 // J, K and the value N of .N(N), the parameter overrides of undeclared interfaces, could name types or values, so
 // no particular report is checked for them.
 //
@@ -59,15 +59,15 @@ class ClassMemberTest50Test : public Test {
   }
 };
 
-TEST_F(ClassMemberTest50Test, ReportsCompUndefinedInterface) {
+TEST_F(ClassMemberTest50Test, ReportsUndefinedInterface) {
   // line 7: virtual hinterface.some_mod_port winterface;
   // line 8: virtual interface foo_if #(J,K) bar_if, baz_if;
   // line 9: virtual disinterface#(.N(N)).some_mod_port blinterface;
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("hinterface"), 7, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("hinterface"), 7, 9), nullptr)
       << "hinterface at line 7";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("foo_if"), 8, 19), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("foo_if"), 8, 19), nullptr)
       << "foo_if at line 8";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("disinterface"), 9, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("disinterface"), 9, 9), nullptr)
       << "disinterface at line 9";
 }
 

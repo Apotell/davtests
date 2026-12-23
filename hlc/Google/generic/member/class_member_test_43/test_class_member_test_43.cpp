@@ -27,11 +27,11 @@
 // Nothing the arguments name is declared, so the source shall be rejected:
 // - UnsupportedTypespec: a type name shall resolve to a declared type (Sec 6.18, Sec 26.3). foo::bar and baz#(M,N)::foo
 // name no type.
-// - CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
-// - CompUndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
+// - UndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
+// - UndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
 // implicit net is never created for these uses (Sec 6.10). K, in the range of b, is such a name. M and N, the
 // overrides of the undeclared baz, could name types or values, so no particular report is checked for them.
-// - CompUndefinedMember: this.name shall name a property or method of the class (Sec 8.11).
+// - UndefinedMember: this.name shall name a property or method of the class (Sec 8.11).
 //
 // Source: tests/Google/generic/member/class_member_test_43.sv
 
@@ -77,20 +77,20 @@ TEST_F(ClassMemberTest43Test, ReportsUnsupportedTypespec) {
       << "baz #(M, N)::foo at line 9";
 }
 
-TEST_F(ClassMemberTest43Test, ReportsCompUndefinedInterface) {
+TEST_F(ClassMemberTest43Test, ReportsUndefinedInterface) {
   // line 8: virtual interface time_if vif,
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("time_if"), 8, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("time_if"), 8, 23), nullptr)
       << "time_if at line 8";
 }
 
-TEST_F(ClassMemberTest43Test, ReportsCompUndefinedVariable) {
+TEST_F(ClassMemberTest43Test, ReportsUndefinedVariable) {
   // line 9: baz#(M,N)::foo bar, bit [K:0] b);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("K"), 9, 30), nullptr) << "K at line 9";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("K"), 9, 30), nullptr) << "K at line 9";
 }
 
-TEST_F(ClassMemberTest43Test, ReportsCompUndefinedMember) {
+TEST_F(ClassMemberTest43Test, ReportsUndefinedMember) {
   // line 10: this.name = name;
-  EXPECT_NE(findEvent(EventType::CompUndefinedMember, std::string_view("name"), 10, 8), nullptr) << "name at line 10";
+  EXPECT_NE(findEvent(EventType::UndefinedMember, std::string_view("name"), 10, 8), nullptr) << "name at line 10";
 }
 
 TEST_F(ClassMemberTest43Test, ConstructorDeclaresItsArguments) {

@@ -70,7 +70,7 @@
 //   instead of vpiMatchesQualifier -- same underlying gap as
 //   12.4.2--priority_if.cpp/unique_if.cpp/unique0_if.cpp, now also
 //   confirmed for case statements; (2) the undeclared case_expression
-//   "v" produces zero diagnostics instead of CompUndefinedVariable --
+//   "v" produces zero diagnostics instead of UndefinedVariable --
 //   the same "silently accepts an unresolved reference" pattern already
 //   confirmed in 6.10--implicit_continuous_assignment.cpp; (3) the
 //   pattern-bound "v" referenced in case items 1 and 4's $display never
@@ -89,7 +89,7 @@
 //     failing, skipped assertion (see note above)
 //   - the case_expression "v" is undeclared and SHOULD be diagnosed
 //     against the name and its own source location
-//     (findEvent(CompUndefinedVariable, "v", 31, 16)) per IEEE
+//     (findEvent(UndefinedVariable, "v", 31, 16)) per IEEE
 //     1800-2023 Sec 6.5 ("Data shall be declared before they are used,
 //     apart from implicit nets (see 6.10)"), Sec 6.10's implicit-net
 //     positions not covering a case expression; but this is currently a
@@ -216,7 +216,7 @@ TEST_F(CasePatternTest, CaseExpressionVIsUndeclaredAndFailsToBind) {
   ASSERT_NE(cond, nullptr) << "case_expression is not a RefObj";
   EXPECT_EQ(cond->getName(), "v");
   // 12.6.1--case_pattern.sv:31:16 -- the "v" inside "initial case (v) matches".
-  ASSERT_NE(findEvent(EventType::CompUndefinedVariable, "v", 31, 16), nullptr)
+  ASSERT_NE(findEvent(EventType::UndefinedVariable, "v", 31, 16), nullptr)
       << "'case (v)' references an identifier that is declared nowhere in this module (only 'tmp' of a compatible "
          "type exists). IEEE 1800-2023 Sec 6.5: \"Data shall be declared before they are used, apart from implicit "
          "nets (see 6.10)\"; Sec 6.10 grants an implicit net only in a port expression declaration, a primitive/"

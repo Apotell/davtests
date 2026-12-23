@@ -33,7 +33,7 @@
 //
 //   LegalLinesAreAccepted            no fatal, syntax or error diagnostic on
 //                                    line 19
-//   IllegalCodeIsAnError             PaSyntaxError at 20:16, the "=" the
+//   IllegalCodeIsAnError             ParseError at 20:16, the "=" the
 //                                    non-ANSI grammar does not allow
 //   NoErrorAfterTheIllegalCode       none on line 21 or later
 //
@@ -103,7 +103,7 @@ TEST_F(DefaultValueNonAnsiIllegalTest, LegalLinesAreAccepted) {
 // The non-ANSI input_declaration (Syntax 23-3) has no "= constant_expression", so the "=" at 20:16 is a
 // syntax error.
 TEST_F(DefaultValueNonAnsiIllegalTest, IllegalCodeIsAnError) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, kIllegalFirstLine, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, kIllegalFirstLine, 16), nullptr)
       << "errors reported on line 20:" << errorsOnLines(kIllegalFirstLine, kIllegalLastLine);
 }
 

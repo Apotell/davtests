@@ -126,23 +126,23 @@ class MultiClockTest : public Test {
 };
 
 TEST_F(MultiClockTest, CycleDelayOtherThanOneOrZero) {
-  EXPECT_NE(findEvent(EventType::CompClockMismatch, "s_delay2", 21, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::ClockMismatch, "s_delay2", 21, 38), nullptr);
 }
 
 TEST_F(MultiClockTest, Intersect) {
-  EXPECT_NE(findEvent(EventType::CompClockMismatch, "s_intersect", 22, 41), nullptr);
+  EXPECT_NE(findEvent(EventType::ClockMismatch, "s_intersect", 22, 41), nullptr);
 }
 
 TEST_F(MultiClockTest, Within) {
-  EXPECT_NE(findEvent(EventType::CompClockMismatch, "s_within", 23, 22), nullptr);
+  EXPECT_NE(findEvent(EventType::ClockMismatch, "s_within", 23, 22), nullptr);
 }
 
 TEST_F(MultiClockTest, CycleDelayRange) {
-  EXPECT_NE(findEvent(EventType::CompClockMismatch, "s_range", 24, 37), nullptr);
+  EXPECT_NE(findEvent(EventType::ClockMismatch, "s_range", 24, 37), nullptr);
 }
 
 TEST_F(MultiClockTest, InAssertion) {
-  EXPECT_NE(findEvent(EventType::CompClockMismatch, "A1", 27, 40), nullptr);
+  EXPECT_NE(findEvent(EventType::ClockMismatch, "A1", 27, 40), nullptr);
 }
 
 TEST_F(MultiClockTest, LeadingClockIsOnThePropertySpec) {

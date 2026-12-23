@@ -31,13 +31,13 @@ class Pr859Test : public Test {
 // An ANSI port shall not be redeclared in the module body (IEEE 1800-2023 23.2.2.2).
 TEST_F(Pr859Test, ReportsPortDeclarationErrors) {
   // line 10: reg [15:0] probe_data;
-  EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, "probe_data", 10, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPortRedeclaration, "probe_data", 10, 15), nullptr);
   // line 11: wire [3:0] probe_sel;
-  EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, "probe_sel", 11, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPortRedeclaration, "probe_sel", 11, 15), nullptr);
   // line 11: wire [3:0] probe_sel;
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, 11, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, 11, 15), nullptr);
   // line 10: reg [15:0] probe_data;
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, 10, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, 10, 15), nullptr);
 }
 
 }  // namespace hlc

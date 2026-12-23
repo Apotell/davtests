@@ -90,7 +90,7 @@
 // KNOWN COMPILER BUG ($bits of a package-scoped type), not a defect in this
 // test: HLC models the argument of '$bits(pkg::complex_t)' as a RefObj path
 // whose elements bind, through vpiActual, to the Typedef complex_t, and its
-// own model check then rejects both bindings with two [ERR:DL2516]
+// own model check then rejects both bindings with two IllegalPropertyValue
 // "'vpiActual' property value on object is invalid" errors on a legal file.
 // NoFatalSyntaxOrErrorDiagnostics is expected to fail until HLC is fixed; it
 // is intentionally not skipped or relaxed.

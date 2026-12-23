@@ -97,7 +97,7 @@ TEST_F(PkgExplicitImportOnlyNamedErrTest, CompilerReportsAnError) {
 // IEEE 1800-2023 Sec 26.3: an explicit import makes only the named item visible, so y is not
 // visible in "int b = y;".
 TEST_F(PkgExplicitImportOnlyNamedErrTest, NameNotImportedIsReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "y", 32, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "y", 32, 11), nullptr);
 }
 
 }  // namespace hlc

@@ -38,7 +38,7 @@ class TriregPortChargeErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(TriregPortChargeErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 24, 25), nullptr) << "at '('";
+  EXPECT_NE(findEvent(EventType::ParseError, 24, 25), nullptr) << "at '('";
 }
 
 }  // namespace hlc

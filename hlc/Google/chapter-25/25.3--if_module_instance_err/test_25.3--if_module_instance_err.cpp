@@ -38,7 +38,7 @@ class IfModuleInstanceErrTest : public Test {
 };
 
 TEST_F(IfModuleInstanceErrTest, ReportsModuleInstanceInInterface) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInstantiation, "u_leaf", 28), nullptr) << "leaf u_leaf();";
+  EXPECT_NE(findEvent(EventType::IllegalInstantiation, "u_leaf", 28), nullptr) << "leaf u_leaf();";
 }
 
 TEST_F(IfModuleInstanceErrTest, ReportsExactlyOneError) {

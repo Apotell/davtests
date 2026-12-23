@@ -110,7 +110,7 @@ TEST_F(AnsiPortRedeclaredTest, BodyRedeclarationIsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   // IEEE 1800-2023 23.2.2.2 (p.734): "The port identifier shall not be redeclared, in part or in
   // full, inside the module body." Reported at the body declaration of a (20:14).
-  ASSERT_NE(findEvent(EventType::CompIllegalPortRedeclaration, "a", kRedeclarationLine, 14), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalPortRedeclaration, "a", kRedeclarationLine, 14), nullptr)
       << "wire a redeclares ANSI port a and must be reported";
 }
 
@@ -118,7 +118,7 @@ TEST_F(AnsiPortRedeclaredTest, NoErrorAfterTheRedeclaration) {
   EXPECT_EQ(eventsOnLines(kRedeclarationLine + 1, std::numeric_limits<uint32_t>::max()), "");
 }
 TEST_F(AnsiPortRedeclaredTest, BodyRedeclarationIsADuplicate) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "a", 20, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "a", 20, 14), nullptr)
       << "IEEE 1800-2023 23.2.2.2: an ANSI port shall not be redeclared in the module body";
 }
 

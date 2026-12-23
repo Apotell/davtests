@@ -38,7 +38,7 @@
 //
 // WHAT IS CHECKED
 //
-//   AssignmentToInputPartReported  CompAssignmentToInputPort for a, at the assignment on line 28
+//   AssignmentToInputPartReported  AssignmentToInputPort for a, at the assignment on line 28
 //   OutputPartIsAVariable          e is an output variable, so the assignment on line 29 is legal;
 //                                  its io decl is an output with the variable as vpiExpr
 //
@@ -73,7 +73,7 @@ class NonAnsiMixedDirectionWriteTest : public Test {
 };
 
 TEST_F(NonAnsiMixedDirectionWriteTest, AssignmentToInputPartReported) {
-  ASSERT_NE(findEvent(EventType::CompAssignmentToInputPort, "a", 28, 5), nullptr);
+  ASSERT_NE(findEvent(EventType::AssignmentToInputPort, "a", 28, 5), nullptr);
 }
 
 TEST_F(NonAnsiMixedDirectionWriteTest, OutputPartIsAVariable) {

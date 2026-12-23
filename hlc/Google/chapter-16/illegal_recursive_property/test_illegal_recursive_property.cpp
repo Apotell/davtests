@@ -62,12 +62,12 @@ class IllegalRecursivePropertyTest : public Test {
 };
 
 TEST_F(IllegalRecursivePropertyTest, NotAppliedToRecursiveInstance) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "illegal_recursion_2", 31, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalRecursiveProperty, "illegal_recursion_2", 31, 21), nullptr);
 }
 
 TEST_F(IllegalRecursivePropertyTest, NotAppliedToRecursiveInstanceWithPropertyArgument) {
   // illegal_recursion_1: not prop_always(not p) -- the actual argument is the property expression not p.
-  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "prop_always", 67, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalRecursiveProperty, "prop_always", 67, 5), nullptr);
 }
 
 TEST_F(IllegalRecursivePropertyTest, PropertyExpressionAsActualArgument) {
@@ -90,30 +90,30 @@ TEST_F(IllegalRecursivePropertyTest, PropertyExpressionAsActualArgument) {
 }
 
 TEST_F(IllegalRecursivePropertyTest, DisableIffInRecursiveProperty) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "illegal_recursion_3", 35, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalRecursiveProperty, "illegal_recursion_3", 35, 18), nullptr);
 }
 
 TEST_F(IllegalRecursivePropertyTest, RecursiveInstanceWithoutTimeAdvance) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "illegal_recursion_4", 44, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalRecursiveProperty, "illegal_recursion_4", 44, 21), nullptr);
 }
 
 TEST_F(IllegalRecursivePropertyTest, StrongOperatorAppliedToRecursiveProperty) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "prop_always", 48, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalRecursiveProperty, "prop_always", 48, 5), nullptr);
 }
 
 TEST_F(IllegalRecursivePropertyTest, NotAppliedToPropertyDependingOnRecursiveProperty) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "prop_always", 52, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalRecursiveProperty, "prop_always", 52, 5), nullptr);
 }
 
 TEST_F(IllegalRecursivePropertyTest, NegatedRecursivePropertyAsserted) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "prop_always", 64, 39), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalRecursiveProperty, "prop_always", 64, 39), nullptr);
 }
 
 TEST_F(IllegalRecursivePropertyTest, ActualArgumentUsingFormalMustBeLocal) {
   // fibonacci2(b, a + b, n - 1, fib_sig): a + b and n - 1 use formals of fibonacci2, are not formals
   // themselves and are not bound to local formals.
-  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "fibonacci2", 60, 61), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalRecursiveProperty, "fibonacci2", 60, 68), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalRecursiveProperty, "fibonacci2", 60, 61), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalRecursiveProperty, "fibonacci2", 60, 68), nullptr);
 }
 
 TEST_F(IllegalRecursivePropertyTest, LocalCarriesToFollowingFormals) {

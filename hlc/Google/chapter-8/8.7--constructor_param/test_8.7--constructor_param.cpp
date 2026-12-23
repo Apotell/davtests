@@ -73,7 +73,7 @@
 //     resolved to the class's property Variable)
 //   - design-level: exactly 1 class (test_cls)
 //   - "test_obj" is declared with an initializer but no lifetime keyword
-//     in a static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
+//     in a static block, which 6.21 makes an error (MissingLifetimeKeyword)
 //
 // FIXED COMPILER BUG #1 (class lifetime defaulting, not a defect in this
 // file): IEEE 1800-2017 8.3 says a class declared with no lifetime
@@ -436,7 +436,7 @@ TEST_F(ClassConstructorParamTest, DisplaySecondArgIsTestObjDotA) {
 // The keyword is optional only where the variable could not legally be automatic; a class handle can be, so
 // "test_cls test_obj = new(37);" needs "static" or "automatic" and is an error as written.
 TEST_F(ClassConstructorParamTest, LocalTestObjInitializerWithoutLifetimeIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "test_obj", 25, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "test_obj", 25, 12), nullptr);
 }
 
 }  // namespace hlc

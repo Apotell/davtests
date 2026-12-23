@@ -126,7 +126,7 @@
 //     gives none of its values.
 //   - Which error identifier HLC uses for UNDEF is a tool convention, so any
 //     error-severity diagnostic naming UNDEF is accepted, except in
-//     ReportsUndefinedVariables, which checks HLC's own CompUndefinedVariable
+//     ReportsUndefinedVariables, which checks HLC's own UndefinedVariable
 //     at the use (16:27).
 //   - Source line numbers encode nothing about SystemVerilog semantics and
 //     change whenever the fixture is reformatted, so none is asserted for the
@@ -782,9 +782,9 @@ TEST_F(ParamIndexTest, NoFatalOrSyntaxDiagnostics) {
 
 // IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
 // continuous assignment or appears in a port connection. Any other use of a name declared nowhere in
-// scope is an error, here reported as CompUndefinedVariable at each use.
+// scope is an error, here reported as UndefinedVariable at each use.
 TEST_F(ParamIndexTest, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "UNDEF", 16, 27), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "UNDEF", 16, 27), nullptr);
 }
 
 }  // namespace hlc

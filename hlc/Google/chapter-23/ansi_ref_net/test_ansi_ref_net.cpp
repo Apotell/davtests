@@ -103,7 +103,7 @@ TEST_F(AnsiRefNetTest, IllegalCodeIsAnError) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
   // IEEE 1800-2023 A.10 footnote 2 (p.1216) and 23.2.2.2: "a ref port shall be of a variable type".
-  ASSERT_NE(findEvent(EventType::CompIllegalNetOnRefPort, "x", kIllegalLine, 25), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalNetOnRefPort, "x", kIllegalLine, 25), nullptr)
       << "ref port x of net type wire must be reported at 19:25";
 }
 

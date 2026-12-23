@@ -33,7 +33,7 @@
 //
 //   LegalLinesAreAccepted            no fatal, syntax or error diagnostic on
 //                                    line 20
-//   IllegalCodeIsAnError             CompDuplicatePortName for p on
+//   IllegalCodeIsAnError             DuplicatePortName for p on
 //                                    line 19
 //   NoErrorAfterTheIllegalCode       none on line 21 or later
 //
@@ -111,14 +111,14 @@ TEST_F(NonAnsiDuplicatePortNameTest, LegalLinesAreAccepted) {
 TEST_F(NonAnsiDuplicatePortNameTest, IllegalCodeIsAnError) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompDuplicatePortName, "p", kIllegalFirstLine), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicatePortName, "p", kIllegalFirstLine), nullptr);
 }
 
 TEST_F(NonAnsiDuplicatePortNameTest, NoErrorAfterTheIllegalCode) {
   EXPECT_EQ(eventsOnLines(kFirstLineAfter, std::numeric_limits<uint32_t>::max()), "");
 }
 TEST_F(NonAnsiDuplicatePortNameTest, DuplicatePortNameIsADuplicateDeclaration) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "p", 19, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "p", 19, 18), nullptr)
       << "IEEE 1800-2023 23.2.2.1: two ports shall not have the same name";
 }
 

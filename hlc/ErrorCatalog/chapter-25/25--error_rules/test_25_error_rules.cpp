@@ -26,8 +26,8 @@
 // Fixture: 25--error_rules.sv (rows 906, 912), compiled in one run by
 // 25--error_rules.hlc.
 //
-// Row 906 asserts CompIllegalExpressionContext and row 912 asserts
-// CompIllegalSpecifyTerminal (25--error_rules.sv:37:12). No test asserts the
+// Row 906 asserts IllegalExpressionContext and row 912 asserts
+// IllegalSpecifyTerminal (25--error_rules.sv:37:12). No test asserts the
 // absence of a diagnostic, which would lock a gap in.
 
 #include <hlc/Common/ISession.h>
@@ -48,7 +48,7 @@ TEST_F(Chapter25ErrorRulesTest, Row906_ImplicitPortConnectionCannotReferenceGene
   // catalog row 906 | 25.3.3 | LINT
   // An implicit port connection (.name or .*) cannot be used to reference a
   // generic interface; a named port connection shall be used.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r906_top"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r906_top"), nullptr)
       << "a generic interface port cannot be connected via .* (IEEE 1800-2023 25.3.3)";
 }
 
@@ -58,7 +58,7 @@ TEST_F(Chapter25ErrorRulesTest, Row912_RefDirectionModportSignalCannotBeSpecifyT
   // catalog row 912 | 25.6 | LINT
   // 25.6 (p.792): "A ref port cannot be used as a terminal in a specify block." ch.d is a signal the modport
   // flop gives ref direction, and $setup(ch.d, ...) on line 37 uses it as a timing-check terminal.
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecifyTerminal, "d", 37, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSpecifyTerminal, "d", 37, 12), nullptr)
       << "a ref-direction modport signal cannot be a specify block terminal (IEEE 1800-2023 25.6)";
 }
 

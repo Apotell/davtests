@@ -23,7 +23,7 @@
 // Behaviour observed while writing this file (hlc.exe -d db over the fixture):
 // all three UDPs compile. Row 991's reversed port order draws no complaint at
 // all. Row 1005's initial statement assigns to input port s (not output q) --
-// the Linter reports CompIllegalAssignmentLhs for this,
+// the Linter reports IllegalAssignmentLhs for this,
 // since s resolves to an IODecl that is not the UDP's first (output) port.
 // Row 995's two-edge table row is rejected by the grammar with a single
 // syntax error at 40:9; a control fixture whose sequential table rows each
@@ -53,7 +53,7 @@ TEST_F(Chapter29ErrorRulesTest, Row991_OutputPortMustBeFirstInTheUdpPortList) {
   // the input i first on line 9; the directions are only declared afterwards,
   // which is why this cannot be a grammar rule -- the parser has no way to
   // know which port is the output while reading the list.
-  EXPECT_NE(findEvent(EventType::CompIllegalUdpDeclaration, "r991_p", 9, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalUdpDeclaration, "r991_p", 9, 11), nullptr)
       << "the output port must come first in a UDP port list (IEEE 1800-2023 29.3.1)";
 }
 
@@ -64,7 +64,7 @@ TEST_F(Chapter29ErrorRulesTest, Row1005_UdpInitialStatementMustAssignToOutputPor
   // The procedural assignment in a UDP initial statement shall assign to a
   // reg whose identifier matches the identifier of the output port; here the
   // assignment on line 23 targets input port 's', not the output port reg 'q'.
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "s", 23, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "s", 23, 11), nullptr)
       << "a UDP initial statement must assign to the output port reg, not any other reg "
          "(IEEE 1800-2023 29.7)";
 }
@@ -81,14 +81,14 @@ TEST_F(Chapter29ErrorRulesTest, Row995_TwoEdgesInOneUdpTableRowAreRejected) {
   // Verified against a control fixture whose rows each carry exactly one edge
   // -- it parses cleanly -- so this is the rule being enforced, not edge
   // specifiers being unsupported.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 40, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 40, 9), nullptr)
       << "a UDP table row may specify a transition on at most one input (IEEE 1800-2023 29.3.4)";
-  EXPECT_NE(findEvent(EventType::CompIllegalUdpTable, 40, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalUdpTable, 40, 5), nullptr)
       << "the table row with two edges is reported as an illegal table entry (IEEE 1800-2023 29.3.4)";
 }
 
-TEST_F(Chapter29ErrorRulesTest, ReportsCompIllegalUdpTable) {
-  EXPECT_NE(findEvent(EventType::CompIllegalUdpTable, std::string_view("(10) : 0 : 1"), 40, 10), nullptr)
+TEST_F(Chapter29ErrorRulesTest, ReportsIllegalUdpTable) {
+  EXPECT_NE(findEvent(EventType::IllegalUdpTable, std::string_view("(10) : 0 : 1"), 40, 10), nullptr)
       << "(10) : 0 : 1 at 29--error_rules.sv:40";
 }
 

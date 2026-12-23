@@ -76,7 +76,7 @@
 // 23-25), so the file is illegal. The rule is about a declaration, so a
 // tool can and must reject it while compiling, even though the suite tags
 // the file ':type: simulation'. HLC defines a dedicated diagnostic for
-// exactly this case, CompCannotRedefineBuiltinMethod, and the test
+// exactly this case, CannotRedefineBuiltinMethod, and the test
 // expects it.
 //
 // Line 40 calls constraint_mode() on the object 'obj' itself, with no
@@ -181,9 +181,9 @@
 //       to env's constructor) and 'run_test();' (a TaskCall bound to
 //       uvm_pkg's run_test)
 //   Diagnostics (18.9)
-//     - no CompUndefinedVariable for any variable or formal the file
+//     - no UndefinedVariable for any variable or formal the file
 //       references
-//     - CompCannotRedefineBuiltinMethod is reported for 'constraint_mode', in
+//     - CannotRedefineBuiltinMethod is reported for 'constraint_mode', in
 //       this file, on line 23 (the declaration), and HLC classifies it as an
 //       error (not a warning or note)
 //     - the compilation therefore reports at least one error
@@ -211,7 +211,7 @@
 //
 // KNOWN FAILURE (illegal override of constraint_mode() accepted), not a defect in
 // this test: RedefiningConstraintModeIsReportedOnItsDeclaration fails on HLC 577.
-// HLC never reports CompCannotRedefineBuiltinMethod for 'constraint_mode',
+// HLC never reports CannotRedefineBuiltinMethod for 'constraint_mode',
 // although 18.9 forbids overriding it and HLC defines that diagnostic as an
 // error. CompilationReportsAtLeastOneError passes only because of the
 // unrelated errors listed below, not because the override was caught. It is
@@ -220,7 +220,7 @@
 //
 // KNOWN FAILURE (errors reported on legal lines), not a defect in this
 // test: EveryErrorInThisFileIsOnTheConstraintModeDeclaration fails. Instead
-// of an error on the override, HLC reports LN7705 "Null Actual" at lines 38,
+// of an error on the override, HLC reports NullActual at lines 38,
 // 48 and 59 (raise_objection, drop_objection, run_test) -- a consequence of
 // uvm_pkg not being compiled (see above). It is expected to pass once
 // uvm_pkg.sv is compiled and the override is reported, and is intentionally
@@ -1137,9 +1137,9 @@ TEST_F(ControllingConstraintsWithConstraintMode2Test, InitialCallsRunTestFromUvm
 // Expected to fail until HLC is fixed -- see KNOWN FAILURE (illegal override
 // of constraint_mode() accepted) in the file header.
 TEST_F(ControllingConstraintsWithConstraintMode2Test, RedefiningConstraintModeIsReportedOnItsDeclaration) {
-  EXPECT_NE(findEvent(EventType::CompCannotRedefineBuiltinMethod, "constraint_mode"), nullptr)
+  EXPECT_NE(findEvent(EventType::CannotRedefineBuiltinMethod, "constraint_mode"), nullptr)
       << "18.9: 'The constraint_mode() method is built-in and cannot be overridden.'";
-  const std::vector<uint32_t> lines = getDiagnosticLines(EventType::CompCannotRedefineBuiltinMethod, false);
+  const std::vector<uint32_t> lines = getDiagnosticLines(EventType::CannotRedefineBuiltinMethod, false);
   ASSERT_FALSE(lines.empty()) << "the redefinition must be reported in this file";
   size_t onDeclaration = 0;
   for (const uint32_t line : lines) {
@@ -1151,7 +1151,7 @@ TEST_F(ControllingConstraintsWithConstraintMode2Test, RedefiningConstraintModeIs
 }
 
 TEST_F(ControllingConstraintsWithConstraintMode2Test, RedefinitionDiagnosticIsAnError) {
-  EXPECT_TRUE(isErrorSeverity(EventType::CompCannotRedefineBuiltinMethod))
+  EXPECT_TRUE(isErrorSeverity(EventType::CannotRedefineBuiltinMethod))
       << "18.9: overriding constraint_mode() is illegal, so it is an error, not a warning";
 }
 

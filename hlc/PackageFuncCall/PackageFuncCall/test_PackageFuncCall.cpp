@@ -132,10 +132,10 @@
 //     - 6.5: data must be declared before use apart from implicit nets.
 //       Each of the 7 undeclared identifiers -- data_state_xor, data_o,
 //       data_state, NumRoundsHalf, DataWidth, k1, k0_prime -- must be
-//       reported as CompUndefinedVariable
+//       reported as UndefinedVariable
 //     - 'data_state_sbox' is a legal implicit net and must NOT be reported
 //     - the package-scoped names sbox4_64bit, PRESENT_SBOX4 and
-//       PRINCE_ROUND_CONST must bind: no CompFailedToBind for them
+//       PRINCE_ROUND_CONST must bind: no FailedToBind for them
 //     - there is no syntax error in the file: zero syntax and zero fatal
 //       diagnostics
 //
@@ -970,7 +970,7 @@ TEST_F(PackageFuncCallTest, CompoundXorAssignmentsLowerToXorOperations) {
 TEST_F(PackageFuncCallTest, EveryUndeclaredIdentifierIsReported) {
   for (std::string_view name :
        {"data_state_xor", "data_o", "data_state", "NumRoundsHalf", "DataWidth", "k1", "k0_prime"}) {
-    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, name), nullptr)
+    EXPECT_NE(findEvent(EventType::UndefinedVariable, name), nullptr)
         << "6.5: '" << name << "' is used but declared nowhere, and its position does not create an implicit "
         << "net (6.10)";
   }

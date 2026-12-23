@@ -32,11 +32,11 @@ class IllegalRefArgumentTest : public Test {
 };
 
 TEST_F(IllegalRefArgumentTest, ReportsNet) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRefArgument, "n", 30, 7), nullptr) << "n is a net";
+  EXPECT_NE(findEvent(EventType::IllegalRefArgument, "n", 30, 7), nullptr) << "n is a net";
 }
 
 TEST_F(IllegalRefArgumentTest, ReportsSelectIntoNet) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRefArgument, "n[0]", 31, 8), nullptr) << "n[0] selects into a net";
+  EXPECT_NE(findEvent(EventType::IllegalRefArgument, "n[0]", 31, 8), nullptr) << "n[0] selects into a net";
 }
 
 }  // namespace hlc

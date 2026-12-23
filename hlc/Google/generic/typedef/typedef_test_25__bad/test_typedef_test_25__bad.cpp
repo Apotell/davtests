@@ -29,7 +29,7 @@
 //   endmodule
 //
 // FOO is not defined, so ecc is compiled. The source shall be rejected:
-// - CompUndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
+// - UndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
 // implicit net is never created for these uses (Sec 6.10). A, D, E and M are such names.
 //
 // Source: tests/Google/generic/typedef/typedef_test_25__bad.sv
@@ -66,15 +66,15 @@ class TypedefTest25BadTest : public Test {
   }
 };
 
-TEST_F(TypedefTest25BadTest, ReportsCompUndefinedVariable) {
+TEST_F(TypedefTest25BadTest, ReportsUndefinedVariable) {
   // line 21: reg  [A-1:0] addr;
   // line 22: reg [D-1:0] data;
   // line 24: reg  [E-1:0] ecc;
   // line 26: reg   [M-1:0] mask;
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 21, 9), nullptr) << "A at line 21";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("D"), 22, 8), nullptr) << "D at line 22";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("E"), 24, 9), nullptr) << "E at line 24";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("M"), 26, 10), nullptr) << "M at line 26";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("A"), 21, 9), nullptr) << "A at line 21";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("D"), 22, 8), nullptr) << "D at line 22";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("E"), 24, 9), nullptr) << "E at line 24";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("M"), 26, 10), nullptr) << "M at line 26";
 }
 
 TEST_F(TypedefTest25BadTest, StructHasFiveMembers) {

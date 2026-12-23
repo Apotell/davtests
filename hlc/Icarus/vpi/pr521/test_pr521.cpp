@@ -32,9 +32,9 @@ class VpiPr521Test : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiPr521Test, ReportsUndefinedSystemTasks) {
   // line 11: rc = $pli_test(a[15:8]);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "pli_test", 11, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "pli_test", 11, 9), nullptr);
   // line 13: rc = $pli_test(b);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "pli_test", 13, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "pli_test", 13, 9), nullptr);
 }
 
 }  // namespace hlc

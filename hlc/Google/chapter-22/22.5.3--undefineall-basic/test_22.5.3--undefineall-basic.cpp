@@ -53,7 +53,7 @@
 // What is NOT checked, and why
 //   - Whether HLC warns that there is nothing to undefine. 22.5.3 neither
 //     requires nor forbids a warning here, so a non-error diagnostic of that
-//     kind (for example PpUndefUnkownMacro) is accepted. Nearest
+//     kind (for example UndefUnknownMacro) is accepted. Nearest
 //     assertion: CompilesWithoutErrors (it shall not be an error).
 //   - The name HLDB gives the `undefineall entry. The directive has no
 //     operand ("This directive takes no arguments", 22.5.3), so the LRM gives

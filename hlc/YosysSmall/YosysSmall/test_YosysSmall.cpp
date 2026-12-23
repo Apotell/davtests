@@ -23,7 +23,7 @@
 // are not part of the test suite.
 // Checked:
 //   - cic5_tb.v and pwm256_tb.v each define module tb; definition names are global across compilation units and
-//     shall not be defined twice (3.13): CompMultiplyDefinedDesignUnit, at tb (pwm256_tb.v line 6)
+//     shall not be defined twice (3.13): MultiplyDefinedDesignUnit, at tb (pwm256_tb.v line 6)
 //   - The modules cic5, crc32, latch, pwm256 and tb are defined; dout of latch is a variable, din and gate nets;
 //     the ports of crc32 in list order
 // Not checked:
@@ -56,8 +56,8 @@ class YosysSmallTest : public Test {
 };
 
 // 3.13: pwm256_tb.v line 6, 'module tb' -- cic5_tb.v (line 8) defines tb first.
-TEST_F(YosysSmallTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("tb"), 6, 1), nullptr)
+TEST_F(YosysSmallTest, ReportsMultiplyDefinedDesignUnit) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, std::string_view("tb"), 6, 1), nullptr)
       << "3.13: the module tb is defined again";
 }
 

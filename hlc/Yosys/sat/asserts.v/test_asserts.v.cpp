@@ -21,7 +21,7 @@
 // Checked:
 //   - 'assert property (y !== 1'b1);' (line 13) is written outside a procedure, with no clocking event of its own
 //     and no default clocking, so no clock can be inferred, which is an error (16.14.6, 16.16):
-//     CompNoInferredClock, at the assertion
+//     NoInferredClock, at the assertion
 //   - The module holds that one concurrent assertion, an assert (16.14.1)
 //   - 'reg [2:0] state;' (line 3) is a 3-bit variable
 // Not checked:
@@ -65,8 +65,8 @@ class YosysAssertsVTest : public Test {
 };
 
 // 16.14.6: line 13, 'assert property (y !== 1'b1);' has no clock to infer.
-TEST_F(YosysAssertsVTest, ReportsCompNoInferredClock) {
-  EXPECT_NE(findEvent(EventType::CompNoInferredClock, 13, 1), nullptr)
+TEST_F(YosysAssertsVTest, ReportsNoInferredClock) {
+  EXPECT_NE(findEvent(EventType::NoInferredClock, 13, 1), nullptr)
       << "16.14.6: the assertion at line 13 has no clocking event and there is no default clocking";
 }
 

@@ -35,7 +35,7 @@ class AssignHighzPairErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(AssignHighzPairErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 18), nullptr) << "at 'highz1'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 18), nullptr) << "at 'highz1'";
 }
 
 }  // namespace hlc

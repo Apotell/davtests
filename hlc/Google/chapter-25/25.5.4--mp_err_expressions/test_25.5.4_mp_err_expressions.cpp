@@ -21,11 +21,11 @@
 // What to check: see the ERR list in the source below.
 // Checked:
 //   - 25.5.4: a port expression shall resolve to a legal expression for its port direction:
-//   - ERR1 line 33: output .Q(2) -- a constant cannot be an output -> CompIllegalModportExpression for Q
-//   - ERR2 line 39: inout .Q(x) with const x -> CompIllegalModportExpression for Q
-//   - ERR3 line 45: .P(missing[3:0]) names an undeclared object -> CompModportUndefinedPort for missing
-//   - ERR4 line 51: ref .C({hi, lo}) -- a concatenation is not a variable -> CompIllegalModportExpression for C
-//   - ERR5 line 61: m5 writes the input port expression p.P -> CompAssignmentToInputPort for p.P
+//   - ERR1 line 33: output .Q(2) -- a constant cannot be an output -> IllegalModportExpression for Q
+//   - ERR2 line 39: inout .Q(x) with const x -> IllegalModportExpression for Q
+//   - ERR3 line 45: .P(missing[3:0]) names an undeclared object -> ModportUndefinedPort for missing
+//   - ERR4 line 51: ref .C({hi, lo}) -- a concatenation is not a variable -> IllegalModportExpression for C
+//   - ERR5 line 61: m5 writes the input port expression p.P -> AssignmentToInputPort for p.P
 // Not checked:
 //   - The diagnostics' wording; the LRM requires an error, not a particular message
 //
@@ -101,36 +101,36 @@ class MpErrExpressionsTest : public Test {
 
 // ERR1: modport mp (output .Q(2));
 TEST_F(MpErrExpressionsTest, ConstantAsOutputIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalModportExpression, "Q", 33, 25), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalModportExpression, "Q", 33, 25), nullptr)
       << "line 33: a constant cannot be an output port expression";
 }
 
 // ERR2: modport mp (inout .Q(x)); with const int x
 TEST_F(MpErrExpressionsTest, ConstAsInoutIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalModportExpression, "Q", 39, 24), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalModportExpression, "Q", 39, 24), nullptr)
       << "line 39: a const variable cannot be an inout port expression";
 }
 
 // ERR3: modport mp (input .P(missing[3:0]));
 TEST_F(MpErrExpressionsTest, UndeclaredNameIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "missing", 45, 24), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "missing", 45, 24), nullptr)
       << "line 45: missing is not declared";
 }
 
 // ERR4: modport mp (ref .C({hi, lo}));
 TEST_F(MpErrExpressionsTest, ConcatenationAsRefIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalModportExpression, "C", 51, 22), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalModportExpression, "C", 51, 22), nullptr)
       << "line 51: a concatenation cannot be a ref port expression";
 }
 
 // ERR5: assign p.P = 4'h0; with input .P(r[3:0])
 TEST_F(MpErrExpressionsTest, WriteToInputExpressionIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, "p.P", 61, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, "p.P", 61, 10), nullptr)
       << "line 61: P is an input of modport mp";
 }
 
 TEST_F(MpErrExpressionsTest, UndeclaredNameInModportExpressionIsUndefined) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "missing", 45, 24), nullptr) << "Sec 25.5.4: a modport expression may only reference names declared in the interface";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "missing", 45, 24), nullptr) << "Sec 25.5.4: a modport expression may only reference names declared in the interface";
 }
 
 }  // namespace hlc

@@ -61,15 +61,15 @@ class IllegalCheckerItemTest : public Test {
 };
 
 TEST_F(IllegalCheckerItemTest, BlockingAssignmentInAlwaysFf) {
-  EXPECT_NE(findEvent(EventType::CompIllegalCheckerItem, "ck", 21, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalCheckerItem, "ck", 21, 5), nullptr);
 }
 
 TEST_F(IllegalCheckerItemTest, InputFormalModified) {
-  EXPECT_NE(findEvent(EventType::CompIllegalCheckerItem, "ck", 24, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalCheckerItem, "ck", 24, 15), nullptr);
 }
 
 TEST_F(IllegalCheckerItemTest, ContinuousAssignmentToFreeVariable) {
-  EXPECT_NE(findEvent(EventType::CompIllegalCheckerItem, "ck_free", 35, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalCheckerItem, "ck_free", 35, 10), nullptr);
 }
 
 TEST_F(IllegalCheckerItemTest, FreeVariableIsRand) {

@@ -503,7 +503,7 @@ TEST_F(InterfArrayBindTest, AssignInLoopGenerate) {
 // IEEE 1800-2023 Sec 10.7: assigning 32'hffffffff to the 1-bit write_en truncates the right-hand
 // side; HLC warns about it.
 TEST_F(InterfArrayBindTest, TruncatedAssignmentIsReported) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentTruncation, "write_en", 16, 50), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentTruncation, "write_en", 16, 50), nullptr);
 }
 
 }  // namespace hlc

@@ -480,7 +480,7 @@ TEST_F(DoublePresTest, IncrDBodyAssignsRealConstantThenIncrementsThenReturns) {
 // function, with the same name as the function ... It shall also be illegal to declare another object with
 // the same name as the function inside the function scope." 'integer incr_d;' (47:12) does that.
 TEST_F(DoublePresTest, RedeclaringFunctionNameInsideFunctionIsReported) {
-  ASSERT_NE(findEvent(EventType::CompMultiplyDefinedVariable, "incr_d", 46, 10), nullptr)
+  ASSERT_NE(findEvent(EventType::MultiplyDefinedVariable, "incr_d", 46, 10), nullptr)
       << "13.4.1: 'integer incr_d;' redeclares the implicit return variable of function incr_d";
 }
 

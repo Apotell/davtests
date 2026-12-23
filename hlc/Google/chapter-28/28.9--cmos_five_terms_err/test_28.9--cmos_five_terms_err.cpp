@@ -35,7 +35,7 @@ class CmosFiveTermsErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(CmosFiveTermsErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 22), nullptr) << "at ','";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 22), nullptr) << "at ','";
 }
 
 }  // namespace hlc

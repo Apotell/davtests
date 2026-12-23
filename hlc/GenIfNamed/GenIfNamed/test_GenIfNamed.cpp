@@ -220,28 +220,28 @@ TEST_F(GenIfNamedTest, Tag2AndTag3AreDistinctScopes) {
 }
 
 // IEEE 1800-2023 Sec 27.4: the loop variable of a generate for is a genvar, and i is declared nowhere, so
-// each use of it is an error, here reported as CompUndefinedVariable: in the loop header and in tag2,
+// each use of it is an error, here reported as UndefinedVariable: in the loop header and in tag2,
 // which "if (1)" always generates. Its uses in tag3 (lines 8-9) are not asserted: that branch is never
 // generated (Sec 27.5). tmp and tmp2, the targets of the continuous assignments, are implicit nets
 // (Sec 6.10).
 TEST_F(GenIfNamedTest, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 4, 8), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 4, 15), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 4, 23), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 4, 27), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 6, 20), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 4, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 4, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 4, 23), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 4, 27), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 6, 20), nullptr);
 }
 
 TEST_F(GenIfNamedTest, UnresolvedNamesAreReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "tmp", 6, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "tmp", 6, 16), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "tmp", 8, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "tmp", 8, 16), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 8, 20), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 8, 20), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "tmp2", 9, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "tmp2", 9, 16), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 9, 21), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 9, 21), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
 }
 

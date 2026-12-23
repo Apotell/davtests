@@ -158,7 +158,7 @@ TEST_F(PreprocStringTest, NoErrorsReported) {
 // tool warning, checked because it truthfully describes the source:
 // `define message(TOTO) TATA: the body does not use TOTO.
 TEST_F(PreprocStringTest, UnusedMacroArgumentsAreReported) {
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "TOTO", 3, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "TOTO", 3, 9), nullptr)
       << "macro argument 'TOTO' (line 3) is not used in the macro body";
 }
 

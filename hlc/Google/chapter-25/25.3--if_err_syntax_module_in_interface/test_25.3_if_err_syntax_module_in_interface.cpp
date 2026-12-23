@@ -98,7 +98,7 @@ class IfErrSyntaxModuleInInterfaceTest : public Test {
 // 25.3: modules can neither be declared nor instantiated in interfaces (no module_declaration in
 // non_port_interface_item).
 TEST_F(IfErrSyntaxModuleInInterfaceTest, SyntaxErrorIsReported) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 29, 2), nullptr) << "a module cannot be declared in an interface";
+  EXPECT_NE(findEvent(EventType::ParseError, 29, 2), nullptr) << "a module cannot be declared in an interface";
 }
 
 }  // namespace hlc

@@ -60,7 +60,7 @@
 //   unwanted errors leave HLC's elaboration-category diagnostics out.
 //
 // Every assertion follows from the LRM, except NoCascadeErrors, which is
-// labelled as HLC error recovery. PpIllegalDirectiveInDesignElement is
+// labelled as HLC error recovery. IllegalDirectiveInDesignElement is
 // HLC's code for a directive placed inside a design element.
 //
 // WHAT IS CHECKED (one fact per test)

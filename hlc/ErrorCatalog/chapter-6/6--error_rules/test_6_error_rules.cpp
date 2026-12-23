@@ -49,7 +49,7 @@
 // with the legal defaults built as parameters.
 // Rows 19 and 27 are blocked on genuine HLDB model gaps rather than being
 // simple post-pass omissions -- see each row's own comment. Row 20 remains
-// blocked on the separate, pre-existing CompMultiplyDefinedTypedef defect.
+// blocked on the separate, pre-existing MultiplyDefinedTypedef defect.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
@@ -86,7 +86,7 @@ TEST_F(Chapter6ErrorRulesTest, Row8_AssignmentToInputPortVariableIsRejected) {
   // to a Variable, checking the enclosing Module's own Ports for one whose
   // direction is input and whose low-connection resolves to that same
   // Variable object.
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, "r8_d"), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, "r8_d"), nullptr)
       << "an input port variable cannot be the target of an assignment (IEEE 1800-2023 6.5)";
 }
 
@@ -98,7 +98,7 @@ TEST_F(Chapter6ErrorRulesTest, Row9_NettypeDataTypeMustBeValid) {
   // deny-listing string/class/chandle/event and non-fixed-size array data
   // types. Does not recursively validate a struct/union data type's own
   // members, so those are always accepted here rather than guessed at.
-  EXPECT_NE(findEvent(EventType::CompIllegalNettypeDataType, "r9_badnet"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNettypeDataType, "r9_badnet"), nullptr)
       << "a string is not a valid nettype data type (IEEE 1800-2023 6.6.7)";
 }
 
@@ -111,7 +111,7 @@ TEST_F(Chapter6ErrorRulesTest, Row10_NettypeResolutionFunctionSignatureMustMatch
   // HLC reports this by checking every nettype-marked TypedefTypespec
   // with a resolution function, comparing the function's return typespec
   // against the nettype's own data typespec.
-  EXPECT_NE(findEvent(EventType::CompIllegalNettypeResolutionFunction, "r10_wt"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNettypeResolutionFunction, "r10_wt"), nullptr)
       << "a nettype resolution function must return the nettype's data type (IEEE 1800-2023 6.6.7)";
 }
 
@@ -123,7 +123,7 @@ TEST_F(Chapter6ErrorRulesTest, Row11_InterconnectNetCannotBeAssignedOrRead) {
   // interconnect-typed Net, walking its parent chain for an enclosing
   // ContAssign or Process (Initial/Always/Final/etc). Both 'assign r11_w1 = 1'
   // and '$display(r11_w1)' are rejected.
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "r11_w1"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "r11_w1"), nullptr)
       << "an interconnect net cannot be assigned or read directly (IEEE 1800-2023 6.6.8)";
 }
 
@@ -132,12 +132,12 @@ TEST_F(Chapter6ErrorRulesTest, Row11_InterconnectNetCannotBeAssignedOrRead) {
 TEST_F(Chapter6ErrorRulesTest, Row12_NetWithTwoStateOrRealDataTypeIsRejected) {
   // catalog row 12 | 6.7.1 | COMP
   // Both 'wire bit r12_b' and 'wire real r12_r' are rejected.
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12_r", 56, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "r12_r", 56, 13), nullptr)
       << "real is not a valid data type for a built-in-nettype net (IEEE 1800-2023 6.7.1)";
   // IEEE 1800-2023 6.7.1 (p.103): "A valid data type for a net shall be one of the following: a) A
   // 4-state integral type ... b) A fixed-size unpacked array or unpacked structure or union ...".
   // `bit` is a 2-state type, so `wire bit r12_b` (line 55) is not a valid net.
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12_b", 55, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "r12_b", 55, 12), nullptr)
       << "bit is a 2-state type, not a valid data type for a built-in-nettype net (IEEE 1800-2023 6.7.1)";
 }
 
@@ -161,7 +161,7 @@ TEST_F(Chapter6ErrorRulesTest, Row12_NetDataTypeRuleFollowsTypedefsEnumsAndAggre
       {"r12b_tint", 356, 19},     {"r12b_aint", 357, 12},
   };
   for (const Expected &e : expected) {
-    EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, e.m_name, e.m_line, e.m_column), nullptr)
+    EXPECT_NE(findEvent(EventType::IllegalNetDataType, e.m_name, e.m_line, e.m_column), nullptr)
         << e.m_name << " does not have a valid data type for a net (IEEE 1800-2023 6.7.1)";
   }
 }
@@ -170,10 +170,10 @@ TEST_F(Chapter6ErrorRulesTest, Row12_InputPortWithOnlyADataTypeIsANetOfThatType)
   // catalog row 12 | 23.2.2.3, 6.7.1 | COMP
   // 23.2.2.3 (p.735): "For input and inout ports, the port shall default to a net of default net
   // type." 'input bit r12b_in' is therefore 'input wire bit r12b_in', and bit is 2-state.
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r12b_in", 371, 30), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "r12b_in", 371, 30), nullptr)
       << "an input port declared as 'input bit' is a net of a 2-state type (IEEE 1800-2023 23.2.2.3, 6.7.1)";
   // 'input chandle r16_h' (row 16) is likewise a net, and chandle is not a valid net data type.
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r16_h", 108, 28), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "r16_h", 108, 28), nullptr)
       << "an input port declared as 'input chandle' is a net of a non-integral type (IEEE 1800-2023 23.2.2.3, 6.7.1)";
 }
 
@@ -220,7 +220,7 @@ TEST_F(Chapter6ErrorRulesTest, Row13_BitSelectOfVectoredNetMayBeDisallowed) {
   // to a Net with getExplicitVectored() set. Reported as a WARNING, matching the permissive "may disallow" wording above
   // -- not reporting would have been equally standard-conformant, but this
   // implementation chooses to exercise the optional check.
-  EXPECT_NE(findEvent(EventType::CompIllegalVectoredSelect, "r13_a"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVectoredSelect, "r13_a"), nullptr)
       << "a bit-select of a vectored net (IEEE 1800-2023 6.9.2)";
 }
 
@@ -236,7 +236,7 @@ TEST_F(Chapter6ErrorRulesTest, Row14_EdgeEventControlOnRealVariableIsRejected) {
   // HLC reports this by checking every EventControl whose operand
   // resolves to a real-typed Variable and carries an explicit posedge/
   // negedge/edge qualifier.
-  EXPECT_NE(findEvent(EventType::CompIllegalEdgeOnReal, "r14_r"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalEdgeOnReal, "r14_r"), nullptr)
       << "an edge control cannot be applied to a real variable (IEEE 1800-2023 6.12)";
 }
 
@@ -257,7 +257,7 @@ TEST_F(Chapter6ErrorRulesTest, Row15_RealIndexExpressionInSelectIsRejected) {
   // wildcard-index associative array's key lookup (row 38, 7.8.1) shares the
   // same BitSelect model shape but is a different rule -- verified this does
   // not false-positive on chapter-7's 'r38_aa[r38_r]'.
-  EXPECT_NE(findEvent(EventType::CompIllegalRealSelectIndex, "r15_idx", 103, 19), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalRealSelectIndex, "r15_idx", 103, 19), nullptr)
       << "a real expression cannot index a bit-select (IEEE 1800-2023 6.12)";
   // The model check reports the same rule on the index itself.
   EXPECT_NE(findEvent(EventType::RealTypeAsSelect, "r15_idx", 103, 25), nullptr)
@@ -270,7 +270,7 @@ TEST_F(Chapter6ErrorRulesTest, Row16_ChandlePortIsRejected) {
   // catalog row 16 | 6.14 | COMP
   // HLC reports this by checking every Port whose low-connection
   // resolves to a chandle-typed Variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalChandleUse, "r16_h"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalChandleUse, "r16_h"), nullptr)
       << "a port cannot have the chandle data type (IEEE 1800-2023 6.14)";
 }
 
@@ -279,7 +279,7 @@ TEST_F(Chapter6ErrorRulesTest, Row17_RelationalOperatorOnChandleIsRejected) {
   // HLC reports this by checking every relational Operation
   // (vpiLtOp/vpiGtOp/vpiLeOp/vpiGeOp) with a chandle-typed operand -- only
   // equality/inequality against another chandle or null is permitted.
-  EXPECT_NE(findEvent(EventType::CompIllegalOperandType, "r17_h1"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, "r17_h1"), nullptr)
       << "a relational operator cannot be applied to chandle operands (IEEE 1800-2023 6.14)";
 }
 
@@ -288,7 +288,7 @@ TEST_F(Chapter6ErrorRulesTest, Row17_RelationalOperatorOnChandleIsRejected) {
 TEST_F(Chapter6ErrorRulesTest, Row19_ForwardTypedefMismatchIsRejected) {
   // catalog row 19 | 6.18 | COMP
   // The forward declaration keeps its keyword (vpiTypedefKind); the definition is a struct.
-  EXPECT_NE(findEvent(EventType::CompForwardTypedefMismatch, "r19_e_t"), nullptr)
+  EXPECT_NE(findEvent(EventType::ForwardTypedefMismatch, "r19_e_t"), nullptr)
       << "the actual type must conform to its forward enum declaration (IEEE 1800-2023 6.18)";
 }
 
@@ -297,7 +297,7 @@ TEST_F(Chapter6ErrorRulesTest, Row19_ForwardTypedefMismatchIsRejected) {
 TEST_F(Chapter6ErrorRulesTest, Row20_ScopeResolutionOnIncompleteForwardTypeIsRejected) {
   // catalog row 20 | 6.18 | COMP
   // r20_c::T is used in a declaration (not a typedef) before class r20_c is defined.
-  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "r20_c"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalScopeResolutionPrefix, "r20_c"), nullptr)
       << "'C::T' outside a typedef/type-operator context needs C to resolve to a class "
          "(IEEE 1800-2023 6.18)";
 }
@@ -308,9 +308,9 @@ TEST_F(Chapter6ErrorRulesTest, Row20_ScopeResolutionOnForwardClassTypedefIsRejec
   // are forward typedefs, incomplete until their classes are defined below the
   // uses. r20b_c::T as a class property type and r20b_i::T as an argument type
   // are neither a typedef, a type operator nor a type parameter assignment.
-  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "r20b_c", 323, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalScopeResolutionPrefix, "r20b_c", 323, 5), nullptr)
       << "class property 'r20b_c::T r20b_x;' before class r20b_c is defined (IEEE 1800-2023 6.18)";
-  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "r20b_i", 324, 26), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalScopeResolutionPrefix, "r20b_i", 324, 26), nullptr)
       << "argument type 'r20b_i::T' before interface class r20b_i is defined (IEEE 1800-2023 6.18)";
 }
 
@@ -319,7 +319,7 @@ TEST_F(Chapter6ErrorRulesTest, Row20_ScopeResolutionOnForwardClassTypedefIsRejec
 TEST_F(Chapter6ErrorRulesTest, Row21_HierarchicalNameAndConstVarInEnumValueAreRejected) {
   // catalog row 21 | 6.19 | COMP
   // r21_m's hierarchical enum value 'u.P' also fails a generic name bind
-  // (CompFailedToBind, line 128 column 19) -- a different, incidental
+  // (FailedToBind, line 128 column 19) -- a different, incidental
   // failure, not this row's rule.
   //
   // Const-variable half only: HLC checks every EnumTypespec's EnumConsts,
@@ -327,8 +327,8 @@ TEST_F(Chapter6ErrorRulesTest, Row21_HierarchicalNameAndConstVarInEnumValueAreRe
   // getConstantVariable() set. The event names the enum-typed Variable
   // (r21_e), since the EnumTypespec itself is anonymous. The hierarchical-name half of this
   // row is not separately implemented -- it already surfaces as
-  // CompFailedToBind, per the comment above.
-  EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, "r21_e"), nullptr)
+  // FailedToBind, per the comment above.
+  EXPECT_NE(findEvent(EventType::NotAConstantExpression, "r21_e"), nullptr)
       << "an enum value cannot use a hierarchical name or a const variable (IEEE 1800-2023 6.19)";
 }
 
@@ -338,7 +338,7 @@ TEST_F(Chapter6ErrorRulesTest, Row22_SpecparamInParameterExpressionIsRejected) {
   // catalog row 22 | 6.20.5 | COMP
   // Line 181: "parameter r22_regsize = r22_dhold + 1.0;". The event names the
   // specparam that is used (r22_dhold), at the position of that use.
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecparamUse, "r22_dhold", 181, 27), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSpecparamUse, "r22_dhold", 181, 27), nullptr)
       << "a specparam cannot appear in a parameter's constant expression (IEEE 1800-2023 6.20.5)";
 }
 
@@ -351,7 +351,7 @@ TEST_F(Chapter6ErrorRulesTest, Row23_WriteToConstVariableIsRejected) {
   // initializer (Variable::getValue()) is not modeled as an Assignment, so
   // it is naturally excluded -- only a genuine, separate Assignment
   // statement targeting the const variable is flagged.
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r23_c"), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r23_c"), nullptr)
       << "a const variable cannot be assigned after initialization (IEEE 1800-2023 6.20.6)";
 }
 
@@ -365,12 +365,12 @@ TEST_F(Chapter6ErrorRulesTest, Row24_UnboundedLiteralMisuseIsRejected) {
   // size bound resolves to a parameter from check (1)'s collected set --
   // catches 'int r24_q[$:r24_r2]', reported using the queue's own declaring
   // Variable name (r24_q), since the ArrayTypespec itself is anonymous.
-  ASSERT_NE(findEvent(EventType::CompIllegalUnboundedLiteral, "r24_q"), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalUnboundedLiteral, "r24_q"), nullptr)
       << "a $-valued parameter cannot be used as a queue bound (IEEE 1800-2023 6.20.7)";
   // 6.20.7: "$ may be assigned to a value parameter of a simple bit vector
   // type (see 6.11.1)." Line 201, "parameter real r24_rp = $;": real is not a
   // simple bit vector type.
-  EXPECT_NE(findEvent(EventType::CompIllegalUnboundedLiteral, "r24_rp", 201, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalUnboundedLiteral, "r24_rp", 201, 18), nullptr)
       << "$ cannot be assigned to a real parameter (IEEE 1800-2023 6.20.7)";
 }
 
@@ -379,15 +379,15 @@ TEST_F(Chapter6ErrorRulesTest, Row24_UnboundedLiteralMisuseIsRejected) {
 TEST_F(Chapter6ErrorRulesTest, Row26_HierarchicalReferenceIntoUnnamedBlockIsRejected) {
   // catalog row 26 | 6.21 | COMP
   // r26_top's 'u.r26_v' separately fails a generic name bind
-  // (CompFailedToBind, line 169 column 13) -- HLC cannot resolve the
+  // (FailedToBind, line 169 column 13) -- HLC cannot resolve the
   // reference at all, but not via this row's dedicated rule.
   //
   // Since the RefObj's trailing path element is left
-  // permanently unbound (per the CompFailedToBind above), HLC falls back
+  // permanently unbound (per the FailedToBind above), HLC falls back
   // to name matching: collect every Variable declared directly inside an
   // unnamed Begin block anywhere in the design, then match the unbound
   // trailing path element's name against that set.
-  EXPECT_NE(findEvent(EventType::CompIllegalHierReference, "r26_v"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "r26_v"), nullptr)
       << "a variable in an unnamed block cannot be named hierarchically (IEEE 1800-2023 6.21)";
 }
 
@@ -397,7 +397,7 @@ TEST_F(Chapter6ErrorRulesTest, Row27_MissingLifetimeKeywordIsRejected) {
   // catalog row 27 | 6.21 | COMP
   // 'int r27_svar2 = 2;' in an initial block: a static variable with an initializer in a procedural
   // block needs an explicit static or automatic keyword.
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "r27_svar2"), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "r27_svar2"), nullptr)
       << "an initialized variable needs an explicit lifetime keyword here (IEEE 1800-2023 6.21)";
 }
 
@@ -411,10 +411,10 @@ TEST_F(Chapter6ErrorRulesTest, Row28_ContinuousOrNonblockingWriteToAutomaticTarg
   // task are automatic (same subclause). The fixture breaks the rule twice:
   //   251: assign r28_dyn[0] = 1;   continuous write to a dynamic array element
   //   252: r28_a <= 1;              nonblocking write to a local of 'task automatic'
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentTarget, "r28_dyn"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentTarget, "r28_dyn"), nullptr)
       << "a dynamic array element cannot be the target of a continuous assignment (IEEE 1800-2023 "
          "6.21)";
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentTarget, "r28_a", 252, 38), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentTarget, "r28_a", 252, 38), nullptr)
       << "an automatic variable cannot be written with a nonblocking assignment (IEEE 1800-2023 "
          "6.21)";
 }
@@ -428,7 +428,7 @@ TEST_F(Chapter6ErrorRulesTest, Row29_DynamicVariableReferencedOutsideProceduralB
   // scoped to a net's continuous initializer specifically, the exact
   // non-procedural context 'wire r29_w = r29_dyn[0]' exercises, not a general
   // walk of every non-procedural expression in the design.
-  EXPECT_NE(findEvent(EventType::CompIllegalReferenceContext, "r29_dyn"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalReferenceContext, "r29_dyn"), nullptr)
       << "a dynamic array element cannot be referenced outside a procedural block (IEEE 1800-2023 "
          "6.21)";
 }
@@ -442,7 +442,7 @@ TEST_F(Chapter6ErrorRulesTest, Row30_NonIntegralOperandInSizeCastIsRejected) {
   // expression -- confirmed via hldb-dump this is how "8'(r30_r)" is
   // modeled), flagging a source operand that resolves to a real/shortreal
   // Variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalCastOperand, "r30_r"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalCastOperand, "r30_r"), nullptr)
       << "a size cast requires an integral operand (IEEE 1800-2023 6.24.1)";
 }
 
@@ -456,7 +456,7 @@ TEST_F(Chapter6ErrorRulesTest, Row31_AssociativeArrayAsBitstreamCastDestinationI
   // associative-array ArrayTypespec. Reports using the destination Variable's
   // own name (r31_d), matching this row's fixture shape ("r31_aa_t r31_d =
   // r31_aa_t'(r31_src);").
-  EXPECT_NE(findEvent(EventType::CompIllegalBitstreamType, "r31_d"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalBitstreamType, "r31_d"), nullptr)
       << "an associative array cannot be a bit-stream cast destination (IEEE 1800-2023 6.24.3)";
 }
 
@@ -469,7 +469,7 @@ TEST_F(Chapter6ErrorRulesTest, Row32_BitstreamCastSizeMismatchIsRejected) {
   // struct/union --
   // catches 'int r32_b = int'(r32_s)' (24-bit unpacked struct source vs.
   // 32-bit int destination).
-  EXPECT_NE(findEvent(EventType::CompBitstreamSizeMismatch, "r32_b"), nullptr)
+  EXPECT_NE(findEvent(EventType::BitstreamSizeMismatch, "r32_b"), nullptr)
       << "a fixed-size bit-stream cast cannot change size when either side is unpacked "
          "(IEEE 1800-2023 6.24.3)";
 }
@@ -483,14 +483,14 @@ TEST_F(Chapter6ErrorRulesTest, NettypeUsedAsDataTypeIsRejected) {
   // a data type. Each illegal use is reported at its type reference, with the
   // nettype's own declaration as a related position. "ntdt_net ntdt_ok;"
   // (line 300) is the legal form: a net of the nettype.
-  EXPECT_NE(findEvent(EventType::CompNettypeUsedAsDataType, "ntdt_net", 301), nullptr)
+  EXPECT_NE(findEvent(EventType::NettypeUsedAsDataType, "ntdt_net", 301), nullptr)
       << "'var ntdt_net ntdt_v;' declares a variable, and a nettype is not a variable's data type "
          "(IEEE 1800-2023 6.6.7)";
-  EXPECT_NE(findEvent(EventType::CompNettypeUsedAsDataType, "ntdt_net", 302), nullptr)
+  EXPECT_NE(findEvent(EventType::NettypeUsedAsDataType, "ntdt_net", 302), nullptr)
       << "a typedef names a data type, not a nettype (IEEE 1800-2023 6.6.7)";
-  EXPECT_NE(findEvent(EventType::CompNettypeUsedAsDataType, "ntdt_net", 303), nullptr)
+  EXPECT_NE(findEvent(EventType::NettypeUsedAsDataType, "ntdt_net", 303), nullptr)
       << "a struct member is declared with a data type, not a nettype (IEEE 1800-2023 6.6.7)";
-  EXPECT_NE(findEvent(EventType::CompNettypeUsedAsDataType, "ntdt_net", 304), nullptr)
+  EXPECT_NE(findEvent(EventType::NettypeUsedAsDataType, "ntdt_net", 304), nullptr)
       << "a subroutine argument is declared with a data type, not a nettype (IEEE 1800-2023 6.6.7)";
 }
 
@@ -499,9 +499,9 @@ TEST_F(Chapter6ErrorRulesTest, NetTypeKeywordWithNettypeIsRejected) {
   // net_type is followed by a data type (net_declaration, net_port_type); a
   // nettype is not one, and its nets are declared with the nettype name alone.
   // Reported at the nettype name after the keyword.
-  EXPECT_NE(findEvent(EventType::CompNetTypeKeywordWithNettype, "ntdt_net", 310), nullptr)
+  EXPECT_NE(findEvent(EventType::NetTypeKeywordWithNettype, "ntdt_net", 310), nullptr)
       << "'input wire ntdt_net ntkw_p' puts a net type keyword before a nettype (IEEE 1800-2023 6.7)";
-  EXPECT_NE(findEvent(EventType::CompNetTypeKeywordWithNettype, "ntdt_net", 311), nullptr)
+  EXPECT_NE(findEvent(EventType::NetTypeKeywordWithNettype, "ntdt_net", 311), nullptr)
       << "'wire ntdt_net ntkw_w;' puts a net type keyword before a nettype (IEEE 1800-2023 6.7)";
 }
 
@@ -512,8 +512,8 @@ TEST_F(Chapter6ErrorRulesTest, Row18_HierarchicalTypeReferenceIsRejected) {
   // See 6--error_rules_inv3.sv: HLC's grammar does not accept an
   // instance-prefixed name in a data_type position at all, so the rule is
   // already enforced -- just as a syntax error rather than a semantic
-  // CompIllegalHierTypeReference.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 134, 16), nullptr)
+  // IllegalHierTypeReference.
+  EXPECT_NE(findEvent(EventType::ParseError, 134, 16), nullptr)
       << "a hierarchical reference to a type identifier is rejected (IEEE 1800-2023 6.18), "
          "currently as a syntax error rather than a dedicated diagnostic";
   // A type identifier cannot be named through an instance, so u.r18_data_t
@@ -528,7 +528,7 @@ TEST_F(Chapter6ErrorRulesTest, Row25_StatementBeforeDeclarationIsRejected) {
   // catalog row 25 | 6.21 | COMP
   // Sec 6.21: "Variable declarations shall precede any statements within a
   // procedural block." 'int r25_x;' (line 217) follows 'r25_x = 1;'.
-  EXPECT_NE(findEvent(EventType::CompMisplacedDeclaration, "begin", 217, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::MisplacedDeclaration, "begin", 217, 9), nullptr)
       << "a variable declaration must precede any statement in its block (IEEE 1800-2023 6.21)";
 }
 
@@ -536,7 +536,7 @@ TEST_F(Chapter6ErrorRulesTest, Row25_StatementBeforeDeclarationIsRejected) {
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(Chapter6ErrorRulesTest, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "r31_d", 279, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "r31_d", 279, 14), nullptr);
 }
 
 // IEEE 1800-2023 Sec 6.20.2 (p.127): "A value parameter (parameter, localparam, or specparam) can only be set to
@@ -565,14 +565,14 @@ TEST_F(Chapter6ErrorRulesTest, ParameterDefaultNamingAStaticClassVariableIsRejec
 // The rule holds for every operand of the default, not only for a default that is a bare name.
 TEST_F(Chapter6ErrorRulesTest, ParameterDefaultOperandNamingAVariableIsRejected) {
   // Line 399: "parameter int pdef_p4 = pdef_v + 1;"
-  EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, "pdef_v", 399, 27), nullptr)
+  EXPECT_NE(findEvent(EventType::NotAConstantExpression, "pdef_v", 399, 27), nullptr)
       << "an operand of a parameter's default cannot be a variable (IEEE 1800-2023 6.20.2, 11.2.1)";
 }
 
 // IEEE 1800-2023 Sec 11.2.1: the arguments of a constant function call are constant expressions.
 TEST_F(Chapter6ErrorRulesTest, ParameterDefaultFunctionArgumentNamingANetIsRejected) {
   // Line 400: "localparam int pdef_p5 = pdef_f(pdef_w);"
-  EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, "pdef_w", 400, 35), nullptr)
+  EXPECT_NE(findEvent(EventType::NotAConstantExpression, "pdef_w", 400, 35), nullptr)
       << "a constant function's argument cannot be a net (IEEE 1800-2023 11.2.1, 13.4.3)";
 }
 
@@ -581,11 +581,11 @@ TEST_F(Chapter6ErrorRulesTest, ParameterDefaultFunctionArgumentNamingANetIsRejec
 // type parameter is a data type; a net, a variable or a value parameter is not one.
 TEST_F(Chapter6ErrorRulesTest, TypeParameterDefaultNamingAValueIsRejected) {
   // Lines 401-403: "parameter type pdef_t1 = pdef_v;", "... pdef_t2 = pdef_w;", "... pdef_t3 = PDEF_Q;"
-  EXPECT_NE(findEvent(EventType::CompIllegalTypeParameterDefault, "pdef_v", 401, 28), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTypeParameterDefault, "pdef_v", 401, 28), nullptr)
       << "a variable is not a data type (IEEE 1800-2023 6.20.3)";
-  EXPECT_NE(findEvent(EventType::CompIllegalTypeParameterDefault, "pdef_w", 402, 28), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTypeParameterDefault, "pdef_w", 402, 28), nullptr)
       << "a net is not a data type (IEEE 1800-2023 6.20.3)";
-  EXPECT_NE(findEvent(EventType::CompIllegalTypeParameterDefault, "PDEF_Q", 403, 28), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTypeParameterDefault, "PDEF_Q", 403, 28), nullptr)
       << "a value parameter is not a data type (IEEE 1800-2023 6.20.3)";
 }
 

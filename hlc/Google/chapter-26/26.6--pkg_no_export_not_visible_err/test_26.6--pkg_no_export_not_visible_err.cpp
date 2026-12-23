@@ -84,7 +84,7 @@ TEST_F(PkgNoExportNotVisibleErrTest, QBindsToP2Q) {
 
 TEST_F(PkgNoExportNotVisibleErrTest, ReportsXUndefined) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "x", 36, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "x", 36, 11), nullptr)
       << "26.6: p2 does not export the x it imports";
 }
 

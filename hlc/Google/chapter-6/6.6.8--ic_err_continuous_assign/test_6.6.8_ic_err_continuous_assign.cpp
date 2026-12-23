@@ -21,7 +21,7 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 44: assign w1 = 1 -> CompIllegalInterconnectUse naming w1
+//   - ERR1 line 44: assign w1 = 1 -> IllegalInterconnectUse naming w1
 //   - ERR2 line 46: interconnect w2 on the right of assign -> reported for w2
 //   - ERR3 line 48: assign w3 = w4 -> reported for both w3 and w4
 //   - ERR4 line 50: force w4 (procedural continuous assignment) -> reported for w4
@@ -29,7 +29,7 @@
 //   - w1..w4 are still modeled as vpiInterconnect nets
 // Not checked:
 //   - Which diagnostic code HLC picks is not set by the standard; the tests use
-//     CompIllegalInterconnectUse, the code HLC defines for exactly this rule (6.6.8)
+//     IllegalInterconnectUse, the code HLC defines for exactly this rule (6.6.8)
 //
 // Source under test (line numbers match the .sv file):
 //  17  /*
@@ -200,33 +200,33 @@ class IcErrContinuousAssignTest : public Test {
 
 // ERR1: assign w1 = 1;
 TEST_F(IcErrContinuousAssignTest, AssignToInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w1", 44), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w1", 44), nullptr)
       << "interconnect 'w1' at line 44 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR2: assign y = w2;
 TEST_F(IcErrContinuousAssignTest, InterconnectOnRhsIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w2", 46), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w2", 46), nullptr)
       << "interconnect 'w2' at line 46 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR3: assign w3 = w4; (both sides are interconnect)
 TEST_F(IcErrContinuousAssignTest, AssignBetweenInterconnectsIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w3", 48), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w3", 48), nullptr)
       << "interconnect 'w3' at line 48 must be reported (IEEE 1800-2023 Sec 6.6.8)";
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w4", 48), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w4", 48), nullptr)
       << "the right-hand side w4 is an illegal use as well";
 }
 
 // ERR4: initial force w4 = 1'b1;
 TEST_F(IcErrContinuousAssignTest, ForceOfInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w4", 50), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w4", 50), nullptr)
       << "interconnect 'w4' at line 50 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR5: assign y = 1'b0; inside m5(output interconnect y)
 TEST_F(IcErrContinuousAssignTest, AssignToInterconnectPortIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "y", 36), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "y", 36), nullptr)
       << "interconnect 'y' at line 36 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 

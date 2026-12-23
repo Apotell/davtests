@@ -66,7 +66,7 @@ TEST_F(PkgTimeunitMismatchErrTest, CompilerReportsAnError) {
 // IEEE 1800-2023 Sec 26.2: a second timeunit in package p shall repeat and match the first one;
 // "timeunit 1us;" is reported.
 TEST_F(PkgTimeunitMismatchErrTest, TimeunitMismatchIsReported) {
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "p", 27, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "p", 27, 3), nullptr);
 }
 
 }  // namespace hlc

@@ -21,12 +21,12 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1: '(ch.d => ch.q)' with d a ref modport signal -> CompIllegalSpecifyPath naming d at 38:9 (25.6:
+//   - ERR1: '(ch.d => ch.q)' with d a ref modport signal -> IllegalSpecifyPath naming d at 38:9 (25.6:
 //     a ref port cannot be used as a terminal in a specify block)
-//   - ERR2: $setup on the ref signal ch.d -> CompIllegalSpecifyTerminal naming d at 45:12
-//   - ERR3: '(ch.q => ch.c)' -- a path from an output to an input -> CompIllegalSpecifyPath naming q at
+//   - ERR2: $setup on the ref signal ch.d -> IllegalSpecifyTerminal naming d at 45:12
+//   - ERR3: '(ch.q => ch.c)' -- a path from an output to an input -> IllegalSpecifyPath naming q at
 //     52:9 (a path source must be an input or inout, its destination an output or inout)
-//   - ERR4: ch.hidden is not in modport flop -> CompModportMemberNotListed naming hidden at 59:17
+//   - ERR4: ch.hidden is not in modport flop -> ModportMemberNotListed naming hidden at 59:17
 //   - Model: flop = (input c, ref d, output q)
 // Not checked:
 //   - The diagnostic codes are HLC's choice; each test uses the code HLC defines for the rule
@@ -171,25 +171,25 @@ class MpErrSpecifyAndPortsTest : public Test {
 
 // ERR1: (ch.d => ch.q) = 1; with ref d
 TEST_F(MpErrSpecifyAndPortsTest, RefSignalAsPathTerminalIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecifyPath, "d", 38, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSpecifyPath, "d", 38, 9), nullptr)
       << "a ref port cannot be a path terminal";
 }
 
 // ERR2: $setup(ch.d, posedge ch.c, 1); with ref d
 TEST_F(MpErrSpecifyAndPortsTest, RefSignalInTimingCheckIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecifyTerminal, "d", 45, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSpecifyTerminal, "d", 45, 12), nullptr)
       << "a ref port cannot be a timing-check terminal";
 }
 
 // ERR3: (ch.q => ch.c) = 1;
 TEST_F(MpErrSpecifyAndPortsTest, OutputToInputPathIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecifyPath, "q", 52, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSpecifyPath, "q", 52, 9), nullptr)
       << "a path cannot go from an output to an input";
 }
 
 // ERR4: (ch.c => ch.hidden) = 1;
 TEST_F(MpErrSpecifyAndPortsTest, PathToHiddenSignalIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "hidden", 59, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "hidden", 59, 17), nullptr)
       << "hidden is not in modport flop";
 }
 

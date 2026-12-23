@@ -231,50 +231,50 @@ TEST_F(HierBitSliceTest, SignificandPartSelectPrefixReferencesSignificandMember)
 
 // IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
 // continuous assignment or appears in a port connection. Any other use of a name declared nowhere in
-// scope is an error, here reported as CompUndefinedVariable at each use.
+// scope is an error, here reported as UndefinedVariable at each use.
 TEST_F(HierBitSliceTest, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "FLOAT32_EXP_WIDTH", 4, 9), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "FLOAT32_SIG_WIDTH", 5, 9), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "NUM_VECTOR_LANES", 51, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_ASHR", 209, 61), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_ASHR", 243, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_SHR", 244, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_SHL", 245, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_MOVE", 246, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_OR", 247, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CLZ", 248, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CTZ", 249, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_AND", 250, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_XOR", 251, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_ADD_I", 252, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_SUB_I", 253, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPEQ_I", 254, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPNE_I", 255, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPGT_I", 256, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPGE_I", 257, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPLT_I", 258, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPLE_I", 259, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPGT_U", 260, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPGE_U", 261, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPLT_U", 262, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_CMPLE_U", 263, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_SEXT8", 264, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_SEXT16", 265, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_SHUFFLE", 266, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_GETLANE", 267, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OP_RECIPROCAL", 268, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "PIPE_INT_ARITH", 279, 43), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_ERET", 282, 42), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_ZERO", 295, 17), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_NOT_ZERO", 301, 17), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_ALWAYS", 307, 17), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_CALL_OFFSET", 308, 17), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_CALL_REGISTER", 309, 17), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_REGISTER", 310, 17), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_ERET", 311, 17), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_CALL_REGISTER", 333, 13), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_REGISTER", 334, 13), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "BRANCH_ERET", 335, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "FLOAT32_EXP_WIDTH", 4, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "FLOAT32_SIG_WIDTH", 5, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "NUM_VECTOR_LANES", 51, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_ASHR", 209, 61), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_ASHR", 243, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_SHR", 244, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_SHL", 245, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_MOVE", 246, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_OR", 247, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CLZ", 248, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CTZ", 249, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_AND", 250, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_XOR", 251, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_ADD_I", 252, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_SUB_I", 253, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPEQ_I", 254, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPNE_I", 255, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPGT_I", 256, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPGE_I", 257, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPLT_I", 258, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPLE_I", 259, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPGT_U", 260, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPGE_U", 261, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPLT_U", 262, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_CMPLE_U", 263, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_SEXT8", 264, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_SEXT16", 265, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_SHUFFLE", 266, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_GETLANE", 267, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OP_RECIPROCAL", 268, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "PIPE_INT_ARITH", 279, 43), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_ERET", 282, 42), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_ZERO", 295, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_NOT_ZERO", 301, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_ALWAYS", 307, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_CALL_OFFSET", 308, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_CALL_REGISTER", 309, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_REGISTER", 310, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_ERET", 311, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_CALL_REGISTER", 333, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_REGISTER", 334, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "BRANCH_ERET", 335, 13), nullptr);
 }
 
 TEST_F(HierBitSliceTest, UnresolvedNamesAreReported) {
@@ -328,10 +328,10 @@ TEST_F(HierBitSliceTest, UnresolvedNamesAreReported) {
       << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
 }
 
-TEST_F(HierBitSliceTest, ReportsCompUsedBeforeDeclared) {
-  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("scalar_t"), 9, 5), nullptr)
+TEST_F(HierBitSliceTest, ReportsUsedBeforeDeclared) {
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, std::string_view("scalar_t"), 9, 5), nullptr)
       << "scalar_t at dut.sv:9";
-  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("scalar_t"), 35, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, std::string_view("scalar_t"), 35, 5), nullptr)
       << "scalar_t at dut.sv:35";
 }
 

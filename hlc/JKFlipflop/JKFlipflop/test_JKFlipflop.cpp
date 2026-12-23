@@ -61,7 +61,7 @@
 //     getTopModules() and instance hierarchy are not populated by design.
 //
 // Also checked (command line, not IEEE 1800): the .hlc passes "-ast", which
-// HLC does not know, so it warns that the argument is ignored (CM5010).
+// HLC does not know, so it warns that the argument is ignored (MinusArgIgnored).
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -372,7 +372,7 @@ TEST_F(JKFlipflopTest, AlwaysBodyIfElseBlockingAssignments) {
 // The option is a tool matter, not part of IEEE 1800, so the warning is checked against the
 // command line only.
 TEST_F(JKFlipflopTest, UnknownAstOptionIsIgnored) {
-  ASSERT_NE(findEvent(EventType::CmdMinusArgIgnored, std::string_view("-ast")), nullptr)
+  ASSERT_NE(findEvent(EventType::MinusArgIgnored, std::string_view("-ast")), nullptr)
       << "the unknown command line option -ast is reported as ignored";
 }
 

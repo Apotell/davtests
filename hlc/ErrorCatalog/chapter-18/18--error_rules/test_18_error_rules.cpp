@@ -28,7 +28,7 @@
 // Rows 608 and 663 were the original two scenarios in this file; behaviour
 // observed while writing those two (hlc.exe -d db over the fixture): r663_m
 // compiles and r608_c parses. Two diagnostics appear, neither of them the
-// required one and neither asserted below: a CP5849 "Feature not yet
+// required one and neither asserted below: a NotYetImplemented "Feature not yet
 // implemented" warning for the randsequence, and a Linter null-actual error
 // because the aa.size method call in the constraint never binds. The latter
 // is a binding gap that happens to sit on top of the row 608 construct; it
@@ -40,7 +40,7 @@
 // merged into this same fixture and verified independently (in isolation
 // from rows 608/663) with hlc.exe: every one of those top-level class/module
 // design elements compiles, and 5 of them (rows 613, 615, 630, 637, 652)
-// raise a generic PaSyntaxError -- HLC's grammar already rejects those five
+// raise a generic ParseError -- HLC's grammar already rejects those five
 // constructs outright (e.g. "solve x() before y;", a dist expression nested
 // inside another expression, "default :=" in a distribution, a function call
 // as a foreach array identifier, and an identifier_list after "with" on a
@@ -77,7 +77,7 @@ TEST_F(Chapter18ErrorRulesTest, Row608_ConstrainingAssociativeArraySizeIsRejecte
   // string.
   GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 18.4 makes the size and index values "
                   "of an associative array non-randomizable, so constraining aa.size is illegal";
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "aa", 12, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "aa", 12, 18), nullptr)
       << "the size of an associative array cannot be constrained (IEEE 1800-2023 18.4)";
 }
 
@@ -91,10 +91,10 @@ TEST_F(Chapter18ErrorRulesTest, Row613_ParenthesesOnConstraintPrimaryRequireArra
   // constraint_primary is an array built-in method such as size().
   // r613_c's "solve r613_x() before r613_y;" applies parentheses to a plain
   // variable, not an array method. HLC's grammar already rejects this input
-  // outright (a PaSyntaxError fires at compile time), so the catalog's own
+  // outright (a ParseError fires at compile time), so the catalog's own
   // designated code below never gets a chance to run; the assertion still
   // targets that code, per project convention.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r613_c"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "r613_c"), nullptr)
       << "parentheses on a non-array-method constraint_primary must be diagnosed (IEEE 1800-2023 18.5)";
 }
 
@@ -104,7 +104,7 @@ TEST_F(Chapter18ErrorRulesTest, Row614_SideEffectOperatorNotAllowedInConstraint)
   // catalog row 614 | 18.5 | PARSE
   // Operators with side effects, such as ++ and --, are not allowed in
   // constraint expressions. r614_c uses "r614_y++" inside its expression.
-  EXPECT_NE(findEvent(EventType::CompIllegalSideEffect, "r614_c", 29, 33), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "r614_c", 29, 33), nullptr)
       << "a side-effect operator inside a constraint expression must be diagnosed (IEEE 1800-2023 18.5)";
 }
 
@@ -117,7 +117,7 @@ TEST_F(Chapter18ErrorRulesTest, Row615_DistExpressionCannotNestInAnotherExpressi
   // {...}" inside a "&&" expression. In the formal syntax (A.1.10) dist
   // appears only in expression_or_dist, as the whole constraint expression,
   // so the construct is a syntax error.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 37, 30), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 37, 30), nullptr)
       << "a dist used as an operand of && has no production (IEEE 1800-2023 18.5, A.1.10)";
 }
 
@@ -129,7 +129,7 @@ TEST_F(Chapter18ErrorRulesTest, Row616_ExternalConstraintBlockMustFollowItsClass
   // corresponding class declaration and shall appear after the class
   // declaration in that scope. "constraint r616_C::r616_proto1 { ... }"
   // appears before "class r616_C" is declared.
-  EXPECT_NE(findEvent(EventType::CompMisplacedExternDeclaration, "r616_proto1", 44, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::MisplacedExternDeclaration, "r616_proto1", 44, 1), nullptr)
       << "an external constraint block preceding its class declaration must be diagnosed "
          "(IEEE 1800-2023 18.5.1)";
 }
@@ -142,7 +142,7 @@ TEST_F(Chapter18ErrorRulesTest, Row629_RealDistRangeRequiresColonSlashWithWeight
   // A dist_item whose value_range is a range of real values shall use the
   // :/ operator and shall specify a weight. r629_c's "[0.5:1.5] := 3" uses
   // := on a real range instead of :/.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r629_c"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "r629_c"), nullptr)
       << "a real-valued dist range not using :/ with a weight must be diagnosed (IEEE 1800-2023 18.5.3)";
 }
 
@@ -155,7 +155,7 @@ TEST_F(Chapter18ErrorRulesTest, Row630_DistDefaultSpecificationMustUseColonSlash
   // used. r630_c's dist uses "default := 1". In the formal syntax (A.1.10)
   // dist_item ::= value_range [dist_weight] | default :/ expression, so
   // "default :=" is a syntax error.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 64, 48), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 64, 48), nullptr)
       << "\"default :=\" in a dist has no production; default requires :/ (IEEE 1800-2023 18.5.3, A.1.10)";
 }
 
@@ -165,7 +165,7 @@ TEST_F(Chapter18ErrorRulesTest, Row632_DistCannotBeAppliedToRandcVariable) {
   // catalog row 632 | 18.5.3 | COMP
   // A dist operation shall not be applied to randc variables. r632_c applies
   // dist to r632_x, a randc variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r632_c", 71, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "r632_c", 71, 23), nullptr)
       << "a dist operation applied to a randc variable must be diagnosed (IEEE 1800-2023 18.5.3)";
 }
 
@@ -176,7 +176,7 @@ TEST_F(Chapter18ErrorRulesTest, Row633_DistExpressionRequiresARandVariable) {
   GTEST_SKIP() << "not yet implemented in HLC's Linter (IEEE 1800-2023 18.5.3)";
   // A dist expression requires that the expression contain at least one
   // rand variable. r633_c applies dist to r633_s, a plain (non-rand) int.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r633_c"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "r633_c"), nullptr)
       << "a dist expression with no rand variable must be diagnosed (IEEE 1800-2023 18.5.3)";
 }
 
@@ -190,7 +190,7 @@ TEST_F(Chapter18ErrorRulesTest, Row634_UniqueRangeListItemsMustBeSingularVariabl
   // array variables (or slices) whose leaf element type is integral or
   // real. r634_u's "unique { r634_a + r634_b, r634_a }" includes an
   // expression, not a bare variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r634_u"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "r634_u"), nullptr)
       << "a non-variable expression inside a unique{} range_list must be diagnosed (IEEE 1800-2023 18.5.4)";
 }
 
@@ -200,7 +200,7 @@ TEST_F(Chapter18ErrorRulesTest, Row636_NoRandcVariableInUniquenessConstraintGrou
   // catalog row 636 | 18.5.4 | COMP
   // No randc variable shall appear in the group of a uniqueness constraint.
   // r636_u's "unique { r636_a, r636_b }" includes r636_a, a randc variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r636_u", 96, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "r636_u", 96, 23), nullptr)
       << "a randc variable inside a unique{} group must be diagnosed (IEEE 1800-2023 18.5.4)";
 }
 
@@ -214,7 +214,7 @@ TEST_F(Chapter18ErrorRulesTest, Row637_FunctionCallCannotBeForeachArrayIdentifie
   // variable declaration. The loop variables of a foreach are identifiers
   // only (A.6.8 loop_variables), so the construct is a syntax error, reported
   // at the bracket that opens them.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 105, 38), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 105, 38), nullptr)
       << "foreach loop variables are identifiers only (IEEE 1800-2023 18.5.7.1, A.6.8)";
 }
 
@@ -225,7 +225,7 @@ TEST_F(Chapter18ErrorRulesTest, Row640_OnlyRandVariablesAllowedInSolveBefore) {
   // Only rand random variables are allowed in a solve...before ordering
   // constraint; nonrandom (state) variables are not allowed. r640_o's
   // "solve r640_x before r640_y;" names r640_y, a plain (non-rand) int.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r640_o", 114, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "r640_o", 114, 23), nullptr)
       << "a non-random variable inside solve...before must be diagnosed (IEEE 1800-2023 18.5.9)";
 }
 
@@ -236,7 +236,7 @@ TEST_F(Chapter18ErrorRulesTest, Row641_RandcVariableNotAllowedInSolveBefore) {
   // randc variables are not allowed in a solve...before ordering constraint
   // (randc variables are always solved first). r641_o's "solve r641_x
   // before r641_y;" names r641_x, a randc variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r641_o", 123, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "r641_o", 123, 23), nullptr)
       << "a randc variable inside solve...before must be diagnosed (IEEE 1800-2023 18.5.9)";
 }
 
@@ -248,7 +248,7 @@ TEST_F(Chapter18ErrorRulesTest, Row645_ConstraintFunctionCannotHaveOutputArgumen
   // Functions that appear in constraint expressions shall not have output,
   // inout, or ref arguments (const ref is allowed). r645_f has an output
   // argument and is called from constraint r645_c.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r645_f", 133, 33), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r645_f", 133, 33), nullptr)
       << "a function with an output argument used in a constraint expression must be diagnosed "
          "(IEEE 1800-2023 18.5.11)";
 }
@@ -263,7 +263,7 @@ TEST_F(Chapter18ErrorRulesTest, Row646_ConstraintFunctionMustBeSideEffectFree) {
   // preserve no state information) and have no side effects. r646_f retains
   // state via a static local variable and is called from constraint
   // r646_c.
-  EXPECT_NE(findEvent(EventType::CompIllegalSideEffect, "r646_f"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "r646_f"), nullptr)
       << "a stateful/side-effecting function used in a constraint expression must be diagnosed "
          "(IEEE 1800-2023 18.5.11)";
 }
@@ -276,7 +276,7 @@ TEST_F(Chapter18ErrorRulesTest, Row647_ConstraintFunctionCannotModifyConstraints
   // Functions called from constraints cannot modify the constraints, e.g.,
   // by calling the rand_mode() or constraint_mode() methods. r647_f calls
   // "this.r647_d.constraint_mode(0)" and is invoked from constraint r647_c.
-  EXPECT_NE(findEvent(EventType::CompIllegalSideEffect, "r647_f"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "r647_f"), nullptr)
       << "a constraint-called function that modifies constraints must be diagnosed (IEEE 1800-2023 18.5.11)";
 }
 
@@ -287,7 +287,7 @@ TEST_F(Chapter18ErrorRulesTest, Row650_SoftConstraintIllegalOnRandcVariable) {
   // Soft constraints can only be specified on rand random variables; they
   // may not be specified for randc variables. r650_c's "soft r650_x == 3;"
   // applies soft to r650_x, a randc variable.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "r650_c", 160, 28), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "r650_c", 160, 28), nullptr)
       << "a soft constraint on a randc variable must be diagnosed (IEEE 1800-2023 18.5.13.1)";
 }
 
@@ -303,12 +303,12 @@ TEST_F(Chapter18ErrorRulesTest, Row652_ScopeRandomizeCannotUseWithIdentifierList
   // argument shall be illegal. Two facets, both in r652_m: "std::randomize
   // (r652_a) with (r652_a) { ... }" carries an illegal identifier_list, and
   // "std::randomize(null)" passes null. The first facet's construct is
-  // rejected outright by HLC's grammar today (a PaSyntaxError fires), so
+  // rejected outright by HLC's grammar today (a ParseError fires), so
   // the catalog's own designated code below never gets a chance to run for
   // it; both assertions still target that code, per project convention.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r652_a"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r652_a"), nullptr)
       << "an identifier_list after with on a scope randomize must be diagnosed (IEEE 1800-2023 18.7)";
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r652_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r652_m"), nullptr)
       << "null as an argument to a scope randomize must be diagnosed (IEEE 1800-2023 18.7)";
 }
 
@@ -320,7 +320,7 @@ TEST_F(Chapter18ErrorRulesTest, Row659_RandomizeArgumentMustBeAPropertyNameNotAn
   // Arguments to the randomize() method are limited to the names of
   // properties of the calling object; expressions are not allowed as
   // arguments. "r659_a.randomize(r659_x + r659_y)" passes an expression.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r659_a", 186, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r659_a", 186, 11), nullptr)
       << "an expression passed as a randomize() argument must be diagnosed (IEEE 1800-2023 18.11)";
 }
 
@@ -331,13 +331,13 @@ TEST_F(Chapter18ErrorRulesTest, Row663_NegativeProductionWeightIsRejected) {
   // "The rs_weight_specification shall evaluate to an integral non-negative
   // value." The weight on line 195 is -3.
   //
-  // HLC does not model randsequence at all yet -- it emits CP5849 "Feature not
+  // HLC does not model randsequence at all yet -- it emits NotYetImplemented "Feature not
   // yet implemented" for the whole construct -- so this row is blocked behind
   // that, not merely unchecked.
-  GTEST_SKIP() << "randsequence is not modelled (CP5849 'Feature not yet implemented'); "
+  GTEST_SKIP() << "randsequence is not modelled (NotYetImplemented 'Feature not yet implemented'); "
                   "IEEE 1800-2023 18.17.1 requires an rs_weight_specification to evaluate to an "
                   "integral non-negative value";
-  EXPECT_NE(findEvent(EventType::CompValueOutOfRange, "add", 195, 21), nullptr)
+  EXPECT_NE(findEvent(EventType::ValueOutOfRange, "add", 195, 21), nullptr)
       << "a production weight must be a non-negative integral value (IEEE 1800-2023 18.17.1)";
 }
 
@@ -349,7 +349,7 @@ TEST_F(Chapter18ErrorRulesTest, Row665_RandsequenceRepeatCountMustBeNonNegative)
   // The repeat expression of a repeat production statement shall evaluate
   // to a non-negative integral value. r665_P's "repeat (-1) r665_PUSH ;"
   // gives repeat a negative count.
-  EXPECT_NE(findEvent(EventType::CompValueOutOfRange, "r665_P"), nullptr)
+  EXPECT_NE(findEvent(EventType::ValueOutOfRange, "r665_P"), nullptr)
       << "a negative randsequence repeat count must be diagnosed (IEEE 1800-2023 18.17.4)";
 }
 
@@ -362,7 +362,7 @@ TEST_F(Chapter18ErrorRulesTest, Row666_RandJoinWeightMustBeInZeroToOneRange) {
   // The optional expression following the rand join keywords shall be a
   // real number in the range 0.0 to 1.0. r666_TOP's "rand join (1.5) ..."
   // gives a weight of 1.5, outside that range.
-  EXPECT_NE(findEvent(EventType::CompValueOutOfRange, "r666_TOP"), nullptr)
+  EXPECT_NE(findEvent(EventType::ValueOutOfRange, "r666_TOP"), nullptr)
       << "a rand join weight outside 0.0..1.0 must be diagnosed (IEEE 1800-2023 18.17.5)";
 }
 
@@ -370,11 +370,11 @@ TEST_F(Chapter18ErrorRulesTest, Row666_RandJoinWeightMustBeInZeroToOneRange) {
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(Chapter18ErrorRulesTest, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "r659_a", 185, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "r659_a", 185, 13), nullptr);
 }
 
-TEST_F(Chapter18ErrorRulesTest, ReportsCompUsedBeforeDeclared) {
-  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, std::string_view("r616_C"), 44, 12), nullptr)
+TEST_F(Chapter18ErrorRulesTest, ReportsUsedBeforeDeclared) {
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, std::string_view("r616_C"), 44, 12), nullptr)
       << "r616_C at 18--error_rules.sv:44";
 }
 

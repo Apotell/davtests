@@ -36,7 +36,7 @@ class IfForkjoinFunctionErrTest : public Test {
 
 TEST_F(IfForkjoinFunctionErrTest, ReportsSyntaxErrorAtFunction) {
   // Line 25: "  extern forkjoin function int Get();"
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25), nullptr);
+  EXPECT_NE(findEvent(EventType::ParseError, 25), nullptr);
 }
 
 TEST_F(IfForkjoinFunctionErrTest, CompilerReportsASyntaxError) {

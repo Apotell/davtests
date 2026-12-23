@@ -34,29 +34,29 @@ class MissingWithClauseTest : public Test {
 };
 
 TEST_F(MissingWithClauseTest, ReportsLocatorWithIteratorArgument) {
-  EXPECT_NE(findEvent(EventType::CompMissingWithClause, "find", 23, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingWithClause, "find", 23, 10), nullptr)
       << "find() always needs a with clause";
 }
 
 TEST_F(MissingWithClauseTest, ReportsLocatorWithoutParentheses) {
-  EXPECT_NE(findEvent(EventType::CompMissingWithClause, "find_index", 24, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingWithClause, "find_index", 24, 10), nullptr)
       << "find_index needs a with clause";
 }
 
 TEST_F(MissingWithClauseTest, ReportsMap) {
-  EXPECT_NE(findEvent(EventType::CompMissingWithClause, "map", 25, 9), nullptr) << "map() needs a with clause";
+  EXPECT_NE(findEvent(EventType::MissingWithClause, "map", 25, 9), nullptr) << "map() needs a with clause";
 }
 
 TEST_F(MissingWithClauseTest, ReportsIteratorArgumentWithoutWith) {
-  EXPECT_NE(findEvent(EventType::CompMissingWithClause, "sum", 26, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingWithClause, "sum", 26, 9), nullptr)
       << "an iterator argument needs a with clause";
 }
 
 // x and z are not declared anywhere, so "IA.find(x)" and "A.sum(z)" each name an undefined
 // variable, in addition to the missing with clause.
 TEST_F(MissingWithClauseTest, UndeclaredArgumentsAreReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "x", 23, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "z", 26, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "x", 23, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "z", 26, 15), nullptr);
 }
 
 }  // namespace hlc

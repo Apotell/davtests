@@ -23,7 +23,7 @@
 // Checked:
 //   - cam_bram_top.v and cam_srl_top.v both include priority_encoder.vh, so module priority_encoder is defined
 //     twice; definition names are global across compilation units and shall not be defined twice (3.13):
-//     CompMultiplyDefinedDesignUnit, at priority_encoder.vh line 32
+//     MultiplyDefinedDesignUnit, at priority_encoder.vh line 32
 //   - The six modules are defined
 //   - cam_bram_top.v selects its implementation in a generate region (27.3) with a generate if on CAM_STYLE: the
 //     SRL branch instantiates cam_srl, the 'else if' (BRAM) branch cam_bram (27.5)
@@ -73,11 +73,11 @@ class YosysCamTest : public Test {
 };
 
 // 3.13: priority_encoder.vh line 32, 'module priority_encoder', included a second time.
-TEST_F(YosysCamTest, ReportsCompMultiplyDefinedDesignUnit) {
+TEST_F(YosysCamTest, ReportsMultiplyDefinedDesignUnit) {
   // The name reported may carry the definition's parameters ("priority_encoder #(...)"), so only its definition
   // name is matched.
   bool found = false;
-  for (const Event *const event : findEvents(EventType::CompMultiplyDefinedDesignUnit, 32, 1)) {
+  for (const Event *const event : findEvents(EventType::MultiplyDefinedDesignUnit, 32, 1)) {
     const std::vector<EventArg> &arguments = event->getArguments();
     if (!arguments.empty() && (std::string_view(arguments.front().m_value).substr(0, 16) == "priority_encoder")) {
       found = true;

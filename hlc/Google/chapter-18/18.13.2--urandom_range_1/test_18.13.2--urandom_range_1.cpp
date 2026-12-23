@@ -187,10 +187,10 @@
 //     - 'run_test();' is a TaskCall bound by object identity to uvm_pkg's
 //       package-level task run_test, and writes no argument
 //   Diagnostics
-//     - no CompUndefinedVariable for any variable or formal the file
-//       declares, and no CompFailedToBind for any name it calls or
+//     - no UndefinedVariable for any variable or formal the file
+//       declares, and no FailedToBind for any name it calls or
 //       extends
-//     - no CompIllegalReturnValue for do_urandom_range
+//     - no IllegalReturnValue for do_urandom_range
 //     - the file is legal: zero fatal, syntax and error diagnostics. See
 //       KNOWN COMPILER BUG (UVM library does not compile cleanly) below.
 //
@@ -230,9 +230,9 @@
 // KNOWN COMPILER BUG (UVM library does not compile cleanly), not a defect in
 // this test: HLC reports about 1900 errors when it compiles UVM
 // 1800.2-2017-1.0 on its own, and none of them is in this file. The largest
-// groups are about 600 CP5824 "Multiply defined typedef" errors, raised on
+// groups are about 600 MultiplyDefinedTypedef "Multiply defined typedef" errors, raised on
 // classes UVM forward-declares with 'typedef class ...;' before defining
-// them (legal per 6.18; uvm_object is one), and about 1000 LN7705 "Null
+// them (legal per 6.18; uvm_object is one), and about 1000 NullActual "Null
 // Actual" references HLC leaves unresolved inside the library. Separately,
 // this fixture's .hlc passes -nobuiltin, which leaves out built-in classes
 // UVM relies on (for example mailbox) and adds about 270 more errors; that

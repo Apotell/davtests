@@ -144,7 +144,7 @@ TEST_F(FilePackageImportTest, ReturnStatementReferencesUnresolvedWe) {
 }
 
 TEST_F(FilePackageImportTest, UnresolvedWeIsReportedAsBindingError) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view{"we"}), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view{"we"}), nullptr)
       << "'return we;' references an undeclared identifier and must be diagnosed as a failed bind";
 }
 

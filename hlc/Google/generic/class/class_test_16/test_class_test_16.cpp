@@ -219,7 +219,7 @@ bool isErrorClass(const Event &event) {
 // error-class diagnostic of any category, elaboration included, other than
 // the one for a design without a top-level module (23.3.1).
 bool isRequiredErrorCandidate(const Event &event) {
-  return isErrorClass(event) && (event.getType() != EventType::ElabNoTopLevelModule);
+  return isErrorClass(event) && (event.getType() != EventType::NoTopLevelModule);
 }
 
 // True when 'event' is an error-class diagnostic outside HLC's elaboration
@@ -331,7 +331,7 @@ TEST_F(ClassTest16Test, ReportsAnErrorForTheTypeDefaultOfIFType) {
 // form (constant_param_expression has a data_type alternative, A.2.2.1), so the error is derived from
 // 6.20.2, not from a sentence that says "shall be illegal".
 TEST_F(ClassTest16Test, ReportsADataTypeAssignedToValueParameter) {
-  ASSERT_NE(findEvent(EventType::CompIllegalValueParameterDefault, "IFType", 6, 20), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalValueParameterDefault, "IFType", 6, 20), nullptr)
       << "6.20.2: a value parameter cannot be set to a data type;" << describeAllEvents();
 }
 
@@ -398,7 +398,7 @@ TEST_F(ClassTest16Test, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
 }
 TEST_F(ClassTest16Test, UndeclaredVirtualInterfaceIsReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "x_if", 6, 28), nullptr) << "Sec 25.9: x_if is not a declared interface";
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, "x_if", 6, 28), nullptr) << "Sec 25.9: x_if is not a declared interface";
 }
 
 }  // namespace hlc

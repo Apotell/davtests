@@ -32,11 +32,11 @@ class VpiMipnameTest : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiMipnameTest, ReportsUndefinedSystemTasks) {
   // line 2: initial $mytest;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "mytest", 2, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "mytest", 2, 13), nullptr);
   // line 6: initial $mytest;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "mytest", 6, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "mytest", 6, 13), nullptr);
   // line 11: initial $mytest;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "mytest", 11, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "mytest", 11, 13), nullptr);
 }
 
 }  // namespace hlc

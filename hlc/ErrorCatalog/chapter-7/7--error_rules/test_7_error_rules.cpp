@@ -67,7 +67,7 @@ TEST_F(Chapter7ErrorRulesTest, Row33_HardPackedUnionMemberSizeMismatchIsRejected
   // child of, its wrapping TypedefTypespec), so the name is recovered by
   // reverse-searching for the TypedefTypespec whose alias resolves back to
   // this union.
-  EXPECT_NE(findEvent(EventType::CompPackedUnionSizeMismatch, "r33_u_t"), nullptr)
+  EXPECT_NE(findEvent(EventType::PackedUnionSizeMismatch, "r33_u_t"), nullptr)
       << "all members of a hard packed union must be the same size (IEEE 1800-2023 7.3.1)";
 }
 
@@ -79,7 +79,7 @@ TEST_F(Chapter7ErrorRulesTest, Row34_PackedArrayOfRealIsRejected) {
   // dimension, so the grammar rejects "real [3:0] v" outright, and the
   // parser's recovery leaves a malformed typespec behind (a follow-on
   // "invalid name" report on the orphaned RefTypespec node).
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 34, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 34, 7), nullptr)
       << "a packed array cannot be made of a non-single-bit type such as real (IEEE 1800-2023 "
          "7.4.1), currently as a syntax error rather than a dedicated diagnostic";
 }
@@ -92,7 +92,7 @@ TEST_F(Chapter7ErrorRulesTest, Row35_MultiDimensionalArraySliceIsRejected) {
   // itself a PartSelect (confirmed via hldb-dump that 'r35_a[0:1][0:1]' is
   // modeled as two nested PartSelects) -- walks down to the base RefObj for
   // the reported symbol (r35_a).
-  EXPECT_NE(findEvent(EventType::CompIllegalArraySlice, "r35_a"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalArraySlice, "r35_a"), nullptr)
       << "an array slice cannot be applied to more than one dimension (IEEE 1800-2023 7.4.5)";
 }
 
@@ -104,7 +104,7 @@ TEST_F(Chapter7ErrorRulesTest, Row36_NewOnNonDynamicArrayIsRejected) {
   // an initializer in this multi-dimensional declaration shape at all, so
   // this reflects a parser limitation rather than a deliberate
   // implementation of the 7.5 rule.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 56, 26), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 56, 26), nullptr)
       << "new[] cannot construct an array whose leftmost unpacked dimension is fixed-size "
          "(IEEE 1800-2023 7.5), currently as a syntax error rather than a dedicated diagnostic";
 }
@@ -120,7 +120,7 @@ TEST_F(Chapter7ErrorRulesTest, Row37_QueueAsUnsizedOutputDpiArgumentIsRejected) 
   // IODecl by position -- flagging a queue-typed argument against an output,
   // unsized-dimension ("int arr[]", modeled as a dynamic ArrayTypespec with no
   // range bounds) formal.
-  EXPECT_NE(findEvent(EventType::CompIllegalDpiArgument, "r37_q"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalDpiArgument, "r37_q"), nullptr)
       << "a queue cannot be passed to an unsized output DPI open array formal (IEEE 1800-2023 7.7)";
 }
 
@@ -141,7 +141,7 @@ TEST_F(Chapter7ErrorRulesTest, Row38_NonIntegralIndexIntoWildcardArrayIsRejected
   // fixture. Row 15's real-select-index check explicitly excludes this same
   // BitSelect shape (non-static-array prefixes), so the two checks are
   // mutually exclusive by construction -- verified no double-report.
-  EXPECT_NE(findEvent(EventType::CompIllegalIndexExpression, "r38_aa", 75, 19), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalIndexExpression, "r38_aa", 75, 19), nullptr)
       << "a wildcard-index associative array cannot be indexed with a nonintegral value "
          "(IEEE 1800-2023 7.8.1)";
   // The model check reports the same rule on the real-typed index itself.
@@ -157,7 +157,7 @@ TEST_F(Chapter7ErrorRulesTest, Row39_ForeachOverWildcardIndexArrayIsRejected) {
   // array (ForeachStmt::getVariable(), distinct from its per-dimension
   // getLoopVars() iterator variables) resolves to the same wildcard-index
   // associative array shape.
-  EXPECT_NE(findEvent(EventType::CompIllegalWildcardIndexUse, "r39_aa"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalWildcardIndexUse, "r39_aa"), nullptr)
       << "foreach cannot iterate a wildcard-index associative array (IEEE 1800-2023 7.8.1)";
 }
 
@@ -166,7 +166,7 @@ TEST_F(Chapter7ErrorRulesTest, Row39_ForeachOverWildcardIndexArrayIsRejected) {
 TEST_F(Chapter7ErrorRulesTest, Row40_WithClauseOnReverseIsRejected) {
   // catalog row 40 | 7.12.2 | COMP
   // See 7--error_rules_inv4.sv: reverse() called with a with clause.
-  EXPECT_NE(findEvent(EventType::CompIllegalWithClause, "reverse"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalWithClause, "reverse"), nullptr)
       << "reverse() cannot take a with clause (IEEE 1800-2023 7.12.2)";
 }
 

@@ -36,12 +36,12 @@ class IfPortDeclaredTwiceErrTest : public Test {
 
 TEST_F(IfPortDeclaredTwiceErrTest, ReportsSecondDeclaration) {
   // Line 26: the second "input q;".
-  EXPECT_NE(findEvent(EventType::CompMultiplyDeclaredPort, "q", 26), nullptr) << "second input q";
+  EXPECT_NE(findEvent(EventType::MultiplyDeclaredPort, "q", 26), nullptr) << "second input q";
 }
 
 TEST_F(IfPortDeclaredTwiceErrTest, FirstDeclarationIsNotReported) {
   // Line 25: the first "input q;" is the legal declaration.
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDeclaredPort, "q", 25), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDeclaredPort, "q", 25), nullptr);
 }
 
 TEST_F(IfPortDeclaredTwiceErrTest, ReportsExactlyOneError) {

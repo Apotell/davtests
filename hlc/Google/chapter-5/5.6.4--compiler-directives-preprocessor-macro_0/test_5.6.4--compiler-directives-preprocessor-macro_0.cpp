@@ -71,7 +71,7 @@ TEST_F(CompilerDirectivesPreprocessorMacro0, DesignHasOneSourceFile) {
 // SystemVerilog and must be reported as a syntax error.
 // ----
 TEST_F(CompilerDirectivesPreprocessorMacro0, Compiler_ReportsSyntaxError) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 20, 16), nullptr) << "the `else branch's invalid text must produce a syntax error";
+  EXPECT_NE(findEvent(EventType::ParseError, 20, 16), nullptr) << "the `else branch's invalid text must produce a syntax error";
 }
 
 }  // namespace hlc

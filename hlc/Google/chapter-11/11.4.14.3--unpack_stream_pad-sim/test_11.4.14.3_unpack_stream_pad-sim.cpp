@@ -60,7 +60,7 @@
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec (signed),
 //     StringTypespec
 //   - "d" is declared with an initializer but no lifetime keyword in a
-//     static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
+//     static block, which 6.21 makes an error (MissingLifetimeKeyword)
 //
 // Not checked (GTEST_SKIP, with a real reason):
 //   - Whether d's low 96 bits actually equal (c<<64)+(b<<32)+a at
@@ -208,7 +208,7 @@ TEST_F(UnpackStreamPadSimTest, DesignHasThreeTypespecs) {
 // (the keyword is optional only where the variable could not legally be automatic). "bit [127:0] d = {<< 32 {a, b,
 // c}};" has neither "static" nor "automatic", so it is an error as written.
 TEST_F(UnpackStreamPadSimTest, LocalDInitializerWithoutLifetimeIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "d", 23, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "d", 23, 14), nullptr);
 }
 
 // --- the actual point of the file: does d hold the packed value ----------

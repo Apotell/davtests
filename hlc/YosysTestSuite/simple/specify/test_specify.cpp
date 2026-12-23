@@ -20,7 +20,7 @@
 // What to check: module paths whose terminals are declared nowhere, with one to twelve delay values.
 // Checked:
 //   - The source and destination of a module path shall be ports of the module (30.3); the module has no port and
-//     A and B are declared nowhere: CompUndefinedVariable for A and B in each of the five paths
+//     A and B are declared nowhere: UndefinedVariable for A and B in each of the five paths
 //   - The five paths are parallel paths (30.4.2)
 //   - Their delays: one, two, three, six and twelve values (30.5.1)
 //   - (A- => B) is a negative path, (A+ => B) a positive one (30.4.3)
@@ -104,26 +104,26 @@ class YosysTestSuiteSpecifyVTest : public Test {
 };
 
 // 30.3: lines 9-16, the terminals of a module path are ports of the module; A and B are declared nowhere.
-TEST_F(YosysTestSuiteSpecifyVTest, ReportsCompUndefinedVariable) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 9, 2), nullptr)
+TEST_F(YosysTestSuiteSpecifyVTest, ReportsUndefinedVariable) {
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("A"), 9, 2), nullptr)
       << "30.3: the path terminal A (line 9) is declared nowhere";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 9, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("B"), 9, 7), nullptr)
       << "30.3: the path terminal B (line 9) is declared nowhere";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 10, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("A"), 10, 2), nullptr)
       << "30.3: the path terminal A (line 10) is declared nowhere";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 10, 8), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("B"), 10, 8), nullptr)
       << "30.3: the path terminal B (line 10) is declared nowhere";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 11, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("A"), 11, 2), nullptr)
       << "30.3: the path terminal A (line 11) is declared nowhere";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 11, 8), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("B"), 11, 8), nullptr)
       << "30.3: the path terminal B (line 11) is declared nowhere";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 12, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("A"), 12, 2), nullptr)
       << "30.3: the path terminal A (line 12) is declared nowhere";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 12, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("B"), 12, 7), nullptr)
       << "30.3: the path terminal B (line 12) is declared nowhere";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 16, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("A"), 16, 2), nullptr)
       << "30.3: the path terminal A (line 16) is declared nowhere";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("B"), 16, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("B"), 16, 7), nullptr)
       << "30.3: the path terminal B (line 16) is declared nowhere";
 }
 

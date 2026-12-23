@@ -261,7 +261,7 @@ TEST_F(ForElabTest, EachGenTreeIterationHasOrGateNamedGate) {
 // ---------------------------------------------------------------------------
 
 TEST_F(ForElabTest, UndeclaredTypeTlH2dTIsReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackageItem, "tl_h2d_t", 57, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedPackageItem, "tl_h2d_t", 57, 32), nullptr)
       << "Sec 26.3: 'tlul_pkg::tl_h2d_t' is never declared anywhere in tlul_pkg";
 }
 
@@ -270,12 +270,12 @@ TEST_F(ForElabTest, UndeclaredTypeTlH2dTIsReported) {
 // connection." tlul_socket_m1 declares neither clk_i nor rst_ni; gen_tree_arb is always generated
 // (tlul_pkg::ArbiterImpl is a package parameter, i.e. a localparam, equal to "BINTREE").
 TEST_F(ForElabTest, ImplicitNamedConnectionsOfUndeclaredNamesAreErrors) {
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "clk_i", 59, 8), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "rst_ni", 60, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "clk_i", 59, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "rst_ni", 60, 8), nullptr);
 }
 
 TEST_F(ForElabTest, UnresolvedNamesAreReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "req_i", 30, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "req_i", 30, 23), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
 }
 

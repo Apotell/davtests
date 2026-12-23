@@ -43,7 +43,7 @@
 //   INTERCONNECT, IAstListener::visit_INTERCONNECT), but there is no
 //   dedicated hldb net-type constant for it (only vpiNet=36, the plain
 //   scalar/vector net enum) -- elaboration appears to fall through to
-//   implicit-net error recovery instead, reporting EL0535 "Illegal
+//   implicit-net error recovery instead, reporting IllegalImplicitNet "Illegal
 //   implicit net" for m1(bus) and m2(bus). Since the spec's own example
 //   proves this exact port-to-interconnect-net connection is legal, this
 //   is a real HLC bug, not expected behavior. The structural facts below
@@ -68,7 +68,7 @@
 //   - THE POINT OF THIS FILE: per IEEE 1800-2023 6.6.8's own canonical
 //     example, connecting plain wire ports to an interconnect net is
 //     legal -- the compiler should report zero errors here, but
-//     currently reports 2 (EL0535) -- a real, non-skipped,
+//     currently reports 2 (IllegalImplicitNet) -- a real, non-skipped,
 //     currently-failing assertion
 //
 // What is NOT checked and why:
@@ -218,7 +218,7 @@ TEST_F(InterconnectTest, CompilerShouldAcceptInterconnectPortConnectionsButRepor
   EXPECT_EQ(stats.m_errors, 0)
       << "IEEE 1800-2023 6.6.8's own worked example connects a plain 'output wire logic' port "
          "directly to an interconnect net -- exactly what mod_i(bus)/mod_o(bus) do here -- so this "
-         "file should compile with zero errors. HLC currently reports 2 spurious EL0535 'Illegal "
+         "file should compile with zero errors. HLC currently reports 2 spurious IllegalImplicitNet 'Illegal "
          "implicit net' errors instead, one per instance connection";
 }
 

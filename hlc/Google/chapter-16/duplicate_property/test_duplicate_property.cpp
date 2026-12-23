@@ -32,8 +32,8 @@ class DuplicatePropertyTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(DuplicatePropertyTest, ReportsCompMultiplyDefinedProperty) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedProperty, "p", 21, 3), nullptr)
+TEST_F(DuplicatePropertyTest, ReportsMultiplyDefinedProperty) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedProperty, "p", 21, 3), nullptr)
       << "property p is declared twice in module top";
 }
 

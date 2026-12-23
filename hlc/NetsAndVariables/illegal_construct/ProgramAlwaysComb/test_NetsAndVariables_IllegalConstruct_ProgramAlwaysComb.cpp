@@ -38,7 +38,7 @@ class ProgramAlwaysCombTest : public Test {
 
 TEST_F(ProgramAlwaysCombTest, AlwaysCombInProgramIsRejected) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 23, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 23, 2), nullptr)
       << "an 'always_comb' procedure inside a program is illegal: a program can only contain initial or "
          "final procedures (IEEE 1800 clause 24.3).";
 }

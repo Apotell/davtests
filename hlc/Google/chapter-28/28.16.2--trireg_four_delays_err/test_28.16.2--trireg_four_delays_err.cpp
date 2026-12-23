@@ -34,7 +34,7 @@ class TriregFourDelaysErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(TriregFourDelaysErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 19), nullptr) << "at ','";
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 19), nullptr) << "at ','";
 }
 
 }  // namespace hlc

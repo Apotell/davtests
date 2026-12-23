@@ -65,7 +65,7 @@ TEST_F(PkgImportInClassErrTest, CompilerReportsAnError) {
 // IEEE 1800-2023 Sec 26.3, A.1.9: a package import declaration is not a class item; "import p::*;"
 // inside the class is reported.
 TEST_F(PkgImportInClassErrTest, ImportInClassIsReported) {
-  EXPECT_NE(findEvent(EventType::CompIllegalImportInClass, "p", 29, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalImportInClass, "p", 29, 10), nullptr);
 }
 
 }  // namespace hlc

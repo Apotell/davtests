@@ -21,12 +21,12 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1: bus_if u(.*) in m1 where no rst exists -> CompImplicitPortConnectionUndeclared naming rst at
+//   - ERR1: bus_if u(.*) in m1 where no rst exists -> ImplicitPortConnectionUndeclared naming rst at
 //     40:12 (23.3.2.4: .* needs a matching name for every port)
-//   - ERR2: one_if u(clk, extra) -> CompTooManyPortConnections naming u at 46:17 (more connections than
+//   - ERR2: one_if u(clk, extra) -> TooManyPortConnections naming u at 46:17 (more connections than
 //     ports)
-//   - ERR3: one_if u(.clock(clk)) -> CompUnknownPort naming clock at 52:13
-//   - ERR4: second instance named u in m4 -> CompDuplicateDeclaration naming u at 59:10
+//   - ERR3: one_if u(.clock(clk)) -> UnknownPort naming clock at 52:13
+//   - ERR4: second instance named u in m4 -> DuplicateDeclaration naming u at 59:10
 //   - ERR5: missing_if u() -> UnsupportedTypespec (unknown type) naming missing_if at 64:3
 // Not checked:
 //   - The diagnostic codes are HLC's choice; each test uses the code HLC defines for that rule
@@ -138,23 +138,23 @@ class IfErrInstantiationTest : public Test {
 
 // ERR1: bus_if u(.*); -- m1 has clk but no rst.
 TEST_F(IfErrInstantiationTest, WildcardWithMissingSignalIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "rst", 40, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "rst", 40, 12), nullptr)
       << ".* finds no rst to connect";
 }
 
 // ERR2: one_if u(clk, extra); -- one_if has only clk; reported at the extra connection.
 TEST_F(IfErrInstantiationTest, TooManyPositionalConnectionsIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompTooManyPortConnections, "u", 46, 17), nullptr) << "2 connections, 1 port";
+  EXPECT_NE(findEvent(EventType::TooManyPortConnections, "u", 46, 17), nullptr) << "2 connections, 1 port";
 }
 
 // ERR3: one_if u(.clock(clk)); -- one_if has no port named clock.
 TEST_F(IfErrInstantiationTest, UnknownNamedPortIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompUnknownPort, "clock", 52, 13), nullptr) << "one_if has no port clock";
+  EXPECT_NE(findEvent(EventType::UnknownPort, "clock", 52, 13), nullptr) << "one_if has no port clock";
 }
 
 // ERR4: one_if u(clk); one_if u(clk); -- two instances named u in m4.
 TEST_F(IfErrInstantiationTest, DuplicateInstanceNameIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "u", 59, 10), nullptr) << "u is declared twice";
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "u", 59, 10), nullptr) << "u is declared twice";
 }
 
 // ERR5: missing_if u();

@@ -42,7 +42,7 @@
 //     Constant "0" (mean), and a Constant "100" (standard deviation)
 //   - compiler reports no fatal or syntax diagnostics; the one error is "seed"
 //     declared with an initializer but no lifetime keyword in a static block
-//     (6.21, CompMissingLifetimeKeyword)
+//     (6.21, MissingLifetimeKeyword)
 //
 // Call arguments are read through NamedArgument::getHighConn(): this HLDB
 // wraps every tf_call argument, positional ones included, in a NamedArgument.
@@ -241,7 +241,7 @@ TEST_F(DistNormalFunctionTest, LocalSeedInitializerWithoutLifetimeIsReported) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "seed", 20, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "seed", 20, 10), nullptr);
 }
 
 }  // namespace hlc

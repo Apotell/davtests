@@ -40,7 +40,7 @@ class AssertionNetTest : public Test {
 
 TEST_F(AssertionNetTest, NetLocalVariableInPropertyIsRejected) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 24, 4), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 24, 4), nullptr)
       << "a net-type (wire) local variable declared inside a property is illegal: local variables in "
          "sequences/properties must be variable data types, and a property has no driver context for a net.";
 }

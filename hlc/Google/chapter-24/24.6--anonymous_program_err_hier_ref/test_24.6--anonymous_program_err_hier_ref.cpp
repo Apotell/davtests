@@ -101,33 +101,33 @@ class AnonymousProgramErrHierRefTest : public Test {
 
 // The error is reported on the reference other.value (line 31).
 TEST_F(AnonymousProgramErrHierRefTest, HierarchicalReferenceToOtherProgramIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalHierReference, "other.value", 31, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "other.value", 31, 14), nullptr)
       << "line 31: other.value refers into program other";
 }
 
 // The same rule in a method of a class declared in an anonymous program (line 40).
 TEST_F(AnonymousProgramErrHierRefTest, HierarchicalReferenceFromClassMethodIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalHierReference, "other.value", 40, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "other.value", 40, 16), nullptr)
       << "line 40: other.value refers into program other";
 }
 
 // A function call through another program (line 60).
 TEST_F(AnonymousProgramErrHierRefTest, FunctionCallIntoOtherProgramIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalHierReference, "callee.f", 60, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "callee.f", 60, 14), nullptr)
       << "line 60: callee.f() calls into program callee";
 }
 
 // A task call through another program (line 63).
 TEST_F(AnonymousProgramErrHierRefTest, TaskCallIntoOtherProgramIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalHierReference, "callee.t", 63, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "callee.t", 63, 7), nullptr)
       << "line 63: callee.t() calls into program callee";
 }
 
 // A leading $root names the same program (lines 66 and 69).
 TEST_F(AnonymousProgramErrHierRefTest, ReferenceThroughRootIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalHierReference, "$root.callee.f", 66, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "$root.callee.f", 66, 14), nullptr)
       << "line 66: $root.callee.f() calls into program callee";
-  EXPECT_NE(findEvent(EventType::CompIllegalHierReference, "$root.other.value", 69, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "$root.other.value", 69, 14), nullptr)
       << "line 69: $root.other.value refers into program other";
 }
 

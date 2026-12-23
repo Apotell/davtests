@@ -165,9 +165,9 @@ TEST_F(IntegersUnsizedIllegal, Compiler_ShouldReportSyntaxErrorForIllegalToken) 
                   "IEEE 1800-2023 Annex A.8.7/A.9.3 requires a syntax error since '4af' has "
                   "no legal token interpretation.";
 
-  EXPECT_NE(findEvent(EventType::PaSyntaxError), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError), nullptr)
       << "IEEE 1800-2023 5.7.1: '4af' is not a legal number token because a hexadecimal "
-         "literal requires the 'h base specifier. PaSyntaxError carries no object name, so "
+         "literal requires the 'h base specifier. ParseError carries no object name, so "
          "this cannot be narrowed by symbol.";
 }
 

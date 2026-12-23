@@ -20,12 +20,12 @@
 //
 // What to check: see the ERR list in the source below.
 // Checked:
-//   - ERR1 line 49: u_tf.no_such_func() -- tf_if declares no such function -> CompUnknownInterfaceMember for
+//   - ERR1 line 49: u_tf.no_such_func() -- tf_if declares no such function -> UnknownInterfaceMember for
 //     no_such_func
-//   - ERR2 line 51: u_tf.twice(1, 2) -- 2 arguments to a 1-argument function -> CompTooManyArguments for twice
+//   - ERR2 line 51: u_tf.twice(1, 2) -- 2 arguments to a 1-argument function -> TooManyArguments for twice
 //   - ERR3 line 53: #(.W(8)) on a localparam -> CannotOverrideLocalParameter for W (a localparam cannot be
 //     overridden, 6.20.4, 23.10.2.1)
-//   - ERR4 line 55: #(.WIDTH(16)) -- p_if has no parameter WIDTH -> ElabUnknownParameterOverride for WIDTH
+//   - ERR4 line 55: #(.WIDTH(16)) -- p_if has no parameter WIDTH -> UnknownParameterOverride for WIDTH
 //   - ERR5 line 65: #(.B(5)) on a localparam of the parameter port list -> CannotOverrideLocalParameter for B
 //     (6.20.4: a declaration after the localparam keyword in a parameter port list is local); lpp_if's B is a
 //     local parameter and A is not, so the #(.A(5)) override on line 67 is legal
@@ -109,13 +109,13 @@ class IfErrSubroutinesParamsTest : public Test {
 
 // ERR1: initial u_tf.no_such_func();
 TEST_F(IfErrSubroutinesParamsTest, UndeclaredFunctionIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompUnknownInterfaceMember, "no_such_func", 49, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::UnknownInterfaceMember, "no_such_func", 49, 11), nullptr)
       << "line 49: tf_if declares no no_such_func";
 }
 
 // ERR2: initial r = u_tf.twice(1, 2);
 TEST_F(IfErrSubroutinesParamsTest, TooManyArgumentsIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompTooManyArguments, "twice", 51, 29), nullptr)
+  EXPECT_NE(findEvent(EventType::TooManyArguments, "twice", 51, 29), nullptr)
       << "line 51: twice takes one argument";
 }
 
@@ -152,7 +152,7 @@ TEST_F(IfErrSubroutinesParamsTest, PortListLocalparamIsLocal) {
 TEST_F(IfErrSubroutinesParamsTest, UnknownParameterOverrideIsRejected) {
   // IEEE 1800-2023 Sec 23.10.2.2: the name of the parameter shall be the name specified in the instantiated
   // module, so p_if #(.WIDTH(16)) is an error (p_if has no WIDTH).
-  EXPECT_NE(findEvent(EventType::ElabUnknownParameterOverride, "WIDTH", 55), nullptr)
+  EXPECT_NE(findEvent(EventType::UnknownParameterOverride, "WIDTH", 55), nullptr)
       << "line 55: p_if has no parameter WIDTH";
 }
 

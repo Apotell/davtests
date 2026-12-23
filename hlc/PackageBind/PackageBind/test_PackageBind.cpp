@@ -80,7 +80,7 @@
 //       Package (37.42 has no relation for it; vpiPrefix is only for an object)
 //   Diagnostics
 //     - the file is legal: zero fatal, syntax and error diagnostics, and no
-//       CompFailedToBind for '_clog2'
+//       FailedToBind for '_clog2'
 //
 // What is NOT checked, and why:
 //   - The value the call returns (3 = floor(log2(15)) by stepping the loop

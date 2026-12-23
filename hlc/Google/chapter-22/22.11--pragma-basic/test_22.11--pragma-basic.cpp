@@ -109,9 +109,9 @@
 //
 // Every expected value comes from the source text and the LRM, so a red test
 // means HLC deviates from the LRM or from its own model.
-// PpIllegalDirectiveValue is HLC's code for a directive argument it does
-// not accept, PpIllegalDirectiveInDesignElement its code for a directive
-// placed inside a design element, and PpIllegalProtectPragma its code for a
+// IllegalDirectiveValue is HLC's code for a directive argument it does
+// not accept, IllegalDirectiveInDesignElement its code for a directive
+// placed inside a design element, and IllegalProtectPragma its code for a
 // protect pragma it rejects.
 //
 // WHAT IS CHECKED (one fact per test, in source order)
@@ -374,18 +374,18 @@ TEST_F(PragmaBasicTest, Line16PragmaIsAccepted) { EXPECT_EQ(sourceErrorsOnLine(k
 // misread line 16 as a directive.
 TEST_F(PragmaBasicTest, ReportsNoDirectiveMisreadingDiagnostics) {
   // Line 16 matches Syntax 22-8, for the preprocessor and for the parser.
-  EXPECT_EQ(findEvent(EventType::PpSyntaxError), nullptr);
-  EXPECT_EQ(findEvent(EventType::PaSyntaxError), nullptr);
+  EXPECT_EQ(findEvent(EventType::SyntaxError), nullptr);
+  EXPECT_EQ(findEvent(EventType::ParseError), nullptr);
 
   // A string is one of the pragma_value forms of Syntax 22-8.
-  EXPECT_EQ(findEvent(EventType::PpIllegalDirectiveValue), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalDirectiveValue), nullptr);
 
   // The file has no design element, and 22.11 does not restrict where a
   // `pragma may appear.
-  EXPECT_EQ(findEvent(EventType::PpIllegalDirectiveInDesignElement), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalDirectiveInDesignElement), nullptr);
 
   // `pragma is a compiler directive (22.1), not a usage of a text macro.
-  EXPECT_EQ(findEvent(EventType::PpUnkownMacro), nullptr);
+  EXPECT_EQ(findEvent(EventType::UnknownMacro), nullptr);
 }
 
 // Removed tests: ReportsNoProtectPragmaDiagnostics, ReportsNoPragmaNameDiagnostics,

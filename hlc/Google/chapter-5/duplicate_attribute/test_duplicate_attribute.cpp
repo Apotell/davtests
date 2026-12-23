@@ -34,7 +34,7 @@ class DuplicateAttributeTest : public Test {
 };
 
 TEST_F(DuplicateAttributeTest, WarnsAttributeGivenTwice) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateAttribute, "keep", 20, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::DuplicateAttribute, "keep", 20, 16), nullptr)
       << "the attribute keep is given twice on net w";
 }
 

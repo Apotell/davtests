@@ -33,17 +33,17 @@ class LocalparamNoValueTest : public Test {
 };
 
 TEST_F(LocalparamNoValueTest, ReportsLocalparamWithoutValue) {
-  EXPECT_NE(findEvent(EventType::CompLocalparamNoValue, "L", 20, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::LocalparamNoValue, "L", 20, 18), nullptr)
       << "localparam int L has no value";
 }
 
 TEST_F(LocalparamNoValueTest, ReportsLocalTypeParameterWithoutType) {
-  EXPECT_NE(findEvent(EventType::CompLocalparamNoValue, "LT", 22, 19), nullptr)
+  EXPECT_NE(findEvent(EventType::LocalparamNoValue, "LT", 22, 19), nullptr)
       << "localparam type LT has no type";
 }
 
 TEST_F(LocalparamNoValueTest, ReportsBodyParameterWithoutValue) {
-  EXPECT_NE(findEvent(EventType::CompLocalparamNoValue, "body_p", 23, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::LocalparamNoValue, "body_p", 23, 17), nullptr)
       << "body_p is a local parameter with no value";
 }
 

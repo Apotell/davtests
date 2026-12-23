@@ -34,7 +34,7 @@
 //   - module "tb" declares the module-level variable "res" of type "real"
 //     (Sec 6.12). Sec 6.21: at module level the "static" keyword is
 //     optional for an initialized variable ("int svar1 = 1; // static
-//     keyword optional"), so CompMissingLifetimeKeyword must NOT be
+//     keyword optional"), so MissingLifetimeKeyword must NOT be
 //     reported for "res".
 //   - "tb" has exactly one initial procedure whose body is a begin-end
 //     block with 8 statements (Sec 9.2.1)

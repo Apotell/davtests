@@ -58,7 +58,7 @@ TEST_F(PkgExportInModuleErrTest, ReportsErrorOnLine30) {
 
 TEST_F(PkgExportInModuleErrTest, ReportsExportOutsidePackage) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompPackageExportOutsidePackage, "p1::*", 30, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::PackageExportOutsidePackage, "p1::*", 30, 10), nullptr)
       << "26.6: only a package can export";
 }
 

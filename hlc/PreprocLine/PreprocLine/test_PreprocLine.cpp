@@ -156,7 +156,7 @@ TEST_F(PreprocLineTest, NewLineNumMacroHasBodyToken) {
 // `include `foo(line) (dut.sv line 7) expands to `include "line.vh"`, but
 // no such file exists in this test's source directory. This is a genuine
 // missing-file condition and must be reported as exactly one error
-// (PP0101), not silently ignored or promoted to a fatal/syntax failure.
+// (CannotOpenIncludeFile), not silently ignored or promoted to a fatal/syntax failure.
 TEST_F(PreprocLineTest, MissingIncludeFileIsReportedAsError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
@@ -168,7 +168,7 @@ TEST_F(PreprocLineTest, MissingIncludeFileIsReportedAsError) {
 // 22.4 (p.705): `include inserts "the entire contents of a source file" in place of the directive. The included
 // file does not exist in the test directory, so there is nothing to insert, and HLC reports an error for it.
 TEST_F(PreprocLineTest, ReportsIncludeOfMissingFile) {
-  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, "line.vh", 7, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::CannotOpenIncludeFile, "line.vh", 7, 10), nullptr);
 }
 
 }  // namespace hlc

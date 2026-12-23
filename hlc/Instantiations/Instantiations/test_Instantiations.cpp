@@ -241,10 +241,10 @@ TEST_F(Instantiations, GenerateBlockInstantiations) {
   EXPECT_TRUE(found_mod) << "No ModuleTypespec RefInstance in generate body";
 }
 
-// HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+// HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
 // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
 TEST_F(Instantiations, ProgramReportsObsoleteUsage) {
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "my_prog", 65, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "my_prog", 65, 9), nullptr)
       << "program my_prog (dut.sv:65)";
 }
 

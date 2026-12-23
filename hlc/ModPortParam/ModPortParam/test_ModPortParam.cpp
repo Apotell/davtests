@@ -39,13 +39,13 @@
 //     declared by the same interface as the modport itself ... a modport
 //     declaration shall not implicitly declare new ports." perfCounter is
 //     never declared in PerformanceCounterIF, so the modport is illegal and
-//     must be diagnosed: CompModportUndefinedPort for "perfCounter" at
+//     must be diagnosed: ModportUndefinedPort for "perfCounter" at
 //     4:9.
 //   - 23.2.2 / 25.5: CSR_Unit's single ANSI port "PerformanceCounterIF.CSR
 //     perfCounter" is an interface port restricted to modport CSR
 //     (interface_port_header ::= interface_identifier [. modport_identifier]).
 //       * 37.14 detail 1: its vpiPortType is vpiModportPort.
-//       * the modport name "CSR" must resolve (no CompFailedToBind), and
+//       * the modport name "CSR" must resolve (no FailedToBind), and
 //         the port's typespec resolves to an InterfaceTypespec whose
 //         interface is PerformanceCounterIF and whose modport is CSR.
 //       * 37.14 detail 5: the low conn of an interface port is a RefObj;
@@ -142,7 +142,7 @@ TEST_F(ModPortParamTest, ModportCsrHasInputPerfCounter) {
 }
 
 TEST_F(ModPortParamTest, ModportNameNotDeclaredInInterfaceIsDiagnosed) {
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "perfCounter", 4, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "perfCounter", 4, 9), nullptr)
       << "25.5: modport names shall be declared by the same interface; 'perfCounter' is not";
 }
 
@@ -233,7 +233,7 @@ TEST_F(ModPortParamTest, CsrUnitConnectionBindsInterfaceInstanceToPort) {
 }
 
 TEST_F(ModPortParamTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "perfCounter", 4, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "perfCounter", 4, 9), nullptr)
       << "Sec 25.5: a modport port must be declared in the interface";
 }
 

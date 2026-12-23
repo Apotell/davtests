@@ -49,12 +49,12 @@ class IllegalDelayTest : public Test {
 };
 
 TEST_F(IllegalDelayTest, CycleDelayWithoutDefaultClocking) {
-  EXPECT_NE(findEvent(EventType::CompIllegalDelay, "no_def", 20, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalDelay, "no_def", 20, 5), nullptr);
 }
 
 TEST_F(IllegalDelayTest, CycleDelayByNameOrExpressionWithoutDefaultClocking) {
-  EXPECT_NE(findEvent(EventType::CompIllegalDelay, "no_def_expr", 40, 5), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalDelay, "no_def_expr", 41, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalDelay, "no_def_expr", 40, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalDelay, "no_def_expr", 41, 5), nullptr);
 }
 
 TEST_F(IllegalDelayTest, CycleDelayByNameOrExpressionModel) {
@@ -86,7 +86,7 @@ TEST_F(IllegalDelayTest, CycleDelayByNameOrExpressionModel) {
 }
 
 TEST_F(IllegalDelayTest, TimeDelayInSynchronousDrive) {
-  EXPECT_NE(findEvent(EventType::CompIllegalDelay, "cb.data", 32, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalDelay, "cb.data", 32, 16), nullptr);
 }
 
 TEST_F(IllegalDelayTest, CycleAndTimeDelaysAreTold) {

@@ -336,7 +336,7 @@ TEST_F(VariableMixedAssignmentsTest, BitwiseNegOperandIsV) {
 // more procedural drivers; they cannot be driven by both a continuous assignment and a procedural
 // driver at the same time." Reported at the procedural assignment to v (line 22).
 TEST_F(VariableMixedAssignmentsTest, CompilerRejectsMixedContinuousAndProceduralAssignment) {
-  EXPECT_NE(findEvent(EventType::CompMultipleAssigningProcesses, "v", 22, 24), nullptr)
+  EXPECT_NE(findEvent(EventType::MultipleAssigningProcesses, "v", 22, 24), nullptr)
       << "IEEE 1800-2023 10.3.2: 'v' is driven by a continuous assignment and by an always "
          "block at the same time, which the standard forbids.";
 }

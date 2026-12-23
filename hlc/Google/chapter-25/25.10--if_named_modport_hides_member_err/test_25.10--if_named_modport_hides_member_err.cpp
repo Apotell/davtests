@@ -62,7 +62,7 @@ TEST_F(IfNamedModportHidesMemberErrTest, CompilerReportsAnError) {
 // IEEE 1800-2023 Sec 25.10: through a modport only the listed members are accessible; I is not
 // listed, so "i.I = 0" is reported on I.
 TEST_F(IfNamedModportHidesMemberErrTest, MemberNotInModportIsReported) {
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "I", 31, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "I", 31, 13), nullptr);
 }
 
 }  // namespace hlc

@@ -33,9 +33,9 @@ class CmdArgsCacheRejectedTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsCacheRejectedTest, ReportsCmdCacheRejected) {
-  EXPECT_NE(findEvent(EventType::CmdCacheRejected), nullptr)
-      << "CmdCacheRejected expected for: a read-only cache entry written by another hlc version is not used";
+TEST_F(CmdArgsCacheRejectedTest, ReportsCacheRejected) {
+  EXPECT_NE(findEvent(EventType::CacheRejected), nullptr)
+      << "CacheRejected expected for: a read-only cache entry written by another hlc version is not used";
 }
 
 }  // namespace hlc

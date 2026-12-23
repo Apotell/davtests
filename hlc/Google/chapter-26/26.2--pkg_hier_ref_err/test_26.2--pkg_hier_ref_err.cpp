@@ -33,7 +33,7 @@ class PkgHierRefErrTest : public Test {
 };
 
 TEST_F(PkgHierRefErrTest, ReportsErrorOnLine30) {
-  EXPECT_NE(findEvent(EventType::CompIllegalHierReference, "top.s", 30, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "top.s", 30, 12), nullptr)
       << "26.2: a package shall not hold a hierarchical reference into a module";
 }
 

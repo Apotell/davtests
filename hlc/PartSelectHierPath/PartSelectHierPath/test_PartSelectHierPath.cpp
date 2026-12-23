@@ -214,7 +214,7 @@ TEST_F(PartSelectHierPathTest, NoFatalOrSyntaxDiagnostics) {
 }
 
 TEST_F(PartSelectHierPathTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "trace_rv_i_insn_ip", 13, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "trace_rv_i_insn_ip", 13, 10), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
 }
 

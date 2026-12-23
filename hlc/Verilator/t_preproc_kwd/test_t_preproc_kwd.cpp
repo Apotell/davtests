@@ -66,7 +66,7 @@ TEST_F(PreprocKwdTest, NoTopLevelMacros) {
 
 // `begin_keywords names a keyword set HLC does not support (IEEE 1800-2023 22.14 lists the standard sets).
 TEST_F(PreprocKwdTest, ReportsUnsupportedKeywordList) {
-  EXPECT_NE(findEvent(EventType::PaUnsupportedKeywordList, 73, 1), nullptr);
+  EXPECT_NE(findEvent(EventType::UnsupportedKeywordList, 73, 1), nullptr);
 }
 
 }  // namespace hlc

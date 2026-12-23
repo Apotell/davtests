@@ -278,7 +278,7 @@ TEST_F(HierPathTfArgTest, UnqualifiedCallIsReportedUndefined) {
   GTEST_SKIP() << "Needs elaboration: HLC reports an undefined task or function only once the design is "
                   "elaborated (IEEE 1800-2023 23.8: a subroutine name can be found upward through the instance "
                   "hierarchy), and does not elaborate yet.";
-  EXPECT_NE(findEvent(EventType::CompUndefinedUserFunction, "f", 27, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedUserFunction, "f", 27, 18), nullptr);
 }
 
 }  // namespace hlc

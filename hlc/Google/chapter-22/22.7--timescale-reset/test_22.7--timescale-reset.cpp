@@ -69,9 +69,9 @@
 //   below leave HLC's elaboration-category diagnostics out.
 //
 // Every expected value comes from the LRM, so a red test means HLC deviates
-// from it. PaTimescaleInvalidValue and PaTimescaleInvalidScale are HLC's
+// from it. TimescaleInvalidValue and TimescaleInvalidScale are HLC's
 // codes for two of the 22.7 argument rules (valid integer, precision at
-// least as precise as unit), and PpIllegalDirectiveInDesignElement is its
+// least as precise as unit), and IllegalDirectiveInDesignElement is its
 // code for the 22.3 / 22.7 placement rule.
 //
 // WHAT IS CHECKED (one fact per test, in source order)

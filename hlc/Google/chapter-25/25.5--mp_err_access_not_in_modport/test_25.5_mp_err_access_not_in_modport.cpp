@@ -21,7 +21,7 @@
 // What to check: see the ERR list in the source below.
 // Checked:
 //   - 25.5: through a modport only the listed items are accessible. Each ERR is reported as
-//     CompModportMemberNotListed for the member:
+//     ModportMemberNotListed for the member:
 //   - ERR1 line 44: read p.hidden through mp; ERR2 line 49: write p.hidden; ERR3 line 54: call the task
 //     secret (not imported); ERR4 line 59: use the clocking block cb (not listed)
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
@@ -108,25 +108,25 @@ class MpErrAccessNotInModportTest : public Test {
 
 // ERR1: assign y = p.hidden; with bus_if.mp p
 TEST_F(MpErrAccessNotInModportTest, ReadNotListedIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "hidden", 44, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "hidden", 44, 16), nullptr)
       << "line 44: hidden is not in modport mp";
 }
 
 // ERR2: assign p.hidden = 1'b1;
 TEST_F(MpErrAccessNotInModportTest, WriteNotListedIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "hidden", 49, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "hidden", 49, 12), nullptr)
       << "line 49: hidden is not in modport mp";
 }
 
 // ERR3: initial p.secret();
 TEST_F(MpErrAccessNotInModportTest, TaskNotImportedIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "secret", 54, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "secret", 54, 11), nullptr)
       << "line 54: secret is not imported by mp";
 }
 
 // ERR4: initial @(p.cb) ...
 TEST_F(MpErrAccessNotInModportTest, ClockingNotListedIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "cb", 59, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "cb", 59, 15), nullptr)
       << "line 59: cb is not listed in mp";
 }
 
@@ -136,8 +136,8 @@ TEST_F(MpErrAccessNotInModportTest, ModportAtInstanceHidesSignal) {
                   " accessible, and the modport can be chosen at the instance (u5(b.mp)). The body of m5 is legal on"
                   " its own (with the whole interface p.hidden is accessible), so the error belongs to the pairing"
                   " of m5 with this connection; HLC does not elaborate and reports nothing for it.";
-  const bool atUse = findEvent(EventType::CompModportMemberNotListed, "hidden", 65) != nullptr;
-  const bool atConnection = findEvent(EventType::CompModportMemberNotListed, 75) != nullptr;
+  const bool atUse = findEvent(EventType::ModportMemberNotListed, "hidden", 65) != nullptr;
+  const bool atConnection = findEvent(EventType::ModportMemberNotListed, 75) != nullptr;
   EXPECT_TRUE(atUse || atConnection) << "line 65/75: hidden is not in the modport mp given at the instance";
 }
 

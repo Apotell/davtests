@@ -65,12 +65,7 @@ TEST_F(PkgStdAddDeclErrTest, CompilerReportsAnError) {
 // IEEE 1800-2023 Sec 26.7: the std package is built in and no declaration may be added to it, so
 // a package named std is reported as defined twice.
 TEST_F(PkgStdAddDeclErrTest, RedeclaredStdPackageIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedPackage, "std"), nullptr);
-}
-
-TEST_F(PkgStdAddDeclErrTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("std")), nullptr)
-      << "std, reported without a position";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedPackage, "std"), nullptr);
 }
 
 }  // namespace hlc

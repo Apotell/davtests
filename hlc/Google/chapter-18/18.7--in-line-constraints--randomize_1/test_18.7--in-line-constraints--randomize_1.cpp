@@ -78,7 +78,7 @@
 //     - both 'x' bind to class a1's 'x'; 'y' binds to class a2's 'y'; 'z'
 //       binds to the Variable holding the formal 'z' (18.7, 37.15)
 //   Diagnostics
-//     - no CompUndefinedVariable for any variable or formal the file
+//     - no UndefinedVariable for any variable or formal the file
 //       references
 //     - no fatal, syntax or error diagnostic points into this file
 //     - the whole compilation is legal: zero fatal, syntax and error
@@ -101,7 +101,7 @@
 // KNOWN FAILURE (errors reported in this file), not a defect in this test:
 // NoErrorIsReportedInThisFile and NoFatalSyntaxOrErrorDiagnostics assert
 // that this legal file compiles cleanly and are expected to fail. HLC
-// reports IllegalPropertyValue (2038) twice at line 25, column 39 --
+// reports IllegalPropertyValue twice at line 25, column 39 --
 // the '{' that opens the 'with' block, once per constraint expression --
 // although the inline constraint is legal (18.7). With this .hlc: 0 syntax
 // errors and 2 errors in total. Neither check is skipped or relaxed.

@@ -317,12 +317,12 @@ TEST_F(SupplyDataTypeErrTest, NoFatalOrSyntaxError) {
 
 // the supply0 net g has the data type shortreal.
 TEST_F(SupplyDataTypeErrTest, ShortrealSupply0) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "g", 25, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "g", 25, 21), nullptr);
 }
 
 // the supply1 net v has the 2-state data type bit.
 TEST_F(SupplyDataTypeErrTest, TwoStateSupply1) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "v", 26, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "v", 26, 21), nullptr);
 }
 
 }  // namespace hlc

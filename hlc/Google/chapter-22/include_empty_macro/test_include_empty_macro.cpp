@@ -31,7 +31,7 @@ class IncludeEmptyMacroTest : public Test {
 };
 
 TEST_F(IncludeEmptyMacroTest, ReportsEmptyIncludeTarget) {
-  EXPECT_NE(findEvent(EventType::PpInvalidIncludeFilename, 21, 10), nullptr) << "`include `EMPTY names no file";
+  EXPECT_NE(findEvent(EventType::InvalidIncludeFilename, 21, 10), nullptr) << "`include `EMPTY names no file";
 }
 
 }  // namespace hlc

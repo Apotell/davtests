@@ -186,9 +186,9 @@ TEST_F(MailboxNonBlockingTest, LocalStringVariablesShouldExistButDoNot) {
 // Sec 6.21: "Variable declarations shall precede any statements within a procedural block." The three
 // string declarations (lines 21-23) follow the statement "m = new();" (line 20).
 TEST_F(MailboxNonBlockingTest, DeclarationsAfterStatementAreReported) {
-  EXPECT_NE(findEvent(EventType::CompMisplacedDeclaration, "begin", 21, 9), nullptr) << "string msg";
-  EXPECT_NE(findEvent(EventType::CompMisplacedDeclaration, "begin", 22, 9), nullptr) << "string r";
-  EXPECT_NE(findEvent(EventType::CompMisplacedDeclaration, "begin", 23, 9), nullptr) << "string r_peek";
+  EXPECT_NE(findEvent(EventType::MisplacedDeclaration, "begin", 21, 9), nullptr) << "string msg";
+  EXPECT_NE(findEvent(EventType::MisplacedDeclaration, "begin", 22, 9), nullptr) << "string r";
+  EXPECT_NE(findEvent(EventType::MisplacedDeclaration, "begin", 23, 9), nullptr) << "string r_peek";
 }
 
 TEST_F(MailboxNonBlockingTest, TryPutShouldBeNonBlockingFuncCallWithOneArgumentButDoesNot) {
@@ -322,7 +322,7 @@ TEST_F(MailboxNonBlockingTest, NumShouldBeFuncCallUsedAsDisplayArgumentButDoesNo
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(MailboxNonBlockingTest, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "msg", 21, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "msg", 21, 9), nullptr);
 }
 
 }  // namespace hlc

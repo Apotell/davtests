@@ -36,7 +36,7 @@ class IfModportNameMismatchErrTest : public Test {
 
 TEST_F(IfModportNameMismatchErrTest, ReportsModportMismatchAtConnection) {
   // Line 35: "m u1(.i(i.target));" -- i.target starts at column 11.
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "i.target", 35, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "i.target", 35, 11), nullptr);
 }
 
 TEST_F(IfModportNameMismatchErrTest, CompilerReportsAnError) {

@@ -21,12 +21,12 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1: port a declared twice -> CompDuplicatePortName naming a at its second declaration, 31:44
+//   - ERR1: port a declared twice -> DuplicatePortName naming a at its second declaration, 31:44
 //     (23.2.2.2: a port is declared once)
-//   - ERR2: ANSI port a redeclared as 'logic a;' -> CompIllegalPortRedeclaration naming a at 36:9
-//   - ERR3: b is in the non-ANSI list but has no direction -> CompUndeclaredPort naming b at 40:20
+//   - ERR2: ANSI port a redeclared as 'logic a;' -> IllegalPortRedeclaration naming a at 36:9
+//   - ERR3: b is in the non-ANSI list but has no direction -> UndeclaredPort naming b at 40:20
 //     (23.2.2.1: each port in the list shall be declared)
-//   - ERR4: .internal_sig is not a port of e4_if -> CompUnknownPort naming internal_sig at 54:24
+//   - ERR4: .internal_sig is not a port of e4_if -> UnknownPort naming internal_sig at 54:24
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
 //   - DuplicatePortIsRejected: HLC reports nothing for port a declared twice in the header of e1_if (line 31).
 // Not checked:
@@ -131,27 +131,27 @@ TEST_F(IfErrPortsTest, DuplicatePortIsRejected) {
   GTEST_SKIP() << "IEEE 1800-2023 Sec 23.2.2.2 (and Sec 25.4 for interfaces): once a port identifier has been"
                   " defined, there shall not be another port definition with this same name. HLC reports nothing"
                   " for port a declared twice in the ANSI header of e1_if (line 31).";
-  EXPECT_NE(findEvent(EventType::CompDuplicatePortName, "a", 31, 44), nullptr) << "port a is declared twice";
+  EXPECT_NE(findEvent(EventType::DuplicatePortName, "a", 31, 44), nullptr) << "port a is declared twice";
 }
 
 // ERR2: interface e2_if(input logic a); logic a;
 TEST_F(IfErrPortsTest, AnsiPortRedeclaredIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, "a", 36, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortRedeclaration, "a", 36, 9), nullptr)
       << "ANSI port a is redeclared in the body";
 }
 
 // ERR3: interface e3_if(a, b); input a;
 TEST_F(IfErrPortsTest, PortWithoutDirectionIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "b", 40, 20), nullptr) << "port b has no direction";
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "b", 40, 20), nullptr) << "port b has no direction";
 }
 
 // ERR4: e4_if u4(.clk(clk), .internal_sig(x));
 TEST_F(IfErrPortsTest, ConnectionToNonPortIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompUnknownPort, "internal_sig", 54, 24), nullptr) << "internal_sig is not a port";
+  EXPECT_NE(findEvent(EventType::UnknownPort, "internal_sig", 54, 24), nullptr) << "internal_sig is not a port";
 }
 
 TEST_F(IfErrPortsTest, AnsiPortRedeclaredInBodyIsReported) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "a", 36, 9), nullptr) << "Sec 23.2.2.2: an ANSI port shall not be redeclared in the body";
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "a", 36, 9), nullptr) << "Sec 23.2.2.2: an ANSI port shall not be redeclared in the body";
 }
 
 }  // namespace hlc

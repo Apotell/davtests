@@ -61,7 +61,7 @@
 //   - THE POINT OF THIS FILE: the compiler must reject the illegal
 //     real-typed bit-select index "b[a]", per IEEE 1800-2023 6.12
 //     quoted above. HLC now does, reporting
-//     CompIllegalRealSelectIndex against 'a' at line 22, col 13.
+//     IllegalRealSelectIndex against 'a' at line 22, col 13.
 //     Asserted via findEvent() with the code, symbol and location, not
 //     an m_fatals+m_syntaxes+m_errors sum: a bare count would also go green
 //     on any unrelated diagnostic in this fixture.
@@ -247,7 +247,7 @@ TEST_F(RealBitSelectIdxTest, NoProcesses) {
 // ---------------------------------------------------------------------------
 TEST_F(RealBitSelectIdxTest, CompilerRejectsRealTypedBitSelectIndex) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalRealSelectIndex, "a", 22, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalRealSelectIndex, "a", 22, 13), nullptr)
       << "IEEE 1800-2023 6.12: 'real index expressions of bit-selects or part-selects of "
          "vectors' are prohibited -- 'b[a]' on line 22 does exactly this, matching this file's "
          "own :should_fail_because: tag";

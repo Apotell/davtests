@@ -44,7 +44,7 @@
 //
 // Not checked:
 //   - The exact error code. HLC has no error dedicated to "unimplemented
-//     pure constraint"; CompIllegalConstraint is the closest existing
+//     pure constraint"; IllegalConstraint is the closest existing
 //     code and is ASSUMED here. If HLC adds a dedicated code, update the
 //     last test.
 //   - The exact line/column of the diagnostic (IEEE does not mandate where
@@ -115,8 +115,8 @@ TEST_F(PureConstraint2Test, MissingPureConstraintImplementationIsError) {
   GTEST_SKIP() << "HLC reports no error when non-abstract 'a2' leaves pure 'c' unimplemented. "
                   "Per IEEE 1800-2023 Sec 18.5.2 this shall be an error. Fix pending.";
   // Sec 18.5.2: non-abstract a2 inherits pure 'c' without implementing it.
-  const Event *err = findEvent(EventType::CompIllegalConstraint, "a2");
-  if (err == nullptr) err = findEvent(EventType::CompIllegalConstraint, "c");
+  const Event *err = findEvent(EventType::IllegalConstraint, "a2");
+  if (err == nullptr) err = findEvent(EventType::IllegalConstraint, "c");
   EXPECT_NE(err, nullptr) << "non-abstract class 'a2' must implement inherited pure constraint 'c' "
                              "(IEEE 1800-2023 Sec 18.5.2)";
 }

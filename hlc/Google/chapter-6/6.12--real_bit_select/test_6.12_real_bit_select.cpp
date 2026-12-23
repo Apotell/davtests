@@ -226,11 +226,11 @@ TEST_F(RealBitSelectTest, CompilerShouldRejectBitSelectOnRealVariableButDoesNot)
                   "references of real variables ('a[2]'), but HLC accepts it with zero "
                   "diagnostics. Tracked, not yet fixed by the compiler.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalOperandType), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalOperandType), nullptr)
       << "IEEE 1800-2023 6.12: a bit-select may not be applied TO a real variable, as in "
          "'a[2]' where 'a' is real. This is a different rule from the sibling "
          "6.12--real_bit_select_idx, which covers a real used AS the index and has its own "
-         "code, CompIllegalRealSelectIndex. No dedicated code exists for a real select "
+         "code, IllegalRealSelectIndex. No dedicated code exists for a real select "
          "OPERAND, so the generic operand-type code is the closest fit.";
 }
 

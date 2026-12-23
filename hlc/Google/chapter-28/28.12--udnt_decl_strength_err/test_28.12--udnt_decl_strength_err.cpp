@@ -35,7 +35,7 @@ class UdntDeclStrengthErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(UdntDeclStrengthErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 31, 2), nullptr) << "at 'rNet'";
+  EXPECT_NE(findEvent(EventType::ParseError, 31, 2), nullptr) << "at 'rNet'";
 }
 
 }  // namespace hlc

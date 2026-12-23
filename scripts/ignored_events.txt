@@ -6,72 +6,69 @@
 # One EventType name per line; '#' starts a comment.
 
 # Reported for almost every test; not something tests need to check.
-PaNotimescaleInfo
+NotimescaleInfo
 
-# "Failed to bind" (CP5851); reported in bulk wherever a name is unresolved, which drowns out the other events.
-CompFailedToBind
+# "Failed to bind"; reported in bulk wherever a name is unresolved, which drowns out the other events.
+FailedToBind
 
-# "Feature not yet implemented" (CP5849); reports an HLC gap, not a diagnostic the standard requires.
-CompNotYetImplemented
+# "Feature not yet implemented"; reports an HLC gap, not a diagnostic the standard requires.
+NotYetImplemented
 
 # Syntax errors (SNT): tests are not written to check them, so they are left out of both the
 # logs and the cpp checks.
-PaSyntaxError
-PpMacroSyntaxError
-PpSyntaxError
+ParseError
+MacroSyntaxError
+SyntaxError
 
-# "Illegal property value" (DL2516); the hldb Linter's model-consistency check (an object stored in a
+# "Illegal property value"; HLC's model-consistency check (an object stored in a
 # field whose filter does not allow its type). It reports HLC model defects, not a diagnostic the
 # standard requires.
 IllegalPropertyValue
 
-# Developer errors (category Dev, DV8501-DV8513): they report a malformed or incomplete HLC model (invalid
+# Developer errors (category Dev): they report a malformed or incomplete HLC model (invalid
 # name/location/file, unbound reference, orphan or weak nodes), not a diagnostic the standard requires.
-# (CompFailedToBind, DV8514, is listed above.)
-LintInvalidName
-LintNullActual
-LintNullTypespec
-LintInvalidSelectPrefix
-LintInvalidSelectIndex
-LintGotOrphanNames
-LintGotOrphanNodes
-LintWeakRefNodes
+# (FailedToBind is listed above.)
+InvalidName
+NullActual
+NullTypespec
+InvalidSelectPrefix
+InvalidSelectIndex
+GotOrphanNames
+GotOrphanNodes
+WeakRefNodes
 
 # Checks that no test can reach (reviewed 2026-11-20; a test was written where one was possible, e.g.
-# PaMaxLengthIdentifier in Google/chapter-5/max_length_identifier).
+# MaxLengthIdentifier in Google/chapter-5/max_length_identifier).
 #
-# "Unescaped character in string" (PP5218): the lexer only forms a string token that ends at an
+# "Unescaped character in string": the lexer only forms a string token that ends at an
 # unescaped '"', so a string never holds one. The only legal SV form with an unescaped '"' inside is the
 # IEEE 1800-2023 Sec 5.9 triple-quoted string ("""a"b"""), which HLC does not lex yet (a syntax error).
 # Once triple-quoted strings are supported, this check would flag them wrongly and needs revisiting.
-PpUnescapedCharacterInString
-# "Cannot open file" (PP5201): raised only when an existing source cannot be read. A missing file or a
-# directory is stopped earlier by CmdVerilogFileDoesNotExist (CM5008); an unreadable file needs OS
+UnescapedCharacterInString
+# "Cannot open file": raised only when an existing source cannot be read. A missing file or a
+# directory is stopped earlier by VerilogFileDoesNotExist; an unreadable file needs OS
 # permission changes that a portable test cannot make.
-PpCannotOpenFile
-# "Cannot split file" (PA5501): raised only by AnalyzeFile (src/SourceCompile/AnalyzeFile.cpp), which
-# nothing calls.
-PaCannotSplitFile
-# "Cache capacity exceeded" (CM5029): the cache file format holds at most 0x0FFFFFFF (~268 million)
-# objects per file; a test would need a source of that size (see the comment in ParseCache::save).
-CmdCacheCapacityExceeded
+CannotOpenFile
+# "Cache capacity exceeded": the cache file format holds at most 0x0FFFFFFF (~268 million)
+# objects per file; a test would need a source of that size.
+CacheCapacityExceeded
 
 # Internal guards (reviewed 2026-11-20): raised only for an inconsistent HLC model or an internal
 # indexing error, never for any SystemVerilog input, and not seen in any golden log. They report HLC
-# defects, not a diagnostic the standard requires. (LintInvalidSelectName, LN7722, is produced in ~300
+# defects, not a diagnostic the standard requires. (InvalidSelectName is produced in ~300
 # logs and stays counted.)
 #
 # A function call whose callee carries a return typespec the Linter does not expect.
-LintUnexpectedTypespec
+UnexpectedTypespec
 # A call bound to a task where a function is required (model-shape check, off by default).
-LintInvalidActualType
+InvalidActualType
 # Part-select / indexed-select model fields missing or malformed (base, range, width).
-LintInvalidSelectBaseExpr
-LintInvalidSelectRange
-LintInvalidSelectWidthExpr
-# Phase2ModelBuilder could not find the model an earlier build stage should have created.
-PaInternalError
-# File/line location cache index out of range (ParseFile).
-PaInternalWarning
-# Object index out of range in FileContent.
-CompInternalErrorOutOfBound
+InvalidSelectBaseExpr
+InvalidSelectRange
+InvalidSelectWidthExpr
+# A model object an earlier stage should have created is missing.
+InternalError
+# File/line location index out of range.
+InternalWarning
+# Object index out of range.
+InternalErrorOutOfBound

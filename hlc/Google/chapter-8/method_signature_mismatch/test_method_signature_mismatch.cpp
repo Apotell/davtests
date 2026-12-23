@@ -35,22 +35,22 @@ class MethodSignatureMismatchTest : public Test {
 };
 
 TEST_F(MethodSignatureMismatchTest, ReportsOutOfBlockArgumentRenamed) {
-  EXPECT_NE(findEvent(EventType::CompExternPrototypeMismatch, "f", 28, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::ExternPrototypeMismatch, "f", 28, 1), nullptr)
       << "base::f names its second argument c; the prototype names it b";
 }
 
 TEST_F(MethodSignatureMismatchTest, ReportsOutOfBlockDirectionChanged) {
-  EXPECT_NE(findEvent(EventType::CompExternPrototypeMismatch, "t", 29, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::ExternPrototypeMismatch, "t", 29, 1), nullptr)
       << "base::t declares x output; the prototype declares it input";
 }
 
 TEST_F(MethodSignatureMismatchTest, ReportsOverrideWithExtraArgument) {
-  EXPECT_NE(findEvent(EventType::CompVirtualOverrideMismatch, "v2", 33, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::VirtualOverrideMismatch, "v2", 33, 11), nullptr)
       << "derived::v2 adds an argument to the virtual base::v2";
 }
 
 TEST_F(MethodSignatureMismatchTest, ReportsOverrideArgumentRenamed) {
-  EXPECT_NE(findEvent(EventType::CompVirtualOverrideMismatch, "v3", 34, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::VirtualOverrideMismatch, "v3", 34, 3), nullptr)
       << "derived::v3 names its argument z; the pure virtual base::v3 names it a";
 }
 

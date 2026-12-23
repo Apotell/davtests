@@ -170,7 +170,7 @@ TEST_F(PkgEnumTypeImportErrTest, UnqualifiedFalseBindsToPLiteral) {
 TEST_F(PkgEnumTypeImportErrTest, ReportsErrorOnLine40) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorOnLine(40)) << "26.3: FALSE is p's bool_t literal and cannot be assigned to a teeth_t";
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "myteeth", 40, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "myteeth", 40, 5), nullptr)
       << "6.19.4: a value of type bool_t assigned to the teeth_t variable myteeth needs a cast";
 }
 
@@ -182,9 +182,9 @@ TEST_F(PkgEnumTypeImportErrTest, CompilerReportsAnError) {
 
 TEST_F(PkgEnumTypeImportErrTest, OtherEnumVariableAndLiteralNeedACast) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "v", 52, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "v", 52, 5), nullptr)
       << "6.19.4: the e1_t variable a assigned to the e2_t variable v needs a cast";
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "v", 53, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "v", 53, 5), nullptr)
       << "6.19.4: the e1_t literal A assigned to the e2_t variable v needs a cast";
 }
 

@@ -168,7 +168,7 @@ TEST_F(NetLValueTest, TypedefSIsUnpackedStructWithIntMemberX) {
 // ---------------------------------------------------------------------------
 
 TEST_F(NetLValueTest, PackedDimensionOnUnpackedStructIsDiagnosed) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPackedArrayType, "s", 3, 4), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPackedArrayType, "s", 3, 4), nullptr)
       << "Sec 7.4.1: packed arrays can only be made of single-bit types, enums, packed arrays "
          "and packed structures; 'S[1:0]' with unpacked S must be an error";
 }

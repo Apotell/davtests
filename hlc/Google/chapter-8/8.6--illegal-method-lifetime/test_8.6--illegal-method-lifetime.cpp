@@ -55,14 +55,14 @@ class IllegalMethodLifetimeTest : public Test {
 };
 
 TEST_F(IllegalMethodLifetimeTest, StaticLifetimeOnClassMethodIsReported) {
-  EXPECT_NE(findEvent(EventType::CompIllegalMethodLifetime, "t2", 26, 10), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalMethodLifetime, "f", 27, 14), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalMethodLifetime, "t3", 28, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalMethodLifetime, "t2", 26, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalMethodLifetime, "f", 27, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalMethodLifetime, "t3", 28, 17), nullptr);
 }
 
 TEST_F(IllegalMethodLifetimeTest, StaticLifetimeOnOutOfBlockBodyIsReported) {
-  EXPECT_NE(findEvent(EventType::CompIllegalMethodLifetime, "t5", 35, 8), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalMethodLifetime, "g", 36, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalMethodLifetime, "t5", 35, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalMethodLifetime, "g", 36, 12), nullptr);
 }
 
 TEST_F(IllegalMethodLifetimeTest, IllegalMethodsKeepTheirStaticLifetime) {

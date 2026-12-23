@@ -215,7 +215,7 @@ TEST_F(ImplementsExtendsTest, CompilesWithoutErrors) {
 // Line 43: 'obj.method();' discards the value returned by base's method
 // (Sec 13.4.1: legal, "but shall issue a warning").
 TEST_F(ImplementsExtendsTest, ReportsUnusedReturnValueOfMethod) {
-  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "method", 43), nullptr)
+  EXPECT_NE(findEvent(EventType::UnusedReturnValue, "method", 43), nullptr)
       << "Sec 13.4.1: calling the nonvoid function 'method' as a statement shall issue a warning";
 }
 

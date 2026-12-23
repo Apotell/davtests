@@ -142,7 +142,7 @@
 //       to env's constructor) and 'run_test();' (a TaskCall bound to
 //       uvm_pkg's run_test)
 //   Diagnostics
-//     - no CompUndefinedVariable for any variable or formal the file
+//     - no UndefinedVariable for any variable or formal the file
 //       references
 //     - no fatal, syntax or error diagnostic points into this file
 //     - the whole compilation is legal: zero fatal, syntax and error
@@ -179,11 +179,11 @@
 // NoErrorIsReportedInThisFile and NoFatalSyntaxOrErrorDiagnostics assert
 // that this legal file compiles cleanly and are expected to fail. HLC
 // reports:
-//   - IllegalPropertyValue (2038) at line 21, column 18 (the '{' of
+//   - IllegalPropertyValue at line 21, column 18 (the '{' of
 //     'constraint c') and at line 35, column 28 (the '{' that opens the
 //     'with' block), although both constraint blocks are legal (18.5, 18.7)
 //     and the class constraint model is built correctly.
-//   - LN7705 "Null Actual" at lines 33, 42 and 53 (raise_objection,
+//   - NullActual at lines 33, 42 and 53 (raise_objection,
 //     drop_objection, run_test) -- a consequence of uvm_pkg not being
 //     compiled (see above).
 // With this .hlc: 0 syntax errors and 9 errors in total. Neither check is

@@ -32,9 +32,9 @@ class VpiPutp2Test : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiPutp2Test, ReportsUndefinedSystemTasks) {
   // line 7: x = $copy_test(1);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "copy_test", 7, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "copy_test", 7, 11), nullptr);
   // line 13: x = $copy_test(8);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "copy_test", 13, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "copy_test", 13, 11), nullptr);
 }
 
 }  // namespace hlc

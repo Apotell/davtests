@@ -34,7 +34,7 @@ class StrengthNoCommaErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(StrengthNoCommaErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 16), nullptr) << "at 'strong1'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 16), nullptr) << "at 'strong1'";
 }
 
 }  // namespace hlc

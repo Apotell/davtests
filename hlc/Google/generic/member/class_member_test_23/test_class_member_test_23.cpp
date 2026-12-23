@@ -36,9 +36,9 @@
 //     net anywhere, so it must be an error.
 //   - Each undeclared name is checked by an error-level diagnostic at its
 //     exact position; the exact event code is not assumed, except for "M",
-//     checked as HLC's CompUndefinedVariable.
+//     checked as HLC's UndefinedVariable.
 //
-// "M" (7:40) is reported as an error (CompUndefinedVariable).
+// "M" (7:40) is reported as an error (UndefinedVariable).
 //
 // Not checked:
 //   - Any diagnostic on "subr" itself (missing out-of-block body): Sec 8.24
@@ -183,7 +183,7 @@ TEST_F(ClassMemberTest23Test, FormalYIsUnpackedArrayOfFoo) {
 TEST_F(ClassMemberTest23Test, UndefinedPackageMypkgIsReported) {
   // Sec 26.3: "mypkg::foo" requires a package named "mypkg"; none exists.
   GTEST_SKIP() << "HLC reports the undeclared package reference 'mypkg::foo' (7:27 / 7:34) only as warnings "
-                  "(CompFailedToBind); per IEEE 1800-2023 Sec 26.3 it must be an error. Fix pending.";
+                  "(FailedToBind); per IEEE 1800-2023 Sec 26.3 it must be an error. Fix pending.";
   // "mypkg" starts at 7:27 and "foo" at 7:34; an error at either satisfies
   // the check.
   EXPECT_TRUE(hasErrorAt(7, 27) || hasErrorAt(7, 34))
@@ -193,7 +193,7 @@ TEST_F(ClassMemberTest23Test, UndefinedPackageMypkgIsReported) {
 TEST_F(ClassMemberTest23Test, UndefinedIdentifierMIsReported) {
   // Sec 6.3: data shall be declared before use; "M" in "[M]" names no
   // parameter, variable or net anywhere in the compilation unit.
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "M", 7, 40), nullptr) << "'M' is never declared";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "M", 7, 40), nullptr) << "'M' is never declared";
 }
 
 }  // namespace hlc

@@ -36,7 +36,7 @@ class DecayWithoutRiseFallErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(DecayWithoutRiseFallErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 11), nullptr) << "at ','";
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 11), nullptr) << "at ','";
 }
 
 }  // namespace hlc

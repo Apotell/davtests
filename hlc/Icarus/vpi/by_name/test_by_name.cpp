@@ -32,7 +32,7 @@ class VpiByNameTest : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiByNameTest, ReportsUndefinedSystemTasks) {
   // line 80: $test;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "test", 80, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "test", 80, 2), nullptr);
 }
 
 }  // namespace hlc

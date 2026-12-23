@@ -113,7 +113,7 @@ TEST_F(ParametrizedClassInvalidScopeResolutionTest, UnspecializedScopePrefixIsRe
                   "the class with its default parameter values; should report an illegal scope resolution "
                   "prefix, since outside its declaration a parameterized class has to be named as a "
                   "specialization ('par_cls#()::b'), per IEEE 1800-2023 Sec 8.25.1. Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "par_cls", 28, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalScopeResolutionPrefix, "par_cls", 28, 12), nullptr)
       << "'par_cls::b' uses the unspecialized parameterized class 'par_cls' as a scope prefix (Sec 8.25.1)";
 }
 

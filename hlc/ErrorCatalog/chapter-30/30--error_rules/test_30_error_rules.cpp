@@ -21,7 +21,7 @@
 // suite; see hlc/ErrorCatalog/chapter-3 for the rationale.
 //
 // Behaviour observed while writing this file (hlc.exe -d db over the fixture):
-// r1010_m compiles. The only diagnostic is a CP5810 note about q taking an
+// r1010_m compiles. The only diagnostic is a PortMissingType note about q taking an
 // implicit wire type, which is unrelated to the rule and not asserted. Row
 // 1013's r1013_m also compiles with no diagnostic naming the rule.
 
@@ -50,7 +50,7 @@ TEST_F(Chapter30ErrorRulesTest, Row1010_InternalNetAsModulePathSourceIsRejected)
   // declared, so the check has to look at the port list rather than at the
   // specify block alone; the legal form of this design would name a directly
   // in the path.
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecifyPath, "internal", 15, 6), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSpecifyPath, "internal", 15, 6), nullptr)
       << "a module path source must be an input or inout port net (IEEE 1800-2023 30.4.1)";
 }
 
@@ -62,7 +62,7 @@ TEST_F(Chapter30ErrorRulesTest, Row1013_OutputPortIsNotALegalStateDependentPathC
   // only module input/inout ports (or their selects), locally defined
   // variables/nets (or their selects), and compile-time constants; 'ctrl' on
   // line 27 is an output port and is not a legal operand here.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r1013_m", 27, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r1013_m", 27, 15), nullptr)
       << "an output port cannot be a state-dependent path condition operand (IEEE 1800-2023 30.4.4.1)";
 }
 

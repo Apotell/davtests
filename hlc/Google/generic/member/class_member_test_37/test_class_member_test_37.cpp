@@ -40,7 +40,7 @@
 //     not assumed.
 //
 // Confirmed by running this test (not from the .log): "cmd_array_if" gets
-// only a warning (CompFailedToBind) at 8:5 and no error, so that check is
+// only a warning (FailedToBind) at 8:5 and no error, so that check is
 // GTEST_SKIP until HLC is fixed.
 //
 // Not checked:
@@ -141,7 +141,7 @@ TEST_F(ClassMemberTest37Test, UndefinedInterfaceCmdArrayIfIsReported) {
 }
 
 TEST_F(ClassMemberTest37Test, UndefinedInterfaceEvent) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "cmd_array_if", 8, 5), nullptr) << "Sec 25.9: cmd_array_if is not a declared interface";
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, "cmd_array_if", 8, 5), nullptr) << "Sec 25.9: cmd_array_if is not a declared interface";
 }
 
 }  // namespace hlc

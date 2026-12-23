@@ -81,7 +81,7 @@ class InvalidInterfaceInstantiationTest : public Test {
 };
 
 TEST_F(InvalidInterfaceInstantiationTest, ReportsConstructionOfInterfaceClass) {
-  EXPECT_NE(findEvent(EventType::CompIllegalConstruction, "ihello", 25, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstruction, "ihello", 25, 9), nullptr)
       << "Sec 8.26.5: 'obj = new;' constructs the interface class ihello";
 }
 

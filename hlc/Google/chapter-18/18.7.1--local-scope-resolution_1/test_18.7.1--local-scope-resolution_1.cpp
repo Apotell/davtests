@@ -175,7 +175,7 @@
 //       to env's constructor) and 'run_test();' (a TaskCall bound to
 //       uvm_pkg's run_test)
 //   Diagnostics
-//     - no CompUndefinedVariable for any variable or formal the file
+//     - no UndefinedVariable for any variable or formal the file
 //       references
 //     - no fatal, syntax or error diagnostic points into this file
 //     - the whole compilation is legal: zero fatal, syntax and error
@@ -201,7 +201,7 @@
 // skipped or relaxed.
 //
 // KNOWN FAILURE (HLC cannot parse 'local::' in an inline constraint), not a
-// defect in this test: HLC reports PaSyntaxError (5508) three times on
+// defect in this test: HLC reports ParseError three times on
 // line 24 -- at column 49 (the 'x' after 'local::') and column 51 (the ';'
 // that ends the constraint item) -- although 'local::x' is legal in a
 // randomize() with block (18.7.1; A.8.3 primary ::= ... [ local:: ]
@@ -217,10 +217,10 @@
 // NoErrorIsReportedInThisFile and NoFatalSyntaxOrErrorDiagnostics assert
 // that this legal file compiles cleanly and are expected to fail. Besides
 // the three syntax errors above, HLC reports:
-//   - IllegalPropertyValue (2038) at line 24, column 30 -- the '{'
+//   - IllegalPropertyValue at line 24, column 30 -- the '{'
 //     that opens the 'with' block, the same false error HLC raises on the
 //     '{' of class constraint blocks in the 18.6.x fixtures.
-//   - LN7705 "Null Actual" at lines 37, 47 and 58 (raise_objection,
+//   - NullActual at lines 37, 47 and 58 (raise_objection,
 //     drop_objection, run_test) -- a consequence of uvm_pkg not being
 //     compiled (see above).
 // With this .hlc: 3 syntax errors and 8 errors. Neither check is skipped or
@@ -1283,7 +1283,7 @@ TEST_F(LocalScopeResolution1Test, NoFatalSyntaxOrErrorDiagnostics) {
 // be legal, // but shall issue a warning." The statement "F(obj, x);" calls a function returning
 // int and discards the value.
 TEST_F(LocalScopeResolution1Test, ReportsTheDiscardedReturnValue) {
-  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "F", 40, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::UnusedReturnValue, "F", 40, 7), nullptr);
 }
 
 }  // namespace hlc

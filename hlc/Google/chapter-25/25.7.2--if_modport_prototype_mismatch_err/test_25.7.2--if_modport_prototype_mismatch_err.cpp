@@ -36,7 +36,7 @@ class IfModportPrototypeMismatchErrTest : public Test {
 
 TEST_F(IfModportPrototypeMismatchErrTest, ReportsPrototypeMismatch) {
   // Line 25: the prototype "task initiatorRead(...)" starts at column 29.
-  EXPECT_NE(findEvent(EventType::CompModportPrototypeMismatch, "initiatorRead", 25, 29), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportPrototypeMismatch, "initiatorRead", 25, 29), nullptr);
 }
 
 TEST_F(IfModportPrototypeMismatchErrTest, CompilerReportsAnError) {

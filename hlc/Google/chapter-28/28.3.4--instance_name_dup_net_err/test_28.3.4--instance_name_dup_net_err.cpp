@@ -143,7 +143,7 @@ TEST_F(InstanceNameDupNetErrTest, LegalLinesAreModeled) {
 
 // the instance name g is already the name of a net in the module name space of top.
 TEST_F(InstanceNameDupNetErrTest, GateNameOfNetIsDuplicate) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "g", 26, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "g", 26, 8), nullptr);
 }
 
 }  // namespace hlc

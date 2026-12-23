@@ -38,7 +38,7 @@
 //
 //   LegalLinesAreAccepted            no fatal, syntax or error diagnostic on
 //                                    line 19
-//   IllegalCodeIsAnError             CompNotAConstantExpression on line 21
+//   IllegalCodeIsAnError             NotAConstantExpression on line 21
 //                                    -- HLC's event for a non-constant
 //                                    expression where a constant is required
 //   NoErrorAfterTheIllegalCode       none on line 22 or later
@@ -113,7 +113,7 @@ TEST_F(DefaultValueNotConstantIllegalTest, LegalLinesAreAccepted) {
 
 // "These default values shall be constant expressions" (23.2.2.4); g is a variable, not a constant (11.2.1).
 TEST_F(DefaultValueNotConstantIllegalTest, IllegalCodeIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, kIllegalFirstLine), nullptr)
+  EXPECT_NE(findEvent(EventType::NotAConstantExpression, kIllegalFirstLine), nullptr)
       << "errors reported on line 21:" << errorsOnLines(kIllegalFirstLine, kIllegalLastLine);
 }
 
@@ -121,7 +121,7 @@ TEST_F(DefaultValueNotConstantIllegalTest, NoErrorAfterTheIllegalCode) {
   EXPECT_EQ(errorsOnLines(kFirstLineAfter, std::numeric_limits<uint32_t>::max()), "");
 }
 TEST_F(DefaultValueNotConstantIllegalTest, NonConstantDefaultIsReportedAtTheName) {
-  EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, "g", 21, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::NotAConstantExpression, "g", 21, 32), nullptr)
       << "IEEE 1800-2023 23.2.2.4: a port default shall be a constant expression";
 }
 

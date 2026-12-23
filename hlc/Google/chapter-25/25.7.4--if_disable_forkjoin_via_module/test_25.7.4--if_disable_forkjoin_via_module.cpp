@@ -65,7 +65,7 @@ TEST_F(IfDisableForkjoinViaModuleTest, DisableTargetsModuleTask) {
 
 // The file is legal SystemVerilog, so compilation must not report any error.
 TEST_F(IfDisableForkjoinViaModuleTest, CompilesWithoutErrors) {
-  GTEST_SKIP() << "HLC reports 'Model property ... has an invalid value' errors (DL2516) for the legal "
+  GTEST_SKIP() << "HLC reports 'Model property ... has an invalid value' errors for the legal "
                   "'disable mem1.a.Read;' (line 37); IEEE 1800-2023 Sec 25.7.4 allows it. Fix pending.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_EQ(m_session->getEventListener()->getStats().m_errors, 0);

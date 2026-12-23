@@ -55,7 +55,7 @@
 //   which a task is exported. No interface (and no interface port) named
 //   intf is declared anywhere in the compiled sources, so 'intf' cannot be
 //   resolved and the compiler must report it. HLC's dedicated code is
-//   CompUndefinedInterface (5809, 'Undefined interface "intf"').
+//   UndefinedInterface (5809, 'Undefined interface "intf"').
 //
 // KNOWN FAILURE (undeclared interface prefix not reported), not a defect in
 // this test: HLC 577 builds task1 with an 'intf' prefix that is bound to
@@ -69,7 +69,7 @@
 // UVM source file, and passes -nobuiltin, so nothing else is compiled.
 //
 // What is checked
-//   - No fatal and no syntax diagnostic; CompUndefinedInterface is reported
+//   - No fatal and no syntax diagnostic; UndefinedInterface is reported
 //     for intf.
 //   - Exactly one SourceFile for the .sv, with no includes, directives,
 //     macro definitions or macro instances.
@@ -279,7 +279,7 @@ TEST_F(ClassMemberTest1Test, UndefinedInterfaceIntfIsReported) {
   const EventListener *const eventListener = m_session->getEventListener();
   ASSERT_NE(eventListener, nullptr);
 
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "intf"), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, "intf"), nullptr)
       << "25.7.4: no interface named intf is declared;" << describeEvents(eventListener, EventSeverity::Error);
 }
 
@@ -409,7 +409,7 @@ TEST_F(ClassMemberTest1Test, NoOtherCompilationUnitDeclarations) {
   EXPECT_EQ(countFromSourceFile(m_unit->getTypedefs()), 0u);
 }
 TEST_F(ClassMemberTest1Test, UndeclaredPrefixIsReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedClass, "intf", 7, 8), nullptr) << "Sec 13.5/8.24: intf names no declaration";
+  EXPECT_NE(findEvent(EventType::UndefinedClass, "intf", 7, 8), nullptr) << "Sec 13.5/8.24: intf names no declaration";
 }
 
 }  // namespace hlc

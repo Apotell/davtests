@@ -31,15 +31,15 @@ class ReservedMacroNameTest : public Test {
 };
 
 TEST_F(ReservedMacroNameTest, ReportsTimescaleAsMacroName) {
-  EXPECT_NE(findEvent(EventType::PpMacroNameReserved, "timescale", 20, 9), nullptr) << "`define timescale";
+  EXPECT_NE(findEvent(EventType::MacroNameReserved, "timescale", 20, 9), nullptr) << "`define timescale";
 }
 
 TEST_F(ReservedMacroNameTest, ReportsLineAsMacroName) {
-  EXPECT_NE(findEvent(EventType::PpMacroNameReserved, "__LINE__", 21, 9), nullptr) << "`define __LINE__";
+  EXPECT_NE(findEvent(EventType::MacroNameReserved, "__LINE__", 21, 9), nullptr) << "`define __LINE__";
 }
 
 TEST_F(ReservedMacroNameTest, ReportsIncludeAsMacroName) {
-  EXPECT_NE(findEvent(EventType::PpMacroNameReserved, "include", 22, 9), nullptr) << "`define include";
+  EXPECT_NE(findEvent(EventType::MacroNameReserved, "include", 22, 9), nullptr) << "`define include";
 }
 
 }  // namespace hlc

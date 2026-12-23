@@ -42,7 +42,7 @@
 //     pulled in via the "-y lib" library search
 //   - module "AND" is empty (no ports, no nets/variables, no processes),
 //     matching "module AND(); endmodule" in lib/AND.v
-//   - no CompFailedToBind error is reported for "AND" (i.e. the library
+//   - no FailedToBind error is reported for "AND" (i.e. the library
 //     search actually resolved the reference)
 
 #include <hlc/Common/ISession.h>

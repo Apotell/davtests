@@ -298,13 +298,13 @@ TEST_F(NegIntTest, UnelaboratedModelReportsEveryGenerateBranch) {
   // is not elaborated holds every branch, so each one's names are looked up and reported. In an
   // elaborated design only the selected branch is instantiated, and these reports are not expected.
   if (!m_design->getElaborated()) {
-    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "in_tmp", 3, 16), nullptr)
+    EXPECT_NE(findEvent(EventType::UndefinedVariable, "in_tmp", 3, 16), nullptr)
         << "every generate branch is compiled when the design is not elaborated";
-    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "FLIP", 3, 28), nullptr)
+    EXPECT_NE(findEvent(EventType::UndefinedVariable, "FLIP", 3, 28), nullptr)
         << "every generate branch is compiled when the design is not elaborated";
-    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "in_i", 3, 35), nullptr)
+    EXPECT_NE(findEvent(EventType::UndefinedVariable, "in_i", 3, 35), nullptr)
         << "every generate branch is compiled when the design is not elaborated";
-    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "in_i", 3, 53), nullptr)
+    EXPECT_NE(findEvent(EventType::UndefinedVariable, "in_i", 3, 53), nullptr)
         << "every generate branch is compiled when the design is not elaborated";
   }
 }

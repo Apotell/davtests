@@ -107,9 +107,9 @@ TEST_F(ReachabilityTest, NestedModulesAreNotTopLevel) {
 }
 
 TEST_F(ReachabilityTest, TopLevelsAreReported) {
-  EXPECT_NE(findEvent(EventType::ElabTopLevelModule, "top"), nullptr);
-  EXPECT_NE(findEvent(EventType::ElabTopLevelModule, "prog"), nullptr);
-  EXPECT_NE(findEvent(EventType::ElabMultipleTopLevelModules), nullptr);
+  EXPECT_NE(findEvent(EventType::TopLevelModule, "top"), nullptr);
+  EXPECT_NE(findEvent(EventType::TopLevelModule, "prog"), nullptr);
+  EXPECT_NE(findEvent(EventType::MultipleTopLevelModules), nullptr);
 }
 
 // ---- Instantiated modules ----
@@ -229,10 +229,10 @@ TEST_F(ReachabilityTest, ItemOfAReachableModuleIsReachable) {
 }
 
 TEST_F(ReachabilityTest, ProgramReportsObsoleteUsage) {
-  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
   // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "prog", 107, 9), nullptr)
-      << "CompProgramObsoleteUsage for 'prog' at 107:9 not found";
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "prog", 107, 9), nullptr)
+      << "ProgramObsoleteUsage for 'prog' at 107:9 not found";
 }
 
 }  // namespace hlc

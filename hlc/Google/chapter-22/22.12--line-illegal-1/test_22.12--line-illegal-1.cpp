@@ -62,7 +62,7 @@
 //   diagnostic cannot stand in for the error that line 17 requires.
 //
 // Every assertion follows from the LRM, except NoCascadeErrors, which is
-// labelled as HLC error recovery. PpIllegalDirectiveInDesignElement is
+// labelled as HLC error recovery. IllegalDirectiveInDesignElement is
 // HLC's code for a directive placed inside a design element.
 //
 // WHAT IS CHECKED (one fact per test)
@@ -352,7 +352,7 @@ TEST_F(LineIllegal1Test, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getTypedefs()), 0u);
 }
 TEST_F(LineIllegal1Test, IllegalLevelValueIsReportedAtTheLevel) {
-  EXPECT_NE(findEvent(EventType::PpIllegalTickLineValue, "3", 17, 20), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTickLineValue, "3", 17, 20), nullptr)
       << "IEEE 1800-2023 22.12: the `line level shall be 0, 1 or 2";
 }
 

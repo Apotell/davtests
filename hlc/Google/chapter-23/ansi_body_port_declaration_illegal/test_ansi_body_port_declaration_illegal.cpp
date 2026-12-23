@@ -36,7 +36,7 @@
 //
 //   LegalLinesAreAccepted            no fatal, syntax or error event on
 //                                    line 20
-//   IllegalCodeIsAnError             PaSyntaxError at 21:2, the keyword input
+//   IllegalCodeIsAnError             ParseError at 21:2, the keyword input
 //                                    of the port declaration "input b" in the
 //                                    ANSI body
 //   NoErrorAfterTheIllegalCode       none on line 22 or later
@@ -113,7 +113,7 @@ TEST_F(AnsiBodyPortDeclarationIllegalTest, LegalLinesAreAccepted) {
 // An ANSI module body holds only non_port_module_items (Syntax 23-1), so "input b;" is a syntax error, reported
 // at the keyword input (21:2; a syntax error's column counts from 0).
 TEST_F(AnsiBodyPortDeclarationIllegalTest, IllegalCodeIsAnError) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, kIllegalFirstLine, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, kIllegalFirstLine, 2), nullptr)
       << "errors reported on line 21:" << eventsOnLines(kIllegalFirstLine, kIllegalLastLine);
 }
 

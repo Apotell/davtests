@@ -57,13 +57,13 @@
 //   - 25.5: MyInterface has modport MyModPort with "output my_logic"; mem_if
 //     has modports "system" (input clk) and "memory" (output clk). The names
 //     used are declared by the same interface (my_logic as a variable, clk
-//     as an interface port), so no CompModportUndefinedPort is raised.
+//     as an interface port), so no ModportUndefinedPort is raised.
 //   - 23.2.2 (ansi_port_declaration ::= [ interface_port_header ]
 //     port_identifier { unpacked_dimension }) and 37.14 detail 1:
 //       * "Intf.modport name" ports have vpiPortType vpiModportPort;
 //         "Intf name" ports have vpiPortType vpiInterfacePort.
 //       * the modport identifier ("MyModPort", "system") resolves -- no
-//         CompFailedToBind for it.
+//         FailedToBind for it.
 //       * interface_port_header has no port_direction; see 23.2.2.2 and
 //         A.1.3. Not asserted here.
 //       * an interface port with an unpacked dimension [1:0] is an array of

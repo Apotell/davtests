@@ -23,8 +23,8 @@
 //   endclass
 //
 // The source declares no interface time_if and no property name, so it shall be rejected:
-// - CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
-// - CompUndefinedMember: this.name shall name a property or method of the class (Sec 8.11); the argument
+// - UndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
+// - UndefinedMember: this.name shall name a property or method of the class (Sec 8.11); the argument
 //   name is not a member.
 //
 // Source: tests/Google/generic/member/class_member_test_42.sv
@@ -62,15 +62,15 @@ class ClassMemberTest42Test : public Test {
   }
 };
 
-TEST_F(ClassMemberTest42Test, ReportsCompUndefinedInterface) {
+TEST_F(ClassMemberTest42Test, ReportsUndefinedInterface) {
   // line 7: function new (string name, virtual time_if vif);
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("time_if"), 7, 36), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("time_if"), 7, 36), nullptr)
       << "time_if at line 7";
 }
 
-TEST_F(ClassMemberTest42Test, ReportsCompUndefinedMember) {
+TEST_F(ClassMemberTest42Test, ReportsUndefinedMember) {
   // line 8: this.name = name;
-  EXPECT_NE(findEvent(EventType::CompUndefinedMember, std::string_view("name"), 8, 8), nullptr) << "name at line 8";
+  EXPECT_NE(findEvent(EventType::UndefinedMember, std::string_view("name"), 8, 8), nullptr) << "name at line 8";
 }
 
 TEST_F(ClassMemberTest42Test, ConstructorDeclaresItsArguments) {

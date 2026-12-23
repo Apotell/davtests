@@ -135,7 +135,7 @@ TEST_F(AbstractClassInstTest, TestObjIsAbstractClassHandle) {
 }
 
 TEST_F(AbstractClassInstTest, ConstructingAbstractClassIsReported) {
-  EXPECT_NE(findEvent(EventType::CompIllegalConstruction, "base_cls", 32, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstruction, "base_cls", 32, 14), nullptr)
       << "'test_obj = new;' constructs the virtual class base_cls (Sec 8.21: an abstract class shall "
          "not be constructed directly)";
 }

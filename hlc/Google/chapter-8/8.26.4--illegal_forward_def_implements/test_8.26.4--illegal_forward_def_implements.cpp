@@ -94,17 +94,17 @@ class IllegalForwardDefImplementsTest : public Test {
 TEST_F(IllegalForwardDefImplementsTest, ReportsImplementingForwardTypedef) {
   // IEEE 1800-2023 Sec 8.26.4: "A class shall not implement a forward typedef for an interface class." ihello
   // is defined only after Hello.
-  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "ihello", 20, 25), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInheritance, "ihello", 20, 25), nullptr)
       << "Sec 8.26.4: 'class Hello implements ihello;' implements a forward typedef of an interface class";
 }
 
 TEST_F(IllegalForwardDefImplementsTest, ReportsScopeResolutionOnIncompleteInterfaceClass) {
-  EXPECT_NE(findEvent(EventType::CompIllegalScopeResolutionPrefix, "ihello", 21, 31), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalScopeResolutionPrefix, "ihello", 21, 31), nullptr)
       << "Sec 6.18: 'ihello::int_t' as an argument type, before interface class ihello is defined";
 }
 
 TEST_F(IllegalForwardDefImplementsTest, ReportsMissingArgumentForHello) {
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "val", 35, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingArgument, "val", 35, 3), nullptr)
       << "Sec 13.5.3: 'obj.hello()' omits val, which has no default value";
 }
 

@@ -15,7 +15,7 @@
 */
 
 // Validates that the C-like flat struct-array initializer (ms_t ms[1:0] = '{0,0,1,1})
-// is reported as CompAssignmentPatternShapeMismatch (IEEE 1800-2023 Sec 5.10, 10.9.1) and
+// is reported as AssignmentPatternShapeMismatch (IEEE 1800-2023 Sec 5.10, 10.9.1) and
 // produces a flat assign-pattern with 4 raw Constants rather than 2 nested patterns.
 // `ms_t ms[1:0]` has no net-type keyword, so per IEEE 1800-2023 Sec 6.7/6.8 it
 // is a variable_declaration, not a net_declaration.
@@ -196,7 +196,7 @@ TEST_F(StructuredArraysIllegal, OperandsAreAllConstants) {
 // element, and the braces shall match the array dimensions." `ms[1:0]` has 2 struct elements but the
 // flat pattern '{0, 0, 1, 1} supplies 4 items with no braces per element.
 TEST_F(StructuredArraysIllegal, FlatInitializerOfStructArrayIsReported) {
-  ASSERT_NE(findEvent(EventType::CompAssignmentPatternShapeMismatch, "ms", 24, 8), nullptr)
+  ASSERT_NE(findEvent(EventType::AssignmentPatternShapeMismatch, "ms", 24, 8), nullptr)
       << "Sec 5.10/10.9.1: flat '{0, 0, 1, 1} for ms_t ms[1:0] must be reported";
 }
 

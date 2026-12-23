@@ -28,8 +28,8 @@
 //
 // The source shall be rejected:
 // - UnsupportedTypespec: a type name shall resolve to a declared type (Sec 6.18, Sec 26.3). there is no package apkg.
-// - CompUndefinedMember: this.foo shall name a member of the class (Sec 8.11); myclass declares none.
-// - CompUndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
+// - UndefinedMember: this.foo shall name a member of the class (Sec 8.11); myclass declares none.
+// - UndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
 // implicit net is never created for these uses (Sec 6.10). y and z are such names.
 // - super refers to the base class (Sec 8.15); myclass extends nothing, so super.bar names nothing.
 //
@@ -72,18 +72,18 @@ TEST_F(ClassMemberTest52Test, ReportsUnsupportedTypespec) {
       << "apkg::num_t at line 7";
 }
 
-TEST_F(ClassMemberTest52Test, ReportsCompUndefinedMember) {
+TEST_F(ClassMemberTest52Test, ReportsUndefinedMember) {
   // line 8: foreach (this.foo[i]) begin
-  EXPECT_NE(findEvent(EventType::CompUndefinedMember, std::string_view("foo"), 8, 17), nullptr) << "foo at line 8";
+  EXPECT_NE(findEvent(EventType::UndefinedMember, std::string_view("foo"), 8, 17), nullptr) << "foo at line 8";
 }
 
-TEST_F(ClassMemberTest52Test, ReportsCompUndefinedVariable) {
+TEST_F(ClassMemberTest52Test, ReportsUndefinedVariable) {
   // line 9: y = {y, this.foo[i]};
   // line 10: z = {z, super.bar[i]};
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("y"), 9, 5), nullptr) << "y at line 9";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("y"), 9, 10), nullptr) << "y at line 9";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("z"), 10, 5), nullptr) << "z at line 10";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("z"), 10, 10), nullptr) << "z at line 10";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("y"), 9, 5), nullptr) << "y at line 9";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("y"), 9, 10), nullptr) << "y at line 9";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("z"), 10, 5), nullptr) << "z at line 10";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("z"), 10, 10), nullptr) << "z at line 10";
 }
 
 TEST_F(ClassMemberTest52Test, ReportsSuperInClassWithoutBase) {
@@ -91,7 +91,7 @@ TEST_F(ClassMemberTest52Test, ReportsSuperInClassWithoutBase) {
                   "(IEEE 1800-2023 Sec 8.15), so the reference names nothing. Fix pending.";
 
   // line 10: z = {z, super.bar[i]};
-  EXPECT_NE(findEvent(EventType::CompUndefinedMember, std::string_view("bar"), 10, 19), nullptr) << "bar at line 10";
+  EXPECT_NE(findEvent(EventType::UndefinedMember, std::string_view("bar"), 10, 19), nullptr) << "bar at line 10";
 }
 
 TEST_F(ClassMemberTest52Test, MethodLoopsWithIndexI) {

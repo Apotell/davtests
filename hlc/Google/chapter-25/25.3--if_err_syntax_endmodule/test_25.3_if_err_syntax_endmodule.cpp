@@ -95,7 +95,7 @@ class IfErrSyntaxEndmoduleTest : public Test {
 // ERR1: interface bus_if; ... endmodule
 // Syntax 25-1: an interface_declaration ends with endinterface, not endmodule.
 TEST_F(IfErrSyntaxEndmoduleTest, SyntaxErrorIsReported) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 30, 0), nullptr) << "endmodule cannot close interface bus_if";
+  EXPECT_NE(findEvent(EventType::ParseError, 30, 0), nullptr) << "endmodule cannot close interface bus_if";
 }
 
 }  // namespace hlc

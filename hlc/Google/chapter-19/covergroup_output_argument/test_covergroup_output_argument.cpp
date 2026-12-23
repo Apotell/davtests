@@ -31,7 +31,7 @@ class CovergroupOutputArgumentTest : public Test {
 };
 
 TEST_F(CovergroupOutputArgumentTest, ReportsOutputCovergroupArgument) {
-  EXPECT_NE(findEvent(EventType::CompIllegalQualifier, "x", 20, 28), nullptr) << "covergroup output x";
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, "x", 20, 28), nullptr) << "covergroup output x";
 }
 
 }  // namespace hlc

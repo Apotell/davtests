@@ -75,7 +75,7 @@ TEST_F(ImplicitExternalConstraint1Test, PrototypeWithoutBlock) {
 }
 
 TEST_F(ImplicitExternalConstraint1Test, MissingExternalBlockReported) {
-  EXPECT_NE(findEvent(EventType::CompImplicitEmptyConstraint, "c", 18, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitEmptyConstraint, "c", 18, 5), nullptr);
 }
 
 }  // namespace hlc

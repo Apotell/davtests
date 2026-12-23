@@ -131,9 +131,9 @@
 //   - TopCallsRunTest: "run_test()" is not a TaskCall (the .hlc does not
 //     compile 1800.2-2017-1.0/src/uvm_pkg.sv).
 //   - CompilerReportsZeroErrors: HLC reports 2 errors:
-//     [ERR:CP5824] line 23 ("class b extends a;"): Multiply defined typedef
+//     MultiplyDefinedTypedef line 23 ("class b extends a;"): Multiply defined typedef
 //     "a" -- class a is defined only once; and
-//     [ERR:DL2516] line 26 ("constraint c { aObj.v < v; }"):
+//     IllegalPropertyValue line 26 ("constraint c { aObj.v < v; }"):
 //     'vpiConstraintItem' property value has invalid objects -- the HLDB
 //     checker rejects the plain expression "aObj.v < v" as a constraint
 //     item.

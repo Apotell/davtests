@@ -477,15 +477,15 @@ TEST_F(ParamOverload3Test, ReportsDiagnosticsRequiredByStandard) {
       << "Sec 6.18: the type name must be declared";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "fpnew_pkg::fpu_features_t", 45, 14), nullptr)
       << "Sec 6.18: the type name must be declared";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "NUM_OPERANDS", 53, 37), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "NUM_OPERANDS", 53, 37), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "is_boxed", 54, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "is_boxed", 54, 16), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "vectorial_op_i", 54, 38), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "vectorial_op_i", 54, 38), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "operands_i", 55, 38), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "operands_i", 55, 38), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "is_boxed", 59, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "is_boxed", 59, 14), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
 }
 

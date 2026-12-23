@@ -174,13 +174,13 @@ construct into its own `.sv` file and assert the diagnostic, like the sibling
 
 ### 3.8 Parser / preprocessor gap (5)
 
-- `input` direction keyword in sequence formals rejected (PA0207;
+- `input` direction keyword in sequence formals rejected (ParseError;
   `sequence21`, `sequence22`).
 - Escaped identifier as DPI linkage name not parsed (`35--error_rules` Row1108).
 - Keyed assignment pattern on an LHS is a syntax error instead of the semantic
   error the standard requires (`10--error_rules` Row306).
 - Directive generated from a macro argument is looked up as a macro name
-  (`PreProcMacro`, PP0102).
+  (`PreProcMacro`, UnknownMacro).
 
 ### 3.9 False-positive diagnostic (4)
 

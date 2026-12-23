@@ -153,9 +153,9 @@ TEST_F(SoftConstraintPriorities2Test, CompilerReportsNoErrors) {
 
 // Check 1 (specific): prototype + out-of-body block is not a redefinition and is not empty.
 TEST_F(SoftConstraintPriorities2Test, NoMultiplyDefinedOrEmptyErrorForC3) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedConstraint, "c3"), nullptr)
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedConstraint, "c3"), nullptr)
       << "'constraint c3;' and 'constraint a2::c3 {...}' are one constraint, not two";
-  EXPECT_EQ(findEvent(EventType::CompImplicitEmptyConstraint, "c3"), nullptr)
+  EXPECT_EQ(findEvent(EventType::ImplicitEmptyConstraint, "c3"), nullptr)
       << "prototype c3 has an out-of-body block, so it is not an empty constraint";
 }
 

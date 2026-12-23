@@ -200,14 +200,14 @@ TEST_F(RtranVectorErrTest, SwitchesAreModeled) {
 
 // rtran r1 is connected to whole vector nets.
 TEST_F(RtranVectorErrTest, ErrorOnLine1) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "p", 27, 12), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "q", 27, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "p", 27, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "q", 27, 15), nullptr);
 }
 
 // rtranif1 r2 is connected to part-selects.
 TEST_F(RtranVectorErrTest, ErrorOnLine2) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "p", 28, 15), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "q", 28, 23), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "p", 28, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "q", 28, 23), nullptr);
 }
 
 }  // namespace hlc

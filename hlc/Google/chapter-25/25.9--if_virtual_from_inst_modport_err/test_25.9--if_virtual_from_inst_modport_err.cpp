@@ -62,7 +62,7 @@ TEST_F(IfVirtualFromInstModportErrTest, CompilerReportsAnError) {
 // IEEE 1800-2023 Sec 25.9: a selected modport cannot be assigned to a virtual interface declared
 // without that modport; "v = p.phy" is reported on p.phy.
 TEST_F(IfVirtualFromInstModportErrTest, ModportToPlainVirtualInterfaceIsReported) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "p.phy", 32, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "p.phy", 32, 15), nullptr);
 }
 
 }  // namespace hlc

@@ -32,8 +32,8 @@ class EncodingUtf16SourceTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(EncodingUtf16SourceTest, ReportsPpCannotReadFileContent) {
-  EXPECT_NE(findEvent(EventType::PpCannotReadFileContent, 1, 1), nullptr)
+TEST_F(EncodingUtf16SourceTest, ReportsCannotReadFileContent) {
+  EXPECT_NE(findEvent(EventType::CannotReadFileContent, 1, 1), nullptr)
       << "a UTF-16 source file cannot be read: only UTF-8 is supported";
 }
 

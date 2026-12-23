@@ -46,10 +46,10 @@
 //
 // WHAT IS CHECKED
 //
-//   SelectPrefixUndeclared         CompUndeclaredPort for b (22:12)
-//   ConcatenationPartUndeclared    CompUndeclaredPort for c (25:16)
-//   ExplicitPortPartUndeclared     CompUndeclaredPort for f (29:20)
-//   SelectIndexNameUndefined       CompUndefinedVariable for N (35:14): a name in a select is a use, not
+//   SelectPrefixUndeclared         UndeclaredPort for b (22:12)
+//   ConcatenationPartUndeclared    UndeclaredPort for c (25:16)
+//   ExplicitPortPartUndeclared     UndeclaredPort for f (29:20)
+//   SelectIndexNameUndefined       UndefinedVariable for N (35:14): a name in a select is a use, not
 //                                  a port_identifier, so an undeclared one is an undefined name (23.9)
 //
 // WHAT IS NOT CHECKED
@@ -68,19 +68,19 @@ class NonAnsiUndeclaredPortExpressionTest : public Test {
 };
 
 TEST_F(NonAnsiUndeclaredPortExpressionTest, SelectPrefixUndeclared) {
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "b", 22, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "b", 22, 12), nullptr);
 }
 
 TEST_F(NonAnsiUndeclaredPortExpressionTest, ConcatenationPartUndeclared) {
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "c", 25, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "c", 25, 16), nullptr);
 }
 
 TEST_F(NonAnsiUndeclaredPortExpressionTest, ExplicitPortPartUndeclared) {
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "f", 29, 20), nullptr);
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "f", 29, 20), nullptr);
 }
 
 TEST_F(NonAnsiUndeclaredPortExpressionTest, SelectIndexNameUndefined) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 35, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "N", 35, 14), nullptr);
 }
 
 }  // namespace hlc

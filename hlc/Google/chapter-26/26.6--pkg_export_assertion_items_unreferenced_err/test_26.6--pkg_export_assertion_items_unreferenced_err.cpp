@@ -67,7 +67,7 @@ TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsPropertyUndefined) {
 }
 
 TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsSequenceUndefined) {
-  const hldb::Event *const event = findEvent(EventType::CompUndefinedSequence, "sq");
+  const hldb::Event *const event = findEvent(EventType::UndefinedSequence, "sq");
   ASSERT_NE(event, nullptr) << "26.6: sq was never imported into p2, so it is not exported";
   ASSERT_FALSE(event->getArguments().empty());
   EXPECT_EQ(event->getArguments().front().m_line, 45u);
@@ -75,7 +75,7 @@ TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsSequenceUndefined) {
 
 TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsLetUndefined) {
   // m is instantiated nowhere, so le cannot be found further up the hierarchy either (23.8).
-  const hldb::Event *const event = findEvent(EventType::CompUndefinedLet, "le");
+  const hldb::Event *const event = findEvent(EventType::UndefinedLet, "le");
   ASSERT_NE(event, nullptr) << "26.6: le was never imported into p2, so it is not exported";
   ASSERT_FALSE(event->getArguments().empty());
   EXPECT_EQ(event->getArguments().front().m_line, 46u);
@@ -94,7 +94,7 @@ TEST_F(PkgExportAssertionItemsUnreferencedErrTest, LetCallKeepsItsNameAndNamesNo
 }
 
 TEST_F(PkgExportAssertionItemsUnreferencedErrTest, ReportsCheckerUndefined) {
-  const hldb::Event *const event = findEvent(EventType::CompUndefinedChecker, "ck");
+  const hldb::Event *const event = findEvent(EventType::UndefinedChecker, "ck");
   ASSERT_NE(event, nullptr) << "26.6: ck was never imported into p2, so it is not exported";
   ASSERT_FALSE(event->getArguments().empty());
   EXPECT_EQ(event->getArguments().front().m_line, 47u);

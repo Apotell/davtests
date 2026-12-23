@@ -23,7 +23,7 @@
 // Checked:
 //   - 28.3.6: 'If the instance-array port expression is an interconnect port or interconnect net
 //     expression, the bit-length of the port expression shall be the same as the instance array
-//     length.' -- each ERR is reported as CompInterconnectInstanceArrayWidth naming the net:
+//     length.' -- each ERR is reported as InterconnectInstanceArrayWidth naming the net:
 //   - ERR1 line 50: n1 (8 bits) on leaf2 a1[3:0] (4 instances) -- no part-select split for interconnect
 //   - ERR2 line 52: n2 (3 bits) on leaf1 a2[3:0] (4 instances)
 //   - ERR3 line 54: n3 (6 bits) on leaf3 a3[1:0] (2 instances)
@@ -31,7 +31,7 @@
 //   - Model: n1..n4 are interconnect nets, fwd.q is an inout interconnect port, the arrays a1, a2,
 //     a3 (top) and u (fwd) exist with their modules and ranges
 // Not checked:
-//   - The diagnostic code is HLC's choice; CompInterconnectInstanceArrayWidth is the code HLC
+//   - The diagnostic code is HLC's choice; InterconnectInstanceArrayWidth is the code HLC
 //     defines for exactly this rule
 //
 // Source under test (line numbers match the .sv file):
@@ -181,25 +181,25 @@ class IcErrInstanceArrayTest : public Test {
 
 // ERR1: leaf2 a1[3:0](n1); with interconnect [7:0] n1
 TEST_F(IcErrInstanceArrayTest, EightBitsOnFourInstancesIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompInterconnectInstanceArrayWidth, "n1", 50), nullptr)
+  EXPECT_NE(findEvent(EventType::InterconnectInstanceArrayWidth, "n1", 50), nullptr)
       << "line 50: 8-bit interconnect on 4 instances (IEEE 1800-2023 Sec 28.3.6)";
 }
 
 // ERR2: leaf1 a2[3:0](n2); with interconnect [2:0] n2
 TEST_F(IcErrInstanceArrayTest, ThreeBitsOnFourInstancesIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompInterconnectInstanceArrayWidth, "n2", 52), nullptr)
+  EXPECT_NE(findEvent(EventType::InterconnectInstanceArrayWidth, "n2", 52), nullptr)
       << "line 52: 3-bit interconnect on 4 instances (IEEE 1800-2023 Sec 28.3.6)";
 }
 
 // ERR3: leaf3 a3[1:0](n3); with interconnect [5:0] n3
 TEST_F(IcErrInstanceArrayTest, SixBitsOnTwoInstancesIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompInterconnectInstanceArrayWidth, "n3", 54), nullptr)
+  EXPECT_NE(findEvent(EventType::InterconnectInstanceArrayWidth, "n3", 54), nullptr)
       << "line 54: 6-bit interconnect on 2 instances (IEEE 1800-2023 Sec 28.3.6)";
 }
 
 // ERR4: leaf2 u[3:0](q); with inout interconnect [7:0] q
 TEST_F(IcErrInstanceArrayTest, InterconnectPortOnArrayIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompInterconnectInstanceArrayWidth, "q", 41), nullptr)
+  EXPECT_NE(findEvent(EventType::InterconnectInstanceArrayWidth, "q", 41), nullptr)
       << "line 41: 8-bit interconnect port on 4 instances (IEEE 1800-2023 Sec 28.3.6)";
 }
 

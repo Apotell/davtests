@@ -21,14 +21,14 @@
 // What to check: see the ERR list in the source below.
 // Checked:
 //   - 25.9: a modport selected in a virtual interface declaration is part of its type:
-//   - ERR1 line 54: v_tb (A_Bus.TB) = v_dut (A_Bus.DUT) -- different modports -> CompIllegalVirtualInterface
+//   - ERR1 line 54: v_tb (A_Bus.TB) = v_dut (A_Bus.DUT) -- different modports -> IllegalVirtualInterface
 //     for v_dut
-//   - ERR2 line 49: 'virtual A_Bus.NOPE' -- A_Bus has no modport NOPE -> CompUndefinedModport naming NOPE
+//   - ERR2 line 49: 'virtual A_Bus.NOPE' -- A_Bus has no modport NOPE -> UndefinedModport naming NOPE
 //     at NOPE
-//   - ERR3 line 56: v_plain (no modport) = v_tb (modport TB) -> CompIllegalVirtualInterface for v_tb (only
+//   - ERR3 line 56: v_plain (no modport) = v_tb (modport TB) -> IllegalVirtualInterface for v_tb (only
 //     the opposite direction is allowed)
-//   - ERR4 line 58: v_tb (A_Bus.TB) = b.TB (B_Bus) -> CompIllegalVirtualInterface for b.TB
-//   - ERR5 line 60: v_tb.hidden -- hidden is not in modport TB -> CompModportMemberNotListed for hidden
+//   - ERR4 line 58: v_tb (A_Bus.TB) = b.TB (B_Bus) -> IllegalVirtualInterface for b.TB
+//   - ERR5 line 60: v_tb.hidden -- hidden is not in modport TB -> ModportMemberNotListed for hidden
 // Not checked:
 //   - The diagnostics' wording; the LRM requires an error, not a particular message
 //
@@ -95,31 +95,31 @@ class MpErrVirtualTest : public Test {
 
 // ERR1: v_tb = v_dut;
 TEST_F(MpErrVirtualTest, DifferentModportIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "v_dut", 54, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "v_dut", 54, 12), nullptr)
       << "line 54: TB and DUT are different modports";
 }
 
 // ERR2: virtual A_Bus.NOPE v_bad;
 TEST_F(MpErrVirtualTest, UnknownModportIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedModport, "NOPE", 49, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedModport, "NOPE", 49, 17), nullptr)
       << "line 49: A_Bus has no modport NOPE";
 }
 
 // ERR3: v_plain = v_tb;
 TEST_F(MpErrVirtualTest, ModportToPlainIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "v_tb", 56, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "v_tb", 56, 15), nullptr)
       << "line 56: a virtual with a modport cannot be assigned to one without";
 }
 
 // ERR4: v_tb = b.TB;
 TEST_F(MpErrVirtualTest, OtherInterfaceModportIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "b.TB", 58, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "b.TB", 58, 12), nullptr)
       << "line 58: B_Bus.TB is not A_Bus.TB";
 }
 
 // ERR5: y = v_tb.hidden;
 TEST_F(MpErrVirtualTest, HiddenMemberIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "hidden", 60, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "hidden", 60, 14), nullptr)
       << "line 60: hidden is not in modport TB";
 }
 

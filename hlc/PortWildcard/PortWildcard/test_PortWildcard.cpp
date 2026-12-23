@@ -231,7 +231,7 @@ TEST_F(PortWildcardTest, UndeclaredConnectionsAreImplicitNets) {
 // 23.2.2.1: a port declaration gives the direction and type of a port in the list of ports; dut's
 // list is empty, so "input logic rst_l;" on line 16 declares no port.
 TEST_F(PortWildcardTest, PortDeclarationOutsidePortListIsReported) {
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, "rst_l", 16, 31), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, "rst_l", 16, 31), nullptr)
       << "23.2.2.1: rst_l is declared as a port but is not in the list of ports of dut";
 }
 

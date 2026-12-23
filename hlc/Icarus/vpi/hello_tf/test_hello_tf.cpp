@@ -32,7 +32,7 @@ class VpiHelloTfTest : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiHelloTfTest, ReportsUndefinedSystemTasks) {
   // line 45: $my_hello;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "my_hello", 45, 6), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "my_hello", 45, 6), nullptr);
 }
 
 }  // namespace hlc

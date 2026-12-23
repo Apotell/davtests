@@ -110,7 +110,7 @@ TEST_F(PkgHeaderImportExampleTest, ImportedTypeOfPortAIsNotAValidNetDataType) {
   // Sec 23.2.2.3: "For input and inout ports, the port shall default to a net of default net type." Sec 6.7.1:
   // a net data type is a 4-state integral type or a fixed-size unpacked structure whose members are valid;
   // instruction_t has bit members, a 2-state type.
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "a", 37, 24), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "a", 37, 24), nullptr)
       << "'input instruction_t a' is a net of a structure with 2-state members";
 }
 

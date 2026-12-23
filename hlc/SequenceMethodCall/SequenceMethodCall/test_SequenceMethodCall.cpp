@@ -105,11 +105,11 @@ TEST_F(SequenceMethodCallTest, ModuleExists) { ASSERT_NE(getModule(), nullptr); 
 
 // Nothing in these sequences may be dropped from the model.
 TEST_F(SequenceMethodCallTest, NoOrphanNodes) {
-  EXPECT_EQ(findEvent(hlc::EventType::LintGotOrphanNodes), nullptr);
+  EXPECT_EQ(findEvent(hlc::EventType::GotOrphanNodes), nullptr);
 }
 
 TEST_F(SequenceMethodCallTest, NoWeakNodes) {
-  EXPECT_EQ(findEvent(hlc::EventType::LintWeakRefNodes), nullptr);
+  EXPECT_EQ(findEvent(hlc::EventType::WeakRefNodes), nullptr);
 }
 
 // ----------------------------------------------------------------------------

@@ -69,7 +69,7 @@
 //       (7.3.1)
 //   Diagnostics
 //     - the scoped type name resolves: no UnsupportedTypespec for
-//       common_flags_t and no CompUndefinedPackage for foo_flags
+//       common_flags_t and no UndefinedPackage for foo_flags
 //     - the file is legal: zero fatal, syntax and error diagnostics
 //
 // Reduction and elaboration: the only expressions are the literal range

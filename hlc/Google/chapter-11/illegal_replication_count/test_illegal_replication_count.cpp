@@ -33,17 +33,17 @@ class IllegalReplicationCountTest : public Test {
 };
 
 TEST_F(IllegalReplicationCountTest, ReportsZMultiplier) {
-  EXPECT_NE(findEvent(EventType::CompIllegalReplicationCount, "1'bz", 22, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalReplicationCount, "1'bz", 22, 15), nullptr)
       << "the multiplier is z";
 }
 
 TEST_F(IllegalReplicationCountTest, ReportsXMultiplier) {
-  EXPECT_NE(findEvent(EventType::CompIllegalReplicationCount, "1'bx", 23, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalReplicationCount, "1'bx", 23, 15), nullptr)
       << "the multiplier is x";
 }
 
 TEST_F(IllegalReplicationCountTest, ReportsNegativeMultiplier) {
-  EXPECT_NE(findEvent(EventType::CompIllegalReplicationCount, "-1", 24, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalReplicationCount, "-1", 24, 15), nullptr)
       << "the multiplier is negative";
 }
 

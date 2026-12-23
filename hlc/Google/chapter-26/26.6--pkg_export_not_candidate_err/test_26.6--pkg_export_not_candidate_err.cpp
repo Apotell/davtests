@@ -63,8 +63,8 @@ TEST_F(PkgExportNotCandidateErrTest, CompilerReportsAnError) {
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
 }
 
-TEST_F(PkgExportNotCandidateErrTest, ReportsCompUndefinedPackageItem) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackageItem, std::string_view("z"), 30, 10), nullptr)
+TEST_F(PkgExportNotCandidateErrTest, ReportsUndefinedPackageItem) {
+  EXPECT_NE(findEvent(EventType::UndefinedPackageItem, std::string_view("z"), 30, 10), nullptr)
       << "z at 26.6--pkg_export_not_candidate_err.sv:30";
 }
 

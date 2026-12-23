@@ -23,15 +23,15 @@
 // Checked:
 //   - 25.7: a module connected to a modport with an exported subroutine shall define it, and the
 //     definition shall match the export prototype:
-//   - ERR1: m1 never defines Read (export at line 33, connection at line 87) -> CompMissingImplementation
+//   - ERR1: m1 never defines Read (export at line 33, connection at line 87) -> MissingImplementation
 //     naming Read
 //   - ERR2: Put(logic [7:0]) (line 46) does not match 'export task Put(input int v)' ->
-//     CompModportPrototypeMismatch naming Put
-//   - ERR3: Put(int, int) (line 56) does not match the 1-argument prototype -> CompModportPrototypeMismatch
+//     ModportPrototypeMismatch naming Put
+//   - ERR3: Put(int, int) (line 56) does not match the 1-argument prototype -> ModportPrototypeMismatch
 //     naming Put
 //   - ERR4: u4a and u4b (lines 90-91) both export Ping without extern forkjoin (25.7.4) ->
-//     CompMultiplyDefinedTaskFunc naming Ping
-//   - ERR5: a task named Get (line 77) where the modport exports a function -> CompModportPrototypeMismatch
+//     MultiplyDefinedTaskFunc naming Ping
+//   - ERR5: a task named Get (line 77) where the modport exports a function -> ModportPrototypeMismatch
 //     naming Get
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
 //   All five need elaboration: each module has a generic interface port, so the exporting modport (and the
@@ -185,7 +185,7 @@ TEST_F(MpErrExportTest, MissingExportedTaskIsRejected) {
   GTEST_SKIP() << "Needs elaboration. IEEE 1800-2023 Sec 25.7: a module connected to a modport that exports a"
                   " subroutine shall define it, else an elaboration error shall occur. m1 has a generic interface"
                   " port, so only u1(i1.target) shows that Read must be defined; HLC does not elaborate.";
-  EXPECT_NE(findEvent(EventType::CompMissingImplementation, "Read"), nullptr) << "m1 does not define the exported Read";
+  EXPECT_NE(findEvent(EventType::MissingImplementation, "Read"), nullptr) << "m1 does not define the exported Read";
 }
 
 // ERR2: task a.Put(input logic [7:0] v);
@@ -193,7 +193,7 @@ TEST_F(MpErrExportTest, ExportTypeMismatchIsRejected) {
   GTEST_SKIP() << "Needs elaboration. IEEE 1800-2023 Sec 25.7, 6.22.1: a subroutine that does not exactly match the"
                   " exported prototype is an elaboration error (int vs logic [7:0]). m2 has a generic interface port,"
                   " so the prototype is only known from u2(i2.target); HLC does not elaborate.";
-  EXPECT_NE(findEvent(EventType::CompModportPrototypeMismatch, "Put"), nullptr) << "Put takes an int";
+  EXPECT_NE(findEvent(EventType::ModportPrototypeMismatch, "Put"), nullptr) << "Put takes an int";
 }
 
 // ERR3: task a.Put(input int v, input int w);
@@ -201,7 +201,7 @@ TEST_F(MpErrExportTest, ExportCountMismatchIsRejected) {
   GTEST_SKIP() << "Needs elaboration. IEEE 1800-2023 Sec 25.7: a subroutine that does not exactly match the exported"
                   " prototype is an elaboration error (two arguments vs one). m3 has a generic interface port, so"
                   " the prototype is only known from u3(i3.target); HLC does not elaborate.";
-  EXPECT_NE(findEvent(EventType::CompModportPrototypeMismatch, "Put"), nullptr) << "Put takes one argument";
+  EXPECT_NE(findEvent(EventType::ModportPrototypeMismatch, "Put"), nullptr) << "Put takes one argument";
 }
 
 // ERR4: m4 u4a(i4.target); m4 u4b(i4.target);
@@ -209,7 +209,7 @@ TEST_F(MpErrExportTest, DoubleExportIsRejected) {
   GTEST_SKIP() << "Needs elaboration. IEEE 1800-2023 Sec 25.7.4: it is normally an error for more than one module to"
                   " export the same task name; such tasks shall be declared extern forkjoin in the interface. Only"
                   " the instances u4a and u4b, both on i4.target, show the double export; HLC does not elaborate.";
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTaskFunc, "Ping"), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "Ping"), nullptr)
       << "Ping is exported twice without extern forkjoin";
 }
 
@@ -218,7 +218,7 @@ TEST_F(MpErrExportTest, TaskForExportedFunctionIsRejected) {
   GTEST_SKIP() << "Needs elaboration. IEEE 1800-2023 Sec 25.7: a task does not exactly match the exported function"
                   " prototype, an elaboration error. m5 has a generic interface port, so the prototype is only known"
                   " from u5(i5.target); HLC does not elaborate.";
-  EXPECT_NE(findEvent(EventType::CompModportPrototypeMismatch, "Get"), nullptr) << "Get must be a function";
+  EXPECT_NE(findEvent(EventType::ModportPrototypeMismatch, "Get"), nullptr) << "Get must be a function";
 }
 
 }  // namespace hlc

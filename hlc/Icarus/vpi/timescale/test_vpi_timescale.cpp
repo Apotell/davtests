@@ -32,9 +32,9 @@ class VpiTimescaleTest : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiTimescaleTest, ReportsUndefinedSystemTasks) {
   // line 6: $mytest;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "mytest", 6, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "mytest", 6, 2), nullptr);
   // line 15: $mytest;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "mytest", 15, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "mytest", 15, 2), nullptr);
 }
 
 }  // namespace hlc

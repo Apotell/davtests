@@ -52,8 +52,8 @@
 //   below leave HLC's elaboration-category diagnostics out.
 //
 // Every expected value comes from the LRM, so a red test means HLC deviates
-// from it. PpIllegalDirectiveValue is HLC's code for a directive argument
-// it does not accept, and PpIllegalDirectiveInDesignElement its code for
+// from it. IllegalDirectiveValue is HLC's code for a directive argument
+// it does not accept, and IllegalDirectiveInDesignElement its code for
 // a directive placed inside a design element.
 //
 // WHAT IS CHECKED (one fact per test, in source order)

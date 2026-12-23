@@ -21,14 +21,14 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 53: logic variable v on an interconnect port -> CompIllegalVariableOnInterconnect
+//   - ERR1 line 53: logic variable v on an interconnect port -> IllegalVariableOnInterconnect
 //     (23.3.3.2: it shall be illegal to connect a port variable to an interconnect port or net)
-//   - ERR2 line 55: int variable iv on an inout interconnect port -> CompIllegalVariableOnInterconnect
-//     or CompIllegalVariableOnInoutPort (an inout port also needs a net, 23.3.3.3)
-//   - ERR3 line 57: interconnect n3 on the output variable port o -> CompIllegalVariableOnInterconnect
-//   - ERR4 line 59: interconnect n4 on 'output var logic o' -> CompIllegalVariableOnInterconnect
-//   - ERR5 line 61: interconnect n5 on a ref port -> CompIllegalVariableOnInterconnect or
-//     CompIllegalNetOnRefPort (a ref port shall be connected to a variable, 23.3.3.2)
+//   - ERR2 line 55: int variable iv on an inout interconnect port -> IllegalVariableOnInterconnect
+//     or IllegalVariableOnInoutPort (an inout port also needs a net, 23.3.3.3)
+//   - ERR3 line 57: interconnect n3 on the output variable port o -> IllegalVariableOnInterconnect
+//   - ERR4 line 59: interconnect n4 on 'output var logic o' -> IllegalVariableOnInterconnect
+//   - ERR5 line 61: interconnect n5 on a ref port -> IllegalVariableOnInterconnect or
+//     IllegalNetOnRefPort (a ref port shall be connected to a variable, 23.3.3.2)
 //   - Model: v and iv are variables, n3..n5 are interconnect nets; the port kinds are as declared
 // Not checked:
 //   - The diagnostic code is HLC's choice; where two rules are broken, either code is accepted
@@ -255,35 +255,35 @@ class IcErrVariableConnectionsTest : public Test {
 
 // ERR1: ic_in u1(v);
 TEST_F(IcErrVariableConnectionsTest, LogicVariableOnInterconnectPortIsRejected) {
-  EXPECT_FALSE(findEvents(EventType::CompIllegalVariableOnInterconnect, 53).empty())
+  EXPECT_FALSE(findEvents(EventType::IllegalVariableOnInterconnect, 53).empty())
       << "line 53: a variable cannot connect to an interconnect port";
 }
 
 // ERR2: ic_io u2(iv);
 // Either diagnostic names a rule the line breaks, so either one is accepted.
 TEST_F(IcErrVariableConnectionsTest, IntVariableOnInoutInterconnectPortIsRejected) {
-  const bool first = !findEvents(EventType::CompIllegalVariableOnInterconnect, 55).empty();
-  const bool second = !findEvents(EventType::CompIllegalVariableOnInoutPort, 55).empty();
+  const bool first = !findEvents(EventType::IllegalVariableOnInterconnect, 55).empty();
+  const bool second = !findEvents(EventType::IllegalVariableOnInoutPort, 55).empty();
   EXPECT_TRUE(first || second) << "line 55: a variable cannot connect to an inout interconnect port";
 }
 
 // ERR3: var_out u3(n3);
 TEST_F(IcErrVariableConnectionsTest, InterconnectOnOutputVariablePortIsRejected) {
-  EXPECT_FALSE(findEvents(EventType::CompIllegalVariableOnInterconnect, 57).empty())
+  EXPECT_FALSE(findEvents(EventType::IllegalVariableOnInterconnect, 57).empty())
       << "line 57: an interconnect cannot connect to a variable port";
 }
 
 // ERR4: var_out2 u4(n4);
 TEST_F(IcErrVariableConnectionsTest, InterconnectOnVarOutputPortIsRejected) {
-  EXPECT_FALSE(findEvents(EventType::CompIllegalVariableOnInterconnect, 59).empty())
+  EXPECT_FALSE(findEvents(EventType::IllegalVariableOnInterconnect, 59).empty())
       << "line 59: an interconnect cannot connect to a variable port";
 }
 
 // ERR5: ref_port u5(n5);
 // Either diagnostic names a rule the line breaks, so either one is accepted.
 TEST_F(IcErrVariableConnectionsTest, InterconnectOnRefPortIsRejected) {
-  const bool first = !findEvents(EventType::CompIllegalVariableOnInterconnect, 61).empty();
-  const bool second = !findEvents(EventType::CompIllegalNetOnRefPort, 61).empty();
+  const bool first = !findEvents(EventType::IllegalVariableOnInterconnect, 61).empty();
+  const bool second = !findEvents(EventType::IllegalNetOnRefPort, 61).empty();
   EXPECT_TRUE(first || second) << "line 61: an interconnect net cannot connect to a ref port";
 }
 
@@ -303,15 +303,15 @@ TEST_F(IcErrVariableConnectionsTest, DeclaredKinds) {
 }
 
 TEST_F(IcErrVariableConnectionsTest, VariableInterconnectConnectionsAtTheirPositions) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "v", 53, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInterconnect, "v", 53, 12), nullptr)
       << "IEEE 1800-2023 23.3.3: a variable shall not connect to an interconnect port";
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInoutPort, "p", 55, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInoutPort, "p", 55, 12), nullptr)
       << "IEEE 1800-2023 23.3.3: an inout port shall be connected to a net, not a variable";
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "o", 57, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInterconnect, "o", 57, 14), nullptr)
       << "IEEE 1800-2023 23.3.3: a port variable shall not connect to an interconnect net";
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "o", 59, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInterconnect, "o", 59, 15), nullptr)
       << "IEEE 1800-2023 23.3.3: a port variable shall not connect to an interconnect net";
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "r", 61, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInterconnect, "r", 61, 15), nullptr)
       << "IEEE 1800-2023 23.3.3: a port variable shall not connect to an interconnect net";
 }
 

@@ -62,8 +62,8 @@
 //       B's C visible in A (imports are not chained unless D exports them,
 //       26.6), and nothing in A references C anyway
 //   Diagnostics
-//     - B and D are found when imported: no CompUndefinedPackage or
-//       ElabUndefinedPackage for either
+//     - B and D are found when imported: no UndefinedPackage
+//       for either
 //     - the file is legal, stray ';' included: zero fatal, syntax and error
 //       diagnostics
 //

@@ -31,8 +31,8 @@ class CmdArgsMapNotOpenableTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsMapNotOpenableTest, ReportsPaCannotOpenFile) {
-  EXPECT_NE(findEvent(EventType::PaCannotOpenFile), nullptr) << "-map nosuch.map";
+TEST_F(CmdArgsMapNotOpenableTest, ReportsCannotOpenFile) {
+  EXPECT_NE(findEvent(EventType::CannotOpenFile), nullptr) << "-map nosuch.map";
 }
 
 }  // namespace hlc

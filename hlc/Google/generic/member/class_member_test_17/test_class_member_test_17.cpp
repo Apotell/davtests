@@ -50,8 +50,8 @@
 //   Line 7: no package yourpkg, class classy, class xtype or names p and q
 //   are declared anywhere in the compiled sources, so the return type
 //   cannot be resolved and the compiler must report it. The test accepts any
-//   of HLC's dedicated codes CompUndefinedPackage (5817), CompUndefinedClass
-//   (5816) or UnsupportedTypespec (DL2510), located on line 7.
+//   of HLC's dedicated codes UndefinedPackage, UndefinedClass
+//   or UnsupportedTypespec, located on line 7.
 //
 // The file declares no module, so there is no top-level module (23.3.1).
 // The .hlc also puts UVM 1800.2-2017 on the include path ('-I') but adds no
@@ -278,8 +278,8 @@ TEST_F(ClassMemberTest17Test, UndefinedReturnTypeIsReported) {
   const EventListener *const eventListener = m_session->getEventListener();
   ASSERT_NE(eventListener, nullptr);
 
-  const bool reported = (findEvent(EventType::CompUndefinedPackage, 7) != nullptr) ||
-                        (findEvent(EventType::CompUndefinedClass, 7) != nullptr) ||
+  const bool reported = (findEvent(EventType::UndefinedPackage, 7) != nullptr) ||
+                        (findEvent(EventType::UndefinedClass, 7) != nullptr) ||
                         (findEvent(EventType::UnsupportedTypespec, 7) != nullptr);
   EXPECT_TRUE(reported) << "26.3/8.23: no package yourpkg or class classy/xtype is declared, so the return type on "
                            "line 7 is undefined;"
@@ -405,10 +405,10 @@ TEST_F(ClassMemberTest17Test, NoOtherCompilationUnitDeclarations) {
 }
 
 // IEEE 1800-2023 Sec 6.10 declares no implicit net in a parameter value assignment: p and q in
-// "xtype #(p,q)" are declared nowhere, so each is an error, here reported as CompUndefinedVariable.
+// "xtype #(p,q)" are declared nowhere, so each is an error, here reported as UndefinedVariable.
 TEST_F(ClassMemberTest17Test, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "p", 7, 42), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "q", 7, 44), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "p", 7, 42), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "q", 7, 44), nullptr);
 }
 
 }  // namespace hlc

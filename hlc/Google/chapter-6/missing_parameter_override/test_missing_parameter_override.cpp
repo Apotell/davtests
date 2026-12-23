@@ -43,47 +43,47 @@ class MissingParameterOverrideTest : public Test {
 };
 
 TEST_F(MissingParameterOverrideTest, S1ReportsW) {
-  EXPECT_NE(findEvent(EventType::ElabMissingParameterOverride, "W", 45, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingParameterOverride, "W", 45, 3), nullptr)
       << "sub s1() gives W no value";
 }
 
 TEST_F(MissingParameterOverrideTest, S1ReportsT) {
-  EXPECT_NE(findEvent(EventType::ElabMissingParameterOverride, "T", 45, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingParameterOverride, "T", 45, 3), nullptr)
       << "sub s1() gives T no type";
 }
 
 TEST_F(MissingParameterOverrideTest, S2ReportsT) {
-  EXPECT_NE(findEvent(EventType::ElabMissingParameterOverride, "T", 46, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingParameterOverride, "T", 46, 3), nullptr)
       << "sub #(4) s2() gives T no type";
 }
 
 TEST_F(MissingParameterOverrideTest, S3ReportsW) {
-  EXPECT_NE(findEvent(EventType::ElabMissingParameterOverride, "W", 47, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingParameterOverride, "W", 47, 3), nullptr)
       << "sub #(.T(int)) s3() gives W no value";
 }
 
 TEST_F(MissingParameterOverrideTest, InterfaceInstanceReportsK) {
-  EXPECT_NE(findEvent(EventType::ElabMissingParameterOverride, "K", 49, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingParameterOverride, "K", 49, 3), nullptr)
       << "I i1() gives K no value";
 }
 
 TEST_F(MissingParameterOverrideTest, ExtendsReportsN) {
-  EXPECT_NE(findEvent(EventType::ElabMissingParameterOverride, "N", 32, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingParameterOverride, "N", 32, 17), nullptr)
       << "class D extends C gives N no value";
 }
 
 TEST_F(MissingParameterOverrideTest, VariableReportsN) {
-  EXPECT_NE(findEvent(EventType::ElabMissingParameterOverride, "N", 52, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingParameterOverride, "N", 52, 3), nullptr)
       << "C h1 gives N no value";
 }
 
 TEST_F(MissingParameterOverrideTest, TypedefReportsN) {
-  EXPECT_NE(findEvent(EventType::ElabMissingParameterOverride, "N", 54, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingParameterOverride, "N", 54, 11), nullptr)
       << "typedef C c_t gives N no value";
 }
 
 TEST_F(MissingParameterOverrideTest, PackageClassReportsM) {
-  EXPECT_NE(findEvent(EventType::ElabMissingParameterOverride, "M", 55, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingParameterOverride, "M", 55, 3), nullptr)
       << "pkg::P p1 gives M no value";
 }
 

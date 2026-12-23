@@ -34,7 +34,7 @@ class IfWrongBundleTypeErrTest : public Test {
 };
 
 TEST_F(IfWrongBundleTypeErrTest, ReportsWrongInterfaceType) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "u_b", 37), nullptr) << ".p(u_b)";
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "u_b", 37), nullptr) << ".p(u_b)";
 }
 
 TEST_F(IfWrongBundleTypeErrTest, ReportsExactlyOneError) {

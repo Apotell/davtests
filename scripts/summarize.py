@@ -9,6 +9,7 @@ from collections import defaultdict
 import io
 import multiprocessing
 import os
+import shutil
 import tarfile
 import traceback
 import zipfile
@@ -149,26 +150,6 @@ def _write_event_ids_csv(filepath, categories):
     strm.flush()
 
 
-def _write_events_json(filepath, events_filepaths):
-  """Combines the event tables of the hlc install (share/hldb/events.json and
-  share/hlc/events.json) into a single file. List-valued keys ('events', 'categories') are
-  concatenated; any other key keeps the first file's value."""
-  combined = {}
-  for events_filepath in events_filepaths:
-    with Path(events_filepath).open(encoding='utf-8') as strm:
-      data = json_load(strm)
-
-    for key, value in data.items():
-      if isinstance(value, list):
-        combined.setdefault(key, []).extend(value)
-      else:
-        combined.setdefault(key, value)
-
-  with filepath.open("w", encoding='utf-8') as strm:
-    json_dump(combined, strm, indent=2)
-    strm.flush()
-
-
 def _write_regression_csv(filepath, regression):
   with filepath.open("w") as strm:
     strm.write('| ' + ' | '.join([
@@ -263,9 +244,9 @@ def _main():
       '--jobs', nargs='?', required=False, default=multiprocessing.cpu_count(), type=int,
       help='Run tests in parallel, optionally providing max number of concurrent processes. Set 0 to run sequentially.')
   parser.add_argument(
-      '--events-json', dest='events_json', nargs='+', required=False, default=[], type=str,
-      help='Event tables (share/hldb/events.json and share/hlc/events.json): they guide how the logs '
-           'are split into events, and are combined into a single events.json.')
+      '--events-json', dest='events_json', required=False, default=None, type=str,
+      help='Event table (share/hldb/events.json): it guides how the logs are split into events, and is '
+           'copied to the output as events.json.')
   args = parser.parse_args()
 
   input_dirpath = Path(args.input_dirpath)
@@ -273,7 +254,7 @@ def _main():
   if (args.jobs == None) or (args.jobs > multiprocessing.cpu_count()):
     args.jobs = multiprocessing.cpu_count()
 
-  # Without the event tables the logs are split on the event layout alone (see log_parser.py).
+  # Without the event table the logs are split on the event layout alone (see log_parser.py).
   specs = load_event_specs(args.events_json) if args.events_json else None
 
   filename_pattern = args.filename_pattern + '.zip'
@@ -318,7 +299,7 @@ def _main():
   _write_event_ids_csv(input_dirpath / "event_ids.csv", categories)
   print(f"Found {len(errors)} total errors.")
   if args.events_json:
-    _write_events_json(input_dirpath / "events.json", args.events_json)
+    shutil.copyfile(args.events_json, input_dirpath / "events.json")
   _write_env_json(input_dirpath / "env.json", envs)
   _write_regression_csv(input_dirpath / "regression.csv", regression)
   _write_reducer_csv(input_dirpath / "reducer.csv", reducer)

@@ -38,7 +38,7 @@
 //
 //   FirstDeclarationIsAccepted     no fatal, syntax or error diagnostic on
 //                                  lines 20-21
-//   SecondDeclarationIsAnError     CompMultiplyDeclaredPort for aport on
+//   SecondDeclarationIsAnError     MultiplyDeclaredPort for aport on
 //                                  line 22
 //   NoErrorAfterTheRedeclaration   none on line 23 or later
 //
@@ -115,7 +115,7 @@ TEST_F(NonAnsiDuplicatePortDeclTest, FirstDeclarationIsAccepted) {
 TEST_F(NonAnsiDuplicatePortDeclTest, SecondDeclarationIsAnError) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompMultiplyDeclaredPort, "aport", kRedeclarationLine), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDeclaredPort, "aport", kRedeclarationLine), nullptr);
 }
 
 TEST_F(NonAnsiDuplicatePortDeclTest, NoErrorAfterTheRedeclaration) {

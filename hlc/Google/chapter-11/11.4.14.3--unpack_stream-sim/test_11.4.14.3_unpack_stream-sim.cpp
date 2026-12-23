@@ -53,7 +53,7 @@
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec (signed),
 //     StringTypespec
 //   - "d" is declared with an initializer but no lifetime keyword in a
-//     static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
+//     static block, which 6.21 makes an error (MissingLifetimeKeyword)
 //
 // Not checked (GTEST_SKIP, with a real reason):
 //   - Whether d actually equals (c<<64)+(b<<32)+a at runtime. HLC is a
@@ -209,7 +209,7 @@ TEST_F(UnpackStreamSimTest, DesignHasThreeTypespecs) {
 // static by default, and an explicit static keyword is required when its declaration has an initialization value.
 // "bit [95:0] d = {<< 32 {a, b, c}};" has neither "static" nor "automatic", so it is an error as written.
 TEST_F(UnpackStreamSimTest, LocalDInitializerWithoutLifetimeIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "d", 23, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "d", 23, 13), nullptr);
 }
 
 // --- the actual point of the file: does d hold the packed value ----------

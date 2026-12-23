@@ -35,7 +35,7 @@ class DeclListInstanceDelayErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(DeclListInstanceDelayErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 21), nullptr) << "at '#2'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 21), nullptr) << "at '#2'";
 }
 
 }  // namespace hlc

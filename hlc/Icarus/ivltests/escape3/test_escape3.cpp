@@ -31,9 +31,9 @@ class Escape3Test : public Test {
 // "\c" is not an escape of Table 5-1, so it reads as "c" (IEEE 1800-2023 5.9.1). HLC warns.
 TEST_F(Escape3Test, WarnsOnUnknownEscape) {
   // line 38: $display("FAILED -- top.\cpu3 !== cpu3");
-  EXPECT_NE(findEvent(EventType::PpUnrecognizedEscapedSequence, 38, 28), nullptr);
+  EXPECT_NE(findEvent(EventType::UnrecognizedEscapedSequence, 38, 28), nullptr);
   // line 48: $display("FAILED -- top.\cpu3 !== 1");
-  EXPECT_NE(findEvent(EventType::PpUnrecognizedEscapedSequence, 48, 28), nullptr);
+  EXPECT_NE(findEvent(EventType::UnrecognizedEscapedSequence, 48, 28), nullptr);
 }
 
 }  // namespace hlc

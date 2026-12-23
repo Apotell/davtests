@@ -34,9 +34,9 @@ class PkgCuRefErrTest : public Test {
 };
 
 TEST_F(PkgCuRefErrTest, ReportsErrorOnReferenceToCompilationUnitItem) {
-  EXPECT_NE(findEvent(EventType::CompPackageRefersToUnitItem, "g", 27, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::PackageRefersToUnitItem, "g", 27, 11), nullptr)
       << "26.2: package p shall not refer to the compilation-unit variable g";
-  EXPECT_NE(findEvent(EventType::CompPackageRefersToUnitItem, "g", 28, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::PackageRefersToUnitItem, "g", 28, 18), nullptr)
       << "26.2: $unit::g still refers to a compilation-unit item";
 }
 

@@ -47,7 +47,7 @@
 //     to it.
 //   - 6.10 / 23.9: 'i' is undeclared and is used in an expression that is
 //     NOT a continuous-assignment LHS or port connection, so no implicit net
-//     is created for it and it cannot be resolved: a CompFailedToBind
+//     is created for it and it cannot be resolved: a FailedToBind
 //     error must be reported for 'i'.
 //
 // What is NOT checked and why:
@@ -300,7 +300,7 @@ TEST_F(MultiIndexBindTest, LhsBindsToImplicitNet) {
 }
 
 TEST_F(MultiIndexBindTest, UndeclaredIndexIFailsToBind) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i"), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i"), nullptr)
       << "6.10: implicit nets are only created for continuous-assignment LHS / port connections; 'i' is undeclared";
 }
 

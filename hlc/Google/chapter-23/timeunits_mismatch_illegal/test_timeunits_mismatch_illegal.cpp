@@ -36,7 +36,7 @@
 //
 //   LegalLinesAreAccepted            no fatal, syntax or error event on
 //                                    lines 20-22
-//   IllegalCodeIsAnError             CompIllegalTimescale for m on line 23
+//   IllegalCodeIsAnError             IllegalTimescale for m on line 23
 //                                    -- HLC's event for this rule
 //   NoErrorAfterTheIllegalCode       none on line 24 or later
 //
@@ -111,7 +111,7 @@ TEST_F(TimeunitsMismatchIllegalTest, LegalLinesAreAccepted) {
 
 // "timeunit 1ps;" does not repeat and match "timeunit 1ns;" (Syntax 23-5 footnote 3).
 TEST_F(TimeunitsMismatchIllegalTest, IllegalCodeIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "m", kIllegalFirstLine), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "m", kIllegalFirstLine), nullptr)
       << "errors reported on line 23:" << eventsOnLines(kIllegalFirstLine, kIllegalLastLine);
 }
 

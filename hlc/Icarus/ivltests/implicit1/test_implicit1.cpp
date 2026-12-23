@@ -32,7 +32,7 @@ class Implicit1Test : public Test {
 // An undeclared name in an event control does not create an implicit net (IEEE 1800-2023 6.10).
 TEST_F(Implicit1Test, ReportsUndefinedName) {
   // line 25: always @(VoltageOK or CounterReset) // CounterReset should make an error
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "CounterReset", 25, 23), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "CounterReset", 25, 23), nullptr);
 }
 
 }  // namespace hlc

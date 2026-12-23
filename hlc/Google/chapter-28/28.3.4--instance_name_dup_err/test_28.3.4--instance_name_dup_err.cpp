@@ -187,7 +187,7 @@ TEST_F(InstanceNameDupErrTest, LegalLinesAreModeled) {
 
 // the instance name g is defined a second time in the module name space of top.
 TEST_F(InstanceNameDupErrTest, SecondGateNameIsDuplicate) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "g", 27, 6), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "g", 27, 6), nullptr);
 }
 
 }  // namespace hlc

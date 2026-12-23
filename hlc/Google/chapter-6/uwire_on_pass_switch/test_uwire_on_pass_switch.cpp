@@ -36,12 +36,12 @@ class UwireOnPassSwitchTest : public Test {
 };
 
 TEST_F(UwireOnPassSwitchTest, ReportsUwireOnTranTerminal) {
-  EXPECT_NE(findEvent(EventType::CompIllegalUwireOnPassSwitch, "u1", 24, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalUwireOnPassSwitch, "u1", 24, 12), nullptr)
       << "u1 is connected to a bidirectional terminal of tran t0";
 }
 
 TEST_F(UwireOnPassSwitchTest, ReportsUwireBitOnRtranifTerminal) {
-  EXPECT_NE(findEvent(EventType::CompIllegalUwireOnPassSwitch, "ub", 26, 20), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalUwireOnPassSwitch, "ub", 26, 20), nullptr)
       << "a bit of ub is connected to a bidirectional terminal of rtranif0 t2";
 }
 

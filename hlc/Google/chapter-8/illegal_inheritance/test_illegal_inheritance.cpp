@@ -44,37 +44,37 @@ class IllegalInheritanceTest : public Test {
 };
 
 TEST_F(IllegalInheritanceTest, ReportsClassExtendingInterfaceClass) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "IA", 29, 26), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInheritance, "IA", 29, 26), nullptr)
       << "a class extends the interface class IA";
 }
 
 TEST_F(IllegalInheritanceTest, ReportsInterfaceClassExtendingClass) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "Base", 31, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInheritance, "Base", 31, 32), nullptr)
       << "an interface class extends the class Base";
 }
 
 TEST_F(IllegalInheritanceTest, ReportsClassImplementingClass) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "Base", 33, 26), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInheritance, "Base", 33, 26), nullptr)
       << "a class implements the class Base";
 }
 
 TEST_F(IllegalInheritanceTest, ReportsClassImplementingTypeParameter) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "T", 35, 35), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInheritance, "T", 35, 35), nullptr)
       << "a class implements its type parameter T (Sec 8.26.4)";
 }
 
 TEST_F(IllegalInheritanceTest, ReportsInterfaceClassExtendingTypeParameter) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "T", 37, 42), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInheritance, "T", 37, 42), nullptr)
       << "an interface class extends its type parameter T (Sec 8.26.4)";
 }
 
 TEST_F(IllegalInheritanceTest, ReportsClassImplementingForwardTypedef) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "IFwd", 45, 26), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInheritance, "IFwd", 45, 26), nullptr)
       << "a class implements IFwd before its definition, after only its forward typedef (Sec 8.26.4)";
 }
 
 TEST_F(IllegalInheritanceTest, ReportsInterfaceClassExtendingForwardTypedef) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "IFwd", 47, 31), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInheritance, "IFwd", 47, 31), nullptr)
       << "an interface class extends IFwd before its definition, after only its forward typedef (Sec 8.26.4)";
 }
 

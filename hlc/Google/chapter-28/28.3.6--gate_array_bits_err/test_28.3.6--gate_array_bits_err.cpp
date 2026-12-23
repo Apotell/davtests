@@ -221,12 +221,12 @@ TEST_F(GateArrayBitsErrTest, ArraysAreModeled) {
 
 // five bits for four instances.
 TEST_F(GateArrayBitsErrTest, ErrorOnLine1) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "o5", 29, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "o5", 29, 18), nullptr);
 }
 
 // three bits for four instances.
 TEST_F(GateArrayBitsErrTest, ErrorOnLine2) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "a3", 30, 22), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "a3", 30, 22), nullptr);
 }
 
 }  // namespace hlc

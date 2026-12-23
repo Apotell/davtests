@@ -107,7 +107,7 @@ TEST_F(PkgQualifiedNameExportErrTest, ExplicitExportImportsTheClass) {
 }
 
 TEST_F(PkgQualifiedNameExportErrTest, ReportsXNotFoundThroughP) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackageItem, "x", 44, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedPackageItem, "x", 44, 14), nullptr)
       << "26.3, 26.6: p only imports x, so p::x names nothing p declares or exports";
 }
 

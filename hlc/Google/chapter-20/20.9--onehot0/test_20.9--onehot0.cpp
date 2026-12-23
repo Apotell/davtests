@@ -237,9 +237,9 @@ TEST_F(Onehot0FunctionTest, DisplayOnehot0OfVal2) { expectDisplayOfOnehot0(2, ":
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(Onehot0FunctionTest, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val0", 20, 15), nullptr);
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val1", 21, 15), nullptr);
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val2", 22, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "val0", 20, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "val1", 21, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "val2", 22, 15), nullptr);
 }
 
 }  // namespace hlc

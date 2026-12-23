@@ -103,7 +103,7 @@ TEST_F(AnsiInoutVariableTest, IllegalCodeIsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   // IEEE 1800-2023 A.10 footnote 2 (p.1216): "a ref port shall be of a variable type and an inout port
   // shall not be." Reported at the port x (19:26).
-  ASSERT_NE(findEvent(EventType::CompIllegalVariableOnInoutPort, "x", kIllegalLine, 26), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalVariableOnInoutPort, "x", kIllegalLine, 26), nullptr)
       << "inout port x of variable type must be reported";
 }
 

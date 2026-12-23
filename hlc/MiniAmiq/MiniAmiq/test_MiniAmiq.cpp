@@ -72,7 +72,7 @@
 //   - Sec 6.18: "It shall be legal to have multiple forward type
 //     declarations for the same type identifier in the same scope" and
 //     "either before or after the final type definition", so no
-//     CompMultiplyDefinedTypedef for "uvm_object", "uvm_phase", or
+//     MultiplyDefinedTypedef for "uvm_object", "uvm_phase", or
 //     "svaunit_test"
 //   - Sec 6.16 / 6.11: the interface declares "string test_name" and
 //     "bit eots_flag"
@@ -83,7 +83,7 @@
 //   - Sec 7.12: in "find_index() with (item.get_sva_name() ...)" the
 //     iterator argument defaults to "item" (an element of the
 //     svaunit_concurrent_assertion_info array), so its methods
-//     get_sva_name / get_sva_path must bind: no CompFailedToBind
+//     get_sva_name / get_sva_path must bind: no FailedToBind
 //
 // What is NOT checked and why:
 //   - The tests/MiniAmiq/*.sv testbench files: the second "-wd" makes

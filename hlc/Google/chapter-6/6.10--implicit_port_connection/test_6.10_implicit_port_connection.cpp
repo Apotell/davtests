@@ -42,15 +42,15 @@
 //   non-elaborated model.
 //
 //   Separately, a prior version of this file's comment claimed "HLC
-//   reports EL0535 (ElabIllegalImplicitNet) twice" for this
+//   reports IllegalImplicitNet twice" for this
 //   construct. That was a real bug (an elaboration-only error being
 //   reported by a non-elaborating compiler) but it predates this
-//   revision: HLC now reports the correctly-scoped CompFailedToBind
+//   revision: HLC now reports the correctly-scoped FailedToBind
 //   instead, and does not report a plain (non-hierarchical,
 //   non-package-scoped) unresolved RefObj like "c" is here (a possible
 //   implicit net) -- so no error or warning should be reported for it at all.
 //   This file asserts that directly instead of repeating the old,
-//   now-stale ElabIllegalImplicitNet claim.
+//   now-stale IllegalImplicitNet claim.
 //
 // What is checked:
 //   - design has exactly 2 modules (top, test)

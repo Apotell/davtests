@@ -55,15 +55,15 @@ TEST_F(IfSpecifyRefTerminalErrTest, ReportsErrorAtRefTerminal) {
   EXPECT_TRUE(hasErrorAt(31, 9));
   // Sec 25.6: "A ref port cannot be used as a terminal in a specify block." Sec 30.4.1: the path source
   // shall be connected to an input or inout port.
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecifyPath, "r", 31, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSpecifyPath, "r", 31, 9), nullptr)
       << "the ref modport member ch.r is used as a path source";
 }
 
 TEST_F(IfSpecifyRefTerminalErrTest, ReportsIllegalSpecifyTerminal) {
-  GTEST_SKIP() << "HLC reports CompIllegalSpecifyPath for a modport ref terminal but "
-                  "CompIllegalSpecifyTerminal for a module ref port; both break the same rule of "
+  GTEST_SKIP() << "HLC reports IllegalSpecifyPath for a modport ref terminal but "
+                  "IllegalSpecifyTerminal for a module ref port; both break the same rule of "
                   "IEEE 1800-2023 Sec 25.6. Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecifyTerminal, "r", 31, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSpecifyTerminal, "r", 31, 9), nullptr);
 }
 
 }  // namespace hlc

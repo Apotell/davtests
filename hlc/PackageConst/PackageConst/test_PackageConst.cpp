@@ -57,7 +57,7 @@
 //       otherwise the unreduced RefObj bound to NumCmdInfo is asserted
 //   Diagnostics
 //     - the file is legal: zero fatal, syntax and error diagnostics, and no
-//       CompFailedToBind for 'NumCmdInfo'
+//       FailedToBind for 'NumCmdInfo'
 //
 // What is NOT checked, and why:
 //   - The exact spelling HLC gives the scoped reference ("NumCmdInfo" versus

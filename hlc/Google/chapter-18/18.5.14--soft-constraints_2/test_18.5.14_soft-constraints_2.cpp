@@ -131,7 +131,7 @@ TEST_F(SoftConstraints2Test, CompilerRejectsSoftConstraintOnRandcVariable) {
 
 // Check 1 (specific): the diagnostic is an illegal-constraint error on constraint c.
 TEST_F(SoftConstraints2Test, IllegalConstraintErrorOnConstraintC) {
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "c"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "c"), nullptr)
       << "expected an illegal-constraint error for constraint 'c' (soft on randc b, IEEE 1800-2023 Sec 18.5.13.1)";
 }
 

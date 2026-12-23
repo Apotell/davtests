@@ -45,7 +45,7 @@
 //   - At least one error-class diagnostic (fatal, syntax or error) points at
 //     line 17.
 //   - HLC diagnoses it as a precision coarser than the unit:
-//     PaTimescaleInvalidScale, HLC's code for exactly this 22.7 rule (its
+//     TimescaleInvalidScale, HLC's code for exactly this 22.7 rule (its
 //     message template reads "Timescale precision less precise than
 //     timeunit"), is reported on line 17 with an error-class severity.
 //   - Every error-class diagnostic outside the elaboration category points at
@@ -238,12 +238,12 @@ TEST_F(TimescaleBasic4Test, ReportsAnErrorOnTheIllegalLine) {
   EXPECT_GE(errorsOnIllegalLine, 1u) << "no error on line " << kIllegalLine << ";" << describeAllEvents(eventListener);
 }
 
-// HLC has a dedicated code for this 22.7 rule, PaTimescaleInvalidScale
+// HLC has a dedicated code for this 22.7 rule, TimescaleInvalidScale
 // (message template "Timescale precision less precise than timeunit").
 // Reporting line 17 under it identifies the LRM condition that makes the line
 // illegal.
 TEST_F(TimescaleBasic4Test, DiagnosesThePrecisionCoarserThanTheUnit) {
-  const Event *const error = findEvent(EventType::PaTimescaleInvalidScale);
+  const Event *const error = findEvent(EventType::TimescaleInvalidScale);
   ASSERT_NE(error, nullptr) << "the precision 10 ns is a longer unit of time than the unit 1 ns (22.7)";
   EXPECT_EQ(lineOf(*error), kIllegalLine);
 
@@ -251,7 +251,7 @@ TEST_F(TimescaleBasic4Test, DiagnosesThePrecisionCoarserThanTheUnit) {
   // say which kind of error breaking that is, so any error-class severity is
   // accepted.
   const EventDefinition *const eventDefinition =
-      hldb::findEventDefinition(hlc::getEventTable(), EventType::PaTimescaleInvalidScale);
+      hldb::findEventDefinition(hlc::getEventTable(), EventType::TimescaleInvalidScale);
   ASSERT_NE(eventDefinition, nullptr);
   EXPECT_TRUE(isErrorClass(eventDefinition->m_severity)) << "severity " << eventDefinition->m_severity;
 }

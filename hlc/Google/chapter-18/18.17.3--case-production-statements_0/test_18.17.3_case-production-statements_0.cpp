@@ -56,9 +56,9 @@
 //           names a production of the randsequence (Syntax 18-13/18-16).
 //      - coarse check: at least one fatal/syntax/error diagnostic exists.
 //      - specific check: an undefined-variable diagnostic
-//        (CompUndefinedVariable) names 'switch'.
+//        (UndefinedVariable) names 'switch'.
 //      - specific check: an undefined-production diagnostic
-//        (CompUndefinedProduction) names 'zero' at 20:15.
+//        (UndefinedProduction) names 'zero' at 20:15.
 //   2. Apart from that, the model is still built as written: function 'F' at
 //      compilation-unit scope, not a class method, returns int, no argument,
 //      and its variables are the local 'int x' and the implicit return
@@ -188,7 +188,7 @@ TEST_F(CaseProductionStatements0Test, CompilerRejectsUndeclaredSwitchAndUndefine
 
 // Check: the diagnostic is about the identifier 'switch'.
 TEST_F(CaseProductionStatements0Test, UnresolvedIdentifierDiagnosticNamesSwitch) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "switch"), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "switch"), nullptr)
       << "expected an undefined-variable diagnostic for 'switch' (IEEE 1800-2023 Sec 23.9)";
 }
 
@@ -255,7 +255,7 @@ TEST_F(CaseProductionStatements0Test, CaseItemNamingAnUndefinedProductionIsRepor
   // 'zero', but only zero2, first, second and third are defined, so 'zero' is an undefined production.
   // An error by inference from the grammar and the local scope; there is no explicit "shall be an
   // error" sentence.
-  ASSERT_NE(findEvent(EventType::CompUndefinedProduction, "zero", 20, 15), nullptr)
+  ASSERT_NE(findEvent(EventType::UndefinedProduction, "zero", 20, 15), nullptr)
       << "the case item `0 : zero;` names a production that the randsequence does not define";
 }
 }  // namespace hlc

@@ -32,9 +32,9 @@ class VpiScanmem2Test : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiScanmem2Test, ReportsUndefinedSystemTasks) {
   // line 59: $mempoke;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "mempoke", 59, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "mempoke", 59, 2), nullptr);
   // line 64: $mempeek;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "mempeek", 64, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "mempeek", 64, 2), nullptr);
 }
 
 }  // namespace hlc

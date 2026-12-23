@@ -204,7 +204,7 @@ TEST_F(PreprocCovTest, AssertMacroHasTokens) {
 
 TEST_F(PreprocCovTest, MismatchedEndLabelIsReportedAsError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUnmatchedLabel, "top"), nullptr)
+  EXPECT_NE(findEvent(EventType::UnmatchedLabel, "top"), nullptr)
       << "'module top ... endmodule : toto' must be reported as exactly one error "
           "(mismatched end label)";
 }
@@ -223,7 +223,7 @@ TEST_F(PreprocCovTest, MismatchedEndLabelIsReportedAsError) {
 // project's own convention (davtests.md: prefer findEvent() over asserting
 // a total error count).
 TEST_F(PreprocCovTest, MismatchedEndLabelIsReportedAsError_ViaFindError) {
-  EXPECT_NE(findEvent(EventType::CompUnmatchedLabel, "top"), nullptr)
+  EXPECT_NE(findEvent(EventType::UnmatchedLabel, "top"), nullptr)
       << "'module top ... endmodule : toto' must be reported as a mismatched end label error";
 }
 
@@ -254,13 +254,13 @@ TEST_F(PreprocCovTest, RepeatedContinuousAssignmentsToVariablePortAreReported) {
 // prim_assert.sv:28 `define ASSERT(__name, __prop, __clk = cl, __rst = rs): the body is only an 
 // `ifdef INC_ASSERT block that uses none of the formals.
 TEST_F(PreprocCovTest, UnusedMacroArgumentsAreReported) {
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "__name", 28, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "__name", 28, 9), nullptr)
       << "macro argument '__name' (line 28) is not used in the macro body";
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "__prop", 28, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "__prop", 28, 9), nullptr)
       << "macro argument '__prop' (line 28) is not used in the macro body";
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "__clk", 28, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "__clk", 28, 9), nullptr)
       << "macro argument '__clk' (line 28) is not used in the macro body";
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "__rst", 28, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "__rst", 28, 9), nullptr)
       << "macro argument '__rst' (line 28) is not used in the macro body";
 }
 

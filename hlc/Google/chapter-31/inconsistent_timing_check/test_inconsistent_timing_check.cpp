@@ -34,12 +34,12 @@ class InconsistentTimingCheckTest : public Test {
 };
 
 TEST_F(InconsistentTimingCheckTest, ReportsSingleCheckWithoutSolution) {
-  EXPECT_NE(findEvent(EventType::CompInconsistentTimingCheck, "$setuphold(CP, TI)", 23, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::InconsistentTimingCheck, "$setuphold(CP, TI)", 23, 5), nullptr)
       << "setup -30 and hold -20 leave no window";
 }
 
 TEST_F(InconsistentTimingCheckTest, ReportsMutuallyInconsistentChecks) {
-  EXPECT_NE(findEvent(EventType::CompInconsistentTimingCheck, "$recrem(CP, A)", 25, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::InconsistentTimingCheck, "$recrem(CP, A)", 25, 5), nullptr)
       << "removal -11 conflicts with setup -10 on the same signals";
 }
 

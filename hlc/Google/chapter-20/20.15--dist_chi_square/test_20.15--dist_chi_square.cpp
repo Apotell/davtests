@@ -220,7 +220,7 @@ TEST_F(DistChiSquareFunctionTest, DistChiSquareCallHasSeedAndDfArguments) {
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(DistChiSquareFunctionTest, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "seed", 20, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "seed", 20, 10), nullptr);
 }
 
 }  // namespace hlc

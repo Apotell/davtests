@@ -43,7 +43,7 @@ class ProgramErrGatePrimitiveTest : public Test {
 
 TEST_F(ProgramErrGatePrimitiveTest, ReportsSyntaxErrorOnGateInstance) {
   // line 25: and g1 (y, a, b);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 2), nullptr) << "syntax error at line 25";
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 2), nullptr) << "syntax error at line 25";
 }
 
 }  // namespace hlc

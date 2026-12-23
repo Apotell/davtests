@@ -40,19 +40,19 @@ class UndefinedClockingBlockTest : public Test {
 };
 
 TEST_F(UndefinedClockingBlockTest, ReportsUndefinedNameInModule) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedClockingBlock, "nocb", 19, 20), nullptr) << "no clocking block nocb";
+  EXPECT_NE(findEvent(EventType::UndefinedClockingBlock, "nocb", 19, 20), nullptr) << "no clocking block nocb";
 }
 
 TEST_F(UndefinedClockingBlockTest, ReportsBlockOfAnotherModule) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedClockingBlock, "other", 31, 20), nullptr) << "other is declared in m2";
+  EXPECT_NE(findEvent(EventType::UndefinedClockingBlock, "other", 31, 20), nullptr) << "other is declared in m2";
 }
 
 TEST_F(UndefinedClockingBlockTest, ReportsUndefinedNameInInterface) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedClockingBlock, "inone", 37, 20), nullptr) << "no clocking block inone";
+  EXPECT_NE(findEvent(EventType::UndefinedClockingBlock, "inone", 37, 20), nullptr) << "no clocking block inone";
 }
 
 TEST_F(UndefinedClockingBlockTest, ReportsUndefinedNameInChecker) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedClockingBlock, "cnone", 43, 20), nullptr) << "no clocking block cnone";
+  EXPECT_NE(findEvent(EventType::UndefinedClockingBlock, "cnone", 43, 20), nullptr) << "no clocking block cnone";
 }
 
 TEST_F(UndefinedClockingBlockTest, ForwardReferenceBecomesDefaultClocking) {

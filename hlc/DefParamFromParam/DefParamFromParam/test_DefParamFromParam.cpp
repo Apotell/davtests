@@ -220,7 +220,7 @@ TEST_F(DefParamFromParamTest, DefParam0_Rhs_IsRefObjToWidthA) {
   // sec. 23.10.1: the RHS parameter reference must be local to the module
   // containing the defparam statement -- 'width_a' is declared in 'top'
   // itself, so this must bind cleanly (unlike the cross-module case that
-  // triggers CompIllegalExpressionContext, see ErrorCatalog chapter-23
+  // triggers IllegalExpressionContext, see ErrorCatalog chapter-23
   // row 881).
   const hldb::DefParam *const dp = getDefParam(m_design, 0);
   ASSERT_NE(dp, nullptr);

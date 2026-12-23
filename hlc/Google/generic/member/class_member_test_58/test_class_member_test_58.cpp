@@ -26,7 +26,7 @@
 //   endclass
 //
 // The source declares no base class uvm_object, so it shall be rejected:
-// - CompUndefinedBaseClass: the class named by extends shall be declared (Sec 8.13).
+// - UndefinedBaseClass: the class named by extends shall be declared (Sec 8.13).
 // The names in the constraint could be inherited from uvm_object, so they are not reported.
 //
 // Source: tests/Google/generic/member/class_member_test_58.sv
@@ -69,9 +69,9 @@ class ClassMemberTest58Test : public Test {
   }
 };
 
-TEST_F(ClassMemberTest58Test, ReportsCompUndefinedBaseClass) {
+TEST_F(ClassMemberTest58Test, ReportsUndefinedBaseClass) {
   // line 6: class myclass extends uvm_object;
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, std::string_view("uvm_object"), 6, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, std::string_view("uvm_object"), 6, 23), nullptr)
       << "uvm_object at line 6";
 }
 

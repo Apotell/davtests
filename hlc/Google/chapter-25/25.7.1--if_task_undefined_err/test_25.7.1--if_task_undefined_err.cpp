@@ -36,7 +36,7 @@ class IfTaskUndefinedErrTest : public Test {
 
 TEST_F(IfTaskUndefinedErrTest, ReportsUnknownInterfaceMember) {
   // Line 32: "b.initiatorWrite(raddr);" starts at column 5.
-  EXPECT_NE(findEvent(EventType::CompUnknownInterfaceMember, "initiatorWrite", 32, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::UnknownInterfaceMember, "initiatorWrite", 32, 5), nullptr);
 }
 
 TEST_F(IfTaskUndefinedErrTest, CompilerReportsAnError) {

@@ -31,7 +31,7 @@ class Vcd1Test : public Test {
 // A port of a non-ANSI list shall be declared in the module body (IEEE 1800-2023 23.2.2.1).
 TEST_F(Vcd1Test, ReportsPortDeclarationErrors) {
   // line 25: module xorckt (out,in0,in1);
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "out", 25, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "out", 25, 16), nullptr);
 }
 
 }  // namespace hlc

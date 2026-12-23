@@ -80,7 +80,7 @@
 // parentheses. Such a call is modeled like the parenthesized form -- a
 // FuncCall named after the method, with vpiIsProperty set, no
 // arguments, and the receiver (RefObj "q") as its vpiPrefix (37.42
-// detail 2) -- and must not raise CompFailedToBind.
+// detail 2) -- and must not raise FailedToBind.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>

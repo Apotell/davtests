@@ -74,7 +74,7 @@
 //     string -- so no StringTypespec is created, unlike the sibling tests
 //     that $display a literal
 //   - "val" is declared with an initializer but no lifetime keyword in a
-//     static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
+//     static block, which 6.21 makes an error (MissingLifetimeKeyword)
 //
 // What is NOT checked and why:
 //   - the actual binary / octal / hexadecimal rendering of 1234 (that is,
@@ -325,7 +325,7 @@ TEST_F(DisplayBohTest, DesignHasModuleAndIntTypespecsOnly) {
 // "int val = 1234;" has neither "static" nor "automatic", so it is an error as written. The three calls themselves
 // are well-formed calls to standard system tasks.
 TEST_F(DisplayBohTest, LocalValInitializerWithoutLifetimeIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 19, 6), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "val", 19, 6), nullptr);
 }
 
 }  // namespace hlc

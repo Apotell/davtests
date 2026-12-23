@@ -65,7 +65,7 @@
 // What is checked
 //   - At least one error-class diagnostic (fatal, syntax or error) points at
 //     line 19.
-//   - HLC diagnoses it as the missing default: PpMacroNoDefaultValue, the
+//   - HLC diagnoses it as the missing default: MacroNoDefaultValue, the
 //     HLC code for exactly this 22.5.1 rule, is reported on line 19 with an
 //     error-class severity.
 //   - Every error-class diagnostic points at line 19. For lines 1-18 this is
@@ -342,18 +342,18 @@ TEST_F(DefineExpansion12Test, ReportsAnErrorOnTheIllegalLine) {
   EXPECT_GE(errorsOnUsageLine, 1u) << "no error on line " << kUsageLine << ";" << describeAllEvents(eventListener);
 }
 
-// HLC has a dedicated code for this 22.5.1 rule, PpMacroNoDefaultValue: an
+// HLC has a dedicated code for this 22.5.1 rule, MacroNoDefaultValue: an
 // omitted formal argument without a default. Reporting the usage under it
 // identifies the LRM condition that makes line 19 illegal.
 TEST_F(DefineExpansion12Test, DiagnosesTheMissingDefault) {
-  const Event *const error = findEvent(EventType::PpMacroNoDefaultValue);
+  const Event *const error = findEvent(EventType::MacroNoDefaultValue);
   ASSERT_NE(error, nullptr) << "`MACRO1 ( 1 ) omits c, which has no default (22.5.1)";
   EXPECT_EQ(lineOf(*error), kUsageLine);
 
   // The LRM calls this an error, not a warning; it does not say which kind of
   // error, so any error-class severity is accepted.
   const EventDefinition *const eventDefinition =
-      hldb::findEventDefinition(hlc::getEventTable(), EventType::PpMacroNoDefaultValue);
+      hldb::findEventDefinition(hlc::getEventTable(), EventType::MacroNoDefaultValue);
   ASSERT_NE(eventDefinition, nullptr);
   EXPECT_TRUE(isErrorClass(eventDefinition->m_severity)) << "severity " << eventDefinition->m_severity;
 }

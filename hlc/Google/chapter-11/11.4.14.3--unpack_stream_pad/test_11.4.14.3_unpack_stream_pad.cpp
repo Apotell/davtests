@@ -57,7 +57,7 @@
 //   - design-level typespecs (2): ModuleTypespec, IntTypespec (signed)
 //   - the only error is that "d" is declared with an initializer but no
 //     lifetime keyword in a static block (6.21,
-//     CompMissingLifetimeKeyword); the wider-than-needed fixed-size
+//     MissingLifetimeKeyword); the wider-than-needed fixed-size
 //     destination itself is legal (unlike the narrower-than-needed
 //     unpack_stream_inv.sv case)
 //
@@ -189,7 +189,7 @@ TEST_F(UnpackStreamPadTest, DesignHasTwoTypespecs) {
 // (the keyword is optional only where the variable could not legally be automatic). "bit [127:0] d = {<<{a, b, c}};"
 // has neither "static" nor "automatic", so it is an error as written. The padding itself is legal (11.4.14).
 TEST_F(UnpackStreamPadTest, LocalDInitializerWithoutLifetimeIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "d", 22, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "d", 22, 14), nullptr);
 }
 
 }  // namespace hlc

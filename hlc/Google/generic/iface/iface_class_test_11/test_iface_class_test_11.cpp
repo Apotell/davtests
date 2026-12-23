@@ -53,14 +53,14 @@
 //   - Line 8: some_class is declared nowhere (the file declares no other
 //     class, and the .hlc compiles no other source), so the specialization
 //     names no class (8.25). HLC's dedicated diagnostic is
-//     CompUndefinedClass ("Undefined class"); UnsupportedTypespec is also
+//     UndefinedClass ("Undefined class"); UnsupportedTypespec is also
 //     accepted.
 //   - Lines 9-10: the name pure_task1 is declared twice in the scope of
 //     base_ic, once as a task and once as a function. Within a class,
 //     methods share one name space with the class's other members, and an
 //     identifier shall be declared only once in a scope (3.13), so the
 //     second declaration is an error. HLC's diagnostics for this are
-//     CompMultiplyDefinedTaskFunc, reported at the second declaration
+//     MultiplyDefinedTaskFunc, reported at the second declaration
 //     (line 10).
 // The syntax of every line is legal, so there is no syntax error.
 //
@@ -355,7 +355,7 @@ TEST_F(IfaceClassTest11Test, SomeClassIsReportedUndefined) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_GE(m_session->getEventListener()->getStats().m_errors, 1) << "lines 8 and 10 hold errors";
-  EXPECT_TRUE(reportsAnyOf({EventType::CompUndefinedClass, EventType::UnsupportedTypespec}, "some_class", {8}))
+  EXPECT_TRUE(reportsAnyOf({EventType::UndefinedClass, EventType::UnsupportedTypespec}, "some_class", {8}))
       << "8.25: some_class (line 8) names no class;" << describeReportedErrors();
 }
 
@@ -364,7 +364,7 @@ TEST_F(IfaceClassTest11Test, SomeClassIsReportedUndefined) {
 // scope (3.13), so this is an error.
 TEST_F(IfaceClassTest11Test, PureTask1IsReportedMultiplyDefined) {
   // Reported at the redeclaration, the function prototype of line 10.
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTaskFunc, "pure_task1", 10, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "pure_task1", 10, 14), nullptr)
       << "3.13: pure_task1 is declared twice in base_ic (lines 9 and 10);" << describeReportedErrors();
 }
 

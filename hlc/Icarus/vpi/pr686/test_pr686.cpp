@@ -32,9 +32,9 @@ class VpiPr686Test : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiPr686Test, ReportsUndefinedSystemTasks) {
   // line 28: $test_next_sim_time(foo);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "test_next_sim_time", 28, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "test_next_sim_time", 28, 7), nullptr);
   // line 32: $test_next_sim_time(foo);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "test_next_sim_time", 32, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "test_next_sim_time", 32, 7), nullptr);
 }
 
 }  // namespace hlc

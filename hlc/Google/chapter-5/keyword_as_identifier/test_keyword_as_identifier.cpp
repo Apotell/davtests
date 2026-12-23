@@ -33,7 +33,7 @@ class KeywordAsIdentifierTest : public Test {
 };
 
 TEST_F(KeywordAsIdentifierTest, ReportsKeywordUsedAsName) {
-  EXPECT_NE(findEvent(EventType::PaReservedKeyword, "module", 20, 8), nullptr)
+  EXPECT_NE(findEvent(EventType::ReservedKeyword, "module", 20, 8), nullptr)
       << "the keyword module cannot be a variable name";
 }
 

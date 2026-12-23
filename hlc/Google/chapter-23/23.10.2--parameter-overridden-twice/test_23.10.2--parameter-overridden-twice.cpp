@@ -93,7 +93,7 @@ TEST_F(ParameterOverriddenTwiceTest, S1KeepsBothOverridesOfW) {
 
 // The second override of W in s1 is reported, pointing back to the first.
 TEST_F(ParameterOverriddenTwiceTest, S1SecondOverrideOfWIsReported) {
-  const Event *const event = findEvent(EventType::CompMultiplyOverriddenParameter, "W", 15, 16);
+  const Event *const event = findEvent(EventType::MultiplyOverriddenParameter, "W", 15, 16);
   ASSERT_NE(event, nullptr);
   const EventArg *const previous = event->getArgument(1);
   ASSERT_NE(previous, nullptr);
@@ -131,7 +131,7 @@ TEST_F(ParameterOverriddenTwiceTest, S3KeepsBothOverridesOfT) {
 
 // The second override of T in s3 is reported, pointing back to the first (the W between them is fine).
 TEST_F(ParameterOverriddenTwiceTest, S3SecondOverrideOfTIsReported) {
-  const Event *const event = findEvent(EventType::CompMultiplyOverriddenParameter, "T", 17, 26);
+  const Event *const event = findEvent(EventType::MultiplyOverriddenParameter, "T", 17, 26);
   ASSERT_NE(event, nullptr);
   const EventArg *const previous = event->getArgument(1);
   ASSERT_NE(previous, nullptr);
@@ -154,7 +154,7 @@ TEST_F(ParameterOverriddenTwiceTest, S4OverridesTwoParameters) {
 
 // "bus_if #(.N(1), .N(2)) b1()": an interface instance's overrides follow the same rule.
 TEST_F(ParameterOverriddenTwiceTest, InterfaceSecondOverrideOfNIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyOverriddenParameter, "N", 19, 19), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyOverriddenParameter, "N", 19, 19), nullptr);
 }
 
 // "C #(.K(1), .K(2)) c": a class specialization's overrides follow the same rule.
@@ -168,7 +168,7 @@ TEST_F(ParameterOverriddenTwiceTest, ClassSecondOverrideOfKIsReported) {
   ASSERT_NE(typespec, nullptr);
   ASSERT_NE(typespec->getParamAssigns(), nullptr);
   EXPECT_EQ(typespec->getParamAssigns()->size(), 2u);
-  EXPECT_NE(findEvent(EventType::CompMultiplyOverriddenParameter, "K", 20, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyOverriddenParameter, "K", 20, 14), nullptr);
 }
 
 // "sub #(.W(5)) s5()" is written before "sub #(.W(5), .W(6)) s6()", which it matches but for the second
@@ -181,7 +181,7 @@ TEST_F(ParameterOverriddenTwiceTest, S6WrittenAfterALegalMatchIsReported) {
   EXPECT_EQ(s5->size(), 1u);
   ASSERT_EQ(s6->size(), 2u);
   EXPECT_EQ(valueOf(s6->at(1)), std::string_view("6"));
-  EXPECT_NE(findEvent(EventType::CompMultiplyOverriddenParameter, "W", 22, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyOverriddenParameter, "W", 22, 16), nullptr);
 }
 
 }  // namespace hlc

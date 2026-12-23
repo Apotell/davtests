@@ -37,11 +37,11 @@ class IllegalProtectPragmaTest : public Test {
 };
 
 TEST_F(IllegalProtectPragmaTest, ReportsEndProtectedWithoutBegin) {
-  EXPECT_NE(findEvent(EventType::PpIllegalProtectPragma, "protect end_protected", 24, 1), nullptr) << "no begin_protected";
+  EXPECT_NE(findEvent(EventType::IllegalProtectPragma, "protect end_protected", 24, 1), nullptr) << "no begin_protected";
 }
 
 TEST_F(IllegalProtectPragmaTest, ReportsUnclosedBegin) {
-  EXPECT_NE(findEvent(EventType::PpIllegalProtectPragma, "protect begin", 26, 1), nullptr) << "begin never closed";
+  EXPECT_NE(findEvent(EventType::IllegalProtectPragma, "protect begin", 26, 1), nullptr) << "begin never closed";
 }
 
 }  // namespace hlc

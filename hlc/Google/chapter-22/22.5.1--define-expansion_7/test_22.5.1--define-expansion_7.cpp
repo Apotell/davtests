@@ -46,7 +46,7 @@
 //     (a compile-time error, Sec 3.12).
 //
 // HLC's error catalog has an entry whose name is this rule,
-// PpMacroNoDefaultValue. The LRM requires only an error, so the LRM check
+// MacroNoDefaultValue. The LRM requires only an error, so the LRM check
 // identifies the diagnostic by severity and line; a separate test checks that
 // HLC files it under its own dedicated entry.
 //
@@ -67,7 +67,7 @@
 //     space removed)
 //
 // Checked -- HLC's catalog entry for the rule (NOT an LRM requirement):
-//   - exactly one PpMacroNoDefaultValue, on line 18, and that entry has
+//   - exactly one MacroNoDefaultValue, on line 18, and that entry has
 //     an error-class severity
 //
 // Checked -- HLC error-recovery requirements (NOT defined by the LRM,
@@ -311,10 +311,10 @@ TEST_F(DefineExpansion7Test, ReportedAsMacroNoDefaultValue) {
   // HLC catalog check, not an LRM rule: HLC has a dedicated entry for a
   // remaining formal argument without a default, and should use it here.
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  const std::vector<const Event *> errors = errorsOfType(EventType::PpMacroNoDefaultValue);
+  const std::vector<const Event *> errors = errorsOfType(EventType::MacroNoDefaultValue);
   ASSERT_EQ(errors.size(), 1u) << "error-class diagnostics:" << describeErrorClassDiagnostics();
   EXPECT_EQ(lineOf(*errors.front()), kUsageLine);
-  EXPECT_TRUE(isErrorClass(EventType::PpMacroNoDefaultValue))
+  EXPECT_TRUE(isErrorClass(EventType::MacroNoDefaultValue))
       << "\"It shall be an error\" -- the entry must be FATAL, SYNTAX or ERROR";
 }
 

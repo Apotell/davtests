@@ -20,11 +20,11 @@
 // What to check: ANSI ports declared again in the module body, and a concurrent assertion with no clock.
 // Checked:
 //   - 23.2.2.2: lines 2 and 4, 'reg [3:0] foo = 0;' and 'reg [3:0] asdf = 4'b1xxx;' -- a port declared in an ANSI
-//     list of ports shall not be declared again: CompIllegalPortRedeclaration
+//     list of ports shall not be declared again: IllegalPortRedeclaration
 //   - 6.8: line 3, last_bar is a 4-bit variable initialized to 0
 // Not checked:
 //   - 16.14.6: line 20, the assertion has no clocking event and there is no default clocking --
-//     CompNoInferredClock is not reported (skipped)
+//     NoInferredClock is not reported (skipped)
 //
 // Source under test (line numbers match the .v file):
 //    1  module test(input clk, input [3:0] bar, output [3:0] foo, asdf);
@@ -83,24 +83,24 @@ class YosysTestSuiteInitvalTest : public Test {
 
 // 23.2.2.2: line 2, 'reg [3:0] foo = 0;', line 4, 'reg [3:0] asdf = 4'b1xxx;' -- foo and asdf are declared in the
 // ANSI list of ports, so they shall not be declared again in the module
-TEST_F(YosysTestSuiteInitvalTest, ReportsCompIllegalPortRedeclaration) {
+TEST_F(YosysTestSuiteInitvalTest, ReportsIllegalPortRedeclaration) {
   struct Expected {
     std::string_view m_name;
     uint32_t m_line;
   };
   const Expected expected[] = {{"foo", 2}, {"asdf", 4}};
   for (const Expected &e : expected) {
-    EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, e.m_name, e.m_line, 13), nullptr)
+    EXPECT_NE(findEvent(EventType::IllegalPortRedeclaration, e.m_name, e.m_line, 13), nullptr)
         << "23.2.2.2: ANSI port " << e.m_name << " declared again at line " << e.m_line;
   }
 }
 
 // 16.14.6: line 20, 'assert property (foo == {last_bar[3:2], bar[1:0]});' -- no clocking event can be inferred
-TEST_F(YosysTestSuiteInitvalTest, ReportsCompNoInferredClock) {
+TEST_F(YosysTestSuiteInitvalTest, ReportsNoInferredClock) {
   GTEST_SKIP() << "16.14.6: HLC does not report the concurrent assertion at line 20, which has no clocking event "
                   "and no default clocking; it does report the same case in a module without the port "
                   "redeclaration. Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompNoInferredClock, 20, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::NoInferredClock, 20, 3), nullptr)
       << "16.14.6: the assertion at line 20 has no clock";
 }
 

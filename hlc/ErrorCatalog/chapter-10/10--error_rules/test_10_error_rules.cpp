@@ -26,12 +26,12 @@
 // row 290's and row 309's modules compile with neither rule diagnosed. Row
 // 309's assignment pattern in a port expression does not even raise a syntax
 // error -- the parser accepts the header and the port .p is silently given an
-// implicit wire type (CP5810 at 72:18), after which the Linter reports an
+// implicit wire type (PortMissingType at 72:18), after which the Linter reports an
 // orphan node and two unnamed RefTypespecs. Those are downstream damage from
 // an illegal construct that was never rejected, not the required diagnostic,
 // so none of them is asserted here. Row 306's keyed assignment-pattern-as-LHS
 // statement ('{x:a, y:b} = s;) is rejected by HLC's own grammar with a
-// PaSyntaxError instead of the semantic diagnostic the rule calls for; that
+// ParseError instead of the semantic diagnostic the rule calls for; that
 // parse failure recovers locally -- every module declared after r306_m in the
 // fixture still compiles -- so it stays in this shared file rather than
 // moving to a sibling _inv*.sv.
@@ -59,7 +59,7 @@ TEST_F(Chapter10ErrorRulesTest, Row290_NonConstantSelectOnContinuousAssignLhsIsR
   // which is none of them.
   GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 10.2 Table 10-1 allows only a constant "
                   "bit-select or part-select on the left-hand side of a continuous assignment";
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "w", 15, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "w", 15, 10), nullptr)
       << "a non-constant bit-select is illegal on the LHS of a continuous assignment "
          "(IEEE 1800-2023 10.2)";
 }
@@ -72,7 +72,7 @@ TEST_F(Chapter10ErrorRulesTest, Row298_SelectIntoAtomicNetLhsIsRejected) {
   // nettype) shall not drive part of the net; the entire nettype value shall
   // be driven. r298_m's line 27, "assign n[0] = 1'b1;", indexes into the
   // nettype's data type on the LHS.
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r298_m", 27), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r298_m", 27), nullptr)
       << "a continuous assignment to an atomic (user-defined nettype) net shall not "
          "select part of it (IEEE 1800-2023 10.3.2)";
 }
@@ -87,10 +87,10 @@ TEST_F(Chapter10ErrorRulesTest, Row302_SelectOnProceduralContinuousAssignLhsIsRe
   // part-select of a variable. r302_m has both forms: line 37's "assign
   // q[3] = ..." (bit-select) and line 38's "assign q[3:0] = ..."
   // (part-select).
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r302_m", 37, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r302_m", 37, 11), nullptr)
       << "the LHS of a procedural continuous assign shall not be a bit-select or "
          "part-select of a variable (IEEE 1800-2023 10.6.1)";
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r302_m", 38, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r302_m", 38, 11), nullptr)
       << "the LHS of a procedural continuous assign shall not be a bit-select or "
          "part-select of a variable (IEEE 1800-2023 10.6.1)";
 }
@@ -106,10 +106,10 @@ TEST_F(Chapter10ErrorRulesTest, Row303_SelectOnForceReleaseLhsIsRejected) {
   // r303_m has both forms: line 52's "force v[0] = ..." (a bit-select of a
   // variable) and line 53's "force n[0] = ..." (a select of a user-defined
   // nettype net).
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r303_m", 52, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r303_m", 52, 5), nullptr)
       << "the LHS of force/release shall not be a select of a variable or of a "
          "user-defined nettype net (IEEE 1800-2023 10.6.2)";
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r303_m", 53, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r303_m", 53, 5), nullptr)
       << "the LHS of force/release shall not be a select of a variable or of a "
          "user-defined nettype net (IEEE 1800-2023 10.6.2)";
 }
@@ -122,13 +122,13 @@ TEST_F(Chapter10ErrorRulesTest, Row306_KeyedNotationOnAssignmentPatternLhsIsReje
   // assignment-like context, positional notation shall be required;
   // keyed/named or default notation is illegal there. r306_m's line 66,
   // "'{x:a, y:b} = s;", uses keyed notation on the LHS. HLC's own grammar
-  // currently rejects this construct outright with a PaSyntaxError, rather
+  // currently rejects this construct outright with a ParseError, rather
   // than accepting it and diagnosing the illegal notation semantically as
   // the standard's own rule requires.
   GTEST_SKIP() << "HLC's grammar rejects this construct with a syntax error instead of the semantic "
                   "diagnostic IEEE 1800-2023 10.9 requires for keyed notation on an assignment "
                   "pattern LHS";
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "x", 66, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "x", 66, 13), nullptr)
       << "keyed/named notation is illegal on the LHS of an assignment pattern "
          "(IEEE 1800-2023 10.9)";
 }
@@ -137,7 +137,7 @@ TEST_F(Chapter10ErrorRulesTest, Row306_KeyedAssignmentPatternLhsIsASyntaxError) 
   // An assignment pattern on the left-hand side is assignment_pattern_variable_lvalue
   // (A.8.5), a positional list of variable_lvalues, so the keyed form
   // '{x:a, y:b} on line 66 has no production.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 66, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 66, 13), nullptr)
       << "the construct has no production in the formal syntax (IEEE 1800-2023 Annex A)";
 }
 
@@ -165,7 +165,7 @@ TEST_F(Chapter10ErrorRulesTest, Row309_AssignmentPatternInPortExpressionIsReject
   // change before this rule is decidable after binding.
   GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 10.9 forbids an assignment pattern "
                   "expression in a port expression of a module, interface or program declaration";
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "p", 72, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "p", 72, 18), nullptr)
       << "an assignment pattern cannot be a port expression (IEEE 1800-2023 10.9)";
 }
 
@@ -179,7 +179,7 @@ TEST_F(Chapter10ErrorRulesTest, Row316_UnpackedArrayConcatOutsideAssignmentLikeC
   // operand of "==", not as an assignment's source expression.
   GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 10.10 forbids an unpacked array "
                   "concatenation from appearing outside an assignment-like context";
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "a", 80, 21), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "a", 80, 21), nullptr)
       << "an unpacked array concatenation may appear only as the source expression "
          "of an assignment-like context (IEEE 1800-2023 10.10)";
 }
@@ -193,7 +193,7 @@ TEST_F(Chapter10ErrorRulesTest, Row317_AssociativeArrayTargetOfUnpackedArrayConc
   // dimension; a target of any other type, including an associative array,
   // shall be illegal. r317_m's line 91, "assoc = {a, b};", targets an
   // associative array.
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r317_m", 91, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r317_m", 91, 11), nullptr)
       << "an associative array shall not be the target of an unpacked array "
          "concatenation (IEEE 1800-2023 10.10)";
 }
@@ -208,7 +208,7 @@ TEST_F(Chapter10ErrorRulesTest, Row322_ReplicationInsideUnpackedArrayConcatIsRej
   // assigned to a fixed-size unpacked array.
   GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 10.10.1 forbids replication syntax "
                   "inside an unpacked array concatenation";
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "A9", 100, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "A9", 100, 11), nullptr)
       << "replication syntax is illegal inside an unpacked array concatenation "
          "(IEEE 1800-2023 10.10.1)";
 }
@@ -224,7 +224,7 @@ TEST_F(Chapter10ErrorRulesTest, Row323_NestedUnpackedArrayConcatIsRejected) {
   // another.
   GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 10.10.3 forbids an unpacked array "
                   "concatenation from appearing nested inside another one";
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "SQ", 111, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "SQ", 111, 11), nullptr)
       << "an unpacked array concatenation shall not appear as an item of another "
          "one (IEEE 1800-2023 10.10.3)";
 }
@@ -239,7 +239,7 @@ TEST_F(Chapter10ErrorRulesTest, AliasOfDifferentNettypesIsRejected) {
   // (lines 120, 121) are nets of two nettypes with the same data type, so
   // line 122's "alias ral_a = ral_b;" is illegal. Reported at ral_b, the net
   // whose nettype differs from the first one's.
-  EXPECT_NE(findEvent(EventType::CompIllegalAlias, "ral_b", 122), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAlias, "ral_b", 122), nullptr)
       << "nets of different user-defined nettypes cannot be aliased (IEEE 1800-2023 10.11)";
 }
 

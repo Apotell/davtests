@@ -182,7 +182,7 @@
 //       to env's constructor) and 'run_test();' (a TaskCall bound to
 //       uvm_pkg's run_test)
 //   Diagnostics
-//     - no CompUndefinedVariable for any variable or formal the file
+//     - no UndefinedVariable for any variable or formal the file
 //       references
 //     - no fatal, syntax or error diagnostic points into this file
 //     - the whole compilation is legal: zero fatal, syntax and error
@@ -222,10 +222,10 @@
 // NoErrorIsReportedInThisFile and NoFatalSyntaxOrErrorDiagnostics assert
 // that this legal file compiles cleanly and are expected to fail. HLC
 // reports:
-//   - IllegalPropertyValue (2038) twice at line 24, column 34 -- the
+//   - IllegalPropertyValue twice at line 24, column 34 -- the
 //     '{' that opens the 'with' block, once per constraint expression --
 //     although the restricted inline constraint is legal (18.7).
-//   - LN7705 "Null Actual" at lines 37, 47 and 58 (raise_objection,
+//   - NullActual at lines 37, 47 and 58 (raise_objection,
 //     drop_objection, run_test) -- a consequence of uvm_pkg not being
 //     compiled (see above).
 // With this .hlc: 0 syntax errors and 9 errors in total. Neither check is
@@ -1300,7 +1300,7 @@ TEST_F(InLineConstraintsRandomize4Test, NoFatalSyntaxOrErrorDiagnostics) {
 // be legal, // but shall issue a warning." The statement "F(obj, y);" calls a function returning
 // int and discards the value.
 TEST_F(InLineConstraintsRandomize4Test, ReportsTheDiscardedReturnValue) {
-  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "F", 40, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::UnusedReturnValue, "F", 40, 7), nullptr);
 }
 
 }  // namespace hlc

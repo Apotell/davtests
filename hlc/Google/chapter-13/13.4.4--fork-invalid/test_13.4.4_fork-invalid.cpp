@@ -62,7 +62,7 @@
 //     declaration, with 1 argument, Constant "2"
 //   - THE POINT OF THIS FILE: per 13.4.4, a fork-join_any construct
 //     inside a function is illegal, so the compiler must reject it.
-//     HLC now does: it reports CompIllegalTimingControlInFunction
+//     HLC now does: it reports IllegalTimingControlInFunction
 //     on the 'fork' keyword itself (line 20, col 2). That is the right
 //     construct at the right location -- a fork-join_any blocks, which
 //     is precisely what 13.4.4 forbids -- though the message is phrased
@@ -217,12 +217,12 @@ TEST_F(ForkInvalidTest, InitialBodyCallsFunAndResolvesBackToFun) {
 // ---------------------------------------------------------------------------
 TEST_F(ForkInvalidTest, CompilerRejectsForkJoinAnyInsideFunction) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  // NOTE: HLC diagnoses this as CompIllegalTimingControlInFunction, reported on the
+  // NOTE: HLC diagnoses this as IllegalTimingControlInFunction, reported on the
   // 'fork' keyword itself (line 20). That is the right construct and the right location --
   // a fork-join_any blocks, which is what 13.4.4 forbids -- but the diagnostic is phrased as
   // a timing-control violation rather than naming the 13.4.4 fork rule. Asserted by code and
   // location so a regression to some *other* diagnostic cannot silently keep this green.
-  EXPECT_NE(findEvent(EventType::CompIllegalTimingControlInFunction, "fun", 20, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimingControlInFunction, "fun", 20, 2), nullptr)
       << "IEEE 1800-2023 13.4.4 only permits fork-join_none inside a function ('Statements that do not block "
          "shall be allowed inside a function; specifically... fork-join_none constructs'); this file's 'fun' "
          "uses 'join_any', matching the file's own :should_fail_because: tag";

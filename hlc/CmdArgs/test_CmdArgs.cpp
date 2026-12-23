@@ -36,9 +36,9 @@ class CmdArgsCacheNotCreatableTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsCacheNotCreatableTest, ReportsCmdPpCannotCreateCacheDir) {
-  EXPECT_NE(findEvent(EventType::CmdPpCannotCreateCacheDir), nullptr)
-      << "CmdPpCannotCreateCacheDir expected for: a cache directory under a file";
+TEST_F(CmdArgsCacheNotCreatableTest, ReportsCannotCreateCacheDir) {
+  EXPECT_NE(findEvent(EventType::CannotCreateCacheDir), nullptr)
+      << "CannotCreateCacheDir expected for: a cache directory under a file";
 }
 
 // -f .: -f names a directory: it exists but cannot be read.
@@ -48,9 +48,9 @@ class CmdArgsCannotOpenForReadTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsCannotOpenForReadTest, ReportsCmdCannotOpenFileForRead) {
-  EXPECT_NE(findEvent(EventType::CmdCannotOpenFileForRead, "."), nullptr)
-      << "CmdCannotOpenFileForRead expected for: -f names a directory: it exists but cannot be read";
+TEST_F(CmdArgsCannotOpenForReadTest, ReportsCannotOpenFileForRead) {
+  EXPECT_NE(findEvent(EventType::CannotOpenFileForRead, "."), nullptr)
+      << "CannotOpenFileForRead expected for: -f names a directory: it exists but cannot be read";
 }
 
 // -cd -nocache: -cd followed by another option instead of a directory.
@@ -60,9 +60,9 @@ class CmdArgsCdNoArgTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsCdNoArgTest, ReportsCmdCdMissingDir) {
-  EXPECT_NE(findEvent(EventType::CmdCdMissingDir, "-cd"), nullptr)
-      << "CmdCdMissingDir expected for: -cd followed by another option instead of a directory";
+TEST_F(CmdArgsCdNoArgTest, ReportsCdMissingDir) {
+  EXPECT_NE(findEvent(EventType::CdMissingDir, "-cd"), nullptr)
+      << "CdMissingDir expected for: -cd followed by another option instead of a directory";
 }
 
 // -f nosuch.f: -f names a command file that does not exist.
@@ -72,9 +72,9 @@ class CmdArgsDashFMissingTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsDashFMissingTest, ReportsCmdDashFFileDoesNotExist) {
-  EXPECT_NE(findEvent(EventType::CmdDashFFileDoesNotExist, "nosuch.f"), nullptr)
-      << "CmdDashFFileDoesNotExist expected for: -f names a command file that does not exist";
+TEST_F(CmdArgsDashFMissingTest, ReportsDashFFileDoesNotExist) {
+  EXPECT_NE(findEvent(EventType::DashFFileDoesNotExist, "nosuch.f"), nullptr)
+      << "DashFFileDoesNotExist expected for: -f names a command file that does not exist";
 }
 
 // -d 5: -d with a level out of range.
@@ -84,9 +84,9 @@ class CmdArgsDebugLevelBadTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsDebugLevelBadTest, ReportsCmdDebugIncorrectLevel) {
-  EXPECT_NE(findEvent(EventType::CmdDebugIncorrectLevel, "5"), nullptr)
-      << "CmdDebugIncorrectLevel expected for: -d with a level out of range";
+TEST_F(CmdArgsDebugLevelBadTest, ReportsDebugIncorrectLevel) {
+  EXPECT_NE(findEvent(EventType::DebugIncorrectLevel, "5"), nullptr)
+      << "DebugIncorrectLevel expected for: -d with a level out of range";
 }
 
 // -d -nocache: -d followed by another option instead of a level.
@@ -96,9 +96,9 @@ class CmdArgsDebugMissingTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsDebugMissingTest, ReportsCmdDebugMissingLevel) {
-  EXPECT_NE(findEvent(EventType::CmdDebugMissingLevel), nullptr)
-      << "CmdDebugMissingLevel expected for: -d followed by another option instead of a level";
+TEST_F(CmdArgsDebugMissingTest, ReportsDebugMissingLevel) {
+  EXPECT_NE(findEvent(EventType::DebugMissingLevel), nullptr)
+      << "DebugMissingLevel expected for: -d followed by another option instead of a level";
 }
 
 // -fileunit: -fileunit is reported, and so is the log file being created.
@@ -108,11 +108,11 @@ class CmdArgsFileUnitTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsFileUnitTest, ReportsCmdSeparateCompilationUnitOn) {
-  EXPECT_NE(findEvent(EventType::CmdSeparateCompilationUnitOn), nullptr)
-      << "CmdSeparateCompilationUnitOn expected for: -fileunit is reported, and so is the log file being created";
-  EXPECT_NE(findEvent(EventType::CmdCreatingLogFile), nullptr)
-      << "CmdCreatingLogFile expected for: -fileunit is reported, and so is the log file being created";
+TEST_F(CmdArgsFileUnitTest, ReportsSeparateCompilationUnitOn) {
+  EXPECT_NE(findEvent(EventType::SeparateCompilationUnitOn), nullptr)
+      << "SeparateCompilationUnitOn expected for: -fileunit is reported, and so is the log file being created";
+  EXPECT_NE(findEvent(EventType::CreatingLogFile), nullptr)
+      << "CreatingLogFile expected for: -fileunit is reported, and so is the log file being created";
 }
 
 // +incdir+nosuchdir: an include directory that does not exist.
@@ -122,9 +122,9 @@ class CmdArgsIncludePathMissingTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsIncludePathMissingTest, ReportsCmdIncludePathDoesNotExist) {
-  EXPECT_NE(findEvent(EventType::CmdIncludePathDoesNotExist), nullptr)
-      << "CmdIncludePathDoesNotExist expected for: an include directory that does not exist";
+TEST_F(CmdArgsIncludePathMissingTest, ReportsIncludePathDoesNotExist) {
+  EXPECT_NE(findEvent(EventType::IncludePathDoesNotExist), nullptr)
+      << "IncludePathDoesNotExist expected for: an include directory that does not exist";
 }
 
 // +incdir+..: an include directory above the working directory.
@@ -134,9 +134,9 @@ class CmdArgsInputNotInWorkdirTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsInputNotInWorkdirTest, ReportsCmdInputNotInWorkdir) {
-  EXPECT_NE(findEvent(EventType::CmdInputNotInWorkdir, ".."), nullptr)
-      << "CmdInputNotInWorkdir expected for: an include directory above the working directory";
+TEST_F(CmdArgsInputNotInWorkdirTest, ReportsInputNotInWorkdir) {
+  EXPECT_NE(findEvent(EventType::InputNotInWorkdir, ".."), nullptr)
+      << "InputNotInWorkdir expected for: an include directory above the working directory";
 }
 
 // -o afile.txt: an output directory that is a file.
@@ -146,9 +146,9 @@ class CmdArgsInvalidPathTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsInvalidPathTest, ReportsCmdInvalidPath) {
-  EXPECT_NE(findEvent(EventType::CmdInvalidPath), nullptr)
-      << "CmdInvalidPath expected for: an output directory that is a file";
+TEST_F(CmdArgsInvalidPathTest, ReportsInvalidPath) {
+  EXPECT_NE(findEvent(EventType::InvalidPath), nullptr)
+      << "InvalidPath expected for: an output directory that is a file";
 }
 
 // -v nosuch.v: -v names a library file that does not exist.
@@ -158,9 +158,9 @@ class CmdArgsLibFileMissingTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsLibFileMissingTest, ReportsCmdLibraryFileDoesNotExist) {
-  EXPECT_NE(findEvent(EventType::CmdLibraryFileDoesNotExist), nullptr)
-      << "CmdLibraryFileDoesNotExist expected for: -v names a library file that does not exist";
+TEST_F(CmdArgsLibFileMissingTest, ReportsLibraryFileDoesNotExist) {
+  EXPECT_NE(findEvent(EventType::LibraryFileDoesNotExist), nullptr)
+      << "LibraryFileDoesNotExist expected for: -v names a library file that does not exist";
 }
 
 // -v -nocache: -v followed by another option instead of a file.
@@ -170,9 +170,9 @@ class CmdArgsLibFileNoArgTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsLibFileNoArgTest, ReportsCmdLibraryFileMissingFile) {
-  EXPECT_NE(findEvent(EventType::CmdLibraryFileMissingFile, "-v"), nullptr)
-      << "CmdLibraryFileMissingFile expected for: -v followed by another option instead of a file";
+TEST_F(CmdArgsLibFileNoArgTest, ReportsLibraryFileMissingFile) {
+  EXPECT_NE(findEvent(EventType::LibraryFileMissingFile, "-v"), nullptr)
+      << "LibraryFileMissingFile expected for: -v followed by another option instead of a file";
 }
 
 // -y nosuchdir: -y names a library directory that does not exist.
@@ -182,9 +182,9 @@ class CmdArgsLibPathMissingTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsLibPathMissingTest, ReportsCmdLibraryPathDoesNotExist) {
-  EXPECT_NE(findEvent(EventType::CmdLibraryPathDoesNotExist), nullptr)
-      << "CmdLibraryPathDoesNotExist expected for: -y names a library directory that does not exist";
+TEST_F(CmdArgsLibPathMissingTest, ReportsLibraryPathDoesNotExist) {
+  EXPECT_NE(findEvent(EventType::LibraryPathDoesNotExist), nullptr)
+      << "LibraryPathDoesNotExist expected for: -y names a library directory that does not exist";
 }
 
 // -y -nocache: -y followed by another option instead of a directory.
@@ -194,9 +194,9 @@ class CmdArgsLibPathNoArgTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsLibPathNoArgTest, ReportsCmdLibraryPathMissingPath) {
-  EXPECT_NE(findEvent(EventType::CmdLibraryPathMissingPath, "-y"), nullptr)
-      << "CmdLibraryPathMissingPath expected for: -y followed by another option instead of a directory";
+TEST_F(CmdArgsLibPathNoArgTest, ReportsLibraryPathMissingPath) {
+  EXPECT_NE(findEvent(EventType::LibraryPathMissingPath, "-y"), nullptr)
+      << "LibraryPathMissingPath expected for: -y followed by another option instead of a directory";
 }
 
 // -l -nocache: -l (deprecated) with no log file name.
@@ -206,9 +206,9 @@ class CmdArgsLogFileNoArgTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsLogFileNoArgTest, ReportsCmdLogFileMissingFile) {
-  EXPECT_NE(findEvent(EventType::CmdLogFileMissingFile, "-l"), nullptr)
-      << "CmdLogFileMissingFile expected for: -l (deprecated) with no log file name";
+TEST_F(CmdArgsLogFileNoArgTest, ReportsLogFileMissingFile) {
+  EXPECT_NE(findEvent(EventType::LogFileMissingFile, "-l"), nullptr)
+      << "LogFileMissingFile expected for: -l (deprecated) with no log file name";
 }
 
 // -o logdir: the log file cannot be created: logdir/hlc.log is a directory.
@@ -218,9 +218,9 @@ class CmdArgsLogNotCreatableTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsLogNotCreatableTest, ReportsCmdCannotOpenFileForWrite) {
-  EXPECT_NE(findEvent(EventType::CmdCannotOpenFileForWrite), nullptr)
-      << "CmdCannotOpenFileForWrite expected for: the log file cannot be created: logdir/hlc.log is a directory";
+TEST_F(CmdArgsLogNotCreatableTest, ReportsCannotOpenFileForWrite) {
+  EXPECT_NE(findEvent(EventType::CannotOpenFileForWrite), nullptr)
+      << "CannotOpenFileForWrite expected for: the log file cannot be created: logdir/hlc.log is a directory";
 }
 
 // -nosuchoption: an unknown -option.
@@ -230,9 +230,9 @@ class CmdArgsMinusArgIgnoredTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsMinusArgIgnoredTest, ReportsCmdMinusArgIgnored) {
-  EXPECT_NE(findEvent(EventType::CmdMinusArgIgnored, "-nosuchoption"), nullptr)
-      << "CmdMinusArgIgnored expected for: an unknown -option";
+TEST_F(CmdArgsMinusArgIgnoredTest, ReportsMinusArgIgnored) {
+  EXPECT_NE(findEvent(EventType::MinusArgIgnored, "-nosuchoption"), nullptr)
+      << "MinusArgIgnored expected for: an unknown -option";
 }
 
 // -tar afile.txt: -tar names a file that is not a tar archive.
@@ -242,9 +242,9 @@ class CmdArgsMountFailTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsMountFailTest, ReportsCmdFailedToMount) {
-  EXPECT_NE(findEvent(EventType::CmdFailedToMount), nullptr)
-      << "CmdFailedToMount expected for: -tar names a file that is not a tar archive";
+TEST_F(CmdArgsMountFailTest, ReportsFailedToMount) {
+  EXPECT_NE(findEvent(EventType::FailedToMount), nullptr)
+      << "FailedToMount expected for: -tar names a file that is not a tar archive";
 }
 
 // -mt four: -mt with a value that is not a number.
@@ -254,9 +254,9 @@ class CmdArgsMtBadTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsMtBadTest, ReportsCmdMtMissingLevel) {
-  EXPECT_NE(findEvent(EventType::CmdMtMissingLevel), nullptr)
-      << "CmdMtMissingLevel expected for: -mt with a value that is not a number";
+TEST_F(CmdArgsMtBadTest, ReportsMtMissingLevel) {
+  EXPECT_NE(findEvent(EventType::MtMissingLevel), nullptr)
+      << "MtMissingLevel expected for: -mt with a value that is not a number";
 }
 
 // -mt 513: -mt with a thread count above the limit.
@@ -266,9 +266,9 @@ class CmdArgsMtLevelBadTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsMtLevelBadTest, ReportsCmdMtIncorrectLevel) {
-  EXPECT_NE(findEvent(EventType::CmdMtIncorrectLevel, "513"), nullptr)
-      << "CmdMtIncorrectLevel expected for: -mt with a thread count above the limit";
+TEST_F(CmdArgsMtLevelBadTest, ReportsMtIncorrectLevel) {
+  EXPECT_NE(findEvent(EventType::MtIncorrectLevel, "513"), nullptr)
+      << "MtIncorrectLevel expected for: -mt with a thread count above the limit";
 }
 
 // -profile -mt 2: -profile reports the number of threads.
@@ -278,9 +278,9 @@ class CmdArgsNumberThreadsTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsNumberThreadsTest, ReportsCmdNumberThreads) {
-  EXPECT_NE(findEvent(EventType::CmdNumberThreads, "2"), nullptr)
-      << "CmdNumberThreads expected for: -profile reports the number of threads";
+TEST_F(CmdArgsNumberThreadsTest, ReportsNumberThreads) {
+  EXPECT_NE(findEvent(EventType::NumberThreads, "2"), nullptr)
+      << "NumberThreads expected for: -profile reports the number of threads";
 }
 
 // -o -nocache: -o followed by another option instead of a directory.
@@ -290,9 +290,9 @@ class CmdArgsOdirNoArgTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsOdirNoArgTest, ReportsCmdPpFileMissingOdir) {
-  EXPECT_NE(findEvent(EventType::CmdPpFileMissingOdir), nullptr)
-      << "CmdPpFileMissingOdir expected for: -o followed by another option instead of a directory";
+TEST_F(CmdArgsOdirNoArgTest, ReportsOutputDirMissingDir) {
+  EXPECT_NE(findEvent(EventType::OutputDirMissingDir), nullptr)
+      << "OutputDirMissingDir expected for: -o followed by another option instead of a directory";
 }
 
 // -o afile.txt/out: an output directory under a file.
@@ -302,9 +302,9 @@ class CmdArgsOdirNotCreatableTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsOdirNotCreatableTest, ReportsCmdPpCannotCreateOutputDir) {
-  EXPECT_NE(findEvent(EventType::CmdPpCannotCreateOutputDir), nullptr)
-      << "CmdPpCannotCreateOutputDir expected for: an output directory under a file";
+TEST_F(CmdArgsOdirNotCreatableTest, ReportsCannotCreateOutputDir) {
+  EXPECT_NE(findEvent(EventType::CannotCreateOutputDir), nullptr)
+      << "CannotCreateOutputDir expected for: an output directory under a file";
 }
 
 // +nosuchplusarg: an unknown +argument.
@@ -314,9 +314,9 @@ class CmdArgsPlusArgIgnoredTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsPlusArgIgnoredTest, ReportsCmdPlusArgIgnored) {
-  EXPECT_NE(findEvent(EventType::CmdPlusArgIgnored, "+nosuchplusarg"), nullptr)
-      << "CmdPlusArgIgnored expected for: an unknown +argument";
+TEST_F(CmdArgsPlusArgIgnoredTest, ReportsPlusArgIgnored) {
+  EXPECT_NE(findEvent(EventType::PlusArgIgnored, "+nosuchplusarg"), nullptr)
+      << "PlusArgIgnored expected for: an unknown +argument";
 }
 
 // -writeppfile -nocache: -writeppfile (deprecated) with no file name.
@@ -326,9 +326,9 @@ class CmdArgsPpFileNoArgTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsPpFileNoArgTest, ReportsCmdPpFileMissingFile) {
-  EXPECT_NE(findEvent(EventType::CmdPpFileMissingFile, "-writeppfile"), nullptr)
-      << "CmdPpFileMissingFile expected for: -writeppfile (deprecated) with no file name";
+TEST_F(CmdArgsPpFileNoArgTest, ReportsOutputFileMissingFile) {
+  EXPECT_NE(findEvent(EventType::OutputFileMissingFile, "-writeppfile"), nullptr)
+      << "OutputFileMissingFile expected for: -writeppfile (deprecated) with no file name";
 }
 
 // -tar nosuch.tar: -tar names an archive that does not exist.
@@ -338,9 +338,9 @@ class CmdArgsTarMissingTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsTarMissingTest, ReportsCmdFileDoesNotExist) {
-  EXPECT_NE(findEvent(EventType::CmdFileDoesNotExist), nullptr)
-      << "CmdFileDoesNotExist expected for: -tar names an archive that does not exist";
+TEST_F(CmdArgsTarMissingTest, ReportsFileDoesNotExist) {
+  EXPECT_NE(findEvent(EventType::FileDoesNotExist), nullptr)
+      << "FileDoesNotExist expected for: -tar names an archive that does not exist";
 }
 
 // -timescale=: -timescale= with no value.
@@ -350,9 +350,9 @@ class CmdArgsTimescaleEmptyTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsTimescaleEmptyTest, ReportsCmdTimescaleMissingSetting) {
-  EXPECT_NE(findEvent(EventType::CmdTimescaleMissingSetting), nullptr)
-      << "CmdTimescaleMissingSetting expected for: -timescale= with no value";
+TEST_F(CmdArgsTimescaleEmptyTest, ReportsTimescaleMissingSetting) {
+  EXPECT_NE(findEvent(EventType::TimescaleMissingSetting), nullptr)
+      << "TimescaleMissingSetting expected for: -timescale= with no value";
 }
 
 // -timescale=1xs/1ns: -timescale with a unit that is not s, ms, us, ns, ps or fs (IEEE 1800-2023 Sec 22.7).
@@ -362,9 +362,9 @@ class CmdArgsTimescaleBadUnitTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsTimescaleBadUnitTest, ReportsPaTimescaleInvalidUnit) {
-  EXPECT_NE(findEvent(EventType::PaTimescaleInvalidUnit), nullptr)
-      << "PaTimescaleInvalidUnit expected for: -timescale=1xs/1ns";
+TEST_F(CmdArgsTimescaleBadUnitTest, ReportsTimescaleInvalidUnit) {
+  EXPECT_NE(findEvent(EventType::TimescaleInvalidUnit), nullptr)
+      << "TimescaleInvalidUnit expected for: -timescale=1xs/1ns";
 }
 
 // nosuch.sv: a source file that does not exist.
@@ -374,9 +374,9 @@ class CmdArgsVerilogFileMissingTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsVerilogFileMissingTest, ReportsCmdVerilogFileDoesNotExist) {
-  EXPECT_NE(findEvent(EventType::CmdVerilogFileDoesNotExist), nullptr)
-      << "CmdVerilogFileDoesNotExist expected for: a source file that does not exist";
+TEST_F(CmdArgsVerilogFileMissingTest, ReportsVerilogFileDoesNotExist) {
+  EXPECT_NE(findEvent(EventType::VerilogFileDoesNotExist), nullptr)
+      << "VerilogFileDoesNotExist expected for: a source file that does not exist";
 }
 
 // -wd -nocache: -wd followed by another option instead of a directory.
@@ -386,9 +386,9 @@ class CmdArgsWdNoArgTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsWdNoArgTest, ReportsCmdWdMissingDir) {
-  EXPECT_NE(findEvent(EventType::CmdWdMissingDir, "-wd"), nullptr)
-      << "CmdWdMissingDir expected for: -wd followed by another option instead of a directory";
+TEST_F(CmdArgsWdNoArgTest, ReportsWdMissingDir) {
+  EXPECT_NE(findEvent(EventType::WdMissingDir, "-wd"), nullptr)
+      << "WdMissingDir expected for: -wd followed by another option instead of a directory";
 }
 
 }  // namespace hlc

@@ -32,7 +32,7 @@
 //   file has no :should_fail_because: tag -- it is legal per spec.
 //
 //   Unlike 6.10--implicit_continuous_assignment.sv and
-//   6.10--implicit_port_connection.sv (where HLC's EL0535 "Illegal
+//   6.10--implicit_port_connection.sv (where HLC's IllegalImplicitNet "Illegal
 //   implicit net" false-positive is already confirmed), this file's
 //   implicit nets come from port expression declarations (6.10's FIRST
 //   bullet) rather than a continuous-assignment LHS or a port

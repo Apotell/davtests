@@ -51,7 +51,7 @@
 // `default_nettype, `celldefine and the others with a vpiDirectiveType code).
 //
 // What is checked
-//   - PpTooManyArgsMacro is reported on line 18 with an error-class
+//   - TooManyArgsMacro is reported on line 18 with an error-class
 //     severity (fatal, syntax or error), not as a warning.
 //   - Every fatal, syntax or error diagnostic outside the elaboration
 //     category points at line 18. For lines 1-17 (comments, blank lines and
@@ -74,7 +74,7 @@
 //     the text is compared with white space removed, plus a separate check
 //     that initial is not joined to $display. Nearest assertions: the macro
 //     text checks in DDefinition.
-//   - Which error-class severity PpTooManyArgsMacro has. The LRM only
+//   - Which error-class severity TooManyArgsMacro has. The LRM only
 //     says "error". Nearest assertion: the error-class check in
 //     ReportsTooManyActualArguments.
 //   - Whether HLDB records a PreprocMacroInstance for `D(,,), and with which
@@ -88,7 +88,7 @@
 //   - What the macro text would print. $display output only exists while
 //     simulation time advances, so it is permanently out of scope. Nearest
 //     assertion: DDefinition (the stored macro text).
-//   - The symbol text and column carried by the PpTooManyArgsMacro
+//   - The symbol text and column carried by the TooManyArgsMacro
 //     diagnostic. The LRM requires the error but not its message format.
 //     Nearest assertion: the line 18 check in ReportsTooManyActualArguments.
 //   - The seven one-line comments and the block comment (5.4). The LRM gives
@@ -106,7 +106,7 @@
 //     implementation-specific (3.14.2.3). Nearest assertion:
 //     SourceFileHasNoIncludesOrDirectives (zero directives).
 //   - How many diagnostics line 18 draws, and of which severity, including
-//     how often PpTooManyArgsMacro itself is reported. The LRM requires
+//     how often TooManyArgsMacro itself is reported. The LRM requires
 //     an error for the illegal usage but does not limit how many diagnostics
 //     it draws or of which kind, so for example an extra syntax diagnostic on
 //     line 18 is not checked either way. Nearest assertions:
@@ -287,7 +287,7 @@ class DefineExpansion8Test : public Test {
 // number of formal arguments." `D(,,) on line 18 passes three actual
 // arguments to D, which has two formal arguments.
 TEST_F(DefineExpansion8Test, ReportsTooManyActualArguments) {
-  const Event *const error = findEvent(EventType::PpTooManyArgsMacro);
+  const Event *const error = findEvent(EventType::TooManyArgsMacro);
   ASSERT_NE(error, nullptr) << "`D(,,) passes 3 actual arguments to a macro with 2 formal arguments";
   ASSERT_FALSE(error->getArguments().empty());
   EXPECT_EQ(error->getArguments().front().m_line, kUsageLine);
@@ -295,7 +295,7 @@ TEST_F(DefineExpansion8Test, ReportsTooManyActualArguments) {
   // The LRM calls this an error, not a warning; it does not say which kind of
   // error, so any error-class severity is accepted.
   const EventDefinition *const eventDefinition =
-      hldb::findEventDefinition(hlc::getEventTable(), EventType::PpTooManyArgsMacro);
+      hldb::findEventDefinition(hlc::getEventTable(), EventType::TooManyArgsMacro);
   ASSERT_NE(eventDefinition, nullptr);
   EXPECT_TRUE(isErrorClass(eventDefinition->m_severity)) << "severity " << eventDefinition->m_severity;
 }

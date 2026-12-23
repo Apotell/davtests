@@ -32,7 +32,7 @@ class VpiNulls1Test : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiNulls1Test, ReportsUndefinedSystemTasks) {
   // line 33: $vpi_call(foo);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "vpi_call", 33, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "vpi_call", 33, 3), nullptr);
 }
 
 }  // namespace hlc

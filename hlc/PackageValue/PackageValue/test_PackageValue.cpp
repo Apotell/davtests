@@ -119,9 +119,9 @@
 //     - state_q, IsSkewed, state_d and IsStd are declared nowhere. For a
 //       reference other than a subroutine call "it shall be illegal if no
 //       identifier can be found that matches the reference" (26.3), so each
-//       is reported at error severity, as CompUndefinedVariable,
-//       ElabUndefVariable or CompFailedToBind
-//     - the package-scoped names are not reported: no CompFailedToBind
+//       is reported at error severity, as UndefinedVariable or
+//       FailedToBind
+//     - the package-scoped names are not reported: no FailedToBind
 //       for ImplGeneric, impl_e or SSTATUS_UIE
 //     - there is no syntax error: zero syntax and zero fatal diagnostics
 //
@@ -717,9 +717,7 @@ TEST_F(PackageValueTest, ElaboratedModuleInstantiatesGenPadGeneric) {
 // (undeclared identifier not reported as an error) in the file header.
 TEST_F(PackageValueTest, UndeclaredNamesAreReportedAsErrors) {
   for (std::string_view name : {"state_q", "IsSkewed", "state_d", "IsStd"}) {
-    ExpectReportedAsError({EventType::CompUndefinedVariable, EventType::ElabUndefVariable,
-                           EventType::CompFailedToBind},
-                          name);
+    ExpectReportedAsError({EventType::UndefinedVariable, EventType::FailedToBind}, name);
   }
 }
 
@@ -731,13 +729,13 @@ TEST_F(PackageValueTest, NoSyntaxOrFatalDiagnostics) {
 }
 
 TEST_F(PackageValueTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "state_q", 21, 20), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "state_q", 21, 20), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "IsSkewed", 24, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "IsSkewed", 24, 9), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "state_d", 25, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "state_d", 25, 13), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "IsStd", 25, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "IsStd", 25, 23), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
 }
 

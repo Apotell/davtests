@@ -88,7 +88,7 @@
 //
 // The file has no module, and "A design shall contain at least one top-level
 //   module" (23.3.1). An elaborating run may report that, so that diagnostic
-//   (HLC's ElabNoTopLevelModule) never counts as the required error, and
+//   (HLC's NoTopLevelModule) never counts as the required error, and
 //   the checks for unwanted errors leave HLC's elaboration-category
 //   diagnostics out.
 //
@@ -102,7 +102,7 @@
 //   ReportsAnErrorForTheUndefinedMacros  at least one fatal, syntax or error
 //                                        diagnostic of any category but the
 //                                        23.3.1 one, on one of lines 7-11
-//   ReportsEachUsageAsUnknownMacro       HLC's own code: PpUnkownMacro for each
+//   ReportsEachUsageAsUnknownMacro       HLC's own code: UnknownMacro for each
 //                                        usage, naming the macro, on its line
 //   NoErrorsOnTheLegalLines1To5          no fatal, syntax or error diagnostic
 //                                        outside elaboration on lines 1-5
@@ -123,7 +123,7 @@
 // WHAT IS NOT CHECKED, AND WHY
 //
 //   - Which error-class severity, which phase and how many diagnostics
-//     lines 7-11 draw besides the PpUnkownMacro ones, and their message
+//     lines 7-11 draw besides the UnknownMacro ones, and their message
 //     text and column. The LRM requires no particular form for a
 //     diagnostic: "The compiler shall maintain the current line number and
 //     file name of the file being compiled" (22.12), but that information
@@ -239,7 +239,7 @@ bool isErrorClass(const Event &event) {
 // error-class diagnostic of any category, elaboration included, other than
 // the one for a design without a top-level module (23.3.1).
 bool isRequiredErrorCandidate(const Event &event) {
-  return isErrorClass(event) && (event.getType() != EventType::ElabNoTopLevelModule);
+  return isErrorClass(event) && (event.getType() != EventType::NoTopLevelModule);
 }
 
 // True when 'event' is an error-class diagnostic outside HLC's elaboration
@@ -350,14 +350,14 @@ TEST_F(ClassTest43Test, ReportsAnErrorForTheUndefinedMacros) {
 
 // Not an LRM rule: the LRM requires an error for these usages (see
 // ReportsAnErrorForTheUndefinedMacros) but no particular code. HLC reports each
-// usage of an undefined macro as PpUnkownMacro, naming the macro, on the line
+// usage of an undefined macro as UnknownMacro, naming the macro, on the line
 // of the usage; the event carries no column.
 TEST_F(ClassTest43Test, ReportsEachUsageAsUnknownMacro) {
-  EXPECT_NE(findEvent(EventType::PpUnkownMacro, "uvm_object_utils_begin", 7), nullptr) << describeAllEvents();
-  EXPECT_NE(findEvent(EventType::PpUnkownMacro, "uvm_field_int", 8), nullptr) << describeAllEvents();
-  EXPECT_NE(findEvent(EventType::PpUnkownMacro, "uvm_field_int", 9), nullptr) << describeAllEvents();
-  EXPECT_NE(findEvent(EventType::PpUnkownMacro, "uvm_field_enum", 10), nullptr) << describeAllEvents();
-  EXPECT_NE(findEvent(EventType::PpUnkownMacro, "uvm_object_utils_end", 11), nullptr) << describeAllEvents();
+  EXPECT_NE(findEvent(EventType::UnknownMacro, "uvm_object_utils_begin", 7), nullptr) << describeAllEvents();
+  EXPECT_NE(findEvent(EventType::UnknownMacro, "uvm_field_int", 8), nullptr) << describeAllEvents();
+  EXPECT_NE(findEvent(EventType::UnknownMacro, "uvm_field_int", 9), nullptr) << describeAllEvents();
+  EXPECT_NE(findEvent(EventType::UnknownMacro, "uvm_field_enum", 10), nullptr) << describeAllEvents();
+  EXPECT_NE(findEvent(EventType::UnknownMacro, "uvm_object_utils_end", 11), nullptr) << describeAllEvents();
 }
 
 // LRM: lines 1-5 are one block comment (5.4). An error on any of them would

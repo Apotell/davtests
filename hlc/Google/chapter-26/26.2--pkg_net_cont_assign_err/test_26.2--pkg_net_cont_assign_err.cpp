@@ -33,7 +33,7 @@ class PkgNetContAssignErrTest : public Test {
 };
 
 TEST_F(PkgNetContAssignErrTest, ReportsErrorOnNetDeclAssignment) {
-  EXPECT_NE(findEvent(EventType::CompPackageNetDeclAssign, "w", 25, 8), nullptr)
+  EXPECT_NE(findEvent(EventType::PackageNetDeclAssign, "w", 25, 8), nullptr)
       << "26.2: a package shall not contain a net declaration assignment";
 }
 

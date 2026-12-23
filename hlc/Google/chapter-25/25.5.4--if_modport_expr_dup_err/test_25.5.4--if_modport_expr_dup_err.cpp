@@ -36,7 +36,7 @@ class IfModportExprDupErrTest : public Test {
 
 TEST_F(IfModportExprDupErrTest, ReportsSecondPortP) {
   // Line 26: "modport A (input .P(a), output .P(b));" -- the second P is at column 35.
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "P", 26, 35), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "P", 26, 35), nullptr);
 }
 
 TEST_F(IfModportExprDupErrTest, CompilerReportsAnError) {

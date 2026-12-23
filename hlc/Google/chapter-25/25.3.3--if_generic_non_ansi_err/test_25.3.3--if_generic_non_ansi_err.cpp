@@ -47,7 +47,7 @@ TEST_F(IfGenericNonAnsiErrTest, ReportsSyntaxError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GT(stats.m_syntaxes, 0);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError), nullptr);
+  EXPECT_NE(findEvent(EventType::ParseError), nullptr);
 }
 
 TEST_F(IfGenericNonAnsiErrTest, NoGenericInterfacePortIsCreated) {

@@ -52,9 +52,9 @@ TEST_F(AaFirstTest, default) {
 }
 
 // "bottom b (a);" names a module that is never defined, so the ordered connection has no
-// formal port to bind to and its port side stays unnamed (LintInvalidName, no location).
+// formal port to bind to and its port side stays unnamed (InvalidName, no location).
 TEST_F(AaFirstTest, ConnectionToUndefinedModuleHasUnnamedPort) {
-  EXPECT_NE(findEvent(EventType::LintInvalidName), nullptr)
+  EXPECT_NE(findEvent(EventType::InvalidName), nullptr)
       << "the ordered connection of 'b' to the undefined module 'bottom' has no port";
 }
 
@@ -65,9 +65,9 @@ TEST_F(AaFirstTest, UnresolvedNamesAreReported) {
 
 // HLC reports preprocessing and parsing each source file, and compiling each module.
 TEST_F(AaFirstTest, ReportsCompileProgress) {
-  EXPECT_NE(findEvent(EventType::PpProcessingSourceFile), nullptr);
-  EXPECT_NE(findEvent(EventType::PaProcessingSourceFile), nullptr);
-  EXPECT_NE(findEvent(EventType::CompCompileModule, "top", 3, 1), nullptr);
+  EXPECT_NE(findEvent(EventType::ProcessingSourceFile), nullptr);
+  EXPECT_NE(findEvent(EventType::ParsingSourceFile), nullptr);
+  EXPECT_NE(findEvent(EventType::CompileModule, "top", 3, 1), nullptr);
 }
 
 }  // namespace hlc

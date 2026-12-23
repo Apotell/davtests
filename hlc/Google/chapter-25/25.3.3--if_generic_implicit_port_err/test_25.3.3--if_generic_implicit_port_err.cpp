@@ -55,7 +55,7 @@ TEST_F(IfGenericImplicitPortErrTest, ReportsErrorAtWildcard) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_TRUE(hasErrorAt(34, 15));
   // Sec 25.3.3: "An implicit port cannot be used to reference a generic interface."
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "top", 34, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "top", 34, 15), nullptr)
       << "the .* leaves the generic interface port sb_intf to an implicit connection";
 }
 

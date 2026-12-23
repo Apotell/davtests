@@ -168,7 +168,7 @@ TEST_F(AbortingProductionsBreakAndReturn0Test, LocalBreakOnInitializerWithoutLif
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0) << "this randsequence is legal (IEEE 1800-2023 Sec 18.17.6)";
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "break_on", 18, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "break_on", 18, 9), nullptr);
 }
 
 // Check: compilation-unit function 'F' -- int return, no arguments, locals x, break_on.

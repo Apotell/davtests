@@ -173,19 +173,19 @@ class NoInferredClockTest : public Test {
 };
 
 TEST_F(NoInferredClockTest, ReportsUnclockedAssert) {
-  EXPECT_NE(findEvent(EventType::CompNoInferredClock, "A_PLAIN", 19, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::NoInferredClock, "A_PLAIN", 19, 12), nullptr);
 }
 
 TEST_F(NoInferredClockTest, ReportsUnclockedCover) {
-  EXPECT_NE(findEvent(EventType::CompNoInferredClock, "C_PLAIN", 20, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::NoInferredClock, "C_PLAIN", 20, 12), nullptr);
 }
 
 TEST_F(NoInferredClockTest, ReportsAssertInInitialProcedure) {
-  EXPECT_NE(findEvent(EventType::CompNoInferredClock, "A_INIT", 22, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::NoInferredClock, "A_INIT", 22, 13), nullptr);
 }
 
 TEST_F(NoInferredClockTest, ReportsInstanceOfUnclockedProperty) {
-  EXPECT_NE(findEvent(EventType::CompNoInferredClock, "A_PROP", 42, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::NoInferredClock, "A_PROP", 42, 11), nullptr);
 }
 
 TEST_F(NoInferredClockTest, ExplicitClockIsOnThePropertySpec) {

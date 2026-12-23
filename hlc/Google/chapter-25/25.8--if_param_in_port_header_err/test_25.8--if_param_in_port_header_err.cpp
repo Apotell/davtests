@@ -65,7 +65,7 @@ TEST_F(IfParamInPortHeaderErrTest, CompilerReportsAnError) {
 // IEEE 1800-2023 Sec 25.8, A.2.1.2: an interface port header names the interface and an optional
 // modport only. HLC reports "w_if #(16) b" as an illegal interface use on port b.
 TEST_F(IfParamInPortHeaderErrTest, ParameterizedInterfacePortIsReported) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "b", 27, 22), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "b", 27, 22), nullptr);
 }
 
 }  // namespace hlc

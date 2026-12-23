@@ -211,12 +211,12 @@ TEST_F(GateOutputVariableErrTest, InstancesAreModeled) {
 
 // the and gate output l1 is a variable.
 TEST_F(GateOutputVariableErrTest, ErrorOnLine1) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "l1", 27, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "l1", 27, 9), nullptr);
 }
 
 // the tran terminal l2 is a variable.
 TEST_F(GateOutputVariableErrTest, ErrorOnLine2) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "l2", 28, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "l2", 28, 13), nullptr);
 }
 
 }  // namespace hlc

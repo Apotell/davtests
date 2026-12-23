@@ -51,22 +51,22 @@ class InterfacePortRules : public Test {
 
 TEST_F(InterfacePortRules, SignedInterconnectPort) {
   // "input interconnect signed [3:0] sp" -- Sec 23.2.2.1; reported at the port.
-  EXPECT_NE(findEvent(EventType::CompIllegalSignedInterconnectPort, "sp", 5, 51), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSignedInterconnectPort, "sp", 5, 51), nullptr);
 }
 
 TEST_F(InterfacePortRules, VariableConnectedToInterconnectPort) {
   // "ic_leaf u_var (lv);" -- Sec 23.3.3.2.
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "lv", 17, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInterconnect, "lv", 17, 18), nullptr);
 }
 
 TEST_F(InterfacePortRules, InterconnectNetConnectedToVariablePort) {
   // "ic_var_leaf u_icn (icn);" with "input var logic vp" -- Sec 23.3.3.2.
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInterconnect, "vp", 18, 22), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInterconnect, "vp", 18, 22), nullptr);
 }
 
 TEST_F(InterfacePortRules, InterconnectWidthDiffersFromInstanceArrayLength) {
   // "ic_bit arr[3:0] (bus3);" with "interconnect [2:0] bus3" -- Sec 28.3.6.
-  EXPECT_NE(findEvent(EventType::CompInterconnectInstanceArrayWidth, "bus3", 26, 20), nullptr);
+  EXPECT_NE(findEvent(EventType::InterconnectInstanceArrayWidth, "bus3", 26, 20), nullptr);
 }
 
 // ----
@@ -75,23 +75,23 @@ TEST_F(InterfacePortRules, InterconnectWidthDiffersFromInstanceArrayLength) {
 
 TEST_F(InterfacePortRules, InterfacePortLeftUnconnected) {
   // "needs_bus u_open ();" -- Sec 23.3.3.4.
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "b", 46, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingArgument, "b", 46, 13), nullptr);
 }
 
 TEST_F(InterfacePortRules, InterfacePortConnectedToOtherInterface) {
   // "needs_bus u_wrong (.b(oi));" -- Sec 23.3.3.4: "an interface instance of the identical type".
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "oi", 47, 25), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "oi", 47, 25), nullptr);
 }
 
 TEST_F(InterfacePortRules, ModportNamesDifferBetweenInstanceAndHeader) {
   // "needs_mp u_mp (.b(bi.sp));" with header "bus_if.mp b" -- Sec 25.5.
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "bi.sp", 48, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "bi.sp", 48, 21), nullptr);
 }
 
 TEST_F(InterfacePortRules, NamedConnectionToUnknownPort) {
   // ".zz(bi)" -- Sec 23.3.2.2: "The port_name shall be the name specified in the module
   // declaration."
-  EXPECT_NE(findEvent(EventType::CompUnknownPort, "zz", 49, 33), nullptr);
+  EXPECT_NE(findEvent(EventType::UnknownPort, "zz", 49, 33), nullptr);
 }
 
 // ----
@@ -100,17 +100,17 @@ TEST_F(InterfacePortRules, NamedConnectionToUnknownPort) {
 
 TEST_F(InterfacePortRules, PortOfTheListWithoutDeclaration) {
   // "module undeclared (a, b); input a;" -- Sec 23.2.2.1.
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "b", 53, 23), nullptr);
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "b", 53, 23), nullptr);
 }
 
 TEST_F(InterfacePortRules, InterfaceInstanceWithoutParentheses) {
   // "bus_if bn;" -- Sec 23.3.2: hierarchical_instance ::= name_of_instance ( ... ).
-  EXPECT_NE(findEvent(EventType::CompInterfaceInstanceWithoutParentheses, "bn", 59, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::InterfaceInstanceWithoutParentheses, "bn", 59, 10), nullptr);
 }
 
 TEST_F(InterfacePortRules, DefaultValueOnInoutPort) {
   // "inout wire io = 1'b0" -- Sec 23.2.2.4: defaults only for input ports.
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, "io", 121, 43), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, "io", 121, 43), nullptr);
 }
 
 // ----
@@ -119,34 +119,34 @@ TEST_F(InterfacePortRules, DefaultValueOnInoutPort) {
 
 TEST_F(InterfacePortRules, ConstantExpressionForOutputModportPort) {
   // "modport bad (output .Q(2));" -- Sec 25.5.4.
-  EXPECT_NE(findEvent(EventType::CompIllegalModportExpression, "Q", 65, 26), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalModportExpression, "Q", 65, 26), nullptr);
 }
 
 TEST_F(InterfacePortRules, ImportPrototypeDoesNotMatch) {
   // "import function int f(int y)" for "function int f(int x)" -- Sec 25.7: "The formal argument
   // names in the prototype shall be the same".
-  EXPECT_NE(findEvent(EventType::CompModportPrototypeMismatch, "f", 72, 28), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportPrototypeMismatch, "f", 72, 28), nullptr);
 }
 
 TEST_F(InterfacePortRules, ImportByNameOfExternSubroutine) {
   // "import t_ext" for "extern forkjoin task t_ext" -- Sec 25.7 / 25.7.4 example: "import requires
   // the full task prototype".
-  EXPECT_NE(findEvent(EventType::CompModportImportNeedsPrototype, "t_ext", 73, 31), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportImportNeedsPrototype, "t_ext", 73, 31), nullptr);
 }
 
 TEST_F(InterfacePortRules, ImportOfUndeclaredSubroutine) {
   // "import nosuch" -- Sec 25.5: names used in a modport are declared by its interface.
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedSubroutine, "nosuch", 74, 36), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedSubroutine, "nosuch", 74, 36), nullptr);
 }
 
 TEST_F(InterfacePortRules, CallNeedingDefaultThroughImportByName) {
   // "p.g()" through "import g", g having a default argument -- Sec 25.7.
-  EXPECT_NE(findEvent(EventType::CompModportImportNeedsPrototype, "g", 81, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportImportNeedsPrototype, "g", 81, 15), nullptr);
 }
 
 TEST_F(InterfacePortRules, ModportOfHeaderDoesNotExist) {
   // "bus_if.nosuch b" -- Sec 25.5.
-  EXPECT_NE(findEvent(EventType::CompUndefinedModport, "nosuch", 97, 28), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedModport, "nosuch", 97, 28), nullptr);
 }
 
 // ----
@@ -155,12 +155,12 @@ TEST_F(InterfacePortRules, ModportOfHeaderDoesNotExist) {
 
 TEST_F(InterfacePortRules, MemberTheInterfaceDoesNotDeclare) {
   // "b.nomember" -- Sec 23.8.
-  EXPECT_NE(findEvent(EventType::CompUnknownInterfaceMember, "nomember", 101, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::UnknownInterfaceMember, "nomember", 101, 16), nullptr);
 }
 
 TEST_F(InterfacePortRules, CallWithMoreArgumentsThanFormals) {
   // "p.one(1, 2)" for "function int one(int a)" -- Sec 13.5.
-  EXPECT_NE(findEvent(EventType::CompTooManyArguments, "one", 110, 24), nullptr);
+  EXPECT_NE(findEvent(EventType::TooManyArguments, "one", 110, 24), nullptr);
 }
 
 // ----
@@ -169,7 +169,7 @@ TEST_F(InterfacePortRules, CallWithMoreArgumentsThanFormals) {
 
 TEST_F(InterfacePortRules, RefPortAsModulePathDestination) {
   // "(i => r) = 1;" with "ref logic r" -- Sec 25.6.
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecifyTerminal, "r", 116, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSpecifyTerminal, "r", 116, 11), nullptr);
 }
 
 // ----
@@ -178,12 +178,12 @@ TEST_F(InterfacePortRules, RefPortAsModulePathDestination) {
 
 TEST_F(InterfacePortRules, DuplicateInstanceName) {
   // The second "bus_if same ();".
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "same", 127, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "same", 127, 10), nullptr);
 }
 
 TEST_F(InterfacePortRules, DuplicateModportName) {
   // The second "modport m".
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "m", 132, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "m", 132, 11), nullptr);
 }
 
 // ----
@@ -192,22 +192,22 @@ TEST_F(InterfacePortRules, DuplicateModportName) {
 
 TEST_F(InterfacePortRules, PortRedeclaredAsInterfacePort) {
   // "output s; bus_if s;" -- Sec 23.2.2.1: no second port declaration of s.
-  EXPECT_NE(findEvent(EventType::CompMultiplyDeclaredPort, "s", 139, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDeclaredPort, "s", 139, 10), nullptr);
 }
 
 TEST_F(InterfacePortRules, InitializedNetOutputPort) {
   // "output o = 1'b0" -- an output with no data type is a net (Sec 23.2.2.3).
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, "o", 144, 39), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, "o", 144, 39), nullptr);
 }
 
 TEST_F(InterfacePortRules, InitializedOutputInheritingNetKind) {
   // "output wire a, b = 1'b0" -- b inherits a's net kind (Sec 23.2.2.3).
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, "b", 146, 50), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, "b", 146, 50), nullptr);
 }
 
 TEST_F(InterfacePortRules, OneSignedForTwoInterconnectPorts) {
   // "input interconnect signed [3:0] p1, p2" -- one "signed" written, reported at the first port.
-  EXPECT_NE(findEvent(EventType::CompIllegalSignedInterconnectPort, "p1", 150, 56), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSignedInterconnectPort, "p1", 150, 56), nullptr);
 }
 
 // ----
@@ -216,42 +216,42 @@ TEST_F(InterfacePortRules, OneSignedForTwoInterconnectPorts) {
 
 TEST_F(InterfacePortRules, AliasOfNetsOfDifferentTypes) {
   // "wire a; tri1 b; alias a = b;" -- Sec 10.11: aliased nets shall be of the same net type.
-  EXPECT_NE(findEvent(EventType::CompIllegalAlias, "b", 154, 45), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalAlias, "b", 154, 45), nullptr);
 }
 
 TEST_F(InterfacePortRules, InstanceArrayIndexOutOfRange) {
   // "ipr_ii arr[0:3](); ... arr[4].s" -- Sec 23.6: the index shall be a legal index value.
-  EXPECT_NE(findEvent(EventType::CompIndexOutOfRange, "arr[4]", 156, 55), nullptr);
+  EXPECT_NE(findEvent(EventType::IndexOutOfRange, "arr[4]", 156, 55), nullptr);
 }
 
 TEST_F(InterfacePortRules, ModuleInstantiatedInInterface) {
   // "interface ipr_hasmod; ipr_leaf u(); endinterface" -- Sec 25.3: "modules can neither be
   // declared nor instantiated in interfaces."
-  EXPECT_NE(findEvent(EventType::CompIllegalInstantiation, "u", 158, 32), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalInstantiation, "u", 158, 32), nullptr);
 }
 
 TEST_F(InterfacePortRules, ModportNamesUndeclaredClockingBlock) {
   // "modport m(clocking nocb);" -- Sec 25.5.5: the clocking block shall be declared by the
   // modport's interface.
-  EXPECT_NE(findEvent(EventType::CompUndefinedClockingBlock, "nocb", 159, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedClockingBlock, "nocb", 159, 38), nullptr);
 }
 
 TEST_F(InterfacePortRules, VariableConnectedToInoutPort) {
   // "logic v; ipr_io u(.p(v));" with "inout wire p" -- Sec 23.3.3.2: a variable shall not be
   // connected to either side of an inout port.
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInoutPort, "p", 161, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInoutPort, "p", 161, 38), nullptr);
 }
 
 TEST_F(InterfacePortRules, AssignmentThroughModportInput) {
   // "initial p.d = 1;" through "modport m(input d)" -- Sec 25.5 with Sec 23.3.3.2: assignments to
   // variables declared as input ports shall be illegal.
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, "p.d", 163, 36), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, "p.d", 163, 36), nullptr);
 }
 
 TEST_F(InterfacePortRules, InterfaceInstanceAsContinuousAssignmentOperand) {
   // "assign w = x;" with x an interface instance -- an interface instance is not a value
   // (Sec 11.2; only a virtual interface holds one, Sec 25.9).
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "x", 165, 48), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "x", 165, 48), nullptr);
 }
 
 // ----
@@ -260,39 +260,39 @@ TEST_F(InterfacePortRules, InterfaceInstanceAsContinuousAssignmentOperand) {
 
 TEST_F(InterfacePortRules, InterfacePortDeclaredTwice) {
   // "ipr_if p; ipr_if p;" -- reported at the second declaration.
-  EXPECT_NE(findEvent(EventType::CompMultiplyDeclaredPort, "p", 169, 39), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDeclaredPort, "p", 169, 39), nullptr);
 }
 
 TEST_F(InterfacePortRules, InputPortDeclaredTwice) {
   // "input q; input q;" -- the standard's own example ("Error - multiple declaration").
-  EXPECT_NE(findEvent(EventType::CompMultiplyDeclaredPort, "q", 170, 37), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDeclaredPort, "q", 170, 37), nullptr);
 }
 
 TEST_F(InterfacePortRules, PortExpressionIdentifiersNeedPortDeclarations) {
   // "module ipr_undecl(.p(a), b[1:0], {c, d}); input c; wire a; wire [3:0] b;" -- every
   // port_identifier of a port expression, explicit, selected or concatenated, shall be declared
   // as a port.
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "a", 171, 22), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "b", 171, 26), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "d", 171, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "a", 171, 22), nullptr);
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "b", 171, 26), nullptr);
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "d", 171, 38), nullptr);
 }
 
 TEST_F(InterfacePortRules, VariableConnectedToGenericInterfacePort) {
   // "ipr_gen u(.p(o));" with "interface p" -- Sec 23.3.3.4: an interface port is connected to an
   // interface instance.
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "o", 174, 42), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "o", 174, 42), nullptr);
 }
 
 TEST_F(InterfacePortRules, DefaultOnOutputWithImplicitDataType) {
   // "output var integer x, [3:0] y = 0" -- y's implicit data type makes it an output net
   // (Sec 23.2.2.3), which cannot be initialized.
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, "y", 176, 47), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, "y", 176, 47), nullptr);
 }
 
 TEST_F(InterfacePortRules, DefaultOnPortAfterExplicitPort) {
   // "output var logic x, .b(s), c = 1" -- after an explicit port, c inherits only the direction;
   // its kind defaults to net (Sec 23.2.2.3).
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, "c", 177, 46), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, "c", 177, 46), nullptr);
 }
 
 // ----
@@ -323,29 +323,29 @@ TEST_F(InterfacePortRules, ParameterizedInterfaceInstanceHasItsOwnTypespec) {
 TEST_F(InterfacePortRules, VirtualInterfaceAssignedInstanceWithOtherParameterValue) {
   // "virtual ipr_pif #(8) v8; ... v8 = wide;" with "ipr_pif #(16) wide()" -- Sec 25.9: "The actual
   // values and types of those parameters shall match".
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "wide", 191, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "wide", 191, 10), nullptr);
 }
 
 TEST_F(InterfacePortRules, VirtualInterfaceAssignedInstanceOfOtherInterface) {
   // "v8 = q;" with q an ipr_qif -- Sec 25.9: an interface instance "of the same type".
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "q", 192, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "q", 192, 10), nullptr);
 }
 
 TEST_F(InterfacePortRules, VirtualInterfaceAssignedOtherModport) {
   // "vmp = voth;" (modports mp and other) -- Sec 25.9: the modport "is also part of its type".
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "voth", 193, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "voth", 193, 11), nullptr);
 }
 
 TEST_F(InterfacePortRules, VirtualInterfaceWithModportAssignedToOneWithout) {
   // "vplain = vmp;" -- only one "with no modport selected may be assigned to a virtual interface
   // with a modport selected" (Sec 25.9), not the reverse.
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "vmp", 194, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "vmp", 194, 14), nullptr);
 }
 
 TEST_F(InterfacePortRules, MemberHiddenByVirtualInterfaceModport) {
   // "y = vmp.h;" with "modport mp(input s)" -- Sec 25.10: a modport restricts access "through a port
   // connection or virtual interface".
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "h", 196, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "h", 196, 13), nullptr);
 }
 
 // ----
@@ -372,12 +372,12 @@ TEST_F(InterfacePortRules, ProgramModportPortHasIODecl) {
 
 TEST_F(InterfacePortRules, ImplicitNamedConnectionDeclaredLater) {
   // "ipr_c u(.a, ...); logic a;" -- a shall be declared before the .a connection.
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "a", 203, 27), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "a", 203, 27), nullptr);
 }
 
 TEST_F(InterfacePortRules, WildcardConnectionWithoutSignal) {
   // "logic a; ipr_c u(.*);" -- port d has no default and no signal d exists (port b has a default).
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "d", 204, 35), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "d", 204, 35), nullptr);
 }
 
 namespace {
@@ -448,25 +448,25 @@ TEST_F(InterfacePortRules, InterconnectAliasedWithWire) {
   // "interconnect i; wire w; alias i = w;" -- Sec 10.11: "The nets connected with an alias statement
   // shall be type compatible, that is, they have to be of the same net type", a rule "stricter than
   // the rule applied to nets joining at ports" (where an interconnect takes the other net's type).
-  EXPECT_NE(findEvent(EventType::CompIllegalAlias, "w", 209, 55), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalAlias, "w", 209, 55), nullptr);
 }
 
 TEST_F(InterfacePortRules, InnerIndexOfInstanceArrayOutOfRange) {
   // "ipr_ba u[3][4](); u[1][9].x = 0;" -- Sec 23.6: each index "shall evaluate to one of the legal
   // index values for that array"; 9 is outside the second dimension [0:3].
-  EXPECT_NE(findEvent(EventType::CompIndexOutOfRange, "u[1][9]", 219, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::IndexOutOfRange, "u[1][9]", 219, 5), nullptr);
 }
 
 TEST_F(InterfacePortRules, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "nocb", 159, 38), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "nocb", 159, 38), nullptr)
       << "Sec 25.5: a modport clocking item must name a clocking block of the interface";
 }
 
 TEST_F(InterfacePortRules, ProgramReportsObsoleteUsage) {
-  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
   // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "ipr_prog", 200, 9), nullptr)
-      << "CompProgramObsoleteUsage for 'ipr_prog' at 200:9 not found";
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "ipr_prog", 200, 9), nullptr)
+      << "ProgramObsoleteUsage for 'ipr_prog' at 200:9 not found";
 }
 
 }  // namespace hlc

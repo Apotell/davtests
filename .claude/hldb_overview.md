@@ -15,7 +15,7 @@ sources, generators, templates or private implementation functions -- they are n
 | `include/hldb/hldb.h` | Master include |
 | `include/hldb/vpi_user.h`, `sv_vpi_user.h`, `hldb_vpi_user.h` | VPI constants (IEEE, SV extensions, HLDB extensions) |
 | `share/hldb/HLDB.capnp` | Serialization schema of a saved design (`design.hldb`) |
-| `share/hldb/events.json` | HLDB's own events (codes, messages) |
+| `share/hldb/events.json` | Every event of HLC and HLDB: code, name, category, severity, parameters, message |
 | `bin/hldb-dump`, `hldb-cmp`, `hldb-equiv`, `hldb-lint`, `hldb-gc`, `hldb-reduce` | Tools over a saved design |
 | `lib/cmake/HLDB/` | `HLDBConfig.cmake` |
 

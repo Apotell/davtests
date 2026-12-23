@@ -221,7 +221,7 @@ TEST_F(DiamondRelationshipParametrizedTest, ReportsInheritedNameConflictFn) {
                   "extends ibase#(string); should report the unresolved inherited name fn in ic3, since "
                   "'fn(bit val)' and 'fn(string val)' come from two distinct interface classes, per "
                   "IEEE 1800-2023 Sec 8.26.6.3. Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompInheritedNameConflict, "fn", 30), nullptr);
+  EXPECT_NE(findEvent(EventType::InheritedNameConflict, "fn", 30), nullptr);
 }
 
 }  // namespace hlc

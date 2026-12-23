@@ -40,7 +40,7 @@
 //   * This is distinct from 'a[*n]' where the operand is a signal/expression.
 //   * The operand of the repetition must be resolved to the SequenceDecl node
 //     for 'base_seq', not treated as a plain net or wire.
-//   * The compiler must not emit EL0535 ("Illegal implicit net") for
+//   * The compiler must not emit IllegalImplicitNet ("Illegal implicit net") for
 //     sequence instance references -- that error means the compiler is
 //     misidentifying a sequence name as an undeclared net.
 //

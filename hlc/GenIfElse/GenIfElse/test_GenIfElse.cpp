@@ -164,17 +164,17 @@ TEST_F(GenIfElseTest, ElseBranchIsUnnamedGenBlockWithTwoAssigns) {
 
 // IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
 // continuous assignment or appears in a port connection. b, read in the branch "if (1)" always
-// generates, is declared nowhere, so it is an error, here reported as CompUndefinedVariable. d and f are
+// generates, is declared nowhere, so it is an error, here reported as UndefinedVariable. d and f are
 // read only in the else branch, which is never generated (Sec 27.5), so no error is required for
 // them.
 TEST_F(GenIfElseTest, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 4, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "b", 4, 16), nullptr);
 }
 
 TEST_F(GenIfElseTest, UnresolvedNamesAreReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 7, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "d", 7, 16), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "f", 8, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "f", 8, 16), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
 }
 

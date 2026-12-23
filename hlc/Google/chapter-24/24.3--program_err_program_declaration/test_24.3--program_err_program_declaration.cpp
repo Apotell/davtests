@@ -44,7 +44,7 @@ class ProgramErrProgramDeclarationTest : public Test {
 
 TEST_F(ProgramErrProgramDeclarationTest, ReportsSyntaxErrorOnProgramDeclaration) {
   // line 25: program nested;
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 2), nullptr) << "syntax error at line 25";
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 2), nullptr) << "syntax error at line 25";
 }
 
 }  // namespace hlc

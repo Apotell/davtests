@@ -64,7 +64,7 @@
 //     generate blocks) are legal and must not fail to bind.
 //   - 6.10 / 6.3: the RHS identifiers pu, pd, sel, v0, v1, driver_1_en and
 //     driver_1 are not in any position where an implicit net is assumed, and
-//     are never declared -> each must fail to bind (CompFailedToBind).
+//     are never declared -> each must fail to bind (FailedToBind).
 //   - 6.6.2: "It shall be an error to connect any bit of a uwire net to more
 //     than one driver." 'two' has two continuous assignments ->
 //     MultipleDriversOnUwire for "two".
@@ -190,7 +190,7 @@ TEST_F(MultContAssignTest, MultipleDriversOnUwireIsError) {
 
 TEST_F(MultContAssignTest, UndeclaredRhsIdentifiersFailToBind) {
   for (std::string_view name : {"pu", "pd", "sel", "v0", "v1", "driver_1_en", "driver_1"}) {
-    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, name), nullptr)
+    EXPECT_NE(findEvent(EventType::UndefinedVariable, name), nullptr)
         << "6.10: '" << name << "' is used on a RHS without being declared";
   }
 }
@@ -349,7 +349,7 @@ TEST_F(MultContAssignTest, UnelaboratedModelReportsEveryGenerateBranch) {
   // is not elaborated holds every branch, so each one's names are looked up and reported. In an
   // elaborated design only the selected branch is instantiated, and these reports are not expected.
   if (!m_design->getElaborated()) {
-    EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "lru_flags", 39, 31), nullptr)
+    EXPECT_NE(findEvent(EventType::UndefinedVariable, "lru_flags", 39, 31), nullptr)
         << "every generate branch is compiled when the design is not elaborated";
   }
 }

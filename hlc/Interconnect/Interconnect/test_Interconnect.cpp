@@ -463,7 +463,7 @@ TEST_F(InterconnectTest, InterconnectPorts) {
 
 // input interconnect signed g -- an interconnect port has no data type, so no signing.
 TEST_F(InterconnectTest, SignedInterconnectPortIsError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSignedInterconnectPort, "g", 4), nullptr) << "signed on port g";
+  EXPECT_NE(findEvent(EventType::IllegalSignedInterconnectPort, "g", 4), nullptr) << "signed on port g";
 }
 
 // interconnect [signing] [packed] netN [unpacked];  net1 .. net16

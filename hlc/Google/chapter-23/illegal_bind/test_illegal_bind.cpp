@@ -59,12 +59,12 @@ class IllegalBindTest : public Test {
 };
 
 TEST_F(IllegalBindTest, TargetScopeIsAProgram) {
-  EXPECT_NE(findEvent(EventType::CompIllegalBind, "prg", 40, 6), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalBind, "prg", 40, 6), nullptr);
 }
 
 TEST_F(IllegalBindTest, InstanceNameClashesWithVariable) {
-  EXPECT_NE(findEvent(EventType::CompIllegalBind, "u_clash", 41, 21), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalBind, "sig", 42, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalBind, "u_clash", 41, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalBind, "sig", 42, 21), nullptr);
 }
 
 TEST_F(IllegalBindTest, BindIntoModule) {
@@ -87,10 +87,10 @@ TEST_F(IllegalBindTest, BindIntoInterface) {
 }
 
 TEST_F(IllegalBindTest, ProgramReportsObsoleteUsage) {
-  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
   // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "prg", 26, 9), nullptr)
-      << "CompProgramObsoleteUsage for 'prg' at 26:9 not found";
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "prg", 26, 9), nullptr)
+      << "ProgramObsoleteUsage for 'prg' at 26:9 not found";
 }
 
 }  // namespace hlc

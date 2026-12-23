@@ -194,12 +194,12 @@ TEST_F(TranifControlTypeErrTest, ResolutionFunctionIsModeled) {
 
 // the control input r is a real variable.
 TEST_F(TranifControlTypeErrTest, RealVariableControl) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "r", 35, 20), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "r", 35, 20), nullptr);
 }
 
 // the control input rn is a net of the real user-defined net type rNet.
 TEST_F(TranifControlTypeErrTest, RealNettypeControl) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "rn", 36, 20), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "rn", 36, 20), nullptr);
 }
 
 }  // namespace hlc

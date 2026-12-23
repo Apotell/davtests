@@ -42,7 +42,7 @@ class AnonymousProgramErrVariableTest : public Test {
 
 // The syntax error is reported at the keyword int (line 26).
 TEST_F(AnonymousProgramErrVariableTest, DataDeclarationIsASyntaxError) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 4), nullptr) << "line 26: int count; in an anonymous program";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 4), nullptr) << "line 26: int count; in an anonymous program";
 }
 
 }  // namespace hlc

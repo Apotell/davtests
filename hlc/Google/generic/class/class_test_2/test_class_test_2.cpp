@@ -102,7 +102,7 @@
 //                                       diagnostic on line 6, other than the
 //                                       23.3.1 one
 //   ReportsTheLifetimeOnTheClassDeclaration
-//                                       CompIllegalClassLifetime at the
+//                                       IllegalClassLifetime at the
 //                                       static keyword, naming Foo (A.1.2:
 //                                       class_declaration has no lifetime)
 //   NoErrorsOnTheLegalLines1To5         no fatal, syntax or error diagnostic
@@ -240,7 +240,7 @@ bool isErrorClass(const Event &event) {
 // diagnostic of any category, elaboration included, other than the one for a
 // design without a top-level module (23.3.1).
 bool isRequiredErrorCandidate(const Event &event) {
-  return isErrorClass(event) && (event.getType() != EventType::ElabNoTopLevelModule);
+  return isErrorClass(event) && (event.getType() != EventType::NoTopLevelModule);
 }
 
 // True when 'event' is an error-class diagnostic outside HLC's elaboration
@@ -346,7 +346,7 @@ TEST_F(ClassTest2Test, ReportsAnErrorForStaticAfterClass) {
 // class_identifier ..." -- unlike "package [ lifetime ] package_identifier", the class production has
 // no lifetime between `class` and the identifier, so the `static` at 6:7 is not allowed there.
 TEST_F(ClassTest2Test, ReportsTheLifetimeOnTheClassDeclaration) {
-  ASSERT_NE(findEvent(EventType::CompIllegalClassLifetime, "Foo", 6, 7), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalClassLifetime, "Foo", 6, 7), nullptr)
       << "A.1.2: class_declaration has no lifetime, so `class static Foo` must be reported";
 }
 

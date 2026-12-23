@@ -63,7 +63,7 @@
 //       this file (anything outside lines 22-24): rejecting the override
 //       must not come with false errors on the legal class, property or
 //       constraint
-//     - no CompUndefinedVariable for 'b'
+//     - no UndefinedVariable for 'b'
 //
 // Reduction and elaboration: nothing in this file reduces or elaborates.
 // There is no parameter, no instance and no class specialization. No check
@@ -86,7 +86,7 @@
 //
 // KNOWN FAILURE (error on a legal constraint block), not a defect in this
 // test: as in the other 18.6.x fixtures, HLC reports
-// IllegalPropertyValue (2038) at line 20, column 18 -- the '{' of
+// IllegalPropertyValue at line 20, column 18 -- the '{' of
 // the legal 'constraint c { b > 5 && b < 12; }' (18.5). The model HLC builds
 // for it is correct (ClassAHasOneConstraintBlockC and
 // ConstraintCIsBGreaterThan5AndBLessThan12 pass).
@@ -360,7 +360,7 @@ TEST_F(BehaviorOfRandomizationMethods4Test, IllegalRandomizeOverrideBodyAssignsS
 // IEEE 1800-2023 18.6.3 (p.551): "The randomize() method is built-in and cannot be overridden."
 // The class declares `function void randomize();` on line 22, column 5.
 TEST_F(BehaviorOfRandomizationMethods4Test, RandomizeOverrideIsReportedAsError) {
-  EXPECT_NE(findEvent(EventType::CompCannotRedefineBuiltinMethod, "randomize", 22, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::CannotRedefineBuiltinMethod, "randomize", 22, 5), nullptr)
       << "18.6.3: \"The randomize() method is built-in and cannot be overridden.\" -- the declaration on "
          "line 22 must be reported";
 }

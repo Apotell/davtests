@@ -46,7 +46,7 @@
 //   - At least one error-class diagnostic (fatal, syntax or error) points at
 //     line 17.
 //   - HLC diagnoses it as an invalid timescale value:
-//     PaTimescaleInvalidValue, HLC's code for exactly this 22.7 rule (its
+//     TimescaleInvalidValue, HLC's code for exactly this 22.7 rule (its
 //     message template reads "Invalid timescale value: %s, legal values: 1,
 //     10, 100"), is reported on line 17 with an error-class severity.
 //   - Every error-class diagnostic outside the elaboration category points at
@@ -239,19 +239,19 @@ TEST_F(TimescaleBasic3Test, ReportsAnErrorOnTheIllegalLine) {
   EXPECT_GE(errorsOnIllegalLine, 1u) << "no error on line " << kIllegalLine << ";" << describeAllEvents(eventListener);
 }
 
-// HLC has a dedicated code for this 22.7 rule, PaTimescaleInvalidValue
+// HLC has a dedicated code for this 22.7 rule, TimescaleInvalidValue
 // (message template "Invalid timescale value: %s, legal values: 1, 10,
 // 100"). Reporting line 17 under it identifies the LRM condition that makes
 // the line illegal.
 TEST_F(TimescaleBasic3Test, DiagnosesTheInvalidTimescaleValue) {
-  const Event *const error = findEvent(EventType::PaTimescaleInvalidValue);
+  const Event *const error = findEvent(EventType::TimescaleInvalidValue);
   ASSERT_NE(error, nullptr) << "9 is not one of the valid integers 1, 10 and 100 (22.7)";
   EXPECT_EQ(lineOf(*error), kIllegalLine);
 
   // The LRM makes the value invalid; it does not say which kind of error, so
   // any error-class severity is accepted.
   const EventDefinition *const eventDefinition =
-      hldb::findEventDefinition(hlc::getEventTable(), EventType::PaTimescaleInvalidValue);
+      hldb::findEventDefinition(hlc::getEventTable(), EventType::TimescaleInvalidValue);
   ASSERT_NE(eventDefinition, nullptr);
   EXPECT_TRUE(isErrorClass(eventDefinition->m_severity)) << "severity " << eventDefinition->m_severity;
 }

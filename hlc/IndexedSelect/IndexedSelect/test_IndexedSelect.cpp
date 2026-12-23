@@ -452,25 +452,25 @@ TEST_F(IndexedSelectTest, LoopGenerate) {
 // $display("test"); as a generate item (line 12) is not allowed: A.1.4 permits only the elaboration
 // severity tasks there.
 TEST_F(IndexedSelectTest, DisplayAsGenerateItemIsError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 12, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSystemTaskItem, "$display", 12, 9), nullptr)
       << "$display is not a module or generate item";
 }
 
 // Only $fatal, $error, $warning and $info may be module or generate items (A.1.4 module_common_item,
 // A.4.2 generate_region and generate_block; 20.10.1).
 TEST_F(IndexedSelectTest, NonElaborationSystemTaskAsItemIsError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 20, 3), nullptr) << "module item";
-  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 21, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSystemTaskItem, "$display", 20, 3), nullptr) << "module item";
+  EXPECT_NE(findEvent(EventType::IllegalSystemTaskItem, "$display", 21, 10), nullptr)
       << "body of a generate if without begin-end";
-  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$finish", 22, 3), nullptr) << "module item";
-  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 25, 12), nullptr) << "generate region item";
+  EXPECT_NE(findEvent(EventType::IllegalSystemTaskItem, "$finish", 22, 3), nullptr) << "module item";
+  EXPECT_NE(findEvent(EventType::IllegalSystemTaskItem, "$display", 25, 12), nullptr) << "generate region item";
 }
 
 // The same rule for interface items (A.1.6 interface_or_generate_item) and program items (A.1.7
 // program_generate_item): only the elaboration severity tasks may be written there.
 TEST_F(IndexedSelectTest, NonElaborationSystemTaskAsInterfaceOrProgramItemIsError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$write", 29, 3), nullptr) << "interface item";
-  EXPECT_NE(findEvent(EventType::CompIllegalSystemTaskItem, "$display", 33, 3), nullptr) << "program item";
+  EXPECT_NE(findEvent(EventType::IllegalSystemTaskItem, "$write", 29, 3), nullptr) << "interface item";
+  EXPECT_NE(findEvent(EventType::IllegalSystemTaskItem, "$display", 33, 3), nullptr) << "program item";
 }
 
 // $info is an elaboration severity task, a legal module item (A.1.4); $display in an initial procedure

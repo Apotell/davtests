@@ -31,9 +31,9 @@ class CmdArgsGlobalTimescaleTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsGlobalTimescaleTest, ReportsCmdUsingGlobalTimescale) {
-  EXPECT_NE(findEvent(EventType::CmdUsingGlobalTimescale), nullptr)
-      << "CmdUsingGlobalTimescale expected for: the -timescale default is used for a module without a timescale";
+TEST_F(CmdArgsGlobalTimescaleTest, ReportsUsingGlobalTimescale) {
+  EXPECT_NE(findEvent(EventType::UsingGlobalTimescale), nullptr)
+      << "UsingGlobalTimescale expected for: the -timescale default is used for a module without a timescale";
 }
 
 }  // namespace hlc

@@ -36,7 +36,7 @@ class MintypmaxTwoValuesErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(MintypmaxTwoValuesErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 11), nullptr) << "at ')'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 11), nullptr) << "at ')'";
 }
 
 }  // namespace hlc

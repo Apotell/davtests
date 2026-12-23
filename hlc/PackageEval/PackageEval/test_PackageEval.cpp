@@ -61,7 +61,7 @@
 //       struct is the sum of its members' widths, 1 + 64 (20.6.2, 7.2.1)
 //   Diagnostics
 //     - the file is legal: zero fatal, syntax and error diagnostics, and no
-//       CompFailedToBind for 'NStraps' or 't_test'
+//       FailedToBind for 'NStraps' or 't_test'
 //
 // What is NOT checked, and why:
 //   - The type HLC gives the implicitly typed TEST_SIZE. 6.20.2 says it

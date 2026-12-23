@@ -36,7 +36,7 @@ class NettypeDeclStrengthErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(NettypeDeclStrengthErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 24, 8), nullptr) << "at '('";
+  EXPECT_NE(findEvent(EventType::ParseError, 24, 8), nullptr) << "at '('";
 }
 
 }  // namespace hlc

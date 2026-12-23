@@ -59,7 +59,7 @@
 //     two references in order.
 //   - 6.3 / 23.9: NumLcStates is used in the packed dimensions of
 //     TransTokenIdxMatrix's type but is never declared in the package (or
-//     imported) -> it must fail to bind (CompFailedToBind "NumLcStates").
+//     imported) -> it must fail to bind (FailedToBind "NumLcStates").
 //   - 7.4.1: "token_idx_e [..][..]" puts both dimensions before the
 //     identifier, so the parameter's type is a packed array.
 //
@@ -251,7 +251,7 @@ TEST_F(MultiConcatTest, MacroExpandedOperandsAreReplications) {
 // ===========================================================================
 
 TEST_F(MultiConcatTest, UndeclaredNumLcStatesFailsToBind) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "NumLcStates"), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "NumLcStates"), nullptr)
       << "6.3: NumLcStates is never declared in lc_ctrl_pkg";
 }
 

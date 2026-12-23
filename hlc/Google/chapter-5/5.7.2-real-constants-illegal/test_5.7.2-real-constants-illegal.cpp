@@ -67,10 +67,10 @@ class RealConstantsIllegal : public Test {
 // as syntax errors.
 // ----
 TEST_F(RealConstantsIllegal, Compiler_ReportsSyntaxErrors) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 20), nullptr) << "'.12' is illegal (IEEE 1800-2023 Sec 5.7.2)";
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 21), nullptr) << "'9.' is illegal (IEEE 1800-2023 Sec 5.7.2)";
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 22), nullptr) << "'4.E3' is illegal (IEEE 1800-2023 Sec 5.7.2)";
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 23), nullptr) << "'.2e-7' is illegal (IEEE 1800-2023 Sec 5.7.2)";
+  EXPECT_NE(findEvent(EventType::ParseError, 20), nullptr) << "'.12' is illegal (IEEE 1800-2023 Sec 5.7.2)";
+  EXPECT_NE(findEvent(EventType::ParseError, 21), nullptr) << "'9.' is illegal (IEEE 1800-2023 Sec 5.7.2)";
+  EXPECT_NE(findEvent(EventType::ParseError, 22), nullptr) << "'4.E3' is illegal (IEEE 1800-2023 Sec 5.7.2)";
+  EXPECT_NE(findEvent(EventType::ParseError, 23), nullptr) << "'.2e-7' is illegal (IEEE 1800-2023 Sec 5.7.2)";
 }
 
 }  // namespace hlc

@@ -62,24 +62,24 @@
 //     (output ww_id).
 //   - 25.5: "All of the names used in a modport declaration shall be
 //     declared by the same interface as the modport itself." ww_id is never
-//     declared in AXI_BUS -> CompModportUndefinedPort "ww_id" at 23:12;
+//     declared in AXI_BUS -> ModportUndefinedPort "ww_id" at 23:12;
 //     aw_id IS declared (even though its type is bad), so no such error is
 //     raised for aw_id.
 //   - 6.18 / 6.11: "typedef logic [AXI_ID_WIDTH-1:0] id_t;" -- "logic" is a
 //     built-in type keyword, not an identifier to bind; no
-//     CompFailedToBind may be reported for "logic". rw_id is a variable of
+//     FailedToBind may be reported for "logic". rw_id is a variable of
 //     type id_t.
 //   - 6.18: "id_t1 aw_id;" -- id_t1 is not a declared type; an error is
 //     required (accepted as either UnsupportedTypespec or
-//     CompFailedToBind for "id_t1"). Likewise for "DD t;" in
+//     FailedToBind for "id_t1"). Likewise for "DD t;" in
 //     memory_ctrl2.
 //   - 6.20.1: AXI_ID_WIDTH is a (non-local) parameter of AXI_BUS (declared
 //     in the parameter_port_list).
 //   - 25.5 / 23.2.2: memory_ctrl1's port "mem_if.system1 sif" names a
 //     modport that does not exist in mem_if (only system and memory) -> an
-//     unresolved-name error for "system1" (CompFailedToBind).
+//     unresolved-name error for "system1" (FailedToBind).
 //     memory_ctrl2's "mem_if.system sif" names an existing modport, so no
-//     CompFailedToBind for "system"; its port is a modport port
+//     FailedToBind for "system"; its port is a modport port
 //     (37.14 detail 1: vpiPortType vpiModportPort) whose typespec resolves
 //     to mem_if restricted to modport system.
 //   - 23.2.2: interface_port_header carries no direction; see 23.2.2.2
@@ -210,7 +210,7 @@ TEST_F(ModPortTestTest, AxiBusHasMasterAndSlaveModports) {
 }
 
 TEST_F(ModPortTestTest, UndeclaredModportNameIsDiagnosed) {
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "ww_id", 23, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "ww_id", 23, 12), nullptr)
       << "25.5: ww_id is not declared by AXI_BUS";
 }
 
@@ -263,7 +263,7 @@ TEST_F(ModPortTestTest, MemIfHasSystemAndMemoryModports) {
 
 TEST_F(ModPortTestTest, NonexistentModportInPortHeaderIsDiagnosed) {
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "id_t1", 14), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedModport, "system1", 36, 29), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedModport, "system1", 36, 29), nullptr)
       << "25.5: mem_if has no modport named system1";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "DD", 51), nullptr);
 }
@@ -321,7 +321,7 @@ TEST_F(ModPortTestTest, Dff0N1IsInitializedRegVariable) {
 }
 
 TEST_F(ModPortTestTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "ww_id", 23, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "ww_id", 23, 12), nullptr)
       << "Sec 25.5: a modport port must be declared in the interface";
 }
 

@@ -23,7 +23,7 @@
 // with each test.
 // Checked:
 //   - 3.13: mul_32_32_keepB_.v line 25 defines __test again (also in mul_16_16_keepABP_.v):
-//     CompMultiplyDefinedDesignUnit, at __test
+//     MultiplyDefinedDesignUnit, at __test
 //   - 6.20.2: the parameters AW, BW, AREG, BREG, PREG of both multipliers and their defaults
 //   - 23.2.2: the ports of mul_16_16_keepABP_ in list order
 //   - 6.5, 6.9.1: A and B are nets, P, Ar and Br variables, with the widths their parameters give
@@ -76,8 +76,8 @@ class YosysTestsSynthIce40DspTest : public Test {
 };
 
 // 3.13: mul_32_32_keepB_.v line 25, 'module __test ;' -- __test is also defined in mul_16_16_keepABP_.v.
-TEST_F(YosysTestsSynthIce40DspTest, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("__test"), 25, 1), nullptr)
+TEST_F(YosysTestsSynthIce40DspTest, ReportsMultiplyDefinedDesignUnit) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, std::string_view("__test"), 25, 1), nullptr)
       << "3.13: the module __test is defined more than once";
 }
 

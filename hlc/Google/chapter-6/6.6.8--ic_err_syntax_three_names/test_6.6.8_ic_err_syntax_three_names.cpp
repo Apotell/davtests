@@ -21,7 +21,7 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 32: interconnect a, b, c; -> a parser error (PaSyntaxError or PaReservedKeyword) is
+//   - ERR1 line 32: interconnect a, b, c; -> a parser error (ParseError or ReservedKeyword) is
 //     reported on that line,
 //     because Syntax 6-1 allows net_identifier [ , net_identifier ] -- at most two names per declaration
 // Not checked:
@@ -71,11 +71,11 @@ class IcErrSyntaxThreeNamesTest : public Test {
 
 // ERR1: interconnect a, b, c;
 // Syntax 6-1 allows net_identifier [ , net_identifier ] -- at most two names per declaration.
-// HLC reports a grammar violation as PaSyntaxError, or as PaReservedKeyword when the offending token
+// HLC reports a grammar violation as ParseError, or as ReservedKeyword when the offending token
 // is a keyword; either one is the parser rejecting the line.
 TEST_F(IcErrSyntaxThreeNamesTest, SyntaxErrorIsReported) {
-  const bool syntax = !findEvents(EventType::PaSyntaxError, 32).empty();
-  const bool keyword = !findEvents(EventType::PaReservedKeyword, 32).empty();
+  const bool syntax = !findEvents(EventType::ParseError, 32).empty();
+  const bool keyword = !findEvents(EventType::ReservedKeyword, 32).empty();
   EXPECT_TRUE(syntax || keyword) << "line 32 violates the interconnect grammar and must be rejected by the parser";
 }
 

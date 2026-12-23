@@ -36,7 +36,7 @@ class StrengthSameLevelErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(StrengthSameLevelErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 15), nullptr) << "at 'weak1'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 15), nullptr) << "at 'weak1'";
 }
 
 }  // namespace hlc

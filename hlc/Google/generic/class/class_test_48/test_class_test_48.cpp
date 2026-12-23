@@ -100,7 +100,7 @@
 //                                             `undef line included
 //   ReportsTheUndefOfAnUnknownMacro           HLC's choice of the optional
 //                                             22.5.2 warning:
-//                                             PpUndefUnkownMacro for
+//                                             UndefUnknownMacro for
 //                                             EVIL_MACRO at 16:9
 //   Lines19To20ModuleIsAccepted              none on lines 19-20
 //   ReportsNoMisreadingDiagnostics            no syntax, "unknown macro",
@@ -373,7 +373,7 @@ TEST_F(ClassTest48Test, Lines15To17ClassIsAccepted) { EXPECT_EQ(eventsOnLines(kC
 // Line 16: `undef EVIL_MACRO of a macro never defined. 22.5.2 allows a warning ("can issue a warning");
 // HLC issues it at the macro name. The warning is HLC's choice, not an LRM requirement.
 TEST_F(ClassTest48Test, ReportsTheUndefOfAnUnknownMacro) {
-  EXPECT_NE(findEvent(EventType::PpUndefUnkownMacro, "EVIL_MACRO", 16, 9), nullptr) << "`undef EVIL_MACRO, line 16";
+  EXPECT_NE(findEvent(EventType::UndefUnknownMacro, "EVIL_MACRO", 16, 9), nullptr) << "`undef EVIL_MACRO, line 16";
 }
 
 // Lines 19-20: an empty module_declaration (A.1.2).
@@ -391,19 +391,18 @@ TEST_F(ClassTest48Test, Lines19To20ModuleIsAccepted) {
 // The class is declared once, extends nothing, and endclass has no label, so
 // none of these diagnostics applies, at any severity.
 TEST_F(ClassTest48Test, ReportsNoClassDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedClass), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUndefinedBaseClass), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUnmatchedLabel), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedClass), nullptr);
+  EXPECT_EQ(findEvent(EventType::UndefinedBaseClass), nullptr);
+  EXPECT_EQ(findEvent(EventType::UnmatchedLabel), nullptr);
 }
 
 // The class and the module are each declared once, nothing is instantiated,
 // and test is a top-level module (23.3.1), so none of these diagnostics
 // applies, at any severity.
 TEST_F(ClassTest48Test, ReportsNoDesignHierarchyDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedDesignUnit), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabMultiplyDefinedModule), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabNoModuleDefinition), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabNoTopLevelModule), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedDesignUnit), nullptr);
+  EXPECT_EQ(findEvent(EventType::NoModuleDefinition), nullptr);
+  EXPECT_EQ(findEvent(EventType::NoTopLevelModule), nullptr);
 }
 
 // ---------------------------------------------------------------------------

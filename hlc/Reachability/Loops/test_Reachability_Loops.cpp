@@ -17,7 +17,7 @@
 // Tests for tests/Reachability/loops.sv -- see that file for the source.
 //
 // A module that instantiates itself, directly or through other modules (or a bind directive),
-// with no generate construct to end the recursion, can never be instantiated: ElabInstantiationLoop.
+// with no generate construct to end the recursion, can never be instantiated: InstantiationLoop.
 // Recursion through a generate conditional is legal (IEEE 1800-2023 Sec 27.2) and is not reported.
 // None of the modules in a loop is top-level (each is instantiated, Sec 23.3.1), and none is
 // reachable from loop_top.
@@ -48,27 +48,27 @@ class ReachabilityLoopsTest : public Test {
 
 TEST_F(ReachabilityLoopsTest, SelfInstantiationIsALoop) {
   // loops.sv:7, `self_loop u_self ();` inside self_loop.
-  EXPECT_NE(findEvent(EventType::ElabInstantiationLoop, "self_loop", 7), nullptr);
+  EXPECT_NE(findEvent(EventType::InstantiationLoop, "self_loop", 7), nullptr);
 }
 
 TEST_F(ReachabilityLoopsTest, TwoModulesInstantiatingEachOtherAreALoop) {
   // One error for the loop. The standard does not say which member it names: either loop_a,
   // where loop_b instantiates it (loops.sv:15), or loop_b, where loop_a instantiates it (:11).
-  EXPECT_TRUE((findEvent(EventType::ElabInstantiationLoop, "loop_a", 15) != nullptr) ||
-              (findEvent(EventType::ElabInstantiationLoop, "loop_b", 11) != nullptr));
+  EXPECT_TRUE((findEvent(EventType::InstantiationLoop, "loop_a", 15) != nullptr) ||
+              (findEvent(EventType::InstantiationLoop, "loop_b", 11) != nullptr));
 }
 
 TEST_F(ReachabilityLoopsTest, LoopThroughABindDirectiveIsALoop) {
   // Either bind_host, where bind_src instantiates it (loops.sv:24), or bind_src, where the bind
   // directive instantiates it into bind_host (:27).
-  EXPECT_TRUE((findEvent(EventType::ElabInstantiationLoop, "bind_host", 24) != nullptr) ||
-              (findEvent(EventType::ElabInstantiationLoop, "bind_src", 27) != nullptr));
+  EXPECT_TRUE((findEvent(EventType::InstantiationLoop, "bind_host", 24) != nullptr) ||
+              (findEvent(EventType::InstantiationLoop, "bind_src", 27) != nullptr));
 }
 
 TEST_F(ReachabilityLoopsTest, RecursionEndedByAGenerateConditionIsNotALoop) {
   // Not a bare absence check: the same event is reported for the unguarded loops above, so this
   // tells the guarded recursion (IEEE 1800-2023 Sec 27.2) apart from them.
-  EXPECT_EQ(findEvent(EventType::ElabInstantiationLoop, "rec"), nullptr);
+  EXPECT_EQ(findEvent(EventType::InstantiationLoop, "rec"), nullptr);
 }
 
 TEST_F(ReachabilityLoopsTest, LoopTopIsTheOnlyTopLevel) {

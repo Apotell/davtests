@@ -34,7 +34,7 @@ class StrengthSingleOnAndErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(StrengthSingleOnAndErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 14), nullptr) << "at ')'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 14), nullptr) << "at ')'";
 }
 
 }  // namespace hlc

@@ -31,7 +31,7 @@
 //   * Using a specparam name in a parameter constant_expression is INVALID.
 //     'parameter p = delay + 2' violates this rule.
 //   * The compiler must reject this construct. HLC reports
-//     [ERR:CP5882] CompIllegalSpecparamUse naming the specparam 'delay' at its
+//     IllegalSpecparamUse naming the specparam 'delay' at its
 //     use, 19:16.
 //
 // Error-recovery representation (structural reference, not spec-mandated):
@@ -46,7 +46,7 @@
 //
 // -- HLDB tree ----------------------------------------------------------------
 //
-//   Module name:top  [ERROR: CP5882 on line 19]
+//   Module name:top  [ERROR: IllegalSpecparamUse on line 19]
 //   +-- getParameters() (AnyCollection, 1 item)
 //   |   +-- [0] Parameter name:"p"  localParam: false
 //   |           typespec: RefTypespec -> LogicTypespec  (implicit, no keyword)
@@ -144,7 +144,7 @@ TEST_F(SpecparamInvTest, Delay_Exists) {
 // constant expression that includes any specify parameters." Line 19 assigns
 // 'delay + 2' to parameter p; the error names the specparam 'delay' at 19:16.
 TEST_F(SpecparamInvTest, SpecparamInParameterExpressionIsReported) {
-  ASSERT_NE(findEvent(EventType::CompIllegalSpecparamUse, "delay", 19, 16), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalSpecparamUse, "delay", 19, 16), nullptr)
       << "6.20.5: specparam 'delay' must not appear in the value of parameter 'p'";
 }
 

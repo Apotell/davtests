@@ -27,7 +27,7 @@
 //   15--error_rules.sv   row 460
 //
 // Catalog row covered here:
-//   460 | 15.4.5 | CompIllegalAssignmentLhs
+//   460 | 15.4.5 | IllegalAssignmentLhs
 //
 // Per project convention, no test below uses GTEST_SKIP(): the assertion
 // states the diagnostic IEEE 1800-2023 requires. No test here asserts the
@@ -57,13 +57,13 @@ TEST_F(Chapter15ErrorRulesTest, Row460_MailboxGetMessageArgumentMustBeAValidLhsE
   // get() is a task (15.4.5, line 17); try_get() (15.4.6, line 28) and try_peek() (15.4.8, line 29)
   // are functions, each with the same sentence: "The message can be any singular expression, and it
   // shall be a valid left-hand expression."
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "message", 17, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "message", 17, 18), nullptr)
       << "the ref message argument of mailbox get() must be a valid left-hand expression "
          "(IEEE 1800-2023 15.4.5)";
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "message", 28, 20), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "message", 28, 20), nullptr)
       << "the ref message argument of mailbox try_get() must be a valid left-hand expression "
          "(IEEE 1800-2023 15.4.6)";
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "message", 29, 21), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "message", 29, 21), nullptr)
       << "the ref message argument of mailbox try_peek() must be a valid left-hand expression "
          "(IEEE 1800-2023 15.4.8)";
 }

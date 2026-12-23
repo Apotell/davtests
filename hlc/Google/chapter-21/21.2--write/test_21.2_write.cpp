@@ -57,7 +57,7 @@
 //     string literal anywhere in this file, so no StringTypespec, unlike
 //     the sibling tests that $display/$write a format string
 //   - "val" is declared with an initializer but no lifetime keyword in a
-//     static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
+//     static block, which 6.21 makes an error (MissingLifetimeKeyword)
 //
 // What is NOT checked and why:
 //   - that "$write" omits the trailing newline "$display" would add. That
@@ -183,7 +183,7 @@ TEST_F(WriteTaskTest, DesignHasModuleAndIntTypespecsOnly) {
 // static by default, and an explicit static keyword is required when its declaration has an initialization value.
 // "int val = 1234;" has neither "static" nor "automatic", so it is an error as written.
 TEST_F(WriteTaskTest, LocalValInitializerWithoutLifetimeIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 19, 6), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "val", 19, 6), nullptr);
 }
 
 // --- known gap: $write's missing trailing newline is runtime-only ----

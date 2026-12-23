@@ -40,7 +40,7 @@ TEST_F(IfModportConnTaskNotImportedErrTest, ReportsTaskNotListedInModport) {
                   "call when the modport is selected in the module header. Should be an error per IEEE 1800-2023 "
                   "Sec 25.7.2. Fix pending.";
   // Line 33: "initial a.initiatorRead;" -- the call starts at column 11.
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "initiatorRead", 33, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "initiatorRead", 33, 11), nullptr);
 }
 
 TEST_F(IfModportConnTaskNotImportedErrTest, CompilerReportsAnError) {

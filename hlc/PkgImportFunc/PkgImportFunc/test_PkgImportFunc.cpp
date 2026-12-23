@@ -168,7 +168,7 @@ TEST_F(PkgImportFuncTest, RhsGet5IsNotVisibleThroughLcCtrlStatePkg) {
 }
 
 TEST_F(PkgImportFuncTest, ReportsGet5NotFound) {
-  EXPECT_NE(findEvent(EventType::CompFailedToBind, "get_5", 13, 34), nullptr)
+  EXPECT_NE(findEvent(EventType::FailedToBind, "get_5", 13, 34), nullptr)
       << "26.3: lc_ctrl_state_pkg::get_5 names no visible function";
 }
 

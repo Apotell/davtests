@@ -32,7 +32,7 @@ class IfUndeclaredPortErrTest : public Test {
 };
 
 TEST_F(IfUndeclaredPortErrTest, ReportsUndeclaredPortB) {
-  EXPECT_NE(findEvent(EventType::CompUndeclaredPort, "b", 24, 21), nullptr) << "port b of und_if(a, b)";
+  EXPECT_NE(findEvent(EventType::UndeclaredPort, "b", 24, 21), nullptr) << "port b of und_if(a, b)";
 }
 
 }  // namespace hlc

@@ -33,7 +33,7 @@
 //
 // WHAT IS CHECKED (one fact per test, in source order)
 //
-//   IllegalCodeIsAnError             PaSyntaxError on lines 20-22. The
+//   IllegalCodeIsAnError             ParseError on lines 20-22. The
 //                                    grammar rejects it: after an ANSI
 //                                    header (a bare first port such as a
 //                                    is legal ANSI, 23.2.2.3) the body
@@ -110,7 +110,7 @@ class AnsiMixedStylesTest : public Test {
 TEST_F(AnsiMixedStylesTest, IllegalCodeIsAnError) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  const Event *const event = findEvent(EventType::PaSyntaxError);
+  const Event *const event = findEvent(EventType::ParseError);
   ASSERT_NE(event, nullptr);
   EXPECT_GE(lineOf(*event), kIllegalFirstLine);
   EXPECT_LE(lineOf(*event), kIllegalLastLine);

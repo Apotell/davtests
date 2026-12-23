@@ -157,7 +157,7 @@ TEST_F(PkgQualifiedNoDeclErrTest, QualifiedTrueIsPackageLiteral) {
 TEST_F(PkgQualifiedNoDeclErrTest, ReportsUndefinedC) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   // Line 40: "    v = c;" -- c starts at column 9.
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "c", 40, 9), nullptr) << "26.5: c is undefined in m";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "c", 40, 9), nullptr) << "26.5: c is undefined in m";
 }
 
 TEST_F(PkgQualifiedNoDeclErrTest, CompilerReportsAnError) {

@@ -36,59 +36,59 @@ class MultiplyDefinedSubroutineTest : public Test {
 };
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsPackageTask) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTaskFunc, "pt", 21, 3), nullptr) << "task pt declared twice in package p";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "pt", 21, 3), nullptr) << "task pt declared twice in package p";
 }
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsPackageFunction) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTaskFunc, "pf", 23, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "pf", 23, 3), nullptr)
       << "function pf declared twice in package p";
 }
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsClassTask) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTaskFunc, "ct", 27, 3), nullptr) << "task ct declared twice in class C";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "ct", 27, 3), nullptr) << "task ct declared twice in class C";
 }
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsInterfaceTask) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTaskFunc, "it", 34, 3), nullptr) << "task it declared twice in interface I";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "it", 34, 3), nullptr) << "task it declared twice in interface I";
 }
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsModuleTask) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTaskFunc, "t", 38, 3), nullptr) << "task t declared twice in module top";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "t", 38, 3), nullptr) << "task t declared twice in module top";
 }
 
 // A task and a function of the same name: the later one is reported, and its previous definition
 // (argument 1) is the declaration of the other kind.
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsPackageFunctionAfterTask) {
-  const Event *const event = findEvent(EventType::CompMultiplyDefinedTaskFunc, "qt", 46, 3);
+  const Event *const event = findEvent(EventType::MultiplyDefinedTaskFunc, "qt", 46, 3);
   ASSERT_NE(event, nullptr) << "function qt declared after task qt in package q";
   ASSERT_GE(event->getArguments().size(), 2u);
   EXPECT_EQ(event->getArguments()[1].m_line, 45u) << "previous definition is task qt";
 }
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsPackageTaskAfterFunction) {
-  const Event *const event = findEvent(EventType::CompMultiplyDefinedTaskFunc, "qf", 48, 3);
+  const Event *const event = findEvent(EventType::MultiplyDefinedTaskFunc, "qf", 48, 3);
   ASSERT_NE(event, nullptr) << "task qf declared after function qf in package q";
   ASSERT_GE(event->getArguments().size(), 2u);
   EXPECT_EQ(event->getArguments()[1].m_line, 47u) << "previous definition is function qf";
 }
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsClassTaskAfterFunction) {
-  const Event *const event = findEvent(EventType::CompMultiplyDefinedTaskFunc, "dm", 52, 3);
+  const Event *const event = findEvent(EventType::MultiplyDefinedTaskFunc, "dm", 52, 3);
   ASSERT_NE(event, nullptr) << "task dm declared after function dm in class D";
   ASSERT_GE(event->getArguments().size(), 2u);
   EXPECT_EQ(event->getArguments()[1].m_line, 51u) << "previous definition is function dm";
 }
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsInterfaceFunctionAfterTask) {
-  const Event *const event = findEvent(EventType::CompMultiplyDefinedTaskFunc, "jt", 56, 3);
+  const Event *const event = findEvent(EventType::MultiplyDefinedTaskFunc, "jt", 56, 3);
   ASSERT_NE(event, nullptr) << "function jt declared after task jt in interface J";
   ASSERT_GE(event->getArguments().size(), 2u);
   EXPECT_EQ(event->getArguments()[1].m_line, 55u) << "previous definition is task jt";
 }
 
 TEST_F(MultiplyDefinedSubroutineTest, ReportsModuleTaskAfterFunction) {
-  const Event *const event = findEvent(EventType::CompMultiplyDefinedTaskFunc, "mf", 60, 3);
+  const Event *const event = findEvent(EventType::MultiplyDefinedTaskFunc, "mf", 60, 3);
   ASSERT_NE(event, nullptr) << "task mf declared after function mf in module m";
   ASSERT_GE(event->getArguments().size(), 2u);
   EXPECT_EQ(event->getArguments()[1].m_line, 59u) << "previous definition is function mf";

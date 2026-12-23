@@ -81,7 +81,7 @@
 //     accepted. The items themselves and their order are still checked.
 //   - Resolution of uvm_env to a class definition: the .hlc only passes
 //     -I for the UVM include files and never compiles uvm_pkg.sv, so
-//     uvm_env cannot bind in this setup (a CompFailedToBind for it is
+//     uvm_env cannot bind in this setup (a FailedToBind for it is
 //     expected and correct). Only the extends clause text is checked.
 //   - The body of run_phase (UVM reporting, not a constraint corner).
 //   - Exact vpiConstType of the literals.

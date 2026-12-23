@@ -52,7 +52,7 @@ class ClassTest5Test : public Test {
 };
 
 TEST_F(ClassTest5Test, ReportsIllegalLifetime) {
-  EXPECT_NE(findEvent(EventType::CompIllegalClassLifetime, "Foo", 6, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalClassLifetime, "Foo", 6, 15), nullptr)
       << "a class_declaration has no lifetime (IEEE 1800-2023 Sec 8.3, A.1.2): 'automatic' is illegal";
 }
 

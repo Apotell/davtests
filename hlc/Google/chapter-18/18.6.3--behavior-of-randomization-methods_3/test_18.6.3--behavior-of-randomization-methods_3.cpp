@@ -180,7 +180,7 @@
 //       to env's constructor) and 'run_test();' (a TaskCall bound to
 //       uvm_pkg's run_test)
 //   Diagnostics
-//     - no CompUndefinedVariable for any variable or formal the file
+//     - no UndefinedVariable for any variable or formal the file
 //       references
 //     - no fatal, syntax or error diagnostic is reported in this file -- in
 //       particular none for the infeasible constraint
@@ -210,7 +210,7 @@
 // KNOWN FAILURE (errors reported in this file), not a defect in this test:
 // NoErrorIsReportedInThisFile asserts no error points into this legal file
 // and is expected to fail. HLC reports:
-//   - IllegalPropertyValue (2038) at line 23, column 18 -- the '{' of
+//   - IllegalPropertyValue at line 23, column 18 -- the '{' of
 //     'constraint c { b == 0 && b > 0; }'. The block is syntactically and
 //     semantically legal (18.5); its infeasibility only makes randomize()
 //     return 0 at run time (18.6.3). The model HLC builds for it is correct
@@ -219,7 +219,7 @@
 //     raised on the feasible constraints of the 18.6.1/18.6.2 fixtures, so
 //     it is not an infeasibility diagnostic. HLC bug; remains when
 //     uvm_pkg.sv is compiled.
-//   - LN7705 "Null Actual" at lines 40, 50 and 61 (raise_objection,
+//   - NullActual at lines 40, 50 and 61 (raise_objection,
 //     drop_objection, run_test) -- a consequence of uvm_pkg not being
 //     compiled (see above).
 // NoFatalSyntaxOrErrorDiagnostics asserts zero errors overall, as legal

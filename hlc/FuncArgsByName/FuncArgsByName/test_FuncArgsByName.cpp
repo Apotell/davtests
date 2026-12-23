@@ -237,9 +237,9 @@ TEST_F(FuncArgsByNameTest, CompilerReportsZeroErrors) {
 // be legal, // but shall issue a warning." The three statement calls of m_matches_type_pair (a
 // function returning bit) at lines 8, 11 and 13 discard the value.
 TEST_F(FuncArgsByNameTest, ReportsTheDiscardedReturnValue) {
-  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "m_matches_type_pair", 8, 7), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "m_matches_type_pair", 11, 7), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "m_matches_type_pair", 13, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::UnusedReturnValue, "m_matches_type_pair", 8, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::UnusedReturnValue, "m_matches_type_pair", 11, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::UnusedReturnValue, "m_matches_type_pair", 13, 7), nullptr);
 }
 
 }  // namespace hlc

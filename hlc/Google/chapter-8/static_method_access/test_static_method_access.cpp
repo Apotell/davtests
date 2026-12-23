@@ -97,27 +97,27 @@ TEST_F(StaticMethodAccessTest, ExternPrototypeCarriesTheQualifier) {
 }
 
 TEST_F(StaticMethodAccessTest, NonStaticProperty) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "x", 40, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "x", 40, 7), nullptr);
 }
 
 TEST_F(StaticMethodAccessTest, InheritedNonStaticProperty) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "b", 41, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "b", 41, 7), nullptr);
 }
 
 TEST_F(StaticMethodAccessTest, NonStaticMethodCall) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "nm", 42, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "nm", 42, 7), nullptr);
 }
 
 TEST_F(StaticMethodAccessTest, ThisHandle) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "this", 43, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "this", 43, 7), nullptr);
 }
 
 TEST_F(StaticMethodAccessTest, NonStaticNamedEvent) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "e", 44, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "e", 44, 9), nullptr);
 }
 
 TEST_F(StaticMethodAccessTest, OutOfBlockBodyOfStaticMethod) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "x", 51, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "x", 51, 5), nullptr);
 }
 
 }  // namespace hlc

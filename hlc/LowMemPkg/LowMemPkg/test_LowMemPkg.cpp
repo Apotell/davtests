@@ -53,7 +53,7 @@
 //   - 6.8: "my_logic a;" and "logic b;" are variable declarations (no net
 //     type keyword), so a and b are Variables of top, not Nets; b is a
 //     1-bit scalar logic. a's type is the typedef, whose alias is logic.
-//   - no CompFailedToBind for "my_logic" and no CompUndefinedPackage
+//   - no FailedToBind for "my_logic" and no UndefinedPackage
 //     for "wddr_pkg" (the package is compiled before the import).
 //
 // What is NOT checked and why:

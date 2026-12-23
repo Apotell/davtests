@@ -21,7 +21,7 @@
 // What to check: see the ERR list in the source below.
 // Checked:
 //   - Modport rd lists clk, a, b, cnt as inputs; writing any of them through the modport is illegal
-//     (23.3.3 / 25.5: assignments to input ports are illegal) -> CompAssignmentToInputPort for the port:
+//     (23.3.3 / 25.5: assignments to input ports are illegal) -> AssignmentToInputPort for the port:
 //   - ERR1 line 39 assign p.a; ERR2 line 44 always_comb p.b = ...; ERR3 line 49 p.a <= ...;
 //   - ERR4 line 54 initial p.b = ...; ERR5 line 59 p.cnt++
 //   - Model: rd lists clk, a, b, cnt, all input
@@ -139,31 +139,31 @@ class MpErrWriteInputTest : public Test {
 
 // ERR1: assign p.a = 1'b0;
 TEST_F(MpErrWriteInputTest, ContinuousAssignToInputIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, "p.a", 39, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, "p.a", 39, 10), nullptr)
       << "line 39: a is an input of modport rd";
 }
 
 // ERR2: always_comb p.b = 1'b1;
 TEST_F(MpErrWriteInputTest, AlwaysCombWriteToInputIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, "p.b", 44, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, "p.b", 44, 15), nullptr)
       << "line 44: b is an input of modport rd";
 }
 
 // ERR3: always_ff ... p.a <= ~p.a;
 TEST_F(MpErrWriteInputTest, NonblockingWriteToInputIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, "p.a", 49, 30), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, "p.a", 49, 30), nullptr)
       << "line 49: a is an input of modport rd";
 }
 
 // ERR4: initial p.b = 1'b0;
 TEST_F(MpErrWriteInputTest, BlockingWriteToInputIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, "p.b", 54, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, "p.b", 54, 11), nullptr)
       << "line 54: b is an input of modport rd";
 }
 
 // ERR5: initial p.cnt++;
 TEST_F(MpErrWriteInputTest, IncrementOfInputIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, "p.cnt", 59, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, "p.cnt", 59, 11), nullptr)
       << "line 59: cnt is an input of modport rd";
 }
 

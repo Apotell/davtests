@@ -77,7 +77,7 @@ class AssignInExprInvTest : public Test {
 
 TEST_F(AssignInExprInvTest, CompilerCorrectlyRejectsUnparenthesizedChainedAssignment) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 23, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 23, 7), nullptr)
       << "IEEE 11.3.6 requires 'a = b = c = 5;' (no parens) to be rejected, matching this file's "
          ":should_fail_because: tag";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();

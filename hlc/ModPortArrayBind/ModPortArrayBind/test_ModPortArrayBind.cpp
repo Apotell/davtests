@@ -59,11 +59,11 @@
 //   - Sec 23.2.2.2: interface_port_header has no port_direction; see 23.2.2.2
 //     and A.1.3. Not asserted here
 //   - Sec 25.5: "man" (the modport) and "vld" (accessed through m[i]) are
-//     declared in r5p_bus_if, so no CompFailedToBind for either
+//     declared in r5p_bus_if, so no FailedToBind for either
 //   - Sec 6.10: "s_dec" is never declared. It appears only on the RHS of a
 //     continuous assignment, which is not one of the implicit-net contexts
 //     (port expression, instance port connection, continuous-assignment
-//     LHS), so the reference must fail to bind: CompFailedToBind
+//     LHS), so the reference must fail to bind: FailedToBind
 //     "s_dec"
 //   - Sec 27.4: the loop generate construct (inside the optional
 //     generate region, Sec 27.3) is a GenFor with init "i=0", condition
@@ -284,7 +284,7 @@ TEST_F(ModPortArrayBindTest, PortMElementIsInterfaceRestrictedToModportMan) {
 }
 
 TEST_F(ModPortArrayBindTest, UndeclaredSDecFailsToBind) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "s_dec"), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "s_dec"), nullptr)
       << "Sec 6.10: an undeclared identifier on a continuous-assignment RHS is not an implicit net";
 }
 

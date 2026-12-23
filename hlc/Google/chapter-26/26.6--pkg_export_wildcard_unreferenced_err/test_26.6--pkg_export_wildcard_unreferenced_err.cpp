@@ -99,7 +99,7 @@ TEST_F(PkgExportWildcardUnreferencedErrTest, ExportedXBindsToP1X) {
 
 TEST_F(PkgExportWildcardUnreferencedErrTest, ReportsYUndefined) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "y", 37, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "y", 37, 11), nullptr)
       << "26.6: y was never imported into p3, so 'export p1::*;' does not make it available";
 }
 

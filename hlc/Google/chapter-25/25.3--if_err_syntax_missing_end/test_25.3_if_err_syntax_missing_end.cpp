@@ -95,7 +95,7 @@ class IfErrSyntaxMissingEndTest : public Test {
 // ERR1: interface bus_if without endinterface (module top follows)
 // Syntax 25-1: endinterface is required, and a module_declaration is not a non_port_interface_item.
 TEST_F(IfErrSyntaxMissingEndTest, SyntaxErrorIsReported) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 31, 0), nullptr) << "interface bus_if has no endinterface";
+  EXPECT_NE(findEvent(EventType::ParseError, 31, 0), nullptr) << "interface bus_if has no endinterface";
 }
 
 }  // namespace hlc

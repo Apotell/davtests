@@ -31,7 +31,7 @@ class IllegalElseifTest : public Test {
 };
 
 TEST_F(IllegalElseifTest, ReportsElseifAsIllegalDirective) {
-  EXPECT_NE(findEvent(EventType::PpIllegalDirectiveElseif, 23, 1), nullptr) << "`elseif must be reported";
+  EXPECT_NE(findEvent(EventType::IllegalDirectiveElseif, 23, 1), nullptr) << "`elseif must be reported";
 }
 
 }  // namespace hlc

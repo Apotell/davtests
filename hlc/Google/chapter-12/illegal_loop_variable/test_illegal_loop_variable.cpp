@@ -34,22 +34,22 @@ class IllegalLoopVariableTest : public Test {
 };
 
 TEST_F(IllegalLoopVariableTest, ReportsTooManyInConstraint) {
-  EXPECT_NE(findEvent(EventType::CompIllegalLoopVariable, "j", 21, 33), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "j", 21, 33), nullptr)
       << "A has one dimension, j is a second loop variable";
 }
 
 TEST_F(IllegalLoopVariableTest, ReportsArrayNameInConstraint) {
-  EXPECT_NE(findEvent(EventType::CompIllegalLoopVariable, "A", 22, 30), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "A", 22, 30), nullptr)
       << "the loop variable is named like the array";
 }
 
 TEST_F(IllegalLoopVariableTest, ReportsTooManyInStatement) {
-  EXPECT_NE(findEvent(EventType::CompIllegalLoopVariable, "k", 29, 22), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "k", 29, 22), nullptr)
       << "a has two dimensions, k is a third loop variable";
 }
 
 TEST_F(IllegalLoopVariableTest, ReportsArrayNameInStatement) {
-  EXPECT_NE(findEvent(EventType::CompIllegalLoopVariable, "b", 30, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "b", 30, 16), nullptr)
       << "the loop variable is named like the array";
 }
 

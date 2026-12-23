@@ -36,7 +36,7 @@
 //
 //   LegalLinesAreAccepted            no fatal, syntax or error event on
 //                                    lines 19-23
-//   IllegalCodeIsAnError             CompTooManyPortConnections for u1 at
+//   IllegalCodeIsAnError             TooManyPortConnections for u1 at
 //                                    24:15, the connection "a" -- HLC's
 //                                    event for this rule
 //   NoErrorAfterTheIllegalCode       none on line 25 or later
@@ -112,7 +112,7 @@ TEST_F(PortsOnPortlessIllegalTest, LegalLinesAreAccepted) {
 
 // empty_m has no ports, so the connection "(a)" has no port to bind to (23.3.2).
 TEST_F(PortsOnPortlessIllegalTest, IllegalCodeIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompTooManyPortConnections, "u1", kIllegalFirstLine, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::TooManyPortConnections, "u1", kIllegalFirstLine, 15), nullptr)
       << "errors reported on line 24:" << eventsOnLines(kIllegalFirstLine, kIllegalLastLine);
 }
 

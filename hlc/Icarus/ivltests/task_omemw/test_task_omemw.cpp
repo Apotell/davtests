@@ -31,7 +31,7 @@ class TaskOmemwTest : public Test {
 // The format string has more specifiers than there are arguments (IEEE 1800-2023 21.2.1).
 TEST_F(TaskOmemwTest, ReportsMissingFormatArguments) {
   // line 39: $display("FAILED -- val[0] == %b");
-  EXPECT_NE(findEvent(EventType::CompFormatArgumentMismatch, 39, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::FormatArgumentMismatch, 39, 8), nullptr);
 }
 
 }  // namespace hlc

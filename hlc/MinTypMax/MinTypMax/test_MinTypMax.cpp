@@ -33,7 +33,7 @@
 //   - Sec 9.2.1 / 21.2.1: the initial procedure's statement is directly
 //     the system task call "$display" (SysTaskCall) with one argument, a
 //     RefObj "value" bound to the Parameter "value"
-//   - no CompFailedToBind for "value"
+//   - no FailedToBind for "value"
 //
 // What is NOT checked and why:
 //   - Which of min/typ/max is selected as the parameter's value (typical

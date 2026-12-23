@@ -23,7 +23,6 @@ files -- they are not public. Describe what HLC does in terms of its observable 
 | `include/hlc/Events/` | `EventType.h` (event codes), `EventDefinition.h`, `EventListener.h` |
 | `include/hlc/SourceCompile/` | `AstNode`, `IAstListener` (walks a compiled session; one `enter*`/`leave*` callback per grammar rule), `AstNodeTypes.h` (AST node types) |
 | `include/hlc/Tests/Test.h` | The gtest fixture davtests derives from |
-| `share/hlc/events.json` | Every HLC event: code, name, severity, parameters, message |
 
 ## Using it from a test
 

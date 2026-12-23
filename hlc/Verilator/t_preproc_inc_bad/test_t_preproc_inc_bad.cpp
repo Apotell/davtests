@@ -61,7 +61,7 @@ TEST_F(PreprocIncBadTest, IncludedFileRecorded) {
 // not prevent module 't' or module 'xx' from being recorded.
 TEST_F(PreprocIncBadTest, SyntaxErrorInIncludedFileIsReported) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 10, 0), nullptr) << "the intentional syntax error in t_preproc_inc_inc_bad.vh must be diagnosed";
+  EXPECT_NE(findEvent(EventType::ParseError, 10, 0), nullptr) << "the intentional syntax error in t_preproc_inc_inc_bad.vh must be diagnosed";
 }
 
 }  // namespace hlc

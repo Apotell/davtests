@@ -245,7 +245,7 @@ bool isErrorClass(const Event &event) {
 // diagnostic of any category, elaboration included, other than the one for a
 // design without a top-level module (23.3.1).
 bool isRequiredErrorCandidate(const Event &event) {
-  return isErrorClass(event) && (event.getType() != EventType::ElabNoTopLevelModule);
+  return isErrorClass(event) && (event.getType() != EventType::NoTopLevelModule);
 }
 
 // True when 'event' is an error-class diagnostic outside HLC's elaboration
@@ -357,7 +357,7 @@ TEST_F(ClassTest3Test, ReportsAnErrorForAutomaticAfterClass) {
 // (unlike "package [ lifetime ] package_identifier"), so the `automatic` at 6:7 is not allowed
 // there, even though it names the lifetime 8.6 already gives class methods.
 TEST_F(ClassTest3Test, ReportsTheLifetimeOnTheClassDeclaration) {
-  ASSERT_NE(findEvent(EventType::CompIllegalClassLifetime, "Foo", 6, 7), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalClassLifetime, "Foo", 6, 7), nullptr)
       << "A.1.2: class_declaration has no lifetime, so `class automatic Foo` must be reported";
 }
 

@@ -33,12 +33,12 @@ class IllegalHierTypeReferenceTest : public Test {
 };
 
 TEST_F(IllegalHierTypeReferenceTest, ReportsInterfaceInstancePrefix) {
-  EXPECT_NE(findEvent(EventType::CompIllegalHierTypeReference, "i.T", 29, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierTypeReference, "i.T", 29, 11), nullptr)
       << "i is an interface instance, not an interface port";
 }
 
 TEST_F(IllegalHierTypeReferenceTest, ReportsModuleInstancePrefix) {
-  EXPECT_NE(findEvent(EventType::CompIllegalHierTypeReference, "m.U", 30, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalHierTypeReference, "m.U", 30, 11), nullptr)
       << "m is a module instance";
 }
 

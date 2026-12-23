@@ -31,7 +31,7 @@
 //
 // WHAT IS CHECKED (one fact per test, in source order)
 //
-//   IllegalCodeIsAnError             CompIllegalVariableOnInoutPort for port x
+//   IllegalCodeIsAnError             IllegalVariableOnInoutPort for port x
 //                                    on line 19 -- HLC's event for this rule
 //   NoErrorAfterTheIllegalCode       no fatal, syntax or error diagnostic on
 //                                    line 20 or later
@@ -96,7 +96,7 @@ class PortRulesMh4Test : public Test {
 // The port's direction defaults to inout and "var" makes it a variable; an inout port shall not be of a
 // variable type (Syntax 23-4 footnote 2).
 TEST_F(PortRulesMh4Test, IllegalCodeIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInoutPort, "x", kIllegalFirstLine), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInoutPort, "x", kIllegalFirstLine), nullptr)
       << "errors reported on line 19:" << errorsOnLines(kIllegalFirstLine, kIllegalLastLine);
 }
 

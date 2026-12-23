@@ -21,7 +21,7 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 43: .p(~w1) -> CompIllegalInterconnectUse naming w1
+//   - ERR1 line 43: .p(~w1) -> IllegalInterconnectUse naming w1
 //   - ERR2 line 45: .p(w2 + 1) -> reported for w2
 //   - ERR3 line 47: .p({w3, wr}) mixes an interconnect and a wire -> reported for w3
 //   - ERR4 line 49: .p(s ? w4 : a) -> reported for w4
@@ -199,25 +199,25 @@ class IcErrExpressionsTest : public Test {
 
 // ERR1: leaf1 u1(.p(~w1));
 TEST_F(IcErrExpressionsTest, NegatedInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w1", 43), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w1", 43), nullptr)
       << "interconnect 'w1' at line 43 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR2: leaf2 u2(.p(w2 + 1));
 TEST_F(IcErrExpressionsTest, ArithmeticOnInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w2", 45), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w2", 45), nullptr)
       << "interconnect 'w2' at line 45 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR3: leaf2 u3(.p({w3, wr}));
 TEST_F(IcErrExpressionsTest, MixedConcatenationIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w3", 47), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w3", 47), nullptr)
       << "interconnect 'w3' at line 47 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR4: leaf1 u4(.p(s ? w4 : a));
 TEST_F(IcErrExpressionsTest, ConditionalWithInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w4", 49), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w4", 49), nullptr)
       << "interconnect 'w4' at line 49 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
@@ -225,7 +225,7 @@ TEST_F(IcErrExpressionsTest, ConditionalWithInterconnectIsRejected) {
 // 10.11 requires aliased nets to have the same net type, so either diagnostic names a real violation.
 TEST_F(IcErrExpressionsTest, AliasWithWireIsRejected) {
   // The alias is reported at the wire it joins to the interconnect.
-  EXPECT_NE(findEvent(EventType::CompIllegalAlias, "b", 51, 14), nullptr) << "alias w5 = b at line 51 must be reported";
+  EXPECT_NE(findEvent(EventType::IllegalAlias, "b", 51, 14), nullptr) << "alias w5 = b at line 51 must be reported";
 }
 
 // The illegal uses must not change how the declarations are modeled.

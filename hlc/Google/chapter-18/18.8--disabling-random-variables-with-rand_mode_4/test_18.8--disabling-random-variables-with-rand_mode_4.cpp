@@ -38,7 +38,7 @@
 // happens at run time, so a tool can and must reject it while compiling,
 // even though the suite tags the file ':type: simulation'. HLC defines a
 // dedicated diagnostic for exactly this case,
-// CompCannotRedefineBuiltinMethod, and the test expects it.
+// CannotRedefineBuiltinMethod, and the test expects it.
 //
 // The .hlc passes -nobuiltin, which stops HLC from loading its built-in
 // package. That is a tool option; 18.8 makes rand_mode() built into every
@@ -61,7 +61,7 @@
 //     - the body is exactly one statement, 'return 1;': a ReturnStmt whose
 //       value is the literal 1 (13.4.1)
 //   Diagnostics (18.8)
-//     - CompCannotRedefineBuiltinMethod is reported for 'rand_mode', in
+//     - CannotRedefineBuiltinMethod is reported for 'rand_mode', in
 //       this file, on line 20 (the declaration), and HLC classifies it as an
 //       error (not a warning or note)
 //     - the compilation therefore reports at least one error
@@ -76,7 +76,7 @@
 // this test: RedefiningRandModeIsReportedOnItsDeclaration and
 // CompilationReportsAtLeastOneError fail on HLC 577. HLC compiles this file
 // with zero fatal, syntax and error diagnostics and never reports
-// CompCannotRedefineBuiltinMethod for 'rand_mode', although 18.8
+// CannotRedefineBuiltinMethod for 'rand_mode', although 18.8
 // forbids overriding it and HLC defines that diagnostic as an error. With
 // no error reported, EveryErrorInThisFileIsOnTheRandModeDeclaration passes
 // trivially. Both checks are expected to fail until HLC is fixed and are
@@ -303,9 +303,9 @@ TEST_F(DisablingRandomVariablesWithRandMode4Test, RandModeBodyIsReturnOne) {
 // ---------------------------------------------------------------------------
 
 TEST_F(DisablingRandomVariablesWithRandMode4Test, RedefiningRandModeIsReportedOnItsDeclaration) {
-  EXPECT_NE(findEvent(EventType::CompCannotRedefineBuiltinMethod, "rand_mode"), nullptr)
+  EXPECT_NE(findEvent(EventType::CannotRedefineBuiltinMethod, "rand_mode"), nullptr)
       << "18.8: 'The rand_mode() method is built-in and cannot be overridden.'";
-  const std::vector<uint32_t> lines = getDiagnosticLines(EventType::CompCannotRedefineBuiltinMethod, false);
+  const std::vector<uint32_t> lines = getDiagnosticLines(EventType::CannotRedefineBuiltinMethod, false);
   ASSERT_FALSE(lines.empty()) << "the redefinition must be reported in this file";
   size_t onDeclaration = 0;
   for (const uint32_t line : lines) {
@@ -317,7 +317,7 @@ TEST_F(DisablingRandomVariablesWithRandMode4Test, RedefiningRandModeIsReportedOn
 }
 
 TEST_F(DisablingRandomVariablesWithRandMode4Test, RedefinitionDiagnosticIsAnError) {
-  EXPECT_TRUE(isErrorSeverity(EventType::CompCannotRedefineBuiltinMethod))
+  EXPECT_TRUE(isErrorSeverity(EventType::CannotRedefineBuiltinMethod))
       << "18.8: overriding rand_mode() is illegal, so it is an error, not a warning";
 }
 
@@ -328,7 +328,7 @@ TEST_F(DisablingRandomVariablesWithRandMode4Test, CompilationReportsAtLeastOneEr
 }
 
 TEST_F(DisablingRandomVariablesWithRandMode4Test, EveryErrorInThisFileIsOnTheRandModeDeclaration) {
-  const std::vector<uint32_t> lines = getDiagnosticLines(EventType::CompCannotRedefineBuiltinMethod, true);
+  const std::vector<uint32_t> lines = getDiagnosticLines(EventType::CannotRedefineBuiltinMethod, true);
   for (const uint32_t line : lines) {
     EXPECT_TRUE(line >= 20 && line <= 22)
         << "error at line " << line << ": only the rand_mode declaration (lines 20-22) is illegal";

@@ -518,10 +518,10 @@ TEST_F(ClassTest27Test, Lines22To23ModuleIsAccepted) {
 // implements it (8.26.4), Foo has no base class, and neither endclass has a
 // label, so none of these diagnostics applies, at any severity.
 TEST_F(ClassTest27Test, ReportsNoClassDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedClass), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUndefinedClass), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUndefinedBaseClass), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUnmatchedLabel), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedClass), nullptr);
+  EXPECT_EQ(findEvent(EventType::UndefinedClass), nullptr);
+  EXPECT_EQ(findEvent(EventType::UndefinedBaseClass), nullptr);
+  EXPECT_EQ(findEvent(EventType::UnmatchedLabel), nullptr);
 }
 
 // Removed test: ReportsNoParameterDiagnostics. It only asserted that
@@ -534,10 +534,9 @@ TEST_F(ClassTest27Test, ReportsNoClassDiagnostics) {
 // instantiated, and test is a top-level module (23.3.1), so none of these
 // diagnostics applies, at any severity.
 TEST_F(ClassTest27Test, ReportsNoDesignHierarchyDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedDesignUnit), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabMultiplyDefinedModule), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabNoModuleDefinition), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabNoTopLevelModule), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedDesignUnit), nullptr);
+  EXPECT_EQ(findEvent(EventType::NoModuleDefinition), nullptr);
+  EXPECT_EQ(findEvent(EventType::NoTopLevelModule), nullptr);
 }
 
 // ---------------------------------------------------------------------------

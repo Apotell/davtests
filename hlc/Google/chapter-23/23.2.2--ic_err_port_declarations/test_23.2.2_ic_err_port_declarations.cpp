@@ -21,13 +21,13 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 32: 'input interconnect signed [3:0] a' -> CompIllegalSignedInterconnectPort
+//   - ERR1 line 32: 'input interconnect signed [3:0] a' -> IllegalSignedInterconnectPort
 //     (23.2.2.1: it shall be illegal to specify signed for an interconnect port)
-//   - ERR2 line 36: default value on an interconnect port -> CompIllegalInterconnectPortDefault or
-//     CompIllegalPortInitializer (23.2.2.4: a default shall not be specified for an interconnect port)
-//   - ERR3 line 41: assign to interconnect port y -> CompIllegalInterconnectUse (6.6.8)
-//   - ERR4 line 47: always_comb reads interconnect port a -> CompIllegalInterconnectUse
-//   - ERR5 line 52: $display of interconnect port a -> CompIllegalInterconnectUse
+//   - ERR2 line 36: default value on an interconnect port -> IllegalInterconnectPortDefault or
+//     IllegalPortInitializer (23.2.2.4: a default shall not be specified for an interconnect port)
+//   - ERR3 line 41: assign to interconnect port y -> IllegalInterconnectUse (6.6.8)
+//   - ERR4 line 47: always_comb reads interconnect port a -> IllegalInterconnectUse
+//   - ERR5 line 52: $display of interconnect port a -> IllegalInterconnectUse
 //   - The ports keep their direction and interconnect kind
 // Not checked:
 //   - The diagnostic code is HLC's choice; each test uses the code HLC defines for that rule
@@ -220,33 +220,33 @@ class IcErrPortDeclarationsTest : public Test {
 
 // ERR1: module m1(input interconnect signed [3:0] a);
 TEST_F(IcErrPortDeclarationsTest, SignedInterconnectPortIsRejected) {
-  EXPECT_FALSE(findEvents(EventType::CompIllegalSignedInterconnectPort, 32).empty())
+  EXPECT_FALSE(findEvents(EventType::IllegalSignedInterconnectPort, 32).empty())
       << "line 32: signed is illegal on an interconnect port";
 }
 
 // ERR2: module m2(input interconnect b = 1'b0);
 // Either diagnostic names a rule the line breaks, so either one is accepted.
 TEST_F(IcErrPortDeclarationsTest, InterconnectPortDefaultIsRejected) {
-  const bool first = !findEvents(EventType::CompIllegalInterconnectPortDefault, 36).empty();
-  const bool second = !findEvents(EventType::CompIllegalPortInitializer, 36).empty();
+  const bool first = !findEvents(EventType::IllegalInterconnectPortDefault, 36).empty();
+  const bool second = !findEvents(EventType::IllegalPortInitializer, 36).empty();
   EXPECT_TRUE(first || second) << "line 36: an interconnect port cannot have a default value";
 }
 
 // ERR3: assign y = 1'b1; with output interconnect y
 TEST_F(IcErrPortDeclarationsTest, AssignToInterconnectPortIsRejected) {
-  EXPECT_FALSE(findEvents(EventType::CompIllegalInterconnectUse, 41).empty())
+  EXPECT_FALSE(findEvents(EventType::IllegalInterconnectUse, 41).empty())
       << "line 41: an interconnect port cannot be assigned";
 }
 
 // ERR4: always_comb r = a; with input interconnect a
 TEST_F(IcErrPortDeclarationsTest, ProceduralReadOfInterconnectPortIsRejected) {
-  EXPECT_FALSE(findEvents(EventType::CompIllegalInterconnectUse, 47).empty())
+  EXPECT_FALSE(findEvents(EventType::IllegalInterconnectUse, 47).empty())
       << "line 47: an interconnect port cannot be used in procedural code";
 }
 
 // ERR5: initial $display("%b", a);
 TEST_F(IcErrPortDeclarationsTest, DisplayOfInterconnectPortIsRejected) {
-  EXPECT_FALSE(findEvents(EventType::CompIllegalInterconnectUse, 52).empty())
+  EXPECT_FALSE(findEvents(EventType::IllegalInterconnectUse, 52).empty())
       << "line 52: an interconnect port cannot be used in procedural code";
 }
 
@@ -260,15 +260,15 @@ TEST_F(IcErrPortDeclarationsTest, PortsAreInterconnect) {
 }
 
 TEST_F(IcErrPortDeclarationsTest, InterconnectPortErrorsAtTheirPositions) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSignedInterconnectPort, "a", 32, 43), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSignedInterconnectPort, "a", 32, 43), nullptr)
       << "IEEE 1800-2023 23.2.2.1: signed shall not be specified for an interconnect port";
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectPortDefault, "b", 36, 34), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectPortDefault, "b", 36, 34), nullptr)
       << "IEEE 1800-2023 23.2.2.4: a default shall not be specified for an interconnect port";
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "y", 41, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "y", 41, 10), nullptr)
       << "IEEE 1800-2023 6.6.8: an interconnect is only legal in an all-interconnect net_lvalue";
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "a", 47, 19), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "a", 47, 19), nullptr)
       << "IEEE 1800-2023 6.6.8: an interconnect is only legal in an all-interconnect net_lvalue";
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "a", 52, 26), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "a", 52, 26), nullptr)
       << "IEEE 1800-2023 6.6.8: an interconnect is only legal in an all-interconnect net_lvalue";
 }
 

@@ -61,7 +61,7 @@ class IllegalClockingDeclarationTest : public Test {
 };
 
 TEST_F(IllegalClockingDeclarationTest, SecondDefaultClockingInModule) {
-  EXPECT_NE(findEvent(EventType::CompIllegalClockingDeclaration, "cb2", 20, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "cb2", 20, 3), nullptr);
   const hldb::Module *const m = findModule("m_two_default");
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->getDefaultClocking(), nullptr);
@@ -69,7 +69,7 @@ TEST_F(IllegalClockingDeclarationTest, SecondDefaultClockingInModule) {
 }
 
 TEST_F(IllegalClockingDeclarationTest, SecondGlobalClockingInModule) {
-  EXPECT_NE(findEvent(EventType::CompIllegalClockingDeclaration, "g2", 25, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "g2", 25, 3), nullptr);
   const hldb::Module *const m = findModule("m_two_global");
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->getGlobalClocking(), nullptr);
@@ -77,7 +77,7 @@ TEST_F(IllegalClockingDeclarationTest, SecondGlobalClockingInModule) {
 }
 
 TEST_F(IllegalClockingDeclarationTest, DefaultClockingReferenceAfterDeclaration) {
-  EXPECT_NE(findEvent(EventType::CompIllegalClockingDeclaration, "other", 31, 20), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "other", 31, 20), nullptr);
   const hldb::Module *const m = findModule("m_decl_then_ref");
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->getDefaultClocking(), nullptr);
@@ -85,7 +85,7 @@ TEST_F(IllegalClockingDeclarationTest, DefaultClockingReferenceAfterDeclaration)
 }
 
 TEST_F(IllegalClockingDeclarationTest, DefaultClockingDeclarationAfterReference) {
-  EXPECT_NE(findEvent(EventType::CompIllegalClockingDeclaration, "late", 37, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "late", 37, 3), nullptr);
   const hldb::Module *const m = findModule("m_ref_then_decl");
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->getDefaultClocking(), nullptr);
@@ -102,7 +102,7 @@ TEST_F(IllegalClockingDeclarationTest, OneDefaultAndOneGlobalClocking) {
 }
 
 TEST_F(IllegalClockingDeclarationTest, SecondDefaultClockingInInterface) {
-  EXPECT_NE(findEvent(EventType::CompIllegalClockingDeclaration, "ib", 47, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "ib", 47, 3), nullptr);
   const hldb::Interface *const i =
       hldb::findByDefName<hldb::Interface>("i_two_default", m_design->getAllInterfaces());
   ASSERT_NE(i, nullptr);
@@ -111,7 +111,7 @@ TEST_F(IllegalClockingDeclarationTest, SecondDefaultClockingInInterface) {
 }
 
 TEST_F(IllegalClockingDeclarationTest, SecondDefaultClockingInProgram) {
-  EXPECT_NE(findEvent(EventType::CompIllegalClockingDeclaration, "pb", 52, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "pb", 52, 3), nullptr);
   const hldb::Program *const p = hldb::findByDefName<hldb::Program>("p_two_default", m_design->getAllPrograms());
   ASSERT_NE(p, nullptr);
   ASSERT_NE(p->getDefaultClocking(), nullptr);
@@ -119,8 +119,8 @@ TEST_F(IllegalClockingDeclarationTest, SecondDefaultClockingInProgram) {
 }
 
 TEST_F(IllegalClockingDeclarationTest, SecondDefaultAndGlobalClockingInChecker) {
-  EXPECT_NE(findEvent(EventType::CompIllegalClockingDeclaration, "kb", 57, 3), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalClockingDeclaration, "kg2", 59, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "kb", 57, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "kg2", 59, 3), nullptr);
   const hldb::CheckerDecl *const k = findChecker("k_two");
   ASSERT_NE(k, nullptr);
   ASSERT_NE(k->getDefaultClocking(), nullptr);
@@ -130,10 +130,10 @@ TEST_F(IllegalClockingDeclarationTest, SecondDefaultAndGlobalClockingInChecker) 
 }
 
 TEST_F(IllegalClockingDeclarationTest, ProgramReportsObsoleteUsage) {
-  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
   // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "p_two_default", 50, 9), nullptr)
-      << "CompProgramObsoleteUsage for 'p_two_default' at 50:9 not found";
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "p_two_default", 50, 9), nullptr)
+      << "ProgramObsoleteUsage for 'p_two_default' at 50:9 not found";
 }
 
 }  // namespace hlc

@@ -230,10 +230,9 @@ def _main():
   parser.add_argument('--filters', nargs='+', default=[], type=str,
                       help='Check only the tests whose whole id matches one of these (regression.py '
                            '--filters syntax, @file allowed).')
-  parser.add_argument('--events-json', dest='events_json', nargs='+',
-                      default=[str(_workspace_dirpath / 'build' / 'share' / library / 'events.json')
-                               for library in ('hldb', 'hlc')],
-                      help='The hlc install\'s event tables (share/hldb/events.json and share/hlc/events.json).')
+  parser.add_argument('--events-json', dest='events_json',
+                      default=str(_workspace_dirpath / 'build' / 'share' / 'hldb' / 'events.json'),
+                      help='The hlc install\'s event table (share/hldb/events.json).')
   parser.add_argument('--test-dirpath', dest='test_dirpath', default=str(_workspace_dirpath / 'hlc'),
                       help='Directory holding the .hlc files and test_*.cpp files.')
   parser.add_argument('--output-dirpath', dest='output_dirpath', default=os.getcwd(),
@@ -256,8 +255,8 @@ def _main():
   log_dirpath = output_dirpath / 'event_check_logs'
   log_dirpath.mkdir(parents=True, exist_ok=True)
 
-  events_filepaths = [Path(filepath).resolve() for filepath in args.events_json]
-  specs = log_parser.load_event_specs(events_filepaths)
+  events_filepath = Path(args.events_json).resolve()
+  specs = log_parser.load_event_specs(events_filepath)
 
   filters = build_filters(args.filters)
   run_test_ids = sorted({test_id for source in args.regression
@@ -265,7 +264,7 @@ def _main():
                         key=str.lower)
   print(f'Tests in the regression run: {len(run_test_ids)}', flush=True)
 
-  codes = ec._load_code_table(events_filepaths)
+  codes = ec._load_code_table(events_filepath)
   code_by_number = {c.number: c for c in codes.values()}
   all_code_names = set(codes)
   ignored = ec._load_ignore_list(Path(args.ignore_file)) if args.ignore_file else set()

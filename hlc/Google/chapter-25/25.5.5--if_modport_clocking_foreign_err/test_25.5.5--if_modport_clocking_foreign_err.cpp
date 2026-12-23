@@ -36,7 +36,7 @@ class IfModportClockingForeignErrTest : public Test {
 
 TEST_F(IfModportClockingForeignErrTest, ReportsClockingBlockOfOtherInterface) {
   // Line 30: "modport STB (clocking cb);" -- cb at column 25.
-  EXPECT_NE(findEvent(EventType::CompUndefinedClockingBlock, "cb", 30, 25), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedClockingBlock, "cb", 30, 25), nullptr);
 }
 
 TEST_F(IfModportClockingForeignErrTest, CompilerReportsAnError) {
@@ -45,7 +45,7 @@ TEST_F(IfModportClockingForeignErrTest, CompilerReportsAnError) {
 }
 
 TEST_F(IfModportClockingForeignErrTest, ForeignClockingBlockIsUndefined) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "cb", 30, 25), nullptr) << "Sec 25.5.5: a clocking block in a modport shall be declared by the same interface";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "cb", 30, 25), nullptr) << "Sec 25.5.5: a clocking block in a modport shall be declared by the same interface";
 }
 
 }  // namespace hlc

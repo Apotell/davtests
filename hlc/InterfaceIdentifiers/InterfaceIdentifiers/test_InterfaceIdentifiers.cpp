@@ -439,11 +439,11 @@ TEST_F(InterfaceIdentifiers, SpecifyPathsModuleHasModPaths) {
 }
 
 TEST_F(InterfaceIdentifiers, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "$root", 415, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, "$root", 415, 13), nullptr)
       << "Annex A.2.2.1: virtual takes an interface_identifier, not a $root path";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "$root::BusIf::master", 418, 13), nullptr)
       << "Annex A.2.2.1: virtual takes an interface_identifier, not a $root path";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "bus_arr[0]", 425, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, "bus_arr[0]", 425, 13), nullptr)
       << "Annex A.2.2.1: virtual takes an interface_identifier, not an instance select";
 }
 

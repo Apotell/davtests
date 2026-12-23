@@ -117,7 +117,7 @@
 //     uvm_phase do not resolve to a ClassDefn.
 //   - TopCallsRunTest: "run_test()" is not a TaskCall (the .hlc does not
 //     compile 1800.2-2017-1.0/src/uvm_pkg.sv).
-//   - CompilerReportsZeroErrors: HLC reports 1 error, [ERR:DL2516] at
+//   - CompilerReportsZeroErrors: HLC reports 1 error, IllegalPropertyValue at
 //     line 21 ("constraint c { b == 5; }"): "'vpiConstraintItem' property
 //     value has invalid objects" -- the HLDB checker rejects the plain
 //     expression "b == 5" as a constraint item.

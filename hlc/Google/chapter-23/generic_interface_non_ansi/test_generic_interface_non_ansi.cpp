@@ -32,7 +32,7 @@
 //
 // WHAT IS CHECKED (one fact per test, in source order)
 //
-//   IllegalCodeIsAnError             PaSyntaxError on lines 19-21. The
+//   IllegalCodeIsAnError             ParseError on lines 19-21. The
 //                                    grammar has no non-ANSI port
 //                                    declaration for a generic interface
 //                                    (port_declaration, A.1.3), so
@@ -108,7 +108,7 @@ class GenericInterfaceNonAnsiTest : public Test {
 TEST_F(GenericInterfaceNonAnsiTest, IllegalCodeIsAnError) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  const Event *const event = findEvent(EventType::PaSyntaxError);
+  const Event *const event = findEvent(EventType::ParseError);
   ASSERT_NE(event, nullptr);
   EXPECT_GE(lineOf(*event), kIllegalFirstLine);
   EXPECT_LE(lineOf(*event), kIllegalLastLine);

@@ -65,9 +65,9 @@
 //   unwanted errors leave HLC's elaboration-category diagnostics out.
 //
 // Every assertion follows from the LRM, except NoCascadeErrorsAfterLine18,
-// which is labelled as HLC error recovery. PpIllegalDirectiveValue is
+// which is labelled as HLC error recovery. IllegalDirectiveValue is
 // HLC's code for a directive argument it does not accept, and
-// PpIllegalDirectiveInDesignElement its code for the 22.9 placement
+// IllegalDirectiveInDesignElement its code for the 22.9 placement
 // rule.
 //
 // WHAT IS CHECKED (one fact per test)
@@ -316,7 +316,7 @@ TEST_F(UnconnectedDriveInvalid3Test, NoErrorsOnTheLegalLines1To16) {
 // would mean HLC rejected legal text.
 TEST_F(UnconnectedDriveInvalid3Test, Line17UnconnectedDrivePull0IsAccepted) {
   EXPECT_EQ(describeSourceErrorsOnLines(kLegalDirectiveLine, kLegalDirectiveLine), "");
-  EXPECT_EQ(countOnLine(EventType::PpIllegalDirectiveValue, kLegalDirectiveLine), 0u);
+  EXPECT_EQ(countOnLine(EventType::IllegalDirectiveValue, kLegalDirectiveLine), 0u);
 }
 
 // HLC error recovery, not an LRM rule. Nothing but the end of the file

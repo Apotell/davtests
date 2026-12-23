@@ -57,7 +57,7 @@
 //     made to terminate, resulting in a legitimate model hierarchy." The
 //     unconditional "loop u1();" inside module loop can never terminate, so
 //     it cannot yield a legitimate model hierarchy and must be diagnosed
-//     (ElabInstantiationLoop for "loop"); test's terminating recursion
+//     (InstantiationLoop for "loop"); test's terminating recursion
 //     must not be.
 //
 // What is NOT checked and why:
@@ -248,7 +248,7 @@ TEST_F(LoopTest, SelfInstanceOverridesParameterWithDecrement) {
 
 // 27.5: the unconditional self-instantiation of 'loop' can never terminate.
 TEST_F(LoopTest, NonTerminatingRecursionOfLoopIsDiagnosed) {
-  EXPECT_NE(findEvent(EventType::ElabInstantiationLoop, "loop"), nullptr)
+  EXPECT_NE(findEvent(EventType::InstantiationLoop, "loop"), nullptr)
       << "27.5: only a recursion that terminates yields a legitimate model hierarchy; 'loop u1();' inside "
          "module loop recurses forever";
 }

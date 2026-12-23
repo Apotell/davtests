@@ -44,7 +44,7 @@ class ProgramErrAlwaysTest : public Test {
 
 TEST_F(ProgramErrAlwaysTest, ReportsSyntaxErrorOnAlways) {
   // line 26: always @(posedge clk) count++;
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 2), nullptr) << "syntax error at line 26";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 2), nullptr) << "syntax error at line 26";
 }
 
 }  // namespace hlc

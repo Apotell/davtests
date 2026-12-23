@@ -45,13 +45,13 @@ class PkgExportInUnitErrTest : public Test {
 
 TEST_F(PkgExportInUnitErrTest, ReportsExplicitExport) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompPackageExportOutsidePackage, "p1::x", 29, 8), nullptr)
+  EXPECT_NE(findEvent(EventType::PackageExportOutsidePackage, "p1::x", 29, 8), nullptr)
       << "26.6: only a package can export";
 }
 
 TEST_F(PkgExportInUnitErrTest, ReportsWildcardExport) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompPackageExportOutsidePackage, "*::*", 30, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::PackageExportOutsidePackage, "*::*", 30, 1), nullptr)
       << "26.6: only a package can export";
 }
 

@@ -331,7 +331,7 @@ TEST_F(ModportIODecl, UnlistedObjectIsNotAccessibleThroughModport) {
   ASSERT_NE(i, nullptr);
   EXPECT_EQ(i->getName(), std::string_view("I"));
   EXPECT_EQ(i->getActual(), nullptr) << "'I' is not in modport mp and must not resolve through it";
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "I", 62, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "I", 62, 13), nullptr);
 }
 
 // ----
@@ -340,7 +340,7 @@ TEST_F(ModportIODecl, UnlistedObjectIsNotAccessibleThroughModport) {
 
 TEST_F(ModportIODecl, SpecifyPathSourceMustBeModportInputOrInout) {
   // "(p.b => y)" with p a "sp_if.src" port: b is an output of modport src.
-  EXPECT_NE(findEvent(EventType::CompIllegalSpecifyPath, "b", 80, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSpecifyPath, "b", 80, 8), nullptr);
 }
 
 // ----
@@ -349,7 +349,7 @@ TEST_F(ModportIODecl, SpecifyPathSourceMustBeModportInputOrInout) {
 
 TEST_F(ModportIODecl, UnlistedEventIsNotAccessibleThroughModport) {
   // "initial -> p.e;" in evm (sp_if.src p).
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "e", 86, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "e", 86, 16), nullptr)
       << "'e' is not in modport src and must not resolve through it";
 }
 
@@ -413,7 +413,7 @@ TEST_F(ModportIODecl, InterfacePortDefaultValueIsIllegal) {
   const hldb::Module *const m = findModule("bad_default");
   ASSERT_NE(m, nullptr);
   EXPECT_NE(hldb::findByName<hldb::IODecl>("x", m->getIODecls()), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, "x", 66, 36), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, "x", 66, 36), nullptr);
 }
 
 }  // namespace hlc

@@ -60,7 +60,7 @@
 //     class body. Per Sec 8.24 this out-of-block body has nothing to bind
 //     to. hlc/ErrorCatalog/chapter-8/8--error_rules/test_8_error_rules.cpp
 //     already documents that this exact category of diagnostic
-//     (CompMisplacedExternDeclaration for an out-of-block method with
+//     (MisplacedExternDeclaration for an out-of-block method with
 //     no preceding extern prototype) is not wired up in this build, so
 //     the object-model shape produced for a case like this one is not
 //     independently established anywhere else in this suite either; this
@@ -291,7 +291,7 @@ TEST_F(ExtendClassMemberTest, ParamBaseExtendsUnresolvedSequencerBase) {
 }
 
 TEST_F(ExtendClassMemberTest, CompilerReportsUndefinedTypeForSequencerBase) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, "uvm_sequencer_base", 13), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, "uvm_sequencer_base", 13), nullptr)
       << "Sec 8.13/6.3: 'uvm_sequencer_base' is used as a base class but never declared";
 }
 
@@ -375,7 +375,7 @@ TEST_F(ExtendClassMemberTest, OutOfBlockNewMemberAccessResolution) {
 TEST_F(ExtendClassMemberTest, CompilerReportsAtLeastOneError) {
   ASSERT_NE(findEvent(EventType::UnsupportedTypespec, "uvm_sequence_item", 9), nullptr);
   ASSERT_NE(findEvent(EventType::UnsupportedTypespec, "uvm_sequence_item", 12), nullptr);
-  ASSERT_NE(findEvent(EventType::CompUndefinedBaseClass, "uvm_sequencer_base", 13), nullptr);
+  ASSERT_NE(findEvent(EventType::UndefinedBaseClass, "uvm_sequencer_base", 13), nullptr);
 }
 
 TEST_F(ExtendClassMemberTest, UnresolvedNamesAreReported) {

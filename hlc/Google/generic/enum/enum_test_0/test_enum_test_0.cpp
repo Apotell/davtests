@@ -39,7 +39,7 @@
 // myenum_fwd;' or any other definition of myenum_fwd follows. So
 // myenum_fwd never resolves to a data type, and the compiler shall report
 // an error for it. HLC's diagnostic for a type name that resolves to no
-// data type is UnsupportedTypespec ("Unknown or undefined type", DL2510), so that code, naming
+// data type is UnsupportedTypespec ("Unknown or undefined type"), so that code, naming
 // myenum_fwd on line 6, is expected.
 //
 // Since no enumeration type body exists, no enumeration constant (6.19) is

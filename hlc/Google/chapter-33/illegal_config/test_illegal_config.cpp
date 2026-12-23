@@ -34,11 +34,11 @@ class IllegalConfigTest : public Test {
 };
 
 TEST_F(IllegalConfigTest, ReportsLibraryQualifiedCellWithLiblist) {
-  EXPECT_NE(findEvent(EventType::LibIllegalCellName, "lib2.m", 22, 3), nullptr) << "cell lib2.m liblist lib1";
+  EXPECT_NE(findEvent(EventType::IllegalCellName, "lib2.m", 22, 3), nullptr) << "cell lib2.m liblist lib1";
 }
 
 TEST_F(IllegalConfigTest, ReportsInstanceNotUnderTopCell) {
-  EXPECT_NE(findEvent(EventType::LibIllegalConfig, "other.u1", 24, 3), nullptr) << "other is not the top cell top";
+  EXPECT_NE(findEvent(EventType::IllegalConfig, "other.u1", 24, 3), nullptr) << "other is not the top cell top";
 }
 
 }  // namespace hlc

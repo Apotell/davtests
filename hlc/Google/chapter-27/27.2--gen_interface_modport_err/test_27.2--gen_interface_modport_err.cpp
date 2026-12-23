@@ -54,7 +54,7 @@ class GenInterfaceModportErrTest : public Test {
 TEST_F(GenInterfaceModportErrTest, ReportsModportInGenerate) {
   GTEST_SKIP() << "HLC accepts a modport declaration inside a generate block of an interface; should be an error per "
                   "IEEE 1800-2023 Sec 27.2 (Syntax 27-1, footnote 35). Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompNoModportInGenerate, 27), nullptr) << "27.2: modport in a generate block";
+  EXPECT_NE(findEvent(EventType::NoModportInGenerate, 27), nullptr) << "27.2: modport in a generate block";
 }
 
 TEST_F(GenInterfaceModportErrTest, SourceIsModeled) {

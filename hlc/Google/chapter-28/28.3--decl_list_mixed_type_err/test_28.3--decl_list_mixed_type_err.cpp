@@ -35,7 +35,7 @@ class DeclListMixedTypeErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(DeclListMixedTypeErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 20), nullptr) << "at 'or'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 20), nullptr) << "at 'or'";
 }
 
 }  // namespace hlc

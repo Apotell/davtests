@@ -30,7 +30,7 @@
 //
 // WHAT IS CHECKED (one fact per test, in source order)
 //
-//   IllegalCodeIsAnError             CompIllegalPortInitializer for port io at
+//   IllegalCodeIsAnError             IllegalPortInitializer for port io at
 //                                    19:32 (the default) -- HLC's event for
 //                                    this rule
 //   NoErrorAfterTheIllegalCode       no fatal, syntax or error diagnostic on
@@ -96,7 +96,7 @@ class DefaultValueInoutIllegalTest : public Test {
 // "It shall be illegal ... to specify a default value for a port that is not an input port." (Syntax 23-4
 // footnote 2). Reported at the default (19:32) naming port io.
 TEST_F(DefaultValueInoutIllegalTest, IllegalCodeIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, "io", kIllegalFirstLine, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, "io", kIllegalFirstLine, 32), nullptr)
       << "errors reported on line 19:" << errorsOnLines(kIllegalFirstLine, kIllegalLastLine);
 }
 

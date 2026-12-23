@@ -20,7 +20,7 @@
 // What to check: An interface port declared with a default value.
 // Checked:
 //   - 23.2.2.4: line 5, 'iface x = 1'b0' -- a default is allowed only for an input port:
-//     CompIllegalPortInitializer
+//     IllegalPortInitializer
 //   - 25.3: interface iface exists
 //   - 25.3: port x of module a is an interface port of type iface
 //
@@ -53,8 +53,8 @@ class YosysTestSuiteSyntaxErr12Test : public Test {
 
 // 23.2.2.4: line 5, 'iface x = 1'b0' -- "Defaults can be specified only for input ports and only in ANSI style
 // declarations"
-TEST_F(YosysTestSuiteSyntaxErr12Test, ReportsCompIllegalPortInitializer) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("x"), 5, 13), nullptr)
+TEST_F(YosysTestSuiteSyntaxErr12Test, ReportsIllegalPortInitializer) {
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("x"), 5, 13), nullptr)
       << "23.2.2.4: x is an interface port and cannot have a default";
 }
 

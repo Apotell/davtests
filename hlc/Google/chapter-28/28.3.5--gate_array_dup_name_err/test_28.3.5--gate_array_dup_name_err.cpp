@@ -143,7 +143,7 @@ TEST_F(GateArrayDupNameErrTest, LegalLinesAreModeled) {
 
 // t_nand is declared twice, with two ranges.
 TEST_F(GateArrayDupNameErrTest, ErrorOnLine) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "t_nand", 26, 34), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "t_nand", 26, 34), nullptr);
 }
 
 }  // namespace hlc

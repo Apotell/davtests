@@ -21,14 +21,14 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 43: $display(w1) -> CompIllegalInterconnectUse naming w1
+//   - ERR1 line 43: $display(w1) -> IllegalInterconnectUse naming w1
 //   - ERR2 line 45: @(w2) event control -> reported for w2
 //   - ERR3 line 47: if (w3) condition -> reported for w3
 //   - ERR4 line 49: @(posedge w4) -> reported for w4
 //   - ERR5 line 51: id(w5) function argument -> reported for w5
 //   - w1..w5 are still modeled as vpiInterconnect nets
 // Not checked:
-//   - The diagnostic code is HLC's choice; CompIllegalInterconnectUse is the code HLC defines for 6.6.8
+//   - The diagnostic code is HLC's choice; IllegalInterconnectUse is the code HLC defines for 6.6.8
 //
 // Source under test (line numbers match the .sv file):
 //  17  /*
@@ -227,31 +227,31 @@ class IcErrProceduralTest : public Test {
 
 // ERR1: initial $display(w1);
 TEST_F(IcErrProceduralTest, DisplayOfInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w1", 43), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w1", 43), nullptr)
       << "interconnect 'w1' at line 43 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR2: always @(w2) ...
 TEST_F(IcErrProceduralTest, EventControlOnInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w2", 45), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w2", 45), nullptr)
       << "interconnect 'w2' at line 45 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR3: initial if (w3) ...
 TEST_F(IcErrProceduralTest, IfConditionOnInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w3", 47), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w3", 47), nullptr)
       << "interconnect 'w3' at line 47 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR4: always @(posedge w4) ...
 TEST_F(IcErrProceduralTest, EdgeEventOnInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w4", 49), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w4", 49), nullptr)
       << "interconnect 'w4' at line 49 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 
 // ERR5: initial r = id(w5);
 TEST_F(IcErrProceduralTest, FunctionArgumentInterconnectIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectUse, "w5", 51), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectUse, "w5", 51), nullptr)
       << "interconnect 'w5' at line 51 must be reported (IEEE 1800-2023 Sec 6.6.8)";
 }
 

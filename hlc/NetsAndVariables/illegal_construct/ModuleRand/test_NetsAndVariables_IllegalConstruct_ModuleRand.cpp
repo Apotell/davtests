@@ -41,7 +41,7 @@ class ModuleRandTest : public Test {
 
 TEST_F(ModuleRandTest, RandVariableAtModuleScopeIsRejected) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 24, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 24, 2), nullptr)
       << "a `rand` qualifier on a variable declared directly inside a module is illegal: rand/randc "
          "random-variable qualifiers are only legal on class properties or on variables declared inside "
          "a checker, and a module has no randomize() context.";

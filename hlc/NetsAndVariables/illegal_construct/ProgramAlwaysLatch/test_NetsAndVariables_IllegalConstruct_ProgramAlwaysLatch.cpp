@@ -38,7 +38,7 @@ class ProgramAlwaysLatchTest : public Test {
 
 TEST_F(ProgramAlwaysLatchTest, AlwaysLatchInProgramIsRejected) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 24, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 24, 2), nullptr)
       << "an 'always_latch' procedure inside a program is illegal: a program can only contain initial or "
          "final procedures (IEEE 1800 clause 24.3).";
 }

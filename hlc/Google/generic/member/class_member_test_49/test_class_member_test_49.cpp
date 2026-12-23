@@ -22,7 +22,7 @@
 //   endclass
 //
 // The source declares neither interface, so it shall be rejected:
-// - CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
+// - UndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
 //
 // Source: tests/Google/generic/member/class_member_test_49.sv
 
@@ -56,12 +56,12 @@ class ClassMemberTest49Test : public Test {
   }
 };
 
-TEST_F(ClassMemberTest49Test, ReportsCompUndefinedInterface) {
+TEST_F(ClassMemberTest49Test, ReportsUndefinedInterface) {
   // line 7: virtual splinterface grinterface, winterface;
   // line 8: virtual interface foo_if bar_if, baz_if;
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("splinterface"), 7, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("splinterface"), 7, 9), nullptr)
       << "splinterface at line 7";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("foo_if"), 8, 19), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("foo_if"), 8, 19), nullptr)
       << "foo_if at line 8";
 }
 

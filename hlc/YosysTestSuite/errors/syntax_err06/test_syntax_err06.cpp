@@ -19,7 +19,7 @@
 //
 // What to check: A labeled sequential block whose closing label differs from its opening label.
 // Checked:
-//   - 9.3.4: line 4, 'end: label2' does not match 'begin : label1' at line 3 -- CompUnmatchedLabel
+//   - 9.3.4: line 4, 'end: label2' does not match 'begin : label1' at line 3 -- UnmatchedLabel
 //   - 9.3.4: the initial procedure holds the labeled, empty begin-end block
 //
 // Source under test (line numbers match the .v file):
@@ -50,8 +50,8 @@ class YosysTestSuiteSyntaxErr06Test : public Test {
 
 // 9.3.4: line 3, 'begin : label1', line 4, 'end: label2' -- "It shall be an error if the name at the end is
 // different from the block name at the beginning"
-TEST_F(YosysTestSuiteSyntaxErr06Test, ReportsCompUnmatchedLabel) {
-  const Event *const event = findEvent(EventType::CompUnmatchedLabel, std::string_view("label1"), 3, 9);
+TEST_F(YosysTestSuiteSyntaxErr06Test, ReportsUnmatchedLabel) {
+  const Event *const event = findEvent(EventType::UnmatchedLabel, std::string_view("label1"), 3, 9);
   ASSERT_NE(event, nullptr) << "9.3.4: the end label differs from label1";
   ASSERT_GE(event->getArguments().size(), 2u);
   EXPECT_EQ(event->getArguments()[1].m_line, 4u) << "9.3.4: the closing label is at line 4";

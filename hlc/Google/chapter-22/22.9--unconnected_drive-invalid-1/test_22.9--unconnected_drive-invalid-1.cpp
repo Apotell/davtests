@@ -62,7 +62,7 @@
 //   unwanted errors leave HLC's elaboration-category diagnostics out.
 //
 // Every assertion follows from the LRM, except NoCascadeErrorsAfterLine18,
-// which is labelled as HLC error recovery. PpIllegalDirectiveInDesignElement
+// which is labelled as HLC error recovery. IllegalDirectiveInDesignElement
 // is HLC's code for the 22.9 placement rule.
 //
 // WHAT IS CHECKED (one fact per test)

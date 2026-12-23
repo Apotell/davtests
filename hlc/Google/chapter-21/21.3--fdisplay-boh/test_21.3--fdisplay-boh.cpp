@@ -132,7 +132,7 @@
 //     counted by scanning the collection rather than by index, because the
 //     order in which the design registers them is a tool-internal convention
 //     that the source text does not determine.
-//   - no CompFailedToBind diagnostic is emitted, and the compiler reports
+//   - no FailedToBind diagnostic is emitted, and the compiler reports
 //     zero fatals, syntax errors, errors and warnings: $fopen, $fclose and
 //     the $fdisplay radix variants are all standard Sec 21.3 system
 //     tasks/functions.

@@ -238,18 +238,18 @@ TEST_F(TranUdntErrTest, SwitchesAreModeled) {
 
 // tran t1 connects nets of two different user-defined nettypes.
 TEST_F(TranUdntErrTest, ErrorOnLine1) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "c", 36, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "c", 36, 14), nullptr);
 }
 
 // tranif0 t2 connects a user-defined nettype and a built-in net.
 TEST_F(TranUdntErrTest, ErrorOnLine2) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "w", 37, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "w", 37, 17), nullptr);
 }
 
 // rtran t3 is connected to nets of a user-defined nettype.
 TEST_F(TranUdntErrTest, ErrorOnLine3) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "a", 38, 12), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalPrimitiveTerminal, "a2", 38, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "a", 38, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalPrimitiveTerminal, "a2", 38, 15), nullptr);
 }
 
 }  // namespace hlc

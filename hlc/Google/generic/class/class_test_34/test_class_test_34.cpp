@@ -100,7 +100,7 @@
 //
 // The file has no module, and "A design shall contain at least one top-level
 //   module" (23.3.1). An elaborating run may report that, so that diagnostic
-//   (HLC's ElabNoTopLevelModule) never counts as the required error, and
+//   (HLC's NoTopLevelModule) never counts as the required error, and
 //   the checks for unwanted errors leave HLC's elaboration-category
 //   diagnostics out.
 //
@@ -127,7 +127,7 @@
 //   NoDesignObjectsDeclared                no module, interface, program,
 //                                          primitive, configuration, checker
 //                                          or variable comes from this file
-//   ReportsUndefinedVariables              HLC's own code: CompUndefinedVariable
+//   ReportsUndefinedVariables              HLC's own code: UndefinedVariable
 //                                          for N at 7:58
 //
 // No check is gated on Design::getElaborated(): the file has nothing that
@@ -252,7 +252,7 @@ bool isErrorClass(const Event &event) {
 // error-class diagnostic of any category, elaboration included, other than
 // the one for a design without a top-level module (23.3.1).
 bool isRequiredErrorCandidate(const Event &event) {
-  return isErrorClass(event) && (event.getType() != EventType::ElabNoTopLevelModule);
+  return isErrorClass(event) && (event.getType() != EventType::NoTopLevelModule);
 }
 
 // True when 'event' is an error-class diagnostic outside HLC's elaboration
@@ -425,9 +425,9 @@ TEST_F(ClassTest34Test, NoDesignObjectsDeclared) {
 }
 
 // Not an LRM rule: the LRM requires an error for N (see ReportsAnErrorForTheUndeclaredNames) but no
-// particular code. HLC reports it as CompUndefinedVariable at the use.
+// particular code. HLC reports it as UndefinedVariable at the use.
 TEST_F(ClassTest34Test, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 7, 58), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "N", 7, 58), nullptr);
 }
 
 TEST_F(ClassTest34Test, UndeclaredPackageTypeIsReported) {

@@ -26,7 +26,7 @@
 // Fixture: 23--error_rules.sv (rows 862, 864, 881, and an initialized nettype
 // output port, not a catalog row), compiled in one run by 23--error_rules.hlc.
 //
-// CompMissingArgument (rows 862, 864) is reported by HLC on the RefInstance
+// MissingArgument (rows 862, 864) is reported by HLC on the RefInstance
 // of the instantiation. No test asserts the absence of a diagnostic,
 // which would lock a gap in.
 
@@ -49,7 +49,7 @@ TEST_F(Chapter23ErrorRulesTest, Row862_RefPortCannotBeLeftUnconnected) {
   // A ref port shall be connected to an equivalent variable data type and
   // cannot be left unconnected. Instance u (line 20) leaves r862_sub's ref
   // port r unconnected.
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "r", 20, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingArgument, "r", 20, 12), nullptr)
       << "a ref port cannot be left unconnected (IEEE 1800-2023 23.3.3.2)";
 }
 
@@ -60,7 +60,7 @@ TEST_F(Chapter23ErrorRulesTest, Row864_InterfacePortCannotBeLeftUnconnected) {
   // An interface port shall always be connected to an interface instance or
   // a higher level interface port; it cannot be left unconnected. Instance
   // u (line 29) leaves r864_sub's interface port i unconnected.
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "i", 29, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingArgument, "i", 29, 12), nullptr)
       << "an interface port cannot be left unconnected (IEEE 1800-2023 23.3.3.4)";
 }
 
@@ -71,7 +71,7 @@ TEST_F(Chapter23ErrorRulesTest, Row881_DefparamRhsParameterMustBeLocalToDefparam
   // Parameters referenced on the right-hand side of a defparam shall be
   // declared in the same module as the defparam statement; 'o.q' is declared
   // in module r881_other, not in r881_top where the defparam statement lives.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r881_top"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r881_top"), nullptr)
       << "a defparam RHS parameter must be declared in the defparam's own module (IEEE 1800-2023 23.10.1)";
 }
 
@@ -84,7 +84,7 @@ TEST_F(Chapter23ErrorRulesTest, InitializerOnNettypeOutputPortIsRejected) {
   // (line 48) declares a net of the nettype pinit_net, not a variable
   // (23.2.2.3: a nettype is not a data type), so "= 1.0" is illegal. Reported
   // at the initializer.
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, "pinit_o", 48), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, "pinit_o", 48), nullptr)
       << "an output port of a user-defined nettype is a net and cannot be initialized "
          "(IEEE 1800-2023 23.2.2)";
 }

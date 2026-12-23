@@ -63,7 +63,7 @@ TEST_F(IfVirtualClockingNotInModportErrTest, CompilerReportsAnError) {
 // IEEE 1800-2023 Sec 25.9.2, 25.10: the clocking block sb is not listed in the modport, so
 // "s.sb.req <= 1" is reported on sb.
 TEST_F(IfVirtualClockingNotInModportErrTest, ClockingNotInModportIsReported) {
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "sb", 34, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "sb", 34, 7), nullptr);
 }
 
 }  // namespace hlc

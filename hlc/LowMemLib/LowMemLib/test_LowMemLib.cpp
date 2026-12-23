@@ -40,7 +40,7 @@
 //     bound to instantiations during elaboration): mytop instantiates
 //     nothing, so no cell is needed from the library directory, and module
 //     "mylib" from mylib/mylib.sv must NOT be loaded into the design.
-//   - no CompFailedToBind diagnostics (there are no references to bind).
+//   - no FailedToBind diagnostics (there are no references to bind).
 //
 // What is NOT checked and why:
 //   - the exact semantics of the "-y"/"+libext+" options themselves: these

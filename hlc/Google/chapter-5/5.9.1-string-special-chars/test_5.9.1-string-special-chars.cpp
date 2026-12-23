@@ -53,7 +53,7 @@
 //   ASCII values. Simple escapes (\n, \t, etc.) consume 2 bytes instead of 1
 //   (adding 8 bits). Multi-char escapes (\ooo, \xhh) consume 4 bytes instead
 //   of 1 (adding 24 bits). All size tests below will FAIL until fixed.
-//   Additionally, HLC emits WRN:PP0118 for \123, confirming it does not
+//   Additionally, HLC emits UnrecognizedEscapedSequence for \123, confirming it does not
 //   recognize the octal escape format defined in sec. 5.9.1.
 
 #include <hlc/Common/ISession.h>
@@ -225,7 +225,7 @@ TEST_F(StringSpecialChars, Call7_OctalEscape_SizePerSpec) {
   const auto *c = getStringArg(getDisplayCall(m_design, 7));
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getSize(), 56) << "sec. 5.9.1: \\123 = octal 'S' (0x53) -> \"octal \\123\" = 7 chars = 56 bits; "
-                                 "HLC bug: WRN:PP0118 -- octal escape not recognized, stores 4 chars, gives 80";
+                                 "HLC bug: UnrecognizedEscapedSequence -- octal escape not recognized, stores 4 chars, gives 80";
 }
 
 // "hex \x12" -- 4 literal chars + 1 hex char (0x12) = 5 chars = 40 bits

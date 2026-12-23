@@ -33,21 +33,21 @@ class IllegalNewTargetTest : public Test {
 };
 
 TEST_F(IllegalNewTargetTest, ReportsFixedSizeArray) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNewTarget, "fixed", 28, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNewTarget, "fixed", 28, 5), nullptr)
       << "fixed is a fixed-size array";
 }
 
 TEST_F(IllegalNewTargetTest, ReportsQueue) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNewTarget, "q", 29, 5), nullptr) << "q is a queue";
+  EXPECT_NE(findEvent(EventType::IllegalNewTarget, "q", 29, 5), nullptr) << "q is a queue";
 }
 
 TEST_F(IllegalNewTargetTest, ReportsAssociativeArray) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNewTarget, "assoc", 30, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNewTarget, "assoc", 30, 5), nullptr)
       << "assoc is an associative array";
 }
 
 TEST_F(IllegalNewTargetTest, ReportsScalar) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNewTarget, "scalar", 31, 5), nullptr) << "scalar is an int";
+  EXPECT_NE(findEvent(EventType::IllegalNewTarget, "scalar", 31, 5), nullptr) << "scalar is an int";
 }
 
 }  // namespace hlc

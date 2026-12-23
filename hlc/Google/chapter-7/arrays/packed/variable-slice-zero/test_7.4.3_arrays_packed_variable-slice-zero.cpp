@@ -273,7 +273,7 @@ TEST_F(PackedVariableSliceZeroTest, CompilerShouldRejectZeroWidthIndexedPartSele
                   "test once the compiler enforces the >0 width rule.";
 
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::LintInvalidSelectWidthExpr), nullptr)
+  EXPECT_NE(findEvent(EventType::InvalidSelectWidthExpr), nullptr)
       << "IEEE 1800-2023 7.4.3 with 11.5.1: the indexed part-select uses a width parameter of "
          "zero, and the width of an indexed part-select shall be a positive constant.";
 }

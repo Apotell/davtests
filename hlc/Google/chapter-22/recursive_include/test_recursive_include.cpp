@@ -31,7 +31,7 @@ class RecursiveIncludeTest : public Test {
 };
 
 TEST_F(RecursiveIncludeTest, ReportsSelfInclude) {
-  EXPECT_NE(findEvent(EventType::PpRecursiveIncludeDirective, 19, 1), nullptr) << "the .svh file includes itself";
+  EXPECT_NE(findEvent(EventType::RecursiveIncludeDirective, 19, 1), nullptr) << "the .svh file includes itself";
 }
 
 }  // namespace hlc

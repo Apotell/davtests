@@ -141,7 +141,7 @@ class PragmaProtectTest : public Test {
 };
 
 TEST_F(PragmaProtectTest, SecondSramIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, "sram", 74, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, "sram", 74, 1), nullptr)
       << "3.13: sram is defined twice";
 }
 

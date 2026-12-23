@@ -146,7 +146,7 @@ TEST_F(ArrayRangeNonconstErrTest, LegalLinesAreModeled) {
 
 // the left bound n of the range is a variable, not a constant expression.
 TEST_F(ArrayRangeNonconstErrTest, VariableBoundIsNotConstant) {
-  EXPECT_NE(findEvent(EventType::CompNotAConstantExpression, "n", 27, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::NotAConstantExpression, "n", 27, 10), nullptr);
 }
 
 }  // namespace hlc

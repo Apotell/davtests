@@ -21,7 +21,7 @@
 // What to check: see the ERR list in the source below.
 // Checked:
 //   - 25.9: an interface instance and a virtual interface are assignment compatible only when they are
-//     of the same type, including parameter values. Each ERR -> CompIllegalVirtualInterface:
+//     of the same type, including parameter values. Each ERR -> IllegalVirtualInterface:
 //   - ERR1 line 52: v1 (virtual p_if #(8)) = u1 (p_if #(16)) -- different W; reported for u1
 //   - ERR2 line 56: v2 (virtual if_a) = u2 (if_b) -- different interface; reported for u2
 //   - ERR3 line 61: v3 = u3 where 'defparam u3.W = 8' is outside the interface (illegal, 25.9)
@@ -101,12 +101,12 @@ class IfErrVirtualTest : public Test {
 
 // ERR1: initial v1 = u1;
 TEST_F(IfErrVirtualTest, ParameterMismatchIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "u1", 52, 16), nullptr) << "line 52: W 16 vs 8";
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "u1", 52, 16), nullptr) << "line 52: W 16 vs 8";
 }
 
 // ERR2: initial v2 = u2;
 TEST_F(IfErrVirtualTest, WrongInterfaceTypeIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "u2", 56, 16), nullptr) << "line 56: if_b is not if_a";
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "u2", 56, 16), nullptr) << "line 56: if_b is not if_a";
 }
 
 // ERR3: initial v3 = u3; with defparam u3.W = 8
@@ -114,7 +114,7 @@ TEST_F(IfErrVirtualTest, OutsideDefparamIsRejected) {
   GTEST_SKIP() << "IEEE 1800-2023 Sec 25.9: assigning u3 to a virtual interface is illegal when a defparam"
                   " declared outside the interface targets a parameter of u3. Needs elaboration: such a defparam"
                   " can be anywhere in the design (Sec 23.10.1). HLC does not elaborate and reports nothing.";
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "u3", 61), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "u3", 61), nullptr)
       << "line 61: u3 is changed by an outside defparam";
 }
 
@@ -123,7 +123,7 @@ TEST_F(IfErrVirtualTest, HierarchicalReferenceIsRejected) {
   GTEST_SKIP() << "IEEE 1800-2023 Sec 25.9: an interface containing hierarchical references to objects outside"
                   " its body shall not be used in the declaration of a virtual interface. h_if refers to top.ext,"
                   " so 'virtual h_if v4' (line 64) is an error. HLC reports nothing.";
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, 64), nullptr) << "line 64: h_if refers outside its body";
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, 64), nullptr) << "line 64: h_if refers outside its body";
 }
 
 }  // namespace hlc

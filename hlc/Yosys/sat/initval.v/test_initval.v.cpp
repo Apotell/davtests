@@ -20,9 +20,9 @@
 // What to check: the redeclaration of an ANSI port, and a concurrent assertion with no clock.
 // Checked:
 //   - 'reg [3:0] foo = 0;' (line 2) declares again the port foo of the ANSI list of ports, which is an error
-//     (23.2.2.2): CompIllegalPortRedeclaration, at foo
+//     (23.2.2.2): IllegalPortRedeclaration, at foo
 //   - 'assert property (...)' (line 14) has no clocking event and there is no default clocking (16.14.6):
-//     CompNoInferredClock (skipped: not reported by HLC)
+//     NoInferredClock (skipped: not reported by HLC)
 //   - 'reg [3:0] last_bar = 0;' (line 3) is a 4-bit variable with the initializer 0 (6.8)
 // Not checked:
 //   - The always procedures of lines 5-12
@@ -77,17 +77,17 @@ class YosysInitvalVTest : public Test {
 };
 
 // 23.2.2.2: line 2, 'reg [3:0] foo = 0;' redeclares the ANSI port foo.
-TEST_F(YosysInitvalVTest, ReportsCompIllegalPortRedeclaration) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("foo"), 2, 13), nullptr)
+TEST_F(YosysInitvalVTest, ReportsIllegalPortRedeclaration) {
+  EXPECT_NE(findEvent(EventType::IllegalPortRedeclaration, std::string_view("foo"), 2, 13), nullptr)
       << "23.2.2.2: foo is declared in the ANSI list of ports and shall not be declared again";
 }
 
 // 16.14.6: line 14, 'assert property (foo == {last_bar[3:2], bar[1:0]});' has no clock to infer.
-TEST_F(YosysInitvalVTest, ReportsCompNoInferredClock) {
+TEST_F(YosysInitvalVTest, ReportsNoInferredClock) {
   GTEST_SKIP() << "Known HLC defect: HLC does not report the concurrent assertion at line 14, which has no clocking "
                   "event and no default clocking (IEEE 1800-2023 Sec 16.14.6); it does report the same case in a "
                   "module without the port redeclaration. Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompNoInferredClock, 14, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::NoInferredClock, 14, 3), nullptr)
       << "16.14.6: the assertion at line 14 has no clocking event and there is no default clocking";
 }
 

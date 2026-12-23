@@ -21,7 +21,7 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 29: interconnect w = 1'b1; -> a parser error (PaSyntaxError or PaReservedKeyword) is
+//   - ERR1 line 29: interconnect w = 1'b1; -> a parser error (ParseError or ReservedKeyword) is
 //     reported on that line,
 //     because Syntax 6-1 has no '= expression' in the interconnect form and 10.3.1 says an interconnect net shall not
 //     have a net declaration assignment
@@ -66,11 +66,11 @@ class IcErrSyntaxDeclAssignmentTest : public Test {
 
 // ERR1: interconnect w = 1'b1;
 // Syntax 6-1 has no '= expression' in the interconnect form and 10.3.1 says an interconnect net shall not have a net
-// declaration assignment. HLC reports a grammar violation as PaSyntaxError, or as PaReservedKeyword when the offending
+// declaration assignment. HLC reports a grammar violation as ParseError, or as ReservedKeyword when the offending
 // token is a keyword; either one is the parser rejecting the line.
 TEST_F(IcErrSyntaxDeclAssignmentTest, SyntaxErrorIsReported) {
-  const bool syntax = !findEvents(EventType::PaSyntaxError, 29).empty();
-  const bool keyword = !findEvents(EventType::PaReservedKeyword, 29).empty();
+  const bool syntax = !findEvents(EventType::ParseError, 29).empty();
+  const bool keyword = !findEvents(EventType::ReservedKeyword, 29).empty();
   EXPECT_TRUE(syntax || keyword) << "line 29 violates the interconnect grammar and must be rejected by the parser";
 }
 

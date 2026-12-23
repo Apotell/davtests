@@ -42,7 +42,7 @@ class AnonymousProgramErrInitialTest : public Test {
 
 // The syntax error is reported at the keyword initial (line 26).
 TEST_F(AnonymousProgramErrInitialTest, InitialProcedureIsASyntaxError) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 4), nullptr) << "line 26: initial in an anonymous program";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 4), nullptr) << "line 26: initial in an anonymous program";
 }
 
 }  // namespace hlc

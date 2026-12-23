@@ -39,7 +39,7 @@ TEST_F(IfExportPrototypeMismatchErrTest, ReportsPrototypeMismatch) {
   GTEST_SKIP() << "HLC reports no prototype mismatch when the module definition 'task a.Read(input int raddr)' "
                   "differs from the modport export prototype 'task Read(input logic [7:0] raddr)'; it does report a "
                   "mismatching import prototype. Should be an error per IEEE 1800-2023 Sec 25.7. Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompModportPrototypeMismatch, "Read"), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportPrototypeMismatch, "Read"), nullptr);
 }
 
 TEST_F(IfExportPrototypeMismatchErrTest, CompilerReportsAnError) {

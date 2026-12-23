@@ -33,15 +33,15 @@ class IllegalDeclarationLocationTest : public Test {
 };
 
 TEST_F(IllegalDeclarationLocationTest, ReportsPackageVariable) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAutomaticLifetime, "pa", 20, 17), nullptr) << "automatic int pa in package p";
+  EXPECT_NE(findEvent(EventType::IllegalAutomaticLifetime, "pa", 20, 17), nullptr) << "automatic int pa in package p";
 }
 
 TEST_F(IllegalDeclarationLocationTest, ReportsInterfaceVariable) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAutomaticLifetime, "ia", 24, 19), nullptr) << "automatic logic ia in interface I";
+  EXPECT_NE(findEvent(EventType::IllegalAutomaticLifetime, "ia", 24, 19), nullptr) << "automatic logic ia in interface I";
 }
 
 TEST_F(IllegalDeclarationLocationTest, ReportsModuleVariable) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAutomaticLifetime, "a", 27, 17), nullptr) << "automatic int a in module top";
+  EXPECT_NE(findEvent(EventType::IllegalAutomaticLifetime, "a", 27, 17), nullptr) << "automatic int a in module top";
 }
 
 }  // namespace hlc

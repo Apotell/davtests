@@ -386,7 +386,7 @@ class InterfTypeBadTest : public Test {
 
 // tnoc_types#(2) i_types;  -- an interface instance needs ( ).
 TEST_F(InterfTypeBadTest, InstanceWithoutParenthesesIsError) {
-  EXPECT_NE(findEvent(EventType::CompInterfaceInstanceWithoutParentheses, "i_types", 15), nullptr)
+  EXPECT_NE(findEvent(EventType::InterfaceInstanceWithoutParentheses, "i_types", 15), nullptr)
       << "i_types has no port list";
 }
 

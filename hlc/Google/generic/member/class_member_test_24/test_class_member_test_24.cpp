@@ -36,11 +36,11 @@
 //     net anywhere, so it must be an error.
 //   - Each undeclared name is checked by an error-level diagnostic at its
 //     exact position; the exact event code is not assumed, except for "N",
-//     checked as HLC's CompUndefinedVariable.
+//     checked as HLC's UndefinedVariable.
 //
 // Confirmed by running this test (not from the .log): "mypkg::foo #(4)"
 // gets an error-level diagnostic at "foo" (7:34), and "N" (7:45) is
-// reported as an error (CompUndefinedVariable).
+// reported as an error (UndefinedVariable).
 //
 // Not checked:
 //   - Any diagnostic on "subr" itself (missing out-of-block body): Sec 8.24
@@ -195,7 +195,7 @@ TEST_F(ClassMemberTest24Test, UndefinedPackageMypkgIsReported) {
 TEST_F(ClassMemberTest24Test, UndefinedIdentifierNIsReported) {
   // Sec 6.3: data shall be declared before use; "N" in "[N]" names no
   // parameter, variable or net anywhere in the compilation unit.
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 7, 45), nullptr) << "'N' is never declared";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "N", 7, 45), nullptr) << "'N' is never declared";
 }
 
 TEST_F(ClassMemberTest24Test, UndefinedPackageTypeEvent) {

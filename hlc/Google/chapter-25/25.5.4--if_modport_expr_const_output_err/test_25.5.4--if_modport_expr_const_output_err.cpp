@@ -36,7 +36,7 @@ class IfModportExprConstOutputErrTest : public Test {
 
 TEST_F(IfModportExprConstOutputErrTest, ReportsConstantOutputQ) {
   // Line 26: "modport A (output .P(r), output .Q(2));" -- the expression 2 is at column 38.
-  EXPECT_NE(findEvent(EventType::CompIllegalModportExpression, "Q", 26, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalModportExpression, "Q", 26, 38), nullptr);
 }
 
 TEST_F(IfModportExprConstOutputErrTest, CompilerReportsAnError) {

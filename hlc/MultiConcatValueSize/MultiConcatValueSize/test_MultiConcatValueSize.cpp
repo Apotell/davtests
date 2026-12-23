@@ -84,7 +84,7 @@
 //     'sub_top' (member + select path rooted at parameter 'TargetCfg', index
 //     bound to genvar 'k') and '.TargetCfg(PinmuxTargetCfg)' in 'top'.
 //   - 27.4: 'sub_top' has a loop generate with condition 'k < NDioPads'.
-//   - no CompFailedToBind for any of the names above.
+//   - no FailedToBind for any of the names above.
 //
 // What is NOT checked and why:
 //   - the evaluated value / width of the replication (3 bits for N=1), the

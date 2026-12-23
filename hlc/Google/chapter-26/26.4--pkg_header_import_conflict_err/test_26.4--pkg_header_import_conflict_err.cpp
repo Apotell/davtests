@@ -64,8 +64,8 @@ TEST_F(PkgHeaderImportConflictErrTest, CompilerReportsAnError) {
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
 }
 
-TEST_F(PkgHeaderImportConflictErrTest, ReportsCompImportConflict) {
-  EXPECT_NE(findEvent(EventType::CompImportConflict, std::string_view("c"), 28, 17), nullptr)
+TEST_F(PkgHeaderImportConflictErrTest, ReportsImportConflict) {
+  EXPECT_NE(findEvent(EventType::ImportConflict, std::string_view("c"), 28, 17), nullptr)
       << "c at 26.4--pkg_header_import_conflict_err.sv:28";
 }
 

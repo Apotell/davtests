@@ -497,7 +497,7 @@ TEST_F(InterfaceBindingTest, AlwaysWithEdgeControl) {
 
 // input bit clk (line 20) -- a wire net cannot have the 2-state type bit.
 TEST_F(InterfaceBindingTest, BitInputPortIsError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "clk", 20), nullptr) << "input bit clk";
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "clk", 20), nullptr) << "input bit clk";
 }
 
 // clocking cb @(posedge clk); output a; output b; output doAdd; input result; endclocking

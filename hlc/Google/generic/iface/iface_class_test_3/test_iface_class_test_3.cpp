@@ -48,7 +48,7 @@
 // types, and a name that resolves to no declaration is no type at all. So
 // the 'extends basebase' reference cannot be resolved and the compiler shall
 // report an error. HLC's dedicated diagnostic for this is
-// CompUndefinedBaseClass ('Undefined base class "%s" extended by ...'),
+// UndefinedBaseClass ('Undefined base class "%s" extended by ...'),
 // so that code, naming basebase on line 6, is expected.
 //
 // The file declares no module, so there is no top-level instance (23.3.1),
@@ -60,7 +60,7 @@
 //
 // What is checked
 //   - The unresolved base is reported: at least one error, and a
-//     CompUndefinedBaseClass naming basebase on line 6.
+//     UndefinedBaseClass naming basebase on line 6.
 //   - No fatal and no syntax diagnostic: lines 6-7 match A.1.9.
 //   - Exactly one SourceFile for the .sv, with no includes, no generic
 //     directives, no macro definitions and no macro instances.
@@ -77,7 +77,7 @@
 // in this test: HLC 577 records base_ic's 'extends basebase' with a
 // reference that resolves to no class (BaseIcExtendsUnresolvedBasebase
 // passes), yet reports no error at all -- zero errors, no
-// CompUndefinedBaseClass -- although basebase is declared nowhere and
+// UndefinedBaseClass -- although basebase is declared nowhere and
 // 8.26.3 requires the names in an interface class's 'extends' list to be
 // interface class types. ReportsUndefinedBaseClassBasebase asserts the LRM
 // behavior and is expected to fail until HLC is fixed; it is intentionally
@@ -85,7 +85,7 @@
 //
 // What is NOT checked, and why
 //   - Whether HLC also raises a generic UnsupportedTypespec or
-//     CompFailedToBind for basebase. The LRM requires an error, not a
+//     FailedToBind for basebase. The LRM requires an error, not a
 //     particular count; the dedicated base-class code is asserted. Nearest
 //     assertion: ReportsUndefinedBaseClassBasebase.
 //   - ClassDefn::getVirtual() for base_ic: the 'virtual' keyword is not
@@ -246,7 +246,7 @@ class IfaceClassTest3Test : public Test {
 
 // basebase is declared nowhere, so 'extends basebase' (line 6) names no
 // interface class type (8.26.3) and an error is required. HLC's dedicated
-// diagnostic is CompUndefinedBaseClass.
+// diagnostic is UndefinedBaseClass.
 TEST_F(IfaceClassTest3Test, ReportsUndefinedBaseClassBasebase) {
   ASSERT_NE(m_session, nullptr);
   const EventListener *const eventListener = m_session->getEventListener();
@@ -254,7 +254,7 @@ TEST_F(IfaceClassTest3Test, ReportsUndefinedBaseClassBasebase) {
 
   const EventListener::Stats stats = eventListener->getStats();
   EXPECT_GE(stats.m_errors, 1) << "8.26.3: an undeclared base interface class is an error";
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, "basebase", 6), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, "basebase", 6), nullptr)
       << "basebase (line 6) is extended but never declared;" << describeEvents(eventListener, EventSeverity::Error);
 }
 

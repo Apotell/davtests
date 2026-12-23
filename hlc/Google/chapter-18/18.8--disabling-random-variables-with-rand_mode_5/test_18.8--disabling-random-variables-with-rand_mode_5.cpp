@@ -76,7 +76,7 @@
 // 23-25), so the file is illegal. The rule is about a declaration, so a
 // tool can and must reject it while compiling, even though the suite tags
 // the file ':type: simulation'. HLC defines a dedicated diagnostic for
-// exactly this case, CompCannotRedefineBuiltinMethod, and the test
+// exactly this case, CannotRedefineBuiltinMethod, and the test
 // expects it.
 //
 // Line 40 calls rand_mode() on the random variable 'obj.x', not on the
@@ -178,9 +178,9 @@
 //       to env's constructor) and 'run_test();' (a TaskCall bound to
 //       uvm_pkg's run_test)
 //   Diagnostics (18.8)
-//     - no CompUndefinedVariable for any variable or formal the file
+//     - no UndefinedVariable for any variable or formal the file
 //       references
-//     - CompCannotRedefineBuiltinMethod is reported for 'rand_mode', in
+//     - CannotRedefineBuiltinMethod is reported for 'rand_mode', in
 //       this file, on line 23 (the declaration), and HLC classifies it as an
 //       error (not a warning or note)
 //     - the compilation therefore reports at least one error
@@ -208,7 +208,7 @@
 //
 // KNOWN FAILURE (illegal override of rand_mode() accepted), not a defect in
 // this test: RedefiningRandModeIsReportedOnItsDeclaration fails on HLC 577.
-// HLC never reports CompCannotRedefineBuiltinMethod for 'rand_mode',
+// HLC never reports CannotRedefineBuiltinMethod for 'rand_mode',
 // although 18.8 forbids overriding it and HLC defines that diagnostic as an
 // error. CompilationReportsAtLeastOneError passes only because of the
 // unrelated errors listed below, not because the override was caught. It is
@@ -217,7 +217,7 @@
 //
 // KNOWN FAILURE (errors reported on legal lines), not a defect in this
 // test: EveryErrorInThisFileIsOnTheRandModeDeclaration fails. Instead of an
-// error on the override, HLC reports LN7705 "Null Actual" at:
+// error on the override, HLC reports NullActual at:
 //   - line 40, column 19 -- the built-in rand_mode() call on 'obj.x' is
 //     left unbound, although 18.8 defines it for every random variable.
 //     This does not depend on uvm_pkg.
@@ -1139,9 +1139,9 @@ TEST_F(DisablingRandomVariablesWithRandMode5Test, InitialCallsRunTestFromUvmPkg)
 // Expected to fail until HLC is fixed -- see KNOWN FAILURE (illegal override
 // of rand_mode() accepted) in the file header.
 TEST_F(DisablingRandomVariablesWithRandMode5Test, RedefiningRandModeIsReportedOnItsDeclaration) {
-  EXPECT_NE(findEvent(EventType::CompCannotRedefineBuiltinMethod, "rand_mode"), nullptr)
+  EXPECT_NE(findEvent(EventType::CannotRedefineBuiltinMethod, "rand_mode"), nullptr)
       << "18.8: 'The rand_mode() method is built-in and cannot be overridden.'";
-  const std::vector<uint32_t> lines = getDiagnosticLines(EventType::CompCannotRedefineBuiltinMethod, false);
+  const std::vector<uint32_t> lines = getDiagnosticLines(EventType::CannotRedefineBuiltinMethod, false);
   ASSERT_FALSE(lines.empty()) << "the redefinition must be reported in this file";
   size_t onDeclaration = 0;
   for (const uint32_t line : lines) {
@@ -1153,7 +1153,7 @@ TEST_F(DisablingRandomVariablesWithRandMode5Test, RedefiningRandModeIsReportedOn
 }
 
 TEST_F(DisablingRandomVariablesWithRandMode5Test, RedefinitionDiagnosticIsAnError) {
-  EXPECT_TRUE(isErrorSeverity(EventType::CompCannotRedefineBuiltinMethod))
+  EXPECT_TRUE(isErrorSeverity(EventType::CannotRedefineBuiltinMethod))
       << "18.8: overriding rand_mode() is illegal, so it is an error, not a warning";
 }
 

@@ -141,9 +141,7 @@ namespace hlc {
 // The error types HLC uses for a name with no declaration. Which one reports
 // the loop index is a tool convention, so any of them, at error severity and
 // naming 'i', is accepted.
-constexpr uint32_t kUndeclaredNameErrors[] = {EventType::CompUndefinedVariable,
-                                                                EventType::ElabUndefVariable,
-                                                                EventType::CompFailedToBind};
+constexpr uint32_t kUndeclaredNameErrors[] = {EventType::UndefinedVariable, EventType::FailedToBind};
 
 class ParamElabTest : public Test {
  public:
@@ -396,11 +394,11 @@ TEST_F(ParamElabTest, UndeclaredLoopIndexIsAnError) {
 }
 
 TEST_F(ParamElabTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 15, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 15, 9), nullptr)
       << "Sec 27.4: a loop generate index must be a declared genvar";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 15, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 15, 16), nullptr)
       << "Sec 27.4: a loop generate index must be a declared genvar";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 15, 31), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 15, 31), nullptr)
       << "Sec 27.4: a loop generate index must be a declared genvar";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "G1", 16, 7), nullptr)
       << "Sec 23.3.2: an instantiated module must have a definition";

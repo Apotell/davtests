@@ -60,7 +60,7 @@
 //   - the interface's and the module's own "blk" generate block (from
 //     "if (1) begin : blk ... end", an unconditional generate-if) are each
 //     modeled as a named GenScopeArray
-//   - none of the 8 hierarchical function calls produce a CompFailedToBind
+//   - none of the 8 hierarchical function calls produce a FailedToBind
 //     diagnostic for "f"
 
 #include <hlc/Common/ISession.h>

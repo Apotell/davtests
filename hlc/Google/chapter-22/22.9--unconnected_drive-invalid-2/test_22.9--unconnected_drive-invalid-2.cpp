@@ -60,15 +60,15 @@
 //   unwanted errors leave HLC's elaboration-category diagnostics out.
 //
 // Every assertion follows from the LRM, except NoCascadeErrorsAfterLine17,
-// which is labelled as HLC error recovery. PpIllegalDirectiveInDesignElement
-// is HLC's code for the 22.9 placement rule, and PaUnconnectedDriveValue its
+// which is labelled as HLC error recovery. IllegalDirectiveInDesignElement
+// is HLC's code for the 22.9 placement rule, and UnconnectedDriveValue its
 // code for the rule that the directive takes pull1 or pull0.
 //
 // WHAT IS CHECKED (one fact per test)
 //
 //   ReportsAnErrorOnLine17            at least one fatal, syntax or error
 //                                     diagnostic on line 17
-//   ReportsTheIllegalArgumentPull2    PaUnconnectedDriveValue for pull2, on
+//   ReportsTheIllegalArgumentPull2    UnconnectedDriveValue for pull2, on
 //                                     line 17
 //   NoErrorsOnTheLegalLines1To16      LRM: no such diagnostic (outside
 //                                     elaboration) on lines 1-16
@@ -286,7 +286,7 @@ TEST_F(UnconnectedDriveInvalid2Test, ReportsAnErrorOnLine17) {
 // 22.9 (p.718): "The directive `unconnected_drive takes one of two arguments - pull1 or pull0." HLC reports the
 // illegal argument pull2 on line 17.
 TEST_F(UnconnectedDriveInvalid2Test, ReportsTheIllegalArgumentPull2) {
-  const Event *const event = findEvent(EventType::PaUnconnectedDriveValue, "pull2");
+  const Event *const event = findEvent(EventType::UnconnectedDriveValue, "pull2");
   ASSERT_NE(event, nullptr) << describeAllEvents();
   EXPECT_EQ(lineOf(*event), kIllegalLine);
 }

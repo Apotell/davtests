@@ -219,7 +219,7 @@ TEST_F(AllPackageSignalTest, FirstFunctionResolvesPkgBParameterAcrossPackages) {
 
 // HLC notes each package it compiles.
 TEST_F(AllPackageSignalTest, ReportsCompileProgress) {
-  EXPECT_NE(findEvent(EventType::CompCompilePackage, "pkg_b", 16, 1), nullptr);
+  EXPECT_NE(findEvent(EventType::CompilePackage, "pkg_b", 16, 1), nullptr);
 }
 
 }  // namespace hlc

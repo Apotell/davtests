@@ -61,14 +61,14 @@
 // no class some_class, and the .hlc compiles no other source. Each such
 // name resolves to no data type, which is an error:
 //   - line 7, member type bool: HLC's diagnostic for a type name that
-//     resolves to no type is UnsupportedTypespec ("Unknown or undefined type", DL2510).
+//     resolves to no type is UnsupportedTypespec ("Unknown or undefined type").
 //   - line 9, 'virtual blah_if': a virtual interface shall name an
 //     interface (25.9); HLC's dedicated diagnostic is
-//     CompUndefinedInterface ("Undefined interface"); UnsupportedTypespec
+//     UndefinedInterface ("Undefined interface"); UnsupportedTypespec
 //     is also accepted.
 //   - line 10, 'some_class#(3, 2, 1)': a specialization shall name a
 //     parameterized class (8.25); HLC's dedicated diagnostic is
-//     CompUndefinedClass ("Undefined class"); UnsupportedTypespec is also
+//     UndefinedClass ("Undefined class"); UnsupportedTypespec is also
 //     accepted.
 // The syntax of every line is legal, so there is no syntax error. The enum
 // typedef of line 8 is fully legal.
@@ -381,14 +381,14 @@ TEST_F(IfaceClassTest7Test, BoolIsReportedUndefined) {
 // Line 9: 'virtual blah_if' shall name an interface (25.9); blah_if is
 // declared nowhere: an error.
 TEST_F(IfaceClassTest7Test, BlahIfIsReportedUndefined) {
-  EXPECT_TRUE(reportsAnyOf({EventType::CompUndefinedInterface, EventType::UnsupportedTypespec}, "blah_if", 9))
+  EXPECT_TRUE(reportsAnyOf({EventType::UndefinedInterface, EventType::UnsupportedTypespec}, "blah_if", 9))
       << "blah_if (line 9) names no interface;" << describeReportedErrors();
 }
 
 // Line 10: 'some_class#(3, 2, 1)' shall name a parameterized class (8.25);
 // some_class is declared nowhere: an error.
 TEST_F(IfaceClassTest7Test, SomeClassIsReportedUndefined) {
-  EXPECT_TRUE(reportsAnyOf({EventType::CompUndefinedClass, EventType::UnsupportedTypespec}, "some_class", 10))
+  EXPECT_TRUE(reportsAnyOf({EventType::UndefinedClass, EventType::UnsupportedTypespec}, "some_class", 10))
       << "some_class (line 10) names no class;" << describeReportedErrors();
 }
 
@@ -587,7 +587,7 @@ TEST_F(IfaceClassTest7Test, NoTopLevelInstances) {
 }
 TEST_F(IfaceClassTest7Test, UndeclaredTypesAreReported) {
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "bool", 7, 25), nullptr) << "Sec 6.18/25.9: bool, blah_if and some_class are never declared";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "blah_if", 9, 17), nullptr) << "Sec 6.18/25.9: bool, blah_if and some_class are never declared";
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, "blah_if", 9, 17), nullptr) << "Sec 6.18/25.9: bool, blah_if and some_class are never declared";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_class", 10, 9), nullptr) << "Sec 6.18/25.9: bool, blah_if and some_class are never declared";
 }
 

@@ -219,7 +219,7 @@ bool isErrorClass(const Event &event) {
 // error-class diagnostic of any category, elaboration included, other than
 // the one for a design without a top-level module (23.3.1).
 bool isRequiredErrorCandidate(const Event &event) {
-  return isErrorClass(event) && (event.getType() != EventType::ElabNoTopLevelModule);
+  return isErrorClass(event) && (event.getType() != EventType::NoTopLevelModule);
 }
 
 // True when 'event' is an error-class diagnostic outside HLC's elaboration
@@ -324,7 +324,7 @@ TEST_F(ClassTest23Test, ReportsAnErrorForTheUndeclaredInterfaceClass) {
 // IEEE 1800-2023 8.26 (p.211): "An interface class shall be declared before it is implemented or
 // extended."
 TEST_F(ClassTest23Test, ReportsTheUndefinedBaseClass) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, "Bar", 6, 22), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, "Bar", 6, 22), nullptr);
 }
 
 // LRM: lines 1-5 are one block comment (5.4). An error on any of them would

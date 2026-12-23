@@ -154,7 +154,7 @@ TEST_F(VariableOrdering1Test, CompilerRejectsRandcVariableInSolveBefore) {
 
 // Check 1 (specific): the illegal-constraint diagnostic is on c2's solve...before item (line 23).
 TEST_F(VariableOrdering1Test, IllegalConstraintErrorOnSolveBeforeConstraintC2) {
-  EXPECT_NE(findEvent(EventType::CompIllegalConstraint, "c2", 23), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "c2", 23), nullptr)
       << "expected an illegal-constraint error for constraint 'c2' ('solve b1 before b2' with randc b2, line 23) "
          "(IEEE 1800-2023 Sec 18.5.9)";
 }

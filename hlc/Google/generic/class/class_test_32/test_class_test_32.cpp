@@ -88,7 +88,7 @@
 //
 // The file has no module, and "A design shall contain at least one top-level
 //   module" (23.3.1). An elaborating run may report that, so that diagnostic
-//   (HLC's ElabNoTopLevelModule) never counts as the required error, and
+//   (HLC's NoTopLevelModule) never counts as the required error, and
 //   the checks for unwanted errors leave HLC's elaboration-category
 //   diagnostics out.
 //
@@ -237,7 +237,7 @@ bool isErrorClass(const Event &event) {
 // error-class diagnostic of any category, elaboration included, other than
 // the one for a design without a top-level module (23.3.1).
 bool isRequiredErrorCandidate(const Event &event) {
-  return isErrorClass(event) && (event.getType() != EventType::ElabNoTopLevelModule);
+  return isErrorClass(event) && (event.getType() != EventType::NoTopLevelModule);
 }
 
 // True when 'event' is an error-class diagnostic outside HLC's elaboration

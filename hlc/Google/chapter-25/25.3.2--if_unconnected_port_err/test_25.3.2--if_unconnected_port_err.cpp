@@ -42,7 +42,7 @@ class IfUnconnectedPortErrTest : public Test {
 
 TEST_F(IfUnconnectedPortErrTest, ReportsMissingConnectionForB) {
   // Line 32: "sink u_sink();" with no connection for port b.
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "b", 32), nullptr) << "sink u_sink();";
+  EXPECT_NE(findEvent(EventType::MissingArgument, "b", 32), nullptr) << "sink u_sink();";
 }
 
 TEST_F(IfUnconnectedPortErrTest, ReportsExactlyOneError) {

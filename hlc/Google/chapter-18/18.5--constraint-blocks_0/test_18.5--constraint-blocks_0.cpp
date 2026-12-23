@@ -48,7 +48,7 @@
 // KNOWN FAILURE: on HLC 577, 2 of the tests fail:
 //   - CIsPlainEnabledConstraint: c has vpiIsConstraintEnabled false,
 //     although Sec 18.9 says all constraints are initially active.
-//   - CompilerReportsZeroErrors: HLC reports 1 error, [ERR:DL2516] at
+//   - CompilerReportsZeroErrors: HLC reports 1 error, IllegalPropertyValue at
 //     line 18 ("constraint c { b == 0; }"): "'vpiConstraintItem' property
 //     value has invalid objects" -- the HLDB checker rejects the plain
 //     expression "b == 0" as a constraint item.

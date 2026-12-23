@@ -64,39 +64,39 @@ TEST_F(EnumAssignContextsErrTest, CompilerReportsAnError) {
 
 // Sec 13.4.1: "return A;" in the e2_t function f2.
 TEST_F(EnumAssignContextsErrTest, ReturnValueOfAnotherEnum) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "f2", 31, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "f2", 31, 12), nullptr)
       << "6.19.4: the e1_t literal A returned from the e2_t function f2 needs a cast";
 }
 
 // Sec 6.8: "e2_t init_bad = A;".
 TEST_F(EnumAssignContextsErrTest, VariableInitializerOfAnotherEnum) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "init_bad"), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "init_bad"), nullptr)
       << "6.19.4: the e1_t literal A initializing the e2_t variable init_bad needs a cast";
 }
 
 // Sec 6.20.2: "localparam e2_t P_BAD = B;".
 TEST_F(EnumAssignContextsErrTest, ParameterValueOfAnotherEnum) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "P_BAD"), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "P_BAD"), nullptr)
       << "6.19.4: the e1_t literal B as the value of the e2_t parameter P_BAD needs a cast";
 }
 
 // Sec 10.3: "assign w_bad = a;".
 TEST_F(EnumAssignContextsErrTest, ContinuousAssignmentOfAnotherEnum) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "w_bad", 53, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "w_bad", 53, 10), nullptr)
       << "6.19.4: the e1_t variable a continuously assigned to the e2_t variable w_bad needs a cast";
 }
 
 // Sec 23.3.3: "sub u_bad (.i(A), .o(o_bad));" -- i is an e2_t input, o an e1_t output.
 TEST_F(EnumAssignContextsErrTest, PortConnectionsOfAnotherEnum) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "i", 55, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "i", 55, 17), nullptr)
       << "6.19.4: the e1_t literal A connected to the e2_t input port i needs a cast";
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "o", 55, 24), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "o", 55, 24), nullptr)
       << "6.19.4: the e1_t output port o connected to the e2_t variable o_bad needs a cast";
 }
 
 // Sec 11.4.11: "v = c ? C : A;".
 TEST_F(EnumAssignContextsErrTest, ConditionalBranchOfAnotherEnum) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "v", 63, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "v", 63, 5), nullptr)
       << "6.19.4: the branch A of the conditional operator is of e1_t";
   const hldb::Module *const m = hldb::findByDefName<hldb::Module>("m", m_design->getAllModules());
   ASSERT_NE(m, nullptr) << "module m";
@@ -123,32 +123,32 @@ TEST_F(EnumAssignContextsErrTest, ConditionalBranchOfAnotherEnum) {
 
 // Sec 13.4.1: "v = f1();" -- f1 returns e1_t.
 TEST_F(EnumAssignContextsErrTest, FunctionCallReturningAnotherEnum) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "v", 65, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "v", 65, 5), nullptr)
       << "6.19.4: the call of f1, of the e1_t return type, assigned to the e2_t variable v needs a cast";
 }
 
 // Sec 7.4: "v = a_arr[0];" -- an element of an e1_t array.
 TEST_F(EnumAssignContextsErrTest, ArrayElementOfAnotherEnum) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "v", 67, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "v", 67, 5), nullptr)
       << "6.19.4: an element of the e1_t array a_arr assigned to the e2_t variable v needs a cast";
 }
 
 // Sec 7.2: "s.f = A;" -- f is an e2_t member of the struct s.
 TEST_F(EnumAssignContextsErrTest, StructMemberTargetOfAnotherEnum) {
-  EXPECT_FALSE(findEvents(EventType::CompIncompatibleTypes, 69, 5).empty())
+  EXPECT_FALSE(findEvents(EventType::IncompatibleTypes, 69, 5).empty())
       << "6.19.4: the e1_t literal A assigned to the e2_t member s.f needs a cast";
 }
 
 // Sec 13.5: "t(A, v);" and "t(C, r);" -- x is an e2_t input, y an e2_t output, r an e1_t variable.
 TEST_F(EnumAssignContextsErrTest, ArgumentsOfAnotherEnum) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "x", 70, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "x", 70, 7), nullptr)
       << "6.19.4: the e1_t literal A passed to the e2_t input x needs a cast";
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "y", 71, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "y", 71, 10), nullptr)
       << "6.19.4: the e2_t output y copied to the e1_t variable r needs a cast";
 }
 
-TEST_F(EnumAssignContextsErrTest, ReportsCompIncompatibleTypes) {
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, std::string_view("s.f"), 69, 5), nullptr)
+TEST_F(EnumAssignContextsErrTest, ReportsIncompatibleTypes) {
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, std::string_view("s.f"), 69, 5), nullptr)
       << "s.f at 6.19.4--enum_assign_contexts_err.sv:69";
 }
 

@@ -93,7 +93,7 @@
 //                                             diagnostic of any category
 //                                             except the 23.3.1 one and the
 //                                             missing body of set_port
-//   ReportsMissingImplementationOfSetPort     CompMissingImplementation for
+//   ReportsMissingImplementationOfSetPort     MissingImplementation for
 //                                             set_port on line 7 (skipped:
 //                                             reported at elaboration)
 //   ReportsNoMisreadingDiagnostics            no syntax, keyword, identifier
@@ -283,8 +283,8 @@ bool isUnexpectedError(const Event &event) {
   const EventSeverity severity = eventDefinition->m_severity;
   const bool isErrorClass =
       (severity == EventSeverity::Fatal) || (severity == EventSeverity::Syntax) || (severity == EventSeverity::Error);
-  return isErrorClass && (event.getType() != EventType::ElabNoTopLevelModule) &&
-         (event.getType() != EventType::CompMissingImplementation);
+  return isErrorClass && (event.getType() != EventType::NoTopLevelModule) &&
+         (event.getType() != EventType::MissingImplementation);
 }
 
 // One event as hldb::renderEvent() prints it, one line per output line, so that a
@@ -359,8 +359,8 @@ TEST_F(ClassTest35Test, CompilesWithoutErrors) { EXPECT_EQ(allEvents(), ""); }
 // declaration the compile never gives, so set_port has no body anywhere.
 TEST_F(ClassTest35Test, ReportsMissingImplementationOfSetPort) {
   GTEST_SKIP() << "Elaboration pending: 8.24 states no compile-time error for a missing body; HLC keeps the check "
-                  "but does not report CompMissingImplementation until elaboration exists";
-  EXPECT_NE(findEvent(EventType::CompMissingImplementation, "set_port", kPrototypeLine), nullptr);
+                  "but does not report MissingImplementation until elaboration exists";
+  EXPECT_NE(findEvent(EventType::MissingImplementation, "set_port", kPrototypeLine), nullptr);
 }
 
 // Removed test: ReportsNoMisreadingDiagnostics. It only asserted that
@@ -372,9 +372,9 @@ TEST_F(ClassTest35Test, ReportsMissingImplementationOfSetPort) {
 // The class is declared once, extends nothing, and endclass has no label, so
 // none of these diagnostics applies, at any severity.
 TEST_F(ClassTest35Test, ReportsNoClassDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedClass), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUndefinedBaseClass), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompUnmatchedLabel), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedClass), nullptr);
+  EXPECT_EQ(findEvent(EventType::UndefinedBaseClass), nullptr);
+  EXPECT_EQ(findEvent(EventType::UnmatchedLabel), nullptr);
 }
 
 // The class is the only design unit, declared once, and nothing is
@@ -382,9 +382,8 @@ TEST_F(ClassTest35Test, ReportsNoClassDiagnostics) {
 // 23.3.1 diagnostic for a design without a top-level module is legitimate
 // here and is not checked.
 TEST_F(ClassTest35Test, ReportsNoDesignUnitDiagnostics) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedDesignUnit), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabMultiplyDefinedModule), nullptr);
-  EXPECT_EQ(findEvent(EventType::ElabNoModuleDefinition), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedDesignUnit), nullptr);
+  EXPECT_EQ(findEvent(EventType::NoModuleDefinition), nullptr);
 }
 
 // ---------------------------------------------------------------------------

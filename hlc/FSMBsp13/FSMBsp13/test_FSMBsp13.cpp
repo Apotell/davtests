@@ -620,7 +620,7 @@ TEST_F(FSMBsp13Test, DumpBlockCallsSystemTasks) {
 }
 
 TEST_F(FSMBsp13Test, UnresolvedNamesAreReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "vtDumpvars", 121, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "vtDumpvars", 121, 3), nullptr)
       << "no such system task is defined by the standard or registered (IEEE 1800-2023 20.1)";
 }
 

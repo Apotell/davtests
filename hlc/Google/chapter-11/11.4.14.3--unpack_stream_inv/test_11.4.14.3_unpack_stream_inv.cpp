@@ -179,7 +179,7 @@ TEST_F(UnpackStreamInvTest, CompilerShouldRejectOversizedStreamUnpackButDoesNot)
                   "exceeds a fixed-size destination's width (32 bits, 'int d'), matching this "
                   "file's own :should_fail_because: tag. Not implemented yet.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompBitstreamSizeMismatch), nullptr)
+  EXPECT_NE(findEvent(EventType::BitstreamSizeMismatch), nullptr)
       << "IEEE 1800-2023 11.4.14.3: the stream is 96 bits wide and the target 'd' is a 32-bit "
          "int, and unpacking shall be an error when the source is wider than the target.";
 }
@@ -188,7 +188,7 @@ TEST_F(UnpackStreamInvTest, CompilerShouldRejectOversizedStreamUnpackButDoesNot)
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(UnpackStreamInvTest, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "d", 24, 6), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "d", 24, 6), nullptr);
 }
 
 }  // namespace hlc

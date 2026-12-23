@@ -32,15 +32,15 @@ class IllegalBlockLabelTest : public Test {
 };
 
 TEST_F(IllegalBlockLabelTest, ReportsSameLabelAndName) {
-  EXPECT_NE(findEvent(EventType::CompIllegalBlockLabel, "lbl", 20, 24), nullptr) << "lbl: begin : lbl";
+  EXPECT_NE(findEvent(EventType::IllegalBlockLabel, "lbl", 20, 24), nullptr) << "lbl: begin : lbl";
 }
 
 TEST_F(IllegalBlockLabelTest, ReportsDifferentLabelAndName) {
-  EXPECT_NE(findEvent(EventType::CompIllegalBlockLabel, "other", 22, 25), nullptr) << "lbl2: begin : other";
+  EXPECT_NE(findEvent(EventType::IllegalBlockLabel, "other", 22, 25), nullptr) << "lbl2: begin : other";
 }
 
 TEST_F(IllegalBlockLabelTest, ReportsForkLabelAndName) {
-  EXPECT_NE(findEvent(EventType::CompIllegalBlockLabel, "fk", 28, 24), nullptr) << "lbl4: fork : fk";
+  EXPECT_NE(findEvent(EventType::IllegalBlockLabel, "fk", 28, 24), nullptr) << "lbl4: fork : fk";
 }
 
 }  // namespace hlc

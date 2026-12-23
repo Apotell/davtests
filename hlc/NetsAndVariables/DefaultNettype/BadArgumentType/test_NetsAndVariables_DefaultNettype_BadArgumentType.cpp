@@ -38,7 +38,7 @@ class BadArgumentTypeTest : public Test {
 
 TEST_F(BadArgumentTypeTest, BadArgumentTypeIsRejected) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 22, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 22, 17), nullptr)
       << "`default_nettype logic is illegal: the directive requires a net type keyword or 'none', not a "
          "data type.";
 }

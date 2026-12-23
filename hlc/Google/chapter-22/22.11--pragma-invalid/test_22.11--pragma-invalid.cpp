@@ -63,9 +63,9 @@
 //   diagnostic cannot stand in for the error that line 17 requires.
 //
 // Every assertion follows from the LRM, except NoCascadeErrors, which is
-// labelled as HLC error recovery. PpIllegalDirectiveInDesignElement is
+// labelled as HLC error recovery. IllegalDirectiveInDesignElement is
 // HLC's code for a directive placed inside a design element, and
-// PpIllegalProtectPragma its code for a protect pragma it rejects.
+// IllegalProtectPragma its code for a protect pragma it rejects.
 //
 // WHAT IS CHECKED (one fact per test)
 //

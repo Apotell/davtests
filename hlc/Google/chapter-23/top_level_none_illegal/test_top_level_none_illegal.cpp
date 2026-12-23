@@ -36,7 +36,7 @@
 //
 // WHAT IS CHECKED (one fact per test, in source order)
 //
-//   NoTopLevelModuleIsReported             ElabNoTopLevelModule -- HLC's
+//   NoTopLevelModuleIsReported             NoTopLevelModule -- HLC's
 //                                          event for this rule
 //   DesignWithoutTopLevelModuleIsAnError   that event is an error (fatal,
 //                                          syntax or error severity)
@@ -107,13 +107,13 @@ class TopLevelNoneIllegalTest : public Test {
 
 // "A design shall contain at least one top-level module." (23.3.1)
 TEST_F(TopLevelNoneIllegalTest, NoTopLevelModuleIsReported) {
-  EXPECT_NE(findEvent(EventType::ElabNoTopLevelModule), nullptr) << "errors reported:" << allEvents();
+  EXPECT_NE(findEvent(EventType::NoTopLevelModule), nullptr) << "errors reported:" << allEvents();
 }
 
 TEST_F(TopLevelNoneIllegalTest, DesignWithoutTopLevelModuleIsAnError) {
-  GTEST_SKIP() << "HLC reports the missing top-level module (ElabNoTopLevelModule) as a warning, not an error "
+  GTEST_SKIP() << "HLC reports the missing top-level module (NoTopLevelModule) as a warning, not an error "
                   "(IEEE 1800-2023 23.3.1: a design shall contain at least one top-level module)";
-  const Event *const event = findEvent(EventType::ElabNoTopLevelModule);
+  const Event *const event = findEvent(EventType::NoTopLevelModule);
   ASSERT_NE(event, nullptr);
   EXPECT_TRUE(isErrorClass(*event));
 }

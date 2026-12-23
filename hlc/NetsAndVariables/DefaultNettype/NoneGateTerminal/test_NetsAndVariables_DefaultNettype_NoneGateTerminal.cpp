@@ -39,7 +39,7 @@ class NoneGateTerminalTest : public Test {
 
 TEST_F(NoneGateTerminalTest, UndeclaredGateTerminalNetIsRejected) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "undeclared_gate_net"), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "undeclared_gate_net"), nullptr)
       << "IEEE 1800-2023 22.8 with 6.10: under default_nettype none no implicit net is "
          "created, so the gate terminal never resolves.";
 }

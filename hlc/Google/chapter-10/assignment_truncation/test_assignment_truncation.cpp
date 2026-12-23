@@ -44,16 +44,16 @@ class AssignmentTruncationTest : public Test {
 };
 
 TEST_F(AssignmentTruncationTest, DeclarationInitializer) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentTruncation, "z", 22, 19), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentTruncation, "z", 22, 19), nullptr);
 }
 
 TEST_F(AssignmentTruncationTest, ContinuousAssignment) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentTruncation, "w", 23, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentTruncation, "w", 23, 14), nullptr);
 }
 
 TEST_F(AssignmentTruncationTest, ProceduralAssignments) {
-  EXPECT_NE(findEvent(EventType::CompAssignmentTruncation, "x", 25, 9), nullptr);
-  EXPECT_NE(findEvent(EventType::CompAssignmentTruncation, "y", 29, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentTruncation, "x", 25, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentTruncation, "y", 29, 9), nullptr);
 }
 
 TEST_F(AssignmentTruncationTest, TargetIsFourBitsWide) {

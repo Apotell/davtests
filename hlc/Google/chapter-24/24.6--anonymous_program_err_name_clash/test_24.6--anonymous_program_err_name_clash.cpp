@@ -55,7 +55,7 @@ class AnonymousProgramErrNameClashTest : public Test {
 
 // The redeclaration is reported on the second function value (line 30).
 TEST_F(AnonymousProgramErrNameClashTest, SecondValueIsARedeclaration) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTaskFunc, "value", 30, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "value", 30, 3), nullptr)
       << "line 30: value is already declared in package pkg by the anonymous program";
 }
 

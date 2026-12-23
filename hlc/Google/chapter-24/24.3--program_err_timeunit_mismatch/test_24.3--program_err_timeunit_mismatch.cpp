@@ -45,7 +45,7 @@ class ProgramErrTimeunitMismatchTest : public Test {
 
 TEST_F(ProgramErrTimeunitMismatchTest, ReportsMismatchedTimeunit) {
   // line 27: timeunit 10ns;
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, std::string_view("test"), 27, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, std::string_view("test"), 27, 3), nullptr)
       << "timeunit 10ns does not match the earlier timeunit 1ns";
 }
 

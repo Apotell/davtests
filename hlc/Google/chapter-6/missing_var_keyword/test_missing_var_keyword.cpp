@@ -32,11 +32,11 @@ class MissingVarKeywordTest : public Test {
 };
 
 TEST_F(MissingVarKeywordTest, ReportsModuleItem) {
-  EXPECT_NE(findEvent(EventType::CompMissingVarKeyword, "b", 21, 3), nullptr) << "type(a) b without var";
+  EXPECT_NE(findEvent(EventType::MissingVarKeyword, "b", 21, 3), nullptr) << "type(a) b without var";
 }
 
 TEST_F(MissingVarKeywordTest, ReportsBlockItem) {
-  EXPECT_NE(findEvent(EventType::CompMissingVarKeyword, "e", 25, 5), nullptr) << "type(a) e without var";
+  EXPECT_NE(findEvent(EventType::MissingVarKeyword, "e", 25, 5), nullptr) << "type(a) e without var";
 }
 
 }  // namespace hlc

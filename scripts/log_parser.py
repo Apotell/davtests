@@ -89,25 +89,21 @@ class LogEvent:
     return self.m_lines[1:]
 
 
-def load_event_specs(events_filepaths) -> dict:
-  """Reads the event tables (share/hldb/events.json, share/hlc/events.json, or a combined one)
-  into {code number: EventSpec}."""
+def load_event_specs(events_filepath) -> dict:
+  """Reads the event table (share/hldb/events.json) into {code number: EventSpec}."""
+  data = json.loads(Path(events_filepath).read_text(encoding='utf-8'))
+  prefixes = {category['name']: category['prefix'] for category in data.get('categories', [])}
   specs = {}
-  categories = {}
-  for events_filepath in events_filepaths:
-    data = json.loads(Path(events_filepath).read_text(encoding='utf-8'))
-    for category in data.get('categories', []):
-      categories[category['name']] = category['prefix']
-    for event in data['events']:
-      number = int(event['code'])
-      specs[number] = EventSpec(
-        m_number=number,
-        m_name=event['name'],
-        m_severity=_severity_tags.get(event['severity'], ''),
-        m_prefix=categories.get(event['category'], ''),
-        m_line_count=max(1, len(event.get('message') or [])),
-        m_contexts=frozenset(name for name in event.get('context', _note_texts) if name in _note_texts),
-      )
+  for event in data['events']:
+    number = int(event['code'])
+    specs[number] = EventSpec(
+      m_number=number,
+      m_name=event['name'],
+      m_severity=_severity_tags.get(event['severity'], ''),
+      m_prefix=prefixes.get(event['category'], ''),
+      m_line_count=max(1, len(event.get('message') or [])),
+      m_contexts=frozenset(name for name in event.get('context', _note_texts) if name in _note_texts),
+    )
   return specs
 
 

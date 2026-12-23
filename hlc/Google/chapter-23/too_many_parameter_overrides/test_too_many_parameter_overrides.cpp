@@ -84,7 +84,7 @@ TEST_F(TooManyParameterOverridesTest, S1AssignsTenToA) {
 
 // The 20 of "sub #(10, 20) s1()" has no parameter to go to.
 TEST_F(TooManyParameterOverridesTest, S1TwentyIsReported) {
-  EXPECT_NE(findEvent(EventType::CompTooManyParameterOverrides, "sub", 35, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::TooManyParameterOverrides, "sub", 35, 13), nullptr);
 }
 
 // "sub #(10) s2()" is legal and carries its own override only: it does not take on the extra override
@@ -101,12 +101,12 @@ TEST_F(TooManyParameterOverridesTest, S2CarriesOnlyItsOwnOverride) {
 
 // "sub #(10, 20) s3()" writes the same overrides as s1, and its 20 is in error just the same.
 TEST_F(TooManyParameterOverridesTest, S3TwentyIsReported) {
-  EXPECT_NE(findEvent(EventType::CompTooManyParameterOverrides, "sub", 39, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::TooManyParameterOverrides, "sub", 39, 13), nullptr);
 }
 
 // Module noparam has no parameter: the 5 of "noparam #(5) n1()" has none to go to.
 TEST_F(TooManyParameterOverridesTest, NoparamFiveIsReported) {
-  EXPECT_NE(findEvent(EventType::CompTooManyParameterOverrides, "noparam", 37, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::TooManyParameterOverrides, "noparam", 37, 13), nullptr);
 }
 
 // Class C has one parameter, T: "C #(int, byte) c" assigns int to T, and byte has no parameter to go to.
@@ -127,7 +127,7 @@ TEST_F(TooManyParameterOverridesTest, ClassIntGoesToT) {
 }
 
 TEST_F(TooManyParameterOverridesTest, ClassByteIsReported) {
-  EXPECT_NE(findEvent(EventType::CompTooManyParameterOverrides, "C", 38, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::TooManyParameterOverrides, "C", 38, 12), nullptr);
 }
 
 }  // namespace hlc

@@ -45,7 +45,7 @@ class ProgramErrInterfaceDeclarationTest : public Test {
 
 TEST_F(ProgramErrInterfaceDeclarationTest, ReportsSyntaxErrorOnInterfaceDeclaration) {
   // line 25: interface nested_if;
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 12), nullptr) << "syntax error at line 25";
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 12), nullptr) << "syntax error at line 25";
 }
 
 }  // namespace hlc

@@ -20,7 +20,7 @@
 // What to check: port declarations in a module whose list of ports is empty.
 // Checked:
 //   - 'module my_opt_reduce_or();' declares an empty list of ports, so the declarations of A (line 7) and Y (line
-//     8) name no port of the list, which is an error (23.2.2.1): CompPortDeclarationNotInPortList, at each name
+//     8) name no port of the list, which is an error (23.2.2.1): PortDeclarationNotInPortList, at each name
 //   - (* techmap_celltype = "$reduce_or" *) belongs to the module (5.12); its value is a string
 //   - The five parameters and their defaults (6.20.2)
 //   - The functions count_nonconst_bits (returning integer) and has_const_one (13.4)
@@ -105,10 +105,10 @@ class YosysConstmskTestmapVTest : public Test {
 };
 
 // 23.2.2.1: lines 7-8, a port declaration shall name a port of the list of ports, and the list is empty.
-TEST_F(YosysConstmskTestmapVTest, ReportsCompPortDeclarationNotInPortList) {
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("A"), 7, 25), nullptr)
+TEST_F(YosysConstmskTestmapVTest, ReportsPortDeclarationNotInPortList) {
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("A"), 7, 25), nullptr)
       << "23.2.2.1: A (line 7) is not in the list of ports";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("Y"), 8, 30), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("Y"), 8, 30), nullptr)
       << "23.2.2.1: Y (line 8) is not in the list of ports";
 }
 

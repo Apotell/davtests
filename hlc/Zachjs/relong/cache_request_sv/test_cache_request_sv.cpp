@@ -98,7 +98,7 @@ class CacheRequestSvTest : public Test {
 TEST_F(CacheRequestSvTest, CompilesWithoutErrors) {
   GTEST_SKIP() << "Known HLC defect, false positive: HLC reports the error UnsupportedTypespec for BadTypeLayout "
                   "(line 42), instantiated in the generate block whose condition is false; only the selected generate "
-                  "block is instantiated into the model (Sec 27.2, Sec 27.5). HLC also warns CompFailedToBind for the "
+                  "block is instantiated into the model (Sec 27.2, Sec 27.5). HLC also warns FailedToBind for the "
                   "member keys of the assignment pattern at lines 48-55, which name struct members (Sec 10.9.2)";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);

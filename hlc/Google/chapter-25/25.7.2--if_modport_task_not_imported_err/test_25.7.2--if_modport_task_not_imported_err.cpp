@@ -36,7 +36,7 @@ class IfModportTaskNotImportedErrTest : public Test {
 
 TEST_F(IfModportTaskNotImportedErrTest, ReportsTaskNotListedInModport) {
   // Line 34: "a.initiatorRead;" starts at column 5.
-  EXPECT_NE(findEvent(EventType::CompModportMemberNotListed, "initiatorRead", 34, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportMemberNotListed, "initiatorRead", 34, 5), nullptr);
 }
 
 TEST_F(IfModportTaskNotImportedErrTest, CompilerReportsAnError) {

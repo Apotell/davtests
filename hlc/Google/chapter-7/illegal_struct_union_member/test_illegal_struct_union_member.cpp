@@ -33,51 +33,51 @@ class IllegalStructUnionMemberTest : public Test {
 };
 
 TEST_F(IllegalStructUnionMemberTest, ReportsVoidInStruct) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "v", 23, 25), nullptr) << "void member of a struct";
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "v", 23, 25), nullptr) << "void member of a struct";
 }
 
 TEST_F(IllegalStructUnionMemberTest, ReportsVoidInUntaggedUnion) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "v", 24, 24), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "v", 24, 24), nullptr)
       << "void member of an untagged union";
 }
 
 TEST_F(IllegalStructUnionMemberTest, ReportsRealInPackedStruct) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "r", 26, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "r", 26, 32), nullptr)
       << "real member of a packed struct";
 }
 
 TEST_F(IllegalStructUnionMemberTest, ReportsUnpackedStructInPackedStruct) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "u", 27, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "u", 27, 32), nullptr)
       << "unpacked struct member of a packed struct";
 }
 
 TEST_F(IllegalStructUnionMemberTest, ReportsRealThroughTypedef) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "r", 28, 34), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "r", 28, 34), nullptr)
       << "real_t is a real";
 }
 
 TEST_F(IllegalStructUnionMemberTest, ReportsShortrealInPackedUnion) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "r", 29, 36), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "r", 29, 36), nullptr)
       << "shortreal member of a packed union";
 }
 
 TEST_F(IllegalStructUnionMemberTest, ReportsRealInPackedTaggedUnion) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "r", 30, 38), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "r", 30, 38), nullptr)
       << "real member of a packed tagged union";
 }
 
 TEST_F(IllegalStructUnionMemberTest, ReportsQueueInUntaggedUnion) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "q", 31, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "q", 31, 23), nullptr)
       << "queue member of an untagged union";
 }
 
 TEST_F(IllegalStructUnionMemberTest, ReportsChandleInUntaggedUnion) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "h", 32, 27), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "h", 32, 27), nullptr)
       << "chandle member of an untagged union";
 }
 
 TEST_F(IllegalStructUnionMemberTest, ReportsStringInUntaggedUnion) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionMember, "s", 33, 26), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionMember, "s", 33, 26), nullptr)
       << "string member of an untagged union";
 }
 

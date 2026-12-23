@@ -224,17 +224,17 @@ TEST_F(LogicCastTest, GtRightIsNrHartsMinusOne) {
 // ---------------------------------------------------------------------------
 
 TEST_F(LogicCastTest, UndeclaredDmstatusIsReported) {
-  EXPECT_NE(findEvent(EventType::CompFailedToBind, "dmstatus", 3, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::FailedToBind, "dmstatus", 3, 3), nullptr)
       << "'dmstatus' is not declared (Sec 6.10)";
 }
 
 TEST_F(LogicCastTest, UndeclaredHartselOIsReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "hartsel_o", 3, 40), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "hartsel_o", 3, 40), nullptr)
       << "'hartsel_o' is not declared (Sec 6.10)";
 }
 
 TEST_F(LogicCastTest, UndeclaredNrHartsIsReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "NrHarts", 3, 54), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "NrHarts", 3, 54), nullptr)
       << "'NrHarts' is not declared (Sec 6.10)";
 }
 

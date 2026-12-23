@@ -23,7 +23,7 @@
 //   endmodule
 //
 // "If a label is specified after the end keyword, it shall match the name of the block" (Sec 9.3.4):
-// - CompUnmatchedLabel for label1 at line 3, with the closing label at line 4.
+// - UnmatchedLabel for label1 at line 3, with the closing label at line 4.
 //
 // Source: tests/Yosys/errors/syntax_err06.v
 
@@ -51,10 +51,10 @@ class YosysSyntaxErr06VTest : public Test {
   static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("a", m_design->getAllModules()); }
 };
 
-TEST_F(YosysSyntaxErr06VTest, ReportsCompUnmatchedLabel) {
+TEST_F(YosysSyntaxErr06VTest, ReportsUnmatchedLabel) {
   // line 3: begin : label1
   // line 4: end: label2
-  const Event *const event = findEvent(EventType::CompUnmatchedLabel, std::string_view("label1"), 3, 9);
+  const Event *const event = findEvent(EventType::UnmatchedLabel, std::string_view("label1"), 3, 9);
   ASSERT_NE(event, nullptr) << "label1 at line 3";
   ASSERT_GE(event->getArguments().size(), 2u);
   EXPECT_EQ(event->getArguments()[1].m_line, 4u) << "the closing label is at line 4";

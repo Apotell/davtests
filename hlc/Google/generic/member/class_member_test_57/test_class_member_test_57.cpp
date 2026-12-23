@@ -26,7 +26,7 @@
 //   endclass
 //
 // The source declares no base class bar, so it shall be rejected:
-// - CompUndefinedBaseClass: the class named by extends shall be declared (Sec 8.13).
+// - UndefinedBaseClass: the class named by extends shall be declared (Sec 8.13).
 // The names in the constraint could be inherited from bar, so they are not reported.
 //
 // Source: tests/Google/generic/member/class_member_test_57.sv
@@ -70,9 +70,9 @@ class ClassMemberTest57Test : public Test {
   }
 };
 
-TEST_F(ClassMemberTest57Test, ReportsCompUndefinedBaseClass) {
+TEST_F(ClassMemberTest57Test, ReportsUndefinedBaseClass) {
   // line 6: class foo_class extends bar;
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, std::string_view("bar"), 6, 25), nullptr) << "bar at line 6";
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, std::string_view("bar"), 6, 25), nullptr) << "bar at line 6";
 }
 
 TEST_F(ClassMemberTest57Test, ConstraintHasDistTwoIfsAndRelation) {

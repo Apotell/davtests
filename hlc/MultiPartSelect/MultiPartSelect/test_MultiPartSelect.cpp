@@ -40,7 +40,7 @@
 //     select on 'a'); the outer-most select is a PartSelect whose prefix is a
 //     BitSelect with index 1 on member 'a'.
 //   - name binding: 'xx' binds to the variable and 'a' binds to the struct
-//     member (no CompFailedToBind).
+//     member (no FailedToBind).
 //   - 6.5: the two assignments write disjoint bits of a packed aggregate
 //     ("Each bit in a packed type is also an independent element"), so no
 //     multiple-continuous-assignment diagnostic must be raised for 'xx'.

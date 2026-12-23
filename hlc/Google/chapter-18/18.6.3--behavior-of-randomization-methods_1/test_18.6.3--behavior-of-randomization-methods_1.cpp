@@ -166,7 +166,7 @@
 //       to env's constructor) and 'run_test();' (a TaskCall bound to
 //       uvm_pkg's run_test)
 //   Diagnostics
-//     - no CompUndefinedVariable for any variable or formal the file
+//     - no UndefinedVariable for any variable or formal the file
 //       references
 //     - no fatal, syntax or error diagnostic is reported in this file
 //     - the whole compilation is legal: zero fatal, syntax and error
@@ -195,18 +195,18 @@
 // KNOWN FAILURE (errors reported in this file), not a defect in this test:
 // NoErrorIsReportedInThisFile asserts no error points into this legal file
 // and is expected to fail. HLC reports:
-//   - IllegalPropertyValue (2038) twice at line 21, column 18 -- the
+//   - IllegalPropertyValue twice at line 21, column 18 -- the
 //     '{' of 'constraint c { b > 5; b < 12; }'. That constraint block is
 //     legal (18.5), and the model HLC builds for it is correct
 //     (ClassAHasOneConstraintBlockC and
 //     ConstraintCHasTwoItemsBGreaterThan5AndBLessThan12 pass). HLC bug;
 //     remains when uvm_pkg.sv is compiled.
-//   - CompMultiplyDefinedTypedef (5824) at line 24, column 1 -- 'class
+//   - MultiplyDefinedTypedef at line 24, column 1 -- 'class
 //     env extends uvm_env;'. env is declared exactly once
 //     (ClassEnvIsDeclaredOnceAsUserDefinedClass passes), so nothing is
 //     multiply defined (8.3, 6.18). HLC bug; remains when uvm_pkg.sv is
 //     compiled.
-//   - LN7705 "Null Actual" at lines 34, 51 and 62 (raise_objection,
+//   - NullActual at lines 34, 51 and 62 (raise_objection,
 //     drop_objection, run_test) -- a consequence of uvm_pkg not being
 //     compiled (see above).
 // NoFatalSyntaxOrErrorDiagnostics asserts zero errors overall, as legal

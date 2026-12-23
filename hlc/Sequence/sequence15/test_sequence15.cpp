@@ -37,7 +37,7 @@
 //
 // Compile-stage: 'seq15' in assert property(@(posedge clk) seq15) resolves
 // correctly to its SequenceDecl and the compile produces zero errors (the
-// EL0535 "implicit net" misresolution once documented here no longer
+// IllegalImplicitNet "implicit net" misresolution once documented here no longer
 // reproduces against the current compiler).
 //
 // Elaboration-stage checks (SKIPPED -- elaboration not yet implemented):

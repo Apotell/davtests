@@ -113,7 +113,7 @@ TEST_F(PkgAnonymousProgramTest, NoErrors) {
 // HLC warns on every program block that programs are discouraged in favor of UVM; the warning
 // names the program at its declaration.
 TEST_F(PkgAnonymousProgramTest, ProgramUsageWarning) {
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "tb", 31, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "tb", 31, 9), nullptr);
 }
 
 }  // namespace hlc

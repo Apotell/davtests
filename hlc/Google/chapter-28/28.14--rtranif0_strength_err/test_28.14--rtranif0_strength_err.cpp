@@ -37,7 +37,7 @@ class Rtranif0StrengthErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(Rtranif0StrengthErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 12), nullptr) << "at 'pull0'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 12), nullptr) << "at 'pull0'";
 }
 
 }  // namespace hlc

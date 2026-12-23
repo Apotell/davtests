@@ -32,7 +32,7 @@ class EscapeOutOfRangeTest : public Test {
 };
 
 TEST_F(EscapeOutOfRangeTest, ReportsOctalEscapeAbove377) {
-  EXPECT_NE(findEvent(EventType::PpEscapeSequenceOutOfRange, "\\400", 20, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::EscapeSequenceOutOfRange, "\\400", 20, 16), nullptr)
       << "the octal escape \\400 is greater than \\377";
 }
 

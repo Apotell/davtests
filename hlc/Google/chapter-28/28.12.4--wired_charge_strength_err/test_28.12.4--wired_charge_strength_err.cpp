@@ -219,12 +219,12 @@ TEST_F(WiredChargeStrengthErrTest, NoFatalOrSyntaxError) {
 
 // the wand net w is declared with the charge strength small.
 TEST_F(WiredChargeStrengthErrTest, ChargeStrengthOnWand) {
-  EXPECT_NE(findEvent(EventType::CompIllegalChargeStrength, "w", 26, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalChargeStrength, "w", 26, 16), nullptr);
 }
 
 // the trior net t is declared with the charge strength large.
 TEST_F(WiredChargeStrengthErrTest, ChargeStrengthOnTrior) {
-  EXPECT_NE(findEvent(EventType::CompIllegalChargeStrength, "t", 27, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalChargeStrength, "t", 27, 17), nullptr);
 }
 
 }  // namespace hlc

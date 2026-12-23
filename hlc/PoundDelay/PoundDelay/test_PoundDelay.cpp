@@ -162,10 +162,10 @@ TEST_F(PoundDelayTest, RangeBoundsBindToTheFormals) {
 }
 
 TEST_F(PoundDelayTest, UndeclaredNamesAreReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "clk", 3, 11), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "a", 3, 16), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 3, 28), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 3, 43), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "clk", 3, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "a", 3, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "b", 3, 28), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "d", 3, 43), nullptr);
 }
 
 }  // namespace hlc

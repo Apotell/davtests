@@ -93,9 +93,9 @@
 //
 // Every expected value comes from the source text and the LRM, so a red test
 // means HLC deviates from the LRM or from its own model.
-// PpIllegalTickLineValue is HLC's code for a `line parameter it does not
-// accept, PpIllegalDirectiveValue its code for a directive argument it does
-// not accept, and PpIllegalDirectiveInDesignElement its code for a
+// IllegalTickLineValue is HLC's code for a `line parameter it does not
+// accept, IllegalDirectiveValue its code for a directive argument it does
+// not accept, and IllegalDirectiveInDesignElement its code for a
 // directive placed inside a design element.
 //
 // WHAT IS CHECKED (one fact per test, in source order)
@@ -353,20 +353,20 @@ TEST_F(LineBasicTest, Line16LineDirectiveIsAccepted) { EXPECT_EQ(sourceErrorsOnL
 // misread line 16 as a directive.
 TEST_F(LineBasicTest, ReportsNoDirectiveMisreadingDiagnostics) {
   // Line 16 matches Syntax 22-9, for the preprocessor and for the parser.
-  EXPECT_EQ(findEvent(EventType::PpSyntaxError), nullptr);
-  EXPECT_EQ(findEvent(EventType::PaSyntaxError), nullptr);
+  EXPECT_EQ(findEvent(EventType::SyntaxError), nullptr);
+  EXPECT_EQ(findEvent(EventType::ParseError), nullptr);
 
   // 1 is a positive integer, "somefile" a string literal and 2 one of the
   // levels 0, 1 and 2 (22.12).
-  EXPECT_EQ(findEvent(EventType::PpIllegalTickLineValue), nullptr);
-  EXPECT_EQ(findEvent(EventType::PpIllegalDirectiveValue), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalTickLineValue), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalDirectiveValue), nullptr);
 
   // The directive "can be specified anywhere" (22.12), and the file has no
   // design element anyway.
-  EXPECT_EQ(findEvent(EventType::PpIllegalDirectiveInDesignElement), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalDirectiveInDesignElement), nullptr);
 
   // `line is a compiler directive (22.1), not a usage of a text macro.
-  EXPECT_EQ(findEvent(EventType::PpUnkownMacro), nullptr);
+  EXPECT_EQ(findEvent(EventType::UnknownMacro), nullptr);
 }
 
 // Removed tests: ReportsNoFileOpeningDiagnostics, ReportsNoStringLiteralDiagnostics. They only

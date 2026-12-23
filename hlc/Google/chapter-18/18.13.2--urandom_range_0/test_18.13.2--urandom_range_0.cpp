@@ -72,10 +72,10 @@
 //   return val; (12.8, 13.4.1)
 //     - ReturnStmt whose expression is a RefObj bound to the local 'val'
 //   Diagnostics
-//     - every identifier binds: no CompUndefinedVariable or
-//       CompFailedToBind for val, maxval or minval
+//     - every identifier binds: no UndefinedVariable or
+//       FailedToBind for val, maxval or minval
 //     - 'return val;' in a non-void function is legal: no
-//       CompIllegalReturnValue for do_urandom_range
+//       IllegalReturnValue for do_urandom_range
 //     - the file is legal: zero fatal, syntax and error diagnostics
 //
 // Reduction and elaboration: nothing in this file reduces or elaborates.

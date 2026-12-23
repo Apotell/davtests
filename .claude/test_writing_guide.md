@@ -33,7 +33,7 @@ const Event *findEvent(uint32_t type, std::string_view symbol, uint32_t line, ui
 ```
 Prefer the overloads that narrow by `symbol` and/or `line`/`column` over the bare `type`-only one -- confirming the event is about the *specific* named object/location under test is what verifies the right thing was reported, not just that some event of that type exists anywhere in the file. `findEvent()` returns `nullptr` when nothing matches:
 ```cpp
-ASSERT_NE(findEvent(EventType::CompIllegalPortInitializer, "port_name"), nullptr);
+ASSERT_NE(findEvent(EventType::IllegalPortInitializer, "port_name"), nullptr);
 ```
 To check every event at one position -- e.g. the copies of one message reached through different inclusions, which differ only in their context notes (`event->getNotes()`) -- use `findEvents(type, line[, column])`. A file that only passes `EventType::X` codes needs `<hlc/Events/EventType.h>`; include `<hlc/Events/EventDefinition.h>` only when it names `Event`, `EventSeverity`, etc.
 
@@ -46,7 +46,7 @@ EXPECT_EQ(stats.m_errors, 0);
 ```
 All three counts are needed: syntax errors and fatals are counted separately from `m_errors`, so a check of `m_errors` alone passes on a file HLC failed to parse.
 
-**A file that is expected to have syntax errors:** assert each expected syntax error specifically, with `findEvent(EventType::PaSyntaxError, line, column)` (or the specific preprocessor/parser code), and do not assert any of the counts -- not `m_errors`, not `m_syntaxes`. How many follow-on errors a parser reports after a syntax error is not standard-mandated and changes with error recovery.
+**A file that is expected to have syntax errors:** assert each expected syntax error specifically, with `findEvent(EventType::ParseError, line, column)` (or the specific preprocessor/parser code), and do not assert any of the counts -- not `m_errors`, not `m_syntaxes`. How many follow-on errors a parser reports after a syntax error is not standard-mandated and changes with error recovery.
 
 Beyond those coarse checks, don't count errors/warnings: a count breaks the moment reporting improves elsewhere (a previously silent case starts correctly flagging something unrelated to this file), turning a genuine improvement into an apparent regression.
 

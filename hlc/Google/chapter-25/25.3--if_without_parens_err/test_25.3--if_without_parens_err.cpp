@@ -40,7 +40,7 @@ class IfWithoutParensErrTest : public Test {
 
 TEST_F(IfWithoutParensErrTest, ReportsMissingParentheses) {
   // Line 29: "simple_if u;".
-  EXPECT_NE(findEvent(EventType::CompInterfaceInstanceWithoutParentheses, "u", 29), nullptr) << "simple_if u;";
+  EXPECT_NE(findEvent(EventType::InterfaceInstanceWithoutParentheses, "u", 29), nullptr) << "simple_if u;";
 }
 
 TEST_F(IfWithoutParensErrTest, ReportsExactlyOneError) {

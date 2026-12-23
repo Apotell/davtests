@@ -162,7 +162,7 @@ TEST_F(EnumTypeCheckingInvTest, AssignmentRhsIsIntegerConstant) {
 // ---------------------------------------------------------------------------
 TEST_F(EnumTypeCheckingInvTest, CompilerRejectsUncastIntAssignment) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "val", 22, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "val", 22, 3), nullptr)
       << "IEEE 1800-2023 6.19.3: assigning a plain int to an enum variable without a cast "
          "violates the strict type checking the standard requires for enumerations.";
 }

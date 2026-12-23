@@ -47,7 +47,7 @@ class ProgramErrInterfaceInstanceTest : public Test {
 
 TEST_F(ProgramErrInterfaceInstanceTest, ReportsSyntaxErrorOnInterfaceInstance) {
   // line 29: bus_if b ();
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 29, 2), nullptr) << "syntax error at line 29";
+  EXPECT_NE(findEvent(EventType::ParseError, 29, 2), nullptr) << "syntax error at line 29";
 }
 
 }  // namespace hlc

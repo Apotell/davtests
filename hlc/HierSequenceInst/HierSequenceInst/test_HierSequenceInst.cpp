@@ -181,7 +181,7 @@ TEST_F(HierSequenceInstTest, CompilesWithoutErrors) {
 // HLC warns on every program block that programs are discouraged in favor of UVM; the warning
 // names the program at its declaration.
 TEST_F(HierSequenceInstTest, ProgramUsageWarning) {
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "T", 32, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "T", 32, 9), nullptr);
 }
 
 }  // namespace hlc

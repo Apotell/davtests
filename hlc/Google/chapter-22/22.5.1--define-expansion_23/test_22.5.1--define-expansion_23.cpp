@@ -42,7 +42,7 @@
 // What is checked
 //   - At least one error-class diagnostic (fatal, syntax or error) points at
 //     line 17.
-//   - HLC diagnoses it as a reserved macro name: PpMacroNameReserved, the
+//   - HLC diagnoses it as a reserved macro name: MacroNameReserved, the
 //     HLC code for exactly this 22.5.1 rule, is reported on line 17 with an
 //     error-class severity.
 //   - Every error-class diagnostic outside the elaboration category points at
@@ -232,18 +232,18 @@ TEST_F(DefineExpansion23Test, ReportsAnErrorOnTheIllegalLine) {
   EXPECT_GE(errorsOnIllegalLine, 1u) << "no error on line " << kIllegalLine << ";" << describeAllEvents(eventListener);
 }
 
-// HLC has a dedicated code for this 22.5.1 rule, PpMacroNameReserved: a
+// HLC has a dedicated code for this 22.5.1 rule, MacroNameReserved: a
 // compiler directive name used as a macro name. Reporting line 17 under it
 // identifies the LRM condition that makes the line illegal.
 TEST_F(DefineExpansion23Test, DiagnosesTheReservedMacroName) {
-  const Event *const error = findEvent(EventType::PpMacroNameReserved, "define", kIllegalLine, 9);
+  const Event *const error = findEvent(EventType::MacroNameReserved, "define", kIllegalLine, 9);
   ASSERT_NE(error, nullptr) << "`define define redefines the compiler directive define as a macro name (22.5.1)";
   EXPECT_EQ(lineOf(*error), kIllegalLine);
 
   // The LRM calls this illegal; it does not say which kind of error, so any
   // error-class severity is accepted.
   const EventDefinition *const eventDefinition =
-      hldb::findEventDefinition(hlc::getEventTable(), EventType::PpMacroNameReserved);
+      hldb::findEventDefinition(hlc::getEventTable(), EventType::MacroNameReserved);
   ASSERT_NE(eventDefinition, nullptr);
   EXPECT_TRUE(isErrorClass(eventDefinition->m_severity)) << "severity " << eventDefinition->m_severity;
 }

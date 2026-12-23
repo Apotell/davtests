@@ -184,8 +184,8 @@ TEST_F(ForeachClassTest, ForeachBodyExists) {
 // ===========================================================================
 
 TEST_F(ForeachClassTest, UndeclaredIdentifiersFailToBind) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "addrs"), nullptr) << "'addrs' is never declared";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i"), nullptr) << "'i' is never declared";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "addrs"), nullptr) << "'addrs' is never declared";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i"), nullptr) << "'i' is never declared";
 }
 
 // ===========================================================================
@@ -194,22 +194,22 @@ TEST_F(ForeachClassTest, UndeclaredIdentifiersFailToBind) {
 // ===========================================================================
 
 TEST_F(ForeachClassTest, RangeMinMaxFailToResolve) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "addrs", 12, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "addrs", 12, 11), nullptr)
       << "'addrs' should not resolve";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 12, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 12, 17), nullptr)
       << "'i' should not resolve";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "addrs", 12, 36), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "addrs", 12, 36), nullptr)
       << "'addrs' should not resolve";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "i", 12, 42), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "i", 12, 42), nullptr)
       << "'i' should not resolve";
 }
 
 TEST_F(ForeachClassTest, RangeMinMaxAreReported) {
-  GTEST_SKIP() << "a method call on a resolved receiver without a callee is only reported as LintNullActual: "
+  GTEST_SKIP() << "a method call on a resolved receiver without a callee is only reported as NullActual: "
                   "HLC does not resolve every method of a receiver's type yet";
-  EXPECT_NE(findEvent(EventType::CompUndefinedUserFunction, "min", 12, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedUserFunction, "min", 12, 23), nullptr)
       << "'range.min' should not resolve: 'range' is a foreach iterator, not a class handle";
-  EXPECT_NE(findEvent(EventType::CompUndefinedUserFunction, "max", 12, 48), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedUserFunction, "max", 12, 48), nullptr)
       << "'range.max' should not resolve: 'range' is a foreach iterator, not a class handle";
 }
 
@@ -217,7 +217,7 @@ TEST_F(ForeachClassTest, RangeMinMaxAreReported) {
 // package function f1 (dut.sv:11) uses top_map.m_mems_by_offset, a local member of uvm_reg_map, from outside the
 // class. The standard has no "shall be an error" sentence for it; the rule is that the member is not available.
 TEST_F(ForeachClassTest, LocalMemberAccessedFromOutsideTheClassIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalMemberAccess, "m_mems_by_offset", 11, 22), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalMemberAccess, "m_mems_by_offset", 11, 22), nullptr);
 }
 
 }  // namespace hlc

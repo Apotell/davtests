@@ -37,22 +37,22 @@ class IfModportEnclosingNameErrTest : public Test {
 
 TEST_F(IfModportEnclosingNameErrTest, InitiatorListsEnclosingX) {
   // Line 29: "modport initiator (input a, b, x, output c, d, y);" -- x at column 36.
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "x", 29, 36), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "x", 29, 36), nullptr);
 }
 
 TEST_F(IfModportEnclosingNameErrTest, InitiatorListsEnclosingY) {
   // Line 29: y at column 52.
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "y", 29, 52), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "y", 29, 52), nullptr);
 }
 
 TEST_F(IfModportEnclosingNameErrTest, TargetListsEnclosingX) {
   // Line 30: "modport target (output a, b, x, input c, d, y);" -- x at column 34.
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "x", 30, 34), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "x", 30, 34), nullptr);
 }
 
 TEST_F(IfModportEnclosingNameErrTest, TargetListsEnclosingY) {
   // Line 30: y at column 49.
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "y", 30, 49), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "y", 30, 49), nullptr);
 }
 
 }  // namespace hlc

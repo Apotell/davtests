@@ -30,7 +30,7 @@
 //   ...;" with no prior declaration is exactly this circumstance. This
 //   file has no :should_fail_because: tag -- it is legal per spec.
 //
-//   A prior version of this test documented "HLC reports EL0535 ('Illegal
+//   A prior version of this test documented "HLC reports IllegalImplicitNet ('Illegal
 //   implicit net c')" as expected, passing behavior (Compiler_ReportsOneError
 //   asserting m_errors == 1), and treated 'c' having no Net node and no
 //   vpiActual back-pointer as correct. Per 6.10's mandatory-implicit-net
@@ -39,7 +39,7 @@
 //   instead of the old, backwards-passing one.
 //
 //   CONFIRMED BY RUNNING THIS FILE WITH THE TWO SKIPS BELOW REMOVED: the
-//   real current behavior is not "reports 1 EL0535 error" as originally
+//   real current behavior is not "reports 1 IllegalImplicitNet error" as originally
 //   assumed -- HLC actually creates no Net for 'c' at all, leaves the
 //   ContAssign's LHS RefObj "c" permanently unresolved (no vpiActual),
 //   AND reports ZERO compiler errors for it. In other words HLC silently

@@ -177,7 +177,7 @@ TEST_F(ForeachFunctionTest, ForeachIndexCountExceedsArrayRank) {
 }
 
 TEST_F(ForeachFunctionTest, UnresolvedNamesAreReported) {
-  EXPECT_NE(findEvent(EventType::CompIllegalLoopVariable, "i", 6, 50), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalLoopVariable, "i", 6, 50), nullptr)
       << "more foreach loop variables than array dimensions (IEEE 1800-2023 12.7.3)";
 }
 

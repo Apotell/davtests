@@ -50,13 +50,13 @@
 //   - 25.3 / 25.5 / 23.2.2: the module port 'PerformanceCounterIF.CSR
 //     perfCounter' is an interface port restricted to modport CSR: its type
 //     resolves to interface 'PerformanceCounterIF' with modport 'CSR' (no
-//     CompFailedToBind for 'CSR'), its low connection binds to the
+//     FailedToBind for 'CSR'), its low connection binds to the
 //     modport, and -- since interface_port_header has no port_direction --
 //     no "missing direction" diagnostic is raised for it.
 //   - 25.5 / 23.6: the RHS hierarchical reference resolves step by step:
 //     'perfCounter' (1st) -> the interface port (modport CSR),
 //     'perfCounter' (2nd) -> the interface variable, 'numLoadMiss' ->
-//     the struct member. No CompFailedToBind for any of these names.
+//     the struct member. No FailedToBind for any of these names.
 //   - 6.10: 'mshrID' is undeclared and is the LHS of a continuous
 //     assignment, so it is an implicit scalar 'wire' net and the LHS binds
 //     to it.

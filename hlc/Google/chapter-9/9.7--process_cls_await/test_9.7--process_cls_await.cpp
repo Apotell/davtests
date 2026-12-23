@@ -139,7 +139,7 @@
 //     statement is a Begin wrapping exactly one TaskCall (a module task is
 //     not a method, 8.2) resolving to
 //     "test" with one Constant argument "8"
-//   - CompFailedToBind is never raised: both "self" and "await" bind
+//   - FailedToBind is never raised: both "self" and "await" bind
 //     cleanly to the built-in "process" class's own methods
 //
 // NOT CHECKED (out of scope regardless of pass/fail; every assertion above

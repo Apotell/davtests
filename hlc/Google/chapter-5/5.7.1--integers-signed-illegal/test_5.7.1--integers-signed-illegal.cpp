@@ -60,7 +60,7 @@ class IntegersSignedIllegal : public Test {
 // valid syntax and must be reported as a syntax error.
 // ----
 TEST_F(IntegersSignedIllegal, Compiler_ReportsSyntaxErrors) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 20), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 20), nullptr)
       << "'8'd-6' is illegal (IEEE 1800-2023 Sec 5.7.1) and must be a syntax error";
 }
 

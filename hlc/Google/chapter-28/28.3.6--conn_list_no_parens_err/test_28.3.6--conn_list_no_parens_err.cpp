@@ -34,7 +34,7 @@ class ConnListNoParensErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(ConnListNoParensErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 8), nullptr) << "at 'o'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 8), nullptr) << "at 'o'";
 }
 
 }  // namespace hlc

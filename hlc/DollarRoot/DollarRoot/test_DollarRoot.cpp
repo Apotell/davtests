@@ -154,7 +154,7 @@ TEST_F(DollarRootTest, UnresolvableRootTbReferenceFailsToBindInTestProgram) {
   // is no 'module tb' and no instance of that name). Per IEEE 1800-2023
   // Sec 23.8 a '$root'-rooted path must still resolve through real
   // instances; an absent "tb" must fail to bind.
-  EXPECT_NE(findEvent(EventType::CompFailedToBind, "tb"), nullptr)
+  EXPECT_NE(findEvent(EventType::FailedToBind, "tb"), nullptr)
       << "'$root.tb...' should fail to bind: no instance named 'tb' exists anywhere in dut.sv";
 }
 
@@ -162,9 +162,9 @@ TEST_F(DollarRootTest, UnresolvableRootTbReferenceFailsToBindInTestProgram1) {
   // 'always @($root.tb.dut.master_0[2].signal_write_response_complete)'
   // inside "test_program1" -- same unresolvable "tb" scope, indexed this
   // time; still expected to fail to bind at the same 'tb' name.
-  const Event *const err = findEvent(EventType::CompFailedToBind, "tb", 802, 15);
+  const Event *const err = findEvent(EventType::FailedToBind, "tb", 802, 15);
   if (err == nullptr) {
-    GTEST_SKIP() << "CompFailedToBind for 'tb' was not found at dut.sv:802 col 15 specifically (test_program1's "
+    GTEST_SKIP() << "FailedToBind for 'tb' was not found at dut.sv:802 col 15 specifically (test_program1's "
                      "own '$root.tb.dut.master_0[2]...' reference); the narrower line/column-qualified overload "
                      "may not match HLC's exact reported location for this second occurrence. The unqualified "
                      "'tb' unbound-name check above already covers the systemic gap. Fix/confirmation pending.";
@@ -180,37 +180,37 @@ TEST_F(DollarRootTest, UnresolvableRootTbReferenceFailsToBindInTestProgram1) {
 // ---------------------------------------------------------------------------
 
 TEST_F(DollarRootTest, ReportsMissingPackage) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "avalon_mm_pkg", 8, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedPackage, "avalon_mm_pkg", 8, 11), nullptr);
 }
 
 TEST_F(DollarRootTest, ReportsEveryUseOfUndefinedReqWrite) {
   // $root.tb.dut.master_0.set_command_request(REQ_WRITE);
   // The callee cannot be resolved (tb does not exist), but the argument is still evaluated in the
   // caller's scope.
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_WRITE", 233, 52), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "REQ_WRITE", 233, 52), nullptr);
   // if ($root.tb.dut.slave_0.get_command_request() == REQ_WRITE) begin
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_WRITE", 317, 57), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "REQ_WRITE", 317, 57), nullptr);
   // $root.tb.dut.master_1.set_command_request(REQ_WRITE);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_WRITE", 376, 52), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "REQ_WRITE", 376, 52), nullptr);
   // if ($root.tb.dut.slave_1.get_command_request() == REQ_WRITE) begin
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_WRITE", 460, 57), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "REQ_WRITE", 460, 57), nullptr);
 }
 
 // The same holds for the other names the two missing packages would supply: REQ_READ from
 // avalon_mm_pkg, and VERBOSITY_INFO / VERBOSITY_ERROR from verbosity_pkg (IEEE 1800-2023 Sec 26.3).
 TEST_F(DollarRootTest, ReportsEveryUseOfOtherUndefinedPackageNames) {
   // $root.tb.dut.master_0.set_command_request(REQ_READ);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_READ", 240, 52), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "REQ_READ", 240, 52), nullptr);
   // $root.tb.dut.slave_0.set_response_request(REQ_READ);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_READ", 346, 49), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "REQ_READ", 346, 49), nullptr);
   // $root.tb.dut.master_1.set_command_request(REQ_READ);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_READ", 383, 52), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "REQ_READ", 383, 52), nullptr);
   // $root.tb.dut.slave_1.set_response_request(REQ_READ);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "REQ_READ", 489, 49), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "REQ_READ", 489, 49), nullptr);
   // set_verbosity(VERBOSITY_INFO);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "VERBOSITY_INFO", 525, 21), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "VERBOSITY_INFO", 525, 21), nullptr);
   // print(VERBOSITY_ERROR, data_comparison_msg);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "VERBOSITY_ERROR", 752, 19), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "VERBOSITY_ERROR", 752, 19), nullptr);
 }
 // ---------------------------------------------------------------------------
 // Compiler diagnostics
@@ -229,7 +229,7 @@ TEST_F(DollarRootTest, CompilerReportsAtLeastOneError) {
 }
 
 TEST_F(DollarRootTest, UnresolvedNamesAreReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "verbosity_pkg", 7, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedPackage, "verbosity_pkg", 7, 11), nullptr)
       << "the imported package is not defined (IEEE 1800-2023 26.3)";
 }
 

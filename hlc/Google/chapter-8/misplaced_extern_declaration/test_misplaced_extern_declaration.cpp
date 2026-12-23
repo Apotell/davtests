@@ -59,15 +59,15 @@ class MisplacedExternDeclarationTest : public Test {
 };
 
 TEST_F(MisplacedExternDeclarationTest, BodyBeforeItsClass) {
-  EXPECT_NE(findEvent(EventType::CompMisplacedExternDeclaration, "early", 18, 6), nullptr);
+  EXPECT_NE(findEvent(EventType::MisplacedExternDeclaration, "early", 18, 6), nullptr);
 }
 
 TEST_F(MisplacedExternDeclarationTest, MethodBodyInAnotherScope) {
-  EXPECT_NE(findEvent(EventType::CompMisplacedExternDeclaration, "wrong", 40, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::MisplacedExternDeclaration, "wrong", 40, 12), nullptr);
 }
 
 TEST_F(MisplacedExternDeclarationTest, ConstraintBodyInAnotherScope) {
-  EXPECT_NE(findEvent(EventType::CompMisplacedExternDeclaration, "c_wrong", 41, 3), nullptr);
+  EXPECT_NE(findEvent(EventType::MisplacedExternDeclaration, "c_wrong", 41, 3), nullptr);
 }
 
 TEST_F(MisplacedExternDeclarationTest, LegalBodiesBelongToTheirClass) {

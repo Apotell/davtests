@@ -732,7 +732,7 @@ TEST_F(InterfaceModPortTest, TestbenchInstances) {
 // HLC warns on every program block that programs are discouraged in favor of UVM; the warning
 // names the program at its declaration.
 TEST_F(InterfaceModPortTest, ProgramUsageWarning) {
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "test", 99, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "test", 99, 9), nullptr);
 }
 
 }  // namespace hlc

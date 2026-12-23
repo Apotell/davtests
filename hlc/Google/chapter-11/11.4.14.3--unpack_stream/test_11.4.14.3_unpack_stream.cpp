@@ -62,7 +62,7 @@
 //   - design-level typespecs (2): ModuleTypespec, IntTypespec (signed)
 //     -- no StringTypespec, since this file has no $display
 //   - "d" is declared with an initializer but no lifetime keyword in a
-//     static block, which 6.21 makes an error (CompMissingLifetimeKeyword)
+//     static block, which 6.21 makes an error (MissingLifetimeKeyword)
 //
 // Not checked:
 //   - the actual runtime value packed into "d". This file carries no
@@ -198,7 +198,7 @@ TEST_F(UnpackStreamTest, DesignHasTwoTypespecs) {
 // (the keyword is optional only where the variable could not legally be automatic). "bit [95:0] d = {<<{a, b, c}};"
 // has neither "static" nor "automatic", so it is an error as written.
 TEST_F(UnpackStreamTest, LocalDInitializerWithoutLifetimeIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "d", 22, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "d", 22, 13), nullptr);
 }
 
 }  // namespace hlc

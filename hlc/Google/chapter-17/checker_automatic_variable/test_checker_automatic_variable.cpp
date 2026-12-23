@@ -31,7 +31,7 @@ class CheckerAutomaticVariableTest : public Test {
 };
 
 TEST_F(CheckerAutomaticVariableTest, ReportsAutomaticCheckerVariable) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAutomaticLifetime, "v", 20, 19), nullptr) << "automatic v in checker c";
+  EXPECT_NE(findEvent(EventType::IllegalAutomaticLifetime, "v", 20, 19), nullptr) << "automatic v in checker c";
 }
 
 }  // namespace hlc

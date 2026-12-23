@@ -35,7 +35,7 @@
 //     begin-end body.
 //   - Sec 6.3: "shft_idx" and "n_bits" are never declared anywhere, so each
 //     reference must be flagged as an error: "shft_idx" at 8:11 and 9:8,
-//     "n_bits" at 8:22. Checked as HLC's CompUndefinedVariable at each
+//     "n_bits" at 8:22. Checked as HLC's UndefinedVariable at each
 //     position.
 //
 // Not checked:
@@ -162,15 +162,15 @@ TEST_F(ClassMemberTest28Test, ForBodyIsEmptyBegin) {
 TEST_F(ClassMemberTest28Test, UndeclaredShftIdxIsReported) {
   // Sec 6.3: data shall be declared before use; "shft_idx" names no
   // variable anywhere (not a class property, local or formal).
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "shft_idx", 8, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "shft_idx", 8, 11), nullptr)
       << "'shft_idx' in the condition is undeclared";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "shft_idx", 9, 8), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "shft_idx", 9, 8), nullptr)
       << "'shft_idx' in the step is undeclared";
 }
 
 TEST_F(ClassMemberTest28Test, UndeclaredNBitsIsReported) {
   // Sec 6.3, as above, for "n_bits".
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "n_bits", 8, 22), nullptr) << "'n_bits' is undeclared";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "n_bits", 8, 22), nullptr) << "'n_bits' is undeclared";
 }
 
 }  // namespace hlc

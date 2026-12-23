@@ -35,7 +35,7 @@
 //
 // Compiler bugs exposed:
 //
-//   PA0207 x2 (input keyword): The parser rejects the 'input' direction
+//   ParseError x2 (input keyword): The parser rejects the 'input' direction
 //     keyword in sequence formal parameter lists with "extraneous input
 //     'input'". ss.16.8 permits 'input', 'inout', and 'output' directions.
 //     Reported as SYNTAX errors in the log but NOT counted in m_errors. See
@@ -50,7 +50,7 @@
 //     exist in the HLDB. The named bindings are accessible via NamedArgument and
 //     are tested below.
 //
-// Despite the PA0207 syntax errors above, the parser recovers: the formal
+// Despite the ParseError syntax errors above, the parser recovers: the formal
 // parameters 'x' and 'y' still resolve to their SeqFormalDecl nodes, and
 // 'seq_named' in 'assert property(...)' still resolves to its SequenceDecl.
 
@@ -189,7 +189,7 @@ TEST_F(Sequence22Test, MySeq_HasTwoFormalParams) {
   ASSERT_NE(seq->getSeqFormalDecls(), nullptr);
   EXPECT_EQ(seq->getSeqFormalDecls()->size(), 2u)
       << "ss.16.8: 'my_seq(input bit x, input bit y)' must have 2 formal "
-         "parameters; parser may have dropped them due to PA0207 syntax error";
+         "parameters; parser may have dropped them due to ParseError syntax error";
 }
 
 TEST_F(Sequence22Test, MySeq_FormalParam_x_Exists) {
@@ -548,7 +548,7 @@ TEST_F(Sequence22Test, Assert_PropertyExpr_ResolvedToSeqNamedDecl) {
 // ===========================================================================
 
 TEST_F(Sequence22Test, Compiler_NoSyntaxErrors) {
-  GTEST_SKIP() << "PA0207: the parser rejects the 'input' direction keyword "
+  GTEST_SKIP() << "ParseError: the parser rejects the 'input' direction keyword "
                   "in a sequence formal parameter list ('extraneous input "
                   "'input''), even though IEEE 1800-2023 Annex A.2.10 "
                   "(sequence_formal_type / data_type_or_implicit) and "

@@ -78,7 +78,7 @@
 // Not checked:
 //   - Resolution of uvm_env to a class definition: the .hlc only passes
 //     -I for the UVM include files and never compiles uvm_pkg.sv, so
-//     uvm_env cannot bind in this setup (a CompFailedToBind for it is
+//     uvm_env cannot bind in this setup (a FailedToBind for it is
 //     expected and correct). Only the extends clause text is checked.
 //   - The UVM reporting calls in run_phase (uvm_info / uvm_error): they
 //     need uvm_pkg, which the .hlc does not compile. Which branch runs

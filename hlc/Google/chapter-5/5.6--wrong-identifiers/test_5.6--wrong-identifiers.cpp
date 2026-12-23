@@ -53,9 +53,9 @@ class WrongIdentifiers : public Test {
 // both illegal and must be reported as syntax errors.
 // ----
 TEST_F(WrongIdentifiers, Compiler_ReportsSyntaxErrors) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 17, 6), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 17, 6), nullptr)
       << "illegal identifier '$dollar' (IEEE 1800-2023 Sec 5.6) must be reported as a syntax error";
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 18, 6), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 18, 6), nullptr)
       << "illegal identifier '0number' (IEEE 1800-2023 Sec 5.6) must be reported as a syntax error";
 }
 

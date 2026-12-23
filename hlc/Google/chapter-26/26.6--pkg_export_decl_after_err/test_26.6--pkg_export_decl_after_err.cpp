@@ -63,8 +63,8 @@ TEST_F(PkgExportDeclAfterErrTest, CompilerReportsAnError) {
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
 }
 
-TEST_F(PkgExportDeclAfterErrTest, ReportsCompImportConflict) {
-  EXPECT_NE(findEvent(EventType::CompImportConflict, std::string_view("x"), 30, 10), nullptr)
+TEST_F(PkgExportDeclAfterErrTest, ReportsImportConflict) {
+  EXPECT_NE(findEvent(EventType::ImportConflict, std::string_view("x"), 30, 10), nullptr)
       << "x at 26.6--pkg_export_decl_after_err.sv:30";
 }
 

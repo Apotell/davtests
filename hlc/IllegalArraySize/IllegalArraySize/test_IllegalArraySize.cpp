@@ -84,19 +84,19 @@ class IllegalArraySizeTest : public Test {
 
 // reg illegal[0];
 TEST_F(IllegalArraySizeTest, ZeroSizeIsRejected) {
-  EXPECT_TRUE(anyEvent({EventType::ElabIllegalZeroValue, EventType::CompIllegalRange}, 3))
+  EXPECT_TRUE(anyEvent({EventType::IllegalZeroValue, EventType::IllegalRange}, 3))
       << "line 3: an unpacked dimension [0] has no elements";
 }
 
 // logic b[-1];
 TEST_F(IllegalArraySizeTest, NegativeSizeIsRejected) {
-  EXPECT_TRUE(anyEvent({EventType::ElabIllegalZeroValue, EventType::CompIllegalRange}, 9))
+  EXPECT_TRUE(anyEvent({EventType::IllegalZeroValue, EventType::IllegalRange}, 9))
       << "line 9: an unpacked dimension [-1] has no elements";
 }
 
 // localparam int N = 0; logic c[N];
 TEST_F(IllegalArraySizeTest, ZeroSizeThroughLocalParameterIsRejected) {
-  EXPECT_TRUE(anyEvent({EventType::ElabIllegalZeroValue, EventType::CompIllegalRange}, 14))
+  EXPECT_TRUE(anyEvent({EventType::IllegalZeroValue, EventType::IllegalRange}, 14))
       << "line 14: N is 0, so [N] has no elements";
 }
 

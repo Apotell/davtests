@@ -93,13 +93,13 @@
 //     - 'LcStateWidth' is declared nowhere. For a reference other than a
 //       subroutine call "it shall be illegal if no identifier can be found
 //       that matches the reference" (26.3), so it is reported at error
-//       severity, as CompUndefinedVariable or ElabUndefVariable
+//       severity, as UndefinedVariable
 //     - 'prim_util_pkg' is never compiled, but "The compilation of a
 //       package shall precede the compilation of scopes in which the
 //       package is imported" (26.3), so the import is reported at error
-//       severity, as CompUndefinedPackage or ElabUndefinedPackage
-//     - the declared names are not reported: no CompUndefinedVariable or
-//       CompFailedToBind for A10, A11, OtpWidth or OtpByteAddrWidth
+//       severity, as UndefinedPackage
+//     - the declared names are not reported: no UndefinedVariable or
+//       FailedToBind for A10, A11, OtpWidth or OtpByteAddrWidth
 //     - there is no syntax error in the file: zero syntax and zero fatal
 //       diagnostics
 //
@@ -548,17 +548,15 @@ TEST_F(PackageParamTest, OtpAddrWidthReducesToTen) {
 TEST_F(PackageParamTest, UndeclaredLcStateWidthIsReportedAsError) {
   GTEST_SKIP() << "Known HLC gap: Sec 26.3 \"it shall be illegal if no identifier can be found that matches the reference\"; "
                   "HLC treats every plain unresolved name as a possible implicit net, so no error is raised.";
-  ExpectReportedAsError({EventType::CompUndefinedVariable, EventType::ElabUndefVariable},
-                        "LcStateWidth");
+  ExpectReportedAsError({EventType::UndefinedVariable}, "LcStateWidth");
 }
 
 // Expected to fail until HLC is fixed -- see KNOWN COMPILER BUG (import of
 // an undeclared package not reported) in the file header.
 TEST_F(PackageParamTest, ImportFromUndeclaredPrimUtilPkgIsReportedAsError) {
   GTEST_SKIP() << "Known HLC gap: Sec 26.3 \"The compilation of a package shall precede the compilation of scopes in which the package is imported\"; "
-                  "CompUndefinedPackage exists but is never raised for an import of an undeclared package.";
-  ExpectReportedAsError({EventType::CompUndefinedPackage, EventType::ElabUndefinedPackage},
-                        "prim_util_pkg");
+                  "UndefinedPackage exists but is never raised for an import of an undeclared package.";
+  ExpectReportedAsError({EventType::UndefinedPackage}, "prim_util_pkg");
 }
 
 TEST_F(PackageParamTest, NoSyntaxOrFatalDiagnostics) {
@@ -569,9 +567,9 @@ TEST_F(PackageParamTest, NoSyntaxOrFatalDiagnostics) {
 }
 
 TEST_F(PackageParamTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "LcStateWidth", 10, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "LcStateWidth", 10, 23), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "prim_util_pkg", 30, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedPackage, "prim_util_pkg", 30, 10), nullptr)
       << "Sec 26.3: the imported package must exist";
 }
 

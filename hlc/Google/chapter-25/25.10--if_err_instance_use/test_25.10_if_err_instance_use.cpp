@@ -20,11 +20,11 @@
 //
 // What to check: see the ERR list in the source below.
 // Checked:
-//   - ERR1 line 37: 'bus_if u;' without parentheses -> CompInterfaceInstanceWithoutParentheses for u
+//   - ERR1 line 37: 'bus_if u;' without parentheses -> InterfaceInstanceWithoutParentheses for u
 //     (25.3: interfaces are never implicitly instantiated; the instance needs '()')
-//   - ERR2 line 43: arr[4] on 'bus_if arr[4]()' (indices 0..3) -> CompIndexOutOfRange for arr[4]
-//   - ERR3 line 50: u.b -- bus_if declares no b -> CompUnknownInterfaceMember for b
-//   - ERR4 line 57: the instance u used as a value -> CompIllegalExpressionContext for u
+//   - ERR2 line 43: arr[4] on 'bus_if arr[4]()' (indices 0..3) -> IndexOutOfRange for arr[4]
+//   - ERR3 line 50: u.b -- bus_if declares no b -> UnknownInterfaceMember for b
+//   - ERR4 line 57: the instance u used as a value -> IllegalExpressionContext for u
 //   - ERR5 lines 63-64: two continuous assignments to the variable u.a -> MultipleContAssign for u.a
 //     (6.5: a variable shall not have more than one continuous driver)
 // Not checked:
@@ -104,23 +104,23 @@ class IfErrInstanceUseTest : public Test {
 
 // ERR1: bus_if u;
 TEST_F(IfErrInstanceUseTest, InstanceWithoutParenthesesIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompInterfaceInstanceWithoutParentheses, "u", 37, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::InterfaceInstanceWithoutParentheses, "u", 37, 10), nullptr)
       << "line 37: an interface instance needs ()";
 }
 
 // ERR2: assign arr[4].a = 1'b0; with bus_if arr[4]()
 TEST_F(IfErrInstanceUseTest, IndexOutOfRangeIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIndexOutOfRange, "arr[4]", 43, 10), nullptr) << "line 43: arr has indices 0..3";
+  EXPECT_NE(findEvent(EventType::IndexOutOfRange, "arr[4]", 43, 10), nullptr) << "line 43: arr has indices 0..3";
 }
 
 // ERR3: assign y = u.b;
 TEST_F(IfErrInstanceUseTest, UndeclaredMemberIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompUnknownInterfaceMember, "b", 50, 16), nullptr) << "line 50: bus_if declares no b";
+  EXPECT_NE(findEvent(EventType::UnknownInterfaceMember, "b", 50, 16), nullptr) << "line 50: bus_if declares no b";
 }
 
 // ERR4: assign y = u;
 TEST_F(IfErrInstanceUseTest, InstanceAsValueIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "u", 57, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "u", 57, 14), nullptr)
       << "line 57: an interface instance is not a value";
 }
 

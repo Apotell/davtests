@@ -200,7 +200,7 @@ TEST_F(EnumXxInvOrderTest, NoProcesses) {
 // ---------------------------------------------------------------------------
 TEST_F(EnumXxInvOrderTest, CompilerShouldRejectUnassignedNameAfterXValueButDoesNot) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalEnumValue), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalEnumValue), nullptr)
       << "IEEE 1800-2023 6.19: 'c' is an unassigned enumerated name following an enumerator "
          "that carries an x value.";
 }

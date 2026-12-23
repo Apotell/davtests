@@ -207,7 +207,7 @@ TEST_F(WhileTest, NoContinuousAssigns) {
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(WhileTest, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "i", 18, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "i", 18, 7), nullptr);
 }
 
 }  // namespace hlc

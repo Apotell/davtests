@@ -34,27 +34,27 @@ class IllegalMemberAccessTest : public Test {
 };
 
 TEST_F(IllegalMemberAccessTest, ReportsLocalPropertyFromSubclass) {
-  EXPECT_NE(findEvent(EventType::CompIllegalMemberAccess, "secret", 41, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalMemberAccess, "secret", 41, 7), nullptr)
       << "a local property of base used in derived";
 }
 
 TEST_F(IllegalMemberAccessTest, ReportsProtectedPropertyFromUnrelatedClass) {
-  EXPECT_NE(findEvent(EventType::CompIllegalMemberAccess, "prot", 46, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalMemberAccess, "prot", 46, 7), nullptr)
       << "a protected property of base used in an unrelated class";
 }
 
 TEST_F(IllegalMemberAccessTest, ReportsLocalMethodFromUnrelatedClass) {
-  EXPECT_NE(findEvent(EventType::CompIllegalMemberAccess, "lf", 47, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalMemberAccess, "lf", 47, 5), nullptr)
       << "a local method of base called from an unrelated class";
 }
 
 TEST_F(IllegalMemberAccessTest, ReportsLocalPropertyFromModule) {
-  EXPECT_NE(findEvent(EventType::CompIllegalMemberAccess, "secret", 53, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalMemberAccess, "secret", 53, 7), nullptr)
       << "a local property of base used in a module";
 }
 
 TEST_F(IllegalMemberAccessTest, ReportsProtectedMethodFromModule) {
-  EXPECT_NE(findEvent(EventType::CompIllegalMemberAccess, "pf", 55, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalMemberAccess, "pf", 55, 5), nullptr)
       << "a protected method of base called from a module";
 }
 

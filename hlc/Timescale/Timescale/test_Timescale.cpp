@@ -462,19 +462,19 @@ TEST_F(TimescaleTest, PrecisionLongerThanUnitInDeclarationIsAnError) {
   // Sec 3.14: "The time precision of a design element shall be at least as precise as
   // the time unit; it cannot be a longer unit of time than the time unit."
   // timeunit 1ns / 1us;
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "e_coarse_decl"), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "e_coarse_decl"), nullptr);
 }
 
 TEST_F(TimescaleTest, MismatchedRepeatIsAnError) {
   // Sec 3.14.2.2: a repeat "shall match the previous declaration".
   // timeunit 1ns; logic x; timeunit 10ns;
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "e_repeat_mismatch"), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "e_repeat_mismatch"), nullptr);
 }
 
 TEST_F(TimescaleTest, DeclarationAfterAnotherItemIsAnError) {
   // Sec 3.14.2.2: "the timeunit and timeprecision declarations shall precede any other
   // items in the current time scope." logic x; timeunit 1ns;
-  EXPECT_NE(findEvent(EventType::CompIllegalTimescale, "e_not_first"), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalTimescale, "e_not_first"), nullptr);
 }
 
 TEST_F(TimescaleTest, StepAsTimeUnitIsAnError) {
@@ -484,7 +484,7 @@ TEST_F(TimescaleTest, StepAsTimeUnitIsAnError) {
   EXPECT_TRUE(hasErrorAt("errors.sv", 20));
   // IEEE 1800-2023 3.14.3 (p.61): "a step cannot be used to set or modify either the precision or the
   // time unit." HLC reports it as an illegal timescale of the element e_step, at the timeunit.
-  ASSERT_NE(findEvent(EventType::CompIllegalTimescale, "e_step", 20, 3), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalTimescale, "e_step", 20, 3), nullptr)
       << "3.14.3: `timeunit 1step;` cannot set the time unit";
 }
 
@@ -522,22 +522,22 @@ TEST_F(TimescaleTest, CompilationUnitTimeunitAfterAnItemIsAnError) {
 TEST_F(TimescaleTest, TimescaleInsideDesignElementIsAnError) {
   // Sec 22.7: "It shall be illegal for the `timescale directive to be specified within
   // a design element."
-  EXPECT_NE(findEvent(EventType::PpIllegalDirectiveInDesignElement, "`timescale"), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalDirectiveInDesignElement, "`timescale"), nullptr);
 }
 
 TEST_F(TimescaleTest, TimescalePrecisionLongerThanUnitIsAnError) {
-  EXPECT_NE(findEvent(EventType::PaTimescaleInvalidScale), nullptr);
+  EXPECT_NE(findEvent(EventType::TimescaleInvalidScale), nullptr);
 }
 
 TEST_F(TimescaleTest, TimescaleInvalidMagnitudeIsAnError) {
-  EXPECT_NE(findEvent(EventType::PaTimescaleInvalidValue), nullptr);
+  EXPECT_NE(findEvent(EventType::TimescaleInvalidValue), nullptr);
 }
 
 TEST_F(TimescaleTest, ElementWithoutTimeInfoIsReported) {
   // Sec 3.14.2.3: "It shall be an error if some design elements have a time unit and
   // precision specified and others do not." d_none has neither, while most elements
   // in this design do, so d_none is reported.
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "d_none"), nullptr);
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "d_none"), nullptr);
 }
 
 // Sec 3.14.2.3 (p.60): "It shall be an error if some design elements have a time unit and precision
@@ -545,55 +545,55 @@ TEST_F(TimescaleTest, ElementWithoutTimeInfoIsReported) {
 // element below, which does not have both of its own, is reported.
 TEST_F(TimescaleTest, ElementsWithoutBothTimeUnitAndPrecisionAreReported) {
   // Neither from anywhere: rule (d) only.
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "d_none", 40, 1), nullptr) << "decl.sv";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "t_after_resetall", 57, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "d_none", 40, 1), nullptr) << "decl.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "t_after_resetall", 57, 1), nullptr)
       << "timescale.sv: `resetall (Sec 22.3) removed the `timescale";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "n_outer_none", 42, 1), nullptr) << "nested.sv";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "n_inner_of_none", 43, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "n_outer_none", 42, 1), nullptr) << "nested.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "n_inner_of_none", 43, 3), nullptr)
       << "nested.sv: the enclosing n_outer_none has nothing to give (rule a)";
 
   // Before a `timescale: the element after it gets 1ns / 1ps from it (rule b), this one gets nothing.
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "t_before_timescale", 5, 1), nullptr) << "timescale_late.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "t_before_timescale", 5, 1), nullptr) << "timescale_late.sv";
 
   // Only one of the two.
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "d_unit_only", 6, 1), nullptr) << "decl.sv: timeunit only";
-  EXPECT_NE(findEvent(EventType::PaMissingTimeunit, "d_prec_only", 24, 1), nullptr) << "decl.sv: timeprecision only";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_parent", 39, 1), nullptr) << "errors.sv: timeunit only";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "d_unit_only", 6, 1), nullptr) << "decl.sv: timeunit only";
+  EXPECT_NE(findEvent(EventType::MissingTimeunit, "d_prec_only", 24, 1), nullptr) << "decl.sv: timeprecision only";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_parent", 39, 1), nullptr) << "errors.sv: timeunit only";
 
   // Its own declaration is illegal (reported on its own as well), so it specifies nothing.
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_repeat_mismatch", 8, 1), nullptr) << "errors.sv";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_not_first", 14, 1), nullptr) << "errors.sv";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_step", 19, 1), nullptr) << "errors.sv";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_bad_magnitude", 23, 1), nullptr) << "errors.sv";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_fixed_point", 27, 1), nullptr) << "errors.sv";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_space_unit", 31, 1), nullptr) << "errors.sv";
-  EXPECT_NE(findEvent(EventType::PaMissingTimeunit, "e_space_precision", 35, 1), nullptr) << "errors.sv";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_timescale_inside", 5, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_repeat_mismatch", 8, 1), nullptr) << "errors.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_not_first", 14, 1), nullptr) << "errors.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_step", 19, 1), nullptr) << "errors.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_bad_magnitude", 23, 1), nullptr) << "errors.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_fixed_point", 27, 1), nullptr) << "errors.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_space_unit", 31, 1), nullptr) << "errors.sv";
+  EXPECT_NE(findEvent(EventType::MissingTimeunit, "e_space_precision", 35, 1), nullptr) << "errors.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_timescale_inside", 5, 1), nullptr)
       << "errors_timescale_inside.sv: the `timescale inside it is illegal (Sec 22.7)";
 
   // A compilation-unit timeunit written after the element (itself illegal, Sec 3.14.2.2), and the element after
   // it, which gets the unit from it (rule c) but no precision.
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_cu_before", 6, 1), nullptr) << "errors_cu_late.sv";
-  EXPECT_NE(findEvent(EventType::PaNotimescaleInfo, "e_cu_after", 11, 1), nullptr) << "errors_cu_late.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_cu_before", 6, 1), nullptr) << "errors_cu_late.sv";
+  EXPECT_NE(findEvent(EventType::NotimescaleInfo, "e_cu_after", 11, 1), nullptr) << "errors_cu_late.sv";
 }
 
 TEST_F(TimescaleTest, ElementWithoutTimeInfoIsAnError) {
   GTEST_SKIP() << "Known HLC gap: Sec 3.14.2.3 \"It shall be an error if some design elements have a time "
-                  "unit and precision specified and others do not\", but PaNotimescaleInfo is a WARNING.";
-  ASSERT_NE(findEvent(EventType::PaNotimescaleInfo, "d_none"), nullptr);
-  const EventDefinition *const it = hldb::findEventDefinition(hlc::getEventTable(), EventType::PaNotimescaleInfo);
+                  "unit and precision specified and others do not\", but NotimescaleInfo is a WARNING.";
+  ASSERT_NE(findEvent(EventType::NotimescaleInfo, "d_none"), nullptr);
+  const EventDefinition *const it = hldb::findEventDefinition(hlc::getEventTable(), EventType::NotimescaleInfo);
   ASSERT_NE(it, nullptr);
   EXPECT_EQ(it->m_severity, EventSeverity::Error);
 }
 
-// HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+// HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
 // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
 TEST_F(TimescaleTest, ProgramsReportObsoleteUsage) {
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "c_prog", 30, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "c_prog", 30, 9), nullptr)
       << "program c_prog (cu_timeunit.sv:30)";
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "d_prog", 47, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "d_prog", 47, 9), nullptr)
       << "program d_prog (decl.sv:47)";
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "t_prog", 39, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "t_prog", 39, 9), nullptr)
       << "program t_prog (timescale.sv:39)";
 }
 
@@ -609,7 +609,7 @@ class TimescaleDefaultTest : public TimescaleTest {
 };
 
 TEST_F(TimescaleDefaultTest, ReportsUsingTheCommandLineDefault) {
-  EXPECT_NE(findEvent(EventType::CmdUsingGlobalTimescale, "1ns/1ps"), nullptr);
+  EXPECT_NE(findEvent(EventType::UsingGlobalTimescale, "1ns/1ps"), nullptr);
 }
 
 TEST_F(TimescaleDefaultTest, DefaultAppliesToEveryElementKind) {
@@ -693,7 +693,7 @@ TEST_F(TimescaleDefaultTest, CompilationUnitBeatsTheDefault) {
 // HLC warns on every program block that programs are discouraged in favor of UVM; the warning
 // names the program at its declaration.
 TEST_F(TimescaleTest, ProgramUsageWarning) {
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "d_prog_none", 60, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "d_prog_none", 60, 9), nullptr);
 }
 
 }  // namespace hlc

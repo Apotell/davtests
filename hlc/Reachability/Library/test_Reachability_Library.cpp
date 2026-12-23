@@ -61,7 +61,7 @@ TEST_F(ReachabilityLibraryTest, NothingInTheLibraryIsReachable) {
 TEST_F(ReachabilityLibraryTest, MissingTopLevelIsNotReportedForALibrary) {
   // Not a bare absence check: the same event is reported for a design whose modules include no
   // top-level module (Reachability/TopMissing); a library is told apart from that case.
-  EXPECT_EQ(findEvent(EventType::ElabNoTopLevelModule), nullptr);
+  EXPECT_EQ(findEvent(EventType::NoTopLevelModule), nullptr);
 }
 
 }  // namespace hlc

@@ -33,17 +33,17 @@ class IllegalUdpTableTest : public Test {
 };
 
 TEST_F(IllegalUdpTableTest, ReportsAllXInputsWithoutXOutput) {
-  EXPECT_NE(findEvent(EventType::CompIllegalUdpTable, "x x : 1", 23, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalUdpTable, "x x : 1", 23, 5), nullptr)
       << "all-x inputs shall give an x output";
 }
 
 TEST_F(IllegalUdpTableTest, ReportsConflictingOutput) {
-  EXPECT_NE(findEvent(EventType::CompIllegalUdpTable, "0 1 : 0", 25, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalUdpTable, "0 1 : 0", 25, 5), nullptr)
       << "0 1 already gives 1";
 }
 
 TEST_F(IllegalUdpTableTest, ReportsWrongFieldCount) {
-  EXPECT_NE(findEvent(EventType::CompIllegalUdpTable, "0 : 1", 26, 5), nullptr) << "p1 has two inputs";
+  EXPECT_NE(findEvent(EventType::IllegalUdpTable, "0 : 1", 26, 5), nullptr) << "p1 has two inputs";
 }
 
 }  // namespace hlc

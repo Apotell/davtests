@@ -31,7 +31,7 @@ class PortTest4aTest : public Test {
 // A port shall have only one direction declaration (IEEE 1800-2023 23.2.2.1).
 TEST_F(PortTest4aTest, ReportsPortDeclarationErrors) {
   // line 14: input a;
-  EXPECT_NE(findEvent(EventType::CompMultiplyDeclaredPort, "a", 14, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDeclaredPort, "a", 14, 7), nullptr);
 }
 
 }  // namespace hlc

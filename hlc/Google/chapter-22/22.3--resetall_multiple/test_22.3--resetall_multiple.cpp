@@ -46,7 +46,7 @@
 // grammar ambiguity this settles).
 //
 // Checked:
-//   - no PpIllegalDirectiveInDesignElement for any of the three
+//   - no IllegalDirectiveInDesignElement for any of the three
 //     directives, and 0 error-class (fatal / syntax / error) diagnostics
 //   - exactly one module definition, defName "top", spanning lines 20-21:
 //     consuming three directive lines and a blank line does not shift line
@@ -142,7 +142,7 @@ class ResetallMultipleTest : public Test {
 TEST_F(ResetallMultipleTest, NoResetallIsReportedAsMisplaced) {
   // Sec 22.3: lines 16, 17 and 18 are all outside any design element.
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_EQ(errorsOfType(EventType::PpIllegalDirectiveInDesignElement).size(), 0u)
+  EXPECT_EQ(errorsOfType(EventType::IllegalDirectiveInDesignElement).size(), 0u)
       << "repeating `resetall outside a design element is legal";
 }
 

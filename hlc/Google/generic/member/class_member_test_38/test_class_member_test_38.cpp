@@ -41,7 +41,7 @@
 //     "modport_x" (7:35) or at its "virtual" keyword (7:18); the exact
 //     event code is not assumed.
 //
-// HLC reports the undefined interface as an error (CompUndefinedInterface) at
+// HLC reports the undefined interface as an error (UndefinedInterface) at
 // "array_if" (7:26).
 //
 // Not checked:
@@ -149,7 +149,7 @@ TEST_F(ClassMemberTest38Test, UndefinedInterfaceArrayIfIsReported) {
 }
 
 TEST_F(ClassMemberTest38Test, UndefinedInterfaceEvent) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, "array_if", 7, 26), nullptr) << "Sec 25.9: array_if is not a declared interface";
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, "array_if", 7, 26), nullptr) << "Sec 25.9: array_if is not a declared interface";
 }
 
 }  // namespace hlc

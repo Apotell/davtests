@@ -44,8 +44,8 @@
 // "generate-for" body rather than a plain parameter override, and HLC's
 // handling of that combination is exactly what this file exists to pin
 // down: the unresolved reference does not just produce one isolated
-// DL2510 "unsupported typespec" error -- it also makes HLC report a
-// DL2516 "'vpiStmt' property value has invalid objects" error at every
+// UnsupportedTypespec "unsupported typespec" error -- it also makes HLC report a
+// IllegalPropertyValue "'vpiStmt' property value has invalid objects" error at every
 // enclosing generate construct's own source location: fpnew_opgroup_block's
 // "for" loop (1974:55), fpnew_top's "for" loop (2019:64), and fpu_wrap's
 // "if (FP_PRESENT) begin : fpu_gen" (2043:19) -- i.e. exactly the chain of
@@ -262,27 +262,27 @@ TEST_F(ArianeElab2Test, UnresolvedReferenceCascadesToEveryEnclosingGenerateConst
 // connection." ex_stage declares no ports and none of these names; fpu_gen is always generated
 // (FP_PRESENT follows from package localparams).
 TEST_F(ArianeElab2Test, ImplicitNamedConnectionsOfUndeclaredNamesAreErrors) {
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "clk_i", 2092, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "rst_ni", 2093, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "flush_i", 2094, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_valid_i", 2095, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_ready_o", 2096, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_fmt_i", 2098, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_rm_i", 2099, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_frm_i", 2100, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_prec_i", 2101, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_trans_id_o", 2102, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_valid_o", 2104, 18), nullptr);
-  EXPECT_NE(findEvent(EventType::CompImplicitPortConnectionUndeclared, "fpu_exception_o", 2105, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "clk_i", 2092, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "rst_ni", 2093, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "flush_i", 2094, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "fpu_valid_i", 2095, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "fpu_ready_o", 2096, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "fpu_fmt_i", 2098, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "fpu_rm_i", 2099, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "fpu_frm_i", 2100, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "fpu_prec_i", 2101, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "fpu_trans_id_o", 2102, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "fpu_valid_o", 2104, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::ImplicitPortConnectionUndeclared, "fpu_exception_o", 2105, 18), nullptr);
 }
 
 // IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
 // continuous assignment or appears in a port connection. Any other use of a name declared nowhere in
-// scope is an error, here reported as CompUndefinedVariable at each use.
+// scope is an error, here reported as UndefinedVariable at each use.
 TEST_F(ArianeElab2Test, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "in_valid_i", 1987, 25), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "dst_fmt_i", 1987, 39), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "fu_data_i", 2089, 46), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "in_valid_i", 1987, 25), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "dst_fmt_i", 1987, 39), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "fu_data_i", 2089, 46), nullptr);
 }
 
 TEST_F(ArianeElab2Test, UnresolvedNamesAreReported) {

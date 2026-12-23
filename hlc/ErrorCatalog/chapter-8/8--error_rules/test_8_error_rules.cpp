@@ -38,7 +38,7 @@
 //
 // Behaviour observed while writing this file (hlc.exe -d db over the fixture),
 // recorded so the skip messages have context:
-//   - row 198 is diagnosed: CompIllegalTimingControlInFunction fires at
+//   - row 198 is diagnosed: IllegalTimingControlInFunction fires at
 //     21:5 naming "new". This is the one Clause 8 row already wired.
 //   - row 207 is rejected by the GRAMMAR, not by a semantic check: HLC accepts
 //     super.new only as the first statement of a constructor, so the misplaced
@@ -70,7 +70,7 @@ TEST_F(Chapter8ErrorRulesTest, Row198_TimingControlInConstructorIsRejected) {
   // and, like any other function, it shall be nonblocking." 13.4(a) spells out
   // what that forbids: a function shall not contain any time-controlling
   // statement. The #10 is on line 21 of 8--error_rules.sv.
-  EXPECT_NE(findEvent(EventType::CompIllegalTimingControlInFunction, "new", 21, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimingControlInFunction, "new", 21, 5), nullptr)
       << "a delay control inside a constructor is illegal (IEEE 1800-2023 8.7, 13.4)";
   // The model check reports the same rule: a function body cannot hold a
   // delay control statement.
@@ -88,9 +88,9 @@ TEST_F(Chapter8ErrorRulesTest, Row201_NonStaticAccessFromStaticMethodIsRejected)
   // the body of a static method is illegal and results in a compiler error."
   // Two violations in r201_c: the bare property on line 32, this on line 33 (reported on the this
   // handle itself, which is what makes this.nonstat illegal).
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "nonstat", 32, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "nonstat", 32, 5), nullptr)
       << "a static method cannot access a non-static property (IEEE 1800-2023 8.10)";
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "this", 33, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "this", 33, 5), nullptr)
       << "'this' is not available inside a static method (IEEE 1800-2023 8.10)";
 }
 
@@ -102,7 +102,7 @@ TEST_F(Chapter8ErrorRulesTest, Row203_ThisOutsideAClassIsRejected) {
   // class methods, constraints, inlined constraint methods, or covergroups
   // embedded within classes; otherwise an error shall be issued." The initial
   // block of r203_m on line 43 is module scope, none of those.
-  EXPECT_NE(findEvent(EventType::CompIllegalThis, "r203_m", 43, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalThis, "r203_m", 43, 15), nullptr)
       << "'this' cannot be used outside a class context (IEEE 1800-2023 8.11)";
 }
 
@@ -120,7 +120,7 @@ TEST_F(Chapter8ErrorRulesTest, Row207_SuperNewMustBeTheFirstStatement) {
   // rejection is positional, not a missing production. The rule is therefore
   // already honoured, and the catalog's CompMisplacedSuperNew code appears
   // to be unnecessary; recorded here rather than acted on.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 57, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 57, 10), nullptr)
       << "super.new must be the first statement of the constructor (IEEE 1800-2023 8.15)";
 }
 
@@ -140,7 +140,7 @@ TEST_F(Chapter8ErrorRulesTest, Row215_SuperNewWithArgumentsInExtendsIsRejected) 
   // with a bare "extends Packet", super.new is the legal and often required way
   // to pass the superclass arguments, so it must stay silent there. Reported at
   // the whole super.new(...) expression, i.e. at the `super` token.
-  EXPECT_NE(findEvent(EventType::CompIllegalSuperNew, "r215_ether", 70, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalSuperNew, "r215_ether", 70, 5), nullptr)
       << "super.new is illegal when the extends specifier already supplies the arguments "
          "(IEEE 1800-2023 8.17)";
 }
@@ -154,11 +154,11 @@ TEST_F(Chapter8ErrorRulesTest, Row230_AbstractClassCannotBeConstructedDirectly) 
   // an extended non-abstract object." r230_base is declared virtual on line 78
   // and constructed directly on line 82.
   //
-  // HLC does emit two diagnostics at 82:15 -- a CP5851 "Failed to bind new"
+  // HLC does emit two diagnostics at 82:15 -- a FailedToBind "Failed to bind new"
   // warning and a Linter null-actual error -- but both are about the unbound
   // new call, not about the class being abstract, and they fire for
   // non-abstract classes too. Neither is asserted here.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstruction, "r230_base", 82, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstruction, "r230_base", 82, 15), nullptr)
       << "an object of an abstract class cannot be constructed (IEEE 1800-2023 8.21)";
 }
 
@@ -171,7 +171,7 @@ TEST_F(Chapter8ErrorRulesTest, Row236_NestedClassCannotImplicitlyAccessOuterNonS
   // to the outer class." r236_inner::innerMethod() references r236_outer's
   // 'outerProp' unqualified, on line 94, with no enclosing-instance handle
   // available.
-  EXPECT_NE(findEvent(EventType::CompIllegalNonstaticAccess, "outerProp", 94, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "outerProp", 94, 7), nullptr)
       << "a nested class has no implicit access to a non-static outer-class member "
          "(IEEE 1800-2023 8.23)";
 }
@@ -184,7 +184,7 @@ TEST_F(Chapter8ErrorRulesTest, Row219_GlobalConstantCannotBeAssigned) {
   // their declaration. ... they cannot be assigned a value anywhere other
   // than in the declaration." r219_gc is declared with '= 5' and assigned in
   // the constructor on line 108: the constructor is no exception.
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r219_gc", 108, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r219_gc", 108, 5), nullptr)
       << "a global constant cannot be assigned outside its declaration (IEEE 1800-2023 8.19)";
 }
 
@@ -200,19 +200,19 @@ TEST_F(Chapter8ErrorRulesTest, Row220_InstanceConstantAssignedOnceInItsConstruct
   //   - line 113: an assignment in another method, set();
   //   - line 119: an assignment in the constructor of the derived class
   //     r220_d, which is not the constructor of the class declaring r220_ic.
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ic", 110, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r220_ic", 110, 5), nullptr)
       << "an instance constant is assigned only once in the constructor (IEEE 1800-2023 8.19)";
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ic", 113, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r220_ic", 113, 5), nullptr)
       << "an instance constant is assigned only in the constructor (IEEE 1800-2023 8.19)";
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ic", 119, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r220_ic", 119, 5), nullptr)
       << "an instance constant is assigned only in its own class's constructor (IEEE 1800-2023 8.19)";
   // In r220_e's constructor:
   //   - line 127: r220_peer.r220_jc is the constant of another object, which
   //     its own constructor already initialized;
   //   - line 129: 'repeat (2) r220_kc = v;' assigns r220_kc twice.
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_jc", 127, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r220_jc", 127, 5), nullptr)
       << "the constructor assigns only the constants of the object it constructs (IEEE 1800-2023 8.19)";
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_kc", 129, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r220_kc", 129, 16), nullptr)
       << "an instance constant is assigned only once (IEEE 1800-2023 8.19)";
 }
 
@@ -225,13 +225,13 @@ TEST_F(Chapter8ErrorRulesTest, Row220_ElementsAndRunsOfAnInstanceConstant) {
   //   - line 147: an element of the global constant r219_ga;
   //   - line 149: r220_lc, which line 148 may already have assigned on the
   //     same run (only one branch of an if-else is exclusive of the other).
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ia", 144, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r220_ia", 144, 5), nullptr)
       << "an element of an instance constant is assigned only once (IEEE 1800-2023 8.19)";
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_ib", 146, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r220_ib", 146, 5), nullptr)
       << "an element of an instance constant already assigned whole is a second assignment (IEEE 1800-2023 8.19)";
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r219_ga", 147, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r219_ga", 147, 5), nullptr)
       << "an element of a global constant cannot be assigned (IEEE 1800-2023 8.19)";
-  EXPECT_NE(findEvent(EventType::CompAssignmentToConst, "r220_lc", 149, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "r220_lc", 149, 5), nullptr)
       << "an instance constant assigned on the same run twice is assigned more than once (IEEE 1800-2023 8.19)";
 }
 
@@ -242,7 +242,7 @@ TEST_F(Chapter8ErrorRulesTest, Row239_OutOfBlockDeclarationMustFollowTheClass) {
   // "The out-of-block declaration shall be declared in the same scope as the
   // class declaration and shall follow the class declaration." The body of
   // r239_c::f on line 160 precedes class r239_c, which starts on line 162.
-  EXPECT_NE(findEvent(EventType::CompMisplacedExternDeclaration, "f", 160, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::MisplacedExternDeclaration, "f", 160, 10), nullptr)
       << "an out-of-block declaration must follow its class (IEEE 1800-2023 8.24)";
 }
 

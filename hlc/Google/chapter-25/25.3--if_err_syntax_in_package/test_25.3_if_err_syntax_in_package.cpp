@@ -96,7 +96,7 @@ class IfErrSyntaxInPackageTest : public Test {
 // ERR1: interface declared inside package bus_pkg
 // A.1.11: package_item has no interface_declaration.
 TEST_F(IfErrSyntaxInPackageTest, SyntaxErrorIsReported) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 29, 12), nullptr) << "an interface is not a package item";
+  EXPECT_NE(findEvent(EventType::ParseError, 29, 12), nullptr) << "an interface is not a package item";
 }
 
 }  // namespace hlc

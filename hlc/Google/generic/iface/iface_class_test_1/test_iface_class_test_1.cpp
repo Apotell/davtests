@@ -73,7 +73,7 @@
 //   - Exactly one class named base_ic: user-defined, an interface class.
 //   - base_ic has no parameters, no base classes and no implemented
 //     classes.
-//   - base_ic's end label is 'base_ic', and no CompUnmatchedLabel is
+//   - base_ic's end label is 'base_ic', and no UnmatchedLabel is
 //     reported.
 //   - base_ic has no members: no methods, no method prototypes, no
 //     properties, no constraints, no typedefs and no nested classes.

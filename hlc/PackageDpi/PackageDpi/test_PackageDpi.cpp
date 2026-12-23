@@ -79,7 +79,7 @@
 //     - that is a semantic error, not a syntax error: zero syntax and zero
 //       fatal diagnostics
 //     - the names that ARE declared must not be reported: no
-//       UnsupportedTypespec for 'uvm_core_state', no CompFailedToBind
+//       UnsupportedTypespec for 'uvm_core_state', no FailedToBind
 //       for 'UVM_CORE_UNINITIALIZED'
 //
 // What is NOT checked, and why:

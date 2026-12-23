@@ -54,7 +54,7 @@ TEST_F(PreprocIncNotfoundBadTest, MissingFileRecorded) {
 // be reported as a compile error.
 TEST_F(PreprocIncNotfoundBadTest, MissingIncludeIsReportedAsError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, 6, 1), nullptr) << "the unresolvable `include of this_file_is_not_found.vh must be an error";
+  EXPECT_NE(findEvent(EventType::CannotOpenIncludeFile, 6, 1), nullptr) << "the unresolvable `include of this_file_is_not_found.vh must be an error";
 }
 
 }  // namespace hlc

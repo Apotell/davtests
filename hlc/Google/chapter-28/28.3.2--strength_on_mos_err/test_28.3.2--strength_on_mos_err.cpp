@@ -35,7 +35,7 @@ class StrengthOnMosErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(StrengthOnMosErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 8), nullptr) << "at 'strong0'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 8), nullptr) << "at 'strong0'";
 }
 
 }  // namespace hlc

@@ -21,7 +21,7 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 29: interconnect logic [3:0] w4; -> a parser error (PaSyntaxError or PaReservedKeyword) is
+//   - ERR1 line 29: interconnect logic [3:0] w4; -> a parser error (ParseError or ReservedKeyword) is
 //     reported on that line,
 //     because Syntax 6-1 allows only implicit_data_type (signing and packed dimensions) after 'interconnect' and 6.7.1
 //     lists this exact declaration as illegal
@@ -66,11 +66,11 @@ class IcErrSyntaxDataTypeTest : public Test {
 
 // ERR1: interconnect logic [3:0] w4;
 // Syntax 6-1 allows only implicit_data_type (signing and packed dimensions) after 'interconnect' and 6.7.1 lists this
-// exact declaration as illegal. HLC reports a grammar violation as PaSyntaxError, or as PaReservedKeyword when the
+// exact declaration as illegal. HLC reports a grammar violation as ParseError, or as ReservedKeyword when the
 // offending token is a keyword; either one is the parser rejecting the line.
 TEST_F(IcErrSyntaxDataTypeTest, SyntaxErrorIsReported) {
-  const bool syntax = !findEvents(EventType::PaSyntaxError, 29).empty();
-  const bool keyword = !findEvents(EventType::PaReservedKeyword, 29).empty();
+  const bool syntax = !findEvents(EventType::ParseError, 29).empty();
+  const bool keyword = !findEvents(EventType::ReservedKeyword, 29).empty();
   EXPECT_TRUE(syntax || keyword) << "line 29 violates the interconnect grammar and must be rejected by the parser";
 }
 

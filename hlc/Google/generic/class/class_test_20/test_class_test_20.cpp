@@ -210,7 +210,7 @@ bool isErrorClass(const Event &event) {
 // error-class diagnostic of any category, elaboration included, other than
 // the one for a design without a top-level module (23.3.1).
 bool isRequiredErrorCandidate(const Event &event) {
-  return isErrorClass(event) && (event.getType() != EventType::ElabNoTopLevelModule);
+  return isErrorClass(event) && (event.getType() != EventType::NoTopLevelModule);
 }
 
 // True when 'event' is an error-class diagnostic outside HLC's elaboration
@@ -317,7 +317,7 @@ TEST_F(ClassTest20Test, ReportsAnErrorForTheUndeclaredNames) {
 // (p.808): "The compilation of a package shall precede the compilation of scopes in which the
 // package is imported." Package::Bar names no package, so the base class is undefined.
 TEST_F(ClassTest20Test, ReportsTheUndefinedBaseClass) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, "Package::Bar", 6, 19), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, "Package::Bar", 6, 19), nullptr);
 }
 
 // LRM: lines 1-5 are one block comment (5.4). An error on any of them would

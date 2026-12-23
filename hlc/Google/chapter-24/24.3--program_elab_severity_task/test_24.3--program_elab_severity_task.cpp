@@ -144,7 +144,7 @@ TEST_F(ProgramElabSeverityTaskTest, ReportsInfoMessageAtElaboration) {
                   "whose condition holds (W = 8 > 4) shall print its message at elaboration (IEEE 1800-2023 "
                   "Sec 20.11). Fix pending.";
   // line 25: $info("W is %0d", W);
-  EXPECT_NE(findEvent(EventType::ElabSystemInfo, 25, 5), nullptr) << "$info at line 25";
+  EXPECT_NE(findEvent(EventType::SystemInfo, 25, 5), nullptr) << "$info at line 25";
 }
 
 }  // namespace hlc

@@ -33,19 +33,19 @@ class IllegalAliasTest : public Test {
 };
 
 TEST_F(IllegalAliasTest, ReportsDifferentNetTypes) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAlias, "b", 23, 13), nullptr) << "wand aliased to wor";
+  EXPECT_NE(findEvent(EventType::IllegalAlias, "b", 23, 13), nullptr) << "wand aliased to wor";
 }
 
 TEST_F(IllegalAliasTest, ReportsVariable) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAlias, "v", 24, 13), nullptr) << "v is a variable";
+  EXPECT_NE(findEvent(EventType::IllegalAlias, "v", 24, 13), nullptr) << "v is a variable";
 }
 
 TEST_F(IllegalAliasTest, ReportsHierarchicalReference) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAlias, "u.w", 25, 16), nullptr) << "u.w is a hierarchical reference";
+  EXPECT_NE(findEvent(EventType::IllegalAlias, "u.w", 25, 16), nullptr) << "u.w is a hierarchical reference";
 }
 
 TEST_F(IllegalAliasTest, ReportsSelfAlias) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAlias, "c", 26, 13), nullptr) << "c aliased to itself";
+  EXPECT_NE(findEvent(EventType::IllegalAlias, "c", 26, 13), nullptr) << "c aliased to itself";
 }
 
 }  // namespace hlc

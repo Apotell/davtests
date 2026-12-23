@@ -50,7 +50,7 @@ class ProgramErrUdpInstanceTest : public Test {
 
 TEST_F(ProgramErrUdpInstanceTest, ReportsSyntaxErrorOnUdpInstance) {
   // line 32: inv_udp u1 (y, a);
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 32, 2), nullptr) << "syntax error at line 32";
+  EXPECT_NE(findEvent(EventType::ParseError, 32, 2), nullptr) << "syntax error at line 32";
 }
 
 }  // namespace hlc

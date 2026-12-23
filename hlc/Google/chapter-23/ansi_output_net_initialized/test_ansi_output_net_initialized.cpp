@@ -106,7 +106,7 @@ TEST_F(AnsiOutputNetInitializedTest, IllegalCodeIsAnError) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   // IEEE 1800-2023 A.10 footnote 2 (p.1216): "It shall be illegal to initialize a port that is not a
   // variable output port". Reported at the initializer (19:26) naming port x.
-  ASSERT_NE(findEvent(EventType::CompIllegalPortInitializer, "x", kIllegalLine, 26), nullptr)
+  ASSERT_NE(findEvent(EventType::IllegalPortInitializer, "x", kIllegalLine, 26), nullptr)
       << "net output port x with an initializer must be reported";
 }
 

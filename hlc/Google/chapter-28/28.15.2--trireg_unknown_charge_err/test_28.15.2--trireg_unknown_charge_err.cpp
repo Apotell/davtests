@@ -37,7 +37,7 @@ class TriregUnknownChargeErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(TriregUnknownChargeErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 10), nullptr) << "at 'huge'";
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 10), nullptr) << "at 'huge'";
 }
 
 }  // namespace hlc

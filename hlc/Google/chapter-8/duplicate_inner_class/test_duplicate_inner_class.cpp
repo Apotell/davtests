@@ -32,8 +32,8 @@ class DuplicateInnerClassTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(DuplicateInnerClassTest, ReportsCompMultiplyDefinedInnerClass) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedInnerClass, "inner", 22, 3), nullptr)
+TEST_F(DuplicateInnerClassTest, ReportsMultiplyDefinedInnerClass) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedInnerClass, "inner", 22, 3), nullptr)
       << "class inner is declared twice in class outer";
 }
 

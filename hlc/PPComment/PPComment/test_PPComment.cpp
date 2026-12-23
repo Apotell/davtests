@@ -114,8 +114,8 @@ TEST_F(PPCommentTest, AAndCAreImplicitWires) {
 }
 
 TEST_F(PPCommentTest, UndeclaredBAndDAreReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 5, 17), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 6, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "b", 5, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "d", 6, 17), nullptr);
 }
 
 }  // namespace hlc

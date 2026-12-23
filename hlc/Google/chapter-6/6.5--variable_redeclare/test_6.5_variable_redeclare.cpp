@@ -53,7 +53,7 @@
 //   - top has no continuous assignments, no processes
 //   - THE POINT OF THIS FILE: redeclaring "v" as both reg (variable) and wire
 //     (net) in the same scope is an error (IEEE 1800-2023 6.5), reported as
-//     CompDuplicateDeclaration at the later declaration, the wire on line 19.
+//     DuplicateDeclaration at the later declaration, the wire on line 19.
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -163,7 +163,7 @@ TEST_F(VariableRedeclareTest, RedeclarationOfVAsNetIsRejected) {
   // 6.5: "Within a name space (see 3.13), it shall be illegal to redeclare a name already declared by a net,
   // variable, or other declaration." 'reg v;' (line 18) is the first declaration; 'wire v;' (line 19, column 7)
   // redeclares it and is the one reported.
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "v", 19, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "v", 19, 7), nullptr)
       << "IEEE 1800-2023 6.5: 'v' is declared twice in one scope, first as a variable via "
          "'reg' and then as a net via 'wire'.";
 }

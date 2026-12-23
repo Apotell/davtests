@@ -20,7 +20,7 @@
 // What to check: the redeclaration of an ANSI port, and procedural assignments to that port.
 // Checked:
 //   - 'reg [DataWidth-1:0] Data_o;' (line 13) declares again the port Data_o of the ANSI list of ports, which is
-//     an error (23.2.2.2): CompIllegalPortRedeclaration, at Data_o
+//     an error (23.2.2.2): IllegalPortRedeclaration, at Data_o
 //   - AddrWidth and DataWidth are parameters, Size a local parameter (6.20.4)
 //   - (* gentb_constant = 1 *) belongs to the port Reset_n_i, (* mem2reg *) to the variable Mem (5.12)
 // Not checked:
@@ -96,8 +96,8 @@ class YosysMemArstVTest : public Test {
 };
 
 // 23.2.2.2: line 13, 'reg [DataWidth-1:0] Data_o;' redeclares the ANSI port Data_o.
-TEST_F(YosysMemArstVTest, ReportsCompIllegalPortRedeclaration) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("Data_o"), 13, 23), nullptr)
+TEST_F(YosysMemArstVTest, ReportsIllegalPortRedeclaration) {
+  EXPECT_NE(findEvent(EventType::IllegalPortRedeclaration, std::string_view("Data_o"), 13, 23), nullptr)
       << "23.2.2.2: Data_o is declared in the ANSI list of ports and shall not be declared again";
 }
 

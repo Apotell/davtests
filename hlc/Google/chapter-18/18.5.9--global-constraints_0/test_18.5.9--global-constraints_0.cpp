@@ -67,7 +67,7 @@
 //     is legal SystemVerilog)
 //
 // KNOWN FAILURE: on HLC 577, 1 of the tests fails:
-//   - CompilerReportsZeroErrors: HLC reports 1 error, [ERR:DL2516] at
+//   - CompilerReportsZeroErrors: HLC reports 1 error, IllegalPropertyValue at
 //     line 24 ("constraint c { aObj.v < v; }"): "'vpiConstraintItem'
 //     property value has invalid objects" -- the HLDB checker rejects the
 //     plain expression "aObj.v < v" as a constraint item.

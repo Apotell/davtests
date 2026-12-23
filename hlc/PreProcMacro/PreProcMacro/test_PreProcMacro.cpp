@@ -190,7 +190,7 @@ TEST_F(PreProcMacroTest, AFlagMacroHasNoArguments) {
 
 TEST_F(PreProcMacroTest, DirectiveGeneratedFromMacroArgumentCompilesCleanly) {
   GTEST_SKIP() << "HLC's preprocessor looks up '`check1'/'`check2' as macro names directly (reporting "
-                  "[ERR:PP0102] Unknown macro \"check1\"/\"check2\") instead of first substituting the "
+                  "UnknownMacro \"check1\"/\"check2\") instead of first substituting the "
                   "formal argument's actual/default text and then reinterpreting the result as a compiler "
                   "directive, per IEEE 1800-2023 Sec 22.5.1 ('A formal argument can be used in the macro "
                   "text in the same manner as an identifier' and 'compiler directives appearing within the "

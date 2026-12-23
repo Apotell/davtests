@@ -59,7 +59,7 @@
 // What is checked
 //   - At least one error-class diagnostic (fatal, syntax or error) points at
 //     line 17 or line 19.
-//   - HLC diagnoses an unterminated string, PpUnterminatedString, on line
+//   - HLC diagnoses an unterminated string, UnterminatedString, on line
 //     17 or line 19, with an error-class severity: the string opened on
 //     either line is not closed before the newline (5.9).
 //   - Every error-class diagnostic points at line 17 or line 19. For lines
@@ -282,7 +282,7 @@ TEST_F(DefineExpansion21Test, ReportsAnErrorOnTheIllegalLines) {
 // 5.9: a quoted string cannot contain a newline (quoted_string_item excludes
 // it), so the string opened on line 17, and the one opened on line 19, each
 // end unterminated at their newline. HLC's code for exactly that lexical
-// condition is PpUnterminatedString.
+// condition is UnterminatedString.
 TEST_F(DefineExpansion21Test, DiagnosesAnUnterminatedString) {
   ASSERT_NE(m_session, nullptr);
   const EventListener *const eventListener = m_session->getEventListener();
@@ -290,17 +290,17 @@ TEST_F(DefineExpansion21Test, DiagnosesAnUnterminatedString) {
 
   size_t unterminatedOnIllegalLines = 0;
   for (const Event &event : eventListener->getEvents()) {
-    if ((event.getType() == EventType::PpUnterminatedString) && isIllegalLine(lineOf(event))) {
+    if ((event.getType() == EventType::UnterminatedString) && isIllegalLine(lineOf(event))) {
       ++unterminatedOnIllegalLines;
     }
   }
-  EXPECT_GE(unterminatedOnIllegalLines, 1u) << "no PpUnterminatedString on line " << kDefinitionLine << " or "
+  EXPECT_GE(unterminatedOnIllegalLines, 1u) << "no UnterminatedString on line " << kDefinitionLine << " or "
                                             << kUsageLine << ";" << describeAllEvents(eventListener);
 
   // The LRM calls this illegal; it does not say which kind of error, so any
   // error-class severity is accepted.
   const EventDefinition *const eventDefinition =
-      hldb::findEventDefinition(hlc::getEventTable(), EventType::PpUnterminatedString);
+      hldb::findEventDefinition(hlc::getEventTable(), EventType::UnterminatedString);
   ASSERT_NE(eventDefinition, nullptr);
   EXPECT_TRUE(isErrorClass(eventDefinition->m_severity)) << "severity " << eventDefinition->m_severity;
 }
@@ -411,7 +411,7 @@ TEST_F(DefineExpansion21Test, NoOtherDesignObjectsDeclared) {
   }
 }
 TEST_F(DefineExpansion21Test, UnterminatedStringIsReported) {
-  EXPECT_NE(findEvent(EventType::PpUnterminatedString, 19, 43), nullptr)
+  EXPECT_NE(findEvent(EventType::UnterminatedString, 19, 43), nullptr)
       << "IEEE 1800-2023 22.5.1: a string literal cannot be split across macro text; the rest is unterminated";
 }
 

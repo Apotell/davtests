@@ -32,8 +32,8 @@ class EncodingNonAsciiCommentTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(EncodingNonAsciiCommentTest, ReportsPpNonAsciiContent) {
-  EXPECT_NE(findEvent(EventType::PpNonAsciiContent, 18, 16), nullptr)
+TEST_F(EncodingNonAsciiCommentTest, ReportsNonAsciiContent) {
+  EXPECT_NE(findEvent(EventType::NonAsciiContent, 18, 16), nullptr)
       << "a non-ASCII character (in a comment) is replaced by a space and reported once";
 }
 

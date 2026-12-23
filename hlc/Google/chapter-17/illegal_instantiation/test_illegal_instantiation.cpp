@@ -33,12 +33,12 @@ class IllegalInstantiationTest : public Test {
 };
 
 TEST_F(IllegalInstantiationTest, ReportsCheckerInCheckerProcedure) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInstantiation, "i1", 22, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInstantiation, "i1", 22, 7), nullptr)
       << "checker instantiated in an always_ff of checker outer";
 }
 
 TEST_F(IllegalInstantiationTest, ReportsCheckerInFork) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInstantiation, "inst", 28, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInstantiation, "inst", 28, 7), nullptr)
       << "checker instantiated in a fork-join block";
 }
 

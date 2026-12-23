@@ -32,13 +32,13 @@ class VpiRealtimeTest : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiRealtimeTest, ReportsUndefinedSystemTasks) {
   // line 8: $test(test);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "test", 8, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "test", 8, 2), nullptr);
   // line 11: $test(test);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "test", 11, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "test", 11, 2), nullptr);
   // line 20: $test(test2);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "test", 20, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "test", 20, 2), nullptr);
   // line 23: $test(test2);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "test", 23, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "test", 23, 2), nullptr);
 }
 
 }  // namespace hlc

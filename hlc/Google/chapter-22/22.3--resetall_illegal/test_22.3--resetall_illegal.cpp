@@ -30,7 +30,7 @@
 //     design element 'top' -> illegal, one error
 // "Shall be illegal" means an error, not a warning (Sec 3.12: a compile-time
 // error may be reported at any time prior to simulation). HLC's catalog entry
-// for this rule is PpIllegalDirectiveInDesignElement.
+// for this rule is IllegalDirectiveInDesignElement.
 //
 // The LRM gives illegal source no semantics, so everything beyond that error
 // is an HLC error-recovery expectation, not an LRM requirement. If HLC
@@ -50,7 +50,7 @@
 //     object of its own in the design element
 //
 // Checked -- required by IEEE 1800-2023 Sec 22.3:
-//   - exactly one PpIllegalDirectiveInDesignElement, at line 19
+//   - exactly one IllegalDirectiveInDesignElement, at line 19
 //     column 1 (the backtick of the second `resetall), none for line 17
 //   - that catalog entry has an error-class severity (FATAL, SYNTAX or
 //     ERROR), never WARNING, INFO or NOTE
@@ -165,10 +165,10 @@ class ResetallIllegalTest : public Test {
 TEST_F(ResetallIllegalTest, IllegalResetallReportedOnceAtLine19) {
   // Sec 22.3: only the `resetall inside 'module top' (line 19) is illegal;
   // the one on line 17 precedes the module and must not be reported.
-  EXPECT_NE(findEvent(EventType::PpIllegalDirectiveInDesignElement, "`resetall", 19, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalDirectiveInDesignElement, "`resetall", 19, 1), nullptr)
       << "22.3: \"It shall be illegal for the `resetall directive to be specified within a design element.\"";
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  const std::vector<const Event *> errors = errorsOfType(EventType::PpIllegalDirectiveInDesignElement);
+  const std::vector<const Event *> errors = errorsOfType(EventType::IllegalDirectiveInDesignElement);
   ASSERT_EQ(errors.size(), 1u) << "exactly one `resetall (line 19) is inside a design element";
   ASSERT_FALSE(errors.front()->getArguments().empty());
   const EventArg &location = errors.front()->getArguments().front();
@@ -180,8 +180,8 @@ TEST_F(ResetallIllegalTest, IllegalDirectiveSeverityIsErrorClass) {
   // "It shall be illegal" -> an error, never a warning, info or note. Which
   // error-class severity HLC files it under is HLC's own taxonomy.
   const EventDefinition *const it =
-      hldb::findEventDefinition(hlc::getEventTable(), EventType::PpIllegalDirectiveInDesignElement);
-  ASSERT_TRUE(it != nullptr) << "PpIllegalDirectiveInDesignElement has no catalog entry";
+      hldb::findEventDefinition(hlc::getEventTable(), EventType::IllegalDirectiveInDesignElement);
+  ASSERT_TRUE(it != nullptr) << "IllegalDirectiveInDesignElement has no catalog entry";
   const EventSeverity severity = it->m_severity;
   EXPECT_TRUE((severity == EventSeverity::Fatal) || (severity == EventSeverity::Syntax) ||
               (severity == EventSeverity::Error))

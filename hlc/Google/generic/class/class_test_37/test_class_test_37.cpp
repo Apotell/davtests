@@ -95,7 +95,7 @@
 //
 // The file has no module, and "A design shall contain at least one top-level
 //   module" (23.3.1). An elaborating run may report that, so that diagnostic
-//   (HLC's ElabNoTopLevelModule) never counts as the required error, and
+//   (HLC's NoTopLevelModule) never counts as the required error, and
 //   the checks for unwanted errors leave HLC's elaboration-category
 //   diagnostics out.
 //
@@ -247,7 +247,7 @@ bool isErrorClass(const Event &event) {
 // error-class diagnostic of any category, elaboration included, other than
 // the one for a design without a top-level module (23.3.1).
 bool isRequiredErrorCandidate(const Event &event) {
-  return isErrorClass(event) && (event.getType() != EventType::ElabNoTopLevelModule);
+  return isErrorClass(event) && (event.getType() != EventType::NoTopLevelModule);
 }
 
 // True when 'event' is an error-class diagnostic outside HLC's elaboration
@@ -359,16 +359,16 @@ TEST_F(ClassTest37Test, ReportsAnErrorForTheIllegalClassItems) {
 // IEEE 1800-2023 A.10 footnote 15 (p.1216): "It shall be illegal to have an import statement directly
 // within a class scope." Both import declarations (lines 7 and 8) are directly in the class body.
 TEST_F(ClassTest37Test, ReportsTheImportsDirectlyInTheClass) {
-  EXPECT_NE(findEvent(EventType::CompIllegalImportInClass, "fedex_pkg", 7, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalImportInClass, "fedex_pkg", 7, 10), nullptr)
       << "A.10 footnote 15: import on line 7 is directly in a class scope";
-  EXPECT_NE(findEvent(EventType::CompIllegalImportInClass, "fedex_pkg", 8, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalImportInClass, "fedex_pkg", 8, 10), nullptr)
       << "A.10 footnote 15: import on line 8 is directly in a class scope";
 }
 
 // IEEE 1800-2023 3.12.1 (p.57): "Other than for task and function names (see 23.8.1), references
 // shall only be made to names already defined in the compilation unit." bar is not defined.
 TEST_F(ClassTest37Test, ReportsTheUndefinedBaseClass) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, "bar", 6, 27), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, "bar", 6, 27), nullptr);
 }
 
 // LRM: lines 1-5 are one block comment (5.4). An error on any of them would
@@ -436,8 +436,8 @@ TEST_F(ClassTest37Test, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
 }
 TEST_F(ClassTest37Test, UndeclaredPackageIsReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "fedex_pkg", 7, 10), nullptr) << "Sec 26.3: fedex_pkg is never declared";
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "fedex_pkg", 8, 10), nullptr) << "Sec 26.3: fedex_pkg is never declared";
+  EXPECT_NE(findEvent(EventType::UndefinedPackage, "fedex_pkg", 7, 10), nullptr) << "Sec 26.3: fedex_pkg is never declared";
+  EXPECT_NE(findEvent(EventType::UndefinedPackage, "fedex_pkg", 8, 10), nullptr) << "Sec 26.3: fedex_pkg is never declared";
 }
 
 }  // namespace hlc

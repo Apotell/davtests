@@ -101,7 +101,7 @@ TEST_F(IfPortDefaultValueTest, ClkHasNoDefaultValue) {
 
 TEST_F(IfPortDefaultValueTest, NoMissingConnectionReportedForEn) {
   // Line 28: en is omitted but has a default (line 23).
-  EXPECT_EQ(findEvent(EventType::CompMissingArgument, "en"), nullptr);
+  EXPECT_EQ(findEvent(EventType::MissingArgument, "en"), nullptr);
 }
 
 TEST_F(IfPortDefaultValueTest, InstanceConnectsOnlyClk) {

@@ -46,7 +46,7 @@ class IfVirtualModportParamUndeclaredErrTest : public Test {
 };
 
 TEST_F(IfVirtualModportParamUndeclaredErrTest, UndeclaredNameInParameterValue) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "P", 31, 18), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "P", 31, 18), nullptr);
 }
 
 }  // namespace hlc

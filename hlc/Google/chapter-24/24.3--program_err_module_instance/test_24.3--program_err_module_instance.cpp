@@ -46,7 +46,7 @@ class ProgramErrModuleInstanceTest : public Test {
 
 TEST_F(ProgramErrModuleInstanceTest, ReportsSyntaxErrorOnModuleInstance) {
   // line 28: leaf u_leaf ();
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 28, 2), nullptr) << "syntax error at line 28";
+  EXPECT_NE(findEvent(EventType::ParseError, 28, 2), nullptr) << "syntax error at line 28";
 }
 
 }  // namespace hlc

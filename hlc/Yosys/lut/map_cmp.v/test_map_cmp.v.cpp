@@ -20,10 +20,10 @@
 // What to check: output port declarations with initializers in a module whose list of ports is empty.
 // Checked:
 //   - 'module top();' declares an empty list of ports, so the declarations of a and of the 22 outputs name no port
-//     of the list, which is an error (23.2.2.1): CompPortDeclarationNotInPortList, at each name
+//     of the list, which is an error (23.2.2.1): PortDeclarationNotInPortList, at each name
 //   - An output declared without a data type is a net port, and only a variable output port may have an
 //     initializer (23.2.2.1; in A.2.1.2 list_of_port_identifiers takes no initializer):
-//     CompIllegalPortInitializer, at each initializer (skipped: not reported by HLC)
+//     IllegalPortInitializer, at each initializer (skipped: not reported by HLC)
 //   - The parameter LUT_WIDTH (line 2) and its value
 //
 // Source under test (line numbers match the .v file):
@@ -79,103 +79,103 @@ class YosysMapCmpVTest : public Test {
 };
 
 // 23.2.2.1: a port declaration shall name a port of the list of ports, and the list is empty.
-TEST_F(YosysMapCmpVTest, ReportsCompPortDeclarationNotInPortList) {
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("a"), 3, 24), nullptr)
+TEST_F(YosysMapCmpVTest, ReportsPortDeclarationNotInPortList) {
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("a"), 3, 24), nullptr)
       << "23.2.2.1: a (line 3) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o1_1"), 5, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o1_1"), 5, 9), nullptr)
       << "23.2.2.1: o1_1 (line 5) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o1_2"), 6, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o1_2"), 6, 9), nullptr)
       << "23.2.2.1: o1_2 (line 6) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o1_3"), 7, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o1_3"), 7, 9), nullptr)
       << "23.2.2.1: o1_3 (line 7) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o1_4"), 8, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o1_4"), 8, 9), nullptr)
       << "23.2.2.1: o1_4 (line 8) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o1_5"), 9, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o1_5"), 9, 9), nullptr)
       << "23.2.2.1: o1_5 (line 9) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o1_6"), 10, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o1_6"), 10, 9), nullptr)
       << "23.2.2.1: o1_6 (line 10) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o2_1"), 12, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o2_1"), 12, 9), nullptr)
       << "23.2.2.1: o2_1 (line 12) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o2_2"), 13, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o2_2"), 13, 9), nullptr)
       << "23.2.2.1: o2_2 (line 13) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o2_3"), 14, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o2_3"), 14, 9), nullptr)
       << "23.2.2.1: o2_3 (line 14) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o2_4"), 15, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o2_4"), 15, 9), nullptr)
       << "23.2.2.1: o2_4 (line 15) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o2_5"), 16, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o2_5"), 16, 9), nullptr)
       << "23.2.2.1: o2_5 (line 16) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o2_6"), 17, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o2_6"), 17, 9), nullptr)
       << "23.2.2.1: o2_6 (line 17) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o3_1"), 19, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o3_1"), 19, 9), nullptr)
       << "23.2.2.1: o3_1 (line 19) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o3_2"), 20, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o3_2"), 20, 9), nullptr)
       << "23.2.2.1: o3_2 (line 20) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o3_3"), 21, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o3_3"), 21, 9), nullptr)
       << "23.2.2.1: o3_3 (line 21) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o3_4"), 22, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o3_4"), 22, 9), nullptr)
       << "23.2.2.1: o3_4 (line 22) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o3_5"), 23, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o3_5"), 23, 9), nullptr)
       << "23.2.2.1: o3_5 (line 23) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o3_6"), 24, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o3_6"), 24, 9), nullptr)
       << "23.2.2.1: o3_6 (line 24) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o4_1"), 26, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o4_1"), 26, 9), nullptr)
       << "23.2.2.1: o4_1 (line 26) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o4_2"), 27, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o4_2"), 27, 9), nullptr)
       << "23.2.2.1: o4_2 (line 27) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o4_3"), 28, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o4_3"), 28, 9), nullptr)
       << "23.2.2.1: o4_3 (line 28) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("o4_4"), 29, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("o4_4"), 29, 9), nullptr)
       << "23.2.2.1: o4_4 (line 29) is not in the list of ports of top";
 }
 
 // 23.2.2.1, A.2.1.2: only a variable output port may have an initializer; each output is a net port.
-TEST_F(YosysMapCmpVTest, ReportsCompIllegalPortInitializer) {
+TEST_F(YosysMapCmpVTest, ReportsIllegalPortInitializer) {
   GTEST_SKIP() << "Known HLC defect: HLC does not report an initializer on an output port declared without a data type "
                   "(a net port); only a variable output port may be initialized (IEEE 1800-2023 Sec 23.2.2.1, "
                   "A.2.1.2). Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o1_1"), 5, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o1_1"), 5, 16), nullptr)
       << "23.2.2.1: the output o1_1 (line 5) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o1_2"), 6, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o1_2"), 6, 16), nullptr)
       << "23.2.2.1: the output o1_2 (line 6) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o1_3"), 7, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o1_3"), 7, 16), nullptr)
       << "23.2.2.1: the output o1_3 (line 7) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o1_4"), 8, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o1_4"), 8, 16), nullptr)
       << "23.2.2.1: the output o1_4 (line 8) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o1_5"), 9, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o1_5"), 9, 16), nullptr)
       << "23.2.2.1: the output o1_5 (line 9) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o1_6"), 10, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o1_6"), 10, 16), nullptr)
       << "23.2.2.1: the output o1_6 (line 10) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o2_1"), 12, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o2_1"), 12, 16), nullptr)
       << "23.2.2.1: the output o2_1 (line 12) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o2_2"), 13, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o2_2"), 13, 16), nullptr)
       << "23.2.2.1: the output o2_2 (line 13) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o2_3"), 14, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o2_3"), 14, 16), nullptr)
       << "23.2.2.1: the output o2_3 (line 14) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o2_4"), 15, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o2_4"), 15, 16), nullptr)
       << "23.2.2.1: the output o2_4 (line 15) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o2_5"), 16, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o2_5"), 16, 16), nullptr)
       << "23.2.2.1: the output o2_5 (line 16) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o2_6"), 17, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o2_6"), 17, 16), nullptr)
       << "23.2.2.1: the output o2_6 (line 17) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o3_1"), 19, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o3_1"), 19, 16), nullptr)
       << "23.2.2.1: the output o3_1 (line 19) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o3_2"), 20, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o3_2"), 20, 16), nullptr)
       << "23.2.2.1: the output o3_2 (line 20) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o3_3"), 21, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o3_3"), 21, 16), nullptr)
       << "23.2.2.1: the output o3_3 (line 21) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o3_4"), 22, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o3_4"), 22, 16), nullptr)
       << "23.2.2.1: the output o3_4 (line 22) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o3_5"), 23, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o3_5"), 23, 16), nullptr)
       << "23.2.2.1: the output o3_5 (line 23) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o3_6"), 24, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o3_6"), 24, 16), nullptr)
       << "23.2.2.1: the output o3_6 (line 24) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o4_1"), 26, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o4_1"), 26, 16), nullptr)
       << "23.2.2.1: the output o4_1 (line 26) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o4_2"), 27, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o4_2"), 27, 16), nullptr)
       << "23.2.2.1: the output o4_2 (line 27) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o4_3"), 28, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o4_3"), 28, 16), nullptr)
       << "23.2.2.1: the output o4_3 (line 28) is a net port and cannot have an initializer";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortInitializer, std::string_view("o4_4"), 29, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortInitializer, std::string_view("o4_4"), 29, 16), nullptr)
       << "23.2.2.1: the output o4_4 (line 29) is a net port and cannot have an initializer";
 }
 

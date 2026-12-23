@@ -31,9 +31,9 @@ class BigIntTest : public Test {
 // The literal needs more bits than its size, so its value is truncated (IEEE 1800-2023 5.7.1).
 TEST_F(BigIntTest, ReportsTruncatedLiterals) {
   // line 21: ref_val2 = 35'h7fffffffff;
-  EXPECT_NE(findEvent(EventType::CompAssignmentTruncation, 21, 14), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentTruncation, 21, 14), nullptr);
   // line 94: my_reg = 35'd 34359738369;
-  EXPECT_NE(findEvent(EventType::CompAssignmentTruncation, 94, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentTruncation, 94, 12), nullptr);
 }
 
 }  // namespace hlc

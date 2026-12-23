@@ -24,10 +24,10 @@
 //     1) A.4.2: a generate_block exists only as the body of a generate construct; 'begin : foo'
 //     (line 37) and 'begin : bar1' (line 41) inside a generate block, 'begin : bar2' (line 53)
 //     directly in the generate region and 'begin : baz' (line 57) inside it are not
-//     generate_items -> CompStandaloneGenerateBlock at each 'begin'
+//     generate_items -> StandaloneGenerateBlock at each 'begin'
 //     2) 27.5: the declarations of an unnamed generate block cannot be referenced by hierarchical
 //     names from outside it, so 'assign genblk1.t', 'genblk1.foo.x1', 'genblk1.u' (lines 66-68)
-//     are illegal -> CompIllegalHierReference or UnresolvedHierPath
+//     are illegal -> IllegalHierReference or UnresolvedHierPath
 //   - Model of the legal part: the unnamed 'if (1)' block is named genblk1 (27.6: first generate
 //     construct of top) and declares the wires t and u
 // Not checked:
@@ -276,13 +276,13 @@ class ImplicitGenBlockTest : public Test {
 
 // Rule 1: begin-end blocks that are not the body of a generate construct.
 TEST_F(ImplicitGenBlockTest, BareGenerateBlocksAreRejected) {
-  EXPECT_NE(findEvent(EventType::CompStandaloneGenerateBlock, "foo", 37, 25), nullptr)
+  EXPECT_NE(findEvent(EventType::StandaloneGenerateBlock, "foo", 37, 25), nullptr)
       << "'begin : foo' inside a generate block is not a generate item (A.4.2)";
-  EXPECT_NE(findEvent(EventType::CompStandaloneGenerateBlock, "bar1", 41, 33), nullptr)
+  EXPECT_NE(findEvent(EventType::StandaloneGenerateBlock, "bar1", 41, 33), nullptr)
       << "'begin : bar1' inside a generate block is not a generate item (A.4.2)";
-  EXPECT_NE(findEvent(EventType::CompStandaloneGenerateBlock, "bar2", 53, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::StandaloneGenerateBlock, "bar2", 53, 17), nullptr)
       << "'begin : bar2' directly in a generate region is not a generate item (A.4.2)";
-  EXPECT_NE(findEvent(EventType::CompStandaloneGenerateBlock, "baz", 57, 25), nullptr)
+  EXPECT_NE(findEvent(EventType::StandaloneGenerateBlock, "baz", 57, 25), nullptr)
       << "'begin : baz' inside a generate block is not a generate item (A.4.2)";
 }
 
@@ -290,7 +290,7 @@ TEST_F(ImplicitGenBlockTest, BareGenerateBlocksAreRejected) {
 TEST_F(ImplicitGenBlockTest, ReferenceIntoUnnamedBlockIsRejected) {
   GTEST_SKIP() << "HLC does not report hierarchical references into an unnamed generate block through "
                   "genblk1 (IEEE 1800-2023 27.5, 27.6). Fix pending.";
-  EXPECT_TRUE(anyEvent({EventType::CompIllegalHierReference, EventType::UnresolvedHierPath}, 66, 68))
+  EXPECT_TRUE(anyEvent({EventType::IllegalHierReference, EventType::UnresolvedHierPath}, 66, 68))
       << "lines 66-68: declarations of an unnamed generate block are not visible by hierarchical name (27.5)";
 }
 

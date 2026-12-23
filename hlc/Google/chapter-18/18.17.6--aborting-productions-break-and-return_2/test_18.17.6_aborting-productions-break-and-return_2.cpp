@@ -178,7 +178,7 @@ TEST_F(AbortingProductionsBreakAndReturn2Test, CompilerRejectsUndefinedProductio
 // and p.567: "All production identifiers are local to the scope." The item `secondi` on line 20 names no
 // production of the randsequence (the productions are main, first, second and third), so it is undefined.
 TEST_F(AbortingProductionsBreakAndReturn2Test, UndefinedProductionSecondiIsReported) {
-  ASSERT_NE(findEvent(EventType::CompUndefinedProduction, "secondi", 20, 20), nullptr)
+  ASSERT_NE(findEvent(EventType::UndefinedProduction, "secondi", 20, 20), nullptr)
       << "18.17: a production item must name a production of the randsequence";
 }
 
@@ -255,7 +255,7 @@ TEST_F(AbortingProductionsBreakAndReturn2Test, ProductionNamesAreLocalToTheRands
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(AbortingProductionsBreakAndReturn2Test, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "return_on", 18, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "return_on", 18, 9), nullptr);
 }
 
 }  // namespace hlc

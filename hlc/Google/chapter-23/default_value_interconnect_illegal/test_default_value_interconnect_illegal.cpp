@@ -29,7 +29,7 @@
 //
 // WHAT IS CHECKED (one fact per test, in source order)
 //
-//   IllegalCodeIsAnError             CompIllegalInterconnectPortDefault for
+//   IllegalCodeIsAnError             IllegalInterconnectPortDefault for
 //                                    port a at 19:33 (the default) -- HLC's
 //                                    event for this rule
 //   NoErrorAfterTheIllegalCode       no fatal, syntax or error diagnostic on
@@ -95,7 +95,7 @@ class DefaultValueInterconnectIllegalTest : public Test {
 // "A default shall not be specified for a port declared as interconnect (an interconnect port)." (23.2.2.4).
 // Reported at the default (19:33) naming port a.
 TEST_F(DefaultValueInterconnectIllegalTest, IllegalCodeIsAnError) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterconnectPortDefault, "a", kIllegalFirstLine, 33), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterconnectPortDefault, "a", kIllegalFirstLine, 33), nullptr)
       << "errors reported on line 19:" << errorsOnLines(kIllegalFirstLine, kIllegalLastLine);
 }
 

@@ -37,12 +37,12 @@ class NInputOutputNotLvalueErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(NInputOutputNotLvalueErrTest, SyntaxErrorOnErrLine1) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 11), nullptr) << "at '&'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 11), nullptr) << "at '&'";
 }
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(NInputOutputNotLvalueErrTest, SyntaxErrorOnErrLine2) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 27, 9), nullptr) << "at '1'b0'";
+  EXPECT_NE(findEvent(EventType::ParseError, 27, 9), nullptr) << "at '1'b0'";
 }
 
 }  // namespace hlc

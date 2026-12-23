@@ -57,7 +57,7 @@
 //     connected to the inout ports of instanceC/instanceD are neither nets
 //     nor concatenations of nets, so those two connections are illegal.
 //     There is no dedicated event definition for "non-net expression
-//     connected to an inout port" (CompIllegalVariableOnInoutPort is
+//     connected to an inout port" (IllegalVariableOnInoutPort is
 //     specifically about variables), so no findEvent() assertion is made;
 //     this is flagged here instead of guessed at.
 //   - 23.3.2.1: the ordered connections reuse topA[1] for port0 of three

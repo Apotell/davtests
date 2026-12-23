@@ -20,7 +20,7 @@
 // What to check: port declarations in a module whose list of ports is empty.
 // Checked:
 //   - 'module top();' declares an empty list of ports, so the port declarations of a, b, y name no port of the
-//     list, which is an error (23.2.2.1): CompPortDeclarationNotInPortList, at each name
+//     list, which is an error (23.2.2.1): PortDeclarationNotInPortList, at each name
 //   - The continuous assignment of line 4 and its operation (vpiBitXorOp)
 // Not checked:
 //   - The names of the continuous assignment reported as undefined: HLC drops a port declaration that names no
@@ -56,12 +56,12 @@ class YosysMapXorVTest : public Test {
 };
 
 // 23.2.2.1: lines 2-3, a port declaration shall name a port of the list of ports, and the list is empty.
-TEST_F(YosysMapXorVTest, ReportsCompPortDeclarationNotInPortList) {
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("a"), 2, 11), nullptr)
+TEST_F(YosysMapXorVTest, ReportsPortDeclarationNotInPortList) {
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("a"), 2, 11), nullptr)
       << "23.2.2.1: a (line 2) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("b"), 2, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("b"), 2, 14), nullptr)
       << "23.2.2.1: b (line 2) is not in the list of ports of top";
-  EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("y"), 3, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::PortDeclarationNotInPortList, std::string_view("y"), 3, 12), nullptr)
       << "23.2.2.1: y (line 3) is not in the list of ports of top";
 }
 

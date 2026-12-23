@@ -56,8 +56,8 @@ class CompilerDirectivesPreprocessorMacro1 : public Test {
 // an error.
 // ----
 TEST_F(CompilerDirectivesPreprocessorMacro1, Compiler_ReportsErrorForUndefinedMacros) {
-  EXPECT_NE(findEvent(EventType::PpUnkownMacro, "VAR_1", 18), nullptr) << "`VAR_1 is not defined";
-  EXPECT_NE(findEvent(EventType::PpUnkownMacro, "VAR_2", 18), nullptr) << "`VAR_2 is not defined";
+  EXPECT_NE(findEvent(EventType::UnknownMacro, "VAR_1", 18), nullptr) << "`VAR_1 is not defined";
+  EXPECT_NE(findEvent(EventType::UnknownMacro, "VAR_2", 18), nullptr) << "`VAR_2 is not defined";
 }
 
 }  // namespace hlc

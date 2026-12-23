@@ -672,7 +672,7 @@ TEST_F(DefineExpansion24Test, NoOtherDesignObjectsDeclared) {
 // tool warning, checked because it truthfully describes the source:
 // `define H(x) "Hello, x": inside a string literal x is not substituted (22.5.1), so x is unused.
 TEST_F(DefineExpansion24Test, UnusedMacroArgumentsAreReported) {
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "x", 19, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "x", 19, 9), nullptr)
       << "macro argument 'x' (line 19) is not used in the macro body";
 }
 

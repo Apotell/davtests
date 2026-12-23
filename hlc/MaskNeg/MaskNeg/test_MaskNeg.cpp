@@ -64,7 +64,7 @@
 //     parameter_port_list." "parameter logic [1:0] RESVAL;" omits the
 //     default in a module-body declaration, so it is strictly illegal.
 //     events/events.lst has no diagnostic for this rule
-//     (CompLocalparamNoValue covers localparam only), so there is no
+//     (LocalparamNoValue covers localparam only), so there is no
 //     ErrorType to pass to findEvent(); this is noted here instead.
 
 #include <hlc/Common/ISession.h>
@@ -249,8 +249,8 @@ TEST_F(MaskNegTest, OverrideValueIsBitwiseNegationOfTwoBitHexZero) {
   EXPECT_EQ(c->getDecompile(), "2'h0");
 }
 
-TEST_F(MaskNegTest, ReportsCompParameterNoDefault) {
-  EXPECT_NE(findEvent(EventType::CompParameterNoDefault, std::string_view("RESVAL"), 2, 26), nullptr)
+TEST_F(MaskNegTest, ReportsParameterNoDefault) {
+  EXPECT_NE(findEvent(EventType::ParameterNoDefault, std::string_view("RESVAL"), 2, 26), nullptr)
       << "RESVAL at dut.sv:2";
 }
 

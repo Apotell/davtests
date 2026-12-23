@@ -21,17 +21,17 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 45: sub u1(); leaves the interface port b unconnected -> CompIllegalInterfacePortConnection
-//     or CompMissingArgument ('Missing argument for formal b')
+//   - ERR1 line 45: sub u1(); leaves the interface port b unconnected -> IllegalInterfacePortConnection
+//     or MissingArgument ('Missing argument for formal b')
 //     (23.3.3.4: an interface port cannot be left unconnected)
-//   - ERR2 line 47: sub u2(.b()); explicit empty connection -> CompIllegalInterfacePortConnection or
-//     CompMissingArgument
-//   - ERR3 line 49: .b(ib) connects an if_b instance to an if_a port -> CompIllegalInterfacePortConnection
+//   - ERR2 line 47: sub u2(.b()); explicit empty connection -> IllegalInterfacePortConnection or
+//     MissingArgument
+//   - ERR3 line 49: .b(ib) connects an if_b instance to an if_a port -> IllegalInterfacePortConnection
 //     (23.3.3.4: a named interface port shall be connected to an instance of the identical type)
-//   - ERR4 line 51: .b(not_an_if) connects a logic variable -> CompIllegalInterfacePortConnection
+//   - ERR4 line 51: .b(not_an_if) connects a logic variable -> IllegalInterfacePortConnection
 //   - Model: sub has one port b; the four instances of sub exist in top
 // Not checked:
-//   - The diagnostic code is HLC's choice; CompIllegalInterfacePortConnection is the code HLC defines
+//   - The diagnostic code is HLC's choice; IllegalInterfacePortConnection is the code HLC defines
 //     for illegal interface port connections
 //
 // Source under test (line numbers match the .sv file):
@@ -246,28 +246,28 @@ class IfErrModulePortConnectionsTest : public Test {
 // ERR1: sub u1();
 // Either diagnostic names a rule the line breaks, so either one is accepted.
 TEST_F(IfErrModulePortConnectionsTest, UnconnectedInterfacePortIsRejected) {
-  const bool first = !findEvents(EventType::CompIllegalInterfacePortConnection, 45).empty();
-  const bool second = !findEvents(EventType::CompMissingArgument, 45).empty();
+  const bool first = !findEvents(EventType::IllegalInterfacePortConnection, 45).empty();
+  const bool second = !findEvents(EventType::MissingArgument, 45).empty();
   EXPECT_TRUE(first || second) << "line 45: an interface port cannot be left unconnected";
 }
 
 // ERR2: sub u2(.b());
 // Either diagnostic names a rule the line breaks, so either one is accepted.
 TEST_F(IfErrModulePortConnectionsTest, EmptyInterfacePortConnectionIsRejected) {
-  const bool first = !findEvents(EventType::CompIllegalInterfacePortConnection, 47).empty();
-  const bool second = !findEvents(EventType::CompMissingArgument, 47).empty();
+  const bool first = !findEvents(EventType::IllegalInterfacePortConnection, 47).empty();
+  const bool second = !findEvents(EventType::MissingArgument, 47).empty();
   EXPECT_TRUE(first || second) << "line 47: an interface port cannot be connected to nothing";
 }
 
 // ERR3: sub u3(.b(ib)); with if_b ib
 TEST_F(IfErrModulePortConnectionsTest, WrongInterfaceTypeIsRejected) {
-  EXPECT_FALSE(findEvents(EventType::CompIllegalInterfacePortConnection, 49).empty())
+  EXPECT_FALSE(findEvents(EventType::IllegalInterfacePortConnection, 49).empty())
       << "line 49: if_a port needs an if_a instance";
 }
 
 // ERR4: sub u4(.b(not_an_if));
 TEST_F(IfErrModulePortConnectionsTest, SignalOnInterfacePortIsRejected) {
-  EXPECT_FALSE(findEvents(EventType::CompIllegalInterfacePortConnection, 51).empty())
+  EXPECT_FALSE(findEvents(EventType::IllegalInterfacePortConnection, 51).empty())
       << "line 51: an interface port needs an interface instance";
 }
 
@@ -287,13 +287,13 @@ TEST_F(IfErrModulePortConnectionsTest, InstancesExist) {
 }
 
 TEST_F(IfErrModulePortConnectionsTest, InterfacePortConnectionErrorsAtTheirPositions) {
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "b", 45, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingArgument, "b", 45, 7), nullptr)
       << "IEEE 1800-2023 23.3.3.4: an interface port shall always be connected";
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "b", 47, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingArgument, "b", 47, 7), nullptr)
       << "IEEE 1800-2023 23.3.3.4: an interface port shall always be connected";
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "ib", 49, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "ib", 49, 13), nullptr)
       << "IEEE 1800-2023 23.3.3.4: the instance shall be of the port's interface type";
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "not_an_if", 51, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "not_an_if", 51, 13), nullptr)
       << "IEEE 1800-2023 23.3.3.4: an interface port shall connect to an interface instance";
 }
 

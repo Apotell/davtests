@@ -32,9 +32,9 @@ class VpiPokeregTest : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiPokeregTest, ReportsUndefinedSystemTasks) {
   // line 55: $regpoke;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "regpoke", 55, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "regpoke", 55, 2), nullptr);
   // line 59: $regpeek;
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "regpeek", 59, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "regpeek", 59, 2), nullptr);
 }
 
 }  // namespace hlc

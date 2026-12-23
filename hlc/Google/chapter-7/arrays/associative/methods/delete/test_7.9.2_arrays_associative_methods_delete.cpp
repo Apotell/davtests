@@ -346,7 +346,7 @@ TEST_F(AssociativeArrayDeleteTest, DesignHasSignedIntTypespec) {
   EXPECT_TRUE(it->getSigned());
 }
 
-// --- compiler diagnostics: known CompFailedToBind limitation ----
+// --- compiler diagnostics: known FailedToBind limitation ----
 
 TEST_F(AssociativeArrayDeleteTest, ArrRefObjsShouldResolve) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());

@@ -44,8 +44,8 @@ TEST_F(MacroArgMismatchTest, SourceFileRecorded) {
 // be substituted as is for every occurrence of `text_macro_identifier."
 // dut.sv's usage `D (~d)` -- where D is object-like (`define D #1`) -- is
 // therefore NOT an argument-mismatch: the trailing "(~d)" is ordinary text
-// following the substitution, not an actual-argument list, so no PP0111
-// (or any other) diagnostic is raised. See the dedicated
+// following the substitution, not an actual-argument list, so no
+// diagnostic is raised. See the dedicated
 // NoArgumentMismatchErrorForObjectLikeMacro test below, which confirms this
 // directly against the event listener.
 TEST_F(MacroArgMismatchTest, DMacroDefined) {

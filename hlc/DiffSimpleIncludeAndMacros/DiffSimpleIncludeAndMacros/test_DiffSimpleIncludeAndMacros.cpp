@@ -1521,7 +1521,7 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, BLOBCondM2StartLineIsTen) {
 // The .hlc passes "-y blah", and no directory "blah" exists next to the sources. -y is a tool
 // option, not part of IEEE 1800, so the warning is checked against the command line only.
 TEST_F(DiffSimpleIncludeAndMacrosTest, MissingLibraryPathIsReported) {
-  const hlc::Event *const event = findEvent(EventType::CmdLibraryPathDoesNotExist);
+  const hlc::Event *const event = findEvent(EventType::LibraryPathDoesNotExist);
   ASSERT_NE(event, nullptr);
   ASSERT_EQ(event->getArguments().size(), 1u);
   const hlc::EventArg *const arg = event->getArgument(0);
@@ -1536,8 +1536,8 @@ TEST_F(DiffSimpleIncludeAndMacrosTest, MissingLibraryPathIsReported) {
 // A macro defined again replaces the earlier definition (IEEE 1800-2023 22.5.1), and a name pasted with `` need not be
 // a formal argument; HLC reports both.
 TEST_F(DiffSimpleIncludeAndMacrosTest, NotesMacroRedefinitionAndPastedNames) {
-  EXPECT_NE(findEvent(EventType::PpMultiplyDefinedMacro, "N", 2, 9), nullptr);
-  EXPECT_NE(findEvent(EventType::PpMacroUndefinedArgument, "g", 41, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedMacro, "N", 2, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::MacroUndefinedArgument, "g", 41, 9), nullptr);
 }
 
 }  // namespace hlc

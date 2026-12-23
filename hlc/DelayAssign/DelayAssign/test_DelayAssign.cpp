@@ -138,7 +138,7 @@ TEST_F(DelayAssignTest, CompilerReportsZeroFatalOrSyntaxErrors) {
 
 // A port declared with a direction only is a wire (IEEE 1800-2023 23.2.2.3); HLC notes that it took the implicit type.
 TEST_F(DelayAssignTest, NotesImplicitPortType) {
-  EXPECT_NE(findEvent(EventType::CompPortMissingType, "debug_req_valid", 20, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::PortMissingType, "debug_req_valid", 20, 17), nullptr);
 }
 
 }  // namespace hlc

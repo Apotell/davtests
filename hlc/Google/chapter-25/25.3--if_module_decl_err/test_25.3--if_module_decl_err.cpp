@@ -36,7 +36,7 @@ class IfModuleDeclErrTest : public Test {
 
 TEST_F(IfModuleDeclErrTest, ReportsSyntaxErrorAtModule) {
   // Line 26: "  module inner_m;"
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26), nullptr);
+  EXPECT_NE(findEvent(EventType::ParseError, 26), nullptr);
 }
 
 TEST_F(IfModuleDeclErrTest, CompilerReportsASyntaxError) {

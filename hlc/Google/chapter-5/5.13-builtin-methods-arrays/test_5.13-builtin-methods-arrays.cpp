@@ -28,7 +28,7 @@
 //       Arguments[1]: FuncCall "size" (IEEE 1800-2023 37.42 detail 2)
 //         vpiPrefix: RefObj "array" -> Variable array (the object the method is applied to)
 //         vpiTaskFunc: none -- size() is not a method of a fixed-size array (7.5.2, 7.9.1,
-//                      7.10.2.1, 7.12); the call is reported as CompFailedToBind
+//                      7.10.2.1, 7.12); the call is reported as FailedToBind
 //
 // Key API:
 //   SysTaskCall inherits TFCall::getArguments() -> AnyCollection*
@@ -235,9 +235,9 @@ TEST_F(BuiltinMethodsArrays, SizeCallIsNotLegalOnFixedArray) {
 }
 
 TEST_F(BuiltinMethodsArrays, SizeCallOnFixedArrayIsReported) {
-  GTEST_SKIP() << "a method call on a resolved receiver without a callee is only reported as LintNullActual: "
+  GTEST_SKIP() << "a method call on a resolved receiver without a callee is only reported as NullActual: "
                   "HLC does not resolve every method of a receiver's type yet";
-  const Event *const event = findEvent(EventType::CompUndefinedUserFunction, "size");
+  const Event *const event = findEvent(EventType::UndefinedUserFunction, "size");
   ASSERT_NE(event, nullptr) << "array.size() on a fixed-size array must be reported as an undefined method";
   ASSERT_FALSE(event->getArguments().empty());
   EXPECT_EQ(event->getArguments().front().m_line, 10u) << "reported at the call on line 10";

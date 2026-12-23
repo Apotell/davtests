@@ -31,9 +31,9 @@ class CmdArgsUndefinedConfigTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(CmdArgsUndefinedConfigTest, ReportsCmdUndefinedConfig) {
-  EXPECT_NE(findEvent(EventType::CmdUndefinedConfig, "nosuchcfg"), nullptr)
-      << "CmdUndefinedConfig expected for: -cfg names no config of the design";
+TEST_F(CmdArgsUndefinedConfigTest, ReportsUndefinedConfig) {
+  EXPECT_NE(findEvent(EventType::UndefinedConfig, "nosuchcfg"), nullptr)
+      << "UndefinedConfig expected for: -cfg names no config of the design";
 }
 
 }  // namespace hlc

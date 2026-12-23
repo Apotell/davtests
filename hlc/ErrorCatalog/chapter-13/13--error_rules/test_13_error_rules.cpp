@@ -57,10 +57,10 @@ TEST_F(Chapter13ErrorRulesTest, Row402_FunctionWithOutputArgIllegalOutsideProced
   // within a procedural statement. r402_m violates this twice: line 19's
   // "assign w = f(a);" (continuous assignment) and line 20's "always
   // @(f(a)) ;" (event expression).
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r402_m", 19, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r402_m", 19, 14), nullptr)
       << "a function with an output argument cannot be called from a continuous assignment "
          "(IEEE 1800-2023 13.4)";
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r402_m", 20, 12), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r402_m", 20, 12), nullptr)
       << "a function with an output argument cannot be called from an event expression "
          "(IEEE 1800-2023 13.4)";
 }
@@ -73,7 +73,7 @@ TEST_F(Chapter13ErrorRulesTest, Row404_DiscardedNonvoidReturnValueIsWarned) {
   // then a warning shall be issued. To suppress the warning, the function call
   // can be cast to void." The bare call is on line 33; the void-cast call on
   // line 34 must stay silent, which is the negative half of the same rule.
-  EXPECT_NE(findEvent(EventType::CompUnusedReturnValue, "f", 33, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::UnusedReturnValue, "f", 33, 5), nullptr)
       << "discarding a nonvoid function's return value must be warned (IEEE 1800-2023 13.4.1)";
 }
 
@@ -85,7 +85,7 @@ TEST_F(Chapter13ErrorRulesTest, Row408_ConstantFunctionWithOutputArgumentIsRejec
   // -- shall not have output, inout or ref arguments. cf declares an output on
   // line 41 and is called from a localparam initializer on line 46, which is
   // what makes it a constant function call.
-  EXPECT_NE(findEvent(EventType::CompIllegalConstantFunction, "cf", 46, 18), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalConstantFunction, "cf", 46, 18), nullptr)
       << "a constant function cannot have an output argument (IEEE 1800-2023 13.4.3)";
 }
 
@@ -100,7 +100,7 @@ TEST_F(Chapter13ErrorRulesTest, Row420_PostReturnEventSchedulingOutsideInitialAl
   // by an initial procedure, an always procedure, or a fork from one of
   // those. r420_m's line 62, "bit y = watch_for_zero(stack);", calls it from
   // a variable initializer, which is none of those.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r420_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r420_m"), nullptr)
       << "a function scheduling a post-return event may only be called from an "
          "initial/always/fork thread (IEEE 1800-2023 13.4.4)";
 }
@@ -115,7 +115,7 @@ TEST_F(Chapter13ErrorRulesTest, Row421_OutputFormalActualMustBeValidAssignmentLh
   // expression valid on the left-hand side of a procedural assignment.
   // r421_m's line 72, "t(1 + 2);", binds an arithmetic expression to an
   // output formal.
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "o", 72, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "o", 72, 13), nullptr)
       << "an output formal's actual argument must be a valid assignment LHS (IEEE 1800-2023 13.5)";
 }
 
@@ -126,9 +126,9 @@ TEST_F(Chapter13ErrorRulesTest, Row432_OmittedArgumentWithoutDefaultIsRejected) 
   // "If an unspecified argument is used for an argument that has no default
   // value, a compiler error shall be issued." read's formal k has no default;
   // line 83 omits every argument and line 84 leaves k's position empty.
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "k", 83, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingArgument, "k", 83, 5), nullptr)
       << "calling read() omits k, which has no default value (IEEE 1800-2023 13.5.3)";
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "k", 84, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingArgument, "k", 84, 5), nullptr)
       << "an empty argument position for k, which has no default value, is illegal "
          "(IEEE 1800-2023 13.5.3)";
 }

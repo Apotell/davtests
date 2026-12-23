@@ -32,7 +32,7 @@ class VpiRealcbTest : public Test {
 // by a VPI application (IEEE 1800-2023 36.7, 38.36), and none is loaded, so each call is reported.
 TEST_F(VpiRealcbTest, ReportsUndefinedSystemTasks) {
   // line 27: $my_watchreal(x, y);
-  EXPECT_NE(findEvent(EventType::CompUndefinedSystemFunction, "my_watchreal", 27, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedSystemFunction, "my_watchreal", 27, 7), nullptr);
 }
 
 }  // namespace hlc

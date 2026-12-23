@@ -21,7 +21,7 @@
 // Source under test: tests/YosysTestSuite/simple/memory.v (309 lines); the lines checked are quoted with each test.
 // Checked:
 //   - '(* gentb_constant=0 *) wire rst;' (lines 141 and 160) declares again the port rst of the ANSI list of ports
-//     of memtest06_sync and memtest06_async, which is an error (23.2.2.2): CompIllegalPortRedeclaration, at
+//     of memtest06_sync and memtest06_async, which is an error (23.2.2.2): IllegalPortRedeclaration, at
 //     rst
 //   - The fifteen modules memtest00 to memtest13 are defined
 //   - 'reg [7:0] test [0:7];' (line 142) is an unpacked array [0:7] of 8-bit elements (7.4.2)
@@ -55,10 +55,10 @@ class YosysTestSuiteMemoryVTest : public Test {
 };
 
 // 23.2.2.2: lines 141 and 160, '(* gentb_constant=0 *) wire rst;' redeclares the ANSI port rst.
-TEST_F(YosysTestSuiteMemoryVTest, ReportsCompIllegalPortRedeclaration) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("rst"), 141, 33), nullptr)
+TEST_F(YosysTestSuiteMemoryVTest, ReportsIllegalPortRedeclaration) {
+  EXPECT_NE(findEvent(EventType::IllegalPortRedeclaration, std::string_view("rst"), 141, 33), nullptr)
       << "23.2.2.2: rst (line 141) is declared in the ANSI list of ports and shall not be declared again";
-  EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("rst"), 160, 33), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortRedeclaration, std::string_view("rst"), 160, 33), nullptr)
       << "23.2.2.2: rst (line 160) is declared in the ANSI list of ports and shall not be declared again";
 }
 

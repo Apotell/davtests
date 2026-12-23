@@ -318,7 +318,7 @@ TEST_F(CountbitsFunctionTest, CountbitsOfXAndZ) {
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(CountbitsFunctionTest, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 20, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "val", 20, 15), nullptr);
 }
 
 }  // namespace hlc

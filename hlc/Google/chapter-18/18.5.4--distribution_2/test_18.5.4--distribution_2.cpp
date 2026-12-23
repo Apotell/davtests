@@ -42,7 +42,7 @@
 //
 // Not checked:
 //   - The exact error code. HLC has no error dedicated to "dist on randc";
-//     CompIllegalConstraint is the closest existing code and is ASSUMED
+//     IllegalConstraint is the closest existing code and is ASSUMED
 //     here. If HLC adds a dedicated code, update the last test.
 //   - The exact line/column of the diagnostic (not mandated by IEEE).
 
@@ -125,8 +125,8 @@ TEST_F(Distribution2Test, DistributionIsStillModelled) {
 
 TEST_F(Distribution2Test, DistOnRandcVariableIsError) {
   // Sec 18.5.3: "A dist operation shall not be applied to randc variables."
-  const Event *err = findEvent(EventType::CompIllegalConstraint, "b");
-  if (err == nullptr) err = findEvent(EventType::CompIllegalConstraint, "c");
+  const Event *err = findEvent(EventType::IllegalConstraint, "b");
+  if (err == nullptr) err = findEvent(EventType::IllegalConstraint, "c");
   EXPECT_NE(err, nullptr) << "dist must not be applied to randc variable 'b' (IEEE 1800-2023 Sec 18.5.3)";
 }
 }  // namespace hlc

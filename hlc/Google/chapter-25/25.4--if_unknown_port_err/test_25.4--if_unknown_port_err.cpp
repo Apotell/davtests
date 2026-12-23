@@ -36,12 +36,12 @@ class IfUnknownPortErrTest : public Test {
 
 TEST_F(IfUnknownPortErrTest, ReportsUnknownPortZz) {
   // Line 29: ".zz(c)".
-  EXPECT_NE(findEvent(EventType::CompUnknownPort, "zz", 29), nullptr) << ".zz(c)";
+  EXPECT_NE(findEvent(EventType::UnknownPort, "zz", 29), nullptr) << ".zz(c)";
 }
 
 TEST_F(IfUnknownPortErrTest, KnownPortClkIsNotReported) {
   // Line 29: ".clk(c)" names a real port.
-  EXPECT_EQ(findEvent(EventType::CompUnknownPort, "clk"), nullptr);
+  EXPECT_EQ(findEvent(EventType::UnknownPort, "clk"), nullptr);
 }
 
 TEST_F(IfUnknownPortErrTest, ReportsExactlyOneError) {

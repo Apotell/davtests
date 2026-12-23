@@ -64,7 +64,7 @@
 //       RefObj 'p2', each bound to the package's Parameter of that name
 //   Diagnostics
 //     - the file is legal: zero fatal, syntax and error diagnostics, and no
-//       CompUndefinedVariable or CompFailedToBind for v, p1 or p2
+//       UndefinedVariable or FailedToBind for v, p1 or p2
 //
 // Reduction and elaboration: nothing here is required to reduce. The
 // parameter values are already literals, and the RHS of a procedural

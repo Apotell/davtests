@@ -34,26 +34,26 @@ class IllegalAssocIndexTypeTest : public Test {
 };
 
 TEST_F(IllegalAssocIndexTypeTest, ReportsInlineStruct) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAssocIndexType, "struct", 23, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssocIndexType, "struct", 23, 10), nullptr)
       << "the index type declares a struct";
 }
 
 TEST_F(IllegalAssocIndexTypeTest, ReportsReal) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAssocIndexType, "real", 24, 10), nullptr) << "real index type";
+  EXPECT_NE(findEvent(EventType::IllegalAssocIndexType, "real", 24, 10), nullptr) << "real index type";
 }
 
 TEST_F(IllegalAssocIndexTypeTest, ReportsShortreal) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAssocIndexType, "shortreal", 25, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssocIndexType, "shortreal", 25, 10), nullptr)
       << "shortreal index type";
 }
 
 TEST_F(IllegalAssocIndexTypeTest, ReportsTypeContainingReal) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAssocIndexType, "Rt", 26, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssocIndexType, "Rt", 26, 10), nullptr)
       << "Rt contains a real member";
 }
 
 TEST_F(IllegalAssocIndexTypeTest, ReportsInlineEnum) {
-  EXPECT_NE(findEvent(EventType::CompIllegalAssocIndexType, "enum", 32, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssocIndexType, "enum", 32, 11), nullptr)
       << "the index type declares an enum";
 }
 

@@ -103,9 +103,9 @@ TEST_F(BuildOVMPkgTest, OvmPkgCompilesAndBindsCoreClasses) {
   ASSERT_NE(pkg->getClassDefns(), nullptr);
   EXPECT_NE(pkg->getClassDefns()->size(), 0U);
 
-  EXPECT_EQ(findEvent(EventType::CompFailedToBind, "ovm_objection"), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompFailedToBind, "ovm_object_registry"), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompFailedToBind, "ovm_test_done_objection"), nullptr);
+  EXPECT_EQ(findEvent(EventType::FailedToBind, "ovm_objection"), nullptr);
+  EXPECT_EQ(findEvent(EventType::FailedToBind, "ovm_object_registry"), nullptr);
+  EXPECT_EQ(findEvent(EventType::FailedToBind, "ovm_test_done_objection"), nullptr);
 
   ASSERT_NE(getClass("ovm_objection"), nullptr);
   ASSERT_NE(getClass("ovm_test_done_objection"), nullptr);

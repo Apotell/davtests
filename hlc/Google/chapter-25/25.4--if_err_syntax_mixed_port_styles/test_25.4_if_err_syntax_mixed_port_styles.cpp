@@ -102,7 +102,7 @@ class IfErrSyntaxMixedPortStylesTest : public Test {
 
 // ERR1: interface bus_if(input logic a); input logic b; endinterface
 TEST_F(IfErrSyntaxMixedPortStylesTest, BodyPortDeclarationIsRejected) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 29, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 29, 2), nullptr)
       << "a port declaration in the body of an ANSI-header interface";
 }
 

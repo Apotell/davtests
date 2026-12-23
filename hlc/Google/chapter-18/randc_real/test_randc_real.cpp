@@ -31,7 +31,7 @@ class RandcRealTest : public Test {
 };
 
 TEST_F(RandcRealTest, ReportsRandcReal) {
-  EXPECT_NE(findEvent(EventType::CompIllegalQualifier, "r", 20, 14), nullptr) << "randc real r";
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, "r", 20, 14), nullptr) << "randc real r";
 }
 
 }  // namespace hlc

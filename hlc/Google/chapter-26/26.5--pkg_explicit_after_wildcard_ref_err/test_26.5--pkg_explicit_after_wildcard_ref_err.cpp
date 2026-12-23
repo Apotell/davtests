@@ -157,8 +157,8 @@ TEST_F(PkgExplicitAfterWildcardRefErrTest, CompilerReportsAnError) {
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
 }
 
-TEST_F(PkgExplicitAfterWildcardRefErrTest, ReportsCompImportFromTwoPackages) {
-  EXPECT_NE(findEvent(EventType::CompImportFromTwoPackages, std::string_view("c"), 36, 10), nullptr)
+TEST_F(PkgExplicitAfterWildcardRefErrTest, ReportsImportFromTwoPackages) {
+  EXPECT_NE(findEvent(EventType::ImportFromTwoPackages, std::string_view("c"), 36, 10), nullptr)
       << "c at 26.5--pkg_explicit_after_wildcard_ref_err.sv:36";
 }
 

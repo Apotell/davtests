@@ -31,7 +31,7 @@ class PackedStructRandMemberTest : public Test {
 };
 
 TEST_F(PackedStructRandMemberTest, ReportsRandMemberOfPackedStruct) {
-  EXPECT_NE(findEvent(EventType::CompIllegalStructUnionQualifier, "a", 20, 36), nullptr) << "rand member a";
+  EXPECT_NE(findEvent(EventType::IllegalStructUnionQualifier, "a", 20, 36), nullptr) << "rand member a";
 }
 
 }  // namespace hlc

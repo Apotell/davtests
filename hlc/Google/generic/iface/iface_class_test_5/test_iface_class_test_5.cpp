@@ -54,11 +54,10 @@
 //   - pkg1::base1: the package prefix pkg1 names no package (26.3: a
 //     package must be declared before a name in it can be referenced), so
 //     the reference cannot be resolved. HLC's dedicated diagnostic is
-//     "Undefined package" (CompUndefinedPackage, or
-//     ElabUndefinedPackage when found during elaboration).
+//     UndefinedPackage.
 //   - base2#(N): base2 names no class, so the specialization names no
 //     interface class type (8.26.3). HLC's dedicated diagnostic is
-//     CompUndefinedBaseClass ('Undefined base class "%s" extended by
+//     UndefinedBaseClass ('Undefined base class "%s" extended by
 //     ...').
 // So the compiler shall report an error for each, on line 6.
 //
@@ -72,7 +71,7 @@
 //
 // What is checked
 //   - Both unresolved bases are reported: at least one error; an
-//     "Undefined package" naming pkg1 on line 6; a CompUndefinedBaseClass
+//     "Undefined package" naming pkg1 on line 6; an UndefinedBaseClass
 //     naming base2 on line 6.
 //   - No fatal and no syntax diagnostic: lines 6-7 match A.1.9.
 //   - Exactly one SourceFile for the .sv, with no includes, no generic
@@ -93,7 +92,7 @@
 // KNOWN FAILURE (undefined package / base class misreported), not a defect
 // in this test: HLC 577 records both 'extends' references unresolved
 // (BaseIcExtendsUnresolvedPkg1Base1AndBase2 passes) but reports neither an
-// "Undefined package" for pkg1 nor a CompUndefinedBaseClass for base2.
+// "Undefined package" for pkg1 nor an UndefinedBaseClass for base2.
 // Its only diagnostic is one UnsupportedTypespec (2029, "Unsupported
 // typespec") on line 6, which misdescribes the problem: the construct is
 // supported, the names are undeclared. (So the m_errors >= 1 check passes;
@@ -111,8 +110,8 @@
 //     The LRM fixes it (8.25), but base2 is undeclared, so there is no
 //     specialization whose parameter could receive it; how HLDB keeps the
 //     argument of an unresolved specialization is a tool convention.
-//   - Whether HLC also raises CompUndefinedBaseClass for base1, or a
-//     generic UnsupportedTypespec / CompFailedToBind, and the exact error
+//   - Whether HLC also raises UndefinedBaseClass for base1, or a
+//     generic UnsupportedTypespec / FailedToBind, and the exact error
 //     count. The LRM requires an error per unresolved reference, not a
 //     particular code or count; for pkg1::base1 the missing package is the
 //     cause. Nearest assertion: ReportsUndefinedPackageAndBaseClass.
@@ -313,11 +312,9 @@ TEST_F(IfaceClassTest5Test, ReportsUndefinedPackageAndBaseClass) {
   const EventListener::Stats stats = eventListener->getStats();
   EXPECT_GE(stats.m_errors, 1) << "undeclared base interface classes are an error";
 
-  const bool packageReported = (findEvent(EventType::CompUndefinedPackage, "pkg1", 6) != nullptr) ||
-                               (findEvent(EventType::ElabUndefinedPackage, "pkg1", 6) != nullptr);
-  EXPECT_TRUE(packageReported) << "26.3: pkg1 (line 6) names no package;"
-                               << describeEvents(eventListener, EventSeverity::Error);
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, "base2", 6), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedPackage, "pkg1", 6), nullptr)
+      << "26.3: pkg1 (line 6) names no package;" << describeEvents(eventListener, EventSeverity::Error);
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, "base2", 6), nullptr)
       << "8.26.3: base2 (line 6) is extended but never declared;"
       << describeEvents(eventListener, EventSeverity::Error);
 }
@@ -327,8 +324,8 @@ TEST_F(IfaceClassTest5Test, ReportsUndefinedPackageAndBaseClass) {
 // compilation of scopes in which the package is imported." pkg1 names no package and base2 is never
 // declared.
 TEST_F(IfaceClassTest5Test, ReportsTheUndefinedBaseClass) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, "pkg1::base1", 6, 46), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, "base2", 6, 59), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, "pkg1::base1", 6, 46), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedBaseClass, "base2", 6, 59), nullptr);
 }
 
 // Lines 6-7 match interface_class_declaration (A.1.9), so the errors above

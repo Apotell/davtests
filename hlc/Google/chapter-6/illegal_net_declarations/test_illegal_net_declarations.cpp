@@ -35,22 +35,22 @@ class IllegalNetDeclarationsTest : public Test {
 };
 
 TEST_F(IllegalNetDeclarationsTest, ReportsChargeStrengthOnNonTriregNet) {
-  EXPECT_NE(findEvent(EventType::CompIllegalChargeStrength, "w_charge", 22, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalChargeStrength, "w_charge", 22, 16), nullptr)
       << "a charge strength on a wire";
 }
 
 TEST_F(IllegalNetDeclarationsTest, ReportsDriveStrengthWithoutAssignment) {
-  EXPECT_NE(findEvent(EventType::CompIllegalDriveStrength, "w_drive", 24, 25), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalDriveStrength, "w_drive", 24, 25), nullptr)
       << "a drive strength with no net declaration assignment";
 }
 
 TEST_F(IllegalNetDeclarationsTest, ReportsVectoredWithoutPackedDimension) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVectoredNet, "v_scalar", 26, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVectoredNet, "v_scalar", 26, 17), nullptr)
       << "vectored on a net with no packed dimension";
 }
 
 TEST_F(IllegalNetDeclarationsTest, ReportsScalaredWithoutPackedDimension) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVectoredNet, "s_scalar", 27, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVectoredNet, "s_scalar", 27, 17), nullptr)
       << "scalared on a net with no packed dimension";
 }
 

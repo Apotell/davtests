@@ -43,7 +43,7 @@ class ProgramErrAlwaysFfTest : public Test {
 
 TEST_F(ProgramErrAlwaysFfTest, ReportsSyntaxErrorOnAlwaysFf) {
   // line 25: always_ff @(posedge clk) q <= d;
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 2), nullptr) << "syntax error at line 25";
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 2), nullptr) << "syntax error at line 25";
 }
 
 }  // namespace hlc

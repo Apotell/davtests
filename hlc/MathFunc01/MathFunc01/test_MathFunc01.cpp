@@ -46,7 +46,7 @@
 //     but without an explicit "static"/"automatic" keyword -- "an explicit
 //     static keyword shall be required when an initialization value is
 //     specified as part of a static variable's declaration". The
-//     corresponding diagnostic CompMissingLifetimeKeyword is expected for
+//     corresponding diagnostic MissingLifetimeKeyword is expected for
 //     "res".
 //   - Sec 20.8.2 / Table 20-4: the 15 statements are blocking assignments
 //     (Sec 10.4.1) whose RHS is a system function call (SysFuncCall, not
@@ -183,7 +183,7 @@ TEST_F(MathFunc01Test, BlockDeclaresRealRes) {
 // ---------------------------------------------------------------------------
 
 TEST_F(MathFunc01Test, InitializedStaticVariableRequiresLifetimeKeyword) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "res"), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "res"), nullptr)
       << "Sec 6.21: 'real res = 0.0;' in an initial block needs an explicit 'static' or 'automatic'";
 }
 

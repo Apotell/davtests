@@ -37,7 +37,7 @@ class PkgExportAllUnreferencedErrTest : public Test {
 
 TEST_F(PkgExportAllUnreferencedErrTest, ReportsXUndefined) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "x", 35, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "x", 35, 11), nullptr)
       << "26.6: x was never imported into p2, so 'export *::*;' does not make it available";
 }
 

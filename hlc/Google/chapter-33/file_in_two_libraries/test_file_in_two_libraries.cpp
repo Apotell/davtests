@@ -31,7 +31,7 @@ class FileInTwoLibrariesTest : public Test {
 };
 
 TEST_F(FileInTwoLibrariesTest, ReportsFileMappedToTwoLibraries) {
-  EXPECT_NE(findEvent(EventType::LibFileMapsToMultipleLibs), nullptr) << "lib_top.sv is in lib1 and lib2";
+  EXPECT_NE(findEvent(EventType::FileMapsToMultipleLibs), nullptr) << "lib_top.sv is in lib1 and lib2";
 }
 
 }  // namespace hlc

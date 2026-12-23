@@ -41,7 +41,7 @@
 //     whose first operand is Operation(vpiAddOp) over a, b and whose second
 //     operand is RefObj "cin"
 //   - the references in the assignment bind to the port nets (no
-//     CompFailedToBind for any of them)
+//     FailedToBind for any of them)
 //
 // What is NOT checked and why:
 //   - Bit-width of the addition result / carry extension (11.6): an
@@ -225,7 +225,7 @@ TEST_F(MBadderTest, AssignmentReferencesBindToPortNets) {
 // The option is a tool matter, not part of IEEE 1800, so the warning is checked against the
 // command line only.
 TEST_F(MBadderTest, UnknownAstOptionIsIgnored) {
-  ASSERT_NE(findEvent(EventType::CmdMinusArgIgnored, std::string_view("-ast")), nullptr)
+  ASSERT_NE(findEvent(EventType::MinusArgIgnored, std::string_view("-ast")), nullptr)
       << "the unknown command line option -ast is reported as ignored";
 }
 

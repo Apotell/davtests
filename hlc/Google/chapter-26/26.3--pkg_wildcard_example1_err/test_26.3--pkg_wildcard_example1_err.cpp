@@ -124,7 +124,7 @@ TEST_F(PkgWildcardExample1ErrTest, ReportsErrorOnLine34) {
 }
 
 TEST_F(PkgWildcardExample1ErrTest, ReportsLateDeclarationOfX) {
-  const Event *const event = findEvent(EventType::CompDeclaredAfterImport, "x");
+  const Event *const event = findEvent(EventType::DeclaredAfterImport, "x");
   ASSERT_NE(event, nullptr) << "26.3: 'int x;' follows a reference that imported p::x into top";
   const std::vector<hldb::EventArg> &args = event->getArguments();
   ASSERT_FALSE(args.empty());

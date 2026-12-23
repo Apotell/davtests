@@ -68,29 +68,29 @@ TEST_F(ReachabilityTopNamedTest, UnnamedProgramIsNotATopLevel) {
 }
 
 TEST_F(ReachabilityTopNamedTest, MissingTopLevelIsReported) {
-  EXPECT_NE(findEvent(EventType::ElabTopLevelDoesNotExist, "missing_mod"), nullptr);
+  EXPECT_NE(findEvent(EventType::TopLevelDoesNotExist, "missing_mod"), nullptr);
 }
 
 TEST_F(ReachabilityTopNamedTest, InstantiatedTopLevelIsReported) {
-  EXPECT_NE(findEvent(EventType::ElabTopLevelIsNotATopLevel, "leaf"), nullptr);
+  EXPECT_NE(findEvent(EventType::TopLevelIsNotATopLevel, "leaf"), nullptr);
 }
 
 TEST_F(ReachabilityTopNamedTest, NestedTopLevelIsReported) {
-  EXPECT_NE(findEvent(EventType::ElabTopLevelIsNotATopLevel, "nested_implicit"), nullptr);
+  EXPECT_NE(findEvent(EventType::TopLevelIsNotATopLevel, "nested_implicit"), nullptr);
 }
 
 TEST_F(ReachabilityTopNamedTest, EveryNamedTopLevelIsReportedAsOne) {
   for (const std::string_view name : {"top", "leaf", "nested_implicit"}) {
-    EXPECT_NE(findEvent(EventType::ElabTopLevelModule, name), nullptr) << name;
+    EXPECT_NE(findEvent(EventType::TopLevelModule, name), nullptr) << name;
   }
-  EXPECT_NE(findEvent(EventType::ElabMultipleTopLevelModules), nullptr);
+  EXPECT_NE(findEvent(EventType::MultipleTopLevelModules), nullptr);
 }
 
 TEST_F(ReachabilityTopNamedTest, ProgramReportsObsoleteUsage) {
-  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
   // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "prog", 107, 9), nullptr)
-      << "CompProgramObsoleteUsage for 'prog' at 107:9 not found";
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "prog", 107, 9), nullptr)
+      << "ProgramObsoleteUsage for 'prog' at 107:9 not found";
 }
 
 }  // namespace hlc

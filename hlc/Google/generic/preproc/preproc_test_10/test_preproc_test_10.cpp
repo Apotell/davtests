@@ -88,11 +88,11 @@ TEST_F(PreprocMultiLineArgListBodyTest, LongMacroFormalArgNames) {
 // tool warning, checked because it truthfully describes the source:
 // `define LONG_MACRO(a, b, c) text goes here: the body uses none of a, b, c.
 TEST_F(PreprocMultiLineArgListBodyTest, UnusedMacroArgumentsAreReported) {
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "a", 7, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "a", 7, 9), nullptr)
       << "macro argument 'a' (line 7) is not used in the macro body";
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "b", 7, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "b", 7, 9), nullptr)
       << "macro argument 'b' (line 7) is not used in the macro body";
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "c", 7, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "c", 7, 9), nullptr)
       << "macro argument 'c' (line 7) is not used in the macro body";
 }
 

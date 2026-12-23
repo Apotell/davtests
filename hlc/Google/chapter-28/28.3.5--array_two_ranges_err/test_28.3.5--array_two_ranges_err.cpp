@@ -177,7 +177,7 @@ TEST_F(ArrayTwoRangesErrTest, LegalLinesAreModeled) {
 
 // t_nand is declared with two ranges, [0:3] and [4:7].
 TEST_F(ArrayTwoRangesErrTest, SecondRangeIsDuplicate) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "t_nand", 27, 48), nullptr);
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "t_nand", 27, 48), nullptr);
 }
 
 }  // namespace hlc

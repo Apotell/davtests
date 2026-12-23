@@ -57,12 +57,9 @@
 // M's value names two things declared nowhere: the file declares no
 // function f and no package bhg, and the .hlc compiles no other source.
 //   - bhg::arr: the package prefix bhg names no package (26.3), an error.
-//     HLC's diagnostic is "Undefined package" (CompUndefinedPackage, or
-//     ElabUndefinedPackage when found during elaboration).
+//     HLC's diagnostic is UndefinedPackage.
 //   - f(...): a function call shall name a declared function (13.4); f
-//     names none, an error. HLC's diagnostic is "Undefined user
-//     task/function" (CompUndefinedUserFunction, or
-//     UndefinedUserFunction).
+//     names none, an error. HLC's diagnostic is UndefinedUserFunction.
 // Both are on line 9. The syntax of every line is legal, so there is no
 // syntax error; lines 7 and 8 are fully legal.
 //
@@ -95,7 +92,7 @@
 // KNOWN FAILURE (undefined package / function misreported), not a defect in
 // this test: HLC 577 models M's value (subtraction, call of f with one
 // argument, literal 1) and declares no bhg or f, but its only diagnostic is
-// one LN7705 "Null Actual" on line 9, which names neither the missing
+// one NullActual on line 9, which names neither the missing
 // package bhg nor the missing function f. PackageBhgIsReportedUndefined
 // and FunctionFIsReportedUndefined assert the LRM behavior and are expected
 // to fail until HLC is fixed; they are intentionally not skipped or
@@ -329,7 +326,7 @@ TEST_F(IfaceClassTest8Test, PackageBhgIsReportedUndefined) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
   EXPECT_GE(m_session->getEventListener()->getStats().m_errors, 1) << "undeclared names are errors";
-  EXPECT_TRUE(reportsAnyOf({EventType::CompUndefinedPackage, EventType::ElabUndefinedPackage}, "bhg", 9))
+  EXPECT_TRUE(reportsAnyOf({EventType::UndefinedPackage}, "bhg", 9))
       << "26.3: bhg (line 9) names no package;" << describeReportedErrors();
 }
 
@@ -338,7 +335,7 @@ TEST_F(IfaceClassTest8Test, FunctionFIsReportedUndefined) {
   GTEST_SKIP() << "Needs elaboration: HLC reports an undefined task or function only once the design is "
                   "elaborated (IEEE 1800-2023 23.8: a subroutine name can be found upward through the instance "
                   "hierarchy), and does not elaborate yet.";
-  EXPECT_TRUE(reportsAnyOf({EventType::CompUndefinedUserFunction, EventType::UndefinedUserFunction}, "f", 9))
+  EXPECT_TRUE(reportsAnyOf({EventType::UndefinedUserFunction}, "f", 9))
       << "13.4: f (line 9) names no function;" << describeReportedErrors();
 }
 

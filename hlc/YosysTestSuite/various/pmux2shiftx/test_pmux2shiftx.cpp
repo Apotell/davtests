@@ -20,7 +20,7 @@
 // What to check: case statements in combinational procedures, a port declared twice, and procedural assignments to a
 // net. Checked:
 //   - 'input [9:0] A, B, C, D, D, ...' (line 5) declares the port D twice, which is an error (23.2.2.2, 3.13):
-//     CompDuplicatePortName, at D (skipped: not reported by HLC)
+//     DuplicatePortName, at D (skipped: not reported by HLC)
 //   - 'o <= ...;' (lines 39-42) assigns o, a port declared without a data type and so a net (23.2.2.3), and a
 //     procedural assignment shall not assign a net (10.4): IllegalWireLhs, at o
 //   - 'output reg [9:0] X' (line 7) declares a 10-bit variable
@@ -124,11 +124,11 @@ class YosysTestSuitePmux2shiftxVTest : public Test {
 };
 
 // 23.2.2.2, 3.13: line 5, 'input [9:0] A, B, C, D, D, E, F, G, H,' -- D is declared twice.
-TEST_F(YosysTestSuitePmux2shiftxVTest, ReportsCompDuplicatePortName) {
+TEST_F(YosysTestSuitePmux2shiftxVTest, ReportsDuplicatePortName) {
   GTEST_SKIP()
       << "Known HLC gap: the port D is declared twice in the ANSI list of ports of pmux2shiftx_test (input "
          "[9:0] A, B, C, D, D, ...), which is illegal (Sec 23.2.2.2, Sec 3.13), but HLC reports nothing. Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompDuplicatePortName, std::string_view("D")), nullptr)
+  EXPECT_NE(findEvent(EventType::DuplicatePortName, std::string_view("D")), nullptr)
       << "23.2.2.2: the port D is declared twice in the list of ports (line 5)";
 }
 

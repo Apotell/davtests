@@ -281,22 +281,22 @@ TEST_F(ChargeStrengthStrengthNetsErrTest, NoFatalOrSyntaxError) {
 
 // the tri0 net pd is declared with the charge strength small.
 TEST_F(ChargeStrengthStrengthNetsErrTest, ChargeStrengthOnTri0) {
-  EXPECT_NE(findEvent(EventType::CompIllegalChargeStrength, "pd", 25, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalChargeStrength, "pd", 25, 16), nullptr);
 }
 
 // the tri1 net pu is declared with the charge strength large.
 TEST_F(ChargeStrengthStrengthNetsErrTest, ChargeStrengthOnTri1) {
-  EXPECT_NE(findEvent(EventType::CompIllegalChargeStrength, "pu", 26, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalChargeStrength, "pu", 26, 16), nullptr);
 }
 
 // the supply0 net gnd is declared with the charge strength medium.
 TEST_F(ChargeStrengthStrengthNetsErrTest, ChargeStrengthOnSupply0) {
-  EXPECT_NE(findEvent(EventType::CompIllegalChargeStrength, "gnd", 27, 20), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalChargeStrength, "gnd", 27, 20), nullptr);
 }
 
 // the supply1 net vdd is declared with the charge strength small.
 TEST_F(ChargeStrengthStrengthNetsErrTest, ChargeStrengthOnSupply1) {
-  EXPECT_NE(findEvent(EventType::CompIllegalChargeStrength, "vdd", 28, 19), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalChargeStrength, "vdd", 28, 19), nullptr);
 }
 
 }  // namespace hlc

@@ -207,7 +207,7 @@ TEST_F(StringMethodReceiversTest, CompilerReportsNoFatalOrSyntaxErrors) {
 // procedural block needs an explicit static (or automatic) keyword, to show whether the
 // initialization runs once or on every entry.
 TEST_F(StringMethodReceiversTest, StaticInitializerNeedsExplicitLifetime) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "local_str", 48, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "local_str", 48, 12), nullptr);
 }
 
 }  // namespace hlc

@@ -46,7 +46,7 @@
 //      an enclosing scope. So the compiler shall report an error.
 //      - coarse check: at least one fatal/syntax/error diagnostic exists.
 //      - specific check: an undefined-variable diagnostic
-//        (CompUndefinedVariable) names 'switch'.
+//        (UndefinedVariable) names 'switch'.
 //      (Here 'switch' is the condition of the if-else PRODUCTION
 //      "first : if (switch) second else third;", Syntax 18-15.)
 //   2. Apart from that, the model is still built as written: function 'F' at
@@ -176,7 +176,7 @@ TEST_F(IfElseProductionStatements2Test, CompilerRejectsUndeclaredIdentifierSwitc
 
 // Check: the diagnostic is about the identifier 'switch'.
 TEST_F(IfElseProductionStatements2Test, UnresolvedIdentifierDiagnosticNamesSwitch) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "switch"), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "switch"), nullptr)
       << "expected an undefined-variable diagnostic for 'switch' (IEEE 1800-2023 Sec 23.9)";
 }
 

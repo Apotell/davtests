@@ -67,7 +67,7 @@
 //   12.6.1--case_pattern.cpp and 12.6.1--casex_pattern.cpp): (1)
 //   getQualifier() comes back 0 instead of vpiMatchesQualifier; (2) the
 //   undeclared case_expression "v" produces zero diagnostics instead of
-//   CompUndefinedVariable; (3) the pattern-bound "v" referenced in case
+//   UndefinedVariable; (3) the pattern-bound "v" referenced in case
 //   items 1 and 4's $display never resolves via
 //   getActual<hldb::AnyPattern>(). All three kept as GTEST_SKIP() with
 //   the real assertions underneath, per the established gating rule
@@ -80,7 +80,7 @@
 //     confirmed-failing, skipped assertion (see note above)
 //   - the case_expression "v" is undeclared and SHOULD be diagnosed
 //     against the name and its own source location
-//     (findEvent(CompUndefinedVariable, "v", 31, 17)) per IEEE
+//     (findEvent(UndefinedVariable, "v", 31, 17)) per IEEE
 //     1800-2023 Sec 6.5, Sec 6.10's implicit-net positions not covering
 //     a case expression; but this is currently a confirmed-failing,
 //     skipped assertion (see note above)
@@ -201,7 +201,7 @@ TEST_F(CasezPatternTest, CaseExpressionVIsUndeclaredAndFailsToBind) {
   ASSERT_NE(cond, nullptr) << "case_expression is not a RefObj";
   EXPECT_EQ(cond->getName(), "v");
   // 12.6.1--casez_pattern.sv:31:17 -- the "v" inside "initial casez (v) matches".
-  ASSERT_NE(findEvent(EventType::CompUndefinedVariable, "v", 31, 17), nullptr)
+  ASSERT_NE(findEvent(EventType::UndefinedVariable, "v", 31, 17), nullptr)
       << "'casez (v)' references an identifier that is declared nowhere in this module (only 'tmp' of a "
          "compatible type exists). IEEE 1800-2023 Sec 6.5: \"Data shall be declared before they are used, apart "
          "from implicit nets (see 6.10)\"; Sec 6.10 grants an implicit net only in a port expression declaration, "

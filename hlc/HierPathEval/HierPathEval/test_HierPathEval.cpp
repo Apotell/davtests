@@ -193,9 +193,9 @@ TEST_F(HierPathEvalTest, IntDefaultsOfEnumParametersAreReported) {
   // Sec 6.19.3: an enum is strongly typed; a value of another type is assigned
   // to it only through a cast. The defaults '= 0' of the pad_type_e parameters
   // are int literals (and 0 is not even a value of pad_type_e).
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "PadTypeInGeneric", 21, 25), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "PadTypeInGeneric", 21, 25), nullptr)
       << "'parameter pad_type_e PadTypeInGeneric = 0;' assigns an int to an enum without a cast";
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "PadType", 35, 25), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "PadType", 35, 25), nullptr)
       << "'parameter pad_type_e PadType = 0;' assigns an int to an enum without a cast";
 }
 

@@ -20,12 +20,12 @@
 //
 // What to check: see the ERR list in the source below.
 // Checked:
-//   - ERR1 line 43: 'if_a.nomp' in a module header -> CompUndefinedModport for nomp
-//   - ERR2 line 64: 'ia.nomp' at an instance -> CompUndefinedModport for nomp
-//   - ERR3 line 66: header selects mp, instance gives other -> CompIllegalInterfacePortConnection for ia.other
+//   - ERR1 line 43: 'if_a.nomp' in a module header -> UndefinedModport for nomp
+//   - ERR2 line 64: 'ia.nomp' at an instance -> UndefinedModport for nomp
+//   - ERR3 line 66: header selects mp, instance gives other -> IllegalInterfacePortConnection for ia.other
 //     (25.5: if both select a modport, the two shall be identical)
-//   - ERR4 line 68: an if_b modport on an if_a.mp port -> CompIllegalInterfacePortConnection for ib.mp
-//   - ERR5 line 70: 'sig.mp' on a plain signal -> CompIllegalInterfacePortConnection for sig.mp
+//   - ERR4 line 68: an if_b modport on an if_a.mp port -> IllegalInterfacePortConnection for ib.mp
+//   - ERR5 line 70: 'sig.mp' on a plain signal -> IllegalInterfacePortConnection for sig.mp
 // Not checked:
 //   - The diagnostics' wording; the LRM requires an error, not a particular message
 //
@@ -101,29 +101,29 @@ class MpErrSelectionMismatchTest : public Test {
 
 // ERR1: module m1(if_a.nomp p);
 TEST_F(MpErrSelectionMismatchTest, UnknownModportInHeaderIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedModport, "nomp", 43, 16), nullptr) << "line 43: if_a has no modport nomp";
+  EXPECT_NE(findEvent(EventType::UndefinedModport, "nomp", 43, 16), nullptr) << "line 43: if_a has no modport nomp";
 }
 
 // ERR2: m2 u2(ia.nomp);
 TEST_F(MpErrSelectionMismatchTest, UnknownModportAtInstanceIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedModport, "nomp", 64, 12), nullptr) << "line 64: if_a has no modport nomp";
+  EXPECT_NE(findEvent(EventType::UndefinedModport, "nomp", 64, 12), nullptr) << "line 64: if_a has no modport nomp";
 }
 
 // ERR3: m3 u3(ia.other); with module m3(if_a.mp p)
 TEST_F(MpErrSelectionMismatchTest, DifferentModportsAreRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "ia.other", 66, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "ia.other", 66, 9), nullptr)
       << "line 66: header mp and instance other differ";
 }
 
 // ERR4: m4 u4(ib.mp); with module m4(if_a.mp p)
 TEST_F(MpErrSelectionMismatchTest, ModportOfOtherInterfaceIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "ib.mp", 68, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "ib.mp", 68, 9), nullptr)
       << "line 68: an if_b modport on an if_a port";
 }
 
 // ERR5: m5 u5(sig.mp);
 TEST_F(MpErrSelectionMismatchTest, ModportOnSignalIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "sig.mp", 70, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "sig.mp", 70, 9), nullptr)
       << "line 70: sig is not an interface";
 }
 

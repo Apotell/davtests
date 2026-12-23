@@ -43,12 +43,12 @@ class MissingLifetimeKeywordTest : public Test {
 };
 
 TEST_F(MissingLifetimeKeywordTest, InitializedStaticInInitialBlock) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "svar2", 38, 9), nullptr);
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "loop3", 40, 11), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "svar2", 38, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "loop3", 40, 11), nullptr);
 }
 
 TEST_F(MissingLifetimeKeywordTest, InitializedStaticInStaticFunction) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "y", 45, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "y", 45, 9), nullptr);
 }
 
 TEST_F(MissingLifetimeKeywordTest, ModuleVariableIsStatic) {

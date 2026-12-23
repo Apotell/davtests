@@ -54,12 +54,12 @@ TEST_F(Chapter11ErrorRulesTest, Row333_AssignmentOperatorOutsideProceduralContex
   // assignment, or in an expression that is not within a procedural
   // statement." All three forms appear in r333_m: 'always @((a = b))',
   // 'assign w = (a += 1)', and 'initial assign a = (b = 2)'.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r333_m", 14, 10), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r333_m", 14, 10), nullptr)
       << "an assignment operator is illegal in an event expression (IEEE 1800-2023 11.3.6)";
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r333_m", 15, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r333_m", 15, 15), nullptr)
       << "an assignment operator is illegal in an expression that is not within a procedural "
          "statement: 'assign w = (a += 1)' (IEEE 1800-2023 11.3.6)";
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r333_m", 16, 23), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r333_m", 16, 23), nullptr)
       << "an assignment operator is illegal in an expression within a procedural continuous "
          "assignment: 'initial assign a = (b = 2)' (IEEE 1800-2023 11.3.6)";
 }
@@ -73,7 +73,7 @@ TEST_F(Chapter11ErrorRulesTest, Row338_SelectOfConcatenationCannotBeAssignmentLh
   // legal as a net_lvalue or variable_lvalue, i.e. it shall not appear on
   // the left-hand side of an assignment." r338_m's '{a, b}[3:0] = 4'h5'
   // applies a part-select to a concatenation as an assignment target.
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r338_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r338_m"), nullptr)
       << "a bit-select or part-select of a concatenation is not a legal net_lvalue or "
          "variable_lvalue (IEEE 1800-2023 11.4.12)";
 }
@@ -81,7 +81,7 @@ TEST_F(Chapter11ErrorRulesTest, Row338_SelectOfConcatenationCannotBeAssignmentLh
 TEST_F(Chapter11ErrorRulesTest, Row338_SelectOfConcatenationLhsIsASyntaxError) {
   // variable_lvalue (A.8.5) allows a concatenation of lvalues but no select
   // applied to it, so '{a, b}[3:0] = ...' on line 25 has no production.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 16), nullptr)
       << "the construct has no production in the formal syntax (IEEE 1800-2023 Annex A)";
 }
 
@@ -93,7 +93,7 @@ TEST_F(Chapter11ErrorRulesTest, Row340_ReplicationCannotBeAssignmentLhs) {
   // "An expression containing a replication shall not appear on the
   // left-hand side of an assignment." r340_m's '{4{a}} = 4'b1010' uses a
   // replication as the assignment target.
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r340_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r340_m"), nullptr)
       << "an expression containing a replication shall not appear on the left-hand side of an "
          "assignment (IEEE 1800-2023 11.4.12.1)";
 }
@@ -101,7 +101,7 @@ TEST_F(Chapter11ErrorRulesTest, Row340_ReplicationCannotBeAssignmentLhs) {
 TEST_F(Chapter11ErrorRulesTest, Row340_ReplicationLhsIsASyntaxError) {
   // variable_lvalue (A.8.5) has no replication form, so '{4{a}} = ...' on
   // line 33 has no production.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 33, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 33, 11), nullptr)
       << "the construct has no production in the formal syntax (IEEE 1800-2023 Annex A)";
 }
 
@@ -113,7 +113,7 @@ TEST_F(Chapter11ErrorRulesTest, Row341_ReplicationCannotConnectToOutputPort) {
   // "An expression containing a replication shall not be connected to an
   // output or inout port." r341_m's 'r341_sub u1({4{a}})' connects a
   // replication to r341_sub's output port 'o'.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r341_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r341_m"), nullptr)
       << "an expression containing a replication shall not be connected to an output or inout "
          "port (IEEE 1800-2023 11.4.12.1)";
 }
@@ -126,7 +126,7 @@ TEST_F(Chapter11ErrorRulesTest, Row343_StringConcatenationCannotBeAssignmentLhs)
   // appear on the left-hand side of an assignment." r343_m's
   // '{a, b} = "hello"' uses a string concatenation as the assignment
   // target.
-  EXPECT_NE(findEvent(EventType::CompIllegalAssignmentLhs, "r343_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r343_m"), nullptr)
       << "string concatenation is expression-only and shall not appear on the left-hand side "
          "of an assignment (IEEE 1800-2023 11.4.12.2)";
 }
@@ -140,7 +140,7 @@ TEST_F(Chapter11ErrorRulesTest, Row346_StreamingConcatenationCannotBeBareOperand
   // an expression without first casting it to a bit-stream type." r346_m's
   // 'r = {>>{a}} + b' uses a streaming concatenation directly as an
   // operand of '+'.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r346_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r346_m"), nullptr)
       << "a streaming_concatenation used as an operand must first be cast to a bit-stream type "
          "(IEEE 1800-2023 11.4.14)";
 }
@@ -153,7 +153,7 @@ TEST_F(Chapter11ErrorRulesTest, Row362_ContextFreeTaggedUnionExpressionIsRejecte
   // itself; it shall be known from its context -- an assignment target, a
   // cast, or an enclosing expression whose type is known. A $display argument
   // supplies none of those, so line 69 is illegal.
-  EXPECT_NE(findEvent(EventType::CompUnknownExpressionType, "Valid", 69, 20), nullptr)
+  EXPECT_NE(findEvent(EventType::UnknownExpressionType, "Valid", 69, 20), nullptr)
       << "a tagged union expression with no type context is illegal (IEEE 1800-2023 11.9)";
 }
 
@@ -164,7 +164,7 @@ TEST_F(Chapter11ErrorRulesTest, Row363_UnknownTaggedUnionMemberIsRejected) {
   // "The only member names allowed after the tagged keyword are the member
   // names of the tagged union type of the expression." r363_vint declares
   // Invalid and Valid; line 78 names Bogus.
-  EXPECT_NE(findEvent(EventType::CompUndefinedMember, "Bogus", 78, 22), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedMember, "Bogus", 78, 22), nullptr)
       << "Bogus is not a member of the tagged union type (IEEE 1800-2023 11.9)";
 }
 
@@ -182,7 +182,7 @@ TEST_F(Chapter11ErrorRulesTest, Row368_IllegalLetFormalArgumentTypeIsRejected) {
   // that have defined explicit casting rules", which real satisfies via 6.24 --
   // so a real let formal is legal and asserting an error on it would have
   // locked in a rejection of valid SystemVerilog.
-  EXPECT_NE(findEvent(EventType::CompIllegalFormalType, "x", 85, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalFormalType, "x", 85, 9), nullptr)
       << "chandle is not a legal let formal argument type (IEEE 1800-2023 11.12)";
 }
 
@@ -197,7 +197,7 @@ TEST_F(Chapter11ErrorRulesTest, Row369_EventTypedLetFormalReferencedOutsideEvent
   // 'let r369_e(event ev) = x + 1' and then calls it as
   // 'x = r369_e(posedge clk)', a plain assignment context rather than
   // one where an event_expression may be written.
-  EXPECT_NE(findEvent(EventType::CompIllegalExpressionContext, "r369_m"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r369_m"), nullptr)
       << "an event-typed let formal's call must appear only where an event_expression may be "
          "written (IEEE 1800-2023 11.12)";
 }
@@ -208,7 +208,7 @@ TEST_F(Chapter11ErrorRulesTest, Row373_RecursiveLetIsRejected) {
   // catalog row 373 | 11.12 | COMP
   // "Recursive let instantiations are not permitted." The body of r on line 103
   // instantiates r.
-  EXPECT_NE(findEvent(EventType::CompRecursiveDefinition, "r", 103, 14), nullptr)
+  EXPECT_NE(findEvent(EventType::RecursiveDefinition, "r", 103, 14), nullptr)
       << "a let cannot instantiate itself (IEEE 1800-2023 11.12)";
 }
 
@@ -226,7 +226,7 @@ TEST_F(Chapter11ErrorRulesTest, Row375_LetDeclaredInAClassBodyIsRejected) {
   // three more errors while it recovers across the rest of the declaration.
   // Asserting only the first keeps the test tied to the construct rather than
   // to the shape of ANTLR's recovery.
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 115, 2), nullptr)
+  EXPECT_NE(findEvent(EventType::ParseError, 115, 2), nullptr)
       << "a let may not be declared in a class body (IEEE 1800-2023 11.12)";
 }
 

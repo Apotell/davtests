@@ -59,32 +59,32 @@ class IllegalSequencePropertyLocalVariableTest : public Test {
 };
 
 TEST_F(IllegalSequencePropertyLocalVariableTest, MutuallyDependentSequences) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSequence, "s_cyc1", 19, 26), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalSequence, "s_cyc2", 20, 26), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSequence, "s_cyc1", 19, 26), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSequence, "s_cyc2", 20, 26), nullptr);
 }
 
 TEST_F(IllegalSequencePropertyLocalVariableTest, SequenceInstantiatingItself) {
-  EXPECT_NE(findEvent(EventType::CompIllegalSequence, "s_self", 21, 26), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSequence, "s_self", 21, 26), nullptr);
 }
 
 TEST_F(IllegalSequencePropertyLocalVariableTest, StrongAlwaysWithUnboundedRange) {
-  EXPECT_NE(findEvent(EventType::CompIllegalProperty, "s_always", 25, 24), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalProperty, "s_always", 25, 24), nullptr);
 }
 
 TEST_F(IllegalSequencePropertyLocalVariableTest, SecondDefaultInPropertyCase) {
-  EXPECT_NE(findEvent(EventType::CompIllegalProperty, "default", 33, 7), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalProperty, "default", 33, 7), nullptr);
 }
 
 TEST_F(IllegalSequencePropertyLocalVariableTest, LocalVariableInClockingEvent) {
-  EXPECT_NE(findEvent(EventType::CompIllegalLocalVariable, "v", 37, 57), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalLocalVariable, "v", 37, 57), nullptr);
 }
 
 TEST_F(IllegalSequencePropertyLocalVariableTest, LocalVariableInDisableCondition) {
-  EXPECT_NE(findEvent(EventType::CompIllegalLocalVariable, "v", 38, 42), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalLocalVariable, "v", 38, 42), nullptr);
 }
 
 TEST_F(IllegalSequencePropertyLocalVariableTest, LocalVariableInAbortCondition) {
-  EXPECT_NE(findEvent(EventType::CompIllegalLocalVariable, "v", 39, 60), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalLocalVariable, "v", 39, 60), nullptr);
 }
 
 TEST_F(IllegalSequencePropertyLocalVariableTest, InstanceOfAnotherSequence) {

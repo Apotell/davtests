@@ -125,7 +125,7 @@ TEST_F(ParameterTypeConflictUnresolvedTest, ReportsUnresolvedInheritedTypeT) {
                   "endclass' where ic1 and ic2 both declare 'type T'; should report the unresolved inherited "
                   "name T in ic3 (resolved only by a declaration such as 'typedef TYPE T;' in ic3) per "
                   "IEEE 1800-2023 Sec 8.26.6.2. Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompInheritedNameConflict, "T", 26), nullptr);
+  EXPECT_NE(findEvent(EventType::InheritedNameConflict, "T", 26), nullptr);
 }
 
 }  // namespace hlc

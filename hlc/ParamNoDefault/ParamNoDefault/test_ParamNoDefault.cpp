@@ -345,8 +345,8 @@ TEST_F(ParamNoDefaultTest, NoFatalDiagnostic) {
   EXPECT_EQ(m_session->getEventListener()->getStats().m_fatals, 0);
 }
 
-TEST_F(ParamNoDefaultTest, ReportsCompParameterNoDefault) {
-  EXPECT_NE(findEvent(EventType::CompParameterNoDefault, std::string_view("A"), 2, 26), nullptr) << "A at dut.sv:2";
+TEST_F(ParamNoDefaultTest, ReportsParameterNoDefault) {
+  EXPECT_NE(findEvent(EventType::ParameterNoDefault, std::string_view("A"), 2, 26), nullptr) << "A at dut.sv:2";
 }
 
 }  // namespace hlc

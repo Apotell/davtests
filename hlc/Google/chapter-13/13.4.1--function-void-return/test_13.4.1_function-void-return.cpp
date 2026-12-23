@@ -203,7 +203,7 @@ TEST_F(FunctionVoidReturnTest, CompilerShouldRejectVoidFunctionReturningAValueBu
                   "carrying an expression and a void function call from being used as an expression, but HLC "
                   "accepts both with zero diagnostics. Tracked, not yet fixed by the compiler.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalReturnValue, "add"), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalReturnValue, "add"), nullptr)
       << "IEEE 1800-2023 13.4.1: a return statement in a void function shall not carry an "
          "expression, but 'add' returns a sum.";
 }

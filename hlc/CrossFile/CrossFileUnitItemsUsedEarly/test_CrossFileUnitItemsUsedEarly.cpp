@@ -35,31 +35,22 @@ class CrossFileUnitItemsUsedEarlyTest : public Test {
 };
 
 TEST_F(CrossFileUnitItemsUsedEarlyTest, TypedefOfLaterFile) {
-  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, "nibble_t", 22), nullptr)
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, "nibble_t", 22), nullptr)
       << "3.12.1: nibble_t is declared in a file compiled later";
 }
 
 TEST_F(CrossFileUnitItemsUsedEarlyTest, VariableOfLaterFile) {
-  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, "late_b", 24), nullptr)
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, "late_b", 24, 14), nullptr)
       << "3.12.1: late_b is declared in a file compiled later";
 }
 
 TEST_F(CrossFileUnitItemsUsedEarlyTest, VariableLaterInFile) {
-  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, "b", 29), nullptr) << "3.12.1: b is defined later";
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, "b", 29, 11), nullptr) << "3.12.1: b is defined later";
 }
 
 TEST_F(CrossFileUnitItemsUsedEarlyTest, UnitPrefixDoesNotReachLaterItems) {
-  EXPECT_NE(findEvent(EventType::CompUsedBeforeDeclared, "b", 30), nullptr)
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, "b", 30, 18), nullptr)
       << "3.12.1: $unit adds no special forward referencing";
-}
-
-TEST_F(CrossFileUnitItemsUsedEarlyTest, ReportsCompForwardReferenceInCompilationUnit) {
-  EXPECT_NE(findEvent(EventType::CompForwardReferenceInCompilationUnit, std::string_view("b"), 29, 11), nullptr)
-      << "b at use_late_items.sv:29";
-  EXPECT_NE(findEvent(EventType::CompForwardReferenceInCompilationUnit, std::string_view("b"), 30, 18), nullptr)
-      << "b at use_late_items.sv:30";
-  EXPECT_NE(findEvent(EventType::CompForwardReferenceInCompilationUnit, std::string_view("late_b"), 24, 14), nullptr)
-      << "late_b at use_late_items.sv:24";
 }
 
 }  // namespace hlc

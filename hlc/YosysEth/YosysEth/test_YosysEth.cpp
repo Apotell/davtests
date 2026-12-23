@@ -23,7 +23,7 @@
 // the wrapper instantiates are missing.
 // Checked:
 //   - The 19 '`include "verilog-ethernet/..."' directives (lines 317-335) name files that are not part of the test
-//     suite (22.4): PpCannotOpenIncludeFile, at each file name
+//     suite (22.4): CannotOpenIncludeFile, at each file name
 //   - The wrapper udp_complete_64_top is defined and holds the instance top
 // Not checked:
 //   - How the instance of the missing module udp_complete_64 resolves: the fixture is incomplete
@@ -51,7 +51,7 @@ class YosysEthTest : public Test {
 };
 
 // 22.4: lines 317-335, '`include "verilog-ethernet/..."' -- files that are not in the test suite.
-TEST_F(YosysEthTest, ReportsPpCannotOpenIncludeFile) {
+TEST_F(YosysEthTest, ReportsCannotOpenIncludeFile) {
   struct Expected {
     std::string_view m_file;
     uint32_t m_line;
@@ -78,7 +78,7 @@ TEST_F(YosysEthTest, ReportsPpCannotOpenIncludeFile) {
       {"verilog-ethernet/rtl/lfsr.v", 335},
   };
   for (const Expected &e : expected) {
-    EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, e.m_file, e.m_line, 1), nullptr)
+    EXPECT_NE(findEvent(EventType::CannotOpenIncludeFile, e.m_file, e.m_line, 1), nullptr)
         << "22.4: the included file " << e.m_file << " (line " << e.m_line << ") does not exist";
   }
 }

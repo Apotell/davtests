@@ -54,8 +54,8 @@
 //     - top appears in no instantiation, so on an elaborated design it is
 //       the only top-level instance, named "top"
 //   Diagnostics
-//     - the scoped name binds: no CompFailedToBind or
-//       CompUndefinedVariable for 'A', and no CompUndefinedPackage for
+//     - the scoped name binds: no FailedToBind or
+//       UndefinedVariable for 'A', and no UndefinedPackage for
 //       'pkg'
 //     - the file is legal: zero fatal, syntax and error diagnostics
 //

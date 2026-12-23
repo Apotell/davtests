@@ -365,16 +365,16 @@ class InvalidTypeParamTest : public Test {
 
 // parameter type P;  -- no default outside a parameter port list (line 2).
 TEST_F(InvalidTypeParamTest, TypeParameterWithoutDefaultIsError) {
-  EXPECT_NE(findEvent(EventType::CompParameterNoDefault, "P", 2, 20), nullptr) << "parameter type P has no default";
+  EXPECT_NE(findEvent(EventType::ParameterNoDefault, "P", 2, 20), nullptr) << "parameter type P has no default";
 }
 
 // Interface #(1) intf(); and the overrides of lines 7-9 -- a value is not a data type.
 TEST_F(InvalidTypeParamTest, ValueForTypeParameterIsError) {
-  EXPECT_NE(findEvent(EventType::CompValueForTypeParameter, "P", 6, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::ValueForTypeParameter, "P", 6, 17), nullptr)
       << "a type parameter is overridden with a value";
-  EXPECT_NE(findEvent(EventType::CompValueForTypeParameter, "P", 7, 20), nullptr) << "named override with a value";
-  EXPECT_NE(findEvent(EventType::CompValueForTypeParameter, "P", 8, 20), nullptr) << "an operation is a value";
-  EXPECT_NE(findEvent(EventType::CompValueForTypeParameter, "P", 9, 20), nullptr) << "$bits(int) is a value";
+  EXPECT_NE(findEvent(EventType::ValueForTypeParameter, "P", 7, 20), nullptr) << "named override with a value";
+  EXPECT_NE(findEvent(EventType::ValueForTypeParameter, "P", 8, 20), nullptr) << "an operation is a value";
+  EXPECT_NE(findEvent(EventType::ValueForTypeParameter, "P", 9, 20), nullptr) << "$bits(int) is a value";
 }
 
 // interface Interface; parameter type P; P x; endinterface  module top; Interface #(1) intf(); endmodule

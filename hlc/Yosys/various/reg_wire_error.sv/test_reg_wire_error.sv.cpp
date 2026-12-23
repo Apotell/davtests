@@ -24,7 +24,7 @@
 //   - The procedural assignments to the elements of the net arrays mw2 (line 62) and mw3 (line 69): IllegalWireLhs
 //     (skipped: not reported by HLC)
 //   - A variable written by a continuous assignment shall not be written by another continuous assignment or by a
-//     procedure (6.5): MultipleContAssign for l_reg at line 25, CompMultipleAssigningProcesses for l_reg at line
+//     procedure (6.5): MultipleContAssign for l_reg at line 25, MultipleAssigningProcesses for l_reg at line
 //     30
 //   - Which declarations are nets and which are variables, with their element widths (6.5, 6.11)
 //   - 'sub_mod sm_inst (...);' (line 37) is an instance of the module sub_mod
@@ -155,8 +155,8 @@ TEST_F(YosysRegWireErrorSvTest, ReportsMultipleContAssign) {
 }
 
 // 6.5: line 30, 'l_reg <= !o_reg;' in a procedure, while l_reg is written by continuous assignments.
-TEST_F(YosysRegWireErrorSvTest, ReportsCompMultipleAssigningProcesses) {
-  EXPECT_NE(findEvent(EventType::CompMultipleAssigningProcesses, std::string_view("l_reg"), 30, 3), nullptr)
+TEST_F(YosysRegWireErrorSvTest, ReportsMultipleAssigningProcesses) {
+  EXPECT_NE(findEvent(EventType::MultipleAssigningProcesses, std::string_view("l_reg"), 30, 3), nullptr)
       << "6.5: the variable l_reg, written by a continuous assignment, is written by a procedure";
 }
 

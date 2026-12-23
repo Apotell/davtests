@@ -43,7 +43,7 @@ class IfGenericVariableErrTest : public Test {
 
 TEST_F(IfGenericVariableErrTest, ReportsVariableOnGenericPort) {
   // Line 29: ".p(v)".
-  EXPECT_NE(findEvent(EventType::CompIllegalInterfacePortConnection, "v", 29), nullptr) << ".p(v)";
+  EXPECT_NE(findEvent(EventType::IllegalInterfacePortConnection, "v", 29), nullptr) << ".p(v)";
 }
 
 TEST_F(IfGenericVariableErrTest, ReportsExactlyOneError) {

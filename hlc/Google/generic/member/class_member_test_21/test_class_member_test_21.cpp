@@ -35,7 +35,7 @@
 //     (no parameter, variable or net named N), so it must be an error.
 //   - Each undeclared name is checked by an error-level diagnostic at its
 //     exact position; the exact event code is not assumed, except for "N",
-//     checked as HLC's CompUndefinedVariable.
+//     checked as HLC's UndefinedVariable.
 //
 // Confirmed by running this test (not from the .log): "sometype" (7:17),
 // "ducktype" (7:38) and "N" (7:28) get error-level diagnostics.
@@ -187,7 +187,7 @@ TEST_F(ClassMemberTest21Test, UndefinedFormalTypeDucktypeIsReported) {
 TEST_F(ClassMemberTest21Test, UndefinedIdentifierNIsReported) {
   // Sec 6.3: data shall be declared before use; "N" in "#(N+1)" names no
   // parameter, variable or net anywhere in the compilation unit.
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "N", 7, 28), nullptr) << "'N' is never declared";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "N", 7, 28), nullptr) << "'N' is never declared";
 }
 
 TEST_F(ClassMemberTest21Test, UndefinedTypeEvents) {

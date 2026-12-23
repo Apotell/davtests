@@ -29,16 +29,16 @@ class UnitClassTest : public Test {
 // F001 and F00 are each declared more than once in the same scope (lines 7-8 and 15-16); a name
 // shall be declared once in a scope (IEEE 1800-2023 3.13, 6.20).
 TEST_F(UnitClassTest, ParameterDeclaredTwiceIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedParameter, "F001"), nullptr);
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedParameter, "F00"), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedParameter, "F001"), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedParameter, "F00"), nullptr);
 }
 
 // A name shall be declared once in a scope (IEEE 1800-2023 3.13): typedef ClosedCurve, inner
 // class B and covergroup memory are each declared twice.
 TEST_F(UnitClassTest, OtherItemsDeclaredTwiceAreReported) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTypedef, "ClosedCurve", 12, 2), nullptr);
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedInnerClass, "B", 19, 4), nullptr);
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedCovergroup, "memory", 35, 1), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTypedef, "ClosedCurve", 12, 2), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedInnerClass, "B", 19, 4), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedCovergroup, "memory", 35, 1), nullptr);
 }
 
 TEST_F(UnitClassTest, ReportsUnsupportedTypespec) {

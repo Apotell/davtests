@@ -339,9 +339,9 @@ TEST_F(EvalFuncPackTest, InfosPerBankForwardReferencesMaxInfoPages) {
 
 // IEEE 1800-2023 Sec 6.10 declares an implicit net only for an undeclared name that is the target of a
 // continuous assignment or appears in a port connection. Any other use of a name declared nowhere in
-// scope is an error, here reported as CompUndefinedVariable at each use.
+// scope is an error, here reported as UndefinedVariable at each use.
 TEST_F(EvalFuncPackTest, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "InfosPerBank", 54, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "InfosPerBank", 54, 38), nullptr);
 }
 
 }  // namespace hlc

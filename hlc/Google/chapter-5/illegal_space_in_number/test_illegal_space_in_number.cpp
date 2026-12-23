@@ -33,15 +33,15 @@ class IllegalSpaceInNumberTest : public Test {
 };
 
 TEST_F(IllegalSpaceInNumberTest, ReportsSpaceAfterApostrophe) {
-  EXPECT_NE(findEvent(EventType::PaIllegalSpaceInNumber, "8' hFF", 23, 15), nullptr) << "space between ' and h";
+  EXPECT_NE(findEvent(EventType::IllegalSpaceInNumber, "8' hFF", 23, 15), nullptr) << "space between ' and h";
 }
 
 TEST_F(IllegalSpaceInNumberTest, ReportsSpacesAroundApostrophe) {
-  EXPECT_NE(findEvent(EventType::PaIllegalSpaceInNumber, "8 ' h FF", 24, 16), nullptr) << "space between ' and h";
+  EXPECT_NE(findEvent(EventType::IllegalSpaceInNumber, "8 ' h FF", 24, 16), nullptr) << "space between ' and h";
 }
 
 TEST_F(IllegalSpaceInNumberTest, ReportsSpaceAfterSignedMarker) {
-  EXPECT_NE(findEvent(EventType::PaIllegalSpaceInNumber, "8's hFF", 25, 15), nullptr) << "space between s and h";
+  EXPECT_NE(findEvent(EventType::IllegalSpaceInNumber, "8's hFF", 25, 15), nullptr) << "space between s and h";
 }
 
 }  // namespace hlc

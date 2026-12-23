@@ -35,7 +35,7 @@ class PkgAnonymousProgramFromModuleErrTest : public Test {
 };
 
 TEST_F(PkgAnonymousProgramFromModuleErrTest, ReportsErrorOnLine33) {
-  EXPECT_NE(findEvent(EventType::CompAnonymousProgramItemOutsideProgram, "f", 33, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::AnonymousProgramItemOutsideProgram, "f", 33, 11), nullptr)
       << "24.6: f of an anonymous program cannot be referenced from a module";
 }
 

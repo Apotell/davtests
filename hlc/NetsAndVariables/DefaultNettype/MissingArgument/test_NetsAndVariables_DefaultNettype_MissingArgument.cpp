@@ -37,7 +37,7 @@ class MissingArgumentTest : public Test {
 
 TEST_F(MissingArgumentTest, MissingArgumentIsRejected) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PpSyntaxError, 20, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::SyntaxError, 20, 16), nullptr)
       << "`default_nettype with no argument is illegal: the directive requires exactly one net type "
          "keyword or 'none'.";
 }

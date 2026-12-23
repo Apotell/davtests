@@ -49,8 +49,8 @@
 // What is checked:
 //   - package 'toto' exists with exactly 1 TaskFunc: Function "print"
 //   - the illegal "wait" inside a function is diagnosed:
-//     CompIllegalTimingControlInFunction at 7:5 (13.4(a))
-//   - the undeclared identifiers fail to bind: CompFailedToBind for
+//     IllegalTimingControlInFunction at 7:5 (13.4(a))
+//   - the undeclared identifiers fail to bind: FailedToBind for
 //     "m_state", "qs", "m_type_names", "key" (6.3)
 //   - Function "print"'s body (its single function_statement_or_null) is
 //     directly a DoWhile (AnyType::DoWhile) -- no enclosing Begin needed,
@@ -143,7 +143,7 @@ TEST_F(DoWhileTest, PackageTotoHasExactlyOneTaskFuncPrint) {
 // ===========================================================================
 
 TEST_F(DoWhileTest, WaitInsideFunctionIsIllegalTimingControl) {
-  EXPECT_NE(findEvent(EventType::CompIllegalTimingControlInFunction, "print", 7, 5), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalTimingControlInFunction, "print", 7, 5), nullptr)
       << "13.4(a): a function shall not contain a timing-control statement such as 'wait'";
 }
 
@@ -152,9 +152,9 @@ TEST_F(DoWhileTest, WaitInsideFunctionIsIllegalTimingControl) {
 // ===========================================================================
 
 TEST_F(DoWhileTest, UndeclaredIdentifiersFailToBind) {
-  EXPECT_NE(findEvent(EventType::CompFailedToBind, "m_state"), nullptr) << "'m_state' is never declared";
-  EXPECT_NE(findEvent(EventType::CompFailedToBind, "qs"), nullptr) << "'qs' is never declared";
-  EXPECT_NE(findEvent(EventType::CompFailedToBind, "m_type_names"), nullptr)
+  EXPECT_NE(findEvent(EventType::FailedToBind, "m_state"), nullptr) << "'m_state' is never declared";
+  EXPECT_NE(findEvent(EventType::FailedToBind, "qs"), nullptr) << "'qs' is never declared";
+  EXPECT_NE(findEvent(EventType::FailedToBind, "m_type_names"), nullptr)
       << "'m_type_names' is never declared";
 }
 
@@ -164,7 +164,7 @@ TEST_F(DoWhileTest, UndeclaredIdentifiersFailToBind) {
 // undeclared receiver is not a separate undeclared name, the receiver 'qs' is.)
 TEST_F(DoWhileTest, UndeclaredArgumentOfUnresolvedCallIsReported) {
   GTEST_SKIP() << "the arguments of a call on an undeclared receiver are not checked (6.3)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "key"), nullptr) << "'key' is never declared";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "key"), nullptr) << "'key' is never declared";
 }
 
 // ===========================================================================
@@ -222,7 +222,7 @@ TEST_F(DoWhileTest, ConditionIsPresent) {
 }
 
 TEST_F(DoWhileTest, UnresolvedNamesAreReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedClass, "uvm_default_factory", 4, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedClass, "uvm_default_factory", 4, 15), nullptr)
       << "the out-of-block declaration names a class that is not declared (IEEE 1800-2023 8.24)";
 }
 

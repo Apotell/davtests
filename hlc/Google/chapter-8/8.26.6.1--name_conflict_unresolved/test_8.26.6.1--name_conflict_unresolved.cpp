@@ -163,7 +163,7 @@ TEST_F(NameConflictUnresolvedTest, ReportsHelloOverrideMismatch) {
                   "although itest declares 'pure virtual function int hello()'; should report that Hello's "
                   "hello is not a valid override of itest's prototype per IEEE 1800-2023 Sec 8.26.6.1. "
                   "Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompVirtualOverrideMismatch, "hello", 27), nullptr);
+  EXPECT_NE(findEvent(EventType::VirtualOverrideMismatch, "hello", 27), nullptr);
 }
 
 }  // namespace hlc

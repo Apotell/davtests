@@ -62,8 +62,8 @@ TEST_F(PkgImportLocalConflictErrTest, CompilerReportsAnError) {
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
 }
 
-TEST_F(PkgImportLocalConflictErrTest, ReportsCompImportConflict) {
-  EXPECT_NE(findEvent(EventType::CompImportConflict, std::string_view("c"), 30, 10), nullptr)
+TEST_F(PkgImportLocalConflictErrTest, ReportsImportConflict) {
+  EXPECT_NE(findEvent(EventType::ImportConflict, std::string_view("c"), 30, 10), nullptr)
       << "c at 26.3--pkg_import_local_conflict_err.sv:30";
 }
 

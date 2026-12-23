@@ -95,7 +95,7 @@ class IfErrSyntaxMixedConnectionsTest : public Test {
 // ERR1: bus_if u_if(clk, .rst(rst));
 // A.4.1.1: list_of_port_connections is either all ordered or all named, never mixed.
 TEST_F(IfErrSyntaxMixedConnectionsTest, SyntaxErrorIsReported) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 33, 19), nullptr) << "ordered and named connections are mixed";
+  EXPECT_NE(findEvent(EventType::ParseError, 33, 19), nullptr) << "ordered and named connections are mixed";
 }
 
 }  // namespace hlc

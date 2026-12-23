@@ -25,7 +25,7 @@
 // every identifier used in an expression must resolve to a declaration
 // visible in scope; "A" cannot bind to anything, so the RefObj built for
 // it must have a null "actual" and the compiler must report a
-// CompFailedToBind diagnostic naming "A". This is the "partial
+// FailedToBind diagnostic naming "A". This is the "partial
 // evaluation" case: unlike tests/ExprEvalBits (where every identifier
 // resolves and the whole expression is well-formed), here elaboration can
 // build the expression tree and evaluate the fully-constant sub-terms
@@ -59,7 +59,7 @@
 //     operand is a bare RefObj named "A"
 //   - RefObj "A" has a null getActual(): Sec 6.3, it never resolves to any
 //     declaration
-//   - the compiler reports CompFailedToBind naming "A" (Sec 6.3); no
+//   - the compiler reports FailedToBind naming "A" (Sec 6.3); no
 //     such diagnostic is reported for "s1c", which IS declared
 
 #include <hlc/Common/ISession.h>
@@ -222,7 +222,7 @@ TEST_F(ExprEvalPartialTest, ARefObjDoesNotResolveToAnyDeclaration) {
 // ---------------------------------------------------------------------------
 
 TEST_F(ExprEvalPartialTest, CompilerReportsFailedToBindForA) {
-  ASSERT_NE(findEvent(EventType::CompUndefinedVariable, "A"), nullptr)
+  ASSERT_NE(findEvent(EventType::UndefinedVariable, "A"), nullptr)
       << "Sec 6.3: 'A' is used without ever being declared and must fail to bind";
 }
 

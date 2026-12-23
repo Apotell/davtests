@@ -33,19 +33,19 @@ class UndefinedClassMemberTest : public Test {
 };
 
 TEST_F(UndefinedClassMemberTest, ReportsUndefinedMethodThroughThis) {
-  EXPECT_NE(findEvent(EventType::CompNoMethodForType, "this", 28, 10), nullptr) << "C and B declare no method g";
+  EXPECT_NE(findEvent(EventType::NoMethodForType, "this", 28, 10), nullptr) << "C and B declare no method g";
 }
 
 TEST_F(UndefinedClassMemberTest, ReportsUndefinedMethodThroughHandle) {
-  EXPECT_NE(findEvent(EventType::CompNoMethodForType, "c", 41, 7), nullptr) << "C and B declare no method g";
+  EXPECT_NE(findEvent(EventType::NoMethodForType, "c", 41, 7), nullptr) << "C and B declare no method g";
 }
 
 TEST_F(UndefinedClassMemberTest, ReportsUndefinedPropertyRead) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedMember, "nope", 45, 11), nullptr) << "C and B declare no property nope";
+  EXPECT_NE(findEvent(EventType::UndefinedMember, "nope", 45, 11), nullptr) << "C and B declare no property nope";
 }
 
 TEST_F(UndefinedClassMemberTest, ReportsUndefinedPropertyWrite) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedMember, "nope2", 46, 7), nullptr) << "C and B declare no property nope2";
+  EXPECT_NE(findEvent(EventType::UndefinedMember, "nope2", 46, 7), nullptr) << "C and B declare no property nope2";
 }
 
 }  // namespace hlc

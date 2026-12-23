@@ -22,14 +22,14 @@
 // each test.
 // Checked:
 //   - Each file defines a module top; definition names are global across compilation units and shall not be
-//     defined twice (3.13): CompMultiplyDefinedDesignUnit, at top of design02.v line 122 and design03.v line 4992
+//     defined twice (3.13): MultiplyDefinedDesignUnit, at top of design02.v line 122 and design03.v line 4992
 //   - The iCE40 cells (SB_IO, SB_PLL40_CORE, SB_RAM40_4K, SB_LUT4, SB_WARMBOOT, SB_SPRAM256KA, SB_GB) are cells of
 //     the target library, defined nowhere (23.3.2): UnsupportedTypespec, at each instance of a cell
 //   - design02.v starts with `default_nettype none and declares inout ports without a port kind (line 73, lines
 //     132-157); such a port is a net of the default net type (23.2.2.3), there is none, and a variable cannot be
-//     an inout port: CompIllegalVariableOnInoutPort, at pins and at each PIO port
+//     an inout port: IllegalVariableOnInoutPort, at pins and at each PIO port
 //   - design03.v: 'wire cart_ready = load_done;' (line 7822) declares again the ANSI port cart_ready (23.2.2.2):
-//     CompIllegalPortRedeclaration, at cart_ready
+//     IllegalPortRedeclaration, at cart_ready
 //   - design03.v: 'clock_locked <= locked_pre;' (line 5044) assigns the net clock_locked in a procedure (10.4):
 //     IllegalWireLhs, at clock_locked
 //   - design03.v: 'chr_dout = mmc5_chr_dout;' (line 7314) refers to the net mmc5_chr_dout declared at line 7198
@@ -68,10 +68,10 @@ class YosysIce40Test : public Test {
 };
 
 // 3.13: design02.v line 122 and design03.v line 4992, 'module top' -- design01.v defines top first.
-TEST_F(YosysIce40Test, ReportsCompMultiplyDefinedDesignUnit) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 122, 1), nullptr)
+TEST_F(YosysIce40Test, ReportsMultiplyDefinedDesignUnit) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, std::string_view("top"), 122, 1), nullptr)
       << "3.13: the module top is defined again in design02.v";
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, std::string_view("top"), 4992, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, std::string_view("top"), 4992, 1), nullptr)
       << "3.13: the module top is defined again in design03.v";
 }
 
@@ -95,7 +95,7 @@ TEST_F(YosysIce40Test, ReportsUnsupportedTypespec) {
 }
 
 // 23.2.2.3, 22.8: design02.v, the inout ports without a port kind under `default_nettype none.
-TEST_F(YosysIce40Test, ReportsCompIllegalVariableOnInoutPort) {
+TEST_F(YosysIce40Test, ReportsIllegalVariableOnInoutPort) {
   struct Expected {
     std::string_view m_name;
     uint32_t m_line;
@@ -109,14 +109,14 @@ TEST_F(YosysIce40Test, ReportsCompIllegalVariableOnInoutPort) {
       {"PIO2_13", 153, 18}, {"PIO2_14", 154, 18}, {"PIO2_15", 155, 18}, {"PIO2_16", 156, 18}, {"PIO2_17", 157, 18},
   };
   for (const Expected &e : expected) {
-    EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInoutPort, e.m_name, e.m_line, e.m_column), nullptr)
+    EXPECT_NE(findEvent(EventType::IllegalVariableOnInoutPort, e.m_name, e.m_line, e.m_column), nullptr)
         << "23.2.2.3: the inout port " << e.m_name << " (line " << e.m_line << ") has no net type to take";
   }
 }
 
 // 23.2.2.2: design03.v line 7822, 'wire cart_ready = load_done;' redeclares the ANSI port cart_ready.
 TEST_F(YosysIce40Test, ReportsCartReadyRedeclaration) {
-  EXPECT_NE(findEvent(EventType::CompIllegalPortRedeclaration, std::string_view("cart_ready"), 7822, 6), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalPortRedeclaration, std::string_view("cart_ready"), 7822, 6), nullptr)
       << "23.2.2.2: cart_ready is declared in the ANSI list of ports and shall not be declared again";
 }
 

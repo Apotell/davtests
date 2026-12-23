@@ -32,7 +32,7 @@
 //
 //   LegalLinesAreAccepted            no fatal, syntax or error diagnostic on
 //                                    line 19
-//   IllegalCodeIsAnError             CompIllegalSignedInterconnectPort
+//   IllegalCodeIsAnError             IllegalSignedInterconnectPort
 //                                    for a on line 20
 //   NoErrorAfterTheIllegalCode       none on line 21 or later
 //
@@ -107,7 +107,7 @@ TEST_F(NonAnsiInterconnectSignedTest, LegalLinesAreAccepted) {
 TEST_F(NonAnsiInterconnectSignedTest, IllegalCodeIsAnError) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalSignedInterconnectPort, "a", kIllegalFirstLine), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSignedInterconnectPort, "a", kIllegalFirstLine), nullptr);
 }
 
 TEST_F(NonAnsiInterconnectSignedTest, NoErrorAfterTheIllegalCode) {

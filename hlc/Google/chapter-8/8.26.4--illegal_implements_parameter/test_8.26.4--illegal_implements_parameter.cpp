@@ -77,12 +77,12 @@ class IllegalImplementsParameterTest : public Test {
 };
 
 TEST_F(IllegalImplementsParameterTest, ReportsImplementingTypeParameter) {
-  EXPECT_NE(findEvent(EventType::CompIllegalInheritance, "T", 23, 44), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalInheritance, "T", 23, 44), nullptr)
       << "Sec 8.26.4: 'class Hello #(type T = ihello) implements T;' implements a type parameter";
 }
 
 TEST_F(IllegalImplementsParameterTest, ReportsMissingArgumentForHello) {
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "val", 33, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingArgument, "val", 33, 3), nullptr)
       << "Sec 13.5.3: 'obj.hello()' omits val, which has no default value";
 }
 

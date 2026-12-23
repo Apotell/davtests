@@ -148,7 +148,7 @@ TEST_F(ChargeStrengthOnWireErrTest, LegalLinesAreModeled) {
 
 // the wire w has a charge strength.
 TEST_F(ChargeStrengthOnWireErrTest, ErrorOnLine) {
-  EXPECT_NE(findEvent(EventType::CompIllegalChargeStrength, "w", 25, 16), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalChargeStrength, "w", 25, 16), nullptr);
 }
 
 }  // namespace hlc

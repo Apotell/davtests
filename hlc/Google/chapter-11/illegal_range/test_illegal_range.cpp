@@ -32,19 +32,19 @@ class IllegalRangeTest : public Test {
 };
 
 TEST_F(IllegalRangeTest, ReportsZeroWidth) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRange, "a[i+:0]", 23, 14), nullptr) << "width 0 is not positive";
+  EXPECT_NE(findEvent(EventType::IllegalRange, "a[i+:0]", 23, 14), nullptr) << "width 0 is not positive";
 }
 
 TEST_F(IllegalRangeTest, ReportsNegativeWidth) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRange, "a[i-:-2]", 24, 14), nullptr) << "width -2 is not positive";
+  EXPECT_NE(findEvent(EventType::IllegalRange, "a[i-:-2]", 24, 14), nullptr) << "width -2 is not positive";
 }
 
 TEST_F(IllegalRangeTest, ReportsSizedZeroWidth) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRange, "a[i+:4'd0]", 25, 14), nullptr) << "width 4'd0 is not positive";
+  EXPECT_NE(findEvent(EventType::IllegalRange, "a[i+:4'd0]", 25, 14), nullptr) << "width 4'd0 is not positive";
 }
 
 TEST_F(IllegalRangeTest, ReportsUnknownWidth) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRange, "a[i+:1'bx]", 26, 14), nullptr) << "width 1'bx is not a positive constant";
+  EXPECT_NE(findEvent(EventType::IllegalRange, "a[i+:1'bx]", 26, 14), nullptr) << "width 1'bx is not a positive constant";
 }
 
 }  // namespace hlc

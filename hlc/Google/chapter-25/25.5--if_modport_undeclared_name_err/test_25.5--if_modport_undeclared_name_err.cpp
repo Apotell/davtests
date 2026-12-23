@@ -44,18 +44,18 @@ class IfModportUndeclaredNameErrTest : public Test {
 
 TEST_F(IfModportUndeclaredNameErrTest, InitiatorNamesAreUndefined) {
   // Line 26: "modport initiator (input a, b, output c, d);"
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "a", 26, 28), nullptr);
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "b", 26, 31), nullptr);
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "c", 26, 41), nullptr);
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "d", 26, 44), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "a", 26, 28), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "b", 26, 31), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "c", 26, 41), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "d", 26, 44), nullptr);
 }
 
 TEST_F(IfModportUndeclaredNameErrTest, TargetNamesAreUndefined) {
   // Line 27: "modport target (output a, b, input c, d);"
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "a", 27, 26), nullptr);
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "b", 27, 29), nullptr);
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "c", 27, 38), nullptr);
-  EXPECT_NE(findEvent(EventType::CompModportUndefinedPort, "d", 27, 41), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "a", 27, 26), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "b", 27, 29), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "c", 27, 38), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportUndefinedPort, "d", 27, 41), nullptr);
 }
 
 TEST_F(IfModportUndeclaredNameErrTest, ModportDoesNotImplicitlyDeclareItems) {
@@ -69,14 +69,14 @@ TEST_F(IfModportUndeclaredNameErrTest, ModportDoesNotImplicitlyDeclareItems) {
 }
 
 TEST_F(IfModportUndeclaredNameErrTest, ModportNamesAreReportedAsUndefined) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "a", 26, 28), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 26, 31), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "c", 26, 41), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 26, 44), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "a", 27, 26), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "b", 27, 29), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "c", 27, 38), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "d", 27, 41), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "a", 26, 28), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "b", 26, 31), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "c", 26, 41), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "d", 26, 44), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "a", 27, 26), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "b", 27, 29), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "c", 27, 38), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "d", 27, 41), nullptr) << "Sec 25.5: a modport shall not implicitly declare new names";
 }
 
 }  // namespace hlc

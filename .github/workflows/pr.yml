@@ -408,13 +408,12 @@ jobs:
         repository: ${{ needs.preflight.outputs.build_repository }}
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
 
-    # The installed event tables are all the check needs from the build.
+    # The installed event table is all the check needs from the build.
     - name: Extract event table
       shell: bash
       run: |
         tar xzfp ${{ env.build-artifact-name }}.tar.gz                    \
-          ${{ env.build-artifact-name }}/share/hldb/events.json           \
-          ${{ env.build-artifact-name }}/share/hlc/events.json
+          ${{ env.build-artifact-name }}/share/hldb/events.json
         mv ${{ env.build-artifact-name }} build
         rm ${{ env.build-artifact-name }}.tar.gz
 
@@ -480,7 +479,6 @@ jobs:
         fi
         python3 scripts/pr_event_check.py logs/Regression_*.tar.gz  \
           --events-json build/share/hldb/events.json                \
-                        build/share/hlc/events.json                 \
           --test-dirpath hlc                                        \
           --jobs $(nproc)                                           \
           --fail-on-mismatch                                        \

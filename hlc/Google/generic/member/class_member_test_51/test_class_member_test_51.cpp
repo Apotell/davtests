@@ -25,9 +25,9 @@
 //   endclass
 //
 // The source shall be rejected:
-// - CompUndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
+// - UndefinedVariable: every name used in an expression shall resolve to a declaration (Sec 23.9); an
 // implicit net is never created for these uses (Sec 6.10). foo and y are such names.
-// - CompUndefinedUserFunction: a called function shall be declared (Sec 13.4); apply_this is not.
+// - UndefinedUserFunction: a called function shall be declared (Sec 13.4); apply_this is not.
 //
 // Source: tests/Google/generic/member/class_member_test_51.sv
 
@@ -63,20 +63,20 @@ class ClassMemberTest51Test : public Test {
   }
 };
 
-TEST_F(ClassMemberTest51Test, ReportsCompUndefinedVariable) {
+TEST_F(ClassMemberTest51Test, ReportsUndefinedVariable) {
   // line 8: foreach (foo[i]) begin
   // line 9: y = apply_this(foo[i]);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("foo"), 8, 12), nullptr) << "foo at line 8";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("y"), 9, 5), nullptr) << "y at line 9";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("foo"), 9, 20), nullptr) << "foo at line 9";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("foo"), 8, 12), nullptr) << "foo at line 8";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("y"), 9, 5), nullptr) << "y at line 9";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, std::string_view("foo"), 9, 20), nullptr) << "foo at line 9";
 }
 
-TEST_F(ClassMemberTest51Test, ReportsCompUndefinedUserFunction) {
+TEST_F(ClassMemberTest51Test, ReportsUndefinedUserFunction) {
   GTEST_SKIP() << "HLC does not report the call of the undeclared function apply_this; a called function shall be "
                   "declared (IEEE 1800-2023 Sec 13.4). Fix pending.";
 
   // line 9: y = apply_this(foo[i]);
-  EXPECT_NE(findEvent(EventType::CompUndefinedUserFunction, std::string_view("apply_this"), 9, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedUserFunction, std::string_view("apply_this"), 9, 9), nullptr)
       << "apply_this at line 9";
 }
 

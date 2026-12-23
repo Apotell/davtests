@@ -28,8 +28,8 @@
 // The source shall be rejected:
 // - UnsupportedTypespec: a type name shall resolve to a declared type (Sec 6.18, Sec 26.3). bool is not a SystemVerilog
 // type.
-// - CompUndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
-// - CompMultiplyDefinedTypedef: harness_if and foo_if are each declared twice in the class (Sec 3.13).
+// - UndefinedInterface: a virtual interface type shall name a declared interface (Sec 25.9).
+// - MultiplyDefinedTypedef: harness_if and foo_if are each declared twice in the class (Sec 3.13).
 // N, the parameter override of the undeclared blah_if, could name a type or a value, so no particular
 // report is checked for it.
 //
@@ -73,27 +73,27 @@ TEST_F(ClassMemberTest47Test, ReportsUnsupportedTypespec) {
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("bool"), 7, 25), nullptr) << "bool at line 7";
 }
 
-TEST_F(ClassMemberTest47Test, ReportsCompUndefinedInterface) {
+TEST_F(ClassMemberTest47Test, ReportsUndefinedInterface) {
   // line 9: typedef virtual blah_if harness_if;
   // line 10: typedef virtual interface blah_if harness_if;
   // line 11: typedef virtual blah_if#(N) foo_if;
   // line 12: typedef virtual blah_if#(N).modport_id foo_if;
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("blah_if"), 9, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("blah_if"), 9, 17), nullptr)
       << "blah_if at line 9";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("blah_if"), 10, 27), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("blah_if"), 10, 27), nullptr)
       << "blah_if at line 10";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("blah_if"), 11, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("blah_if"), 11, 17), nullptr)
       << "blah_if at line 11";
-  EXPECT_NE(findEvent(EventType::CompUndefinedInterface, std::string_view("blah_if"), 12, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedInterface, std::string_view("blah_if"), 12, 17), nullptr)
       << "blah_if at line 12";
 }
 
-TEST_F(ClassMemberTest47Test, ReportsCompMultiplyDefinedTypedef) {
+TEST_F(ClassMemberTest47Test, ReportsMultiplyDefinedTypedef) {
   // line 10: typedef virtual interface blah_if harness_if;
   // line 12: typedef virtual blah_if#(N).modport_id foo_if;
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTypedef, std::string_view("harness_if"), 10, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTypedef, std::string_view("harness_if"), 10, 1), nullptr)
       << "harness_if at line 10";
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedTypedef, std::string_view("foo_if"), 12, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTypedef, std::string_view("foo_if"), 12, 1), nullptr)
       << "foo_if at line 12";
 }
 

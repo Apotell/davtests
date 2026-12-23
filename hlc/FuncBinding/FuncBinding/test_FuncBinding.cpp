@@ -214,10 +214,10 @@ TEST_F(FuncBindingTest, FunBlockCallsFsmFunctionBoundToItsDeclaration) {
 // integral type ...", so the 2-state `bit` of `input bit clock` (dut.sv:2) is not a valid net data type.
 // The output ports gnt_0/gnt_1 are variables and are not reported.
 TEST_F(FuncBindingTest, TwoStateInputPortsAreNotValidNetDataTypes) {
-  ASSERT_NE(findEvent(EventType::CompIllegalNetDataType, "clock", 2, 11), nullptr);
-  ASSERT_NE(findEvent(EventType::CompIllegalNetDataType, "reset", 3, 11), nullptr);
-  ASSERT_NE(findEvent(EventType::CompIllegalNetDataType, "req_0", 4, 11), nullptr);
-  ASSERT_NE(findEvent(EventType::CompIllegalNetDataType, "req_1", 5, 11), nullptr);
+  ASSERT_NE(findEvent(EventType::IllegalNetDataType, "clock", 2, 11), nullptr);
+  ASSERT_NE(findEvent(EventType::IllegalNetDataType, "reset", 3, 11), nullptr);
+  ASSERT_NE(findEvent(EventType::IllegalNetDataType, "req_0", 4, 11), nullptr);
+  ASSERT_NE(findEvent(EventType::IllegalNetDataType, "req_1", 5, 11), nullptr);
 }
 
 // Sec 13.4: "It shall be illegal to call a function with output, inout, or ref
@@ -226,7 +226,7 @@ TEST_F(FuncBindingTest, TwoStateInputPortsAreNotValidNetDataTypes) {
 // on the rhs of the procedural 'assign next_state = ...'. The event names the
 // enclosing module.
 TEST_F(FuncBindingTest, FunctionWithOutputArgInProceduralAssignIsReported) {
-  ASSERT_NE(findEvent(EventType::CompIllegalExpressionContext, std::string_view("fsm_using_function"), 17, 22),
+  ASSERT_NE(findEvent(EventType::IllegalExpressionContext, std::string_view("fsm_using_function"), 17, 22),
             nullptr)
       << "a function with an output argument cannot be called in a procedural continuous assignment";
 }

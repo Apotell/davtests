@@ -10,7 +10,7 @@
 // The two are not interchangeable, and the file exercises each only where the standard
 // allows it. 16.13.6: triggered "may be used in wait statements or Boolean expressions
 // outside a sequence context", while matched "can only be used in sequence expressions".
-// Using matched in a plain Boolean context is illegal and HLC rejects it (CP5929), so it
+// Using matched in a plain Boolean context is illegal and HLC rejects it (IllegalExpressionContext), so it
 // appears here only inside a multiclocked sequence, which is the case 16.13.6 describes.
 
 module top();

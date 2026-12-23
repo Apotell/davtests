@@ -62,7 +62,7 @@
 // parentheses. Such a call is modeled like the parenthesized form -- a
 // FuncCall named after the method, with vpiIsProperty set, no
 // arguments, and the receiver (RefObj "q") as its vpiPrefix (37.42
-// detail 2) -- and must not raise CompFailedToBind.
+// detail 2) -- and must not raise FailedToBind.
 //
 // KNOWN COMPILER BUG (not a defect in delete_assign.sv):
 //   - IEEE 1800-2017 5.11 defines "{}" as an empty unpacked array/queue

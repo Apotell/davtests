@@ -176,49 +176,49 @@ TEST_F(DecimalSizeTest, PNumType1ScreenersDefaultIs8BitDecimalZero) {
 }
 
 // IEEE 1800-2023 Sec 27.4: the loop variable of a generate for is a genvar, and m in the loop header on
-// line 848 is declared nowhere, so each use there is an error, here reported as CompUndefinedVariable.
+// line 848 is declared nowhere, so each use there is an error, here reported as UndefinedVariable.
 // The uses inside the loop body (lines 854-865) are not asserted: whether the body is generated depends
 // on p_edma_queues (grouped_params[1155:1124]) in gem_top, which is not settled without elaboration. The
 // names connected to ports there and the target of the assign on line 865 are implicit nets (Sec 6.10).
 TEST_F(DecimalSizeTest, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 848, 15), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 848, 20), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 848, 43), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 848, 45), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 848, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 848, 20), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 848, 43), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 848, 45), nullptr);
 }
 
 TEST_F(DecimalSizeTest, UnresolvedNamesAreReported) {
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "cdnsdru_datasync_v1", 851, 6), nullptr)
       << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "rx_q_flush_pclk", 854, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "rx_q_flush_pclk", 854, 17), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 854, 36), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 854, 36), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "drop_all_frames_rx_clk", 855, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "drop_all_frames_rx_clk", 855, 17), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 855, 40), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 855, 40), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "cdnsdru_datasync_v1", 859, 6), nullptr)
       << "the named type, module or interface is declared nowhere in the compiled sources (IEEE 1800-2023 23.3.2, 6.3)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "rx_q_flush_pclk", 862, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "rx_q_flush_pclk", 862, 17), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 862, 37), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 862, 37), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "limit_frames_size_rx_clk", 863, 17), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "limit_frames_size_rx_clk", 863, 17), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 863, 42), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 863, 42), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "max_val_pclk", 865, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "max_val_pclk", 865, 13), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 865, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 865, 32), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 865, 40), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 865, 40), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "rx_q_flush_pclk", 865, 49), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "rx_q_flush_pclk", 865, 49), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 865, 70), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 865, 70), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "m", 865, 80), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "m", 865, 80), nullptr)
       << "the name is declared nowhere in scope; only an identifier alone on the left of a continuous assignment gets an implicit net (IEEE 1800-2023 6.10, 23.9)";
 }
 

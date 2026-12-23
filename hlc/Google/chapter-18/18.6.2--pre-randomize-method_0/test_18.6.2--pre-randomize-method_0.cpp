@@ -67,7 +67,7 @@
 //   Design
 //     - the file declares no module
 //   Diagnostics
-//     - no CompUndefinedVariable for 'b' or 'd'
+//     - no UndefinedVariable for 'b' or 'd'
 //     - no fatal, syntax or error diagnostic points into this file
 //     - the whole compilation is legal: zero fatal, syntax and error
 //       diagnostics
@@ -77,7 +77,7 @@
 // binding asserted is name resolution. No check is gated on getElaborated().
 //
 // KNOWN FAILURE (error on a legal constraint block), not a defect in this
-// test: HLC reports IllegalPropertyValue (2038) at line 20, column 18
+// test: HLC reports IllegalPropertyValue at line 20, column 18
 // -- the '{' of 'constraint c { b == 5; }'. That constraint block is legal
 // (18.5: constraint_declaration ::= constraint constraint_identifier
 // constraint_block), and the model HLC builds for it is correct

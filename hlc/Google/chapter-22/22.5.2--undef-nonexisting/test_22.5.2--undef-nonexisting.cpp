@@ -45,7 +45,7 @@
 //     undefining an undefined macro is legal.
 //   - If HLC reports an "undef of an unknown macro" diagnostic, it is at most
 //     a warning and points at line 16 or 17.
-//   - HLC's choice of that optional warning: PpUndefUnkownMacro for FOO at
+//   - HLC's choice of that optional warning: UndefUnknownMacro for FOO at
 //     16:8 and for BAR at 17:8, the name of each `undef.
 //   - None of the preprocessor diagnostics a wrong reading of either line
 //     would produce.
@@ -269,7 +269,7 @@ TEST_F(UndefNonexistingTest, CompilesWithoutErrors) {
 }
 
 // The warning 22.5.2 allows for undefining an undefined macro is optional;
-// when HLC issues it (PpUndefUnkownMacro), it is at most a warning and
+// when HLC issues it (UndefUnknownMacro), it is at most a warning and
 // points at one of the two `undef lines.
 TEST_F(UndefNonexistingTest, UndefOfUnknownMacroIsAtMostAWarning) {
   ASSERT_NE(m_session, nullptr);
@@ -277,13 +277,13 @@ TEST_F(UndefNonexistingTest, UndefOfUnknownMacroIsAtMostAWarning) {
   ASSERT_NE(eventListener, nullptr);
 
   const EventDefinition *const eventDefinition =
-      hldb::findEventDefinition(hlc::getEventTable(), EventType::PpUndefUnkownMacro);
+      hldb::findEventDefinition(hlc::getEventTable(), EventType::UndefUnknownMacro);
   ASSERT_NE(eventDefinition, nullptr);
 
   std::string reportedAsError;
   std::string reportedOffTheUndefLines;
   for (const Event &event : eventListener->getEvents()) {
-    if (event.getType() != EventType::PpUndefUnkownMacro) continue;
+    if (event.getType() != EventType::UndefUnknownMacro) continue;
     if (isErrorClass(eventDefinition->m_severity)) reportedAsError += describeEvent(event);
     const uint32_t line = lineOf(event);
     if ((line != 16u) && (line != 17u)) reportedOffTheUndefLines += describeEvent(event);
@@ -296,8 +296,8 @@ TEST_F(UndefNonexistingTest, UndefOfUnknownMacroIsAtMostAWarning) {
 // compiler directive can issue a warning." HLC issues it, at the macro name of each `undef. The
 // warning is HLC's choice, not an LRM requirement.
 TEST_F(UndefNonexistingTest, ReportsEachUndefOfAnUnknownMacro) {
-  EXPECT_NE(findEvent(EventType::PpUndefUnkownMacro, "FOO", 16, 8), nullptr) << "`undef FOO, line 16";
-  EXPECT_NE(findEvent(EventType::PpUndefUnkownMacro, "BAR", 17, 8), nullptr) << "`undef BAR, line 17";
+  EXPECT_NE(findEvent(EventType::UndefUnknownMacro, "FOO", 16, 8), nullptr) << "`undef FOO, line 16";
+  EXPECT_NE(findEvent(EventType::UndefUnknownMacro, "BAR", 17, 8), nullptr) << "`undef BAR, line 17";
 }
 
 TEST_F(UndefNonexistingTest, SourceFileRecordedOnce) {

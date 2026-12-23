@@ -161,7 +161,7 @@ TEST_F(NetTypeTest, MyFunctionHasNoArgumentsSoIsIllegalResolutionFunction) {
   ASSERT_NE(fn, nullptr);
   const size_t nbArgs = (fn->getIODecls() == nullptr) ? 0u : fn->getIODecls()->size();
   EXPECT_EQ(nbArgs, 0u);
-  EXPECT_NE(findEvent(EventType::CompIllegalNettypeResolutionFunction, 6), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalNettypeResolutionFunction, 6), nullptr)
       << "Sec 6.6.7: resolution function must take a single input dynamic array of T";
 }
 
@@ -180,8 +180,8 @@ TEST_F(NetTypeTest, MyRealIsNettypeOfRealWithoutResolutionFunc) {
 }
 
 TEST_F(NetTypeTest, MyRealRedeclarationIsDiagnosed) {
-  const bool found = (findEvent(EventType::CompMultiplyDefinedTypedef, "my_real") != nullptr) ||
-                     (findEvent(EventType::CompDuplicateDeclaration, "my_real") != nullptr);
+  const bool found = (findEvent(EventType::MultiplyDefinedTypedef, "my_real") != nullptr) ||
+                     (findEvent(EventType::DuplicateDeclaration, "my_real") != nullptr);
   EXPECT_TRUE(found) << "Sec 3.13: 'my_real' is declared twice in the compilation-unit name space";
 }
 
@@ -198,7 +198,7 @@ TEST_F(NetTypeTest, MyAliasIsPlainTypedef) {
 }
 
 TEST_F(NetTypeTest, UndeclaredSomeOtherTypeIsDiagnosed) {
-  const bool found = (findEvent(EventType::CompFailedToBind, "some_other_type") != nullptr) ||
+  const bool found = (findEvent(EventType::FailedToBind, "some_other_type") != nullptr) ||
                      (findEvent(EventType::UnsupportedTypespec, "some_other_type") != nullptr);
   EXPECT_TRUE(found) << "Sec 6.5: 'some_other_type' is never declared";
 }

@@ -108,11 +108,11 @@ TEST_F(PreprocFuncMacroEmptyBodyTest, InceptionMacroHasNoTokens) {
 // tool warning, checked because it truthfully describes the source:
 // `define INCEPTION(a, b, c) has an empty body.
 TEST_F(PreprocFuncMacroEmptyBodyTest, UnusedMacroArgumentsAreReported) {
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "a", 16, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "a", 16, 9), nullptr)
       << "macro argument 'a' (line 16) is not used in the macro body";
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "b", 16, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "b", 16, 9), nullptr)
       << "macro argument 'b' (line 16) is not used in the macro body";
-  ASSERT_NE(findEvent(EventType::PpMacroUnusedArgument, "c", 16, 9), nullptr)
+  ASSERT_NE(findEvent(EventType::MacroUnusedArgument, "c", 16, 9), nullptr)
       << "macro argument 'c' (line 16) is not used in the macro body";
 }
 

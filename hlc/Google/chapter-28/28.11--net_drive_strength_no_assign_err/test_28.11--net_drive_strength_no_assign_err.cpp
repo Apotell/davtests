@@ -143,7 +143,7 @@ TEST_F(NetDriveStrengthNoAssignErrTest, LegalLinesAreModeled) {
 
 // the wire w has a drive strength but no assignment.
 TEST_F(NetDriveStrengthNoAssignErrTest, ErrorOnLine) {
-  EXPECT_NE(findEvent(EventType::CompIllegalDriveStrength, "w", 25, 25), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalDriveStrength, "w", 25, 25), nullptr);
 }
 
 }  // namespace hlc

@@ -32,7 +32,7 @@ class Pr498Test : public Test {
 // defparam foo names no parameter of the design (IEEE 1800-2023 23.10.1).
 TEST_F(Pr498Test, ReportsUndefinedName) {
   // line 23: defparam foo = 3; /* This should generate a warning. */
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "foo", 23, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "foo", 23, 13), nullptr);
 }
 
 }  // namespace hlc

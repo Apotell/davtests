@@ -46,7 +46,7 @@
 //
 // HLC's error catalog has no code dedicated to this rule, so the required
 // diagnostic is identified by what the LRM fixes: an error-class severity
-// (FATAL, SYNTAX or ERROR) on line 8, other than PpCannotOpenIncludeFile.
+// (FATAL, SYNTAX or ERROR) on line 8, other than CannotOpenIncludeFile.
 //
 // The LRM gives illegal source no semantics, so everything beyond that error
 // is an HLC error-recovery expectation, not an LRM requirement. If HLC
@@ -58,7 +58,7 @@
 //
 // Checked -- required by IEEE 1800-2023:
 //   - at least one error-class diagnostic on line 8 that is not
-//     PpCannotOpenIncludeFile (Sec 22.4 same-line rule), and an
+//     CannotOpenIncludeFile (Sec 22.4 same-line rule), and an
 //     error-class total of at least 1
 //   - neither `include is recorded as a text macro usage, and there are no
 //     macro definitions (Sec 22.5.1: directive names are not macro names;
@@ -90,7 +90,7 @@
 //   - The column of that diagnostic. The violation starts at column 29, but
 //     the LRM does not say where a diagnostic must point.
 //   - Whether either <dummy_include.sv> resolves, and so the main file's
-//     include list and any PpCannotOpenIncludeFile. The angle-bracket
+//     include list and any CannotOpenIncludeFile. The angle-bracket
 //     search location is implementation-dependent (Sec 22.4).
 //   - The exact number of error-class diagnostics. It depends on whether the
 //     angle-bracket includes resolve, which the LRM leaves open.
@@ -227,7 +227,7 @@ TEST_F(IncludeTwoInOneLineTest, SameLineIncludeIsAnErrorOnLine8) {
   EXPECT_GE(stats.m_fatals + stats.m_syntaxes + stats.m_errors, 1) << "illegal source must draw an error";
   size_t onLine8 = 0u;
   for (const Event *const error : errorClassDiagnostics()) {
-    if ((lineOf(*error) == kIncludeLine) && (error->getType() != EventType::PpCannotOpenIncludeFile)) {
+    if ((lineOf(*error) == kIncludeLine) && (error->getType() != EventType::CannotOpenIncludeFile)) {
       ++onLine8;
     }
   }
@@ -354,9 +354,9 @@ TEST_F(IncludeTwoInOneLineTest, TopIsTheOnlyTopLevelInstance) {
 // standard (IEEE 1800-2023 22.4), not the directory of the including file, so <dummy_include.sv>
 // cannot be opened, at either directive on line 8.
 TEST_F(IncludeTwoInOneLineTest, AngleBracketIncludeIsNotFoundBesideTheSource) {
-  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, "dummy_include.sv", 8, 1), nullptr)
+  EXPECT_NE(findEvent(EventType::CannotOpenIncludeFile, "dummy_include.sv", 8, 1), nullptr)
       << "22.4: <file> is searched for only in the tool's own location";
-  EXPECT_NE(findEvent(EventType::PpCannotOpenIncludeFile, "dummy_include.sv", 8, 29), nullptr)
+  EXPECT_NE(findEvent(EventType::CannotOpenIncludeFile, "dummy_include.sv", 8, 29), nullptr)
       << "22.4: <file> is searched for only in the tool's own location";
 }
 }  // namespace hlc

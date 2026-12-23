@@ -32,13 +32,13 @@ class PortTest3Test : public Test {
 // An input port shall not be assigned inside its module (IEEE 1800-2023 23.3.3).
 TEST_F(PortTest3Test, ReportsPortDeclarationErrors) {
   // line 9: module CPU (data, address, rw, clock, reset);
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInoutPort, 9, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInoutPort, 9, 13), nullptr);
   // line 21: rw <= 1'b1;
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, 21, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, 21, 17), nullptr);
   // line 25: rw <= 1'b0;
-  EXPECT_NE(findEvent(EventType::CompAssignmentToInputPort, 25, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::AssignmentToInputPort, 25, 17), nullptr);
   // line 35: CPU fm (address, data, rw, clock, reset);
-  EXPECT_NE(findEvent(EventType::CompIllegalVariableOnInoutPort, 35, 17), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalVariableOnInoutPort, 35, 17), nullptr);
 }
 
 }  // namespace hlc

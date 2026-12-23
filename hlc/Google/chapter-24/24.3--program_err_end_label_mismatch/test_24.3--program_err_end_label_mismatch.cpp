@@ -61,7 +61,7 @@ TEST_F(ProgramErrEndLabelMismatchTest, ReportsUnmatchedEndLabel) {
   GTEST_SKIP() << "HLC accepts a program whose end label is not its name (it reports the mismatch for a "
                   "module); the identifier after endprogram shall be the program name (IEEE 1800-2023 "
                   "Sec 24.3, Syntax 24-1). Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompUnmatchedLabel, std::string_view("test")), nullptr)
+  EXPECT_NE(findEvent(EventType::UnmatchedLabel, std::string_view("test")), nullptr)
       << "end label 'other' does not match program 'test'";
 }
 

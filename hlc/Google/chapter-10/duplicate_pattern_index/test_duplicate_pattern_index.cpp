@@ -33,7 +33,7 @@ class DuplicatePatternIndexTest : public Test {
 };
 
 TEST_F(DuplicatePatternIndexTest, ReportsIndexGivenTwice) {
-  EXPECT_NE(findEvent(EventType::CompDuplicatePatternKey, "0", 20, 29), nullptr)
+  EXPECT_NE(findEvent(EventType::DuplicatePatternKey, "0", 20, 29), nullptr)
       << "index 0 is given twice in the array pattern";
 }
 

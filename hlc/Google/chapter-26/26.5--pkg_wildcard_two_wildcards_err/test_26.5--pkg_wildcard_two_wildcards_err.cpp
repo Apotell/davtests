@@ -148,7 +148,7 @@ TEST_F(PkgWildcardTwoWildcardsErrTest, FalseIsPackageLiteral) {
 TEST_F(PkgWildcardTwoWildcardsErrTest, ReportsAmbiguousReference) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   // Line 40: "    v = c;" -- c starts at column 9.
-  EXPECT_NE(findEvent(EventType::CompAmbiguousReference, "c", 40, 9), nullptr)
+  EXPECT_NE(findEvent(EventType::AmbiguousReference, "c", 40, 9), nullptr)
       << "26.5: c is offered by both p::* and q::*, so the reference is ambiguous";
 }
 

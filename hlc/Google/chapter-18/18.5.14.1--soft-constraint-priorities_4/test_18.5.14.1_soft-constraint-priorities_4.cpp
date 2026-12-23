@@ -234,8 +234,8 @@ TEST_F(SoftConstraintPriorities4Test, CompilerReportsNoErrors) {
 
 // Check 1 (specific): prototype + out-of-body block is not a redefinition and is not empty.
 TEST_F(SoftConstraintPriorities4Test, NoMultiplyDefinedOrEmptyErrorForC3) {
-  EXPECT_EQ(findEvent(EventType::CompMultiplyDefinedConstraint, "c3"), nullptr);
-  EXPECT_EQ(findEvent(EventType::CompImplicitEmptyConstraint, "c3"), nullptr);
+  EXPECT_EQ(findEvent(EventType::MultiplyDefinedConstraint, "c3"), nullptr);
+  EXPECT_EQ(findEvent(EventType::ImplicitEmptyConstraint, "c3"), nullptr);
 }
 
 // Check 2: a1 declares 'rand int b'.

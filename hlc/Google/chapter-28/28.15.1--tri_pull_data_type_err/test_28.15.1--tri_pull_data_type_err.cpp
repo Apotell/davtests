@@ -320,12 +320,12 @@ TEST_F(TriPullDataTypeErrTest, NoFatalOrSyntaxError) {
 
 // the tri0 net r has the data type real.
 TEST_F(TriPullDataTypeErrTest, RealTri0) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "r", 25, 13), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "r", 25, 13), nullptr);
 }
 
 // the tri1 net b has the 2-state data type bit.
 TEST_F(TriPullDataTypeErrTest, TwoStateTri1) {
-  EXPECT_NE(findEvent(EventType::CompIllegalNetDataType, "b", 26, 12), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalNetDataType, "b", 26, 12), nullptr);
 }
 
 }  // namespace hlc

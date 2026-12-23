@@ -51,7 +51,7 @@
 // class types, and a name that resolves to no declaration is no type at
 // all. So each of the three references cannot be resolved, and the
 // compiler shall report an error for each. HLC's dedicated diagnostic is
-// CompUndefinedBaseClass ('Undefined base class "%s" extended by ...'),
+// UndefinedBaseClass ('Undefined base class "%s" extended by ...'),
 // so that code, naming base1, base2 and base3 on line 6, is expected.
 //
 // The file declares no module, so there is no top-level instance (23.3.1),
@@ -64,7 +64,7 @@
 //
 // What is checked
 //   - The unresolved bases are reported: at least one error, and a
-//     CompUndefinedBaseClass naming each of base1, base2 and base3 on
+//     UndefinedBaseClass naming each of base1, base2 and base3 on
 //     line 6.
 //   - No fatal and no syntax diagnostic: lines 6-7 match A.1.9, including
 //     the three-element 'extends' list.
@@ -83,7 +83,7 @@
 // defect in this test: as in iface_class_test_3, HLC 577 records the three
 // 'extends' references, each resolving to no class
 // (BaseIcExtendsUnresolvedBase1Base2Base3 passes), yet reports no error at
-// all -- zero errors, no CompUndefinedBaseClass -- although none of the
+// all -- zero errors, no UndefinedBaseClass -- although none of the
 // three is declared and 8.26.3 requires the names in an interface class's
 // 'extends' list to be interface class types. ReportsUndefinedBaseClasses
 // asserts the LRM behavior and is expected to fail until HLC is fixed; it
@@ -91,7 +91,7 @@
 //
 // What is NOT checked, and why
 //   - Whether HLC also raises a generic UnsupportedTypespec or
-//     CompFailedToBind for the three names, and the exact error count.
+//     FailedToBind for the three names, and the exact error count.
 //     The LRM requires an error for each unresolved name, not a particular
 //     code or count; the dedicated base-class code is asserted per name.
 //     Nearest assertion: ReportsUndefinedBaseClasses.
@@ -254,7 +254,7 @@ class IfaceClassTest4Test : public Test {
 // None of base1, base2, base3 is declared, so each name in 'extends base1,
 // base2, base3' (line 6) names no interface class type (8.26.3) and an
 // error is required for each. HLC's dedicated diagnostic is
-// CompUndefinedBaseClass.
+// UndefinedBaseClass.
 TEST_F(IfaceClassTest4Test, ReportsUndefinedBaseClasses) {
   ASSERT_NE(m_session, nullptr);
   const EventListener *const eventListener = m_session->getEventListener();
@@ -263,7 +263,7 @@ TEST_F(IfaceClassTest4Test, ReportsUndefinedBaseClasses) {
   const EventListener::Stats stats = eventListener->getStats();
   EXPECT_GE(stats.m_errors, 1) << "8.26.3: an undeclared base interface class is an error";
   for (std::string_view name : {"base1", "base2", "base3"}) {
-    EXPECT_NE(findEvent(EventType::CompUndefinedBaseClass, name, 6), nullptr)
+    EXPECT_NE(findEvent(EventType::UndefinedBaseClass, name, 6), nullptr)
         << name << " (line 6) is extended but never declared;" << describeEvents(eventListener, EventSeverity::Error);
   }
 }

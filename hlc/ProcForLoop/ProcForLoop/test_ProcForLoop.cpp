@@ -186,8 +186,8 @@ TEST_F(ProcForLoopTest, BodiesPassTheLoopVariableToF2) {
 TEST_F(ProcForLoopTest, UndefinedF2IsReported) {
   GTEST_SKIP() << "HLC only warns that it failed to bind f2 in 'f2(i,0);'; a call to a subroutine declared "
                   "nowhere should be reported as an error (IEEE 1800-2023 Sec 23.8.1). Fix pending.";
-  EXPECT_NE(findEvent(EventType::CompUndefinedUserFunction, "f2", 4, 10), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedUserFunction, "f2", 7, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedUserFunction, "f2", 4, 10), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedUserFunction, "f2", 7, 10), nullptr);
 }
 
 }  // namespace hlc

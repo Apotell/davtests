@@ -81,7 +81,7 @@ class GenForGenvarUndeclaredErrTest : public Test {
 };
 
 TEST_F(GenForGenvarUndeclaredErrTest, ReportsUndeclaredIndex) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "k", 25, 8), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "k", 25, 8), nullptr);
 }
 
 TEST_F(GenForGenvarUndeclaredErrTest, SourceIsModeled) {
@@ -108,9 +108,9 @@ TEST_F(GenForGenvarUndeclaredErrTest, NoSyntaxErrors) {
 // before the loop. k is not declared, so each of its uses in "for (k = 0; k < 2; k = k + 1)" is
 // reported.
 TEST_F(GenForGenvarUndeclaredErrTest, EveryUseOfUndeclaredLoopVariableIsReported) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "k", 25, 15), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "k", 25, 22), nullptr);
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "k", 25, 26), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "k", 25, 15), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "k", 25, 22), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "k", 25, 26), nullptr);
 }
 
 }  // namespace hlc

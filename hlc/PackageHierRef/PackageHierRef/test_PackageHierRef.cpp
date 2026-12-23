@@ -113,9 +113,9 @@
 //     - 'bug' is never compiled, but "The compilation of a package shall
 //       precede the compilation of scopes in which the package is imported"
 //       (26.3), so the import is reported at error severity, as
-//       CompUndefinedPackage or ElabUndefinedPackage
-//     - the imported names are not reported: no CompFailedToBind or
-//       CompUndefinedVariable for package_param, s1, s2 or f
+//       UndefinedPackage
+//     - the imported names are not reported: no FailedToBind or
+//       UndefinedVariable for package_param, s1, s2 or f
 //     - there is no syntax error: zero syntax and zero fatal diagnostics
 //
 // Reduction and elaboration: the generate condition is the only expression
@@ -577,8 +577,8 @@ TEST_F(PackageHierRefTest, IfGenerateInstantiatesSB1) {
 // Expected to fail until HLC is fixed -- see KNOWN COMPILER BUG (import of
 // an undeclared package not reported) in the file header.
 TEST_F(PackageHierRefTest, ImportFromUndeclaredPackageBugIsReportedAsError) {
-  GTEST_SKIP() << "Known HLC gap: Sec 26.3 \"The compilation of a package shall precede the compilation of scopes in which the package is imported\"; CompUndefinedPackage exists but is never raised for an import of an undeclared package.";
-  ExpectReportedAsError({EventType::CompUndefinedPackage, EventType::ElabUndefinedPackage}, "bug");
+  GTEST_SKIP() << "Known HLC gap: Sec 26.3 \"The compilation of a package shall precede the compilation of scopes in which the package is imported\"; UndefinedPackage exists but is never raised for an import of an undeclared package.";
+  ExpectReportedAsError({EventType::UndefinedPackage}, "bug");
 }
 
 TEST_F(PackageHierRefTest, NoSyntaxOrFatalDiagnostics) {
@@ -589,7 +589,7 @@ TEST_F(PackageHierRefTest, NoSyntaxOrFatalDiagnostics) {
 }
 
 TEST_F(PackageHierRefTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedPackage, "bug", 21, 8), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedPackage, "bug", 21, 8), nullptr)
       << "Sec 26.3: the imported package must exist";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "some_module", 34, 5), nullptr)
       << "Sec 23.3.2, 27.5: the selected branch instantiates an undefined module";

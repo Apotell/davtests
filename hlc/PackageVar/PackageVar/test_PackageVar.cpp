@@ -97,12 +97,12 @@
 //       declaration. For a reference other than a subroutine call "it shall
 //       be illegal if no identifier can be found that matches the reference"
 //       (26.3), so each is reported at error severity, as
-//       CompUndefinedVariable, ElabUndefVariable or CompFailedToBind
+//       UndefinedVariable or FailedToBind
 //     - ovm_options_container is declared once; naming it as a type and as a
 //       class scope prefix (8.23) declares nothing, so there is no
-//       CompMultiplyDefinedTypedef or CompMultiplyDefinedClass for it
-//     - the declared names are not reported: no CompUndefinedVariable or
-//       CompFailedToBind for ovm_auto_options_object
+//       MultiplyDefinedTypedef or MultiplyDefinedClass for it
+//     - the declared names are not reported: no UndefinedVariable or
+//       FailedToBind for ovm_auto_options_object
 //     - there is no syntax error: zero syntax and zero fatal diagnostics
 //
 // Reduction and elaboration: there is no expression to reduce and no module
@@ -122,7 +122,7 @@
 // intentionally not skipped or relaxed.
 //
 // KNOWN COMPILER BUG (class reported as a multiply defined typedef), not a defect in this test:
-// HLC reports CP5824 "Multiply
+// HLC reports MultiplyDefinedTypedef "Multiply
 // defined typedef" for ovm_options_container, which is declared exactly
 // once. Naming the class as a type and as a class scope prefix (8.23)
 // declares nothing.
@@ -495,7 +495,7 @@ TEST_F(PackageVarTest, SecondIfCallsUndeclaredIstopOnFormal) {
   ASSERT_NE(call, nullptr);
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "'istop()' writes no argument";
   // Sec 23.7 a), 8.6: 'printer' is an ovm_printer, an empty class, so it has no method istop.
-  EXPECT_NE(findEvent(EventType::CompNoMethodForType, "printer", 28, 14), nullptr) << "printer.istop()";
+  EXPECT_NE(findEvent(EventType::NoMethodForType, "printer", 28, 14), nullptr) << "printer.istop()";
 }
 
 TEST_F(PackageVarTest, ThenBranchCallsUndeclaredPrintObject) {
@@ -518,7 +518,7 @@ TEST_F(PackageVarTest, ThenBranchCallsUndeclaredPrintObject) {
   ASSERT_NE(getClass("ovm_object"), nullptr);
   EXPECT_EQ(self->getActual(), getClass("ovm_object")) << "8.11: 'this' is the class the method belongs to";
   // Sec 23.7 a), 8.6: ovm_printer declares no method print_object.
-  EXPECT_NE(findEvent(EventType::CompNoMethodForType, "printer", 29, 13), nullptr) << "printer.print_object()";
+  EXPECT_NE(findEvent(EventType::NoMethodForType, "printer", 29, 13), nullptr) << "printer.print_object()";
 }
 
 // ---------------------------------------------------------------------------
@@ -589,9 +589,7 @@ TEST_F(PackageVarTest, ElseCallsUndeclaredDoPrintWithFormal) {
 // (undeclared identifier not reported as an error) in the file header.
 TEST_F(PackageVarTest, UndeclaredDataReferencesAreReportedAsErrors) {
   for (std::string_view name : {"ovm_default_printer", "OVM_PRINT"}) {
-    ExpectReportedAsError({EventType::CompUndefinedVariable, EventType::ElabUndefVariable,
-                           EventType::CompFailedToBind},
-                          name);
+    ExpectReportedAsError({EventType::UndefinedVariable, EventType::FailedToBind}, name);
   }
 }
 
@@ -603,9 +601,9 @@ TEST_F(PackageVarTest, NoSyntaxOrFatalDiagnostics) {
 }
 
 TEST_F(PackageVarTest, ReportsDiagnosticsRequiredByStandard) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "ovm_default_printer", 26, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "ovm_default_printer", 26, 15), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "OVM_PRINT", 35, 30), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "OVM_PRINT", 35, 30), nullptr)
       << "Sec 6.10: an undeclared name used here is an error (no implicit net)";
 }
 

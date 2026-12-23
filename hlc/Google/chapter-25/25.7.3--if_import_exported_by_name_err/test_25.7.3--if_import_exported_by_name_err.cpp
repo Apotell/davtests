@@ -37,7 +37,7 @@ class IfImportExportedByNameErrTest : public Test {
 
 TEST_F(IfImportExportedByNameErrTest, ReportsImportNeedsPrototype) {
   // Line 26: "modport initiator (import Read);" -- Read starts at column 29.
-  EXPECT_NE(findEvent(EventType::CompModportImportNeedsPrototype, "Read", 26, 29), nullptr);
+  EXPECT_NE(findEvent(EventType::ModportImportNeedsPrototype, "Read", 26, 29), nullptr);
 }
 
 TEST_F(IfImportExportedByNameErrTest, CompilerReportsAnError) {

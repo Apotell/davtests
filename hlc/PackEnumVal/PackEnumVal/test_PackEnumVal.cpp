@@ -66,7 +66,7 @@
 //   Diagnostics
 //     - passing the logic 'i' to the enum formal 'val' without a cast is
 //       illegal (6.19.3, 6.22.4), so at least one error is reported
-//     - the scoped call binds: no CompFailedToBind for test_true
+//     - the scoped call binds: no FailedToBind for test_true
 //     - there is no syntax error: zero syntax and zero fatal diagnostics
 //
 // Reduction and elaboration: the RHS of a continuous assignment is not a

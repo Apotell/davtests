@@ -115,9 +115,9 @@
 //
 // Every expected value comes from the source text and the LRM, so a red test
 // means HLC deviates from the LRM or from its own model.
-// PpIllegalDirectiveValue is HLC's code for a directive argument it does
-// not accept, PpIllegalDirectiveInDesignElement its code for a directive
-// placed inside a design element, and PpIllegalProtectPragma its code for a
+// IllegalDirectiveValue is HLC's code for a directive argument it does
+// not accept, IllegalDirectiveInDesignElement its code for a directive
+// placed inside a design element, and IllegalProtectPragma its code for a
 // protect pragma it rejects.
 //
 // WHAT IS CHECKED (one fact per test, in source order)

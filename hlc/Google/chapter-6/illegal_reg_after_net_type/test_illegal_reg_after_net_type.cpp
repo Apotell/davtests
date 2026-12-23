@@ -32,11 +32,11 @@ class IllegalRegAfterNetTypeTest : public Test {
 };
 
 TEST_F(IllegalRegAfterNetTypeTest, ReportsWireReg) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRegAfterNetType, "r", 20, 8), nullptr) << "wire reg r";
+  EXPECT_NE(findEvent(EventType::IllegalRegAfterNetType, "r", 20, 8), nullptr) << "wire reg r";
 }
 
 TEST_F(IllegalRegAfterNetTypeTest, ReportsTriRegVector) {
-  EXPECT_NE(findEvent(EventType::CompIllegalRegAfterNetType, "t", 21, 7), nullptr) << "tri reg [3:0] t";
+  EXPECT_NE(findEvent(EventType::IllegalRegAfterNetType, "t", 21, 7), nullptr) << "tri reg [3:0] t";
 }
 
 }  // namespace hlc

@@ -42,7 +42,7 @@ class AnonymousProgramErrInModuleTest : public Test {
 
 // The syntax error is reported at "program;" (line 25).
 TEST_F(AnonymousProgramErrInModuleTest, AnonymousProgramInModuleIsASyntaxError) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 25, 9), nullptr) << "line 25: program; inside module top";
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 9), nullptr) << "line 25: program; inside module top";
 }
 
 }  // namespace hlc

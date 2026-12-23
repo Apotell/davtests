@@ -415,8 +415,8 @@ TEST_F(IndexPartSelectBindTest, UndefinedTypesAreErrors) {
 
 // nbytes (line 12) and gp (line 17) are not declared.
 TEST_F(IndexPartSelectBindTest, UndefinedNamesAreErrors) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "nbytes", 12), nullptr) << "nbytes is undeclared";
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "gp", 17), nullptr) << "gp is undeclared";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "nbytes", 12), nullptr) << "nbytes is undeclared";
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "gp", 17), nullptr) << "gp is undeclared";
 }
 
 // typedef struct { uvm_reg_data_t data; } uvm_reg_bus_op;

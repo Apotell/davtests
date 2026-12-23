@@ -65,7 +65,7 @@
 // What is checked
 //   - At least one error-class diagnostic (fatal, syntax or error) points at
 //     line 19.
-//   - HLC diagnoses it as the missing parentheses: PpMacroParenthesisNeeded,
+//   - HLC diagnoses it as the missing parentheses: MacroParenthesisNeeded,
 //     the HLC code for exactly this 22.5.1 rule, is reported on line 19 with
 //     an error-class severity.
 //   - Every error-class diagnostic points at line 19. For lines 1-18 this is
@@ -338,18 +338,18 @@ TEST_F(DefineExpansion18Test, ReportsAnErrorOnTheIllegalLine) {
   EXPECT_GE(errorsOnUsageLine, 1u) << "no error on line " << kUsageLine << ";" << describeAllEvents(eventListener);
 }
 
-// HLC has a dedicated code for this 22.5.1 rule, PpMacroParenthesisNeeded:
+// HLC has a dedicated code for this 22.5.1 rule, MacroParenthesisNeeded:
 // a macro with arguments used without parentheses. Reporting the usage under
 // it identifies the LRM condition that makes line 19 illegal.
 TEST_F(DefineExpansion18Test, DiagnosesTheMissingParentheses) {
-  const Event *const error = findEvent(EventType::PpMacroParenthesisNeeded);
+  const Event *const error = findEvent(EventType::MacroParenthesisNeeded);
   ASSERT_NE(error, nullptr) << "`MACRO3 is used without the parentheses its arguments require (22.5.1)";
   EXPECT_EQ(lineOf(*error), kUsageLine);
 
   // The LRM calls this illegal; it does not say which kind of error, so any
   // error-class severity is accepted.
   const EventDefinition *const eventDefinition =
-      hldb::findEventDefinition(hlc::getEventTable(), EventType::PpMacroParenthesisNeeded);
+      hldb::findEventDefinition(hlc::getEventTable(), EventType::MacroParenthesisNeeded);
   ASSERT_NE(eventDefinition, nullptr);
   EXPECT_TRUE(isErrorClass(eventDefinition->m_severity)) << "severity " << eventDefinition->m_severity;
 }

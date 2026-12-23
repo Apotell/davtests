@@ -538,7 +538,7 @@ TEST_F(DefineExpansion26Test, NoOtherDesignObjectsDeclared) {
 // declares an implicit net), so it is an error. Matched by name only: the use comes from a macro
 // expansion, and where in the source such a use is reported is not fixed by the LRM.
 TEST_F(DefineExpansion26Test, ReportsUndefinedVariables) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "clock_master"), nullptr);
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "clock_master"), nullptr);
 }
 
 }  // namespace hlc

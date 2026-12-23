@@ -33,17 +33,17 @@ class IllegalVirtualInterfaceTest : public Test {
 };
 
 TEST_F(IllegalVirtualInterfaceTest, ReportsInterfaceItem) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "inner", 21, 16), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "inner", 21, 16), nullptr)
       << "virtual interface declared as an interface item";
 }
 
 TEST_F(IllegalVirtualInterfaceTest, ReportsPort) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "v", 23, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "v", 23, 32), nullptr)
       << "virtual interface used as a port";
 }
 
 TEST_F(IllegalVirtualInterfaceTest, ReportsUnionMember) {
-  EXPECT_NE(findEvent(EventType::CompIllegalVirtualInterface, "v", 26, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalVirtualInterface, "v", 26, 32), nullptr)
       << "virtual interface used as a union member";
 }
 

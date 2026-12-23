@@ -78,8 +78,8 @@ TEST_F(PkgExplicitLocalDeclErrTest, CompilerReportsAnError) {
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
 }
 
-TEST_F(PkgExplicitLocalDeclErrTest, ReportsCompImportConflict) {
-  EXPECT_NE(findEvent(EventType::CompImportConflict, std::string_view("c"), 34, 10), nullptr)
+TEST_F(PkgExplicitLocalDeclErrTest, ReportsImportConflict) {
+  EXPECT_NE(findEvent(EventType::ImportConflict, std::string_view("c"), 34, 10), nullptr)
       << "c at 26.5--pkg_explicit_local_decl_err.sv:34";
 }
 

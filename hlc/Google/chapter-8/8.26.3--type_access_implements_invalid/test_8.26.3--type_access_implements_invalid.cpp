@@ -51,7 +51,7 @@
 //   - The undefined type int_t on line 24 is reported (UnsupportedTypespec,
 //     "Unknown or undefined type").
 //   - The missing argument for val in the call on line 33 is reported
-//     (CompMissingArgument, "Missing argument for formal").
+//     (MissingArgument, "Missing argument for formal").
 //   - Inside ihello, int_t is visible: ihello declares the typedef int_t
 //     (aliasing int), and its prototype hello(int_t val) uses it.
 //   - Hello implements exactly ihello and declares no typedef; the type
@@ -138,7 +138,7 @@ TEST_F(TypeAccessImplementsInvalidTest, ReportsUndefinedTypeIntT) {
 
 // Line 33: 'obj.hello()' omits the argument for val, which has no default (Sec 13.5.3).
 TEST_F(TypeAccessImplementsInvalidTest, ReportsMissingArgumentVal) {
-  EXPECT_NE(findEvent(EventType::CompMissingArgument, "val", 33), nullptr)
+  EXPECT_NE(findEvent(EventType::MissingArgument, "val", 33), nullptr)
       << "Sec 13.5.3: the formal val has no default value, so obj.hello() needs an argument";
 }
 

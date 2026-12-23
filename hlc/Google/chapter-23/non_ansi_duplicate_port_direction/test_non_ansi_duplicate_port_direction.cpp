@@ -39,7 +39,7 @@
 //
 //   LegalLinesAreAccepted            no fatal, syntax or error diagnostic on
 //                                    lines 21-22
-//   IllegalCodeIsAnError             CompMultiplyDeclaredPort for aport
+//   IllegalCodeIsAnError             MultiplyDeclaredPort for aport
 //                                    on line 23
 //   NoErrorAfterTheIllegalCode       none on line 24 or later
 //
@@ -117,7 +117,7 @@ TEST_F(NonAnsiDuplicatePortDirectionTest, LegalLinesAreAccepted) {
 TEST_F(NonAnsiDuplicatePortDirectionTest, IllegalCodeIsAnError) {
   ASSERT_NE(m_session, nullptr);
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompMultiplyDeclaredPort, "aport", kIllegalFirstLine), nullptr);
+  EXPECT_NE(findEvent(EventType::MultiplyDeclaredPort, "aport", kIllegalFirstLine), nullptr);
 }
 
 TEST_F(NonAnsiDuplicatePortDirectionTest, NoErrorAfterTheIllegalCode) {

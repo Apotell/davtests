@@ -37,7 +37,7 @@ class TestMacrosTest : public Test {
 TEST_F(TestMacrosTest, SourceFileRecorded) {
   ASSERT_NE(m_design->getSourceFiles(), nullptr);
   const hldb::SourceFile *const sf = hldb::findByName<hldb::SourceFile>("TestMacros.v", m_design->getSourceFiles());
-  EXPECT_NE(sf, nullptr) << "TestMacros.v must be recorded as a source file despite the PP0111 error";
+  EXPECT_NE(sf, nullptr) << "TestMacros.v must be recorded as a source file despite the MacroNameReserved error";
 }
 
 // ----
@@ -45,7 +45,7 @@ TEST_F(TestMacrosTest, SourceFileRecorded) {
 // ----
 
 // LRM 22.5.1: MY_NUMBER is an object-like macro (`define MY_NUMBER 5).
-// If it is recorded despite the PP0111 error, it must have no argument list
+// If it is recorded despite the MacroNameReserved error, it must have no argument list
 // and must have a non-empty body token list.
 TEST_F(TestMacrosTest, MyNumberMacroIfPresent) {
   ASSERT_NE(m_design->getSourceFiles(), nullptr);
@@ -87,7 +87,7 @@ TEST_F(TestMacrosTest, Add5MacroIfPresent) {
 // this scope). This must be reported as a syntax/parse error.
 TEST_F(TestMacrosTest, TopLevelUvmInfoInvocationIsIllegal) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::PpSyntaxError, 14, 7), nullptr)
+  EXPECT_NE(findEvent(EventType::SyntaxError, 14, 7), nullptr)
       << "expanding `uvm_info(...) into a begin/end block outside any module "
          "is illegal per IEEE 1800-2023 and must be diagnosed";
 }

@@ -143,10 +143,10 @@ TEST_F(IfModportClockingTest, ProgramTSelectsStb) {
 }
 
 TEST_F(IfModportClockingTest, ProgramReportsObsoleteUsage) {
-  // HLC reports a warning on every program declaration (CompProgramObsoleteUsage). It is a tool message,
+  // HLC reports a warning on every program declaration (ProgramObsoleteUsage). It is a tool message,
   // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "T", 39, 9), nullptr)
-      << "CompProgramObsoleteUsage for 'T' at 39:9 not found";
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "T", 39, 9), nullptr)
+      << "ProgramObsoleteUsage for 'T' at 39:9 not found";
 }
 
 }  // namespace hlc

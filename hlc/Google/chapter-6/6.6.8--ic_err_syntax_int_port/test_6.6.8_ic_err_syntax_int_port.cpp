@@ -21,7 +21,7 @@
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - ERR1 line 28: module m(input interconnect int p); -> a parser error (PaSyntaxError or PaReservedKeyword) is
+//   - ERR1 line 28: module m(input interconnect int p); -> a parser error (ParseError or ReservedKeyword) is
 //     reported on that line,
 //     because net_port_type allows only 'interconnect implicit_data_type' (23.2.2), so a data type such as int is not
 //     allowed on an interconnect port
@@ -70,16 +70,16 @@ class IcErrSyntaxIntPortTest : public Test {
 
 // ERR1: module m(input interconnect int p);
 // net_port_type allows only 'interconnect implicit_data_type' (23.2.2), so a data type such as int is not allowed on an
-// interconnect port. HLC reports a grammar violation as PaSyntaxError, or as PaReservedKeyword when the offending token
+// interconnect port. HLC reports a grammar violation as ParseError, or as ReservedKeyword when the offending token
 // is a keyword; either one is the parser rejecting the line.
 TEST_F(IcErrSyntaxIntPortTest, SyntaxErrorIsReported) {
-  const bool syntax = !findEvents(EventType::PaSyntaxError, 28).empty();
-  const bool keyword = !findEvents(EventType::PaReservedKeyword, 28).empty();
+  const bool syntax = !findEvents(EventType::ParseError, 28).empty();
+  const bool keyword = !findEvents(EventType::ReservedKeyword, 28).empty();
   EXPECT_TRUE(syntax || keyword) << "line 28 violates the interconnect grammar and must be rejected by the parser";
 }
 
 TEST_F(IcErrSyntaxIntPortTest, IntOnInterconnectPortIsReportedAtTheKeyword) {
-  EXPECT_NE(findEvent(EventType::PaReservedKeyword, "int", 28, 28), nullptr)
+  EXPECT_NE(findEvent(EventType::ReservedKeyword, "int", 28, 28), nullptr)
       << "IEEE 1800-2023 A.2.2.1: interconnect takes only an implicit_data_type, not int";
 }
 

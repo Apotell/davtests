@@ -180,7 +180,7 @@
 //       to env's constructor) and 'run_test();' (a TaskCall bound to
 //       uvm_pkg's run_test)
 //   Diagnostics
-//     - no CompUndefinedVariable for any variable or formal the file
+//     - no UndefinedVariable for any variable or formal the file
 //       references
 //     - no fatal, syntax or error diagnostic points into this file
 //     - the whole compilation is legal: zero fatal, syntax and error
@@ -218,17 +218,17 @@
 // NoErrorIsReportedInThisFile and NoFatalSyntaxOrErrorDiagnostics assert
 // that this legal file compiles cleanly and are expected to fail. HLC
 // reports:
-//   - IllegalPropertyValue (2038) twice at line 21, column 18 -- the
+//   - IllegalPropertyValue twice at line 21, column 18 -- the
 //     '{' that opens constraint c, once per constraint expression --
 //     although the constraint block is legal (18.5).
-//   - CompMultiplyDefinedTypedef (5824) at line 24, column 1 -- the
+//   - MultiplyDefinedTypedef at line 24, column 1 -- the
 //     'class env' declaration, although the file declares 'env' once (the
 //     ClassEnvIsDeclaredOnceAsUserDefinedClass check passes).
-//   - LN7705 "Null Actual" at line 37, column 14, line 38, column 21 and
+//   - NullActual at line 37, column 14, line 38, column 21 and
 //     line 39, column 21 -- all three rand_mode() calls on the static 'x'
 //     are left unbound, although 18.8 defines rand_mode() for every random
 //     variable, static or not. This does not depend on uvm_pkg.
-//   - LN7705 "Null Actual" at lines 35, 47 and 58 (raise_objection,
+//   - NullActual at lines 35, 47 and 58 (raise_objection,
 //     drop_objection, run_test) -- a consequence of uvm_pkg not being
 //     compiled (see above).
 // With this .hlc: 9 errors point into this file, 0 syntax errors and 13

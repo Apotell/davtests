@@ -20,7 +20,7 @@
 //
 // What to check: see the ERR list in the source below.
 // Checked:
-//   - Each duplicate is reported as CompDuplicateDeclaration for the name defined twice:
+//   - Each duplicate is reported as DuplicateDeclaration for the name defined twice:
 //   - ERR1 line 35: modport mp declared a second time in if_err1
 //   - ERR2 line 41: 'input a, a' -- a listed twice (25.5.4: once a port identifier has been defined,
 //     there shall not be another port definition with this same name)
@@ -100,29 +100,29 @@ class MpErrDuplicatesTest : public Test {
 
 // ERR1: modport mp (input a); modport mp (output b);
 TEST_F(MpErrDuplicatesTest, DuplicateModportNameIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "mp", 35, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "mp", 35, 11), nullptr)
       << "line 35: modport mp is declared twice";
 }
 
 // ERR2: modport mp (input a, a);
 TEST_F(MpErrDuplicatesTest, SignalListedTwiceIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "a", 41, 24), nullptr) << "line 41: a is listed twice";
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "a", 41, 24), nullptr) << "line 41: a is listed twice";
 }
 
 // ERR3: modport mp (input a, output a);
 TEST_F(MpErrDuplicatesTest, SignalWithTwoDirectionsIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "a", 47, 31), nullptr) << "line 47: a is listed twice";
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "a", 47, 31), nullptr) << "line 47: a is listed twice";
 }
 
 // ERR4: modport mp (output .P(r[3:0]), .P(r[7:4]));
 TEST_F(MpErrDuplicatesTest, ExpressionNameTwiceIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "P", 53, 35), nullptr)
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "P", 53, 35), nullptr)
       << "line 53: port name P is defined twice";
 }
 
 // ERR5: modport mp (input R, output .R(r[0]));
 TEST_F(MpErrDuplicatesTest, ExpressionNameEqualsPortIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompDuplicateDeclaration, "R", 60, 32), nullptr)
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "R", 60, 32), nullptr)
       << "line 60: port name R is defined twice";
 }
 

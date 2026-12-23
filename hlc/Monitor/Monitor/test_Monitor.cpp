@@ -66,7 +66,7 @@
 //   - 25.9 / 14.3: through a virtual interface, the members of the
 //     interface, including its clocking blocks and their clockvars, are
 //     accessible: "@_if.cb", "_if.cb.select" and "_if.cb.data" must resolve
-//     -- no CompFailedToBind for "cb", "select" or "data" at lines
+//     -- no FailedToBind for "cb", "select" or "data" at lines
 //     32..34 of design.sv.
 //   - 8.6 / 13.3: my_monitor has methods "new" (function) and "run_phase"
 //     (task) whose body is a forever loop (12.7.2).

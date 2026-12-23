@@ -182,14 +182,14 @@ TEST_F(LetInlinedTest, SubstitutionIsEnabled) {
 
 TEST_F(LetInlinedTest, A1NoInferredClockIsDiagnosed) {
   GTEST_SKIP() << "HLC doesn't report these in diagnosis";
-  const bool atUse = findEvent(EventType::CompNoInferredClock, 10) != nullptr;
-  const bool atBody = findEvent(EventType::CompNoInferredClock, 4) != nullptr;
+  const bool atUse = findEvent(EventType::NoInferredClock, 10) != nullptr;
+  const bool atBody = findEvent(EventType::NoInferredClock, 4) != nullptr;
   EXPECT_TRUE(atUse || atBody) << "11.12 example f): 'a1: assert(p1(a));' is illegal -- $past needs a clock and none "
                                   "can be inferred in always_comb";
 }
 
 TEST_F(LetInlinedTest, UndeclaredClockFailsToBind) {
-  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, "clock", 6, 33), nullptr)
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "clock", 6, 33), nullptr)
       << "'clock' is not declared (port commented out)";
 }
 

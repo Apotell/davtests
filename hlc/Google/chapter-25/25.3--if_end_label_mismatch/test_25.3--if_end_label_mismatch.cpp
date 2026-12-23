@@ -38,7 +38,7 @@ class IfEndLabelMismatchTest : public Test {
 };
 
 TEST_F(IfEndLabelMismatchTest, ReportsUnmatchedLabel) {
-  EXPECT_NE(findEvent(EventType::CompUnmatchedLabel), nullptr) << "endinterface : other_if";
+  EXPECT_NE(findEvent(EventType::UnmatchedLabel), nullptr) << "endinterface : other_if";
 }
 
 TEST_F(IfEndLabelMismatchTest, ReportsExactlyOneError) {

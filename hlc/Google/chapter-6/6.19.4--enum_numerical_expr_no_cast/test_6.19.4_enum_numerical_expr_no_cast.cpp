@@ -220,7 +220,7 @@ TEST_F(EnumNumericalExprNoCastTest, AddConstant1IsIntConst) {
 // ---------------------------------------------------------------------------
 TEST_F(EnumNumericalExprNoCastTest, CompilerRejectsUncastCompoundAssignment) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIncompatibleTypes, "val", 23, 3), nullptr)
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, "val", 23, 3), nullptr)
       << "IEEE 1800-2023 6.19.4: a compound numerical assignment on an enum variable with no "
          "cast back to the enum type violates the same strict type checking rule.";
 }

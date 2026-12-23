@@ -78,8 +78,8 @@ TEST_F(PkgExplicitTwoExplicitErrTest, CompilerReportsAnError) {
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
 }
 
-TEST_F(PkgExplicitTwoExplicitErrTest, ReportsCompImportFromTwoPackages) {
-  EXPECT_NE(findEvent(EventType::CompImportFromTwoPackages, std::string_view("c"), 35, 10), nullptr)
+TEST_F(PkgExplicitTwoExplicitErrTest, ReportsImportFromTwoPackages) {
+  EXPECT_NE(findEvent(EventType::ImportFromTwoPackages, std::string_view("c"), 35, 10), nullptr)
       << "c at 26.5--pkg_explicit_two_explicit_err.sv:35";
 }
 

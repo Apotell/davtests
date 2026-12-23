@@ -65,7 +65,7 @@
 //     - its right operand 'local::x' binds to the Variable holding F's
 //       formal 'x' (18.7.1, 37.15), not to class a's 'x'
 //   Diagnostics
-//     - no CompUndefinedVariable for 'obj' or 'x'
+//     - no UndefinedVariable for 'obj' or 'x'
 //     - no fatal, syntax or error diagnostic points into this file
 //     - the whole compilation is legal: zero fatal, syntax and error
 //       diagnostics
@@ -75,7 +75,7 @@
 // binding asserted is name resolution. No check is gated on getElaborated().
 //
 // KNOWN FAILURE (HLC cannot parse 'local::' in an inline constraint), not a
-// defect in this test: HLC reports PaSyntaxError (5508) three times on
+// defect in this test: HLC reports ParseError three times on
 // line 21 -- at column 42 (the 'x' after 'local::') and column 44 (the ';'
 // that ends the constraint item) -- although 'local::x' is legal in a
 // randomize() with block (18.7.1; A.8.3 primary ::= ... [ local:: ]

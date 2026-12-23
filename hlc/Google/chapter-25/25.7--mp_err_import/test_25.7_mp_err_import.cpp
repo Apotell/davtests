@@ -23,14 +23,14 @@
 // Checked:
 //   - 25.7: the number and types of arguments in a prototype shall match the declaration, and formal
 //     names shall be the same:
-//   - ERR1: t1 prototype has 2 arguments, the task 1 -> CompModportPrototypeMismatch naming t1 at 46:23
-//   - ERR2: f2 prototype takes string, the function int -> CompModportPrototypeMismatch naming f2 at 48:23
-//   - ERR3: t3 prototype names its formal 'other', the task 'a' -> CompModportPrototypeMismatch naming t3
+//   - ERR1: t1 prototype has 2 arguments, the task 1 -> ModportPrototypeMismatch naming t1 at 46:23
+//   - ERR2: f2 prototype takes string, the function int -> ModportPrototypeMismatch naming f2 at 48:23
+//   - ERR3: t3 prototype names its formal 'other', the task 'a' -> ModportPrototypeMismatch naming t3
 //     at 50:23
 //   - ERR4: p.t4() uses a default argument while mp4 imports t4 by name only ->
-//     CompModportImportNeedsPrototype naming t4 at the call, 57:11 (25.7: a full prototype is needed for
+//     ModportImportNeedsPrototype naming t4 at the call, 57:11 (25.7: a full prototype is needed for
 //     default arguments)
-//   - ERR5: p.f5(1, 2) passes 2 arguments to a 1-argument function -> CompTooManyArguments naming f5 at
+//   - ERR5: p.f5(1, 2) passes 2 arguments to a 1-argument function -> TooManyArguments naming f5 at
 //     63:23
 // Not checked:
 //   - The diagnostic codes are HLC's choice; each test uses the code HLC defines for the rule
@@ -148,28 +148,28 @@ class MpErrImportTest : public Test {
 
 // ERR1: import task t1(input int a, input int b)
 TEST_F(MpErrImportTest, ArgumentCountMismatchIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportPrototypeMismatch, "t1", 46, 23), nullptr) << "t1 has one argument";
+  EXPECT_NE(findEvent(EventType::ModportPrototypeMismatch, "t1", 46, 23), nullptr) << "t1 has one argument";
 }
 
 // ERR2: import function int f2(string a)
 TEST_F(MpErrImportTest, ArgumentTypeMismatchIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportPrototypeMismatch, "f2", 48, 23), nullptr) << "f2 takes an int";
+  EXPECT_NE(findEvent(EventType::ModportPrototypeMismatch, "f2", 48, 23), nullptr) << "f2 takes an int";
 }
 
 // ERR3: import task t3(input int other)
 TEST_F(MpErrImportTest, FormalNameMismatchIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportPrototypeMismatch, "t3", 50, 23), nullptr) << "t3 names its formal a";
+  EXPECT_NE(findEvent(EventType::ModportPrototypeMismatch, "t3", 50, 23), nullptr) << "t3 names its formal a";
 }
 
 // ERR4: modport mp4 (import t4); ... p.t4();
 TEST_F(MpErrImportTest, DefaultWithoutPrototypeIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompModportImportNeedsPrototype, "t4", 57, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::ModportImportNeedsPrototype, "t4", 57, 11), nullptr)
       << "a default argument needs a full prototype";
 }
 
 // ERR5: r = p.f5(1, 2);
 TEST_F(MpErrImportTest, TooManyArgumentsIsRejected) {
-  EXPECT_NE(findEvent(EventType::CompTooManyArguments, "f5", 63, 23), nullptr) << "f5 takes one argument";
+  EXPECT_NE(findEvent(EventType::TooManyArguments, "f5", 63, 23), nullptr) << "f5 takes one argument";
 }
 
 }  // namespace hlc

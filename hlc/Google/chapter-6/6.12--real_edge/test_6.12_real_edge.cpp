@@ -56,7 +56,7 @@
 //   - top has no continuous assignments
 //   - THE POINT OF THIS FILE: the compiler must reject the illegal
 //     "posedge a" on a real variable, per IEEE 1800-2023 6.12 quoted
-//     above. HLC now does, reporting CompIllegalEdgeOnReal against
+//     above. HLC now does, reporting IllegalEdgeOnReal against
 //     'a' at line 19, col 11. Asserted via findEvent() with the code,
 //     symbol and location, not an m_fatals+m_syntaxes+m_errors sum: a bare
 //     count would also go green on any unrelated diagnostic here.
@@ -242,7 +242,7 @@ TEST_F(RealEdgeTest, NoContAssigns) {
 // ---------------------------------------------------------------------------
 TEST_F(RealEdgeTest, CompilerRejectsPosedgeOnRealVariable) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::CompIllegalEdgeOnReal, "a", 19, 11), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalEdgeOnReal, "a", 19, 11), nullptr)
       << "IEEE 1800-2023 6.12: 'edge event controls (posedge, negedge, edge) applied to real "
          "variables' are prohibited -- 'posedge a' on line 19 does exactly this, matching this "
          "file's own :should_fail_because: tag";

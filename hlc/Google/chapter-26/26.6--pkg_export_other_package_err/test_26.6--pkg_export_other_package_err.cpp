@@ -63,8 +63,8 @@ TEST_F(PkgExportOtherPackageErrTest, CompilerReportsAnError) {
   EXPECT_GE(stats.m_syntaxes + stats.m_errors, 1);
 }
 
-TEST_F(PkgExportOtherPackageErrTest, ReportsCompImportFromTwoPackages) {
-  EXPECT_NE(findEvent(EventType::CompImportFromTwoPackages, std::string_view("x"), 34, 10), nullptr)
+TEST_F(PkgExportOtherPackageErrTest, ReportsImportFromTwoPackages) {
+  EXPECT_NE(findEvent(EventType::ImportFromTwoPackages, std::string_view("x"), 34, 10), nullptr)
       << "x at 26.6--pkg_export_other_package_err.sv:34";
 }
 

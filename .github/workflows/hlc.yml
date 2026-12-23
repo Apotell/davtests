@@ -344,14 +344,12 @@ jobs:
         repository: Apotell/hlc
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
 
-    # The installed event tables (share/hldb and share/hlc events.json) are all the coverage report
-    # needs from it.
+    # The installed event table (share/hldb/events.json) is all the coverage report needs from it.
     - name: Extract event table
       shell: bash
       run: |
         tar xzfp ${{ env.build-artifact-name }}.tar.gz                    \
-          ${{ env.build-artifact-name }}/share/hldb/events.json           \
-          ${{ env.build-artifact-name }}/share/hlc/events.json
+          ${{ env.build-artifact-name }}/share/hldb/events.json
         rm ${{ env.build-artifact-name }}.tar.gz
 
     - name: Setup Python
@@ -384,7 +382,6 @@ jobs:
           ${{ github.workspace }}                                             \
           Regression_ubuntu_release_${{ github.run_number }}_{index}          \
           --events-json ${{ env.build-artifact-name }}/share/hldb/events.json \
-                        ${{ env.build-artifact-name }}/share/hlc/events.json  \
           --jobs $(nproc)
 
     # Picks, from all shard artifacts, only the tests whose logs differ from (or have no) golden log in
@@ -424,7 +421,6 @@ jobs:
       run: |
         python3 scripts/event_coverage.py                                                   \
           --events-json ${{ env.build-artifact-name }}/share/hldb/events.json               \
-                        ${{ env.build-artifact-name }}/share/hlc/events.json                \
           --test-dirpath hlc                                                                \
           --regression-archives "Regression_ubuntu_release_${{ github.run_number }}_*.zip"  \
           --jobs $(nproc)

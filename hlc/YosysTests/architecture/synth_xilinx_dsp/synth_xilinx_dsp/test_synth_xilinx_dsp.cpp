@@ -26,7 +26,7 @@
 // test.
 // Checked:
 //   - 3.13: mul_25s_18s_keepABP_.v, mul_32_32_keepB_.v, ug901a.v and ug901b.v define __test again (first in
-//     macc_25s_18s__49bitaccum.v): CompMultiplyDefinedDesignUnit, at __test
+//     macc_25s_18s__49bitaccum.v): MultiplyDefinedDesignUnit, at __test
 //   - 6.20.2: the parameters of macc_25s_18s__49bitaccum, mul_25s_18s_keepABP_, ug901a and ug901b
 //   - 6.8, 6.9.1: the widths and signedness of the ports and variables of macc_25s_18s__49bitaccum and ug901a
 //   - 27.3, 27.5: the generate region of macc_25s_18s__49bitaccum: three generate ifs and an always procedure
@@ -83,7 +83,7 @@ class YosysTestsSynthXilinxDspTest : public Test {
 
 // 3.13: 'module __test ;' at line 25 of mul_25s_18s_keepABP_.v and mul_32_32_keepB_.v, line 45 of
 // ug901a.v and line 102 of ug901b.v -- __test is first defined in macc_25s_18s__49bitaccum.v.
-TEST_F(YosysTestsSynthXilinxDspTest, ReportsCompMultiplyDefinedDesignUnit) {
+TEST_F(YosysTestsSynthXilinxDspTest, ReportsMultiplyDefinedDesignUnit) {
   struct Expected {
     std::string_view m_name;
     uint32_t m_line;
@@ -95,7 +95,7 @@ TEST_F(YosysTestsSynthXilinxDspTest, ReportsCompMultiplyDefinedDesignUnit) {
       {"__test", 102, 1},
   };
   for (const Expected &e : expected) {
-    EXPECT_NE(findEvent(EventType::CompMultiplyDefinedDesignUnit, e.m_name, e.m_line, e.m_column), nullptr)
+    EXPECT_NE(findEvent(EventType::MultiplyDefinedDesignUnit, e.m_name, e.m_line, e.m_column), nullptr)
         << "3.13: the module " << e.m_name << " is defined more than once (line " << e.m_line << ")";
   }
 }

@@ -35,7 +35,7 @@ class GateKeywordAsNameErrTest : public Test {
 
 // The line breaks the formal syntax (Annex A), so a syntax error is reported on it.
 TEST_F(GateKeywordAsNameErrTest, SyntaxErrorOnErrLine) {
-  EXPECT_NE(findEvent(EventType::PaSyntaxError, 26, 6), nullptr) << "at 'or'";
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 6), nullptr) << "at 'or'";
 }
 
 }  // namespace hlc

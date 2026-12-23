@@ -82,7 +82,7 @@
 //
 // Some checks read an LRM fact through an HLDB code or class: vpiInitial,
 // vpiConstType, vpiRealConst, vpiDecConst and vpiIntConst are VPI codes
-// (Annex K); a LogicTypespec means "declared logic"; PaNotimescaleInfo is
+// (Annex K); a LogicTypespec means "declared logic"; NotimescaleInfo is
 // HLC's diagnostic for a design element that has no timescale. Every
 // expected value comes from the LRM, so a red test means HLC deviates from
 // it.
@@ -417,7 +417,7 @@ TEST_F(TimescaleModuleTest, TestIsNotReportedWithoutATimescale) {
   const EventListener *const eventListener = m_session->getEventListener();
   ASSERT_NE(eventListener, nullptr);
 
-  EXPECT_EQ(countInSourceFile(eventListener, EventType::PaNotimescaleInfo), 0u)
+  EXPECT_EQ(countInSourceFile(eventListener, EventType::NotimescaleInfo), 0u)
       << describeEvents(eventListener, EventSeverity::Info);
 }
 

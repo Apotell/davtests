@@ -32,8 +32,8 @@ class DuplicateCovergroupTest : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 };
 
-TEST_F(DuplicateCovergroupTest, ReportsCompMultiplyDefinedCovergroup) {
-  EXPECT_NE(findEvent(EventType::CompMultiplyDefinedCovergroup, "cg", 23, 3), nullptr)
+TEST_F(DuplicateCovergroupTest, ReportsMultiplyDefinedCovergroup) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedCovergroup, "cg", 23, 3), nullptr)
       << "covergroup cg is declared twice in module top";
 }
 

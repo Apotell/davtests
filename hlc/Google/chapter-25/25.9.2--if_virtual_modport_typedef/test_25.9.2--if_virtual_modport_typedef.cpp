@@ -69,7 +69,7 @@ TEST_F(IfVirtualModportTypedefTest, CompilesWithoutErrors) {
 // HLC warns on every program block that programs are discouraged in favor of UVM; the warning
 // names the program at its declaration.
 TEST_F(IfVirtualModportTypedefTest, ProgramUsageWarning) {
-  EXPECT_NE(findEvent(EventType::CompProgramObsoleteUsage, "T", 31, 9), nullptr);
+  EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "T", 31, 9), nullptr);
 }
 
 }  // namespace hlc

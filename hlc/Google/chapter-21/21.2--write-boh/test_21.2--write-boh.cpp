@@ -108,7 +108,7 @@
 //     no string literal at all (this is the model-level counterpart of "the
 //     $write calls have no format string").
 //   - the only error is that "val" is declared with an initializer but no
-//     lifetime keyword in a static block (6.21, CompMissingLifetimeKeyword);
+//     lifetime keyword in a static block (6.21, MissingLifetimeKeyword);
 //     $writeb/$writeo/$writeh are standard IEEE 1800-2017 Sec 21.2.1 system
 //     tasks.
 //
@@ -332,7 +332,7 @@ TEST_F(WriteBohTest, DesignHasTwoTypespecsModuleAndSignedInt) {
 // "int val = 1234;" has neither "static" nor "automatic", so it is an error as written. The $writeb/$writeo/$writeh
 // calls themselves are standard (21.2.1).
 TEST_F(WriteBohTest, LocalValInitializerWithoutLifetimeIsReported) {
-  EXPECT_NE(findEvent(EventType::CompMissingLifetimeKeyword, "val", 19, 6), nullptr);
+  EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "val", 19, 6), nullptr);
 }
 
 }  // namespace hlc
