@@ -17,7 +17,7 @@ scripts/                Regression and utility scripts
                         summarize.py    — aggregate results across shards
 
 third_party/UVM/        UVM library copies used by tests that require them
-third_party/gooletest/  [Google Test Library ](https://github.com/google/googletest)
+third_party/gooletest/  Google Test Library
 ```
 
 Each `.hlc` file contains a command line with a `-wd` option that points back to the corresponding source directory under `tests/`, making individual tests runnable standalone without going through the regression harness.
