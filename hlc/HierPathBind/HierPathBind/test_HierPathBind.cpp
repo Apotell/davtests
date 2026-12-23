@@ -71,7 +71,8 @@ class HierPathBindTest : public Test {
 
   static void checkHierPathToPingP(const hldb::RefObj *const rhs) {
     ASSERT_NE(rhs, nullptr) << "expected a RefObj hierarchical path";
-    EXPECT_EQ(rhs->getName(), std::string_view{"alert_rx_i.ping_p"});
+    EXPECT_EQ(rhs->getName(), std::string_view("ping_p"));
+    EXPECT_EQ(rhs->getDecompile(), std::string_view{"alert_rx_i.ping_p"});
     ASSERT_NE(rhs->getPathElems(), nullptr);
     ASSERT_EQ(rhs->getPathElems()->size(), 2u);
     EXPECT_EQ(rhs->getPathElems()->at(0)->getName(), std::string_view{"alert_rx_i"});

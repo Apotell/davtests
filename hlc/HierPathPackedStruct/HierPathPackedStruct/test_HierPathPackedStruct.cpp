@@ -133,7 +133,8 @@ TEST_F(HierPathPackedStructTest, BitsArgumentIsHierPathThenBitSelect) {
   const hldb::NamedArgument *const arg0 = bits->getArguments()->at(0);
   const hldb::RefObj *const path = arg0->getHighConn<hldb::RefObj>();
   ASSERT_NE(path, nullptr) << "'a.pair[0]' should be a hierarchical path RefObj";
-  EXPECT_EQ(path->getName(), std::string_view{"a.pair[0]"});
+  EXPECT_EQ(path->getName(), std::string_view("pair"));
+  EXPECT_EQ(path->getDecompile(), std::string_view{"a.pair[0]"});
   ASSERT_NE(path->getPathElems(), nullptr);
   ASSERT_EQ(path->getPathElems()->size(), 2u);
   const hldb::RefObj *const head = any_cast<hldb::RefObj>(path->getPathElems()->at(0));

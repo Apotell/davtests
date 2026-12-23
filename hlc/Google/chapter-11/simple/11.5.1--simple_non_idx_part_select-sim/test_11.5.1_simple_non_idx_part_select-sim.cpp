@@ -106,7 +106,8 @@ TEST_F(SimpleNonIdxPartSelectSimTest, ContAssignIsASevenToSixPartSelect) {
   EXPECT_EQ(ca->getLhs<hldb::RefObj>()->getName(), "b");
   const hldb::PartSelect *const sel = ca->getRhs<hldb::PartSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "a[7:6]");
+  EXPECT_EQ(sel->getName(), std::string_view("a"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("a[7:6]"));
   EXPECT_EQ(sel->getPrefix<hldb::RefObj>()->getName(), "a");
   ASSERT_NE(sel->getRange(), nullptr);
   EXPECT_EQ(sel->getRange()->getLeftExpr<hldb::Constant>()->getDecompile(), "7");

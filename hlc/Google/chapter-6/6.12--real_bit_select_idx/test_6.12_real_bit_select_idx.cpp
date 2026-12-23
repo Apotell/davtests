@@ -196,7 +196,8 @@ TEST_F(RealBitSelectIdxTest, ContAssignRhsIsBitSelect) {
   ASSERT_NE(top->getContAssigns(), nullptr);
   const hldb::BitSelect *const rhs = top->getContAssigns()->at(0)->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr) << "ContAssign RHS is not a BitSelect";
-  EXPECT_EQ(rhs->getName(), "b[a]");
+  EXPECT_EQ(rhs->getName(), std::string_view("b"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("b[a]"));
 }
 
 // ---------------------------------------------------------------------------

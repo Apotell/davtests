@@ -158,13 +158,15 @@ TEST_F(MultiDimArrayAddressingTest, AssignmentRhsIsNestedBitSelectMem123Then2) {
 
   const hldb::BitSelect *const outer = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(outer, nullptr);
-  EXPECT_EQ(outer->getName(), "mem[123][2]");
+  EXPECT_EQ(outer->getName(), std::string_view("mem"));
+  EXPECT_EQ(outer->getDecompile(), std::string_view("mem[123][2]"));
   ASSERT_NE(outer->getIndex<hldb::Constant>(), nullptr);
   EXPECT_EQ(outer->getIndex<hldb::Constant>()->getDecompile(), "2");
 
   const hldb::BitSelect *const inner = outer->getPrefix<hldb::BitSelect>();
   ASSERT_NE(inner, nullptr) << "the outer BitSelect's prefix should be another BitSelect ('mem[123]'), not a RefObj";
-  EXPECT_EQ(inner->getName(), "mem[123]");
+  EXPECT_EQ(inner->getName(), std::string_view("mem"));
+  EXPECT_EQ(inner->getDecompile(), std::string_view("mem[123]"));
   EXPECT_EQ(inner->getPrefix<hldb::RefObj>()->getName(), "mem");
   EXPECT_NE(inner->getPrefix<hldb::RefObj>()->getActual<hldb::Variable>(), nullptr);
   ASSERT_NE(inner->getIndex<hldb::Constant>(), nullptr);

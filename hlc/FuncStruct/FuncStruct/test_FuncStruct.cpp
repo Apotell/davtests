@@ -298,7 +298,8 @@ TEST_F(FuncStructTest, HashIsAssignedFromCompressCallOnWZeroAndHash) {
   ASSERT_NE(arg0, nullptr);
   const hldb::BitSelect *const wArg = arg0->getHighConn<hldb::BitSelect>();
   ASSERT_NE(wArg, nullptr) << "'w[0]' first argument should be a BitSelect";
-  EXPECT_EQ(wArg->getName(), std::string_view("w[0]"));
+  EXPECT_EQ(wArg->getName(), std::string_view("w"));
+  EXPECT_EQ(wArg->getDecompile(), std::string_view("w[0]"));
   const hldb::RefObj *const wPrefix = wArg->getPrefix<hldb::RefObj>();
   ASSERT_NE(wPrefix, nullptr);
   EXPECT_EQ(wPrefix->getName(), std::string_view("w"));

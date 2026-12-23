@@ -116,7 +116,8 @@ class CaseConstTest : public Test {
     ASSERT_EQ(item->getExprs()->size(), 1u);
     const hldb::BitSelect *const expr = any_cast<hldb::BitSelect>(item->getExprs()->at(0));
     ASSERT_NE(expr, nullptr) << "case_item_expression should be a BitSelect";
-    EXPECT_EQ(expr->getName(), bitSelectName);
+    EXPECT_EQ(expr->getName(), std::string_view("a"));
+    EXPECT_EQ(expr->getDecompile(), bitSelectName);
     const hldb::RefObj *const prefix = expr->getPrefix<hldb::RefObj>();
     ASSERT_NE(prefix, nullptr);
     EXPECT_NE(prefix->getActual<hldb::Net>(), nullptr) << "'a' should resolve to the Net, not a Variable";

@@ -201,7 +201,8 @@ TEST_F(DefParamFromParamTest, DefParam0_Lhs_NameIsHierarchicalPath) {
   ASSERT_NE(dp, nullptr);
   const hldb::RefObj *const lhs = dp->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr) << "defparam LHS must be a RefObj";
-  EXPECT_EQ(lhs->getName(), "fifo_inst.width1");
+  EXPECT_EQ(lhs->getName(), std::string_view("width1"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("fifo_inst.width1"));
 }
 
 TEST_F(DefParamFromParamTest, DefParam0_Lhs_ResolvesToFifoWidth1) {
@@ -247,7 +248,8 @@ TEST_F(DefParamFromParamTest, DefParam1_Lhs_NameIsHierarchicalPath) {
   ASSERT_NE(dp, nullptr);
   const hldb::RefObj *const lhs = dp->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr) << "defparam LHS must be a RefObj";
-  EXPECT_EQ(lhs->getName(), "fifo_inst.width2");
+  EXPECT_EQ(lhs->getName(), std::string_view("width2"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("fifo_inst.width2"));
 }
 
 TEST_F(DefParamFromParamTest, DefParam1_Rhs_IsRefObjToWidthB) {

@@ -188,7 +188,8 @@ TEST_F(ForeachTest, LoopBodyDisplaysIAndTestOfI) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const testI = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(testI, nullptr) << "'test[i]' should be a BitSelect";
-  EXPECT_EQ(testI->getName(), "test[i]");
+  EXPECT_EQ(testI->getName(), std::string_view("test"));
+  EXPECT_EQ(testI->getDecompile(), std::string_view("test[i]"));
   const hldb::RefObj *const prefix = testI->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_NE(prefix->getActual<hldb::Variable>(), nullptr) << "'test' should resolve to the array Variable";

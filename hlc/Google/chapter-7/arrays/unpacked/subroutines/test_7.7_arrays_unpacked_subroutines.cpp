@@ -247,7 +247,8 @@ TEST_F(UnpackedSubroutinesTest, FirstThreeStmtsAssignBIndicesToMatchingConstants
     EXPECT_TRUE(assign->getBlocking());
     const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
     ASSERT_NE(lhs, nullptr);
-    EXPECT_EQ(lhs->getName(), "b[" + std::to_string(i) + "]");
+    EXPECT_EQ(lhs->getName(), std::string_view("b"));
+    EXPECT_EQ(lhs->getDecompile(), "b[" + std::to_string(i) + "]");
     EXPECT_NE(lhs->getPrefix<hldb::RefObj>()->getActual<hldb::Variable>(), nullptr);
     EXPECT_EQ(lhs->getIndex<hldb::Constant>()->getDecompile(), std::to_string(i));
     const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();

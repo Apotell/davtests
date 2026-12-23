@@ -142,7 +142,8 @@ TEST_F(ArrayAddressingSimTest, FirstStatementWritesOneTwentyFiveIntoMemOneTwenty
 
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr) << "'mem[123] = 125' should have a BitSelect lhs";
-  EXPECT_EQ(lhs->getName(), "mem[123]");
+  EXPECT_EQ(lhs->getName(), std::string_view("mem"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("mem[123]"));
   EXPECT_EQ(lhs->getPrefix<hldb::RefObj>()->getName(), "mem");
   EXPECT_EQ(lhs->getIndex<hldb::Constant>()->getDecompile(), "123");
 
@@ -163,7 +164,8 @@ TEST_F(ArrayAddressingSimTest, SecondStatementReadsMemOneTwentyThreeIntoA) {
 
   const hldb::BitSelect *const rhs = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getName(), "mem[123]");
+  EXPECT_EQ(rhs->getName(), std::string_view("mem"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("mem[123]"));
   EXPECT_EQ(rhs->getIndex<hldb::Constant>()->getDecompile(), "123");
 }
 

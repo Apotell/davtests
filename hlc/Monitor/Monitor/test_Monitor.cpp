@@ -276,7 +276,8 @@ TEST_F(MonitorTest, ClockingBlockOfVirtualInterfaceIsReadThroughDotPath) {
   ASSERT_NE(ifStmt, nullptr) << "'if (_if.cb.select)'";
   const hldb::RefObj *const condition = ifStmt->getCondition<hldb::RefObj>();
   ASSERT_NE(condition, nullptr);
-  EXPECT_EQ(condition->getName(), std::string_view("_if.cb.select"));
+  EXPECT_EQ(condition->getName(), std::string_view("select"));
+  EXPECT_EQ(condition->getDecompile(), std::string_view("_if.cb.select"));
   ASSERT_NE(condition->getPathElems(), nullptr);
   ASSERT_EQ(condition->getPathElems()->size(), 3u);
   EXPECT_EQ(condition->getPathElems()->at(0)->getName(), std::string_view("_if"));
@@ -289,7 +290,8 @@ TEST_F(MonitorTest, ClockingBlockOfVirtualInterfaceIsReadThroughDotPath) {
   ASSERT_NE(pkt, nullptr) << "'int pkt = _if.cb.data;'";
   const hldb::RefObj *const init = pkt->getExpr<hldb::RefObj>();
   ASSERT_NE(init, nullptr);
-  EXPECT_EQ(init->getName(), std::string_view("_if.cb.data"));
+  EXPECT_EQ(init->getName(), std::string_view("data"));
+  EXPECT_EQ(init->getDecompile(), std::string_view("_if.cb.data"));
   ASSERT_NE(init->getPathElems(), nullptr);
   ASSERT_EQ(init->getPathElems()->size(), 3u);
   EXPECT_EQ(init->getPathElems()->at(2)->getName(), std::string_view("data"));

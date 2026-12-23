@@ -181,7 +181,8 @@ TEST_F(ForeachForeachTest, InnerForeachIteratesThroughOuterIterator) {
   ASSERT_NE(inner, nullptr);
   const hldb::RefObj *const arr = inner->getVariable<hldb::RefObj>();
   ASSERT_NE(arr, nullptr);
-  EXPECT_EQ(arr->getName(), std::string_view{"p.m_predecessors"});
+  EXPECT_EQ(arr->getName(), std::string_view("m_predecessors"));
+  EXPECT_EQ(arr->getDecompile(), std::string_view{"p.m_predecessors"});
   ASSERT_NE(arr->getPathElems(), nullptr);
   ASSERT_EQ(arr->getPathElems()->size(), 2u);
   const hldb::RefObj *const outerVarRef = any_cast<hldb::RefObj>(arr->getPathElems()->at(0));

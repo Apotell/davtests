@@ -220,7 +220,8 @@ TEST_F(UnpackedVariableSliceTest, FifthStmtWritesIndexedPartSelectArrBFromArrA) 
 
   const hldb::IndexedPartSelect *const lhs = assign->getLhs<hldb::IndexedPartSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "arr_b[4+:c]");
+  EXPECT_EQ(lhs->getName(), std::string_view("arr_b"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("arr_b[4+:c]"));
   EXPECT_EQ(lhs->getPrefix<hldb::RefObj>()->getName(), "arr_b");
   const hldb::IndexedRange *const lhsRange = lhs->getRange();
   ASSERT_NE(lhsRange, nullptr);
@@ -233,7 +234,8 @@ TEST_F(UnpackedVariableSliceTest, FifthStmtWritesIndexedPartSelectArrBFromArrA) 
 
   const hldb::IndexedPartSelect *const rhs = assign->getRhs<hldb::IndexedPartSelect>();
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getName(), "arr_a[1+:c]");
+  EXPECT_EQ(rhs->getName(), std::string_view("arr_a"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("arr_a[1+:c]"));
   EXPECT_EQ(rhs->getPrefix<hldb::RefObj>()->getName(), "arr_a");
   const hldb::IndexedRange *const rhsRange = rhs->getRange();
   ASSERT_NE(rhsRange, nullptr);

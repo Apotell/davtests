@@ -293,7 +293,8 @@ TEST_F(QueuesPushBackAssignTest, FifthStmtDisplayAssertsQAtZeroEqualsFour) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const sel = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(sel, nullptr) << "'q[0]' should be a BitSelect -- confirms the FIRST appended value stays at the front";
-  EXPECT_EQ(sel->getName(), "q[0]");
+  EXPECT_EQ(sel->getName(), std::string_view("q"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("q[0]"));
   const hldb::RefObj *const prefix = sel->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "q");

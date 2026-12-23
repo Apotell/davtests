@@ -119,12 +119,16 @@ TEST_F(HierPathLhsTest, StructMemberBitSelectHierPathLhsResolvesToMemberX) {
 
   ASSERT_NE(lhs->getPathElems(), nullptr);
   ASSERT_EQ(lhs->getPathElems()->size(), 2u) << "one path element per dot-separated segment: 'a[0][0]' and 'x[0]'";
-  // A select's name includes its index, so the segments are named 'a[0][0]'
-  // and 'x[0]', not 'a' and 'x'.
-  // EXPECT_EQ(lhs->getPathElems()->at(0)->getName(), std::string_view{"a"});
-  // EXPECT_EQ(lhs->getPathElems()->at(1)->getName(), std::string_view{"x"});
-  EXPECT_EQ(lhs->getPathElems()->at(0)->getName(), std::string_view{"a[0][0]"});
-  EXPECT_EQ(lhs->getPathElems()->at(1)->getName(), std::string_view{"x[0]"});
+  // A select is named after what it selects from (IEEE 1800-2023 Sec 37.42), so the segments are
+  // named 'a' and 'x'; their text as written is their decompile.
+  const hldb::Expr *const segment0 = any_cast<hldb::Expr>(lhs->getPathElems()->at(0));
+  const hldb::Expr *const segment1 = any_cast<hldb::Expr>(lhs->getPathElems()->at(1));
+  ASSERT_NE(segment0, nullptr);
+  ASSERT_NE(segment1, nullptr);
+  EXPECT_EQ(segment0->getName(), std::string_view("a"));
+  EXPECT_EQ(segment0->getDecompile(), std::string_view("a[0][0]"));
+  EXPECT_EQ(segment1->getName(), std::string_view("x"));
+  EXPECT_EQ(segment1->getDecompile(), std::string_view("x[0]"));
 
   // 'a[0][0]': element [0][0] of the packed array 'a' (Sec 7.4.5), i.e. a
   // BitSelect whose prefix chain ends at the variable 'a'.

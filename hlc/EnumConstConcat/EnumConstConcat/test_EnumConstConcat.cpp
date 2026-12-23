@@ -287,7 +287,8 @@ TEST_F(EnumConstConcatTest, ReadingLowValueIsConcatOfLiteralAndCrossPackageEnumC
   // reference to the enum constant declared in package "prim_mubi_pkg".
   const hldb::RefObj *const crossPkgRef = any_cast<hldb::RefObj>(concat->getOperands()->at(1));
   ASSERT_NE(crossPkgRef, nullptr) << "'prim_mubi_pkg::MuBi4False' operand must be a RefObj";
-  EXPECT_EQ(crossPkgRef->getName(), std::string_view("prim_mubi_pkg::MuBi4False"));
+  EXPECT_EQ(crossPkgRef->getName(), std::string_view("MuBi4False"));
+  EXPECT_EQ(crossPkgRef->getDecompile(), std::string_view("prim_mubi_pkg::MuBi4False"));
   const hldb::EnumConst *const resolved = crossPkgRef->getActual<hldb::EnumConst>();
   ASSERT_NE(resolved, nullptr)
       << "'prim_mubi_pkg::MuBi4False' must resolve to prim_mubi_pkg's EnumConst declaration";
@@ -317,7 +318,8 @@ TEST_F(EnumConstConcatTest, GenIfConditionIsEqualityOfReadingLowAnd197) {
 
   const hldb::RefObj *const lhs = any_cast<hldb::RefObj>(eq->getOperands()->at(0));
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view("pkg::ReadingLow"));
+  EXPECT_EQ(lhs->getName(), std::string_view("ReadingLow"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("pkg::ReadingLow"));
   const hldb::EnumConst *const resolved = lhs->getActual<hldb::EnumConst>();
   ASSERT_NE(resolved, nullptr) << "'pkg::ReadingLow' must resolve to pkg's EnumConst declaration";
 

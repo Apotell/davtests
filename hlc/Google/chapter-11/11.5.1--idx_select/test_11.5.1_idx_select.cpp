@@ -147,7 +147,8 @@ TEST_F(IdxSelectTest, AssignmentRhsIsBitSelectAOfElevenIndexingVariableA) {
 
   const hldb::BitSelect *const sel = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "a[11]");
+  EXPECT_EQ(sel->getName(), std::string_view("a"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("a[11]"));
   EXPECT_EQ(sel->getPrefix<hldb::RefObj>()->getName(), "a");
   EXPECT_NE(sel->getPrefix<hldb::RefObj>()->getActual<hldb::Variable>(), nullptr);
   ASSERT_NE(sel->getIndex<hldb::Constant>(), nullptr);

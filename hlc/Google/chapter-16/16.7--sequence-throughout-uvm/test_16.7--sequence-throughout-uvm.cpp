@@ -191,8 +191,16 @@
 
 namespace hlc {
 namespace {
-bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view name) {
-  return (op != nullptr) && (hldb::findByName<hldb::RefObj>(name, op->getOperands()) != nullptr);
+// Whether an operand is a reference written as `text`: a path (dif.clk) is told by its text, its
+// name being only that of its last element (clk).
+bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view text) {
+  if ((op == nullptr) || (op->getOperands() == nullptr)) return false;
+  for (const hldb::Any *const operand : *op->getOperands()) {
+    if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(operand)) {
+      if (ref->getDecompile() == text) return true;
+    }
+  }
+  return false;
 }
 
 bool OperandsContainConstant(const hldb::Operation *op, std::string_view value) {

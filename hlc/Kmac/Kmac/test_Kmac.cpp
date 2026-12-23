@@ -198,7 +198,8 @@ class KmacTest : public Test {
     const hldb::Port *const s = m->getPorts()->at(1);
     ASSERT_NE(s, nullptr);
     ASSERT_NE(s->getTypespec(), nullptr);
-    EXPECT_EQ(s->getTypespec()->getName(), "sha3_pkg::keccak_strength_e");
+    EXPECT_EQ(s->getTypespec()->getName(), std::string_view("keccak_strength_e"));
+    EXPECT_EQ(s->getTypespec()->getDecompile(), "sha3_pkg::keccak_strength_e");
     ASSERT_NE(s->getTypespec()->getActual(), nullptr);
     EXPECT_EQ(s->getTypespec()->getActual()->getName(), "keccak_strength_e");
   }

@@ -129,7 +129,8 @@ TEST_F(HierPathOverrideTest, PadTypeOverrideIsHierPathSelectExpression) {
   ASSERT_NE(padType->getRhs(), nullptr);
   const hldb::RefObj *const path = padType->getRhs<hldb::RefObj>();
   ASSERT_NE(path, nullptr) << "override RHS should be a hierarchical path RefObj";
-  EXPECT_EQ(path->getName(), std::string_view{"TargetCfg.dio_pad_type[0]"});
+  EXPECT_EQ(path->getName(), std::string_view("dio_pad_type"));
+  EXPECT_EQ(path->getDecompile(), std::string_view{"TargetCfg.dio_pad_type[0]"});
   ASSERT_NE(path->getPathElems(), nullptr);
   ASSERT_EQ(path->getPathElems()->size(), 2u);
 

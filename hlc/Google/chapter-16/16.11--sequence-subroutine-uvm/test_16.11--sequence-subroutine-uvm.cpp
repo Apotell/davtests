@@ -254,8 +254,9 @@ TEST_F(SequenceSubroutineUvmTest, SequenceExprIsClockedSeqWithPosedgeClockingEve
   const hldb::Operation *const clockOp = any_cast<hldb::Operation>(clocked->getClockingEvent());
   ASSERT_NE(clockOp, nullptr) << "the clocking event should be an Operation";
   EXPECT_EQ(clockOp->getOpType(), vpiPosedgeOp);
-  EXPECT_NE(hldb::findByName<hldb::RefObj>("dif.clk", clockOp->getOperands()), nullptr)
-      << "the posedge operand should reference 'clk'";
+  const hldb::RefObj *const clk = hldb::findByName<hldb::RefObj>("clk", clockOp->getOperands());
+  ASSERT_NE(clk, nullptr) << "the posedge operand should reference 'dif.clk'";
+  EXPECT_EQ(clk->getDecompile(), std::string_view("dif.clk"));
 }
 
 TEST_F(SequenceSubroutineUvmTest, SequenceExprIsPresent) {

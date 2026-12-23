@@ -528,11 +528,13 @@ TEST_F(CovergroupDeclTest, ModuleTopCrossBinC2HasValue) {
   // left operand: RefObj("a.a2")
   const auto *lhs = any_cast<hldb::RefObj>((*orOp->getOperands())[0]);
   ASSERT_NE(lhs, nullptr) << "left operand of || should be RefObj";
-  EXPECT_EQ(lhs->getName(), "a.a2");
+  EXPECT_EQ(lhs->getName(), std::string_view("a2"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("a.a2"));
   // right operand: RefObj("b.b2")
   const auto *rhs = any_cast<hldb::RefObj>((*orOp->getOperands())[1]);
   ASSERT_NE(rhs, nullptr) << "right operand of || should be RefObj";
-  EXPECT_EQ(rhs->getName(), "b.b2");
+  EXPECT_EQ(rhs->getName(), std::string_view("b2"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("b.b2"));
 }
 
 TEST_F(CovergroupDeclTest, ModuleTopCrossBinC3HasValue) {
@@ -552,11 +554,13 @@ TEST_F(CovergroupDeclTest, ModuleTopCrossBinC3HasValue) {
   // left operand: RefObj("a.a1")
   const auto *lhs = any_cast<hldb::RefObj>((*andOp->getOperands())[0]);
   ASSERT_NE(lhs, nullptr) << "left operand of && should be RefObj";
-  EXPECT_EQ(lhs->getName(), "a.a1");
+  EXPECT_EQ(lhs->getName(), std::string_view("a1"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("a.a1"));
   // right operand: RefObj("b.b4")
   const auto *rhs = any_cast<hldb::RefObj>((*andOp->getOperands())[1]);
   ASSERT_NE(rhs, nullptr) << "right operand of && should be RefObj";
-  EXPECT_EQ(rhs->getName(), "b.b4");
+  EXPECT_EQ(rhs->getName(), std::string_view("b4"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("b.b4"));
 }
 
 TEST_F(CovergroupDeclTest, ModuleTopCoverPointAHasFourBins) {

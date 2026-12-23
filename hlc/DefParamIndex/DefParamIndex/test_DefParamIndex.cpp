@@ -136,7 +136,8 @@ TEST_F(DefParamIndexTest, DefParam0_Lhs_NameIndexesBar0) {
   ASSERT_NE(dp, nullptr);
   const hldb::RefObj *const lhs = dp->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr) << "defparam LHS must be a RefObj";
-  EXPECT_EQ(lhs->getName(), "foo.mod_a.bar[0].mod_b.addvalue");
+  EXPECT_EQ(lhs->getName(), std::string_view("addvalue"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("foo.mod_a.bar[0].mod_b.addvalue"));
 }
 
 TEST_F(DefParamIndexTest, DefParam0_Rhs_IsConstant42) {
@@ -153,7 +154,8 @@ TEST_F(DefParamIndexTest, DefParam1_Lhs_NameIndexesBar1) {
   ASSERT_NE(dp, nullptr);
   const hldb::RefObj *const lhs = dp->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr) << "defparam LHS must be a RefObj";
-  EXPECT_EQ(lhs->getName(), "foo.mod_a.bar[1].mod_b.addvalue");
+  EXPECT_EQ(lhs->getName(), std::string_view("addvalue"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("foo.mod_a.bar[1].mod_b.addvalue"));
 }
 
 TEST_F(DefParamIndexTest, DefParam1_Rhs_IsConstant43) {
@@ -176,7 +178,7 @@ TEST_F(DefParamIndexTest, DefParam0AndDefParam1_TargetDistinctArrayElements) {
   const hldb::RefObj *const lhs1 = dp1->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs0, nullptr);
   ASSERT_NE(lhs1, nullptr);
-  EXPECT_NE(lhs0->getName(), lhs1->getName())
+  EXPECT_NE(lhs0->getDecompile(), lhs1->getDecompile())
       << "sec. 27.4: 'bar[0]' and 'bar[1]' name distinct generate-for instances -- the two defparam LHS paths "
          "must not collapse to the same target";
 }

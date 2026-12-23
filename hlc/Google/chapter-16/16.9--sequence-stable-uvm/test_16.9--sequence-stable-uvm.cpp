@@ -167,15 +167,21 @@
 
 namespace hlc {
 namespace {
-bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view name) {
-  return (op != nullptr) && (hldb::findByName<hldb::RefObj>(name, op->getOperands()) != nullptr);
+bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view text) {
+  if ((op == nullptr) || (op->getOperands() == nullptr)) return false;
+  for (const hldb::Any *const operand : *op->getOperands()) {
+    if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(operand)) {
+      if (ref->getDecompile() == text) return true;
+    }
+  }
+  return false;
 }
 
-bool ArgumentsContainNamedRef(const hldb::SysFuncCall *call, std::string_view name) {
+bool ArgumentsContainNamedRef(const hldb::SysFuncCall *call, std::string_view text) {
   if ((call == nullptr) || (call->getArguments() == nullptr)) return false;
-  for (const hldb::NamedArgument *na : *call->getArguments()) {
-    if (const hldb::Any *const hc = na->getHighConn()) {
-      if (hc->getName() == name) return true;
+  for (const hldb::NamedArgument *const na : *call->getArguments()) {
+    if (const hldb::RefObj *const ref = na->getHighConn<hldb::RefObj>()) {
+      if (ref->getDecompile() == text) return true;
     }
   }
   return false;

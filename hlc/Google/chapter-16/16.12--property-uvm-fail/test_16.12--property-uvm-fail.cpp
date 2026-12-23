@@ -171,8 +171,14 @@
 
 namespace hlc {
 namespace {
-bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view name) {
-  return (op != nullptr) && (hldb::findByName<hldb::RefObj>(name, op->getOperands()));
+bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view text) {
+  if ((op == nullptr) || (op->getOperands() == nullptr)) return false;
+  for (const hldb::Any *const operand : *op->getOperands()) {
+    if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(operand)) {
+      if (ref->getDecompile() == text) return true;
+    }
+  }
+  return false;
 }
 
 const hldb::Operation *FindOperationByOpType(const hldb::Any *root, int32_t opType) {

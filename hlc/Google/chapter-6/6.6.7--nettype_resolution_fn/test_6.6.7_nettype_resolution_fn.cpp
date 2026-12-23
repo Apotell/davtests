@@ -340,7 +340,8 @@ TEST_F(NettypeResolutionFnTest, ForeachAssignmentRhsIsAddOfRealSumAndDriverIndex
   EXPECT_EQ(lhsOp->getName(), std::string_view("real_sum"));
   const hldb::BitSelect *const rhsOp = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhsOp, nullptr);
-  EXPECT_EQ(rhsOp->getName(), std::string_view("driver[i]"));
+  EXPECT_EQ(rhsOp->getName(), std::string_view("driver"));
+  EXPECT_EQ(rhsOp->getDecompile(), std::string_view("driver[i]"));
 }
 
 // ---------------------------------------------------------------------------

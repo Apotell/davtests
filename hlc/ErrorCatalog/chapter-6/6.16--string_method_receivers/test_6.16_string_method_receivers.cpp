@@ -99,7 +99,10 @@ class StringMethodReceiversTest : public Test {
     if (!receiver.empty() && (receiver.back() == ')')) {
       return callMatches(any_cast<hldb::FuncCall>(prefix), receiver);
     }
-    return prefix->getName() == receiver;
+    // A receiver that is a path (rec.name) or a select (q[1]) is told by its text: its name is only
+    // that of what it ends in (IEEE 1800-2023 Sec 37.42, 37.58).
+    const hldb::Expr *const receiverExpr = any_cast<hldb::Expr>(prefix);
+    return (receiverExpr != nullptr) && (receiverExpr->getDecompile() == receiver);
   }
 
   // The method call written as `name` -- "a.b.len()" is len, applied to "a.b".

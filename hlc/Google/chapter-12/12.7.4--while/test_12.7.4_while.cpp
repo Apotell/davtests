@@ -156,7 +156,8 @@ TEST_F(WhileTest, ConditionIsTestOfINotEqualTo222) {
 
   const hldb::BitSelect *const testI = any_cast<hldb::BitSelect>(cond->getOperands()->at(0));
   ASSERT_NE(testI, nullptr) << "first operand should be BitSelect 'test[i]'";
-  EXPECT_EQ(testI->getName(), "test[i]");
+  EXPECT_EQ(testI->getName(), std::string_view("test"));
+  EXPECT_EQ(testI->getDecompile(), std::string_view("test[i]"));
   const hldb::RefObj *const prefix = testI->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_NE(prefix->getActual<hldb::Variable>(), nullptr) << "'test' should resolve to the array Variable";

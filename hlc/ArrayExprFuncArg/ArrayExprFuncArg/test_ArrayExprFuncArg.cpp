@@ -298,7 +298,8 @@ TEST_F(ArrayExprFuncArgTest, AssignVaddrForLoopCopiesVIntoReturnValue) {
 
   const hldb::BitSelect *const lhs = copy->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr) << "'ASSIGN_VADDR[i]' lhs should be a BitSelect";
-  EXPECT_EQ(lhs->getName(), "ASSIGN_VADDR[i]");
+  EXPECT_EQ(lhs->getName(), std::string_view("ASSIGN_VADDR"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("ASSIGN_VADDR[i]"));
   ASSERT_NE(lhs->getPrefix(), nullptr);
   const hldb::RefObj *const lhsPrefix = any_cast<hldb::RefObj>(lhs->getPrefix());
   ASSERT_NE(lhsPrefix, nullptr);
@@ -314,7 +315,8 @@ TEST_F(ArrayExprFuncArgTest, AssignVaddrForLoopCopiesVIntoReturnValue) {
 
   const hldb::BitSelect *const rhs = copy->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr) << "'V[i]' rhs should be a BitSelect";
-  EXPECT_EQ(rhs->getName(), "V[i]");
+  EXPECT_EQ(rhs->getName(), std::string_view("V"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("V[i]"));
   ASSERT_NE(rhs->getPrefix(), nullptr);
   const hldb::RefObj *const rhsPrefix = any_cast<hldb::RefObj>(rhs->getPrefix());
   ASSERT_NE(rhsPrefix, nullptr);
@@ -430,7 +432,8 @@ TEST_F(ArrayExprFuncArgTest, FirstGenerateIfConditionIsVaddrZeroEqualsThree) {
 
   const hldb::BitSelect *const vaddr0 = any_cast<hldb::BitSelect>(condition->getOperands()->at(0));
   ASSERT_NE(vaddr0, nullptr);
-  EXPECT_EQ(vaddr0->getName(), "VADDR[0]");
+  EXPECT_EQ(vaddr0->getName(), std::string_view("VADDR"));
+  EXPECT_EQ(vaddr0->getDecompile(), std::string_view("VADDR[0]"));
 
   const hldb::Constant *const three = any_cast<hldb::Constant>(condition->getOperands()->at(1));
   ASSERT_NE(three, nullptr);

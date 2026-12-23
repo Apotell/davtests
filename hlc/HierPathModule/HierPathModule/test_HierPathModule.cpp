@@ -98,7 +98,8 @@ TEST_F(HierPathModuleTest, RhsIsHierarchicalRefObjWithTwoPathElems) {
   ASSERT_NE(ca->getRhs(), nullptr);
   const hldb::RefObj *const rhs = ca->getRhs<hldb::RefObj>();
   ASSERT_NE(rhs, nullptr) << "'medium.c' RHS should be a hierarchical RefObj";
-  EXPECT_EQ(rhs->getName(), std::string_view{"medium.c"});
+  EXPECT_EQ(rhs->getName(), std::string_view("c"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view{"medium.c"});
 
   ASSERT_NE(rhs->getPathElems(), nullptr);
   ASSERT_EQ(rhs->getPathElems()->size(), 2u);

@@ -318,7 +318,8 @@ TEST_F(ElabCParamTest, Socket1n_BBIsIndexedPartSelectOfDReqDepth) {
   EXPECT_TRUE(bb->getLocalParam());
   const hldb::IndexedPartSelect *const rhs = bb->getExpr<hldb::IndexedPartSelect>();
   ASSERT_NE(rhs, nullptr) << "'DReqDepth[1*4+:4]': RHS must be an IndexedPartSelect";
-  EXPECT_EQ(rhs->getName(), std::string_view("DReqDepth[1*4+:4]"));
+  EXPECT_EQ(rhs->getName(), std::string_view("DReqDepth"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("DReqDepth[1 * 4+:4]"));
   const hldb::RefObj *const pro = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(pro, nullptr);
   EXPECT_EQ(pro->getName(), std::string_view("DReqDepth"));
@@ -358,7 +359,8 @@ TEST_F(ElabCParamTest, Socket1n_GenerateForInstantiatesFifoSync) {
   EXPECT_TRUE(pa->getConnByName());
   const hldb::IndexedPartSelect *const rhs = pa->getRhs<hldb::IndexedPartSelect>();
   ASSERT_NE(rhs, nullptr) << "'.ReqDepth(DReqDepth[i*4+:4])': RHS must be an IndexedPartSelect";
-  EXPECT_EQ(rhs->getName(), std::string_view("DReqDepth[i*4+:4]"));
+  EXPECT_EQ(rhs->getName(), std::string_view("DReqDepth"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("DReqDepth[i * 4+:4]"));
   const hldb::RefObj *const prhs = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prhs, nullptr);
   EXPECT_EQ(prhs->getName(), "DReqDepth");

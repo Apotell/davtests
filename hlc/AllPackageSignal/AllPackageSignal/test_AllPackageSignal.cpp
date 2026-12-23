@@ -199,7 +199,8 @@ TEST_F(AllPackageSignalTest, FirstFunctionResolvesPkgBParameterAcrossPackages) {
 
   const hldb::RefObj *const qualifiedRef = bitsCall->getArguments()->at(0)->getHighConn<hldb::RefObj>();
   ASSERT_NE(qualifiedRef, nullptr);
-  EXPECT_EQ(qualifiedRef->getName(), "pkg_b::ParameterIntEqual4");
+  EXPECT_EQ(qualifiedRef->getName(), std::string_view("ParameterIntEqual4"));
+  EXPECT_EQ(qualifiedRef->getDecompile(), std::string_view("pkg_b::ParameterIntEqual4"));
   ASSERT_NE(qualifiedRef->getPathElems(), nullptr);
   ASSERT_EQ(qualifiedRef->getPathElems()->size(), 2u);
 

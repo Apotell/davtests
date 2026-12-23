@@ -272,7 +272,8 @@ TEST_F(QueuesPopBackAssignTest, SecondAssignmentIsBlockingRAssignedQAtDollar) {
 
   const hldb::BitSelect *const rhs = assign->getRhs<hldb::BitSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[$]' should be a BitSelect";
-  EXPECT_EQ(rhs->getName(), "q[$]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[$]"));
   const hldb::RefObj *const prefix = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "q");
@@ -305,7 +306,8 @@ TEST_F(QueuesPopBackAssignTest, ThirdAssignmentRhsIsQZeroToDollarMinusOnePartSel
   ASSERT_NE(assign, nullptr);
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[0:$-1]' should be a PartSelect";
-  EXPECT_EQ(rhs->getName(), "q[0:$-1]");
+  EXPECT_EQ(rhs->getName(), std::string_view("q"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[0:$ - 1]"));
 
   const hldb::RefObj *const prefix = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);

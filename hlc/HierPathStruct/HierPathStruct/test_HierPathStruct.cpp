@@ -96,7 +96,8 @@ TEST_F(HierPathStructTest, ContAssignLhsIsHierPathWithThreeElems) {
   const hldb::RefObj *const lhs = ca->getLhs<hldb::RefObj>();
   ASSERT_NE(ca->getLhs(), nullptr);
   ASSERT_NE(lhs, nullptr) << "lhs is not a RefObj";
-  EXPECT_EQ(lhs->getName(), std::string_view("hw2reg.data_in.de"));
+  EXPECT_EQ(lhs->getName(), std::string_view("de"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("hw2reg.data_in.de"));
 
   ASSERT_NE(lhs->getPathElems(), nullptr);
   ASSERT_EQ(lhs->getPathElems()->size(), 3u) << "expected hw2reg -> data_in -> de";

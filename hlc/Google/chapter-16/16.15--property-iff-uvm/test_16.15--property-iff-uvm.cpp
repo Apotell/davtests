@@ -160,15 +160,13 @@
 
 namespace hlc {
 namespace {
-bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view name) {
-  if (op == nullptr || op->getOperands() == nullptr) {
-    return false;
-  }
+// Whether an operand is a reference written as `text`: a path (dif.clk) is told by its text, its
+// name being only that of its last element (clk).
+bool OperandsContainNamedRef(const hldb::Operation *op, std::string_view text) {
+  if ((op == nullptr) || (op->getOperands() == nullptr)) return false;
   for (const hldb::Any *const operand : *op->getOperands()) {
     if (const hldb::RefObj *const ref = any_cast<hldb::RefObj>(operand)) {
-      if (ref->getName() == name) {
-        return true;
-      }
+      if (ref->getDecompile() == text) return true;
     }
   }
   return false;
@@ -220,14 +218,15 @@ TEST_F(PropertyIffUvmTest, PropertyPropDeclaredWithPosedgeClockingEventAndDisabl
   const hldb::Operation *const clockOp = spec->getClockingEvent<hldb::Operation>();
   ASSERT_NE(clockOp, nullptr) << "the clocking event should be an Operation";
   EXPECT_EQ(clockOp->getOpType(), vpiPosedgeOp);
-  EXPECT_TRUE(OperandsContainNamedRef(clockOp, std::string_view("dif.clk"))) << "the posedge operand should reference 'clk'";
+  EXPECT_TRUE(OperandsContainNamedRef(clockOp, std::string_view("dif.clk"))) << "the posedge operand should reference 'dif.clk'";
 
   ASSERT_NE(spec->getDisableCondition(), nullptr) << "'disable iff (dif.rst)' should produce a disable condition";
   // IEEE 1800-2023 Sec 37.52: vpiDisableCondition is the expression itself, not an operation over it.
   ASSERT_EQ(spec->getDisableCondition()->getAnyType(), hldb::AnyType::RefObj);
   const hldb::RefObj *const disableRef = spec->getDisableCondition<hldb::RefObj>();
   ASSERT_NE(disableRef, nullptr) << "'dif.rst' should be a plain RefObj";
-  EXPECT_EQ(disableRef->getName(), std::string_view("dif.rst"));
+  EXPECT_EQ(disableRef->getName(), std::string_view("rst"));
+  EXPECT_EQ(disableRef->getDecompile(), std::string_view("dif.rst"));
 }
 
 TEST_F(PropertyIffUvmTest, PropertyExprIsBareReferenceToOut) {
@@ -240,7 +239,8 @@ TEST_F(PropertyIffUvmTest, PropertyExprIsBareReferenceToOut) {
   ASSERT_NE(prop->getPropertySpec()->getPropertyExpr(), nullptr) << "'dif.out' is the property expression";
   const hldb::RefObj *const outRef = prop->getPropertySpec()->getPropertyExpr<hldb::RefObj>();
   ASSERT_NE(outRef, nullptr) << "'dif.out' should be a plain RefObj, not an Operation";
-  EXPECT_EQ(outRef->getName(), std::string_view("dif.out"));
+  EXPECT_EQ(outRef->getName(), std::string_view("out"));
+  EXPECT_EQ(outRef->getDecompile(), std::string_view("dif.out"));
 }
 
 TEST_F(PropertyIffUvmTest, AssertPropertyIsReachableAndReferencesProp) {

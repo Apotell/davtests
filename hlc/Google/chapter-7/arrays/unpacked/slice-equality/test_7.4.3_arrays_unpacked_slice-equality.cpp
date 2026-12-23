@@ -177,13 +177,15 @@ TEST_F(UnpackedSliceEqualityTest, FifthStmtArgIsEqualOperationOnPartSelects) {
   ASSERT_EQ(op->getOperands()->size(), 2u);
   const hldb::PartSelect *const lhs = any_cast<hldb::PartSelect>(op->getOperands()->at(0));
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "arr_a[7:4]");
+  EXPECT_EQ(lhs->getName(), std::string_view("arr_a"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("arr_a[7:4]"));
   EXPECT_EQ(lhs->getPrefix<hldb::RefObj>()->getName(), "arr_a");
   EXPECT_EQ(lhs->getRange()->getLeftExpr<hldb::Constant>()->getDecompile(), "7");
   EXPECT_EQ(lhs->getRange()->getRightExpr<hldb::Constant>()->getDecompile(), "4");
   const hldb::PartSelect *const rhs = any_cast<hldb::PartSelect>(op->getOperands()->at(1));
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getName(), "arr_b[3:0]");
+  EXPECT_EQ(rhs->getName(), std::string_view("arr_b"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("arr_b[3:0]"));
   EXPECT_EQ(rhs->getPrefix<hldb::RefObj>()->getName(), "arr_b");
   EXPECT_EQ(rhs->getRange()->getLeftExpr<hldb::Constant>()->getDecompile(), "3");
   EXPECT_EQ(rhs->getRange()->getRightExpr<hldb::Constant>()->getDecompile(), "0");
@@ -208,8 +210,10 @@ TEST_F(UnpackedSliceEqualityTest, SixthStmtArgIsNotEqualOperationOnPartSelects) 
   EXPECT_EQ(op->getOpType(), vpiNeqOp);
   ASSERT_NE(op->getOperands(), nullptr);
   ASSERT_EQ(op->getOperands()->size(), 2u);
-  EXPECT_EQ(any_cast<hldb::PartSelect>(op->getOperands()->at(0))->getName(), "arr_a[7:4]");
-  EXPECT_EQ(any_cast<hldb::PartSelect>(op->getOperands()->at(1))->getName(), "arr_b[3:0]");
+  EXPECT_EQ(any_cast<hldb::PartSelect>(op->getOperands()->at(0))->getName(), std::string_view("arr_a"));
+  EXPECT_EQ(any_cast<hldb::PartSelect>(op->getOperands()->at(0))->getDecompile(), std::string_view("arr_a[7:4]"));
+  EXPECT_EQ(any_cast<hldb::PartSelect>(op->getOperands()->at(1))->getName(), std::string_view("arr_b"));
+  EXPECT_EQ(any_cast<hldb::PartSelect>(op->getOperands()->at(1))->getDecompile(), std::string_view("arr_b[3:0]"));
 }
 
 // --- design-level typespecs / compiler diagnostics ----

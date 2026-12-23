@@ -160,7 +160,8 @@ TEST_F(PriorityIfTest, OuterConditionIsBitSelectA0EqualsZero) {
   ASSERT_EQ(cond->getOperands()->size(), 2u);
   const hldb::BitSelect *const lhs = any_cast<hldb::BitSelect>(cond->getOperands()->at(0));
   ASSERT_NE(lhs, nullptr) << "first operand should be BitSelect 'a[0]'";
-  EXPECT_EQ(lhs->getName(), std::string_view("a[0]"));
+  EXPECT_EQ(lhs->getName(), std::string_view("a"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("a[0]"));
   const hldb::RefObj *const prefix = lhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_NE(prefix->getActual<hldb::Net>(), nullptr) << "'a' should resolve to the Net";
@@ -207,7 +208,8 @@ TEST_F(PriorityIfTest, InnerConditionIsBitSelectA1EqualsZero) {
   ASSERT_EQ(cond->getOperands()->size(), 2u);
   const hldb::BitSelect *const lhs = any_cast<hldb::BitSelect>(cond->getOperands()->at(0));
   ASSERT_NE(lhs, nullptr) << "first operand should be BitSelect 'a[1]'";
-  EXPECT_EQ(lhs->getName(), std::string_view("a[1]"));
+  EXPECT_EQ(lhs->getName(), std::string_view("a"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("a[1]"));
 }
 
 TEST_F(PriorityIfTest, InnerThenBranchAssignsTwoToVariableB) {

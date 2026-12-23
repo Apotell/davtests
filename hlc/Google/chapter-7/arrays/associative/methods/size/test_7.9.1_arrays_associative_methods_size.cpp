@@ -159,7 +159,8 @@ TEST_F(AssociativeArraySizeTest, FirstAssignmentSetsArrThreeToOne) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "arr[3]");
+  EXPECT_EQ(lhs->getName(), std::string_view("arr"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("arr[3]"));
   const hldb::Constant *const index = lhs->getIndex<hldb::Constant>();
   ASSERT_NE(index, nullptr);
   EXPECT_EQ(index->getConstType(), vpiIntConst);

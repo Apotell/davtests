@@ -494,7 +494,8 @@ TEST_F(ProcessClsAwaitTest, SelfAssignmentLhsIsJobOfK) {
 
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr) << "'job[k]' should be a BitSelect";
-  EXPECT_EQ(lhs->getName(), "job[k]");
+  EXPECT_EQ(lhs->getName(), std::string_view("job"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("job[k]"));
 
   const hldb::RefObj *const prefix = lhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
@@ -595,7 +596,8 @@ TEST_F(ProcessClsAwaitTest, WaitConditionIsJobOfINotEqualNull) {
 
   const hldb::BitSelect *const lhs = any_cast<hldb::BitSelect>(cond->getOperands()->at(0));
   ASSERT_NE(lhs, nullptr) << "'job[i]' should be a BitSelect";
-  EXPECT_EQ(lhs->getName(), "job[i]");
+  EXPECT_EQ(lhs->getName(), std::string_view("job"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("job[i]"));
   EXPECT_EQ(lhs->getPrefix<hldb::RefObj>()->getActual<hldb::Variable>(), getJobVariable());
 
   const hldb::ForeachStmt *const waitFe = getWaitForeach();
@@ -621,7 +623,8 @@ TEST_F(ProcessClsAwaitTest, FourthStmtIsAwaitMethodCallOnJobOne) {
 
   const hldb::BitSelect *const jobOne = await->getPrefix<hldb::BitSelect>();
   ASSERT_NE(jobOne, nullptr) << "the receiver 'job[1]' should be the call's prefix, a BitSelect";
-  EXPECT_EQ(jobOne->getName(), std::string_view("job[1]"));
+  EXPECT_EQ(jobOne->getName(), std::string_view("job"));
+  EXPECT_EQ(jobOne->getDecompile(), std::string_view("job[1]"));
   ASSERT_NE(jobOne->getPrefix<hldb::RefObj>(), nullptr);
   EXPECT_EQ(jobOne->getPrefix<hldb::RefObj>()->getActual<hldb::Variable>(), getJobVariable());
   const hldb::Constant *const index = jobOne->getIndex<hldb::Constant>();

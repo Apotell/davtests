@@ -201,7 +201,8 @@ TEST_F(DoWhileTest, BodyIsBeginWithWaitFirst) {
   ASSERT_EQ(cond->getOperands()->size(), 2u);
   const hldb::RefObj *const lhs = any_cast<hldb::RefObj>(cond->getOperands()->at(0));
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "m_sync[i].m_state");
+  EXPECT_EQ(lhs->getName(), std::string_view("m_state"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("m_sync[i].m_state"));
   const hldb::RefObj *const rhs = any_cast<hldb::RefObj>(cond->getOperands()->at(1));
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getName(), "UVM_PHASE_SYNCING");

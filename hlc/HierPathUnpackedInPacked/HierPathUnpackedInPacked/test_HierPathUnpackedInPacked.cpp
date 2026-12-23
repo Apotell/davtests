@@ -124,7 +124,8 @@ TEST_F(HierPathUnpackedInPackedTest, ParamP1ValueIsBitsOfKeymgrKeyIDotKeyZero) {
   const hldb::NamedArgument *const arg0 = bits->getArguments()->at(0);
   const hldb::RefObj *const arg = arg0->getHighConn<hldb::RefObj>();
   ASSERT_NE(arg, nullptr);
-  EXPECT_EQ(arg->getName(), std::string_view("keymgr_key_i.key[0]"));
+  EXPECT_EQ(arg->getName(), std::string_view("key"));
+  EXPECT_EQ(arg->getDecompile(), std::string_view("keymgr_key_i.key[0]"));
   ASSERT_NE(arg->getPathElems(), nullptr);
   ASSERT_EQ(arg->getPathElems()->size(), 2u) << "expected keymgr_key_i -> key[0]";
 

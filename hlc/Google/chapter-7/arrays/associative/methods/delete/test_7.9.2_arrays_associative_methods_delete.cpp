@@ -155,7 +155,8 @@ TEST_F(AssociativeArrayDeleteTest, FirstAssignmentSetsMapHelloToOne) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view("map[\"hello\"]"));
+  EXPECT_EQ(lhs->getName(), std::string_view("map"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("map[\"hello\"]"));
   const hldb::RefObj *const prefix = lhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "map");

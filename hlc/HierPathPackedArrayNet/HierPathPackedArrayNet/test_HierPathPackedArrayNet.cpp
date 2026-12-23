@@ -149,12 +149,12 @@ TEST_F(HierPathPackedArrayNetTest, ConditionIsArraySelectThenHierPathToTrap) {
   ASSERT_NE(hierPath->getPathElems(), nullptr);
   ASSERT_EQ(hierPath->getPathElems()->size(), 2u);
 
-  const hldb::Any *const first = hierPath->getPathElems()->at(0);
+  const hldb::Expr *const first = any_cast<hldb::Expr>(hierPath->getPathElems()->at(0));
   ASSERT_NE(first, nullptr);
-  // A select's own name is its full text including the index; the selected
-  // object's name is carried by its prefix.
-  // EXPECT_EQ(first->getName(), std::string_view{"rvfi_i"});
-  EXPECT_EQ(first->getName(), std::string_view{"rvfi_i[i]"});
+  // A select is named after what it selects from (IEEE 1800-2023 Sec 37.42); its text as
+  // written is its decompile.
+  EXPECT_EQ(first->getName(), std::string_view("rvfi_i"));
+  EXPECT_EQ(first->getDecompile(), std::string_view{"rvfi_i[i]"});
   const hldb::BitSelect *const arraySel = any_cast<hldb::BitSelect>(first);
   ASSERT_NE(arraySel, nullptr) << "first path element 'rvfi_i[i]' should be a BitSelect";
   ASSERT_NE(arraySel->getPrefix(), nullptr);

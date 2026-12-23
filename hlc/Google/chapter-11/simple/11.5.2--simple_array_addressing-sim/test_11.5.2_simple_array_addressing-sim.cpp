@@ -136,7 +136,8 @@ TEST_F(SimpleArrayAddressingSimTest, ContAssignIsMemIndexedByVariableA) {
   EXPECT_EQ(ca->getLhs<hldb::RefObj>()->getName(), "b");
   const hldb::BitSelect *const sel = ca->getRhs<hldb::BitSelect>();
   ASSERT_NE(sel, nullptr);
-  EXPECT_EQ(sel->getName(), "mem[a]");
+  EXPECT_EQ(sel->getName(), std::string_view("mem"));
+  EXPECT_EQ(sel->getDecompile(), std::string_view("mem[a]"));
   EXPECT_EQ(sel->getPrefix<hldb::RefObj>()->getName(), "mem");
   EXPECT_NE(sel->getPrefix<hldb::RefObj>()->getActual<hldb::Variable>(), nullptr)
       << "'mem' resolves to a Variable, not a Net";

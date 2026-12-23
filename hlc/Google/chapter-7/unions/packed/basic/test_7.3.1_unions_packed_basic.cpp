@@ -168,7 +168,8 @@ TEST_F(UnionsPackedBasicTest, FirstStmtAssignsDecimalOneFourZeroToUnV1) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view("un.v1"));
+  EXPECT_EQ(lhs->getName(), std::string_view("v1"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("un.v1"));
   const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getDecompile(), std::string_view("8'd140"));
@@ -187,7 +188,8 @@ TEST_F(UnionsPackedBasicTest, SecondStmtDisplaysUnV1) {
   EXPECT_EQ(arg0->getHighConn<hldb::Constant>()->getValue(), std::string_view(":assert: (%d == 140)"));
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("un.v1"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("v1"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getDecompile(), std::string_view("un.v1"));
 }
 
 TEST_F(UnionsPackedBasicTest, ThirdStmtDisplaysUnV2ExpectingSameValueAsV1) {
@@ -202,7 +204,8 @@ TEST_F(UnionsPackedBasicTest, ThirdStmtDisplaysUnV2ExpectingSameValueAsV1) {
   EXPECT_EQ(arg0->getHighConn<hldb::Constant>()->getValue(), std::string_view(":assert: (%d == 140)"));
   const hldb::NamedArgument *const arg1 = disp->getArguments()->at(1);
   ASSERT_NE(arg1, nullptr);
-  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("un.v2"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("v2"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getDecompile(), std::string_view("un.v2"));
 }
 
 // --- design-level typespecs / compiler diagnostics ----

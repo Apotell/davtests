@@ -206,7 +206,8 @@ TEST_F(PackedVariableSliceZeroTest, ThirdAssignmentIsIndexedPartSelectWithZeroWi
 
   const hldb::IndexedPartSelect *const lhs = assign->getLhs<hldb::IndexedPartSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "arr_b[4+:c]");
+  EXPECT_EQ(lhs->getName(), std::string_view("arr_b"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("arr_b[4+:c]"));
   const hldb::IndexedRange *const lhsRange = lhs->getRange();
   ASSERT_NE(lhsRange, nullptr);
   EXPECT_EQ(lhsRange->getBaseExpr<hldb::Constant>()->getDecompile(), "4");
@@ -218,7 +219,8 @@ TEST_F(PackedVariableSliceZeroTest, ThirdAssignmentIsIndexedPartSelectWithZeroWi
 
   const hldb::IndexedPartSelect *const rhs = assign->getRhs<hldb::IndexedPartSelect>();
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getName(), "arr_a[1+:c]");
+  EXPECT_EQ(rhs->getName(), std::string_view("arr_a"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("arr_a[1+:c]"));
   const hldb::IndexedRange *const rhsRange = rhs->getRange();
   ASSERT_NE(rhsRange, nullptr);
   EXPECT_EQ(rhsRange->getBaseExpr<hldb::Constant>()->getDecompile(), "1");

@@ -158,7 +158,8 @@ TEST_F(ForeachSquareTest, InnerArrayNameIsRefObjArrayI) {
   const hldb::ForeachStmt *const inner = outer->getStmt<hldb::ForeachStmt>();
   ASSERT_NE(inner, nullptr);
   ASSERT_NE(inner->getVariable(), nullptr) << "12.7.3: array_name must be present";
-  EXPECT_EQ(inner->getVariable()->getName(), std::string_view{"array[i]"});
+  EXPECT_EQ(inner->getVariable()->getName(), std::string_view("array"));
+  EXPECT_EQ(inner->getVariable()->getDecompile(), std::string_view{"array[i]"});
 }
 
 TEST_F(ForeachSquareTest, InnerHasOneLoopVariableJ) {
@@ -181,7 +182,8 @@ TEST_F(ForeachSquareTest, InnerBodyIsDirectlyAssignArrayIJEqualsIMulJ) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view{"array[i][j]"});
+  EXPECT_EQ(lhs->getName(), std::string_view("array"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view{"array[i][j]"});
 
   ASSERT_NE(assign->getRhs(), nullptr);
   const hldb::Operation *const rhs = assign->getRhs<hldb::Operation>();

@@ -134,7 +134,8 @@ TEST_F(HierPathEvalTest, PadAttrInstanceParamOverrideIsHierPathToDioPadType) {
 
   const hldb::RefObj *const rhs = pa->getRhs<hldb::RefObj>();
   ASSERT_NE(rhs, nullptr) << "'PadType' override rhs is not a RefObj hierarchical path";
-  EXPECT_EQ(rhs->getName(), std::string_view{"TargetCfg.dio_pad_type"});
+  EXPECT_EQ(rhs->getName(), std::string_view("dio_pad_type"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view{"TargetCfg.dio_pad_type"});
 
   ASSERT_NE(rhs->getPathElems(), nullptr);
   ASSERT_EQ(rhs->getPathElems()->size(), 2u);

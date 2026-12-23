@@ -226,7 +226,8 @@ TEST_F(PackedStructBasicTest, ThirdStmtDisplaysHiAndLoFields) {
   ASSERT_NE(arg1, nullptr);
   const hldb::RefObj *const hi = arg1->getHighConn<hldb::RefObj>();
   ASSERT_NE(hi, nullptr);
-  EXPECT_EQ(hi->getName(), std::string_view("p1.hi"));
+  EXPECT_EQ(hi->getName(), std::string_view("hi"));
+  EXPECT_EQ(hi->getDecompile(), std::string_view("p1.hi"));
   ASSERT_NE(hi->getPathElems(), nullptr);
   ASSERT_EQ(hi->getPathElems()->size(), 2u);
   EXPECT_NE(any_cast<hldb::RefObj>(hi->getPathElems()->at(0))->getActual<hldb::Variable>(), nullptr);
@@ -236,7 +237,8 @@ TEST_F(PackedStructBasicTest, ThirdStmtDisplaysHiAndLoFields) {
   ASSERT_NE(arg2, nullptr);
   const hldb::RefObj *const lo = arg2->getHighConn<hldb::RefObj>();
   ASSERT_NE(lo, nullptr);
-  EXPECT_EQ(lo->getName(), std::string_view("p1.lo"));
+  EXPECT_EQ(lo->getName(), std::string_view("lo"));
+  EXPECT_EQ(lo->getDecompile(), std::string_view("p1.lo"));
   ASSERT_NE(lo->getPathElems(), nullptr);
   ASSERT_EQ(lo->getPathElems()->size(), 2u);
   EXPECT_NE(any_cast<hldb::RefObj>(lo->getPathElems()->at(0))->getActual<hldb::Variable>(), nullptr);

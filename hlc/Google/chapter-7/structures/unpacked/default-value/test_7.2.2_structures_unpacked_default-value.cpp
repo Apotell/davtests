@@ -215,7 +215,8 @@ TEST_F(UnpackedStructDefaultValueTest, FirstStmtAssignsHexAToPOneHi) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), std::string_view("p1.hi"));
+  EXPECT_EQ(lhs->getName(), std::string_view("hi"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("p1.hi"));
   ASSERT_NE(lhs->getPathElems(), nullptr);
   ASSERT_EQ(lhs->getPathElems()->size(), 2u);
   EXPECT_NE(any_cast<hldb::RefObj>(lhs->getPathElems()->at(0))->getActual<hldb::Variable>(), nullptr);
@@ -243,8 +244,10 @@ TEST_F(UnpackedStructDefaultValueTest, SecondStmtDisplaysHiAndLoFields) {
   const hldb::Constant *const fmt = arg0->getHighConn<hldb::Constant>();
   ASSERT_NE(fmt, nullptr);
   EXPECT_EQ(fmt->getValue(), std::string_view(":assert: (('%h' == 'a') and ('%h' == '5'))"));
-  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("p1.hi"));
-  EXPECT_EQ(arg2->getHighConn<hldb::RefObj>()->getName(), std::string_view("p1.lo"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getName(), std::string_view("hi"));
+  EXPECT_EQ(arg1->getHighConn<hldb::RefObj>()->getDecompile(), std::string_view("p1.hi"));
+  EXPECT_EQ(arg2->getHighConn<hldb::RefObj>()->getName(), std::string_view("lo"));
+  EXPECT_EQ(arg2->getHighConn<hldb::RefObj>()->getDecompile(), std::string_view("p1.lo"));
 }
 
 // --- design-level typespecs / compiler diagnostics ----

@@ -166,7 +166,8 @@ TEST_F(GenForUnnamedHierRefErrTest, SourceIsModeled) {
   EXPECT_EQ(rootActual(m->getContAssigns()->at(0)->getLhs()), x);
   const hldb::RefObj *const path = m->getContAssigns()->at(0)->getRhs<hldb::RefObj>();
   ASSERT_NE(path, nullptr);
-  EXPECT_EQ(path->getName(), std::string_view("genblk1[0].v"));
+  EXPECT_EQ(path->getName(), std::string_view("v"));
+  EXPECT_EQ(path->getDecompile(), std::string_view("genblk1[0].v"));
 }
 
 TEST_F(GenForUnnamedHierRefErrTest, NoSyntaxErrors) {

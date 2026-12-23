@@ -210,7 +210,8 @@ TEST_F(Literals, FirstStmtIsDisplayWithDefaultHello) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const bs = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(bs, nullptr);
-  EXPECT_EQ(bs->getName(), "words[1]");
+  EXPECT_EQ(bs->getName(), std::string_view("words"));
+  EXPECT_EQ(bs->getDecompile(), std::string_view("words[1]"));
 }
 
 TEST_F(Literals, SecondStmtAssignsWords1ToWorld) {
@@ -224,7 +225,8 @@ TEST_F(Literals, SecondStmtAssignsWords1ToWorld) {
   EXPECT_TRUE(assign->getBlocking());
   const hldb::BitSelect *const lhs = assign->getLhs<hldb::BitSelect>();
   ASSERT_NE(lhs, nullptr);
-  EXPECT_EQ(lhs->getName(), "words[1]");
+  EXPECT_EQ(lhs->getName(), std::string_view("words"));
+  EXPECT_EQ(lhs->getDecompile(), std::string_view("words[1]"));
   const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getValue(), "world");
@@ -245,12 +247,14 @@ TEST_F(Literals, ThirdStmtIsDisplayWithBothValues) {
   ASSERT_NE(arg1, nullptr);
   const hldb::BitSelect *const words0 = arg1->getHighConn<hldb::BitSelect>();
   ASSERT_NE(words0, nullptr);
-  EXPECT_EQ(words0->getName(), "words[0]");
+  EXPECT_EQ(words0->getName(), std::string_view("words"));
+  EXPECT_EQ(words0->getDecompile(), std::string_view("words[0]"));
   const hldb::NamedArgument *const arg2 = disp->getArguments()->at(2);
   ASSERT_NE(arg2, nullptr);
   const hldb::BitSelect *const words1 = arg2->getHighConn<hldb::BitSelect>();
   ASSERT_NE(words1, nullptr);
-  EXPECT_EQ(words1->getName(), "words[1]");
+  EXPECT_EQ(words1->getName(), std::string_view("words"));
+  EXPECT_EQ(words1->getDecompile(), std::string_view("words[1]"));
 }
 
 TEST_F(Literals, ThirdStmtFormatStringIsHelloWorldAssert) {
