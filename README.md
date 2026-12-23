@@ -1,21 +1,23 @@
-# davtests
+# Davenche Test Suite
 
-Test suite for Apotell's Davenche suite, a SystemVerilog front-end compiler based on [Hlc](https://github.com/chipsalliance/Hlc).
+Test suite for Apotell's Davenche suite, a SystemVerilog front-end preprocessor, parser, and compiler. More information can be found at [davenche.com](https://davenche.com)
 
 ## Repository layout
 
 ```
-hlc/          Test command files (.hlc) and golden reference logs (.log)
-              hlc/<group>/<test>/<test>.hlc   — compiler command line
-              hlc/<group>/<test>/<test>.log   — expected output (golden)
+hlc/                    Test command files (.hlc) and golden reference logs (.log)
+                        hlc/<group>/<test>/<test>.hlc      — compiler command line
+                        hlc/<group>/<test>/<test>.log      — expected output (golden)
+                        hlc/<group>/<test>/test_<test>.cpp — gtest test suite
 
-tests/        SystemVerilog source files referenced by the .hlc files
+tests/                  SystemVerilog source files referenced by the .hlc files
 
-scripts/      Regression and utility scripts
-              regression.py   — run the full test suite
-              summarize.py    — aggregate results across shards
+scripts/                Regression and utility scripts
+                        regression.py   — run the full test suite
+                        summarize.py    — aggregate results across shards
 
-UVM/          UVM library copies used by tests that require them
+third_party/UVM/        UVM library copies used by tests that require them
+third_party/gooletest/  [Google Test Library ](https://github.com/google/googletest)
 ```
 
 Each `.hlc` file contains a command line with a `-wd` option that points back to the corresponding source directory under `tests/`, making individual tests runnable standalone without going through the regression harness.
@@ -31,11 +33,11 @@ python3 scripts/regression.py \
   --jobs $(nproc)
 ```
 
-## CI
+## GitHub CI Workflow
 
 Regression runs are triggered automatically via `repository_dispatch` from code repos after a successful build. Results are published as workflow artifacts.
 
 ## License
 
-Copyright 2024 Apotell. Portions derived from work by Alain Dargelas (2019).
+Copyright 2020 Apotell. Portions derived from work by Alain Dargelas (2019).
 Licensed under the [Apache License, Version 2.0](LICENSE).
