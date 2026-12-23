@@ -71,8 +71,8 @@ jobs:
         echo "$artifacts"
         echo "$artifacts" | grep -q "hlc_ubuntu_release_${{ steps.hlc-run.outputs.hlc_run_number }}" \
           || { echo "::error::Build artifact not found"; exit 1; }
-        echo "$artifacts" | grep -q "pydav_hldb-" \
-          || { echo "::error::pydav-hldb artifact not found"; exit 1; }
+        echo "$artifacts" | grep -q "pydavenche_hldb-" \
+          || { echo "::error::pydavenche-hldb artifact not found"; exit 1; }
 
 # Regression ##########################################################################################################
 
@@ -92,7 +92,7 @@ jobs:
 
     env:
       build-artifact-name: hlc_${{ matrix.config.tag }}_${{ matrix.config.build-type }}_${{ needs.preflight.outputs.hlc_run_number }}
-      pydav-hldb-artifact-pattern: "pydav_hldb-*-linux_x86_64.whl"
+      pydavenche-hldb-artifact-pattern: "pydavenche_hldb-*-linux_x86_64.whl"
       regression-artifact-name: Regression_${{ matrix.config.tag }}_${{ matrix.config.build-type }}_${{ github.run_number }}_${{ matrix.shard }}
       # The hlc build run under test; ci_context.py records these in env.json.
       HLC_RUN_ID: ${{ needs.preflight.outputs.hlc_run_id }}
@@ -128,10 +128,10 @@ jobs:
         repository: Apotell/hlc
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
 
-    - name: Download artifact (pydav-hldb)
+    - name: Download artifact (pydavenche-hldb)
       uses: actions/download-artifact@v7
       with:
-        pattern: ${{ env.pydav-hldb-artifact-pattern }}
+        pattern: ${{ env.pydavenche-hldb-artifact-pattern }}
         run-id: ${{ env.HLC_RUN_ID }}
         repository: Apotell/hlc
         github-token: ${{ secrets.GHA_DAVENCHE_CI_TOKEN }}
@@ -150,7 +150,7 @@ jobs:
       shell: bash
       timeout-minutes: 60
       run: |
-        python -m pip install $(ls ${{ env.pydav-hldb-artifact-pattern }} | head -n 1)
+        python -m pip install $(ls ${{ env.pydavenche-hldb-artifact-pattern }} | head -n 1)
 
         python3 scripts/regression.py                         \
           --build-dirpath ${{ github.workspace }}/build/bin   \
