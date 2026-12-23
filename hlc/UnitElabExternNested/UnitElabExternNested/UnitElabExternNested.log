@@ -5,15 +5,15 @@ Copyright (c) 2020 Apotell,
 http://www.apache.org/licenses/LICENSE-2.0
 VERSION: 1.84
 COMMAND: -wd ../../../tests/UnitElabExternNested -d ast -d db top.v middle.v -writepp -fileunit -wd ${HLC_DIR}/third_party/UVM +incdir+ovm-2.1.2/src +incdir+vmm-1.1.1a/sv -sverilog -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/UnitElabExternNested/UnitElabExternNested
-[INF:CM5022] Creating log file "$Output/hlc.log".
-[INF:CM5019] Separate compilation-unit mode is on.
-[INF:PP5223] Preprocessing source file "$Source01/top.v".
-[INF:PP5223] Preprocessing source file "$Source01/middle.v".
-[INF:PP5223] Preprocessing source file "$Scratch/builtin.sv".
-[INF:PA5502] Parsing source file "$Source01/top.v".
-[INF:PA5502] Parsing source file "$Source01/middle.v".
-[INF:PA5502] Parsing source file "$Scratch/builtin.sv".
-[INF:PA5519] Restored parser cache for $Scratch/builtin.sv.
+[INF:CM1050] Creating log file "$Output/hlc.log".
+[INF:CM1052] Each source file is compiled as a separate compilation unit.
+[INF:PP1200] Preprocessing source file "$Source01/top.v".
+[INF:PP1200] Preprocessing source file "$Source01/middle.v".
+[INF:PP1200] Preprocessing source file "$Scratch/builtin.sv".
+[INF:PA1500] Parsing source file "$Source01/top.v".
+[INF:PA1500] Parsing source file "$Source01/middle.v".
+[INF:PA1500] Parsing source file "$Scratch/builtin.sv".
+[INF:CM1062] Restored "$Scratch/builtin.sv" from the parser cache.
 AST_DEBUG_BEGIN
 Count: 189
 LIB: work
@@ -474,29 +474,29 @@ n<$Source01/top.v> u<262> t<Top_level_rule> c<1> l<1:1> el<37:1>
                   n<> u<252> t<Ordered_port_connection> p<253> l<35:12> el<35:12>
         n<> u<258> t<ENDMODULE> p<259> l<36:1> el<36:10>
 AST_DEBUG_END
-[INF:CP5804] $Source01/top.v:1:1: Compile module "dff_nested".
-[NTE:CP5810] $Source01/top.v:6:2: Implicit port type (wire) for "q".
-[NTE:CP5810] $Source01/top.v:6:5: Implicit port type (wire) for "nq".
-[INF:CP5804] $Source01/top.v:9:1: Compile module "ff1".
-[WRN:PA5506] $Source01/top.v:9:1: No timescale set for "ff1".
-[INF:CP5804] $Source01/top.v:18:1: Compile module "ff2".
-[WRN:PA5506] $Source01/top.v:18:1: No timescale set for "ff2".
-[INF:CP5804] $Source01/top.v:28:1: Compile module "ff3".
-[WRN:PA5506] $Source01/top.v:28:1: No timescale set for "ff3".
-[WRN:PA5506] $Source01/top.v:1:1: No timescale set for "dff_nested".
-[INF:CP5804] $Source01/middle.v:2:1: Compile module "m".
-[ERR:CP5993] $Source01/middle.v:2:18: Port "a" has no port declaration: it shall be declared as input, output, inout, ref or an interface port.
-[ERR:CP5993] $Source01/middle.v:2:20: Port "b" has no port declaration: it shall be declared as input, output, inout, ref or an interface port.
-[ERR:CP5993] $Source01/middle.v:2:22: Port "c" has no port declaration: it shall be declared as input, output, inout, ref or an interface port.
-[ERR:CP5993] $Source01/middle.v:2:24: Port "d" has no port declaration: it shall be declared as input, output, inout, ref or an interface port.
-[WRN:PA5506] $Source01/middle.v:2:1: No timescale set for "m".
-[INF:CP5804] $Source01/middle.v:3:1: Compile module "a".
-[WRN:PA5506] $Source01/middle.v:3:1: No timescale set for "a #(.size(8), .TP(logic [7:0]))".
-[INF:CP5804] $Source01/middle.v:18:1: Compile module "top".
-[WRN:PA5506] $Source01/middle.v:18:1: No timescale set for "top".
-[NTE:EL6905] Multiple top level modules in design.
-[NTE:EL6904] $Source01/top.v:1:1: Top level module "dff_nested".
-[NTE:EL6904] $Source01/middle.v:18:1: Top level module "top".
+[INF:CP3001] $Source01/top.v:1:1: Compiling module "dff_nested".
+[NTE:CP3180] $Source01/top.v:6:2: Port "q" has no type and is an implicit wire.
+[NTE:CP3180] $Source01/top.v:6:5: Port "nq" has no type and is an implicit wire.
+[INF:CP3001] $Source01/top.v:9:1: Compiling module "ff1".
+[WRN:CP3141] $Source01/top.v:9:1: No time unit or time precision is specified for "ff1".
+[INF:CP3001] $Source01/top.v:18:1: Compiling module "ff2".
+[WRN:CP3141] $Source01/top.v:18:1: No time unit or time precision is specified for "ff2".
+[INF:CP3001] $Source01/top.v:28:1: Compiling module "ff3".
+[WRN:CP3141] $Source01/top.v:28:1: No time unit or time precision is specified for "ff3".
+[WRN:CP3141] $Source01/top.v:1:1: No time unit or time precision is specified for "dff_nested".
+[INF:CP3001] $Source01/middle.v:2:1: Compiling module "m".
+[ERR:CP3182] $Source01/middle.v:2:18: Port "a" is in the port list but is not declared.
+[ERR:CP3182] $Source01/middle.v:2:20: Port "b" is in the port list but is not declared.
+[ERR:CP3182] $Source01/middle.v:2:22: Port "c" is in the port list but is not declared.
+[ERR:CP3182] $Source01/middle.v:2:24: Port "d" is in the port list but is not declared.
+[WRN:CP3141] $Source01/middle.v:2:1: No time unit or time precision is specified for "m".
+[INF:CP3001] $Source01/middle.v:3:1: Compiling module "a".
+[WRN:CP3141] $Source01/middle.v:3:1: No time unit or time precision is specified for "a #(.size(8), .TP(logic [7:0]))".
+[INF:CP3001] $Source01/middle.v:18:1: Compiling module "top".
+[WRN:CP3141] $Source01/middle.v:18:1: No time unit or time precision is specified for "top".
+[NTE:EL4021] The design has more than one top-level module.
+[NTE:EL4020] $Source01/top.v:1:1: Top-level module "dff_nested".
+[NTE:EL4020] $Source01/middle.v:18:1: Top-level module "top".
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed

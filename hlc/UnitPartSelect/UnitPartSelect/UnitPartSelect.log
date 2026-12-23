@@ -5,13 +5,13 @@ Copyright (c) 2020 Apotell,
 http://www.apache.org/licenses/LICENSE-2.0
 VERSION: 1.84
 COMMAND: -wd ../../../tests/UnitPartSelect -fileunit -writepp -d ast -d db top.sv -mt 0 -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/UnitPartSelect/UnitPartSelect
-[INF:CM5022] Creating log file "$Output/hlc.log".
-[INF:CM5019] Separate compilation-unit mode is on.
-[INF:PP5223] Preprocessing source file "$Source01/top.sv".
-[INF:PP5223] Preprocessing source file "$Scratch/builtin.sv".
-[INF:PA5502] Parsing source file "$Source01/top.sv".
-[INF:PA5502] Parsing source file "$Scratch/builtin.sv".
-[INF:PA5519] Restored parser cache for $Scratch/builtin.sv.
+[INF:CM1050] Creating log file "$Output/hlc.log".
+[INF:CM1052] Each source file is compiled as a separate compilation unit.
+[INF:PP1200] Preprocessing source file "$Source01/top.sv".
+[INF:PP1200] Preprocessing source file "$Scratch/builtin.sv".
+[INF:PA1500] Parsing source file "$Source01/top.sv".
+[INF:PA1500] Parsing source file "$Scratch/builtin.sv".
+[INF:CM1062] Restored "$Scratch/builtin.sv" from the parser cache.
 AST_DEBUG_BEGIN
 Count: 527
 LIB: work
@@ -543,37 +543,37 @@ n<$Source01/top.sv> u<526> t<Top_level_rule> c<1> l<1:1> el<43:1>
                                       n<1> u<506> t<INTEGRAL_NUMBER> p<507> l<40:23> el<40:24>
         n<> u<522> t<ENDMODULE> p<523> l<41:1> el<41:10>
 AST_DEBUG_END
-[INF:CP5804] $Source01/top.sv:1:1: Compile module "toto".
-[WRN:PA5506] $Source01/top.sv:1:1: No timescale set for "toto".
-[INF:CP5804] $Source01/top.sv:21:1: Compile module "dut".
-[WRN:PA5506] $Source01/top.sv:21:1: No timescale set for "dut".
-[INF:CP5804] $Source01/top.sv:30:1: Compile module "dut_part_select".
-[NTE:CP5810] $Source01/top.sv:30:52: Implicit port type (wire) for "b".
-[ERR:CP5988] $Source01/top.sv:31:14: Illegal redeclaration of ANSI port "a" in the body,
-             $Source01/top.sv:30:36: port declared here.
-[ERR:CP5941] $Source01/top.sv:31:14: Duplicate a,
-             $Source01/top.sv:30:36: previous declaration.
-[ERR:CP5988] $Source01/top.sv:32:13: Illegal redeclaration of ANSI port "b" in the body,
-             $Source01/top.sv:30:52: port declared here.
-[WRN:PA5506] $Source01/top.sv:30:1: No timescale set for "dut_part_select".
-[INF:CP5804] $Source01/top.sv:38:1: Compile module "dut_no_decl".
-[NTE:CP5810] $Source01/top.sv:38:48: Implicit port type (wire) for "b".
-[WRN:PA5506] $Source01/top.sv:38:1: No timescale set for "dut_no_decl".
-[NTE:EL6905] Multiple top level modules in design.
-[NTE:EL6904] $Source01/top.sv:1:1: Top level module "toto".
-[NTE:EL6904] $Source01/top.sv:21:1: Top level module "dut".
-[NTE:EL6904] $Source01/top.sv:30:1: Top level module "dut_part_select".
-[NTE:EL6904] $Source01/top.sv:38:1: Top level module "dut_no_decl".
-[WRN:DV8514] $Source01/top.sv:7:20: Failed to bind "clk".
-[WRN:DV8514] $Source01/top.sv:11:9: Failed to bind "InterruptStatus".
-[WRN:DV8514] $Source01/top.sv:14:9: Failed to bind "ConnectionState".
-[WRN:DV8514] $Source01/top.sv:14:31: Failed to bind "ESTABLISHED".
-[ERR:CP5828] $Source01/top.sv:7:20: Undefined variable "clk".
-[ERR:CP5828] $Source01/top.sv:11:9: Undefined variable "InterruptStatus".
-[ERR:CP5828] $Source01/top.sv:14:9: Undefined variable "ConnectionState".
-[ERR:CP5828] $Source01/top.sv:14:31: Undefined variable "ESTABLISHED".
-[ERR:CP5941] $Source01/top.sv:32:13: Duplicate b,
-             $Source01/top.sv:30:52: previous declaration.
+[INF:CP3001] $Source01/top.sv:1:1: Compiling module "toto".
+[WRN:CP3141] $Source01/top.sv:1:1: No time unit or time precision is specified for "toto".
+[INF:CP3001] $Source01/top.sv:21:1: Compiling module "dut".
+[WRN:CP3141] $Source01/top.sv:21:1: No time unit or time precision is specified for "dut".
+[INF:CP3001] $Source01/top.sv:30:1: Compiling module "dut_part_select".
+[NTE:CP3180] $Source01/top.sv:30:52: Port "b" has no type and is an implicit wire.
+[ERR:CP3186] $Source01/top.sv:31:14: Port "a" is already declared in the module header,
+             $Source01/top.sv:30:36: port declaration.
+[ERR:CP3080] $Source01/top.sv:31:14: Duplicate declaration or default item: "a",
+             $Source01/top.sv:30:36: previous one.
+[ERR:CP3186] $Source01/top.sv:32:13: Port "b" is already declared in the module header,
+             $Source01/top.sv:30:52: port declaration.
+[WRN:CP3141] $Source01/top.sv:30:1: No time unit or time precision is specified for "dut_part_select".
+[INF:CP3001] $Source01/top.sv:38:1: Compiling module "dut_no_decl".
+[NTE:CP3180] $Source01/top.sv:38:48: Port "b" has no type and is an implicit wire.
+[WRN:CP3141] $Source01/top.sv:38:1: No time unit or time precision is specified for "dut_no_decl".
+[NTE:EL4021] The design has more than one top-level module.
+[NTE:EL4020] $Source01/top.sv:1:1: Top-level module "toto".
+[NTE:EL4020] $Source01/top.sv:21:1: Top-level module "dut".
+[NTE:EL4020] $Source01/top.sv:30:1: Top-level module "dut_part_select".
+[NTE:EL4020] $Source01/top.sv:38:1: Top-level module "dut_no_decl".
+[WRN:DV4830] $Source01/top.sv:7:20: Cannot resolve "clk".
+[WRN:DV4830] $Source01/top.sv:11:9: Cannot resolve "InterruptStatus".
+[WRN:DV4830] $Source01/top.sv:14:9: Cannot resolve "ConnectionState".
+[WRN:DV4830] $Source01/top.sv:14:31: Cannot resolve "ESTABLISHED".
+[ERR:CP3030] $Source01/top.sv:7:20: "clk" is not declared.
+[ERR:CP3030] $Source01/top.sv:11:9: "InterruptStatus" is not declared.
+[ERR:CP3030] $Source01/top.sv:14:9: "ConnectionState" is not declared.
+[ERR:CP3030] $Source01/top.sv:14:31: "ESTABLISHED" is not declared.
+[ERR:CP3080] $Source01/top.sv:32:13: Duplicate declaration or default item: "b",
+             $Source01/top.sv:30:52: previous one.
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed

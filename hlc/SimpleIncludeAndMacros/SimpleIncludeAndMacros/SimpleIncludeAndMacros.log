@@ -5,237 +5,237 @@ Copyright (c) 2020 Apotell,
 http://www.apache.org/licenses/LICENSE-2.0
 VERSION: 1.84
 COMMAND: -wd ../../../tests/SimpleIncludeAndMacros -d ast -d db top.v top_1.v top_2.v top_3.v top_4.v -d 0 +incdir+. +libext+.v -writepp -y blah +incdir+foo -v lib.v +define+N=8 -mt 0 -parse -d dbstats -d cache -writepp -nostdout -o ${HLC_DIR}/regression/SimpleIncludeAndMacros/SimpleIncludeAndMacros
-[INF:CM5022] Creating log file "$Output/hlc.log".
-[WRN:CM5007] Library path "$Source01/blah" does not exist.
-[INF:PP5223] Preprocessing source file "$Source01/top.v".
-[INF:PP5223] Preprocessing source file "$Source01/top_1.v".
-[INF:PP5223] Preprocessing source file "$Source01/top_2.v".
-[INF:PP5223] Preprocessing source file "$Source01/top_3.v".
-[INF:PP5223] Preprocessing source file "$Source01/top_4.v".
-[INF:PP5223] Preprocessing source file "$Scratch/builtin.sv".
-[INF:PP5223] Preprocessing source file "$Source01/lib.v".
-[SNT:PP5207] $Source01/top_1.v:13:17: Syntax error: missing SIMPLE_IDENTIFIER at '\n',
+[INF:CM1050] Creating log file "$Output/hlc.log".
+[WRN:CM1024] Library directory "$Source01/blah" does not exist.
+[INF:PP1200] Preprocessing source file "$Source01/top.v".
+[INF:PP1200] Preprocessing source file "$Source01/top_1.v".
+[INF:PP1200] Preprocessing source file "$Source01/top_2.v".
+[INF:PP1200] Preprocessing source file "$Source01/top_3.v".
+[INF:PP1200] Preprocessing source file "$Source01/top_4.v".
+[INF:PP1200] Preprocessing source file "$Scratch/builtin.sv".
+[INF:PP1200] Preprocessing source file "$Source01/lib.v".
+[SNT:PP1230] $Source01/top_1.v:13:17: Syntax error: missing SIMPLE_IDENTIFIER at '\n',
              `default_nettype 
                               ^-- $Source01/top_1.v:13:17:.
-[NTE:PP5206] $Source01/top.v:2:9: Multiply defined macro "N".
-[ERR:PP5210] $Source01/mode.vh:36: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[NTE:PP1240] $Source01/top.v:2:9: Macro "N" is redefined.
+[ERR:PP1253] $Source01/mode.vh:36: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top.v:8:1.
-[ERR:PP5210] $Source01/mode.vh:38: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:38: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top.v:8:1.
-[ERR:PP5208] $Source01/mode.vh:40: Too many arguments (3) for macro "D",
-             $Source01/mode.vh:25:9: macro definition takes 2,
+[ERR:PP1252] $Source01/mode.vh:40: Too many arguments (3) in the use of macro "D",
+             $Source01/mode.vh:25:9: the macro takes 2 argument(s),
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top.v:8:1.
-[NTE:PP5206] $Source01/mode.vh:42:9: Multiply defined macro "MACRO1",
+[NTE:PP1240] $Source01/mode.vh:42:9: Macro "MACRO1" is redefined,
              $Source01/fake.sv:214:9: previous definition,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top.v:8:1.
-[ERR:PP5210] $Source01/mode.vh:49: Macro instantiation omits argument 3 (c) for "MACRO1",
-             $Source01/mode.vh:42:9: No default value for argument 3 (c) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:49: Missing argument "3 (c)" in the use of macro "MACRO1",
+             $Source01/mode.vh:42:9: argument "3 (c)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top.v:8:1.
-[ERR:PP5211] $Source01/mode.vh:62:1: Macro instantiation omits parenthesis for "MACRO3",
-             $Source01/mode.vh:57:9: macro definition has arguments,
+[ERR:PP1251] $Source01/mode.vh:62:1: Macro "MACRO3" has arguments and must be used with parentheses,
+             $Source01/mode.vh:57:9: macro definition,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top.v:8:1.
-[NTE:PP5206] $Source01/top.v:10:9: Multiply defined macro "single",
+[NTE:PP1240] $Source01/top.v:10:9: Macro "single" is redefined,
              $Source01/fake.sv:212:9: previous definition.
-[WRN:PP5204] $Source01/top.v:15:8: Undefining an unknown macro "multipl".
-[ERR:PP5221] $Source01/top.v:22:1: Illegal directive in design element "`timescale",
-             $Source01/mode.vh:15:6: macro instance,
+[WRN:PP1244] $Source01/top.v:15:8: Cannot undefine macro "multipl", it is not defined.
+[ERR:PP1270] $Source01/top.v:22:1: Directive "`timescale" is not allowed inside a design element,
+             $Source01/mode.vh:15:6: macro used here,
              In expansion of macro "BLOB" at $Source01/top.v:22:1.
-[ERR:PP5221] $Source01/top.v:39:1: Illegal directive in design element "`resetall".
-[ERR:PP5216] $Source01/top.v:47: Recursive macro definition for "TOP",
-             $Source01/top.v:45:9: macro used in macro "TOP",
+[ERR:PP1270] $Source01/top.v:39:1: Directive "`resetall" is not allowed inside a design element.
+[ERR:PP1254] $Source01/top.v:47: Macro "TOP" expands to itself,
+             $Source01/top.v:45:9: used in the text of macro "TOP",
              In expansion of macro "BOTTOM" at $Source01/top.v:46:17,
              In expansion of macro "BOTTOM1" at $Source01/top.v:45:13,
              In expansion of macro "TOP" at $Source01/top.v:47:1.
-[NTE:PP5206] $Source01/top_1.v:2:9: Multiply defined macro "N",
+[NTE:PP1240] $Source01/top_1.v:2:9: Macro "N" is redefined,
              $Source01/top.v:2:9: previous definition.
-[ERR:PP5210] $Source01/mode.vh:36: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:36: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_1.v:8:1.
-[ERR:PP5210] $Source01/mode.vh:38: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:38: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_1.v:8:1.
-[ERR:PP5208] $Source01/mode.vh:40: Too many arguments (3) for macro "D",
-             $Source01/mode.vh:25:9: macro definition takes 2,
+[ERR:PP1252] $Source01/mode.vh:40: Too many arguments (3) in the use of macro "D",
+             $Source01/mode.vh:25:9: the macro takes 2 argument(s),
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_1.v:8:1.
-[ERR:PP5210] $Source01/mode.vh:49: Macro instantiation omits argument 3 (c) for "MACRO1",
-             $Source01/mode.vh:42:9: No default value for argument 3 (c) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:49: Missing argument "3 (c)" in the use of macro "MACRO1",
+             $Source01/mode.vh:42:9: argument "3 (c)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_1.v:8:1.
-[ERR:PP5211] $Source01/mode.vh:62:1: Macro instantiation omits parenthesis for "MACRO3",
-             $Source01/mode.vh:57:9: macro definition has arguments,
+[ERR:PP1251] $Source01/mode.vh:62:1: Macro "MACRO3" has arguments and must be used with parentheses,
+             $Source01/mode.vh:57:9: macro definition,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_1.v:8:1.
-[NTE:PP5206] $Source01/top_1.v:10:9: Multiply defined macro "single",
+[NTE:PP1240] $Source01/top_1.v:10:9: Macro "single" is redefined,
              $Source01/top.v:10:9: previous definition.
-[NTE:PP5206] $Source01/top_1.v:11:9: Multiply defined macro "multiple",
+[NTE:PP1240] $Source01/top_1.v:11:9: Macro "multiple" is redefined,
              $Source01/top.v:11:9: previous definition.
-[WRN:PP5204] $Source01/top_1.v:15:8: Undefining an unknown macro "multipl".
-[ERR:PP5221] $Source01/top_1.v:22:1: Illegal directive in design element "`timescale",
-             $Source01/mode.vh:15:6: macro instance,
+[WRN:PP1244] $Source01/top_1.v:15:8: Cannot undefine macro "multipl", it is not defined.
+[ERR:PP1270] $Source01/top_1.v:22:1: Directive "`timescale" is not allowed inside a design element,
+             $Source01/mode.vh:15:6: macro used here,
              In expansion of macro "BLOB" at $Source01/top_1.v:22:1.
-[WRN:PP5215] $Source01/top_1.v:41:9: Undefined macro argument "g".
-[WRN:PP5214] $Source01/top_1.v:41:9: Unused macro argument "f".
-[WRN:PP5215] $Source01/top_1.v:43:9: Undefined macro argument "k".
-[WRN:PP5215] $Source01/top_1.v:43:9: Undefined macro argument "z".
-[WRN:PP5214] $Source01/top_1.v:43:9: Unused macro argument "b".
-[NTE:PP5206] $Source01/top_2.v:2:9: Multiply defined macro "N",
+[WRN:PP1243] $Source01/top_1.v:41:9: "g" is not an argument of the macro.
+[WRN:PP1242] $Source01/top_1.v:41:9: Macro argument "f" is never used in the macro text.
+[WRN:PP1243] $Source01/top_1.v:43:9: "k" is not an argument of the macro.
+[WRN:PP1243] $Source01/top_1.v:43:9: "z" is not an argument of the macro.
+[WRN:PP1242] $Source01/top_1.v:43:9: Macro argument "b" is never used in the macro text.
+[NTE:PP1240] $Source01/top_2.v:2:9: Macro "N" is redefined,
              $Source01/top_1.v:2:9: previous definition.
-[ERR:PP5210] $Source01/mode.vh:36: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:36: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_2.v:8:1.
-[ERR:PP5210] $Source01/mode.vh:38: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:38: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_2.v:8:1.
-[ERR:PP5208] $Source01/mode.vh:40: Too many arguments (3) for macro "D",
-             $Source01/mode.vh:25:9: macro definition takes 2,
+[ERR:PP1252] $Source01/mode.vh:40: Too many arguments (3) in the use of macro "D",
+             $Source01/mode.vh:25:9: the macro takes 2 argument(s),
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_2.v:8:1.
-[ERR:PP5210] $Source01/mode.vh:49: Macro instantiation omits argument 3 (c) for "MACRO1",
-             $Source01/mode.vh:42:9: No default value for argument 3 (c) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:49: Missing argument "3 (c)" in the use of macro "MACRO1",
+             $Source01/mode.vh:42:9: argument "3 (c)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_2.v:8:1.
-[ERR:PP5211] $Source01/mode.vh:62:1: Macro instantiation omits parenthesis for "MACRO3",
-             $Source01/mode.vh:57:9: macro definition has arguments,
+[ERR:PP1251] $Source01/mode.vh:62:1: Macro "MACRO3" has arguments and must be used with parentheses,
+             $Source01/mode.vh:57:9: macro definition,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_2.v:8:1.
-[NTE:PP5206] $Source01/top_2.v:10:9: Multiply defined macro "single",
+[NTE:PP1240] $Source01/top_2.v:10:9: Macro "single" is redefined,
              $Source01/top_1.v:10:9: previous definition.
-[NTE:PP5206] $Source01/top_2.v:11:9: Multiply defined macro "multiple",
+[NTE:PP1240] $Source01/top_2.v:11:9: Macro "multiple" is redefined,
              $Source01/top_1.v:11:9: previous definition.
-[WRN:PP5204] $Source01/top_2.v:15:8: Undefining an unknown macro "multipl".
-[ERR:PP5221] $Source01/top_2.v:22:1: Illegal directive in design element "`timescale",
-             $Source01/mode.vh:15:6: macro instance,
+[WRN:PP1244] $Source01/top_2.v:15:8: Cannot undefine macro "multipl", it is not defined.
+[ERR:PP1270] $Source01/top_2.v:22:1: Directive "`timescale" is not allowed inside a design element,
+             $Source01/mode.vh:15:6: macro used here,
              In expansion of macro "BLOB" at $Source01/top_2.v:22:1.
-[ERR:PP5217] $Source01/top_2.v:45:36: Illegal unterminated string: >>");
-             <<.
-[WRN:PP5219] $Source01/top_2.v:47:15: Unknown escaped sequence '\p'.
-[NTE:PP5206] $Source01/top_3.v:2:9: Multiply defined macro "N",
+[ERR:PP1260] $Source01/top_2.v:45:36: String is not terminated: ");
+             .
+[WRN:PP1262] $Source01/top_2.v:47:15: Unknown escape sequence '\p' in a string.
+[NTE:PP1240] $Source01/top_3.v:2:9: Macro "N" is redefined,
              $Source01/top_2.v:2:9: previous definition.
-[NTE:PP5206] $Source01/top_3.v:4:9: Multiply defined macro "TOP",
+[NTE:PP1240] $Source01/top_3.v:4:9: Macro "TOP" is redefined,
              $Source01/top.v:45:9: previous definition.
-[ERR:PP5210] $Source01/mode.vh:36: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:36: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_3.v:11:1.
-[ERR:PP5210] $Source01/mode.vh:38: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:38: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_3.v:11:1.
-[ERR:PP5208] $Source01/mode.vh:40: Too many arguments (3) for macro "D",
-             $Source01/mode.vh:25:9: macro definition takes 2,
+[ERR:PP1252] $Source01/mode.vh:40: Too many arguments (3) in the use of macro "D",
+             $Source01/mode.vh:25:9: the macro takes 2 argument(s),
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_3.v:11:1.
-[ERR:PP5210] $Source01/mode.vh:49: Macro instantiation omits argument 3 (c) for "MACRO1",
-             $Source01/mode.vh:42:9: No default value for argument 3 (c) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:49: Missing argument "3 (c)" in the use of macro "MACRO1",
+             $Source01/mode.vh:42:9: argument "3 (c)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_3.v:11:1.
-[ERR:PP5211] $Source01/mode.vh:62:1: Macro instantiation omits parenthesis for "MACRO3",
-             $Source01/mode.vh:57:9: macro definition has arguments,
+[ERR:PP1251] $Source01/mode.vh:62:1: Macro "MACRO3" has arguments and must be used with parentheses,
+             $Source01/mode.vh:57:9: macro definition,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_3.v:11:1.
-[NTE:PP5206] $Source01/top_3.v:13:9: Multiply defined macro "single",
+[NTE:PP1240] $Source01/top_3.v:13:9: Macro "single" is redefined,
              $Source01/top_2.v:10:9: previous definition.
-[NTE:PP5206] $Source01/top_3.v:14:9: Multiply defined macro "multiple",
+[NTE:PP1240] $Source01/top_3.v:14:9: Macro "multiple" is redefined,
              $Source01/top_2.v:11:9: previous definition.
-[ERR:PP5203] $Source01/top_3.v:16: Unknown macro "defaut_nettype".
-[WRN:PP5204] $Source01/top_3.v:18:8: Undefining an unknown macro "multipl".
-[ERR:PP5221] $Source01/top_3.v:25:1: Illegal directive in design element "`timescale",
-             $Source01/mode.vh:15:6: macro instance,
+[ERR:PP1250] $Source01/top_3.v:16: Macro "defaut_nettype" is not defined.
+[WRN:PP1244] $Source01/top_3.v:18:8: Cannot undefine macro "multipl", it is not defined.
+[ERR:PP1270] $Source01/top_3.v:25:1: Directive "`timescale" is not allowed inside a design element,
+             $Source01/mode.vh:15:6: macro used here,
              In expansion of macro "BLOB" at $Source01/top_3.v:25:1.
-[ERR:PP5208] $Source01/top_3.v:35: Too many arguments (4) for macro "MACRO1",
-             $Source01/mode.vh:42:9: macro definition takes 3.
-[ERR:PP5210] $Source01/top_3.v:37: Macro instantiation omits argument 3 (c) for "MACRO1",
-             $Source01/mode.vh:42:9: No default value for argument 3 (c) in macro definition.
-[ERR:PP5210] $Source01/top_3.v:39: Macro instantiation omits argument 3 (c) for "MACRO1",
-             $Source01/mode.vh:42:9: No default value for argument 3 (c) in macro definition.
-[ERR:PP5211] $Source01/top_3.v:41:1: Macro instantiation omits parenthesis for "MACRO1",
-             $Source01/mode.vh:42:9: macro definition has arguments.
-[ERR:PP5210] $Source01/top_3.v:41: Macro instantiation omits argument 3 (c) for "MACRO1",
-             $Source01/mode.vh:42:9: No default value for argument 3 (c) in macro definition.
-[ERR:PP5208] $Source01/top_3.v:45: Too many arguments (3) for macro "macro_with_args",
-             $Source01/mode.vh:21:9: macro definition takes 2.
-[NTE:PP5206] $Source01/top_4.v:2:9: Multiply defined macro "N",
+[ERR:PP1252] $Source01/top_3.v:35: Too many arguments (4) in the use of macro "MACRO1",
+             $Source01/mode.vh:42:9: the macro takes 3 argument(s).
+[ERR:PP1253] $Source01/top_3.v:37: Missing argument "3 (c)" in the use of macro "MACRO1",
+             $Source01/mode.vh:42:9: argument "3 (c)" has no default value.
+[ERR:PP1253] $Source01/top_3.v:39: Missing argument "3 (c)" in the use of macro "MACRO1",
+             $Source01/mode.vh:42:9: argument "3 (c)" has no default value.
+[ERR:PP1251] $Source01/top_3.v:41:1: Macro "MACRO1" has arguments and must be used with parentheses,
+             $Source01/mode.vh:42:9: macro definition.
+[ERR:PP1253] $Source01/top_3.v:41: Missing argument "3 (c)" in the use of macro "MACRO1",
+             $Source01/mode.vh:42:9: argument "3 (c)" has no default value.
+[ERR:PP1252] $Source01/top_3.v:45: Too many arguments (3) in the use of macro "macro_with_args",
+             $Source01/mode.vh:21:9: the macro takes 2 argument(s).
+[NTE:PP1240] $Source01/top_4.v:2:9: Macro "N" is redefined,
              $Source01/top_3.v:2:9: previous definition.
-[ERR:PP5210] $Source01/mode.vh:36: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:36: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_4.v:8:1.
-[ERR:PP5210] $Source01/mode.vh:38: Macro instantiation omits argument 2 (y) for "D",
-             $Source01/mode.vh:25:9: No default value for argument 2 (y) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:38: Missing argument "2 (y)" in the use of macro "D",
+             $Source01/mode.vh:25:9: argument "2 (y)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_4.v:8:1.
-[ERR:PP5208] $Source01/mode.vh:40: Too many arguments (3) for macro "D",
-             $Source01/mode.vh:25:9: macro definition takes 2,
+[ERR:PP1252] $Source01/mode.vh:40: Too many arguments (3) in the use of macro "D",
+             $Source01/mode.vh:25:9: the macro takes 2 argument(s),
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_4.v:8:1.
-[ERR:PP5210] $Source01/mode.vh:49: Macro instantiation omits argument 3 (c) for "MACRO1",
-             $Source01/mode.vh:42:9: No default value for argument 3 (c) in macro definition,
+[ERR:PP1253] $Source01/mode.vh:49: Missing argument "3 (c)" in the use of macro "MACRO1",
+             $Source01/mode.vh:42:9: argument "3 (c)" has no default value,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_4.v:8:1.
-[ERR:PP5211] $Source01/mode.vh:62:1: Macro instantiation omits parenthesis for "MACRO3",
-             $Source01/mode.vh:57:9: macro definition has arguments,
+[ERR:PP1251] $Source01/mode.vh:62:1: Macro "MACRO3" has arguments and must be used with parentheses,
+             $Source01/mode.vh:57:9: macro definition,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top_4.v:8:1.
-[NTE:PP5206] $Source01/top_4.v:10:9: Multiply defined macro "single",
+[NTE:PP1240] $Source01/top_4.v:10:9: Macro "single" is redefined,
              $Source01/top_3.v:13:9: previous definition.
-[NTE:PP5206] $Source01/top_4.v:11:9: Multiply defined macro "multiple",
+[NTE:PP1240] $Source01/top_4.v:11:9: Macro "multiple" is redefined,
              $Source01/top_3.v:14:9: previous definition.
-[WRN:PP5204] $Source01/top_4.v:15:8: Undefining an unknown macro "multipl".
-[NTE:PP5206] $Source01/top_4.v:25:9: Multiply defined macro "append",
+[WRN:PP1244] $Source01/top_4.v:15:8: Cannot undefine macro "multipl", it is not defined.
+[NTE:PP1240] $Source01/top_4.v:25:9: Macro "append" is redefined,
              $Source01/top_1.v:41:9: previous definition.
-[ERR:PP5221] $Source01/top_4.v:34:1: Illegal directive in design element "`timescale",
-             $Source01/mode.vh:15:6: macro instance,
+[ERR:PP1270] $Source01/top_4.v:34:1: Directive "`timescale" is not allowed inside a design element,
+             $Source01/mode.vh:15:6: macro used here,
              In expansion of macro "BLOB" at $Source01/top_4.v:34:1.
-[INF:PA5502] Parsing source file "$Source01/top.v".
-[INF:PA5502] Parsing source file "$Source01/top_1.v".
-[INF:PA5502] Parsing source file "$Source01/top_2.v".
-[INF:PA5502] Parsing source file "$Source01/top_3.v".
-[INF:PA5502] Parsing source file "$Source01/top_4.v".
-[INF:PA5502] Parsing source file "$Scratch/builtin.sv".
-[INF:PA5502] Parsing source file "$Source01/lib.v".
-[SNT:PA5508] $Source01/mode.vh:26: Syntax error: mismatched input 'initial' expecting <EOF>,
+[INF:PA1500] Parsing source file "$Source01/top.v".
+[INF:PA1500] Parsing source file "$Source01/top_1.v".
+[INF:PA1500] Parsing source file "$Source01/top_2.v".
+[INF:PA1500] Parsing source file "$Source01/top_3.v".
+[INF:PA1500] Parsing source file "$Source01/top_4.v".
+[INF:PA1500] Parsing source file "$Scratch/builtin.sv".
+[INF:PA1500] Parsing source file "$Source01/lib.v".
+[SNT:PA1510] $Source01/mode.vh:26: Syntax error: mismatched input 'initial' expecting <EOF>,
              initial $display("start", "msg1" , "msg2", "end");
              ^-- $Source01/mode.vh:26:0:,
              In expansion of macro "D" at $Source01/mode.vh:26:1,
              In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
              In expansion of macro "INCLUSION_FILES" at $Source01/top.v:8:1.
-[SNT:PA5508] $Source01/mode.vh:26: Syntax error: mismatched input 'initial' expecting <EOF>,
-             initial $display("start", "msg1" , "msg2", "end");
-             ^-- $Source01/mode.vh:26:0:,
-             In expansion of macro "D" at $Source01/mode.vh:26:1,
-             In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
-             In expansion of macro "INCLUSION_FILES" at $Source01/top_1.v:8:1.
-[SNT:PA5508] $Source01/mode.vh:26: Syntax error: mismatched input 'initial' expecting <EOF>,
-             initial $display("start", "msg1" , "msg2", "end");
-             ^-- $Source01/mode.vh:26:0:,
-             In expansion of macro "D" at $Source01/mode.vh:26:1,
-             In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
-             In expansion of macro "INCLUSION_FILES" at $Source01/top_4.v:8:1.
-[INF:PA5519] Restored parser cache for $Scratch/builtin.sv.
-[SNT:PA5508] $Source01/mode.vh:26: Syntax error: mismatched input 'initial' expecting <EOF>,
-             initial $display("start", "msg1" , "msg2", "end");
-             ^-- $Source01/mode.vh:26:0:,
-             In expansion of macro "D" at $Source01/mode.vh:26:1,
-             In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
-             In expansion of macro "INCLUSION_FILES" at $Source01/top_2.v:8:1.
-[SNT:PA5508] $Source01/top_3.v:5: Syntax error: mismatched input '1' expecting <EOF>,
+[SNT:PA1510] $Source01/top_3.v:5: Syntax error: mismatched input '1' expecting <EOF>,
              1 + 1 + 42 + 100 + c
              ^-- $Source01/top_3.v:5:0:,
              In expansion of macro "TOP" at $Source01/top_3.v:4:18,
              In expansion of macro "TOP" at $Source01/top_3.v:5:1.
+[SNT:PA1510] $Source01/mode.vh:26: Syntax error: mismatched input 'initial' expecting <EOF>,
+             initial $display("start", "msg1" , "msg2", "end");
+             ^-- $Source01/mode.vh:26:0:,
+             In expansion of macro "D" at $Source01/mode.vh:26:1,
+             In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
+             In expansion of macro "INCLUSION_FILES" at $Source01/top_4.v:8:1.
+[INF:CM1062] Restored "$Scratch/builtin.sv" from the parser cache.
+[SNT:PA1510] $Source01/mode.vh:26: Syntax error: mismatched input 'initial' expecting <EOF>,
+             initial $display("start", "msg1" , "msg2", "end");
+             ^-- $Source01/mode.vh:26:0:,
+             In expansion of macro "D" at $Source01/mode.vh:26:1,
+             In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
+             In expansion of macro "INCLUSION_FILES" at $Source01/top_1.v:8:1.
+[SNT:PA1510] $Source01/mode.vh:26: Syntax error: mismatched input 'initial' expecting <EOF>,
+             initial $display("start", "msg1" , "msg2", "end");
+             ^-- $Source01/mode.vh:26:0:,
+             In expansion of macro "D" at $Source01/mode.vh:26:1,
+             In file included from the body of macro "INCLUSION_FILES" defined at $Source01/fake.sv:205,
+             In expansion of macro "INCLUSION_FILES" at $Source01/top_2.v:8:1.
 AST_DEBUG_BEGIN
 Count: 467
 LIB: work
@@ -944,29 +944,29 @@ n<$Source01/top_4.v> u<38> t<Top_level_rule> c<1> f<1> l<25:16> el<56:10>
   n</* \n  comment\n  */> u<36> t<BLOCK_COMMENT> p<38> s<37> f<1> l<25:16> el<69:1>
   n<// top> u<37> t<LINE_COMMENT> p<38> l<56:11> el<56:17>
 AST_DEBUG_END
-[INF:CP5804] $Source01/lib.v:2:1: Compile module "FAKELIB_NAND2".
-[NTE:CP5810] $Source01/lib.v:2:29: Implicit port type (wire) for "OUT".
-[INF:CP5804] $Source01/lib.v:5:1: Compile module "FAKELIB_NAND4".
-[NTE:CP5810] $Source01/lib.v:5:29: Implicit port type (wire) for "OUT".
-[INF:CP5804] $Source01/lib.v:8:1: Compile module "FAKELIB_NOR2".
-[NTE:CP5810] $Source01/lib.v:8:28: Implicit port type (wire) for "OUT".
-[INF:CP5804] $Source01/lib.v:11:1: Compile module "FAKELIB_INV".
-[NTE:CP5810] $Source01/lib.v:11:27: Implicit port type (wire) for "OUT".
-[INF:CP5804] $Source01/lib.v:14:1: Compile module "FAKELIB_BUF".
-[NTE:CP5810] $Source01/lib.v:14:27: Implicit port type (wire) for "OUT".
-[INF:CP5804] $Source01/lib.v:17:1: Compile module "FAKELIB_BUF_BIGLOAD".
-[NTE:CP5810] $Source01/lib.v:17:35: Implicit port type (wire) for "OUT".
-[INF:CP5804] $Source01/lib.v:20:1: Compile module "FAKELIB_DFF".
-[INF:CP5806] $Source01/lib.v:25:11: Compile udp "FAKELIB_DFF_PRIMITIVE".
-[NTE:EL6905] Multiple top level modules in design.
-[NTE:EL6904] $Source01/lib.v:2:1: Top level module "FAKELIB_NAND2".
-[NTE:EL6904] $Source01/lib.v:5:1: Top level module "FAKELIB_NAND4".
-[NTE:EL6904] $Source01/lib.v:8:1: Top level module "FAKELIB_NOR2".
-[NTE:EL6904] $Source01/lib.v:11:1: Top level module "FAKELIB_INV".
-[NTE:EL6904] $Source01/lib.v:14:1: Top level module "FAKELIB_BUF".
-[NTE:EL6904] $Source01/lib.v:17:1: Top level module "FAKELIB_BUF_BIGLOAD".
-[NTE:EL6904] $Source01/lib.v:20:1: Top level module "FAKELIB_DFF".
-[ERR:CP5853] $Source01/lib.v:21:29: Illegal primitive terminal connection: Q.
+[INF:CP3001] $Source01/lib.v:2:1: Compiling module "FAKELIB_NAND2".
+[NTE:CP3180] $Source01/lib.v:2:29: Port "OUT" has no type and is an implicit wire.
+[INF:CP3001] $Source01/lib.v:5:1: Compiling module "FAKELIB_NAND4".
+[NTE:CP3180] $Source01/lib.v:5:29: Port "OUT" has no type and is an implicit wire.
+[INF:CP3001] $Source01/lib.v:8:1: Compiling module "FAKELIB_NOR2".
+[NTE:CP3180] $Source01/lib.v:8:28: Port "OUT" has no type and is an implicit wire.
+[INF:CP3001] $Source01/lib.v:11:1: Compiling module "FAKELIB_INV".
+[NTE:CP3180] $Source01/lib.v:11:27: Port "OUT" has no type and is an implicit wire.
+[INF:CP3001] $Source01/lib.v:14:1: Compiling module "FAKELIB_BUF".
+[NTE:CP3180] $Source01/lib.v:14:27: Port "OUT" has no type and is an implicit wire.
+[INF:CP3001] $Source01/lib.v:17:1: Compiling module "FAKELIB_BUF_BIGLOAD".
+[NTE:CP3180] $Source01/lib.v:17:35: Port "OUT" has no type and is an implicit wire.
+[INF:CP3001] $Source01/lib.v:20:1: Compiling module "FAKELIB_DFF".
+[INF:CP3005] $Source01/lib.v:25:11: Compiling primitive "FAKELIB_DFF_PRIMITIVE".
+[NTE:EL4021] The design has more than one top-level module.
+[NTE:EL4020] $Source01/lib.v:2:1: Top-level module "FAKELIB_NAND2".
+[NTE:EL4020] $Source01/lib.v:5:1: Top-level module "FAKELIB_NAND4".
+[NTE:EL4020] $Source01/lib.v:8:1: Top-level module "FAKELIB_NOR2".
+[NTE:EL4020] $Source01/lib.v:11:1: Top-level module "FAKELIB_INV".
+[NTE:EL4020] $Source01/lib.v:14:1: Top-level module "FAKELIB_BUF".
+[NTE:EL4020] $Source01/lib.v:17:1: Top-level module "FAKELIB_BUF_BIGLOAD".
+[NTE:EL4020] $Source01/lib.v:20:1: Top-level module "FAKELIB_DFF".
+[ERR:CP3213] $Source01/lib.v:21:29: Invalid connection to a primitive terminal: "Q".
 ====== HLDB =======
 Design name:unnamed:
   vpiName: unnamed
