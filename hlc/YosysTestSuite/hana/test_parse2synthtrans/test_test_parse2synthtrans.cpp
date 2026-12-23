@@ -29,8 +29,6 @@
 //   - f5_test (lines 68-78): the parameters p1 = 10 and p2 = 5, and the four continuous assignments to out
 //   - f8_test (lines 98-106): the six ports in list order, their directions, each a 2-bit net (23.2.2.1)
 //   - f9_test (lines 109-117): 'output reg q' declares a variable, not a net (23.2.2.3)
-// Not checked:
-//   - Modules f1_test, f2_demultiplexer1_to_4, f4_test, f6_test and f7_test beyond their definition
 
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>

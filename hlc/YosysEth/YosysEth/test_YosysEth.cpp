@@ -26,8 +26,6 @@
 //   - So udp_complete_64 is defined nowhere, and 'udp_complete_64 #(...) top (...);' (line 170) is an error
 //     (23.3.2): UnsupportedTypespec, at udp_complete_64
 //   - udp_complete_64_top is a top-level module (23.3.1) and its instance top names udp_complete_64
-// Not checked:
-//   - The parameters and ports of the wrapper
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

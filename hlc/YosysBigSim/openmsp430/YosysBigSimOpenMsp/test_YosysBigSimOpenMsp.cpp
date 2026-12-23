@@ -28,8 +28,6 @@
 //   - The fifteen modules of the files compiled are defined
 //   - 'openMSP430 UUT (...);' (sim/bench.v line 60) is an instance of the core
 //   - The core instantiates its units: clock module, frontend, execution unit, memory backbone, SFR
-// Not checked:
-//   - The rest of the core, beyond its module definitions
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

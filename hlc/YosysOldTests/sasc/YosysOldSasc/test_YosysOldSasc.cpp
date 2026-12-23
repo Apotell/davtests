@@ -26,8 +26,6 @@
 //     73)
 //   - The modules sasc_brg, sasc_fifo4 and sasc_top are defined
 //   - sasc_top instantiates sasc_fifo4 twice, as tx_fifo and rx_fifo
-// Not checked:
-//   - The netlist of cache/synth.v beyond its module definitions
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

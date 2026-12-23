@@ -29,8 +29,6 @@
 //   - sim/bench.v: A23_BIT_PORTS is not defined, so the `else branch instantiates the core by position (lines
 //     156-171): 'a23_core UUT (clk, i_irq, ...);' -- fourteen connections, to reg and wire declarations (23.3.2.1)
 //   - testbench is instantiated nowhere, so it is a top-level module; a23_core is not (23.3.1)
-// Not checked:
-//   - The rest of the core, beyond its module definitions
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

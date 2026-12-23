@@ -30,8 +30,6 @@
 //   - 'top UUT (clk, reset, btn1, btn2, hsync, vsync, rgb);' (sim/bench.v lines 16-24): seven connections by
 //     position, to reg and wire declarations (23.3.2.1)
 //   - The instances of top (rtl/top.v lines 35-53) and its local parameters new, play, over (6.20.4)
-// Not checked:
-//   - The rest of the game logic
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

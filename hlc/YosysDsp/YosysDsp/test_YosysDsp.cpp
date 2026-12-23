@@ -29,8 +29,6 @@
 //   - smplfir.v: 'o_val <= i_val + delayed;' (line 63) assigns o_val, declared 'output wire', and a procedural
 //     assignment shall not assign a net (10.4): IllegalWireLhs, at o_val
 //   - The nineteen modules are defined, and o_val of smplfir is a 16-bit net
-// Not checked:
-//   - The filters themselves, beyond the module definitions
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

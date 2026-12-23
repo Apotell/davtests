@@ -25,8 +25,6 @@
 //   - The 11 connections by name of u_dut, each to the variable of the same name (23.3.2.2)
 //   - The ports named by escaped identifiers are named without the backslash and the terminating white space
 //     (5.6.1), e.g. interfaceInstanceAtTop.setting
-// Not checked:
-//   - The ports of TopModule, which is defined in a separate file of the test suite, not compiled here
 //
 // Source under test (line numbers match the .v file):
 //    1  `timescale 1ns/10ps

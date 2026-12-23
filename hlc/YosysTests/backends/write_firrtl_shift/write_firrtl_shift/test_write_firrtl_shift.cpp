@@ -33,9 +33,6 @@
 //     and HLC warns: SignedUnsignedPortConn, at out and carryout
 //   - common.v: the checker modules assert_equal, assert_dff, assert_tri, assert_Z, assert_comb take inputs and
 //     hold one always procedure
-// Not checked:
-//   - The contents of top: its definitions differ, and which one applies is not defined once it is defined more
-//     than once
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

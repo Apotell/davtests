@@ -22,9 +22,9 @@
 //   - 'module top();' declares an empty list of ports, so the port declarations of a, b, y name no port of the
 //     list, which is an error (23.2.2.1): CompPortDeclarationNotInPortList, at each name
 //   - The continuous assignment of line 4 and its operation (vpiBitAndOp)
-// Not checked:
-//   - The names of the continuous assignment reported as undefined: HLC drops a port declaration that names no
-//     port, so that follows from the errors above
+//   - The declarations being rejected, the operands read at line 4 are declared nowhere; an implicit net is
+//     declared only for the target of a continuous assignment, not for a name it reads (6.10):
+//     CompUndefinedVariable, at each operand
 //
 // Source under test (line numbers match the .v file):
 //    1  module top();
@@ -63,6 +63,15 @@ TEST_F(YosysMapAndVTest, ReportsCompPortDeclarationNotInPortList) {
       << "23.2.2.1: b (line 2) is not in the list of ports of top";
   EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("y"), 3, 12), nullptr)
       << "23.2.2.1: y (line 3) is not in the list of ports of top";
+}
+
+// 6.10: line 4, 'assign y = a&b;' -- the operands are declared nowhere, since their port declarations are rejected,
+// and only the target of a continuous assignment is declared implicitly.
+TEST_F(YosysMapAndVTest, ReportsCompUndefinedVariable) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("a"), 4, 16), nullptr)
+      << "6.10: a, read at line 4, is not declared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("b"), 4, 18), nullptr)
+      << "6.10: b, read at line 4, is not declared";
 }
 
 // 10.3.2, 11.4: line 4, 'assign y = a&b;'

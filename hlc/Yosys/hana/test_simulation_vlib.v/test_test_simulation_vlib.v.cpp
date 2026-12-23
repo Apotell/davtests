@@ -24,8 +24,6 @@
 //   - synth_DIV (line 11): its type names DIV1, and its four named connections bind to the nets of f1_test
 //   - synth_AND (line 38): '.in({synth_net_0, synth_net_1})' connects a concatenation of two nets (11.4.12)
 //   - f2_test (lines 38-63): each instance names its cell
-// Not checked:
-//   - The ports of the cells, which are defined in a separate file of the test suite, not compiled here
 //
 // Source under test (line numbers match the .v file):
 //    1  // test_simulation_mod_1_xx.v

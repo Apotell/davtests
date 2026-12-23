@@ -22,9 +22,9 @@
 //   - 23.2.2.2: lines 2 and 4, 'reg [3:0] foo = 0;' and 'reg [3:0] asdf = 4'b1xxx;' -- a port declared in an ANSI
 //     list of ports shall not be declared again: CompIllegalPortRedeclaration and CompDuplicateDeclaration
 //   - 6.8: line 3, last_bar is a 4-bit variable initialized to 0
-// Not checked:
 //   - 16.14.6: line 20, the assertion has no clocking event and there is no default clocking --
-//     CompNoInferredClock is not reported (skipped)
+//     CompNoInferredClock (skipped: not reported by HLC)
+//   - 9.2.2.2, 10.4.2: lines 6-18, five always procedures, each holding one assignment to a port or variable
 //
 // Source under test (line numbers match the .v file):
 //    1  module test(input clk, input [3:0] bar, output [3:0] foo, asdf);
@@ -54,9 +54,13 @@
 
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
+#include <hldb/always.h>
+#include <hldb/assignment.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/event_control.h>
 #include <hldb/module.h>
+#include <hldb/process_stmt.h>
 #include <hldb/typespec.h>
 #include <hldb/variable.h>
 
@@ -116,6 +120,42 @@ TEST_F(YosysTestSuiteInitvalTest, LastBarHasAnInitializer) {
   const hldb::Constant *const init = variable->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "6.8: last_bar has no initializer";
   EXPECT_EQ(init->getDecompile(), std::string_view("0")) << "6.8: last_bar is initialized to 0";
+}
+
+// 9.2.2, 10.4: lines 6-18, five always procedures: nonblocking assignments to foo[1:0], foo[3:2],
+// last_bar and asdf[3], and the blocking 'asdf[2:0] = 3'b111;'
+TEST_F(YosysTestSuiteInitvalTest, AlwaysProcedures) {
+  const hldb::Module *const module = getTop();
+  ASSERT_NE(module, nullptr) << "23.2: module 'test' not found";
+  ASSERT_NE(module->getProcesses(), nullptr) << "9.2.2: the module has no procedure";
+  EXPECT_EQ(module->getProcesses()->size(), 5u) << "9.2.2: the always procedures of the module";
+  struct Expected {
+    uint32_t m_line;
+    bool m_blocking;
+    hldb::AnyType m_lhs;
+  };
+  const Expected expected[] = {
+      {6, false, hldb::AnyType::PartSelect}, {9, false, hldb::AnyType::PartSelect}, {12, false, hldb::AnyType::RefObj},
+      {15, false, hldb::AnyType::BitSelect}, {17, true, hldb::AnyType::PartSelect},
+  };
+  for (const Expected &e : expected) {
+    const hldb::Always *always = nullptr;
+    for (const hldb::Process *const process : *module->getProcesses()) {
+      if ((process->getStartLine() == e.m_line) && (process->getAnyType() == hldb::AnyType::Always)) {
+        always = static_cast<const hldb::Always *>(process);
+      }
+    }
+    ASSERT_NE(always, nullptr) << "9.2.2: no always procedure at line " << e.m_line;
+    const hldb::EventControl *const control = always->getStmt<hldb::EventControl>();
+    ASSERT_NE(control, nullptr) << "9.4.2: the procedure at line " << e.m_line << " starts with an event control";
+    const hldb::Assignment *const assignment = control->getStmt<hldb::Assignment>();
+    ASSERT_NE(assignment, nullptr) << "10.4: the procedure at line " << e.m_line << " holds one assignment";
+    EXPECT_EQ(assignment->getBlocking(), e.m_blocking)
+        << "10.4: '=' is a blocking, '<=' a nonblocking assignment, line " << e.m_line + 1;
+    ASSERT_NE(assignment->getLhs(), nullptr) << "10.4: the assignment at line " << e.m_line + 1 << " has no target";
+    EXPECT_EQ(assignment->getLhs()->getAnyType(), e.m_lhs)
+        << "11.5: the target of the assignment at line " << e.m_line + 1;
+  }
 }
 
 }  // namespace hlc

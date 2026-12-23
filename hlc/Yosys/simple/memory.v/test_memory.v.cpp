@@ -25,8 +25,6 @@
 //     CompDuplicateDeclaration, at rst
 //   - The fifteen modules memtest00 to memtest13 are defined
 //   - 'reg [7:0] test [0:7];' (line 142) is an unpacked array [0:7] of 8-bit elements (7.4.2)
-// Not checked:
-//   - The other memories and the procedures that read and write them
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

@@ -29,8 +29,6 @@
 //   - 6.5, 6.9.1: A and B are nets, P, Ar and Br variables, with the widths their parameters give
 //   - 5.12: (* top *) belongs to each multiplier, (* keep *) to the declaration it precedes
 //   - 27.5: the generate region holds three generate ifs, on AREG, BREG and PREG
-// Not checked:
-//   - The module __test: which of its two definitions applies is not defined once it is defined twice
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

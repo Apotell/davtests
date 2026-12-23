@@ -37,8 +37,6 @@
 //   - design03.v: 'chr_dout = mmc5_chr_dout;' (line 7314) refers to the net mmc5_chr_dout declared at line 7198
 //     (skipped: HLC leaves the reference unbound)
 //   - A few of the modules of the three files are defined
-// Not checked:
-//   - The designs themselves, beyond the checks above
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

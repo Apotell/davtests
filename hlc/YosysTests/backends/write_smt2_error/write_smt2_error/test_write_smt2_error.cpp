@@ -28,9 +28,6 @@
 //     'module top' -- both are also defined in top.v: CompMultiplyDefinedDesignUnit
 //   - common.v: the checker modules assert_equal, assert_dff, assert_tri, assert_Z, assert_comb take inputs and
 //     hold one always procedure
-// Not checked:
-//   - The contents of tristate and top: their definitions differ, and which one applies is not defined once a
-//     module is defined more than once
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

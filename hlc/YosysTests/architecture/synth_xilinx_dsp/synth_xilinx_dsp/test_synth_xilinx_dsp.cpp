@@ -36,24 +36,28 @@
 //   - 23.2.2: the ports of sfir_even_symmetric_systolic_element in list order
 //   - 23.3.2.1: shifter_inst0 connects sfir_shifter by position
 //   - 5.12: the attributes of sfir_shifter and of its variable tmp
-// Not checked:
-//   - The module __test: which of its definitions applies is not defined once it is defined more than once
-//   - The generate for loop of ug901b (lines 30-51)
+//   - 27.4: the generate for loop of ug901b (lines 30-51): the genvar I, its initialization, condition and
+//     iteration, and its body, a generate if on I==0
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
+#include <hldb/assignment.h>
 #include <hldb/attribute.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/gen_block.h>
+#include <hldb/gen_for.h>
 #include <hldb/gen_if_else.h>
 #include <hldb/gen_region.h>
+#include <hldb/gen_var.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
+#include <hldb/operation.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
 #include <hldb/ref_instance.h>
@@ -429,6 +433,58 @@ TEST_F(YosysTestsSynthXilinxDspTest, ShifterAttributes) {
     EXPECT_NE(hldb::findByName<hldb::Attribute>("srl_style", object->getAttributes()), nullptr)
         << "5.12: (* srl_style *) is attached to tmp";
   }
+}
+
+// 27.4: ug901b.v lines 30-51, 'genvar I; for (I=0; I<nbtap; I=I+1) if (I==0) ... fte_inst0 ... else ... fte_inst'
+TEST_F(YosysTestsSynthXilinxDspTest, Ug901bGenerateFor) {
+  const hldb::Module *const module = getModule("ug901b");
+  ASSERT_NE(module, nullptr) << "23.2: module 'ug901b' not found";
+  ASSERT_NE(module->getGenStmts(), nullptr) << "27.3: ug901b has no generate region";
+  ASSERT_EQ(module->getGenStmts()->size(), 1u) << "27.3: one generate region, lines 30-51";
+  const hldb::GenRegion *const region = any_cast<hldb::GenRegion>(module->getGenStmts()->at(0));
+  ASSERT_NE(region, nullptr) << "27.3: 'generate ... endgenerate'";
+  // 27.3: a generate region is not a scope, so 'genvar I;' is declared in ug901b.
+  const hldb::GenVar *const genvar = hldb::findByName<hldb::GenVar>("I", module->getGenVars());
+  ASSERT_NE(genvar, nullptr) << "27.4: line 31, 'genvar I;' declares the genvar I in ug901b";
+  ASSERT_NE(region->getStmts(), nullptr) << "27.3: the generate region is empty";
+  const hldb::GenFor *loop = nullptr;
+  for (const hldb::Any *const stmt : *region->getStmts()) {
+    if (stmt->getAnyType() == hldb::AnyType::GenFor) loop = static_cast<const hldb::GenFor *>(stmt);
+  }
+  ASSERT_NE(loop, nullptr) << "27.4: line 32, the loop generate construct";
+  ASSERT_NE(loop->getForInitStmts(), nullptr) << "27.4: 'I=0'";
+  ASSERT_EQ(loop->getForInitStmts()->size(), 1u) << "27.4: one initialization, 'I=0'";
+  const hldb::Assignment *const init = any_cast<hldb::Assignment>(loop->getForInitStmts()->at(0));
+  ASSERT_NE(init, nullptr) << "27.4: the initialization 'I=0' is an assignment";
+  EXPECT_EQ(hldb::getActual<hldb::GenVar>(init->getLhs()), genvar) << "27.4: the initialization assigns I";
+  const hldb::Operation *const condition = loop->getCondition<hldb::Operation>();
+  ASSERT_NE(condition, nullptr) << "27.4: the condition 'I<nbtap'";
+  EXPECT_EQ(condition->getOpType(), vpiLtOp) << "11.4.4: '<'";
+  ASSERT_NE(condition->getOperands(), nullptr);
+  ASSERT_EQ(condition->getOperands()->size(), 2u) << "11.4.4: '<' has two operands";
+  EXPECT_EQ(hldb::getActual<hldb::GenVar>(condition->getOperands()->at(0)), genvar) << "27.4: 'I' in 'I<nbtap'";
+  EXPECT_NE(hldb::getActual<hldb::Parameter>(condition->getOperands()->at(1)), nullptr)
+      << "6.20.2: 'nbtap' in 'I<nbtap' is the parameter of ug901b";
+  ASSERT_NE(loop->getForIncStmts(), nullptr) << "27.4: 'I=I+1'";
+  ASSERT_EQ(loop->getForIncStmts()->size(), 1u) << "27.4: one iteration assignment, 'I=I+1'";
+  const hldb::Assignment *const inc = any_cast<hldb::Assignment>(loop->getForIncStmts()->at(0));
+  ASSERT_NE(inc, nullptr) << "27.4: the iteration 'I=I+1' is an assignment";
+  EXPECT_EQ(hldb::getActual<hldb::GenVar>(inc->getLhs()), genvar) << "27.4: the iteration assigns I";
+  const hldb::Operation *const sum = inc->getRhs<hldb::Operation>();
+  ASSERT_NE(sum, nullptr) << "27.4: the value 'I+1'";
+  EXPECT_EQ(sum->getOpType(), vpiAddOp) << "11.4.3: '+'";
+  // 27.4: the body of a loop generate construct is a generate block, here unnamed (27.6).
+  const hldb::GenBlock *const body = loop->getStmt<hldb::GenBlock>();
+  ASSERT_NE(body, nullptr) << "27.4: lines 33-50, the body of the loop is a generate block";
+  ASSERT_NE(body->getGenStmts(), nullptr) << "27.5: lines 33-50, the body holds a generate if";
+  ASSERT_EQ(body->getGenStmts()->size(), 1u) << "27.5: the body holds one generate if";
+  const hldb::GenIfElse *const choice = any_cast<hldb::GenIfElse>(body->getGenStmts()->at(0));
+  ASSERT_NE(choice, nullptr) << "27.5: line 33, 'if (I==0) ... else ...'";
+  const hldb::Operation *const test = choice->getCondition<hldb::Operation>();
+  ASSERT_NE(test, nullptr) << "27.5: the condition 'I==0'";
+  EXPECT_EQ(test->getOpType(), vpiEqOp) << "11.4.5: '=='";
+  EXPECT_NE(choice->getStmt(), nullptr) << "27.5: lines 34-41, the instance fte_inst0";
+  EXPECT_NE(choice->getElseStmt(), nullptr) << "27.5: lines 43-50, the instance fte_inst";
 }
 
 }  // namespace hlc

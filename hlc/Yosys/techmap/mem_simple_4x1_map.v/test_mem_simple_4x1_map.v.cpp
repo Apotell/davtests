@@ -25,9 +25,9 @@
 //   - The modules \$mem and \$__mem_4x1_generator are defined, named without the backslash (5.6.1)
 //   - $mem is instantiated nowhere, so it is a top-level module; the generator is instantiated in $mem (23.3.1)
 //   - The parameters and ports of both modules; RD_DATA is declared 'output reg', a variable (23.2.2.3)
-// Not checked:
-//   - The self-instantiation of the generator, which is legal under a generate condition (27.5): it needs
-//     elaboration
+//   - Lines 107-150, the generate if on ABITS > 4: its begin-end branch instantiates the generator itself as
+//     part_low and, under the nested generate if on SIZE, as part_high; the generate conditions end the recursion
+//     (27.5)
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -35,9 +35,15 @@
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/gen_block.h>
+#include <hldb/gen_if_else.h>
+#include <hldb/gen_region.h>
 #include <hldb/module.h>
+#include <hldb/module_typespec.h>
+#include <hldb/operation.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
+#include <hldb/ref_instance.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -169,6 +175,42 @@ TEST_F(YosysMemSimple4x1MapVTest, PortsOfTheGenerator) {
     EXPECT_EQ(port->getName(), expected[i].m_name) << "23.2.2: port " << i << " in the list of ports";
     EXPECT_EQ(port->getDirection(), expected[i].m_direction) << "23.2.2: the direction of " << expected[i].m_name;
   }
+}
+
+// 27.5, 23.3.2: lines 107-150 -- under 'if (ABITS > 4) begin', the generator instantiates itself as part_low
+// (lines 125-135), and as part_high (lines 111-121) under the nested 'if (SIZE > 2**(ABITS-1))'
+TEST_F(YosysMemSimple4x1MapVTest, GeneratorInstantiatesItselfUnderAGenerateIf) {
+  const hldb::Module *const module = getModule("$__mem_4x1_generator");
+  ASSERT_NE(module, nullptr) << "23.2: module '$__mem_4x1_generator' not found";
+  ASSERT_NE(module->getGenStmts(), nullptr) << "27.3: the generator has no generate region";
+  ASSERT_EQ(module->getGenStmts()->size(), 1u) << "27.3: one generate region, lines 107-150";
+  const hldb::GenRegion *const region = any_cast<hldb::GenRegion>(module->getGenStmts()->at(0));
+  ASSERT_NE(region, nullptr) << "27.3: 'generate ... endgenerate'";
+  ASSERT_NE(region->getStmts(), nullptr) << "27.3: the generate region is empty";
+  ASSERT_EQ(region->getStmts()->size(), 1u) << "27.5: the region holds one generate if";
+  const hldb::GenIfElse *const outer = any_cast<hldb::GenIfElse>(region->getStmts()->at(0));
+  ASSERT_NE(outer, nullptr) << "27.5: line 108, 'if (ABITS > 4) ... else ...'";
+  const hldb::Operation *const condition = outer->getCondition<hldb::Operation>();
+  ASSERT_NE(condition, nullptr) << "27.5: the condition 'ABITS > 4'";
+  EXPECT_EQ(condition->getOpType(), vpiGtOp) << "11.4.4: '>'";
+  const hldb::GenBlock *const block = outer->getStmt<hldb::GenBlock>();
+  ASSERT_NE(block, nullptr) << "27.5: lines 108-140, the if branch is a begin-end generate block";
+  const hldb::RefInstance *const low = hldb::findByName<hldb::RefInstance>("part_low", block->getRefInstances());
+  ASSERT_NE(low, nullptr) << "23.3.2: line 128, the instance part_low";
+  const hldb::ModuleTypespec *const lowType = hldb::getTypespec<hldb::ModuleTypespec>(low);
+  ASSERT_NE(lowType, nullptr) << "23.3.2: part_low is a module instance";
+  EXPECT_EQ(lowType->getDefName(), std::string_view("$__mem_4x1_generator")) << "23.3.2: part_low is a generator";
+  ASSERT_NE(block->getGenStmts(), nullptr) << "27.5: lines 110-124, the nested generate if";
+  ASSERT_EQ(block->getGenStmts()->size(), 1u) << "27.5: the block holds one nested generate if";
+  const hldb::GenIfElse *const inner = any_cast<hldb::GenIfElse>(block->getGenStmts()->at(0));
+  ASSERT_NE(inner, nullptr) << "27.5: line 110, 'if (SIZE > 2**(ABITS-1)) ... else ...'";
+  const hldb::GenBlock *const highBlock = inner->getStmt<hldb::GenBlock>();
+  ASSERT_NE(highBlock, nullptr) << "27.5: lines 110-122, the if branch is a begin-end generate block";
+  const hldb::RefInstance *const high = hldb::findByName<hldb::RefInstance>("part_high", highBlock->getRefInstances());
+  ASSERT_NE(high, nullptr) << "23.3.2: line 114, the instance part_high";
+  const hldb::ModuleTypespec *const highType = hldb::getTypespec<hldb::ModuleTypespec>(high);
+  ASSERT_NE(highType, nullptr) << "23.3.2: part_high is a module instance";
+  EXPECT_EQ(highType->getDefName(), std::string_view("$__mem_4x1_generator")) << "23.3.2: part_high is a generator";
 }
 
 }  // namespace hlc

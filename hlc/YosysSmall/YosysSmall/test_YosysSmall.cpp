@@ -27,11 +27,11 @@
 //     (22.4): PpCannotOpenIncludeFile, at constants.vams
 //   - dspmac_16_40_tb.v: 'dspmac_16_40 dut(...);' (line 19) names a module defined nowhere (23.3.2):
 //     UnsupportedTypespec, at dspmac_16_40
+//   - dspmac_16_40_tb.v line 19: dspmac_16_40 being defined nowhere, it has no ports, so no port connection of dut
+//     can differ in signedness (23.3.3.8): no SignedUnsignedPortConn at a_bus, b_bus or result (skipped: HLC
+//     reports it)
 //   - The modules cic5, crc32, latch, pwm256 and tb are defined; dout of latch is a variable, din and gate nets;
 //     the ports of crc32 in list order
-// Not checked:
-//   - SignedUnsignedPortConn on the signed actuals of dut: dspmac_16_40 is not defined, so it has no ports whose
-//     signedness could differ (a false positive)
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
@@ -74,6 +74,20 @@ TEST_F(YosysSmallTest, ReportsPpCannotOpenIncludeFile) {
 TEST_F(YosysSmallTest, ReportsUnsupportedTypespec) {
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, std::string_view("dspmac_16_40"), 19, 1), nullptr)
       << "23.3.2: the module dspmac_16_40 instantiated at line 19 is not defined";
+}
+
+// 23.3.3.8: dspmac_16_40_tb.v line 19, 'dspmac_16_40 dut(...);' -- dspmac_16_40 is defined nowhere, so dut
+// has no ports whose signedness could differ from the signed actuals a_bus, b_bus and result.
+TEST_F(YosysSmallTest, NoSignednessWarningOnAnUndefinedModule) {
+  GTEST_SKIP() << "Known HLC defect, false positive: HLC reports SignedUnsignedPortConn on the signed actuals a_bus, "
+                  "b_bus and result of dut (line 19), an instance of dspmac_16_40, which is defined nowhere and so has "
+                  "no ports (Sec 23.3.2, 23.3.3.8). Fix pending.";
+  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("a_bus"), 19, 38), nullptr)
+      << "23.3.3.8: a_bus is connected to no port, so its signedness meets no port";
+  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("b_bus"), 19, 45), nullptr)
+      << "23.3.3.8: b_bus is connected to no port, so its signedness meets no port";
+  EXPECT_EQ(findEvent(EventType::SignedUnsignedPortConn, std::string_view("result"), 19, 52), nullptr)
+      << "23.3.3.8: result is connected to no port, so its signedness meets no port";
 }
 
 // 23.2: one module per file.

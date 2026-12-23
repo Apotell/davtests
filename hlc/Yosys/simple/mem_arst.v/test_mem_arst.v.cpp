@@ -25,8 +25,6 @@
 //     procedural assignment shall not assign a net (10.4): IllegalWireLhs at lines 26 and 34
 //   - AddrWidth and DataWidth are parameters, Size a local parameter (6.20.4)
 //   - (* gentb_constant = 1 *) belongs to the port Reset_n_i, (* mem2reg *) to the variable Mem (5.12)
-// Not checked:
-//   - The model check IllegalPropertyValue that HLC also reports at lines 26 and 34
 //
 // Source under test (line numbers match the .v file):
 //    1

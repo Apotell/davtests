@@ -25,8 +25,6 @@
 //   - a_wr: FAIL is not defined, so the `else branch is compiled (22.6): the assertion of line 17, clocked on
 //     posedge clock, with the property write |=> ready (16.12.7)
 //   - read, write and ready are logic variables; clock and ctrl are the two ports, in list order
-// Not checked:
-//   - The hierarchical names into uut (lines 9-11), which name objects of the undefined module
 //
 // Source under test (line numbers match the .sv file):
 //    1  module top (input logic clock, ctrl);

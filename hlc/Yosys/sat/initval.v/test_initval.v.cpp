@@ -24,8 +24,8 @@
 //   - 'assert property (...)' (line 14) has no clocking event and there is no default clocking (16.14.6):
 //     CompNoInferredClock (skipped: not reported by HLC)
 //   - 'reg [3:0] last_bar = 0;' (line 3) is a 4-bit variable with the initializer 0 (6.8)
-// Not checked:
-//   - The always procedures of lines 5-12
+//   - Lines 5-12, three always procedures, each an event control and a nonblocking assignment to foo[1:0],
+//     foo[3:2] and last_bar (9.2.2, 10.4.2)
 //
 // Source under test (line numbers match the .v file):
 //    1  module test(input clk, input [3:0] bar, output [3:0] foo);
@@ -49,9 +49,13 @@
 
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
+#include <hldb/always.h>
+#include <hldb/assignment.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/event_control.h>
 #include <hldb/module.h>
+#include <hldb/process_stmt.h>
 #include <hldb/typespec.h>
 #include <hldb/variable.h>
 
@@ -103,6 +107,43 @@ TEST_F(YosysInitvalVTest, LastBarHasAnInitializer) {
   const hldb::Constant *const init = variable->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr) << "6.8: last_bar is declared with an initializer";
   EXPECT_EQ(init->getDecompile(), std::string_view("0")) << "6.8: the initializer of last_bar";
+}
+
+// 9.2.2, 10.4.2: lines 5-12, 'always @* foo[1:0] <= bar[1:0];', 'always @(posedge clk) foo[3:2] <=
+// bar[3:2];', 'always @(posedge clk) last_bar <= bar;'
+TEST_F(YosysInitvalVTest, AlwaysProcedures) {
+  const hldb::Module *const module = getTop();
+  ASSERT_NE(module, nullptr) << "23.2: module 'test' not found";
+  ASSERT_NE(module->getProcesses(), nullptr) << "9.2.2: the module has no procedure";
+  EXPECT_EQ(module->getProcesses()->size(), 3u) << "9.2.2: the always procedures of the module";
+  struct Expected {
+    uint32_t m_line;
+    bool m_blocking;
+    hldb::AnyType m_lhs;
+  };
+  const Expected expected[] = {
+      {5, false, hldb::AnyType::PartSelect},
+      {8, false, hldb::AnyType::PartSelect},
+      {11, false, hldb::AnyType::RefObj},
+  };
+  for (const Expected &e : expected) {
+    const hldb::Always *always = nullptr;
+    for (const hldb::Process *const process : *module->getProcesses()) {
+      if ((process->getStartLine() == e.m_line) && (process->getAnyType() == hldb::AnyType::Always)) {
+        always = static_cast<const hldb::Always *>(process);
+      }
+    }
+    ASSERT_NE(always, nullptr) << "9.2.2: no always procedure at line " << e.m_line;
+    const hldb::EventControl *const control = always->getStmt<hldb::EventControl>();
+    ASSERT_NE(control, nullptr) << "9.4.2: the procedure at line " << e.m_line << " starts with an event control";
+    const hldb::Assignment *const assignment = control->getStmt<hldb::Assignment>();
+    ASSERT_NE(assignment, nullptr) << "10.4: the procedure at line " << e.m_line << " holds one assignment";
+    EXPECT_EQ(assignment->getBlocking(), e.m_blocking)
+        << "10.4: '=' is a blocking, '<=' a nonblocking assignment, line " << e.m_line + 1;
+    ASSERT_NE(assignment->getLhs(), nullptr) << "10.4: the assignment at line " << e.m_line + 1 << " has no target";
+    EXPECT_EQ(assignment->getLhs()->getAnyType(), e.m_lhs)
+        << "11.5: the target of the assignment at line " << e.m_line + 1;
+  }
 }
 
 }  // namespace hlc

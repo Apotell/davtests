@@ -24,8 +24,6 @@
 //   - 'foo f0();' (line 3) is an instance of the module foo
 //   - top is instantiated nowhere, so it is a top-level module; foo is instantiated in top (23.3.1)
 //   - Both instances s0 name sub
-// Not checked:
-//   - The module sub, which the techmap file of the test suite defines, not compiled here
 //
 // Source under test (line numbers match the .v file):
 //    1  module top;

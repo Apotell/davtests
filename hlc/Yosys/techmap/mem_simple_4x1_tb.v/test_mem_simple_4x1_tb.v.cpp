@@ -24,8 +24,6 @@
 //   - clk and rst are variables, out and counter nets, with their widths (6.5)
 //   - The four connections by position of uut, in order (23.3.2.1)
 //   - Three initial procedures and one always procedure (9.2)
-// Not checked:
-//   - The ports of uut, which is defined in a separate file of the test suite, not compiled here
 //
 // Source under test (line numbers match the .v file):
 //    1  module tb;

@@ -34,7 +34,6 @@
 //     nets doutB to doutB4
 //   - 6.8: testbench.v line 20, 'reg dff,ndff,adff,adffn,dffe = 0;' -- the initializer belongs to dffe alone
 //   - common.v: the checker modules assert_dff, assert_tri, assert_Z, assert_comb
-// Not checked:
 //   - 6.10: top.v line 230, '.en (en),' -- en is declared nowhere in top, so it is an implicit scalar wire; HLC
 //     does not declare it and reports that en fails to bind (skipped)
 

@@ -23,8 +23,6 @@
 //     error (23.3.2): UnsupportedTypespec, at TopModule
 //   - The variables of the testbench, with their widths (6.11), and outfile an integer variable (6.11.2)
 //   - The 7 connections by name of u_dut, each to the variable of the same name (23.3.2.2)
-// Not checked:
-//   - The ports of TopModule, which is defined in a separate file of the test suite, not compiled here
 //
 // Source under test (line numbers match the .v file):
 //    1  `timescale 1ns/10ps

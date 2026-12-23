@@ -28,8 +28,6 @@
 //   - cam_bram_top.v selects its implementation in a generate region (27.3) with a generate if on CAM_STYLE: the
 //     SRL branch instantiates cam_srl, the 'else if' (BRAM) branch cam_bram (27.5)
 //   - The parameters of cam_bram_top and their defaults (6.20.2)
-// Not checked:
-//   - The memories themselves, beyond the module definitions
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>

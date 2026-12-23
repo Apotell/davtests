@@ -24,8 +24,9 @@
 //   - (* techmap_celltype = "$reduce_or" *) belongs to the module (5.12); its value is a string
 //   - The five parameters and their defaults (6.20.2)
 //   - The functions count_nonconst_bits (returning integer) and has_const_one (13.4)
-// Not checked:
-//   - The names used after the rejected declarations, reported as undeclared: they follow from the errors above
+//   - The declarations of A and Y being rejected, the names A and Y used in the always procedure (lines 41, 45 and
+//     46) are declared nowhere, and a procedural assignment declares no implicit net (6.10):
+//     CompUndefinedVariable, at each use
 //
 // Source under test (line numbers match the .v file):
 //    1  (* techmap_celltype = "$reduce_or" *)
@@ -110,6 +111,17 @@ TEST_F(YosysConstmskTestmapVTest, ReportsCompPortDeclarationNotInPortList) {
       << "23.2.2.1: A (line 7) is not in the list of ports";
   EXPECT_NE(findEvent(EventType::CompPortDeclarationNotInPortList, std::string_view("Y"), 8, 30), nullptr)
       << "23.2.2.1: Y (line 8) is not in the list of ports";
+}
+
+// 6.10: lines 41, 45 and 46, 'Y = 1;', 'tmp = {A[i], ...};', 'Y = |tmp;' -- A and Y are declared nowhere,
+// since their port declarations are rejected; no implicit net is declared in a procedure.
+TEST_F(YosysConstmskTestmapVTest, ReportsCompUndefinedVariable) {
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("Y"), 41, 13), nullptr)
+      << "6.10: Y, assigned at line 41, is not declared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("A"), 45, 28), nullptr)
+      << "6.10: A, read at line 45, is not declared";
+  EXPECT_NE(findEvent(EventType::CompUndefinedVariable, std::string_view("Y"), 46, 13), nullptr)
+      << "6.10: Y, assigned at line 46, is not declared";
 }
 
 // 5.12: line 1, '(* techmap_celltype = "$reduce_or" *)' -- belongs to the module declaration it precedes.
