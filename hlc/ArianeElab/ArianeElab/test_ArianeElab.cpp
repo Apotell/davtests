@@ -125,11 +125,11 @@ std::string_view getString(int32_t property, vpiHandle handle) {
   return (text == nullptr) ? std::string_view() : std::string_view(text);
 }
 
-// Every object of the one-to-many relation 'type' of 'ref', in iteration order. vpi_scan()
-// frees the iterator itself once it returns NULL (38.33), so the iterator is not released here.
+// Every object of the one-to-many relation 'type' of 'ref', in iteration order. HLC's vpi_scan()
+// does not release the iterator when it returns NULL, so the scope releases it with the rest.
 std::vector<vpiHandle> iterate(HandleScope &scope, int32_t type, vpiHandle ref) {
   std::vector<vpiHandle> result;
-  vpiHandle iterator = vpi_iterate(type, ref);
+  vpiHandle iterator = scope.keep(vpi_iterate(type, ref));
   if (iterator == nullptr) return result;
   while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(scope.keep(object));
   return result;
@@ -158,9 +158,11 @@ vpiHandle follow(HandleScope &scope, vpiHandle ref, std::initializer_list<int32_
   return ref;
 }
 
-// TRUE when both handles are set and vpi_compare_objects() says they are the same object.
+// TRUE when both handles are set and refer to the same object. vpi_compare_objects() is not used:
+// HLC's returns TRUE for two distinct objects that are alike (see VpiCompareObjectsAlikeButDistinct),
+// so a reference bound to the wrong one would pass.
 bool sameObject(vpiHandle lhs, vpiHandle rhs) {
-  return (lhs != nullptr) && (rhs != nullptr) && (vpi_compare_objects(lhs, rhs) == 1);
+  return (lhs != nullptr) && (rhs != nullptr) && (objectOf(lhs) == objectOf(rhs));
 }
 
 // The first generate statement of kind 'type' (vpiGenFor, vpiGenIf, ...) in 'scope', looking
@@ -195,7 +197,7 @@ class ModelObjects final : public hldb::Visitor {
 class VpiObjects final : public hldb::VpiListener {
  public:
   std::set<const hldb::Any *> m_objects;
-  void enterAny(const hldb::Any *object, vpiHandle) override { m_objects.emplace(object); }
+  void enterAny(const hldb::Any *object, vpiHandle, uint32_t) override { m_objects.emplace(object); }
 };
 
 // Collects mismatches as "<class> <what>" with how many objects each covers and one example.
@@ -581,8 +583,6 @@ TEST_F(ArianeElabTest, VpiPackageLocalparamXlen) {
 // 37.28 detail 1: "For a value parameter, vpi_get_value() shall return the value at the end of
 // elaboration." XLEN is 64.
 TEST_F(ArianeElabTest, VpiParameterValue) {
-  GTEST_SKIP() << "HLC's vpi_get_value() answers only for a constant, not for a parameter; "
-                  "vpi_get_value() on riscv::XLEN should give 64, IEEE 1800-2023 37.28 detail 1.";
   HandleScope handles;
   vpiHandle design = handles.keep(NewVpiHandle(m_design));
   ASSERT_NE(design, nullptr);
@@ -615,11 +615,11 @@ TEST_F(ArianeElabTest, VpiHandleByNameInPackage) {
 
   vpiHandle parent = handles.keep(vpi_handle(vpiParent, fpPresent));
   ASSERT_NE(parent, nullptr);
-  EXPECT_EQ(vpi_compare_objects(parent, arianePkg), 1) << "FP_PRESENT is declared in ariane_pkg";
+  EXPECT_TRUE(sameObject(parent, arianePkg)) << "FP_PRESENT is declared in ariane_pkg";
 }
 
 // "function automatic logic [31:0] jal (logic[4:0] rd, logic [20:0] imm);" in package riscv:
-// a vpiFunction with vpiAutomatic TRUE (37.38) whose two arguments are io decls that default to
+// a vpiFunction with vpiAutomatic TRUE (37.41) whose two arguments are io decls that default to
 // direction input (13.4).
 TEST_F(ArianeElabTest, VpiPackageFunction) {
   HandleScope handles;
@@ -841,7 +841,7 @@ TEST_F(ArianeElabTest, VpiCompareObjectsAlikeButDistinct) {
 // vpiType of every object of the design, by model class: the IEEE constant where Clause 37 has
 // the object, HLDB's own constant (hldb_vpi_user.h) where the HLDB model has an object VPI does
 // not (enum, struct, union, identifier, the generate statements of the folded model, ...).
-// Variables are checked separately below.
+// Variables are checked separately below, and typedef'd typespecs in VpiTypedefTypespecKind.
 TEST_F(ArianeElabTest, VpiTypeOfEveryObject) {
   const std::map<hldb::AnyType, int32_t> expected = {
       {hldb::AnyType::ArrayTypespec, vpiArrayTypespec},
@@ -898,7 +898,6 @@ TEST_F(ArianeElabTest, VpiTypeOfEveryObject) {
       {hldb::AnyType::SysFuncCall, vpiSysFuncCall},
       {hldb::AnyType::TaggedPattern, vpiTaggedPattern},
       {hldb::AnyType::Typedef, vpiTypedef},
-      {hldb::AnyType::TypedefTypespec, vpiTypedefTypespec},
       {hldb::AnyType::TypeParameter, vpiTypeParameter},
       {hldb::AnyType::TypespecMember, vpiTypespecMember},
       {hldb::AnyType::Union, vpiUnion},
@@ -912,6 +911,7 @@ TEST_F(ArianeElabTest, VpiTypeOfEveryObject) {
   Mismatches mismatches;
   for (const hldb::Any *object : model.m_objects) {
     if (object->getAnyType() == hldb::AnyType::Variable) continue;
+    if (object->getAnyType() == hldb::AnyType::TypedefTypespec) continue;
     const std::map<hldb::AnyType, int32_t>::const_iterator it = expected.find(object->getAnyType());
     mismatches.check(it != expected.end(), object, "class not expected in this design");
     if (it == expected.end()) continue;
@@ -921,14 +921,33 @@ TEST_F(ArianeElabTest, VpiTypeOfEveryObject) {
   EXPECT_TRUE(mismatches.empty()) << mismatches.report();
 }
 
+// 37.25 detail 6: "If a type is defined as an alias of another type, it inherits the vpiType of
+// this other type." riscv's "typedef logic [XLEN-1:0] xlen_t;" makes xlen_t a vpiLogicTypespec.
+TEST_F(ArianeElabTest, VpiTypedefTypespecKind) {
+  GTEST_SKIP() << "HLC reports a type named through a typedef as vpiTypedefTypespec instead of the vpiType "
+                  "of the type it aliases (riscv::xlen_t should be a vpiLogicTypespec), IEEE 1800-2023 37.25 "
+                  "detail 6.";
+  ModelObjects model;
+  model.visit(*m_design->getDatabase());
+  const hldb::Any *xlenT = nullptr;
+  for (const hldb::Any *object : model.m_objects) {
+    if ((object->getAnyType() == hldb::AnyType::TypedefTypespec) && (object->getName() == std::string_view("xlen_t"))) {
+      xlenT = object;
+      break;
+    }
+  }
+  ASSERT_NE(xlenT, nullptr);
+  HandleScope handles;
+  EXPECT_EQ(vpi_get(vpiType, handles.keep(NewVpiHandle(xlenT))), vpiLogicTypespec);
+}
+
 // 37.17 detail 19 and the variable diagrams: vpi_get(vpiType) of a variable gives its kind,
 // which follows from its data type. In fpnew_pkg::max_fp_width, "automatic int unsigned res = 0;"
 // is a vpiIntVar; in ariane_pkg, the argument Cfg of
 // "function automatic void check_cfg (ariane_cfg_t Cfg);" is a packed struct, a vpiStructVar.
+// In ex_stage's block fpu_gen, "fu_data_t fpu_data;" declares a variable (no net type, 6.8) of
+// the packed struct fu_data_t: a vpiStructVar too.
 TEST_F(ArianeElabTest, VpiVariableKind) {
-  GTEST_SKIP() << "HLC reports vpiType 100 (the vpiVariables iteration constant) for every variable; "
-                  "it should follow the data type: 'int unsigned res' a vpiIntVar, 'ariane_cfg_t Cfg' a "
-                  "vpiStructVar, IEEE 1800-2023 37.17.";
   HandleScope handles;
   vpiHandle fpnewPkg = findDefinition(handles, m_design, vpiAllPackages, "fpnew_pkg");
   ASSERT_NE(fpnewPkg, nullptr);
@@ -945,6 +964,16 @@ TEST_F(ArianeElabTest, VpiVariableKind) {
   vpiHandle cfg = findByString(iterate(handles, vpiVariable, checkCfg), vpiName, "Cfg");
   ASSERT_NE(cfg, nullptr);
   EXPECT_EQ(vpi_get(vpiType, cfg), vpiStructVar);
+
+  vpiHandle exStage = findDefinition(handles, m_design, vpiAllModules, "ex_stage");
+  ASSERT_NE(exStage, nullptr);
+  vpiHandle genIf = findGenStmt(handles, exStage, vpiGenIf);
+  ASSERT_NE(genIf, nullptr);
+  vpiHandle fpuGen = follow(handles, genIf, {vpiStmt});
+  ASSERT_NE(fpuGen, nullptr);
+  vpiHandle fpuData = findByString(iterate(handles, vpiVariable, fpuGen), vpiName, "fpu_data");
+  ASSERT_NE(fpuData, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, fpuData), vpiStructVar);
 }
 
 // ---------------------------------------------------------------------------
@@ -1097,10 +1126,9 @@ TEST_F(ArianeElabTest, VpiTypedefLogicRange) {
   EXPECT_EQ(getString(vpiDecompile, right), std::string_view("0"));
 }
 
-// 37.22 and 37.25: a range and a vector typespec have vpiSize; [XLEN-1:0] with XLEN = 64 is 64.
+// 37.22: a range has vpiSize, its number of elements; [XLEN-1:0] with XLEN = 64 is 64. The vpiSize
+// of the typespec itself is HLDB's (37.25 gives a typespec none), the same 64.
 TEST_F(ArianeElabTest, VpiRangeAndTypespecSize) {
-  GTEST_SKIP() << "HLC does not answer vpiSize for a range or a typespec (vpi_get returns 0); "
-                  "riscv::xlen_t, logic [XLEN-1:0] with XLEN = 64, should be 64, IEEE 1800-2023 37.22, 37.25.";
   HandleScope handles;
   vpiHandle riscv = findDefinition(handles, m_design, vpiAllPackages, "riscv");
   ASSERT_NE(riscv, nullptr);
@@ -1151,6 +1179,7 @@ TEST_F(ArianeElabTest, VpiEnumThroughHldbEnum) {
     s_vpi_value data;
     data.format = vpiIntVal;
     vpi_get_value(value, &data);
+    EXPECT_EQ(data.format, vpiIntVal) << names[i];
     EXPECT_EQ(data.value.integer, values[i]) << names[i];
   }
 }
@@ -1158,9 +1187,6 @@ TEST_F(ArianeElabTest, VpiEnumThroughHldbEnum) {
 // 37.25 (typespec): an enum typespec has vpiBaseTypespec and iterates its vpiEnumConst directly,
 // and vpi_get_value() on an enum const gives its value (ModeSv39 = 8).
 TEST_F(ArianeElabTest, VpiEnumTypespecAsInClause37) {
-  GTEST_SKIP() << "HLC's enum typespec answers only HLDB's vpiEnum; vpiEnumConst and vpiBaseTypespec on "
-                  "the enum typespec and vpi_get_value() on an enum const return nothing, "
-                  "IEEE 1800-2023 37.25.";
   HandleScope handles;
   vpiHandle riscv = findDefinition(handles, m_design, vpiAllPackages, "riscv");
   ASSERT_NE(riscv, nullptr);
@@ -1238,8 +1264,6 @@ TEST_F(ArianeElabTest, VpiPackedStructThroughHldbStruct) {
 
 // 37.25: a struct typespec has vpiPacked and iterates its vpiTypespecMember directly.
 TEST_F(ArianeElabTest, VpiStructTypespecAsInClause37) {
-  GTEST_SKIP() << "HLC's struct typespec answers only HLDB's vpiStruct; vpiPacked and vpiTypespecMember "
-                  "on the struct typespec return nothing, IEEE 1800-2023 37.25.";
   HandleScope handles;
   vpiHandle arianePkg = findDefinition(handles, m_design, vpiAllPackages, "ariane_pkg");
   ASSERT_NE(arianePkg, nullptr);
@@ -1273,7 +1297,7 @@ TEST_F(ArianeElabTest, VpiPackedUnion) {
 }
 
 // "localparam VLEN = (XLEN == 32) ? 32 : 64;": vpiExpr is a conditional operation with three
-// operands, the first an equality whose left operand is bound to riscv::XLEN (11.4.11, 37.58).
+// operands, the first an equality whose left operand is bound to riscv::XLEN (11.4.11, 37.59).
 TEST_F(ArianeElabTest, VpiConditionalOperation) {
   HandleScope handles;
   vpiHandle riscv = findDefinition(handles, m_design, vpiAllPackages, "riscv");
@@ -1300,11 +1324,11 @@ TEST_F(ArianeElabTest, VpiConditionalOperation) {
   EXPECT_TRUE(sameObject(follow(handles, comparison[0], {vpiActual}), xlen));
 }
 
-// 37.58 (expressions): every expression has vpiDecompile, its text as it would appear in source:
+// 37.59 detail 2 (expressions): every expression has vpiDecompile, its text as it would appear in source:
 // "(XLEN == 32) ? 32 : 64" for VLEN's value, "XLEN - 1" for the left bound of xlen_t's range.
 TEST_F(ArianeElabTest, VpiExpressionDecompile) {
   GTEST_SKIP() << "HLC answers vpiDecompile only for constants; an operation, a reference or a select "
-                  "gives nothing (VLEN's (XLEN == 32) ? 32 : 64), IEEE 1800-2023 37.58.";
+                  "gives nothing (VLEN's (XLEN == 32) ? 32 : 64), IEEE 1800-2023 37.59 detail 2.";
   HandleScope handles;
   vpiHandle riscv = findDefinition(handles, m_design, vpiAllPackages, "riscv");
   ASSERT_NE(riscv, nullptr);
@@ -1407,10 +1431,8 @@ TEST_F(ArianeElabTest, VpiFunctionReturnConcatenation) {
   EXPECT_EQ(vpi_get(vpiSize, operands[5]), 7);
 }
 
-// 37.58 (part select): a part select has vpiLeftRange and vpiRightRange; imm[10:1] has 10 and 1.
+// 37.59 (part select): a part select has vpiLeftRange and vpiRightRange; imm[10:1] has 10 and 1.
 TEST_F(ArianeElabTest, VpiPartSelectBounds) {
-  GTEST_SKIP() << "HLC's part select answers its bounds only through HLDB's vpiRange; vpiLeftRange and "
-                  "vpiRightRange on the part select give nothing, IEEE 1800-2023 37.58.";
   HandleScope handles;
   vpiHandle riscv = findDefinition(handles, m_design, vpiAllPackages, "riscv");
   ASSERT_NE(riscv, nullptr);
@@ -1507,14 +1529,14 @@ TEST_F(ArianeElabTest, VpiSystemFunctionCall) {
   EXPECT_TRUE(sameObject(follow(handles, argument, {vpiActual}), formats));
 }
 
-// 37.57 (task and function call): vpiArgument iterates the call's arguments themselves, the
+// 37.42 (task and function call): vpiArgument iterates the call's arguments themselves, the
 // expressions: for $clog2(NUM_FP_FORMATS), a reference to NUM_FP_FORMATS. A function call reaches
 // its function through vpiFunction: in fpnew_pkg::max_fp_width, maximum(...) reaches
 // fpnew_pkg::maximum.
 TEST_F(ArianeElabTest, VpiCallAsInClause37) {
   GTEST_SKIP() << "HLC's vpiArgument on a call returns HLDB's argument wrapper (vpiNamedArgument) "
                   "instead of the argument expression, and a function call reaches its function only "
-                  "through HLDB's vpiTaskFunc, not vpiFunction, IEEE 1800-2023 37.57.";
+                  "through HLDB's vpiTaskFunc, not vpiFunction, IEEE 1800-2023 37.42.";
   HandleScope handles;
   vpiHandle fpnewPkg = findDefinition(handles, m_design, vpiAllPackages, "fpnew_pkg");
   ASSERT_NE(fpnewPkg, nullptr);
@@ -1723,8 +1745,9 @@ TEST_F(ArianeElabTest, VpiPackageImportDeclaration) {
 }
 
 // riscv: "localparam int unsigned IRQ_S_SOFT = 1; ... IRQ_M_EXT = 11;" Each is a parameter
-// (vpiParameter whatever its data type, 37.28), local, of type int unsigned (an int typespec,
-// not signed, 6.11), whose vpiExpr is its value as a constant.
+// (vpiParameter whatever its data type, 37.28), local, 32 bits wide (vpiSize, 37.28; int is 32
+// bits, 6.11), of type int unsigned (an int typespec, not signed), whose vpiExpr is its value as
+// a constant, the value vpi_get_value() gives for the parameter itself (37.28 detail 1).
 TEST_F(ArianeElabTest, VpiIrqLocalparams) {
   HandleScope handles;
   vpiHandle riscv = findDefinition(handles, m_design, vpiAllPackages, "riscv");
@@ -1737,6 +1760,12 @@ TEST_F(ArianeElabTest, VpiIrqLocalparams) {
     ASSERT_NE(irq, nullptr) << name;
     EXPECT_EQ(vpi_get(vpiType, irq), vpiParameter) << name;
     EXPECT_EQ(vpi_get(vpiLocalParam, irq), 1) << name;
+    EXPECT_EQ(vpi_get(vpiSize, irq), 32) << name;
+    s_vpi_value own;
+    own.format = vpiIntVal;
+    vpi_get_value(irq, &own);
+    EXPECT_EQ(own.format, vpiIntVal) << name;
+    EXPECT_EQ(own.value.integer, value) << name;
 
     vpiHandle typespec = follow(handles, irq, {vpiTypespec, vpiActual});
     ASSERT_NE(typespec, nullptr) << name;

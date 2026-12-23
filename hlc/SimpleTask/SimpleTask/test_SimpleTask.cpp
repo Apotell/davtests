@@ -75,11 +75,11 @@ std::string_view getString(int32_t property, vpiHandle handle) {
   return (text == nullptr) ? std::string_view() : std::string_view(text);
 }
 
-// Every object of the one-to-many relation 'type' of 'ref', in iteration order. vpi_scan()
-// frees the iterator itself once it returns NULL (38.33), so the iterator is not released here.
+// Every object of the one-to-many relation 'type' of 'ref', in iteration order. HLC's vpi_scan()
+// does not release the iterator when it returns NULL, so the scope releases it with the rest.
 std::vector<vpiHandle> iterate(HandleScope &scope, int32_t type, vpiHandle ref) {
   std::vector<vpiHandle> result;
-  vpiHandle iterator = vpi_iterate(type, ref);
+  vpiHandle iterator = scope.keep(vpi_iterate(type, ref));
   if (iterator == nullptr) return result;
   while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(scope.keep(object));
   return result;
@@ -149,8 +149,6 @@ TEST_F(SimpleTaskTest, ModuleVariables) {
 
 // 37.17: a variable has vpiSize, its number of bits.
 TEST_F(SimpleTaskTest, VariableSizes) {
-  GTEST_SKIP() << "HLC does not answer vpiSize for a variable (vpi_get returns 0); 'reg clk;' "
-                  "should be 1 bit and 'reg [7:0] addr;' 8 bits, IEEE 1800-2023 37.17.";
   const std::vector<vpiHandle> variables = iterate(m_handles, vpiVariable, m_moduleHandle);
   for (std::string_view name : {"clk", "rd", "wr", "ce"}) {
     vpiHandle variable = findByString(variables, vpiName, name);
@@ -166,11 +164,8 @@ TEST_F(SimpleTaskTest, VariableSizes) {
 
 // 37.17 detail 19: a reg (logic) variable is a vpiLogicVar, which vpi_get(vpiType) may report
 // as vpiReg; an unpacked array of them is a vpiArrayVar, which may be reported as vpiRegArray.
-// sv_vpi_user.h defines vpiLogicVar as vpiReg and vpiArrayVar as vpiRegArray.
+// Annex M (sv_vpi_user.h) defines vpiLogicVar as vpiReg and vpiArrayVar as vpiRegArray.
 TEST_F(SimpleTaskTest, VariableTypes) {
-  GTEST_SKIP() << "HLC reports vpiType 100 (the vpiVariables iteration constant) for every "
-                  "variable; 'reg clk;' should be a vpiReg (vpiLogicVar) and "
-                  "'reg [7:0] mem [0:255];' a vpiRegArray (vpiArrayVar), IEEE 1800-2023 37.17 detail 19.";
   const std::vector<vpiHandle> variables = iterate(m_handles, vpiVariable, m_moduleHandle);
   vpiHandle clk = findByString(variables, vpiName, "clk");
   ASSERT_NE(clk, nullptr);
@@ -243,8 +238,6 @@ TEST_F(SimpleTaskTest, TaskIODecls) {
 
 // 37.13: an io decl has vpiSize; "input [7:0] address" is 8 bits wide.
 TEST_F(SimpleTaskTest, TaskIODeclSize) {
-  GTEST_SKIP() << "HLC does not answer vpiSize for an io decl (vpi_get returns 0); "
-                  "'input [7:0] address;' should be 8 bits, IEEE 1800-2023 37.13.";
   const std::vector<vpiHandle> tasks = iterate(m_handles, vpiTaskFunc, m_moduleHandle);
   vpiHandle cpuRead = findByString(tasks, vpiName, "cpu_read");
   ASSERT_NE(cpuRead, nullptr);
