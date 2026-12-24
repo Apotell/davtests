@@ -132,14 +132,14 @@ TEST_F(YosysTestsWriteSmvErrorTest, TopDeclarations) {
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("we_a", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'we_a' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: we_a is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: we_a is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("we_a", module->getVariables()), nullptr)
         << "6.5: we_a is a net, not a variable";
   }
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("clka", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'clka' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: clka is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: clka is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("clka", module->getVariables()), nullptr)
         << "6.5: clka is a net, not a variable";
   }

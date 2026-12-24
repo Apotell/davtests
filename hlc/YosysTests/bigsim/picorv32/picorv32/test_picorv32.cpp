@@ -170,34 +170,34 @@ TEST_F(YosysTestsPicorv32Test, Picorv32Ports) {
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("clk", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'clk' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: clk is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: clk is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("clk", module->getVariables()), nullptr)
         << "6.5: clk is a net, not a variable";
   }
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("resetn", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'resetn' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: resetn is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: resetn is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("resetn", module->getVariables()), nullptr)
         << "6.5: resetn is a net, not a variable";
   }
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("mem_la_read", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'mem_la_read' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: mem_la_read is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: mem_la_read is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("mem_la_read", module->getVariables()), nullptr)
         << "6.5: mem_la_read is a net, not a variable";
   }
   {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("trap", module->getVariables());
     ASSERT_NE(variable, nullptr) << "variable 'trap' not found";
-    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: trap is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: trap is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Net>("trap", module->getNets()), nullptr) << "6.5: trap is a variable, not a net";
   }
   {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("mem_valid", module->getVariables());
     ASSERT_NE(variable, nullptr) << "variable 'mem_valid' not found";
-    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: mem_valid is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: mem_valid is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Net>("mem_valid", module->getNets()), nullptr)
         << "6.5: mem_valid is a variable, not a net";
   }

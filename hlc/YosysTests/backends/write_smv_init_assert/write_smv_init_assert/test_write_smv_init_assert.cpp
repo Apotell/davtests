@@ -106,34 +106,34 @@ TEST_F(YosysTestsWriteSmvInitAssertTest, TopDeclarations) {
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("x", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'x' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: x is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: x is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("x", module->getVariables()), nullptr)
         << "6.5: x is a net, not a variable";
   }
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("y", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'y' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: y is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: y is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("y", module->getVariables()), nullptr)
         << "6.5: y is a net, not a variable";
   }
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("cin", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'cin' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: cin is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: cin is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("cin", module->getVariables()), nullptr)
         << "6.5: cin is a net, not a variable";
   }
   {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("A", module->getVariables());
     ASSERT_NE(variable, nullptr) << "variable 'A' not found";
-    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: A is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: A is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Net>("A", module->getNets()), nullptr) << "6.5: A is a variable, not a net";
   }
   {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("cout", module->getVariables());
     ASSERT_NE(variable, nullptr) << "variable 'cout' not found";
-    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: cout is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: cout is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Net>("cout", module->getNets()), nullptr) << "6.5: cout is a variable, not a net";
   }
 }
@@ -291,14 +291,14 @@ TEST_F(YosysTestsWriteSmvInitAssertTest, TestbenchDeclarations) {
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("out", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'out' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: out is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: out is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("out", module->getVariables()), nullptr)
         << "6.5: out is a net, not a variable";
   }
   {
     const hldb::Net *const net = hldb::findByName<hldb::Net>("carryout", module->getNets());
     ASSERT_NE(net, nullptr) << "net 'carryout' not found";
-    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: carryout is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(net).value_or(0), 1u) << "6.9.1: carryout is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Variable>("carryout", module->getVariables()), nullptr)
         << "6.5: carryout is a net, not a variable";
   }
@@ -311,14 +311,14 @@ TEST_F(YosysTestsWriteSmvInitAssertTest, TestbenchDeclarations) {
   {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("patt_out", module->getVariables());
     ASSERT_NE(variable, nullptr) << "variable 'patt_out' not found";
-    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: patt_out is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: patt_out is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Net>("patt_out", module->getNets()), nullptr)
         << "6.5: patt_out is a variable, not a net";
   }
   {
     const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("patt_carry_out", module->getVariables());
     ASSERT_NE(variable, nullptr) << "variable 'patt_carry_out' not found";
-    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: patt_carry_out is 1 bits wide";
+    EXPECT_EQ(hldb::getBitWidth(variable).value_or(0), 1u) << "6.9.1: patt_carry_out is 1 bit wide";
     EXPECT_EQ(hldb::findByName<hldb::Net>("patt_carry_out", module->getNets()), nullptr)
         << "6.5: patt_carry_out is a variable, not a net";
   }
