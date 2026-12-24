@@ -32,6 +32,7 @@
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/port.h>
+#include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/variable.h>
@@ -82,6 +83,7 @@ TEST_F(InterfaceInheritedTest, ModportIsInherited) {
     ASSERT_NE(type, nullptr) << name;
     EXPECT_EQ(type->getInterface(), ifc) << name;
     EXPECT_EQ(type->getModport(), target) << name;
+    EXPECT_EQ(port->getTypespec()->getDecompile(), std::string_view("ifc.target")) << name;
   }
 }
 
@@ -108,6 +110,10 @@ TEST_F(InterfaceInheritedTest, InterfaceIsInherited) {
     const hldb::InterfaceTypespec *const type = reference->getActual<hldb::InterfaceTypespec>();
     ASSERT_NE(type, nullptr) << name;
     EXPECT_EQ(type->getInterface(), ifc) << name;
+    // Only a port declared with the keyword interface is generic (Sec 25.3.3, 37.15 detail 5).
+    const hldb::RefObj *const low = port->getLowConn<hldb::RefObj>();
+    ASSERT_NE(low, nullptr) << name;
+    EXPECT_FALSE(low->getGeneric()) << name;
   }
 }
 
