@@ -1,4 +1,4 @@
-﻿/*
+/*
  Copyright 2026 Alain Dargelas
 
  Licensed under the Apache License, Version 2.0 (the "License");
@@ -50,6 +50,7 @@
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
@@ -493,9 +494,17 @@ static const hldb::CoverBin *findCrossBin(const hldb::CoverCross *cx, std::strin
 //   bins c1 = ! binsof(a) intersect {[100:200]}
 //     -> value: NOT( INTERSECT(RefObj("a"), ListOp([100:200])) )
 //   bins c2 = binsof(a.a2) || binsof(b.b2)
-//     -> value: LOGOR(RefObj("a.a2"), RefObj("b.b2"))
+//     -> value: LOGOR(INTERSECT(RefObj("a.a2")), INTERSECT(RefObj("b.b2")))
 //   bins c3 = binsof(a.a1) && binsof(b.b4)
-//     -> value: LOGAND(RefObj("a.a1"), RefObj("b.b4"))
+//     -> value: LOGAND(INTERSECT(RefObj("a.a1")), INTERSECT(RefObj("b.b4")))
+// A binsof without an intersect (IEEE 1800-2023 19.6.1) is an intersect operation of the bins only.
+static const hldb::RefObj *getBinsof(const hldb::Any *condition) {
+  const hldb::Operation *const op = any_cast<hldb::Operation>(condition);
+  if ((op == nullptr) || (op->getOpType() != vpiIntersectOp)) return nullptr;
+  if ((op->getOperands() == nullptr) || (op->getOperands()->size() != 1u)) return nullptr;
+  return any_cast<hldb::RefObj>(op->getOperands()->at(0));
+}
+
 TEST_F(CovergroupDeclTest, ModuleTopCrossBinC1HasValue) {
   const hldb::Module *mod = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(mod, nullptr);
@@ -525,14 +534,14 @@ TEST_F(CovergroupDeclTest, ModuleTopCrossBinC2HasValue) {
   EXPECT_EQ(orOp->getOpType(), vpiLogOrOp) << "c2 op should be vpiLogOrOp";
   ASSERT_NE(orOp->getOperands(), nullptr);
   ASSERT_EQ(orOp->getOperands()->size(), 2u) << "|| should have two operands";
-  // left operand: RefObj("a.a2")
-  const auto *lhs = any_cast<hldb::RefObj>((*orOp->getOperands())[0]);
-  ASSERT_NE(lhs, nullptr) << "left operand of || should be RefObj";
+  // left operand: binsof(a.a2)
+  const hldb::RefObj *const lhs = getBinsof(orOp->getOperands()->at(0));
+  ASSERT_NE(lhs, nullptr) << "left operand of || should be a binsof";
   EXPECT_EQ(lhs->getName(), std::string_view("a2"));
   EXPECT_EQ(lhs->getDecompile(), std::string_view("a.a2"));
-  // right operand: RefObj("b.b2")
-  const auto *rhs = any_cast<hldb::RefObj>((*orOp->getOperands())[1]);
-  ASSERT_NE(rhs, nullptr) << "right operand of || should be RefObj";
+  // right operand: binsof(b.b2)
+  const hldb::RefObj *const rhs = getBinsof(orOp->getOperands()->at(1));
+  ASSERT_NE(rhs, nullptr) << "right operand of || should be a binsof";
   EXPECT_EQ(rhs->getName(), std::string_view("b2"));
   EXPECT_EQ(rhs->getDecompile(), std::string_view("b.b2"));
 }
@@ -551,14 +560,14 @@ TEST_F(CovergroupDeclTest, ModuleTopCrossBinC3HasValue) {
   EXPECT_EQ(andOp->getOpType(), vpiLogAndOp) << "c3 op should be vpiLogAndOp";
   ASSERT_NE(andOp->getOperands(), nullptr);
   ASSERT_EQ(andOp->getOperands()->size(), 2u) << "&& should have two operands";
-  // left operand: RefObj("a.a1")
-  const auto *lhs = any_cast<hldb::RefObj>((*andOp->getOperands())[0]);
-  ASSERT_NE(lhs, nullptr) << "left operand of && should be RefObj";
+  // left operand: binsof(a.a1)
+  const hldb::RefObj *const lhs = getBinsof(andOp->getOperands()->at(0));
+  ASSERT_NE(lhs, nullptr) << "left operand of && should be a binsof";
   EXPECT_EQ(lhs->getName(), std::string_view("a1"));
   EXPECT_EQ(lhs->getDecompile(), std::string_view("a.a1"));
-  // right operand: RefObj("b.b4")
-  const auto *rhs = any_cast<hldb::RefObj>((*andOp->getOperands())[1]);
-  ASSERT_NE(rhs, nullptr) << "right operand of && should be RefObj";
+  // right operand: binsof(b.b4)
+  const hldb::RefObj *const rhs = getBinsof(andOp->getOperands()->at(1));
+  ASSERT_NE(rhs, nullptr) << "right operand of && should be a binsof";
   EXPECT_EQ(rhs->getName(), std::string_view("b4"));
   EXPECT_EQ(rhs->getDecompile(), std::string_view("b.b4"));
 }

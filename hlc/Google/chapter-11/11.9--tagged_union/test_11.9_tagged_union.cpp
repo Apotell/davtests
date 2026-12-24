@@ -35,9 +35,9 @@
 //   - the "u_int" typedef as a TypedefTypespec whose vpiTypedefAlias
 //     resolves back to that UnionTypespec
 //   - each "tagged X" / "tagged X(expr)" construct as a TaggedPattern node
-//     (not an Operation or a plain Constant): the void member carries no
-//     vpiTag at all, while the int member's vpiTag is the argument
-//     expression
+//     (not an Operation or a plain Constant), named after the member: the
+//     void member carries no vpiPattern at all, while the int member's
+//     vpiPattern is the argument expression
 //
 // Checked:
 //   - module top has module-level typespecs (2): a UnionTypespec
@@ -57,10 +57,10 @@
 //   - module has exactly 1 process: an Initial whose Begin has exactly 2
 //     statements:
 //       1) blocking Assignment: lhs RefObj "a"; rhs TaggedPattern name
-//          "Invalid" whose getTag() is null (void members carry no tag
+//          "Invalid" whose getPattern() is null (void members carry no value
 //          expression at all)
 //       2) blocking Assignment: lhs RefObj "b"; rhs TaggedPattern name
-//          "Valid" whose getTag<Constant>() decompiles to "42"
+//          "Valid" whose getPattern<Constant>() decompiles to "42"
 //   - design-level typespecs (2): ModuleTypespec, IntTypespec (signed)
 //   - compiler emits zero errors
 //
@@ -195,7 +195,7 @@ TEST_F(TaggedUnionTest, InitialBlockHasTwoBlockingAssignments) {
   ASSERT_EQ(blk->getStmts()->size(), 2u);
 }
 
-TEST_F(TaggedUnionTest, FirstStatementAssignsTaggedInvalidWithNoTagValue) {
+TEST_F(TaggedUnionTest, FirstStatementAssignsTaggedInvalidWithNoValue) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
@@ -209,10 +209,10 @@ TEST_F(TaggedUnionTest, FirstStatementAssignsTaggedInvalidWithNoTagValue) {
   const hldb::TaggedPattern *const pat = assign->getRhs<hldb::TaggedPattern>();
   ASSERT_NE(pat, nullptr);
   EXPECT_EQ(pat->getName(), std::string_view("Invalid"));
-  EXPECT_EQ(pat->getTag(), nullptr) << "the void member carries no tag expression";
+  EXPECT_EQ(pat->getPattern(), nullptr) << "the void member carries no value expression";
 }
 
-TEST_F(TaggedUnionTest, SecondStatementAssignsTaggedValidWithTagFortyTwo) {
+TEST_F(TaggedUnionTest, SecondStatementAssignsTaggedValidWithValueFortyTwo) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->at(0));
@@ -226,8 +226,8 @@ TEST_F(TaggedUnionTest, SecondStatementAssignsTaggedValidWithTagFortyTwo) {
   const hldb::TaggedPattern *const pat = assign->getRhs<hldb::TaggedPattern>();
   ASSERT_NE(pat, nullptr);
   EXPECT_EQ(pat->getName(), std::string_view("Valid"));
-  ASSERT_NE(pat->getTag<hldb::Constant>(), nullptr);
-  EXPECT_EQ(pat->getTag<hldb::Constant>()->getDecompile(), std::string_view("42"));
+  ASSERT_NE(pat->getPattern<hldb::Constant>(), nullptr);
+  EXPECT_EQ(pat->getPattern<hldb::Constant>()->getDecompile(), std::string_view("42"));
 }
 
 // --- design-level typespecs / compiler diagnostics --------------------------

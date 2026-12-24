@@ -42,7 +42,7 @@
 //   - module has exactly 1 process: an Initial whose Begin has exactly 3
 //     statements:
 //       1) blocking Assignment: lhs RefObj "a"; rhs TaggedPattern name
-//          "Valid" whose getTag<Constant>() decompiles to "42"
+//          "Valid" whose getPattern<Constant>() decompiles to "42"
 //       2) blocking Assignment: lhs RefObj "b"; rhs RefObj name "a.Valid"
 //          whose getPathElems() has exactly 2 items: RefObj "a" (resolving
 //          to Variable "a") and RefObj "Valid" (resolving to the union's
@@ -143,8 +143,8 @@ TEST_F(TaggedUnionMemberAccessSimTest, FirstStatementTagsAValidFortyTwo) {
   const hldb::TaggedPattern *const pat = assign->getRhs<hldb::TaggedPattern>();
   ASSERT_NE(pat, nullptr);
   EXPECT_EQ(pat->getName(), "Valid");
-  ASSERT_NE(pat->getTag<hldb::Constant>(), nullptr);
-  EXPECT_EQ(pat->getTag<hldb::Constant>()->getDecompile(), "42");
+  ASSERT_NE(pat->getPattern<hldb::Constant>(), nullptr);
+  EXPECT_EQ(pat->getPattern<hldb::Constant>()->getDecompile(), std::string_view("42"));
 }
 
 TEST_F(TaggedUnionMemberAccessSimTest, SecondStatementReadsAdotValidIntoB) {

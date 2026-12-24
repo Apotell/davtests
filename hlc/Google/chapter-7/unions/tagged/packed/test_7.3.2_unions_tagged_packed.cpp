@@ -176,10 +176,10 @@ TEST_F(UnionsTaggedPackedTest, FirstStmtAssignsWholeUnFromTenLiteral) {
   const hldb::TaggedPattern *const rhs = assign->getRhs<hldb::TaggedPattern>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getName(), std::string_view("v2"));
-  const hldb::Constant *const tag = rhs->getTag<hldb::Constant>();
-  ASSERT_NE(tag, nullptr);
-  EXPECT_EQ(tag->getDecompile(), std::string_view("10"));
-  EXPECT_EQ(tag->getValue(), std::string_view("10"));
+  const hldb::Constant *const value = rhs->getPattern<hldb::Constant>();
+  ASSERT_NE(value, nullptr);
+  EXPECT_EQ(value->getDecompile(), std::string_view("10"));
+  EXPECT_EQ(value->getValue(), std::string_view("10"));
 }
 
 TEST_F(UnionsTaggedPackedTest, SecondStmtAssignsWholeUnFromEightyFiveLiteral) {
@@ -194,10 +194,10 @@ TEST_F(UnionsTaggedPackedTest, SecondStmtAssignsWholeUnFromEightyFiveLiteral) {
   const hldb::TaggedPattern *const rhs = assign->getRhs<hldb::TaggedPattern>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getName(), std::string_view("v1"));
-  const hldb::Constant *const tag = rhs->getTag<hldb::Constant>();
-  ASSERT_NE(tag, nullptr);
-  EXPECT_EQ(tag->getDecompile(), std::string_view("85"));
-  EXPECT_EQ(tag->getValue(), std::string_view("85"));
+  const hldb::Constant *const value = rhs->getPattern<hldb::Constant>();
+  ASSERT_NE(value, nullptr);
+  EXPECT_EQ(value->getDecompile(), std::string_view("85"));
+  EXPECT_EQ(value->getValue(), std::string_view("85"));
 }
 
 TEST_F(UnionsTaggedPackedTest, ThirdStmtDisplaysUn) {

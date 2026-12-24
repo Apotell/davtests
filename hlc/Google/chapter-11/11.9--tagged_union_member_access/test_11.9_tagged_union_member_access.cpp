@@ -148,8 +148,8 @@ TEST_F(TaggedUnionMemberAccessTest, FirstTwoStatementsAssignInvalidAndValidTags)
   const hldb::TaggedPattern *const bPat = bAssign->getRhs<hldb::TaggedPattern>();
   ASSERT_NE(bPat, nullptr);
   EXPECT_EQ(bPat->getName(), "Valid");
-  ASSERT_NE(bPat->getTag<hldb::Constant>(), nullptr);
-  EXPECT_EQ(bPat->getTag<hldb::Constant>()->getDecompile(), "42");
+  ASSERT_NE(bPat->getPattern<hldb::Constant>(), nullptr);
+  EXPECT_EQ(bPat->getPattern<hldb::Constant>()->getDecompile(), std::string_view("42"));
 }
 
 TEST_F(TaggedUnionMemberAccessTest, ThirdStatementReadsBDotValidAsRefObjToTypespecMember) {

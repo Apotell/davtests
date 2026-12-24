@@ -187,10 +187,10 @@ TEST_F(UnionsTaggedBasicTest, FirstStmtAssignsWholeUnFromTenLiteral) {
   const hldb::TaggedPattern *const rhs = assign->getRhs<hldb::TaggedPattern>();
   ASSERT_NE(rhs, nullptr);
   EXPECT_EQ(rhs->getName(), "valid");
-  const hldb::Constant *const tag = rhs->getTag<hldb::Constant>();
-  ASSERT_NE(tag, nullptr);
-  EXPECT_EQ(tag->getDecompile(), "10");
-  EXPECT_EQ(tag->getValue(), "10");
+  const hldb::Constant *const value = rhs->getPattern<hldb::Constant>();
+  ASSERT_NE(value, nullptr);
+  EXPECT_EQ(value->getDecompile(), std::string_view("10"));
+  EXPECT_EQ(value->getValue(), std::string_view("10"));
 }
 
 TEST_F(UnionsTaggedBasicTest, SecondStmtDisplaysUn) {
@@ -253,7 +253,7 @@ TEST_F(UnionsTaggedBasicTest, AssignmentRhsShouldCaptureTaggedMemberButDoesNot) 
   const hldb::TaggedPattern *const tagged = assign->getRhs<hldb::TaggedPattern>();
   ASSERT_NE(tagged, nullptr);
   EXPECT_EQ(tagged->getName(), "valid");
-  EXPECT_NE(tagged->getTag<hldb::Constant>(), nullptr);
+  EXPECT_NE(tagged->getPattern<hldb::Constant>(), nullptr);
 }
 
 // --- known gap: runtime union display requires simulation ----
