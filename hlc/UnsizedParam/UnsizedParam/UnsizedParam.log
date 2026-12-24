@@ -181,44 +181,51 @@ Design name:unnamed:
           vpiName Identifier name:my_type_t start:3:26 end:3:35:
           vpiTypedefAlias RefTypespec start:3:12 end:3:25:
             vpiParent: Typedef name:my_type_t
+            vpiDecompile: logic [X - 1:0]
             vpiFullName: submodule.my_type_t
             vpiActual: LogicTypespec
       vpiParameter (2 items):
         Parameter name:X start:2:18 end:2:19:
           vpiParent: Module name:submodule
+          vpiDecompile: X
           vpiName: X
           vpiFullName: submodule.X
           vpiTypespec RefTypespec start:2:14 end:2:17:
             vpiParent: Parameter name:X
+            vpiDecompile: int
             vpiFullName: submodule.X
             vpiActual: IntTypespec
           vpiExpr Constant start:2:22 end:2:24:
             vpiParent: Parameter name:X
+            vpiDecompile: "20"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "20"
             vpiValue: 20
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: submodule.X
               vpiActual: IntTypespec
         Parameter name:Y start:4:24 end:4:25:
           vpiParent: Module name:submodule
+          vpiDecompile: Y
           vpiName: Y
           vpiFullName: submodule.Y
           vpiTypespec RefTypespec name:my_type_t start:4:14 end:4:23:
             vpiParent: Parameter name:Y
+            vpiDecompile: my_type_t
             vpiName: my_type_t
             vpiFullName: submodule.Y.my_type_t
             vpiActual: TypedefTypespec name:my_type_t
           vpiExpr Constant start:4:28 end:4:30:
             vpiParent: Parameter name:Y
+            vpiDecompile: "'1"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "'1"
             vpiValue: "1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: submodule.Y
               vpiActual: LogicTypespec
       vpiTypespec (3 items):
@@ -229,31 +236,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:3:19 end:3:22:
                 vpiParent: Range
+                vpiDecompile: X - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:X start:3:19 end:3:20:
                     vpiParent: Operation
+                    vpiDecompile: X
                     vpiName: X
                     vpiFullName: submodule.X
                     vpiActual: Parameter name:X
                   Constant start:3:21 end:3:22:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: submodule
                       vpiActual: IntTypespec
               vpiRightRange Constant start:3:23 end:3:24:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: submodule
                   vpiActual: IntTypespec
           vpiVector: true
@@ -271,6 +282,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:17:
         vpiParent: Module name:submodule
+        vpiDecompile: work
         vpiName: work
         vpiFullName: submodule.work
         vpiActual: Library name:work
@@ -288,18 +300,22 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:a start:5:11 end:5:12:
             vpiParent: ContAssign
+            vpiDecompile: a
             vpiName: a
             vpiFullName: submodule.a
           vpiRhs Operation start:5:15 end:5:22:
             vpiParent: ContAssign
+            vpiDecompile: "int'(Y)"
             vpiOpType: cast (81)
             vpiOperand (2 items):
               RefTypespec start:5:15 end:5:18:
                 vpiParent: Operation
+                vpiDecompile: int
                 vpiFullName: submodule
                 vpiActual: IntTypespec
               RefObj name:Y start:5:20 end:5:21:
                 vpiParent: Operation
+                vpiDecompile: Y
                 vpiName: Y
                 vpiFullName: submodule.Y
                 vpiActual: Parameter name:Y
@@ -318,6 +334,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:8:8 end:8:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -334,6 +351,7 @@ Design name:unnamed:
           vpiName: u_sub_default
           vpiTypespec RefTypespec name:submodule start:9:4 end:9:13:
             vpiParent: RefInstance name:u_sub_default
+            vpiDecompile: submodule
             vpiName: submodule
             vpiFullName: top.u_sub_default.submodule
             vpiActual: ModuleTypespec name:submodule
@@ -342,6 +360,7 @@ Design name:unnamed:
           vpiName: u_sub_5
           vpiTypespec RefTypespec name:submodule start:10:4 end:10:13:
             vpiParent: RefInstance name:u_sub_5
+            vpiDecompile: submodule #(.X(5))
             vpiName: submodule
             vpiFullName: top.u_sub_5.submodule
             vpiActual: ModuleTypespec name:submodule #(.X(5))
@@ -355,44 +374,51 @@ Design name:unnamed:
           vpiName Identifier name:my_type_t start:3:26 end:3:35:
           vpiTypedefAlias RefTypespec start:3:12 end:3:25:
             vpiParent: Typedef name:my_type_t
+            vpiDecompile: logic [X - 1:0]
             vpiFullName: "submodule #(.X(5), .Y('1)).my_type_t"
             vpiActual: LogicTypespec
       vpiParameter (2 items):
         Parameter name:X start:2:18 end:2:19:
           vpiParent: "Module name:submodule #(.X(5), .Y('1))"
+          vpiDecompile: X
           vpiName: X
           vpiFullName: "submodule #(.X(5), .Y('1)).X"
           vpiTypespec RefTypespec start:2:14 end:2:17:
             vpiParent: Parameter name:X
+            vpiDecompile: int
             vpiFullName: "submodule #(.X(5), .Y('1)).X"
             vpiActual: IntTypespec
           vpiExpr Constant start:10:19 end:10:20:
             vpiParent: Parameter name:X
+            vpiDecompile: "5"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "5"
             vpiValue: 5
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: "submodule #(.X(5), .Y('1)).X"
               vpiActual: IntTypespec
         Parameter name:Y start:4:24 end:4:25:
           vpiParent: "Module name:submodule #(.X(5), .Y('1))"
+          vpiDecompile: Y
           vpiName: Y
           vpiFullName: "submodule #(.X(5), .Y('1)).Y"
           vpiTypespec RefTypespec name:my_type_t start:4:14 end:4:23:
             vpiParent: Parameter name:Y
+            vpiDecompile: my_type_t
             vpiName: my_type_t
             vpiFullName: "submodule #(.X(5), .Y('1)).Y.my_type_t"
             vpiActual: TypedefTypespec name:my_type_t
           vpiExpr Constant start:4:28 end:4:30:
             vpiParent: Parameter name:Y
+            vpiDecompile: "'1"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "'1"
             vpiValue: "1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: "submodule #(.X(5), .Y('1)).Y"
               vpiActual: LogicTypespec
       vpiTypespec (3 items):
@@ -403,31 +429,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:3:19 end:3:22:
                 vpiParent: Range
+                vpiDecompile: X - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:X start:3:19 end:3:20:
                     vpiParent: Operation
+                    vpiDecompile: X
                     vpiName: X
                     vpiFullName: "submodule #(.X(5), .Y('1)).X"
                     vpiActual: Parameter name:X
                   Constant start:3:21 end:3:22:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: "submodule #(.X(5), .Y('1))"
                       vpiActual: IntTypespec
               vpiRightRange Constant start:3:23 end:3:24:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: "submodule #(.X(5), .Y('1))"
                   vpiActual: IntTypespec
           vpiVector: true
@@ -445,6 +475,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:17:
         vpiParent: "Module name:submodule #(.X(5), .Y('1))"
+        vpiDecompile: work
         vpiName: work
         vpiFullName: "submodule #(.X(5), .Y('1)).work"
         vpiActual: Library name:work
@@ -462,18 +493,22 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:a start:5:11 end:5:12:
             vpiParent: ContAssign
+            vpiDecompile: a
             vpiName: a
             vpiFullName: "submodule #(.X(5), .Y('1)).a"
           vpiRhs Operation start:5:15 end:5:22:
             vpiParent: ContAssign
+            vpiDecompile: "int'(Y)"
             vpiOpType: cast (81)
             vpiOperand (2 items):
               RefTypespec start:5:15 end:5:18:
                 vpiParent: Operation
+                vpiDecompile: int
                 vpiFullName: "submodule #(.X(5), .Y('1))"
                 vpiActual: IntTypespec
               RefObj name:Y start:5:20 end:5:21:
                 vpiParent: Operation
+                vpiDecompile: Y
                 vpiName: Y
                 vpiFullName: "submodule #(.X(5), .Y('1)).Y"
                 vpiActual: Parameter name:Y
@@ -503,17 +538,19 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:X start:10:17 end:10:18:
             vpiParent: ParamAssign
+            vpiDecompile: X
             vpiName: X
             vpiFullName: submodule #(.X(5)).X
             vpiActual: Parameter name:X
           vpiRhs Constant start:10:19 end:10:20:
             vpiParent: ParamAssign
+            vpiDecompile: "5"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "5"
             vpiValue: 5
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: submodule #(.X(5))
               vpiActual: IntTypespec
       vpiModule: "Module name:submodule #(.X(5), .Y('1))"

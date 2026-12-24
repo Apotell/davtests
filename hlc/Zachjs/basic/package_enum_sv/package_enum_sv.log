@@ -137,6 +137,7 @@ Design name:unnamed:
           vpiParent: Package name:foo_pkg
           vpiBaseTypespec RefTypespec name:logic [2:0] start:2:18 end:2:29:
             vpiParent: Enum
+            vpiDecompile: logic [2:0]
             vpiName: logic [2:0]
             vpiFullName: foo_pkg::logic [2:0]
             vpiActual: LogicTypespec
@@ -146,12 +147,13 @@ Design name:unnamed:
               vpiName Identifier name:AccessAck start:3:9 end:3:18:
               vpiValue Constant start:3:25 end:3:29:
                 vpiParent: EnumConst name:AccessAck
+                vpiDecompile: "3'd0"
                 vpiConstType: decimal (1)
                 vpiSize: 3
-                vpiDecompile: "3'd0"
                 vpiValue: "0"
                 vpiTypespec RefTypespec name:logic [2:0]:
                   vpiParent: Constant
+                  vpiDecompile: logic [2:0]
                   vpiName: logic [2:0]
                   vpiFullName: foo_pkg::AccessAck::logic [2:0]
                   vpiActual: LogicTypespec
@@ -160,12 +162,13 @@ Design name:unnamed:
               vpiName Identifier name:AccessAckData start:4:9 end:4:22:
               vpiValue Constant start:4:25 end:4:29:
                 vpiParent: EnumConst name:AccessAckData
+                vpiDecompile: "3'd1"
                 vpiConstType: decimal (1)
                 vpiSize: 3
-                vpiDecompile: "3'd1"
                 vpiValue: "1"
                 vpiTypespec RefTypespec name:logic [2:0]:
                   vpiParent: Constant
+                  vpiDecompile: logic [2:0]
                   vpiName: logic [2:0]
                   vpiFullName: foo_pkg::AccessAckData::logic [2:0]
                   vpiActual: LogicTypespec
@@ -185,22 +188,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:2:25 end:2:26:
                 vpiParent: Range
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: foo_pkg
                   vpiActual: IntTypespec
               vpiRightRange Constant start:2:27 end:2:28:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: foo_pkg
                   vpiActual: IntTypespec
           vpiVector: true
@@ -220,6 +225,7 @@ Design name:unnamed:
       vpiTimeUnit: -9
       vpiLibrary RefObj name:work start:1:9 end:1:16:
         vpiParent: Package name:foo_pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo_pkg::work
         vpiActual: Library name:work
@@ -233,24 +239,28 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:test start:9:20 end:9:24:
           vpiParent: Module name:top
+          vpiDecompile: test
           vpiName: test
           vpiFullName: top.test
           vpiRandType: (1)
           vpiVisibility: public (1)
-          vpiTypespec RefTypespec name:foo_pkg::inp_t start:9:5 end:9:19:
+          vpiTypespec RefTypespec name:inp_t start:9:5 end:9:19:
             vpiParent: Variable name:test
-            vpiName: foo_pkg::inp_t
-            vpiFullName: top.test.foo_pkg::inp_t
+            vpiDecompile: foo_pkg::inp_t
+            vpiName: inp_t
+            vpiFullName: top.test.inp_t
             vpiPathElem (2 items):
               RefObj name:foo_pkg start:9:5 end:9:12:
-                vpiParent: RefTypespec name:foo_pkg::inp_t
+                vpiParent: RefTypespec name:inp_t
+                vpiDecompile: foo_pkg
                 vpiName: foo_pkg
                 vpiFullName: top.test.foo_pkg
                 vpiActual: Package name:foo_pkg
               RefTypespec name:inp_t start:9:14 end:9:19:
-                vpiParent: RefTypespec name:foo_pkg::inp_t
+                vpiParent: RefTypespec name:inp_t
+                vpiDecompile: inp_t
                 vpiName: inp_t
-                vpiFullName: top.test.foo_pkg::inp_t.inp_t
+                vpiFullName: top.test.inp_t.inp_t
                 vpiActual: TypedefTypespec name:inp_t
             vpiActual: TypedefTypespec name:inp_t
       vpiDefName: top
@@ -263,6 +273,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:8:8 end:8:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -273,12 +284,14 @@ Design name:unnamed:
           vpiParent: Module name:top
           vpiStmt SysTaskCall name:$display start:11:13 end:11:27:
             vpiParent: Initial
+            vpiDecompile: "$display(test)"
             vpiName Identifier name:$display start:11:13 end:11:21:
             vpiArgument (1 items):
               NamedArgument start:11:22 end:11:26:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:test start:11:22 end:11:26:
                   vpiParent: NamedArgument
+                  vpiDecompile: test
                   vpiName: test
                   vpiFullName: top.test
                   vpiActual: Variable name:test
@@ -289,21 +302,25 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:test start:10:12 end:10:16:
             vpiParent: ContAssign
+            vpiDecompile: test
             vpiName: test
             vpiFullName: top.test
             vpiActual: Variable name:test
-          vpiRhs RefObj name:foo_pkg::AccessAck start:10:19 end:10:37:
+          vpiRhs RefObj name:AccessAck start:10:19 end:10:37:
             vpiParent: ContAssign
-            vpiName: foo_pkg::AccessAck
-            vpiFullName: top.foo_pkg::AccessAck
+            vpiDecompile: foo_pkg::AccessAck
+            vpiName: AccessAck
+            vpiFullName: top.AccessAck
             vpiPathElem (2 items):
               RefObj name:foo_pkg start:10:19 end:10:26:
-                vpiParent: RefObj name:foo_pkg::AccessAck
+                vpiParent: RefObj name:AccessAck
+                vpiDecompile: foo_pkg
                 vpiName: foo_pkg
                 vpiFullName: top.foo_pkg
                 vpiActual: Package name:foo_pkg
               RefObj name:AccessAck start:10:28 end:10:37:
-                vpiParent: RefObj name:foo_pkg::AccessAck
+                vpiParent: RefObj name:AccessAck
+                vpiDecompile: AccessAck
                 vpiName: AccessAck
                 vpiFullName: top.AccessAck
                 vpiActual: EnumConst name:AccessAck

@@ -355,6 +355,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:23:8 end:23:9:
         vpiParent: Module name:m
+        vpiDecompile: work
         vpiName: work
         vpiFullName: m.work
         vpiActual: Library name:work
@@ -362,22 +363,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:clk start:23:23 end:23:26:
           vpiParent: Module name:m
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: m.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:23:17 end:23:22:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: m.clk
             vpiActual: LogicTypespec
         Net name:a start:23:40 end:23:41:
           vpiParent: Module name:m
+          vpiDecompile: a
           vpiName: a
           vpiFullName: m.a
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:23:34 end:23:39:
             vpiParent: Net name:a
+            vpiDecompile: logic
             vpiFullName: m.a
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -389,11 +394,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:23:23 end:23:26:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: m.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec start:23:17 end:23:22:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: m.clk
             vpiActual: LogicTypespec
         Port name:a start:23:40 end:23:41:
@@ -404,11 +411,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:a start:23:40 end:23:41:
             vpiParent: Port name:a
+            vpiDecompile: a
             vpiName: a
             vpiFullName: m.a.a
             vpiActual: Net name:a
           vpiTypespec RefTypespec start:23:34 end:23:39:
             vpiParent: Port name:a
+            vpiDecompile: logic
             vpiFullName: m.a
             vpiActual: LogicTypespec
       vpiIODecl (2 items):
@@ -419,6 +428,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec start:23:17 end:23:22:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: m.clk
             vpiActual: LogicTypespec
         IODecl name:a start:23:40 end:23:41:
@@ -428,6 +438,7 @@ Design name:unnamed:
           vpiExpr: Net name:a
           vpiTypespec RefTypespec start:23:34 end:23:39:
             vpiParent: IODecl name:a
+            vpiDecompile: logic
             vpiFullName: m.a
             vpiActual: LogicTypespec
       vpiGenStmt (1 items):
@@ -435,12 +446,13 @@ Design name:unnamed:
           vpiParent: Module name:m
           vpiCondition Constant start:24:7 end:24:8:
             vpiParent: GenIf
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: m
               vpiActual: IntTypespec
           vpiStmt GenBlock name:g start:24:10 end:44:6:
@@ -456,39 +468,46 @@ Design name:unnamed:
                   vpiParent: PropertyDecl name:p_a
                   vpiClockingEvent Operation start:37:9 end:37:20:
                     vpiParent: PropertySpec
+                    vpiDecompile: posedge clk
                     vpiOpType: posedge (39)
                     vpiOperand (1 items):
                       RefObj name:clk start:37:17 end:37:20:
                         vpiParent: Operation
+                        vpiDecompile: clk
                         vpiName: clk
                         vpiFullName: m.g.p_a.clk
                         vpiActual: Net name:clk
                   vpiPropertyExpr Operation start:37:22 end:37:33:
                     vpiParent: PropertySpec
+                    vpiDecompile: a |-> ##1 a
                     vpiOpType: overlap imply (52)
                     vpiOperand (2 items):
                       RefObj name:a start:37:22 end:37:23:
                         vpiParent: Operation
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: m.g.p_a.a
                         vpiActual: Net name:a
                       Operation start:37:28 end:37:33:
                         vpiParent: Operation
+                        vpiDecompile: "##1 a"
                         vpiOpType: unary cycle delay (70)
                         vpiOperand (2 items):
                           RefObj name:a start:37:32 end:37:33:
                             vpiParent: Operation
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: m.g.p_a.a
                             vpiActual: Net name:a
                           Constant start:37:30 end:37:31:
                             vpiParent: Operation
+                            vpiDecompile: "1"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "1"
                             vpiValue: 1
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: m.g.p_a
                               vpiActual: IntTypespec
             vpiTypedef (1 items):
@@ -497,6 +516,7 @@ Design name:unnamed:
                 vpiName Identifier name:nib_t start:25:25 end:25:30:
                 vpiTypedefAlias RefTypespec start:25:13 end:25:24:
                   vpiParent: Typedef name:nib_t
+                  vpiDecompile: logic [3:0]
                   vpiFullName: m.g.nib_t
                   vpiActual: LogicTypespec
             vpiCoverGroup (1 items):
@@ -508,10 +528,12 @@ Design name:unnamed:
                   vpiParent: CoverGroup name:cg
                   vpiCondition Operation start:33:21 end:33:32:
                     vpiParent: EventControl
+                    vpiDecompile: posedge clk
                     vpiOpType: posedge (39)
                     vpiOperand (1 items):
                       RefObj name:clk start:33:29 end:33:32:
                         vpiParent: Operation
+                        vpiDecompile: clk
                         vpiName: clk
                         vpiFullName: m.g.cg.clk
                         vpiActual: Net name:clk
@@ -521,6 +543,7 @@ Design name:unnamed:
                     vpiFullName: m.g.cg
                     vpiExpr RefObj name:n start:34:18 end:34:19:
                       vpiParent: CoverPoint
+                      vpiDecompile: n
                       vpiName: n
                       vpiFullName: m.g.cg.n
                       vpiActual: Variable name:n
@@ -541,12 +564,14 @@ Design name:unnamed:
             vpiVariable (1 items):
               Variable name:n start:26:11 end:26:12:
                 vpiParent: GenBlock name:g
+                vpiDecompile: n
                 vpiName: n
                 vpiFullName: m.g.n
                 vpiRandType: (1)
                 vpiVisibility: public (1)
                 vpiTypespec RefTypespec name:nib_t start:26:5 end:26:10:
                   vpiParent: Variable name:n
+                  vpiDecompile: nib_t
                   vpiName: nib_t
                   vpiFullName: m.g.n.nib_t
                   vpiActual: TypedefTypespec name:nib_t
@@ -558,22 +583,24 @@ Design name:unnamed:
                     vpiParent: LogicTypespec
                     vpiLeftRange Constant start:25:20 end:25:21:
                       vpiParent: Range
+                      vpiDecompile: "3"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "3"
                       vpiValue: 3
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: m.g
                         vpiActual: IntTypespec
                     vpiRightRange Constant start:25:22 end:25:23:
                       vpiParent: Range
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: m.g
                         vpiActual: IntTypespec
                 vpiVector: true
@@ -597,6 +624,7 @@ Design name:unnamed:
             vpiGenVar (1 items):
               GenVar name:k start:40:12 end:40:13:
                 vpiParent: GenBlock name:g
+                vpiDecompile: k
                 vpiName: k
                 vpiFullName: m.g.k
             vpiTaskFunc (1 items):
@@ -607,12 +635,14 @@ Design name:unnamed:
                 vpiVariable (1 items):
                   Variable name:v start:30:32 end:30:33:
                     vpiParent: Task name:t
+                    vpiDecompile: v
                     vpiName: v
                     vpiFullName: m.g.t.v
                     vpiRandType: (1)
                     vpiVisibility: public (1)
                     vpiTypespec RefTypespec start:30:28 end:30:31:
                       vpiParent: Variable name:v
+                      vpiDecompile: int
                       vpiFullName: m.g.t.v
                       vpiActual: IntTypespec
                 vpiVisibility: public (1)
@@ -624,6 +654,7 @@ Design name:unnamed:
                     vpiDirection: input (1)
                     vpiTypespec RefTypespec start:30:28 end:30:31:
                       vpiParent: IODecl name:v
+                      vpiDecompile: int
                       vpiFullName: m.g.t.v
                       vpiActual: IntTypespec
                 vpiStmt Assignment start:31:7 end:31:17:
@@ -632,40 +663,45 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:n start:31:7 end:31:8:
                     vpiParent: Assignment
+                    vpiDecompile: n
                     vpiName: n
                     vpiFullName: m.g.t.n
                     vpiActual: Variable name:n
-                  vpiRhs PartSelect name:v[3:0] start:31:11 end:31:17:
+                  vpiRhs PartSelect name:v start:31:11 end:31:17:
                     vpiParent: Assignment
-                    vpiName: v[3:0]
-                    vpiFullName: m.g.t.v[3:0]
+                    vpiDecompile: v[3:0]
+                    vpiName: v
+                    vpiFullName: m.g.t.v
                     vpiConstantSelect: true
                     vpiPrefix RefObj name:v start:31:11 end:31:12:
-                      vpiParent: PartSelect name:v[3:0]
+                      vpiParent: PartSelect name:v
+                      vpiDecompile: v
                       vpiName: v
-                      vpiFullName: m.g.t.v[3:0].v
+                      vpiFullName: m.g.t.v.v
                       vpiActual: Variable name:v
                     vpiRange Range start:31:13 end:31:16:
-                      vpiParent: PartSelect name:v[3:0]
+                      vpiParent: PartSelect name:v
                       vpiLeftRange Constant start:31:13 end:31:14:
                         vpiParent: Range
+                        vpiDecompile: "3"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "3"
                         vpiValue: 3
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: m.g.t.v[3:0]
+                          vpiDecompile: int
+                          vpiFullName: m.g.t.v
                           vpiActual: IntTypespec
                       vpiRightRange Constant start:31:15 end:31:16:
                         vpiParent: Range
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: m.g.t.v[3:0]
+                          vpiDecompile: int
+                          vpiFullName: m.g.t.v
                           vpiActual: IntTypespec
             vpiStmt (1 items):
               ClassDefn name:C file:$Source01/27.2--gen_block_decl_items.sv start:27:5 end:29:13:
@@ -675,6 +711,7 @@ Design name:unnamed:
                 vpiVariable (1 items):
                   Variable name:x start:28:11 end:28:12:
                     vpiParent: ClassDefn name:C
+                    vpiDecompile: x
                     vpiName: x
                     vpiFullName: m::g::C::x
                     vpiAutomatic: true
@@ -683,6 +720,7 @@ Design name:unnamed:
                     vpiVisibility: public (1)
                     vpiTypespec RefTypespec start:28:7 end:28:10:
                       vpiParent: Variable name:x
+                      vpiDecompile: int
                       vpiFullName: m::g::C::x
                       vpiActual: IntTypespec
                 vpiDefName: C
@@ -690,6 +728,7 @@ Design name:unnamed:
                 vpiClassType: userdefined class (3)
                 vpiLibrary RefObj name:work start:27:11 end:27:12:
                   vpiParent: ClassDefn name:C
+                  vpiDecompile: work
                   vpiName: work
                   vpiFullName: m::g::C::work
                   vpiActual: Library name:work
@@ -704,46 +743,53 @@ Design name:unnamed:
                     vpiOpType: assignment (96)
                     vpiLhs RefObj name:k start:41:10 end:41:11:
                       vpiParent: Assignment
+                      vpiDecompile: k
                       vpiName: k
                       vpiFullName: m.g.k
                       vpiActual: GenVar name:k
                     vpiRhs Constant start:41:14 end:41:15:
                       vpiParent: Assignment
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: m.g
                         vpiActual: IntTypespec
                 vpiForIncStmt (1 items):
                   Operation start:41:24 end:41:27:
                     vpiParent: GenFor
+                    vpiDecompile: k++
                     vpiOpType: post inc (64)
                     vpiOperand (1 items):
                       RefObj name:k start:41:24 end:41:25:
                         vpiParent: Operation
+                        vpiDecompile: k
                         vpiName: k
                         vpiFullName: m.g.k
                         vpiActual: GenVar name:k
                 vpiCondition Operation start:41:17 end:41:22:
                   vpiParent: GenFor
+                  vpiDecompile: k < 2
                   vpiOpType: less than (20)
                   vpiOperand (2 items):
                     RefObj name:k start:41:17 end:41:18:
                       vpiParent: Operation
+                      vpiDecompile: k
                       vpiName: k
                       vpiFullName: m.g.k
                       vpiActual: GenVar name:k
                     Constant start:41:21 end:41:22:
                       vpiParent: Operation
+                      vpiDecompile: "2"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "2"
                       vpiValue: 2
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: m.g
                         vpiActual: IntTypespec
                 vpiStmt GenBlock name:inner start:41:29 end:43:8:
@@ -753,12 +799,14 @@ Design name:unnamed:
                   vpiVariable (1 items):
                     Variable name:z start:42:13 end:42:14:
                       vpiParent: GenBlock name:inner
+                      vpiDecompile: z
                       vpiName: z
                       vpiFullName: m.g.inner.z
                       vpiRandType: (1)
                       vpiVisibility: public (1)
                       vpiTypespec RefTypespec start:42:7 end:42:12:
                         vpiParent: Variable name:z
+                        vpiDecompile: logic
                         vpiFullName: m.g.inner.z
                         vpiActual: LogicTypespec
                   vpiTypespec (1 items):
@@ -779,6 +827,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:48:8 end:48:13:
         vpiParent: Module name:m_let
+        vpiDecompile: work
         vpiName: work
         vpiFullName: m_let.work
         vpiActual: Library name:work
@@ -789,12 +838,13 @@ Design name:unnamed:
           vpiParent: Module name:m_let
           vpiCondition Constant start:49:7 end:49:8:
             vpiParent: GenIf
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: m_let
               vpiActual: IntTypespec
           vpiStmt GenBlock name:gl start:49:10 end:51:6:
@@ -811,21 +861,24 @@ Design name:unnamed:
                 vpiName Identifier name:inc start:50:9 end:50:12:
                 vpiExpr Operation start:50:18 end:50:23:
                   vpiParent: LetDecl name:inc
+                  vpiDecompile: x + 1
                   vpiOpType: add (24)
                   vpiOperand (2 items):
                     RefObj name:x start:50:18 end:50:19:
                       vpiParent: Operation
+                      vpiDecompile: x
                       vpiName: x
                       vpiFullName: m_let.gl.inc.x
                       vpiActual: SeqFormalDecl name:x
                     Constant start:50:22 end:50:23:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: m_let.gl.inc
                         vpiActual: IntTypespec
                 vpiSeqFormalDecl (1 items):
@@ -835,6 +888,7 @@ Design name:unnamed:
                     vpiDirection: no direction (5)
                     vpiTypespec RefTypespec:
                       vpiParent: SeqFormalDecl name:x
+                      vpiDecompile: logic
                       vpiFullName: m_let.gl.inc.x
                       vpiActual: LogicTypespec
   vpiTypespec (3 items):

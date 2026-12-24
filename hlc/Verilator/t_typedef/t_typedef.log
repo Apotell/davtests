@@ -802,6 +802,7 @@ Design name:unnamed:
           vpiName Identifier name:vec_t start:9:27 end:9:32:
           vpiTypedefAlias RefTypespec start:9:12 end:9:26:
             vpiParent: Typedef name:vec_t
+            vpiDecompile: logic [SIZE - 1:0]
             vpiFullName: t.vec_t
             vpiActual: LogicTypespec
         Typedef name:vec_bit_t start:12:4 end:12:38:
@@ -809,6 +810,7 @@ Design name:unnamed:
           vpiName Identifier name:vec_bit_t start:12:27 end:12:36:
           vpiTypedefAlias RefTypespec start:12:12 end:12:26:
             vpiParent: Typedef name:vec_bit_t
+            vpiDecompile: bit [SIZE - 1:0]
             vpiFullName: t.vec_bit_t
             vpiActual: BitTypespec
         Typedef name:array start:15:4 end:15:26:
@@ -816,6 +818,7 @@ Design name:unnamed:
           vpiName Identifier name:array start:15:16 end:15:21:
           vpiTypedefAlias RefTypespec name:int [3] start:15:12 end:15:15:
             vpiParent: Typedef name:array
+            vpiDecompile: int [3]
             vpiName: int [3]
             vpiFullName: t.array.int [3]
             vpiActual: ArrayTypespec
@@ -824,70 +827,82 @@ Design name:unnamed:
           vpiName Identifier name:array2 start:16:18 end:16:24:
           vpiTypedefAlias RefTypespec name:array [2] start:16:12 end:16:17:
             vpiParent: Typedef name:array2
+            vpiDecompile: array [2]
             vpiName: array [2]
             vpiFullName: t.array2.array [2]
             vpiActual: ArrayTypespec
       vpiVariable (4 items):
         Variable name:a start:10:10 end:10:11:
           vpiParent: Program name:t
+          vpiDecompile: a
           vpiName: a
           vpiFullName: t.a
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:vec_t start:10:4 end:10:9:
             vpiParent: Variable name:a
+            vpiDecompile: vec_t
             vpiName: vec_t
             vpiFullName: t.a.vec_t
             vpiActual: TypedefTypespec name:vec_t
         Variable name:b start:13:14 end:13:15:
           vpiParent: Program name:t
+          vpiDecompile: b
           vpiName: b
           vpiFullName: t.b
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:vec_bit_t start:13:4 end:13:13:
             vpiParent: Variable name:b
+            vpiDecompile: vec_bit_t
             vpiName: vec_bit_t
             vpiFullName: t.b.vec_bit_t
             vpiActual: TypedefTypespec name:vec_bit_t
         Variable name:ar start:17:11 end:17:13:
           vpiParent: Program name:t
+          vpiDecompile: ar
           vpiName: ar
           vpiFullName: t.ar
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:array2 [1] start:17:4 end:17:10:
             vpiParent: Variable name:ar
+            vpiDecompile: array2 [1]
             vpiName: array2 [1]
             vpiFullName: t.ar.array2 [1]
             vpiActual: ArrayTypespec
         Variable name:j start:35:12 end:35:13:
           vpiParent: Program name:t
+          vpiDecompile: j
           vpiName: j
           vpiFullName: t.j
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:35:4 end:35:11:
             vpiParent: Variable name:j
+            vpiDecompile: integer
             vpiFullName: t.j
             vpiActual: IntegerTypespec
       vpiParameter (1 items):
         Parameter name:SIZE start:7:14 end:7:18:
           vpiParent: Program name:t
+          vpiDecompile: SIZE
           vpiName: SIZE
           vpiFullName: t.SIZE
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:SIZE
+            vpiDecompile: logic
             vpiFullName: t.SIZE
             vpiActual: LogicTypespec
           vpiExpr Constant start:7:21 end:7:22:
             vpiParent: Parameter name:SIZE
+            vpiDecompile: "5"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "5"
             vpiValue: 5
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: t.SIZE
               vpiActual: IntTypespec
       vpiTypespec (11 items):
@@ -901,31 +916,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:9:17 end:9:23:
                 vpiParent: Range
+                vpiDecompile: SIZE - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:SIZE start:9:17 end:9:21:
                     vpiParent: Operation
+                    vpiDecompile: SIZE
                     vpiName: SIZE
                     vpiFullName: t.SIZE
                     vpiActual: Parameter name:SIZE
                   Constant start:9:22 end:9:23:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiRightRange Constant start:9:24 end:9:25:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
           vpiVector: true
@@ -940,31 +959,35 @@ Design name:unnamed:
               vpiParent: BitTypespec
               vpiLeftRange Operation start:12:17 end:12:23:
                 vpiParent: Range
+                vpiDecompile: SIZE - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:SIZE start:12:17 end:12:21:
                     vpiParent: Operation
+                    vpiDecompile: SIZE
                     vpiName: SIZE
                     vpiFullName: t.SIZE
                     vpiActual: Parameter name:SIZE
                   Constant start:12:22 end:12:23:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiRightRange Constant start:12:24 end:12:25:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
           vpiVector: true
@@ -979,20 +1002,23 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiRightRange Operation:
               vpiParent: Range
+              vpiDecompile: "3"
               vpiOpType: subtract (11)
               vpiOperand (1 items):
                 Constant start:15:23 end:15:24:
                   vpiParent: Operation
+                  vpiDecompile: "3"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "3"
                   vpiValue: 3
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t
                     vpiActual: IntTypespec
           vpiElemTypespec RefTypespec start:15:12 end:15:15:
             vpiParent: ArrayTypespec
+            vpiDecompile: int
             vpiFullName: t
             vpiActual: IntTypespec
         TypedefTypespec name:array start:15:4 end:15:26:
@@ -1006,20 +1032,23 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiRightRange Operation:
               vpiParent: Range
+              vpiDecompile: "2"
               vpiOpType: subtract (11)
               vpiOperand (1 items):
                 Constant start:16:26 end:16:27:
                   vpiParent: Operation
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t
                     vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:array start:16:12 end:16:17:
             vpiParent: ArrayTypespec
+            vpiDecompile: array
             vpiName: array
             vpiFullName: t.array
             vpiActual: TypedefTypespec name:array
@@ -1034,20 +1063,23 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiRightRange Operation:
               vpiParent: Range
+              vpiDecompile: "1"
               vpiOpType: subtract (11)
               vpiOperand (1 items):
                 Constant start:17:15 end:17:16:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t
                     vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:array2 start:17:4 end:17:10:
             vpiParent: ArrayTypespec
+            vpiDecompile: array2
             vpiName: array2
             vpiFullName: t.array2
             vpiActual: TypedefTypespec name:array2
@@ -1063,6 +1095,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:9 end:6:10:
         vpiParent: Program name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -1077,17 +1110,19 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:a start:10:21 end:10:22:
               vpiParent: Assignment
+              vpiDecompile: a
               vpiName: a
               vpiFullName: t.a
               vpiActual: Variable name:a
             vpiRhs Constant start:10:24 end:10:25:
               vpiParent: Assignment
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: t
                 vpiActual: IntTypespec
         Initial start:13:17 end:13:30:
@@ -1098,17 +1133,19 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:b start:13:25 end:13:26:
               vpiParent: Assignment
+              vpiDecompile: b
               vpiName: b
               vpiFullName: t.b
               vpiActual: Variable name:b
             vpiRhs Constant start:13:28 end:13:29:
               vpiParent: Assignment
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: t
                 vpiActual: IntTypespec
         Initial start:28:4 end:33:7:
@@ -1122,17 +1159,20 @@ Design name:unnamed:
                 vpiName Identifier name:instr_mem_t start:29:32 end:29:43:
                 vpiTypedefAlias RefTypespec start:29:15 end:29:31:
                   vpiParent: Typedef name:instr_mem_t
+                  vpiDecompile: logic [3:0][7:0]
                   vpiFullName: t.instr_mem_t
                   vpiActual: LogicTypespec
             vpiVariable (1 items):
               Variable name:a start:30:19 end:30:20:
                 vpiParent: Begin
+                vpiDecompile: a
                 vpiName: a
                 vpiFullName: t.a
                 vpiRandType: (1)
                 vpiVisibility: public (1)
                 vpiTypespec RefTypespec name:instr_mem_t start:30:7 end:30:18:
                   vpiParent: Variable name:a
+                  vpiDecompile: instr_mem_t
                   vpiName: instr_mem_t
                   vpiFullName: t.a.instr_mem_t
                   vpiActual: TypedefTypespec name:instr_mem_t
@@ -1144,44 +1184,48 @@ Design name:unnamed:
                     vpiParent: LogicTypespec
                     vpiLeftRange Constant start:29:22 end:29:23:
                       vpiParent: Range
+                      vpiDecompile: "3"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "3"
                       vpiValue: 3
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                     vpiRightRange Constant start:29:24 end:29:25:
                       vpiParent: Range
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                   Range start:29:26 end:29:31:
                     vpiParent: LogicTypespec
                     vpiLeftRange Constant start:29:27 end:29:28:
                       vpiParent: Range
+                      vpiDecompile: "7"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "7"
                       vpiValue: 7
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                     vpiRightRange Constant start:29:29 end:29:30:
                       vpiParent: Range
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiVector: true
@@ -1194,74 +1238,84 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs BitSelect name:a[0] start:31:7 end:31:11:
+                vpiLhs BitSelect name:a start:31:7 end:31:11:
                   vpiParent: Assignment
-                  vpiName: a[0]
-                  vpiFullName: t.a[0]
+                  vpiDecompile: a[0]
+                  vpiName: a
+                  vpiFullName: t.a
                   vpiConstantSelect: true
                   vpiPrefix RefObj name:a start:31:7 end:31:8:
-                    vpiParent: BitSelect name:a[0]
+                    vpiParent: BitSelect name:a
+                    vpiDecompile: a
                     vpiName: a
                     vpiFullName: t.a
                     vpiActual: Variable name:a
                   vpiIndex Constant start:31:9 end:31:10:
-                    vpiParent: BitSelect name:a[0]
+                    vpiParent: BitSelect name:a
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: t.a[0]
+                      vpiDecompile: int
+                      vpiFullName: t.a
                       vpiActual: IntTypespec
                 vpiRhs Constant start:31:14 end:31:19:
                   vpiParent: Assignment
+                  vpiDecompile: "8'h12"
                   vpiConstType: hexadecimal (5)
                   vpiSize: 8
-                  vpiDecompile: "8'h12"
                   vpiValue: "12"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int unsigned
                     vpiFullName: t
                     vpiActual: IntTypespec
               IfStmt start:32:7 end:32:32:
                 vpiParent: Begin
                 vpiCondition Operation start:32:11 end:32:24:
                   vpiParent: IfStmt
+                  vpiDecompile: "a[0] != 8'h12"
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
-                    BitSelect name:a[0] start:32:11 end:32:15:
+                    BitSelect name:a start:32:11 end:32:15:
                       vpiParent: Operation
-                      vpiName: a[0]
-                      vpiFullName: t.a[0]
+                      vpiDecompile: a[0]
+                      vpiName: a
+                      vpiFullName: t.a
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:a start:32:11 end:32:12:
-                        vpiParent: BitSelect name:a[0]
+                        vpiParent: BitSelect name:a
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: t.a
                         vpiActual: Variable name:a
                       vpiIndex Constant start:32:13 end:32:14:
-                        vpiParent: BitSelect name:a[0]
+                        vpiParent: BitSelect name:a
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.a[0]
+                          vpiDecompile: int
+                          vpiFullName: t.a
                           vpiActual: IntTypespec
                     Constant start:32:19 end:32:24:
                       vpiParent: Operation
+                      vpiDecompile: "8'h12"
                       vpiConstType: hexadecimal (5)
                       vpiSize: 8
-                      vpiDecompile: "8'h12"
                       vpiValue: "12"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int unsigned
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$stop start:32:26 end:32:31:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:32:26 end:32:31:
                   vpiIsProperty: true
         Initial start:36:4 end:63:7:
@@ -1280,17 +1334,19 @@ Design name:unnamed:
                     vpiOpType: assignment (96)
                     vpiLhs RefObj name:j start:37:12 end:37:13:
                       vpiParent: Assignment
+                      vpiDecompile: j
                       vpiName: j
                       vpiFullName: t.j
                       vpiActual: Variable name:j
                     vpiRhs Constant start:37:14 end:37:15:
                       vpiParent: Assignment
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiForIncStmt (1 items):
@@ -1300,53 +1356,62 @@ Design name:unnamed:
                     vpiOpType: assignment (96)
                     vpiLhs RefObj name:j start:37:29 end:37:30:
                       vpiParent: Assignment
+                      vpiDecompile: j
                       vpiName: j
                       vpiFullName: t.j
                       vpiActual: Variable name:j
                     vpiRhs Operation start:37:31 end:37:34:
                       vpiParent: Assignment
+                      vpiDecompile: j + 1
                       vpiOpType: add (24)
                       vpiOperand (2 items):
                         RefObj name:j start:37:31 end:37:32:
                           vpiParent: Operation
+                          vpiDecompile: j
                           vpiName: j
                           vpiFullName: t.j
                           vpiActual: Variable name:j
                         Constant start:37:33 end:37:34:
                           vpiParent: Operation
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: t
                             vpiActual: IntTypespec
                 vpiCondition Operation start:37:16 end:37:28:
                   vpiParent: ForStmt
+                  vpiDecompile: j <= 1 << SIZE
                   vpiOpType: less or equal (21)
                   vpiOperand (2 items):
                     RefObj name:j start:37:16 end:37:17:
                       vpiParent: Operation
+                      vpiDecompile: j
                       vpiName: j
                       vpiFullName: t.j
                       vpiActual: Variable name:j
                     Operation start:37:20 end:37:27:
                       vpiParent: Operation
+                      vpiDecompile: "1 << SIZE"
                       vpiOpType: logical shift left (22)
                       vpiOperand (2 items):
                         Constant start:37:20 end:37:21:
                           vpiParent: Operation
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: t
                             vpiActual: IntTypespec
                         RefObj name:SIZE start:37:23 end:37:27:
                           vpiParent: Operation
+                          vpiDecompile: SIZE
                           vpiName: SIZE
                           vpiFullName: t.SIZE
                           vpiActual: Parameter name:SIZE
@@ -1360,26 +1425,30 @@ Design name:unnamed:
                       vpiOpType: assignment (96)
                       vpiLhs RefObj name:a start:38:10 end:38:11:
                         vpiParent: Assignment
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: t.a
                         vpiActual: Variable name:a
                       vpiRhs Operation start:38:14 end:38:19:
                         vpiParent: Assignment
+                        vpiDecompile: a + 1
                         vpiOpType: add (24)
                         vpiOperand (2 items):
                           RefObj name:a start:38:14 end:38:15:
                             vpiParent: Operation
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: t.a
                             vpiActual: Variable name:a
                           Constant start:38:18 end:38:19:
                             vpiParent: Operation
+                            vpiDecompile: "1"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "1"
                             vpiValue: 1
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: t
                               vpiActual: IntTypespec
                     Assignment start:39:10 end:39:19:
@@ -1388,47 +1457,54 @@ Design name:unnamed:
                       vpiOpType: assignment (96)
                       vpiLhs RefObj name:b start:39:10 end:39:11:
                         vpiParent: Assignment
+                        vpiDecompile: b
                         vpiName: b
                         vpiFullName: t.b
                         vpiActual: Variable name:b
                       vpiRhs Operation start:39:14 end:39:19:
                         vpiParent: Assignment
+                        vpiDecompile: b + 1
                         vpiOpType: add (24)
                         vpiOperand (2 items):
                           RefObj name:b start:39:14 end:39:15:
                             vpiParent: Operation
+                            vpiDecompile: b
                             vpiName: b
                             vpiFullName: t.b
                             vpiActual: Variable name:b
                           Constant start:39:18 end:39:19:
                             vpiParent: Operation
+                            vpiDecompile: "1"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "1"
                             vpiValue: 1
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: t
                               vpiActual: IntTypespec
               IfStmt start:43:7 end:46:10:
                 vpiParent: Begin
                 vpiCondition Operation start:43:11 end:43:17:
                   vpiParent: IfStmt
+                  vpiDecompile: a != 1
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
                     RefObj name:a start:43:11 end:43:12:
                       vpiParent: Operation
+                      vpiDecompile: a
                       vpiName: a
                       vpiFullName: t.a
                       vpiActual: Variable name:a
                     Constant start:43:16 end:43:17:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt Begin start:43:20 end:46:10:
@@ -1437,50 +1513,57 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$write start:44:10 end:44:30:
                       vpiParent: Begin
+                      vpiDecompile: "$write(\"a=%d \\n\", a)"
                       vpiName Identifier name:$write start:44:10 end:44:16:
                       vpiArgument (2 items):
                         NamedArgument start:44:17 end:44:26:
                           vpiParent: SysTaskCall name:$write
                           vpiHighConn Constant start:44:17 end:44:26:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"a=%d \\n\""
                             vpiConstType: string (6)
                             vpiSize: 48
-                            vpiDecompile: "\"a=%d \\n\""
                             vpiValue: a=%d \n
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: t
                               vpiActual: StringTypespec
                         NamedArgument start:44:28 end:44:29:
                           vpiParent: SysTaskCall name:$write
                           vpiHighConn RefObj name:a start:44:28 end:44:29:
                             vpiParent: NamedArgument
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: t.a
                             vpiActual: Variable name:a
                     SysTaskCall name:$stop start:45:10 end:45:15:
                       vpiParent: Begin
+                      vpiDecompile: "$stop"
                       vpiName Identifier name:$stop start:45:10 end:45:15:
                       vpiIsProperty: true
               IfStmt start:47:7 end:50:10:
                 vpiParent: Begin
                 vpiCondition Operation start:47:11 end:47:17:
                   vpiParent: IfStmt
+                  vpiDecompile: b != 1
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
                     RefObj name:b start:47:11 end:47:12:
                       vpiParent: Operation
+                      vpiDecompile: b
                       vpiName: b
                       vpiFullName: t.b
                       vpiActual: Variable name:b
                     Constant start:47:16 end:47:17:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt Begin start:47:20 end:50:10:
@@ -1489,585 +1572,664 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$write start:48:10 end:48:30:
                       vpiParent: Begin
+                      vpiDecompile: "$write(\"b=%d \\n\", b)"
                       vpiName Identifier name:$write start:48:10 end:48:16:
                       vpiArgument (2 items):
                         NamedArgument start:48:17 end:48:26:
                           vpiParent: SysTaskCall name:$write
                           vpiHighConn Constant start:48:17 end:48:26:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"b=%d \\n\""
                             vpiConstType: string (6)
                             vpiSize: 48
-                            vpiDecompile: "\"b=%d \\n\""
                             vpiValue: b=%d \n
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: t
                               vpiActual: StringTypespec
                         NamedArgument start:48:28 end:48:29:
                           vpiParent: SysTaskCall name:$write
                           vpiHighConn RefObj name:b start:48:28 end:48:29:
                             vpiParent: NamedArgument
+                            vpiDecompile: b
                             vpiName: b
                             vpiFullName: t.b
                             vpiActual: Variable name:b
                     SysTaskCall name:$stop start:49:10 end:49:15:
                       vpiParent: Begin
+                      vpiDecompile: "$stop"
                       vpiName Identifier name:$stop start:49:10 end:49:15:
                       vpiIsProperty: true
               Assignment start:52:7 end:52:22:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs BitSelect name:ar[0][0][0] start:52:9 end:52:18:
+                vpiLhs BitSelect name:ar start:52:9 end:52:18:
                   vpiParent: Assignment
-                  vpiName: ar[0][0][0]
-                  vpiFullName: t.ar[0][0][0]
+                  vpiDecompile: ar[0][0][0]
+                  vpiName: ar
+                  vpiFullName: t.ar
                   vpiConstantSelect: true
-                  vpiPrefix BitSelect name:ar[0][0] start:52:9 end:52:14:
-                    vpiParent: BitSelect name:ar[0][0][0]
-                    vpiName: ar[0][0]
-                    vpiFullName: t.ar[0][0][0].ar[0][0]
+                  vpiPrefix BitSelect name:ar start:52:9 end:52:14:
+                    vpiParent: BitSelect name:ar
+                    vpiDecompile: ar[0][0]
+                    vpiName: ar
+                    vpiFullName: t.ar.ar
                     vpiConstantSelect: true
-                    vpiPrefix BitSelect name:ar[0] start:52:7 end:52:11:
-                      vpiParent: BitSelect name:ar[0][0]
-                      vpiName: ar[0]
-                      vpiFullName: t.ar[0][0][0].ar[0][0].ar[0]
+                    vpiPrefix BitSelect name:ar start:52:7 end:52:11:
+                      vpiParent: BitSelect name:ar
+                      vpiDecompile: ar[0]
+                      vpiName: ar
+                      vpiFullName: t.ar.ar.ar
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:ar start:52:7 end:52:9:
-                        vpiParent: BitSelect name:ar[0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: ar
                         vpiName: ar
-                        vpiFullName: t.ar[0][0][0].ar[0][0].ar
+                        vpiFullName: t.ar.ar.ar
                         vpiActual: Variable name:ar
                       vpiIndex Constant start:52:10 end:52:11:
-                        vpiParent: BitSelect name:ar[0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.ar[0][0][0].ar[0][0].ar[0]
+                          vpiDecompile: int
+                          vpiFullName: t.ar.ar.ar
                           vpiActual: IntTypespec
                     vpiIndex Constant start:52:13 end:52:14:
-                      vpiParent: BitSelect name:ar[0][0]
+                      vpiParent: BitSelect name:ar
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: t.ar[0][0][0].ar[0][0]
+                        vpiDecompile: int
+                        vpiFullName: t.ar.ar
                         vpiActual: IntTypespec
                   vpiIndex Constant start:52:16 end:52:17:
-                    vpiParent: BitSelect name:ar[0][0][0]
+                    vpiParent: BitSelect name:ar
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: t.ar[0][0][0]
+                      vpiDecompile: int
+                      vpiFullName: t.ar
                       vpiActual: IntTypespec
                 vpiRhs Constant start:52:21 end:52:22:
                   vpiParent: Assignment
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t
                     vpiActual: IntTypespec
               Assignment start:53:7 end:53:22:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs BitSelect name:ar[0][0][2] start:53:9 end:53:18:
+                vpiLhs BitSelect name:ar start:53:9 end:53:18:
                   vpiParent: Assignment
-                  vpiName: ar[0][0][2]
-                  vpiFullName: t.ar[0][0][2]
+                  vpiDecompile: ar[0][0][2]
+                  vpiName: ar
+                  vpiFullName: t.ar
                   vpiConstantSelect: true
-                  vpiPrefix BitSelect name:ar[0][0] start:53:9 end:53:14:
-                    vpiParent: BitSelect name:ar[0][0][2]
-                    vpiName: ar[0][0]
-                    vpiFullName: t.ar[0][0][2].ar[0][0]
+                  vpiPrefix BitSelect name:ar start:53:9 end:53:14:
+                    vpiParent: BitSelect name:ar
+                    vpiDecompile: ar[0][0]
+                    vpiName: ar
+                    vpiFullName: t.ar.ar
                     vpiConstantSelect: true
-                    vpiPrefix BitSelect name:ar[0] start:53:7 end:53:11:
-                      vpiParent: BitSelect name:ar[0][0]
-                      vpiName: ar[0]
-                      vpiFullName: t.ar[0][0][2].ar[0][0].ar[0]
+                    vpiPrefix BitSelect name:ar start:53:7 end:53:11:
+                      vpiParent: BitSelect name:ar
+                      vpiDecompile: ar[0]
+                      vpiName: ar
+                      vpiFullName: t.ar.ar.ar
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:ar start:53:7 end:53:9:
-                        vpiParent: BitSelect name:ar[0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: ar
                         vpiName: ar
-                        vpiFullName: t.ar[0][0][2].ar[0][0].ar
+                        vpiFullName: t.ar.ar.ar
                         vpiActual: Variable name:ar
                       vpiIndex Constant start:53:10 end:53:11:
-                        vpiParent: BitSelect name:ar[0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.ar[0][0][2].ar[0][0].ar[0]
+                          vpiDecompile: int
+                          vpiFullName: t.ar.ar.ar
                           vpiActual: IntTypespec
                     vpiIndex Constant start:53:13 end:53:14:
-                      vpiParent: BitSelect name:ar[0][0]
+                      vpiParent: BitSelect name:ar
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: t.ar[0][0][2].ar[0][0]
+                        vpiDecompile: int
+                        vpiFullName: t.ar.ar
                         vpiActual: IntTypespec
                   vpiIndex Constant start:53:16 end:53:17:
-                    vpiParent: BitSelect name:ar[0][0][2]
+                    vpiParent: BitSelect name:ar
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: t.ar[0][0][2]
+                      vpiDecompile: int
+                      vpiFullName: t.ar
                       vpiActual: IntTypespec
                 vpiRhs Constant start:53:21 end:53:22:
                   vpiParent: Assignment
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t
                     vpiActual: IntTypespec
               Assignment start:54:7 end:54:22:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs BitSelect name:ar[0][1][0] start:54:9 end:54:18:
+                vpiLhs BitSelect name:ar start:54:9 end:54:18:
                   vpiParent: Assignment
-                  vpiName: ar[0][1][0]
-                  vpiFullName: t.ar[0][1][0]
+                  vpiDecompile: ar[0][1][0]
+                  vpiName: ar
+                  vpiFullName: t.ar
                   vpiConstantSelect: true
-                  vpiPrefix BitSelect name:ar[0][1] start:54:9 end:54:14:
-                    vpiParent: BitSelect name:ar[0][1][0]
-                    vpiName: ar[0][1]
-                    vpiFullName: t.ar[0][1][0].ar[0][1]
+                  vpiPrefix BitSelect name:ar start:54:9 end:54:14:
+                    vpiParent: BitSelect name:ar
+                    vpiDecompile: ar[0][1]
+                    vpiName: ar
+                    vpiFullName: t.ar.ar
                     vpiConstantSelect: true
-                    vpiPrefix BitSelect name:ar[0] start:54:7 end:54:11:
-                      vpiParent: BitSelect name:ar[0][1]
-                      vpiName: ar[0]
-                      vpiFullName: t.ar[0][1][0].ar[0][1].ar[0]
+                    vpiPrefix BitSelect name:ar start:54:7 end:54:11:
+                      vpiParent: BitSelect name:ar
+                      vpiDecompile: ar[0]
+                      vpiName: ar
+                      vpiFullName: t.ar.ar.ar
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:ar start:54:7 end:54:9:
-                        vpiParent: BitSelect name:ar[0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: ar
                         vpiName: ar
-                        vpiFullName: t.ar[0][1][0].ar[0][1].ar
+                        vpiFullName: t.ar.ar.ar
                         vpiActual: Variable name:ar
                       vpiIndex Constant start:54:10 end:54:11:
-                        vpiParent: BitSelect name:ar[0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.ar[0][1][0].ar[0][1].ar[0]
+                          vpiDecompile: int
+                          vpiFullName: t.ar.ar.ar
                           vpiActual: IntTypespec
                     vpiIndex Constant start:54:13 end:54:14:
-                      vpiParent: BitSelect name:ar[0][1]
+                      vpiParent: BitSelect name:ar
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: t.ar[0][1][0].ar[0][1]
+                        vpiDecompile: int
+                        vpiFullName: t.ar.ar
                         vpiActual: IntTypespec
                   vpiIndex Constant start:54:16 end:54:17:
-                    vpiParent: BitSelect name:ar[0][1][0]
+                    vpiParent: BitSelect name:ar
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: t.ar[0][1][0]
+                      vpiDecompile: int
+                      vpiFullName: t.ar
                       vpiActual: IntTypespec
                 vpiRhs Constant start:54:21 end:54:22:
                   vpiParent: Assignment
+                  vpiDecompile: "3"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "3"
                   vpiValue: 3
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t
                     vpiActual: IntTypespec
               Assignment start:55:7 end:55:22:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs BitSelect name:ar[0][1][2] start:55:9 end:55:18:
+                vpiLhs BitSelect name:ar start:55:9 end:55:18:
                   vpiParent: Assignment
-                  vpiName: ar[0][1][2]
-                  vpiFullName: t.ar[0][1][2]
+                  vpiDecompile: ar[0][1][2]
+                  vpiName: ar
+                  vpiFullName: t.ar
                   vpiConstantSelect: true
-                  vpiPrefix BitSelect name:ar[0][1] start:55:9 end:55:14:
-                    vpiParent: BitSelect name:ar[0][1][2]
-                    vpiName: ar[0][1]
-                    vpiFullName: t.ar[0][1][2].ar[0][1]
+                  vpiPrefix BitSelect name:ar start:55:9 end:55:14:
+                    vpiParent: BitSelect name:ar
+                    vpiDecompile: ar[0][1]
+                    vpiName: ar
+                    vpiFullName: t.ar.ar
                     vpiConstantSelect: true
-                    vpiPrefix BitSelect name:ar[0] start:55:7 end:55:11:
-                      vpiParent: BitSelect name:ar[0][1]
-                      vpiName: ar[0]
-                      vpiFullName: t.ar[0][1][2].ar[0][1].ar[0]
+                    vpiPrefix BitSelect name:ar start:55:7 end:55:11:
+                      vpiParent: BitSelect name:ar
+                      vpiDecompile: ar[0]
+                      vpiName: ar
+                      vpiFullName: t.ar.ar.ar
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:ar start:55:7 end:55:9:
-                        vpiParent: BitSelect name:ar[0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: ar
                         vpiName: ar
-                        vpiFullName: t.ar[0][1][2].ar[0][1].ar
+                        vpiFullName: t.ar.ar.ar
                         vpiActual: Variable name:ar
                       vpiIndex Constant start:55:10 end:55:11:
-                        vpiParent: BitSelect name:ar[0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.ar[0][1][2].ar[0][1].ar[0]
+                          vpiDecompile: int
+                          vpiFullName: t.ar.ar.ar
                           vpiActual: IntTypespec
                     vpiIndex Constant start:55:13 end:55:14:
-                      vpiParent: BitSelect name:ar[0][1]
+                      vpiParent: BitSelect name:ar
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: t.ar[0][1][2].ar[0][1]
+                        vpiDecompile: int
+                        vpiFullName: t.ar.ar
                         vpiActual: IntTypespec
                   vpiIndex Constant start:55:16 end:55:17:
-                    vpiParent: BitSelect name:ar[0][1][2]
+                    vpiParent: BitSelect name:ar
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: t.ar[0][1][2]
+                      vpiDecompile: int
+                      vpiFullName: t.ar
                       vpiActual: IntTypespec
                 vpiRhs Constant start:55:21 end:55:22:
                   vpiParent: Assignment
+                  vpiDecompile: "5"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "5"
                   vpiValue: 5
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t
                     vpiActual: IntTypespec
               IfStmt start:56:7 end:56:36:
                 vpiParent: Begin
                 vpiCondition Operation start:56:11 end:56:28:
                   vpiParent: IfStmt
+                  vpiDecompile: ar[0][0][0] !== 0
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
-                    BitSelect name:ar[0][0][0] start:56:11 end:56:22:
+                    BitSelect name:ar start:56:11 end:56:22:
                       vpiParent: Operation
-                      vpiName: ar[0][0][0]
-                      vpiFullName: t.ar[0][0][0]
+                      vpiDecompile: ar[0][0][0]
+                      vpiName: ar
+                      vpiFullName: t.ar
                       vpiConstantSelect: true
-                      vpiPrefix BitSelect name:ar[0][0] start:56:13 end:56:18:
-                        vpiParent: BitSelect name:ar[0][0][0]
-                        vpiName: ar[0][0]
-                        vpiFullName: t.ar[0][0][0].ar[0][0]
+                      vpiPrefix BitSelect name:ar start:56:13 end:56:18:
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: ar[0][0]
+                        vpiName: ar
+                        vpiFullName: t.ar.ar
                         vpiConstantSelect: true
-                        vpiPrefix BitSelect name:ar[0] start:56:11 end:56:15:
-                          vpiParent: BitSelect name:ar[0][0]
-                          vpiName: ar[0]
-                          vpiFullName: t.ar[0][0][0].ar[0][0].ar[0]
+                        vpiPrefix BitSelect name:ar start:56:11 end:56:15:
+                          vpiParent: BitSelect name:ar
+                          vpiDecompile: ar[0]
+                          vpiName: ar
+                          vpiFullName: t.ar.ar.ar
                           vpiConstantSelect: true
                           vpiPrefix RefObj name:ar start:56:11 end:56:13:
-                            vpiParent: BitSelect name:ar[0]
+                            vpiParent: BitSelect name:ar
+                            vpiDecompile: ar
                             vpiName: ar
-                            vpiFullName: t.ar[0][0][0].ar[0][0].ar
+                            vpiFullName: t.ar.ar.ar
                             vpiActual: Variable name:ar
                           vpiIndex Constant start:56:14 end:56:15:
-                            vpiParent: BitSelect name:ar[0]
+                            vpiParent: BitSelect name:ar
+                            vpiDecompile: "0"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "0"
                             vpiValue: 0
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
-                              vpiFullName: t.ar[0][0][0].ar[0][0].ar[0]
+                              vpiDecompile: int
+                              vpiFullName: t.ar.ar.ar
                               vpiActual: IntTypespec
                         vpiIndex Constant start:56:17 end:56:18:
-                          vpiParent: BitSelect name:ar[0][0]
+                          vpiParent: BitSelect name:ar
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: t.ar[0][0][0].ar[0][0]
+                            vpiDecompile: int
+                            vpiFullName: t.ar.ar
                             vpiActual: IntTypespec
                       vpiIndex Constant start:56:20 end:56:21:
-                        vpiParent: BitSelect name:ar[0][0][0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.ar[0][0][0]
+                          vpiDecompile: int
+                          vpiFullName: t.ar
                           vpiActual: IntTypespec
                     Constant start:56:27 end:56:28:
                       vpiParent: Operation
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$stop start:56:30 end:56:35:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:56:30 end:56:35:
                   vpiIsProperty: true
               IfStmt start:57:7 end:57:36:
                 vpiParent: Begin
                 vpiCondition Operation start:57:11 end:57:28:
                   vpiParent: IfStmt
+                  vpiDecompile: ar[0][0][2] !== 2
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
-                    BitSelect name:ar[0][0][2] start:57:11 end:57:22:
+                    BitSelect name:ar start:57:11 end:57:22:
                       vpiParent: Operation
-                      vpiName: ar[0][0][2]
-                      vpiFullName: t.ar[0][0][2]
+                      vpiDecompile: ar[0][0][2]
+                      vpiName: ar
+                      vpiFullName: t.ar
                       vpiConstantSelect: true
-                      vpiPrefix BitSelect name:ar[0][0] start:57:13 end:57:18:
-                        vpiParent: BitSelect name:ar[0][0][2]
-                        vpiName: ar[0][0]
-                        vpiFullName: t.ar[0][0][2].ar[0][0]
+                      vpiPrefix BitSelect name:ar start:57:13 end:57:18:
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: ar[0][0]
+                        vpiName: ar
+                        vpiFullName: t.ar.ar
                         vpiConstantSelect: true
-                        vpiPrefix BitSelect name:ar[0] start:57:11 end:57:15:
-                          vpiParent: BitSelect name:ar[0][0]
-                          vpiName: ar[0]
-                          vpiFullName: t.ar[0][0][2].ar[0][0].ar[0]
+                        vpiPrefix BitSelect name:ar start:57:11 end:57:15:
+                          vpiParent: BitSelect name:ar
+                          vpiDecompile: ar[0]
+                          vpiName: ar
+                          vpiFullName: t.ar.ar.ar
                           vpiConstantSelect: true
                           vpiPrefix RefObj name:ar start:57:11 end:57:13:
-                            vpiParent: BitSelect name:ar[0]
+                            vpiParent: BitSelect name:ar
+                            vpiDecompile: ar
                             vpiName: ar
-                            vpiFullName: t.ar[0][0][2].ar[0][0].ar
+                            vpiFullName: t.ar.ar.ar
                             vpiActual: Variable name:ar
                           vpiIndex Constant start:57:14 end:57:15:
-                            vpiParent: BitSelect name:ar[0]
+                            vpiParent: BitSelect name:ar
+                            vpiDecompile: "0"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "0"
                             vpiValue: 0
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
-                              vpiFullName: t.ar[0][0][2].ar[0][0].ar[0]
+                              vpiDecompile: int
+                              vpiFullName: t.ar.ar.ar
                               vpiActual: IntTypespec
                         vpiIndex Constant start:57:17 end:57:18:
-                          vpiParent: BitSelect name:ar[0][0]
+                          vpiParent: BitSelect name:ar
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: t.ar[0][0][2].ar[0][0]
+                            vpiDecompile: int
+                            vpiFullName: t.ar.ar
                             vpiActual: IntTypespec
                       vpiIndex Constant start:57:20 end:57:21:
-                        vpiParent: BitSelect name:ar[0][0][2]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: "2"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "2"
                         vpiValue: 2
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.ar[0][0][2]
+                          vpiDecompile: int
+                          vpiFullName: t.ar
                           vpiActual: IntTypespec
                     Constant start:57:27 end:57:28:
                       vpiParent: Operation
+                      vpiDecompile: "2"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "2"
                       vpiValue: 2
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$stop start:57:30 end:57:35:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:57:30 end:57:35:
                   vpiIsProperty: true
               IfStmt start:58:7 end:58:36:
                 vpiParent: Begin
                 vpiCondition Operation start:58:11 end:58:28:
                   vpiParent: IfStmt
+                  vpiDecompile: ar[0][1][0] !== 3
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
-                    BitSelect name:ar[0][1][0] start:58:11 end:58:22:
+                    BitSelect name:ar start:58:11 end:58:22:
                       vpiParent: Operation
-                      vpiName: ar[0][1][0]
-                      vpiFullName: t.ar[0][1][0]
+                      vpiDecompile: ar[0][1][0]
+                      vpiName: ar
+                      vpiFullName: t.ar
                       vpiConstantSelect: true
-                      vpiPrefix BitSelect name:ar[0][1] start:58:13 end:58:18:
-                        vpiParent: BitSelect name:ar[0][1][0]
-                        vpiName: ar[0][1]
-                        vpiFullName: t.ar[0][1][0].ar[0][1]
+                      vpiPrefix BitSelect name:ar start:58:13 end:58:18:
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: ar[0][1]
+                        vpiName: ar
+                        vpiFullName: t.ar.ar
                         vpiConstantSelect: true
-                        vpiPrefix BitSelect name:ar[0] start:58:11 end:58:15:
-                          vpiParent: BitSelect name:ar[0][1]
-                          vpiName: ar[0]
-                          vpiFullName: t.ar[0][1][0].ar[0][1].ar[0]
+                        vpiPrefix BitSelect name:ar start:58:11 end:58:15:
+                          vpiParent: BitSelect name:ar
+                          vpiDecompile: ar[0]
+                          vpiName: ar
+                          vpiFullName: t.ar.ar.ar
                           vpiConstantSelect: true
                           vpiPrefix RefObj name:ar start:58:11 end:58:13:
-                            vpiParent: BitSelect name:ar[0]
+                            vpiParent: BitSelect name:ar
+                            vpiDecompile: ar
                             vpiName: ar
-                            vpiFullName: t.ar[0][1][0].ar[0][1].ar
+                            vpiFullName: t.ar.ar.ar
                             vpiActual: Variable name:ar
                           vpiIndex Constant start:58:14 end:58:15:
-                            vpiParent: BitSelect name:ar[0]
+                            vpiParent: BitSelect name:ar
+                            vpiDecompile: "0"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "0"
                             vpiValue: 0
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
-                              vpiFullName: t.ar[0][1][0].ar[0][1].ar[0]
+                              vpiDecompile: int
+                              vpiFullName: t.ar.ar.ar
                               vpiActual: IntTypespec
                         vpiIndex Constant start:58:17 end:58:18:
-                          vpiParent: BitSelect name:ar[0][1]
+                          vpiParent: BitSelect name:ar
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: t.ar[0][1][0].ar[0][1]
+                            vpiDecompile: int
+                            vpiFullName: t.ar.ar
                             vpiActual: IntTypespec
                       vpiIndex Constant start:58:20 end:58:21:
-                        vpiParent: BitSelect name:ar[0][1][0]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.ar[0][1][0]
+                          vpiDecompile: int
+                          vpiFullName: t.ar
                           vpiActual: IntTypespec
                     Constant start:58:27 end:58:28:
                       vpiParent: Operation
+                      vpiDecompile: "3"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "3"
                       vpiValue: 3
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$stop start:58:30 end:58:35:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:58:30 end:58:35:
                   vpiIsProperty: true
               IfStmt start:59:7 end:59:36:
                 vpiParent: Begin
                 vpiCondition Operation start:59:11 end:59:28:
                   vpiParent: IfStmt
+                  vpiDecompile: ar[0][1][2] !== 5
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
-                    BitSelect name:ar[0][1][2] start:59:11 end:59:22:
+                    BitSelect name:ar start:59:11 end:59:22:
                       vpiParent: Operation
-                      vpiName: ar[0][1][2]
-                      vpiFullName: t.ar[0][1][2]
+                      vpiDecompile: ar[0][1][2]
+                      vpiName: ar
+                      vpiFullName: t.ar
                       vpiConstantSelect: true
-                      vpiPrefix BitSelect name:ar[0][1] start:59:13 end:59:18:
-                        vpiParent: BitSelect name:ar[0][1][2]
-                        vpiName: ar[0][1]
-                        vpiFullName: t.ar[0][1][2].ar[0][1]
+                      vpiPrefix BitSelect name:ar start:59:13 end:59:18:
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: ar[0][1]
+                        vpiName: ar
+                        vpiFullName: t.ar.ar
                         vpiConstantSelect: true
-                        vpiPrefix BitSelect name:ar[0] start:59:11 end:59:15:
-                          vpiParent: BitSelect name:ar[0][1]
-                          vpiName: ar[0]
-                          vpiFullName: t.ar[0][1][2].ar[0][1].ar[0]
+                        vpiPrefix BitSelect name:ar start:59:11 end:59:15:
+                          vpiParent: BitSelect name:ar
+                          vpiDecompile: ar[0]
+                          vpiName: ar
+                          vpiFullName: t.ar.ar.ar
                           vpiConstantSelect: true
                           vpiPrefix RefObj name:ar start:59:11 end:59:13:
-                            vpiParent: BitSelect name:ar[0]
+                            vpiParent: BitSelect name:ar
+                            vpiDecompile: ar
                             vpiName: ar
-                            vpiFullName: t.ar[0][1][2].ar[0][1].ar
+                            vpiFullName: t.ar.ar.ar
                             vpiActual: Variable name:ar
                           vpiIndex Constant start:59:14 end:59:15:
-                            vpiParent: BitSelect name:ar[0]
+                            vpiParent: BitSelect name:ar
+                            vpiDecompile: "0"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "0"
                             vpiValue: 0
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
-                              vpiFullName: t.ar[0][1][2].ar[0][1].ar[0]
+                              vpiDecompile: int
+                              vpiFullName: t.ar.ar.ar
                               vpiActual: IntTypespec
                         vpiIndex Constant start:59:17 end:59:18:
-                          vpiParent: BitSelect name:ar[0][1]
+                          vpiParent: BitSelect name:ar
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: t.ar[0][1][2].ar[0][1]
+                            vpiDecompile: int
+                            vpiFullName: t.ar.ar
                             vpiActual: IntTypespec
                       vpiIndex Constant start:59:20 end:59:21:
-                        vpiParent: BitSelect name:ar[0][1][2]
+                        vpiParent: BitSelect name:ar
+                        vpiDecompile: "2"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "2"
                         vpiValue: 2
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.ar[0][1][2]
+                          vpiDecompile: int
+                          vpiFullName: t.ar
                           vpiActual: IntTypespec
                     Constant start:59:27 end:59:28:
                       vpiParent: Operation
+                      vpiDecompile: "5"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "5"
                       vpiValue: 5
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$stop start:59:30 end:59:35:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:59:30 end:59:35:
                   vpiIsProperty: true
               SysTaskCall name:$write start:61:7 end:61:39:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:61:7 end:61:13:
                 vpiArgument (1 items):
                   NamedArgument start:61:14 end:61:38:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:61:14 end:61:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:62:7 end:62:14:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:62:7 end:62:14:
                 vpiIsProperty: true
   vpiTypespec (4 items):

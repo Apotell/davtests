@@ -165,12 +165,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:a start:8:18 end:8:19:
           vpiParent: Module name:t
+          vpiDecompile: a
           vpiName: a
           vpiFullName: t.a
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:8:4 end:8:17:
             vpiParent: Variable name:a
+            vpiDecompile: logic [32767:0]
             vpiFullName: t.a
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -181,22 +183,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:8:9 end:8:14:
                 vpiParent: Range
+                vpiDecompile: "32767"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "32767"
                 vpiValue: 32767
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
               vpiRightRange Constant start:8:15 end:8:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
           vpiVector: true
@@ -210,6 +214,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -236,95 +241,109 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:a start:12:7 end:12:8:
                   vpiParent: Assignment
+                  vpiDecompile: a
                   vpiName: a
                   vpiFullName: t.a
                   vpiActual: Variable name:a
                 vpiRhs Operation start:12:11 end:12:24:
                   vpiParent: Assignment
+                  vpiDecompile: "{32768{1'b1}}"
                   vpiOpType: multi-concatenation (34)
                   vpiOperand (2 items):
                     Constant start:12:12 end:12:17:
                       vpiParent: Operation
+                      vpiDecompile: "32768"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "32768"
                       vpiValue: 32768
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                     Operation start:12:17 end:12:23:
                       vpiParent: Operation
+                      vpiDecompile: "{1'b1}"
                       vpiOpType: concatenation (33)
                       vpiOperand (1 items):
                         Constant start:12:18 end:12:22:
                           vpiParent: Operation
+                          vpiDecompile: "1'b1"
                           vpiConstType: binary (3)
                           vpiSize: 1
-                          vpiDecompile: "1'b1"
                           vpiValue: "1"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: logic
                             vpiFullName: t
                             vpiActual: LogicTypespec
               IfStmt start:14:7 end:14:35:
                 vpiParent: Begin
                 vpiCondition Operation start:14:11 end:14:27:
                   vpiParent: IfStmt
+                  vpiDecompile: "a[32000] != 1'b1"
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
-                    BitSelect name:a[32000] start:14:11 end:14:19:
+                    BitSelect name:a start:14:11 end:14:19:
                       vpiParent: Operation
-                      vpiName: a[32000]
-                      vpiFullName: t.a[32000]
+                      vpiDecompile: a[32000]
+                      vpiName: a
+                      vpiFullName: t.a
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:a start:14:11 end:14:12:
-                        vpiParent: BitSelect name:a[32000]
+                        vpiParent: BitSelect name:a
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: t.a
                         vpiActual: Variable name:a
                       vpiIndex Constant start:14:13 end:14:18:
-                        vpiParent: BitSelect name:a[32000]
+                        vpiParent: BitSelect name:a
+                        vpiDecompile: "32000"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "32000"
                         vpiValue: 32000
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: t.a[32000]
+                          vpiDecompile: int
+                          vpiFullName: t.a
                           vpiActual: IntTypespec
                     Constant start:14:23 end:14:27:
                       vpiParent: Operation
+                      vpiDecompile: "1'b1"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b1"
                       vpiValue: "1"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: t
                         vpiActual: LogicTypespec
                 vpiStmt SysTaskCall name:$stop start:14:29 end:14:34:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:14:29 end:14:34:
                   vpiIsProperty: true
               SysTaskCall name:$write start:15:7 end:15:39:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:15:7 end:15:13:
                 vpiArgument (1 items):
                   NamedArgument start:15:14 end:15:38:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:15:14 end:15:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:16:7 end:16:14:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:16:7 end:16:14:
                 vpiIsProperty: true
       vpiSysTaskCall (3 items):

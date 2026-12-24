@@ -366,57 +366,68 @@ Design name:unnamed:
             vpiParent: Assert
             vpiDisableCondition RefObj name:reset start:24:16 end:24:21:
               vpiParent: PropertySpec
+              vpiDecompile: reset
               vpiName: reset
               vpiFullName: top.reset
               vpiActual: Net name:reset
             vpiClockingEvent Operation start:23:5 end:23:16:
               vpiParent: PropertySpec
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:23:13 end:23:16:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: top.clk
                   vpiActual: Net name:clk
             vpiPropertyExpr Operation start:25:3 end:25:35:
               vpiParent: PropertySpec
+              vpiDecompile: not ping ##1 !pong [*maxdelay]
               vpiOpType: not (3)
               vpiOperand (1 items):
                 Operation start:25:8 end:25:34:
                   vpiParent: Operation
+                  vpiDecompile: ping ##1 !pong [*maxdelay]
                   vpiOpType: binary cycle delay (71)
                   vpiOperand (3 items):
                     RefObj name:ping start:25:8 end:25:12:
                       vpiParent: Operation
+                      vpiDecompile: ping
                       vpiName: ping
                       vpiFullName: top.ping
                       vpiActual: Net name:ping
                     Operation start:25:17 end:25:34:
                       vpiParent: Operation
+                      vpiDecompile: "!pong [*maxdelay]"
                       vpiOpType: consecutive repeat (77)
                       vpiOperand (2 items):
                         Operation start:25:17 end:25:22:
                           vpiParent: Operation
+                          vpiDecompile: "!pong"
                           vpiOpType: not (3)
                           vpiOperand (1 items):
                             RefObj name:pong start:25:18 end:25:22:
                               vpiParent: Operation
+                              vpiDecompile: pong
                               vpiName: pong
                               vpiFullName: top.pong
                               vpiActual: Variable name:pong
                         RefObj name:maxdelay start:25:25 end:25:33:
                           vpiParent: Operation
+                          vpiDecompile: maxdelay
                           vpiName: maxdelay
                           vpiFullName: top.maxdelay
                           vpiActual: Parameter name:maxdelay
                     Constant start:25:15 end:25:16:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top
                         vpiActual: IntTypespec
         Assume start:29:2 end:32:4:
@@ -428,70 +439,83 @@ Design name:unnamed:
             vpiParent: Assume
             vpiClockingEvent Operation start:30:5 end:30:16:
               vpiParent: PropertySpec
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:30:13 end:30:16:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: top.clk
                   vpiActual: Net name:clk
             vpiPropertyExpr Operation start:31:3 end:31:20:
               vpiParent: PropertySpec
+              vpiDecompile: "!(cnt && ping)"
               vpiOpType: not (3)
               vpiOperand (1 items):
                 Operation start:31:8 end:31:19:
                   vpiParent: Operation
+                  vpiDecompile: cnt && ping
                   vpiOpType: logical and (26)
                   vpiOperand (2 items):
                     RefObj name:cnt start:31:8 end:31:11:
                       vpiParent: Operation
+                      vpiDecompile: cnt
                       vpiName: cnt
                       vpiFullName: top.cnt
                       vpiActual: Variable name:cnt
                     RefObj name:ping start:31:15 end:31:19:
                       vpiParent: Operation
+                      vpiDecompile: ping
                       vpiName: ping
                       vpiFullName: top.ping
                       vpiActual: Net name:ping
       vpiVariable (2 items):
         Variable name:pong start:6:13 end:6:17:
           vpiParent: Module name:top
+          vpiDecompile: pong
           vpiName: pong
           vpiFullName: top.pong
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:6:9 end:6:12:
             vpiParent: Variable name:pong
+            vpiDecompile: logic
             vpiFullName: top.pong
             vpiActual: LogicTypespec
         Variable name:cnt start:8:12 end:8:15:
           vpiParent: Module name:top
+          vpiDecompile: cnt
           vpiName: cnt
           vpiFullName: top.cnt
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:8:2 end:8:11:
             vpiParent: Variable name:cnt
+            vpiDecompile: logic [2:0]
             vpiFullName: top.cnt
             vpiActual: LogicTypespec
       vpiParameter (1 items):
         Parameter name:maxdelay start:9:21 end:9:29:
           vpiParent: Module name:top
+          vpiDecompile: maxdelay
           vpiName: maxdelay
           vpiFullName: top.maxdelay
           vpiLocalParam: true
           vpiTypespec RefTypespec start:9:13 end:9:20:
             vpiParent: Parameter name:maxdelay
+            vpiDecompile: integer
             vpiFullName: top.maxdelay
             vpiActual: IntegerTypespec
           vpiExpr Constant start:9:32 end:9:33:
             vpiParent: Parameter name:maxdelay
+            vpiDecompile: "8"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "8"
             vpiValue: 8
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: top.maxdelay
               vpiActual: IntTypespec
       vpiTypespec (4 items):
@@ -505,22 +529,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:5:9 end:5:10:
                 vpiParent: Range
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:5:11 end:5:12:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
@@ -531,22 +557,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:8:7 end:8:8:
                 vpiParent: Range
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:8:9 end:8:10:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
@@ -563,6 +591,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -570,42 +599,50 @@ Design name:unnamed:
       vpiNet (4 items):
         Net name:clk start:2:8 end:2:11:
           vpiParent: Module name:top
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: top.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
         Net name:reset start:3:8 end:3:13:
           vpiParent: Module name:top
+          vpiDecompile: reset
           vpiName: reset
           vpiFullName: top.reset
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:reset
+            vpiDecompile: logic
             vpiFullName: top.reset
             vpiActual: LogicTypespec
         Net name:ping start:4:8 end:4:12:
           vpiParent: Module name:top
+          vpiDecompile: ping
           vpiName: ping
           vpiFullName: top.ping
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:ping
+            vpiDecompile: logic
             vpiFullName: top.ping
             vpiActual: LogicTypespec
         Net name:cfg start:5:14 end:5:17:
           vpiParent: Module name:top
+          vpiDecompile: cfg
           vpiName: cfg
           vpiFullName: top.cfg
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:5:8 end:5:13:
             vpiParent: Net name:cfg
+            vpiDecompile: logic [1:0]
             vpiFullName: top.cfg
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -617,11 +654,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:2:8 end:2:11:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: top.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
         Port name:reset start:3:8 end:3:13:
@@ -632,11 +671,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:reset start:3:8 end:3:13:
             vpiParent: Port name:reset
+            vpiDecompile: reset
             vpiName: reset
             vpiFullName: top.reset.reset
             vpiActual: Net name:reset
           vpiTypespec RefTypespec:
             vpiParent: Port name:reset
+            vpiDecompile: logic
             vpiFullName: top.reset
             vpiActual: LogicTypespec
         Port name:ping start:4:8 end:4:12:
@@ -647,11 +688,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:ping start:4:8 end:4:12:
             vpiParent: Port name:ping
+            vpiDecompile: ping
             vpiName: ping
             vpiFullName: top.ping.ping
             vpiActual: Net name:ping
           vpiTypespec RefTypespec:
             vpiParent: Port name:ping
+            vpiDecompile: logic
             vpiFullName: top.ping
             vpiActual: LogicTypespec
         Port name:cfg start:5:14 end:5:17:
@@ -662,11 +705,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:cfg start:5:14 end:5:17:
             vpiParent: Port name:cfg
+            vpiDecompile: cfg
             vpiName: cfg
             vpiFullName: top.cfg.cfg
             vpiActual: Net name:cfg
           vpiTypespec RefTypespec start:5:8 end:5:13:
             vpiParent: Port name:cfg
+            vpiDecompile: logic [1:0]
             vpiFullName: top.cfg
             vpiActual: LogicTypespec
         Port name:pong start:6:13 end:6:17:
@@ -677,11 +722,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:pong start:6:13 end:6:17:
             vpiParent: Port name:pong
+            vpiDecompile: pong
             vpiName: pong
             vpiFullName: top.pong.pong
             vpiActual: Variable name:pong
           vpiTypespec RefTypespec start:6:9 end:6:12:
             vpiParent: Port name:pong
+            vpiDecompile: logic
             vpiFullName: top.pong
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -691,10 +738,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:11:11 end:11:22:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:11:19 end:11:22:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: top.clk
                   vpiActual: Net name:clk
@@ -706,6 +755,7 @@ Design name:unnamed:
                   vpiParent: Begin
                   vpiCondition RefObj name:reset start:12:7 end:12:12:
                     vpiParent: IfElse
+                    vpiDecompile: reset
                     vpiName: reset
                     vpiFullName: top.reset
                     vpiActual: Net name:reset
@@ -718,17 +768,19 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:cnt start:13:4 end:13:7:
                           vpiParent: Assignment
+                          vpiDecompile: cnt
                           vpiName: cnt
                           vpiFullName: top.cnt
                           vpiActual: Variable name:cnt
                         vpiRhs Constant start:13:11 end:13:12:
                           vpiParent: Assignment
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: top
                             vpiActual: IntTypespec
                       Assignment start:14:4 end:14:13:
@@ -736,17 +788,19 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:pong start:14:4 end:14:8:
                           vpiParent: Assignment
+                          vpiDecompile: pong
                           vpiName: pong
                           vpiFullName: top.pong
                           vpiActual: Variable name:pong
                         vpiRhs Constant start:14:12 end:14:13:
                           vpiParent: Assignment
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: top
                             vpiActual: IntTypespec
                   vpiElseStmt Begin start:15:12 end:19:6:
@@ -758,24 +812,29 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:cnt start:16:4 end:16:7:
                           vpiParent: Assignment
+                          vpiDecompile: cnt
                           vpiName: cnt
                           vpiFullName: top.cnt
                           vpiActual: Variable name:cnt
                         vpiRhs Operation start:16:11 end:16:21:
                           vpiParent: Assignment
+                          vpiDecompile: cnt - |cnt
                           vpiOpType: subtract (11)
                           vpiOperand (2 items):
                             RefObj name:cnt start:16:11 end:16:14:
                               vpiParent: Operation
+                              vpiDecompile: cnt
                               vpiName: cnt
                               vpiFullName: top.cnt
                               vpiActual: Variable name:cnt
                             Operation start:16:17 end:16:21:
                               vpiParent: Operation
+                              vpiDecompile: "|cnt"
                               vpiOpType: unary or (7)
                               vpiOperand (1 items):
                                 RefObj name:cnt start:16:18 end:16:21:
                                   vpiParent: Operation
+                                  vpiDecompile: cnt
                                   vpiName: cnt
                                   vpiFullName: top.cnt
                                   vpiActual: Variable name:cnt
@@ -784,32 +843,37 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:pong start:17:4 end:17:8:
                           vpiParent: Assignment
+                          vpiDecompile: pong
                           vpiName: pong
                           vpiFullName: top.pong
                           vpiActual: Variable name:pong
                         vpiRhs Operation start:17:12 end:17:20:
                           vpiParent: Assignment
+                          vpiDecompile: cnt == 1
                           vpiOpType: equal (14)
                           vpiOperand (2 items):
                             RefObj name:cnt start:17:12 end:17:15:
                               vpiParent: Operation
+                              vpiDecompile: cnt
                               vpiName: cnt
                               vpiFullName: top.cnt
                               vpiActual: Variable name:cnt
                             Constant start:17:19 end:17:20:
                               vpiParent: Operation
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: top
                                 vpiActual: IntTypespec
                       IfStmt start:18:4 end:18:29:
                         vpiParent: Begin
                         vpiCondition RefObj name:ping start:18:8 end:18:12:
                           vpiParent: IfStmt
+                          vpiDecompile: ping
                           vpiName: ping
                           vpiFullName: top.ping
                           vpiActual: Net name:ping
@@ -818,25 +882,29 @@ Design name:unnamed:
                           vpiOpType: assignment (96)
                           vpiLhs RefObj name:cnt start:18:14 end:18:17:
                             vpiParent: Assignment
+                            vpiDecompile: cnt
                             vpiName: cnt
                             vpiFullName: top.cnt
                             vpiActual: Variable name:cnt
                           vpiRhs Operation start:18:21 end:18:28:
                             vpiParent: Assignment
+                            vpiDecompile: "4 + cfg"
                             vpiOpType: add (24)
                             vpiOperand (2 items):
                               Constant start:18:21 end:18:22:
                                 vpiParent: Operation
+                                vpiDecompile: "4"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "4"
                                 vpiValue: 4
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: int
                                   vpiFullName: top
                                   vpiActual: IntTypespec
                               RefObj name:cfg start:18:25 end:18:28:
                                 vpiParent: Operation
+                                vpiDecompile: cfg
                                 vpiName: cfg
                                 vpiFullName: top.cfg
                                 vpiActual: Net name:cfg
@@ -849,6 +917,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
         IODecl name:reset start:3:8 end:3:13:
@@ -858,6 +927,7 @@ Design name:unnamed:
           vpiExpr: Net name:reset
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:reset
+            vpiDecompile: logic
             vpiFullName: top.reset
             vpiActual: LogicTypespec
         IODecl name:ping start:4:8 end:4:12:
@@ -867,6 +937,7 @@ Design name:unnamed:
           vpiExpr: Net name:ping
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:ping
+            vpiDecompile: logic
             vpiFullName: top.ping
             vpiActual: LogicTypespec
         IODecl name:cfg start:5:14 end:5:17:
@@ -876,6 +947,7 @@ Design name:unnamed:
           vpiExpr: Net name:cfg
           vpiTypespec RefTypespec start:5:8 end:5:13:
             vpiParent: IODecl name:cfg
+            vpiDecompile: logic [1:0]
             vpiFullName: top.cfg
             vpiActual: LogicTypespec
         IODecl name:pong start:6:13 end:6:17:
@@ -885,6 +957,7 @@ Design name:unnamed:
           vpiExpr: Variable name:pong
           vpiTypespec RefTypespec start:6:9 end:6:12:
             vpiParent: IODecl name:pong
+            vpiDecompile: logic
             vpiFullName: top.pong
             vpiActual: LogicTypespec
   vpiTypespec (2 items):

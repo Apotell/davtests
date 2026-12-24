@@ -377,10 +377,11 @@ Design name:unnamed:
       vpiEnum (1 items):
         Enum start:19:11 end:23:4:
           vpiParent: Package name:bp_common_pkg
-          vpiBaseTypespec RefTypespec name:bit [lg_max_cfgs-1:0] start:19:16 end:19:37:
+          vpiBaseTypespec RefTypespec name:bit [lg_max_cfgs - 1:0] start:19:16 end:19:37:
             vpiParent: Enum
-            vpiName: bit [lg_max_cfgs-1:0]
-            vpiFullName: bp_common_pkg::bit [lg_max_cfgs-1:0]
+            vpiDecompile: bit [lg_max_cfgs - 1:0]
+            vpiName: bit [lg_max_cfgs - 1:0]
+            vpiFullName: bp_common_pkg::bit [lg_max_cfgs - 1:0]
             vpiActual: BitTypespec
           vpiEnumConst (2 items):
             EnumConst name:e_bp_multicore_1_cce_ucode_cfg start:21:5 end:21:55:
@@ -388,28 +389,30 @@ Design name:unnamed:
               vpiName Identifier name:e_bp_multicore_1_cce_ucode_cfg start:21:5 end:21:35:
               vpiValue Constant start:21:54 end:21:55:
                 vpiParent: EnumConst name:e_bp_multicore_1_cce_ucode_cfg
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
-                vpiTypespec RefTypespec name:bit [lg_max_cfgs-1:0]:
+                vpiTypespec RefTypespec name:bit [lg_max_cfgs - 1:0]:
                   vpiParent: Constant
-                  vpiName: bit [lg_max_cfgs-1:0]
-                  vpiFullName: bp_common_pkg::e_bp_multicore_1_cce_ucode_cfg::bit [lg_max_cfgs-1:0]
+                  vpiDecompile: bit [lg_max_cfgs - 1:0]
+                  vpiName: bit [lg_max_cfgs - 1:0]
+                  vpiFullName: bp_common_pkg::e_bp_multicore_1_cce_ucode_cfg::bit [lg_max_cfgs - 1:0]
                   vpiActual: BitTypespec
             EnumConst name:e_bp_default_cfg start:22:6 end:22:56:
               vpiParent: Enum
               vpiName Identifier name:e_bp_default_cfg start:22:6 end:22:22:
               vpiValue Constant start:22:55 end:22:56:
                 vpiParent: EnumConst name:e_bp_default_cfg
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
-                vpiTypespec RefTypespec name:bit [lg_max_cfgs-1:0]:
+                vpiTypespec RefTypespec name:bit [lg_max_cfgs - 1:0]:
                   vpiParent: Constant
-                  vpiName: bit [lg_max_cfgs-1:0]
-                  vpiFullName: bp_common_pkg::e_bp_default_cfg::bit [lg_max_cfgs-1:0]
+                  vpiDecompile: bit [lg_max_cfgs - 1:0]
+                  vpiName: bit [lg_max_cfgs - 1:0]
+                  vpiFullName: bp_common_pkg::e_bp_default_cfg::bit [lg_max_cfgs - 1:0]
                   vpiActual: BitTypespec
       vpiStruct (1 items):
         Struct start:5:10 end:8:4:
@@ -421,6 +424,7 @@ Design name:unnamed:
               vpiName: cce_ucode
               vpiTypespec RefTypespec start:7:5 end:7:21:
                 vpiParent: TypespecMember name:cce_ucode
+                vpiDecompile: integer unsigned
                 vpiFullName: bp_common_pkg::cce_ucode
                 vpiActual: IntegerTypespec
       vpiTypedef (2 items):
@@ -441,174 +445,204 @@ Design name:unnamed:
       vpiParameter (6 items):
         Parameter name:max_cfgs start:2:14 end:2:22:
           vpiParent: Package name:bp_common_pkg
+          vpiDecompile: max_cfgs
           vpiName: max_cfgs
           vpiFullName: bp_common_pkg::max_cfgs
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:max_cfgs
+            vpiDecompile: logic
             vpiFullName: bp_common_pkg::max_cfgs
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:28 end:2:29:
             vpiParent: Parameter name:max_cfgs
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: bp_common_pkg::max_cfgs
               vpiActual: IntTypespec
         Parameter name:lg_max_cfgs start:3:14 end:3:25:
           vpiParent: Package name:bp_common_pkg
+          vpiDecompile: lg_max_cfgs
           vpiName: lg_max_cfgs
           vpiFullName: bp_common_pkg::lg_max_cfgs
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:lg_max_cfgs
+            vpiDecompile: logic
             vpiFullName: bp_common_pkg::lg_max_cfgs
             vpiActual: LogicTypespec
           vpiExpr Operation start:3:30 end:3:70:
             vpiParent: Parameter name:lg_max_cfgs
+            vpiDecompile: "max_cfgs == 1 ? 1 : $clog2(max_cfgs)"
             vpiOpType: condition (32)
             vpiOperand (3 items):
               Operation start:3:31 end:3:44:
                 vpiParent: Operation
+                vpiDecompile: max_cfgs == 1
                 vpiOpType: equal (14)
                 vpiOperand (2 items):
                   RefObj name:max_cfgs start:3:32 end:3:40:
                     vpiParent: Operation
+                    vpiDecompile: max_cfgs
                     vpiName: max_cfgs
                     vpiFullName: bp_common_pkg::lg_max_cfgs::max_cfgs
                     vpiActual: Parameter name:max_cfgs
                   Constant start:3:43 end:3:44:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: bp_common_pkg::lg_max_cfgs
                       vpiActual: IntTypespec
               Constant start:3:48 end:3:49:
                 vpiParent: Operation
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: bp_common_pkg::lg_max_cfgs
                   vpiActual: IntTypespec
               SysFuncCall name:$clog2 start:3:52 end:3:70:
                 vpiParent: Operation
+                vpiDecompile: "$clog2(max_cfgs)"
                 vpiName Identifier name:$clog2 start:3:52 end:3:58:
                 vpiArgument (1 items):
                   NamedArgument start:3:59 end:3:69:
                     vpiParent: SysFuncCall name:$clog2
                     vpiHighConn RefObj name:max_cfgs start:3:60 end:3:68:
                       vpiParent: NamedArgument
+                      vpiDecompile: max_cfgs
                       vpiName: max_cfgs
                       vpiFullName: bp_common_pkg::lg_max_cfgs::max_cfgs
                       vpiActual: Parameter name:max_cfgs
         Parameter name:bp_multicore_1_cce_ucode_cfg_p start:10:31 end:10:61:
           vpiParent: Package name:bp_common_pkg
+          vpiDecompile: bp_multicore_1_cce_ucode_cfg_p
           vpiName: bp_multicore_1_cce_ucode_cfg_p
           vpiFullName: bp_common_pkg::bp_multicore_1_cce_ucode_cfg_p
           vpiLocalParam: true
           vpiTypespec RefTypespec name:bp_proc_param_s start:10:15 end:10:30:
             vpiParent: Parameter name:bp_multicore_1_cce_ucode_cfg_p
+            vpiDecompile: bp_proc_param_s
             vpiName: bp_proc_param_s
             vpiFullName: bp_common_pkg::bp_multicore_1_cce_ucode_cfg_p::bp_proc_param_s
             vpiActual: TypedefTypespec name:bp_proc_param_s
           vpiExpr Operation start:11:7 end:11:31:
             vpiParent: Parameter name:bp_multicore_1_cce_ucode_cfg_p
+            vpiDecompile: "'{cce_ucode: 1}"
             vpiOpType: assign pattern (87)
             vpiOperand (1 items):
               TaggedPattern start:11:13 end:11:25:
                 vpiParent: Operation
                 vpiTag RefObj name:cce_ucode start:11:13 end:11:22:
                   vpiParent: TaggedPattern
+                  vpiDecompile: cce_ucode
                   vpiName: cce_ucode
                   vpiFullName: bp_common_pkg::bp_multicore_1_cce_ucode_cfg_p::cce_ucode
                   vpiActual: TypespecMember name:cce_ucode
                 vpiPattern Constant start:11:24 end:11:25:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: bp_common_pkg::bp_multicore_1_cce_ucode_cfg_p
                     vpiActual: IntTypespec
         Parameter name:all_cfgs_gp start:13:42 end:13:53:
           vpiParent: Package name:bp_common_pkg
+          vpiDecompile: all_cfgs_gp
           vpiName: all_cfgs_gp
           vpiFullName: bp_common_pkg::all_cfgs_gp
           vpiLocalParam: true
-          vpiTypespec RefTypespec name:bp_proc_param_s [max_cfgs-1:0] start:13:11 end:13:41:
+          vpiTypespec RefTypespec name:bp_proc_param_s [max_cfgs - 1:0] start:13:11 end:13:41:
             vpiParent: Parameter name:all_cfgs_gp
-            vpiName: bp_proc_param_s [max_cfgs-1:0]
-            vpiFullName: bp_common_pkg::all_cfgs_gp::bp_proc_param_s [max_cfgs-1:0]
+            vpiDecompile: bp_proc_param_s [max_cfgs - 1:0]
+            vpiName: bp_proc_param_s [max_cfgs - 1:0]
+            vpiFullName: bp_common_pkg::all_cfgs_gp::bp_proc_param_s [max_cfgs - 1:0]
             vpiActual: ArrayTypespec
           vpiExpr Operation start:14:3 end:17:4:
             vpiParent: Parameter name:all_cfgs_gp
+            vpiDecompile: "{bp_multicore_1_cce_ucode_cfg_p, bp_default_cfg_p}"
             vpiOpType: concatenation (33)
             vpiOperand (2 items):
               RefObj name:bp_multicore_1_cce_ucode_cfg_p start:15:5 end:15:35:
                 vpiParent: Operation
+                vpiDecompile: bp_multicore_1_cce_ucode_cfg_p
                 vpiName: bp_multicore_1_cce_ucode_cfg_p
                 vpiFullName: bp_common_pkg::all_cfgs_gp::bp_multicore_1_cce_ucode_cfg_p
                 vpiActual: Parameter name:bp_multicore_1_cce_ucode_cfg_p
               RefObj name:bp_default_cfg_p start:16:6 end:16:22:
                 vpiParent: Operation
+                vpiDecompile: bp_default_cfg_p
                 vpiName: bp_default_cfg_p
                 vpiFullName: bp_common_pkg::all_cfgs_gp::bp_default_cfg_p
                 vpiActual: Parameter name:bp_default_cfg_p
         Parameter name:bp_default_cfg_p start:25:28 end:25:44:
           vpiParent: Package name:bp_common_pkg
+          vpiDecompile: bp_default_cfg_p
           vpiName: bp_default_cfg_p
           vpiFullName: bp_common_pkg::bp_default_cfg_p
           vpiLocalParam: true
           vpiTypespec RefTypespec name:bp_proc_param_s start:25:12 end:25:27:
             vpiParent: Parameter name:bp_default_cfg_p
+            vpiDecompile: bp_proc_param_s
             vpiName: bp_proc_param_s
             vpiFullName: bp_common_pkg::bp_default_cfg_p::bp_proc_param_s
             vpiActual: TypedefTypespec name:bp_proc_param_s
           vpiExpr Operation start:26:5 end:28:8:
             vpiParent: Parameter name:bp_default_cfg_p
+            vpiDecompile: "'{cce_ucode: 0}"
             vpiOpType: assign pattern (87)
             vpiOperand (1 items):
               TaggedPattern start:27:8 end:27:32:
                 vpiParent: Operation
                 vpiTag RefObj name:cce_ucode start:27:8 end:27:17:
                   vpiParent: TaggedPattern
+                  vpiDecompile: cce_ucode
                   vpiName: cce_ucode
                   vpiFullName: bp_common_pkg::bp_default_cfg_p::cce_ucode
                   vpiActual: TypespecMember name:cce_ucode
                 vpiPattern Constant start:27:31 end:27:32:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: bp_common_pkg::bp_default_cfg_p
                     vpiActual: IntTypespec
         Parameter name:bp_unicore_cfg_p start:30:28 end:30:44:
           vpiParent: Package name:bp_common_pkg
+          vpiDecompile: bp_unicore_cfg_p
           vpiName: bp_unicore_cfg_p
           vpiFullName: bp_common_pkg::bp_unicore_cfg_p
           vpiLocalParam: true
           vpiTypespec RefTypespec name:bp_proc_param_s start:30:12 end:30:27:
             vpiParent: Parameter name:bp_unicore_cfg_p
+            vpiDecompile: bp_proc_param_s
             vpiName: bp_proc_param_s
             vpiFullName: bp_common_pkg::bp_unicore_cfg_p::bp_proc_param_s
             vpiActual: TypedefTypespec name:bp_proc_param_s
           vpiExpr RefObj name:bp_default_cfg_p start:30:47 end:30:63:
             vpiParent: Parameter name:bp_unicore_cfg_p
+            vpiDecompile: bp_default_cfg_p
             vpiName: bp_default_cfg_p
             vpiFullName: bp_common_pkg::bp_unicore_cfg_p::bp_default_cfg_p
             vpiActual: Parameter name:bp_default_cfg_p
@@ -634,35 +668,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:13:28 end:13:38:
               vpiParent: Range
+              vpiDecompile: max_cfgs - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:max_cfgs start:13:28 end:13:36:
                   vpiParent: Operation
+                  vpiDecompile: max_cfgs
                   vpiName: max_cfgs
                   vpiFullName: bp_common_pkg::max_cfgs
                   vpiActual: Parameter name:max_cfgs
                 Constant start:13:37 end:13:38:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: bp_common_pkg
                     vpiActual: IntTypespec
             vpiRightRange Constant start:13:39 end:13:40:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: bp_common_pkg
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:bp_proc_param_s start:13:11 end:13:26:
             vpiParent: ArrayTypespec
+            vpiDecompile: bp_proc_param_s
             vpiName: bp_proc_param_s
             vpiFullName: bp_common_pkg::bp_proc_param_s
             vpiActual: TypedefTypespec name:bp_proc_param_s
@@ -673,31 +712,35 @@ Design name:unnamed:
               vpiParent: BitTypespec
               vpiLeftRange Operation start:19:21 end:19:34:
                 vpiParent: Range
+                vpiDecompile: lg_max_cfgs - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:lg_max_cfgs start:19:21 end:19:32:
                     vpiParent: Operation
+                    vpiDecompile: lg_max_cfgs
                     vpiName: lg_max_cfgs
                     vpiFullName: bp_common_pkg::lg_max_cfgs
                     vpiActual: Parameter name:lg_max_cfgs
                   Constant start:19:33 end:19:34:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: bp_common_pkg
                       vpiActual: IntTypespec
               vpiRightRange Constant start:19:35 end:19:36:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: bp_common_pkg
                   vpiActual: IntTypespec
           vpiVector: true
@@ -715,6 +758,7 @@ Design name:unnamed:
       vpiDefLineNo: 1
       vpiLibrary RefObj name:work start:1:9 end:1:22:
         vpiParent: Package name:bp_common_pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: bp_common_pkg::work
         vpiActual: Library name:work
@@ -733,6 +777,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:35:8 end:35:12:
         vpiParent: Module name:GOOD
+        vpiDecompile: work
         vpiName: work
         vpiFullName: GOOD.work
         vpiActual: Library name:work
@@ -750,64 +795,77 @@ Design name:unnamed:
       vpiParameter (3 items):
         Parameter name:bp_params_p start:41:26 end:41:37:
           vpiParent: Module name:testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg))
+          vpiDecompile: bp_params_p
           vpiName: bp_params_p
           vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).bp_params_p
           vpiTypespec RefTypespec name:bp_params_e start:41:14 end:41:25:
             vpiParent: Parameter name:bp_params_p
+            vpiDecompile: bp_params_e
             vpiName: bp_params_e
             vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).bp_params_p.bp_params_e
             vpiActual: TypedefTypespec name:bp_params_e
           vpiExpr RefObj name:e_bp_multicore_1_cce_ucode_cfg start:41:40 end:41:70:
             vpiParent: Parameter name:bp_params_p
+            vpiDecompile: e_bp_multicore_1_cce_ucode_cfg
             vpiName: e_bp_multicore_1_cce_ucode_cfg
             vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).bp_params_p.e_bp_multicore_1_cce_ucode_cfg
             vpiActual: EnumConst name:e_bp_multicore_1_cce_ucode_cfg
         Parameter name:proc_param_lp start:43:34 end:43:47:
           vpiParent: Module name:testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg))
+          vpiDecompile: proc_param_lp
           vpiName: proc_param_lp
           vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).proc_param_lp
           vpiLocalParam: true
           vpiTypespec RefTypespec name:bp_proc_param_s start:43:18 end:43:33:
             vpiParent: Parameter name:proc_param_lp
+            vpiDecompile: bp_proc_param_s
             vpiName: bp_proc_param_s
             vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).proc_param_lp.bp_proc_param_s
             vpiActual: TypedefTypespec name:bp_proc_param_s
-          vpiExpr BitSelect name:all_cfgs_gp[bp_params_p] start:43:50 end:43:74:
+          vpiExpr BitSelect name:all_cfgs_gp start:43:50 end:43:74:
             vpiParent: Parameter name:proc_param_lp
-            vpiName: all_cfgs_gp[bp_params_p]
-            vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).proc_param_lp.all_cfgs_gp[bp_params_p]
+            vpiDecompile: all_cfgs_gp[bp_params_p]
+            vpiName: all_cfgs_gp
+            vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).proc_param_lp.all_cfgs_gp
             vpiConstantSelect: true
             vpiPrefix RefObj name:all_cfgs_gp start:43:50 end:43:61:
-              vpiParent: BitSelect name:all_cfgs_gp[bp_params_p]
+              vpiParent: BitSelect name:all_cfgs_gp
+              vpiDecompile: all_cfgs_gp
               vpiName: all_cfgs_gp
               vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).proc_param_lp.all_cfgs_gp
               vpiActual: Parameter name:all_cfgs_gp
             vpiIndex RefObj name:bp_params_p start:43:62 end:43:73:
-              vpiParent: BitSelect name:all_cfgs_gp[bp_params_p]
+              vpiParent: BitSelect name:all_cfgs_gp
+              vpiDecompile: bp_params_p
               vpiName: bp_params_p
               vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).proc_param_lp.bp_params_p
               vpiActual: Parameter name:bp_params_p
         Parameter name:cce_ucode_p start:44:18 end:44:29:
           vpiParent: Module name:testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg))
+          vpiDecompile: cce_ucode_p
           vpiName: cce_ucode_p
           vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).cce_ucode_p
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:cce_ucode_p
+            vpiDecompile: logic
             vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).cce_ucode_p
             vpiActual: LogicTypespec
-          vpiExpr RefObj name:proc_param_lp.cce_ucode start:44:47 end:44:70:
+          vpiExpr RefObj name:cce_ucode start:44:47 end:44:70:
             vpiParent: Parameter name:cce_ucode_p
-            vpiName: proc_param_lp.cce_ucode
-            vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).cce_ucode_p.proc_param_lp.cce_ucode
+            vpiDecompile: proc_param_lp.cce_ucode
+            vpiName: cce_ucode
+            vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).cce_ucode_p.cce_ucode
             vpiPathElem (2 items):
               RefObj name:proc_param_lp start:44:47 end:44:60:
-                vpiParent: RefObj name:proc_param_lp.cce_ucode
+                vpiParent: RefObj name:cce_ucode
+                vpiDecompile: proc_param_lp
                 vpiName: proc_param_lp
                 vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).cce_ucode_p.proc_param_lp
                 vpiActual: Parameter name:proc_param_lp
               RefObj name:cce_ucode start:44:61 end:44:70:
-                vpiParent: RefObj name:proc_param_lp.cce_ucode
+                vpiParent: RefObj name:cce_ucode
+                vpiDecompile: cce_ucode
                 vpiName: cce_ucode
                 vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).cce_ucode_p.cce_ucode
                 vpiActual: TypespecMember name:cce_ucode
@@ -834,6 +892,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:39:9 end:39:18:
         vpiParent: Module name:testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).work
         vpiActual: Library name:work
@@ -849,21 +908,24 @@ Design name:unnamed:
           vpiParent: Module name:testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg))
           vpiCondition Operation start:48:6 end:48:22:
             vpiParent: GenIfElse
+            vpiDecompile: cce_ucode_p == 1
             vpiOpType: equal (14)
             vpiOperand (2 items):
               RefObj name:cce_ucode_p start:48:6 end:48:17:
                 vpiParent: Operation
+                vpiDecompile: cce_ucode_p
                 vpiName: cce_ucode_p
                 vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).cce_ucode_p
                 vpiActual: Parameter name:cce_ucode_p
               Constant start:48:21 end:48:22:
                 vpiParent: Operation
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg))
                   vpiActual: IntTypespec
           vpiStmt GenBlock start:48:24 end:50:5:
@@ -878,6 +940,7 @@ Design name:unnamed:
                 vpiName: good
                 vpiTypespec RefTypespec name:GOOD start:49:6 end:49:10:
                   vpiParent: RefInstance name:good
+                  vpiDecompile: GOOD
                   vpiName: GOOD
                   vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).good.GOOD
                   vpiActual: ModuleTypespec name:GOOD
@@ -895,6 +958,7 @@ Design name:unnamed:
                 vpiName: bad
                 vpiTypespec RefTypespec name:BAD start:51:6 end:51:9:
                   vpiParent: RefInstance name:bad
+                  vpiDecompile: BAD
                   vpiName: BAD
                   vpiFullName: testbench #(.bp_params_p(e_bp_multicore_1_cce_ucode_cfg)).bad.BAD
                   vpiActual: UnsupportedTypespec name:BAD

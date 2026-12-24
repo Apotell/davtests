@@ -183,6 +183,7 @@ Design name:unnamed:
               vpiName: a
               vpiTypespec RefTypespec start:9:7 end:9:10:
                 vpiParent: TypespecMember name:a
+                vpiDecompile: int
                 vpiFullName: x.a
                 vpiActual: IntTypespec
         Struct start:12:12 end:14:5:
@@ -194,6 +195,7 @@ Design name:unnamed:
               vpiName: b
               vpiTypespec RefTypespec name:notpacked_t start:13:7 end:13:18:
                 vpiParent: TypespecMember name:b
+                vpiDecompile: notpacked_t
                 vpiName: notpacked_t
                 vpiFullName: x.b.notpacked_t
                 vpiActual: TypedefTypespec name:notpacked_t
@@ -215,12 +217,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:p start:16:15 end:16:16:
           vpiParent: Module name:x
+          vpiDecompile: p
           vpiName: p
           vpiFullName: x.p
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:ispacked_t start:16:4 end:16:14:
             vpiParent: Variable name:p
+            vpiDecompile: ispacked_t
             vpiName: ispacked_t
             vpiFullName: x.p.ispacked_t
             vpiActual: TypedefTypespec name:ispacked_t
@@ -251,6 +255,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:x
+        vpiDecompile: work
         vpiName: work
         vpiFullName: x.work
         vpiActual: Library name:work
@@ -267,86 +272,99 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs RefObj name:p.b start:19:7 end:19:10:
+                vpiLhs RefObj name:b start:19:7 end:19:10:
                   vpiParent: Assignment
-                  vpiName: p.b
-                  vpiFullName: x.p.b
+                  vpiDecompile: p.b
+                  vpiName: b
+                  vpiFullName: x.b
                   vpiPathElem (2 items):
                     RefObj name:p start:19:7 end:19:8:
-                      vpiParent: RefObj name:p.b
+                      vpiParent: RefObj name:b
+                      vpiDecompile: p
                       vpiName: p
                       vpiFullName: x.p
                       vpiActual: Variable name:p
                     RefObj name:b start:19:9 end:19:10:
-                      vpiParent: RefObj name:p.b
+                      vpiParent: RefObj name:b
+                      vpiDecompile: b
                       vpiName: b
                       vpiFullName: x.b
                       vpiActual: TypespecMember name:b
                   vpiActual: TypespecMember name:b
                 vpiRhs Constant start:19:13 end:19:14:
                   vpiParent: Assignment
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: x
                     vpiActual: IntTypespec
               IfStmt start:20:7 end:20:27:
                 vpiParent: Begin
                 vpiCondition Operation start:20:11 end:20:19:
                   vpiParent: IfStmt
+                  vpiDecompile: p.b != 1
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
-                    RefObj name:p.b start:20:11 end:20:14:
+                    RefObj name:b start:20:11 end:20:14:
                       vpiParent: Operation
-                      vpiName: p.b
-                      vpiFullName: x.p.b
+                      vpiDecompile: p.b
+                      vpiName: b
+                      vpiFullName: x.b
                       vpiPathElem (2 items):
                         RefObj name:p start:20:11 end:20:12:
-                          vpiParent: RefObj name:p.b
+                          vpiParent: RefObj name:b
+                          vpiDecompile: p
                           vpiName: p
                           vpiFullName: x.p
                           vpiActual: Variable name:p
                         RefObj name:b start:20:13 end:20:14:
-                          vpiParent: RefObj name:p.b
+                          vpiParent: RefObj name:b
+                          vpiDecompile: b
                           vpiName: b
                           vpiFullName: x.b
                           vpiActual: TypespecMember name:b
                       vpiActual: TypespecMember name:b
                     Constant start:20:18 end:20:19:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: x
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$stop start:20:21 end:20:26:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:20:21 end:20:26:
                   vpiIsProperty: true
               SysTaskCall name:$write start:21:7 end:21:39:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:21:7 end:21:13:
                 vpiArgument (1 items):
                   NamedArgument start:21:14 end:21:38:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:21:14 end:21:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: x
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:22:7 end:22:14:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:22:7 end:22:14:
                 vpiIsProperty: true
       vpiSysTaskCall (3 items):

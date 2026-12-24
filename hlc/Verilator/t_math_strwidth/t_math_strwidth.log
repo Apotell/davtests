@@ -204,12 +204,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:strg start:8:16 end:8:20:
           vpiParent: Module name:t
+          vpiDecompile: strg
           vpiName: strg
           vpiFullName: t.strg
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:8:4 end:8:15:
             vpiParent: Variable name:strg
+            vpiDecompile: logic [4 * 8:1]
             vpiFullName: t.strg
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -220,36 +222,40 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:8:9 end:8:12:
                 vpiParent: Range
+                vpiDecompile: "4 * 8"
                 vpiOpType: multiply (25)
                 vpiOperand (2 items):
                   Constant start:8:9 end:8:10:
                     vpiParent: Operation
+                    vpiDecompile: "4"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "4"
                     vpiValue: 4
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
                   Constant start:8:11 end:8:12:
                     vpiParent: Operation
+                    vpiDecompile: "8"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "8"
                     vpiValue: 8
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiRightRange Constant start:8:13 end:8:14:
                 vpiParent: Range
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
           vpiVector: true
@@ -263,6 +269,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -286,89 +293,102 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:strg start:11:7 end:11:11:
                   vpiParent: Assignment
+                  vpiDecompile: strg
                   vpiName: strg
                   vpiFullName: t.strg
                   vpiActual: Variable name:strg
                 vpiRhs Constant start:11:14 end:11:19:
                   vpiParent: Assignment
+                  vpiDecompile: "\"CHK\""
                   vpiConstType: string (6)
                   vpiSize: 24
-                  vpiDecompile: "\"CHK\""
                   vpiValue: CHK
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: t
                     vpiActual: StringTypespec
               IfStmt start:12:7 end:12:32:
                 vpiParent: Begin
                 vpiCondition Operation start:12:11 end:12:24:
                   vpiParent: IfStmt
+                  vpiDecompile: strg != "CHK"
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
                     RefObj name:strg start:12:11 end:12:15:
                       vpiParent: Operation
+                      vpiDecompile: strg
                       vpiName: strg
                       vpiFullName: t.strg
                       vpiActual: Variable name:strg
                     Constant start:12:19 end:12:24:
                       vpiParent: Operation
+                      vpiDecompile: "\"CHK\""
                       vpiConstType: string (6)
                       vpiSize: 24
-                      vpiDecompile: "\"CHK\""
                       vpiValue: CHK
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
                 vpiStmt SysTaskCall name:$stop start:12:26 end:12:31:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:12:26 end:12:31:
                   vpiIsProperty: true
               IfStmt start:13:7 end:13:32:
                 vpiParent: Begin
                 vpiCondition Operation start:13:11 end:13:24:
                   vpiParent: IfStmt
+                  vpiDecompile: strg == "JOE"
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     RefObj name:strg start:13:11 end:13:15:
                       vpiParent: Operation
+                      vpiDecompile: strg
                       vpiName: strg
                       vpiFullName: t.strg
                       vpiActual: Variable name:strg
                     Constant start:13:19 end:13:24:
                       vpiParent: Operation
+                      vpiDecompile: "\"JOE\""
                       vpiConstType: string (6)
                       vpiSize: 24
-                      vpiDecompile: "\"JOE\""
                       vpiValue: JOE
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
                 vpiStmt SysTaskCall name:$stop start:13:26 end:13:31:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:13:26 end:13:31:
                   vpiIsProperty: true
               SysTaskCall name:$write start:14:7 end:14:47:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"String = %s = %x\\n\", strg, strg)"
                 vpiName Identifier name:$write start:14:7 end:14:13:
                 vpiArgument (3 items):
                   NamedArgument start:14:14 end:14:34:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:14:14 end:14:34:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"String = %s = %x\\n\""
                       vpiConstType: string (6)
                       vpiSize: 136
-                      vpiDecompile: "\"String = %s = %x\\n\""
                       vpiValue: String = %s = %x\n
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
                   NamedArgument start:14:36 end:14:40:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn RefObj name:strg start:14:36 end:14:40:
                       vpiParent: NamedArgument
+                      vpiDecompile: strg
                       vpiName: strg
                       vpiFullName: t.strg
                       vpiActual: Variable name:strg
@@ -376,27 +396,31 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn RefObj name:strg start:14:42 end:14:46:
                       vpiParent: NamedArgument
+                      vpiDecompile: strg
                       vpiName: strg
                       vpiFullName: t.strg
                       vpiActual: Variable name:strg
               SysTaskCall name:$write start:15:7 end:15:39:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:15:7 end:15:13:
                 vpiArgument (1 items):
                   NamedArgument start:15:14 end:15:38:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:15:14 end:15:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:16:7 end:16:14:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:16:7 end:16:14:
                 vpiIsProperty: true
       vpiSysTaskCall (5 items):

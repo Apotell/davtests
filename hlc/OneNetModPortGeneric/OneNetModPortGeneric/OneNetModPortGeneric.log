@@ -696,22 +696,26 @@ Design name:unnamed:
       vpiVariable (2 items):
         Variable name:drive start:10:9 end:10:14:
           vpiParent: Interface name:ConnectTB
+          vpiDecompile: drive
           vpiName: drive
           vpiFullName: ConnectTB.drive
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:10:3 end:10:8:
             vpiParent: Variable name:drive
+            vpiDecompile: logic
             vpiFullName: ConnectTB.drive
             vpiActual: LogicTypespec
         Variable name:observe start:11:9 end:11:16:
           vpiParent: Interface name:ConnectTB
+          vpiDecompile: observe
           vpiName: observe
           vpiFullName: ConnectTB.observe
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:11:3 end:11:8:
             vpiParent: Variable name:observe
+            vpiDecompile: logic
             vpiFullName: ConnectTB.observe
             vpiActual: LogicTypespec
       vpiTypespec (3 items):
@@ -737,6 +741,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:9:11 end:9:20:
         vpiParent: Interface name:ConnectTB
+        vpiDecompile: work
         vpiName: work
         vpiFullName: ConnectTB.work
         vpiActual: Library name:work
@@ -753,6 +758,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiExpr RefObj name:drive start:13:11 end:13:16:
                 vpiParent: IODecl name:drive
+                vpiDecompile: drive
                 vpiName: drive
                 vpiFullName: ConnectTB.dut.drive.drive
                 vpiActual: Variable name:drive
@@ -762,6 +768,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiExpr RefObj name:observe start:14:12 end:14:19:
                 vpiParent: IODecl name:observe
+                vpiDecompile: observe
                 vpiName: observe
                 vpiFullName: ConnectTB.dut.observe.observe
                 vpiActual: Variable name:observe
@@ -776,6 +783,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiExpr RefObj name:drive start:17:12 end:17:17:
                 vpiParent: IODecl name:drive
+                vpiDecompile: drive
                 vpiName: drive
                 vpiFullName: ConnectTB.tb.drive.drive
                 vpiActual: Variable name:drive
@@ -785,6 +793,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiExpr RefObj name:observe start:18:11 end:18:18:
                 vpiParent: IODecl name:observe
+                vpiDecompile: observe
                 vpiName: observe
                 vpiFullName: ConnectTB.tb.observe.observe
                 vpiActual: Variable name:observe
@@ -804,6 +813,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:9 end:1:18:
         vpiParent: Program name:TESTBENCH
+        vpiDecompile: work
         vpiName: work
         vpiFullName: TESTBENCH.work
         vpiActual: Library name:work
@@ -818,103 +828,119 @@ Design name:unnamed:
             vpiStmt (8 items):
               SysTaskCall name:$dumpfile start:3:5 end:3:26:
                 vpiParent: Begin
+                vpiDecompile: "$dumpfile(\"test.vcd\")"
                 vpiName Identifier name:$dumpfile start:3:5 end:3:14:
                 vpiArgument (1 items):
                   NamedArgument start:3:15 end:3:25:
                     vpiParent: SysTaskCall name:$dumpfile
                     vpiHighConn Constant start:3:15 end:3:25:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"test.vcd\""
                       vpiConstType: string (6)
                       vpiSize: 64
-                      vpiDecompile: "\"test.vcd\""
                       vpiValue: test.vcd
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: TESTBENCH
                         vpiActual: StringTypespec
               SysTaskCall name:$dumpvars start:4:5 end:4:14:
                 vpiParent: Begin
+                vpiDecompile: "$dumpvars"
                 vpiName Identifier name:$dumpvars start:4:5 end:4:14:
                 vpiIsProperty: true
               SysTaskCall name:$monitor start:5:5 end:5:71:
                 vpiParent: Begin
+                vpiDecompile: "$monitor(\"@%0dns i = %0d, o = %0d\", $time(), intf.drive, intf.observe)"
                 vpiName Identifier name:$monitor start:5:5 end:5:13:
                 vpiArgument (4 items):
                   NamedArgument start:5:14 end:5:39:
                     vpiParent: SysTaskCall name:$monitor
                     vpiHighConn Constant start:5:14 end:5:39:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"@%0dns i = %0d, o = %0d\""
                       vpiConstType: string (6)
                       vpiSize: 184
-                      vpiDecompile: "\"@%0dns i = %0d, o = %0d\""
                       vpiValue: "@%0dns i = %0d, o = %0d"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: TESTBENCH
                         vpiActual: StringTypespec
                   NamedArgument start:5:40 end:5:45:
                     vpiParent: SysTaskCall name:$monitor
                     vpiHighConn SysFuncCall name:$time start:5:40 end:5:45:
                       vpiParent: NamedArgument
+                      vpiDecompile: "$time()"
                       vpiName Identifier name:$time start:5:40 end:5:45:
                   NamedArgument start:5:46 end:5:56:
                     vpiParent: SysTaskCall name:$monitor
-                    vpiHighConn RefObj name:intf.drive start:5:46 end:5:56:
+                    vpiHighConn RefObj name:drive start:5:46 end:5:56:
                       vpiParent: NamedArgument
-                      vpiName: intf.drive
-                      vpiFullName: TESTBENCH.intf.drive
+                      vpiDecompile: intf.drive
+                      vpiName: drive
+                      vpiFullName: TESTBENCH.drive
                       vpiPathElem (2 items):
                         RefObj name:intf start:5:46 end:5:50:
-                          vpiParent: RefObj name:intf.drive
+                          vpiParent: RefObj name:drive
+                          vpiDecompile: intf
                           vpiName: intf
                           vpiFullName: TESTBENCH.intf
                           vpiActual: Port name:intf
                         RefObj name:drive start:5:51 end:5:56:
-                          vpiParent: RefObj name:intf.drive
+                          vpiParent: RefObj name:drive
+                          vpiDecompile: drive
                           vpiName: drive
                           vpiFullName: TESTBENCH.drive
                   NamedArgument start:5:58 end:5:70:
                     vpiParent: SysTaskCall name:$monitor
-                    vpiHighConn RefObj name:intf.observe start:5:58 end:5:70:
+                    vpiHighConn RefObj name:observe start:5:58 end:5:70:
                       vpiParent: NamedArgument
-                      vpiName: intf.observe
-                      vpiFullName: TESTBENCH.intf.observe
+                      vpiDecompile: intf.observe
+                      vpiName: observe
+                      vpiFullName: TESTBENCH.observe
                       vpiPathElem (2 items):
                         RefObj name:intf start:5:58 end:5:62:
-                          vpiParent: RefObj name:intf.observe
+                          vpiParent: RefObj name:observe
+                          vpiDecompile: intf
                           vpiName: intf
                           vpiFullName: TESTBENCH.intf
                           vpiActual: Port name:intf
                         RefObj name:observe start:5:63 end:5:70:
-                          vpiParent: RefObj name:intf.observe
+                          vpiParent: RefObj name:observe
+                          vpiDecompile: observe
                           vpiName: observe
                           vpiFullName: TESTBENCH.observe
               Assignment start:6:5 end:6:19:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs RefObj name:intf.drive start:6:5 end:6:15:
+                vpiLhs RefObj name:drive start:6:5 end:6:15:
                   vpiParent: Assignment
-                  vpiName: intf.drive
-                  vpiFullName: TESTBENCH.intf.drive
+                  vpiDecompile: intf.drive
+                  vpiName: drive
+                  vpiFullName: TESTBENCH.drive
                   vpiPathElem (2 items):
                     RefObj name:intf start:6:5 end:6:9:
-                      vpiParent: RefObj name:intf.drive
+                      vpiParent: RefObj name:drive
+                      vpiDecompile: intf
                       vpiName: intf
                       vpiFullName: TESTBENCH.intf
                       vpiActual: Port name:intf
                     RefObj name:drive start:6:10 end:6:15:
-                      vpiParent: RefObj name:intf.drive
+                      vpiParent: RefObj name:drive
+                      vpiDecompile: drive
                       vpiName: drive
                       vpiFullName: TESTBENCH.drive
                 vpiRhs Constant start:6:18 end:6:19:
                   vpiParent: Assignment
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: TESTBENCH
                     vpiActual: IntTypespec
               DelayControl start:7:5 end:7:106:
@@ -924,88 +950,101 @@ Design name:unnamed:
                   vpiParent: DelayControl
                   vpiExpr Operation start:7:15 end:7:41:
                     vpiParent: ImmediateAssert
+                    vpiDecompile: intf.drive == intf.observe
                     vpiOpType: equal (14)
                     vpiOperand (2 items):
-                      RefObj name:intf.drive start:7:15 end:7:25:
+                      RefObj name:drive start:7:15 end:7:25:
                         vpiParent: Operation
-                        vpiName: intf.drive
-                        vpiFullName: TESTBENCH.intf.drive
+                        vpiDecompile: intf.drive
+                        vpiName: drive
+                        vpiFullName: TESTBENCH.drive
                         vpiPathElem (2 items):
                           RefObj name:intf start:7:15 end:7:19:
-                            vpiParent: RefObj name:intf.drive
+                            vpiParent: RefObj name:drive
+                            vpiDecompile: intf
                             vpiName: intf
                             vpiFullName: TESTBENCH.intf
                             vpiActual: Port name:intf
                           RefObj name:drive start:7:20 end:7:25:
-                            vpiParent: RefObj name:intf.drive
+                            vpiParent: RefObj name:drive
+                            vpiDecompile: drive
                             vpiName: drive
                             vpiFullName: TESTBENCH.drive
-                      RefObj name:intf.observe start:7:29 end:7:41:
+                      RefObj name:observe start:7:29 end:7:41:
                         vpiParent: Operation
-                        vpiName: intf.observe
-                        vpiFullName: TESTBENCH.intf.observe
+                        vpiDecompile: intf.observe
+                        vpiName: observe
+                        vpiFullName: TESTBENCH.observe
                         vpiPathElem (2 items):
                           RefObj name:intf start:7:29 end:7:33:
-                            vpiParent: RefObj name:intf.observe
+                            vpiParent: RefObj name:observe
+                            vpiDecompile: intf
                             vpiName: intf
                             vpiFullName: TESTBENCH.intf
                             vpiActual: Port name:intf
                           RefObj name:observe start:7:34 end:7:41:
-                            vpiParent: RefObj name:intf.observe
+                            vpiParent: RefObj name:observe
+                            vpiDecompile: observe
                             vpiName: observe
                             vpiFullName: TESTBENCH.observe
                   vpiStmt SysTaskCall name:$display start:7:43 end:7:58:
                     vpiParent: ImmediateAssert
+                    vpiDecompile: "$display(\"OK!\")"
                     vpiName Identifier name:$display start:7:43 end:7:51:
                     vpiArgument (1 items):
                       NamedArgument start:7:52 end:7:57:
                         vpiParent: SysTaskCall name:$display
                         vpiHighConn Constant start:7:52 end:7:57:
                           vpiParent: NamedArgument
+                          vpiDecompile: "\"OK!\""
                           vpiConstType: string (6)
                           vpiSize: 24
-                          vpiDecompile: "\"OK!\""
                           vpiValue: OK!
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: TESTBENCH
                             vpiActual: StringTypespec
                   vpiElseStmt SysTaskCall name:$fatal start:7:65 end:7:105:
                     vpiParent: ImmediateAssert
+                    vpiDecompile: "$fatal(1, \"intf.drive != intf.observe!\")"
                     vpiName Identifier name:$fatal start:7:65 end:7:71:
                     vpiArgument (2 items):
                       NamedArgument start:7:72 end:7:73:
                         vpiParent: SysTaskCall name:$fatal
                         vpiHighConn Constant start:7:72 end:7:73:
                           vpiParent: NamedArgument
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: TESTBENCH
                             vpiActual: IntTypespec
                       NamedArgument start:7:75 end:7:104:
                         vpiParent: SysTaskCall name:$fatal
                         vpiHighConn Constant start:7:75 end:7:104:
                           vpiParent: NamedArgument
+                          vpiDecompile: "\"intf.drive != intf.observe!\""
                           vpiConstType: string (6)
                           vpiSize: 216
-                          vpiDecompile: "\"intf.drive != intf.observe!\""
                           vpiValue: intf.drive != intf.observe!
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: TESTBENCH
                             vpiActual: StringTypespec
                 vpiDelay Constant start:7:6 end:7:7:
                   vpiParent: DelayControl
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: TESTBENCH
                     vpiActual: IntTypespec
               DelayControl start:8:5 end:8:25:
@@ -1015,38 +1054,43 @@ Design name:unnamed:
                   vpiParent: DelayControl
                   vpiBlocking: true
                   vpiOpType: assignment (96)
-                  vpiLhs RefObj name:intf.drive start:8:10 end:8:20:
+                  vpiLhs RefObj name:drive start:8:10 end:8:20:
                     vpiParent: Assignment
-                    vpiName: intf.drive
-                    vpiFullName: TESTBENCH.intf.drive
+                    vpiDecompile: intf.drive
+                    vpiName: drive
+                    vpiFullName: TESTBENCH.drive
                     vpiPathElem (2 items):
                       RefObj name:intf start:8:10 end:8:14:
-                        vpiParent: RefObj name:intf.drive
+                        vpiParent: RefObj name:drive
+                        vpiDecompile: intf
                         vpiName: intf
                         vpiFullName: TESTBENCH.intf
                         vpiActual: Port name:intf
                       RefObj name:drive start:8:15 end:8:20:
-                        vpiParent: RefObj name:intf.drive
+                        vpiParent: RefObj name:drive
+                        vpiDecompile: drive
                         vpiName: drive
                         vpiFullName: TESTBENCH.drive
                   vpiRhs Constant start:8:23 end:8:24:
                     vpiParent: Assignment
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: TESTBENCH
                       vpiActual: IntTypespec
                 vpiDelay Constant start:8:6 end:8:9:
                   vpiParent: DelayControl
+                  vpiDecompile: "100"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "100"
                   vpiValue: 100
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: TESTBENCH
                     vpiActual: IntTypespec
               DelayControl start:9:5 end:9:106:
@@ -1056,88 +1100,101 @@ Design name:unnamed:
                   vpiParent: DelayControl
                   vpiExpr Operation start:9:15 end:9:41:
                     vpiParent: ImmediateAssert
+                    vpiDecompile: intf.drive == intf.observe
                     vpiOpType: equal (14)
                     vpiOperand (2 items):
-                      RefObj name:intf.drive start:9:15 end:9:25:
+                      RefObj name:drive start:9:15 end:9:25:
                         vpiParent: Operation
-                        vpiName: intf.drive
-                        vpiFullName: TESTBENCH.intf.drive
+                        vpiDecompile: intf.drive
+                        vpiName: drive
+                        vpiFullName: TESTBENCH.drive
                         vpiPathElem (2 items):
                           RefObj name:intf start:9:15 end:9:19:
-                            vpiParent: RefObj name:intf.drive
+                            vpiParent: RefObj name:drive
+                            vpiDecompile: intf
                             vpiName: intf
                             vpiFullName: TESTBENCH.intf
                             vpiActual: Port name:intf
                           RefObj name:drive start:9:20 end:9:25:
-                            vpiParent: RefObj name:intf.drive
+                            vpiParent: RefObj name:drive
+                            vpiDecompile: drive
                             vpiName: drive
                             vpiFullName: TESTBENCH.drive
-                      RefObj name:intf.observe start:9:29 end:9:41:
+                      RefObj name:observe start:9:29 end:9:41:
                         vpiParent: Operation
-                        vpiName: intf.observe
-                        vpiFullName: TESTBENCH.intf.observe
+                        vpiDecompile: intf.observe
+                        vpiName: observe
+                        vpiFullName: TESTBENCH.observe
                         vpiPathElem (2 items):
                           RefObj name:intf start:9:29 end:9:33:
-                            vpiParent: RefObj name:intf.observe
+                            vpiParent: RefObj name:observe
+                            vpiDecompile: intf
                             vpiName: intf
                             vpiFullName: TESTBENCH.intf
                             vpiActual: Port name:intf
                           RefObj name:observe start:9:34 end:9:41:
-                            vpiParent: RefObj name:intf.observe
+                            vpiParent: RefObj name:observe
+                            vpiDecompile: observe
                             vpiName: observe
                             vpiFullName: TESTBENCH.observe
                   vpiStmt SysTaskCall name:$display start:9:43 end:9:58:
                     vpiParent: ImmediateAssert
+                    vpiDecompile: "$display(\"OK!\")"
                     vpiName Identifier name:$display start:9:43 end:9:51:
                     vpiArgument (1 items):
                       NamedArgument start:9:52 end:9:57:
                         vpiParent: SysTaskCall name:$display
                         vpiHighConn Constant start:9:52 end:9:57:
                           vpiParent: NamedArgument
+                          vpiDecompile: "\"OK!\""
                           vpiConstType: string (6)
                           vpiSize: 24
-                          vpiDecompile: "\"OK!\""
                           vpiValue: OK!
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: TESTBENCH
                             vpiActual: StringTypespec
                   vpiElseStmt SysTaskCall name:$fatal start:9:65 end:9:105:
                     vpiParent: ImmediateAssert
+                    vpiDecompile: "$fatal(1, \"intf.drive != intf.observe!\")"
                     vpiName Identifier name:$fatal start:9:65 end:9:71:
                     vpiArgument (2 items):
                       NamedArgument start:9:72 end:9:73:
                         vpiParent: SysTaskCall name:$fatal
                         vpiHighConn Constant start:9:72 end:9:73:
                           vpiParent: NamedArgument
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: TESTBENCH
                             vpiActual: IntTypespec
                       NamedArgument start:9:75 end:9:104:
                         vpiParent: SysTaskCall name:$fatal
                         vpiHighConn Constant start:9:75 end:9:104:
                           vpiParent: NamedArgument
+                          vpiDecompile: "\"intf.drive != intf.observe!\""
                           vpiConstType: string (6)
                           vpiSize: 216
-                          vpiDecompile: "\"intf.drive != intf.observe!\""
                           vpiValue: intf.drive != intf.observe!
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: TESTBENCH
                             vpiActual: StringTypespec
                 vpiDelay Constant start:9:6 end:9:7:
                   vpiParent: DelayControl
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: TESTBENCH
                     vpiActual: IntTypespec
               DelayControl start:10:5 end:10:20:
@@ -1145,15 +1202,17 @@ Design name:unnamed:
                 vpiDelay: 100
                 vpiStmt SysTaskCall name:$finish start:10:10 end:10:19:
                   vpiParent: DelayControl
+                  vpiDecompile: "$finish()"
                   vpiName Identifier name:$finish start:10:10 end:10:17:
                 vpiDelay Constant start:10:6 end:10:9:
                   vpiParent: DelayControl
+                  vpiDecompile: "100"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "100"
                   vpiValue: 100
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: TESTBENCH
                     vpiActual: IntTypespec
       vpiPort (1 items):
@@ -1164,6 +1223,7 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:intf start:1:31 end:1:35:
             vpiParent: Port name:intf
+            vpiDecompile: intf
             vpiName: intf
             vpiFullName: TESTBENCH.intf.intf
             vpiGeneric: true
@@ -1179,6 +1239,7 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:intf start:1:31 end:1:35:
             vpiParent: IODecl name:intf
+            vpiDecompile: intf
             vpiName: intf
             vpiFullName: TESTBENCH.intf.intf
           vpiTypespec RefTypespec start:1:21 end:1:30:
@@ -1193,12 +1254,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:o start:2:38 end:2:39:
           vpiParent: Module name:dut
+          vpiDecompile: o
           vpiName: o
           vpiFullName: dut.o
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:34 end:2:37:
             vpiParent: Variable name:o
+            vpiDecompile: logic
             vpiFullName: dut.o
             vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -1214,6 +1277,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:2:8 end:2:11:
         vpiParent: Module name:dut
+        vpiDecompile: work
         vpiName: work
         vpiFullName: dut.work
         vpiActual: Library name:work
@@ -1221,12 +1285,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:i start:2:24 end:2:25:
           vpiParent: Module name:dut
+          vpiDecompile: i
           vpiName: i
           vpiFullName: dut.i
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:i
+            vpiDecompile: logic
             vpiFullName: dut.i
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1238,11 +1304,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:i start:2:24 end:2:25:
             vpiParent: Port name:i
+            vpiDecompile: i
             vpiName: i
             vpiFullName: dut.i.i
             vpiActual: Net name:i
           vpiTypespec RefTypespec:
             vpiParent: Port name:i
+            vpiDecompile: logic
             vpiFullName: dut.i
             vpiActual: LogicTypespec
         Port name:o start:2:38 end:2:39:
@@ -1253,11 +1321,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:o start:2:38 end:2:39:
             vpiParent: Port name:o
+            vpiDecompile: o
             vpiName: o
             vpiFullName: dut.o.o
             vpiActual: Variable name:o
           vpiTypespec RefTypespec start:2:34 end:2:37:
             vpiParent: Port name:o
+            vpiDecompile: logic
             vpiFullName: dut.o
             vpiActual: LogicTypespec
       vpiContAssign (2 items):
@@ -1265,24 +1335,28 @@ Design name:unnamed:
           vpiParent: Module name:dut
           vpiStrength0: strong (64)
           vpiStrength1: strong (64)
-          vpiLhs RefObj name:conntb.drive start:3:10 end:3:22:
+          vpiLhs RefObj name:drive start:3:10 end:3:22:
             vpiParent: ContAssign
-            vpiName: conntb.drive
-            vpiFullName: dut.conntb.drive
+            vpiDecompile: conntb.drive
+            vpiName: drive
+            vpiFullName: dut.drive
             vpiPathElem (2 items):
               RefObj name:conntb start:3:10 end:3:16:
-                vpiParent: RefObj name:conntb.drive
+                vpiParent: RefObj name:drive
+                vpiDecompile: conntb
                 vpiName: conntb
                 vpiFullName: dut.conntb
                 vpiActual: RefInstance name:conntb
               RefObj name:drive start:3:17 end:3:22:
-                vpiParent: RefObj name:conntb.drive
+                vpiParent: RefObj name:drive
+                vpiDecompile: drive
                 vpiName: drive
                 vpiFullName: dut.drive
                 vpiActual: Variable name:drive
             vpiActual: Variable name:drive
           vpiRhs RefObj name:i start:3:25 end:3:26:
             vpiParent: ContAssign
+            vpiDecompile: i
             vpiName: i
             vpiFullName: dut.i
             vpiActual: Net name:i
@@ -1292,21 +1366,25 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:o start:4:10 end:4:11:
             vpiParent: ContAssign
+            vpiDecompile: o
             vpiName: o
             vpiFullName: dut.o
             vpiActual: Variable name:o
-          vpiRhs RefObj name:conntb.observe start:4:14 end:4:28:
+          vpiRhs RefObj name:observe start:4:14 end:4:28:
             vpiParent: ContAssign
-            vpiName: conntb.observe
-            vpiFullName: dut.conntb.observe
+            vpiDecompile: conntb.observe
+            vpiName: observe
+            vpiFullName: dut.observe
             vpiPathElem (2 items):
               RefObj name:conntb start:4:14 end:4:20:
-                vpiParent: RefObj name:conntb.observe
+                vpiParent: RefObj name:observe
+                vpiDecompile: conntb
                 vpiName: conntb
                 vpiFullName: dut.conntb
                 vpiActual: RefInstance name:conntb
               RefObj name:observe start:4:21 end:4:28:
-                vpiParent: RefObj name:conntb.observe
+                vpiParent: RefObj name:observe
+                vpiDecompile: observe
                 vpiName: observe
                 vpiFullName: dut.observe
                 vpiActual: Variable name:observe
@@ -1319,6 +1397,7 @@ Design name:unnamed:
           vpiExpr: Net name:i
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:i
+            vpiDecompile: logic
             vpiFullName: dut.i
             vpiActual: LogicTypespec
         IODecl name:o start:2:38 end:2:39:
@@ -1328,6 +1407,7 @@ Design name:unnamed:
           vpiExpr: Variable name:o
           vpiTypespec RefTypespec start:2:34 end:2:37:
             vpiParent: IODecl name:o
+            vpiDecompile: logic
             vpiFullName: dut.o
             vpiActual: LogicTypespec
       vpiRefInstance (2 items):
@@ -1336,6 +1416,7 @@ Design name:unnamed:
           vpiName: conntb
           vpiTypespec RefTypespec name:ConnectTB start:5:3 end:5:12:
             vpiParent: RefInstance name:conntb
+            vpiDecompile: ConnectTB
             vpiName: ConnectTB
             vpiFullName: dut.conntb.ConnectTB
             vpiActual: InterfaceTypespec name:ConnectTB
@@ -1344,6 +1425,7 @@ Design name:unnamed:
           vpiName: middle1
           vpiTypespec RefTypespec name:middle start:6:3 end:6:9:
             vpiParent: RefInstance name:middle1
+            vpiDecompile: middle
             vpiName: middle
             vpiFullName: dut.middle1.middle
             vpiActual: ModuleTypespec name:middle
@@ -1353,21 +1435,25 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:intf start:6:20 end:6:24:
                 vpiParent: NamedArgument
+                vpiDecompile: intf
                 vpiName: intf
                 vpiFullName: dut.middle1.intf
                 vpiActual: Port name:intf
-              vpiHighConn RefObj name:conntb.dut start:6:25 end:6:35:
+              vpiHighConn RefObj name:dut start:6:25 end:6:35:
                 vpiParent: NamedArgument
-                vpiName: conntb.dut
-                vpiFullName: dut.middle1.conntb.dut
+                vpiDecompile: conntb.dut
+                vpiName: dut
+                vpiFullName: dut.middle1.dut
                 vpiPathElem (2 items):
                   RefObj name:conntb start:6:25 end:6:31:
-                    vpiParent: RefObj name:conntb.dut
+                    vpiParent: RefObj name:dut
+                    vpiDecompile: conntb
                     vpiName: conntb
                     vpiFullName: dut.middle1.conntb
                     vpiActual: RefInstance name:conntb
                   RefObj name:dut start:6:32 end:6:35:
-                    vpiParent: RefObj name:conntb.dut
+                    vpiParent: RefObj name:dut
+                    vpiDecompile: dut
                     vpiName: dut
                     vpiFullName: dut.middle1.dut
                     vpiActual: Modport name:dut
@@ -1388,6 +1474,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:22:8 end:22:14:
         vpiParent: Module name:middle
+        vpiDecompile: work
         vpiName: work
         vpiFullName: middle.work
         vpiActual: Library name:work
@@ -1401,6 +1488,7 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:intf start:22:26 end:22:30:
             vpiParent: Port name:intf
+            vpiDecompile: intf
             vpiName: intf
             vpiFullName: middle.intf.intf
             vpiGeneric: true
@@ -1416,6 +1504,7 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:intf start:22:26 end:22:30:
             vpiParent: IODecl name:intf
+            vpiDecompile: intf
             vpiName: intf
             vpiFullName: middle.intf.intf
           vpiTypespec RefTypespec start:22:16 end:22:25:
@@ -1428,6 +1517,7 @@ Design name:unnamed:
           vpiName: sub1
           vpiTypespec RefTypespec name:SUB start:23:3 end:23:6:
             vpiParent: RefInstance name:sub1
+            vpiDecompile: SUB
             vpiName: SUB
             vpiFullName: middle.sub1.SUB
             vpiActual: ModuleTypespec name:SUB
@@ -1437,21 +1527,25 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:inp start:23:13 end:23:16:
                 vpiParent: NamedArgument
+                vpiDecompile: inp
                 vpiName: inp
                 vpiFullName: middle.sub1.inp
                 vpiActual: Port name:inp
-              vpiHighConn RefObj name:intf.drive start:23:17 end:23:27:
+              vpiHighConn RefObj name:drive start:23:17 end:23:27:
                 vpiParent: NamedArgument
-                vpiName: intf.drive
-                vpiFullName: middle.sub1.intf.drive
+                vpiDecompile: intf.drive
+                vpiName: drive
+                vpiFullName: middle.sub1.drive
                 vpiPathElem (2 items):
                   RefObj name:intf start:23:17 end:23:21:
-                    vpiParent: RefObj name:intf.drive
+                    vpiParent: RefObj name:drive
+                    vpiDecompile: intf
                     vpiName: intf
                     vpiFullName: middle.sub1.intf
                     vpiActual: Port name:intf
                   RefObj name:drive start:23:22 end:23:27:
-                    vpiParent: RefObj name:intf.drive
+                    vpiParent: RefObj name:drive
+                    vpiDecompile: drive
                     vpiName: drive
                     vpiFullName: middle.sub1.drive
             NamedArgument start:23:30 end:23:48:
@@ -1459,21 +1553,25 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:out start:23:31 end:23:34:
                 vpiParent: NamedArgument
+                vpiDecompile: out
                 vpiName: out
                 vpiFullName: middle.sub1.out
                 vpiActual: Port name:out
-              vpiHighConn RefObj name:intf.observe start:23:35 end:23:47:
+              vpiHighConn RefObj name:observe start:23:35 end:23:47:
                 vpiParent: NamedArgument
-                vpiName: intf.observe
-                vpiFullName: middle.sub1.intf.observe
+                vpiDecompile: intf.observe
+                vpiName: observe
+                vpiFullName: middle.sub1.observe
                 vpiPathElem (2 items):
                   RefObj name:intf start:23:35 end:23:39:
-                    vpiParent: RefObj name:intf.observe
+                    vpiParent: RefObj name:observe
+                    vpiDecompile: intf
                     vpiName: intf
                     vpiFullName: middle.sub1.intf
                     vpiActual: Port name:intf
                   RefObj name:observe start:23:40 end:23:47:
-                    vpiParent: RefObj name:intf.observe
+                    vpiParent: RefObj name:observe
+                    vpiDecompile: observe
                     vpiName: observe
                     vpiFullName: middle.sub1.observe
     Module name:SUB file:$Source01/dut.v start:26:1 end:28:10:
@@ -1483,12 +1581,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:out start:26:40 end:26:43:
           vpiParent: Module name:SUB
+          vpiDecompile: out
           vpiName: out
           vpiFullName: SUB.out
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:26:36 end:26:39:
             vpiParent: Variable name:out
+            vpiDecompile: logic
             vpiFullName: SUB.out
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -1503,6 +1603,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:26:8 end:26:11:
         vpiParent: Module name:SUB
+        vpiDecompile: work
         vpiName: work
         vpiFullName: SUB.work
         vpiActual: Library name:work
@@ -1510,12 +1611,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:inp start:26:24 end:26:27:
           vpiParent: Module name:SUB
+          vpiDecompile: inp
           vpiName: inp
           vpiFullName: SUB.inp
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:inp
+            vpiDecompile: logic
             vpiFullName: SUB.inp
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1527,11 +1630,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:inp start:26:24 end:26:27:
             vpiParent: Port name:inp
+            vpiDecompile: inp
             vpiName: inp
             vpiFullName: SUB.inp.inp
             vpiActual: Net name:inp
           vpiTypespec RefTypespec:
             vpiParent: Port name:inp
+            vpiDecompile: logic
             vpiFullName: SUB.inp
             vpiActual: LogicTypespec
         Port name:out start:26:40 end:26:43:
@@ -1542,11 +1647,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:out start:26:40 end:26:43:
             vpiParent: Port name:out
+            vpiDecompile: out
             vpiName: out
             vpiFullName: SUB.out.out
             vpiActual: Variable name:out
           vpiTypespec RefTypespec start:26:36 end:26:39:
             vpiParent: Port name:out
+            vpiDecompile: logic
             vpiFullName: SUB.out
             vpiActual: LogicTypespec
       vpiContAssign (1 items):
@@ -1556,11 +1663,13 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:out start:27:10 end:27:13:
             vpiParent: ContAssign
+            vpiDecompile: out
             vpiName: out
             vpiFullName: SUB.out
             vpiActual: Variable name:out
           vpiRhs RefObj name:inp start:27:16 end:27:19:
             vpiParent: ContAssign
+            vpiDecompile: inp
             vpiName: inp
             vpiFullName: SUB.inp
             vpiActual: Net name:inp
@@ -1572,6 +1681,7 @@ Design name:unnamed:
           vpiExpr: Net name:inp
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:inp
+            vpiDecompile: logic
             vpiFullName: SUB.inp
             vpiActual: LogicTypespec
         IODecl name:out start:26:40 end:26:43:
@@ -1581,6 +1691,7 @@ Design name:unnamed:
           vpiExpr: Variable name:out
           vpiTypespec RefTypespec start:26:36 end:26:39:
             vpiParent: IODecl name:out
+            vpiDecompile: logic
             vpiFullName: SUB.out
             vpiActual: LogicTypespec
     Module name:OBSERVER file:$Source01/dut.v start:30:1 end:32:10:
@@ -1598,6 +1709,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:30:8 end:30:16:
         vpiParent: Module name:OBSERVER
+        vpiDecompile: work
         vpiName: work
         vpiFullName: OBSERVER.work
         vpiActual: Library name:work
@@ -1611,6 +1723,7 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:intf start:30:27 end:30:31:
             vpiParent: Port name:intf
+            vpiDecompile: intf
             vpiName: intf
             vpiFullName: OBSERVER.intf.intf
             vpiGeneric: true
@@ -1626,20 +1739,24 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:obs start:31:11 end:31:14:
             vpiParent: ContAssign
+            vpiDecompile: obs
             vpiName: obs
             vpiFullName: OBSERVER.obs
-          vpiRhs RefObj name:intf.observe start:31:17 end:31:29:
+          vpiRhs RefObj name:observe start:31:17 end:31:29:
             vpiParent: ContAssign
-            vpiName: intf.observe
-            vpiFullName: OBSERVER.intf.observe
+            vpiDecompile: intf.observe
+            vpiName: observe
+            vpiFullName: OBSERVER.observe
             vpiPathElem (2 items):
               RefObj name:intf start:31:17 end:31:21:
-                vpiParent: RefObj name:intf.observe
+                vpiParent: RefObj name:observe
+                vpiDecompile: intf
                 vpiName: intf
                 vpiFullName: OBSERVER.intf
                 vpiActual: Port name:intf
               RefObj name:observe start:31:22 end:31:29:
-                vpiParent: RefObj name:intf.observe
+                vpiParent: RefObj name:observe
+                vpiDecompile: observe
                 vpiName: observe
                 vpiFullName: OBSERVER.observe
       vpiIODecl (1 items):
@@ -1649,6 +1766,7 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:intf start:30:27 end:30:31:
             vpiParent: IODecl name:intf
+            vpiDecompile: intf
             vpiName: intf
             vpiFullName: OBSERVER.intf.intf
           vpiTypespec RefTypespec start:30:17 end:30:26:
@@ -1671,6 +1789,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:15:8 end:15:11:
         vpiParent: Module name:TOP
+        vpiDecompile: work
         vpiName: work
         vpiFullName: TOP.work
         vpiActual: Library name:work
@@ -1687,6 +1806,7 @@ Design name:unnamed:
           vpiName: conntb
           vpiTypespec RefTypespec name:ConnectTB start:16:3 end:16:12:
             vpiParent: RefInstance name:conntb
+            vpiDecompile: ConnectTB
             vpiName: ConnectTB
             vpiFullName: TOP.conntb.ConnectTB
             vpiActual: InterfaceTypespec name:ConnectTB
@@ -1695,6 +1815,7 @@ Design name:unnamed:
           vpiName: dut1
           vpiTypespec RefTypespec name:dut start:17:3 end:17:6:
             vpiParent: RefInstance name:dut1
+            vpiDecompile: dut
             vpiName: dut
             vpiFullName: TOP.dut1.dut
             vpiActual: ModuleTypespec name:dut
@@ -1704,21 +1825,25 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:i start:17:14 end:17:15:
                 vpiParent: NamedArgument
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: TOP.dut1.i
                 vpiActual: Port name:i
-              vpiHighConn RefObj name:conntb.drive start:17:16 end:17:28:
+              vpiHighConn RefObj name:drive start:17:16 end:17:28:
                 vpiParent: NamedArgument
-                vpiName: conntb.drive
-                vpiFullName: TOP.dut1.conntb.drive
+                vpiDecompile: conntb.drive
+                vpiName: drive
+                vpiFullName: TOP.dut1.drive
                 vpiPathElem (2 items):
                   RefObj name:conntb start:17:16 end:17:22:
-                    vpiParent: RefObj name:conntb.drive
+                    vpiParent: RefObj name:drive
+                    vpiDecompile: conntb
                     vpiName: conntb
                     vpiFullName: TOP.dut1.conntb
                     vpiActual: RefInstance name:conntb
                   RefObj name:drive start:17:23 end:17:28:
-                    vpiParent: RefObj name:conntb.drive
+                    vpiParent: RefObj name:drive
+                    vpiDecompile: drive
                     vpiName: drive
                     vpiFullName: TOP.dut1.drive
                     vpiActual: Variable name:drive
@@ -1728,21 +1853,25 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:o start:17:32 end:17:33:
                 vpiParent: NamedArgument
+                vpiDecompile: o
                 vpiName: o
                 vpiFullName: TOP.dut1.o
                 vpiActual: Port name:o
-              vpiHighConn RefObj name:conntb.observe start:17:34 end:17:48:
+              vpiHighConn RefObj name:observe start:17:34 end:17:48:
                 vpiParent: NamedArgument
-                vpiName: conntb.observe
-                vpiFullName: TOP.dut1.conntb.observe
+                vpiDecompile: conntb.observe
+                vpiName: observe
+                vpiFullName: TOP.dut1.observe
                 vpiPathElem (2 items):
                   RefObj name:conntb start:17:34 end:17:40:
-                    vpiParent: RefObj name:conntb.observe
+                    vpiParent: RefObj name:observe
+                    vpiDecompile: conntb
                     vpiName: conntb
                     vpiFullName: TOP.dut1.conntb
                     vpiActual: RefInstance name:conntb
                   RefObj name:observe start:17:41 end:17:48:
-                    vpiParent: RefObj name:conntb.observe
+                    vpiParent: RefObj name:observe
+                    vpiDecompile: observe
                     vpiName: observe
                     vpiFullName: TOP.dut1.observe
                     vpiActual: Variable name:observe
@@ -1752,6 +1881,7 @@ Design name:unnamed:
           vpiName: tb
           vpiTypespec RefTypespec name:TESTBENCH start:18:3 end:18:12:
             vpiParent: RefInstance name:tb
+            vpiDecompile: TESTBENCH
             vpiName: TESTBENCH
             vpiFullName: TOP.tb.TESTBENCH
             vpiActual: ProgramTypespec name:TESTBENCH
@@ -1761,21 +1891,25 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:intf start:18:17 end:18:21:
                 vpiParent: NamedArgument
+                vpiDecompile: intf
                 vpiName: intf
                 vpiFullName: TOP.tb.intf
                 vpiActual: Port name:intf
-              vpiHighConn RefObj name:conntb.tb start:18:22 end:18:31:
+              vpiHighConn RefObj name:tb start:18:22 end:18:31:
                 vpiParent: NamedArgument
-                vpiName: conntb.tb
-                vpiFullName: TOP.tb.conntb.tb
+                vpiDecompile: conntb.tb
+                vpiName: tb
+                vpiFullName: TOP.tb.tb
                 vpiPathElem (2 items):
                   RefObj name:conntb start:18:22 end:18:28:
-                    vpiParent: RefObj name:conntb.tb
+                    vpiParent: RefObj name:tb
+                    vpiDecompile: conntb
                     vpiName: conntb
                     vpiFullName: TOP.tb.conntb
                     vpiActual: RefInstance name:conntb
                   RefObj name:tb start:18:29 end:18:31:
-                    vpiParent: RefObj name:conntb.tb
+                    vpiParent: RefObj name:tb
+                    vpiDecompile: tb
                     vpiName: tb
                     vpiFullName: TOP.tb.tb
                     vpiActual: Modport name:tb
@@ -1785,6 +1919,7 @@ Design name:unnamed:
           vpiName: obs
           vpiTypespec RefTypespec name:OBSERVER start:19:3 end:19:11:
             vpiParent: RefInstance name:obs
+            vpiDecompile: OBSERVER
             vpiName: OBSERVER
             vpiFullName: TOP.obs.OBSERVER
             vpiActual: ModuleTypespec name:OBSERVER
@@ -1794,11 +1929,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:intf start:19:17 end:19:21:
                 vpiParent: NamedArgument
+                vpiDecompile: intf
                 vpiName: intf
                 vpiFullName: TOP.obs.intf
                 vpiActual: Port name:intf
               vpiHighConn RefObj name:conntb start:19:22 end:19:28:
                 vpiParent: NamedArgument
+                vpiDecompile: conntb
                 vpiName: conntb
                 vpiFullName: TOP.obs.conntb
                 vpiActual: RefInstance name:conntb

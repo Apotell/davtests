@@ -152,10 +152,12 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:Foo start:6:26 end:6:29:
           vpiParent: Module name:m #(.Foo())
+          vpiDecompile: Foo
           vpiName: Foo
           vpiFullName: m #(.Foo()).Foo
           vpiTypespec RefTypespec start:6:22 end:6:25:
             vpiParent: Parameter name:Foo
+            vpiDecompile: int
             vpiFullName: m #(.Foo()).Foo
             vpiActual: IntTypespec
       vpiDefName: m
@@ -168,6 +170,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:m #(.Foo())
+        vpiDecompile: work
         vpiName: work
         vpiFullName: m #(.Foo()).work
         vpiActual: Library name:work
@@ -189,6 +192,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:9:8 end:9:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -210,56 +214,65 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:14:9 end:14:22:
                   vpiParent: IfStmt
+                  vpiDecompile: foo.Foo != 10
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
-                    RefObj name:foo.Foo start:14:9 end:14:16:
+                    RefObj name:Foo start:14:9 end:14:16:
                       vpiParent: Operation
-                      vpiName: foo.Foo
-                      vpiFullName: t.foo.Foo
+                      vpiDecompile: foo.Foo
+                      vpiName: Foo
+                      vpiFullName: t.Foo
                       vpiPathElem (2 items):
                         RefObj name:foo start:14:9 end:14:12:
-                          vpiParent: RefObj name:foo.Foo
+                          vpiParent: RefObj name:Foo
+                          vpiDecompile: foo
                           vpiName: foo
                           vpiFullName: t.foo
                           vpiActual: RefInstance name:foo
                         RefObj name:Foo start:14:13 end:14:16:
-                          vpiParent: RefObj name:foo.Foo
+                          vpiParent: RefObj name:Foo
+                          vpiDecompile: Foo
                           vpiName: Foo
                           vpiFullName: t.Foo
                           vpiActual: Parameter name:Foo
                       vpiActual: Parameter name:Foo
                     Constant start:14:20 end:14:22:
                       vpiParent: Operation
+                      vpiDecompile: "10"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "10"
                       vpiValue: 10
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$stop start:14:24 end:14:29:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:14:24 end:14:29:
                   vpiIsProperty: true
               SysTaskCall name:$write start:15:5 end:15:37:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:15:5 end:15:11:
                 vpiArgument (1 items):
                   NamedArgument start:15:12 end:15:36:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:15:12 end:15:36:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:16:5 end:16:12:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:16:5 end:16:12:
                 vpiIsProperty: true
       vpiSysTaskCall (3 items):
@@ -272,6 +285,7 @@ Design name:unnamed:
           vpiName: foo
           vpiTypespec RefTypespec name:m start:11:4 end:11:5:
             vpiParent: RefInstance name:foo
+            vpiDecompile: m #(.Foo(10))
             vpiName: m
             vpiFullName: t.foo.m
             vpiActual: ModuleTypespec name:m #(.Foo(10))
@@ -282,20 +296,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:Foo start:6:26 end:6:29:
           vpiParent: Module name:m #(.Foo(10))
+          vpiDecompile: Foo
           vpiName: Foo
           vpiFullName: m #(.Foo(10)).Foo
           vpiTypespec RefTypespec start:6:22 end:6:25:
             vpiParent: Parameter name:Foo
+            vpiDecompile: int
             vpiFullName: m #(.Foo(10)).Foo
             vpiActual: IntTypespec
           vpiExpr Constant start:11:8 end:11:10:
             vpiParent: Parameter name:Foo
+            vpiDecompile: "10"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "10"
             vpiValue: 10
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: m #(.Foo(10)).Foo
               vpiActual: IntTypespec
       vpiDefName: m
@@ -308,6 +325,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:m #(.Foo(10))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: m #(.Foo(10)).work
         vpiActual: Library name:work
@@ -340,17 +358,19 @@ Design name:unnamed:
           vpiParent: ModuleTypespec name:m #(.Foo(10))
           vpiLhs RefObj name:Foo start:6:26 end:6:29:
             vpiParent: ParamAssign
+            vpiDecompile: Foo
             vpiName: Foo
             vpiFullName: m #(.Foo(10)).Foo
             vpiActual: Parameter name:Foo
           vpiRhs Constant start:11:8 end:11:10:
             vpiParent: ParamAssign
+            vpiDecompile: "10"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "10"
             vpiValue: 10
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: m #(.Foo(10))
               vpiActual: IntTypespec
       vpiModule: Module name:m #(.Foo(10))

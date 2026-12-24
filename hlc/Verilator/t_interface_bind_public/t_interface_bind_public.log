@@ -1219,6 +1219,7 @@ Design name:unnamed:
           vpiParent: Unit
           vpiBindTargetScope RefObj name:testharness_ext start:67:6 end:67:21:
             vpiParent: BindDirective
+            vpiDecompile: testharness_ext
             vpiName: testharness_ext
             vpiFullName: testharness_ext
             vpiActual: Module name:testharness_ext
@@ -1227,6 +1228,7 @@ Design name:unnamed:
             vpiName: i_hex2ram
             vpiTypespec RefTypespec name:hex2ram_if start:67:23 end:67:33:
               vpiParent: RefInstance name:i_hex2ram
+              vpiDecompile: hex2ram_if
               vpiName: hex2ram_if
               vpiFullName: i_hex2ram.hex2ram_if
               vpiActual: InterfaceTypespec name:hex2ram_if
@@ -1236,25 +1238,30 @@ Design name:unnamed:
                 vpiConnByName: true
                 vpiLowConn RefObj name:trigger start:67:46 end:67:53:
                   vpiParent: NamedArgument
+                  vpiDecompile: trigger
                   vpiName: trigger
                   vpiFullName: i_hex2ram.trigger
                   vpiActual: Port name:trigger
                 vpiHighConn Operation start:67:54 end:67:62:
                   vpiParent: NamedArgument
+                  vpiDecompile: "!t.reset"
                   vpiOpType: not (3)
                   vpiOperand (1 items):
-                    RefObj name:t.reset start:67:55 end:67:62:
+                    RefObj name:reset start:67:55 end:67:62:
                       vpiParent: Operation
-                      vpiName: t.reset
-                      vpiFullName: i_hex2ram.t.reset
+                      vpiDecompile: t.reset
+                      vpiName: reset
+                      vpiFullName: i_hex2ram.reset
                       vpiPathElem (2 items):
                         RefObj name:t start:67:55 end:67:56:
-                          vpiParent: RefObj name:t.reset
+                          vpiParent: RefObj name:reset
+                          vpiDecompile: t
                           vpiName: t
                           vpiFullName: i_hex2ram.t
                           vpiActual: Module name:t
                         RefObj name:reset start:67:57 end:67:62:
-                          vpiParent: RefObj name:t.reset
+                          vpiParent: RefObj name:reset
+                          vpiDecompile: reset
                           vpiName: reset
                           vpiFullName: i_hex2ram.reset
                           vpiActual: Variable name:reset
@@ -1267,114 +1274,132 @@ Design name:unnamed:
       vpiVariable (5 items):
         Variable name:instance_path start:11:14 end:11:27:
           vpiParent: Interface name:hex2ram_if
+          vpiDecompile: instance_path
           vpiName: instance_path
           vpiFullName: hex2ram_if.instance_path
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr SysFuncCall name:$sformatf start:11:31 end:11:46:
             vpiParent: Variable name:instance_path
+            vpiDecompile: "$sformatf(\"%m\")"
             vpiName Identifier name:$sformatf start:11:31 end:11:40:
             vpiArgument (1 items):
               NamedArgument start:11:41 end:11:45:
                 vpiParent: SysFuncCall name:$sformatf
                 vpiHighConn Constant start:11:41 end:11:45:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"%m\""
                   vpiConstType: string (6)
                   vpiSize: 16
-                  vpiDecompile: "\"%m\""
                   vpiValue: "%m"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: hex2ram_if.instance_path
                     vpiActual: StringTypespec
           vpiTypespec RefTypespec start:11:4 end:11:10:
             vpiParent: Variable name:instance_path
+            vpiDecompile: string
             vpiFullName: hex2ram_if.instance_path
             vpiActual: StringTypespec
         Variable name:testfile start:12:14 end:12:22:
           vpiParent: Interface name:hex2ram_if
+          vpiDecompile: testfile
           vpiName: testfile
           vpiFullName: hex2ram_if.testfile
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Constant start:12:31 end:12:33:
             vpiParent: Variable name:testfile
-            vpiConstType: string (6)
             vpiDecompile: "\"\""
+            vpiConstType: string (6)
             vpiValue: ""
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: string
               vpiFullName: hex2ram_if.testfile
               vpiActual: StringTypespec
           vpiTypespec RefTypespec start:12:4 end:12:10:
             vpiParent: Variable name:testfile
+            vpiDecompile: string
             vpiFullName: hex2ram_if.testfile
             vpiActual: StringTypespec
         Variable name:has_testfile start:13:14 end:13:26:
           vpiParent: Interface name:hex2ram_if
+          vpiDecompile: has_testfile
           vpiName: has_testfile
           vpiFullName: hex2ram_if.has_testfile
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Operation start:13:31 end:13:74:
             vpiParent: Variable name:has_testfile
+            vpiDecompile: "|$value$plusargs(\"testfile=%s\", testfile)"
             vpiOpType: unary or (7)
             vpiOperand (1 items):
               SysFuncCall name:$value$plusargs start:13:33 end:13:73:
                 vpiParent: Operation
+                vpiDecompile: "$value$plusargs(\"testfile=%s\", testfile)"
                 vpiName Identifier name:$value$plusargs start:13:33 end:13:48:
                 vpiArgument (2 items):
                   NamedArgument start:13:49 end:13:62:
                     vpiParent: SysFuncCall name:$value$plusargs
                     vpiHighConn Constant start:13:49 end:13:62:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"testfile=%s\""
                       vpiConstType: string (6)
                       vpiSize: 88
-                      vpiDecompile: "\"testfile=%s\""
                       vpiValue: testfile=%s
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: hex2ram_if.has_testfile
                         vpiActual: StringTypespec
                   NamedArgument start:13:64 end:13:72:
                     vpiParent: SysFuncCall name:$value$plusargs
                     vpiHighConn RefObj name:testfile start:13:64 end:13:72:
                       vpiParent: NamedArgument
+                      vpiDecompile: testfile
                       vpiName: testfile
                       vpiFullName: hex2ram_if.has_testfile.testfile
                       vpiActual: Variable name:testfile
           vpiTypespec RefTypespec start:13:4 end:13:7:
             vpiParent: Variable name:has_testfile
+            vpiDecompile: bit
             vpiFullName: hex2ram_if.has_testfile
             vpiActual: BitTypespec
         Variable name:armed start:14:14 end:14:19:
           vpiParent: Interface name:hex2ram_if
+          vpiDecompile: armed
           vpiName: armed
           vpiFullName: hex2ram_if.armed
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Constant start:14:31 end:14:35:
             vpiParent: Variable name:armed
+            vpiDecompile: "1'b1"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b1"
             vpiValue: "1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: hex2ram_if.armed
               vpiActual: LogicTypespec
           vpiTypespec RefTypespec start:14:4 end:14:7:
             vpiParent: Variable name:armed
+            vpiDecompile: bit
             vpiFullName: hex2ram_if.armed
             vpiActual: BitTypespec
         Variable name:armed_trigger start:15:14 end:15:27:
           vpiParent: Interface name:hex2ram_if
+          vpiDecompile: armed_trigger
           vpiName: armed_trigger
           vpiFullName: hex2ram_if.armed_trigger
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:15:4 end:15:7:
             vpiParent: Variable name:armed_trigger
+            vpiDecompile: bit
             vpiFullName: hex2ram_if.armed_trigger
             vpiActual: BitTypespec
       vpiTypespec (2 items):
@@ -1392,6 +1417,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:11 end:6:21:
         vpiParent: Interface name:hex2ram_if
+        vpiDecompile: work
         vpiName: work
         vpiFullName: hex2ram_if.work
         vpiActual: Library name:work
@@ -1399,12 +1425,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:trigger start:8:14 end:8:21:
           vpiParent: Interface name:hex2ram_if
+          vpiDecompile: trigger
           vpiName: trigger
           vpiFullName: hex2ram_if.trigger
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:8:10 end:8:13:
             vpiParent: Net name:trigger
+            vpiDecompile: bit
             vpiFullName: hex2ram_if.trigger
             vpiActual: BitTypespec
       vpiUnit: Unit
@@ -1415,20 +1443,24 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:armed_trigger start:22:11 end:22:24:
             vpiParent: ContAssign
+            vpiDecompile: armed_trigger
             vpiName: armed_trigger
             vpiFullName: hex2ram_if.armed_trigger
             vpiActual: Variable name:armed_trigger
           vpiRhs Operation start:22:27 end:22:43:
             vpiParent: ContAssign
+            vpiDecompile: armed && trigger
             vpiOpType: logical and (26)
             vpiOperand (2 items):
               RefObj name:armed start:22:27 end:22:32:
                 vpiParent: Operation
+                vpiDecompile: armed
                 vpiName: armed
                 vpiFullName: hex2ram_if.armed
                 vpiActual: Variable name:armed
               RefObj name:trigger start:22:36 end:22:43:
                 vpiParent: Operation
+                vpiDecompile: trigger
                 vpiName: trigger
                 vpiFullName: hex2ram_if.trigger
                 vpiActual: Net name:trigger
@@ -1444,24 +1476,27 @@ Design name:unnamed:
             vpiStmt (2 items):
               SysTaskCall name:$display start:18:7 end:18:69:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"successfully bound hex2ram_if to %s\", instance_path)"
                 vpiName Identifier name:$display start:18:7 end:18:15:
                 vpiArgument (2 items):
                   NamedArgument start:18:16 end:18:53:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:18:16 end:18:53:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"successfully bound hex2ram_if to %s\""
                       vpiConstType: string (6)
                       vpiSize: 280
-                      vpiDecompile: "\"successfully bound hex2ram_if to %s\""
                       vpiValue: successfully bound hex2ram_if to %s
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: hex2ram_if
                         vpiActual: StringTypespec
                   NamedArgument start:18:55 end:18:68:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:instance_path start:18:55 end:18:68:
                       vpiParent: NamedArgument
+                      vpiDecompile: instance_path
                       vpiName: instance_path
                       vpiFullName: hex2ram_if.instance_path
                       vpiActual: Variable name:instance_path
@@ -1471,26 +1506,30 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:armed start:19:7 end:19:12:
                   vpiParent: Assignment
+                  vpiDecompile: armed
                   vpiName: armed
                   vpiFullName: hex2ram_if.armed
                   vpiActual: Variable name:armed
                 vpiRhs Operation start:19:15 end:19:35:
                   vpiParent: Assignment
+                  vpiDecompile: "has_testfile && 1'b1"
                   vpiOpType: logical and (26)
                   vpiOperand (2 items):
                     RefObj name:has_testfile start:19:15 end:19:27:
                       vpiParent: Operation
+                      vpiDecompile: has_testfile
                       vpiName: has_testfile
                       vpiFullName: hex2ram_if.has_testfile
                       vpiActual: Variable name:has_testfile
                     Constant start:19:31 end:19:35:
                       vpiParent: Operation
+                      vpiDecompile: "1'b1"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b1"
                       vpiValue: "1"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: hex2ram_if
                         vpiActual: LogicTypespec
         Always start:24:4 end:26:7:
@@ -1499,10 +1538,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:24:13 end:24:34:
               vpiParent: EventControl
+              vpiDecompile: posedge armed_trigger
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:armed_trigger start:24:21 end:24:34:
                   vpiParent: Operation
+                  vpiDecompile: armed_trigger
                   vpiName: armed_trigger
                   vpiFullName: hex2ram_if.armed_trigger
                   vpiActual: Variable name:armed_trigger
@@ -1512,24 +1553,27 @@ Design name:unnamed:
               vpiStmt (1 items):
                 SysTaskCall name:$display start:25:7 end:25:59:
                   vpiParent: Begin
+                  vpiDecompile: "$display(\"%m(%0t): saw deassertion of reset\", $time())"
                   vpiName Identifier name:$display start:25:7 end:25:15:
                   vpiArgument (2 items):
                     NamedArgument start:25:16 end:25:51:
                       vpiParent: SysTaskCall name:$display
                       vpiHighConn Constant start:25:16 end:25:51:
                         vpiParent: NamedArgument
+                        vpiDecompile: "\"%m(%0t): saw deassertion of reset\""
                         vpiConstType: string (6)
                         vpiSize: 264
-                        vpiDecompile: "\"%m(%0t): saw deassertion of reset\""
                         vpiValue: "%m(%0t): saw deassertion of reset"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: string
                           vpiFullName: hex2ram_if
                           vpiActual: StringTypespec
                     NamedArgument start:25:53 end:25:58:
                       vpiParent: SysTaskCall name:$display
                       vpiHighConn SysFuncCall name:$time start:25:53 end:25:58:
                         vpiParent: NamedArgument
+                        vpiDecompile: "$time()"
                         vpiName Identifier name:$time start:25:53 end:25:58:
           vpiAlwaysType: always (1)
       vpiPort (1 items):
@@ -1540,11 +1584,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:trigger start:8:14 end:8:21:
             vpiParent: Port name:trigger
+            vpiDecompile: trigger
             vpiName: trigger
             vpiFullName: hex2ram_if.trigger.trigger
             vpiActual: Net name:trigger
           vpiTypespec RefTypespec start:8:10 end:8:13:
             vpiParent: Port name:trigger
+            vpiDecompile: bit
             vpiFullName: hex2ram_if.trigger
             vpiActual: BitTypespec
       vpiIODecl (1 items):
@@ -1555,6 +1601,7 @@ Design name:unnamed:
           vpiExpr: Net name:trigger
           vpiTypespec RefTypespec start:8:10 end:8:13:
             vpiParent: IODecl name:trigger
+            vpiDecompile: bit
             vpiFullName: hex2ram_if.trigger
             vpiActual: BitTypespec
       vpiSysTaskCall (5 items):
@@ -1572,32 +1619,37 @@ Design name:unnamed:
       vpiVariable (2 items):
         Variable name:reset start:36:8 end:36:13:
           vpiParent: Module name:t
+          vpiDecompile: reset
           vpiName: reset
           vpiFullName: t.reset
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:36:4 end:36:7:
             vpiParent: Variable name:reset
+            vpiDecompile: bit
             vpiFullName: t.reset
             vpiActual: BitTypespec
         Variable name:cyc start:46:14 end:46:17:
           vpiParent: Module name:t
+          vpiDecompile: cyc
           vpiName: cyc
           vpiFullName: t.cyc
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Constant start:46:18 end:46:19:
             vpiParent: Variable name:cyc
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: t.cyc
               vpiActual: IntTypespec
           vpiTypespec RefTypespec start:46:4 end:46:11:
             vpiParent: Variable name:cyc
+            vpiDecompile: integer
             vpiFullName: t.cyc
             vpiActual: IntegerTypespec
       vpiTypespec (4 items):
@@ -1621,6 +1673,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:30:8 end:30:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -1628,22 +1681,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:clk start:35:10 end:35:13:
           vpiParent: Module name:t
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: t.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
         Net name:success start:38:14 end:38:21:
           vpiParent: Module name:t
+          vpiDecompile: success
           vpiName: success
           vpiFullName: t.success
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:success
+            vpiDecompile: logic
             vpiFullName: t.success
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1655,11 +1712,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:35:10 end:35:13:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: t.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -1669,10 +1728,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:48:14 end:48:25:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:48:22 end:48:25:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: t.clk
                   vpiActual: Net name:clk
@@ -1686,47 +1747,54 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:cyc start:49:7 end:49:10:
                     vpiParent: Assignment
+                    vpiDecompile: cyc
                     vpiName: cyc
                     vpiFullName: t.cyc
                     vpiActual: Variable name:cyc
                   vpiRhs Operation start:49:13 end:49:20:
                     vpiParent: Assignment
+                    vpiDecompile: cyc + 1
                     vpiOpType: add (24)
                     vpiOperand (2 items):
                       RefObj name:cyc start:49:13 end:49:16:
                         vpiParent: Operation
+                        vpiDecompile: cyc
                         vpiName: cyc
                         vpiFullName: t.cyc
                         vpiActual: Variable name:cyc
                       Constant start:49:19 end:49:20:
                         vpiParent: Operation
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t
                           vpiActual: IntTypespec
                 IfElse start:50:7 end:62:10:
                   vpiParent: Begin
                   vpiCondition Operation start:50:11 end:50:17:
                     vpiParent: IfElse
+                    vpiDecompile: cyc < 10
                     vpiOpType: less than (20)
                     vpiOperand (2 items):
                       RefObj name:cyc start:50:11 end:50:14:
                         vpiParent: Operation
+                        vpiDecompile: cyc
                         vpiName: cyc
                         vpiFullName: t.cyc
                         vpiActual: Variable name:cyc
                       Constant start:50:15 end:50:17:
                         vpiParent: Operation
+                        vpiDecompile: "10"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "10"
                         vpiValue: 10
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t
                           vpiActual: IntTypespec
                   vpiStmt Begin start:50:19 end:52:10:
@@ -1741,38 +1809,43 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:reset start:51:10 end:51:15:
                           vpiParent: Assignment
+                          vpiDecompile: reset
                           vpiName: reset
                           vpiFullName: t.reset
                           vpiActual: Variable name:reset
                         vpiRhs Constant start:51:19 end:51:21:
                           vpiParent: Assignment
+                          vpiDecompile: "'0"
                           vpiConstType: binary (3)
                           vpiSize: 1
-                          vpiDecompile: "'0"
                           vpiValue: "0"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: logic
                             vpiFullName: t
                             vpiActual: LogicTypespec
                   vpiElseStmt IfElse start:53:12 end:62:10:
                     vpiParent: IfElse
                     vpiCondition Operation start:53:16 end:53:22:
                       vpiParent: IfElse
+                      vpiDecompile: cyc < 20
                       vpiOpType: less than (20)
                       vpiOperand (2 items):
                         RefObj name:cyc start:53:16 end:53:19:
                           vpiParent: Operation
+                          vpiDecompile: cyc
                           vpiName: cyc
                           vpiFullName: t.cyc
                           vpiActual: Variable name:cyc
                         Constant start:53:20 end:53:22:
                           vpiParent: Operation
+                          vpiDecompile: "20"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "20"
                           vpiValue: 20
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: t
                             vpiActual: IntTypespec
                     vpiStmt Begin start:53:24 end:55:10:
@@ -1787,38 +1860,43 @@ Design name:unnamed:
                           vpiOpType: assignment (96)
                           vpiLhs RefObj name:reset start:54:10 end:54:15:
                             vpiParent: Assignment
+                            vpiDecompile: reset
                             vpiName: reset
                             vpiFullName: t.reset
                             vpiActual: Variable name:reset
                           vpiRhs Constant start:54:19 end:54:21:
                             vpiParent: Assignment
+                            vpiDecompile: "'1"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "'1"
                             vpiValue: "1"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic
                               vpiFullName: t
                               vpiActual: LogicTypespec
                     vpiElseStmt IfElse start:56:12 end:62:10:
                       vpiParent: IfElse
                       vpiCondition Operation start:56:16 end:56:22:
                         vpiParent: IfElse
+                        vpiDecompile: cyc < 30
                         vpiOpType: less than (20)
                         vpiOperand (2 items):
                           RefObj name:cyc start:56:16 end:56:19:
                             vpiParent: Operation
+                            vpiDecompile: cyc
                             vpiName: cyc
                             vpiFullName: t.cyc
                             vpiActual: Variable name:cyc
                           Constant start:56:20 end:56:22:
                             vpiParent: Operation
+                            vpiDecompile: "30"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "30"
                             vpiValue: 30
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: t
                               vpiActual: IntTypespec
                       vpiStmt Begin start:56:24 end:58:10:
@@ -1833,38 +1911,43 @@ Design name:unnamed:
                             vpiOpType: assignment (96)
                             vpiLhs RefObj name:reset start:57:10 end:57:15:
                               vpiParent: Assignment
+                              vpiDecompile: reset
                               vpiName: reset
                               vpiFullName: t.reset
                               vpiActual: Variable name:reset
                             vpiRhs Constant start:57:19 end:57:21:
                               vpiParent: Assignment
+                              vpiDecompile: "'0"
                               vpiConstType: binary (3)
                               vpiSize: 1
-                              vpiDecompile: "'0"
                               vpiValue: "0"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: logic
                                 vpiFullName: t
                                 vpiActual: LogicTypespec
                       vpiElseStmt IfStmt start:59:12 end:62:10:
                         vpiParent: IfElse
                         vpiCondition Operation start:59:16 end:59:23:
                           vpiParent: IfStmt
+                          vpiDecompile: cyc == 99
                           vpiOpType: equal (14)
                           vpiOperand (2 items):
                             RefObj name:cyc start:59:16 end:59:19:
                               vpiParent: Operation
+                              vpiDecompile: cyc
                               vpiName: cyc
                               vpiFullName: t.cyc
                               vpiActual: Variable name:cyc
                             Constant start:59:21 end:59:23:
                               vpiParent: Operation
+                              vpiDecompile: "99"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "99"
                               vpiValue: 99
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: t
                                 vpiActual: IntTypespec
                         vpiStmt Begin start:59:25 end:62:10:
@@ -1873,22 +1956,25 @@ Design name:unnamed:
                           vpiStmt (2 items):
                             SysTaskCall name:$write start:60:10 end:60:42:
                               vpiParent: Begin
+                              vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                               vpiName Identifier name:$write start:60:10 end:60:16:
                               vpiArgument (1 items):
                                 NamedArgument start:60:17 end:60:41:
                                   vpiParent: SysTaskCall name:$write
                                   vpiHighConn Constant start:60:17 end:60:41:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: "\"*-* All Finished *-*\\n\""
                                     vpiConstType: string (6)
                                     vpiSize: 168
-                                    vpiDecompile: "\"*-* All Finished *-*\\n\""
                                     vpiValue: "*-* All Finished *-*\\n"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: string
                                       vpiFullName: t
                                       vpiActual: StringTypespec
                             SysTaskCall name:$finish start:61:10 end:61:17:
                               vpiParent: Begin
+                              vpiDecompile: "$finish"
                               vpiName Identifier name:$finish start:61:10 end:61:17:
                               vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -1900,6 +1986,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiSysTaskCall (2 items):
@@ -1911,6 +1998,7 @@ Design name:unnamed:
           vpiName: testHarness
           vpiTypespec RefTypespec name:SimpleTestHarness start:39:4 end:39:21:
             vpiParent: RefInstance name:testHarness
+            vpiDecompile: SimpleTestHarness
             vpiName: SimpleTestHarness
             vpiFullName: t.testHarness.SimpleTestHarness
             vpiActual: ModuleTypespec name:SimpleTestHarness
@@ -1920,11 +2008,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:clk start:41:8 end:41:11:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.testHarness.clk
                 vpiActual: Port name:clk
               vpiHighConn RefObj name:clk start:41:12 end:41:15:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.testHarness.clk
                 vpiActual: Net name:clk
@@ -1933,11 +2023,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:reset start:42:8 end:42:13:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: t.testHarness.reset
                 vpiActual: Port name:reset
               vpiHighConn RefObj name:reset start:42:14 end:42:19:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: t.testHarness.reset
                 vpiActual: Variable name:reset
@@ -1946,11 +2038,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:io_success start:43:8 end:43:18:
                 vpiParent: NamedArgument
+                vpiDecompile: io_success
                 vpiName: io_success
                 vpiFullName: t.testHarness.io_success
                 vpiActual: Port name:io_success
               vpiHighConn RefObj name:success start:43:19 end:43:26:
                 vpiParent: NamedArgument
+                vpiDecompile: success
                 vpiName: success
                 vpiFullName: t.testHarness.success
                 vpiActual: Net name:success
@@ -1961,22 +2055,26 @@ Design name:unnamed:
       vpiVariable (2 items):
         Variable name:reg_R0_addr start:82:19 end:82:30:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: reg_R0_addr
           vpiName: reg_R0_addr
           vpiFullName: testharness_ext.reg_R0_addr
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:82:4 end:82:14:
             vpiParent: Variable name:reg_R0_addr
+            vpiDecompile: logic [24:0]
             vpiFullName: testharness_ext.reg_R0_addr
             vpiActual: LogicTypespec
         Variable name:ram start:84:19 end:84:22:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: ram
           vpiName: ram
           vpiFullName: testharness_ext.ram
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:logic [127:0] [33554431:0] start:84:4 end:84:15:
             vpiParent: Variable name:ram
+            vpiDecompile: logic [127:0] [33554431:0]
             vpiName: logic [127:0] [33554431:0]
             vpiFullName: testharness_ext.ram.logic [127:0] [33554431:0]
             vpiActual: ArrayTypespec
@@ -1991,22 +2089,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:72:11 end:72:13:
                 vpiParent: Range
+                vpiDecompile: "24"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "24"
                 vpiValue: 24
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
               vpiRightRange Constant start:72:14 end:72:15:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2017,22 +2117,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:74:11 end:74:14:
                 vpiParent: Range
+                vpiDecompile: "127"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "127"
                 vpiValue: 127
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
               vpiRightRange Constant start:74:15 end:74:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2043,22 +2145,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:75:11 end:75:12:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
               vpiRightRange Constant start:75:13 end:75:14:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2069,22 +2173,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:77:11 end:77:13:
                 vpiParent: Range
+                vpiDecompile: "24"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "24"
                 vpiValue: 24
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
               vpiRightRange Constant start:77:14 end:77:15:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2095,22 +2201,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:79:12 end:79:15:
                 vpiParent: Range
+                vpiDecompile: "127"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "127"
                 vpiValue: 127
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
               vpiRightRange Constant start:79:16 end:79:17:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2121,22 +2229,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:82:9 end:82:11:
                 vpiParent: Range
+                vpiDecompile: "24"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "24"
                 vpiValue: 24
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
               vpiRightRange Constant start:82:12 end:82:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2147,22 +2257,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:83:10 end:83:13:
                 vpiParent: Range
+                vpiDecompile: "127"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "127"
                 vpiValue: 127
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
               vpiRightRange Constant start:83:14 end:83:15:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2173,22 +2285,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:84:9 end:84:12:
                 vpiParent: Range
+                vpiDecompile: "127"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "127"
                 vpiValue: 127
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
               vpiRightRange Constant start:84:13 end:84:14:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2199,26 +2313,29 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Constant start:84:24 end:84:32:
               vpiParent: Range
+              vpiDecompile: "33554431"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "33554431"
               vpiValue: 33554431
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: testharness_ext
                 vpiActual: IntTypespec
             vpiRightRange Constant start:84:33 end:84:34:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: testharness_ext
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec start:84:4 end:84:15:
             vpiParent: ArrayTypespec
+            vpiDecompile: logic [127:0]
             vpiFullName: testharness_ext
             vpiActual: LogicTypespec
         LogicTypespec:
@@ -2228,22 +2345,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:85:10 end:85:13:
                 vpiParent: Range
+                vpiDecompile: "127"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "127"
                 vpiValue: 127
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
               vpiRightRange Constant start:85:14 end:85:15:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testharness_ext
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2257,6 +2376,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:69:8 end:69:23:
         vpiParent: Module name:testharness_ext
+        vpiDecompile: work
         vpiName: work
         vpiFullName: testharness_ext.work
         vpiActual: Library name:work
@@ -2264,112 +2384,134 @@ Design name:unnamed:
       vpiNet (11 items):
         Net name:W0_clk start:71:19 end:71:25:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: W0_clk
           vpiName: W0_clk
           vpiFullName: testharness_ext.W0_clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:W0_clk
+            vpiDecompile: logic
             vpiFullName: testharness_ext.W0_clk
             vpiActual: LogicTypespec
         Net name:W0_addr start:72:19 end:72:26:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: W0_addr
           vpiName: W0_addr
           vpiFullName: testharness_ext.W0_addr
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:72:10 end:72:16:
             vpiParent: Net name:W0_addr
+            vpiDecompile: logic [24:0]
             vpiFullName: testharness_ext.W0_addr
             vpiActual: LogicTypespec
         Net name:W0_en start:73:19 end:73:24:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: W0_en
           vpiName: W0_en
           vpiFullName: testharness_ext.W0_en
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:W0_en
+            vpiDecompile: logic
             vpiFullName: testharness_ext.W0_en
             vpiActual: LogicTypespec
         Net name:W0_data start:74:19 end:74:26:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: W0_data
           vpiName: W0_data
           vpiFullName: testharness_ext.W0_data
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:74:10 end:74:17:
             vpiParent: Net name:W0_data
+            vpiDecompile: logic [127:0]
             vpiFullName: testharness_ext.W0_data
             vpiActual: LogicTypespec
         Net name:W0_mask start:75:19 end:75:26:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: W0_mask
           vpiName: W0_mask
           vpiFullName: testharness_ext.W0_mask
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:75:10 end:75:15:
             vpiParent: Net name:W0_mask
+            vpiDecompile: logic [0:0]
             vpiFullName: testharness_ext.W0_mask
             vpiActual: LogicTypespec
         Net name:R0_clk start:76:19 end:76:25:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: R0_clk
           vpiName: R0_clk
           vpiFullName: testharness_ext.R0_clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:R0_clk
+            vpiDecompile: logic
             vpiFullName: testharness_ext.R0_clk
             vpiActual: LogicTypespec
         Net name:R0_addr start:77:19 end:77:26:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: R0_addr
           vpiName: R0_addr
           vpiFullName: testharness_ext.R0_addr
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:77:10 end:77:16:
             vpiParent: Net name:R0_addr
+            vpiDecompile: logic [24:0]
             vpiFullName: testharness_ext.R0_addr
             vpiActual: LogicTypespec
         Net name:R0_en start:78:19 end:78:24:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: R0_en
           vpiName: R0_en
           vpiFullName: testharness_ext.R0_en
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:R0_en
+            vpiDecompile: logic
             vpiFullName: testharness_ext.R0_en
             vpiActual: LogicTypespec
         Net name:R0_data start:79:19 end:79:26:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: R0_data
           vpiName: R0_data
           vpiFullName: testharness_ext.R0_data
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:79:11 end:79:18:
             vpiParent: Net name:R0_data
+            vpiDecompile: logic [127:0]
             vpiFullName: testharness_ext.R0_data
             vpiActual: LogicTypespec
         Net name:R0_rdata_mask start:83:19 end:83:32:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: R0_rdata_mask
           vpiName: R0_rdata_mask
           vpiFullName: testharness_ext.R0_rdata_mask
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:83:9 end:83:16:
             vpiParent: Net name:R0_rdata_mask
+            vpiDecompile: logic [127:0]
             vpiFullName: testharness_ext.R0_rdata_mask
             vpiActual: LogicTypespec
         Net name:W0_wdata_mask start:85:19 end:85:32:
           vpiParent: Module name:testharness_ext
+          vpiDecompile: W0_wdata_mask
           vpiName: W0_wdata_mask
           vpiFullName: testharness_ext.W0_wdata_mask
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:85:9 end:85:16:
             vpiParent: Net name:W0_wdata_mask
+            vpiDecompile: logic [127:0]
             vpiFullName: testharness_ext.W0_wdata_mask
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -2381,11 +2523,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:W0_clk start:71:19 end:71:25:
             vpiParent: Port name:W0_clk
+            vpiDecompile: W0_clk
             vpiName: W0_clk
             vpiFullName: testharness_ext.W0_clk.W0_clk
             vpiActual: Net name:W0_clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:W0_clk
+            vpiDecompile: logic
             vpiFullName: testharness_ext.W0_clk
             vpiActual: LogicTypespec
         Port name:W0_addr start:72:19 end:72:26:
@@ -2396,11 +2540,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:W0_addr start:72:19 end:72:26:
             vpiParent: Port name:W0_addr
+            vpiDecompile: W0_addr
             vpiName: W0_addr
             vpiFullName: testharness_ext.W0_addr.W0_addr
             vpiActual: Net name:W0_addr
           vpiTypespec RefTypespec start:72:10 end:72:16:
             vpiParent: Port name:W0_addr
+            vpiDecompile: logic [24:0]
             vpiFullName: testharness_ext.W0_addr
             vpiActual: LogicTypespec
         Port name:W0_en start:73:19 end:73:24:
@@ -2411,11 +2557,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:W0_en start:73:19 end:73:24:
             vpiParent: Port name:W0_en
+            vpiDecompile: W0_en
             vpiName: W0_en
             vpiFullName: testharness_ext.W0_en.W0_en
             vpiActual: Net name:W0_en
           vpiTypespec RefTypespec:
             vpiParent: Port name:W0_en
+            vpiDecompile: logic
             vpiFullName: testharness_ext.W0_en
             vpiActual: LogicTypespec
         Port name:W0_data start:74:19 end:74:26:
@@ -2426,11 +2574,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:W0_data start:74:19 end:74:26:
             vpiParent: Port name:W0_data
+            vpiDecompile: W0_data
             vpiName: W0_data
             vpiFullName: testharness_ext.W0_data.W0_data
             vpiActual: Net name:W0_data
           vpiTypespec RefTypespec start:74:10 end:74:17:
             vpiParent: Port name:W0_data
+            vpiDecompile: logic [127:0]
             vpiFullName: testharness_ext.W0_data
             vpiActual: LogicTypespec
         Port name:W0_mask start:75:19 end:75:26:
@@ -2441,11 +2591,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:W0_mask start:75:19 end:75:26:
             vpiParent: Port name:W0_mask
+            vpiDecompile: W0_mask
             vpiName: W0_mask
             vpiFullName: testharness_ext.W0_mask.W0_mask
             vpiActual: Net name:W0_mask
           vpiTypespec RefTypespec start:75:10 end:75:15:
             vpiParent: Port name:W0_mask
+            vpiDecompile: logic [0:0]
             vpiFullName: testharness_ext.W0_mask
             vpiActual: LogicTypespec
         Port name:R0_clk start:76:19 end:76:25:
@@ -2456,11 +2608,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:R0_clk start:76:19 end:76:25:
             vpiParent: Port name:R0_clk
+            vpiDecompile: R0_clk
             vpiName: R0_clk
             vpiFullName: testharness_ext.R0_clk.R0_clk
             vpiActual: Net name:R0_clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:R0_clk
+            vpiDecompile: logic
             vpiFullName: testharness_ext.R0_clk
             vpiActual: LogicTypespec
         Port name:R0_addr start:77:19 end:77:26:
@@ -2471,11 +2625,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:R0_addr start:77:19 end:77:26:
             vpiParent: Port name:R0_addr
+            vpiDecompile: R0_addr
             vpiName: R0_addr
             vpiFullName: testharness_ext.R0_addr.R0_addr
             vpiActual: Net name:R0_addr
           vpiTypespec RefTypespec start:77:10 end:77:16:
             vpiParent: Port name:R0_addr
+            vpiDecompile: logic [24:0]
             vpiFullName: testharness_ext.R0_addr
             vpiActual: LogicTypespec
         Port name:R0_en start:78:19 end:78:24:
@@ -2486,11 +2642,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:R0_en start:78:19 end:78:24:
             vpiParent: Port name:R0_en
+            vpiDecompile: R0_en
             vpiName: R0_en
             vpiFullName: testharness_ext.R0_en.R0_en
             vpiActual: Net name:R0_en
           vpiTypespec RefTypespec:
             vpiParent: Port name:R0_en
+            vpiDecompile: logic
             vpiFullName: testharness_ext.R0_en
             vpiActual: LogicTypespec
         Port name:R0_data start:79:19 end:79:26:
@@ -2501,11 +2659,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:R0_data start:79:19 end:79:26:
             vpiParent: Port name:R0_data
+            vpiDecompile: R0_data
             vpiName: R0_data
             vpiFullName: testharness_ext.R0_data.R0_data
             vpiActual: Net name:R0_data
           vpiTypespec RefTypespec start:79:11 end:79:18:
             vpiParent: Port name:R0_data
+            vpiDecompile: logic [127:0]
             vpiFullName: testharness_ext.R0_data
             vpiActual: LogicTypespec
       vpiProcess (2 items):
@@ -2515,10 +2675,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:87:13 end:87:27:
               vpiParent: EventControl
+              vpiDecompile: posedge R0_clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:R0_clk start:87:21 end:87:27:
                   vpiParent: Operation
+                  vpiDecompile: R0_clk
                   vpiName: R0_clk
                   vpiFullName: testharness_ext.R0_clk
                   vpiActual: Net name:R0_clk
@@ -2526,6 +2688,7 @@ Design name:unnamed:
               vpiParent: EventControl
               vpiCondition RefObj name:R0_en start:88:10 end:88:15:
                 vpiParent: IfStmt
+                vpiDecompile: R0_en
                 vpiName: R0_en
                 vpiFullName: testharness_ext.R0_en
                 vpiActual: Net name:R0_en
@@ -2534,11 +2697,13 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:reg_R0_addr start:88:17 end:88:28:
                   vpiParent: Assignment
+                  vpiDecompile: reg_R0_addr
                   vpiName: reg_R0_addr
                   vpiFullName: testharness_ext.reg_R0_addr
                   vpiActual: Variable name:reg_R0_addr
                 vpiRhs RefObj name:R0_addr start:88:32 end:88:39:
                   vpiParent: Assignment
+                  vpiDecompile: R0_addr
                   vpiName: R0_addr
                   vpiFullName: testharness_ext.R0_addr
                   vpiActual: Net name:R0_addr
@@ -2549,10 +2714,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:90:13 end:90:27:
               vpiParent: EventControl
+              vpiDecompile: posedge W0_clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:W0_clk start:90:21 end:90:27:
                   vpiParent: Operation
+                  vpiDecompile: W0_clk
                   vpiName: W0_clk
                   vpiFullName: testharness_ext.W0_clk
                   vpiActual: Net name:W0_clk
@@ -2560,6 +2727,7 @@ Design name:unnamed:
               vpiParent: EventControl
               vpiCondition RefObj name:W0_en start:91:10 end:91:15:
                 vpiParent: IfStmt
+                vpiDecompile: W0_en
                 vpiName: W0_en
                 vpiFullName: testharness_ext.W0_en
                 vpiActual: Net name:W0_en
@@ -2569,54 +2737,63 @@ Design name:unnamed:
                 vpiStmt (1 items):
                   IfStmt start:92:9 end:92:65:
                     vpiParent: Begin
-                    vpiCondition BitSelect name:W0_mask[0] start:92:13 end:92:23:
+                    vpiCondition BitSelect name:W0_mask start:92:13 end:92:23:
                       vpiParent: IfStmt
-                      vpiName: W0_mask[0]
-                      vpiFullName: testharness_ext.W0_mask[0]
+                      vpiDecompile: W0_mask[0]
+                      vpiName: W0_mask
+                      vpiFullName: testharness_ext.W0_mask
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:W0_mask start:92:13 end:92:20:
-                        vpiParent: BitSelect name:W0_mask[0]
+                        vpiParent: BitSelect name:W0_mask
+                        vpiDecompile: W0_mask
                         vpiName: W0_mask
                         vpiFullName: testharness_ext.W0_mask
                         vpiActual: Net name:W0_mask
                       vpiIndex Constant start:92:21 end:92:22:
-                        vpiParent: BitSelect name:W0_mask[0]
+                        vpiParent: BitSelect name:W0_mask
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: testharness_ext.W0_mask[0]
+                          vpiDecompile: int
+                          vpiFullName: testharness_ext.W0_mask
                           vpiActual: IntTypespec
                     vpiStmt Assignment start:92:25 end:92:64:
                       vpiParent: IfStmt
                       vpiOpType: assignment (96)
-                      vpiLhs BitSelect name:ram[W0_addr] start:92:25 end:92:37:
+                      vpiLhs BitSelect name:ram start:92:25 end:92:37:
                         vpiParent: Assignment
-                        vpiName: ram[W0_addr]
-                        vpiFullName: testharness_ext.ram[W0_addr]
+                        vpiDecompile: ram[W0_addr]
+                        vpiName: ram
+                        vpiFullName: testharness_ext.ram
                         vpiPrefix RefObj name:ram start:92:25 end:92:28:
-                          vpiParent: BitSelect name:ram[W0_addr]
+                          vpiParent: BitSelect name:ram
+                          vpiDecompile: ram
                           vpiName: ram
                           vpiFullName: testharness_ext.ram
                           vpiActual: Variable name:ram
                         vpiIndex RefObj name:W0_addr start:92:29 end:92:36:
-                          vpiParent: BitSelect name:ram[W0_addr]
+                          vpiParent: BitSelect name:ram
+                          vpiDecompile: W0_addr
                           vpiName: W0_addr
                           vpiFullName: testharness_ext.W0_addr
                           vpiActual: Net name:W0_addr
                       vpiRhs Operation start:92:41 end:92:64:
                         vpiParent: Assignment
+                        vpiDecompile: W0_data ^ W0_wdata_mask
                         vpiOpType: bitwise xor (30)
                         vpiOperand (2 items):
                           RefObj name:W0_data start:92:41 end:92:48:
                             vpiParent: Operation
+                            vpiDecompile: W0_data
                             vpiName: W0_data
                             vpiFullName: testharness_ext.W0_data
                             vpiActual: Net name:W0_data
                           RefObj name:W0_wdata_mask start:92:51 end:92:64:
                             vpiParent: Operation
+                            vpiDecompile: W0_wdata_mask
                             vpiName: W0_wdata_mask
                             vpiFullName: testharness_ext.W0_wdata_mask
                             vpiActual: Net name:W0_wdata_mask
@@ -2628,29 +2805,35 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:R0_data start:94:11 end:94:18:
             vpiParent: ContAssign
+            vpiDecompile: R0_data
             vpiName: R0_data
             vpiFullName: testharness_ext.R0_data
             vpiActual: Net name:R0_data
           vpiRhs Operation start:94:21 end:94:53:
             vpiParent: ContAssign
+            vpiDecompile: ram[reg_R0_addr] ^ R0_rdata_mask
             vpiOpType: bitwise xor (30)
             vpiOperand (2 items):
-              BitSelect name:ram[reg_R0_addr] start:94:21 end:94:37:
+              BitSelect name:ram start:94:21 end:94:37:
                 vpiParent: Operation
-                vpiName: ram[reg_R0_addr]
-                vpiFullName: testharness_ext.ram[reg_R0_addr]
+                vpiDecompile: ram[reg_R0_addr]
+                vpiName: ram
+                vpiFullName: testharness_ext.ram
                 vpiPrefix RefObj name:ram start:94:21 end:94:24:
-                  vpiParent: BitSelect name:ram[reg_R0_addr]
+                  vpiParent: BitSelect name:ram
+                  vpiDecompile: ram
                   vpiName: ram
                   vpiFullName: testharness_ext.ram
                   vpiActual: Variable name:ram
                 vpiIndex RefObj name:reg_R0_addr start:94:25 end:94:36:
-                  vpiParent: BitSelect name:ram[reg_R0_addr]
+                  vpiParent: BitSelect name:ram
+                  vpiDecompile: reg_R0_addr
                   vpiName: reg_R0_addr
                   vpiFullName: testharness_ext.reg_R0_addr
                   vpiActual: Variable name:reg_R0_addr
               RefObj name:R0_rdata_mask start:94:40 end:94:53:
                 vpiParent: Operation
+                vpiDecompile: R0_rdata_mask
                 vpiName: R0_rdata_mask
                 vpiFullName: testharness_ext.R0_rdata_mask
                 vpiActual: Net name:R0_rdata_mask
@@ -2660,17 +2843,19 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:R0_rdata_mask start:95:11 end:95:24:
             vpiParent: ContAssign
+            vpiDecompile: R0_rdata_mask
             vpiName: R0_rdata_mask
             vpiFullName: testharness_ext.R0_rdata_mask
             vpiActual: Net name:R0_rdata_mask
           vpiRhs Constant start:95:27 end:95:28:
             vpiParent: ContAssign
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: testharness_ext
               vpiActual: IntTypespec
         ContAssign start:96:11 end:96:28:
@@ -2679,17 +2864,19 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:W0_wdata_mask start:96:11 end:96:24:
             vpiParent: ContAssign
+            vpiDecompile: W0_wdata_mask
             vpiName: W0_wdata_mask
             vpiFullName: testharness_ext.W0_wdata_mask
             vpiActual: Net name:W0_wdata_mask
           vpiRhs Constant start:96:27 end:96:28:
             vpiParent: ContAssign
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: testharness_ext
               vpiActual: IntTypespec
       vpiIODecl (9 items):
@@ -2700,6 +2887,7 @@ Design name:unnamed:
           vpiExpr: Net name:W0_clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:W0_clk
+            vpiDecompile: logic
             vpiFullName: testharness_ext.W0_clk
             vpiActual: LogicTypespec
         IODecl name:W0_addr start:72:19 end:72:26:
@@ -2709,6 +2897,7 @@ Design name:unnamed:
           vpiExpr: Net name:W0_addr
           vpiTypespec RefTypespec start:72:10 end:72:16:
             vpiParent: IODecl name:W0_addr
+            vpiDecompile: logic [24:0]
             vpiFullName: testharness_ext.W0_addr
             vpiActual: LogicTypespec
         IODecl name:W0_en start:73:19 end:73:24:
@@ -2718,6 +2907,7 @@ Design name:unnamed:
           vpiExpr: Net name:W0_en
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:W0_en
+            vpiDecompile: logic
             vpiFullName: testharness_ext.W0_en
             vpiActual: LogicTypespec
         IODecl name:W0_data start:74:19 end:74:26:
@@ -2727,6 +2917,7 @@ Design name:unnamed:
           vpiExpr: Net name:W0_data
           vpiTypespec RefTypespec start:74:10 end:74:17:
             vpiParent: IODecl name:W0_data
+            vpiDecompile: logic [127:0]
             vpiFullName: testharness_ext.W0_data
             vpiActual: LogicTypespec
         IODecl name:W0_mask start:75:19 end:75:26:
@@ -2736,6 +2927,7 @@ Design name:unnamed:
           vpiExpr: Net name:W0_mask
           vpiTypespec RefTypespec start:75:10 end:75:15:
             vpiParent: IODecl name:W0_mask
+            vpiDecompile: logic [0:0]
             vpiFullName: testharness_ext.W0_mask
             vpiActual: LogicTypespec
         IODecl name:R0_clk start:76:19 end:76:25:
@@ -2745,6 +2937,7 @@ Design name:unnamed:
           vpiExpr: Net name:R0_clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:R0_clk
+            vpiDecompile: logic
             vpiFullName: testharness_ext.R0_clk
             vpiActual: LogicTypespec
         IODecl name:R0_addr start:77:19 end:77:26:
@@ -2754,6 +2947,7 @@ Design name:unnamed:
           vpiExpr: Net name:R0_addr
           vpiTypespec RefTypespec start:77:10 end:77:16:
             vpiParent: IODecl name:R0_addr
+            vpiDecompile: logic [24:0]
             vpiFullName: testharness_ext.R0_addr
             vpiActual: LogicTypespec
         IODecl name:R0_en start:78:19 end:78:24:
@@ -2763,6 +2957,7 @@ Design name:unnamed:
           vpiExpr: Net name:R0_en
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:R0_en
+            vpiDecompile: logic
             vpiFullName: testharness_ext.R0_en
             vpiActual: LogicTypespec
         IODecl name:R0_data start:79:19 end:79:26:
@@ -2772,6 +2967,7 @@ Design name:unnamed:
           vpiExpr: Net name:R0_data
           vpiTypespec RefTypespec start:79:11 end:79:18:
             vpiParent: IODecl name:R0_data
+            vpiDecompile: logic [127:0]
             vpiFullName: testharness_ext.R0_data
             vpiActual: LogicTypespec
     Module name:SimpleTestHarness file:$Source01/t_interface_bind_public.v start:100:1 end:129:10:
@@ -2789,22 +2985,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:106:10 end:106:12:
                 vpiParent: Range
+                vpiDecompile: "24"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "24"
                 vpiValue: 24
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
               vpiRightRange Constant start:106:13 end:106:14:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2815,22 +3013,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:109:10 end:109:13:
                 vpiParent: Range
+                vpiDecompile: "127"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "127"
                 vpiValue: 127
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
               vpiRightRange Constant start:109:14 end:109:15:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2841,22 +3041,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:110:10 end:110:12:
                 vpiParent: Range
+                vpiDecompile: "24"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "24"
                 vpiValue: 24
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
               vpiRightRange Constant start:110:13 end:110:14:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2867,22 +3069,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:113:10 end:113:13:
                 vpiParent: Range
+                vpiDecompile: "127"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "127"
                 vpiValue: 127
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
               vpiRightRange Constant start:113:14 end:113:15:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2893,22 +3097,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:114:10 end:114:11:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
               vpiRightRange Constant start:114:12 end:114:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: SimpleTestHarness
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2923,6 +3129,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:100:8 end:100:25:
         vpiParent: Module name:SimpleTestHarness
+        vpiDecompile: work
         vpiName: work
         vpiFullName: SimpleTestHarness.work
         vpiActual: Library name:work
@@ -2930,122 +3137,146 @@ Design name:unnamed:
       vpiNet (12 items):
         Net name:clk start:102:11 end:102:14:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: SimpleTestHarness.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.clk
             vpiActual: LogicTypespec
         Net name:reset start:103:11 end:103:16:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: reset
           vpiName: reset
           vpiFullName: SimpleTestHarness.reset
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:reset
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.reset
             vpiActual: LogicTypespec
         Net name:io_success start:104:11 end:104:21:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: io_success
           vpiName: io_success
           vpiFullName: SimpleTestHarness.io_success
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:io_success
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.io_success
             vpiActual: LogicTypespec
         Net name:testharness_ext_R0_addr start:106:16 end:106:39:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: testharness_ext_R0_addr
           vpiName: testharness_ext_R0_addr
           vpiFullName: SimpleTestHarness.testharness_ext_R0_addr
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:106:9 end:106:15:
             vpiParent: Net name:testharness_ext_R0_addr
+            vpiDecompile: logic [24:0]
             vpiFullName: SimpleTestHarness.testharness_ext_R0_addr
             vpiActual: LogicTypespec
         Net name:testharness_ext_R0_en start:107:16 end:107:37:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: testharness_ext_R0_en
           vpiName: testharness_ext_R0_en
           vpiFullName: SimpleTestHarness.testharness_ext_R0_en
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:testharness_ext_R0_en
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.testharness_ext_R0_en
             vpiActual: LogicTypespec
         Net name:testharness_ext_R0_clk start:108:16 end:108:38:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: testharness_ext_R0_clk
           vpiName: testharness_ext_R0_clk
           vpiFullName: SimpleTestHarness.testharness_ext_R0_clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:testharness_ext_R0_clk
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.testharness_ext_R0_clk
             vpiActual: LogicTypespec
         Net name:testharness_ext_R0_data start:109:17 end:109:40:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: testharness_ext_R0_data
           vpiName: testharness_ext_R0_data
           vpiFullName: SimpleTestHarness.testharness_ext_R0_data
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:109:9 end:109:16:
             vpiParent: Net name:testharness_ext_R0_data
+            vpiDecompile: logic [127:0]
             vpiFullName: SimpleTestHarness.testharness_ext_R0_data
             vpiActual: LogicTypespec
         Net name:testharness_ext_W0_addr start:110:17 end:110:40:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: testharness_ext_W0_addr
           vpiName: testharness_ext_W0_addr
           vpiFullName: SimpleTestHarness.testharness_ext_W0_addr
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:110:9 end:110:15:
             vpiParent: Net name:testharness_ext_W0_addr
+            vpiDecompile: logic [24:0]
             vpiFullName: SimpleTestHarness.testharness_ext_W0_addr
             vpiActual: LogicTypespec
         Net name:testharness_ext_W0_en start:111:17 end:111:38:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: testharness_ext_W0_en
           vpiName: testharness_ext_W0_en
           vpiFullName: SimpleTestHarness.testharness_ext_W0_en
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:testharness_ext_W0_en
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.testharness_ext_W0_en
             vpiActual: LogicTypespec
         Net name:testharness_ext_W0_clk start:112:17 end:112:39:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: testharness_ext_W0_clk
           vpiName: testharness_ext_W0_clk
           vpiFullName: SimpleTestHarness.testharness_ext_W0_clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:testharness_ext_W0_clk
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.testharness_ext_W0_clk
             vpiActual: LogicTypespec
         Net name:testharness_ext_W0_data start:113:17 end:113:40:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: testharness_ext_W0_data
           vpiName: testharness_ext_W0_data
           vpiFullName: SimpleTestHarness.testharness_ext_W0_data
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:113:9 end:113:16:
             vpiParent: Net name:testharness_ext_W0_data
+            vpiDecompile: logic [127:0]
             vpiFullName: SimpleTestHarness.testharness_ext_W0_data
             vpiActual: LogicTypespec
         Net name:testharness_ext_W0_mask start:114:16 end:114:39:
           vpiParent: Module name:SimpleTestHarness
+          vpiDecompile: testharness_ext_W0_mask
           vpiName: testharness_ext_W0_mask
           vpiFullName: SimpleTestHarness.testharness_ext_W0_mask
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:114:9 end:114:14:
             vpiParent: Net name:testharness_ext_W0_mask
+            vpiDecompile: logic [0:0]
             vpiFullName: SimpleTestHarness.testharness_ext_W0_mask
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -3057,11 +3288,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:102:11 end:102:14:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: SimpleTestHarness.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.clk
             vpiActual: LogicTypespec
         Port name:reset start:103:11 end:103:16:
@@ -3072,11 +3305,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:reset start:103:11 end:103:16:
             vpiParent: Port name:reset
+            vpiDecompile: reset
             vpiName: reset
             vpiFullName: SimpleTestHarness.reset.reset
             vpiActual: Net name:reset
           vpiTypespec RefTypespec:
             vpiParent: Port name:reset
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.reset
             vpiActual: LogicTypespec
         Port name:io_success start:104:11 end:104:21:
@@ -3087,11 +3322,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:io_success start:104:11 end:104:21:
             vpiParent: Port name:io_success
+            vpiDecompile: io_success
             vpiName: io_success
             vpiFullName: SimpleTestHarness.io_success.io_success
             vpiActual: Net name:io_success
           vpiTypespec RefTypespec:
             vpiParent: Port name:io_success
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.io_success
             vpiActual: LogicTypespec
       vpiIODecl (3 items):
@@ -3102,6 +3339,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.clk
             vpiActual: LogicTypespec
         IODecl name:reset start:103:11 end:103:16:
@@ -3111,6 +3349,7 @@ Design name:unnamed:
           vpiExpr: Net name:reset
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:reset
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.reset
             vpiActual: LogicTypespec
         IODecl name:io_success start:104:11 end:104:21:
@@ -3120,6 +3359,7 @@ Design name:unnamed:
           vpiExpr: Net name:io_success
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:io_success
+            vpiDecompile: logic
             vpiFullName: SimpleTestHarness.io_success
             vpiActual: LogicTypespec
       vpiRefInstance (1 items):
@@ -3128,6 +3368,7 @@ Design name:unnamed:
           vpiName: testharness_ext
           vpiTypespec RefTypespec name:testharness_ext start:116:4 end:116:19:
             vpiParent: RefInstance name:testharness_ext
+            vpiDecompile: testharness_ext
             vpiName: testharness_ext
             vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext
             vpiActual: ModuleTypespec name:testharness_ext
@@ -3137,11 +3378,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:R0_addr start:118:8 end:118:15:
                 vpiParent: NamedArgument
+                vpiDecompile: R0_addr
                 vpiName: R0_addr
                 vpiFullName: SimpleTestHarness.testharness_ext.R0_addr
                 vpiActual: Port name:R0_addr
               vpiHighConn RefObj name:testharness_ext_R0_addr start:118:16 end:118:39:
                 vpiParent: NamedArgument
+                vpiDecompile: testharness_ext_R0_addr
                 vpiName: testharness_ext_R0_addr
                 vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext_R0_addr
                 vpiActual: Net name:testharness_ext_R0_addr
@@ -3150,11 +3393,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:R0_en start:119:8 end:119:13:
                 vpiParent: NamedArgument
+                vpiDecompile: R0_en
                 vpiName: R0_en
                 vpiFullName: SimpleTestHarness.testharness_ext.R0_en
                 vpiActual: Port name:R0_en
               vpiHighConn RefObj name:testharness_ext_R0_en start:119:14 end:119:35:
                 vpiParent: NamedArgument
+                vpiDecompile: testharness_ext_R0_en
                 vpiName: testharness_ext_R0_en
                 vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext_R0_en
                 vpiActual: Net name:testharness_ext_R0_en
@@ -3163,11 +3408,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:R0_clk start:120:8 end:120:14:
                 vpiParent: NamedArgument
+                vpiDecompile: R0_clk
                 vpiName: R0_clk
                 vpiFullName: SimpleTestHarness.testharness_ext.R0_clk
                 vpiActual: Port name:R0_clk
               vpiHighConn RefObj name:testharness_ext_R0_clk start:120:15 end:120:37:
                 vpiParent: NamedArgument
+                vpiDecompile: testharness_ext_R0_clk
                 vpiName: testharness_ext_R0_clk
                 vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext_R0_clk
                 vpiActual: Net name:testharness_ext_R0_clk
@@ -3176,11 +3423,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:R0_data start:121:8 end:121:15:
                 vpiParent: NamedArgument
+                vpiDecompile: R0_data
                 vpiName: R0_data
                 vpiFullName: SimpleTestHarness.testharness_ext.R0_data
                 vpiActual: Port name:R0_data
               vpiHighConn RefObj name:testharness_ext_R0_data start:121:16 end:121:39:
                 vpiParent: NamedArgument
+                vpiDecompile: testharness_ext_R0_data
                 vpiName: testharness_ext_R0_data
                 vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext_R0_data
                 vpiActual: Net name:testharness_ext_R0_data
@@ -3189,11 +3438,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:W0_addr start:122:8 end:122:15:
                 vpiParent: NamedArgument
+                vpiDecompile: W0_addr
                 vpiName: W0_addr
                 vpiFullName: SimpleTestHarness.testharness_ext.W0_addr
                 vpiActual: Port name:W0_addr
               vpiHighConn RefObj name:testharness_ext_W0_addr start:122:16 end:122:39:
                 vpiParent: NamedArgument
+                vpiDecompile: testharness_ext_W0_addr
                 vpiName: testharness_ext_W0_addr
                 vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext_W0_addr
                 vpiActual: Net name:testharness_ext_W0_addr
@@ -3202,11 +3453,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:W0_en start:123:8 end:123:13:
                 vpiParent: NamedArgument
+                vpiDecompile: W0_en
                 vpiName: W0_en
                 vpiFullName: SimpleTestHarness.testharness_ext.W0_en
                 vpiActual: Port name:W0_en
               vpiHighConn RefObj name:testharness_ext_W0_en start:123:14 end:123:35:
                 vpiParent: NamedArgument
+                vpiDecompile: testharness_ext_W0_en
                 vpiName: testharness_ext_W0_en
                 vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext_W0_en
                 vpiActual: Net name:testharness_ext_W0_en
@@ -3215,11 +3468,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:W0_clk start:124:8 end:124:14:
                 vpiParent: NamedArgument
+                vpiDecompile: W0_clk
                 vpiName: W0_clk
                 vpiFullName: SimpleTestHarness.testharness_ext.W0_clk
                 vpiActual: Port name:W0_clk
               vpiHighConn RefObj name:testharness_ext_W0_clk start:124:15 end:124:37:
                 vpiParent: NamedArgument
+                vpiDecompile: testharness_ext_W0_clk
                 vpiName: testharness_ext_W0_clk
                 vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext_W0_clk
                 vpiActual: Net name:testharness_ext_W0_clk
@@ -3228,11 +3483,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:W0_data start:125:8 end:125:15:
                 vpiParent: NamedArgument
+                vpiDecompile: W0_data
                 vpiName: W0_data
                 vpiFullName: SimpleTestHarness.testharness_ext.W0_data
                 vpiActual: Port name:W0_data
               vpiHighConn RefObj name:testharness_ext_W0_data start:125:16 end:125:39:
                 vpiParent: NamedArgument
+                vpiDecompile: testharness_ext_W0_data
                 vpiName: testharness_ext_W0_data
                 vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext_W0_data
                 vpiActual: Net name:testharness_ext_W0_data
@@ -3241,11 +3498,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:W0_mask start:126:8 end:126:15:
                 vpiParent: NamedArgument
+                vpiDecompile: W0_mask
                 vpiName: W0_mask
                 vpiFullName: SimpleTestHarness.testharness_ext.W0_mask
                 vpiActual: Port name:W0_mask
               vpiHighConn RefObj name:testharness_ext_W0_mask start:126:16 end:126:39:
                 vpiParent: NamedArgument
+                vpiDecompile: testharness_ext_W0_mask
                 vpiName: testharness_ext_W0_mask
                 vpiFullName: SimpleTestHarness.testharness_ext.testharness_ext_W0_mask
                 vpiActual: Net name:testharness_ext_W0_mask

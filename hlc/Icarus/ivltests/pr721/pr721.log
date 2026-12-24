@@ -366,61 +366,71 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:p_w start:2:13 end:2:16:
           vpiParent: Module name:port_test
+          vpiDecompile: p_w
           vpiName: p_w
           vpiFullName: port_test.p_w
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:p_w
+            vpiDecompile: logic
             vpiFullName: port_test.p_w
             vpiActual: LogicTypespec
           vpiExpr Operation start:2:17 end:2:21:
             vpiParent: Parameter name:p_w
+            vpiDecompile: "1 << 5"
             vpiOpType: logical shift left (22)
             vpiOperand (2 items):
               Constant start:2:17 end:2:18:
                 vpiParent: Operation
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: port_test.p_w
                   vpiActual: IntTypespec
               Constant start:2:20 end:2:21:
                 vpiParent: Operation
+                vpiDecompile: "5"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "5"
                 vpiValue: 5
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: port_test.p_w
                   vpiActual: IntTypespec
         Parameter name:c_w start:3:13 end:3:16:
           vpiParent: Module name:port_test
+          vpiDecompile: c_w
           vpiName: c_w
           vpiFullName: port_test.c_w
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:c_w
+            vpiDecompile: logic
             vpiFullName: port_test.c_w
             vpiActual: LogicTypespec
           vpiExpr Operation start:3:17 end:3:23:
             vpiParent: Parameter name:c_w
+            vpiDecompile: p_w >> 4
             vpiOpType: logical shift right (23)
             vpiOperand (2 items):
               RefObj name:p_w start:3:17 end:3:20:
                 vpiParent: Operation
+                vpiDecompile: p_w
                 vpiName: p_w
                 vpiFullName: port_test.c_w.p_w
                 vpiActual: Parameter name:p_w
               Constant start:3:22 end:3:23:
                 vpiParent: Operation
+                vpiDecompile: "4"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "4"
                 vpiValue: 4
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: port_test.c_w
                   vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -434,31 +444,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:5:11 end:5:16:
                 vpiParent: Range
+                vpiDecompile: c_w - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:c_w start:5:11 end:5:14:
                     vpiParent: Operation
+                    vpiDecompile: c_w
                     vpiName: c_w
                     vpiFullName: port_test.c_w
                     vpiActual: Parameter name:c_w
                   Constant start:5:15 end:5:16:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: port_test
                       vpiActual: IntTypespec
               vpiRightRange Constant start:5:17 end:5:18:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: port_test
                   vpiActual: IntTypespec
           vpiVector: true
@@ -472,6 +486,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:17:
         vpiParent: Module name:port_test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: port_test.work
         vpiActual: Library name:work
@@ -479,6 +494,7 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:a start:4:20 end:4:21:
           vpiParent: Module name:port_test
+          vpiDecompile: a
           vpiName: a
           vpiFullName: port_test.a
           vpiConstantSelect: true
@@ -486,16 +502,18 @@ Design name:unnamed:
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:5:10 end:5:19:
             vpiParent: Net name:a
+            vpiDecompile: logic [c_w - 1:0]
             vpiFullName: port_test.a
             vpiActual: LogicTypespec
           vpiValue Constant start:5:22 end:5:25:
             vpiParent: Net name:a
+            vpiDecompile: "'h0"
             vpiConstType: hexadecimal (5)
             vpiSize: -1
-            vpiDecompile: "'h0"
             vpiValue: "0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int unsigned
               vpiFullName: port_test.a
               vpiActual: IntTypespec
       vpiUnit: Unit
@@ -507,6 +525,7 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:a start:4:20 end:4:21:
             vpiParent: Port name:a
+            vpiDecompile: a
             vpiName: a
             vpiFullName: port_test.a.a
             vpiActual: Net name:a
@@ -519,24 +538,27 @@ Design name:unnamed:
             vpiStmt (4 items):
               SysTaskCall name:$display start:8:6 end:8:42:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"p_w=%b, c_w=%b\", p_w, c_w)"
                 vpiName Identifier name:$display start:8:6 end:8:14:
                 vpiArgument (3 items):
                   NamedArgument start:8:15 end:8:31:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:8:15 end:8:31:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"p_w=%b, c_w=%b\""
                       vpiConstType: string (6)
                       vpiSize: 112
-                      vpiDecompile: "\"p_w=%b, c_w=%b\""
                       vpiValue: p_w=%b, c_w=%b
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: port_test
                         vpiActual: StringTypespec
                   NamedArgument start:8:33 end:8:36:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:p_w start:8:33 end:8:36:
                       vpiParent: NamedArgument
+                      vpiDecompile: p_w
                       vpiName: p_w
                       vpiFullName: port_test.p_w
                       vpiActual: Parameter name:p_w
@@ -544,6 +566,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:c_w start:8:38 end:8:41:
                       vpiParent: NamedArgument
+                      vpiDecompile: c_w
                       vpiName: c_w
                       vpiFullName: port_test.c_w
                       vpiActual: Parameter name:c_w
@@ -551,21 +574,24 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:10:10 end:10:19:
                   vpiParent: IfStmt
+                  vpiDecompile: c_w !== 2
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
                     RefObj name:c_w start:10:10 end:10:13:
                       vpiParent: Operation
+                      vpiDecompile: c_w
                       vpiName: c_w
                       vpiFullName: port_test.c_w
                       vpiActual: Parameter name:c_w
                     Constant start:10:18 end:10:19:
                       vpiParent: Operation
+                      vpiDecompile: "2"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "2"
                       vpiValue: 2
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: port_test
                         vpiActual: IntTypespec
                 vpiStmt Begin start:10:21 end:13:9:
@@ -574,56 +600,64 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:11:2 end:11:38:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- c_w == %b\", c_w)"
                       vpiName Identifier name:$display start:11:2 end:11:10:
                       vpiArgument (2 items):
                         NamedArgument start:11:11 end:11:32:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:11:11 end:11:32:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- c_w == %b\""
                             vpiConstType: string (6)
                             vpiSize: 152
-                            vpiDecompile: "\"FAILED -- c_w == %b\""
                             vpiValue: FAILED -- c_w == %b
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: port_test
                               vpiActual: StringTypespec
                         NamedArgument start:11:34 end:11:37:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:c_w start:11:34 end:11:37:
                             vpiParent: NamedArgument
+                            vpiDecompile: c_w
                             vpiName: c_w
                             vpiFullName: port_test.c_w
                             vpiActual: Parameter name:c_w
                     SysTaskCall name:$finish start:12:2 end:12:9:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:12:2 end:12:9:
                       vpiIsProperty: true
               IfStmt start:15:6 end:18:9:
                 vpiParent: Begin
                 vpiCondition Operation start:15:10 end:15:24:
                   vpiParent: IfStmt
+                  vpiDecompile: "$bits(a) !== 2"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
                     SysFuncCall name:$bits start:15:10 end:15:18:
                       vpiParent: Operation
+                      vpiDecompile: "$bits(a)"
                       vpiName Identifier name:$bits start:15:10 end:15:15:
                       vpiArgument (1 items):
                         NamedArgument start:15:16 end:15:17:
                           vpiParent: SysFuncCall name:$bits
                           vpiHighConn RefObj name:a start:15:16 end:15:17:
                             vpiParent: NamedArgument
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: port_test.a
                             vpiActual: Net name:a
                     Constant start:15:23 end:15:24:
                       vpiParent: Operation
+                      vpiDecompile: "2"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "2"
                       vpiValue: 2
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: port_test
                         vpiActual: IntTypespec
                 vpiStmt Begin start:15:26 end:18:9:
@@ -632,51 +666,58 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:16:2 end:16:48:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- $bits(a) == %b\", $bits(a))"
                       vpiName Identifier name:$display start:16:2 end:16:10:
                       vpiArgument (2 items):
                         NamedArgument start:16:11 end:16:37:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:16:11 end:16:37:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- $bits(a) == %b\""
                             vpiConstType: string (6)
                             vpiSize: 192
-                            vpiDecompile: "\"FAILED -- $bits(a) == %b\""
                             vpiValue: FAILED -- $bits(a) == %b
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: port_test
                               vpiActual: StringTypespec
                         NamedArgument start:16:39 end:16:47:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn SysFuncCall name:$bits start:16:39 end:16:47:
                             vpiParent: NamedArgument
+                            vpiDecompile: "$bits(a)"
                             vpiName Identifier name:$bits start:16:39 end:16:44:
                             vpiArgument (1 items):
                               NamedArgument start:16:45 end:16:46:
                                 vpiParent: SysFuncCall name:$bits
                                 vpiHighConn RefObj name:a start:16:45 end:16:46:
                                   vpiParent: NamedArgument
+                                  vpiDecompile: a
                                   vpiName: a
                                   vpiFullName: port_test.a
                                   vpiActual: Net name:a
                     SysTaskCall name:$finish start:17:2 end:17:9:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:17:2 end:17:9:
                       vpiIsProperty: true
               SysTaskCall name:$display start:20:6 end:20:24:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\")"
                 vpiName Identifier name:$display start:20:6 end:20:14:
                 vpiArgument (1 items):
                   NamedArgument start:20:15 end:20:23:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:20:15 end:20:23:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\""
                       vpiConstType: string (6)
                       vpiSize: 48
-                      vpiDecompile: "\"PASSED\""
                       vpiValue: PASSED
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: port_test
                         vpiActual: StringTypespec
       vpiIODecl (1 items):
@@ -687,6 +728,7 @@ Design name:unnamed:
           vpiExpr: Net name:a
           vpiTypespec RefTypespec start:5:10 end:5:19:
             vpiParent: IODecl name:a
+            vpiDecompile: logic [c_w - 1:0]
             vpiFullName: port_test.a
             vpiActual: LogicTypespec
       vpiSysTaskCall (8 items):
@@ -710,22 +752,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:26:9 end:26:10:
                 vpiParent: Range
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: main
                   vpiActual: IntTypespec
               vpiRightRange Constant start:26:11 end:26:12:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: main
                   vpiActual: IntTypespec
           vpiVector: true
@@ -740,6 +784,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:8 end:25:12:
         vpiParent: Module name:main
+        vpiDecompile: work
         vpiName: work
         vpiFullName: main.work
         vpiActual: Library name:work
@@ -747,12 +792,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:a start:26:14 end:26:15:
           vpiParent: Module name:main
+          vpiDecompile: a
           vpiName: a
           vpiFullName: main.a
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:26:8 end:26:13:
             vpiParent: Net name:a
+            vpiDecompile: logic [1:0]
             vpiFullName: main.a
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -762,6 +809,7 @@ Design name:unnamed:
           vpiName: m
           vpiTypespec RefTypespec name:port_test start:27:3 end:27:12:
             vpiParent: RefInstance name:m
+            vpiDecompile: port_test
             vpiName: port_test
             vpiFullName: main.m.port_test
             vpiActual: ModuleTypespec name:port_test
@@ -771,11 +819,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:a start:27:17 end:27:18:
                 vpiParent: NamedArgument
+                vpiDecompile: a
                 vpiName: a
                 vpiFullName: main.m.a
                 vpiActual: Port name:a
               vpiHighConn RefObj name:a start:27:19 end:27:20:
                 vpiParent: NamedArgument
+                vpiDecompile: a
                 vpiName: a
                 vpiFullName: main.m.a
                 vpiActual: Net name:a

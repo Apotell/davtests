@@ -152,12 +152,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:p start:31:10 end:31:11:
           vpiParent: Program name:test
+          vpiDecompile: p
           vpiName: p
           vpiFullName: test.p
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:packet start:31:3 end:31:9:
             vpiParent: Variable name:p
+            vpiDecompile: packet
             vpiName: packet
             vpiFullName: test.p.packet
             vpiActual: ClassTypespec name:packet
@@ -176,6 +178,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:23:9 end:23:13:
         vpiParent: Program name:test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test.work
         vpiActual: Library name:work
@@ -188,6 +191,7 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:data start:25:20 end:25:24:
               vpiParent: ClassDefn name:packet
+              vpiDecompile: data
               vpiName: data
               vpiFullName: test::packet::data
               vpiAutomatic: true
@@ -197,6 +201,7 @@ Design name:unnamed:
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:25:10 end:25:19:
                 vpiParent: Variable name:data
+                vpiDecompile: bit [7:0]
                 vpiFullName: test::packet::data
                 vpiActual: BitTypespec
           vpiTypespec (2 items):
@@ -207,22 +212,24 @@ Design name:unnamed:
                   vpiParent: BitTypespec
                   vpiLeftRange Constant start:25:15 end:25:16:
                     vpiParent: Range
+                    vpiDecompile: "7"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "7"
                     vpiValue: 7
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: test::packet
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:25:17 end:25:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: test::packet
                       vpiActual: IntTypespec
               vpiVector: true
@@ -232,6 +239,7 @@ Design name:unnamed:
           vpiClassType: userdefined class (3)
           vpiLibrary RefObj name:work start:24:9 end:24:15:
             vpiParent: ClassDefn name:packet
+            vpiDecompile: work
             vpiName: work
             vpiFullName: test::packet::work
             vpiActual: Library name:work
@@ -250,21 +258,24 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:data start:27:7 end:27:11:
                   vpiParent: Assignment
+                  vpiDecompile: data
                   vpiName: data
                   vpiFullName: test::packet::new::data
                   vpiActual: Variable name:data
                 vpiRhs Constant start:27:14 end:27:18:
                   vpiParent: Assignment
+                  vpiDecompile: "8'h0"
                   vpiConstType: hexadecimal (5)
                   vpiSize: 8
-                  vpiDecompile: "8'h0"
                   vpiValue: "0"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int unsigned
                     vpiFullName: test::packet::new
                     vpiActual: IntTypespec
               vpiReturn RefTypespec name:packet:
                 vpiParent: Function name:new
+                vpiDecompile: packet
                 vpiName: packet
                 vpiFullName: test::packet::new::packet
                 vpiActual: ClassTypespec name:packet
@@ -282,16 +293,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:p start:33:5 end:33:6:
                   vpiParent: Assignment
+                  vpiDecompile: p
                   vpiName: p
                   vpiFullName: test.p
                   vpiActual: Variable name:p
                 vpiRhs FuncCall name:new start:33:9 end:33:14:
                   vpiParent: Assignment
+                  vpiDecompile: new()
                   vpiName Identifier name:new:
                   vpiTaskFunc: Function name:new
                   vpiUserDefn: true
               SysTaskCall name:$display start:34:5 end:34:28:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"%0d\", p.data)"
                 vpiName Identifier name:$display start:34:5 end:34:13:
                 vpiTaskFunc: Task name:$display
                 vpiArgument (2 items):
@@ -299,28 +313,32 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:34:14 end:34:19:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"%0d\""
                       vpiConstType: string (6)
                       vpiSize: 24
-                      vpiDecompile: "\"%0d\""
                       vpiValue: "%0d"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: test
                         vpiActual: StringTypespec
                   NamedArgument start:34:21 end:34:27:
                     vpiParent: SysTaskCall name:$display
-                    vpiHighConn RefObj name:p.data start:34:21 end:34:27:
+                    vpiHighConn RefObj name:data start:34:21 end:34:27:
                       vpiParent: NamedArgument
-                      vpiName: p.data
-                      vpiFullName: test.p.data
+                      vpiDecompile: p.data
+                      vpiName: data
+                      vpiFullName: test.data
                       vpiPathElem (2 items):
                         RefObj name:p start:34:21 end:34:22:
-                          vpiParent: RefObj name:p.data
+                          vpiParent: RefObj name:data
+                          vpiDecompile: p
                           vpiName: p
                           vpiFullName: test.p
                           vpiActual: Variable name:p
                         RefObj name:data start:34:23 end:34:27:
-                          vpiParent: RefObj name:p.data
+                          vpiParent: RefObj name:data
+                          vpiDecompile: data
                           vpiName: data
                           vpiFullName: test.data
                           vpiActual: Variable name:data

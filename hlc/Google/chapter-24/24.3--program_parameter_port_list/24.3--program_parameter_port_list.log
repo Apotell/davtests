@@ -177,20 +177,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:W start:23:30 end:23:31:
           vpiParent: Program name:test #(.W(4))
+          vpiDecompile: W
           vpiName: W
           vpiFullName: test #(.W(4)).W
           vpiTypespec RefTypespec start:23:26 end:23:29:
             vpiParent: Parameter name:W
+            vpiDecompile: int
             vpiFullName: test #(.W(4)).W
             vpiActual: IntTypespec
           vpiExpr Constant start:23:34 end:23:35:
             vpiParent: Parameter name:W
+            vpiDecompile: "4"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "4"
             vpiValue: 4
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test #(.W(4)).W
               vpiActual: IntTypespec
       vpiTypespec (1 items):
@@ -201,31 +204,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:23:51 end:23:54:
                 vpiParent: Range
+                vpiDecompile: W - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:W start:23:51 end:23:52:
                     vpiParent: Operation
+                    vpiDecompile: W
                     vpiName: W
                     vpiFullName: test #(.W(4)).W
                     vpiActual: Parameter name:W
                   Constant start:23:53 end:23:54:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: test #(.W(4))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:23:55 end:23:56:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test #(.W(4))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -238,6 +245,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:23:9 end:23:13:
         vpiParent: Program name:test #(.W(4))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test #(.W(4)).work
         vpiActual: Library name:work
@@ -245,12 +253,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:d start:23:58 end:23:59:
           vpiParent: Program name:test #(.W(4))
+          vpiDecompile: d
           vpiName: d
           vpiFullName: test #(.W(4)).d
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:23:44 end:23:57:
             vpiParent: Net name:d
+            vpiDecompile: logic [W - 1:0]
             vpiFullName: test #(.W(4)).d
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -259,6 +269,7 @@ Design name:unnamed:
           vpiParent: Program name:test #(.W(4))
           vpiStmt SysTaskCall name:$display start:24:11 end:24:40:
             vpiParent: Initial
+            vpiDecompile: "$display(\"W=%0d d=%0d\", W, d)"
             vpiName Identifier name:$display start:24:11 end:24:19:
             vpiTaskFunc: Task name:$display
             vpiArgument (3 items):
@@ -266,18 +277,20 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Constant start:24:20 end:24:33:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"W=%0d d=%0d\""
                   vpiConstType: string (6)
                   vpiSize: 88
-                  vpiDecompile: "\"W=%0d d=%0d\""
                   vpiValue: W=%0d d=%0d
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: test #(.W(4))
                     vpiActual: StringTypespec
               NamedArgument start:24:35 end:24:36:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:W start:24:35 end:24:36:
                   vpiParent: NamedArgument
+                  vpiDecompile: W
                   vpiName: W
                   vpiFullName: test #(.W(4)).W
                   vpiActual: Parameter name:W
@@ -285,6 +298,7 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:d start:24:38 end:24:39:
                   vpiParent: NamedArgument
+                  vpiDecompile: d
                   vpiName: d
                   vpiFullName: test #(.W(4)).d
                   vpiActual: Net name:d
@@ -296,11 +310,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:d start:23:58 end:23:59:
             vpiParent: Port name:d
+            vpiDecompile: d
             vpiName: d
             vpiFullName: test #(.W(4)).d.d
             vpiActual: Net name:d
           vpiTypespec RefTypespec start:23:44 end:23:57:
             vpiParent: Port name:d
+            vpiDecompile: logic [W - 1:0]
             vpiFullName: test #(.W(4)).d
             vpiActual: LogicTypespec
       vpiIODecl (1 items):
@@ -311,6 +327,7 @@ Design name:unnamed:
           vpiExpr: Net name:d
           vpiTypespec RefTypespec start:23:44 end:23:57:
             vpiParent: IODecl name:d
+            vpiDecompile: logic [W - 1:0]
             vpiFullName: test #(.W(4)).d
             vpiActual: LogicTypespec
     Program name:test #(.W(8)) file:$Source01/24.3--program_parameter_port_list.sv start:23:1 end:25:11:
@@ -320,20 +337,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:W start:23:30 end:23:31:
           vpiParent: Program name:test #(.W(8))
+          vpiDecompile: W
           vpiName: W
           vpiFullName: test #(.W(8)).W
           vpiTypespec RefTypespec start:23:26 end:23:29:
             vpiParent: Parameter name:W
+            vpiDecompile: int
             vpiFullName: test #(.W(8)).W
             vpiActual: IntTypespec
           vpiExpr Constant start:29:13 end:29:14:
             vpiParent: Parameter name:W
+            vpiDecompile: "8"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "8"
             vpiValue: 8
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test #(.W(8)).W
               vpiActual: IntTypespec
       vpiTypespec (1 items):
@@ -344,31 +364,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:23:51 end:23:54:
                 vpiParent: Range
+                vpiDecompile: W - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:W start:23:51 end:23:52:
                     vpiParent: Operation
+                    vpiDecompile: W
                     vpiName: W
                     vpiFullName: test #(.W(8)).W
                     vpiActual: Parameter name:W
                   Constant start:23:53 end:23:54:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: test #(.W(8))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:23:55 end:23:56:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test #(.W(8))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -381,6 +405,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:23:9 end:23:13:
         vpiParent: Program name:test #(.W(8))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test #(.W(8)).work
         vpiActual: Library name:work
@@ -388,12 +413,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:d start:23:58 end:23:59:
           vpiParent: Program name:test #(.W(8))
+          vpiDecompile: d
           vpiName: d
           vpiFullName: test #(.W(8)).d
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:23:44 end:23:57:
             vpiParent: Net name:d
+            vpiDecompile: logic [W - 1:0]
             vpiFullName: test #(.W(8)).d
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -402,6 +429,7 @@ Design name:unnamed:
           vpiParent: Program name:test #(.W(8))
           vpiStmt SysTaskCall name:$display start:24:11 end:24:40:
             vpiParent: Initial
+            vpiDecompile: "$display(\"W=%0d d=%0d\", W, d)"
             vpiName Identifier name:$display start:24:11 end:24:19:
             vpiTaskFunc: Task name:$display
             vpiArgument (3 items):
@@ -409,18 +437,20 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Constant start:24:20 end:24:33:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"W=%0d d=%0d\""
                   vpiConstType: string (6)
                   vpiSize: 88
-                  vpiDecompile: "\"W=%0d d=%0d\""
                   vpiValue: W=%0d d=%0d
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: test #(.W(8))
                     vpiActual: StringTypespec
               NamedArgument start:24:35 end:24:36:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:W start:24:35 end:24:36:
                   vpiParent: NamedArgument
+                  vpiDecompile: W
                   vpiName: W
                   vpiFullName: test #(.W(8)).W
                   vpiActual: Parameter name:W
@@ -428,6 +458,7 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:d start:24:38 end:24:39:
                   vpiParent: NamedArgument
+                  vpiDecompile: d
                   vpiName: d
                   vpiFullName: test #(.W(8)).d
                   vpiActual: Net name:d
@@ -439,11 +470,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:d start:23:58 end:23:59:
             vpiParent: Port name:d
+            vpiDecompile: d
             vpiName: d
             vpiFullName: test #(.W(8)).d.d
             vpiActual: Net name:d
           vpiTypespec RefTypespec start:23:44 end:23:57:
             vpiParent: Port name:d
+            vpiDecompile: logic [W - 1:0]
             vpiFullName: test #(.W(8)).d
             vpiActual: LogicTypespec
       vpiIODecl (1 items):
@@ -454,6 +487,7 @@ Design name:unnamed:
           vpiExpr: Net name:d
           vpiTypespec RefTypespec start:23:44 end:23:57:
             vpiParent: IODecl name:d
+            vpiDecompile: logic [W - 1:0]
             vpiFullName: test #(.W(8)).d
             vpiActual: LogicTypespec
       vpiIsSpecialization: true
@@ -466,12 +500,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:d start:28:15 end:28:16:
           vpiParent: Module name:top
+          vpiDecompile: d
           vpiName: d
           vpiFullName: top.d
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:28:3 end:28:14:
             vpiParent: Variable name:d
+            vpiDecompile: logic [7:0]
             vpiFullName: top.d
             vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -482,22 +518,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:28:10 end:28:11:
                 vpiParent: Range
+                vpiDecompile: "7"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "7"
                 vpiValue: 7
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:28:12 end:28:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
@@ -512,6 +550,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:27:8 end:27:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -523,6 +562,7 @@ Design name:unnamed:
           vpiName: t
           vpiTypespec RefTypespec name:test start:29:3 end:29:7:
             vpiParent: RefInstance name:t
+            vpiDecompile: test #(.W(8))
             vpiName: test
             vpiFullName: top.t.test
             vpiActual: ProgramTypespec name:test #(.W(8))
@@ -532,11 +572,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:d start:29:21 end:29:22:
                 vpiParent: NamedArgument
+                vpiDecompile: d
                 vpiName: d
                 vpiFullName: top.t.d
                 vpiActual: Port name:d
               vpiHighConn RefObj name:d start:29:23 end:29:24:
                 vpiParent: NamedArgument
+                vpiDecompile: d
                 vpiName: d
                 vpiFullName: top.t.d
                 vpiActual: Variable name:d
@@ -579,17 +621,19 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:W start:29:11 end:29:12:
             vpiParent: ParamAssign
+            vpiDecompile: W
             vpiName: W
             vpiFullName: test #(.W(8)).W
             vpiActual: Parameter name:W
           vpiRhs Constant start:29:13 end:29:14:
             vpiParent: ParamAssign
+            vpiDecompile: "8"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "8"
             vpiValue: 8
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test #(.W(8))
               vpiActual: IntTypespec
       vpiProgram: Program name:test #(.W(8))

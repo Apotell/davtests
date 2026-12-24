@@ -1745,12 +1745,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:cyc start:12:12 end:12:15:
           vpiParent: Module name:t
+          vpiDecompile: cyc
           vpiName: cyc
           vpiFullName: t.cyc
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:12:4 end:12:11:
             vpiParent: Variable name:cyc
+            vpiDecompile: integer
             vpiFullName: t.cyc
             vpiActual: IntegerTypespec
       vpiTypespec (3 items):
@@ -1771,6 +1773,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -1783,29 +1786,33 @@ Design name:unnamed:
           vpiVisibility: public (1)
           vpiStmt SysTaskCall name:$write start:31:7 end:31:37:
             vpiParent: Task name:publicTop
+            vpiDecompile: "$write(\"Hello in publicTop\\n\")"
             vpiName Identifier name:$write start:31:7 end:31:13:
             vpiArgument (1 items):
               NamedArgument start:31:14 end:31:36:
                 vpiParent: SysTaskCall name:$write
                 vpiHighConn Constant start:31:14 end:31:36:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"Hello in publicTop\\n\""
                   vpiConstType: string (6)
                   vpiSize: 152
-                  vpiDecompile: "\"Hello in publicTop\\n\""
                   vpiValue: Hello in publicTop\n
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: t.publicTop
                     vpiActual: StringTypespec
       vpiNet (1 items):
         Net name:clk start:7:10 end:7:13:
           vpiParent: Module name:t
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: t.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1817,11 +1824,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:7:10 end:7:13:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: t.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiProcess (2 items):
@@ -1833,17 +1842,19 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:cyc start:12:25 end:12:28:
               vpiParent: Assignment
+              vpiDecompile: cyc
               vpiName: cyc
               vpiFullName: t.cyc
               vpiActual: Variable name:cyc
             vpiRhs Constant start:12:29 end:12:30:
               vpiParent: Assignment
+              vpiDecompile: "1"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "1"
               vpiValue: 1
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: t
                 vpiActual: IntTypespec
         Always start:13:4 end:26:7:
@@ -1852,10 +1863,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:13:14 end:13:25:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:13:22 end:13:25:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: t.clk
                   vpiActual: Net name:clk
@@ -1867,21 +1880,24 @@ Design name:unnamed:
                   vpiParent: Begin
                   vpiCondition Operation start:14:11 end:14:17:
                     vpiParent: IfStmt
+                    vpiDecompile: cyc != 0
                     vpiOpType: not equal (15)
                     vpiOperand (2 items):
                       RefObj name:cyc start:14:11 end:14:14:
                         vpiParent: Operation
+                        vpiDecompile: cyc
                         vpiName: cyc
                         vpiFullName: t.cyc
                         vpiActual: Variable name:cyc
                       Constant start:14:16 end:14:17:
                         vpiParent: Operation
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t
                           vpiActual: IntTypespec
                   vpiStmt Begin start:14:19 end:25:10:
@@ -1893,47 +1909,54 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:cyc start:15:3 end:15:6:
                           vpiParent: Assignment
+                          vpiDecompile: cyc
                           vpiName: cyc
                           vpiFullName: t.cyc
                           vpiActual: Variable name:cyc
                         vpiRhs Operation start:15:10 end:15:17:
                           vpiParent: Assignment
+                          vpiDecompile: cyc + 1
                           vpiOpType: add (24)
                           vpiOperand (2 items):
                             RefObj name:cyc start:15:10 end:15:13:
                               vpiParent: Operation
+                              vpiDecompile: cyc
                               vpiName: cyc
                               vpiFullName: t.cyc
                               vpiActual: Variable name:cyc
                             Constant start:15:16 end:15:17:
                               vpiParent: Operation
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: t
                                 vpiActual: IntTypespec
                       IfStmt start:16:3 end:20:6:
                         vpiParent: Begin
                         vpiCondition Operation start:16:7 end:16:13:
                           vpiParent: IfStmt
+                          vpiDecompile: cyc == 1
                           vpiOpType: equal (14)
                           vpiOperand (2 items):
                             RefObj name:cyc start:16:7 end:16:10:
                               vpiParent: Operation
+                              vpiDecompile: cyc
                               vpiName: cyc
                               vpiFullName: t.cyc
                               vpiActual: Variable name:cyc
                             Constant start:16:12 end:16:13:
                               vpiParent: Operation
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: t
                                 vpiActual: IntTypespec
                         vpiStmt Begin start:16:15 end:20:6:
@@ -1943,21 +1966,24 @@ Design name:unnamed:
                         vpiParent: Begin
                         vpiCondition Operation start:21:7 end:21:14:
                           vpiParent: IfStmt
+                          vpiDecompile: cyc == 20
                           vpiOpType: equal (14)
                           vpiOperand (2 items):
                             RefObj name:cyc start:21:7 end:21:10:
                               vpiParent: Operation
+                              vpiDecompile: cyc
                               vpiName: cyc
                               vpiFullName: t.cyc
                               vpiActual: Variable name:cyc
                             Constant start:21:12 end:21:14:
                               vpiParent: Operation
+                              vpiDecompile: "20"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "20"
                               vpiValue: 20
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: t
                                 vpiActual: IntTypespec
                         vpiStmt Begin start:21:16 end:24:6:
@@ -1966,22 +1992,25 @@ Design name:unnamed:
                           vpiStmt (2 items):
                             SysTaskCall name:$write start:22:6 end:22:38:
                               vpiParent: Begin
+                              vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                               vpiName Identifier name:$write start:22:6 end:22:12:
                               vpiArgument (1 items):
                                 NamedArgument start:22:13 end:22:37:
                                   vpiParent: SysTaskCall name:$write
                                   vpiHighConn Constant start:22:13 end:22:37:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: "\"*-* All Finished *-*\\n\""
                                     vpiConstType: string (6)
                                     vpiSize: 168
-                                    vpiDecompile: "\"*-* All Finished *-*\\n\""
                                     vpiValue: "*-* All Finished *-*\\n"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: string
                                       vpiFullName: t
                                       vpiActual: StringTypespec
                             SysTaskCall name:$finish start:23:6 end:23:13:
                               vpiParent: Begin
+                              vpiDecompile: "$finish"
                               vpiName Identifier name:$finish start:23:6 end:23:13:
                               vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -1993,6 +2022,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -2005,6 +2035,7 @@ Design name:unnamed:
           vpiName: p1
           vpiTypespec RefTypespec name:tpub start:9:4 end:9:8:
             vpiParent: RefInstance name:p1
+            vpiDecompile: tpub
             vpiName: tpub
             vpiFullName: t.p1.tpub
             vpiActual: ModuleTypespec name:tpub
@@ -2014,11 +2045,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:clk start:9:14 end:9:17:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.p1.clk
                 vpiActual: Port name:clk
               vpiHighConn RefObj name:clk start:9:18 end:9:21:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.p1.clk
                 vpiActual: Net name:clk
@@ -2027,17 +2060,19 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:i start:9:25 end:9:26:
                 vpiParent: NamedArgument
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: t.p1.i
                 vpiActual: Port name:i
               vpiHighConn Constant start:9:27 end:9:32:
                 vpiParent: NamedArgument
+                vpiDecompile: "32'd1"
                 vpiConstType: decimal (1)
                 vpiSize: 32
-                vpiDecompile: "32'd1"
                 vpiValue: "1"
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int unsigned
                   vpiFullName: t.p1
                   vpiActual: IntTypespec
         RefInstance name:p2 start:10:9 end:10:11:
@@ -2045,6 +2080,7 @@ Design name:unnamed:
           vpiName: p2
           vpiTypespec RefTypespec name:tpub start:10:4 end:10:8:
             vpiParent: RefInstance name:p2
+            vpiDecompile: tpub
             vpiName: tpub
             vpiFullName: t.p2.tpub
             vpiActual: ModuleTypespec name:tpub
@@ -2054,11 +2090,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:clk start:10:14 end:10:17:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.p2.clk
                 vpiActual: Port name:clk
               vpiHighConn RefObj name:clk start:10:18 end:10:21:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.p2.clk
                 vpiActual: Net name:clk
@@ -2067,17 +2105,19 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:i start:10:25 end:10:26:
                 vpiParent: NamedArgument
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: t.p2.i
                 vpiActual: Port name:i
               vpiHighConn Constant start:10:27 end:10:32:
                 vpiParent: NamedArgument
+                vpiDecompile: "32'd2"
                 vpiConstType: decimal (1)
                 vpiSize: 32
-                vpiDecompile: "32'd2"
                 vpiValue: "2"
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int unsigned
                   vpiFullName: t.p2
                   vpiActual: IntTypespec
     Module name:tpub file:$Source01/t_func_public.v start:36:1 end:228:10:
@@ -2087,102 +2127,122 @@ Design name:unnamed:
       vpiVariable (10 items):
         Variable name:var_long start:40:15 end:40:23:
           vpiParent: Module name:tpub
+          vpiDecompile: var_long
           vpiName: var_long
           vpiFullName: tpub.var_long
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:40:4 end:40:14:
             vpiParent: Variable name:var_long
+            vpiDecompile: logic [23:0]
             vpiFullName: tpub.var_long
             vpiActual: LogicTypespec
         Variable name:var_quad start:41:15 end:41:23:
           vpiParent: Module name:tpub
+          vpiDecompile: var_quad
           vpiName: var_quad
           vpiFullName: tpub.var_quad
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:41:4 end:41:14:
             vpiParent: Variable name:var_quad
+            vpiDecompile: logic [59:0]
             vpiFullName: tpub.var_quad
             vpiActual: LogicTypespec
         Variable name:var_wide start:42:15 end:42:23:
           vpiParent: Module name:tpub
+          vpiDecompile: var_wide
           vpiName: var_wide
           vpiFullName: tpub.var_wide
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:42:4 end:42:14:
             vpiParent: Variable name:var_wide
+            vpiDecompile: logic [71:0]
             vpiFullName: tpub.var_wide
             vpiActual: LogicTypespec
         Variable name:var_bool start:43:15 end:43:23:
           vpiParent: Module name:tpub
+          vpiDecompile: var_bool
           vpiName: var_bool
           vpiFullName: tpub.var_bool
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:43:4 end:43:7:
             vpiParent: Variable name:var_bool
+            vpiDecompile: logic
             vpiFullName: tpub.var_bool
             vpiActual: LogicTypespec
         Variable name:var_flop start:46:15 end:46:23:
           vpiParent: Module name:tpub
+          vpiDecompile: var_flop
           vpiName: var_flop
           vpiFullName: tpub.var_flop
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:46:4 end:46:14:
             vpiParent: Variable name:var_flop
+            vpiDecompile: logic [11:0]
             vpiFullName: tpub.var_flop
             vpiActual: LogicTypespec
         Variable name:got_long start:49:15 end:49:23:
           vpiParent: Module name:tpub
+          vpiDecompile: got_long
           vpiName: got_long
           vpiFullName: tpub.got_long
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:49:4 end:49:14:
             vpiParent: Variable name:got_long
+            vpiDecompile: logic [23:0]
             vpiFullName: tpub.got_long
             vpiActual: LogicTypespec
         Variable name:got_quad start:50:15 end:50:23:
           vpiParent: Module name:tpub
+          vpiDecompile: got_quad
           vpiName: got_quad
           vpiFullName: tpub.got_quad
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:50:4 end:50:14:
             vpiParent: Variable name:got_quad
+            vpiDecompile: logic [59:0]
             vpiFullName: tpub.got_quad
             vpiActual: LogicTypespec
         Variable name:got_wide start:51:15 end:51:23:
           vpiParent: Module name:tpub
+          vpiDecompile: got_wide
           vpiName: got_wide
           vpiFullName: tpub.got_wide
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:51:4 end:51:14:
             vpiParent: Variable name:got_wide
+            vpiDecompile: logic [71:0]
             vpiFullName: tpub.got_wide
             vpiActual: LogicTypespec
         Variable name:got_bool start:52:15 end:52:23:
           vpiParent: Module name:tpub
+          vpiDecompile: got_bool
           vpiName: got_bool
           vpiFullName: tpub.got_bool
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:52:4 end:52:7:
             vpiParent: Variable name:got_bool
+            vpiDecompile: logic
             vpiFullName: tpub.got_bool
             vpiActual: LogicTypespec
         Variable name:cyc start:54:12 end:54:15:
           vpiParent: Module name:tpub
+          vpiDecompile: cyc
           vpiName: cyc
           vpiFullName: tpub.cyc
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:54:4 end:54:11:
             vpiParent: Variable name:cyc
+            vpiDecompile: integer
             vpiFullName: tpub.cyc
             vpiActual: IntegerTypespec
       vpiTypespec (10 items):
@@ -2196,22 +2256,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:38:14 end:38:16:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
               vpiRightRange Constant start:38:17 end:38:18:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2222,22 +2284,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:40:9 end:40:11:
                 vpiParent: Range
+                vpiDecompile: "23"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "23"
                 vpiValue: 23
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
               vpiRightRange Constant start:40:12 end:40:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2248,22 +2312,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:41:9 end:41:11:
                 vpiParent: Range
+                vpiDecompile: "59"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "59"
                 vpiValue: 59
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
               vpiRightRange Constant start:41:12 end:41:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2274,22 +2340,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:42:9 end:42:11:
                 vpiParent: Range
+                vpiDecompile: "71"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "71"
                 vpiValue: 71
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
               vpiRightRange Constant start:42:12 end:42:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2300,22 +2368,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:46:9 end:46:11:
                 vpiParent: Range
+                vpiDecompile: "11"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "11"
                 vpiValue: 11
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
               vpiRightRange Constant start:46:12 end:46:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2326,22 +2396,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:49:9 end:49:11:
                 vpiParent: Range
+                vpiDecompile: "23"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "23"
                 vpiValue: 23
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
               vpiRightRange Constant start:49:12 end:49:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2352,22 +2424,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:50:9 end:50:11:
                 vpiParent: Range
+                vpiDecompile: "59"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "59"
                 vpiValue: 59
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
               vpiRightRange Constant start:50:12 end:50:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2378,22 +2452,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:51:9 end:51:11:
                 vpiParent: Range
+                vpiDecompile: "71"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "71"
                 vpiValue: 71
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
               vpiRightRange Constant start:51:12 end:51:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: tpub
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2410,6 +2486,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:36:8 end:36:12:
         vpiParent: Module name:tpub
+        vpiDecompile: work
         vpiName: work
         vpiFullName: tpub.work
         vpiActual: Library name:work
@@ -2430,18 +2507,20 @@ Design name:unnamed:
           vpiVisibility: public (1)
           vpiStmt SysTaskCall name:$write start:124:7 end:124:40:
             vpiParent: Task name:publicNoArgs
+            vpiDecompile: "$write(\"Hello in publicNoArgs\\n\")"
             vpiName Identifier name:$write start:124:7 end:124:13:
             vpiArgument (1 items):
               NamedArgument start:124:14 end:124:39:
                 vpiParent: SysTaskCall name:$write
                 vpiHighConn Constant start:124:14 end:124:39:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"Hello in publicNoArgs\\n\""
                   vpiConstType: string (6)
                   vpiSize: 176
-                  vpiDecompile: "\"Hello in publicNoArgs\\n\""
                   vpiValue: Hello in publicNoArgs\n
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: tpub.publicNoArgs
                     vpiActual: StringTypespec
         Task name:publicSetBool start:127:4 end:131:11:
@@ -2451,12 +2530,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:in_bool start:129:13 end:129:20:
               vpiParent: Task name:publicSetBool
+              vpiDecompile: in_bool
               vpiName: in_bool
               vpiFullName: tpub.publicSetBool.in_bool
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec:
                 vpiParent: Variable name:in_bool
+                vpiDecompile: logic
                 vpiFullName: tpub.publicSetBool.in_bool
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -2471,6 +2552,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec:
                 vpiParent: IODecl name:in_bool
+                vpiDecompile: logic
                 vpiFullName: tpub.publicSetBool.in_bool
                 vpiActual: LogicTypespec
           vpiStmt Assignment start:130:7 end:130:25:
@@ -2479,11 +2561,13 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:var_bool start:130:7 end:130:15:
               vpiParent: Assignment
+              vpiDecompile: var_bool
               vpiName: var_bool
               vpiFullName: tpub.publicSetBool.var_bool
               vpiActual: Variable name:var_bool
             vpiRhs RefObj name:in_bool start:130:18 end:130:25:
               vpiParent: Assignment
+              vpiDecompile: in_bool
               vpiName: in_bool
               vpiFullName: tpub.publicSetBool.in_bool
               vpiActual: Variable name:in_bool
@@ -2494,22 +2578,26 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:in_long start:135:20 end:135:27:
               vpiParent: Task name:publicSetLong
+              vpiDecompile: in_long
               vpiName: in_long
               vpiFullName: tpub.publicSetLong.in_long
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:135:13 end:135:19:
                 vpiParent: Variable name:in_long
+                vpiDecompile: logic [23:0]
                 vpiFullName: tpub.publicSetLong.in_long
                 vpiActual: LogicTypespec
             Variable name:not_long start:136:20 end:136:28:
               vpiParent: Task name:publicSetLong
+              vpiDecompile: not_long
               vpiName: not_long
               vpiFullName: tpub.publicSetLong.not_long
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:136:7 end:136:17:
                 vpiParent: Variable name:not_long
+                vpiDecompile: logic [23:0]
                 vpiFullName: tpub.publicSetLong.not_long
                 vpiActual: LogicTypespec
           vpiTypespec (2 items):
@@ -2520,22 +2608,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:135:14 end:135:16:
                     vpiParent: Range
+                    vpiDecompile: "23"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "23"
                     vpiValue: 23
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetLong
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:135:17 end:135:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetLong
                       vpiActual: IntTypespec
               vpiVector: true
@@ -2546,22 +2636,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:136:12 end:136:14:
                     vpiParent: Range
+                    vpiDecompile: "23"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "23"
                     vpiValue: 23
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetLong
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:136:15 end:136:16:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetLong
                       vpiActual: IntTypespec
               vpiVector: true
@@ -2573,6 +2665,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:135:13 end:135:19:
                 vpiParent: IODecl name:in_long
+                vpiDecompile: logic [23:0]
                 vpiFullName: tpub.publicSetLong.in_long
                 vpiActual: LogicTypespec
           vpiStmt Begin start:137:7 end:140:10:
@@ -2585,15 +2678,18 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:not_long start:138:3 end:138:11:
                   vpiParent: Assignment
+                  vpiDecompile: not_long
                   vpiName: not_long
                   vpiFullName: tpub.publicSetLong.not_long
                   vpiActual: Variable name:not_long
                 vpiRhs Operation start:138:14 end:138:22:
                   vpiParent: Assignment
+                  vpiDecompile: "~in_long"
                   vpiOpType: bitwise negation (4)
                   vpiOperand (1 items):
                     RefObj name:in_long start:138:15 end:138:22:
                       vpiParent: Operation
+                      vpiDecompile: in_long
                       vpiName: in_long
                       vpiFullName: tpub.publicSetLong.in_long
                       vpiActual: Variable name:in_long
@@ -2603,15 +2699,18 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:var_long start:139:3 end:139:11:
                   vpiParent: Assignment
+                  vpiDecompile: var_long
                   vpiName: var_long
                   vpiFullName: tpub.publicSetLong.var_long
                   vpiActual: Variable name:var_long
                 vpiRhs Operation start:139:14 end:139:23:
                   vpiParent: Assignment
+                  vpiDecompile: "~not_long"
                   vpiOpType: bitwise negation (4)
                   vpiOperand (1 items):
                     RefObj name:not_long start:139:15 end:139:23:
                       vpiParent: Operation
+                      vpiDecompile: not_long
                       vpiName: not_long
                       vpiFullName: tpub.publicSetLong.not_long
                       vpiActual: Variable name:not_long
@@ -2622,12 +2721,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:in_quad start:145:20 end:145:27:
               vpiParent: Task name:publicSetQuad
+              vpiDecompile: in_quad
               vpiName: in_quad
               vpiFullName: tpub.publicSetQuad.in_quad
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:145:13 end:145:19:
                 vpiParent: Variable name:in_quad
+                vpiDecompile: logic [59:0]
                 vpiFullName: tpub.publicSetQuad.in_quad
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -2638,22 +2739,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:145:14 end:145:16:
                     vpiParent: Range
+                    vpiDecompile: "59"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "59"
                     vpiValue: 59
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetQuad
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:145:17 end:145:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetQuad
                       vpiActual: IntTypespec
               vpiVector: true
@@ -2665,6 +2768,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:145:13 end:145:19:
                 vpiParent: IODecl name:in_quad
+                vpiDecompile: logic [59:0]
                 vpiFullName: tpub.publicSetQuad.in_quad
                 vpiActual: LogicTypespec
           vpiStmt Assignment start:146:7 end:146:25:
@@ -2673,11 +2777,13 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:var_quad start:146:7 end:146:15:
               vpiParent: Assignment
+              vpiDecompile: var_quad
               vpiName: var_quad
               vpiFullName: tpub.publicSetQuad.var_quad
               vpiActual: Variable name:var_quad
             vpiRhs RefObj name:in_quad start:146:18 end:146:25:
               vpiParent: Assignment
+              vpiDecompile: in_quad
               vpiName: in_quad
               vpiFullName: tpub.publicSetQuad.in_quad
               vpiActual: Variable name:in_quad
@@ -2688,12 +2794,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:in_flop start:151:20 end:151:27:
               vpiParent: Task name:publicSetFlop
+              vpiDecompile: in_flop
               vpiName: in_flop
               vpiFullName: tpub.publicSetFlop.in_flop
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:151:13 end:151:19:
                 vpiParent: Variable name:in_flop
+                vpiDecompile: logic [11:0]
                 vpiFullName: tpub.publicSetFlop.in_flop
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -2704,22 +2812,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:151:14 end:151:16:
                     vpiParent: Range
+                    vpiDecompile: "11"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "11"
                     vpiValue: 11
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetFlop
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:151:17 end:151:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetFlop
                       vpiActual: IntTypespec
               vpiVector: true
@@ -2731,6 +2841,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:151:13 end:151:19:
                 vpiParent: IODecl name:in_flop
+                vpiDecompile: logic [11:0]
                 vpiFullName: tpub.publicSetFlop.in_flop
                 vpiActual: LogicTypespec
           vpiStmt Assignment start:152:7 end:152:25:
@@ -2739,11 +2850,13 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:var_flop start:152:7 end:152:15:
               vpiParent: Assignment
+              vpiDecompile: var_flop
               vpiName: var_flop
               vpiFullName: tpub.publicSetFlop.var_flop
               vpiActual: Variable name:var_flop
             vpiRhs RefObj name:in_flop start:152:18 end:152:25:
               vpiParent: Assignment
+              vpiDecompile: in_flop
               vpiName: in_flop
               vpiFullName: tpub.publicSetFlop.in_flop
               vpiActual: Variable name:in_flop
@@ -2754,12 +2867,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:in_wide start:157:20 end:157:27:
               vpiParent: Task name:publicSetWide
+              vpiDecompile: in_wide
               vpiName: in_wide
               vpiFullName: tpub.publicSetWide.in_wide
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:157:13 end:157:19:
                 vpiParent: Variable name:in_wide
+                vpiDecompile: logic [71:0]
                 vpiFullName: tpub.publicSetWide.in_wide
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -2770,22 +2885,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:157:14 end:157:16:
                     vpiParent: Range
+                    vpiDecompile: "71"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "71"
                     vpiValue: 71
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetWide
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:157:17 end:157:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicSetWide
                       vpiActual: IntTypespec
               vpiVector: true
@@ -2797,6 +2914,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:157:13 end:157:19:
                 vpiParent: IODecl name:in_wide
+                vpiDecompile: logic [71:0]
                 vpiFullName: tpub.publicSetWide.in_wide
                 vpiActual: LogicTypespec
           vpiStmt Assignment start:158:7 end:158:25:
@@ -2805,11 +2923,13 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:var_wide start:158:7 end:158:15:
               vpiParent: Assignment
+              vpiDecompile: var_wide
               vpiName: var_wide
               vpiFullName: tpub.publicSetWide.var_wide
               vpiActual: Variable name:var_wide
             vpiRhs RefObj name:in_wide start:158:18 end:158:25:
               vpiParent: Assignment
+              vpiDecompile: in_wide
               vpiName: in_wide
               vpiFullName: tpub.publicSetWide.in_wide
               vpiActual: Variable name:in_wide
@@ -2820,12 +2940,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:out_bool start:163:14 end:163:22:
               vpiParent: Task name:publicGetBool
+              vpiDecompile: out_bool
               vpiName: out_bool
               vpiFullName: tpub.publicGetBool.out_bool
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec:
                 vpiParent: Variable name:out_bool
+                vpiDecompile: logic
                 vpiFullName: tpub.publicGetBool.out_bool
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -2840,6 +2962,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiTypespec RefTypespec:
                 vpiParent: IODecl name:out_bool
+                vpiDecompile: logic
                 vpiFullName: tpub.publicGetBool.out_bool
                 vpiActual: LogicTypespec
           vpiStmt Assignment start:164:7 end:164:26:
@@ -2848,11 +2971,13 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:out_bool start:164:7 end:164:15:
               vpiParent: Assignment
+              vpiDecompile: out_bool
               vpiName: out_bool
               vpiFullName: tpub.publicGetBool.out_bool
               vpiActual: Variable name:out_bool
             vpiRhs RefObj name:var_bool start:164:18 end:164:26:
               vpiParent: Assignment
+              vpiDecompile: var_bool
               vpiName: var_bool
               vpiFullName: tpub.publicGetBool.var_bool
               vpiActual: Variable name:var_bool
@@ -2863,12 +2988,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:out_long start:169:21 end:169:29:
               vpiParent: Task name:publicGetLong
+              vpiDecompile: out_long
               vpiName: out_long
               vpiFullName: tpub.publicGetLong.out_long
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:169:14 end:169:20:
                 vpiParent: Variable name:out_long
+                vpiDecompile: logic [23:0]
                 vpiFullName: tpub.publicGetLong.out_long
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -2879,22 +3006,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:169:15 end:169:17:
                     vpiParent: Range
+                    vpiDecompile: "23"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "23"
                     vpiValue: 23
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetLong
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:169:18 end:169:19:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetLong
                       vpiActual: IntTypespec
               vpiVector: true
@@ -2906,6 +3035,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiTypespec RefTypespec start:169:14 end:169:20:
                 vpiParent: IODecl name:out_long
+                vpiDecompile: logic [23:0]
                 vpiFullName: tpub.publicGetLong.out_long
                 vpiActual: LogicTypespec
           vpiStmt Assignment start:170:7 end:170:26:
@@ -2914,11 +3044,13 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:out_long start:170:7 end:170:15:
               vpiParent: Assignment
+              vpiDecompile: out_long
               vpiName: out_long
               vpiFullName: tpub.publicGetLong.out_long
               vpiActual: Variable name:out_long
             vpiRhs RefObj name:var_long start:170:18 end:170:26:
               vpiParent: Assignment
+              vpiDecompile: var_long
               vpiName: var_long
               vpiFullName: tpub.publicGetLong.var_long
               vpiActual: Variable name:var_long
@@ -2929,12 +3061,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:out_quad start:175:21 end:175:29:
               vpiParent: Task name:publicGetQuad
+              vpiDecompile: out_quad
               vpiName: out_quad
               vpiFullName: tpub.publicGetQuad.out_quad
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:175:14 end:175:20:
                 vpiParent: Variable name:out_quad
+                vpiDecompile: logic [59:0]
                 vpiFullName: tpub.publicGetQuad.out_quad
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -2945,22 +3079,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:175:15 end:175:17:
                     vpiParent: Range
+                    vpiDecompile: "59"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "59"
                     vpiValue: 59
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetQuad
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:175:18 end:175:19:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetQuad
                       vpiActual: IntTypespec
               vpiVector: true
@@ -2972,6 +3108,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiTypespec RefTypespec start:175:14 end:175:20:
                 vpiParent: IODecl name:out_quad
+                vpiDecompile: logic [59:0]
                 vpiFullName: tpub.publicGetQuad.out_quad
                 vpiActual: LogicTypespec
           vpiStmt Assignment start:176:7 end:176:26:
@@ -2980,11 +3117,13 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:out_quad start:176:7 end:176:15:
               vpiParent: Assignment
+              vpiDecompile: out_quad
               vpiName: out_quad
               vpiFullName: tpub.publicGetQuad.out_quad
               vpiActual: Variable name:out_quad
             vpiRhs RefObj name:var_quad start:176:18 end:176:26:
               vpiParent: Assignment
+              vpiDecompile: var_quad
               vpiName: var_quad
               vpiFullName: tpub.publicGetQuad.var_quad
               vpiActual: Variable name:var_quad
@@ -2995,12 +3134,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:out_wide start:181:21 end:181:29:
               vpiParent: Task name:publicGetWide
+              vpiDecompile: out_wide
               vpiName: out_wide
               vpiFullName: tpub.publicGetWide.out_wide
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:181:14 end:181:20:
                 vpiParent: Variable name:out_wide
+                vpiDecompile: logic [71:0]
                 vpiFullName: tpub.publicGetWide.out_wide
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -3011,22 +3152,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:181:15 end:181:17:
                     vpiParent: Range
+                    vpiDecompile: "71"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "71"
                     vpiValue: 71
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetWide
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:181:18 end:181:19:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetWide
                       vpiActual: IntTypespec
               vpiVector: true
@@ -3038,6 +3181,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiTypespec RefTypespec start:181:14 end:181:20:
                 vpiParent: IODecl name:out_wide
+                vpiDecompile: logic [71:0]
                 vpiFullName: tpub.publicGetWide.out_wide
                 vpiActual: LogicTypespec
           vpiStmt Assignment start:182:7 end:182:26:
@@ -3046,11 +3190,13 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:out_wide start:182:7 end:182:15:
               vpiParent: Assignment
+              vpiDecompile: out_wide
               vpiName: out_wide
               vpiFullName: tpub.publicGetWide.out_wide
               vpiActual: Variable name:out_wide
             vpiRhs RefObj name:var_wide start:182:18 end:182:26:
               vpiParent: Assignment
+              vpiDecompile: var_wide
               vpiName: var_wide
               vpiFullName: tpub.publicGetWide.var_wide
               vpiActual: Variable name:var_wide
@@ -3061,22 +3207,26 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:in_bool start:187:13 end:187:20:
               vpiParent: Function name:publicGetSetBool
+              vpiDecompile: in_bool
               vpiName: in_bool
               vpiFullName: tpub.publicGetSetBool.in_bool
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec:
                 vpiParent: Variable name:in_bool
+                vpiDecompile: logic
                 vpiFullName: tpub.publicGetSetBool.in_bool
                 vpiActual: LogicTypespec
             Variable name:publicGetSetBool start:185:13 end:185:29:
               vpiParent: Function name:publicGetSetBool
+              vpiDecompile: publicGetSetBool
               vpiName: publicGetSetBool
               vpiFullName: tpub.publicGetSetBool.publicGetSetBool
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:185:13 end:185:13:
                 vpiParent: Variable name:publicGetSetBool
+                vpiDecompile: logic
                 vpiFullName: tpub.publicGetSetBool.publicGetSetBool
                 vpiActual: LogicTypespec
           vpiTypespec (2 items):
@@ -3094,6 +3244,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec:
                 vpiParent: IODecl name:in_bool
+                vpiDecompile: logic
                 vpiFullName: tpub.publicGetSetBool.in_bool
                 vpiActual: LogicTypespec
           vpiStmt Begin start:188:7 end:191:10:
@@ -3106,11 +3257,13 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:publicGetSetBool start:189:3 end:189:19:
                   vpiParent: Assignment
+                  vpiDecompile: publicGetSetBool
                   vpiName: publicGetSetBool
                   vpiFullName: tpub.publicGetSetBool.publicGetSetBool
                   vpiActual: Variable name:publicGetSetBool
                 vpiRhs RefObj name:var_bool start:189:22 end:189:30:
                   vpiParent: Assignment
+                  vpiDecompile: var_bool
                   vpiName: var_bool
                   vpiFullName: tpub.publicGetSetBool.var_bool
                   vpiActual: Variable name:var_bool
@@ -3120,16 +3273,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:var_bool start:190:3 end:190:11:
                   vpiParent: Assignment
+                  vpiDecompile: var_bool
                   vpiName: var_bool
                   vpiFullName: tpub.publicGetSetBool.var_bool
                   vpiActual: Variable name:var_bool
                 vpiRhs RefObj name:in_bool start:190:14 end:190:21:
                   vpiParent: Assignment
+                  vpiDecompile: in_bool
                   vpiName: in_bool
                   vpiFullName: tpub.publicGetSetBool.in_bool
                   vpiActual: Variable name:in_bool
           vpiReturn RefTypespec start:185:13 end:185:13:
             vpiParent: Function name:publicGetSetBool
+            vpiDecompile: logic
             vpiFullName: tpub.publicGetSetBool
             vpiActual: LogicTypespec
         Function name:publicGetSetLong start:194:4 end:201:15:
@@ -3139,22 +3295,26 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:in_long start:196:20 end:196:27:
               vpiParent: Function name:publicGetSetLong
+              vpiDecompile: in_long
               vpiName: in_long
               vpiFullName: tpub.publicGetSetLong.in_long
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:196:13 end:196:19:
                 vpiParent: Variable name:in_long
+                vpiDecompile: logic [23:0]
                 vpiFullName: tpub.publicGetSetLong.in_long
                 vpiActual: LogicTypespec
             Variable name:publicGetSetLong start:194:20 end:194:36:
               vpiParent: Function name:publicGetSetLong
+              vpiDecompile: publicGetSetLong
               vpiName: publicGetSetLong
               vpiFullName: tpub.publicGetSetLong.publicGetSetLong
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:194:13 end:194:19:
                 vpiParent: Variable name:publicGetSetLong
+                vpiDecompile: logic [23:0]
                 vpiFullName: tpub.publicGetSetLong.publicGetSetLong
                 vpiActual: LogicTypespec
           vpiTypespec (2 items):
@@ -3165,22 +3325,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:194:14 end:194:16:
                     vpiParent: Range
+                    vpiDecompile: "23"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "23"
                     vpiValue: 23
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetLong
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:194:17 end:194:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetLong
                       vpiActual: IntTypespec
               vpiVector: true
@@ -3191,22 +3353,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:196:14 end:196:16:
                     vpiParent: Range
+                    vpiDecompile: "23"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "23"
                     vpiValue: 23
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetLong
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:196:17 end:196:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetLong
                       vpiActual: IntTypespec
               vpiVector: true
@@ -3218,6 +3382,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:196:13 end:196:19:
                 vpiParent: IODecl name:in_long
+                vpiDecompile: logic [23:0]
                 vpiFullName: tpub.publicGetSetLong.in_long
                 vpiActual: LogicTypespec
           vpiStmt Begin start:197:7 end:200:10:
@@ -3230,11 +3395,13 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:publicGetSetLong start:198:3 end:198:19:
                   vpiParent: Assignment
+                  vpiDecompile: publicGetSetLong
                   vpiName: publicGetSetLong
                   vpiFullName: tpub.publicGetSetLong.publicGetSetLong
                   vpiActual: Variable name:publicGetSetLong
                 vpiRhs RefObj name:var_long start:198:22 end:198:30:
                   vpiParent: Assignment
+                  vpiDecompile: var_long
                   vpiName: var_long
                   vpiFullName: tpub.publicGetSetLong.var_long
                   vpiActual: Variable name:var_long
@@ -3244,16 +3411,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:var_long start:199:3 end:199:11:
                   vpiParent: Assignment
+                  vpiDecompile: var_long
                   vpiName: var_long
                   vpiFullName: tpub.publicGetSetLong.var_long
                   vpiActual: Variable name:var_long
                 vpiRhs RefObj name:in_long start:199:14 end:199:21:
                   vpiParent: Assignment
+                  vpiDecompile: in_long
                   vpiName: in_long
                   vpiFullName: tpub.publicGetSetLong.in_long
                   vpiActual: Variable name:in_long
           vpiReturn RefTypespec start:194:13 end:194:19:
             vpiParent: Function name:publicGetSetLong
+            vpiDecompile: logic [23:0]
             vpiFullName: tpub.publicGetSetLong
             vpiActual: LogicTypespec
         Function name:publicGetSetQuad start:203:4 end:210:15:
@@ -3263,22 +3433,26 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:in_quad start:205:20 end:205:27:
               vpiParent: Function name:publicGetSetQuad
+              vpiDecompile: in_quad
               vpiName: in_quad
               vpiFullName: tpub.publicGetSetQuad.in_quad
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:205:13 end:205:19:
                 vpiParent: Variable name:in_quad
+                vpiDecompile: logic [59:0]
                 vpiFullName: tpub.publicGetSetQuad.in_quad
                 vpiActual: LogicTypespec
             Variable name:publicGetSetQuad start:203:20 end:203:36:
               vpiParent: Function name:publicGetSetQuad
+              vpiDecompile: publicGetSetQuad
               vpiName: publicGetSetQuad
               vpiFullName: tpub.publicGetSetQuad.publicGetSetQuad
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:203:13 end:203:19:
                 vpiParent: Variable name:publicGetSetQuad
+                vpiDecompile: logic [59:0]
                 vpiFullName: tpub.publicGetSetQuad.publicGetSetQuad
                 vpiActual: LogicTypespec
           vpiTypespec (2 items):
@@ -3289,22 +3463,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:203:14 end:203:16:
                     vpiParent: Range
+                    vpiDecompile: "59"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "59"
                     vpiValue: 59
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetQuad
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:203:17 end:203:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetQuad
                       vpiActual: IntTypespec
               vpiVector: true
@@ -3315,22 +3491,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:205:14 end:205:16:
                     vpiParent: Range
+                    vpiDecompile: "59"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "59"
                     vpiValue: 59
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetQuad
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:205:17 end:205:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetQuad
                       vpiActual: IntTypespec
               vpiVector: true
@@ -3342,6 +3520,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:205:13 end:205:19:
                 vpiParent: IODecl name:in_quad
+                vpiDecompile: logic [59:0]
                 vpiFullName: tpub.publicGetSetQuad.in_quad
                 vpiActual: LogicTypespec
           vpiStmt Begin start:206:7 end:209:10:
@@ -3354,11 +3533,13 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:publicGetSetQuad start:207:3 end:207:19:
                   vpiParent: Assignment
+                  vpiDecompile: publicGetSetQuad
                   vpiName: publicGetSetQuad
                   vpiFullName: tpub.publicGetSetQuad.publicGetSetQuad
                   vpiActual: Variable name:publicGetSetQuad
                 vpiRhs RefObj name:var_quad start:207:22 end:207:30:
                   vpiParent: Assignment
+                  vpiDecompile: var_quad
                   vpiName: var_quad
                   vpiFullName: tpub.publicGetSetQuad.var_quad
                   vpiActual: Variable name:var_quad
@@ -3368,16 +3549,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:var_quad start:208:3 end:208:11:
                   vpiParent: Assignment
+                  vpiDecompile: var_quad
                   vpiName: var_quad
                   vpiFullName: tpub.publicGetSetQuad.var_quad
                   vpiActual: Variable name:var_quad
                 vpiRhs RefObj name:in_quad start:208:14 end:208:21:
                   vpiParent: Assignment
+                  vpiDecompile: in_quad
                   vpiName: in_quad
                   vpiFullName: tpub.publicGetSetQuad.in_quad
                   vpiActual: Variable name:in_quad
           vpiReturn RefTypespec start:203:13 end:203:19:
             vpiParent: Function name:publicGetSetQuad
+            vpiDecompile: logic [59:0]
             vpiFullName: tpub.publicGetSetQuad
             vpiActual: LogicTypespec
         Function name:publicGetSetWide start:212:4 end:219:15:
@@ -3387,22 +3571,26 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:in_wide start:214:20 end:214:27:
               vpiParent: Function name:publicGetSetWide
+              vpiDecompile: in_wide
               vpiName: in_wide
               vpiFullName: tpub.publicGetSetWide.in_wide
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:214:13 end:214:19:
                 vpiParent: Variable name:in_wide
+                vpiDecompile: logic [71:0]
                 vpiFullName: tpub.publicGetSetWide.in_wide
                 vpiActual: LogicTypespec
             Variable name:publicGetSetWide start:212:20 end:212:36:
               vpiParent: Function name:publicGetSetWide
+              vpiDecompile: publicGetSetWide
               vpiName: publicGetSetWide
               vpiFullName: tpub.publicGetSetWide.publicGetSetWide
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:212:13 end:212:19:
                 vpiParent: Variable name:publicGetSetWide
+                vpiDecompile: logic [71:0]
                 vpiFullName: tpub.publicGetSetWide.publicGetSetWide
                 vpiActual: LogicTypespec
           vpiTypespec (2 items):
@@ -3413,22 +3601,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:212:14 end:212:16:
                     vpiParent: Range
+                    vpiDecompile: "71"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "71"
                     vpiValue: 71
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetWide
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:212:17 end:212:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetWide
                       vpiActual: IntTypespec
               vpiVector: true
@@ -3439,22 +3629,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:214:14 end:214:16:
                     vpiParent: Range
+                    vpiDecompile: "71"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "71"
                     vpiValue: 71
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetWide
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:214:17 end:214:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tpub.publicGetSetWide
                       vpiActual: IntTypespec
               vpiVector: true
@@ -3466,6 +3658,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:214:13 end:214:19:
                 vpiParent: IODecl name:in_wide
+                vpiDecompile: logic [71:0]
                 vpiFullName: tpub.publicGetSetWide.in_wide
                 vpiActual: LogicTypespec
           vpiStmt Begin start:215:7 end:218:10:
@@ -3478,11 +3671,13 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:publicGetSetWide start:216:3 end:216:19:
                   vpiParent: Assignment
+                  vpiDecompile: publicGetSetWide
                   vpiName: publicGetSetWide
                   vpiFullName: tpub.publicGetSetWide.publicGetSetWide
                   vpiActual: Variable name:publicGetSetWide
                 vpiRhs RefObj name:var_wide start:216:22 end:216:30:
                   vpiParent: Assignment
+                  vpiDecompile: var_wide
                   vpiName: var_wide
                   vpiFullName: tpub.publicGetSetWide.var_wide
                   vpiActual: Variable name:var_wide
@@ -3492,37 +3687,44 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:var_wide start:217:3 end:217:11:
                   vpiParent: Assignment
+                  vpiDecompile: var_wide
                   vpiName: var_wide
                   vpiFullName: tpub.publicGetSetWide.var_wide
                   vpiActual: Variable name:var_wide
                 vpiRhs RefObj name:in_wide start:217:14 end:217:21:
                   vpiParent: Assignment
+                  vpiDecompile: in_wide
                   vpiName: in_wide
                   vpiFullName: tpub.publicGetSetWide.in_wide
                   vpiActual: Variable name:in_wide
           vpiReturn RefTypespec start:212:13 end:212:19:
             vpiParent: Function name:publicGetSetWide
+            vpiDecompile: logic [71:0]
             vpiFullName: tpub.publicGetSetWide
             vpiActual: LogicTypespec
       vpiNet (2 items):
         Net name:clk start:37:13 end:37:16:
           vpiParent: Module name:tpub
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: tpub.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: tpub.clk
             vpiActual: LogicTypespec
         Net name:i start:38:20 end:38:21:
           vpiParent: Module name:tpub
+          vpiDecompile: i
           vpiName: i
           vpiFullName: tpub.i
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:38:13 end:38:19:
             vpiParent: Net name:i
+            vpiDecompile: logic [31:0]
             vpiFullName: tpub.i
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -3534,11 +3736,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:37:13 end:37:16:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: tpub.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: tpub.clk
             vpiActual: LogicTypespec
         Port name:i start:38:20 end:38:21:
@@ -3549,11 +3753,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:i start:38:20 end:38:21:
             vpiParent: Port name:i
+            vpiDecompile: i
             vpiName: i
             vpiFullName: tpub.i.i
             vpiActual: Net name:i
           vpiTypespec RefTypespec start:38:13 end:38:19:
             vpiParent: Port name:i
+            vpiDecompile: logic [31:0]
             vpiFullName: tpub.i
             vpiActual: LogicTypespec
       vpiProcess (2 items):
@@ -3565,17 +3771,19 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:cyc start:54:25 end:54:28:
               vpiParent: Assignment
+              vpiDecompile: cyc
               vpiName: cyc
               vpiFullName: tpub.cyc
               vpiActual: Variable name:cyc
             vpiRhs Constant start:54:29 end:54:30:
               vpiParent: Assignment
+              vpiDecompile: "1"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "1"
               vpiValue: 1
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: tpub
                 vpiActual: IntTypespec
         Always start:55:4 end:115:7:
@@ -3584,10 +3792,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:55:14 end:55:25:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:55:22 end:55:25:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: tpub.clk
                   vpiActual: Net name:clk
@@ -3599,21 +3809,24 @@ Design name:unnamed:
                   vpiParent: Begin
                   vpiCondition Operation start:56:11 end:56:17:
                     vpiParent: IfStmt
+                    vpiDecompile: cyc != 0
                     vpiOpType: not equal (15)
                     vpiOperand (2 items):
                       RefObj name:cyc start:56:11 end:56:14:
                         vpiParent: Operation
+                        vpiDecompile: cyc
                         vpiName: cyc
                         vpiFullName: tpub.cyc
                         vpiActual: Variable name:cyc
                       Constant start:56:16 end:56:17:
                         vpiParent: Operation
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: tpub
                           vpiActual: IntTypespec
                   vpiStmt Begin start:56:19 end:114:10:
@@ -3625,47 +3838,54 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:cyc start:57:3 end:57:6:
                           vpiParent: Assignment
+                          vpiDecompile: cyc
                           vpiName: cyc
                           vpiFullName: tpub.cyc
                           vpiActual: Variable name:cyc
                         vpiRhs Operation start:57:10 end:57:17:
                           vpiParent: Assignment
+                          vpiDecompile: cyc + 1
                           vpiOpType: add (24)
                           vpiOperand (2 items):
                             RefObj name:cyc start:57:10 end:57:13:
                               vpiParent: Operation
+                              vpiDecompile: cyc
                               vpiName: cyc
                               vpiFullName: tpub.cyc
                               vpiActual: Variable name:cyc
                             Constant start:57:16 end:57:17:
                               vpiParent: Operation
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: tpub
                                 vpiActual: IntTypespec
                       IfStmt start:59:3 end:66:6:
                         vpiParent: Begin
                         vpiCondition Operation start:59:7 end:59:13:
                           vpiParent: IfStmt
+                          vpiDecompile: cyc == 2
                           vpiOpType: equal (14)
                           vpiOperand (2 items):
                             RefObj name:cyc start:59:7 end:59:10:
                               vpiParent: Operation
+                              vpiDecompile: cyc
                               vpiName: cyc
                               vpiFullName: tpub.cyc
                               vpiActual: Variable name:cyc
                             Constant start:59:12 end:59:13:
                               vpiParent: Operation
+                              vpiDecompile: "2"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "2"
                               vpiValue: 2
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: tpub
                                 vpiActual: IntTypespec
                         vpiStmt Begin start:59:15 end:66:6:
@@ -3677,11 +3897,13 @@ Design name:unnamed:
                           vpiStmt (6 items):
                             TaskCall name:publicNoArgs start:60:6 end:60:18:
                               vpiParent: Begin
+                              vpiDecompile: publicNoArgs
                               vpiName Identifier name:publicNoArgs start:60:6 end:60:18:
                               vpiIsProperty: true
                               vpiTaskFunc: Task name:publicNoArgs
                             TaskCall name:publicSetBool start:61:6 end:61:25:
                               vpiParent: Begin
+                              vpiDecompile: "publicSetBool(1'b1)"
                               vpiName Identifier name:publicSetBool start:61:6 end:61:19:
                               vpiTaskFunc: Task name:publicSetBool
                               vpiArgument (1 items):
@@ -3689,16 +3911,18 @@ Design name:unnamed:
                                   vpiParent: TaskCall name:publicSetBool
                                   vpiHighConn Constant start:61:20 end:61:24:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: "1'b1"
                                     vpiConstType: binary (3)
                                     vpiSize: 1
-                                    vpiDecompile: "1'b1"
                                     vpiValue: "1"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: logic
                                       vpiFullName: tpub
                                       vpiActual: LogicTypespec
                             TaskCall name:publicSetLong start:62:6 end:62:29:
                               vpiParent: Begin
+                              vpiDecompile: "publicSetLong(24'habca)"
                               vpiName Identifier name:publicSetLong start:62:6 end:62:19:
                               vpiTaskFunc: Task name:publicSetLong
                               vpiArgument (1 items):
@@ -3706,16 +3930,18 @@ Design name:unnamed:
                                   vpiParent: TaskCall name:publicSetLong
                                   vpiHighConn Constant start:62:20 end:62:28:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: "24'habca"
                                     vpiConstType: hexadecimal (5)
                                     vpiSize: 24
-                                    vpiDecompile: "24'habca"
                                     vpiValue: abca
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: int unsigned
                                       vpiFullName: tpub
                                       vpiActual: IntTypespec
                             TaskCall name:publicSetQuad start:63:6 end:63:39:
                               vpiParent: Begin
+                              vpiDecompile: "publicSetQuad(60'h4444_3333_2222)"
                               vpiName Identifier name:publicSetQuad start:63:6 end:63:19:
                               vpiTaskFunc: Task name:publicSetQuad
                               vpiArgument (1 items):
@@ -3723,16 +3949,18 @@ Design name:unnamed:
                                   vpiParent: TaskCall name:publicSetQuad
                                   vpiHighConn Constant start:63:20 end:63:38:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: "60'h4444_3333_2222"
                                     vpiConstType: hexadecimal (5)
                                     vpiSize: 60
-                                    vpiDecompile: "60'h4444_3333_2222"
                                     vpiValue: "444433332222"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: longint unsigned
                                       vpiFullName: tpub
                                       vpiActual: LongIntTypespec
                             TaskCall name:publicSetWide start:64:6 end:64:47:
                               vpiParent: Begin
+                              vpiDecompile: "publicSetWide(72'h12_5678_9123_1245_2352)"
                               vpiName Identifier name:publicSetWide start:64:6 end:64:19:
                               vpiTaskFunc: Task name:publicSetWide
                               vpiArgument (1 items):
@@ -3740,12 +3968,13 @@ Design name:unnamed:
                                   vpiParent: TaskCall name:publicSetWide
                                   vpiHighConn Constant start:64:20 end:64:46:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: "72'h12_5678_9123_1245_2352"
                                     vpiConstType: hexadecimal (5)
                                     vpiSize: 72
-                                    vpiDecompile: "72'h12_5678_9123_1245_2352"
                                     vpiValue: "125678912312452352"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: longint unsigned
                                       vpiFullName: tpub
                                       vpiActual: LongIntTypespec
                             Assignment start:65:6 end:65:25:
@@ -3753,38 +3982,43 @@ Design name:unnamed:
                               vpiOpType: assignment (96)
                               vpiLhs RefObj name:var_flop start:65:6 end:65:14:
                                 vpiParent: Assignment
+                                vpiDecompile: var_flop
                                 vpiName: var_flop
                                 vpiFullName: tpub.var_flop
                                 vpiActual: Variable name:var_flop
                               vpiRhs Constant start:65:18 end:65:25:
                                 vpiParent: Assignment
+                                vpiDecompile: "12'habe"
                                 vpiConstType: hexadecimal (5)
                                 vpiSize: 12
-                                vpiDecompile: "12'habe"
                                 vpiValue: abe
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: int unsigned
                                   vpiFullName: tpub
                                   vpiActual: IntTypespec
                       IfStmt start:67:3 end:72:6:
                         vpiParent: Begin
                         vpiCondition Operation start:67:7 end:67:13:
                           vpiParent: IfStmt
+                          vpiDecompile: cyc == 3
                           vpiOpType: equal (14)
                           vpiOperand (2 items):
                             RefObj name:cyc start:67:7 end:67:10:
                               vpiParent: Operation
+                              vpiDecompile: cyc
                               vpiName: cyc
                               vpiFullName: tpub.cyc
                               vpiActual: Variable name:cyc
                             Constant start:67:12 end:67:13:
                               vpiParent: Operation
+                              vpiDecompile: "3"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "3"
                               vpiValue: 3
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: tpub
                                 vpiActual: IntTypespec
                         vpiStmt Begin start:67:15 end:72:6:
@@ -3798,20 +4032,23 @@ Design name:unnamed:
                               vpiParent: Begin
                               vpiCondition Operation start:68:10 end:68:40:
                                 vpiParent: IfStmt
+                                vpiDecompile: "1'b1 != publicGetSetBool(1'b0)"
                                 vpiOpType: not equal (15)
                                 vpiOperand (2 items):
                                   Constant start:68:10 end:68:14:
                                     vpiParent: Operation
+                                    vpiDecompile: "1'b1"
                                     vpiConstType: binary (3)
                                     vpiSize: 1
-                                    vpiDecompile: "1'b1"
                                     vpiValue: "1"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: logic
                                       vpiFullName: tpub
                                       vpiActual: LogicTypespec
                                   FuncCall name:publicGetSetBool start:68:18 end:68:40:
                                     vpiParent: Operation
+                                    vpiDecompile: "publicGetSetBool(1'b0)"
                                     vpiName Identifier name:publicGetSetBool start:68:18 end:68:34:
                                     vpiTaskFunc: Function name:publicGetSetBool
                                     vpiArgument (1 items):
@@ -3819,36 +4056,41 @@ Design name:unnamed:
                                         vpiParent: FuncCall name:publicGetSetBool
                                         vpiHighConn Constant start:68:35 end:68:39:
                                           vpiParent: NamedArgument
+                                          vpiDecompile: "1'b0"
                                           vpiConstType: binary (3)
                                           vpiSize: 1
-                                          vpiDecompile: "1'b0"
                                           vpiValue: "0"
                                           vpiTypespec RefTypespec:
                                             vpiParent: Constant
+                                            vpiDecompile: logic
                                             vpiFullName: tpub
                                             vpiActual: LogicTypespec
                               vpiStmt SysTaskCall name:$stop start:68:42 end:68:47:
                                 vpiParent: IfStmt
+                                vpiDecompile: "$stop"
                                 vpiName Identifier name:$stop start:68:42 end:68:47:
                                 vpiIsProperty: true
                             IfStmt start:69:6 end:69:56:
                               vpiParent: Begin
                               vpiCondition Operation start:69:10 end:69:48:
                                 vpiParent: IfStmt
+                                vpiDecompile: "24'habca != publicGetSetLong(24'h1234)"
                                 vpiOpType: not equal (15)
                                 vpiOperand (2 items):
                                   Constant start:69:10 end:69:18:
                                     vpiParent: Operation
+                                    vpiDecompile: "24'habca"
                                     vpiConstType: hexadecimal (5)
                                     vpiSize: 24
-                                    vpiDecompile: "24'habca"
                                     vpiValue: abca
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: int unsigned
                                       vpiFullName: tpub
                                       vpiActual: IntTypespec
                                   FuncCall name:publicGetSetLong start:69:22 end:69:48:
                                     vpiParent: Operation
+                                    vpiDecompile: "publicGetSetLong(24'h1234)"
                                     vpiName Identifier name:publicGetSetLong start:69:22 end:69:38:
                                     vpiTaskFunc: Function name:publicGetSetLong
                                     vpiArgument (1 items):
@@ -3856,36 +4098,41 @@ Design name:unnamed:
                                         vpiParent: FuncCall name:publicGetSetLong
                                         vpiHighConn Constant start:69:39 end:69:47:
                                           vpiParent: NamedArgument
+                                          vpiDecompile: "24'h1234"
                                           vpiConstType: hexadecimal (5)
                                           vpiSize: 24
-                                          vpiDecompile: "24'h1234"
                                           vpiValue: "1234"
                                           vpiTypespec RefTypespec:
                                             vpiParent: Constant
+                                            vpiDecompile: int unsigned
                                             vpiFullName: tpub
                                             vpiActual: IntTypespec
                               vpiStmt SysTaskCall name:$stop start:69:50 end:69:55:
                                 vpiParent: IfStmt
+                                vpiDecompile: "$stop"
                                 vpiName Identifier name:$stop start:69:50 end:69:55:
                                 vpiIsProperty: true
                             IfStmt start:70:6 end:70:75:
                               vpiParent: Begin
                               vpiCondition Operation start:70:10 end:70:67:
                                 vpiParent: IfStmt
+                                vpiDecompile: "60'h4444_3333_2222 != publicGetSetQuad(60'h123_4567_89ab)"
                                 vpiOpType: not equal (15)
                                 vpiOperand (2 items):
                                   Constant start:70:10 end:70:28:
                                     vpiParent: Operation
+                                    vpiDecompile: "60'h4444_3333_2222"
                                     vpiConstType: hexadecimal (5)
                                     vpiSize: 60
-                                    vpiDecompile: "60'h4444_3333_2222"
                                     vpiValue: "444433332222"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: longint unsigned
                                       vpiFullName: tpub
                                       vpiActual: LongIntTypespec
                                   FuncCall name:publicGetSetQuad start:70:32 end:70:67:
                                     vpiParent: Operation
+                                    vpiDecompile: "publicGetSetQuad(60'h123_4567_89ab)"
                                     vpiName Identifier name:publicGetSetQuad start:70:32 end:70:48:
                                     vpiTaskFunc: Function name:publicGetSetQuad
                                     vpiArgument (1 items):
@@ -3893,36 +4140,41 @@ Design name:unnamed:
                                         vpiParent: FuncCall name:publicGetSetQuad
                                         vpiHighConn Constant start:70:49 end:70:66:
                                           vpiParent: NamedArgument
+                                          vpiDecompile: "60'h123_4567_89ab"
                                           vpiConstType: hexadecimal (5)
                                           vpiSize: 60
-                                          vpiDecompile: "60'h123_4567_89ab"
                                           vpiValue: "123456789ab"
                                           vpiTypespec RefTypespec:
                                             vpiParent: Constant
+                                            vpiDecompile: longint unsigned
                                             vpiFullName: tpub
                                             vpiActual: LongIntTypespec
                               vpiStmt SysTaskCall name:$stop start:70:69 end:70:74:
                                 vpiParent: IfStmt
+                                vpiDecompile: "$stop"
                                 vpiName Identifier name:$stop start:70:69 end:70:74:
                                 vpiIsProperty: true
                             IfStmt start:71:6 end:71:92:
                               vpiParent: Begin
                               vpiCondition Operation start:71:10 end:71:84:
                                 vpiParent: IfStmt
+                                vpiDecompile: "72'h12_5678_9123_1245_2352 != publicGetSetWide(72'hac_abca_aaaa_bbbb_1234)"
                                 vpiOpType: not equal (15)
                                 vpiOperand (2 items):
                                   Constant start:71:10 end:71:36:
                                     vpiParent: Operation
+                                    vpiDecompile: "72'h12_5678_9123_1245_2352"
                                     vpiConstType: hexadecimal (5)
                                     vpiSize: 72
-                                    vpiDecompile: "72'h12_5678_9123_1245_2352"
                                     vpiValue: "125678912312452352"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: longint unsigned
                                       vpiFullName: tpub
                                       vpiActual: LongIntTypespec
                                   FuncCall name:publicGetSetWide start:71:40 end:71:84:
                                     vpiParent: Operation
+                                    vpiDecompile: "publicGetSetWide(72'hac_abca_aaaa_bbbb_1234)"
                                     vpiName Identifier name:publicGetSetWide start:71:40 end:71:56:
                                     vpiTaskFunc: Function name:publicGetSetWide
                                     vpiArgument (1 items):
@@ -3930,37 +4182,42 @@ Design name:unnamed:
                                         vpiParent: FuncCall name:publicGetSetWide
                                         vpiHighConn Constant start:71:57 end:71:83:
                                           vpiParent: NamedArgument
+                                          vpiDecompile: "72'hac_abca_aaaa_bbbb_1234"
                                           vpiConstType: hexadecimal (5)
                                           vpiSize: 72
-                                          vpiDecompile: "72'hac_abca_aaaa_bbbb_1234"
                                           vpiValue: acabcaaaaabbbb1234
                                           vpiTypespec RefTypespec:
                                             vpiParent: Constant
+                                            vpiDecompile: longint unsigned
                                             vpiFullName: tpub
                                             vpiActual: LongIntTypespec
                               vpiStmt SysTaskCall name:$stop start:71:86 end:71:91:
                                 vpiParent: IfStmt
+                                vpiDecompile: "$stop"
                                 vpiName Identifier name:$stop start:71:86 end:71:91:
                                 vpiIsProperty: true
                       IfStmt start:73:3 end:82:6:
                         vpiParent: Begin
                         vpiCondition Operation start:73:7 end:73:13:
                           vpiParent: IfStmt
+                          vpiDecompile: cyc == 4
                           vpiOpType: equal (14)
                           vpiOperand (2 items):
                             RefObj name:cyc start:73:7 end:73:10:
                               vpiParent: Operation
+                              vpiDecompile: cyc
                               vpiName: cyc
                               vpiFullName: tpub.cyc
                               vpiActual: Variable name:cyc
                             Constant start:73:12 end:73:13:
                               vpiParent: Operation
+                              vpiDecompile: "4"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "4"
                               vpiValue: 4
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: tpub
                                 vpiActual: IntTypespec
                         vpiStmt Begin start:73:15 end:82:6:
@@ -3972,6 +4229,7 @@ Design name:unnamed:
                           vpiStmt (8 items):
                             TaskCall name:publicGetBool start:74:6 end:74:29:
                               vpiParent: Begin
+                              vpiDecompile: publicGetBool(got_bool)
                               vpiName Identifier name:publicGetBool start:74:6 end:74:19:
                               vpiTaskFunc: Task name:publicGetBool
                               vpiArgument (1 items):
@@ -3979,6 +4237,7 @@ Design name:unnamed:
                                   vpiParent: TaskCall name:publicGetBool
                                   vpiHighConn RefObj name:got_bool start:74:20 end:74:28:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: got_bool
                                     vpiName: got_bool
                                     vpiFullName: tpub.got_bool
                                     vpiActual: Variable name:got_bool
@@ -3986,29 +4245,34 @@ Design name:unnamed:
                               vpiParent: Begin
                               vpiCondition Operation start:75:10 end:75:26:
                                 vpiParent: IfStmt
+                                vpiDecompile: "1'b0 != got_bool"
                                 vpiOpType: not equal (15)
                                 vpiOperand (2 items):
                                   Constant start:75:10 end:75:14:
                                     vpiParent: Operation
+                                    vpiDecompile: "1'b0"
                                     vpiConstType: binary (3)
                                     vpiSize: 1
-                                    vpiDecompile: "1'b0"
                                     vpiValue: "0"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: logic
                                       vpiFullName: tpub
                                       vpiActual: LogicTypespec
                                   RefObj name:got_bool start:75:18 end:75:26:
                                     vpiParent: Operation
+                                    vpiDecompile: got_bool
                                     vpiName: got_bool
                                     vpiFullName: tpub.got_bool
                                     vpiActual: Variable name:got_bool
                               vpiStmt SysTaskCall name:$stop start:75:28 end:75:33:
                                 vpiParent: IfStmt
+                                vpiDecompile: "$stop"
                                 vpiName Identifier name:$stop start:75:28 end:75:33:
                                 vpiIsProperty: true
                             TaskCall name:publicGetLong start:76:6 end:76:29:
                               vpiParent: Begin
+                              vpiDecompile: publicGetLong(got_long)
                               vpiName Identifier name:publicGetLong start:76:6 end:76:19:
                               vpiTaskFunc: Task name:publicGetLong
                               vpiArgument (1 items):
@@ -4016,6 +4280,7 @@ Design name:unnamed:
                                   vpiParent: TaskCall name:publicGetLong
                                   vpiHighConn RefObj name:got_long start:76:20 end:76:28:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: got_long
                                     vpiName: got_long
                                     vpiFullName: tpub.got_long
                                     vpiActual: Variable name:got_long
@@ -4023,29 +4288,34 @@ Design name:unnamed:
                               vpiParent: Begin
                               vpiCondition Operation start:77:10 end:77:30:
                                 vpiParent: IfStmt
+                                vpiDecompile: "24'h1234 != got_long"
                                 vpiOpType: not equal (15)
                                 vpiOperand (2 items):
                                   Constant start:77:10 end:77:18:
                                     vpiParent: Operation
+                                    vpiDecompile: "24'h1234"
                                     vpiConstType: hexadecimal (5)
                                     vpiSize: 24
-                                    vpiDecompile: "24'h1234"
                                     vpiValue: "1234"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: int unsigned
                                       vpiFullName: tpub
                                       vpiActual: IntTypespec
                                   RefObj name:got_long start:77:22 end:77:30:
                                     vpiParent: Operation
+                                    vpiDecompile: got_long
                                     vpiName: got_long
                                     vpiFullName: tpub.got_long
                                     vpiActual: Variable name:got_long
                               vpiStmt SysTaskCall name:$stop start:77:32 end:77:37:
                                 vpiParent: IfStmt
+                                vpiDecompile: "$stop"
                                 vpiName Identifier name:$stop start:77:32 end:77:37:
                                 vpiIsProperty: true
                             TaskCall name:publicGetQuad start:78:6 end:78:29:
                               vpiParent: Begin
+                              vpiDecompile: publicGetQuad(got_quad)
                               vpiName Identifier name:publicGetQuad start:78:6 end:78:19:
                               vpiTaskFunc: Task name:publicGetQuad
                               vpiArgument (1 items):
@@ -4053,6 +4323,7 @@ Design name:unnamed:
                                   vpiParent: TaskCall name:publicGetQuad
                                   vpiHighConn RefObj name:got_quad start:78:20 end:78:28:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: got_quad
                                     vpiName: got_quad
                                     vpiFullName: tpub.got_quad
                                     vpiActual: Variable name:got_quad
@@ -4060,29 +4331,34 @@ Design name:unnamed:
                               vpiParent: Begin
                               vpiCondition Operation start:79:10 end:79:39:
                                 vpiParent: IfStmt
+                                vpiDecompile: "60'h123_4567_89ab != got_quad"
                                 vpiOpType: not equal (15)
                                 vpiOperand (2 items):
                                   Constant start:79:10 end:79:27:
                                     vpiParent: Operation
+                                    vpiDecompile: "60'h123_4567_89ab"
                                     vpiConstType: hexadecimal (5)
                                     vpiSize: 60
-                                    vpiDecompile: "60'h123_4567_89ab"
                                     vpiValue: "123456789ab"
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: longint unsigned
                                       vpiFullName: tpub
                                       vpiActual: LongIntTypespec
                                   RefObj name:got_quad start:79:31 end:79:39:
                                     vpiParent: Operation
+                                    vpiDecompile: got_quad
                                     vpiName: got_quad
                                     vpiFullName: tpub.got_quad
                                     vpiActual: Variable name:got_quad
                               vpiStmt SysTaskCall name:$stop start:79:41 end:79:46:
                                 vpiParent: IfStmt
+                                vpiDecompile: "$stop"
                                 vpiName Identifier name:$stop start:79:41 end:79:46:
                                 vpiIsProperty: true
                             TaskCall name:publicGetWide start:80:6 end:80:29:
                               vpiParent: Begin
+                              vpiDecompile: publicGetWide(got_wide)
                               vpiName Identifier name:publicGetWide start:80:6 end:80:19:
                               vpiTaskFunc: Task name:publicGetWide
                               vpiArgument (1 items):
@@ -4090,6 +4366,7 @@ Design name:unnamed:
                                   vpiParent: TaskCall name:publicGetWide
                                   vpiHighConn RefObj name:got_wide start:80:20 end:80:28:
                                     vpiParent: NamedArgument
+                                    vpiDecompile: got_wide
                                     vpiName: got_wide
                                     vpiFullName: tpub.got_wide
                                     vpiActual: Variable name:got_wide
@@ -4097,25 +4374,29 @@ Design name:unnamed:
                               vpiParent: Begin
                               vpiCondition Operation start:81:10 end:81:48:
                                 vpiParent: IfStmt
+                                vpiDecompile: "72'hac_abca_aaaa_bbbb_1234 != got_wide"
                                 vpiOpType: not equal (15)
                                 vpiOperand (2 items):
                                   Constant start:81:10 end:81:36:
                                     vpiParent: Operation
+                                    vpiDecompile: "72'hac_abca_aaaa_bbbb_1234"
                                     vpiConstType: hexadecimal (5)
                                     vpiSize: 72
-                                    vpiDecompile: "72'hac_abca_aaaa_bbbb_1234"
                                     vpiValue: acabcaaaaabbbb1234
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
+                                      vpiDecompile: longint unsigned
                                       vpiFullName: tpub
                                       vpiActual: LongIntTypespec
                                   RefObj name:got_wide start:81:40 end:81:48:
                                     vpiParent: Operation
+                                    vpiDecompile: got_wide
                                     vpiName: got_wide
                                     vpiFullName: tpub.got_wide
                                     vpiActual: Variable name:got_wide
                               vpiStmt SysTaskCall name:$stop start:81:50 end:81:55:
                                 vpiParent: IfStmt
+                                vpiDecompile: "$stop"
                                 vpiName Identifier name:$stop start:81:50 end:81:55:
                                 vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -4127,6 +4408,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: tpub.clk
             vpiActual: LogicTypespec
         IODecl name:i start:38:20 end:38:21:
@@ -4136,6 +4418,7 @@ Design name:unnamed:
           vpiExpr: Net name:i
           vpiTypespec RefTypespec start:38:13 end:38:19:
             vpiParent: IODecl name:i
+            vpiDecompile: logic [31:0]
             vpiFullName: tpub.i
             vpiActual: LogicTypespec
       vpiSysTaskCall (9 items):

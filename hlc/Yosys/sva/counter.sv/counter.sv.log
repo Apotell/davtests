@@ -625,6 +625,7 @@ Design name:unnamed:
               vpiDirection: no direction (5)
               vpiTypespec RefTypespec:
                 vpiParent: PropFormalDecl name:n
+                vpiDecompile: logic
                 vpiFullName: top.down_n.n
                 vpiActual: LogicTypespec
               vpiFormalType: data (1)
@@ -632,43 +633,52 @@ Design name:unnamed:
             vpiParent: PropertyDecl name:down_n
             vpiPropertyExpr Operation start:25:3 end:25:41:
               vpiParent: PropertySpec
+              vpiDecompile: down [*n] |=> cnt == $past(cnt, n) - n
               vpiOpType: non overlap imply (51)
               vpiOperand (2 items):
                 Operation start:25:3 end:25:12:
                   vpiParent: Operation
+                  vpiDecompile: down [*n]
                   vpiOpType: consecutive repeat (77)
                   vpiOperand (2 items):
                     RefObj name:down start:25:3 end:25:7:
                       vpiParent: Operation
+                      vpiDecompile: down
                       vpiName: down
                       vpiFullName: top.down_n.down
                       vpiActual: Net name:down
                     RefObj name:n start:25:10 end:25:11:
                       vpiParent: Operation
+                      vpiDecompile: n
                       vpiName: n
                       vpiFullName: top.down_n.n
                       vpiActual: PropFormalDecl name:n
                 Operation start:25:17 end:25:41:
                   vpiParent: Operation
+                  vpiDecompile: cnt == $past(cnt, n) - n
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     RefObj name:cnt start:25:17 end:25:20:
                       vpiParent: Operation
+                      vpiDecompile: cnt
                       vpiName: cnt
                       vpiFullName: top.down_n.cnt
                       vpiActual: Variable name:cnt
                     Operation start:25:24 end:25:41:
                       vpiParent: Operation
+                      vpiDecompile: "$past(cnt, n) - n"
                       vpiOpType: subtract (11)
                       vpiOperand (2 items):
                         SysFuncCall name:$past start:25:24 end:25:37:
                           vpiParent: Operation
+                          vpiDecompile: "$past(cnt, n)"
                           vpiName Identifier name:$past start:25:24 end:25:29:
                           vpiArgument (2 items):
                             NamedArgument start:25:30 end:25:33:
                               vpiParent: SysFuncCall name:$past
                               vpiHighConn RefObj name:cnt start:25:30 end:25:33:
                                 vpiParent: NamedArgument
+                                vpiDecompile: cnt
                                 vpiName: cnt
                                 vpiFullName: top.down_n.cnt
                                 vpiActual: Variable name:cnt
@@ -676,11 +686,13 @@ Design name:unnamed:
                               vpiParent: SysFuncCall name:$past
                               vpiHighConn RefObj name:n start:25:35 end:25:36:
                                 vpiParent: NamedArgument
+                                vpiDecompile: n
                                 vpiName: n
                                 vpiFullName: top.down_n.n
                                 vpiActual: PropFormalDecl name:n
                         RefObj name:n start:25:40 end:25:41:
                           vpiParent: Operation
+                          vpiDecompile: n
                           vpiName: n
                           vpiFullName: top.down_n.n
                           vpiActual: PropFormalDecl name:n
@@ -695,45 +707,53 @@ Design name:unnamed:
             vpiParent: Assert
             vpiPropertyExpr Operation start:14:19 end:14:51:
               vpiParent: PropertySpec
+              vpiDecompile: "up |=> cnt == $past(cnt) + 8'd 1"
               vpiOpType: non overlap imply (51)
               vpiOperand (2 items):
                 RefObj name:up start:14:19 end:14:21:
                   vpiParent: Operation
+                  vpiDecompile: up
                   vpiName: up
                   vpiFullName: top.up
                   vpiActual: Net name:up
                 Operation start:14:26 end:14:51:
                   vpiParent: Operation
+                  vpiDecompile: "cnt == $past(cnt) + 8'd 1"
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     RefObj name:cnt start:14:26 end:14:29:
                       vpiParent: Operation
+                      vpiDecompile: cnt
                       vpiName: cnt
                       vpiFullName: top.cnt
                       vpiActual: Variable name:cnt
                     Operation start:14:33 end:14:51:
                       vpiParent: Operation
+                      vpiDecompile: "$past(cnt) + 8'd 1"
                       vpiOpType: add (24)
                       vpiOperand (2 items):
                         SysFuncCall name:$past start:14:33 end:14:43:
                           vpiParent: Operation
+                          vpiDecompile: "$past(cnt)"
                           vpiName Identifier name:$past start:14:33 end:14:38:
                           vpiArgument (1 items):
                             NamedArgument start:14:39 end:14:42:
                               vpiParent: SysFuncCall name:$past
                               vpiHighConn RefObj name:cnt start:14:39 end:14:42:
                                 vpiParent: NamedArgument
+                                vpiDecompile: cnt
                                 vpiName: cnt
                                 vpiFullName: top.cnt
                                 vpiActual: Variable name:cnt
                         Constant start:14:46 end:14:51:
                           vpiParent: Operation
+                          vpiDecompile: "8'd 1"
                           vpiConstType: decimal (1)
                           vpiSize: 8
-                          vpiDecompile: "8'd 1"
                           vpiValue: "1"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int unsigned
                             vpiFullName: top
                             vpiActual: IntTypespec
           vpiClockingBlock: ClockingBlock
@@ -747,48 +767,57 @@ Design name:unnamed:
             vpiParent: Assert
             vpiPropertyExpr Operation start:15:19 end:15:59:
               vpiParent: PropertySpec
+              vpiDecompile: "up [*2] |=> cnt == $past(cnt, 2) + 8'd 2"
               vpiOpType: non overlap imply (51)
               vpiOperand (2 items):
                 Operation start:15:19 end:15:26:
                   vpiParent: Operation
+                  vpiDecompile: up [*2]
                   vpiOpType: consecutive repeat (77)
                   vpiOperand (2 items):
                     RefObj name:up start:15:19 end:15:21:
                       vpiParent: Operation
+                      vpiDecompile: up
                       vpiName: up
                       vpiFullName: top.up
                       vpiActual: Net name:up
                     Constant start:15:24 end:15:25:
                       vpiParent: Operation
+                      vpiDecompile: "2"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "2"
                       vpiValue: 2
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top
                         vpiActual: IntTypespec
                 Operation start:15:31 end:15:59:
                   vpiParent: Operation
+                  vpiDecompile: "cnt == $past(cnt, 2) + 8'd 2"
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     RefObj name:cnt start:15:31 end:15:34:
                       vpiParent: Operation
+                      vpiDecompile: cnt
                       vpiName: cnt
                       vpiFullName: top.cnt
                       vpiActual: Variable name:cnt
                     Operation start:15:38 end:15:59:
                       vpiParent: Operation
+                      vpiDecompile: "$past(cnt, 2) + 8'd 2"
                       vpiOpType: add (24)
                       vpiOperand (2 items):
                         SysFuncCall name:$past start:15:38 end:15:51:
                           vpiParent: Operation
+                          vpiDecompile: "$past(cnt, 2)"
                           vpiName Identifier name:$past start:15:38 end:15:43:
                           vpiArgument (2 items):
                             NamedArgument start:15:44 end:15:47:
                               vpiParent: SysFuncCall name:$past
                               vpiHighConn RefObj name:cnt start:15:44 end:15:47:
                                 vpiParent: NamedArgument
+                                vpiDecompile: cnt
                                 vpiName: cnt
                                 vpiFullName: top.cnt
                                 vpiActual: Variable name:cnt
@@ -796,22 +825,24 @@ Design name:unnamed:
                               vpiParent: SysFuncCall name:$past
                               vpiHighConn Constant start:15:49 end:15:50:
                                 vpiParent: NamedArgument
+                                vpiDecompile: "2"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "2"
                                 vpiValue: 2
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: int
                                   vpiFullName: top
                                   vpiActual: IntTypespec
                         Constant start:15:54 end:15:59:
                           vpiParent: Operation
+                          vpiDecompile: "8'd 2"
                           vpiConstType: decimal (1)
                           vpiSize: 8
-                          vpiDecompile: "8'd 2"
                           vpiValue: "2"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int unsigned
                             vpiFullName: top
                             vpiActual: IntTypespec
           vpiClockingBlock: ClockingBlock
@@ -825,53 +856,63 @@ Design name:unnamed:
             vpiParent: Assert
             vpiPropertyExpr Operation start:16:19 end:16:61:
               vpiParent: PropertySpec
+              vpiDecompile: "up ##1 up |=> cnt == $past(cnt, 2) + 8'd 2"
               vpiOpType: non overlap imply (51)
               vpiOperand (2 items):
                 Operation start:16:19 end:16:28:
                   vpiParent: Operation
+                  vpiDecompile: up ##1 up
                   vpiOpType: binary cycle delay (71)
                   vpiOperand (3 items):
                     RefObj name:up start:16:19 end:16:21:
                       vpiParent: Operation
+                      vpiDecompile: up
                       vpiName: up
                       vpiFullName: top.up
                       vpiActual: Net name:up
                     RefObj name:up start:16:26 end:16:28:
                       vpiParent: Operation
+                      vpiDecompile: up
                       vpiName: up
                       vpiFullName: top.up
                       vpiActual: Net name:up
                     Constant start:16:24 end:16:25:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top
                         vpiActual: IntTypespec
                 Operation start:16:33 end:16:61:
                   vpiParent: Operation
+                  vpiDecompile: "cnt == $past(cnt, 2) + 8'd 2"
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     RefObj name:cnt start:16:33 end:16:36:
                       vpiParent: Operation
+                      vpiDecompile: cnt
                       vpiName: cnt
                       vpiFullName: top.cnt
                       vpiActual: Variable name:cnt
                     Operation start:16:40 end:16:61:
                       vpiParent: Operation
+                      vpiDecompile: "$past(cnt, 2) + 8'd 2"
                       vpiOpType: add (24)
                       vpiOperand (2 items):
                         SysFuncCall name:$past start:16:40 end:16:53:
                           vpiParent: Operation
+                          vpiDecompile: "$past(cnt, 2)"
                           vpiName Identifier name:$past start:16:40 end:16:45:
                           vpiArgument (2 items):
                             NamedArgument start:16:46 end:16:49:
                               vpiParent: SysFuncCall name:$past
                               vpiHighConn RefObj name:cnt start:16:46 end:16:49:
                                 vpiParent: NamedArgument
+                                vpiDecompile: cnt
                                 vpiName: cnt
                                 vpiFullName: top.cnt
                                 vpiActual: Variable name:cnt
@@ -879,22 +920,24 @@ Design name:unnamed:
                               vpiParent: SysFuncCall name:$past
                               vpiHighConn Constant start:16:51 end:16:52:
                                 vpiParent: NamedArgument
+                                vpiDecompile: "2"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "2"
                                 vpiValue: 2
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: int
                                   vpiFullName: top
                                   vpiActual: IntTypespec
                         Constant start:16:56 end:16:61:
                           vpiParent: Operation
+                          vpiDecompile: "8'd 2"
                           vpiConstType: decimal (1)
                           vpiSize: 8
-                          vpiDecompile: "8'd 2"
                           vpiValue: "2"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int unsigned
                             vpiFullName: top
                             vpiActual: IntTypespec
           vpiClockingBlock: ClockingBlock
@@ -908,19 +951,23 @@ Design name:unnamed:
             vpiParent: Assume
             vpiPropertyExpr Operation start:19:19 end:19:31:
               vpiParent: PropertySpec
+              vpiDecompile: down |-> !up
               vpiOpType: overlap imply (52)
               vpiOperand (2 items):
                 RefObj name:down start:19:19 end:19:23:
                   vpiParent: Operation
+                  vpiDecompile: down
                   vpiName: down
                   vpiFullName: top.down
                   vpiActual: Net name:down
                 Operation start:19:28 end:19:31:
                   vpiParent: Operation
+                  vpiDecompile: "!up"
                   vpiOpType: not (3)
                   vpiOperand (1 items):
                     RefObj name:up start:19:29 end:19:31:
                       vpiParent: Operation
+                      vpiDecompile: up
                       vpiName: up
                       vpiFullName: top.up
                       vpiActual: Net name:up
@@ -935,49 +982,58 @@ Design name:unnamed:
             vpiParent: Assert
             vpiPropertyExpr Operation start:21:19 end:21:55:
               vpiParent: PropertySpec
+              vpiDecompile: up ##1 down |=> cnt == $past(cnt, 2)
               vpiOpType: non overlap imply (51)
               vpiOperand (2 items):
                 Operation start:21:19 end:21:30:
                   vpiParent: Operation
+                  vpiDecompile: up ##1 down
                   vpiOpType: binary cycle delay (71)
                   vpiOperand (3 items):
                     RefObj name:up start:21:19 end:21:21:
                       vpiParent: Operation
+                      vpiDecompile: up
                       vpiName: up
                       vpiFullName: top.up
                       vpiActual: Net name:up
                     RefObj name:down start:21:26 end:21:30:
                       vpiParent: Operation
+                      vpiDecompile: down
                       vpiName: down
                       vpiFullName: top.down
                       vpiActual: Net name:down
                     Constant start:21:24 end:21:25:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top
                         vpiActual: IntTypespec
                 Operation start:21:35 end:21:55:
                   vpiParent: Operation
+                  vpiDecompile: cnt == $past(cnt, 2)
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     RefObj name:cnt start:21:35 end:21:38:
                       vpiParent: Operation
+                      vpiDecompile: cnt
                       vpiName: cnt
                       vpiFullName: top.cnt
                       vpiActual: Variable name:cnt
                     SysFuncCall name:$past start:21:42 end:21:55:
                       vpiParent: Operation
+                      vpiDecompile: "$past(cnt, 2)"
                       vpiName Identifier name:$past start:21:42 end:21:47:
                       vpiArgument (2 items):
                         NamedArgument start:21:48 end:21:51:
                           vpiParent: SysFuncCall name:$past
                           vpiHighConn RefObj name:cnt start:21:48 end:21:51:
                             vpiParent: NamedArgument
+                            vpiDecompile: cnt
                             vpiName: cnt
                             vpiFullName: top.cnt
                             vpiActual: Variable name:cnt
@@ -985,12 +1041,13 @@ Design name:unnamed:
                           vpiParent: SysFuncCall name:$past
                           vpiHighConn Constant start:21:53 end:21:54:
                             vpiParent: NamedArgument
+                            vpiDecompile: "2"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "2"
                             vpiValue: 2
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: top
                               vpiActual: IntTypespec
           vpiClockingBlock: ClockingBlock
@@ -1004,45 +1061,53 @@ Design name:unnamed:
             vpiParent: Assert
             vpiPropertyExpr Operation start:22:19 end:22:53:
               vpiParent: PropertySpec
+              vpiDecompile: "down |=> cnt == $past(cnt) - 8'd 1"
               vpiOpType: non overlap imply (51)
               vpiOperand (2 items):
                 RefObj name:down start:22:19 end:22:23:
                   vpiParent: Operation
+                  vpiDecompile: down
                   vpiName: down
                   vpiFullName: top.down
                   vpiActual: Net name:down
                 Operation start:22:28 end:22:53:
                   vpiParent: Operation
+                  vpiDecompile: "cnt == $past(cnt) - 8'd 1"
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     RefObj name:cnt start:22:28 end:22:31:
                       vpiParent: Operation
+                      vpiDecompile: cnt
                       vpiName: cnt
                       vpiFullName: top.cnt
                       vpiActual: Variable name:cnt
                     Operation start:22:35 end:22:53:
                       vpiParent: Operation
+                      vpiDecompile: "$past(cnt) - 8'd 1"
                       vpiOpType: subtract (11)
                       vpiOperand (2 items):
                         SysFuncCall name:$past start:22:35 end:22:45:
                           vpiParent: Operation
+                          vpiDecompile: "$past(cnt)"
                           vpiName Identifier name:$past start:22:35 end:22:40:
                           vpiArgument (1 items):
                             NamedArgument start:22:41 end:22:44:
                               vpiParent: SysFuncCall name:$past
                               vpiHighConn RefObj name:cnt start:22:41 end:22:44:
                                 vpiParent: NamedArgument
+                                vpiDecompile: cnt
                                 vpiName: cnt
                                 vpiFullName: top.cnt
                                 vpiActual: Variable name:cnt
                         Constant start:22:48 end:22:53:
                           vpiParent: Operation
+                          vpiDecompile: "8'd 1"
                           vpiConstType: decimal (1)
                           vpiSize: 8
-                          vpiDecompile: "8'd 1"
                           vpiValue: "1"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int unsigned
                             vpiFullName: top
                             vpiActual: IntTypespec
           vpiClockingBlock: ClockingBlock
@@ -1062,17 +1127,19 @@ Design name:unnamed:
                   vpiParent: PropertyInst name:down_n
                   vpiLowConn RefObj name:n:
                     vpiParent: NamedArgument
+                    vpiDecompile: n
                     vpiName: n
                     vpiFullName: top.down_n.n
                     vpiActual: PropFormalDecl name:n
                   vpiHighConn Constant start:28:26 end:28:31:
                     vpiParent: NamedArgument
+                    vpiDecompile: "8'd 3"
                     vpiConstType: decimal (1)
                     vpiSize: 8
-                    vpiDecompile: "8'd 3"
                     vpiValue: "3"
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int unsigned
                       vpiFullName: top.down_n
                       vpiActual: IntTypespec
               vpiPropertyDecl: PropertyDecl name:down_n
@@ -1093,17 +1160,19 @@ Design name:unnamed:
                   vpiParent: PropertyInst name:down_n
                   vpiLowConn RefObj name:n:
                     vpiParent: NamedArgument
+                    vpiDecompile: n
                     vpiName: n
                     vpiFullName: top.down_n.n
                     vpiActual: PropFormalDecl name:n
                   vpiHighConn Constant start:29:26 end:29:31:
                     vpiParent: NamedArgument
+                    vpiDecompile: "8'd 5"
                     vpiConstType: decimal (1)
                     vpiSize: 8
-                    vpiDecompile: "8'd 5"
                     vpiValue: "5"
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int unsigned
                       vpiFullName: top.down_n
                       vpiActual: IntTypespec
               vpiPropertyDecl: PropertyDecl name:down_n
@@ -1111,12 +1180,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:cnt start:1:58 end:1:61:
           vpiParent: Module name:top
+          vpiDecompile: cnt
           vpiName: cnt
           vpiFullName: top.cnt
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:1:48 end:1:57:
             vpiParent: Variable name:cnt
+            vpiDecompile: logic [7:0]
             vpiFullName: top.cnt
             vpiActual: LogicTypespec
       vpiTypespec (4 items):
@@ -1130,22 +1201,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:1:53 end:1:54:
                 vpiParent: Range
+                vpiDecompile: "7"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "7"
                 vpiValue: 7
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:1:55 end:1:56:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
@@ -1166,6 +1239,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -1173,42 +1247,50 @@ Design name:unnamed:
       vpiNet (4 items):
         Net name:clk start:1:19 end:1:22:
           vpiParent: Module name:top
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: top.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
         Net name:reset start:1:24 end:1:29:
           vpiParent: Module name:top
+          vpiDecompile: reset
           vpiName: reset
           vpiFullName: top.reset
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:reset
+            vpiDecompile: logic
             vpiFullName: top.reset
             vpiActual: LogicTypespec
         Net name:up start:1:31 end:1:33:
           vpiParent: Module name:top
+          vpiDecompile: up
           vpiName: up
           vpiFullName: top.up
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:up
+            vpiDecompile: logic
             vpiFullName: top.up
             vpiActual: LogicTypespec
         Net name:down start:1:35 end:1:39:
           vpiParent: Module name:top
+          vpiDecompile: down
           vpiName: down
           vpiFullName: top.down
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:down
+            vpiDecompile: logic
             vpiFullName: top.down
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1219,15 +1301,18 @@ Design name:unnamed:
           vpiParent: ClockingBlock
           vpiCondition Operation start:11:21 end:11:32:
             vpiParent: EventControl
+            vpiDecompile: posedge clk
             vpiOpType: posedge (39)
             vpiOperand (1 items):
               RefObj name:clk start:11:29 end:11:32:
                 vpiParent: Operation
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: top.clk
                 vpiActual: Net name:clk
       vpiDefaultDisableIff RefObj name:reset start:12:23 end:12:28:
         vpiParent: Module name:top
+        vpiDecompile: reset
         vpiName: reset
         vpiFullName: top.reset
         vpiActual: Net name:reset
@@ -1239,11 +1324,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:1:19 end:1:22:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: top.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
         Port name:reset start:1:24 end:1:29:
@@ -1254,11 +1341,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:reset start:1:24 end:1:29:
             vpiParent: Port name:reset
+            vpiDecompile: reset
             vpiName: reset
             vpiFullName: top.reset.reset
             vpiActual: Net name:reset
           vpiTypespec RefTypespec:
             vpiParent: Port name:reset
+            vpiDecompile: logic
             vpiFullName: top.reset
             vpiActual: LogicTypespec
         Port name:up start:1:31 end:1:33:
@@ -1269,11 +1358,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:up start:1:31 end:1:33:
             vpiParent: Port name:up
+            vpiDecompile: up
             vpiName: up
             vpiFullName: top.up.up
             vpiActual: Net name:up
           vpiTypespec RefTypespec:
             vpiParent: Port name:up
+            vpiDecompile: logic
             vpiFullName: top.up
             vpiActual: LogicTypespec
         Port name:down start:1:35 end:1:39:
@@ -1284,11 +1375,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:down start:1:35 end:1:39:
             vpiParent: Port name:down
+            vpiDecompile: down
             vpiName: down
             vpiFullName: top.down.down
             vpiActual: Net name:down
           vpiTypespec RefTypespec:
             vpiParent: Port name:down
+            vpiDecompile: logic
             vpiFullName: top.down
             vpiActual: LogicTypespec
         Port name:cnt start:1:58 end:1:61:
@@ -1299,11 +1392,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:cnt start:1:58 end:1:61:
             vpiParent: Port name:cnt
+            vpiDecompile: cnt
             vpiName: cnt
             vpiFullName: top.cnt.cnt
             vpiActual: Variable name:cnt
           vpiTypespec RefTypespec start:1:48 end:1:57:
             vpiParent: Port name:cnt
+            vpiDecompile: logic [7:0]
             vpiFullName: top.cnt
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -1313,10 +1408,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:2:11 end:2:22:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:2:19 end:2:22:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: top.clk
                   vpiActual: Net name:clk
@@ -1328,6 +1425,7 @@ Design name:unnamed:
                   vpiParent: Begin
                   vpiCondition RefObj name:reset start:3:7 end:3:12:
                     vpiParent: IfElse
+                    vpiDecompile: reset
                     vpiName: reset
                     vpiFullName: top.reset
                     vpiActual: Net name:reset
@@ -1336,23 +1434,26 @@ Design name:unnamed:
                     vpiOpType: assignment (96)
                     vpiLhs RefObj name:cnt start:4:4 end:4:7:
                       vpiParent: Assignment
+                      vpiDecompile: cnt
                       vpiName: cnt
                       vpiFullName: top.cnt
                       vpiActual: Variable name:cnt
                     vpiRhs Constant start:4:11 end:4:12:
                       vpiParent: Assignment
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top
                         vpiActual: IntTypespec
                   vpiElseStmt IfElse start:5:8 end:8:19:
                     vpiParent: IfElse
                     vpiCondition RefObj name:up start:5:12 end:5:14:
                       vpiParent: IfElse
+                      vpiDecompile: up
                       vpiName: up
                       vpiFullName: top.up
                       vpiActual: Net name:up
@@ -1361,32 +1462,37 @@ Design name:unnamed:
                       vpiOpType: assignment (96)
                       vpiLhs RefObj name:cnt start:6:4 end:6:7:
                         vpiParent: Assignment
+                        vpiDecompile: cnt
                         vpiName: cnt
                         vpiFullName: top.cnt
                         vpiActual: Variable name:cnt
                       vpiRhs Operation start:6:11 end:6:18:
                         vpiParent: Assignment
+                        vpiDecompile: cnt + 1
                         vpiOpType: add (24)
                         vpiOperand (2 items):
                           RefObj name:cnt start:6:11 end:6:14:
                             vpiParent: Operation
+                            vpiDecompile: cnt
                             vpiName: cnt
                             vpiFullName: top.cnt
                             vpiActual: Variable name:cnt
                           Constant start:6:17 end:6:18:
                             vpiParent: Operation
+                            vpiDecompile: "1"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "1"
                             vpiValue: 1
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: top
                               vpiActual: IntTypespec
                     vpiElseStmt IfStmt start:7:8 end:8:19:
                       vpiParent: IfElse
                       vpiCondition RefObj name:down start:7:12 end:7:16:
                         vpiParent: IfStmt
+                        vpiDecompile: down
                         vpiName: down
                         vpiFullName: top.down
                         vpiActual: Net name:down
@@ -1395,26 +1501,30 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:cnt start:8:4 end:8:7:
                           vpiParent: Assignment
+                          vpiDecompile: cnt
                           vpiName: cnt
                           vpiFullName: top.cnt
                           vpiActual: Variable name:cnt
                         vpiRhs Operation start:8:11 end:8:18:
                           vpiParent: Assignment
+                          vpiDecompile: cnt - 1
                           vpiOpType: subtract (11)
                           vpiOperand (2 items):
                             RefObj name:cnt start:8:11 end:8:14:
                               vpiParent: Operation
+                              vpiDecompile: cnt
                               vpiName: cnt
                               vpiFullName: top.cnt
                               vpiActual: Variable name:cnt
                             Constant start:8:17 end:8:18:
                               vpiParent: Operation
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: top
                                 vpiActual: IntTypespec
           vpiAlwaysType: always (1)
@@ -1426,6 +1536,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
         IODecl name:reset start:1:24 end:1:29:
@@ -1435,6 +1546,7 @@ Design name:unnamed:
           vpiExpr: Net name:reset
           vpiTypespec RefTypespec start:1:24 end:1:29:
             vpiParent: IODecl name:reset
+            vpiDecompile: logic
             vpiFullName: top.reset
             vpiActual: LogicTypespec
         IODecl name:up start:1:31 end:1:33:
@@ -1444,6 +1556,7 @@ Design name:unnamed:
           vpiExpr: Net name:up
           vpiTypespec RefTypespec start:1:31 end:1:33:
             vpiParent: IODecl name:up
+            vpiDecompile: logic
             vpiFullName: top.up
             vpiActual: LogicTypespec
         IODecl name:down start:1:35 end:1:39:
@@ -1453,6 +1566,7 @@ Design name:unnamed:
           vpiExpr: Net name:down
           vpiTypespec RefTypespec start:1:35 end:1:39:
             vpiParent: IODecl name:down
+            vpiDecompile: logic
             vpiFullName: top.down
             vpiActual: LogicTypespec
         IODecl name:cnt start:1:58 end:1:61:
@@ -1462,6 +1576,7 @@ Design name:unnamed:
           vpiExpr: Variable name:cnt
           vpiTypespec RefTypespec start:1:48 end:1:57:
             vpiParent: IODecl name:cnt
+            vpiDecompile: logic [7:0]
             vpiFullName: top.cnt
             vpiActual: LogicTypespec
       vpiClockingBlock (1 items):

@@ -418,22 +418,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:10:10 end:10:12:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
               vpiRightRange Constant start:10:13 end:10:14:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
           vpiVector: true
@@ -448,6 +450,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -455,12 +458,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:O_out start:10:17 end:10:22:
           vpiParent: Module name:t
+          vpiDecompile: O_out
           vpiName: O_out
           vpiFullName: t.O_out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:10:9 end:10:15:
             vpiParent: Net name:O_out
+            vpiDecompile: logic [31:0]
             vpiFullName: t.O_out
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -480,45 +485,52 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:18:11 end:18:25:
                   vpiParent: IfStmt
+                  vpiDecompile: "O_out != 32'h4"
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
                     RefObj name:O_out start:18:11 end:18:16:
                       vpiParent: Operation
+                      vpiDecompile: O_out
                       vpiName: O_out
                       vpiFullName: t.O_out
                       vpiActual: Net name:O_out
                     Constant start:18:20 end:18:25:
                       vpiParent: Operation
+                      vpiDecompile: "32'h4"
                       vpiConstType: hexadecimal (5)
                       vpiSize: 32
-                      vpiDecompile: "32'h4"
                       vpiValue: "4"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int unsigned
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$stop start:18:27 end:18:32:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:18:27 end:18:32:
                   vpiIsProperty: true
               SysTaskCall name:$write start:19:7 end:19:39:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:19:7 end:19:13:
                 vpiArgument (1 items):
                   NamedArgument start:19:14 end:19:38:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:19:14 end:19:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:20:7 end:20:14:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:20:7 end:20:14:
                 vpiIsProperty: true
       vpiSysTaskCall (3 items):
@@ -531,6 +543,7 @@ Design name:unnamed:
           vpiName: test
           vpiTypespec RefTypespec name:Test start:13:4 end:13:8:
             vpiParent: RefInstance name:test
+            vpiDecompile: Test
             vpiName: Test
             vpiFullName: t.test.Test
             vpiActual: ModuleTypespec name:Test
@@ -540,40 +553,45 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:O_out start:15:9 end:15:14:
                 vpiParent: NamedArgument
+                vpiDecompile: O_out
                 vpiName: O_out
                 vpiFullName: t.test.O_out
                 vpiActual: Port name:O_out
-              vpiHighConn PartSelect name:O_out[31:0] start:15:18 end:15:29:
+              vpiHighConn PartSelect name:O_out start:15:18 end:15:29:
                 vpiParent: NamedArgument
-                vpiName: O_out[31:0]
-                vpiFullName: t.test.O_out[31:0]
+                vpiDecompile: O_out[31:0]
+                vpiName: O_out
+                vpiFullName: t.test.O_out
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:O_out start:15:18 end:15:23:
-                  vpiParent: PartSelect name:O_out[31:0]
+                  vpiParent: PartSelect name:O_out
+                  vpiDecompile: O_out
                   vpiName: O_out
-                  vpiFullName: t.test.O_out[31:0].O_out
+                  vpiFullName: t.test.O_out.O_out
                   vpiActual: Net name:O_out
                 vpiRange Range start:15:24 end:15:28:
-                  vpiParent: PartSelect name:O_out[31:0]
+                  vpiParent: PartSelect name:O_out
                   vpiLeftRange Constant start:15:24 end:15:26:
                     vpiParent: Range
+                    vpiDecompile: "31"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "31"
                     vpiValue: 31
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: t.test.O_out[31:0]
+                      vpiDecompile: int
+                      vpiFullName: t.test.O_out
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:15:27 end:15:28:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: t.test.O_out[31:0]
+                      vpiDecompile: int
+                      vpiFullName: t.test.O_out
                       vpiActual: IntTypespec
     Module name:Test file:$Source01/t_param_ceil.v start:25:1 end:38:10:
       vpiParent: Design name:unnamed
@@ -587,22 +605,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:27:12 end:27:14:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Test
                   vpiActual: IntTypespec
               vpiRightRange Constant start:27:15 end:27:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Test
                   vpiActual: IntTypespec
           vpiVector: true
@@ -617,6 +637,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:8 end:25:12:
         vpiParent: Module name:Test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Test.work
         vpiActual: Library name:work
@@ -624,12 +645,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:O_out start:27:18 end:27:23:
           vpiParent: Module name:Test
+          vpiDecompile: O_out
           vpiName: O_out
           vpiFullName: Test.O_out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:27:11 end:27:17:
             vpiParent: Net name:O_out
+            vpiDecompile: logic [31:0]
             vpiFullName: Test.O_out
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -641,11 +664,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:O_out start:27:18 end:27:23:
             vpiParent: Port name:O_out
+            vpiDecompile: O_out
             vpiName: O_out
             vpiFullName: Test.O_out.O_out
             vpiActual: Net name:O_out
           vpiTypespec RefTypespec start:27:11 end:27:17:
             vpiParent: Port name:O_out
+            vpiDecompile: logic [31:0]
             vpiFullName: Test.O_out
             vpiActual: LogicTypespec
       vpiIODecl (1 items):
@@ -656,6 +681,7 @@ Design name:unnamed:
           vpiExpr: Net name:O_out
           vpiTypespec RefTypespec start:27:11 end:27:17:
             vpiParent: IODecl name:O_out
+            vpiDecompile: logic [31:0]
             vpiFullName: Test.O_out
             vpiActual: LogicTypespec
       vpiRefInstance (1 items):
@@ -664,6 +690,7 @@ Design name:unnamed:
           vpiName: U_test
           vpiTypespec RefTypespec name:test start:30:4 end:30:8:
             vpiParent: RefInstance name:U_test
+            vpiDecompile: test #(.pFOO(5), .pBAR(2))
             vpiName: test
             vpiFullName: Test.U_test.test
             vpiActual: ModuleTypespec name:test #(.pFOO(5), .pBAR(2))
@@ -673,11 +700,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:O_out start:36:3 end:36:8:
                 vpiParent: NamedArgument
+                vpiDecompile: O_out
                 vpiName: O_out
                 vpiFullName: Test.U_test.O_out
                 vpiActual: Port name:O_out
               vpiHighConn RefObj name:O_out start:36:9 end:36:14:
                 vpiParent: NamedArgument
+                vpiDecompile: O_out
                 vpiName: O_out
                 vpiFullName: Test.U_test.O_out
                 vpiActual: Net name:O_out
@@ -688,50 +717,59 @@ Design name:unnamed:
       vpiParameter (3 items):
         Parameter name:pFOO start:41:15 end:41:19:
           vpiParent: Module name:test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR)))
+          vpiDecompile: pFOO
           vpiName: pFOO
           vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pFOO
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:pFOO
+            vpiDecompile: logic
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pFOO
             vpiActual: LogicTypespec
           vpiExpr Constant start:41:22 end:41:23:
             vpiParent: Parameter name:pFOO
+            vpiDecompile: "7"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "7"
             vpiValue: 7
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pFOO
               vpiActual: IntTypespec
         Parameter name:pBAR start:42:15 end:42:19:
           vpiParent: Module name:test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR)))
+          vpiDecompile: pBAR
           vpiName: pBAR
           vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pBAR
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:pBAR
+            vpiDecompile: logic
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pBAR
             vpiActual: LogicTypespec
           vpiExpr Constant start:42:22 end:42:23:
             vpiParent: Parameter name:pBAR
+            vpiDecompile: "3"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "3"
             vpiValue: 3
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pBAR
               vpiActual: IntTypespec
         Parameter name:pBAZ start:43:15 end:43:19:
           vpiParent: Module name:test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR)))
+          vpiDecompile: pBAZ
           vpiName: pBAZ
           vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pBAZ
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:pBAZ
+            vpiDecompile: logic
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pBAZ
             vpiActual: LogicTypespec
           vpiExpr FuncCall name:ceiling start:43:22 end:43:41:
             vpiParent: Parameter name:pBAZ
+            vpiDecompile: ceiling(pFOO, pBAR)
             vpiName Identifier name:ceiling start:43:22 end:43:29:
             vpiTaskFunc: Function name:ceiling
             vpiArgument (2 items):
@@ -739,6 +777,7 @@ Design name:unnamed:
                 vpiParent: FuncCall name:ceiling
                 vpiHighConn RefObj name:pFOO start:43:30 end:43:34:
                   vpiParent: NamedArgument
+                  vpiDecompile: pFOO
                   vpiName: pFOO
                   vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pBAZ.pFOO
                   vpiActual: Parameter name:pFOO
@@ -746,6 +785,7 @@ Design name:unnamed:
                 vpiParent: FuncCall name:ceiling
                 vpiHighConn RefObj name:pBAR start:43:36 end:43:40:
                   vpiParent: NamedArgument
+                  vpiDecompile: pBAR
                   vpiName: pBAR
                   vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pBAZ.pBAR
                   vpiActual: Parameter name:pBAR
@@ -760,22 +800,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:46:13 end:46:15:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR)))
                   vpiActual: IntTypespec
               vpiRightRange Constant start:46:16 end:46:17:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR)))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -789,6 +831,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:40:8 end:40:12:
         vpiParent: Module name:test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR)))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).work
         vpiActual: Library name:work
@@ -801,32 +844,38 @@ Design name:unnamed:
           vpiVariable (3 items):
             Variable name:x start:52:20 end:52:21:
               vpiParent: Function name:ceiling
+              vpiDecompile: x
               vpiName: x
               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.x
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:52:13 end:52:19:
                 vpiParent: Variable name:x
+                vpiDecompile: logic [31:0]
                 vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.x
                 vpiActual: LogicTypespec
             Variable name:y start:52:23 end:52:24:
               vpiParent: Function name:ceiling
+              vpiDecompile: y
               vpiName: y
               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.y
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:52:13 end:52:19:
                 vpiParent: Variable name:y
+                vpiDecompile: logic [31:0]
                 vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.y
                 vpiActual: LogicTypespec
             Variable name:ceiling start:51:21 end:51:28:
               vpiParent: Function name:ceiling
+              vpiDecompile: ceiling
               vpiName: ceiling
               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.ceiling
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:51:13 end:51:20:
                 vpiParent: Variable name:ceiling
+                vpiDecompile: integer
                 vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.ceiling
                 vpiActual: IntegerTypespec
           vpiTypespec (2 items):
@@ -840,22 +889,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:52:14 end:52:16:
                     vpiParent: Range
+                    vpiDecompile: "31"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "31"
                     vpiValue: 31
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:52:17 end:52:18:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling
                       vpiActual: IntTypespec
               vpiVector: true
@@ -867,6 +918,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:52:13 end:52:19:
                 vpiParent: IODecl name:x
+                vpiDecompile: logic [31:0]
                 vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.x
                 vpiActual: LogicTypespec
             IODecl name:y start:52:23 end:52:24:
@@ -875,6 +927,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:52:13 end:52:19:
                 vpiParent: IODecl name:y
+                vpiDecompile: logic [31:0]
                 vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.y
                 vpiActual: LogicTypespec
           vpiStmt Assignment start:53:7 end:53:49:
@@ -883,110 +936,130 @@ Design name:unnamed:
             vpiOpType: assignment (96)
             vpiLhs RefObj name:ceiling start:53:7 end:53:14:
               vpiParent: Assignment
+              vpiDecompile: ceiling
               vpiName: ceiling
               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.ceiling
               vpiActual: Variable name:ceiling
             vpiRhs Operation start:53:17 end:53:49:
               vpiParent: Assignment
+              vpiDecompile: "(x % y == 0 ? x / y : x / y + 1) + 1"
               vpiOpType: add (24)
               vpiOperand (2 items):
                 Operation start:53:18 end:53:44:
                   vpiParent: Operation
+                  vpiDecompile: "x % y == 0 ? x / y : x / y + 1"
                   vpiOpType: condition (32)
                   vpiOperand (3 items):
                     Operation start:53:19 end:53:27:
                       vpiParent: Operation
+                      vpiDecompile: x % y == 0
                       vpiOpType: equal (14)
                       vpiOperand (2 items):
                         Operation start:53:19 end:53:22:
                           vpiParent: Operation
+                          vpiDecompile: x % y
                           vpiOpType: modulus (13)
                           vpiOperand (2 items):
                             RefObj name:x start:53:19 end:53:20:
                               vpiParent: Operation
+                              vpiDecompile: x
                               vpiName: x
                               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.x
                               vpiActual: Variable name:x
                             RefObj name:y start:53:21 end:53:22:
                               vpiParent: Operation
+                              vpiDecompile: y
                               vpiName: y
                               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.y
                               vpiActual: Variable name:y
                         Constant start:53:26 end:53:27:
                           vpiParent: Operation
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling
                             vpiActual: IntTypespec
                     Operation start:53:31 end:53:34:
                       vpiParent: Operation
+                      vpiDecompile: x / y
                       vpiOpType: divide (12)
                       vpiOperand (2 items):
                         RefObj name:x start:53:31 end:53:32:
                           vpiParent: Operation
+                          vpiDecompile: x
                           vpiName: x
                           vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.x
                           vpiActual: Variable name:x
                         RefObj name:y start:53:33 end:53:34:
                           vpiParent: Operation
+                          vpiDecompile: y
                           vpiName: y
                           vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.y
                           vpiActual: Variable name:y
                     Operation start:53:37 end:53:44:
                       vpiParent: Operation
+                      vpiDecompile: x / y + 1
                       vpiOpType: add (24)
                       vpiOperand (2 items):
                         Operation start:53:38 end:53:41:
                           vpiParent: Operation
+                          vpiDecompile: x / y
                           vpiOpType: divide (12)
                           vpiOperand (2 items):
                             RefObj name:x start:53:38 end:53:39:
                               vpiParent: Operation
+                              vpiDecompile: x
                               vpiName: x
                               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.x
                               vpiActual: Variable name:x
                             RefObj name:y start:53:40 end:53:41:
                               vpiParent: Operation
+                              vpiDecompile: y
                               vpiName: y
                               vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling.y
                               vpiActual: Variable name:y
                         Constant start:53:43 end:53:44:
                           vpiParent: Operation
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling
                             vpiActual: IntTypespec
                 Constant start:53:48 end:53:49:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling
                     vpiActual: IntTypespec
           vpiReturn RefTypespec start:51:13 end:51:20:
             vpiParent: Function name:ceiling
+            vpiDecompile: integer
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).ceiling
             vpiActual: IntegerTypespec
       vpiNet (1 items):
         Net name:O_out start:46:19 end:46:24:
           vpiParent: Module name:test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR)))
+          vpiDecompile: O_out
           vpiName: O_out
           vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).O_out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:46:12 end:46:18:
             vpiParent: Net name:O_out
+            vpiDecompile: logic [31:0]
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).O_out
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -998,11 +1071,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:O_out start:46:19 end:46:24:
             vpiParent: Port name:O_out
+            vpiDecompile: O_out
             vpiName: O_out
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).O_out.O_out
             vpiActual: Net name:O_out
           vpiTypespec RefTypespec start:46:12 end:46:18:
             vpiParent: Port name:O_out
+            vpiDecompile: logic [31:0]
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).O_out
             vpiActual: LogicTypespec
       vpiContAssign (1 items):
@@ -1012,11 +1087,13 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:O_out start:49:11 end:49:16:
             vpiParent: ContAssign
+            vpiDecompile: O_out
             vpiName: O_out
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).O_out
             vpiActual: Net name:O_out
           vpiRhs RefObj name:pBAZ start:49:19 end:49:23:
             vpiParent: ContAssign
+            vpiDecompile: pBAZ
             vpiName: pBAZ
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).pBAZ
             vpiActual: Parameter name:pBAZ
@@ -1028,6 +1105,7 @@ Design name:unnamed:
           vpiExpr: Net name:O_out
           vpiTypespec RefTypespec start:46:12 end:46:18:
             vpiParent: IODecl name:O_out
+            vpiDecompile: logic [31:0]
             vpiFullName: test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR))).O_out
             vpiActual: LogicTypespec
   vpiTypespec (7 items):
@@ -1063,17 +1141,19 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:pFOO start:32:9 end:32:13:
             vpiParent: ParamAssign
+            vpiDecompile: pFOO
             vpiName: pFOO
             vpiFullName: test #(.pFOO(5), .pBAR(2)).pFOO
             vpiActual: Parameter name:pFOO
           vpiRhs Constant start:32:14 end:32:15:
             vpiParent: ParamAssign
+            vpiDecompile: "5"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "5"
             vpiValue: 5
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test #(.pFOO(5), .pBAR(2))
               vpiActual: IntTypespec
         ParamAssign start:33:8 end:33:16:
@@ -1081,17 +1161,19 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:pBAR start:33:9 end:33:13:
             vpiParent: ParamAssign
+            vpiDecompile: pBAR
             vpiName: pBAR
             vpiFullName: test #(.pFOO(5), .pBAR(2)).pBAR
             vpiActual: Parameter name:pBAR
           vpiRhs Constant start:33:14 end:33:15:
             vpiParent: ParamAssign
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test #(.pFOO(5), .pBAR(2))
               vpiActual: IntTypespec
       vpiModule: Module name:test #(.pFOO(7), .pBAR(3), .pBAZ(ceiling(pFOO, pBAR)))

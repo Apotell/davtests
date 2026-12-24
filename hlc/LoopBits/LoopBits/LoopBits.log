@@ -447,38 +447,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:S start:2:15 end:2:16:
           vpiParent: Module name:Module
+          vpiDecompile: S
           vpiName: S
           vpiFullName: Module.S
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:S
+            vpiDecompile: logic
             vpiFullName: Module.S
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:19 end:2:20:
             vpiParent: Parameter name:S
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module.S
               vpiActual: IntTypespec
         Parameter name:T start:3:15 end:3:16:
           vpiParent: Module name:Module
+          vpiDecompile: T
           vpiName: T
           vpiFullName: Module.T
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:T
+            vpiDecompile: logic
             vpiFullName: Module.T
             vpiActual: LogicTypespec
           vpiExpr Constant start:3:19 end:3:20:
             vpiParent: Parameter name:T
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module.T
               vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -492,31 +498,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:4:11 end:4:14:
                 vpiParent: Range
+                vpiDecompile: T - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:T start:4:11 end:4:12:
                     vpiParent: Operation
+                    vpiDecompile: T
                     vpiName: T
                     vpiFullName: Module.T
                     vpiActual: Parameter name:T
                   Constant start:4:13 end:4:14:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Module
                       vpiActual: IntTypespec
               vpiRightRange Constant start:4:15 end:4:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Module
                   vpiActual: IntTypespec
           vpiVector: true
@@ -528,6 +538,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:14:
         vpiParent: Module name:Module
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Module.work
         vpiActual: Library name:work
@@ -535,12 +546,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:x start:4:18 end:4:19:
           vpiParent: Module name:Module
+          vpiDecompile: x
           vpiName: x
           vpiFullName: Module.x
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:4:10 end:4:17:
             vpiParent: Net name:x
+            vpiDecompile: logic [T - 1:0]
             vpiFullName: Module.x
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -549,41 +562,47 @@ Design name:unnamed:
           vpiParent: Module name:Module
           vpiStmt SysTaskCall name:$display start:13:13 end:13:87:
             vpiParent: Initial
+            vpiDecompile: "$display(\"Module %0d: %b %0d %b %0d\", S, Module.x, T, Module.a.b.y, T + 1)"
             vpiName Identifier name:$display start:13:13 end:13:21:
             vpiArgument (6 items):
               NamedArgument start:13:22 end:13:49:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Constant start:13:22 end:13:49:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"Module %0d: %b %0d %b %0d\""
                   vpiConstType: string (6)
                   vpiSize: 200
-                  vpiDecompile: "\"Module %0d: %b %0d %b %0d\""
                   vpiValue: "Module %0d: %b %0d %b %0d"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: Module
                     vpiActual: StringTypespec
               NamedArgument start:13:51 end:13:52:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:S start:13:51 end:13:52:
                   vpiParent: NamedArgument
+                  vpiDecompile: S
                   vpiName: S
                   vpiFullName: Module.S
                   vpiActual: Parameter name:S
               NamedArgument start:13:54 end:13:62:
                 vpiParent: SysTaskCall name:$display
-                vpiHighConn RefObj name:Module.x start:13:54 end:13:62:
+                vpiHighConn RefObj name:x start:13:54 end:13:62:
                   vpiParent: NamedArgument
-                  vpiName: Module.x
-                  vpiFullName: Module.Module.x
+                  vpiDecompile: Module.x
+                  vpiName: x
+                  vpiFullName: Module.x
                   vpiPathElem (2 items):
                     RefObj name:Module start:13:54 end:13:60:
-                      vpiParent: RefObj name:Module.x
+                      vpiParent: RefObj name:x
+                      vpiDecompile: Module
                       vpiName: Module
                       vpiFullName: Module.Module
                       vpiActual: Module name:Module
                     RefObj name:x start:13:61 end:13:62:
-                      vpiParent: RefObj name:Module.x
+                      vpiParent: RefObj name:x
+                      vpiDecompile: x
                       vpiName: x
                       vpiFullName: Module.x
                       vpiActual: Net name:x
@@ -592,33 +611,39 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:T start:13:64 end:13:65:
                   vpiParent: NamedArgument
+                  vpiDecompile: T
                   vpiName: T
                   vpiFullName: Module.T
                   vpiActual: Parameter name:T
               NamedArgument start:13:67 end:13:79:
                 vpiParent: SysTaskCall name:$display
-                vpiHighConn RefObj name:Module.a.b.y start:13:67 end:13:79:
+                vpiHighConn RefObj name:y start:13:67 end:13:79:
                   vpiParent: NamedArgument
-                  vpiName: Module.a.b.y
-                  vpiFullName: Module.Module.a.b.y
+                  vpiDecompile: Module.a.b.y
+                  vpiName: y
+                  vpiFullName: Module.y
                   vpiPathElem (4 items):
                     RefObj name:Module start:13:67 end:13:73:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: Module
                       vpiName: Module
                       vpiFullName: Module.Module
                       vpiActual: Module name:Module
                     RefObj name:a start:13:74 end:13:75:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: a
                       vpiName: a
                       vpiFullName: Module.a
                       vpiActual: GenBlock name:a
                     RefObj name:b start:13:76 end:13:77:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: b
                       vpiName: b
                       vpiFullName: Module.b
                       vpiActual: GenBlock name:b
                     RefObj name:y start:13:78 end:13:79:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: y
                       vpiName: y
                       vpiFullName: Module.y
                       vpiActual: Net name:y
@@ -627,21 +652,24 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Operation start:13:81 end:13:86:
                   vpiParent: NamedArgument
+                  vpiDecompile: T + 1
                   vpiOpType: add (24)
                   vpiOperand (2 items):
                     RefObj name:T start:13:81 end:13:82:
                       vpiParent: Operation
+                      vpiDecompile: T
                       vpiName: T
                       vpiFullName: Module.T
                       vpiActual: Parameter name:T
                     Constant start:13:85 end:13:86:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: Module
                         vpiActual: IntTypespec
       vpiSysTaskCall (1 items):
@@ -654,6 +682,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:S start:6:13 end:6:14:
                 vpiParent: GenIf
+                vpiDecompile: S
                 vpiName: S
                 vpiFullName: Module.S
                 vpiActual: Parameter name:S
@@ -666,6 +695,7 @@ Design name:unnamed:
                     vpiParent: GenBlock name:a
                     vpiCondition RefObj name:S start:7:17 end:7:18:
                       vpiParent: GenIf
+                      vpiDecompile: S
                       vpiName: S
                       vpiFullName: Module.a.S
                       vpiActual: Parameter name:S
@@ -681,23 +711,26 @@ Design name:unnamed:
                               vpiParent: LogicTypespec
                               vpiLeftRange RefObj name:T start:9:23 end:9:24:
                                 vpiParent: Range
+                                vpiDecompile: T
                                 vpiName: T
                                 vpiFullName: Module.a.b.T
                                 vpiActual: Parameter name:T
                               vpiRightRange Constant start:9:25 end:9:26:
                                 vpiParent: Range
+                                vpiDecompile: "0"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "0"
                                 vpiValue: 0
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: int
                                   vpiFullName: Module.a.b
                                   vpiActual: IntTypespec
                           vpiVector: true
                       vpiNet (1 items):
                         Net name:y start:9:28 end:9:29:
                           vpiParent: GenBlock name:b
+                          vpiDecompile: y
                           vpiName: y
                           vpiFullName: Module.a.b.y
                           vpiConstantSelect: true
@@ -705,16 +738,18 @@ Design name:unnamed:
                           vpiNetType: wire (1)
                           vpiTypespec RefTypespec start:9:22 end:9:27:
                             vpiParent: Net name:y
+                            vpiDecompile: logic [T:0]
                             vpiFullName: Module.a.b.y
                             vpiActual: LogicTypespec
                           vpiValue Constant start:9:32 end:9:37:
                             vpiParent: Net name:y
+                            vpiDecompile: "1'sbz"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'sbz"
                             vpiValue: z
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic signed
                               vpiFullName: Module.a.b.y
                               vpiActual: LogicTypespec
                       vpiContAssign (1 items):
@@ -722,30 +757,34 @@ Design name:unnamed:
                           vpiParent: GenBlock name:b
                           vpiStrength0: strong (64)
                           vpiStrength1: strong (64)
-                          vpiLhs RefObj name:Module.x start:8:24 end:8:32:
+                          vpiLhs RefObj name:x start:8:24 end:8:32:
                             vpiParent: ContAssign
-                            vpiName: Module.x
-                            vpiFullName: Module.a.b.Module.x
+                            vpiDecompile: Module.x
+                            vpiName: x
+                            vpiFullName: Module.a.b.x
                             vpiPathElem (2 items):
                               RefObj name:Module start:8:24 end:8:30:
-                                vpiParent: RefObj name:Module.x
+                                vpiParent: RefObj name:x
+                                vpiDecompile: Module
                                 vpiName: Module
                                 vpiFullName: Module.a.b.Module
                                 vpiActual: Module name:Module
                               RefObj name:x start:8:31 end:8:32:
-                                vpiParent: RefObj name:Module.x
+                                vpiParent: RefObj name:x
+                                vpiDecompile: x
                                 vpiName: x
                                 vpiFullName: Module.a.b.x
                                 vpiActual: Net name:x
                             vpiActual: Net name:x
                           vpiRhs Constant start:8:35 end:8:40:
                             vpiParent: ContAssign
+                            vpiDecompile: "1'sb1"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'sb1"
                             vpiValue: "1"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic signed
                               vpiFullName: Module.a.b
                               vpiActual: LogicTypespec
     Module name:top file:$Source01/dut.sv start:16:1 end:26:10:
@@ -755,20 +794,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:ONE start:17:15 end:17:18:
           vpiParent: Module name:top
+          vpiDecompile: ONE
           vpiName: ONE
           vpiFullName: top.ONE
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:ONE
+            vpiDecompile: logic
             vpiFullName: top.ONE
             vpiActual: LogicTypespec
           vpiExpr Constant start:17:21 end:17:22:
             vpiParent: Parameter name:ONE
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: top.ONE
               vpiActual: IntTypespec
       vpiTypespec (5 items):
@@ -782,40 +824,46 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:18:11 end:18:16:
                 vpiParent: Range
+                vpiDecompile: ONE * 7
                 vpiOpType: multiply (25)
                 vpiOperand (2 items):
                   RefObj name:ONE start:18:11 end:18:14:
                     vpiParent: Operation
+                    vpiDecompile: ONE
                     vpiName: ONE
                     vpiFullName: top.ONE
                     vpiActual: Parameter name:ONE
                   Constant start:18:15 end:18:16:
                     vpiParent: Operation
+                    vpiDecompile: "7"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "7"
                     vpiValue: 7
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: top
                       vpiActual: IntTypespec
               vpiRightRange Operation start:18:17 end:18:22:
                 vpiParent: Range
+                vpiDecompile: ONE * 0
                 vpiOpType: multiply (25)
                 vpiOperand (2 items):
                   RefObj name:ONE start:18:17 end:18:20:
                     vpiParent: Operation
+                    vpiDecompile: ONE
                     vpiName: ONE
                     vpiFullName: top.ONE
                     vpiActual: Parameter name:ONE
                   Constant start:18:21 end:18:22:
                     vpiParent: Operation
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: top
                       vpiActual: IntTypespec
           vpiVector: true
@@ -830,6 +878,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:16:8 end:16:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -837,12 +886,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:x start:18:24 end:18:25:
           vpiParent: Module name:top
+          vpiDecompile: x
           vpiName: x
           vpiFullName: top.x
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:18:10 end:18:23:
             vpiParent: Net name:x
+            vpiDecompile: logic [ONE * 7:ONE * 0]
             vpiFullName: top.x
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -854,6 +905,7 @@ Design name:unnamed:
           vpiName: m1
           vpiTypespec RefTypespec name:Module start:23:5 end:23:11:
             vpiParent: RefInstance name:m1
+            vpiDecompile: Module #(.S(1), .T(8))
             vpiName: Module
             vpiFullName: top.m1.Module
             vpiActual: ModuleTypespec name:Module #(.S(1), .T(8))
@@ -862,6 +914,7 @@ Design name:unnamed:
           vpiName: m2
           vpiTypespec RefTypespec name:Module start:24:5 end:24:11:
             vpiParent: RefInstance name:m2
+            vpiDecompile: Module #(.S(2), .T(7))
             vpiName: Module
             vpiFullName: top.m2.Module
             vpiActual: ModuleTypespec name:Module #(.S(2), .T(7))
@@ -870,6 +923,7 @@ Design name:unnamed:
           vpiName: m3
           vpiTypespec RefTypespec name:Module start:25:5 end:25:11:
             vpiParent: RefInstance name:m3
+            vpiDecompile: Module #(.S(3), .T(3))
             vpiName: Module
             vpiFullName: top.m3.Module
             vpiActual: ModuleTypespec name:Module #(.S(3), .T(3))
@@ -878,12 +932,13 @@ Design name:unnamed:
           vpiParent: Module name:top
           vpiCondition Constant start:19:9 end:19:10:
             vpiParent: GenIf
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: top
               vpiActual: IntTypespec
           vpiStmt GenBlock name:blk start:19:12 end:22:8:
@@ -893,30 +948,35 @@ Design name:unnamed:
             vpiParameter (1 items):
               Parameter name:W start:20:20 end:20:21:
                 vpiParent: GenBlock name:blk
+                vpiDecompile: W
                 vpiName: W
                 vpiFullName: top.blk.W
                 vpiLocalParam: true
                 vpiTypespec RefTypespec:
                   vpiParent: Parameter name:W
+                  vpiDecompile: logic
                   vpiFullName: top.blk.W
                   vpiActual: LogicTypespec
                 vpiExpr Operation start:20:24 end:20:31:
                   vpiParent: Parameter name:W
+                  vpiDecompile: ONE * 3
                   vpiOpType: multiply (25)
                   vpiOperand (2 items):
                     RefObj name:ONE start:20:24 end:20:27:
                       vpiParent: Operation
+                      vpiDecompile: ONE
                       vpiName: ONE
                       vpiFullName: top.blk.W.ONE
                       vpiActual: Parameter name:ONE
                     Constant start:20:30 end:20:31:
                       vpiParent: Operation
+                      vpiDecompile: "3"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "3"
                       vpiValue: 3
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top.blk.W
                         vpiActual: IntTypespec
             vpiTypespec (2 items):
@@ -930,31 +990,36 @@ Design name:unnamed:
                     vpiParent: LogicTypespec
                     vpiLeftRange Operation start:21:15 end:21:18:
                       vpiParent: Range
+                      vpiDecompile: W - 1
                       vpiOpType: subtract (11)
                       vpiOperand (2 items):
                         RefObj name:W start:21:15 end:21:16:
                           vpiParent: Operation
+                          vpiDecompile: W
                           vpiName: W
                           vpiFullName: top.blk.W
                           vpiActual: Parameter name:W
                         Constant start:21:17 end:21:18:
                           vpiParent: Operation
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: top.blk
                             vpiActual: IntTypespec
                     vpiRightRange SysFuncCall name:$bits start:21:19 end:21:27:
                       vpiParent: Range
+                      vpiDecompile: "$bits(x)"
                       vpiName Identifier name:$bits start:21:19 end:21:24:
                       vpiArgument (1 items):
                         NamedArgument start:21:25 end:21:26:
                           vpiParent: SysFuncCall name:$bits
                           vpiHighConn RefObj name:x start:21:25 end:21:26:
                             vpiParent: NamedArgument
+                            vpiDecompile: x
                             vpiName: x
                             vpiFullName: top.blk.x
                             vpiActual: Net name:x
@@ -962,12 +1027,14 @@ Design name:unnamed:
             vpiNet (1 items):
               Net name:x start:21:29 end:21:30:
                 vpiParent: GenBlock name:blk
+                vpiDecompile: x
                 vpiName: x
                 vpiFullName: top.blk.x
                 vpiConstantSelect: true
                 vpiNetType: wire (1)
                 vpiTypespec RefTypespec start:21:14 end:21:28:
                   vpiParent: Net name:x
+                  vpiDecompile: logic [W - 1:$bits(x)]
                   vpiFullName: top.blk.x
                   vpiActual: LogicTypespec
     Module name:Module #(.S(1), .T(8)) file:$Source01/dut.sv start:1:1 end:14:10:
@@ -977,38 +1044,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:S start:2:15 end:2:16:
           vpiParent: Module name:Module #(.S(1), .T(8))
+          vpiDecompile: S
           vpiName: S
           vpiFullName: Module #(.S(1), .T(8)).S
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:S
+            vpiDecompile: logic
             vpiFullName: Module #(.S(1), .T(8)).S
             vpiActual: LogicTypespec
           vpiExpr Constant start:23:14 end:23:15:
             vpiParent: Parameter name:S
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(1), .T(8)).S
               vpiActual: IntTypespec
         Parameter name:T start:3:15 end:3:16:
           vpiParent: Module name:Module #(.S(1), .T(8))
+          vpiDecompile: T
           vpiName: T
           vpiFullName: Module #(.S(1), .T(8)).T
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:T
+            vpiDecompile: logic
             vpiFullName: Module #(.S(1), .T(8)).T
             vpiActual: LogicTypespec
           vpiExpr Constant start:23:17 end:23:18:
             vpiParent: Parameter name:T
+            vpiDecompile: "8"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "8"
             vpiValue: 8
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(1), .T(8)).T
               vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -1022,31 +1095,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:4:11 end:4:14:
                 vpiParent: Range
+                vpiDecompile: T - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:T start:4:11 end:4:12:
                     vpiParent: Operation
+                    vpiDecompile: T
                     vpiName: T
                     vpiFullName: Module #(.S(1), .T(8)).T
                     vpiActual: Parameter name:T
                   Constant start:4:13 end:4:14:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Module #(.S(1), .T(8))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:4:15 end:4:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Module #(.S(1), .T(8))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -1058,6 +1135,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:14:
         vpiParent: Module name:Module #(.S(1), .T(8))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Module #(.S(1), .T(8)).work
         vpiActual: Library name:work
@@ -1065,12 +1143,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:x start:4:18 end:4:19:
           vpiParent: Module name:Module #(.S(1), .T(8))
+          vpiDecompile: x
           vpiName: x
           vpiFullName: Module #(.S(1), .T(8)).x
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:4:10 end:4:17:
             vpiParent: Net name:x
+            vpiDecompile: logic [T - 1:0]
             vpiFullName: Module #(.S(1), .T(8)).x
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1079,41 +1159,47 @@ Design name:unnamed:
           vpiParent: Module name:Module #(.S(1), .T(8))
           vpiStmt SysTaskCall name:$display start:13:13 end:13:87:
             vpiParent: Initial
+            vpiDecompile: "$display(\"Module %0d: %b %0d %b %0d\", S, Module.x, T, Module.a.b.y, T + 1)"
             vpiName Identifier name:$display start:13:13 end:13:21:
             vpiArgument (6 items):
               NamedArgument start:13:22 end:13:49:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Constant start:13:22 end:13:49:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"Module %0d: %b %0d %b %0d\""
                   vpiConstType: string (6)
                   vpiSize: 200
-                  vpiDecompile: "\"Module %0d: %b %0d %b %0d\""
                   vpiValue: "Module %0d: %b %0d %b %0d"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: Module #(.S(1), .T(8))
                     vpiActual: StringTypespec
               NamedArgument start:13:51 end:13:52:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:S start:13:51 end:13:52:
                   vpiParent: NamedArgument
+                  vpiDecompile: S
                   vpiName: S
                   vpiFullName: Module #(.S(1), .T(8)).S
                   vpiActual: Parameter name:S
               NamedArgument start:13:54 end:13:62:
                 vpiParent: SysTaskCall name:$display
-                vpiHighConn RefObj name:Module.x start:13:54 end:13:62:
+                vpiHighConn RefObj name:x start:13:54 end:13:62:
                   vpiParent: NamedArgument
-                  vpiName: Module.x
-                  vpiFullName: Module #(.S(1), .T(8)).Module.x
+                  vpiDecompile: Module.x
+                  vpiName: x
+                  vpiFullName: Module #(.S(1), .T(8)).x
                   vpiPathElem (2 items):
                     RefObj name:Module start:13:54 end:13:60:
-                      vpiParent: RefObj name:Module.x
+                      vpiParent: RefObj name:x
+                      vpiDecompile: Module
                       vpiName: Module
                       vpiFullName: Module #(.S(1), .T(8)).Module
                       vpiActual: Module name:Module
                     RefObj name:x start:13:61 end:13:62:
-                      vpiParent: RefObj name:Module.x
+                      vpiParent: RefObj name:x
+                      vpiDecompile: x
                       vpiName: x
                       vpiFullName: Module #(.S(1), .T(8)).x
                       vpiActual: Net name:x
@@ -1122,33 +1208,39 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:T start:13:64 end:13:65:
                   vpiParent: NamedArgument
+                  vpiDecompile: T
                   vpiName: T
                   vpiFullName: Module #(.S(1), .T(8)).T
                   vpiActual: Parameter name:T
               NamedArgument start:13:67 end:13:79:
                 vpiParent: SysTaskCall name:$display
-                vpiHighConn RefObj name:Module.a.b.y start:13:67 end:13:79:
+                vpiHighConn RefObj name:y start:13:67 end:13:79:
                   vpiParent: NamedArgument
-                  vpiName: Module.a.b.y
-                  vpiFullName: Module #(.S(1), .T(8)).Module.a.b.y
+                  vpiDecompile: Module.a.b.y
+                  vpiName: y
+                  vpiFullName: Module #(.S(1), .T(8)).y
                   vpiPathElem (4 items):
                     RefObj name:Module start:13:67 end:13:73:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: Module
                       vpiName: Module
                       vpiFullName: Module #(.S(1), .T(8)).Module
                       vpiActual: Module name:Module
                     RefObj name:a start:13:74 end:13:75:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: a
                       vpiName: a
                       vpiFullName: Module #(.S(1), .T(8)).a
                       vpiActual: GenBlock name:a
                     RefObj name:b start:13:76 end:13:77:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: b
                       vpiName: b
                       vpiFullName: Module #(.S(1), .T(8)).b
                       vpiActual: GenBlock name:b
                     RefObj name:y start:13:78 end:13:79:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: y
                       vpiName: y
                       vpiFullName: Module #(.S(1), .T(8)).y
                       vpiActual: Net name:y
@@ -1157,21 +1249,24 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Operation start:13:81 end:13:86:
                   vpiParent: NamedArgument
+                  vpiDecompile: T + 1
                   vpiOpType: add (24)
                   vpiOperand (2 items):
                     RefObj name:T start:13:81 end:13:82:
                       vpiParent: Operation
+                      vpiDecompile: T
                       vpiName: T
                       vpiFullName: Module #(.S(1), .T(8)).T
                       vpiActual: Parameter name:T
                     Constant start:13:85 end:13:86:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: Module #(.S(1), .T(8))
                         vpiActual: IntTypespec
       vpiSysTaskCall (1 items):
@@ -1184,6 +1279,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:S start:6:13 end:6:14:
                 vpiParent: GenIf
+                vpiDecompile: S
                 vpiName: S
                 vpiFullName: Module #(.S(1), .T(8)).S
                 vpiActual: Parameter name:S
@@ -1196,6 +1292,7 @@ Design name:unnamed:
                     vpiParent: GenBlock name:a
                     vpiCondition RefObj name:S start:7:17 end:7:18:
                       vpiParent: GenIf
+                      vpiDecompile: S
                       vpiName: S
                       vpiFullName: Module #(.S(1), .T(8)).a.S
                       vpiActual: Parameter name:S
@@ -1211,23 +1308,26 @@ Design name:unnamed:
                               vpiParent: LogicTypespec
                               vpiLeftRange RefObj name:T start:9:23 end:9:24:
                                 vpiParent: Range
+                                vpiDecompile: T
                                 vpiName: T
                                 vpiFullName: Module #(.S(1), .T(8)).a.b.T
                                 vpiActual: Parameter name:T
                               vpiRightRange Constant start:9:25 end:9:26:
                                 vpiParent: Range
+                                vpiDecompile: "0"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "0"
                                 vpiValue: 0
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: int
                                   vpiFullName: Module #(.S(1), .T(8)).a.b
                                   vpiActual: IntTypespec
                           vpiVector: true
                       vpiNet (1 items):
                         Net name:y start:9:28 end:9:29:
                           vpiParent: GenBlock name:b
+                          vpiDecompile: y
                           vpiName: y
                           vpiFullName: Module #(.S(1), .T(8)).a.b.y
                           vpiConstantSelect: true
@@ -1235,16 +1335,18 @@ Design name:unnamed:
                           vpiNetType: wire (1)
                           vpiTypespec RefTypespec start:9:22 end:9:27:
                             vpiParent: Net name:y
+                            vpiDecompile: logic [T:0]
                             vpiFullName: Module #(.S(1), .T(8)).a.b.y
                             vpiActual: LogicTypespec
                           vpiValue Constant start:9:32 end:9:37:
                             vpiParent: Net name:y
+                            vpiDecompile: "1'sbz"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'sbz"
                             vpiValue: z
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic signed
                               vpiFullName: Module #(.S(1), .T(8)).a.b.y
                               vpiActual: LogicTypespec
                       vpiContAssign (1 items):
@@ -1252,30 +1354,34 @@ Design name:unnamed:
                           vpiParent: GenBlock name:b
                           vpiStrength0: strong (64)
                           vpiStrength1: strong (64)
-                          vpiLhs RefObj name:Module.x start:8:24 end:8:32:
+                          vpiLhs RefObj name:x start:8:24 end:8:32:
                             vpiParent: ContAssign
-                            vpiName: Module.x
-                            vpiFullName: Module #(.S(1), .T(8)).a.b.Module.x
+                            vpiDecompile: Module.x
+                            vpiName: x
+                            vpiFullName: Module #(.S(1), .T(8)).a.b.x
                             vpiPathElem (2 items):
                               RefObj name:Module start:8:24 end:8:30:
-                                vpiParent: RefObj name:Module.x
+                                vpiParent: RefObj name:x
+                                vpiDecompile: Module
                                 vpiName: Module
                                 vpiFullName: Module #(.S(1), .T(8)).a.b.Module
                                 vpiActual: Module name:Module
                               RefObj name:x start:8:31 end:8:32:
-                                vpiParent: RefObj name:Module.x
+                                vpiParent: RefObj name:x
+                                vpiDecompile: x
                                 vpiName: x
                                 vpiFullName: Module #(.S(1), .T(8)).a.b.x
                                 vpiActual: Net name:x
                             vpiActual: Net name:x
                           vpiRhs Constant start:8:35 end:8:40:
                             vpiParent: ContAssign
+                            vpiDecompile: "1'sb1"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'sb1"
                             vpiValue: "1"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic signed
                               vpiFullName: Module #(.S(1), .T(8)).a.b
                               vpiActual: LogicTypespec
       vpiIsSpecialization: true
@@ -1287,38 +1393,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:S start:2:15 end:2:16:
           vpiParent: Module name:Module #(.S(2), .T(7))
+          vpiDecompile: S
           vpiName: S
           vpiFullName: Module #(.S(2), .T(7)).S
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:S
+            vpiDecompile: logic
             vpiFullName: Module #(.S(2), .T(7)).S
             vpiActual: LogicTypespec
           vpiExpr Constant start:24:14 end:24:15:
             vpiParent: Parameter name:S
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(2), .T(7)).S
               vpiActual: IntTypespec
         Parameter name:T start:3:15 end:3:16:
           vpiParent: Module name:Module #(.S(2), .T(7))
+          vpiDecompile: T
           vpiName: T
           vpiFullName: Module #(.S(2), .T(7)).T
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:T
+            vpiDecompile: logic
             vpiFullName: Module #(.S(2), .T(7)).T
             vpiActual: LogicTypespec
           vpiExpr Constant start:24:17 end:24:18:
             vpiParent: Parameter name:T
+            vpiDecompile: "7"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "7"
             vpiValue: 7
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(2), .T(7)).T
               vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -1332,31 +1444,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:4:11 end:4:14:
                 vpiParent: Range
+                vpiDecompile: T - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:T start:4:11 end:4:12:
                     vpiParent: Operation
+                    vpiDecompile: T
                     vpiName: T
                     vpiFullName: Module #(.S(2), .T(7)).T
                     vpiActual: Parameter name:T
                   Constant start:4:13 end:4:14:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Module #(.S(2), .T(7))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:4:15 end:4:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Module #(.S(2), .T(7))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -1368,6 +1484,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:14:
         vpiParent: Module name:Module #(.S(2), .T(7))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Module #(.S(2), .T(7)).work
         vpiActual: Library name:work
@@ -1375,12 +1492,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:x start:4:18 end:4:19:
           vpiParent: Module name:Module #(.S(2), .T(7))
+          vpiDecompile: x
           vpiName: x
           vpiFullName: Module #(.S(2), .T(7)).x
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:4:10 end:4:17:
             vpiParent: Net name:x
+            vpiDecompile: logic [T - 1:0]
             vpiFullName: Module #(.S(2), .T(7)).x
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1389,41 +1508,47 @@ Design name:unnamed:
           vpiParent: Module name:Module #(.S(2), .T(7))
           vpiStmt SysTaskCall name:$display start:13:13 end:13:87:
             vpiParent: Initial
+            vpiDecompile: "$display(\"Module %0d: %b %0d %b %0d\", S, Module.x, T, Module.a.b.y, T + 1)"
             vpiName Identifier name:$display start:13:13 end:13:21:
             vpiArgument (6 items):
               NamedArgument start:13:22 end:13:49:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Constant start:13:22 end:13:49:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"Module %0d: %b %0d %b %0d\""
                   vpiConstType: string (6)
                   vpiSize: 200
-                  vpiDecompile: "\"Module %0d: %b %0d %b %0d\""
                   vpiValue: "Module %0d: %b %0d %b %0d"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: Module #(.S(2), .T(7))
                     vpiActual: StringTypespec
               NamedArgument start:13:51 end:13:52:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:S start:13:51 end:13:52:
                   vpiParent: NamedArgument
+                  vpiDecompile: S
                   vpiName: S
                   vpiFullName: Module #(.S(2), .T(7)).S
                   vpiActual: Parameter name:S
               NamedArgument start:13:54 end:13:62:
                 vpiParent: SysTaskCall name:$display
-                vpiHighConn RefObj name:Module.x start:13:54 end:13:62:
+                vpiHighConn RefObj name:x start:13:54 end:13:62:
                   vpiParent: NamedArgument
-                  vpiName: Module.x
-                  vpiFullName: Module #(.S(2), .T(7)).Module.x
+                  vpiDecompile: Module.x
+                  vpiName: x
+                  vpiFullName: Module #(.S(2), .T(7)).x
                   vpiPathElem (2 items):
                     RefObj name:Module start:13:54 end:13:60:
-                      vpiParent: RefObj name:Module.x
+                      vpiParent: RefObj name:x
+                      vpiDecompile: Module
                       vpiName: Module
                       vpiFullName: Module #(.S(2), .T(7)).Module
                       vpiActual: Module name:Module
                     RefObj name:x start:13:61 end:13:62:
-                      vpiParent: RefObj name:Module.x
+                      vpiParent: RefObj name:x
+                      vpiDecompile: x
                       vpiName: x
                       vpiFullName: Module #(.S(2), .T(7)).x
                       vpiActual: Net name:x
@@ -1432,33 +1557,39 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:T start:13:64 end:13:65:
                   vpiParent: NamedArgument
+                  vpiDecompile: T
                   vpiName: T
                   vpiFullName: Module #(.S(2), .T(7)).T
                   vpiActual: Parameter name:T
               NamedArgument start:13:67 end:13:79:
                 vpiParent: SysTaskCall name:$display
-                vpiHighConn RefObj name:Module.a.b.y start:13:67 end:13:79:
+                vpiHighConn RefObj name:y start:13:67 end:13:79:
                   vpiParent: NamedArgument
-                  vpiName: Module.a.b.y
-                  vpiFullName: Module #(.S(2), .T(7)).Module.a.b.y
+                  vpiDecompile: Module.a.b.y
+                  vpiName: y
+                  vpiFullName: Module #(.S(2), .T(7)).y
                   vpiPathElem (4 items):
                     RefObj name:Module start:13:67 end:13:73:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: Module
                       vpiName: Module
                       vpiFullName: Module #(.S(2), .T(7)).Module
                       vpiActual: Module name:Module
                     RefObj name:a start:13:74 end:13:75:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: a
                       vpiName: a
                       vpiFullName: Module #(.S(2), .T(7)).a
                       vpiActual: GenBlock name:a
                     RefObj name:b start:13:76 end:13:77:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: b
                       vpiName: b
                       vpiFullName: Module #(.S(2), .T(7)).b
                       vpiActual: GenBlock name:b
                     RefObj name:y start:13:78 end:13:79:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: y
                       vpiName: y
                       vpiFullName: Module #(.S(2), .T(7)).y
                       vpiActual: Net name:y
@@ -1467,21 +1598,24 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Operation start:13:81 end:13:86:
                   vpiParent: NamedArgument
+                  vpiDecompile: T + 1
                   vpiOpType: add (24)
                   vpiOperand (2 items):
                     RefObj name:T start:13:81 end:13:82:
                       vpiParent: Operation
+                      vpiDecompile: T
                       vpiName: T
                       vpiFullName: Module #(.S(2), .T(7)).T
                       vpiActual: Parameter name:T
                     Constant start:13:85 end:13:86:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: Module #(.S(2), .T(7))
                         vpiActual: IntTypespec
       vpiSysTaskCall (1 items):
@@ -1494,6 +1628,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:S start:6:13 end:6:14:
                 vpiParent: GenIf
+                vpiDecompile: S
                 vpiName: S
                 vpiFullName: Module #(.S(2), .T(7)).S
                 vpiActual: Parameter name:S
@@ -1506,6 +1641,7 @@ Design name:unnamed:
                     vpiParent: GenBlock name:a
                     vpiCondition RefObj name:S start:7:17 end:7:18:
                       vpiParent: GenIf
+                      vpiDecompile: S
                       vpiName: S
                       vpiFullName: Module #(.S(2), .T(7)).a.S
                       vpiActual: Parameter name:S
@@ -1521,23 +1657,26 @@ Design name:unnamed:
                               vpiParent: LogicTypespec
                               vpiLeftRange RefObj name:T start:9:23 end:9:24:
                                 vpiParent: Range
+                                vpiDecompile: T
                                 vpiName: T
                                 vpiFullName: Module #(.S(2), .T(7)).a.b.T
                                 vpiActual: Parameter name:T
                               vpiRightRange Constant start:9:25 end:9:26:
                                 vpiParent: Range
+                                vpiDecompile: "0"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "0"
                                 vpiValue: 0
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: int
                                   vpiFullName: Module #(.S(2), .T(7)).a.b
                                   vpiActual: IntTypespec
                           vpiVector: true
                       vpiNet (1 items):
                         Net name:y start:9:28 end:9:29:
                           vpiParent: GenBlock name:b
+                          vpiDecompile: y
                           vpiName: y
                           vpiFullName: Module #(.S(2), .T(7)).a.b.y
                           vpiConstantSelect: true
@@ -1545,16 +1684,18 @@ Design name:unnamed:
                           vpiNetType: wire (1)
                           vpiTypespec RefTypespec start:9:22 end:9:27:
                             vpiParent: Net name:y
+                            vpiDecompile: logic [T:0]
                             vpiFullName: Module #(.S(2), .T(7)).a.b.y
                             vpiActual: LogicTypespec
                           vpiValue Constant start:9:32 end:9:37:
                             vpiParent: Net name:y
+                            vpiDecompile: "1'sbz"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'sbz"
                             vpiValue: z
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic signed
                               vpiFullName: Module #(.S(2), .T(7)).a.b.y
                               vpiActual: LogicTypespec
                       vpiContAssign (1 items):
@@ -1562,30 +1703,34 @@ Design name:unnamed:
                           vpiParent: GenBlock name:b
                           vpiStrength0: strong (64)
                           vpiStrength1: strong (64)
-                          vpiLhs RefObj name:Module.x start:8:24 end:8:32:
+                          vpiLhs RefObj name:x start:8:24 end:8:32:
                             vpiParent: ContAssign
-                            vpiName: Module.x
-                            vpiFullName: Module #(.S(2), .T(7)).a.b.Module.x
+                            vpiDecompile: Module.x
+                            vpiName: x
+                            vpiFullName: Module #(.S(2), .T(7)).a.b.x
                             vpiPathElem (2 items):
                               RefObj name:Module start:8:24 end:8:30:
-                                vpiParent: RefObj name:Module.x
+                                vpiParent: RefObj name:x
+                                vpiDecompile: Module
                                 vpiName: Module
                                 vpiFullName: Module #(.S(2), .T(7)).a.b.Module
                                 vpiActual: Module name:Module
                               RefObj name:x start:8:31 end:8:32:
-                                vpiParent: RefObj name:Module.x
+                                vpiParent: RefObj name:x
+                                vpiDecompile: x
                                 vpiName: x
                                 vpiFullName: Module #(.S(2), .T(7)).a.b.x
                                 vpiActual: Net name:x
                             vpiActual: Net name:x
                           vpiRhs Constant start:8:35 end:8:40:
                             vpiParent: ContAssign
+                            vpiDecompile: "1'sb1"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'sb1"
                             vpiValue: "1"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic signed
                               vpiFullName: Module #(.S(2), .T(7)).a.b
                               vpiActual: LogicTypespec
       vpiIsSpecialization: true
@@ -1597,38 +1742,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:S start:2:15 end:2:16:
           vpiParent: Module name:Module #(.S(3), .T(3))
+          vpiDecompile: S
           vpiName: S
           vpiFullName: Module #(.S(3), .T(3)).S
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:S
+            vpiDecompile: logic
             vpiFullName: Module #(.S(3), .T(3)).S
             vpiActual: LogicTypespec
           vpiExpr Constant start:25:14 end:25:15:
             vpiParent: Parameter name:S
+            vpiDecompile: "3"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "3"
             vpiValue: 3
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(3), .T(3)).S
               vpiActual: IntTypespec
         Parameter name:T start:3:15 end:3:16:
           vpiParent: Module name:Module #(.S(3), .T(3))
+          vpiDecompile: T
           vpiName: T
           vpiFullName: Module #(.S(3), .T(3)).T
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:T
+            vpiDecompile: logic
             vpiFullName: Module #(.S(3), .T(3)).T
             vpiActual: LogicTypespec
           vpiExpr Constant start:25:17 end:25:18:
             vpiParent: Parameter name:T
+            vpiDecompile: "3"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "3"
             vpiValue: 3
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(3), .T(3)).T
               vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -1642,31 +1793,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:4:11 end:4:14:
                 vpiParent: Range
+                vpiDecompile: T - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:T start:4:11 end:4:12:
                     vpiParent: Operation
+                    vpiDecompile: T
                     vpiName: T
                     vpiFullName: Module #(.S(3), .T(3)).T
                     vpiActual: Parameter name:T
                   Constant start:4:13 end:4:14:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Module #(.S(3), .T(3))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:4:15 end:4:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Module #(.S(3), .T(3))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -1678,6 +1833,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:14:
         vpiParent: Module name:Module #(.S(3), .T(3))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Module #(.S(3), .T(3)).work
         vpiActual: Library name:work
@@ -1685,12 +1841,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:x start:4:18 end:4:19:
           vpiParent: Module name:Module #(.S(3), .T(3))
+          vpiDecompile: x
           vpiName: x
           vpiFullName: Module #(.S(3), .T(3)).x
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:4:10 end:4:17:
             vpiParent: Net name:x
+            vpiDecompile: logic [T - 1:0]
             vpiFullName: Module #(.S(3), .T(3)).x
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1699,41 +1857,47 @@ Design name:unnamed:
           vpiParent: Module name:Module #(.S(3), .T(3))
           vpiStmt SysTaskCall name:$display start:13:13 end:13:87:
             vpiParent: Initial
+            vpiDecompile: "$display(\"Module %0d: %b %0d %b %0d\", S, Module.x, T, Module.a.b.y, T + 1)"
             vpiName Identifier name:$display start:13:13 end:13:21:
             vpiArgument (6 items):
               NamedArgument start:13:22 end:13:49:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Constant start:13:22 end:13:49:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"Module %0d: %b %0d %b %0d\""
                   vpiConstType: string (6)
                   vpiSize: 200
-                  vpiDecompile: "\"Module %0d: %b %0d %b %0d\""
                   vpiValue: "Module %0d: %b %0d %b %0d"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: Module #(.S(3), .T(3))
                     vpiActual: StringTypespec
               NamedArgument start:13:51 end:13:52:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:S start:13:51 end:13:52:
                   vpiParent: NamedArgument
+                  vpiDecompile: S
                   vpiName: S
                   vpiFullName: Module #(.S(3), .T(3)).S
                   vpiActual: Parameter name:S
               NamedArgument start:13:54 end:13:62:
                 vpiParent: SysTaskCall name:$display
-                vpiHighConn RefObj name:Module.x start:13:54 end:13:62:
+                vpiHighConn RefObj name:x start:13:54 end:13:62:
                   vpiParent: NamedArgument
-                  vpiName: Module.x
-                  vpiFullName: Module #(.S(3), .T(3)).Module.x
+                  vpiDecompile: Module.x
+                  vpiName: x
+                  vpiFullName: Module #(.S(3), .T(3)).x
                   vpiPathElem (2 items):
                     RefObj name:Module start:13:54 end:13:60:
-                      vpiParent: RefObj name:Module.x
+                      vpiParent: RefObj name:x
+                      vpiDecompile: Module
                       vpiName: Module
                       vpiFullName: Module #(.S(3), .T(3)).Module
                       vpiActual: Module name:Module
                     RefObj name:x start:13:61 end:13:62:
-                      vpiParent: RefObj name:Module.x
+                      vpiParent: RefObj name:x
+                      vpiDecompile: x
                       vpiName: x
                       vpiFullName: Module #(.S(3), .T(3)).x
                       vpiActual: Net name:x
@@ -1742,33 +1906,39 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn RefObj name:T start:13:64 end:13:65:
                   vpiParent: NamedArgument
+                  vpiDecompile: T
                   vpiName: T
                   vpiFullName: Module #(.S(3), .T(3)).T
                   vpiActual: Parameter name:T
               NamedArgument start:13:67 end:13:79:
                 vpiParent: SysTaskCall name:$display
-                vpiHighConn RefObj name:Module.a.b.y start:13:67 end:13:79:
+                vpiHighConn RefObj name:y start:13:67 end:13:79:
                   vpiParent: NamedArgument
-                  vpiName: Module.a.b.y
-                  vpiFullName: Module #(.S(3), .T(3)).Module.a.b.y
+                  vpiDecompile: Module.a.b.y
+                  vpiName: y
+                  vpiFullName: Module #(.S(3), .T(3)).y
                   vpiPathElem (4 items):
                     RefObj name:Module start:13:67 end:13:73:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: Module
                       vpiName: Module
                       vpiFullName: Module #(.S(3), .T(3)).Module
                       vpiActual: Module name:Module
                     RefObj name:a start:13:74 end:13:75:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: a
                       vpiName: a
                       vpiFullName: Module #(.S(3), .T(3)).a
                       vpiActual: GenBlock name:a
                     RefObj name:b start:13:76 end:13:77:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: b
                       vpiName: b
                       vpiFullName: Module #(.S(3), .T(3)).b
                       vpiActual: GenBlock name:b
                     RefObj name:y start:13:78 end:13:79:
-                      vpiParent: RefObj name:Module.a.b.y
+                      vpiParent: RefObj name:y
+                      vpiDecompile: y
                       vpiName: y
                       vpiFullName: Module #(.S(3), .T(3)).y
                       vpiActual: Net name:y
@@ -1777,21 +1947,24 @@ Design name:unnamed:
                 vpiParent: SysTaskCall name:$display
                 vpiHighConn Operation start:13:81 end:13:86:
                   vpiParent: NamedArgument
+                  vpiDecompile: T + 1
                   vpiOpType: add (24)
                   vpiOperand (2 items):
                     RefObj name:T start:13:81 end:13:82:
                       vpiParent: Operation
+                      vpiDecompile: T
                       vpiName: T
                       vpiFullName: Module #(.S(3), .T(3)).T
                       vpiActual: Parameter name:T
                     Constant start:13:85 end:13:86:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: Module #(.S(3), .T(3))
                         vpiActual: IntTypespec
       vpiSysTaskCall (1 items):
@@ -1804,6 +1977,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:S start:6:13 end:6:14:
                 vpiParent: GenIf
+                vpiDecompile: S
                 vpiName: S
                 vpiFullName: Module #(.S(3), .T(3)).S
                 vpiActual: Parameter name:S
@@ -1816,6 +1990,7 @@ Design name:unnamed:
                     vpiParent: GenBlock name:a
                     vpiCondition RefObj name:S start:7:17 end:7:18:
                       vpiParent: GenIf
+                      vpiDecompile: S
                       vpiName: S
                       vpiFullName: Module #(.S(3), .T(3)).a.S
                       vpiActual: Parameter name:S
@@ -1831,23 +2006,26 @@ Design name:unnamed:
                               vpiParent: LogicTypespec
                               vpiLeftRange RefObj name:T start:9:23 end:9:24:
                                 vpiParent: Range
+                                vpiDecompile: T
                                 vpiName: T
                                 vpiFullName: Module #(.S(3), .T(3)).a.b.T
                                 vpiActual: Parameter name:T
                               vpiRightRange Constant start:9:25 end:9:26:
                                 vpiParent: Range
+                                vpiDecompile: "0"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "0"
                                 vpiValue: 0
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: int
                                   vpiFullName: Module #(.S(3), .T(3)).a.b
                                   vpiActual: IntTypespec
                           vpiVector: true
                       vpiNet (1 items):
                         Net name:y start:9:28 end:9:29:
                           vpiParent: GenBlock name:b
+                          vpiDecompile: y
                           vpiName: y
                           vpiFullName: Module #(.S(3), .T(3)).a.b.y
                           vpiConstantSelect: true
@@ -1855,16 +2033,18 @@ Design name:unnamed:
                           vpiNetType: wire (1)
                           vpiTypespec RefTypespec start:9:22 end:9:27:
                             vpiParent: Net name:y
+                            vpiDecompile: logic [T:0]
                             vpiFullName: Module #(.S(3), .T(3)).a.b.y
                             vpiActual: LogicTypespec
                           vpiValue Constant start:9:32 end:9:37:
                             vpiParent: Net name:y
+                            vpiDecompile: "1'sbz"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'sbz"
                             vpiValue: z
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic signed
                               vpiFullName: Module #(.S(3), .T(3)).a.b.y
                               vpiActual: LogicTypespec
                       vpiContAssign (1 items):
@@ -1872,30 +2052,34 @@ Design name:unnamed:
                           vpiParent: GenBlock name:b
                           vpiStrength0: strong (64)
                           vpiStrength1: strong (64)
-                          vpiLhs RefObj name:Module.x start:8:24 end:8:32:
+                          vpiLhs RefObj name:x start:8:24 end:8:32:
                             vpiParent: ContAssign
-                            vpiName: Module.x
-                            vpiFullName: Module #(.S(3), .T(3)).a.b.Module.x
+                            vpiDecompile: Module.x
+                            vpiName: x
+                            vpiFullName: Module #(.S(3), .T(3)).a.b.x
                             vpiPathElem (2 items):
                               RefObj name:Module start:8:24 end:8:30:
-                                vpiParent: RefObj name:Module.x
+                                vpiParent: RefObj name:x
+                                vpiDecompile: Module
                                 vpiName: Module
                                 vpiFullName: Module #(.S(3), .T(3)).a.b.Module
                                 vpiActual: Module name:Module
                               RefObj name:x start:8:31 end:8:32:
-                                vpiParent: RefObj name:Module.x
+                                vpiParent: RefObj name:x
+                                vpiDecompile: x
                                 vpiName: x
                                 vpiFullName: Module #(.S(3), .T(3)).a.b.x
                                 vpiActual: Net name:x
                             vpiActual: Net name:x
                           vpiRhs Constant start:8:35 end:8:40:
                             vpiParent: ContAssign
+                            vpiDecompile: "1'sb1"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'sb1"
                             vpiValue: "1"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic signed
                               vpiFullName: Module #(.S(3), .T(3)).a.b
                               vpiActual: LogicTypespec
       vpiIsSpecialization: true
@@ -1928,34 +2112,38 @@ Design name:unnamed:
           vpiParent: ModuleTypespec name:Module #(.S(1), .T(8))
           vpiLhs RefObj name:S start:2:15 end:2:16:
             vpiParent: ParamAssign
+            vpiDecompile: S
             vpiName: S
             vpiFullName: Module #(.S(1), .T(8)).S
             vpiActual: Parameter name:S
           vpiRhs Constant start:23:14 end:23:15:
             vpiParent: ParamAssign
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(1), .T(8))
               vpiActual: IntTypespec
         ParamAssign start:23:17 end:23:18:
           vpiParent: ModuleTypespec name:Module #(.S(1), .T(8))
           vpiLhs RefObj name:T start:3:15 end:3:16:
             vpiParent: ParamAssign
+            vpiDecompile: T
             vpiName: T
             vpiFullName: Module #(.S(1), .T(8)).T
             vpiActual: Parameter name:T
           vpiRhs Constant start:23:17 end:23:18:
             vpiParent: ParamAssign
+            vpiDecompile: "8"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "8"
             vpiValue: 8
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(1), .T(8))
               vpiActual: IntTypespec
       vpiModule: Module name:Module #(.S(1), .T(8))
@@ -1968,34 +2156,38 @@ Design name:unnamed:
           vpiParent: ModuleTypespec name:Module #(.S(2), .T(7))
           vpiLhs RefObj name:S start:2:15 end:2:16:
             vpiParent: ParamAssign
+            vpiDecompile: S
             vpiName: S
             vpiFullName: Module #(.S(2), .T(7)).S
             vpiActual: Parameter name:S
           vpiRhs Constant start:24:14 end:24:15:
             vpiParent: ParamAssign
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(2), .T(7))
               vpiActual: IntTypespec
         ParamAssign start:24:17 end:24:18:
           vpiParent: ModuleTypespec name:Module #(.S(2), .T(7))
           vpiLhs RefObj name:T start:3:15 end:3:16:
             vpiParent: ParamAssign
+            vpiDecompile: T
             vpiName: T
             vpiFullName: Module #(.S(2), .T(7)).T
             vpiActual: Parameter name:T
           vpiRhs Constant start:24:17 end:24:18:
             vpiParent: ParamAssign
+            vpiDecompile: "7"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "7"
             vpiValue: 7
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(2), .T(7))
               vpiActual: IntTypespec
       vpiModule: Module name:Module #(.S(2), .T(7))
@@ -2008,34 +2200,38 @@ Design name:unnamed:
           vpiParent: ModuleTypespec name:Module #(.S(3), .T(3))
           vpiLhs RefObj name:S start:2:15 end:2:16:
             vpiParent: ParamAssign
+            vpiDecompile: S
             vpiName: S
             vpiFullName: Module #(.S(3), .T(3)).S
             vpiActual: Parameter name:S
           vpiRhs Constant start:25:14 end:25:15:
             vpiParent: ParamAssign
+            vpiDecompile: "3"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "3"
             vpiValue: 3
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(3), .T(3))
               vpiActual: IntTypespec
         ParamAssign start:25:17 end:25:18:
           vpiParent: ModuleTypespec name:Module #(.S(3), .T(3))
           vpiLhs RefObj name:T start:3:15 end:3:16:
             vpiParent: ParamAssign
+            vpiDecompile: T
             vpiName: T
             vpiFullName: Module #(.S(3), .T(3)).T
             vpiActual: Parameter name:T
           vpiRhs Constant start:25:17 end:25:18:
             vpiParent: ParamAssign
+            vpiDecompile: "3"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "3"
             vpiValue: 3
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Module #(.S(3), .T(3))
               vpiActual: IntTypespec
       vpiModule: Module name:Module #(.S(3), .T(3))

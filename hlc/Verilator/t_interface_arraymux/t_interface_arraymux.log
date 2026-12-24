@@ -953,6 +953,7 @@ Design name:unnamed:
               vpiName: foo
               vpiTypespec RefTypespec name:unique_id_t start:9:7 end:9:18:
                 vpiParent: TypespecMember name:foo
+                vpiDecompile: unique_id_t
                 vpiName: unique_id_t
                 vpiFullName: pkg::foo::unique_id_t
                 vpiActual: TypedefTypespec name:unique_id_t
@@ -965,6 +966,7 @@ Design name:unnamed:
               vpiName: bar
               vpiTypespec RefTypespec name:inner_thing_t start:12:7 end:12:20:
                 vpiParent: TypespecMember name:bar
+                vpiDecompile: inner_thing_t
                 vpiName: inner_thing_t
                 vpiFullName: pkg::bar::inner_thing_t
                 vpiActual: TypedefTypespec name:inner_thing_t
@@ -973,6 +975,7 @@ Design name:unnamed:
               vpiName: baz
               vpiTypespec RefTypespec name:inner_thing_t start:13:7 end:13:20:
                 vpiParent: TypespecMember name:baz
+                vpiDecompile: inner_thing_t
                 vpiName: inner_thing_t
                 vpiFullName: pkg::baz::inner_thing_t
                 vpiActual: TypedefTypespec name:inner_thing_t
@@ -982,6 +985,7 @@ Design name:unnamed:
           vpiName Identifier name:unique_id_t start:7:25 end:7:36:
           vpiTypedefAlias RefTypespec start:7:12 end:7:24:
             vpiParent: Typedef name:unique_id_t
+            vpiDecompile: logic [31:0]
             vpiFullName: pkg::unique_id_t
             vpiActual: LogicTypespec
         Typedef name:inner_thing_t start:8:4 end:10:20:
@@ -1006,22 +1010,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:7:19 end:7:21:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: pkg
                   vpiActual: IntTypespec
               vpiRightRange Constant start:7:22 end:7:23:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: pkg
                   vpiActual: IntTypespec
           vpiVector: true
@@ -1053,6 +1059,7 @@ Design name:unnamed:
       vpiTimeUnit: -9
       vpiLibrary RefObj name:work start:6:9 end:6:12:
         vpiParent: Package name:pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: pkg::work
         vpiActual: Library name:work
@@ -1066,42 +1073,49 @@ Design name:unnamed:
       vpiVariable (2 items):
         Variable name:things start:22:27 end:22:33:
           vpiParent: Interface name:the_intf #(.M(5))
+          vpiDecompile: things
           vpiName: things
           vpiFullName: the_intf #(.M(5)).things
           vpiRandType: (1)
           vpiVisibility: public (1)
-          vpiTypespec RefTypespec name:outer_thing_t [M-1:0] start:22:5 end:22:26:
+          vpiTypespec RefTypespec name:outer_thing_t [M - 1:0] start:22:5 end:22:26:
             vpiParent: Variable name:things
-            vpiName: outer_thing_t [M-1:0]
-            vpiFullName: the_intf #(.M(5)).things.outer_thing_t [M-1:0]
+            vpiDecompile: outer_thing_t [M - 1:0]
+            vpiName: outer_thing_t [M - 1:0]
+            vpiFullName: the_intf #(.M(5)).things.outer_thing_t [M - 1:0]
             vpiActual: ArrayTypespec
         Variable name:valid start:23:27 end:23:32:
           vpiParent: Interface name:the_intf #(.M(5))
+          vpiDecompile: valid
           vpiName: valid
           vpiFullName: the_intf #(.M(5)).valid
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:23:5 end:23:10:
             vpiParent: Variable name:valid
+            vpiDecompile: logic
             vpiFullName: the_intf #(.M(5)).valid
             vpiActual: LogicTypespec
       vpiParameter (1 items):
         Parameter name:M start:21:15 end:21:16:
           vpiParent: Interface name:the_intf #(.M(5))
+          vpiDecompile: M
           vpiName: M
           vpiFullName: the_intf #(.M(5)).M
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:M
+            vpiDecompile: logic
             vpiFullName: the_intf #(.M(5)).M
             vpiActual: LogicTypespec
           vpiExpr Constant start:21:17 end:21:18:
             vpiParent: Parameter name:M
+            vpiDecompile: "5"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "5"
             vpiValue: 5
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: the_intf #(.M(5)).M
               vpiActual: IntTypespec
       vpiTypespec (4 items):
@@ -1116,35 +1130,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:22:20 end:22:23:
               vpiParent: Range
+              vpiDecompile: M - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:M start:22:20 end:22:21:
                   vpiParent: Operation
+                  vpiDecompile: M
                   vpiName: M
                   vpiFullName: the_intf #(.M(5)).M
                   vpiActual: Parameter name:M
                 Constant start:22:22 end:22:23:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: the_intf #(.M(5))
                     vpiActual: IntTypespec
             vpiRightRange Constant start:22:24 end:22:25:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: the_intf #(.M(5))
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:outer_thing_t start:22:5 end:22:18:
             vpiParent: ArrayTypespec
+            vpiDecompile: outer_thing_t
             vpiName: outer_thing_t
             vpiFullName: the_intf #(.M(5)).outer_thing_t
             vpiActual: TypedefTypespec name:outer_thing_t
@@ -1169,6 +1188,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:20:11 end:20:19:
         vpiParent: Interface name:the_intf #(.M(5))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: the_intf #(.M(5)).work
         vpiActual: Library name:work
@@ -1185,6 +1205,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiExpr RefObj name:things start:25:16 end:25:22:
                 vpiParent: IODecl name:things
+                vpiDecompile: things
                 vpiName: things
                 vpiFullName: the_intf #(.M(5)).i.things.things
                 vpiActual: Variable name:things
@@ -1194,6 +1215,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiExpr RefObj name:valid start:26:16 end:26:21:
                 vpiParent: IODecl name:valid
+                vpiDecompile: valid
                 vpiName: valid
                 vpiFullName: the_intf #(.M(5)).i.valid.valid
                 vpiActual: Variable name:valid
@@ -1208,6 +1230,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiExpr RefObj name:things start:28:15 end:28:21:
                 vpiParent: IODecl name:things
+                vpiDecompile: things
                 vpiName: things
                 vpiFullName: the_intf #(.M(5)).t.things.things
                 vpiActual: Variable name:things
@@ -1217,6 +1240,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiExpr RefObj name:valid start:29:15 end:29:20:
                 vpiParent: IODecl name:valid
+                vpiDecompile: valid
                 vpiName: valid
                 vpiFullName: the_intf #(.M(5)).t.valid.valid
                 vpiActual: Variable name:valid
@@ -1228,42 +1252,49 @@ Design name:unnamed:
       vpiVariable (2 items):
         Variable name:things start:22:27 end:22:33:
           vpiParent: Interface name:the_intf #(.M(2))
+          vpiDecompile: things
           vpiName: things
           vpiFullName: the_intf #(.M(2)).things
           vpiRandType: (1)
           vpiVisibility: public (1)
-          vpiTypespec RefTypespec name:outer_thing_t [M-1:0] start:22:5 end:22:26:
+          vpiTypespec RefTypespec name:outer_thing_t [M - 1:0] start:22:5 end:22:26:
             vpiParent: Variable name:things
-            vpiName: outer_thing_t [M-1:0]
-            vpiFullName: the_intf #(.M(2)).things.outer_thing_t [M-1:0]
+            vpiDecompile: outer_thing_t [M - 1:0]
+            vpiName: outer_thing_t [M - 1:0]
+            vpiFullName: the_intf #(.M(2)).things.outer_thing_t [M - 1:0]
             vpiActual: ArrayTypespec
         Variable name:valid start:23:27 end:23:32:
           vpiParent: Interface name:the_intf #(.M(2))
+          vpiDecompile: valid
           vpiName: valid
           vpiFullName: the_intf #(.M(2)).valid
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:23:5 end:23:10:
             vpiParent: Variable name:valid
+            vpiDecompile: logic
             vpiFullName: the_intf #(.M(2)).valid
             vpiActual: LogicTypespec
       vpiParameter (1 items):
         Parameter name:M start:21:15 end:21:16:
           vpiParent: Interface name:the_intf #(.M(2))
+          vpiDecompile: M
           vpiName: M
           vpiFullName: the_intf #(.M(2)).M
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:M
+            vpiDecompile: logic
             vpiFullName: the_intf #(.M(2)).M
             vpiActual: LogicTypespec
           vpiExpr Constant start:107:19 end:107:20:
             vpiParent: Parameter name:M
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: the_intf #(.M(2)).M
               vpiActual: IntTypespec
       vpiTypespec (4 items):
@@ -1278,35 +1309,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:22:20 end:22:23:
               vpiParent: Range
+              vpiDecompile: M - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:M start:22:20 end:22:21:
                   vpiParent: Operation
+                  vpiDecompile: M
                   vpiName: M
                   vpiFullName: the_intf #(.M(2)).M
                   vpiActual: Parameter name:M
                 Constant start:22:22 end:22:23:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: the_intf #(.M(2))
                     vpiActual: IntTypespec
             vpiRightRange Constant start:22:24 end:22:25:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: the_intf #(.M(2))
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:outer_thing_t start:22:5 end:22:18:
             vpiParent: ArrayTypespec
+            vpiDecompile: outer_thing_t
             vpiName: outer_thing_t
             vpiFullName: the_intf #(.M(2)).outer_thing_t
             vpiActual: TypedefTypespec name:outer_thing_t
@@ -1321,6 +1357,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:20:11 end:20:19:
         vpiParent: Interface name:the_intf #(.M(2))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: the_intf #(.M(2)).work
         vpiActual: Library name:work
@@ -1337,6 +1374,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiExpr RefObj name:things start:25:16 end:25:22:
                 vpiParent: IODecl name:things
+                vpiDecompile: things
                 vpiName: things
                 vpiFullName: the_intf #(.M(2)).i.things.things
                 vpiActual: Variable name:things
@@ -1346,6 +1384,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiExpr RefObj name:valid start:26:16 end:26:21:
                 vpiParent: IODecl name:valid
+                vpiDecompile: valid
                 vpiName: valid
                 vpiFullName: the_intf #(.M(2)).i.valid.valid
                 vpiActual: Variable name:valid
@@ -1360,6 +1399,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiExpr RefObj name:things start:28:15 end:28:21:
                 vpiParent: IODecl name:things
+                vpiDecompile: things
                 vpiName: things
                 vpiFullName: the_intf #(.M(2)).t.things.things
                 vpiActual: Variable name:things
@@ -1369,6 +1409,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiExpr RefObj name:valid start:29:15 end:29:20:
                 vpiParent: IODecl name:valid
+                vpiDecompile: valid
                 vpiName: valid
                 vpiFullName: the_intf #(.M(2)).t.valid.valid
                 vpiActual: Variable name:valid
@@ -1383,38 +1424,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:NTHINGS start:34:15 end:34:22:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(1), .M(5))
+          vpiDecompile: NTHINGS
           vpiName: NTHINGS
           vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).NTHINGS
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:NTHINGS
+            vpiDecompile: logic
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).NTHINGS
             vpiActual: LogicTypespec
           vpiExpr Constant start:34:25 end:34:26:
             vpiParent: Parameter name:NTHINGS
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).NTHINGS
               vpiActual: IntTypespec
         Parameter name:M start:35:21 end:35:22:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(1), .M(5))
+          vpiDecompile: M
           vpiName: M
           vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).M
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:M
+            vpiDecompile: logic
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).M
             vpiActual: LogicTypespec
           vpiExpr Constant start:35:25 end:35:26:
             vpiParent: Parameter name:M
+            vpiDecompile: "5"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "5"
             vpiValue: 5
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).M
               vpiActual: IntTypespec
       vpiTypespec (3 items):
@@ -1428,31 +1475,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:37:18 end:37:27:
                 vpiParent: Range
+                vpiDecompile: NTHINGS - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:NTHINGS start:37:18 end:37:25:
                     vpiParent: Operation
+                    vpiDecompile: NTHINGS
                     vpiName: NTHINGS
                     vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).NTHINGS
                     vpiActual: Parameter name:NTHINGS
                   Constant start:37:26 end:37:27:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:37:28 end:37:29:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -1463,47 +1514,54 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:38:27 end:38:36:
               vpiParent: Range
+              vpiDecompile: NTHINGS - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:NTHINGS start:38:27 end:38:34:
                   vpiParent: Operation
+                  vpiDecompile: NTHINGS
                   vpiName: NTHINGS
                   vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).NTHINGS
                   vpiActual: Parameter name:NTHINGS
                 Constant start:38:35 end:38:36:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5))
                     vpiActual: IntTypespec
             vpiRightRange Constant start:38:37 end:38:38:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5))
                 vpiActual: IntTypespec
-          vpiElemTypespec RefTypespec name:the_intf::t start:38:5 end:38:15:
+          vpiElemTypespec RefTypespec name:t start:38:5 end:38:15:
             vpiParent: ArrayTypespec
-            vpiName: the_intf::t
-            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).the_intf::t
+            vpiDecompile: the_intf.t
+            vpiName: t
+            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).t
             vpiPathElem (2 items):
               RefObj name:the_intf start:38:5 end:38:13:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:t start:38:14 end:38:15:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: t
                 vpiName: t
-                vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).the_intf::t.t
+                vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).t.t
                 vpiActual: InterfaceTypespec name:t
             vpiActual: InterfaceTypespec name:t
       vpiDefName: ThingMuxOH
@@ -1516,6 +1574,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:32:8 end:32:18:
         vpiParent: Module name:ThingMuxOH #(.NTHINGS(1), .M(5))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).work
         vpiActual: Library name:work
@@ -1523,12 +1582,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:select_oh start:37:31 end:37:40:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(1), .M(5))
+          vpiDecompile: select_oh
           vpiName: select_oh
           vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).select_oh
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:37:11 end:37:30:
             vpiParent: Net name:select_oh
+            vpiDecompile: logic [NTHINGS - 1:0]
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).select_oh
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1540,11 +1601,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:select_oh start:37:31 end:37:40:
             vpiParent: Port name:select_oh
+            vpiDecompile: select_oh
             vpiName: select_oh
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).select_oh.select_oh
             vpiActual: Net name:select_oh
           vpiTypespec RefTypespec start:37:11 end:37:30:
             vpiParent: Port name:select_oh
+            vpiDecompile: logic [NTHINGS - 1:0]
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).select_oh
             vpiActual: LogicTypespec
         Port name:things_in start:38:16 end:38:25:
@@ -1555,13 +1618,15 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:things_in start:38:16 end:38:25:
             vpiParent: Port name:things_in
+            vpiDecompile: things_in
             vpiName: things_in
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).things_in.things_in
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t [NTHINGS-1:0] start:38:5 end:38:15:
+          vpiTypespec RefTypespec name:t [NTHINGS - 1:0] start:38:5 end:38:15:
             vpiParent: Port name:things_in
-            vpiName: the_intf::t [NTHINGS-1:0]
-            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).things_in.the_intf::t [NTHINGS-1:0]
+            vpiDecompile: the_intf #(.M(5)) [NTHINGS - 1:0]
+            vpiName: t [NTHINGS - 1:0]
+            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).things_in.t [NTHINGS - 1:0]
             vpiActual: ArrayTypespec
         Port name:thing_out start:39:16 end:39:25:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(1), .M(5))
@@ -1571,23 +1636,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:thing_out start:39:16 end:39:25:
             vpiParent: Port name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:39:5 end:39:15:
+          vpiTypespec RefTypespec name:i start:39:5 end:39:15:
             vpiParent: Port name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:39:5 end:39:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:39:14 end:39:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.the_intf::i.i
+                vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
       vpiIODecl (3 items):
@@ -1597,13 +1666,15 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:things_in start:38:16 end:38:25:
             vpiParent: IODecl name:things_in
+            vpiDecompile: things_in
             vpiName: things_in
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).things_in.things_in
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t [NTHINGS-1:0] start:38:5 end:38:15:
+          vpiTypespec RefTypespec name:t [NTHINGS - 1:0] start:38:5 end:38:15:
             vpiParent: IODecl name:things_in
-            vpiName: the_intf::t [NTHINGS-1:0]
-            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).things_in.the_intf::t [NTHINGS-1:0]
+            vpiDecompile: the_intf #(.M(5)) [NTHINGS - 1:0]
+            vpiName: t [NTHINGS - 1:0]
+            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).things_in.t [NTHINGS - 1:0]
             vpiActual: ArrayTypespec
         IODecl name:thing_out start:39:16 end:39:25:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(1), .M(5))
@@ -1611,23 +1682,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:thing_out start:39:16 end:39:25:
             vpiParent: IODecl name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:39:5 end:39:15:
+          vpiTypespec RefTypespec name:i start:39:5 end:39:15:
             vpiParent: IODecl name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:39:5 end:39:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:39:14 end:39:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.the_intf::i.i
+                vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
         IODecl name:select_oh start:37:31 end:37:40:
@@ -1637,6 +1712,7 @@ Design name:unnamed:
           vpiExpr: Net name:select_oh
           vpiTypespec RefTypespec start:37:11 end:37:30:
             vpiParent: IODecl name:select_oh
+            vpiDecompile: logic [NTHINGS - 1:0]
             vpiFullName: ThingMuxOH #(.NTHINGS(1), .M(5)).select_oh
             vpiActual: LogicTypespec
     Module name:Thinker #(.M(5), .N(2)) file:$Source01/t_interface_arraymux.v start:43:1 end:80:10:
@@ -1646,49 +1722,57 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:select_oh start:60:18 end:60:27:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
+          vpiDecompile: select_oh
           vpiName: select_oh
           vpiFullName: Thinker #(.M(5), .N(2)).select_oh
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:60:4 end:60:17:
             vpiParent: Variable name:select_oh
+            vpiDecompile: logic [N - 1:0]
             vpiFullName: Thinker #(.M(5), .N(2)).select_oh
             vpiActual: LogicTypespec
       vpiParameter (2 items):
         Parameter name:M start:45:15 end:45:16:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
+          vpiDecompile: M
           vpiName: M
           vpiFullName: Thinker #(.M(5), .N(2)).M
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:M
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(5), .N(2)).M
             vpiActual: LogicTypespec
           vpiExpr Constant start:45:19 end:45:20:
             vpiParent: Parameter name:M
+            vpiDecompile: "5"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "5"
             vpiValue: 5
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Thinker #(.M(5), .N(2)).M
               vpiActual: IntTypespec
         Parameter name:N start:46:15 end:46:16:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
+          vpiDecompile: N
           vpiName: N
           vpiFullName: Thinker #(.M(5), .N(2)).N
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:N
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(5), .N(2)).N
             vpiActual: LogicTypespec
           vpiExpr Constant start:46:19 end:46:20:
             vpiParent: Parameter name:N
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Thinker #(.M(5), .N(2)).N
               vpiActual: IntTypespec
       vpiTypespec (7 items):
@@ -1702,35 +1786,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Constant start:50:29 end:50:30:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: Thinker #(.M(5), .N(2))
                 vpiActual: IntTypespec
             vpiRightRange Operation start:50:31 end:50:34:
               vpiParent: Range
+              vpiDecompile: N - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:N start:50:31 end:50:32:
                   vpiParent: Operation
+                  vpiDecompile: N
                   vpiName: N
                   vpiFullName: Thinker #(.M(5), .N(2)).N
                   vpiActual: Parameter name:N
                 Constant start:50:33 end:50:34:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: Thinker #(.M(5), .N(2))
                     vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:unique_id_t start:50:12 end:50:23:
             vpiParent: ArrayTypespec
+            vpiDecompile: unique_id_t
             vpiName: unique_id_t
             vpiFullName: Thinker #(.M(5), .N(2)).unique_id_t
             vpiActual: TypedefTypespec name:unique_id_t
@@ -1741,35 +1830,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:55:35 end:55:38:
               vpiParent: Range
+              vpiDecompile: N - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:N start:55:35 end:55:36:
                   vpiParent: Operation
+                  vpiDecompile: N
                   vpiName: N
                   vpiFullName: Thinker #(.M(5), .N(2)).N
                   vpiActual: Parameter name:N
                 Constant start:55:37 end:55:38:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: Thinker #(.M(5), .N(2))
                     vpiActual: IntTypespec
             vpiRightRange Constant start:55:39 end:55:40:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: Thinker #(.M(5), .N(2))
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:the_intf #(.M(M)) start:55:4 end:55:12:
             vpiParent: ArrayTypespec
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: Thinker #(.M(5), .N(2)).the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -1781,35 +1875,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:56:35 end:56:38:
               vpiParent: Range
+              vpiDecompile: N - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:N start:56:35 end:56:36:
                   vpiParent: Operation
+                  vpiDecompile: N
                   vpiName: N
                   vpiFullName: Thinker #(.M(5), .N(2)).N
                   vpiActual: Parameter name:N
                 Constant start:56:37 end:56:38:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: Thinker #(.M(5), .N(2))
                     vpiActual: IntTypespec
             vpiRightRange Constant start:56:39 end:56:40:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: Thinker #(.M(5), .N(2))
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:the_intf #(.M(M)) start:56:4 end:56:12:
             vpiParent: ArrayTypespec
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: Thinker #(.M(5), .N(2)).the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -1820,31 +1919,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:60:11 end:60:14:
                 vpiParent: Range
+                vpiDecompile: N - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:N start:60:11 end:60:12:
                     vpiParent: Operation
+                    vpiDecompile: N
                     vpiName: N
                     vpiFullName: Thinker #(.M(5), .N(2)).N
                     vpiActual: Parameter name:N
                   Constant start:60:13 end:60:14:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Thinker #(.M(5), .N(2))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:60:15 end:60:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Thinker #(.M(5), .N(2))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -1859,6 +1962,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:43:8 end:43:15:
         vpiParent: Module name:Thinker #(.M(5), .N(2))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Thinker #(.M(5), .N(2)).work
         vpiActual: Library name:work
@@ -1866,34 +1970,40 @@ Design name:unnamed:
       vpiNet (3 items):
         Net name:clk start:48:17 end:48:20:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: Thinker #(.M(5), .N(2)).clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:48:11 end:48:16:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(5), .N(2)).clk
             vpiActual: LogicTypespec
         Net name:reset start:49:17 end:49:22:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
+          vpiDecompile: reset
           vpiName: reset
           vpiFullName: Thinker #(.M(5), .N(2)).reset
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:49:11 end:49:16:
             vpiParent: Net name:reset
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(5), .N(2)).reset
             vpiActual: LogicTypespec
         Net name:uids start:50:24 end:50:28:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
+          vpiDecompile: uids
           vpiName: uids
           vpiFullName: Thinker #(.M(5), .N(2)).uids
           vpiConstantSelect: true
           vpiNetType: wire (1)
-          vpiTypespec RefTypespec name:unique_id_t [0:N-1] start:50:12 end:50:23:
+          vpiTypespec RefTypespec name:unique_id_t [0:N - 1] start:50:12 end:50:23:
             vpiParent: Net name:uids
-            vpiName: unique_id_t [0:N-1]
-            vpiFullName: Thinker #(.M(5), .N(2)).uids.unique_id_t [0:N-1]
+            vpiDecompile: unique_id_t [0:N - 1]
+            vpiName: unique_id_t [0:N - 1]
+            vpiFullName: Thinker #(.M(5), .N(2)).uids.unique_id_t [0:N - 1]
             vpiActual: ArrayTypespec
       vpiUnit: Unit
       vpiPort (5 items):
@@ -1904,11 +2014,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:48:17 end:48:20:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: Thinker #(.M(5), .N(2)).clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec start:48:11 end:48:16:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(5), .N(2)).clk
             vpiActual: LogicTypespec
         Port name:reset start:49:17 end:49:22:
@@ -1919,11 +2031,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:reset start:49:17 end:49:22:
             vpiParent: Port name:reset
+            vpiDecompile: reset
             vpiName: reset
             vpiFullName: Thinker #(.M(5), .N(2)).reset.reset
             vpiActual: Net name:reset
           vpiTypespec RefTypespec start:49:11 end:49:16:
             vpiParent: Port name:reset
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(5), .N(2)).reset
             vpiActual: LogicTypespec
         Port name:uids start:50:24 end:50:28:
@@ -1934,13 +2048,15 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:uids start:50:24 end:50:28:
             vpiParent: Port name:uids
+            vpiDecompile: uids
             vpiName: uids
             vpiFullName: Thinker #(.M(5), .N(2)).uids.uids
             vpiActual: Net name:uids
-          vpiTypespec RefTypespec name:unique_id_t [0:N-1] start:50:12 end:50:23:
+          vpiTypespec RefTypespec name:unique_id_t [0:N - 1] start:50:12 end:50:23:
             vpiParent: Port name:uids
-            vpiName: unique_id_t [0:N-1]
-            vpiFullName: Thinker #(.M(5), .N(2)).uids.unique_id_t [0:N-1]
+            vpiDecompile: unique_id_t [0:N - 1]
+            vpiName: unique_id_t [0:N - 1]
+            vpiFullName: Thinker #(.M(5), .N(2)).uids.unique_id_t [0:N - 1]
             vpiActual: ArrayTypespec
         Port name:thing_inp start:51:16 end:51:25:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
@@ -1950,23 +2066,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:thing_inp start:51:16 end:51:25:
             vpiParent: Port name:thing_inp
+            vpiDecompile: thing_inp
             vpiName: thing_inp
             vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.thing_inp
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t start:51:5 end:51:15:
+          vpiTypespec RefTypespec name:t start:51:5 end:51:15:
             vpiParent: Port name:thing_inp
-            vpiName: the_intf::t
-            vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.the_intf::t
+            vpiDecompile: the_intf.t
+            vpiName: t
+            vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.t
             vpiPathElem (2 items):
               RefObj name:the_intf start:51:5 end:51:13:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:t start:51:14 end:51:15:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: t
                 vpiName: t
-                vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.the_intf::t.t
+                vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.t.t
                 vpiActual: InterfaceTypespec name:t
             vpiActual: InterfaceTypespec name:t
         Port name:thing_out start:52:16 end:52:25:
@@ -1977,23 +2097,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:thing_out start:52:16 end:52:25:
             vpiParent: Port name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: Thinker #(.M(5), .N(2)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:52:5 end:52:15:
+          vpiTypespec RefTypespec name:i start:52:5 end:52:15:
             vpiParent: Port name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: Thinker #(.M(5), .N(2)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: Thinker #(.M(5), .N(2)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:52:5 end:52:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: Thinker #(.M(5), .N(2)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:52:14 end:52:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: Thinker #(.M(5), .N(2)).thing_out.the_intf::i.i
+                vpiFullName: Thinker #(.M(5), .N(2)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
       vpiIODecl (5 items):
@@ -2003,23 +2127,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:thing_inp start:51:16 end:51:25:
             vpiParent: IODecl name:thing_inp
+            vpiDecompile: thing_inp
             vpiName: thing_inp
             vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.thing_inp
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t start:51:5 end:51:15:
+          vpiTypespec RefTypespec name:t start:51:5 end:51:15:
             vpiParent: IODecl name:thing_inp
-            vpiName: the_intf::t
-            vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.the_intf::t
+            vpiDecompile: the_intf.t
+            vpiName: t
+            vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.t
             vpiPathElem (2 items):
               RefObj name:the_intf start:51:5 end:51:13:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:t start:51:14 end:51:15:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: t
                 vpiName: t
-                vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.the_intf::t.t
+                vpiFullName: Thinker #(.M(5), .N(2)).thing_inp.t.t
                 vpiActual: InterfaceTypespec name:t
             vpiActual: InterfaceTypespec name:t
         IODecl name:thing_out start:52:16 end:52:25:
@@ -2028,23 +2156,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:thing_out start:52:16 end:52:25:
             vpiParent: IODecl name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: Thinker #(.M(5), .N(2)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:52:5 end:52:15:
+          vpiTypespec RefTypespec name:i start:52:5 end:52:15:
             vpiParent: IODecl name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: Thinker #(.M(5), .N(2)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: Thinker #(.M(5), .N(2)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:52:5 end:52:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: Thinker #(.M(5), .N(2)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:52:14 end:52:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: Thinker #(.M(5), .N(2)).thing_out.the_intf::i.i
+                vpiFullName: Thinker #(.M(5), .N(2)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
         IODecl name:clk start:48:17 end:48:20:
@@ -2054,6 +2186,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec start:48:11 end:48:16:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(5), .N(2)).clk
             vpiActual: LogicTypespec
         IODecl name:reset start:49:17 end:49:22:
@@ -2063,6 +2196,7 @@ Design name:unnamed:
           vpiExpr: Net name:reset
           vpiTypespec RefTypespec start:49:11 end:49:16:
             vpiParent: IODecl name:reset
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(5), .N(2)).reset
             vpiActual: LogicTypespec
         IODecl name:uids start:50:24 end:50:28:
@@ -2070,33 +2204,37 @@ Design name:unnamed:
           vpiName: uids
           vpiDirection: input (1)
           vpiExpr: Net name:uids
-          vpiTypespec RefTypespec name:unique_id_t [0:N-1] start:50:12 end:50:23:
+          vpiTypespec RefTypespec name:unique_id_t [0:N - 1] start:50:12 end:50:23:
             vpiParent: IODecl name:uids
-            vpiName: unique_id_t [0:N-1]
-            vpiFullName: Thinker #(.M(5), .N(2)).uids.unique_id_t [0:N-1]
+            vpiDecompile: unique_id_t [0:N - 1]
+            vpiName: unique_id_t [0:N - 1]
+            vpiFullName: Thinker #(.M(5), .N(2)).uids.unique_id_t [0:N - 1]
             vpiActual: ArrayTypespec
       vpiRefInstance (6 items):
         RefInstance name:curr_things start:55:22 end:55:33:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
           vpiName: curr_things
-          vpiTypespec RefTypespec name:the_intf #(.M(M)) [N-1:0] start:55:4 end:55:12:
+          vpiTypespec RefTypespec name:the_intf #(.M(M)) [N - 1:0] start:55:4 end:55:12:
             vpiParent: RefInstance name:curr_things
-            vpiName: the_intf #(.M(M)) [N-1:0]
-            vpiFullName: Thinker #(.M(5), .N(2)).curr_things.the_intf #(.M(M)) [N-1:0]
+            vpiDecompile: the_intf #(.M(M)) [N - 1:0]
+            vpiName: the_intf #(.M(M)) [N - 1:0]
+            vpiFullName: Thinker #(.M(5), .N(2)).curr_things.the_intf #(.M(M)) [N - 1:0]
             vpiActual: ArrayTypespec
         RefInstance name:prev_things start:56:22 end:56:33:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
           vpiName: prev_things
-          vpiTypespec RefTypespec name:the_intf #(.M(M)) [N-1:0] start:56:4 end:56:12:
+          vpiTypespec RefTypespec name:the_intf #(.M(M)) [N - 1:0] start:56:4 end:56:12:
             vpiParent: RefInstance name:prev_things
-            vpiName: the_intf #(.M(M)) [N-1:0]
-            vpiFullName: Thinker #(.M(5), .N(2)).prev_things.the_intf #(.M(M)) [N-1:0]
+            vpiDecompile: the_intf #(.M(M)) [N - 1:0]
+            vpiName: the_intf #(.M(M)) [N - 1:0]
+            vpiFullName: Thinker #(.M(5), .N(2)).prev_things.the_intf #(.M(M)) [N - 1:0]
             vpiActual: ArrayTypespec
         RefInstance name:curr_thing start:57:22 end:57:32:
           vpiParent: Module name:Thinker #(.M(5), .N(2))
           vpiName: curr_thing
           vpiTypespec RefTypespec name:the_intf #(.M(M)) start:57:4 end:57:12:
             vpiParent: RefInstance name:curr_thing
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: Thinker #(.M(5), .N(2)).curr_thing.the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -2105,6 +2243,7 @@ Design name:unnamed:
           vpiName: prev_thing
           vpiTypespec RefTypespec name:the_intf #(.M(M)) start:58:4 end:58:12:
             vpiParent: RefInstance name:prev_thing
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: Thinker #(.M(5), .N(2)).prev_thing.the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -2113,6 +2252,7 @@ Design name:unnamed:
           vpiName: curr_thing_mux
           vpiTypespec RefTypespec name:ThingMuxOH start:63:4 end:63:14:
             vpiParent: RefInstance name:curr_thing_mux
+            vpiDecompile: ThingMuxOH #(.NTHINGS(N), .M(M))
             vpiName: ThingMuxOH
             vpiFullName: Thinker #(.M(5), .N(2)).curr_thing_mux.ThingMuxOH
             vpiActual: ModuleTypespec name:ThingMuxOH #(.NTHINGS(N), .M(M))
@@ -2122,11 +2262,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:select_oh start:67:6 end:67:15:
                 vpiParent: NamedArgument
+                vpiDecompile: select_oh
                 vpiName: select_oh
                 vpiFullName: Thinker #(.M(5), .N(2)).curr_thing_mux.select_oh
                 vpiActual: Port name:select_oh
               vpiHighConn RefObj name:select_oh start:67:17 end:67:26:
                 vpiParent: NamedArgument
+                vpiDecompile: select_oh
                 vpiName: select_oh
                 vpiFullName: Thinker #(.M(5), .N(2)).curr_thing_mux.select_oh
                 vpiActual: Variable name:select_oh
@@ -2135,11 +2277,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:things_in start:68:6 end:68:15:
                 vpiParent: NamedArgument
+                vpiDecompile: things_in
                 vpiName: things_in
                 vpiFullName: Thinker #(.M(5), .N(2)).curr_thing_mux.things_in
                 vpiActual: Port name:things_in
               vpiHighConn RefObj name:curr_things start:68:17 end:68:28:
                 vpiParent: NamedArgument
+                vpiDecompile: curr_things
                 vpiName: curr_things
                 vpiFullName: Thinker #(.M(5), .N(2)).curr_thing_mux.curr_things
                 vpiActual: RefInstance name:curr_things
@@ -2148,11 +2292,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:thing_out start:69:6 end:69:15:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_out
                 vpiName: thing_out
                 vpiFullName: Thinker #(.M(5), .N(2)).curr_thing_mux.thing_out
                 vpiActual: Port name:thing_out
               vpiHighConn RefObj name:curr_thing start:69:17 end:69:27:
                 vpiParent: NamedArgument
+                vpiDecompile: curr_thing
                 vpiName: curr_thing
                 vpiFullName: Thinker #(.M(5), .N(2)).curr_thing_mux.curr_thing
                 vpiActual: RefInstance name:curr_thing
@@ -2161,6 +2307,7 @@ Design name:unnamed:
           vpiName: prev_thing_mux
           vpiTypespec RefTypespec name:ThingMuxOH start:72:4 end:72:14:
             vpiParent: RefInstance name:prev_thing_mux
+            vpiDecompile: ThingMuxOH #(.NTHINGS(N), .M(M))
             vpiName: ThingMuxOH
             vpiFullName: Thinker #(.M(5), .N(2)).prev_thing_mux.ThingMuxOH
             vpiActual: ModuleTypespec name:ThingMuxOH #(.NTHINGS(N), .M(M))
@@ -2170,11 +2317,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:select_oh start:76:6 end:76:15:
                 vpiParent: NamedArgument
+                vpiDecompile: select_oh
                 vpiName: select_oh
                 vpiFullName: Thinker #(.M(5), .N(2)).prev_thing_mux.select_oh
                 vpiActual: Port name:select_oh
               vpiHighConn RefObj name:select_oh start:76:17 end:76:26:
                 vpiParent: NamedArgument
+                vpiDecompile: select_oh
                 vpiName: select_oh
                 vpiFullName: Thinker #(.M(5), .N(2)).prev_thing_mux.select_oh
                 vpiActual: Variable name:select_oh
@@ -2183,11 +2332,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:things_in start:77:6 end:77:15:
                 vpiParent: NamedArgument
+                vpiDecompile: things_in
                 vpiName: things_in
                 vpiFullName: Thinker #(.M(5), .N(2)).prev_thing_mux.things_in
                 vpiActual: Port name:things_in
               vpiHighConn RefObj name:prev_things start:77:17 end:77:28:
                 vpiParent: NamedArgument
+                vpiDecompile: prev_things
                 vpiName: prev_things
                 vpiFullName: Thinker #(.M(5), .N(2)).prev_thing_mux.prev_things
                 vpiActual: RefInstance name:prev_things
@@ -2196,11 +2347,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:thing_out start:78:6 end:78:15:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_out
                 vpiName: thing_out
                 vpiFullName: Thinker #(.M(5), .N(2)).prev_thing_mux.thing_out
                 vpiActual: Port name:thing_out
               vpiHighConn RefObj name:prev_thing start:78:17 end:78:27:
                 vpiParent: NamedArgument
+                vpiDecompile: prev_thing
                 vpiName: prev_thing
                 vpiFullName: Thinker #(.M(5), .N(2)).prev_thing_mux.prev_thing
                 vpiActual: RefInstance name:prev_thing
@@ -2211,71 +2364,82 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:uids start:91:16 end:91:20:
           vpiParent: Module name:t
+          vpiDecompile: uids
           vpiName: uids
           vpiFullName: t.uids
           vpiRandType: (1)
           vpiVisibility: public (1)
-          vpiTypespec RefTypespec name:unique_id_t [0:N-1] start:91:4 end:91:15:
+          vpiTypespec RefTypespec name:unique_id_t [0:N - 1] start:91:4 end:91:15:
             vpiParent: Variable name:uids
-            vpiName: unique_id_t [0:N-1]
-            vpiFullName: t.uids.unique_id_t [0:N-1]
+            vpiDecompile: unique_id_t [0:N - 1]
+            vpiName: unique_id_t [0:N - 1]
+            vpiFullName: t.uids.unique_id_t [0:N - 1]
             vpiActual: ArrayTypespec
       vpiParameter (3 items):
         Parameter name:M start:88:15 end:88:16:
           vpiParent: Module name:t
+          vpiDecompile: M
           vpiName: M
           vpiFullName: t.M
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:M
+            vpiDecompile: logic
             vpiFullName: t.M
             vpiActual: LogicTypespec
           vpiExpr Constant start:88:19 end:88:20:
             vpiParent: Parameter name:M
+            vpiDecompile: "5"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "5"
             vpiValue: 5
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: t.M
               vpiActual: IntTypespec
         Parameter name:N start:89:15 end:89:16:
           vpiParent: Module name:t
+          vpiDecompile: N
           vpiName: N
           vpiFullName: t.N
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:N
+            vpiDecompile: logic
             vpiFullName: t.N
             vpiActual: LogicTypespec
           vpiExpr Constant start:89:19 end:89:20:
             vpiParent: Parameter name:N
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: t.N
               vpiActual: IntTypespec
         Parameter name:K start:107:15 end:107:16:
           vpiParent: Module name:t
+          vpiDecompile: K
           vpiName: K
           vpiFullName: t.K
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:K
+            vpiDecompile: logic
             vpiFullName: t.K
             vpiActual: LogicTypespec
           vpiExpr Constant start:107:19 end:107:20:
             vpiParent: Parameter name:K
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: t.K
               vpiActual: IntTypespec
       vpiTypespec (6 items):
@@ -2289,35 +2453,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Constant start:91:21 end:91:22:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: t
                 vpiActual: IntTypespec
             vpiRightRange Operation start:91:23 end:91:26:
               vpiParent: Range
+              vpiDecompile: N - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:N start:91:23 end:91:24:
                   vpiParent: Operation
+                  vpiDecompile: N
                   vpiName: N
                   vpiFullName: t.N
                   vpiActual: Parameter name:N
                 Constant start:91:25 end:91:26:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t
                     vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:unique_id_t start:91:4 end:91:15:
             vpiParent: ArrayTypespec
+            vpiDecompile: unique_id_t
             vpiName: unique_id_t
             vpiFullName: t.unique_id_t
             vpiActual: TypedefTypespec name:unique_id_t
@@ -2335,6 +2504,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:82:8 end:82:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -2342,22 +2512,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:clk start:84:16 end:84:19:
           vpiParent: Module name:t
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: t.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:84:10 end:84:15:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
         Net name:reset start:85:16 end:85:21:
           vpiParent: Module name:t
+          vpiDecompile: reset
           vpiName: reset
           vpiFullName: t.reset
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:85:10 end:85:15:
             vpiParent: Net name:reset
+            vpiDecompile: logic
             vpiFullName: t.reset
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -2369,11 +2543,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:84:16 end:84:19:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: t.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec start:84:10 end:84:15:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
         Port name:reset start:85:16 end:85:21:
@@ -2384,11 +2560,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:reset start:85:16 end:85:21:
             vpiParent: Port name:reset
+            vpiDecompile: reset
             vpiName: reset
             vpiFullName: t.reset.reset
             vpiActual: Net name:reset
           vpiTypespec RefTypespec start:85:10 end:85:15:
             vpiParent: Port name:reset
+            vpiDecompile: logic
             vpiFullName: t.reset
             vpiActual: LogicTypespec
       vpiIODecl (2 items):
@@ -2399,6 +2577,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec start:84:10 end:84:15:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
         IODecl name:reset start:85:16 end:85:21:
@@ -2408,6 +2587,7 @@ Design name:unnamed:
           vpiExpr: Net name:reset
           vpiTypespec RefTypespec start:85:10 end:85:15:
             vpiParent: IODecl name:reset
+            vpiDecompile: logic
             vpiFullName: t.reset
             vpiActual: LogicTypespec
       vpiRefInstance (6 items):
@@ -2416,6 +2596,7 @@ Design name:unnamed:
           vpiName: thing_inp
           vpiTypespec RefTypespec name:the_intf #(.M(M)) start:93:4 end:93:12:
             vpiParent: RefInstance name:thing_inp
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: t.thing_inp.the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -2424,6 +2605,7 @@ Design name:unnamed:
           vpiName: thing_out
           vpiTypespec RefTypespec name:the_intf #(.M(M)) start:94:4 end:94:12:
             vpiParent: RefInstance name:thing_out
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: t.thing_out.the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -2432,6 +2614,7 @@ Design name:unnamed:
           vpiName: thinker
           vpiTypespec RefTypespec name:Thinker start:96:4 end:96:11:
             vpiParent: RefInstance name:thinker
+            vpiDecompile: Thinker #(.M(M), .N(N))
             vpiName: Thinker
             vpiFullName: t.thinker.Thinker
             vpiActual: ModuleTypespec name:Thinker #(.M(M), .N(N))
@@ -2441,11 +2624,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:clk start:100:6 end:100:9:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.thinker.clk
                 vpiActual: Port name:clk
               vpiHighConn RefObj name:clk start:100:17 end:100:20:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.thinker.clk
                 vpiActual: Net name:clk
@@ -2454,11 +2639,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:reset start:101:6 end:101:11:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: t.thinker.reset
                 vpiActual: Port name:reset
               vpiHighConn RefObj name:reset start:101:17 end:101:22:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: t.thinker.reset
                 vpiActual: Net name:reset
@@ -2467,11 +2654,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:uids start:102:6 end:102:10:
                 vpiParent: NamedArgument
+                vpiDecompile: uids
                 vpiName: uids
                 vpiFullName: t.thinker.uids
                 vpiActual: Port name:uids
               vpiHighConn RefObj name:uids start:102:17 end:102:21:
                 vpiParent: NamedArgument
+                vpiDecompile: uids
                 vpiName: uids
                 vpiFullName: t.thinker.uids
                 vpiActual: Variable name:uids
@@ -2480,11 +2669,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:thing_inp start:103:6 end:103:15:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_inp
                 vpiName: thing_inp
                 vpiFullName: t.thinker.thing_inp
                 vpiActual: Port name:thing_inp
               vpiHighConn RefObj name:thing_inp start:103:17 end:103:26:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_inp
                 vpiName: thing_inp
                 vpiFullName: t.thinker.thing_inp
                 vpiActual: RefInstance name:thing_inp
@@ -2493,11 +2684,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:thing_out start:104:6 end:104:15:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_out
                 vpiName: thing_out
                 vpiFullName: t.thinker.thing_out
                 vpiActual: Port name:thing_out
               vpiHighConn RefObj name:thing_out start:104:17 end:104:26:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_out
                 vpiName: thing_out
                 vpiFullName: t.thinker.thing_out
                 vpiActual: RefInstance name:thing_out
@@ -2506,6 +2699,7 @@ Design name:unnamed:
           vpiName: thing_inp2
           vpiTypespec RefTypespec name:the_intf #(.M(K)) start:108:4 end:108:12:
             vpiParent: RefInstance name:thing_inp2
+            vpiDecompile: the_intf #(.M(K))
             vpiName: the_intf #(.M(K))
             vpiFullName: t.thing_inp2.the_intf #(.M(K))
             vpiActual: InterfaceTypespec name:the_intf #(.M(K))
@@ -2514,6 +2708,7 @@ Design name:unnamed:
           vpiName: thing_out2
           vpiTypespec RefTypespec name:the_intf #(.M(K)) start:109:4 end:109:12:
             vpiParent: RefInstance name:thing_out2
+            vpiDecompile: the_intf #(.M(K))
             vpiName: the_intf #(.M(K))
             vpiFullName: t.thing_out2.the_intf #(.M(K))
             vpiActual: InterfaceTypespec name:the_intf #(.M(K))
@@ -2522,6 +2717,7 @@ Design name:unnamed:
           vpiName: thinker2
           vpiTypespec RefTypespec name:Thinker start:111:4 end:111:11:
             vpiParent: RefInstance name:thinker2
+            vpiDecompile: Thinker #(.M(K), .N(N))
             vpiName: Thinker
             vpiFullName: t.thinker2.Thinker
             vpiActual: ModuleTypespec name:Thinker #(.M(K), .N(N))
@@ -2531,11 +2727,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:clk start:115:6 end:115:9:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.thinker2.clk
                 vpiActual: Port name:clk
               vpiHighConn RefObj name:clk start:115:17 end:115:20:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: t.thinker2.clk
                 vpiActual: Net name:clk
@@ -2544,11 +2742,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:reset start:116:6 end:116:11:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: t.thinker2.reset
                 vpiActual: Port name:reset
               vpiHighConn RefObj name:reset start:116:17 end:116:22:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: t.thinker2.reset
                 vpiActual: Net name:reset
@@ -2557,11 +2757,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:uids start:117:6 end:117:10:
                 vpiParent: NamedArgument
+                vpiDecompile: uids
                 vpiName: uids
                 vpiFullName: t.thinker2.uids
                 vpiActual: Port name:uids
               vpiHighConn RefObj name:uids start:117:17 end:117:21:
                 vpiParent: NamedArgument
+                vpiDecompile: uids
                 vpiName: uids
                 vpiFullName: t.thinker2.uids
                 vpiActual: Variable name:uids
@@ -2570,11 +2772,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:thing_inp start:118:6 end:118:15:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_inp
                 vpiName: thing_inp
                 vpiFullName: t.thinker2.thing_inp
                 vpiActual: Port name:thing_inp
               vpiHighConn RefObj name:thing_inp2 start:118:17 end:118:27:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_inp2
                 vpiName: thing_inp2
                 vpiFullName: t.thinker2.thing_inp2
                 vpiActual: RefInstance name:thing_inp2
@@ -2583,11 +2787,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:thing_out start:119:6 end:119:15:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_out
                 vpiName: thing_out
                 vpiFullName: t.thinker2.thing_out
                 vpiActual: Port name:thing_out
               vpiHighConn RefObj name:thing_out2 start:119:17 end:119:27:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_out2
                 vpiName: thing_out2
                 vpiFullName: t.thinker2.thing_out2
                 vpiActual: RefInstance name:thing_out2
@@ -2598,49 +2804,57 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:select_oh start:60:18 end:60:27:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
+          vpiDecompile: select_oh
           vpiName: select_oh
           vpiFullName: Thinker #(.M(2), .N(2)).select_oh
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:60:4 end:60:17:
             vpiParent: Variable name:select_oh
+            vpiDecompile: logic [N - 1:0]
             vpiFullName: Thinker #(.M(2), .N(2)).select_oh
             vpiActual: LogicTypespec
       vpiParameter (2 items):
         Parameter name:M start:45:15 end:45:16:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
+          vpiDecompile: M
           vpiName: M
           vpiFullName: Thinker #(.M(2), .N(2)).M
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:M
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(2), .N(2)).M
             vpiActual: LogicTypespec
           vpiExpr Constant start:107:19 end:107:20:
             vpiParent: Parameter name:M
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Thinker #(.M(2), .N(2)).M
               vpiActual: IntTypespec
         Parameter name:N start:46:15 end:46:16:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
+          vpiDecompile: N
           vpiName: N
           vpiFullName: Thinker #(.M(2), .N(2)).N
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:N
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(2), .N(2)).N
             vpiActual: LogicTypespec
           vpiExpr Constant start:89:19 end:89:20:
             vpiParent: Parameter name:N
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Thinker #(.M(2), .N(2)).N
               vpiActual: IntTypespec
       vpiTypespec (7 items):
@@ -2654,35 +2868,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Constant start:50:29 end:50:30:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: Thinker #(.M(2), .N(2))
                 vpiActual: IntTypespec
             vpiRightRange Operation start:50:31 end:50:34:
               vpiParent: Range
+              vpiDecompile: N - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:N start:50:31 end:50:32:
                   vpiParent: Operation
+                  vpiDecompile: N
                   vpiName: N
                   vpiFullName: Thinker #(.M(2), .N(2)).N
                   vpiActual: Parameter name:N
                 Constant start:50:33 end:50:34:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: Thinker #(.M(2), .N(2))
                     vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:unique_id_t start:50:12 end:50:23:
             vpiParent: ArrayTypespec
+            vpiDecompile: unique_id_t
             vpiName: unique_id_t
             vpiFullName: Thinker #(.M(2), .N(2)).unique_id_t
             vpiActual: TypedefTypespec name:unique_id_t
@@ -2693,35 +2912,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:55:35 end:55:38:
               vpiParent: Range
+              vpiDecompile: N - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:N start:55:35 end:55:36:
                   vpiParent: Operation
+                  vpiDecompile: N
                   vpiName: N
                   vpiFullName: Thinker #(.M(2), .N(2)).N
                   vpiActual: Parameter name:N
                 Constant start:55:37 end:55:38:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: Thinker #(.M(2), .N(2))
                     vpiActual: IntTypespec
             vpiRightRange Constant start:55:39 end:55:40:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: Thinker #(.M(2), .N(2))
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:the_intf #(.M(M)) start:55:4 end:55:12:
             vpiParent: ArrayTypespec
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: Thinker #(.M(2), .N(2)).the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -2733,35 +2957,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:56:35 end:56:38:
               vpiParent: Range
+              vpiDecompile: N - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:N start:56:35 end:56:36:
                   vpiParent: Operation
+                  vpiDecompile: N
                   vpiName: N
                   vpiFullName: Thinker #(.M(2), .N(2)).N
                   vpiActual: Parameter name:N
                 Constant start:56:37 end:56:38:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: Thinker #(.M(2), .N(2))
                     vpiActual: IntTypespec
             vpiRightRange Constant start:56:39 end:56:40:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: Thinker #(.M(2), .N(2))
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:the_intf #(.M(M)) start:56:4 end:56:12:
             vpiParent: ArrayTypespec
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: Thinker #(.M(2), .N(2)).the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -2772,31 +3001,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:60:11 end:60:14:
                 vpiParent: Range
+                vpiDecompile: N - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:N start:60:11 end:60:12:
                     vpiParent: Operation
+                    vpiDecompile: N
                     vpiName: N
                     vpiFullName: Thinker #(.M(2), .N(2)).N
                     vpiActual: Parameter name:N
                   Constant start:60:13 end:60:14:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Thinker #(.M(2), .N(2))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:60:15 end:60:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Thinker #(.M(2), .N(2))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2811,6 +3044,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:43:8 end:43:15:
         vpiParent: Module name:Thinker #(.M(2), .N(2))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Thinker #(.M(2), .N(2)).work
         vpiActual: Library name:work
@@ -2818,34 +3052,40 @@ Design name:unnamed:
       vpiNet (3 items):
         Net name:clk start:48:17 end:48:20:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: Thinker #(.M(2), .N(2)).clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:48:11 end:48:16:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(2), .N(2)).clk
             vpiActual: LogicTypespec
         Net name:reset start:49:17 end:49:22:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
+          vpiDecompile: reset
           vpiName: reset
           vpiFullName: Thinker #(.M(2), .N(2)).reset
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:49:11 end:49:16:
             vpiParent: Net name:reset
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(2), .N(2)).reset
             vpiActual: LogicTypespec
         Net name:uids start:50:24 end:50:28:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
+          vpiDecompile: uids
           vpiName: uids
           vpiFullName: Thinker #(.M(2), .N(2)).uids
           vpiConstantSelect: true
           vpiNetType: wire (1)
-          vpiTypespec RefTypespec name:unique_id_t [0:N-1] start:50:12 end:50:23:
+          vpiTypespec RefTypespec name:unique_id_t [0:N - 1] start:50:12 end:50:23:
             vpiParent: Net name:uids
-            vpiName: unique_id_t [0:N-1]
-            vpiFullName: Thinker #(.M(2), .N(2)).uids.unique_id_t [0:N-1]
+            vpiDecompile: unique_id_t [0:N - 1]
+            vpiName: unique_id_t [0:N - 1]
+            vpiFullName: Thinker #(.M(2), .N(2)).uids.unique_id_t [0:N - 1]
             vpiActual: ArrayTypespec
       vpiUnit: Unit
       vpiPort (5 items):
@@ -2856,11 +3096,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:48:17 end:48:20:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: Thinker #(.M(2), .N(2)).clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec start:48:11 end:48:16:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(2), .N(2)).clk
             vpiActual: LogicTypespec
         Port name:reset start:49:17 end:49:22:
@@ -2871,11 +3113,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:reset start:49:17 end:49:22:
             vpiParent: Port name:reset
+            vpiDecompile: reset
             vpiName: reset
             vpiFullName: Thinker #(.M(2), .N(2)).reset.reset
             vpiActual: Net name:reset
           vpiTypespec RefTypespec start:49:11 end:49:16:
             vpiParent: Port name:reset
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(2), .N(2)).reset
             vpiActual: LogicTypespec
         Port name:uids start:50:24 end:50:28:
@@ -2886,13 +3130,15 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:uids start:50:24 end:50:28:
             vpiParent: Port name:uids
+            vpiDecompile: uids
             vpiName: uids
             vpiFullName: Thinker #(.M(2), .N(2)).uids.uids
             vpiActual: Net name:uids
-          vpiTypespec RefTypespec name:unique_id_t [0:N-1] start:50:12 end:50:23:
+          vpiTypespec RefTypespec name:unique_id_t [0:N - 1] start:50:12 end:50:23:
             vpiParent: Port name:uids
-            vpiName: unique_id_t [0:N-1]
-            vpiFullName: Thinker #(.M(2), .N(2)).uids.unique_id_t [0:N-1]
+            vpiDecompile: unique_id_t [0:N - 1]
+            vpiName: unique_id_t [0:N - 1]
+            vpiFullName: Thinker #(.M(2), .N(2)).uids.unique_id_t [0:N - 1]
             vpiActual: ArrayTypespec
         Port name:thing_inp start:51:16 end:51:25:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
@@ -2902,23 +3148,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:thing_inp start:51:16 end:51:25:
             vpiParent: Port name:thing_inp
+            vpiDecompile: thing_inp
             vpiName: thing_inp
             vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.thing_inp
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t start:51:5 end:51:15:
+          vpiTypespec RefTypespec name:t start:51:5 end:51:15:
             vpiParent: Port name:thing_inp
-            vpiName: the_intf::t
-            vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.the_intf::t
+            vpiDecompile: the_intf.t
+            vpiName: t
+            vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.t
             vpiPathElem (2 items):
               RefObj name:the_intf start:51:5 end:51:13:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:t start:51:14 end:51:15:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: t
                 vpiName: t
-                vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.the_intf::t.t
+                vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.t.t
                 vpiActual: InterfaceTypespec name:t
             vpiActual: InterfaceTypespec name:t
         Port name:thing_out start:52:16 end:52:25:
@@ -2929,23 +3179,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:thing_out start:52:16 end:52:25:
             vpiParent: Port name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: Thinker #(.M(2), .N(2)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:52:5 end:52:15:
+          vpiTypespec RefTypespec name:i start:52:5 end:52:15:
             vpiParent: Port name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: Thinker #(.M(2), .N(2)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: Thinker #(.M(2), .N(2)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:52:5 end:52:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: Thinker #(.M(2), .N(2)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:52:14 end:52:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: Thinker #(.M(2), .N(2)).thing_out.the_intf::i.i
+                vpiFullName: Thinker #(.M(2), .N(2)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
       vpiIODecl (5 items):
@@ -2955,23 +3209,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:thing_inp start:51:16 end:51:25:
             vpiParent: IODecl name:thing_inp
+            vpiDecompile: thing_inp
             vpiName: thing_inp
             vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.thing_inp
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t start:51:5 end:51:15:
+          vpiTypespec RefTypespec name:t start:51:5 end:51:15:
             vpiParent: IODecl name:thing_inp
-            vpiName: the_intf::t
-            vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.the_intf::t
+            vpiDecompile: the_intf.t
+            vpiName: t
+            vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.t
             vpiPathElem (2 items):
               RefObj name:the_intf start:51:5 end:51:13:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:t start:51:14 end:51:15:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: t
                 vpiName: t
-                vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.the_intf::t.t
+                vpiFullName: Thinker #(.M(2), .N(2)).thing_inp.t.t
                 vpiActual: InterfaceTypespec name:t
             vpiActual: InterfaceTypespec name:t
         IODecl name:thing_out start:52:16 end:52:25:
@@ -2980,23 +3238,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:thing_out start:52:16 end:52:25:
             vpiParent: IODecl name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: Thinker #(.M(2), .N(2)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:52:5 end:52:15:
+          vpiTypespec RefTypespec name:i start:52:5 end:52:15:
             vpiParent: IODecl name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: Thinker #(.M(2), .N(2)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: Thinker #(.M(2), .N(2)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:52:5 end:52:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: Thinker #(.M(2), .N(2)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:52:14 end:52:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: Thinker #(.M(2), .N(2)).thing_out.the_intf::i.i
+                vpiFullName: Thinker #(.M(2), .N(2)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
         IODecl name:clk start:48:17 end:48:20:
@@ -3006,6 +3268,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec start:48:11 end:48:16:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(2), .N(2)).clk
             vpiActual: LogicTypespec
         IODecl name:reset start:49:17 end:49:22:
@@ -3015,6 +3278,7 @@ Design name:unnamed:
           vpiExpr: Net name:reset
           vpiTypespec RefTypespec start:49:11 end:49:16:
             vpiParent: IODecl name:reset
+            vpiDecompile: logic
             vpiFullName: Thinker #(.M(2), .N(2)).reset
             vpiActual: LogicTypespec
         IODecl name:uids start:50:24 end:50:28:
@@ -3022,33 +3286,37 @@ Design name:unnamed:
           vpiName: uids
           vpiDirection: input (1)
           vpiExpr: Net name:uids
-          vpiTypespec RefTypespec name:unique_id_t [0:N-1] start:50:12 end:50:23:
+          vpiTypespec RefTypespec name:unique_id_t [0:N - 1] start:50:12 end:50:23:
             vpiParent: IODecl name:uids
-            vpiName: unique_id_t [0:N-1]
-            vpiFullName: Thinker #(.M(2), .N(2)).uids.unique_id_t [0:N-1]
+            vpiDecompile: unique_id_t [0:N - 1]
+            vpiName: unique_id_t [0:N - 1]
+            vpiFullName: Thinker #(.M(2), .N(2)).uids.unique_id_t [0:N - 1]
             vpiActual: ArrayTypespec
       vpiRefInstance (6 items):
         RefInstance name:curr_things start:55:22 end:55:33:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
           vpiName: curr_things
-          vpiTypespec RefTypespec name:the_intf #(.M(M)) [N-1:0] start:55:4 end:55:12:
+          vpiTypespec RefTypespec name:the_intf #(.M(M)) [N - 1:0] start:55:4 end:55:12:
             vpiParent: RefInstance name:curr_things
-            vpiName: the_intf #(.M(M)) [N-1:0]
-            vpiFullName: Thinker #(.M(2), .N(2)).curr_things.the_intf #(.M(M)) [N-1:0]
+            vpiDecompile: the_intf #(.M(M)) [N - 1:0]
+            vpiName: the_intf #(.M(M)) [N - 1:0]
+            vpiFullName: Thinker #(.M(2), .N(2)).curr_things.the_intf #(.M(M)) [N - 1:0]
             vpiActual: ArrayTypespec
         RefInstance name:prev_things start:56:22 end:56:33:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
           vpiName: prev_things
-          vpiTypespec RefTypespec name:the_intf #(.M(M)) [N-1:0] start:56:4 end:56:12:
+          vpiTypespec RefTypespec name:the_intf #(.M(M)) [N - 1:0] start:56:4 end:56:12:
             vpiParent: RefInstance name:prev_things
-            vpiName: the_intf #(.M(M)) [N-1:0]
-            vpiFullName: Thinker #(.M(2), .N(2)).prev_things.the_intf #(.M(M)) [N-1:0]
+            vpiDecompile: the_intf #(.M(M)) [N - 1:0]
+            vpiName: the_intf #(.M(M)) [N - 1:0]
+            vpiFullName: Thinker #(.M(2), .N(2)).prev_things.the_intf #(.M(M)) [N - 1:0]
             vpiActual: ArrayTypespec
         RefInstance name:curr_thing start:57:22 end:57:32:
           vpiParent: Module name:Thinker #(.M(2), .N(2))
           vpiName: curr_thing
           vpiTypespec RefTypespec name:the_intf #(.M(M)) start:57:4 end:57:12:
             vpiParent: RefInstance name:curr_thing
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: Thinker #(.M(2), .N(2)).curr_thing.the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -3057,6 +3325,7 @@ Design name:unnamed:
           vpiName: prev_thing
           vpiTypespec RefTypespec name:the_intf #(.M(M)) start:58:4 end:58:12:
             vpiParent: RefInstance name:prev_thing
+            vpiDecompile: the_intf #(.M(M))
             vpiName: the_intf #(.M(M))
             vpiFullName: Thinker #(.M(2), .N(2)).prev_thing.the_intf #(.M(M))
             vpiActual: InterfaceTypespec name:the_intf #(.M(M))
@@ -3065,6 +3334,7 @@ Design name:unnamed:
           vpiName: curr_thing_mux
           vpiTypespec RefTypespec name:ThingMuxOH start:63:4 end:63:14:
             vpiParent: RefInstance name:curr_thing_mux
+            vpiDecompile: ThingMuxOH #(.NTHINGS(N), .M(M))
             vpiName: ThingMuxOH
             vpiFullName: Thinker #(.M(2), .N(2)).curr_thing_mux.ThingMuxOH
             vpiActual: ModuleTypespec name:ThingMuxOH #(.NTHINGS(N), .M(M))
@@ -3074,11 +3344,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:select_oh start:67:6 end:67:15:
                 vpiParent: NamedArgument
+                vpiDecompile: select_oh
                 vpiName: select_oh
                 vpiFullName: Thinker #(.M(2), .N(2)).curr_thing_mux.select_oh
                 vpiActual: Port name:select_oh
               vpiHighConn RefObj name:select_oh start:67:17 end:67:26:
                 vpiParent: NamedArgument
+                vpiDecompile: select_oh
                 vpiName: select_oh
                 vpiFullName: Thinker #(.M(2), .N(2)).curr_thing_mux.select_oh
                 vpiActual: Variable name:select_oh
@@ -3087,11 +3359,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:things_in start:68:6 end:68:15:
                 vpiParent: NamedArgument
+                vpiDecompile: things_in
                 vpiName: things_in
                 vpiFullName: Thinker #(.M(2), .N(2)).curr_thing_mux.things_in
                 vpiActual: Port name:things_in
               vpiHighConn RefObj name:curr_things start:68:17 end:68:28:
                 vpiParent: NamedArgument
+                vpiDecompile: curr_things
                 vpiName: curr_things
                 vpiFullName: Thinker #(.M(2), .N(2)).curr_thing_mux.curr_things
                 vpiActual: RefInstance name:curr_things
@@ -3100,11 +3374,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:thing_out start:69:6 end:69:15:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_out
                 vpiName: thing_out
                 vpiFullName: Thinker #(.M(2), .N(2)).curr_thing_mux.thing_out
                 vpiActual: Port name:thing_out
               vpiHighConn RefObj name:curr_thing start:69:17 end:69:27:
                 vpiParent: NamedArgument
+                vpiDecompile: curr_thing
                 vpiName: curr_thing
                 vpiFullName: Thinker #(.M(2), .N(2)).curr_thing_mux.curr_thing
                 vpiActual: RefInstance name:curr_thing
@@ -3113,6 +3389,7 @@ Design name:unnamed:
           vpiName: prev_thing_mux
           vpiTypespec RefTypespec name:ThingMuxOH start:72:4 end:72:14:
             vpiParent: RefInstance name:prev_thing_mux
+            vpiDecompile: ThingMuxOH #(.NTHINGS(N), .M(M))
             vpiName: ThingMuxOH
             vpiFullName: Thinker #(.M(2), .N(2)).prev_thing_mux.ThingMuxOH
             vpiActual: ModuleTypespec name:ThingMuxOH #(.NTHINGS(N), .M(M))
@@ -3122,11 +3399,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:select_oh start:76:6 end:76:15:
                 vpiParent: NamedArgument
+                vpiDecompile: select_oh
                 vpiName: select_oh
                 vpiFullName: Thinker #(.M(2), .N(2)).prev_thing_mux.select_oh
                 vpiActual: Port name:select_oh
               vpiHighConn RefObj name:select_oh start:76:17 end:76:26:
                 vpiParent: NamedArgument
+                vpiDecompile: select_oh
                 vpiName: select_oh
                 vpiFullName: Thinker #(.M(2), .N(2)).prev_thing_mux.select_oh
                 vpiActual: Variable name:select_oh
@@ -3135,11 +3414,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:things_in start:77:6 end:77:15:
                 vpiParent: NamedArgument
+                vpiDecompile: things_in
                 vpiName: things_in
                 vpiFullName: Thinker #(.M(2), .N(2)).prev_thing_mux.things_in
                 vpiActual: Port name:things_in
               vpiHighConn RefObj name:prev_things start:77:17 end:77:28:
                 vpiParent: NamedArgument
+                vpiDecompile: prev_things
                 vpiName: prev_things
                 vpiFullName: Thinker #(.M(2), .N(2)).prev_thing_mux.prev_things
                 vpiActual: RefInstance name:prev_things
@@ -3148,11 +3429,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:thing_out start:78:6 end:78:15:
                 vpiParent: NamedArgument
+                vpiDecompile: thing_out
                 vpiName: thing_out
                 vpiFullName: Thinker #(.M(2), .N(2)).prev_thing_mux.thing_out
                 vpiActual: Port name:thing_out
               vpiHighConn RefObj name:prev_thing start:78:17 end:78:27:
                 vpiParent: NamedArgument
+                vpiDecompile: prev_thing
                 vpiName: prev_thing
                 vpiFullName: Thinker #(.M(2), .N(2)).prev_thing_mux.prev_thing
                 vpiActual: RefInstance name:prev_thing
@@ -3165,38 +3448,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:NTHINGS start:34:15 end:34:22:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(5))
+          vpiDecompile: NTHINGS
           vpiName: NTHINGS
           vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).NTHINGS
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:NTHINGS
+            vpiDecompile: logic
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).NTHINGS
             vpiActual: LogicTypespec
           vpiExpr Constant start:46:19 end:46:20:
             vpiParent: Parameter name:NTHINGS
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).NTHINGS
               vpiActual: IntTypespec
         Parameter name:M start:35:21 end:35:22:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(5))
+          vpiDecompile: M
           vpiName: M
           vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).M
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:M
+            vpiDecompile: logic
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).M
             vpiActual: LogicTypespec
           vpiExpr Constant start:45:19 end:45:20:
             vpiParent: Parameter name:M
+            vpiDecompile: "5"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "5"
             vpiValue: 5
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).M
               vpiActual: IntTypespec
       vpiTypespec (3 items):
@@ -3210,31 +3499,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:37:18 end:37:27:
                 vpiParent: Range
+                vpiDecompile: NTHINGS - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:NTHINGS start:37:18 end:37:25:
                     vpiParent: Operation
+                    vpiDecompile: NTHINGS
                     vpiName: NTHINGS
                     vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).NTHINGS
                     vpiActual: Parameter name:NTHINGS
                   Constant start:37:26 end:37:27:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:37:28 end:37:29:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -3245,47 +3538,54 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:38:27 end:38:36:
               vpiParent: Range
+              vpiDecompile: NTHINGS - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:NTHINGS start:38:27 end:38:34:
                   vpiParent: Operation
+                  vpiDecompile: NTHINGS
                   vpiName: NTHINGS
                   vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).NTHINGS
                   vpiActual: Parameter name:NTHINGS
                 Constant start:38:35 end:38:36:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5))
                     vpiActual: IntTypespec
             vpiRightRange Constant start:38:37 end:38:38:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5))
                 vpiActual: IntTypespec
-          vpiElemTypespec RefTypespec name:the_intf::t start:38:5 end:38:15:
+          vpiElemTypespec RefTypespec name:t start:38:5 end:38:15:
             vpiParent: ArrayTypespec
-            vpiName: the_intf::t
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).the_intf::t
+            vpiDecompile: the_intf.t
+            vpiName: t
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).t
             vpiPathElem (2 items):
               RefObj name:the_intf start:38:5 end:38:13:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:t start:38:14 end:38:15:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: t
                 vpiName: t
-                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).the_intf::t.t
+                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).t.t
                 vpiActual: InterfaceTypespec name:t
             vpiActual: InterfaceTypespec name:t
       vpiDefName: ThingMuxOH
@@ -3298,6 +3598,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:32:8 end:32:18:
         vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(5))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).work
         vpiActual: Library name:work
@@ -3305,12 +3606,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:select_oh start:37:31 end:37:40:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(5))
+          vpiDecompile: select_oh
           vpiName: select_oh
           vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).select_oh
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:37:11 end:37:30:
             vpiParent: Net name:select_oh
+            vpiDecompile: logic [NTHINGS - 1:0]
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).select_oh
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -3322,11 +3625,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:select_oh start:37:31 end:37:40:
             vpiParent: Port name:select_oh
+            vpiDecompile: select_oh
             vpiName: select_oh
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).select_oh.select_oh
             vpiActual: Net name:select_oh
           vpiTypespec RefTypespec start:37:11 end:37:30:
             vpiParent: Port name:select_oh
+            vpiDecompile: logic [NTHINGS - 1:0]
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).select_oh
             vpiActual: LogicTypespec
         Port name:things_in start:38:16 end:38:25:
@@ -3337,13 +3642,15 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:things_in start:38:16 end:38:25:
             vpiParent: Port name:things_in
+            vpiDecompile: things_in
             vpiName: things_in
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).things_in.things_in
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t [NTHINGS-1:0] start:38:5 end:38:15:
+          vpiTypespec RefTypespec name:t [NTHINGS - 1:0] start:38:5 end:38:15:
             vpiParent: Port name:things_in
-            vpiName: the_intf::t [NTHINGS-1:0]
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).things_in.the_intf::t [NTHINGS-1:0]
+            vpiDecompile: the_intf #(.M(5)) [NTHINGS - 1:0]
+            vpiName: t [NTHINGS - 1:0]
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).things_in.t [NTHINGS - 1:0]
             vpiActual: ArrayTypespec
         Port name:thing_out start:39:16 end:39:25:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(5))
@@ -3353,23 +3660,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:thing_out start:39:16 end:39:25:
             vpiParent: Port name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:39:5 end:39:15:
+          vpiTypespec RefTypespec name:i start:39:5 end:39:15:
             vpiParent: Port name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:39:5 end:39:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:39:14 end:39:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.the_intf::i.i
+                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
       vpiIODecl (3 items):
@@ -3379,13 +3690,15 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:things_in start:38:16 end:38:25:
             vpiParent: IODecl name:things_in
+            vpiDecompile: things_in
             vpiName: things_in
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).things_in.things_in
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t [NTHINGS-1:0] start:38:5 end:38:15:
+          vpiTypespec RefTypespec name:t [NTHINGS - 1:0] start:38:5 end:38:15:
             vpiParent: IODecl name:things_in
-            vpiName: the_intf::t [NTHINGS-1:0]
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).things_in.the_intf::t [NTHINGS-1:0]
+            vpiDecompile: the_intf #(.M(5)) [NTHINGS - 1:0]
+            vpiName: t [NTHINGS - 1:0]
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).things_in.t [NTHINGS - 1:0]
             vpiActual: ArrayTypespec
         IODecl name:thing_out start:39:16 end:39:25:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(5))
@@ -3393,23 +3706,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:thing_out start:39:16 end:39:25:
             vpiParent: IODecl name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:39:5 end:39:15:
+          vpiTypespec RefTypespec name:i start:39:5 end:39:15:
             vpiParent: IODecl name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:39:5 end:39:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:39:14 end:39:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.the_intf::i.i
+                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
         IODecl name:select_oh start:37:31 end:37:40:
@@ -3419,6 +3736,7 @@ Design name:unnamed:
           vpiExpr: Net name:select_oh
           vpiTypespec RefTypespec start:37:11 end:37:30:
             vpiParent: IODecl name:select_oh
+            vpiDecompile: logic [NTHINGS - 1:0]
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(5)).select_oh
             vpiActual: LogicTypespec
       vpiIsSpecialization: true
@@ -3430,38 +3748,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:NTHINGS start:34:15 end:34:22:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(2))
+          vpiDecompile: NTHINGS
           vpiName: NTHINGS
           vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).NTHINGS
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:NTHINGS
+            vpiDecompile: logic
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).NTHINGS
             vpiActual: LogicTypespec
           vpiExpr Constant start:89:19 end:89:20:
             vpiParent: Parameter name:NTHINGS
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).NTHINGS
               vpiActual: IntTypespec
         Parameter name:M start:35:21 end:35:22:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(2))
+          vpiDecompile: M
           vpiName: M
           vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).M
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:M
+            vpiDecompile: logic
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).M
             vpiActual: LogicTypespec
           vpiExpr Constant start:107:19 end:107:20:
             vpiParent: Parameter name:M
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).M
               vpiActual: IntTypespec
       vpiTypespec (3 items):
@@ -3475,31 +3799,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:37:18 end:37:27:
                 vpiParent: Range
+                vpiDecompile: NTHINGS - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:NTHINGS start:37:18 end:37:25:
                     vpiParent: Operation
+                    vpiDecompile: NTHINGS
                     vpiName: NTHINGS
                     vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).NTHINGS
                     vpiActual: Parameter name:NTHINGS
                   Constant start:37:26 end:37:27:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:37:28 end:37:29:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -3510,47 +3838,54 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:38:27 end:38:36:
               vpiParent: Range
+              vpiDecompile: NTHINGS - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:NTHINGS start:38:27 end:38:34:
                   vpiParent: Operation
+                  vpiDecompile: NTHINGS
                   vpiName: NTHINGS
                   vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).NTHINGS
                   vpiActual: Parameter name:NTHINGS
                 Constant start:38:35 end:38:36:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2))
                     vpiActual: IntTypespec
             vpiRightRange Constant start:38:37 end:38:38:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2))
                 vpiActual: IntTypespec
-          vpiElemTypespec RefTypespec name:the_intf::t start:38:5 end:38:15:
+          vpiElemTypespec RefTypespec name:t start:38:5 end:38:15:
             vpiParent: ArrayTypespec
-            vpiName: the_intf::t
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).the_intf::t
+            vpiDecompile: the_intf.t
+            vpiName: t
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).t
             vpiPathElem (2 items):
               RefObj name:the_intf start:38:5 end:38:13:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:t start:38:14 end:38:15:
-                vpiParent: RefTypespec name:the_intf::t
+                vpiParent: RefTypespec name:t
+                vpiDecompile: t
                 vpiName: t
-                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).the_intf::t.t
+                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).t.t
                 vpiActual: InterfaceTypespec name:t
             vpiActual: InterfaceTypespec name:t
       vpiDefName: ThingMuxOH
@@ -3563,6 +3898,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:32:8 end:32:18:
         vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(2))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).work
         vpiActual: Library name:work
@@ -3570,12 +3906,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:select_oh start:37:31 end:37:40:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(2))
+          vpiDecompile: select_oh
           vpiName: select_oh
           vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).select_oh
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:37:11 end:37:30:
             vpiParent: Net name:select_oh
+            vpiDecompile: logic [NTHINGS - 1:0]
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).select_oh
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -3587,11 +3925,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:select_oh start:37:31 end:37:40:
             vpiParent: Port name:select_oh
+            vpiDecompile: select_oh
             vpiName: select_oh
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).select_oh.select_oh
             vpiActual: Net name:select_oh
           vpiTypespec RefTypespec start:37:11 end:37:30:
             vpiParent: Port name:select_oh
+            vpiDecompile: logic [NTHINGS - 1:0]
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).select_oh
             vpiActual: LogicTypespec
         Port name:things_in start:38:16 end:38:25:
@@ -3602,13 +3942,15 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:things_in start:38:16 end:38:25:
             vpiParent: Port name:things_in
+            vpiDecompile: things_in
             vpiName: things_in
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).things_in.things_in
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t [NTHINGS-1:0] start:38:5 end:38:15:
+          vpiTypespec RefTypespec name:t [NTHINGS - 1:0] start:38:5 end:38:15:
             vpiParent: Port name:things_in
-            vpiName: the_intf::t [NTHINGS-1:0]
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).things_in.the_intf::t [NTHINGS-1:0]
+            vpiDecompile: the_intf #(.M(5)) [NTHINGS - 1:0]
+            vpiName: t [NTHINGS - 1:0]
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).things_in.t [NTHINGS - 1:0]
             vpiActual: ArrayTypespec
         Port name:thing_out start:39:16 end:39:25:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(2))
@@ -3618,23 +3960,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:thing_out start:39:16 end:39:25:
             vpiParent: Port name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:39:5 end:39:15:
+          vpiTypespec RefTypespec name:i start:39:5 end:39:15:
             vpiParent: Port name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:39:5 end:39:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:39:14 end:39:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.the_intf::i.i
+                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
       vpiIODecl (3 items):
@@ -3644,13 +3990,15 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:things_in start:38:16 end:38:25:
             vpiParent: IODecl name:things_in
+            vpiDecompile: things_in
             vpiName: things_in
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).things_in.things_in
             vpiActual: Modport name:t
-          vpiTypespec RefTypespec name:the_intf::t [NTHINGS-1:0] start:38:5 end:38:15:
+          vpiTypespec RefTypespec name:t [NTHINGS - 1:0] start:38:5 end:38:15:
             vpiParent: IODecl name:things_in
-            vpiName: the_intf::t [NTHINGS-1:0]
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).things_in.the_intf::t [NTHINGS-1:0]
+            vpiDecompile: the_intf #(.M(5)) [NTHINGS - 1:0]
+            vpiName: t [NTHINGS - 1:0]
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).things_in.t [NTHINGS - 1:0]
             vpiActual: ArrayTypespec
         IODecl name:thing_out start:39:16 end:39:25:
           vpiParent: Module name:ThingMuxOH #(.NTHINGS(2), .M(2))
@@ -3658,23 +4006,27 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:thing_out start:39:16 end:39:25:
             vpiParent: IODecl name:thing_out
+            vpiDecompile: thing_out
             vpiName: thing_out
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.thing_out
             vpiActual: Modport name:i
-          vpiTypespec RefTypespec name:the_intf::i start:39:5 end:39:15:
+          vpiTypespec RefTypespec name:i start:39:5 end:39:15:
             vpiParent: IODecl name:thing_out
-            vpiName: the_intf::i
-            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.the_intf::i
+            vpiDecompile: the_intf.i
+            vpiName: i
+            vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.i
             vpiPathElem (2 items):
               RefObj name:the_intf start:39:5 end:39:13:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: the_intf
                 vpiName: the_intf
                 vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.the_intf
                 vpiActual: Interface name:the_intf #(.M(5))
               RefTypespec name:i start:39:14 end:39:15:
-                vpiParent: RefTypespec name:the_intf::i
+                vpiParent: RefTypespec name:i
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.the_intf::i.i
+                vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).thing_out.i.i
                 vpiActual: InterfaceTypespec name:i
             vpiActual: InterfaceTypespec name:i
         IODecl name:select_oh start:37:31 end:37:40:
@@ -3684,6 +4036,7 @@ Design name:unnamed:
           vpiExpr: Net name:select_oh
           vpiTypespec RefTypespec start:37:11 end:37:30:
             vpiParent: IODecl name:select_oh
+            vpiDecompile: logic [NTHINGS - 1:0]
             vpiFullName: ThingMuxOH #(.NTHINGS(2), .M(2)).select_oh
             vpiActual: LogicTypespec
       vpiIsSpecialization: true
@@ -3722,11 +4075,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:M start:108:16 end:108:17:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: the_intf #(.M(K)).M
             vpiActual: Parameter name:M
           vpiRhs RefObj name:K start:108:18 end:108:19:
             vpiParent: ParamAssign
+            vpiDecompile: K
             vpiName: K
             vpiFullName: the_intf #(.M(K)).K
             vpiActual: Parameter name:K
@@ -3741,11 +4096,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:M start:55:16 end:55:17:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: the_intf #(.M(M)).M
             vpiActual: Parameter name:M
           vpiRhs RefObj name:M start:55:18 end:55:19:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: the_intf #(.M(M)).M
             vpiActual: Parameter name:M
@@ -3760,11 +4117,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:M start:55:16 end:55:17:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: the_intf #(.M(M)).M
             vpiActual: Parameter name:M
           vpiRhs RefObj name:M start:55:18 end:55:19:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: the_intf #(.M(M)).M
             vpiActual: Parameter name:M
@@ -3779,11 +4138,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:M start:93:16 end:93:17:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: the_intf #(.M(M)).M
             vpiActual: Parameter name:M
           vpiRhs RefObj name:M start:93:18 end:93:19:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: the_intf #(.M(M)).M
             vpiActual: Parameter name:M
@@ -3798,11 +4159,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:NTHINGS start:64:6 end:64:13:
             vpiParent: ParamAssign
+            vpiDecompile: NTHINGS
             vpiName: NTHINGS
             vpiFullName: ThingMuxOH #(.NTHINGS(N), .M(M)).NTHINGS
             vpiActual: Parameter name:NTHINGS
           vpiRhs RefObj name:N start:64:17 end:64:18:
             vpiParent: ParamAssign
+            vpiDecompile: N
             vpiName: N
             vpiFullName: ThingMuxOH #(.NTHINGS(N), .M(M)).N
             vpiActual: Parameter name:N
@@ -3811,11 +4174,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:M start:65:6 end:65:7:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: ThingMuxOH #(.NTHINGS(N), .M(M)).M
             vpiActual: Parameter name:M
           vpiRhs RefObj name:M start:65:17 end:65:18:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: ThingMuxOH #(.NTHINGS(N), .M(M)).M
             vpiActual: Parameter name:M
@@ -3830,11 +4195,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:NTHINGS start:64:6 end:64:13:
             vpiParent: ParamAssign
+            vpiDecompile: NTHINGS
             vpiName: NTHINGS
             vpiFullName: ThingMuxOH #(.NTHINGS(N), .M(M)).NTHINGS
             vpiActual: Parameter name:NTHINGS
           vpiRhs RefObj name:N start:64:17 end:64:18:
             vpiParent: ParamAssign
+            vpiDecompile: N
             vpiName: N
             vpiFullName: ThingMuxOH #(.NTHINGS(N), .M(M)).N
             vpiActual: Parameter name:N
@@ -3843,11 +4210,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:M start:65:6 end:65:7:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: ThingMuxOH #(.NTHINGS(N), .M(M)).M
             vpiActual: Parameter name:M
           vpiRhs RefObj name:M start:65:17 end:65:18:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: ThingMuxOH #(.NTHINGS(N), .M(M)).M
             vpiActual: Parameter name:M
@@ -3862,11 +4231,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:M start:97:6 end:97:7:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: Thinker #(.M(M), .N(N)).M
             vpiActual: Parameter name:M
           vpiRhs RefObj name:M start:97:17 end:97:18:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: Thinker #(.M(M), .N(N)).M
             vpiActual: Parameter name:M
@@ -3875,11 +4246,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:N start:98:6 end:98:7:
             vpiParent: ParamAssign
+            vpiDecompile: N
             vpiName: N
             vpiFullName: Thinker #(.M(M), .N(N)).N
             vpiActual: Parameter name:N
           vpiRhs RefObj name:N start:98:17 end:98:18:
             vpiParent: ParamAssign
+            vpiDecompile: N
             vpiName: N
             vpiFullName: Thinker #(.M(M), .N(N)).N
             vpiActual: Parameter name:N
@@ -3894,11 +4267,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:M start:112:6 end:112:7:
             vpiParent: ParamAssign
+            vpiDecompile: M
             vpiName: M
             vpiFullName: Thinker #(.M(K), .N(N)).M
             vpiActual: Parameter name:M
           vpiRhs RefObj name:K start:112:17 end:112:18:
             vpiParent: ParamAssign
+            vpiDecompile: K
             vpiName: K
             vpiFullName: Thinker #(.M(K), .N(N)).K
             vpiActual: Parameter name:K
@@ -3907,11 +4282,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:N start:113:6 end:113:7:
             vpiParent: ParamAssign
+            vpiDecompile: N
             vpiName: N
             vpiFullName: Thinker #(.M(K), .N(N)).N
             vpiActual: Parameter name:N
           vpiRhs RefObj name:N start:113:17 end:113:18:
             vpiParent: ParamAssign
+            vpiDecompile: N
             vpiName: N
             vpiFullName: Thinker #(.M(K), .N(N)).N
             vpiActual: Parameter name:N

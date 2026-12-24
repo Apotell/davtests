@@ -157,6 +157,7 @@ Design name:unnamed:
               vpiName: B
               vpiTypespec RefTypespec start:5:5 end:5:10:
                 vpiParent: TypespecMember name:B
+                vpiDecompile: logic
                 vpiFullName: dut.B
                 vpiActual: LogicTypespec
             TypespecMember name:C start:6:9 end:6:10:
@@ -164,6 +165,7 @@ Design name:unnamed:
               vpiName: C
               vpiTypespec RefTypespec start:6:5 end:6:8:
                 vpiParent: TypespecMember name:C
+                vpiDecompile: int
                 vpiFullName: dut.C
                 vpiActual: IntTypespec
         Struct start:4:3 end:7:4:
@@ -174,6 +176,7 @@ Design name:unnamed:
               vpiName: B
               vpiTypespec RefTypespec start:5:5 end:5:10:
                 vpiParent: TypespecMember name:B
+                vpiDecompile: logic
                 vpiFullName: dut.B
                 vpiActual: LogicTypespec
             TypespecMember name:C start:6:9 end:6:10:
@@ -181,6 +184,7 @@ Design name:unnamed:
               vpiName: C
               vpiTypespec RefTypespec start:6:5 end:6:8:
                 vpiParent: TypespecMember name:C
+                vpiDecompile: int
                 vpiFullName: dut.C
                 vpiActual: IntTypespec
         Struct start:2:9 end:8:2:
@@ -191,6 +195,7 @@ Design name:unnamed:
               vpiName: A
               vpiTypespec RefTypespec start:3:3 end:3:6:
                 vpiParent: TypespecMember name:A
+                vpiDecompile: int
                 vpiFullName: dut.A
                 vpiActual: IntTypespec
             TypespecMember name:BC1 start:7:5 end:7:8:
@@ -218,12 +223,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:test start:10:5 end:10:9:
           vpiParent: Module name:dut
+          vpiDecompile: test
           vpiName: test
           vpiFullName: dut.test
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:ABC start:10:1 end:10:4:
             vpiParent: Variable name:test
+            vpiDecompile: ABC
             vpiName: ABC
             vpiFullName: dut.test.ABC
             vpiActual: TypedefTypespec name:ABC
@@ -252,6 +259,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:dut
+        vpiDecompile: work
         vpiName: work
         vpiFullName: dut.work
         vpiActual: Library name:work
@@ -269,85 +277,97 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:test start:12:8 end:12:12:
             vpiParent: ContAssign
+            vpiDecompile: test
             vpiName: test
             vpiFullName: dut.test
             vpiActual: Variable name:test
           vpiRhs Operation start:12:15 end:12:61:
             vpiParent: ContAssign
+            vpiDecompile: "'{BC1: '{1'b1, 1}, int: 0, BC2: '{default: 0}}"
             vpiOpType: assign pattern (87)
             vpiOperand (3 items):
               TaggedPattern start:12:17 end:12:32:
                 vpiParent: Operation
                 vpiTag RefObj name:BC1 start:12:17 end:12:20:
                   vpiParent: TaggedPattern
+                  vpiDecompile: BC1
                   vpiName: BC1
                   vpiFullName: dut.BC1
                   vpiActual: TypespecMember name:BC1
                 vpiPattern Operation start:12:22 end:12:32:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "'{1'b1, 1}"
                   vpiOpType: assign pattern (87)
                   vpiOperand (2 items):
                     Constant start:12:24 end:12:28:
                       vpiParent: Operation
+                      vpiDecompile: "1'b1"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b1"
                       vpiValue: "1"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: dut
                         vpiActual: LogicTypespec
                     Constant start:12:30 end:12:31:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: dut
                         vpiActual: IntTypespec
               TaggedPattern start:12:34 end:12:40:
                 vpiParent: Operation
                 vpiTag RefTypespec start:12:34 end:12:37:
                   vpiParent: TaggedPattern
+                  vpiDecompile: int
                   vpiFullName: dut
                   vpiActual: IntTypespec
                 vpiPattern Constant start:12:39 end:12:40:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: dut
                     vpiActual: IntTypespec
               TaggedPattern start:12:42 end:12:60:
                 vpiParent: Operation
                 vpiTag RefObj name:BC2 start:12:42 end:12:45:
                   vpiParent: TaggedPattern
+                  vpiDecompile: BC2
                   vpiName: BC2
                   vpiFullName: dut.BC2
                   vpiActual: TypespecMember name:BC2
                 vpiPattern Operation start:12:47 end:12:60:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "'{default: 0}"
                   vpiOpType: assign pattern (87)
                   vpiOperand (1 items):
                     TaggedPattern start:12:49 end:12:59:
                       vpiParent: Operation
                       vpiTag RefObj name:default start:12:49 end:12:56:
                         vpiParent: TaggedPattern
+                        vpiDecompile: default
                         vpiName: default
                         vpiFullName: dut.default
                       vpiPattern Constant start:12:58 end:12:59:
                         vpiParent: TaggedPattern
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: dut
                           vpiActual: IntTypespec
   vpiTypespec (2 items):

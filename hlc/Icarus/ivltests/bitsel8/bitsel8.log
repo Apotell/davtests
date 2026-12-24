@@ -293,31 +293,36 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:c start:25:13 end:25:14:
           vpiParent: Module name:main
+          vpiDecompile: c
           vpiName: c
           vpiFullName: main.c
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:25:3 end:25:12:
             vpiParent: Variable name:c
+            vpiDecompile: logic [4:0]
             vpiFullName: main.c
             vpiActual: LogicTypespec
       vpiParameter (1 items):
         Parameter name:INIT_00 start:24:13 end:24:20:
           vpiParent: Module name:main
+          vpiDecompile: INIT_00
           vpiName: INIT_00
           vpiFullName: main.INIT_00
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:INIT_00
+            vpiDecompile: logic
             vpiFullName: main.INIT_00
             vpiActual: LogicTypespec
           vpiExpr Constant start:24:23 end:24:35:
             vpiParent: Parameter name:INIT_00
+            vpiDecompile: "32'hffffffff"
             vpiConstType: hexadecimal (5)
             vpiSize: 32
-            vpiDecompile: "32'hffffffff"
             vpiValue: ffffffff
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int unsigned
               vpiFullName: main.INIT_00
               vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -331,22 +336,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:25:8 end:25:9:
                 vpiParent: Range
+                vpiDecompile: "4"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "4"
                 vpiValue: 4
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: main
                   vpiActual: IntTypespec
               vpiRightRange Constant start:25:10 end:25:11:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: main
                   vpiActual: IntTypespec
           vpiVector: true
@@ -360,6 +367,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:23:8 end:23:12:
         vpiParent: Module name:main
+        vpiDecompile: work
         vpiName: work
         vpiFullName: main.work
         vpiActual: Library name:work
@@ -386,48 +394,55 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:c start:28:5 end:28:6:
                   vpiParent: Assignment
+                  vpiDecompile: c
                   vpiName: c
                   vpiFullName: main.c
                   vpiActual: Variable name:c
                 vpiRhs Constant start:28:9 end:28:10:
                   vpiParent: Assignment
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               SysTaskCall name:$display start:29:5 end:29:30:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"%b\", INIT_00[c])"
                 vpiName Identifier name:$display start:29:5 end:29:13:
                 vpiArgument (2 items):
                   NamedArgument start:29:14 end:29:18:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:29:14 end:29:18:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"%b\""
                       vpiConstType: string (6)
                       vpiSize: 16
-                      vpiDecompile: "\"%b\""
                       vpiValue: "%b"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
                   NamedArgument start:29:19 end:29:29:
                     vpiParent: SysTaskCall name:$display
-                    vpiHighConn BitSelect name:INIT_00[c] start:29:19 end:29:29:
+                    vpiHighConn BitSelect name:INIT_00 start:29:19 end:29:29:
                       vpiParent: NamedArgument
-                      vpiName: INIT_00[c]
-                      vpiFullName: main.INIT_00[c]
+                      vpiDecompile: INIT_00[c]
+                      vpiName: INIT_00
+                      vpiFullName: main.INIT_00
                       vpiPrefix RefObj name:INIT_00 start:29:19 end:29:26:
-                        vpiParent: BitSelect name:INIT_00[c]
+                        vpiParent: BitSelect name:INIT_00
+                        vpiDecompile: INIT_00
                         vpiName: INIT_00
                         vpiFullName: main.INIT_00
                         vpiActual: Parameter name:INIT_00
                       vpiIndex RefObj name:c start:29:27 end:29:28:
-                        vpiParent: BitSelect name:INIT_00[c]
+                        vpiParent: BitSelect name:INIT_00
+                        vpiDecompile: c
                         vpiName: c
                         vpiFullName: main.c
                         vpiActual: Variable name:c
@@ -435,30 +450,35 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:30:9 end:30:28:
                   vpiParent: IfStmt
+                  vpiDecompile: "INIT_00[c] !== 1'b1"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
-                    BitSelect name:INIT_00[c] start:30:9 end:30:19:
+                    BitSelect name:INIT_00 start:30:9 end:30:19:
                       vpiParent: Operation
-                      vpiName: INIT_00[c]
-                      vpiFullName: main.INIT_00[c]
+                      vpiDecompile: INIT_00[c]
+                      vpiName: INIT_00
+                      vpiFullName: main.INIT_00
                       vpiPrefix RefObj name:INIT_00 start:30:9 end:30:16:
-                        vpiParent: BitSelect name:INIT_00[c]
+                        vpiParent: BitSelect name:INIT_00
+                        vpiDecompile: INIT_00
                         vpiName: INIT_00
                         vpiFullName: main.INIT_00
                         vpiActual: Parameter name:INIT_00
                       vpiIndex RefObj name:c start:30:17 end:30:18:
-                        vpiParent: BitSelect name:INIT_00[c]
+                        vpiParent: BitSelect name:INIT_00
+                        vpiDecompile: c
                         vpiName: c
                         vpiFullName: main.c
                         vpiActual: Variable name:c
                     Constant start:30:24 end:30:28:
                       vpiParent: Operation
+                      vpiDecompile: "1'b1"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b1"
                       vpiValue: "1"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: main
                         vpiActual: LogicTypespec
                 vpiStmt Begin start:30:30 end:33:8:
@@ -467,22 +487,25 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:31:8 end:31:26:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED\")"
                       vpiName Identifier name:$display start:31:8 end:31:16:
                       vpiArgument (1 items):
                         NamedArgument start:31:17 end:31:25:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:31:17 end:31:25:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED\""
                             vpiConstType: string (6)
                             vpiSize: 48
-                            vpiDecompile: "\"FAILED\""
                             vpiValue: FAILED
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                     SysTaskCall name:$finish start:32:8 end:32:15:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:32:8 end:32:15:
                       vpiIsProperty: true
               Assignment start:35:5 end:35:10:
@@ -491,48 +514,55 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:c start:35:5 end:35:6:
                   vpiParent: Assignment
+                  vpiDecompile: c
                   vpiName: c
                   vpiFullName: main.c
                   vpiActual: Variable name:c
                 vpiRhs Constant start:35:9 end:35:10:
                   vpiParent: Assignment
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               SysTaskCall name:$display start:36:5 end:36:30:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"%b\", INIT_00[c])"
                 vpiName Identifier name:$display start:36:5 end:36:13:
                 vpiArgument (2 items):
                   NamedArgument start:36:14 end:36:18:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:36:14 end:36:18:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"%b\""
                       vpiConstType: string (6)
                       vpiSize: 16
-                      vpiDecompile: "\"%b\""
                       vpiValue: "%b"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
                   NamedArgument start:36:19 end:36:29:
                     vpiParent: SysTaskCall name:$display
-                    vpiHighConn BitSelect name:INIT_00[c] start:36:19 end:36:29:
+                    vpiHighConn BitSelect name:INIT_00 start:36:19 end:36:29:
                       vpiParent: NamedArgument
-                      vpiName: INIT_00[c]
-                      vpiFullName: main.INIT_00[c]
+                      vpiDecompile: INIT_00[c]
+                      vpiName: INIT_00
+                      vpiFullName: main.INIT_00
                       vpiPrefix RefObj name:INIT_00 start:36:19 end:36:26:
-                        vpiParent: BitSelect name:INIT_00[c]
+                        vpiParent: BitSelect name:INIT_00
+                        vpiDecompile: INIT_00
                         vpiName: INIT_00
                         vpiFullName: main.INIT_00
                         vpiActual: Parameter name:INIT_00
                       vpiIndex RefObj name:c start:36:27 end:36:28:
-                        vpiParent: BitSelect name:INIT_00[c]
+                        vpiParent: BitSelect name:INIT_00
+                        vpiDecompile: c
                         vpiName: c
                         vpiFullName: main.c
                         vpiActual: Variable name:c
@@ -540,30 +570,35 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:37:9 end:37:28:
                   vpiParent: IfStmt
+                  vpiDecompile: "INIT_00[c] !== 1'b1"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
-                    BitSelect name:INIT_00[c] start:37:9 end:37:19:
+                    BitSelect name:INIT_00 start:37:9 end:37:19:
                       vpiParent: Operation
-                      vpiName: INIT_00[c]
-                      vpiFullName: main.INIT_00[c]
+                      vpiDecompile: INIT_00[c]
+                      vpiName: INIT_00
+                      vpiFullName: main.INIT_00
                       vpiPrefix RefObj name:INIT_00 start:37:9 end:37:16:
-                        vpiParent: BitSelect name:INIT_00[c]
+                        vpiParent: BitSelect name:INIT_00
+                        vpiDecompile: INIT_00
                         vpiName: INIT_00
                         vpiFullName: main.INIT_00
                         vpiActual: Parameter name:INIT_00
                       vpiIndex RefObj name:c start:37:17 end:37:18:
-                        vpiParent: BitSelect name:INIT_00[c]
+                        vpiParent: BitSelect name:INIT_00
+                        vpiDecompile: c
                         vpiName: c
                         vpiFullName: main.c
                         vpiActual: Variable name:c
                     Constant start:37:24 end:37:28:
                       vpiParent: Operation
+                      vpiDecompile: "1'b1"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b1"
                       vpiValue: "1"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: main
                         vpiActual: LogicTypespec
                 vpiStmt Begin start:37:30 end:40:8:
@@ -572,38 +607,43 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:38:8 end:38:26:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED\")"
                       vpiName Identifier name:$display start:38:8 end:38:16:
                       vpiArgument (1 items):
                         NamedArgument start:38:17 end:38:25:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:38:17 end:38:25:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED\""
                             vpiConstType: string (6)
                             vpiSize: 48
-                            vpiDecompile: "\"FAILED\""
                             vpiValue: FAILED
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                     SysTaskCall name:$finish start:39:8 end:39:15:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:39:8 end:39:15:
                       vpiIsProperty: true
               SysTaskCall name:$display start:42:5 end:42:23:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\")"
                 vpiName Identifier name:$display start:42:5 end:42:13:
                 vpiArgument (1 items):
                   NamedArgument start:42:14 end:42:22:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:42:14 end:42:22:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\""
                       vpiConstType: string (6)
                       vpiSize: 48
-                      vpiDecompile: "\"PASSED\""
                       vpiValue: PASSED
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
       vpiSysTaskCall (7 items):

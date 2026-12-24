@@ -174,6 +174,7 @@ Design name:unnamed:
               vpiName: num_core
               vpiTypespec RefTypespec start:5:3 end:5:10:
                 vpiParent: TypespecMember name:num_core
+                vpiDecompile: integer
                 vpiFullName: bp_common_aviary_pkg::num_core
                 vpiActual: IntegerTypespec
             TypespecMember name:num_cce start:6:11 end:6:18:
@@ -181,6 +182,7 @@ Design name:unnamed:
               vpiName: num_cce
               vpiTypespec RefTypespec start:6:3 end:6:10:
                 vpiParent: TypespecMember name:num_cce
+                vpiDecompile: integer
                 vpiFullName: bp_common_aviary_pkg::num_cce
                 vpiActual: IntegerTypespec
       vpiTypedef (1 items):
@@ -194,34 +196,40 @@ Design name:unnamed:
       vpiParameter (4 items):
         Parameter name:max_cfgs start:10:14 end:10:22:
           vpiParent: Package name:bp_common_aviary_pkg
+          vpiDecompile: max_cfgs
           vpiName: max_cfgs
           vpiFullName: bp_common_aviary_pkg::max_cfgs
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:max_cfgs
+            vpiDecompile: logic
             vpiFullName: bp_common_aviary_pkg::max_cfgs
             vpiActual: LogicTypespec
           vpiExpr Constant start:10:28 end:10:31:
             vpiParent: Parameter name:max_cfgs
+            vpiDecompile: "128"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "128"
             vpiValue: 128
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: bp_common_aviary_pkg::max_cfgs
               vpiActual: IntTypespec
         Parameter name:lg_max_cfgs start:11:14 end:11:25:
           vpiParent: Package name:bp_common_aviary_pkg
+          vpiDecompile: lg_max_cfgs
           vpiName: lg_max_cfgs
           vpiFullName: bp_common_aviary_pkg::lg_max_cfgs
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:lg_max_cfgs
+            vpiDecompile: logic
             vpiFullName: bp_common_aviary_pkg::lg_max_cfgs
             vpiActual: LogicTypespec
           vpiExpr SysFuncCall name:$clog2 start:11:28 end:11:44:
             vpiParent: Parameter name:lg_max_cfgs
+            vpiDecompile: "$clog2(max_cfgs)"
             vpiName Identifier name:$clog2 start:11:28 end:11:34:
             vpiTaskFunc: Function name:$clog2
             vpiArgument (1 items):
@@ -229,55 +237,65 @@ Design name:unnamed:
                 vpiParent: SysFuncCall name:$clog2
                 vpiHighConn RefObj name:max_cfgs start:11:35 end:11:43:
                   vpiParent: NamedArgument
+                  vpiDecompile: max_cfgs
                   vpiName: max_cfgs
                   vpiFullName: bp_common_aviary_pkg::lg_max_cfgs::max_cfgs
                   vpiActual: Parameter name:max_cfgs
         Parameter name:bp_inv_cfg_p start:13:30 end:13:42:
           vpiParent: Package name:bp_common_aviary_pkg
+          vpiDecompile: bp_inv_cfg_p
           vpiName: bp_inv_cfg_p
           vpiFullName: bp_common_aviary_pkg::bp_inv_cfg_p
           vpiLocalParam: true
           vpiTypespec RefTypespec name:bp_proc_param_s start:13:14 end:13:29:
             vpiParent: Parameter name:bp_inv_cfg_p
+            vpiDecompile: bp_proc_param_s
             vpiName: bp_proc_param_s
             vpiFullName: bp_common_aviary_pkg::bp_inv_cfg_p::bp_proc_param_s
             vpiActual: TypedefTypespec name:bp_proc_param_s
           vpiExpr Operation start:14:5 end:14:22:
             vpiParent: Parameter name:bp_inv_cfg_p
+            vpiDecompile: "'{default: \"inv\"}"
             vpiOpType: assign pattern (87)
             vpiOperand (1 items):
               TaggedPattern start:14:7 end:14:21:
                 vpiParent: Operation
                 vpiTag RefObj name:default start:14:7 end:14:14:
                   vpiParent: TaggedPattern
+                  vpiDecompile: default
                   vpiName: default
                   vpiFullName: bp_common_aviary_pkg::bp_inv_cfg_p::default
                 vpiPattern Constant start:14:16 end:14:21:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "\"inv\""
                   vpiConstType: string (6)
                   vpiSize: 24
-                  vpiDecompile: "\"inv\""
                   vpiValue: inv
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: bp_common_aviary_pkg::bp_inv_cfg_p
                     vpiActual: StringTypespec
         Parameter name:all_cfgs_gp start:18:44 end:18:55:
           vpiParent: Package name:bp_common_aviary_pkg
+          vpiDecompile: all_cfgs_gp
           vpiName: all_cfgs_gp
           vpiFullName: bp_common_aviary_pkg::all_cfgs_gp
           vpiLocalParam: true
-          vpiTypespec RefTypespec name:bp_proc_param_s [max_cfgs-1:0] start:18:13 end:18:43:
+          vpiTypespec RefTypespec name:bp_proc_param_s [max_cfgs - 1:0] start:18:13 end:18:43:
             vpiParent: Parameter name:all_cfgs_gp
-            vpiName: bp_proc_param_s [max_cfgs-1:0]
-            vpiFullName: bp_common_aviary_pkg::all_cfgs_gp::bp_proc_param_s [max_cfgs-1:0]
+            vpiDecompile: bp_proc_param_s [max_cfgs - 1:0]
+            vpiName: bp_proc_param_s [max_cfgs - 1:0]
+            vpiFullName: bp_common_aviary_pkg::all_cfgs_gp::bp_proc_param_s [max_cfgs - 1:0]
             vpiActual: ArrayTypespec
           vpiExpr Operation start:19:3 end:21:4:
             vpiParent: Parameter name:all_cfgs_gp
+            vpiDecompile: "{bp_inv_cfg_p}"
             vpiOpType: concatenation (33)
             vpiOperand (1 items):
               RefObj name:bp_inv_cfg_p start:20:4 end:20:16:
                 vpiParent: Operation
+                vpiDecompile: bp_inv_cfg_p
                 vpiName: bp_inv_cfg_p
                 vpiFullName: bp_common_aviary_pkg::all_cfgs_gp::bp_inv_cfg_p
                 vpiActual: Parameter name:bp_inv_cfg_p
@@ -304,35 +322,40 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Operation start:18:30 end:18:40:
               vpiParent: Range
+              vpiDecompile: max_cfgs - 1
               vpiOpType: subtract (11)
               vpiOperand (2 items):
                 RefObj name:max_cfgs start:18:30 end:18:38:
                   vpiParent: Operation
+                  vpiDecompile: max_cfgs
                   vpiName: max_cfgs
                   vpiFullName: bp_common_aviary_pkg::max_cfgs
                   vpiActual: Parameter name:max_cfgs
                 Constant start:18:39 end:18:40:
                   vpiParent: Operation
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: bp_common_aviary_pkg
                     vpiActual: IntTypespec
             vpiRightRange Constant start:18:41 end:18:42:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: bp_common_aviary_pkg
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:bp_proc_param_s start:18:13 end:18:28:
             vpiParent: ArrayTypespec
+            vpiDecompile: bp_proc_param_s
             vpiName: bp_proc_param_s
             vpiFullName: bp_common_aviary_pkg::bp_proc_param_s
             vpiActual: TypedefTypespec name:bp_proc_param_s
@@ -342,6 +365,7 @@ Design name:unnamed:
       vpiDefLineNo: 1
       vpiLibrary RefObj name:work start:1:9 end:1:29:
         vpiParent: Package name:bp_common_aviary_pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: bp_common_aviary_pkg::work
         vpiActual: Library name:work

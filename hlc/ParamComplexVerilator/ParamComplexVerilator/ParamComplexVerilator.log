@@ -232,6 +232,7 @@ Design name:unnamed:
               vpiName: a
               vpiTypespec RefTypespec start:3:5 end:3:10:
                 vpiParent: TypespecMember name:a
+                vpiDecompile: logic
                 vpiFullName: pkg::a
                 vpiActual: LogicTypespec
             TypespecMember name:b start:4:17 end:4:18:
@@ -239,6 +240,7 @@ Design name:unnamed:
               vpiName: b
               vpiTypespec RefTypespec start:4:5 end:4:16:
                 vpiParent: TypespecMember name:b
+                vpiDecompile: logic [2:0]
                 vpiFullName: pkg::b
                 vpiActual: LogicTypespec
       vpiTypedef (1 items):
@@ -260,22 +262,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:4:12 end:4:13:
                 vpiParent: Range
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: pkg
                   vpiActual: IntTypespec
               vpiRightRange Constant start:4:14 end:4:15:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: pkg
                   vpiActual: IntTypespec
           vpiVector: true
@@ -293,6 +297,7 @@ Design name:unnamed:
       vpiDefLineNo: 1
       vpiLibrary RefObj name:work start:1:9 end:1:12:
         vpiParent: Package name:pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: pkg::work
         vpiActual: Library name:work
@@ -306,61 +311,70 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:init_val start:10:30 end:10:38:
           vpiParent: Module name:top
+          vpiDecompile: init_val
           vpiName: init_val
           vpiFullName: top.init_val
           vpiLocalParam: true
-          vpiTypespec RefTypespec name:pkg::complex_t start:10:15 end:10:29:
+          vpiTypespec RefTypespec name:complex_t start:10:15 end:10:29:
             vpiParent: Parameter name:init_val
-            vpiName: pkg::complex_t
-            vpiFullName: top.init_val.pkg::complex_t
+            vpiDecompile: pkg::complex_t
+            vpiName: complex_t
+            vpiFullName: top.init_val.complex_t
             vpiPathElem (2 items):
               RefObj name:pkg start:10:15 end:10:18:
-                vpiParent: RefTypespec name:pkg::complex_t
+                vpiParent: RefTypespec name:complex_t
+                vpiDecompile: pkg
                 vpiName: pkg
                 vpiFullName: top.init_val.pkg
                 vpiActual: Package name:pkg
               RefTypespec name:complex_t start:10:20 end:10:29:
-                vpiParent: RefTypespec name:pkg::complex_t
+                vpiParent: RefTypespec name:complex_t
+                vpiDecompile: complex_t
                 vpiName: complex_t
-                vpiFullName: top.init_val.pkg::complex_t.complex_t
+                vpiFullName: top.init_val.complex_t.complex_t
                 vpiActual: TypedefTypespec name:complex_t
             vpiActual: TypedefTypespec name:complex_t
           vpiExpr Operation start:10:41 end:10:58:
             vpiParent: Parameter name:init_val
+            vpiDecompile: "'{a: 1'b0, b: '1}"
             vpiOpType: assign pattern (87)
             vpiOperand (2 items):
               TaggedPattern start:10:43 end:10:50:
                 vpiParent: Operation
                 vpiTag RefObj name:a start:10:43 end:10:44:
                   vpiParent: TaggedPattern
+                  vpiDecompile: a
                   vpiName: a
                   vpiFullName: top.init_val.a
                   vpiActual: TypespecMember name:a
                 vpiPattern Constant start:10:46 end:10:50:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "1'b0"
                   vpiConstType: binary (3)
                   vpiSize: 1
-                  vpiDecompile: "1'b0"
                   vpiValue: "0"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: logic
                     vpiFullName: top.init_val
                     vpiActual: LogicTypespec
               TaggedPattern start:10:52 end:10:57:
                 vpiParent: Operation
                 vpiTag RefObj name:b start:10:52 end:10:53:
                   vpiParent: TaggedPattern
+                  vpiDecompile: b
                   vpiName: b
                   vpiFullName: top.init_val.b
                   vpiActual: TypespecMember name:b
                 vpiPattern Constant start:10:55 end:10:57:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "'1"
                   vpiConstType: binary (3)
                   vpiSize: 1
-                  vpiDecompile: "'1"
                   vpiValue: "1"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: logic
                     vpiFullName: top.init_val
                     vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -375,6 +389,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:9:8 end:9:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -393,6 +408,7 @@ Design name:unnamed:
           vpiName: asgn0
           vpiTypespec RefTypespec name:dut start:11:4 end:11:7:
             vpiParent: RefInstance name:asgn0
+            vpiDecompile: dut #(.size($bits(pkg::complex_t)), .init({init_val}))
             vpiName: dut
             vpiFullName: top.asgn0.dut
             vpiActual: ModuleTypespec name:dut #(.size($bits(pkg::complex_t)), .init({init_val}))
@@ -403,38 +419,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:size start:18:19 end:18:23:
           vpiParent: "Module name:dut #(.size(0), .init('0))"
+          vpiDecompile: size
           vpiName: size
           vpiFullName: "dut #(.size(0), .init('0)).size"
           vpiTypespec RefTypespec start:18:15 end:18:18:
             vpiParent: Parameter name:size
+            vpiDecompile: int
             vpiFullName: "dut #(.size(0), .init('0)).size"
             vpiActual: IntTypespec
           vpiExpr Constant start:18:26 end:18:27:
             vpiParent: Parameter name:size
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: "dut #(.size(0), .init('0)).size"
               vpiActual: IntTypespec
         Parameter name:init start:19:30 end:19:34:
           vpiParent: "Module name:dut #(.size(0), .init('0))"
+          vpiDecompile: init
           vpiName: init
           vpiFullName: "dut #(.size(0), .init('0)).init"
           vpiTypespec RefTypespec start:19:15 end:19:29:
             vpiParent: Parameter name:init
+            vpiDecompile: bit [size - 1:0]
             vpiFullName: "dut #(.size(0), .init('0)).init"
             vpiActual: BitTypespec
           vpiExpr Constant start:19:37 end:19:39:
             vpiParent: Parameter name:init
+            vpiDecompile: "'0"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "'0"
             vpiValue: "0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: "dut #(.size(0), .init('0)).init"
               vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -447,31 +469,35 @@ Design name:unnamed:
               vpiParent: BitTypespec
               vpiLeftRange Operation start:19:20 end:19:26:
                 vpiParent: Range
+                vpiDecompile: size - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:size start:19:20 end:19:24:
                     vpiParent: Operation
+                    vpiDecompile: size
                     vpiName: size
                     vpiFullName: "dut #(.size(0), .init('0)).size"
                     vpiActual: Parameter name:size
                   Constant start:19:25 end:19:26:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: "dut #(.size(0), .init('0))"
                       vpiActual: IntTypespec
               vpiRightRange Constant start:19:27 end:19:28:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: "dut #(.size(0), .init('0))"
                   vpiActual: IntTypespec
           vpiVector: true
@@ -483,6 +509,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:17:8 end:17:11:
         vpiParent: "Module name:dut #(.size(0), .init('0))"
+        vpiDecompile: work
         vpiName: work
         vpiFullName: "dut #(.size(0), .init('0)).work"
         vpiActual: Library name:work
@@ -532,28 +559,33 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:size start:12:9 end:12:13:
             vpiParent: ParamAssign
+            vpiDecompile: size
             vpiName: size
             vpiFullName: dut #(.size($bits(pkg::complex_t)), .init({init_val})).size
             vpiActual: Parameter name:size
           vpiRhs SysFuncCall name:$bits start:12:15 end:12:36:
             vpiParent: ParamAssign
+            vpiDecompile: "$bits(pkg::complex_t)"
             vpiName Identifier name:$bits start:12:15 end:12:20:
             vpiTaskFunc: Function name:$bits
             vpiArgument (1 items):
               NamedArgument start:12:21 end:12:35:
                 vpiParent: SysFuncCall name:$bits
-                vpiHighConn RefObj name:pkg::complex_t start:12:21 end:12:35:
+                vpiHighConn RefObj name:complex_t start:12:21 end:12:35:
                   vpiParent: NamedArgument
-                  vpiName: pkg::complex_t
-                  vpiFullName: dut #(.size($bits(pkg::complex_t)), .init({init_val})).pkg::complex_t
+                  vpiDecompile: pkg::complex_t
+                  vpiName: complex_t
+                  vpiFullName: dut #(.size($bits(pkg::complex_t)), .init({init_val})).complex_t
                   vpiPathElem (2 items):
                     RefObj name:pkg start:12:21 end:12:24:
-                      vpiParent: RefObj name:pkg::complex_t
+                      vpiParent: RefObj name:complex_t
+                      vpiDecompile: pkg
                       vpiName: pkg
                       vpiFullName: dut #(.size($bits(pkg::complex_t)), .init({init_val})).pkg
                       vpiActual: Package name:pkg
                     RefObj name:complex_t start:12:26 end:12:35:
-                      vpiParent: RefObj name:pkg::complex_t
+                      vpiParent: RefObj name:complex_t
+                      vpiDecompile: complex_t
                       vpiName: complex_t
                       vpiFullName: dut #(.size($bits(pkg::complex_t)), .init({init_val})).complex_t
                       vpiActual: Typedef name:complex_t
@@ -563,15 +595,18 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:init start:13:9 end:13:13:
             vpiParent: ParamAssign
+            vpiDecompile: init
             vpiName: init
             vpiFullName: dut #(.size($bits(pkg::complex_t)), .init({init_val})).init
             vpiActual: Parameter name:init
           vpiRhs Operation start:13:15 end:13:25:
             vpiParent: ParamAssign
+            vpiDecompile: "{init_val}"
             vpiOpType: concatenation (33)
             vpiOperand (1 items):
               RefObj name:init_val start:13:16 end:13:24:
                 vpiParent: Operation
+                vpiDecompile: init_val
                 vpiName: init_val
                 vpiFullName: dut #(.size($bits(pkg::complex_t)), .init({init_val})).init_val
                 vpiActual: Parameter name:init_val

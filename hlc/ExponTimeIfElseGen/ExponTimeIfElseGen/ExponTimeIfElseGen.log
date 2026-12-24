@@ -1045,20 +1045,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:ADDR_OFFSET_PART_1 start:2:14 end:2:32:
           vpiParent: Module name:Foo
+          vpiDecompile: ADDR_OFFSET_PART_1
           vpiName: ADDR_OFFSET_PART_1
           vpiFullName: Foo.ADDR_OFFSET_PART_1
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:ADDR_OFFSET_PART_1
+            vpiDecompile: logic
             vpiFullName: Foo.ADDR_OFFSET_PART_1
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:35 end:2:36:
             vpiParent: Parameter name:ADDR_OFFSET_PART_1
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Foo.ADDR_OFFSET_PART_1
               vpiActual: IntTypespec
       vpiTypespec (1 items):
@@ -1073,6 +1076,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:Foo
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Foo.work
         vpiActual: Library name:work
@@ -1093,6 +1097,7 @@ Design name:unnamed:
               vpiGenVar (1 items):
                 GenVar name:i start:5:21 end:5:22:
                   vpiParent: GenFor
+                  vpiDecompile: i
                   vpiName: i
                   vpiFullName: Foo.i
               vpiForInitStmt (1 items):
@@ -1102,41 +1107,47 @@ Design name:unnamed:
                   vpiLhs: GenVar name:i
                   vpiRhs Constant start:5:25 end:5:26:
                     vpiParent: Assignment
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Foo
                       vpiActual: IntTypespec
               vpiForIncStmt (1 items):
                 Operation start:5:39 end:5:42:
                   vpiParent: GenFor
+                  vpiDecompile: i++
                   vpiOpType: post inc (64)
                   vpiOperand (1 items):
                     RefObj name:i start:5:39 end:5:40:
                       vpiParent: Operation
+                      vpiDecompile: i
                       vpiName: i
                       vpiFullName: Foo.i
                       vpiActual: GenVar name:i
               vpiCondition Operation start:5:29 end:5:36:
                 vpiParent: GenFor
+                vpiDecompile: i <= 17
                 vpiOpType: less or equal (21)
                 vpiOperand (2 items):
                   RefObj name:i start:5:29 end:5:30:
                     vpiParent: Operation
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: Foo.i
                     vpiActual: GenVar name:i
                   Constant start:5:34 end:5:36:
                     vpiParent: Operation
+                    vpiDecompile: "17"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "17"
                     vpiValue: 17
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Foo
                       vpiActual: IntTypespec
               vpiStmt GenBlock start:5:45 end:87:12:
@@ -1148,15 +1159,18 @@ Design name:unnamed:
                     vpiParent: GenBlock
                     vpiCondition Operation start:6:17 end:6:40:
                       vpiParent: GenIfElse
+                      vpiDecompile: i == ADDR_OFFSET_PART_0
                       vpiOpType: equal (14)
                       vpiOperand (2 items):
                         RefObj name:i start:6:17 end:6:18:
                           vpiParent: Operation
+                          vpiDecompile: i
                           vpiName: i
                           vpiFullName: Foo.i
                           vpiActual: GenVar name:i
                         RefObj name:ADDR_OFFSET_PART_0 start:6:22 end:6:40:
                           vpiParent: Operation
+                          vpiDecompile: ADDR_OFFSET_PART_0
                           vpiName: ADDR_OFFSET_PART_0
                           vpiFullName: Foo.ADDR_OFFSET_PART_0
                     vpiStmt GenBlock start:6:43 end:13:16:
@@ -1170,10 +1184,12 @@ Design name:unnamed:
                             vpiParent: Always
                             vpiCondition Operation start:7:29 end:7:40:
                               vpiParent: EventControl
+                              vpiDecompile: posedge clk
                               vpiOpType: posedge (39)
                               vpiOperand (1 items):
                                 RefObj name:clk start:7:37 end:7:40:
                                   vpiParent: Operation
+                                  vpiDecompile: clk
                                   vpiName: clk
                                   vpiFullName: Foo.clk
                             vpiStmt Begin start:7:42 end:12:20:
@@ -1184,6 +1200,7 @@ Design name:unnamed:
                                   vpiParent: Begin
                                   vpiCondition RefObj name:shift_foo_bar start:8:25 end:8:38:
                                     vpiParent: IfStmt
+                                    vpiDecompile: shift_foo_bar
                                     vpiName: shift_foo_bar
                                     vpiFullName: Foo.shift_foo_bar
                                   vpiStmt Begin start:8:41 end:10:24:
@@ -1193,60 +1210,71 @@ Design name:unnamed:
                                       Assignment start:9:25 end:9:55:
                                         vpiParent: Begin
                                         vpiOpType: assignment (96)
-                                        vpiLhs BitSelect name:foo_bar_4[i] start:9:25 end:9:37:
+                                        vpiLhs BitSelect name:foo_bar_4 start:9:25 end:9:37:
                                           vpiParent: Assignment
-                                          vpiName: foo_bar_4[i]
-                                          vpiFullName: Foo.foo_bar_4[i]
+                                          vpiDecompile: foo_bar_4[i]
+                                          vpiName: foo_bar_4
+                                          vpiFullName: Foo.foo_bar_4
                                           vpiPrefix RefObj name:foo_bar_4 start:9:25 end:9:34:
-                                            vpiParent: BitSelect name:foo_bar_4[i]
+                                            vpiParent: BitSelect name:foo_bar_4
+                                            vpiDecompile: foo_bar_4
                                             vpiName: foo_bar_4
                                             vpiFullName: Foo.foo_bar_4
                                           vpiIndex RefObj name:i start:9:35 end:9:36:
-                                            vpiParent: BitSelect name:foo_bar_4[i]
+                                            vpiParent: BitSelect name:foo_bar_4
+                                            vpiDecompile: i
                                             vpiName: i
                                             vpiFullName: Foo.i
                                             vpiActual: GenVar name:i
-                                        vpiRhs BitSelect name:foo_bar_4[i + 1] start:9:41 end:9:55:
+                                        vpiRhs BitSelect name:foo_bar_4 start:9:41 end:9:55:
                                           vpiParent: Assignment
-                                          vpiName: foo_bar_4[i + 1]
-                                          vpiFullName: Foo.foo_bar_4[i + 1]
+                                          vpiDecompile: foo_bar_4[i + 1]
+                                          vpiName: foo_bar_4
+                                          vpiFullName: Foo.foo_bar_4
                                           vpiPrefix RefObj name:foo_bar_4 start:9:41 end:9:50:
-                                            vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                            vpiParent: BitSelect name:foo_bar_4
+                                            vpiDecompile: foo_bar_4
                                             vpiName: foo_bar_4
                                             vpiFullName: Foo.foo_bar_4
                                           vpiIndex Operation start:9:51 end:9:54:
-                                            vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                            vpiParent: BitSelect name:foo_bar_4
+                                            vpiDecompile: i + 1
                                             vpiOpType: add (24)
                                             vpiOperand (2 items):
                                               RefObj name:i start:9:51 end:9:52:
                                                 vpiParent: Operation
+                                                vpiDecompile: i
                                                 vpiName: i
-                                                vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                vpiFullName: Foo.foo_bar_4.i
                                                 vpiActual: GenVar name:i
                                               Constant start:9:53 end:9:54:
                                                 vpiParent: Operation
+                                                vpiDecompile: "1"
                                                 vpiConstType: int (7)
                                                 vpiSize: 32
-                                                vpiDecompile: "1"
                                                 vpiValue: 1
                                                 vpiTypespec RefTypespec:
                                                   vpiParent: Constant
-                                                  vpiFullName: Foo.foo_bar_4[i + 1]
+                                                  vpiDecompile: int
+                                                  vpiFullName: Foo.foo_bar_4
                                                   vpiActual: IntTypespec
                           vpiAlwaysType: ff (3)
                     vpiElseStmt GenIfElse start:14:18 end:85:16:
                       vpiParent: GenIfElse
                       vpiCondition Operation start:14:22 end:14:45:
                         vpiParent: GenIfElse
+                        vpiDecompile: i == ADDR_OFFSET_PART_1
                         vpiOpType: equal (14)
                         vpiOperand (2 items):
                           RefObj name:i start:14:22 end:14:23:
                             vpiParent: Operation
+                            vpiDecompile: i
                             vpiName: i
                             vpiFullName: Foo.i
                             vpiActual: GenVar name:i
                           RefObj name:ADDR_OFFSET_PART_1 start:14:27 end:14:45:
                             vpiParent: Operation
+                            vpiDecompile: ADDR_OFFSET_PART_1
                             vpiName: ADDR_OFFSET_PART_1
                             vpiFullName: Foo.ADDR_OFFSET_PART_1
                             vpiActual: Parameter name:ADDR_OFFSET_PART_1
@@ -1261,10 +1289,12 @@ Design name:unnamed:
                               vpiParent: Always
                               vpiCondition Operation start:15:29 end:15:40:
                                 vpiParent: EventControl
+                                vpiDecompile: posedge clk
                                 vpiOpType: posedge (39)
                                 vpiOperand (1 items):
                                   RefObj name:clk start:15:37 end:15:40:
                                     vpiParent: Operation
+                                    vpiDecompile: clk
                                     vpiName: clk
                                     vpiFullName: Foo.clk
                               vpiStmt Begin start:15:42 end:20:20:
@@ -1275,6 +1305,7 @@ Design name:unnamed:
                                     vpiParent: Begin
                                     vpiCondition RefObj name:shift_foo_bar start:16:25 end:16:38:
                                       vpiParent: IfStmt
+                                      vpiDecompile: shift_foo_bar
                                       vpiName: shift_foo_bar
                                       vpiFullName: Foo.shift_foo_bar
                                     vpiStmt Begin start:16:41 end:18:24:
@@ -1284,60 +1315,71 @@ Design name:unnamed:
                                         Assignment start:17:25 end:17:55:
                                           vpiParent: Begin
                                           vpiOpType: assignment (96)
-                                          vpiLhs BitSelect name:foo_bar_4[i] start:17:25 end:17:37:
+                                          vpiLhs BitSelect name:foo_bar_4 start:17:25 end:17:37:
                                             vpiParent: Assignment
-                                            vpiName: foo_bar_4[i]
-                                            vpiFullName: Foo.foo_bar_4[i]
+                                            vpiDecompile: foo_bar_4[i]
+                                            vpiName: foo_bar_4
+                                            vpiFullName: Foo.foo_bar_4
                                             vpiPrefix RefObj name:foo_bar_4 start:17:25 end:17:34:
-                                              vpiParent: BitSelect name:foo_bar_4[i]
+                                              vpiParent: BitSelect name:foo_bar_4
+                                              vpiDecompile: foo_bar_4
                                               vpiName: foo_bar_4
                                               vpiFullName: Foo.foo_bar_4
                                             vpiIndex RefObj name:i start:17:35 end:17:36:
-                                              vpiParent: BitSelect name:foo_bar_4[i]
+                                              vpiParent: BitSelect name:foo_bar_4
+                                              vpiDecompile: i
                                               vpiName: i
                                               vpiFullName: Foo.i
                                               vpiActual: GenVar name:i
-                                          vpiRhs BitSelect name:foo_bar_4[i + 1] start:17:41 end:17:55:
+                                          vpiRhs BitSelect name:foo_bar_4 start:17:41 end:17:55:
                                             vpiParent: Assignment
-                                            vpiName: foo_bar_4[i + 1]
-                                            vpiFullName: Foo.foo_bar_4[i + 1]
+                                            vpiDecompile: foo_bar_4[i + 1]
+                                            vpiName: foo_bar_4
+                                            vpiFullName: Foo.foo_bar_4
                                             vpiPrefix RefObj name:foo_bar_4 start:17:41 end:17:50:
-                                              vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                              vpiParent: BitSelect name:foo_bar_4
+                                              vpiDecompile: foo_bar_4
                                               vpiName: foo_bar_4
                                               vpiFullName: Foo.foo_bar_4
                                             vpiIndex Operation start:17:51 end:17:54:
-                                              vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                              vpiParent: BitSelect name:foo_bar_4
+                                              vpiDecompile: i + 1
                                               vpiOpType: add (24)
                                               vpiOperand (2 items):
                                                 RefObj name:i start:17:51 end:17:52:
                                                   vpiParent: Operation
+                                                  vpiDecompile: i
                                                   vpiName: i
-                                                  vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                  vpiFullName: Foo.foo_bar_4.i
                                                   vpiActual: GenVar name:i
                                                 Constant start:17:53 end:17:54:
                                                   vpiParent: Operation
+                                                  vpiDecompile: "1"
                                                   vpiConstType: int (7)
                                                   vpiSize: 32
-                                                  vpiDecompile: "1"
                                                   vpiValue: 1
                                                   vpiTypespec RefTypespec:
                                                     vpiParent: Constant
-                                                    vpiFullName: Foo.foo_bar_4[i + 1]
+                                                    vpiDecompile: int
+                                                    vpiFullName: Foo.foo_bar_4
                                                     vpiActual: IntTypespec
                             vpiAlwaysType: ff (3)
                       vpiElseStmt GenIfElse start:22:18 end:85:16:
                         vpiParent: GenIfElse
                         vpiCondition Operation start:22:22 end:22:45:
                           vpiParent: GenIfElse
+                          vpiDecompile: i == ADDR_OFFSET_PART_2
                           vpiOpType: equal (14)
                           vpiOperand (2 items):
                             RefObj name:i start:22:22 end:22:23:
                               vpiParent: Operation
+                              vpiDecompile: i
                               vpiName: i
                               vpiFullName: Foo.i
                               vpiActual: GenVar name:i
                             RefObj name:ADDR_OFFSET_PART_2 start:22:27 end:22:45:
                               vpiParent: Operation
+                              vpiDecompile: ADDR_OFFSET_PART_2
                               vpiName: ADDR_OFFSET_PART_2
                               vpiFullName: Foo.ADDR_OFFSET_PART_2
                         vpiStmt GenBlock start:22:48 end:29:16:
@@ -1351,10 +1393,12 @@ Design name:unnamed:
                                 vpiParent: Always
                                 vpiCondition Operation start:23:29 end:23:40:
                                   vpiParent: EventControl
+                                  vpiDecompile: posedge clk
                                   vpiOpType: posedge (39)
                                   vpiOperand (1 items):
                                     RefObj name:clk start:23:37 end:23:40:
                                       vpiParent: Operation
+                                      vpiDecompile: clk
                                       vpiName: clk
                                       vpiFullName: Foo.clk
                                 vpiStmt Begin start:23:42 end:28:20:
@@ -1365,6 +1409,7 @@ Design name:unnamed:
                                       vpiParent: Begin
                                       vpiCondition RefObj name:shift_foo_bar start:24:25 end:24:38:
                                         vpiParent: IfStmt
+                                        vpiDecompile: shift_foo_bar
                                         vpiName: shift_foo_bar
                                         vpiFullName: Foo.shift_foo_bar
                                       vpiStmt Begin start:24:41 end:26:24:
@@ -1374,60 +1419,71 @@ Design name:unnamed:
                                           Assignment start:25:25 end:25:55:
                                             vpiParent: Begin
                                             vpiOpType: assignment (96)
-                                            vpiLhs BitSelect name:foo_bar_4[i] start:25:25 end:25:37:
+                                            vpiLhs BitSelect name:foo_bar_4 start:25:25 end:25:37:
                                               vpiParent: Assignment
-                                              vpiName: foo_bar_4[i]
-                                              vpiFullName: Foo.foo_bar_4[i]
+                                              vpiDecompile: foo_bar_4[i]
+                                              vpiName: foo_bar_4
+                                              vpiFullName: Foo.foo_bar_4
                                               vpiPrefix RefObj name:foo_bar_4 start:25:25 end:25:34:
-                                                vpiParent: BitSelect name:foo_bar_4[i]
+                                                vpiParent: BitSelect name:foo_bar_4
+                                                vpiDecompile: foo_bar_4
                                                 vpiName: foo_bar_4
                                                 vpiFullName: Foo.foo_bar_4
                                               vpiIndex RefObj name:i start:25:35 end:25:36:
-                                                vpiParent: BitSelect name:foo_bar_4[i]
+                                                vpiParent: BitSelect name:foo_bar_4
+                                                vpiDecompile: i
                                                 vpiName: i
                                                 vpiFullName: Foo.i
                                                 vpiActual: GenVar name:i
-                                            vpiRhs BitSelect name:foo_bar_4[i + 1] start:25:41 end:25:55:
+                                            vpiRhs BitSelect name:foo_bar_4 start:25:41 end:25:55:
                                               vpiParent: Assignment
-                                              vpiName: foo_bar_4[i + 1]
-                                              vpiFullName: Foo.foo_bar_4[i + 1]
+                                              vpiDecompile: foo_bar_4[i + 1]
+                                              vpiName: foo_bar_4
+                                              vpiFullName: Foo.foo_bar_4
                                               vpiPrefix RefObj name:foo_bar_4 start:25:41 end:25:50:
-                                                vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                vpiParent: BitSelect name:foo_bar_4
+                                                vpiDecompile: foo_bar_4
                                                 vpiName: foo_bar_4
                                                 vpiFullName: Foo.foo_bar_4
                                               vpiIndex Operation start:25:51 end:25:54:
-                                                vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                vpiParent: BitSelect name:foo_bar_4
+                                                vpiDecompile: i + 1
                                                 vpiOpType: add (24)
                                                 vpiOperand (2 items):
                                                   RefObj name:i start:25:51 end:25:52:
                                                     vpiParent: Operation
+                                                    vpiDecompile: i
                                                     vpiName: i
-                                                    vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                    vpiFullName: Foo.foo_bar_4.i
                                                     vpiActual: GenVar name:i
                                                   Constant start:25:53 end:25:54:
                                                     vpiParent: Operation
+                                                    vpiDecompile: "1"
                                                     vpiConstType: int (7)
                                                     vpiSize: 32
-                                                    vpiDecompile: "1"
                                                     vpiValue: 1
                                                     vpiTypespec RefTypespec:
                                                       vpiParent: Constant
-                                                      vpiFullName: Foo.foo_bar_4[i + 1]
+                                                      vpiDecompile: int
+                                                      vpiFullName: Foo.foo_bar_4
                                                       vpiActual: IntTypespec
                               vpiAlwaysType: ff (3)
                         vpiElseStmt GenIfElse start:30:18 end:85:16:
                           vpiParent: GenIfElse
                           vpiCondition Operation start:30:22 end:30:45:
                             vpiParent: GenIfElse
+                            vpiDecompile: i == ADDR_OFFSET_PART_3
                             vpiOpType: equal (14)
                             vpiOperand (2 items):
                               RefObj name:i start:30:22 end:30:23:
                                 vpiParent: Operation
+                                vpiDecompile: i
                                 vpiName: i
                                 vpiFullName: Foo.i
                                 vpiActual: GenVar name:i
                               RefObj name:ADDR_OFFSET_PART_3 start:30:27 end:30:45:
                                 vpiParent: Operation
+                                vpiDecompile: ADDR_OFFSET_PART_3
                                 vpiName: ADDR_OFFSET_PART_3
                                 vpiFullName: Foo.ADDR_OFFSET_PART_3
                           vpiStmt GenBlock start:30:48 end:37:16:
@@ -1441,10 +1497,12 @@ Design name:unnamed:
                                   vpiParent: Always
                                   vpiCondition Operation start:31:29 end:31:40:
                                     vpiParent: EventControl
+                                    vpiDecompile: posedge clk
                                     vpiOpType: posedge (39)
                                     vpiOperand (1 items):
                                       RefObj name:clk start:31:37 end:31:40:
                                         vpiParent: Operation
+                                        vpiDecompile: clk
                                         vpiName: clk
                                         vpiFullName: Foo.clk
                                   vpiStmt Begin start:31:42 end:36:20:
@@ -1455,6 +1513,7 @@ Design name:unnamed:
                                         vpiParent: Begin
                                         vpiCondition RefObj name:shift_foo_bar start:32:25 end:32:38:
                                           vpiParent: IfStmt
+                                          vpiDecompile: shift_foo_bar
                                           vpiName: shift_foo_bar
                                           vpiFullName: Foo.shift_foo_bar
                                         vpiStmt Begin start:32:41 end:34:24:
@@ -1464,60 +1523,71 @@ Design name:unnamed:
                                             Assignment start:33:25 end:33:55:
                                               vpiParent: Begin
                                               vpiOpType: assignment (96)
-                                              vpiLhs BitSelect name:foo_bar_4[i] start:33:25 end:33:37:
+                                              vpiLhs BitSelect name:foo_bar_4 start:33:25 end:33:37:
                                                 vpiParent: Assignment
-                                                vpiName: foo_bar_4[i]
-                                                vpiFullName: Foo.foo_bar_4[i]
+                                                vpiDecompile: foo_bar_4[i]
+                                                vpiName: foo_bar_4
+                                                vpiFullName: Foo.foo_bar_4
                                                 vpiPrefix RefObj name:foo_bar_4 start:33:25 end:33:34:
-                                                  vpiParent: BitSelect name:foo_bar_4[i]
+                                                  vpiParent: BitSelect name:foo_bar_4
+                                                  vpiDecompile: foo_bar_4
                                                   vpiName: foo_bar_4
                                                   vpiFullName: Foo.foo_bar_4
                                                 vpiIndex RefObj name:i start:33:35 end:33:36:
-                                                  vpiParent: BitSelect name:foo_bar_4[i]
+                                                  vpiParent: BitSelect name:foo_bar_4
+                                                  vpiDecompile: i
                                                   vpiName: i
                                                   vpiFullName: Foo.i
                                                   vpiActual: GenVar name:i
-                                              vpiRhs BitSelect name:foo_bar_4[i + 1] start:33:41 end:33:55:
+                                              vpiRhs BitSelect name:foo_bar_4 start:33:41 end:33:55:
                                                 vpiParent: Assignment
-                                                vpiName: foo_bar_4[i + 1]
-                                                vpiFullName: Foo.foo_bar_4[i + 1]
+                                                vpiDecompile: foo_bar_4[i + 1]
+                                                vpiName: foo_bar_4
+                                                vpiFullName: Foo.foo_bar_4
                                                 vpiPrefix RefObj name:foo_bar_4 start:33:41 end:33:50:
-                                                  vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                  vpiParent: BitSelect name:foo_bar_4
+                                                  vpiDecompile: foo_bar_4
                                                   vpiName: foo_bar_4
                                                   vpiFullName: Foo.foo_bar_4
                                                 vpiIndex Operation start:33:51 end:33:54:
-                                                  vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                  vpiParent: BitSelect name:foo_bar_4
+                                                  vpiDecompile: i + 1
                                                   vpiOpType: add (24)
                                                   vpiOperand (2 items):
                                                     RefObj name:i start:33:51 end:33:52:
                                                       vpiParent: Operation
+                                                      vpiDecompile: i
                                                       vpiName: i
-                                                      vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                      vpiFullName: Foo.foo_bar_4.i
                                                       vpiActual: GenVar name:i
                                                     Constant start:33:53 end:33:54:
                                                       vpiParent: Operation
+                                                      vpiDecompile: "1"
                                                       vpiConstType: int (7)
                                                       vpiSize: 32
-                                                      vpiDecompile: "1"
                                                       vpiValue: 1
                                                       vpiTypespec RefTypespec:
                                                         vpiParent: Constant
-                                                        vpiFullName: Foo.foo_bar_4[i + 1]
+                                                        vpiDecompile: int
+                                                        vpiFullName: Foo.foo_bar_4
                                                         vpiActual: IntTypespec
                                 vpiAlwaysType: ff (3)
                           vpiElseStmt GenIfElse start:38:18 end:85:16:
                             vpiParent: GenIfElse
                             vpiCondition Operation start:38:22 end:38:40:
                               vpiParent: GenIfElse
+                              vpiDecompile: i == ADDR_OFFSET_0
                               vpiOpType: equal (14)
                               vpiOperand (2 items):
                                 RefObj name:i start:38:22 end:38:23:
                                   vpiParent: Operation
+                                  vpiDecompile: i
                                   vpiName: i
                                   vpiFullName: Foo.i
                                   vpiActual: GenVar name:i
                                 RefObj name:ADDR_OFFSET_0 start:38:27 end:38:40:
                                   vpiParent: Operation
+                                  vpiDecompile: ADDR_OFFSET_0
                                   vpiName: ADDR_OFFSET_0
                                   vpiFullName: Foo.ADDR_OFFSET_0
                             vpiStmt GenBlock start:38:43 end:45:16:
@@ -1531,10 +1601,12 @@ Design name:unnamed:
                                     vpiParent: Always
                                     vpiCondition Operation start:39:29 end:39:40:
                                       vpiParent: EventControl
+                                      vpiDecompile: posedge clk
                                       vpiOpType: posedge (39)
                                       vpiOperand (1 items):
                                         RefObj name:clk start:39:37 end:39:40:
                                           vpiParent: Operation
+                                          vpiDecompile: clk
                                           vpiName: clk
                                           vpiFullName: Foo.clk
                                     vpiStmt Begin start:39:42 end:44:20:
@@ -1545,6 +1617,7 @@ Design name:unnamed:
                                           vpiParent: Begin
                                           vpiCondition RefObj name:shift_foo_bar start:40:25 end:40:38:
                                             vpiParent: IfStmt
+                                            vpiDecompile: shift_foo_bar
                                             vpiName: shift_foo_bar
                                             vpiFullName: Foo.shift_foo_bar
                                           vpiStmt Begin start:40:41 end:42:24:
@@ -1554,60 +1627,71 @@ Design name:unnamed:
                                               Assignment start:41:25 end:41:55:
                                                 vpiParent: Begin
                                                 vpiOpType: assignment (96)
-                                                vpiLhs BitSelect name:foo_bar_4[i] start:41:25 end:41:37:
+                                                vpiLhs BitSelect name:foo_bar_4 start:41:25 end:41:37:
                                                   vpiParent: Assignment
-                                                  vpiName: foo_bar_4[i]
-                                                  vpiFullName: Foo.foo_bar_4[i]
+                                                  vpiDecompile: foo_bar_4[i]
+                                                  vpiName: foo_bar_4
+                                                  vpiFullName: Foo.foo_bar_4
                                                   vpiPrefix RefObj name:foo_bar_4 start:41:25 end:41:34:
-                                                    vpiParent: BitSelect name:foo_bar_4[i]
+                                                    vpiParent: BitSelect name:foo_bar_4
+                                                    vpiDecompile: foo_bar_4
                                                     vpiName: foo_bar_4
                                                     vpiFullName: Foo.foo_bar_4
                                                   vpiIndex RefObj name:i start:41:35 end:41:36:
-                                                    vpiParent: BitSelect name:foo_bar_4[i]
+                                                    vpiParent: BitSelect name:foo_bar_4
+                                                    vpiDecompile: i
                                                     vpiName: i
                                                     vpiFullName: Foo.i
                                                     vpiActual: GenVar name:i
-                                                vpiRhs BitSelect name:foo_bar_4[i + 1] start:41:41 end:41:55:
+                                                vpiRhs BitSelect name:foo_bar_4 start:41:41 end:41:55:
                                                   vpiParent: Assignment
-                                                  vpiName: foo_bar_4[i + 1]
-                                                  vpiFullName: Foo.foo_bar_4[i + 1]
+                                                  vpiDecompile: foo_bar_4[i + 1]
+                                                  vpiName: foo_bar_4
+                                                  vpiFullName: Foo.foo_bar_4
                                                   vpiPrefix RefObj name:foo_bar_4 start:41:41 end:41:50:
-                                                    vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                    vpiParent: BitSelect name:foo_bar_4
+                                                    vpiDecompile: foo_bar_4
                                                     vpiName: foo_bar_4
                                                     vpiFullName: Foo.foo_bar_4
                                                   vpiIndex Operation start:41:51 end:41:54:
-                                                    vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                    vpiParent: BitSelect name:foo_bar_4
+                                                    vpiDecompile: i + 1
                                                     vpiOpType: add (24)
                                                     vpiOperand (2 items):
                                                       RefObj name:i start:41:51 end:41:52:
                                                         vpiParent: Operation
+                                                        vpiDecompile: i
                                                         vpiName: i
-                                                        vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                        vpiFullName: Foo.foo_bar_4.i
                                                         vpiActual: GenVar name:i
                                                       Constant start:41:53 end:41:54:
                                                         vpiParent: Operation
+                                                        vpiDecompile: "1"
                                                         vpiConstType: int (7)
                                                         vpiSize: 32
-                                                        vpiDecompile: "1"
                                                         vpiValue: 1
                                                         vpiTypespec RefTypespec:
                                                           vpiParent: Constant
-                                                          vpiFullName: Foo.foo_bar_4[i + 1]
+                                                          vpiDecompile: int
+                                                          vpiFullName: Foo.foo_bar_4
                                                           vpiActual: IntTypespec
                                   vpiAlwaysType: ff (3)
                             vpiElseStmt GenIfElse start:46:18 end:85:16:
                               vpiParent: GenIfElse
                               vpiCondition Operation start:46:22 end:46:40:
                                 vpiParent: GenIfElse
+                                vpiDecompile: i == ADDR_OFFSET_1
                                 vpiOpType: equal (14)
                                 vpiOperand (2 items):
                                   RefObj name:i start:46:22 end:46:23:
                                     vpiParent: Operation
+                                    vpiDecompile: i
                                     vpiName: i
                                     vpiFullName: Foo.i
                                     vpiActual: GenVar name:i
                                   RefObj name:ADDR_OFFSET_1 start:46:27 end:46:40:
                                     vpiParent: Operation
+                                    vpiDecompile: ADDR_OFFSET_1
                                     vpiName: ADDR_OFFSET_1
                                     vpiFullName: Foo.ADDR_OFFSET_1
                               vpiStmt GenBlock start:46:43 end:53:16:
@@ -1621,10 +1705,12 @@ Design name:unnamed:
                                       vpiParent: Always
                                       vpiCondition Operation start:47:29 end:47:40:
                                         vpiParent: EventControl
+                                        vpiDecompile: posedge clk
                                         vpiOpType: posedge (39)
                                         vpiOperand (1 items):
                                           RefObj name:clk start:47:37 end:47:40:
                                             vpiParent: Operation
+                                            vpiDecompile: clk
                                             vpiName: clk
                                             vpiFullName: Foo.clk
                                       vpiStmt Begin start:47:42 end:52:20:
@@ -1635,6 +1721,7 @@ Design name:unnamed:
                                             vpiParent: Begin
                                             vpiCondition RefObj name:shift_foo_bar start:48:25 end:48:38:
                                               vpiParent: IfStmt
+                                              vpiDecompile: shift_foo_bar
                                               vpiName: shift_foo_bar
                                               vpiFullName: Foo.shift_foo_bar
                                             vpiStmt Begin start:48:41 end:50:24:
@@ -1644,60 +1731,71 @@ Design name:unnamed:
                                                 Assignment start:49:25 end:49:55:
                                                   vpiParent: Begin
                                                   vpiOpType: assignment (96)
-                                                  vpiLhs BitSelect name:foo_bar_4[i] start:49:25 end:49:37:
+                                                  vpiLhs BitSelect name:foo_bar_4 start:49:25 end:49:37:
                                                     vpiParent: Assignment
-                                                    vpiName: foo_bar_4[i]
-                                                    vpiFullName: Foo.foo_bar_4[i]
+                                                    vpiDecompile: foo_bar_4[i]
+                                                    vpiName: foo_bar_4
+                                                    vpiFullName: Foo.foo_bar_4
                                                     vpiPrefix RefObj name:foo_bar_4 start:49:25 end:49:34:
-                                                      vpiParent: BitSelect name:foo_bar_4[i]
+                                                      vpiParent: BitSelect name:foo_bar_4
+                                                      vpiDecompile: foo_bar_4
                                                       vpiName: foo_bar_4
                                                       vpiFullName: Foo.foo_bar_4
                                                     vpiIndex RefObj name:i start:49:35 end:49:36:
-                                                      vpiParent: BitSelect name:foo_bar_4[i]
+                                                      vpiParent: BitSelect name:foo_bar_4
+                                                      vpiDecompile: i
                                                       vpiName: i
                                                       vpiFullName: Foo.i
                                                       vpiActual: GenVar name:i
-                                                  vpiRhs BitSelect name:foo_bar_4[i + 1] start:49:41 end:49:55:
+                                                  vpiRhs BitSelect name:foo_bar_4 start:49:41 end:49:55:
                                                     vpiParent: Assignment
-                                                    vpiName: foo_bar_4[i + 1]
-                                                    vpiFullName: Foo.foo_bar_4[i + 1]
+                                                    vpiDecompile: foo_bar_4[i + 1]
+                                                    vpiName: foo_bar_4
+                                                    vpiFullName: Foo.foo_bar_4
                                                     vpiPrefix RefObj name:foo_bar_4 start:49:41 end:49:50:
-                                                      vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                      vpiParent: BitSelect name:foo_bar_4
+                                                      vpiDecompile: foo_bar_4
                                                       vpiName: foo_bar_4
                                                       vpiFullName: Foo.foo_bar_4
                                                     vpiIndex Operation start:49:51 end:49:54:
-                                                      vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                      vpiParent: BitSelect name:foo_bar_4
+                                                      vpiDecompile: i + 1
                                                       vpiOpType: add (24)
                                                       vpiOperand (2 items):
                                                         RefObj name:i start:49:51 end:49:52:
                                                           vpiParent: Operation
+                                                          vpiDecompile: i
                                                           vpiName: i
-                                                          vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                          vpiFullName: Foo.foo_bar_4.i
                                                           vpiActual: GenVar name:i
                                                         Constant start:49:53 end:49:54:
                                                           vpiParent: Operation
+                                                          vpiDecompile: "1"
                                                           vpiConstType: int (7)
                                                           vpiSize: 32
-                                                          vpiDecompile: "1"
                                                           vpiValue: 1
                                                           vpiTypespec RefTypespec:
                                                             vpiParent: Constant
-                                                            vpiFullName: Foo.foo_bar_4[i + 1]
+                                                            vpiDecompile: int
+                                                            vpiFullName: Foo.foo_bar_4
                                                             vpiActual: IntTypespec
                                     vpiAlwaysType: ff (3)
                               vpiElseStmt GenIfElse start:54:18 end:85:16:
                                 vpiParent: GenIfElse
                                 vpiCondition Operation start:54:22 end:54:40:
                                   vpiParent: GenIfElse
+                                  vpiDecompile: i == ADDR_OFFSET_2
                                   vpiOpType: equal (14)
                                   vpiOperand (2 items):
                                     RefObj name:i start:54:22 end:54:23:
                                       vpiParent: Operation
+                                      vpiDecompile: i
                                       vpiName: i
                                       vpiFullName: Foo.i
                                       vpiActual: GenVar name:i
                                     RefObj name:ADDR_OFFSET_2 start:54:27 end:54:40:
                                       vpiParent: Operation
+                                      vpiDecompile: ADDR_OFFSET_2
                                       vpiName: ADDR_OFFSET_2
                                       vpiFullName: Foo.ADDR_OFFSET_2
                                 vpiStmt GenBlock start:54:43 end:61:16:
@@ -1711,10 +1809,12 @@ Design name:unnamed:
                                         vpiParent: Always
                                         vpiCondition Operation start:55:29 end:55:40:
                                           vpiParent: EventControl
+                                          vpiDecompile: posedge clk
                                           vpiOpType: posedge (39)
                                           vpiOperand (1 items):
                                             RefObj name:clk start:55:37 end:55:40:
                                               vpiParent: Operation
+                                              vpiDecompile: clk
                                               vpiName: clk
                                               vpiFullName: Foo.clk
                                         vpiStmt Begin start:55:42 end:60:20:
@@ -1725,6 +1825,7 @@ Design name:unnamed:
                                               vpiParent: Begin
                                               vpiCondition RefObj name:shift_foo_bar start:56:25 end:56:38:
                                                 vpiParent: IfStmt
+                                                vpiDecompile: shift_foo_bar
                                                 vpiName: shift_foo_bar
                                                 vpiFullName: Foo.shift_foo_bar
                                               vpiStmt Begin start:56:41 end:58:24:
@@ -1734,60 +1835,71 @@ Design name:unnamed:
                                                   Assignment start:57:25 end:57:55:
                                                     vpiParent: Begin
                                                     vpiOpType: assignment (96)
-                                                    vpiLhs BitSelect name:foo_bar_4[i] start:57:25 end:57:37:
+                                                    vpiLhs BitSelect name:foo_bar_4 start:57:25 end:57:37:
                                                       vpiParent: Assignment
-                                                      vpiName: foo_bar_4[i]
-                                                      vpiFullName: Foo.foo_bar_4[i]
+                                                      vpiDecompile: foo_bar_4[i]
+                                                      vpiName: foo_bar_4
+                                                      vpiFullName: Foo.foo_bar_4
                                                       vpiPrefix RefObj name:foo_bar_4 start:57:25 end:57:34:
-                                                        vpiParent: BitSelect name:foo_bar_4[i]
+                                                        vpiParent: BitSelect name:foo_bar_4
+                                                        vpiDecompile: foo_bar_4
                                                         vpiName: foo_bar_4
                                                         vpiFullName: Foo.foo_bar_4
                                                       vpiIndex RefObj name:i start:57:35 end:57:36:
-                                                        vpiParent: BitSelect name:foo_bar_4[i]
+                                                        vpiParent: BitSelect name:foo_bar_4
+                                                        vpiDecompile: i
                                                         vpiName: i
                                                         vpiFullName: Foo.i
                                                         vpiActual: GenVar name:i
-                                                    vpiRhs BitSelect name:foo_bar_4[i + 1] start:57:41 end:57:55:
+                                                    vpiRhs BitSelect name:foo_bar_4 start:57:41 end:57:55:
                                                       vpiParent: Assignment
-                                                      vpiName: foo_bar_4[i + 1]
-                                                      vpiFullName: Foo.foo_bar_4[i + 1]
+                                                      vpiDecompile: foo_bar_4[i + 1]
+                                                      vpiName: foo_bar_4
+                                                      vpiFullName: Foo.foo_bar_4
                                                       vpiPrefix RefObj name:foo_bar_4 start:57:41 end:57:50:
-                                                        vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                        vpiParent: BitSelect name:foo_bar_4
+                                                        vpiDecompile: foo_bar_4
                                                         vpiName: foo_bar_4
                                                         vpiFullName: Foo.foo_bar_4
                                                       vpiIndex Operation start:57:51 end:57:54:
-                                                        vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                        vpiParent: BitSelect name:foo_bar_4
+                                                        vpiDecompile: i + 1
                                                         vpiOpType: add (24)
                                                         vpiOperand (2 items):
                                                           RefObj name:i start:57:51 end:57:52:
                                                             vpiParent: Operation
+                                                            vpiDecompile: i
                                                             vpiName: i
-                                                            vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                            vpiFullName: Foo.foo_bar_4.i
                                                             vpiActual: GenVar name:i
                                                           Constant start:57:53 end:57:54:
                                                             vpiParent: Operation
+                                                            vpiDecompile: "1"
                                                             vpiConstType: int (7)
                                                             vpiSize: 32
-                                                            vpiDecompile: "1"
                                                             vpiValue: 1
                                                             vpiTypespec RefTypespec:
                                                               vpiParent: Constant
-                                                              vpiFullName: Foo.foo_bar_4[i + 1]
+                                                              vpiDecompile: int
+                                                              vpiFullName: Foo.foo_bar_4
                                                               vpiActual: IntTypespec
                                       vpiAlwaysType: ff (3)
                                 vpiElseStmt GenIfElse start:62:18 end:85:16:
                                   vpiParent: GenIfElse
                                   vpiCondition Operation start:62:22 end:62:40:
                                     vpiParent: GenIfElse
+                                    vpiDecompile: i == ADDR_OFFSET_3
                                     vpiOpType: equal (14)
                                     vpiOperand (2 items):
                                       RefObj name:i start:62:22 end:62:23:
                                         vpiParent: Operation
+                                        vpiDecompile: i
                                         vpiName: i
                                         vpiFullName: Foo.i
                                         vpiActual: GenVar name:i
                                       RefObj name:ADDR_OFFSET_3 start:62:27 end:62:40:
                                         vpiParent: Operation
+                                        vpiDecompile: ADDR_OFFSET_3
                                         vpiName: ADDR_OFFSET_3
                                         vpiFullName: Foo.ADDR_OFFSET_3
                                   vpiStmt GenBlock start:62:43 end:69:16:
@@ -1801,10 +1913,12 @@ Design name:unnamed:
                                           vpiParent: Always
                                           vpiCondition Operation start:63:29 end:63:40:
                                             vpiParent: EventControl
+                                            vpiDecompile: posedge clk
                                             vpiOpType: posedge (39)
                                             vpiOperand (1 items):
                                               RefObj name:clk start:63:37 end:63:40:
                                                 vpiParent: Operation
+                                                vpiDecompile: clk
                                                 vpiName: clk
                                                 vpiFullName: Foo.clk
                                           vpiStmt Begin start:63:42 end:68:20:
@@ -1815,6 +1929,7 @@ Design name:unnamed:
                                                 vpiParent: Begin
                                                 vpiCondition RefObj name:shift_foo_bar start:64:25 end:64:38:
                                                   vpiParent: IfStmt
+                                                  vpiDecompile: shift_foo_bar
                                                   vpiName: shift_foo_bar
                                                   vpiFullName: Foo.shift_foo_bar
                                                 vpiStmt Begin start:64:41 end:66:24:
@@ -1824,60 +1939,71 @@ Design name:unnamed:
                                                     Assignment start:65:25 end:65:55:
                                                       vpiParent: Begin
                                                       vpiOpType: assignment (96)
-                                                      vpiLhs BitSelect name:foo_bar_4[i] start:65:25 end:65:37:
+                                                      vpiLhs BitSelect name:foo_bar_4 start:65:25 end:65:37:
                                                         vpiParent: Assignment
-                                                        vpiName: foo_bar_4[i]
-                                                        vpiFullName: Foo.foo_bar_4[i]
+                                                        vpiDecompile: foo_bar_4[i]
+                                                        vpiName: foo_bar_4
+                                                        vpiFullName: Foo.foo_bar_4
                                                         vpiPrefix RefObj name:foo_bar_4 start:65:25 end:65:34:
-                                                          vpiParent: BitSelect name:foo_bar_4[i]
+                                                          vpiParent: BitSelect name:foo_bar_4
+                                                          vpiDecompile: foo_bar_4
                                                           vpiName: foo_bar_4
                                                           vpiFullName: Foo.foo_bar_4
                                                         vpiIndex RefObj name:i start:65:35 end:65:36:
-                                                          vpiParent: BitSelect name:foo_bar_4[i]
+                                                          vpiParent: BitSelect name:foo_bar_4
+                                                          vpiDecompile: i
                                                           vpiName: i
                                                           vpiFullName: Foo.i
                                                           vpiActual: GenVar name:i
-                                                      vpiRhs BitSelect name:foo_bar_4[i + 1] start:65:41 end:65:55:
+                                                      vpiRhs BitSelect name:foo_bar_4 start:65:41 end:65:55:
                                                         vpiParent: Assignment
-                                                        vpiName: foo_bar_4[i + 1]
-                                                        vpiFullName: Foo.foo_bar_4[i + 1]
+                                                        vpiDecompile: foo_bar_4[i + 1]
+                                                        vpiName: foo_bar_4
+                                                        vpiFullName: Foo.foo_bar_4
                                                         vpiPrefix RefObj name:foo_bar_4 start:65:41 end:65:50:
-                                                          vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                          vpiParent: BitSelect name:foo_bar_4
+                                                          vpiDecompile: foo_bar_4
                                                           vpiName: foo_bar_4
                                                           vpiFullName: Foo.foo_bar_4
                                                         vpiIndex Operation start:65:51 end:65:54:
-                                                          vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                          vpiParent: BitSelect name:foo_bar_4
+                                                          vpiDecompile: i + 1
                                                           vpiOpType: add (24)
                                                           vpiOperand (2 items):
                                                             RefObj name:i start:65:51 end:65:52:
                                                               vpiParent: Operation
+                                                              vpiDecompile: i
                                                               vpiName: i
-                                                              vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                              vpiFullName: Foo.foo_bar_4.i
                                                               vpiActual: GenVar name:i
                                                             Constant start:65:53 end:65:54:
                                                               vpiParent: Operation
+                                                              vpiDecompile: "1"
                                                               vpiConstType: int (7)
                                                               vpiSize: 32
-                                                              vpiDecompile: "1"
                                                               vpiValue: 1
                                                               vpiTypespec RefTypespec:
                                                                 vpiParent: Constant
-                                                                vpiFullName: Foo.foo_bar_4[i + 1]
+                                                                vpiDecompile: int
+                                                                vpiFullName: Foo.foo_bar_4
                                                                 vpiActual: IntTypespec
                                         vpiAlwaysType: ff (3)
                                   vpiElseStmt GenIfElse start:70:18 end:85:16:
                                     vpiParent: GenIfElse
                                     vpiCondition Operation start:70:22 end:70:52:
                                       vpiParent: GenIfElse
+                                      vpiDecompile: i == ADDR_OFFSET_PART_0_STRIDE
                                       vpiOpType: equal (14)
                                       vpiOperand (2 items):
                                         RefObj name:i start:70:22 end:70:23:
                                           vpiParent: Operation
+                                          vpiDecompile: i
                                           vpiName: i
                                           vpiFullName: Foo.i
                                           vpiActual: GenVar name:i
                                         RefObj name:ADDR_OFFSET_PART_0_STRIDE start:70:27 end:70:52:
                                           vpiParent: Operation
+                                          vpiDecompile: ADDR_OFFSET_PART_0_STRIDE
                                           vpiName: ADDR_OFFSET_PART_0_STRIDE
                                           vpiFullName: Foo.ADDR_OFFSET_PART_0_STRIDE
                                     vpiStmt GenBlock start:70:55 end:77:16:
@@ -1891,10 +2017,12 @@ Design name:unnamed:
                                             vpiParent: Always
                                             vpiCondition Operation start:71:29 end:71:40:
                                               vpiParent: EventControl
+                                              vpiDecompile: posedge clk
                                               vpiOpType: posedge (39)
                                               vpiOperand (1 items):
                                                 RefObj name:clk start:71:37 end:71:40:
                                                   vpiParent: Operation
+                                                  vpiDecompile: clk
                                                   vpiName: clk
                                                   vpiFullName: Foo.clk
                                             vpiStmt Begin start:71:42 end:76:20:
@@ -1905,6 +2033,7 @@ Design name:unnamed:
                                                   vpiParent: Begin
                                                   vpiCondition RefObj name:shift_foo_bar start:72:25 end:72:38:
                                                     vpiParent: IfStmt
+                                                    vpiDecompile: shift_foo_bar
                                                     vpiName: shift_foo_bar
                                                     vpiFullName: Foo.shift_foo_bar
                                                   vpiStmt Begin start:72:41 end:74:24:
@@ -1914,60 +2043,71 @@ Design name:unnamed:
                                                       Assignment start:73:25 end:73:55:
                                                         vpiParent: Begin
                                                         vpiOpType: assignment (96)
-                                                        vpiLhs BitSelect name:foo_bar_4[i] start:73:25 end:73:37:
+                                                        vpiLhs BitSelect name:foo_bar_4 start:73:25 end:73:37:
                                                           vpiParent: Assignment
-                                                          vpiName: foo_bar_4[i]
-                                                          vpiFullName: Foo.foo_bar_4[i]
+                                                          vpiDecompile: foo_bar_4[i]
+                                                          vpiName: foo_bar_4
+                                                          vpiFullName: Foo.foo_bar_4
                                                           vpiPrefix RefObj name:foo_bar_4 start:73:25 end:73:34:
-                                                            vpiParent: BitSelect name:foo_bar_4[i]
+                                                            vpiParent: BitSelect name:foo_bar_4
+                                                            vpiDecompile: foo_bar_4
                                                             vpiName: foo_bar_4
                                                             vpiFullName: Foo.foo_bar_4
                                                           vpiIndex RefObj name:i start:73:35 end:73:36:
-                                                            vpiParent: BitSelect name:foo_bar_4[i]
+                                                            vpiParent: BitSelect name:foo_bar_4
+                                                            vpiDecompile: i
                                                             vpiName: i
                                                             vpiFullName: Foo.i
                                                             vpiActual: GenVar name:i
-                                                        vpiRhs BitSelect name:foo_bar_4[i + 1] start:73:41 end:73:55:
+                                                        vpiRhs BitSelect name:foo_bar_4 start:73:41 end:73:55:
                                                           vpiParent: Assignment
-                                                          vpiName: foo_bar_4[i + 1]
-                                                          vpiFullName: Foo.foo_bar_4[i + 1]
+                                                          vpiDecompile: foo_bar_4[i + 1]
+                                                          vpiName: foo_bar_4
+                                                          vpiFullName: Foo.foo_bar_4
                                                           vpiPrefix RefObj name:foo_bar_4 start:73:41 end:73:50:
-                                                            vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                            vpiParent: BitSelect name:foo_bar_4
+                                                            vpiDecompile: foo_bar_4
                                                             vpiName: foo_bar_4
                                                             vpiFullName: Foo.foo_bar_4
                                                           vpiIndex Operation start:73:51 end:73:54:
-                                                            vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                            vpiParent: BitSelect name:foo_bar_4
+                                                            vpiDecompile: i + 1
                                                             vpiOpType: add (24)
                                                             vpiOperand (2 items):
                                                               RefObj name:i start:73:51 end:73:52:
                                                                 vpiParent: Operation
+                                                                vpiDecompile: i
                                                                 vpiName: i
-                                                                vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                                vpiFullName: Foo.foo_bar_4.i
                                                                 vpiActual: GenVar name:i
                                                               Constant start:73:53 end:73:54:
                                                                 vpiParent: Operation
+                                                                vpiDecompile: "1"
                                                                 vpiConstType: int (7)
                                                                 vpiSize: 32
-                                                                vpiDecompile: "1"
                                                                 vpiValue: 1
                                                                 vpiTypespec RefTypespec:
                                                                   vpiParent: Constant
-                                                                  vpiFullName: Foo.foo_bar_4[i + 1]
+                                                                  vpiDecompile: int
+                                                                  vpiFullName: Foo.foo_bar_4
                                                                   vpiActual: IntTypespec
                                           vpiAlwaysType: ff (3)
                                     vpiElseStmt GenIf start:78:18 end:85:16:
                                       vpiParent: GenIfElse
                                       vpiCondition Operation start:78:22 end:78:52:
                                         vpiParent: GenIf
+                                        vpiDecompile: i == ADDR_OFFSET_PART_1_STRIDE
                                         vpiOpType: equal (14)
                                         vpiOperand (2 items):
                                           RefObj name:i start:78:22 end:78:23:
                                             vpiParent: Operation
+                                            vpiDecompile: i
                                             vpiName: i
                                             vpiFullName: Foo.i
                                             vpiActual: GenVar name:i
                                           RefObj name:ADDR_OFFSET_PART_1_STRIDE start:78:27 end:78:52:
                                             vpiParent: Operation
+                                            vpiDecompile: ADDR_OFFSET_PART_1_STRIDE
                                             vpiName: ADDR_OFFSET_PART_1_STRIDE
                                             vpiFullName: Foo.ADDR_OFFSET_PART_1_STRIDE
                                       vpiStmt GenBlock start:78:55 end:85:16:
@@ -1981,10 +2121,12 @@ Design name:unnamed:
                                               vpiParent: Always
                                               vpiCondition Operation start:79:29 end:79:40:
                                                 vpiParent: EventControl
+                                                vpiDecompile: posedge clk
                                                 vpiOpType: posedge (39)
                                                 vpiOperand (1 items):
                                                   RefObj name:clk start:79:37 end:79:40:
                                                     vpiParent: Operation
+                                                    vpiDecompile: clk
                                                     vpiName: clk
                                                     vpiFullName: Foo.clk
                                               vpiStmt Begin start:79:42 end:84:20:
@@ -1995,6 +2137,7 @@ Design name:unnamed:
                                                     vpiParent: Begin
                                                     vpiCondition RefObj name:shift_foo_bar start:80:25 end:80:38:
                                                       vpiParent: IfStmt
+                                                      vpiDecompile: shift_foo_bar
                                                       vpiName: shift_foo_bar
                                                       vpiFullName: Foo.shift_foo_bar
                                                     vpiStmt Begin start:80:41 end:82:24:
@@ -2004,45 +2147,53 @@ Design name:unnamed:
                                                         Assignment start:81:25 end:81:55:
                                                           vpiParent: Begin
                                                           vpiOpType: assignment (96)
-                                                          vpiLhs BitSelect name:foo_bar_4[i] start:81:25 end:81:37:
+                                                          vpiLhs BitSelect name:foo_bar_4 start:81:25 end:81:37:
                                                             vpiParent: Assignment
-                                                            vpiName: foo_bar_4[i]
-                                                            vpiFullName: Foo.foo_bar_4[i]
+                                                            vpiDecompile: foo_bar_4[i]
+                                                            vpiName: foo_bar_4
+                                                            vpiFullName: Foo.foo_bar_4
                                                             vpiPrefix RefObj name:foo_bar_4 start:81:25 end:81:34:
-                                                              vpiParent: BitSelect name:foo_bar_4[i]
+                                                              vpiParent: BitSelect name:foo_bar_4
+                                                              vpiDecompile: foo_bar_4
                                                               vpiName: foo_bar_4
                                                               vpiFullName: Foo.foo_bar_4
                                                             vpiIndex RefObj name:i start:81:35 end:81:36:
-                                                              vpiParent: BitSelect name:foo_bar_4[i]
+                                                              vpiParent: BitSelect name:foo_bar_4
+                                                              vpiDecompile: i
                                                               vpiName: i
                                                               vpiFullName: Foo.i
                                                               vpiActual: GenVar name:i
-                                                          vpiRhs BitSelect name:foo_bar_4[i + 1] start:81:41 end:81:55:
+                                                          vpiRhs BitSelect name:foo_bar_4 start:81:41 end:81:55:
                                                             vpiParent: Assignment
-                                                            vpiName: foo_bar_4[i + 1]
-                                                            vpiFullName: Foo.foo_bar_4[i + 1]
+                                                            vpiDecompile: foo_bar_4[i + 1]
+                                                            vpiName: foo_bar_4
+                                                            vpiFullName: Foo.foo_bar_4
                                                             vpiPrefix RefObj name:foo_bar_4 start:81:41 end:81:50:
-                                                              vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                              vpiParent: BitSelect name:foo_bar_4
+                                                              vpiDecompile: foo_bar_4
                                                               vpiName: foo_bar_4
                                                               vpiFullName: Foo.foo_bar_4
                                                             vpiIndex Operation start:81:51 end:81:54:
-                                                              vpiParent: BitSelect name:foo_bar_4[i + 1]
+                                                              vpiParent: BitSelect name:foo_bar_4
+                                                              vpiDecompile: i + 1
                                                               vpiOpType: add (24)
                                                               vpiOperand (2 items):
                                                                 RefObj name:i start:81:51 end:81:52:
                                                                   vpiParent: Operation
+                                                                  vpiDecompile: i
                                                                   vpiName: i
-                                                                  vpiFullName: Foo.foo_bar_4[i + 1].i
+                                                                  vpiFullName: Foo.foo_bar_4.i
                                                                   vpiActual: GenVar name:i
                                                                 Constant start:81:53 end:81:54:
                                                                   vpiParent: Operation
+                                                                  vpiDecompile: "1"
                                                                   vpiConstType: int (7)
                                                                   vpiSize: 32
-                                                                  vpiDecompile: "1"
                                                                   vpiValue: 1
                                                                   vpiTypespec RefTypespec:
                                                                     vpiParent: Constant
-                                                                    vpiFullName: Foo.foo_bar_4[i + 1]
+                                                                    vpiDecompile: int
+                                                                    vpiFullName: Foo.foo_bar_4
                                                                     vpiActual: IntTypespec
                                             vpiAlwaysType: ff (3)
   vpiTypespec (2 items):

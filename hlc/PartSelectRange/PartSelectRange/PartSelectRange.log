@@ -260,38 +260,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:MAP start:3:19 end:3:22:
           vpiParent: Module name:test
+          vpiDecompile: MAP
           vpiName: MAP
           vpiFullName: test.MAP
           vpiTypespec RefTypespec start:3:13 end:3:18:
             vpiParent: Parameter name:MAP
+            vpiDecompile: logic [3:0]
             vpiFullName: test.MAP
             vpiActual: LogicTypespec
           vpiExpr Constant start:3:25 end:3:33:
             vpiParent: Parameter name:MAP
+            vpiDecompile: "4'b01_00"
             vpiConstType: binary (3)
             vpiSize: 4
-            vpiDecompile: "4'b01_00"
             vpiValue: "0100"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: test.MAP
               vpiActual: LogicTypespec
         Parameter name:N start:4:13 end:4:14:
           vpiParent: Module name:test
+          vpiDecompile: N
           vpiName: N
           vpiFullName: test.N
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:N
+            vpiDecompile: logic
             vpiFullName: test.N
             vpiActual: LogicTypespec
           vpiExpr Constant start:4:17 end:4:18:
             vpiParent: Parameter name:N
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test.N
               vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -302,22 +308,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:3:14 end:3:15:
                 vpiParent: Range
+                vpiDecompile: "3"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "3"
                 vpiValue: 3
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test
                   vpiActual: IntTypespec
               vpiRightRange Constant start:3:16 end:3:17:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test
                   vpiActual: IntTypespec
           vpiVector: true
@@ -332,6 +340,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:12:
         vpiParent: Module name:test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test.work
         vpiActual: Library name:work
@@ -352,17 +361,19 @@ Design name:unnamed:
               vpiOpType: assignment (96)
               vpiLhs RefObj name:i start:7:7 end:7:8:
                 vpiParent: Assignment
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: test.i
                 vpiActual: GenVar name:i
               vpiRhs Constant start:7:9 end:7:10:
                 vpiParent: Assignment
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test
                   vpiActual: IntTypespec
           vpiForIncStmt (1 items):
@@ -372,39 +383,46 @@ Design name:unnamed:
               vpiOpType: assignment (96)
               vpiLhs RefObj name:i start:7:15 end:7:16:
                 vpiParent: Assignment
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: test.i
                 vpiActual: GenVar name:i
               vpiRhs Operation start:7:17 end:7:20:
                 vpiParent: Assignment
+                vpiDecompile: i + 1
                 vpiOpType: add (24)
                 vpiOperand (2 items):
                   RefObj name:i start:7:17 end:7:18:
                     vpiParent: Operation
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: test.i
                     vpiActual: GenVar name:i
                   Constant start:7:19 end:7:20:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: test
                       vpiActual: IntTypespec
           vpiCondition Operation start:7:11 end:7:14:
             vpiParent: GenFor
+            vpiDecompile: i < N
             vpiOpType: less than (20)
             vpiOperand (2 items):
               RefObj name:i start:7:11 end:7:12:
                 vpiParent: Operation
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: test.i
                 vpiActual: GenVar name:i
               RefObj name:N start:7:13 end:7:14:
                 vpiParent: Operation
+                vpiDecompile: N
                 vpiName: N
                 vpiFullName: test.N
                 vpiActual: Parameter name:N
@@ -417,80 +435,92 @@ Design name:unnamed:
                 vpiParent: GenBlock name:loop
                 vpiCondition Operation start:9:6 end:9:29:
                   vpiParent: GenIfElse
+                  vpiDecompile: "MAP[i * 2 + 1:i * 2] == 2'b00"
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
-                    PartSelect name:MAP[i*2+1:i*2] start:9:6 end:9:20:
+                    PartSelect name:MAP start:9:6 end:9:20:
                       vpiParent: Operation
-                      vpiName: MAP[i*2+1:i*2]
-                      vpiFullName: test.loop.MAP[i*2+1:i*2]
+                      vpiDecompile: MAP[i * 2 + 1:i * 2]
+                      vpiName: MAP
+                      vpiFullName: test.loop.MAP
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:MAP start:9:6 end:9:9:
-                        vpiParent: PartSelect name:MAP[i*2+1:i*2]
+                        vpiParent: PartSelect name:MAP
+                        vpiDecompile: MAP
                         vpiName: MAP
-                        vpiFullName: test.loop.MAP[i*2+1:i*2].MAP
+                        vpiFullName: test.loop.MAP.MAP
                         vpiActual: Parameter name:MAP
                       vpiRange Range start:9:10 end:9:19:
-                        vpiParent: PartSelect name:MAP[i*2+1:i*2]
+                        vpiParent: PartSelect name:MAP
                         vpiLeftRange Operation start:9:10 end:9:15:
                           vpiParent: Range
+                          vpiDecompile: i * 2 + 1
                           vpiOpType: add (24)
                           vpiOperand (2 items):
                             Operation start:9:10 end:9:13:
                               vpiParent: Operation
+                              vpiDecompile: i * 2
                               vpiOpType: multiply (25)
                               vpiOperand (2 items):
                                 RefObj name:i start:9:10 end:9:11:
                                   vpiParent: Operation
+                                  vpiDecompile: i
                                   vpiName: i
-                                  vpiFullName: test.loop.MAP[i*2+1:i*2].i
+                                  vpiFullName: test.loop.MAP.i
                                   vpiActual: GenVar name:i
                                 Constant start:9:12 end:9:13:
                                   vpiParent: Operation
+                                  vpiDecompile: "2"
                                   vpiConstType: int (7)
                                   vpiSize: 32
-                                  vpiDecompile: "2"
                                   vpiValue: 2
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
-                                    vpiFullName: test.loop.MAP[i*2+1:i*2]
+                                    vpiDecompile: int
+                                    vpiFullName: test.loop.MAP
                                     vpiActual: IntTypespec
                             Constant start:9:14 end:9:15:
                               vpiParent: Operation
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: test.loop.MAP[i*2+1:i*2]
+                                vpiDecompile: int
+                                vpiFullName: test.loop.MAP
                                 vpiActual: IntTypespec
                         vpiRightRange Operation start:9:16 end:9:19:
                           vpiParent: Range
+                          vpiDecompile: i * 2
                           vpiOpType: multiply (25)
                           vpiOperand (2 items):
                             RefObj name:i start:9:16 end:9:17:
                               vpiParent: Operation
+                              vpiDecompile: i
                               vpiName: i
-                              vpiFullName: test.loop.MAP[i*2+1:i*2].i
+                              vpiFullName: test.loop.MAP.i
                               vpiActual: GenVar name:i
                             Constant start:9:18 end:9:19:
                               vpiParent: Operation
+                              vpiDecompile: "2"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "2"
                               vpiValue: 2
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: test.loop.MAP[i*2+1:i*2]
+                                vpiDecompile: int
+                                vpiFullName: test.loop.MAP
                                 vpiActual: IntTypespec
                     Constant start:9:24 end:9:29:
                       vpiParent: Operation
+                      vpiDecompile: "2'b00"
                       vpiConstType: binary (3)
                       vpiSize: 2
-                      vpiDecompile: "2'b00"
                       vpiValue: "00"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: test.loop
                         vpiActual: LogicTypespec
                 vpiStmt GenBlock name:foo start:10:4 end:12:7:
@@ -507,6 +537,7 @@ Design name:unnamed:
                       vpiName: i0
                       vpiTypespec RefTypespec name:foo start:11:7 end:11:10:
                         vpiParent: RefInstance name:i0
+                        vpiDecompile: foo
                         vpiName: foo
                         vpiFullName: test.loop.foo.i0.foo
                         vpiActual: UnsupportedTypespec name:foo
@@ -514,80 +545,92 @@ Design name:unnamed:
                   vpiParent: GenIfElse
                   vpiCondition Operation start:13:11 end:13:34:
                     vpiParent: GenIf
+                    vpiDecompile: "MAP[i * 2 + 1:i * 2] == 2'b01"
                     vpiOpType: equal (14)
                     vpiOperand (2 items):
-                      PartSelect name:MAP[i*2+1:i*2] start:13:11 end:13:25:
+                      PartSelect name:MAP start:13:11 end:13:25:
                         vpiParent: Operation
-                        vpiName: MAP[i*2+1:i*2]
-                        vpiFullName: test.loop.MAP[i*2+1:i*2]
+                        vpiDecompile: MAP[i * 2 + 1:i * 2]
+                        vpiName: MAP
+                        vpiFullName: test.loop.MAP
                         vpiConstantSelect: true
                         vpiPrefix RefObj name:MAP start:13:11 end:13:14:
-                          vpiParent: PartSelect name:MAP[i*2+1:i*2]
+                          vpiParent: PartSelect name:MAP
+                          vpiDecompile: MAP
                           vpiName: MAP
-                          vpiFullName: test.loop.MAP[i*2+1:i*2].MAP
+                          vpiFullName: test.loop.MAP.MAP
                           vpiActual: Parameter name:MAP
                         vpiRange Range start:13:15 end:13:24:
-                          vpiParent: PartSelect name:MAP[i*2+1:i*2]
+                          vpiParent: PartSelect name:MAP
                           vpiLeftRange Operation start:13:15 end:13:20:
                             vpiParent: Range
+                            vpiDecompile: i * 2 + 1
                             vpiOpType: add (24)
                             vpiOperand (2 items):
                               Operation start:13:15 end:13:18:
                                 vpiParent: Operation
+                                vpiDecompile: i * 2
                                 vpiOpType: multiply (25)
                                 vpiOperand (2 items):
                                   RefObj name:i start:13:15 end:13:16:
                                     vpiParent: Operation
+                                    vpiDecompile: i
                                     vpiName: i
-                                    vpiFullName: test.loop.MAP[i*2+1:i*2].i
+                                    vpiFullName: test.loop.MAP.i
                                     vpiActual: GenVar name:i
                                   Constant start:13:17 end:13:18:
                                     vpiParent: Operation
+                                    vpiDecompile: "2"
                                     vpiConstType: int (7)
                                     vpiSize: 32
-                                    vpiDecompile: "2"
                                     vpiValue: 2
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
-                                      vpiFullName: test.loop.MAP[i*2+1:i*2]
+                                      vpiDecompile: int
+                                      vpiFullName: test.loop.MAP
                                       vpiActual: IntTypespec
                               Constant start:13:19 end:13:20:
                                 vpiParent: Operation
+                                vpiDecompile: "1"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "1"
                                 vpiValue: 1
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
-                                  vpiFullName: test.loop.MAP[i*2+1:i*2]
+                                  vpiDecompile: int
+                                  vpiFullName: test.loop.MAP
                                   vpiActual: IntTypespec
                           vpiRightRange Operation start:13:21 end:13:24:
                             vpiParent: Range
+                            vpiDecompile: i * 2
                             vpiOpType: multiply (25)
                             vpiOperand (2 items):
                               RefObj name:i start:13:21 end:13:22:
                                 vpiParent: Operation
+                                vpiDecompile: i
                                 vpiName: i
-                                vpiFullName: test.loop.MAP[i*2+1:i*2].i
+                                vpiFullName: test.loop.MAP.i
                                 vpiActual: GenVar name:i
                               Constant start:13:23 end:13:24:
                                 vpiParent: Operation
+                                vpiDecompile: "2"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "2"
                                 vpiValue: 2
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
-                                  vpiFullName: test.loop.MAP[i*2+1:i*2]
+                                  vpiDecompile: int
+                                  vpiFullName: test.loop.MAP
                                   vpiActual: IntTypespec
                       Constant start:13:29 end:13:34:
                         vpiParent: Operation
+                        vpiDecompile: "2'b01"
                         vpiConstType: binary (3)
                         vpiSize: 2
-                        vpiDecompile: "2'b01"
                         vpiValue: "01"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: logic
                           vpiFullName: test.loop
                           vpiActual: LogicTypespec
                   vpiStmt GenBlock name:bar start:14:4 end:16:7:
@@ -604,12 +647,14 @@ Design name:unnamed:
                         vpiName: i0
                         vpiTypespec RefTypespec name:bar start:15:7 end:15:10:
                           vpiParent: RefInstance name:i0
+                          vpiDecompile: bar
                           vpiName: bar
                           vpiFullName: test.loop.bar.i0.bar
                           vpiActual: UnsupportedTypespec name:bar
       vpiGenVar (1 items):
         GenVar name:i start:6:10 end:6:11:
           vpiParent: Module name:test
+          vpiDecompile: i
           vpiName: i
           vpiFullName: test.i
   vpiTypespec (3 items):

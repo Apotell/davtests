@@ -214,6 +214,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:16:8 end:16:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -226,32 +227,37 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:test start:18:24 end:18:28:
               vpiParent: Task name:mytask
+              vpiDecompile: test
               vpiName: test
               vpiFullName: top.mytask.test
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:18:20 end:18:23:
                 vpiParent: Variable name:test
+                vpiDecompile: int
                 vpiFullName: top.mytask.test
                 vpiActual: IntTypespec
             Variable name:a start:19:6 end:19:7:
               vpiParent: Task name:mytask
+              vpiDecompile: a
               vpiName: a
               vpiFullName: top.mytask.a
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiExpr Constant start:19:10 end:19:11:
                 vpiParent: Variable name:a
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top.mytask.a
                   vpiActual: IntTypespec
               vpiTypespec RefTypespec start:19:2 end:19:5:
                 vpiParent: Variable name:a
+                vpiDecompile: int
                 vpiFullName: top.mytask.a
                 vpiActual: IntTypespec
           vpiVisibility: public (1)
@@ -262,6 +268,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:18:20 end:18:23:
                 vpiParent: IODecl name:test
+                vpiDecompile: int
                 vpiFullName: top.mytask.test
                 vpiActual: IntTypespec
           vpiStmt Begin:
@@ -270,10 +277,12 @@ Design name:unnamed:
             vpiStmt (2 items):
               Operation start:20:2 end:20:5:
                 vpiParent: Begin
+                vpiDecompile: a++
                 vpiOpType: post inc (64)
                 vpiOperand (1 items):
                   RefObj name:a start:20:2 end:20:3:
                     vpiParent: Operation
+                    vpiDecompile: a
                     vpiName: a
                     vpiFullName: top.mytask.a
                     vpiActual: Variable name:a
@@ -281,52 +290,59 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition RefObj name:test start:21:6 end:21:10:
                   vpiParent: IfElse
+                  vpiDecompile: test
                   vpiName: test
                   vpiFullName: top.mytask.test
                   vpiActual: Variable name:test
                 vpiStmt SysTaskCall name:$display start:22:3 end:22:35:
                   vpiParent: IfElse
+                  vpiDecompile: "$display(\":assert:(%d != 1)\", a)"
                   vpiName Identifier name:$display start:22:3 end:22:11:
                   vpiArgument (2 items):
                     NamedArgument start:22:12 end:22:31:
                       vpiParent: SysTaskCall name:$display
                       vpiHighConn Constant start:22:12 end:22:31:
                         vpiParent: NamedArgument
+                        vpiDecompile: "\":assert:(%d != 1)\""
                         vpiConstType: string (6)
                         vpiSize: 136
-                        vpiDecompile: "\":assert:(%d != 1)\""
                         vpiValue: ":assert:(%d != 1)"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: string
                           vpiFullName: top.mytask
                           vpiActual: StringTypespec
                     NamedArgument start:22:33 end:22:34:
                       vpiParent: SysTaskCall name:$display
                       vpiHighConn RefObj name:a start:22:33 end:22:34:
                         vpiParent: NamedArgument
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: top.mytask.a
                         vpiActual: Variable name:a
                 vpiElseStmt SysTaskCall name:$display start:24:3 end:24:35:
                   vpiParent: IfElse
+                  vpiDecompile: "$display(\":assert:(%d == 1)\", a)"
                   vpiName Identifier name:$display start:24:3 end:24:11:
                   vpiArgument (2 items):
                     NamedArgument start:24:12 end:24:31:
                       vpiParent: SysTaskCall name:$display
                       vpiHighConn Constant start:24:12 end:24:31:
                         vpiParent: NamedArgument
+                        vpiDecompile: "\":assert:(%d == 1)\""
                         vpiConstType: string (6)
                         vpiSize: 136
-                        vpiDecompile: "\":assert:(%d == 1)\""
                         vpiValue: ":assert:(%d == 1)"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: string
                           vpiFullName: top.mytask
                           vpiActual: StringTypespec
                     NamedArgument start:24:33 end:24:34:
                       vpiParent: SysTaskCall name:$display
                       vpiHighConn RefObj name:a start:24:33 end:24:34:
                         vpiParent: NamedArgument
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: top.mytask.a
                         vpiActual: Variable name:a
@@ -345,6 +361,7 @@ Design name:unnamed:
             vpiStmt (4 items):
               TaskCall name:mytask start:29:3 end:29:12:
                 vpiParent: Begin
+                vpiDecompile: mytask(0)
                 vpiName Identifier name:mytask start:29:3 end:29:9:
                 vpiTaskFunc: Task name:mytask
                 vpiArgument (1 items):
@@ -352,16 +369,18 @@ Design name:unnamed:
                     vpiParent: TaskCall name:mytask
                     vpiHighConn Constant start:29:10 end:29:11:
                       vpiParent: NamedArgument
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top
                         vpiActual: IntTypespec
               TaskCall name:mytask start:30:3 end:30:12:
                 vpiParent: Begin
+                vpiDecompile: mytask(1)
                 vpiName Identifier name:mytask start:30:3 end:30:9:
                 vpiTaskFunc: Task name:mytask
                 vpiArgument (1 items):
@@ -369,16 +388,18 @@ Design name:unnamed:
                     vpiParent: TaskCall name:mytask
                     vpiHighConn Constant start:30:10 end:30:11:
                       vpiParent: NamedArgument
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top
                         vpiActual: IntTypespec
               TaskCall name:mytask start:31:3 end:31:12:
                 vpiParent: Begin
+                vpiDecompile: mytask(1)
                 vpiName Identifier name:mytask start:31:3 end:31:9:
                 vpiTaskFunc: Task name:mytask
                 vpiArgument (1 items):
@@ -386,16 +407,18 @@ Design name:unnamed:
                     vpiParent: TaskCall name:mytask
                     vpiHighConn Constant start:31:10 end:31:11:
                       vpiParent: NamedArgument
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top
                         vpiActual: IntTypespec
               TaskCall name:mytask start:32:3 end:32:12:
                 vpiParent: Begin
+                vpiDecompile: mytask(1)
                 vpiName Identifier name:mytask start:32:3 end:32:9:
                 vpiTaskFunc: Task name:mytask
                 vpiArgument (1 items):
@@ -403,12 +426,13 @@ Design name:unnamed:
                     vpiParent: TaskCall name:mytask
                     vpiHighConn Constant start:32:10 end:32:11:
                       vpiParent: NamedArgument
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: top
                         vpiActual: IntTypespec
       vpiSysTaskCall (2 items):

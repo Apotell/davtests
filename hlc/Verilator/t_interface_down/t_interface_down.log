@@ -611,12 +611,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:value start:7:12 end:7:17:
           vpiParent: Interface name:ifc
+          vpiDecompile: value
           vpiName: value
           vpiFullName: ifc.value
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:7:4 end:7:11:
             vpiParent: Variable name:value
+            vpiDecompile: integer
             vpiFullName: ifc.value
             vpiActual: IntegerTypespec
       vpiTypespec (1 items):
@@ -632,6 +634,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:11 end:6:14:
         vpiParent: Interface name:ifc
+        vpiDecompile: work
         vpiName: work
         vpiFullName: ifc.work
         vpiActual: Library name:work
@@ -645,22 +648,25 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:cyc start:18:12 end:18:15:
           vpiParent: Module name:t
+          vpiDecompile: cyc
           vpiName: cyc
           vpiFullName: t.cyc
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Constant start:18:16 end:18:17:
             vpiParent: Variable name:cyc
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: t.cyc
               vpiActual: IntTypespec
           vpiTypespec RefTypespec start:18:4 end:18:11:
             vpiParent: Variable name:cyc
+            vpiDecompile: integer
             vpiFullName: t.cyc
             vpiActual: IntegerTypespec
       vpiTypespec (3 items):
@@ -681,6 +687,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:10:8 end:10:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -688,12 +695,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:clk start:17:10 end:17:13:
           vpiParent: Module name:t
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: t.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -705,11 +714,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:17:10 end:17:13:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: t.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -719,10 +730,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:34:14 end:34:25:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:34:22 end:34:25:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: t.clk
                   vpiActual: Net name:clk
@@ -735,47 +748,54 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:cyc start:35:7 end:35:10:
                     vpiParent: Assignment
+                    vpiDecompile: cyc
                     vpiName: cyc
                     vpiFullName: t.cyc
                     vpiActual: Variable name:cyc
                   vpiRhs Operation start:35:14 end:35:21:
                     vpiParent: Assignment
+                    vpiDecompile: cyc + 1
                     vpiOpType: add (24)
                     vpiOperand (2 items):
                       RefObj name:cyc start:35:14 end:35:17:
                         vpiParent: Operation
+                        vpiDecompile: cyc
                         vpiName: cyc
                         vpiFullName: t.cyc
                         vpiActual: Variable name:cyc
                       Constant start:35:20 end:35:21:
                         vpiParent: Operation
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t
                           vpiActual: IntTypespec
                 IfStmt start:36:7 end:43:10:
                   vpiParent: Begin
                   vpiCondition Operation start:36:11 end:36:18:
                     vpiParent: IfStmt
+                    vpiDecompile: cyc == 20
                     vpiOpType: equal (14)
                     vpiOperand (2 items):
                       RefObj name:cyc start:36:11 end:36:14:
                         vpiParent: Operation
+                        vpiDecompile: cyc
                         vpiName: cyc
                         vpiFullName: t.cyc
                         vpiActual: Variable name:cyc
                       Constant start:36:16 end:36:18:
                         vpiParent: Operation
+                        vpiDecompile: "20"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "20"
                         vpiValue: 20
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t
                           vpiActual: IntTypespec
                   vpiStmt Begin start:36:20 end:43:10:
@@ -786,164 +806,191 @@ Design name:unnamed:
                         vpiParent: Begin
                         vpiCondition Operation start:37:7 end:37:25:
                           vpiParent: IfStmt
+                          vpiDecompile: itop1a.value != 14
                           vpiOpType: not equal (15)
                           vpiOperand (2 items):
-                            RefObj name:itop1a.value start:37:7 end:37:19:
+                            RefObj name:value start:37:7 end:37:19:
                               vpiParent: Operation
-                              vpiName: itop1a.value
-                              vpiFullName: t.itop1a.value
+                              vpiDecompile: itop1a.value
+                              vpiName: value
+                              vpiFullName: t.value
                               vpiPathElem (2 items):
                                 RefObj name:itop1a start:37:7 end:37:13:
-                                  vpiParent: RefObj name:itop1a.value
+                                  vpiParent: RefObj name:value
+                                  vpiDecompile: itop1a
                                   vpiName: itop1a
                                   vpiFullName: t.itop1a
                                   vpiActual: RefInstance name:itop1a
                                 RefObj name:value start:37:14 end:37:19:
-                                  vpiParent: RefObj name:itop1a.value
+                                  vpiParent: RefObj name:value
+                                  vpiDecompile: value
                                   vpiName: value
                                   vpiFullName: t.value
                                   vpiActual: Variable name:value
                               vpiActual: Variable name:value
                             Constant start:37:23 end:37:25:
                               vpiParent: Operation
+                              vpiDecompile: "14"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "14"
                               vpiValue: 14
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: t
                                 vpiActual: IntTypespec
                         vpiStmt SysTaskCall name:$stop start:37:27 end:37:32:
                           vpiParent: IfStmt
+                          vpiDecompile: "$stop"
                           vpiName Identifier name:$stop start:37:27 end:37:32:
                           vpiIsProperty: true
                       IfStmt start:38:3 end:38:33:
                         vpiParent: Begin
                         vpiCondition Operation start:38:7 end:38:25:
                           vpiParent: IfStmt
+                          vpiDecompile: itop1b.value != 15
                           vpiOpType: not equal (15)
                           vpiOperand (2 items):
-                            RefObj name:itop1b.value start:38:7 end:38:19:
+                            RefObj name:value start:38:7 end:38:19:
                               vpiParent: Operation
-                              vpiName: itop1b.value
-                              vpiFullName: t.itop1b.value
+                              vpiDecompile: itop1b.value
+                              vpiName: value
+                              vpiFullName: t.value
                               vpiPathElem (2 items):
                                 RefObj name:itop1b start:38:7 end:38:13:
-                                  vpiParent: RefObj name:itop1b.value
+                                  vpiParent: RefObj name:value
+                                  vpiDecompile: itop1b
                                   vpiName: itop1b
                                   vpiFullName: t.itop1b
                                   vpiActual: RefInstance name:itop1b
                                 RefObj name:value start:38:14 end:38:19:
-                                  vpiParent: RefObj name:itop1b.value
+                                  vpiParent: RefObj name:value
+                                  vpiDecompile: value
                                   vpiName: value
                                   vpiFullName: t.value
                                   vpiActual: Variable name:value
                               vpiActual: Variable name:value
                             Constant start:38:23 end:38:25:
                               vpiParent: Operation
+                              vpiDecompile: "15"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "15"
                               vpiValue: 15
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: t
                                 vpiActual: IntTypespec
                         vpiStmt SysTaskCall name:$stop start:38:27 end:38:32:
                           vpiParent: IfStmt
+                          vpiDecompile: "$stop"
                           vpiName Identifier name:$stop start:38:27 end:38:32:
                           vpiIsProperty: true
                       IfStmt start:39:3 end:39:33:
                         vpiParent: Begin
                         vpiCondition Operation start:39:7 end:39:25:
                           vpiParent: IfStmt
+                          vpiDecompile: itop2a.value != 24
                           vpiOpType: not equal (15)
                           vpiOperand (2 items):
-                            RefObj name:itop2a.value start:39:7 end:39:19:
+                            RefObj name:value start:39:7 end:39:19:
                               vpiParent: Operation
-                              vpiName: itop2a.value
-                              vpiFullName: t.itop2a.value
+                              vpiDecompile: itop2a.value
+                              vpiName: value
+                              vpiFullName: t.value
                               vpiPathElem (2 items):
                                 RefObj name:itop2a start:39:7 end:39:13:
-                                  vpiParent: RefObj name:itop2a.value
+                                  vpiParent: RefObj name:value
+                                  vpiDecompile: itop2a
                                   vpiName: itop2a
                                   vpiFullName: t.itop2a
                                   vpiActual: RefInstance name:itop2a
                                 RefObj name:value start:39:14 end:39:19:
-                                  vpiParent: RefObj name:itop2a.value
+                                  vpiParent: RefObj name:value
+                                  vpiDecompile: value
                                   vpiName: value
                                   vpiFullName: t.value
                                   vpiActual: Variable name:value
                               vpiActual: Variable name:value
                             Constant start:39:23 end:39:25:
                               vpiParent: Operation
+                              vpiDecompile: "24"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "24"
                               vpiValue: 24
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: t
                                 vpiActual: IntTypespec
                         vpiStmt SysTaskCall name:$stop start:39:27 end:39:32:
                           vpiParent: IfStmt
+                          vpiDecompile: "$stop"
                           vpiName Identifier name:$stop start:39:27 end:39:32:
                           vpiIsProperty: true
                       IfStmt start:40:3 end:40:33:
                         vpiParent: Begin
                         vpiCondition Operation start:40:7 end:40:25:
                           vpiParent: IfStmt
+                          vpiDecompile: itop2b.value != 25
                           vpiOpType: not equal (15)
                           vpiOperand (2 items):
-                            RefObj name:itop2b.value start:40:7 end:40:19:
+                            RefObj name:value start:40:7 end:40:19:
                               vpiParent: Operation
-                              vpiName: itop2b.value
-                              vpiFullName: t.itop2b.value
+                              vpiDecompile: itop2b.value
+                              vpiName: value
+                              vpiFullName: t.value
                               vpiPathElem (2 items):
                                 RefObj name:itop2b start:40:7 end:40:13:
-                                  vpiParent: RefObj name:itop2b.value
+                                  vpiParent: RefObj name:value
+                                  vpiDecompile: itop2b
                                   vpiName: itop2b
                                   vpiFullName: t.itop2b
                                   vpiActual: RefInstance name:itop2b
                                 RefObj name:value start:40:14 end:40:19:
-                                  vpiParent: RefObj name:itop2b.value
+                                  vpiParent: RefObj name:value
+                                  vpiDecompile: value
                                   vpiName: value
                                   vpiFullName: t.value
                                   vpiActual: Variable name:value
                               vpiActual: Variable name:value
                             Constant start:40:23 end:40:25:
                               vpiParent: Operation
+                              vpiDecompile: "25"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "25"
                               vpiValue: 25
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: t
                                 vpiActual: IntTypespec
                         vpiStmt SysTaskCall name:$stop start:40:27 end:40:32:
                           vpiParent: IfStmt
+                          vpiDecompile: "$stop"
                           vpiName Identifier name:$stop start:40:27 end:40:32:
                           vpiIsProperty: true
                       SysTaskCall name:$write start:41:3 end:41:35:
                         vpiParent: Begin
+                        vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                         vpiName Identifier name:$write start:41:3 end:41:9:
                         vpiArgument (1 items):
                           NamedArgument start:41:10 end:41:34:
                             vpiParent: SysTaskCall name:$write
                             vpiHighConn Constant start:41:10 end:41:34:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"*-* All Finished *-*\\n\""
                               vpiConstType: string (6)
                               vpiSize: 168
-                              vpiDecompile: "\"*-* All Finished *-*\\n\""
                               vpiValue: "*-* All Finished *-*\\n"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: t
                                 vpiActual: StringTypespec
                       SysTaskCall name:$finish start:42:3 end:42:10:
                         vpiParent: Begin
+                        vpiDecompile: "$finish"
                         vpiName Identifier name:$finish start:42:3 end:42:10:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -955,6 +1002,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiSysTaskCall (6 items):
@@ -970,6 +1018,7 @@ Design name:unnamed:
           vpiName: itop1a
           vpiTypespec RefTypespec name:ifc start:20:4 end:20:7:
             vpiParent: RefInstance name:itop1a
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: t.itop1a.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -978,6 +1027,7 @@ Design name:unnamed:
           vpiName: itop1b
           vpiTypespec RefTypespec name:ifc start:21:4 end:21:7:
             vpiParent: RefInstance name:itop1b
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: t.itop1b.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -986,6 +1036,7 @@ Design name:unnamed:
           vpiName: itop2a
           vpiTypespec RefTypespec name:ifc start:22:4 end:22:7:
             vpiParent: RefInstance name:itop2a
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: t.itop2a.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -994,6 +1045,7 @@ Design name:unnamed:
           vpiName: itop2b
           vpiTypespec RefTypespec name:ifc start:23:4 end:23:7:
             vpiParent: RefInstance name:itop2b
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: t.itop2b.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -1002,6 +1054,7 @@ Design name:unnamed:
           vpiName: c1
           vpiTypespec RefTypespec name:wrapper start:25:4 end:25:11:
             vpiParent: RefInstance name:c1
+            vpiDecompile: wrapper
             vpiName: wrapper
             vpiFullName: t.c1.wrapper
             vpiActual: ModuleTypespec name:wrapper
@@ -1011,11 +1064,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:isuba start:25:18 end:25:23:
                 vpiParent: NamedArgument
+                vpiDecompile: isuba
                 vpiName: isuba
                 vpiFullName: t.c1.isuba
                 vpiActual: Port name:isuba
               vpiHighConn RefObj name:itop1a start:25:24 end:25:30:
                 vpiParent: NamedArgument
+                vpiDecompile: itop1a
                 vpiName: itop1a
                 vpiFullName: t.c1.itop1a
                 vpiActual: RefInstance name:itop1a
@@ -1024,11 +1079,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:isubb start:26:4 end:26:9:
                 vpiParent: NamedArgument
+                vpiDecompile: isubb
                 vpiName: isubb
                 vpiFullName: t.c1.isubb
                 vpiActual: Port name:isubb
               vpiHighConn RefObj name:itop1b start:26:10 end:26:16:
                 vpiParent: NamedArgument
+                vpiDecompile: itop1b
                 vpiName: itop1b
                 vpiFullName: t.c1.itop1b
                 vpiActual: RefInstance name:itop1b
@@ -1037,17 +1094,19 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:i_valuea start:27:4 end:27:12:
                 vpiParent: NamedArgument
+                vpiDecompile: i_valuea
                 vpiName: i_valuea
                 vpiFullName: t.c1.i_valuea
                 vpiActual: Port name:i_valuea
               vpiHighConn Constant start:27:13 end:27:15:
                 vpiParent: NamedArgument
+                vpiDecompile: "14"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "14"
                 vpiValue: 14
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t.c1
                   vpiActual: IntTypespec
             NamedArgument start:28:3 end:28:16:
@@ -1055,17 +1114,19 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:i_valueb start:28:4 end:28:12:
                 vpiParent: NamedArgument
+                vpiDecompile: i_valueb
                 vpiName: i_valueb
                 vpiFullName: t.c1.i_valueb
                 vpiActual: Port name:i_valueb
               vpiHighConn Constant start:28:13 end:28:15:
                 vpiParent: NamedArgument
+                vpiDecompile: "15"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "15"
                 vpiValue: 15
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t.c1
                   vpiActual: IntTypespec
         RefInstance name:c2 start:29:13 end:29:15:
@@ -1073,6 +1134,7 @@ Design name:unnamed:
           vpiName: c2
           vpiTypespec RefTypespec name:wrapper start:29:4 end:29:11:
             vpiParent: RefInstance name:c2
+            vpiDecompile: wrapper
             vpiName: wrapper
             vpiFullName: t.c2.wrapper
             vpiActual: ModuleTypespec name:wrapper
@@ -1082,11 +1144,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:isuba start:29:18 end:29:23:
                 vpiParent: NamedArgument
+                vpiDecompile: isuba
                 vpiName: isuba
                 vpiFullName: t.c2.isuba
                 vpiActual: Port name:isuba
               vpiHighConn RefObj name:itop2a start:29:24 end:29:30:
                 vpiParent: NamedArgument
+                vpiDecompile: itop2a
                 vpiName: itop2a
                 vpiFullName: t.c2.itop2a
                 vpiActual: RefInstance name:itop2a
@@ -1095,11 +1159,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:isubb start:30:4 end:30:9:
                 vpiParent: NamedArgument
+                vpiDecompile: isubb
                 vpiName: isubb
                 vpiFullName: t.c2.isubb
                 vpiActual: Port name:isubb
               vpiHighConn RefObj name:itop2b start:30:10 end:30:16:
                 vpiParent: NamedArgument
+                vpiDecompile: itop2b
                 vpiName: itop2b
                 vpiFullName: t.c2.itop2b
                 vpiActual: RefInstance name:itop2b
@@ -1108,17 +1174,19 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:i_valuea start:31:4 end:31:12:
                 vpiParent: NamedArgument
+                vpiDecompile: i_valuea
                 vpiName: i_valuea
                 vpiFullName: t.c2.i_valuea
                 vpiActual: Port name:i_valuea
               vpiHighConn Constant start:31:13 end:31:15:
                 vpiParent: NamedArgument
+                vpiDecompile: "24"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "24"
                 vpiValue: 24
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t.c2
                   vpiActual: IntTypespec
             NamedArgument start:32:3 end:32:16:
@@ -1126,17 +1194,19 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:i_valueb start:32:4 end:32:12:
                 vpiParent: NamedArgument
+                vpiDecompile: i_valueb
                 vpiName: i_valueb
                 vpiFullName: t.c2.i_valueb
                 vpiActual: Port name:i_valueb
               vpiHighConn Constant start:32:13 end:32:15:
                 vpiParent: NamedArgument
+                vpiDecompile: "25"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "25"
                 vpiValue: 25
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t.c2
                   vpiActual: IntTypespec
     Module name:wrapper file:$Source01/t_interface_down.v start:47:1 end:59:10:
@@ -1158,6 +1228,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:47:8 end:47:15:
         vpiParent: Module name:wrapper
+        vpiDecompile: work
         vpiName: work
         vpiFullName: wrapper.work
         vpiActual: Library name:work
@@ -1165,22 +1236,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:i_valuea start:51:18 end:51:26:
           vpiParent: Module name:wrapper
+          vpiDecompile: i_valuea
           vpiName: i_valuea
           vpiFullName: wrapper.i_valuea
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:51:10 end:51:17:
             vpiParent: Net name:i_valuea
+            vpiDecompile: integer
             vpiFullName: wrapper.i_valuea
             vpiActual: IntegerTypespec
         Net name:i_valueb start:52:18 end:52:26:
           vpiParent: Module name:wrapper
+          vpiDecompile: i_valueb
           vpiName: i_valueb
           vpiFullName: wrapper.i_valueb
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:52:10 end:52:17:
             vpiParent: Net name:i_valueb
+            vpiDecompile: integer
             vpiFullName: wrapper.i_valueb
             vpiActual: IntegerTypespec
       vpiUnit: Unit
@@ -1192,12 +1267,13 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:isuba start:49:8 end:49:13:
             vpiParent: Port name:isuba
+            vpiDecompile: isuba
             vpiName: isuba
             vpiFullName: wrapper.isuba.isuba
-            vpiGeneric: true
             vpiActual: Interface name:ifc
           vpiTypespec RefTypespec name:ifc start:49:4 end:49:7:
             vpiParent: Port name:isuba
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: wrapper.isuba.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -1209,12 +1285,13 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:isubb start:50:8 end:50:13:
             vpiParent: Port name:isubb
+            vpiDecompile: isubb
             vpiName: isubb
             vpiFullName: wrapper.isubb.isubb
-            vpiGeneric: true
             vpiActual: Interface name:ifc
           vpiTypespec RefTypespec name:ifc start:50:4 end:50:7:
             vpiParent: Port name:isubb
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: wrapper.isubb.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -1226,11 +1303,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:i_valuea start:51:18 end:51:26:
             vpiParent: Port name:i_valuea
+            vpiDecompile: i_valuea
             vpiName: i_valuea
             vpiFullName: wrapper.i_valuea.i_valuea
             vpiActual: Net name:i_valuea
           vpiTypespec RefTypespec start:51:10 end:51:17:
             vpiParent: Port name:i_valuea
+            vpiDecompile: integer
             vpiFullName: wrapper.i_valuea
             vpiActual: IntegerTypespec
         Port name:i_valueb start:52:18 end:52:26:
@@ -1241,11 +1320,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:i_valueb start:52:18 end:52:26:
             vpiParent: Port name:i_valueb
+            vpiDecompile: i_valueb
             vpiName: i_valueb
             vpiFullName: wrapper.i_valueb.i_valueb
             vpiActual: Net name:i_valueb
           vpiTypespec RefTypespec start:52:10 end:52:17:
             vpiParent: Port name:i_valueb
+            vpiDecompile: integer
             vpiFullName: wrapper.i_valueb
             vpiActual: IntegerTypespec
       vpiIODecl (4 items):
@@ -1255,11 +1336,13 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:isuba start:49:8 end:49:13:
             vpiParent: IODecl name:isuba
+            vpiDecompile: isuba
             vpiName: isuba
             vpiFullName: wrapper.isuba.isuba
             vpiActual: Interface name:ifc
           vpiTypespec RefTypespec name:ifc start:49:4 end:49:7:
             vpiParent: IODecl name:isuba
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: wrapper.isuba.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -1269,11 +1352,13 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:isubb start:50:8 end:50:13:
             vpiParent: IODecl name:isubb
+            vpiDecompile: isubb
             vpiName: isubb
             vpiFullName: wrapper.isubb.isubb
             vpiActual: Interface name:ifc
           vpiTypespec RefTypespec name:ifc start:50:4 end:50:7:
             vpiParent: IODecl name:isubb
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: wrapper.isubb.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -1284,6 +1369,7 @@ Design name:unnamed:
           vpiExpr: Net name:i_valuea
           vpiTypespec RefTypespec start:51:10 end:51:17:
             vpiParent: IODecl name:i_valuea
+            vpiDecompile: integer
             vpiFullName: wrapper.i_valuea
             vpiActual: IntegerTypespec
         IODecl name:i_valueb start:52:18 end:52:26:
@@ -1293,6 +1379,7 @@ Design name:unnamed:
           vpiExpr: Net name:i_valueb
           vpiTypespec RefTypespec start:52:10 end:52:17:
             vpiParent: IODecl name:i_valueb
+            vpiDecompile: integer
             vpiFullName: wrapper.i_valueb
             vpiActual: IntegerTypespec
       vpiRefInstance (2 items):
@@ -1301,6 +1388,7 @@ Design name:unnamed:
           vpiName: subsuba
           vpiTypespec RefTypespec name:lower start:57:4 end:57:9:
             vpiParent: RefInstance name:subsuba
+            vpiDecompile: lower
             vpiName: lower
             vpiFullName: wrapper.subsuba.lower
             vpiActual: ModuleTypespec name:lower
@@ -1310,11 +1398,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:isub start:57:20 end:57:24:
                 vpiParent: NamedArgument
+                vpiDecompile: isub
                 vpiName: isub
                 vpiFullName: wrapper.subsuba.isub
                 vpiActual: Port name:isub
               vpiHighConn RefObj name:isuba start:57:25 end:57:30:
                 vpiParent: NamedArgument
+                vpiDecompile: isuba
                 vpiName: isuba
                 vpiFullName: wrapper.subsuba.isuba
                 vpiActual: Interface name:ifc
@@ -1323,11 +1413,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:i_value start:57:34 end:57:41:
                 vpiParent: NamedArgument
+                vpiDecompile: i_value
                 vpiName: i_value
                 vpiFullName: wrapper.subsuba.i_value
                 vpiActual: Port name:i_value
               vpiHighConn RefObj name:i_valuea start:57:42 end:57:50:
                 vpiParent: NamedArgument
+                vpiDecompile: i_valuea
                 vpiName: i_valuea
                 vpiFullName: wrapper.subsuba.i_valuea
                 vpiActual: Net name:i_valuea
@@ -1336,6 +1428,7 @@ Design name:unnamed:
           vpiName: subsubb
           vpiTypespec RefTypespec name:lower start:58:4 end:58:9:
             vpiParent: RefInstance name:subsubb
+            vpiDecompile: lower
             vpiName: lower
             vpiFullName: wrapper.subsubb.lower
             vpiActual: ModuleTypespec name:lower
@@ -1345,11 +1438,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:isub start:58:20 end:58:24:
                 vpiParent: NamedArgument
+                vpiDecompile: isub
                 vpiName: isub
                 vpiFullName: wrapper.subsubb.isub
                 vpiActual: Port name:isub
               vpiHighConn RefObj name:isubb start:58:25 end:58:30:
                 vpiParent: NamedArgument
+                vpiDecompile: isubb
                 vpiName: isubb
                 vpiFullName: wrapper.subsubb.isubb
                 vpiActual: Interface name:ifc
@@ -1358,11 +1453,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:i_value start:58:34 end:58:41:
                 vpiParent: NamedArgument
+                vpiDecompile: i_value
                 vpiName: i_value
                 vpiFullName: wrapper.subsubb.i_value
                 vpiActual: Port name:i_value
               vpiHighConn RefObj name:i_valueb start:58:42 end:58:50:
                 vpiParent: NamedArgument
+                vpiDecompile: i_valueb
                 vpiName: i_valueb
                 vpiFullName: wrapper.subsubb.i_valueb
                 vpiActual: Net name:i_valueb
@@ -1384,6 +1481,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:61:8 end:61:13:
         vpiParent: Module name:lower
+        vpiDecompile: work
         vpiName: work
         vpiFullName: lower.work
         vpiActual: Library name:work
@@ -1391,12 +1489,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:i_value start:64:18 end:64:25:
           vpiParent: Module name:lower
+          vpiDecompile: i_value
           vpiName: i_value
           vpiFullName: lower.i_value
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:64:10 end:64:17:
             vpiParent: Net name:i_value
+            vpiDecompile: integer
             vpiFullName: lower.i_value
             vpiActual: IntegerTypespec
       vpiUnit: Unit
@@ -1408,12 +1508,13 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:isub start:63:8 end:63:12:
             vpiParent: Port name:isub
+            vpiDecompile: isub
             vpiName: isub
             vpiFullName: lower.isub.isub
-            vpiGeneric: true
             vpiActual: Interface name:ifc
           vpiTypespec RefTypespec name:ifc start:63:4 end:63:7:
             vpiParent: Port name:isub
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: lower.isub.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -1425,11 +1526,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:i_value start:64:18 end:64:25:
             vpiParent: Port name:i_value
+            vpiDecompile: i_value
             vpiName: i_value
             vpiFullName: lower.i_value.i_value
             vpiActual: Net name:i_value
           vpiTypespec RefTypespec start:64:10 end:64:17:
             vpiParent: Port name:i_value
+            vpiDecompile: integer
             vpiFullName: lower.i_value
             vpiActual: IntegerTypespec
       vpiProcess (1 items):
@@ -1445,24 +1548,28 @@ Design name:unnamed:
                   vpiParent: Begin
                   vpiBlocking: true
                   vpiOpType: assignment (96)
-                  vpiLhs RefObj name:isub.value start:70:7 end:70:17:
+                  vpiLhs RefObj name:value start:70:7 end:70:17:
                     vpiParent: Assignment
-                    vpiName: isub.value
-                    vpiFullName: lower.isub.value
+                    vpiDecompile: isub.value
+                    vpiName: value
+                    vpiFullName: lower.value
                     vpiPathElem (2 items):
                       RefObj name:isub start:70:7 end:70:11:
-                        vpiParent: RefObj name:isub.value
+                        vpiParent: RefObj name:value
+                        vpiDecompile: isub
                         vpiName: isub
                         vpiFullName: lower.isub
                         vpiActual: Interface name:ifc
                       RefObj name:value start:70:12 end:70:17:
-                        vpiParent: RefObj name:isub.value
+                        vpiParent: RefObj name:value
+                        vpiDecompile: value
                         vpiName: value
                         vpiFullName: lower.value
                         vpiActual: Variable name:value
                     vpiActual: Variable name:value
                   vpiRhs RefObj name:i_value start:70:20 end:70:27:
                     vpiParent: Assignment
+                    vpiDecompile: i_value
                     vpiName: i_value
                     vpiFullName: lower.i_value
                     vpiActual: Net name:i_value
@@ -1475,11 +1582,13 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:isub start:63:8 end:63:12:
             vpiParent: IODecl name:isub
+            vpiDecompile: isub
             vpiName: isub
             vpiFullName: lower.isub.isub
             vpiActual: Interface name:ifc
           vpiTypespec RefTypespec name:ifc start:63:4 end:63:7:
             vpiParent: IODecl name:isub
+            vpiDecompile: ifc
             vpiName: ifc
             vpiFullName: lower.isub.ifc
             vpiActual: InterfaceTypespec name:ifc
@@ -1490,6 +1599,7 @@ Design name:unnamed:
           vpiExpr: Net name:i_value
           vpiTypespec RefTypespec start:64:10 end:64:17:
             vpiParent: IODecl name:i_value
+            vpiDecompile: integer
             vpiFullName: lower.i_value
             vpiActual: IntegerTypespec
   vpiTypespec (6 items):

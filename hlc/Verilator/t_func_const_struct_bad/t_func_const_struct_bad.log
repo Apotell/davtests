@@ -469,6 +469,7 @@ Design name:unnamed:
               vpiName: a
               vpiTypespec RefTypespec start:9:7 end:9:23:
                 vpiParent: TypespecMember name:a
+                vpiDecompile: logic [31:0]
                 vpiFullName: t.a
                 vpiActual: LogicTypespec
             TypespecMember name:b start:10:24 end:10:25:
@@ -476,6 +477,7 @@ Design name:unnamed:
               vpiName: b
               vpiTypespec RefTypespec start:10:7 end:10:23:
                 vpiParent: TypespecMember name:b
+                vpiDecompile: logic [31:0]
                 vpiFullName: t.b
                 vpiActual: LogicTypespec
       vpiTypedef (1 items):
@@ -489,63 +491,73 @@ Design name:unnamed:
       vpiParameter (4 items):
         Parameter name:P start:13:24 end:13:25:
           vpiParent: Module name:t
+          vpiDecompile: P
           vpiName: P
           vpiFullName: t.P
           vpiLocalParam: true
           vpiTypespec RefTypespec name:params_t start:13:15 end:13:23:
             vpiParent: Parameter name:P
+            vpiDecompile: params_t
             vpiName: params_t
             vpiFullName: t.P.params_t
             vpiActual: TypedefTypespec name:params_t
           vpiExpr Operation start:13:28 end:13:39:
             vpiParent: Parameter name:P
+            vpiDecompile: "'{a: 5, b: 1}"
             vpiOpType: assign pattern (87)
             vpiOperand (2 items):
               TaggedPattern start:13:30 end:13:33:
                 vpiParent: Operation
                 vpiTag RefObj name:a start:13:30 end:13:31:
                   vpiParent: TaggedPattern
+                  vpiDecompile: a
                   vpiName: a
                   vpiFullName: t.P.a
                   vpiActual: TypespecMember name:a
                 vpiPattern Constant start:13:32 end:13:33:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "5"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "5"
                   vpiValue: 5
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t.P
                     vpiActual: IntTypespec
               TaggedPattern start:13:35 end:13:38:
                 vpiParent: Operation
                 vpiTag RefObj name:b start:13:35 end:13:36:
                   vpiParent: TaggedPattern
+                  vpiDecompile: b
                   vpiName: b
                   vpiFullName: t.P.b
                   vpiActual: TypespecMember name:b
                 vpiPattern Constant start:13:37 end:13:38:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t.P
                     vpiActual: IntTypespec
         Parameter name:P6 start:14:15 end:14:17:
           vpiParent: Module name:t
+          vpiDecompile: P6
           vpiName: P6
           vpiFullName: t.P6
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:P6
+            vpiDecompile: logic
             vpiFullName: t.P6
             vpiActual: LogicTypespec
           vpiExpr FuncCall name:f_add start:14:20 end:14:28:
             vpiParent: Parameter name:P6
+            vpiDecompile: f_add(P)
             vpiName Identifier name:f_add start:14:20 end:14:25:
             vpiTaskFunc: Function name:f_add
             vpiArgument (1 items):
@@ -553,20 +565,24 @@ Design name:unnamed:
                 vpiParent: FuncCall name:f_add
                 vpiHighConn RefObj name:P start:14:26 end:14:27:
                   vpiParent: NamedArgument
+                  vpiDecompile: P
                   vpiName: P
                   vpiFullName: t.P6.P
                   vpiActual: Parameter name:P
         Parameter name:P14 start:15:15 end:15:18:
           vpiParent: Module name:t
+          vpiDecompile: P14
           vpiName: P14
           vpiFullName: t.P14
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:P14
+            vpiDecompile: logic
             vpiFullName: t.P14
             vpiActual: LogicTypespec
           vpiExpr FuncCall name:f_add2 start:15:21 end:15:43:
             vpiParent: Parameter name:P14
+            vpiDecompile: f_add2(2, 3, f_add(P))
             vpiName Identifier name:f_add2 start:15:21 end:15:27:
             vpiTaskFunc: Function name:f_add2
             vpiArgument (3 items):
@@ -574,30 +590,33 @@ Design name:unnamed:
                 vpiParent: FuncCall name:f_add2
                 vpiHighConn Constant start:15:28 end:15:29:
                   vpiParent: NamedArgument
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t.P14
                     vpiActual: IntTypespec
               NamedArgument start:15:31 end:15:32:
                 vpiParent: FuncCall name:f_add2
                 vpiHighConn Constant start:15:31 end:15:32:
                   vpiParent: NamedArgument
+                  vpiDecompile: "3"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "3"
                   vpiValue: 3
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t.P14
                     vpiActual: IntTypespec
               NamedArgument start:15:34 end:15:42:
                 vpiParent: FuncCall name:f_add2
                 vpiHighConn FuncCall name:f_add start:15:34 end:15:42:
                   vpiParent: NamedArgument
+                  vpiDecompile: f_add(P)
                   vpiName Identifier name:f_add start:15:34 end:15:39:
                   vpiTaskFunc: Function name:f_add
                   vpiArgument (1 items):
@@ -605,20 +624,24 @@ Design name:unnamed:
                       vpiParent: FuncCall name:f_add
                       vpiHighConn RefObj name:P start:15:40 end:15:41:
                         vpiParent: NamedArgument
+                        vpiDecompile: P
                         vpiName: P
                         vpiFullName: t.P14.P
                         vpiActual: Parameter name:P
         Parameter name:P24 start:16:15 end:16:18:
           vpiParent: Module name:t
+          vpiDecompile: P24
           vpiName: P24
           vpiFullName: t.P24
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:P24
+            vpiDecompile: logic
             vpiFullName: t.P24
             vpiActual: LogicTypespec
           vpiExpr FuncCall name:f_add2 start:16:21 end:16:36:
             vpiParent: Parameter name:P24
+            vpiDecompile: f_add2(7, 8, 9)
             vpiName Identifier name:f_add2 start:16:21 end:16:27:
             vpiTaskFunc: Function name:f_add2
             vpiArgument (3 items):
@@ -626,36 +649,39 @@ Design name:unnamed:
                 vpiParent: FuncCall name:f_add2
                 vpiHighConn Constant start:16:28 end:16:29:
                   vpiParent: NamedArgument
+                  vpiDecompile: "7"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "7"
                   vpiValue: 7
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t.P24
                     vpiActual: IntTypespec
               NamedArgument start:16:31 end:16:32:
                 vpiParent: FuncCall name:f_add2
                 vpiHighConn Constant start:16:31 end:16:32:
                   vpiParent: NamedArgument
+                  vpiDecompile: "8"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "8"
                   vpiValue: 8
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t.P24
                     vpiActual: IntTypespec
               NamedArgument start:16:34 end:16:35:
                 vpiParent: FuncCall name:f_add2
                 vpiHighConn Constant start:16:34 end:16:35:
                   vpiParent: NamedArgument
+                  vpiDecompile: "9"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "9"
                   vpiValue: 9
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t.P24
                     vpiActual: IntTypespec
       vpiTypespec (5 items):
@@ -666,22 +692,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:9:15 end:9:17:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
               vpiRightRange Constant start:9:20 end:9:21:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
           vpiVector: true
@@ -692,22 +720,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:10:15 end:10:17:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
               vpiRightRange Constant start:10:20 end:10:21:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
           vpiVector: true
@@ -732,6 +762,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -744,23 +775,27 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:params start:24:42 end:24:48:
               vpiParent: Function name:f_add
+              vpiDecompile: params
               vpiName: params
               vpiFullName: t.f_add.params
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec name:params_t start:24:33 end:24:41:
                 vpiParent: Variable name:params
+                vpiDecompile: params_t
                 vpiName: params_t
                 vpiFullName: t.f_add.params.params_t
                 vpiActual: TypedefTypespec name:params_t
             Variable name:f_add start:24:21 end:24:26:
               vpiParent: Function name:f_add
+              vpiDecompile: f_add
               vpiName: f_add
               vpiFullName: t.f_add.f_add
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:24:13 end:24:20:
                 vpiParent: Variable name:f_add
+                vpiDecompile: integer
                 vpiFullName: t.f_add.f_add
                 vpiActual: IntegerTypespec
           vpiTypespec (1 items):
@@ -775,6 +810,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec name:params_t start:24:33 end:24:41:
                 vpiParent: IODecl name:params
+                vpiDecompile: params_t
                 vpiName: params_t
                 vpiFullName: t.f_add.params.params_t
                 vpiActual: TypedefTypespec name:params_t
@@ -788,41 +824,49 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:f_add start:25:7 end:25:12:
                   vpiParent: Assignment
+                  vpiDecompile: f_add
                   vpiName: f_add
                   vpiFullName: t.f_add.f_add
                   vpiActual: Variable name:f_add
                 vpiRhs Operation start:25:15 end:25:32:
                   vpiParent: Assignment
+                  vpiDecompile: params.a + params.b
                   vpiOpType: add (24)
                   vpiOperand (2 items):
-                    RefObj name:params.a start:25:15 end:25:23:
+                    RefObj name:a start:25:15 end:25:23:
                       vpiParent: Operation
-                      vpiName: params.a
-                      vpiFullName: t.f_add.params.a
+                      vpiDecompile: params.a
+                      vpiName: a
+                      vpiFullName: t.f_add.a
                       vpiPathElem (2 items):
                         RefObj name:params start:25:15 end:25:21:
-                          vpiParent: RefObj name:params.a
+                          vpiParent: RefObj name:a
+                          vpiDecompile: params
                           vpiName: params
                           vpiFullName: t.f_add.params
                           vpiActual: Variable name:params
                         RefObj name:a start:25:22 end:25:23:
-                          vpiParent: RefObj name:params.a
+                          vpiParent: RefObj name:a
+                          vpiDecompile: a
                           vpiName: a
                           vpiFullName: t.f_add.a
                           vpiActual: TypespecMember name:a
                       vpiActual: TypespecMember name:a
-                    RefObj name:params.b start:25:24 end:25:32:
+                    RefObj name:b start:25:24 end:25:32:
                       vpiParent: Operation
-                      vpiName: params.b
-                      vpiFullName: t.f_add.params.b
+                      vpiDecompile: params.b
+                      vpiName: b
+                      vpiFullName: t.f_add.b
                       vpiPathElem (2 items):
                         RefObj name:params start:25:24 end:25:30:
-                          vpiParent: RefObj name:params.b
+                          vpiParent: RefObj name:b
+                          vpiDecompile: params
                           vpiName: params
                           vpiFullName: t.f_add.params
                           vpiActual: Variable name:params
                         RefObj name:b start:25:31 end:25:32:
-                          vpiParent: RefObj name:params.b
+                          vpiParent: RefObj name:b
+                          vpiDecompile: b
                           vpiName: b
                           vpiFullName: t.f_add.b
                           vpiActual: TypespecMember name:b
@@ -831,53 +875,60 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:26:11 end:26:22:
                   vpiParent: IfStmt
+                  vpiDecompile: f_add == 15
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     RefObj name:f_add start:26:11 end:26:16:
                       vpiParent: Operation
+                      vpiDecompile: f_add
                       vpiName: f_add
                       vpiFullName: t.f_add.f_add
                       vpiActual: Variable name:f_add
                     Constant start:26:20 end:26:22:
                       vpiParent: Operation
+                      vpiDecompile: "15"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "15"
                       vpiValue: 15
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t.f_add
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$fatal start:27:9 end:27:32:
                   vpiParent: IfStmt
+                  vpiDecompile: "$fatal(2, \"f_add = 15\")"
                   vpiName Identifier name:$fatal start:27:9 end:27:15:
                   vpiArgument (2 items):
                     NamedArgument start:27:16 end:27:17:
                       vpiParent: SysTaskCall name:$fatal
                       vpiHighConn Constant start:27:16 end:27:17:
                         vpiParent: NamedArgument
+                        vpiDecompile: "2"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "2"
                         vpiValue: 2
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t.f_add
                           vpiActual: IntTypespec
                     NamedArgument start:27:19 end:27:31:
                       vpiParent: SysTaskCall name:$fatal
                       vpiHighConn Constant start:27:19 end:27:31:
                         vpiParent: NamedArgument
+                        vpiDecompile: "\"f_add = 15\""
                         vpiConstType: string (6)
                         vpiSize: 80
-                        vpiDecompile: "\"f_add = 15\""
                         vpiValue: f_add = 15
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: string
                           vpiFullName: t.f_add
                           vpiActual: StringTypespec
           vpiReturn RefTypespec start:24:13 end:24:20:
             vpiParent: Function name:f_add
+            vpiDecompile: integer
             vpiFullName: t.f_add
             vpiActual: IntegerTypespec
         Function name:f_add2 start:31:4 end:38:15:
@@ -887,53 +938,63 @@ Design name:unnamed:
           vpiVariable (5 items):
             Variable name:a start:31:41 end:31:42:
               vpiParent: Function name:f_add2
+              vpiDecompile: a
               vpiName: a
               vpiFullName: t.f_add2.a
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:31:34 end:31:40:
                 vpiParent: Variable name:a
+                vpiDecompile: logic [31:0]
                 vpiFullName: t.f_add2.a
                 vpiActual: LogicTypespec
             Variable name:b start:31:57 end:31:58:
               vpiParent: Function name:f_add2
+              vpiDecompile: b
               vpiName: b
               vpiFullName: t.f_add2.b
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:31:50 end:31:56:
                 vpiParent: Variable name:b
+                vpiDecompile: logic [31:0]
                 vpiFullName: t.f_add2.b
                 vpiActual: LogicTypespec
             Variable name:c start:31:73 end:31:74:
               vpiParent: Function name:f_add2
+              vpiDecompile: c
               vpiName: c
               vpiFullName: t.f_add2.c
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:31:66 end:31:72:
                 vpiParent: Variable name:c
+                vpiDecompile: logic [31:0]
                 vpiFullName: t.f_add2.c
                 vpiActual: LogicTypespec
             Variable name:params start:32:16 end:32:22:
               vpiParent: Function name:f_add2
+              vpiDecompile: params
               vpiName: params
               vpiFullName: t.f_add2.params
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec name:params_t start:32:7 end:32:15:
                 vpiParent: Variable name:params
+                vpiDecompile: params_t
                 vpiName: params_t
                 vpiFullName: t.f_add2.params.params_t
                 vpiActual: TypedefTypespec name:params_t
             Variable name:f_add2 start:31:21 end:31:27:
               vpiParent: Function name:f_add2
+              vpiDecompile: f_add2
               vpiName: f_add2
               vpiFullName: t.f_add2.f_add2
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:31:13 end:31:20:
                 vpiParent: Variable name:f_add2
+                vpiDecompile: integer
                 vpiFullName: t.f_add2.f_add2
                 vpiActual: IntegerTypespec
           vpiTypespec (4 items):
@@ -947,22 +1008,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:31:35 end:31:37:
                     vpiParent: Range
+                    vpiDecompile: "31"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "31"
                     vpiValue: 31
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t.f_add2
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:31:38 end:31:39:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t.f_add2
                       vpiActual: IntTypespec
               vpiVector: true
@@ -973,22 +1036,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:31:51 end:31:53:
                     vpiParent: Range
+                    vpiDecompile: "31"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "31"
                     vpiValue: 31
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t.f_add2
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:31:54 end:31:55:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t.f_add2
                       vpiActual: IntTypespec
               vpiVector: true
@@ -999,22 +1064,24 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Constant start:31:67 end:31:69:
                     vpiParent: Range
+                    vpiDecompile: "31"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "31"
                     vpiValue: 31
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t.f_add2
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:31:70 end:31:71:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t.f_add2
                       vpiActual: IntTypespec
               vpiVector: true
@@ -1026,6 +1093,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:31:34 end:31:40:
                 vpiParent: IODecl name:a
+                vpiDecompile: logic [31:0]
                 vpiFullName: t.f_add2.a
                 vpiActual: LogicTypespec
             IODecl name:b start:31:57 end:31:58:
@@ -1034,6 +1102,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:31:50 end:31:56:
                 vpiParent: IODecl name:b
+                vpiDecompile: logic [31:0]
                 vpiFullName: t.f_add2.b
                 vpiActual: LogicTypespec
             IODecl name:c start:31:73 end:31:74:
@@ -1042,6 +1111,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:31:66 end:31:72:
                 vpiParent: IODecl name:c
+                vpiDecompile: logic [31:0]
                 vpiFullName: t.f_add2.c
                 vpiActual: LogicTypespec
           vpiStmt Begin:
@@ -1054,22 +1124,26 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:params start:33:7 end:33:13:
                   vpiParent: Assignment
+                  vpiDecompile: params
                   vpiName: params
                   vpiFullName: t.f_add2.params
                   vpiActual: Variable name:params
                 vpiRhs Operation start:33:16 end:36:19:
                   vpiParent: Assignment
+                  vpiDecompile: "'{a: a, b: b}"
                   vpiOpType: assign pattern (87)
                   vpiOperand (2 items):
                     TaggedPattern start:34:18 end:34:22:
                       vpiParent: Operation
                       vpiTag RefObj name:a start:34:18 end:34:19:
                         vpiParent: TaggedPattern
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: t.f_add2.a
                         vpiActual: TypespecMember name:a
                       vpiPattern RefObj name:a start:34:21 end:34:22:
                         vpiParent: TaggedPattern
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: t.f_add2.a
                         vpiActual: Variable name:a
@@ -1077,11 +1151,13 @@ Design name:unnamed:
                       vpiParent: Operation
                       vpiTag RefObj name:b start:35:18 end:35:19:
                         vpiParent: TaggedPattern
+                        vpiDecompile: b
                         vpiName: b
                         vpiFullName: t.f_add2.b
                         vpiActual: TypespecMember name:b
                       vpiPattern RefObj name:b start:35:21 end:35:22:
                         vpiParent: TaggedPattern
+                        vpiDecompile: b
                         vpiName: b
                         vpiFullName: t.f_add2.b
                         vpiActual: Variable name:b
@@ -1091,15 +1167,18 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:f_add2 start:37:7 end:37:13:
                   vpiParent: Assignment
+                  vpiDecompile: f_add2
                   vpiName: f_add2
                   vpiFullName: t.f_add2.f_add2
                   vpiActual: Variable name:f_add2
                 vpiRhs Operation start:37:16 end:37:31:
                   vpiParent: Assignment
+                  vpiDecompile: f_add(params) + c
                   vpiOpType: add (24)
                   vpiOperand (2 items):
                     FuncCall name:f_add start:37:16 end:37:29:
                       vpiParent: Operation
+                      vpiDecompile: f_add(params)
                       vpiName Identifier name:f_add start:37:16 end:37:21:
                       vpiTaskFunc: Function name:f_add
                       vpiArgument (1 items):
@@ -1107,16 +1186,19 @@ Design name:unnamed:
                           vpiParent: FuncCall name:f_add
                           vpiHighConn RefObj name:params start:37:22 end:37:28:
                             vpiParent: NamedArgument
+                            vpiDecompile: params
                             vpiName: params
                             vpiFullName: t.f_add2.params
                             vpiActual: Variable name:params
                     RefObj name:c start:37:30 end:37:31:
                       vpiParent: Operation
+                      vpiDecompile: c
                       vpiName: c
                       vpiFullName: t.f_add2.c
                       vpiActual: Variable name:c
           vpiReturn RefTypespec start:31:13 end:31:20:
             vpiParent: Function name:f_add2
+            vpiDecompile: integer
             vpiFullName: t.f_add2
             vpiActual: IntegerTypespec
       vpiUnit: Unit
@@ -1129,22 +1211,25 @@ Design name:unnamed:
             vpiStmt (2 items):
               SysTaskCall name:$write start:20:7 end:20:39:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:20:7 end:20:13:
                 vpiArgument (1 items):
                   NamedArgument start:20:14 end:20:38:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:20:14 end:20:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:21:7 end:21:14:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:21:7 end:21:14:
                 vpiIsProperty: true
       vpiSysTaskCall (3 items):

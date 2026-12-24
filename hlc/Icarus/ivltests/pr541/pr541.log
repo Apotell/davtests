@@ -216,22 +216,26 @@ Design name:unnamed:
       vpiVariable (2 items):
         Variable name:rhs start:2:16 end:2:19:
           vpiParent: Module name:example
+          vpiDecompile: rhs
           vpiName: rhs
           vpiFullName: example.rhs
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:5 end:2:15:
             vpiParent: Variable name:rhs
+            vpiDecompile: logic [2:0]
             vpiFullName: example.rhs
             vpiActual: LogicTypespec
         Variable name:ix start:4:16 end:4:18:
           vpiParent: Module name:example
+          vpiDecompile: ix
           vpiName: ix
           vpiFullName: example.ix
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:4:5 end:4:12:
             vpiParent: Variable name:ix
+            vpiDecompile: integer
             vpiFullName: example.ix
             vpiActual: IntegerTypespec
       vpiTypespec (3 items):
@@ -242,22 +246,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:2:11 end:2:12:
                 vpiParent: Range
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: example
                   vpiActual: IntTypespec
               vpiRightRange Constant start:2:13 end:2:14:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: example
                   vpiActual: IntTypespec
           vpiVector: true
@@ -268,22 +274,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:3:11 end:3:12:
                 vpiParent: Range
+                vpiDecompile: "5"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "5"
                 vpiValue: 5
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: example
                   vpiActual: IntTypespec
               vpiRightRange Constant start:3:13 end:3:14:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: example
                   vpiActual: IntTypespec
           vpiVector: true
@@ -300,6 +308,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:15:
         vpiParent: Module name:example
+        vpiDecompile: work
         vpiName: work
         vpiFullName: example.work
         vpiActual: Library name:work
@@ -307,6 +316,7 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:lhs start:3:16 end:3:19:
           vpiParent: Module name:example
+          vpiDecompile: lhs
           vpiName: lhs
           vpiFullName: example.lhs
           vpiConstantSelect: true
@@ -314,14 +324,17 @@ Design name:unnamed:
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:3:10 end:3:15:
             vpiParent: Net name:lhs
+            vpiDecompile: logic [5:0]
             vpiFullName: example.lhs
             vpiActual: LogicTypespec
           vpiValue Operation start:3:22 end:3:27:
             vpiParent: Net name:lhs
+            vpiDecompile: "-rhs"
             vpiOpType: minus (1)
             vpiOperand (1 items):
               RefObj name:rhs start:3:24 end:3:27:
                 vpiParent: Operation
+                vpiDecompile: rhs
                 vpiName: rhs
                 vpiFullName: example.lhs.rhs
                 vpiActual: Variable name:rhs
@@ -335,24 +348,27 @@ Design name:unnamed:
             vpiStmt (2 items):
               SysTaskCall name:$monitor start:6:9 end:6:52:
                 vpiParent: Begin
+                vpiDecompile: "$monitor(\"%b[5:0] = - %b[2:0]\", lhs, rhs)"
                 vpiName Identifier name:$monitor start:6:9 end:6:17:
                 vpiArgument (3 items):
                   NamedArgument start:6:19 end:6:40:
                     vpiParent: SysTaskCall name:$monitor
                     vpiHighConn Constant start:6:19 end:6:40:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"%b[5:0] = - %b[2:0]\""
                       vpiConstType: string (6)
                       vpiSize: 152
-                      vpiDecompile: "\"%b[5:0] = - %b[2:0]\""
                       vpiValue: "%b[5:0] = - %b[2:0]"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: example
                         vpiActual: StringTypespec
                   NamedArgument start:6:42 end:6:45:
                     vpiParent: SysTaskCall name:$monitor
                     vpiHighConn RefObj name:lhs start:6:42 end:6:45:
                       vpiParent: NamedArgument
+                      vpiDecompile: lhs
                       vpiName: lhs
                       vpiFullName: example.lhs
                       vpiActual: Net name:lhs
@@ -360,6 +376,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$monitor
                     vpiHighConn RefObj name:rhs start:6:47 end:6:50:
                       vpiParent: NamedArgument
+                      vpiDecompile: rhs
                       vpiName: rhs
                       vpiFullName: example.rhs
                       vpiActual: Variable name:rhs
@@ -373,17 +390,19 @@ Design name:unnamed:
                     vpiOpType: assignment (96)
                     vpiLhs RefObj name:ix start:7:15 end:7:17:
                       vpiParent: Assignment
+                      vpiDecompile: ix
                       vpiName: ix
                       vpiFullName: example.ix
                       vpiActual: Variable name:ix
                     vpiRhs Constant start:7:20 end:7:21:
                       vpiParent: Assignment
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: example
                         vpiActual: IntTypespec
                 vpiForIncStmt (1 items):
@@ -393,45 +412,52 @@ Design name:unnamed:
                     vpiOpType: assignment (96)
                     vpiLhs RefObj name:ix start:7:32 end:7:34:
                       vpiParent: Assignment
+                      vpiDecompile: ix
                       vpiName: ix
                       vpiFullName: example.ix
                       vpiActual: Variable name:ix
                     vpiRhs Operation start:7:37 end:7:43:
                       vpiParent: Assignment
+                      vpiDecompile: ix + 1
                       vpiOpType: add (24)
                       vpiOperand (2 items):
                         RefObj name:ix start:7:37 end:7:39:
                           vpiParent: Operation
+                          vpiDecompile: ix
                           vpiName: ix
                           vpiFullName: example.ix
                           vpiActual: Variable name:ix
                         Constant start:7:42 end:7:43:
                           vpiParent: Operation
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: example
                             vpiActual: IntTypespec
                 vpiCondition Operation start:7:23 end:7:30:
                   vpiParent: ForStmt
+                  vpiDecompile: ix <= 7
                   vpiOpType: less or equal (21)
                   vpiOperand (2 items):
                     RefObj name:ix start:7:23 end:7:25:
                       vpiParent: Operation
+                      vpiDecompile: ix
                       vpiName: ix
                       vpiFullName: example.ix
                       vpiActual: Variable name:ix
                     Constant start:7:29 end:7:30:
                       vpiParent: Operation
+                      vpiDecompile: "7"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "7"
                       vpiValue: 7
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: example
                         vpiActual: IntTypespec
                 vpiStmt Begin start:7:46 end:10:12:
@@ -444,11 +470,13 @@ Design name:unnamed:
                       vpiOpType: assignment (96)
                       vpiLhs RefObj name:rhs start:8:13 end:8:16:
                         vpiParent: Assignment
+                        vpiDecompile: rhs
                         vpiName: rhs
                         vpiFullName: example.rhs
                         vpiActual: Variable name:rhs
                       vpiRhs RefObj name:ix start:8:19 end:8:21:
                         vpiParent: Assignment
+                        vpiDecompile: ix
                         vpiName: ix
                         vpiFullName: example.ix
                         vpiActual: Variable name:ix
@@ -459,12 +487,13 @@ Design name:unnamed:
                         vpiParent: DelayControl
                       vpiDelay Constant start:9:14 end:9:17:
                         vpiParent: DelayControl
+                        vpiDecompile: "100"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "100"
                         vpiValue: 100
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: example
                           vpiActual: IntTypespec
       vpiSysTaskCall (1 items):

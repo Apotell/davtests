@@ -283,6 +283,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:bug
+        vpiDecompile: work
         vpiName: work
         vpiFullName: bug.work
         vpiActual: Library name:work
@@ -290,46 +291,55 @@ Design name:unnamed:
       vpiNet (5 items):
         Net name:a start:3:6 end:3:7:
           vpiParent: Module name:bug
+          vpiDecompile: a
           vpiName: a
           vpiFullName: bug.a
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:a
+            vpiDecompile: logic
             vpiFullName: bug.a
             vpiActual: LogicTypespec
         Net name:b start:3:9 end:3:10:
           vpiParent: Module name:bug
+          vpiDecompile: b
           vpiName: b
           vpiFullName: bug.b
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:b
+            vpiDecompile: logic
             vpiFullName: bug.b
             vpiActual: LogicTypespec
         Net name:c start:3:12 end:3:13:
           vpiParent: Module name:bug
+          vpiDecompile: c
           vpiName: c
           vpiFullName: bug.c
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:c
+            vpiDecompile: logic
             vpiFullName: bug.c
             vpiActual: LogicTypespec
         Net name:d start:3:15 end:3:16:
           vpiParent: Module name:bug
+          vpiDecompile: d
           vpiName: d
           vpiFullName: bug.d
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:d
+            vpiDecompile: logic
             vpiFullName: bug.d
             vpiActual: LogicTypespec
         Net name:e start:9:6 end:9:7:
           vpiParent: Module name:bug
+          vpiDecompile: e
           vpiName: e
           vpiFullName: bug.e
           vpiConstantSelect: true
@@ -337,37 +347,45 @@ Design name:unnamed:
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:e
+            vpiDecompile: logic
             vpiFullName: bug.e
             vpiActual: LogicTypespec
           vpiValue Operation start:9:10 end:9:24:
             vpiParent: Net name:e
+            vpiDecompile: "{c, d} == {a, b}"
             vpiOpType: equal (14)
             vpiOperand (2 items):
               Operation start:9:10 end:9:15:
                 vpiParent: Operation
+                vpiDecompile: "{c, d}"
                 vpiOpType: concatenation (33)
                 vpiOperand (2 items):
                   RefObj name:c start:9:11 end:9:12:
                     vpiParent: Operation
+                    vpiDecompile: c
                     vpiName: c
                     vpiFullName: bug.e.c
                     vpiActual: Net name:c
                   RefObj name:d start:9:13 end:9:14:
                     vpiParent: Operation
+                    vpiDecompile: d
                     vpiName: d
                     vpiFullName: bug.e.d
                     vpiActual: Net name:d
               Operation start:9:19 end:9:24:
                 vpiParent: Operation
+                vpiDecompile: "{a, b}"
                 vpiOpType: concatenation (33)
                 vpiOperand (2 items):
                   RefObj name:a start:9:20 end:9:21:
                     vpiParent: Operation
+                    vpiDecompile: a
                     vpiName: a
                     vpiFullName: bug.e.a
                     vpiActual: Net name:a
                   RefObj name:b start:9:22 end:9:23:
                     vpiParent: Operation
+                    vpiDecompile: b
                     vpiName: b
                     vpiFullName: bug.e.b
                     vpiActual: Net name:b
@@ -389,66 +407,76 @@ Design name:unnamed:
                   vpiParent: DelayControl
                   vpiCondition Operation start:14:9 end:14:35:
                     vpiParent: IfElse
+                    vpiDecompile: "e == 1'b1 || e == 1'b0"
                     vpiOpType: logical or (27)
                     vpiOperand (2 items):
                       Operation start:14:10 end:14:19:
                         vpiParent: Operation
+                        vpiDecompile: "e == 1'b1"
                         vpiOpType: equal (14)
                         vpiOperand (2 items):
                           RefObj name:e start:14:10 end:14:11:
                             vpiParent: Operation
+                            vpiDecompile: e
                             vpiName: e
                             vpiFullName: bug.e
                             vpiActual: Net name:e
                           Constant start:14:15 end:14:19:
                             vpiParent: Operation
+                            vpiDecompile: "1'b1"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'b1"
                             vpiValue: "1"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic
                               vpiFullName: bug
                               vpiActual: LogicTypespec
                       Operation start:14:25 end:14:34:
                         vpiParent: Operation
+                        vpiDecompile: "e == 1'b0"
                         vpiOpType: equal (14)
                         vpiOperand (2 items):
                           RefObj name:e start:14:25 end:14:26:
                             vpiParent: Operation
+                            vpiDecompile: e
                             vpiName: e
                             vpiFullName: bug.e
                             vpiActual: Net name:e
                           Constant start:14:30 end:14:34:
                             vpiParent: Operation
+                            vpiDecompile: "1'b0"
                             vpiConstType: binary (3)
                             vpiSize: 1
-                            vpiDecompile: "1'b0"
                             vpiValue: "0"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: logic
                               vpiFullName: bug
                               vpiActual: LogicTypespec
                   vpiStmt SysTaskCall name:$display start:15:9 end:15:62:
                     vpiParent: IfElse
+                    vpiDecompile: "$display(\"FAILED -- abcde=%b%b%b%b%b\", a, b, c, d, e)"
                     vpiName Identifier name:$display start:15:9 end:15:17:
                     vpiArgument (6 items):
                       NamedArgument start:15:18 end:15:46:
                         vpiParent: SysTaskCall name:$display
                         vpiHighConn Constant start:15:18 end:15:46:
                           vpiParent: NamedArgument
+                          vpiDecompile: "\"FAILED -- abcde=%b%b%b%b%b\""
                           vpiConstType: string (6)
                           vpiSize: 208
-                          vpiDecompile: "\"FAILED -- abcde=%b%b%b%b%b\""
                           vpiValue: FAILED -- abcde=%b%b%b%b%b
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: bug
                             vpiActual: StringTypespec
                       NamedArgument start:15:48 end:15:49:
                         vpiParent: SysTaskCall name:$display
                         vpiHighConn RefObj name:a start:15:48 end:15:49:
                           vpiParent: NamedArgument
+                          vpiDecompile: a
                           vpiName: a
                           vpiFullName: bug.a
                           vpiActual: Net name:a
@@ -456,6 +484,7 @@ Design name:unnamed:
                         vpiParent: SysTaskCall name:$display
                         vpiHighConn RefObj name:b start:15:51 end:15:52:
                           vpiParent: NamedArgument
+                          vpiDecompile: b
                           vpiName: b
                           vpiFullName: bug.b
                           vpiActual: Net name:b
@@ -463,6 +492,7 @@ Design name:unnamed:
                         vpiParent: SysTaskCall name:$display
                         vpiHighConn RefObj name:c start:15:54 end:15:55:
                           vpiParent: NamedArgument
+                          vpiDecompile: c
                           vpiName: c
                           vpiFullName: bug.c
                           vpiActual: Net name:c
@@ -470,6 +500,7 @@ Design name:unnamed:
                         vpiParent: SysTaskCall name:$display
                         vpiHighConn RefObj name:d start:15:57 end:15:58:
                           vpiParent: NamedArgument
+                          vpiDecompile: d
                           vpiName: d
                           vpiFullName: bug.d
                           vpiActual: Net name:d
@@ -477,37 +508,42 @@ Design name:unnamed:
                         vpiParent: SysTaskCall name:$display
                         vpiHighConn RefObj name:e start:15:60 end:15:61:
                           vpiParent: NamedArgument
+                          vpiDecompile: e
                           vpiName: e
                           vpiFullName: bug.e
                           vpiActual: Net name:e
                   vpiElseStmt SysTaskCall name:$display start:17:9 end:17:27:
                     vpiParent: IfElse
+                    vpiDecompile: "$display(\"PASSED\")"
                     vpiName Identifier name:$display start:17:9 end:17:17:
                     vpiArgument (1 items):
                       NamedArgument start:17:18 end:17:26:
                         vpiParent: SysTaskCall name:$display
                         vpiHighConn Constant start:17:18 end:17:26:
                           vpiParent: NamedArgument
+                          vpiDecompile: "\"PASSED\""
                           vpiConstType: string (6)
                           vpiSize: 48
-                          vpiDecompile: "\"PASSED\""
                           vpiValue: PASSED
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: bug
                             vpiActual: StringTypespec
                 vpiDelay Constant start:13:6 end:13:7:
                   vpiParent: DelayControl
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: bug
                     vpiActual: IntTypespec
               SysTaskCall name:$finish start:18:5 end:18:12:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:18:5 end:18:12:
                 vpiIsProperty: true
       vpiContAssign (4 items):
@@ -517,17 +553,19 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:c start:4:8 end:4:9:
             vpiParent: ContAssign
+            vpiDecompile: c
             vpiName: c
             vpiFullName: bug.c
             vpiActual: Net name:c
           vpiRhs Constant start:4:12 end:4:16:
             vpiParent: ContAssign
+            vpiDecompile: "1'bx"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'bx"
             vpiValue: x
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: bug
               vpiActual: LogicTypespec
         ContAssign start:5:8 end:5:16:
@@ -536,17 +574,19 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:a start:5:8 end:5:9:
             vpiParent: ContAssign
+            vpiDecompile: a
             vpiName: a
             vpiFullName: bug.a
             vpiActual: Net name:a
           vpiRhs Constant start:5:12 end:5:16:
             vpiParent: ContAssign
+            vpiDecompile: "1'b1"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b1"
             vpiValue: "1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: bug
               vpiActual: LogicTypespec
         ContAssign start:6:8 end:6:16:
@@ -555,17 +595,19 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:b start:6:8 end:6:9:
             vpiParent: ContAssign
+            vpiDecompile: b
             vpiName: b
             vpiFullName: bug.b
             vpiActual: Net name:b
           vpiRhs Constant start:6:12 end:6:16:
             vpiParent: ContAssign
+            vpiDecompile: "1'b0"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b0"
             vpiValue: "0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: bug
               vpiActual: LogicTypespec
         ContAssign start:7:8 end:7:16:
@@ -574,17 +616,19 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:d start:7:8 end:7:9:
             vpiParent: ContAssign
+            vpiDecompile: d
             vpiName: d
             vpiFullName: bug.d
             vpiActual: Net name:d
           vpiRhs Constant start:7:12 end:7:16:
             vpiParent: ContAssign
+            vpiDecompile: "1'bx"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'bx"
             vpiValue: x
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: bug
               vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):

@@ -207,22 +207,25 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:clk start:50:8 end:50:11:
           vpiParent: Module name:main
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: main.clk
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Constant start:50:14 end:50:15:
             vpiParent: Variable name:clk
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: main.clk
               vpiActual: IntTypespec
           vpiTypespec RefTypespec start:50:4 end:50:7:
             vpiParent: Variable name:clk
+            vpiDecompile: logic
             vpiFullName: main.clk
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -239,6 +242,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:48:8 end:48:12:
         vpiParent: Module name:main
+        vpiDecompile: work
         vpiName: work
         vpiFullName: main.work
         vpiActual: Library name:work
@@ -256,26 +260,30 @@ Design name:unnamed:
               vpiOpType: assignment (96)
               vpiLhs RefObj name:clk start:51:14 end:51:17:
                 vpiParent: Assignment
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: main.clk
                 vpiActual: Variable name:clk
               vpiRhs Operation start:51:20 end:51:24:
                 vpiParent: Assignment
+                vpiDecompile: "~clk"
                 vpiOpType: bitwise negation (4)
                 vpiOperand (1 items):
                   RefObj name:clk start:51:21 end:51:24:
                     vpiParent: Operation
+                    vpiDecompile: clk
                     vpiName: clk
                     vpiFullName: main.clk
                     vpiActual: Variable name:clk
             vpiDelay Constant start:51:12 end:51:13:
               vpiParent: DelayControl
+              vpiDecompile: "5"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "5"
               vpiValue: 5
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: main
                 vpiActual: IntTypespec
           vpiAlwaysType: always (1)
@@ -288,22 +296,25 @@ Design name:unnamed:
               vpiParent: DelayControl
               vpiCondition Constant start:54:15 end:54:16:
                 vpiParent: Repeat
+                vpiDecompile: "5"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "5"
                 vpiValue: 5
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: main
                   vpiActual: IntTypespec
               vpiStmt EventControl start:54:18 end:62:10:
                 vpiParent: Repeat
                 vpiCondition Operation start:54:20 end:54:31:
                   vpiParent: EventControl
+                  vpiDecompile: posedge clk
                   vpiOpType: posedge (39)
                   vpiOperand (1 items):
                     RefObj name:clk start:54:28 end:54:31:
                       vpiParent: Operation
+                      vpiDecompile: clk
                       vpiName: clk
                       vpiFullName: main.clk
                       vpiActual: Variable name:clk
@@ -315,19 +326,22 @@ Design name:unnamed:
                       vpiParent: Begin
                       vpiCondition Operation start:55:7 end:55:19:
                         vpiParent: IfStmt
+                        vpiDecompile: "$time() !== 10"
                         vpiOpType: case neq (17)
                         vpiOperand (2 items):
                           SysFuncCall name:$time start:55:7 end:55:12:
                             vpiParent: Operation
+                            vpiDecompile: "$time()"
                             vpiName Identifier name:$time start:55:7 end:55:12:
                           Constant start:55:17 end:55:19:
                             vpiParent: Operation
+                            vpiDecompile: "10"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "10"
                             vpiValue: 10
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: main
                               vpiActual: IntTypespec
                       vpiStmt Begin start:55:21 end:58:6:
@@ -336,57 +350,65 @@ Design name:unnamed:
                         vpiStmt (2 items):
                           SysTaskCall name:$display start:56:6 end:56:45:
                             vpiParent: Begin
+                            vpiDecompile: "$display(\"FAILED -- $time = %t\", $time())"
                             vpiName Identifier name:$display start:56:6 end:56:14:
                             vpiArgument (2 items):
                               NamedArgument start:56:15 end:56:37:
                                 vpiParent: SysTaskCall name:$display
                                 vpiHighConn Constant start:56:15 end:56:37:
                                   vpiParent: NamedArgument
+                                  vpiDecompile: "\"FAILED -- $time = %t\""
                                   vpiConstType: string (6)
                                   vpiSize: 160
-                                  vpiDecompile: "\"FAILED -- $time = %t\""
                                   vpiValue: FAILED -- $time = %t
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
+                                    vpiDecompile: string
                                     vpiFullName: main
                                     vpiActual: StringTypespec
                               NamedArgument start:56:39 end:56:44:
                                 vpiParent: SysTaskCall name:$display
                                 vpiHighConn SysFuncCall name:$time start:56:39 end:56:44:
                                   vpiParent: NamedArgument
+                                  vpiDecompile: "$time()"
                                   vpiName Identifier name:$time start:56:39 end:56:44:
                           SysTaskCall name:$finish start:57:6 end:57:13:
                             vpiParent: Begin
+                            vpiDecompile: "$finish"
                             vpiName Identifier name:$finish start:57:6 end:57:13:
                             vpiIsProperty: true
                     SysTaskCall name:$display start:60:3 end:60:21:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"PASSED\")"
                       vpiName Identifier name:$display start:60:3 end:60:11:
                       vpiArgument (1 items):
                         NamedArgument start:60:12 end:60:20:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:60:12 end:60:20:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"PASSED\""
                             vpiConstType: string (6)
                             vpiSize: 48
-                            vpiDecompile: "\"PASSED\""
                             vpiValue: PASSED
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                     SysTaskCall name:$finish start:61:3 end:61:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:61:3 end:61:10:
                       vpiIsProperty: true
             vpiDelay Constant start:53:13 end:53:14:
               vpiParent: DelayControl
+              vpiDecompile: "1"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "1"
               vpiValue: 1
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: main
                 vpiActual: IntTypespec
       vpiSysTaskCall (6 items):

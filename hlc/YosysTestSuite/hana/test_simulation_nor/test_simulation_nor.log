@@ -377,22 +377,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:3:23 end:3:24:
                 vpiParent: Range
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: f1_test
                   vpiActual: IntTypespec
               vpiRightRange Constant start:3:25 end:3:26:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: f1_test
                   vpiActual: IntTypespec
           vpiVector: true
@@ -409,6 +411,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:3:8 end:3:15:
         vpiParent: Module name:f1_test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: f1_test.work
         vpiActual: Library name:work
@@ -416,22 +419,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:in start:3:28 end:3:30:
           vpiParent: Module name:f1_test
+          vpiDecompile: in
           vpiName: in
           vpiFullName: f1_test.in
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:3:22 end:3:27:
             vpiParent: Net name:in
+            vpiDecompile: logic [1:0]
             vpiFullName: f1_test.in
             vpiActual: LogicTypespec
         Net name:out start:3:39 end:3:42:
           vpiParent: Module name:f1_test
+          vpiDecompile: out
           vpiName: out
           vpiFullName: f1_test.out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:out
+            vpiDecompile: logic
             vpiFullName: f1_test.out
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -443,11 +450,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:in start:3:28 end:3:30:
             vpiParent: Port name:in
+            vpiDecompile: in
             vpiName: in
             vpiFullName: f1_test.in.in
             vpiActual: Net name:in
           vpiTypespec RefTypespec start:3:22 end:3:27:
             vpiParent: Port name:in
+            vpiDecompile: logic [1:0]
             vpiFullName: f1_test.in
             vpiActual: LogicTypespec
         Port name:out start:3:39 end:3:42:
@@ -458,11 +467,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:out start:3:39 end:3:42:
             vpiParent: Port name:out
+            vpiDecompile: out
             vpiName: out
             vpiFullName: f1_test.out.out
             vpiActual: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: Port name:out
+            vpiDecompile: logic
             vpiFullName: f1_test.out
             vpiActual: LogicTypespec
       vpiContAssign (1 items):
@@ -472,56 +483,65 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:out start:4:8 end:4:11:
             vpiParent: ContAssign
+            vpiDecompile: out
             vpiName: out
             vpiFullName: f1_test.out
             vpiActual: Net name:out
           vpiRhs Operation start:4:14 end:4:30:
             vpiParent: ContAssign
+            vpiDecompile: "~(in[0] | in[1])"
             vpiOpType: bitwise negation (4)
             vpiOperand (1 items):
               Operation start:4:16 end:4:29:
                 vpiParent: Operation
+                vpiDecompile: in[0] | in[1]
                 vpiOpType: bitwise or (29)
                 vpiOperand (2 items):
-                  BitSelect name:in[0] start:4:16 end:4:21:
+                  BitSelect name:in start:4:16 end:4:21:
                     vpiParent: Operation
-                    vpiName: in[0]
-                    vpiFullName: f1_test.in[0]
+                    vpiDecompile: in[0]
+                    vpiName: in
+                    vpiFullName: f1_test.in
                     vpiConstantSelect: true
                     vpiPrefix RefObj name:in start:4:16 end:4:18:
-                      vpiParent: BitSelect name:in[0]
+                      vpiParent: BitSelect name:in
+                      vpiDecompile: in
                       vpiName: in
                       vpiFullName: f1_test.in
                       vpiActual: Net name:in
                     vpiIndex Constant start:4:19 end:4:20:
-                      vpiParent: BitSelect name:in[0]
+                      vpiParent: BitSelect name:in
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: f1_test.in[0]
+                        vpiDecompile: int
+                        vpiFullName: f1_test.in
                         vpiActual: IntTypespec
-                  BitSelect name:in[1] start:4:24 end:4:29:
+                  BitSelect name:in start:4:24 end:4:29:
                     vpiParent: Operation
-                    vpiName: in[1]
-                    vpiFullName: f1_test.in[1]
+                    vpiDecompile: in[1]
+                    vpiName: in
+                    vpiFullName: f1_test.in
                     vpiConstantSelect: true
                     vpiPrefix RefObj name:in start:4:24 end:4:26:
-                      vpiParent: BitSelect name:in[1]
+                      vpiParent: BitSelect name:in
+                      vpiDecompile: in
                       vpiName: in
                       vpiFullName: f1_test.in
                       vpiActual: Net name:in
                     vpiIndex Constant start:4:27 end:4:28:
-                      vpiParent: BitSelect name:in[1]
+                      vpiParent: BitSelect name:in
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: f1_test.in[1]
+                        vpiDecompile: int
+                        vpiFullName: f1_test.in
                         vpiActual: IntTypespec
       vpiIODecl (2 items):
         IODecl name:in start:3:28 end:3:30:
@@ -531,6 +551,7 @@ Design name:unnamed:
           vpiExpr: Net name:in
           vpiTypespec RefTypespec start:3:22 end:3:27:
             vpiParent: IODecl name:in
+            vpiDecompile: logic [1:0]
             vpiFullName: f1_test.in
             vpiActual: LogicTypespec
         IODecl name:out start:3:39 end:3:42:
@@ -540,6 +561,7 @@ Design name:unnamed:
           vpiExpr: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:out
+            vpiDecompile: logic
             vpiFullName: f1_test.out
             vpiActual: LogicTypespec
     Module name:f2_test file:$Source01/test_simulation_nor.v start:8:1 end:10:10:
@@ -554,22 +576,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:8:23 end:8:24:
                 vpiParent: Range
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: f2_test
                   vpiActual: IntTypespec
               vpiRightRange Constant start:8:25 end:8:26:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: f2_test
                   vpiActual: IntTypespec
           vpiVector: true
@@ -586,6 +610,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:8:8 end:8:15:
         vpiParent: Module name:f2_test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: f2_test.work
         vpiActual: Library name:work
@@ -593,22 +618,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:in start:8:28 end:8:30:
           vpiParent: Module name:f2_test
+          vpiDecompile: in
           vpiName: in
           vpiFullName: f2_test.in
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:8:22 end:8:27:
             vpiParent: Net name:in
+            vpiDecompile: logic [2:0]
             vpiFullName: f2_test.in
             vpiActual: LogicTypespec
         Net name:out start:8:39 end:8:42:
           vpiParent: Module name:f2_test
+          vpiDecompile: out
           vpiName: out
           vpiFullName: f2_test.out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:out
+            vpiDecompile: logic
             vpiFullName: f2_test.out
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -620,11 +649,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:in start:8:28 end:8:30:
             vpiParent: Port name:in
+            vpiDecompile: in
             vpiName: in
             vpiFullName: f2_test.in.in
             vpiActual: Net name:in
           vpiTypespec RefTypespec start:8:22 end:8:27:
             vpiParent: Port name:in
+            vpiDecompile: logic [2:0]
             vpiFullName: f2_test.in
             vpiActual: LogicTypespec
         Port name:out start:8:39 end:8:42:
@@ -635,11 +666,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:out start:8:39 end:8:42:
             vpiParent: Port name:out
+            vpiDecompile: out
             vpiName: out
             vpiFullName: f2_test.out.out
             vpiActual: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: Port name:out
+            vpiDecompile: logic
             vpiFullName: f2_test.out
             vpiActual: LogicTypespec
       vpiContAssign (1 items):
@@ -649,80 +682,93 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:out start:9:8 end:9:11:
             vpiParent: ContAssign
+            vpiDecompile: out
             vpiName: out
             vpiFullName: f2_test.out
             vpiActual: Net name:out
           vpiRhs Operation start:9:14 end:9:38:
             vpiParent: ContAssign
+            vpiDecompile: "~(in[0] | in[1] | in[2])"
             vpiOpType: bitwise negation (4)
             vpiOperand (1 items):
               Operation start:9:16 end:9:37:
                 vpiParent: Operation
+                vpiDecompile: in[0] | in[1] | in[2]
                 vpiOpType: bitwise or (29)
                 vpiOperand (2 items):
                   Operation start:9:16 end:9:29:
                     vpiParent: Operation
+                    vpiDecompile: in[0] | in[1]
                     vpiOpType: bitwise or (29)
                     vpiOperand (2 items):
-                      BitSelect name:in[0] start:9:16 end:9:21:
+                      BitSelect name:in start:9:16 end:9:21:
                         vpiParent: Operation
-                        vpiName: in[0]
-                        vpiFullName: f2_test.in[0]
+                        vpiDecompile: in[0]
+                        vpiName: in
+                        vpiFullName: f2_test.in
                         vpiConstantSelect: true
                         vpiPrefix RefObj name:in start:9:16 end:9:18:
-                          vpiParent: BitSelect name:in[0]
+                          vpiParent: BitSelect name:in
+                          vpiDecompile: in
                           vpiName: in
                           vpiFullName: f2_test.in
                           vpiActual: Net name:in
                         vpiIndex Constant start:9:19 end:9:20:
-                          vpiParent: BitSelect name:in[0]
+                          vpiParent: BitSelect name:in
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: f2_test.in[0]
+                            vpiDecompile: int
+                            vpiFullName: f2_test.in
                             vpiActual: IntTypespec
-                      BitSelect name:in[1] start:9:24 end:9:29:
+                      BitSelect name:in start:9:24 end:9:29:
                         vpiParent: Operation
-                        vpiName: in[1]
-                        vpiFullName: f2_test.in[1]
+                        vpiDecompile: in[1]
+                        vpiName: in
+                        vpiFullName: f2_test.in
                         vpiConstantSelect: true
                         vpiPrefix RefObj name:in start:9:24 end:9:26:
-                          vpiParent: BitSelect name:in[1]
+                          vpiParent: BitSelect name:in
+                          vpiDecompile: in
                           vpiName: in
                           vpiFullName: f2_test.in
                           vpiActual: Net name:in
                         vpiIndex Constant start:9:27 end:9:28:
-                          vpiParent: BitSelect name:in[1]
+                          vpiParent: BitSelect name:in
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: f2_test.in[1]
+                            vpiDecompile: int
+                            vpiFullName: f2_test.in
                             vpiActual: IntTypespec
-                  BitSelect name:in[2] start:9:32 end:9:37:
+                  BitSelect name:in start:9:32 end:9:37:
                     vpiParent: Operation
-                    vpiName: in[2]
-                    vpiFullName: f2_test.in[2]
+                    vpiDecompile: in[2]
+                    vpiName: in
+                    vpiFullName: f2_test.in
                     vpiConstantSelect: true
                     vpiPrefix RefObj name:in start:9:32 end:9:34:
-                      vpiParent: BitSelect name:in[2]
+                      vpiParent: BitSelect name:in
+                      vpiDecompile: in
                       vpiName: in
                       vpiFullName: f2_test.in
                       vpiActual: Net name:in
                     vpiIndex Constant start:9:35 end:9:36:
-                      vpiParent: BitSelect name:in[2]
+                      vpiParent: BitSelect name:in
+                      vpiDecompile: "2"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "2"
                       vpiValue: 2
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: f2_test.in[2]
+                        vpiDecompile: int
+                        vpiFullName: f2_test.in
                         vpiActual: IntTypespec
       vpiIODecl (2 items):
         IODecl name:in start:8:28 end:8:30:
@@ -732,6 +778,7 @@ Design name:unnamed:
           vpiExpr: Net name:in
           vpiTypespec RefTypespec start:8:22 end:8:27:
             vpiParent: IODecl name:in
+            vpiDecompile: logic [2:0]
             vpiFullName: f2_test.in
             vpiActual: LogicTypespec
         IODecl name:out start:8:39 end:8:42:
@@ -741,6 +788,7 @@ Design name:unnamed:
           vpiExpr: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:out
+            vpiDecompile: logic
             vpiFullName: f2_test.out
             vpiActual: LogicTypespec
     Module name:f3_test file:$Source01/test_simulation_nor.v start:13:1 end:15:10:
@@ -755,22 +803,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:13:23 end:13:24:
                 vpiParent: Range
+                vpiDecompile: "3"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "3"
                 vpiValue: 3
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: f3_test
                   vpiActual: IntTypespec
               vpiRightRange Constant start:13:25 end:13:26:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: f3_test
                   vpiActual: IntTypespec
           vpiVector: true
@@ -787,6 +837,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:13:8 end:13:15:
         vpiParent: Module name:f3_test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: f3_test.work
         vpiActual: Library name:work
@@ -794,22 +845,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:in start:13:28 end:13:30:
           vpiParent: Module name:f3_test
+          vpiDecompile: in
           vpiName: in
           vpiFullName: f3_test.in
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:13:22 end:13:27:
             vpiParent: Net name:in
+            vpiDecompile: logic [3:0]
             vpiFullName: f3_test.in
             vpiActual: LogicTypespec
         Net name:out start:13:39 end:13:42:
           vpiParent: Module name:f3_test
+          vpiDecompile: out
           vpiName: out
           vpiFullName: f3_test.out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:out
+            vpiDecompile: logic
             vpiFullName: f3_test.out
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -821,11 +876,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:in start:13:28 end:13:30:
             vpiParent: Port name:in
+            vpiDecompile: in
             vpiName: in
             vpiFullName: f3_test.in.in
             vpiActual: Net name:in
           vpiTypespec RefTypespec start:13:22 end:13:27:
             vpiParent: Port name:in
+            vpiDecompile: logic [3:0]
             vpiFullName: f3_test.in
             vpiActual: LogicTypespec
         Port name:out start:13:39 end:13:42:
@@ -836,11 +893,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:out start:13:39 end:13:42:
             vpiParent: Port name:out
+            vpiDecompile: out
             vpiName: out
             vpiFullName: f3_test.out.out
             vpiActual: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: Port name:out
+            vpiDecompile: logic
             vpiFullName: f3_test.out
             vpiActual: LogicTypespec
       vpiContAssign (1 items):
@@ -850,104 +909,121 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:out start:14:8 end:14:11:
             vpiParent: ContAssign
+            vpiDecompile: out
             vpiName: out
             vpiFullName: f3_test.out
             vpiActual: Net name:out
           vpiRhs Operation start:14:14 end:14:46:
             vpiParent: ContAssign
+            vpiDecompile: "~(in[0] | in[1] | in[2] | in[3])"
             vpiOpType: bitwise negation (4)
             vpiOperand (1 items):
               Operation start:14:16 end:14:45:
                 vpiParent: Operation
+                vpiDecompile: in[0] | in[1] | in[2] | in[3]
                 vpiOpType: bitwise or (29)
                 vpiOperand (2 items):
                   Operation start:14:16 end:14:37:
                     vpiParent: Operation
+                    vpiDecompile: in[0] | in[1] | in[2]
                     vpiOpType: bitwise or (29)
                     vpiOperand (2 items):
                       Operation start:14:16 end:14:29:
                         vpiParent: Operation
+                        vpiDecompile: in[0] | in[1]
                         vpiOpType: bitwise or (29)
                         vpiOperand (2 items):
-                          BitSelect name:in[0] start:14:16 end:14:21:
+                          BitSelect name:in start:14:16 end:14:21:
                             vpiParent: Operation
-                            vpiName: in[0]
-                            vpiFullName: f3_test.in[0]
+                            vpiDecompile: in[0]
+                            vpiName: in
+                            vpiFullName: f3_test.in
                             vpiConstantSelect: true
                             vpiPrefix RefObj name:in start:14:16 end:14:18:
-                              vpiParent: BitSelect name:in[0]
+                              vpiParent: BitSelect name:in
+                              vpiDecompile: in
                               vpiName: in
                               vpiFullName: f3_test.in
                               vpiActual: Net name:in
                             vpiIndex Constant start:14:19 end:14:20:
-                              vpiParent: BitSelect name:in[0]
+                              vpiParent: BitSelect name:in
+                              vpiDecompile: "0"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "0"
                               vpiValue: 0
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: f3_test.in[0]
+                                vpiDecompile: int
+                                vpiFullName: f3_test.in
                                 vpiActual: IntTypespec
-                          BitSelect name:in[1] start:14:24 end:14:29:
+                          BitSelect name:in start:14:24 end:14:29:
                             vpiParent: Operation
-                            vpiName: in[1]
-                            vpiFullName: f3_test.in[1]
+                            vpiDecompile: in[1]
+                            vpiName: in
+                            vpiFullName: f3_test.in
                             vpiConstantSelect: true
                             vpiPrefix RefObj name:in start:14:24 end:14:26:
-                              vpiParent: BitSelect name:in[1]
+                              vpiParent: BitSelect name:in
+                              vpiDecompile: in
                               vpiName: in
                               vpiFullName: f3_test.in
                               vpiActual: Net name:in
                             vpiIndex Constant start:14:27 end:14:28:
-                              vpiParent: BitSelect name:in[1]
+                              vpiParent: BitSelect name:in
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: f3_test.in[1]
+                                vpiDecompile: int
+                                vpiFullName: f3_test.in
                                 vpiActual: IntTypespec
-                      BitSelect name:in[2] start:14:32 end:14:37:
+                      BitSelect name:in start:14:32 end:14:37:
                         vpiParent: Operation
-                        vpiName: in[2]
-                        vpiFullName: f3_test.in[2]
+                        vpiDecompile: in[2]
+                        vpiName: in
+                        vpiFullName: f3_test.in
                         vpiConstantSelect: true
                         vpiPrefix RefObj name:in start:14:32 end:14:34:
-                          vpiParent: BitSelect name:in[2]
+                          vpiParent: BitSelect name:in
+                          vpiDecompile: in
                           vpiName: in
                           vpiFullName: f3_test.in
                           vpiActual: Net name:in
                         vpiIndex Constant start:14:35 end:14:36:
-                          vpiParent: BitSelect name:in[2]
+                          vpiParent: BitSelect name:in
+                          vpiDecompile: "2"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "2"
                           vpiValue: 2
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: f3_test.in[2]
+                            vpiDecompile: int
+                            vpiFullName: f3_test.in
                             vpiActual: IntTypespec
-                  BitSelect name:in[3] start:14:40 end:14:45:
+                  BitSelect name:in start:14:40 end:14:45:
                     vpiParent: Operation
-                    vpiName: in[3]
-                    vpiFullName: f3_test.in[3]
+                    vpiDecompile: in[3]
+                    vpiName: in
+                    vpiFullName: f3_test.in
                     vpiConstantSelect: true
                     vpiPrefix RefObj name:in start:14:40 end:14:42:
-                      vpiParent: BitSelect name:in[3]
+                      vpiParent: BitSelect name:in
+                      vpiDecompile: in
                       vpiName: in
                       vpiFullName: f3_test.in
                       vpiActual: Net name:in
                     vpiIndex Constant start:14:43 end:14:44:
-                      vpiParent: BitSelect name:in[3]
+                      vpiParent: BitSelect name:in
+                      vpiDecompile: "3"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "3"
                       vpiValue: 3
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: f3_test.in[3]
+                        vpiDecompile: int
+                        vpiFullName: f3_test.in
                         vpiActual: IntTypespec
       vpiIODecl (2 items):
         IODecl name:in start:13:28 end:13:30:
@@ -957,6 +1033,7 @@ Design name:unnamed:
           vpiExpr: Net name:in
           vpiTypespec RefTypespec start:13:22 end:13:27:
             vpiParent: IODecl name:in
+            vpiDecompile: logic [3:0]
             vpiFullName: f3_test.in
             vpiActual: LogicTypespec
         IODecl name:out start:13:39 end:13:42:
@@ -966,6 +1043,7 @@ Design name:unnamed:
           vpiExpr: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:out
+            vpiDecompile: logic
             vpiFullName: f3_test.out
             vpiActual: LogicTypespec
     Module name:f4_test file:$Source01/test_simulation_nor.v start:18:1 end:20:10:
@@ -980,22 +1058,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:18:23 end:18:24:
                 vpiParent: Range
+                vpiDecompile: "3"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "3"
                 vpiValue: 3
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: f4_test
                   vpiActual: IntTypespec
               vpiRightRange Constant start:18:25 end:18:26:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: f4_test
                   vpiActual: IntTypespec
           vpiVector: true
@@ -1012,6 +1092,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:18:8 end:18:15:
         vpiParent: Module name:f4_test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: f4_test.work
         vpiActual: Library name:work
@@ -1019,22 +1100,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:in start:18:28 end:18:30:
           vpiParent: Module name:f4_test
+          vpiDecompile: in
           vpiName: in
           vpiFullName: f4_test.in
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:18:22 end:18:27:
             vpiParent: Net name:in
+            vpiDecompile: logic [3:0]
             vpiFullName: f4_test.in
             vpiActual: LogicTypespec
         Net name:out start:18:39 end:18:42:
           vpiParent: Module name:f4_test
+          vpiDecompile: out
           vpiName: out
           vpiFullName: f4_test.out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:out
+            vpiDecompile: logic
             vpiFullName: f4_test.out
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1046,11 +1131,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:in start:18:28 end:18:30:
             vpiParent: Port name:in
+            vpiDecompile: in
             vpiName: in
             vpiFullName: f4_test.in.in
             vpiActual: Net name:in
           vpiTypespec RefTypespec start:18:22 end:18:27:
             vpiParent: Port name:in
+            vpiDecompile: logic [3:0]
             vpiFullName: f4_test.in
             vpiActual: LogicTypespec
         Port name:out start:18:39 end:18:42:
@@ -1061,11 +1148,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:out start:18:39 end:18:42:
             vpiParent: Port name:out
+            vpiDecompile: out
             vpiName: out
             vpiFullName: f4_test.out.out
             vpiActual: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: Port name:out
+            vpiDecompile: logic
             vpiFullName: f4_test.out
             vpiActual: LogicTypespec
       vpiPrimitive (1 items):
@@ -1083,6 +1172,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiExpr RefObj name:out start:19:11 end:19:14:
                 vpiParent: PrimTerm
+                vpiDecompile: out
                 vpiName: out
                 vpiFullName: f4_test.mynor.out
                 vpiActual: Net name:out
@@ -1090,97 +1180,109 @@ Design name:unnamed:
               vpiParent: Gate name:mynor
               vpiDirection: input (1)
               vpiTermIndex: 1
-              vpiExpr BitSelect name:in[0] start:19:16 end:19:21:
+              vpiExpr BitSelect name:in start:19:16 end:19:21:
                 vpiParent: PrimTerm
-                vpiName: in[0]
-                vpiFullName: f4_test.mynor.in[0]
+                vpiDecompile: in[0]
+                vpiName: in
+                vpiFullName: f4_test.mynor.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:19:16 end:19:18:
-                  vpiParent: BitSelect name:in[0]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: f4_test.mynor.in
                   vpiActual: Net name:in
                 vpiIndex Constant start:19:19 end:19:20:
-                  vpiParent: BitSelect name:in[0]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: f4_test.mynor.in[0]
+                    vpiDecompile: int
+                    vpiFullName: f4_test.mynor.in
                     vpiActual: IntTypespec
             PrimTerm start:19:23 end:19:28:
               vpiParent: Gate name:mynor
               vpiDirection: input (1)
               vpiTermIndex: 2
-              vpiExpr BitSelect name:in[1] start:19:23 end:19:28:
+              vpiExpr BitSelect name:in start:19:23 end:19:28:
                 vpiParent: PrimTerm
-                vpiName: in[1]
-                vpiFullName: f4_test.mynor.in[1]
+                vpiDecompile: in[1]
+                vpiName: in
+                vpiFullName: f4_test.mynor.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:19:23 end:19:25:
-                  vpiParent: BitSelect name:in[1]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: f4_test.mynor.in
                   vpiActual: Net name:in
                 vpiIndex Constant start:19:26 end:19:27:
-                  vpiParent: BitSelect name:in[1]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: f4_test.mynor.in[1]
+                    vpiDecompile: int
+                    vpiFullName: f4_test.mynor.in
                     vpiActual: IntTypespec
             PrimTerm start:19:30 end:19:35:
               vpiParent: Gate name:mynor
               vpiDirection: input (1)
               vpiTermIndex: 3
-              vpiExpr BitSelect name:in[2] start:19:30 end:19:35:
+              vpiExpr BitSelect name:in start:19:30 end:19:35:
                 vpiParent: PrimTerm
-                vpiName: in[2]
-                vpiFullName: f4_test.mynor.in[2]
+                vpiDecompile: in[2]
+                vpiName: in
+                vpiFullName: f4_test.mynor.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:19:30 end:19:32:
-                  vpiParent: BitSelect name:in[2]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: f4_test.mynor.in
                   vpiActual: Net name:in
                 vpiIndex Constant start:19:33 end:19:34:
-                  vpiParent: BitSelect name:in[2]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: f4_test.mynor.in[2]
+                    vpiDecompile: int
+                    vpiFullName: f4_test.mynor.in
                     vpiActual: IntTypespec
             PrimTerm start:19:37 end:19:42:
               vpiParent: Gate name:mynor
               vpiDirection: input (1)
               vpiTermIndex: 4
-              vpiExpr BitSelect name:in[3] start:19:37 end:19:42:
+              vpiExpr BitSelect name:in start:19:37 end:19:42:
                 vpiParent: PrimTerm
-                vpiName: in[3]
-                vpiFullName: f4_test.mynor.in[3]
+                vpiDecompile: in[3]
+                vpiName: in
+                vpiFullName: f4_test.mynor.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:19:37 end:19:39:
-                  vpiParent: BitSelect name:in[3]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: f4_test.mynor.in
                   vpiActual: Net name:in
                 vpiIndex Constant start:19:40 end:19:41:
-                  vpiParent: BitSelect name:in[3]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "3"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "3"
                   vpiValue: 3
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: f4_test.mynor.in[3]
+                    vpiDecompile: int
+                    vpiFullName: f4_test.mynor.in
                     vpiActual: IntTypespec
       vpiIODecl (2 items):
         IODecl name:in start:18:28 end:18:30:
@@ -1190,6 +1292,7 @@ Design name:unnamed:
           vpiExpr: Net name:in
           vpiTypespec RefTypespec start:18:22 end:18:27:
             vpiParent: IODecl name:in
+            vpiDecompile: logic [3:0]
             vpiFullName: f4_test.in
             vpiActual: LogicTypespec
         IODecl name:out start:18:39 end:18:42:
@@ -1199,6 +1302,7 @@ Design name:unnamed:
           vpiExpr: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:out
+            vpiDecompile: logic
             vpiFullName: f4_test.out
             vpiActual: LogicTypespec
   vpiTypespec (5 items):

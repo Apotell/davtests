@@ -376,55 +376,64 @@ Design name:unnamed:
                 vpiParent: Assert
                 vpiClockingEvent Operation start:11:22 end:11:33:
                   vpiParent: PropertySpec
+                  vpiDecompile: posedge clk
                   vpiOpType: posedge (39)
                   vpiOperand (1 items):
                     RefObj name:clk start:11:30 end:11:33:
                       vpiParent: Operation
+                      vpiDecompile: clk
                       vpiName: clk
                       vpiFullName: bind_chk.clk
                       vpiActual: CheckerPort name:clk
                 vpiPropertyExpr Operation start:11:35 end:11:50:
                   vpiParent: PropertySpec
+                  vpiDecompile: req |-> ##1 gnt
                   vpiOpType: overlap imply (52)
                   vpiOperand (2 items):
                     RefObj name:req start:11:35 end:11:38:
                       vpiParent: Operation
+                      vpiDecompile: req
                       vpiName: req
                       vpiFullName: bind_chk.req
                       vpiActual: CheckerPort name:req
                     Operation start:11:43 end:11:50:
                       vpiParent: Operation
+                      vpiDecompile: "##1 gnt"
                       vpiOpType: unary cycle delay (70)
                       vpiOperand (2 items):
                         RefObj name:gnt start:11:47 end:11:50:
                           vpiParent: Operation
+                          vpiDecompile: gnt
                           vpiName: gnt
                           vpiFullName: bind_chk.gnt
                           vpiActual: CheckerPort name:gnt
                         Constant start:11:45 end:11:46:
                           vpiParent: Operation
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: bind_chk
                             vpiActual: IntTypespec
               vpiElseStmt SysTaskCall name:$error start:12:10 end:12:31:
                 vpiParent: Assert
+                vpiDecompile: "$error(\"Bind failed\")"
                 vpiName Identifier name:$error start:12:10 end:12:16:
                 vpiArgument (1 items):
                   NamedArgument start:12:17 end:12:30:
                     vpiParent: SysTaskCall name:$error
                     vpiHighConn Constant start:12:17 end:12:30:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"Bind failed\""
                       vpiConstType: string (6)
                       vpiSize: 88
-                      vpiDecompile: "\"Bind failed\""
                       vpiValue: Bind failed
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: bind_chk
                         vpiActual: StringTypespec
           vpiTypespec (1 items):
@@ -435,6 +444,7 @@ Design name:unnamed:
           vpiDefNetType: wire (1)
           vpiLibrary RefObj name:work start:9:9 end:9:17:
             vpiParent: CheckerDecl name:bind_chk
+            vpiDecompile: work
             vpiName: work
             vpiFullName: bind_chk.work
             vpiActual: Library name:work
@@ -447,6 +457,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:9:24 end:9:29:
                 vpiParent: CheckerPort name:clk
+                vpiDecompile: logic
                 vpiFullName: bind_chk.clk
                 vpiActual: LogicTypespec
               vpiFormalType: data (1)
@@ -456,6 +467,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec:
                 vpiParent: CheckerPort name:req
+                vpiDecompile: logic
                 vpiFullName: bind_chk.req
                 vpiActual: LogicTypespec
               vpiFormalType: data (1)
@@ -465,6 +477,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec:
                 vpiParent: CheckerPort name:gnt
+                vpiDecompile: logic
                 vpiFullName: bind_chk.gnt
                 vpiActual: LogicTypespec
               vpiFormalType: data (1)
@@ -476,12 +489,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:gnt start:1:47 end:1:50:
           vpiParent: Module name:dut
+          vpiDecompile: gnt
           vpiName: gnt
           vpiFullName: dut.gnt
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:1:41 end:1:46:
             vpiParent: Variable name:gnt
+            vpiDecompile: logic
             vpiFullName: dut.gnt
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -496,6 +511,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:dut
+        vpiDecompile: work
         vpiName: work
         vpiFullName: dut.work
         vpiActual: Library name:work
@@ -503,22 +519,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:clk start:1:24 end:1:27:
           vpiParent: Module name:dut
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: dut.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:1:18 end:1:23:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: dut.clk
             vpiActual: LogicTypespec
         Net name:req start:1:29 end:1:32:
           vpiParent: Module name:dut
+          vpiDecompile: req
           vpiName: req
           vpiFullName: dut.req
           vpiConstantSelect: true
           vpiNetType: wire (1)
-          vpiTypespec RefTypespec:
+          vpiTypespec RefTypespec start:1:18 end:1:23:
             vpiParent: Net name:req
+            vpiDecompile: logic
             vpiFullName: dut.req
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -530,11 +550,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:1:24 end:1:27:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: dut.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec start:1:18 end:1:23:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: dut.clk
             vpiActual: LogicTypespec
         Port name:req start:1:29 end:1:32:
@@ -545,11 +567,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:req start:1:29 end:1:32:
             vpiParent: Port name:req
+            vpiDecompile: req
             vpiName: req
             vpiFullName: dut.req.req
             vpiActual: Net name:req
-          vpiTypespec RefTypespec:
+          vpiTypespec RefTypespec start:1:18 end:1:23:
             vpiParent: Port name:req
+            vpiDecompile: logic
             vpiFullName: dut.req
             vpiActual: LogicTypespec
         Port name:gnt start:1:47 end:1:50:
@@ -560,11 +584,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:gnt start:1:47 end:1:50:
             vpiParent: Port name:gnt
+            vpiDecompile: gnt
             vpiName: gnt
             vpiFullName: dut.gnt.gnt
             vpiActual: Variable name:gnt
           vpiTypespec RefTypespec start:1:41 end:1:46:
             vpiParent: Port name:gnt
+            vpiDecompile: logic
             vpiFullName: dut.gnt
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -574,10 +600,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:3:15 end:3:26:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:3:23 end:3:26:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: dut.clk
                   vpiActual: Net name:clk
@@ -586,11 +614,13 @@ Design name:unnamed:
               vpiOpType: assignment (96)
               vpiLhs RefObj name:gnt start:4:5 end:4:8:
                 vpiParent: Assignment
+                vpiDecompile: gnt
                 vpiName: gnt
                 vpiFullName: dut.gnt
                 vpiActual: Variable name:gnt
               vpiRhs RefObj name:req start:4:12 end:4:15:
                 vpiParent: Assignment
+                vpiDecompile: req
                 vpiName: req
                 vpiFullName: dut.req
                 vpiActual: Net name:req
@@ -603,6 +633,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec start:1:18 end:1:23:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: dut.clk
             vpiActual: LogicTypespec
         IODecl name:req start:1:29 end:1:32:
@@ -612,6 +643,7 @@ Design name:unnamed:
           vpiExpr: Net name:req
           vpiTypespec RefTypespec start:1:29 end:1:32:
             vpiParent: IODecl name:req
+            vpiDecompile: logic
             vpiFullName: dut.req
             vpiActual: LogicTypespec
         IODecl name:gnt start:1:47 end:1:50:
@@ -621,6 +653,7 @@ Design name:unnamed:
           vpiExpr: Variable name:gnt
           vpiTypespec RefTypespec start:1:41 end:1:46:
             vpiParent: IODecl name:gnt
+            vpiDecompile: logic
             vpiFullName: dut.gnt
             vpiActual: LogicTypespec
     Module name:tb8 file:$Source01/bind_checker.sv start:17:1 end:33:10:
@@ -630,42 +663,49 @@ Design name:unnamed:
       vpiVariable (3 items):
         Variable name:clk start:18:9 end:18:12:
           vpiParent: Module name:tb8
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: tb8.clk
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Constant start:18:15 end:18:16:
             vpiParent: Variable name:clk
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: tb8.clk
               vpiActual: IntTypespec
           vpiTypespec RefTypespec start:18:3 end:18:8:
             vpiParent: Variable name:clk
+            vpiDecompile: logic
             vpiFullName: tb8.clk
             vpiActual: LogicTypespec
         Variable name:req start:19:9 end:19:12:
           vpiParent: Module name:tb8
+          vpiDecompile: req
           vpiName: req
           vpiFullName: tb8.req
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:19:3 end:19:8:
             vpiParent: Variable name:req
+            vpiDecompile: logic
             vpiFullName: tb8.req
             vpiActual: LogicTypespec
         Variable name:gnt start:19:14 end:19:17:
           vpiParent: Module name:tb8
+          vpiDecompile: gnt
           vpiName: gnt
           vpiFullName: tb8.gnt
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:19:3 end:19:8:
             vpiParent: Variable name:gnt
+            vpiDecompile: logic
             vpiFullName: tb8.gnt
             vpiActual: LogicTypespec
       vpiTypespec (3 items):
@@ -682,6 +722,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:17:8 end:17:11:
         vpiParent: Module name:tb8
+        vpiDecompile: work
         vpiName: work
         vpiFullName: tb8.work
         vpiActual: Library name:work
@@ -699,26 +740,30 @@ Design name:unnamed:
               vpiOpType: assignment (96)
               vpiLhs RefObj name:clk start:21:13 end:21:16:
                 vpiParent: Assignment
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: tb8.clk
                 vpiActual: Variable name:clk
               vpiRhs Operation start:21:19 end:21:23:
                 vpiParent: Assignment
+                vpiDecompile: "~clk"
                 vpiOpType: bitwise negation (4)
                 vpiOperand (1 items):
                   RefObj name:clk start:21:20 end:21:23:
                     vpiParent: Operation
+                    vpiDecompile: clk
                     vpiName: clk
                     vpiFullName: tb8.clk
                     vpiActual: Variable name:clk
             vpiDelay Constant start:21:11 end:21:12:
               vpiParent: DelayControl
+              vpiDecompile: "5"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "5"
               vpiValue: 5
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: tb8
                 vpiActual: IntTypespec
           vpiAlwaysType: always (1)
@@ -734,17 +779,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:req start:28:5 end:28:8:
                   vpiParent: Assignment
+                  vpiDecompile: req
                   vpiName: req
                   vpiFullName: tb8.req
                   vpiActual: Variable name:req
                 vpiRhs Constant start:28:11 end:28:12:
                   vpiParent: Assignment
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: tb8
                     vpiActual: IntTypespec
               DelayControl start:29:5 end:29:17:
@@ -756,27 +803,30 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:req start:29:9 end:29:12:
                     vpiParent: Assignment
+                    vpiDecompile: req
                     vpiName: req
                     vpiFullName: tb8.req
                     vpiActual: Variable name:req
                   vpiRhs Constant start:29:15 end:29:16:
                     vpiParent: Assignment
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tb8
                       vpiActual: IntTypespec
                 vpiDelay Constant start:29:6 end:29:8:
                   vpiParent: DelayControl
+                  vpiDecompile: "10"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "10"
                   vpiValue: 10
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: tb8
                     vpiActual: IntTypespec
               DelayControl start:30:5 end:30:18:
@@ -784,16 +834,18 @@ Design name:unnamed:
                 vpiDelay: 100
                 vpiStmt SysTaskCall name:$finish start:30:10 end:30:17:
                   vpiParent: DelayControl
+                  vpiDecompile: "$finish"
                   vpiName Identifier name:$finish start:30:10 end:30:17:
                   vpiIsProperty: true
                 vpiDelay Constant start:30:6 end:30:9:
                   vpiParent: DelayControl
+                  vpiDecompile: "100"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "100"
                   vpiValue: 100
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: tb8
                     vpiActual: IntTypespec
       vpiSysTaskCall (1 items):
@@ -804,6 +856,7 @@ Design name:unnamed:
           vpiName: d1
           vpiTypespec RefTypespec name:dut start:23:3 end:23:6:
             vpiParent: RefInstance name:d1
+            vpiDecompile: dut
             vpiName: dut
             vpiFullName: tb8.d1.dut
             vpiActual: ModuleTypespec name:dut
@@ -812,11 +865,13 @@ Design name:unnamed:
               vpiParent: RefInstance name:d1
               vpiLowConn RefObj name:clk:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: tb8.d1.clk
                 vpiActual: Port name:clk
               vpiHighConn RefObj name:clk start:23:10 end:23:13:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: tb8.d1.clk
                 vpiActual: Variable name:clk
@@ -824,11 +879,13 @@ Design name:unnamed:
               vpiParent: RefInstance name:d1
               vpiLowConn RefObj name:req:
                 vpiParent: NamedArgument
+                vpiDecompile: req
                 vpiName: req
                 vpiFullName: tb8.d1.req
                 vpiActual: Port name:req
               vpiHighConn RefObj name:req start:23:15 end:23:18:
                 vpiParent: NamedArgument
+                vpiDecompile: req
                 vpiName: req
                 vpiFullName: tb8.d1.req
                 vpiActual: Variable name:req
@@ -836,11 +893,13 @@ Design name:unnamed:
               vpiParent: RefInstance name:d1
               vpiLowConn RefObj name:gnt:
                 vpiParent: NamedArgument
+                vpiDecompile: gnt
                 vpiName: gnt
                 vpiFullName: tb8.d1.gnt
                 vpiActual: Port name:gnt
               vpiHighConn RefObj name:gnt start:23:20 end:23:23:
                 vpiParent: NamedArgument
+                vpiDecompile: gnt
                 vpiName: gnt
                 vpiFullName: tb8.d1.gnt
                 vpiActual: Variable name:gnt
@@ -849,6 +908,7 @@ Design name:unnamed:
           vpiParent: Module name:tb8
           vpiBindTargetScope RefObj name:dut start:25:8 end:25:11:
             vpiParent: BindDirective
+            vpiDecompile: dut
             vpiName: dut
             vpiFullName: tb8.dut
             vpiActual: Module name:dut
@@ -857,6 +917,7 @@ Design name:unnamed:
             vpiName: chk_inst
             vpiTypespec RefTypespec name:bind_chk start:25:12 end:25:20:
               vpiParent: RefInstance name:chk_inst
+              vpiDecompile: bind_chk
               vpiName: bind_chk
               vpiFullName: tb8.chk_inst.bind_chk
               vpiActual: CheckerTypespec name:bind_chk
@@ -865,6 +926,7 @@ Design name:unnamed:
                 vpiParent: RefInstance name:chk_inst
                 vpiHighConn RefObj name:clk start:25:30 end:25:33:
                   vpiParent: NamedArgument
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: tb8.chk_inst.clk
                   vpiActual: Net name:clk
@@ -872,6 +934,7 @@ Design name:unnamed:
                 vpiParent: RefInstance name:chk_inst
                 vpiHighConn RefObj name:req start:25:35 end:25:38:
                   vpiParent: NamedArgument
+                  vpiDecompile: req
                   vpiName: req
                   vpiFullName: tb8.chk_inst.req
                   vpiActual: Net name:req
@@ -879,6 +942,7 @@ Design name:unnamed:
                 vpiParent: RefInstance name:chk_inst
                 vpiHighConn RefObj name:gnt start:25:40 end:25:43:
                   vpiParent: NamedArgument
+                  vpiDecompile: gnt
                   vpiName: gnt
                   vpiFullName: tb8.chk_inst.gnt
                   vpiActual: Variable name:gnt

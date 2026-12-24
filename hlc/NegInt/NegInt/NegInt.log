@@ -154,24 +154,28 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:WIDTH start:1:40 end:1:45:
           vpiParent: Module name:find_first_one #(.WIDTH(-1))
+          vpiDecompile: WIDTH
           vpiName: WIDTH
           vpiFullName: find_first_one #(.WIDTH(-1)).WIDTH
           vpiTypespec RefTypespec start:1:36 end:1:39:
             vpiParent: Parameter name:WIDTH
+            vpiDecompile: int
             vpiFullName: find_first_one #(.WIDTH(-1)).WIDTH
             vpiActual: IntTypespec
           vpiExpr Operation start:1:48 end:1:50:
             vpiParent: Parameter name:WIDTH
+            vpiDecompile: "-1"
             vpiOpType: minus (1)
             vpiOperand (1 items):
               Constant start:1:49 end:1:50:
                 vpiParent: Operation
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: find_first_one #(.WIDTH(-1)).WIDTH
                   vpiActual: IntTypespec
       vpiDefName: find_first_one
@@ -182,6 +186,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:22:
         vpiParent: Module name:find_first_one #(.WIDTH(-1))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: find_first_one #(.WIDTH(-1)).work
         vpiActual: Library name:work
@@ -199,6 +204,7 @@ Design name:unnamed:
           vpiGenVar (1 items):
             GenVar name:i start:2:17 end:2:18:
               vpiParent: GenFor
+              vpiDecompile: i
               vpiName: i
               vpiFullName: find_first_one #(.WIDTH(-1)).i
           vpiForInitStmt (1 items):
@@ -208,35 +214,41 @@ Design name:unnamed:
               vpiLhs: GenVar name:i
               vpiRhs Constant start:2:21 end:2:22:
                 vpiParent: Assignment
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: find_first_one #(.WIDTH(-1))
                   vpiActual: IntTypespec
           vpiForIncStmt (1 items):
             Operation start:2:35 end:2:38:
               vpiParent: GenFor
+              vpiDecompile: i++
               vpiOpType: post inc (64)
               vpiOperand (1 items):
                 RefObj name:i start:2:35 end:2:36:
                   vpiParent: Operation
+                  vpiDecompile: i
                   vpiName: i
                   vpiFullName: find_first_one #(.WIDTH(-1)).i
                   vpiActual: GenVar name:i
           vpiCondition Operation start:2:24 end:2:33:
             vpiParent: GenFor
+            vpiDecompile: i < WIDTH
             vpiOpType: less than (20)
             vpiOperand (2 items):
               RefObj name:i start:2:24 end:2:25:
                 vpiParent: Operation
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: find_first_one #(.WIDTH(-1)).i
                 vpiActual: GenVar name:i
               RefObj name:WIDTH start:2:28 end:2:33:
                 vpiParent: Operation
+                vpiDecompile: WIDTH
                 vpiName: WIDTH
                 vpiFullName: find_first_one #(.WIDTH(-1)).WIDTH
                 vpiActual: Parameter name:WIDTH
@@ -249,73 +261,88 @@ Design name:unnamed:
                 vpiParent: GenBlock
                 vpiStrength0: strong (64)
                 vpiStrength1: strong (64)
-                vpiLhs BitSelect name:in_tmp[i] start:3:16 end:3:25:
+                vpiLhs BitSelect name:in_tmp start:3:16 end:3:25:
                   vpiParent: ContAssign
-                  vpiName: in_tmp[i]
-                  vpiFullName: find_first_one #(.WIDTH(-1)).in_tmp[i]
+                  vpiDecompile: in_tmp[i]
+                  vpiName: in_tmp
+                  vpiFullName: find_first_one #(.WIDTH(-1)).in_tmp
                   vpiPrefix RefObj name:in_tmp start:3:16 end:3:22:
-                    vpiParent: BitSelect name:in_tmp[i]
+                    vpiParent: BitSelect name:in_tmp
+                    vpiDecompile: in_tmp
                     vpiName: in_tmp
                     vpiFullName: find_first_one #(.WIDTH(-1)).in_tmp
                   vpiIndex RefObj name:i start:3:23 end:3:24:
-                    vpiParent: BitSelect name:in_tmp[i]
+                    vpiParent: BitSelect name:in_tmp
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: find_first_one #(.WIDTH(-1)).i
                     vpiActual: GenVar name:i
                 vpiRhs Operation start:3:28 end:3:60:
                   vpiParent: ContAssign
+                  vpiDecompile: "FLIP ? in_i[WIDTH - 1 - i] : in_i[i]"
                   vpiOpType: condition (32)
                   vpiOperand (3 items):
                     RefObj name:FLIP start:3:28 end:3:32:
                       vpiParent: Operation
+                      vpiDecompile: FLIP
                       vpiName: FLIP
                       vpiFullName: find_first_one #(.WIDTH(-1)).FLIP
-                    BitSelect name:in_i[WIDTH - 1 - i] start:3:35 end:3:50:
+                    BitSelect name:in_i start:3:35 end:3:50:
                       vpiParent: Operation
-                      vpiName: in_i[WIDTH - 1 - i]
-                      vpiFullName: find_first_one #(.WIDTH(-1)).in_i[WIDTH - 1 - i]
+                      vpiDecompile: in_i[WIDTH - 1 - i]
+                      vpiName: in_i
+                      vpiFullName: find_first_one #(.WIDTH(-1)).in_i
                       vpiPrefix RefObj name:in_i start:3:35 end:3:39:
-                        vpiParent: BitSelect name:in_i[WIDTH - 1 - i]
+                        vpiParent: BitSelect name:in_i
+                        vpiDecompile: in_i
                         vpiName: in_i
                         vpiFullName: find_first_one #(.WIDTH(-1)).in_i
                       vpiIndex Operation start:3:40 end:3:49:
-                        vpiParent: BitSelect name:in_i[WIDTH - 1 - i]
+                        vpiParent: BitSelect name:in_i
+                        vpiDecompile: WIDTH - 1 - i
                         vpiOpType: subtract (11)
                         vpiOperand (2 items):
                           Operation start:3:40 end:3:47:
                             vpiParent: Operation
+                            vpiDecompile: WIDTH - 1
                             vpiOpType: subtract (11)
                             vpiOperand (2 items):
                               RefObj name:WIDTH start:3:40 end:3:45:
                                 vpiParent: Operation
+                                vpiDecompile: WIDTH
                                 vpiName: WIDTH
-                                vpiFullName: find_first_one #(.WIDTH(-1)).in_i[WIDTH - 1 - i].WIDTH
+                                vpiFullName: find_first_one #(.WIDTH(-1)).in_i.WIDTH
                                 vpiActual: Parameter name:WIDTH
                               Constant start:3:46 end:3:47:
                                 vpiParent: Operation
+                                vpiDecompile: "1"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "1"
                                 vpiValue: 1
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
-                                  vpiFullName: find_first_one #(.WIDTH(-1)).in_i[WIDTH - 1 - i]
+                                  vpiDecompile: int
+                                  vpiFullName: find_first_one #(.WIDTH(-1)).in_i
                                   vpiActual: IntTypespec
                           RefObj name:i start:3:48 end:3:49:
                             vpiParent: Operation
+                            vpiDecompile: i
                             vpiName: i
-                            vpiFullName: find_first_one #(.WIDTH(-1)).in_i[WIDTH - 1 - i].i
+                            vpiFullName: find_first_one #(.WIDTH(-1)).in_i.i
                             vpiActual: GenVar name:i
-                    BitSelect name:in_i[i] start:3:53 end:3:60:
+                    BitSelect name:in_i start:3:53 end:3:60:
                       vpiParent: Operation
-                      vpiName: in_i[i]
-                      vpiFullName: find_first_one #(.WIDTH(-1)).in_i[i]
+                      vpiDecompile: in_i[i]
+                      vpiName: in_i
+                      vpiFullName: find_first_one #(.WIDTH(-1)).in_i
                       vpiPrefix RefObj name:in_i start:3:53 end:3:57:
-                        vpiParent: BitSelect name:in_i[i]
+                        vpiParent: BitSelect name:in_i
+                        vpiDecompile: in_i
                         vpiName: in_i
                         vpiFullName: find_first_one #(.WIDTH(-1)).in_i
                       vpiIndex RefObj name:i start:3:58 end:3:59:
-                        vpiParent: BitSelect name:in_i[i]
+                        vpiParent: BitSelect name:in_i
+                        vpiDecompile: i
                         vpiName: i
                         vpiFullName: find_first_one #(.WIDTH(-1)).i
                         vpiActual: GenVar name:i

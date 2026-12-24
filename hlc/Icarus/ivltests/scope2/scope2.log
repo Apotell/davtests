@@ -287,6 +287,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:27:8 end:27:12:
         vpiParent: Module name:test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test.work
         vpiActual: Library name:work
@@ -294,16 +295,19 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:p start:28:11 end:28:12:
           vpiParent: Module name:test
+          vpiDecompile: p
           vpiName: p
           vpiFullName: test.p
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:p
+            vpiDecompile: logic
             vpiFullName: test.p
             vpiActual: LogicTypespec
         Net name:q start:30:9 end:30:10:
           vpiParent: Module name:test
+          vpiDecompile: q
           vpiName: q
           vpiFullName: test.q
           vpiConstantSelect: true
@@ -311,16 +315,18 @@ Design name:unnamed:
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:q
+            vpiDecompile: logic
             vpiFullName: test.q
             vpiActual: LogicTypespec
           vpiValue Constant start:30:13 end:30:14:
             vpiParent: Net name:q
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test.q
               vpiActual: IntTypespec
       vpiUnit: Unit
@@ -332,11 +338,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:p start:28:11 end:28:12:
             vpiParent: Port name:p
+            vpiDecompile: p
             vpiName: p
             vpiFullName: test.p.p
             vpiActual: Net name:p
           vpiTypespec RefTypespec:
             vpiParent: Port name:p
+            vpiDecompile: logic
             vpiFullName: test.p
             vpiActual: LogicTypespec
       vpiContAssign (1 items):
@@ -346,11 +354,13 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:p start:31:11 end:31:12:
             vpiParent: ContAssign
+            vpiDecompile: p
             vpiName: p
             vpiFullName: test.p
             vpiActual: Net name:p
           vpiRhs RefObj name:q start:31:15 end:31:16:
             vpiParent: ContAssign
+            vpiDecompile: q
             vpiName: q
             vpiFullName: test.q
             vpiActual: Net name:q
@@ -362,6 +372,7 @@ Design name:unnamed:
           vpiExpr: Net name:p
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:p
+            vpiDecompile: logic
             vpiFullName: test.p
             vpiActual: LogicTypespec
     Module name:main file:$Source01/scope2.v start:35:1 end:55:10:
@@ -383,6 +394,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:35:8 end:35:12:
         vpiParent: Module name:main
+        vpiDecompile: work
         vpiName: work
         vpiFullName: main.work
         vpiActual: Library name:work
@@ -390,6 +402,7 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:q start:37:9 end:37:10:
           vpiParent: Module name:main
+          vpiDecompile: q
           vpiName: q
           vpiFullName: main.q
           vpiConstantSelect: true
@@ -397,26 +410,30 @@ Design name:unnamed:
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:q
+            vpiDecompile: logic
             vpiFullName: main.q
             vpiActual: LogicTypespec
           vpiValue Constant start:37:13 end:37:14:
             vpiParent: Net name:q
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: main.q
               vpiActual: IntTypespec
         Net name:sig start:38:9 end:38:12:
           vpiParent: Module name:main
+          vpiDecompile: sig
           vpiName: sig
           vpiFullName: main.sig
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:sig
+            vpiDecompile: logic
             vpiFullName: main.sig
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -437,21 +454,24 @@ Design name:unnamed:
                   vpiParent: DelayControl
                   vpiCondition Operation start:42:14 end:42:24:
                     vpiParent: IfStmt
+                    vpiDecompile: "q !== 1'b0"
                     vpiOpType: case neq (17)
                     vpiOperand (2 items):
                       RefObj name:q start:42:14 end:42:15:
                         vpiParent: Operation
+                        vpiDecompile: q
                         vpiName: q
                         vpiFullName: main.q
                         vpiActual: Net name:q
                       Constant start:42:20 end:42:24:
                         vpiParent: Operation
+                        vpiDecompile: "1'b0"
                         vpiConstType: binary (3)
                         vpiSize: 1
-                        vpiDecompile: "1'b0"
                         vpiValue: "0"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: logic
                           vpiFullName: main
                           vpiActual: LogicTypespec
                   vpiStmt Begin start:42:26 end:45:10:
@@ -460,60 +480,68 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:43:3 end:43:40:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"FAILED -- main.q == %b\", q)"
                         vpiName Identifier name:$display start:43:3 end:43:11:
                         vpiArgument (2 items):
                           NamedArgument start:43:12 end:43:36:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:43:12 end:43:36:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"FAILED -- main.q == %b\""
                               vpiConstType: string (6)
                               vpiSize: 176
-                              vpiDecompile: "\"FAILED -- main.q == %b\""
                               vpiValue: FAILED -- main.q == %b
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: main
                                 vpiActual: StringTypespec
                           NamedArgument start:43:38 end:43:39:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:q start:43:38 end:43:39:
                               vpiParent: NamedArgument
+                              vpiDecompile: q
                               vpiName: q
                               vpiFullName: main.q
                               vpiActual: Net name:q
                       SysTaskCall name:$finish start:44:3 end:44:10:
                         vpiParent: Begin
+                        vpiDecompile: "$finish"
                         vpiName Identifier name:$finish start:44:3 end:44:10:
                         vpiIsProperty: true
                 vpiDelay Constant start:42:8 end:42:9:
                   vpiParent: DelayControl
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               IfStmt start:47:7 end:50:10:
                 vpiParent: Begin
                 vpiCondition Operation start:47:11 end:47:23:
                   vpiParent: IfStmt
+                  vpiDecompile: "sig !== 1'b1"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
                     RefObj name:sig start:47:11 end:47:14:
                       vpiParent: Operation
+                      vpiDecompile: sig
                       vpiName: sig
                       vpiFullName: main.sig
                       vpiActual: Net name:sig
                     Constant start:47:19 end:47:23:
                       vpiParent: Operation
+                      vpiDecompile: "1'b1"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b1"
                       vpiValue: "1"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: main
                         vpiActual: LogicTypespec
                 vpiStmt Begin start:47:25 end:50:10:
@@ -522,45 +550,51 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:48:3 end:48:47:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- main.test.q == %b\", sig)"
                       vpiName Identifier name:$display start:48:3 end:48:11:
                       vpiArgument (2 items):
                         NamedArgument start:48:12 end:48:41:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:48:12 end:48:41:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- main.test.q == %b\""
                             vpiConstType: string (6)
                             vpiSize: 216
-                            vpiDecompile: "\"FAILED -- main.test.q == %b\""
                             vpiValue: FAILED -- main.test.q == %b
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                         NamedArgument start:48:43 end:48:46:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:sig start:48:43 end:48:46:
                             vpiParent: NamedArgument
+                            vpiDecompile: sig
                             vpiName: sig
                             vpiFullName: main.sig
                             vpiActual: Net name:sig
                     SysTaskCall name:$finish start:49:3 end:49:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:49:3 end:49:10:
                       vpiIsProperty: true
               SysTaskCall name:$display start:52:7 end:52:25:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\")"
                 vpiName Identifier name:$display start:52:7 end:52:15:
                 vpiArgument (1 items):
                   NamedArgument start:52:16 end:52:24:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:52:16 end:52:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\""
                       vpiConstType: string (6)
                       vpiSize: 48
-                      vpiDecompile: "\"PASSED\""
                       vpiValue: PASSED
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
       vpiSysTaskCall (5 items):
@@ -575,6 +609,7 @@ Design name:unnamed:
           vpiName: inst
           vpiTypespec RefTypespec name:test start:39:4 end:39:8:
             vpiParent: RefInstance name:inst
+            vpiDecompile: test
             vpiName: test
             vpiFullName: main.inst.test
             vpiActual: ModuleTypespec name:test
@@ -583,11 +618,13 @@ Design name:unnamed:
               vpiParent: RefInstance name:inst
               vpiLowConn RefObj name:p:
                 vpiParent: NamedArgument
+                vpiDecompile: p
                 vpiName: p
                 vpiFullName: main.inst.p
                 vpiActual: Port name:p
               vpiHighConn RefObj name:sig start:39:14 end:39:17:
                 vpiParent: NamedArgument
+                vpiDecompile: sig
                 vpiName: sig
                 vpiFullName: main.inst.sig
                 vpiActual: Net name:sig

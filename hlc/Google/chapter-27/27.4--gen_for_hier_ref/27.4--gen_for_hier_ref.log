@@ -141,12 +141,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:x start:28:9 end:28:10:
           vpiParent: Module name:m
+          vpiDecompile: x
           vpiName: x
           vpiFullName: m.x
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:28:3 end:28:8:
             vpiParent: Variable name:x
+            vpiDecompile: logic
             vpiFullName: m.x
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -163,6 +165,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:23:8 end:23:9:
         vpiParent: Module name:m
+        vpiDecompile: work
         vpiName: work
         vpiFullName: m.work
         vpiActual: Library name:work
@@ -175,35 +178,41 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:x start:29:10 end:29:11:
             vpiParent: ContAssign
+            vpiDecompile: x
             vpiName: x
             vpiFullName: m.x
             vpiActual: Variable name:x
-          vpiRhs RefObj name:blk[4].v start:29:14 end:29:22:
+          vpiRhs RefObj name:v start:29:14 end:29:22:
             vpiParent: ContAssign
-            vpiName: blk[4].v
-            vpiFullName: m.blk[4].v
+            vpiDecompile: blk[4].v
+            vpiName: v
+            vpiFullName: m.v
             vpiPathElem (2 items):
-              BitSelect name:blk[4] start:29:14 end:29:19:
-                vpiParent: RefObj name:blk[4].v
-                vpiName: blk[4]
-                vpiFullName: m.blk[4].v.blk[4]
+              BitSelect name:blk start:29:14 end:29:19:
+                vpiParent: RefObj name:v
+                vpiDecompile: blk[4]
+                vpiName: blk
+                vpiFullName: m.v.blk
                 vpiPrefix RefObj name:blk start:29:14 end:29:17:
-                  vpiParent: BitSelect name:blk[4]
+                  vpiParent: BitSelect name:blk
+                  vpiDecompile: blk
                   vpiName: blk
-                  vpiFullName: m.blk[4].v.blk
+                  vpiFullName: m.v.blk
                   vpiActual: GenBlock name:blk
                 vpiIndex Constant start:29:18 end:29:19:
-                  vpiParent: BitSelect name:blk[4]
+                  vpiParent: BitSelect name:blk
+                  vpiDecompile: "4"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "4"
                   vpiValue: 4
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: m.blk[4].v.blk[4]
+                    vpiDecompile: int
+                    vpiFullName: m.v.blk
                     vpiActual: IntTypespec
               RefObj name:v start:29:21 end:29:22:
-                vpiParent: RefObj name:blk[4].v
+                vpiParent: RefObj name:v
+                vpiDecompile: v
                 vpiName: v
                 vpiFullName: m.v
                 vpiActual: Variable name:v
@@ -218,17 +227,19 @@ Design name:unnamed:
               vpiOpType: assignment (96)
               vpiLhs RefObj name:i start:25:8 end:25:9:
                 vpiParent: Assignment
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: m.i
                 vpiActual: GenVar name:i
               vpiRhs Constant start:25:12 end:25:13:
                 vpiParent: Assignment
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: m
                   vpiActual: IntTypespec
           vpiForIncStmt (1 items):
@@ -238,45 +249,52 @@ Design name:unnamed:
               vpiOpType: assignment (96)
               vpiLhs RefObj name:i start:25:22 end:25:23:
                 vpiParent: Assignment
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: m.i
                 vpiActual: GenVar name:i
               vpiRhs Operation start:25:26 end:25:31:
                 vpiParent: Assignment
+                vpiDecompile: i + 2
                 vpiOpType: add (24)
                 vpiOperand (2 items):
                   RefObj name:i start:25:26 end:25:27:
                     vpiParent: Operation
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: m.i
                     vpiActual: GenVar name:i
                   Constant start:25:30 end:25:31:
                     vpiParent: Operation
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: m
                       vpiActual: IntTypespec
           vpiCondition Operation start:25:15 end:25:20:
             vpiParent: GenFor
+            vpiDecompile: i < 6
             vpiOpType: less than (20)
             vpiOperand (2 items):
               RefObj name:i start:25:15 end:25:16:
                 vpiParent: Operation
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: m.i
                 vpiActual: GenVar name:i
               Constant start:25:19 end:25:20:
                 vpiParent: Operation
+                vpiDecompile: "6"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "6"
                 vpiValue: 6
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: m
                   vpiActual: IntTypespec
           vpiStmt GenBlock name:blk start:25:33 end:27:6:
@@ -286,12 +304,14 @@ Design name:unnamed:
             vpiVariable (1 items):
               Variable name:v start:26:11 end:26:12:
                 vpiParent: GenBlock name:blk
+                vpiDecompile: v
                 vpiName: v
                 vpiFullName: m.blk.v
                 vpiRandType: (1)
                 vpiVisibility: public (1)
                 vpiTypespec RefTypespec start:26:5 end:26:10:
                   vpiParent: Variable name:v
+                  vpiDecompile: logic
                   vpiFullName: m.blk.v
                   vpiActual: LogicTypespec
             vpiTypespec (1 items):
@@ -301,6 +321,7 @@ Design name:unnamed:
       vpiGenVar (1 items):
         GenVar name:i start:24:10 end:24:11:
           vpiParent: Module name:m
+          vpiDecompile: i
           vpiName: i
           vpiFullName: m.i
   vpiTypespec (2 items):

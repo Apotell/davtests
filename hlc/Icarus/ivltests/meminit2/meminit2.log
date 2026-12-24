@@ -219,12 +219,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:mem start:27:15 end:27:18:
           vpiParent: Module name:main
+          vpiDecompile: mem
           vpiName: mem
           vpiFullName: main.mem
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:integer [0:1] start:27:5 end:27:12:
             vpiParent: Variable name:mem
+            vpiDecompile: integer [0:1]
             vpiName: integer [0:1]
             vpiFullName: main.mem.integer [0:1]
             vpiActual: ArrayTypespec
@@ -239,26 +241,29 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Constant start:27:20 end:27:21:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: main
                 vpiActual: IntTypespec
             vpiRightRange Constant start:27:22 end:27:23:
               vpiParent: Range
+              vpiDecompile: "1"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "1"
               vpiValue: 1
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: main
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec start:27:5 end:27:12:
             vpiParent: ArrayTypespec
+            vpiDecompile: integer
             vpiFullName: main
             vpiActual: IntegerTypespec
       vpiDefName: main
@@ -271,6 +276,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:9 end:25:13:
         vpiParent: Module name:main
+        vpiDecompile: work
         vpiName: work
         vpiFullName: main.work
         vpiActual: Library name:work
@@ -287,36 +293,41 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:30:11 end:30:30:
                   vpiParent: IfStmt
+                  vpiDecompile: "mem[0] !== 32'hxxxx"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
-                    BitSelect name:mem[0] start:30:11 end:30:17:
+                    BitSelect name:mem start:30:11 end:30:17:
                       vpiParent: Operation
-                      vpiName: mem[0]
-                      vpiFullName: main.mem[0]
+                      vpiDecompile: mem[0]
+                      vpiName: mem
+                      vpiFullName: main.mem
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:mem start:30:11 end:30:14:
-                        vpiParent: BitSelect name:mem[0]
+                        vpiParent: BitSelect name:mem
+                        vpiDecompile: mem
                         vpiName: mem
                         vpiFullName: main.mem
                         vpiActual: Variable name:mem
                       vpiIndex Constant start:30:15 end:30:16:
-                        vpiParent: BitSelect name:mem[0]
+                        vpiParent: BitSelect name:mem
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: main.mem[0]
+                          vpiDecompile: int
+                          vpiFullName: main.mem
                           vpiActual: IntTypespec
                     Constant start:30:22 end:30:30:
                       vpiParent: Operation
+                      vpiDecompile: "32'hxxxx"
                       vpiConstType: hexadecimal (5)
                       vpiSize: 32
-                      vpiDecompile: "32'hxxxx"
                       vpiValue: xxxx
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: longint unsigned
                         vpiFullName: main
                         vpiActual: LongIntTypespec
                 vpiStmt Begin start:30:32 end:33:10:
@@ -325,80 +336,91 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:31:3 end:31:45:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- mem[0] == %b\", mem[0])"
                       vpiName Identifier name:$display start:31:3 end:31:11:
                       vpiArgument (2 items):
                         NamedArgument start:31:12 end:31:36:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:31:12 end:31:36:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- mem[0] == %b\""
                             vpiConstType: string (6)
                             vpiSize: 176
-                            vpiDecompile: "\"FAILED -- mem[0] == %b\""
                             vpiValue: FAILED -- mem[0] == %b
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                         NamedArgument start:31:38 end:31:44:
                           vpiParent: SysTaskCall name:$display
-                          vpiHighConn BitSelect name:mem[0] start:31:38 end:31:44:
+                          vpiHighConn BitSelect name:mem start:31:38 end:31:44:
                             vpiParent: NamedArgument
-                            vpiName: mem[0]
-                            vpiFullName: main.mem[0]
+                            vpiDecompile: mem[0]
+                            vpiName: mem
+                            vpiFullName: main.mem
                             vpiConstantSelect: true
                             vpiPrefix RefObj name:mem start:31:38 end:31:41:
-                              vpiParent: BitSelect name:mem[0]
+                              vpiParent: BitSelect name:mem
+                              vpiDecompile: mem
                               vpiName: mem
                               vpiFullName: main.mem
                               vpiActual: Variable name:mem
                             vpiIndex Constant start:31:42 end:31:43:
-                              vpiParent: BitSelect name:mem[0]
+                              vpiParent: BitSelect name:mem
+                              vpiDecompile: "0"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "0"
                               vpiValue: 0
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: main.mem[0]
+                                vpiDecompile: int
+                                vpiFullName: main.mem
                                 vpiActual: IntTypespec
                     SysTaskCall name:$finish start:32:3 end:32:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:32:3 end:32:10:
                       vpiIsProperty: true
               IfStmt start:35:7 end:38:10:
                 vpiParent: Begin
                 vpiCondition Operation start:35:11 end:35:30:
                   vpiParent: IfStmt
+                  vpiDecompile: "mem[1] !== 32'hxxxx"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
-                    BitSelect name:mem[1] start:35:11 end:35:17:
+                    BitSelect name:mem start:35:11 end:35:17:
                       vpiParent: Operation
-                      vpiName: mem[1]
-                      vpiFullName: main.mem[1]
+                      vpiDecompile: mem[1]
+                      vpiName: mem
+                      vpiFullName: main.mem
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:mem start:35:11 end:35:14:
-                        vpiParent: BitSelect name:mem[1]
+                        vpiParent: BitSelect name:mem
+                        vpiDecompile: mem
                         vpiName: mem
                         vpiFullName: main.mem
                         vpiActual: Variable name:mem
                       vpiIndex Constant start:35:15 end:35:16:
-                        vpiParent: BitSelect name:mem[1]
+                        vpiParent: BitSelect name:mem
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: main.mem[1]
+                          vpiDecompile: int
+                          vpiFullName: main.mem
                           vpiActual: IntTypespec
                     Constant start:35:22 end:35:30:
                       vpiParent: Operation
+                      vpiDecompile: "32'hxxxx"
                       vpiConstType: hexadecimal (5)
                       vpiSize: 32
-                      vpiDecompile: "32'hxxxx"
                       vpiValue: xxxx
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: longint unsigned
                         vpiFullName: main
                         vpiActual: LongIntTypespec
                 vpiStmt Begin start:35:32 end:38:10:
@@ -407,60 +429,68 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:36:3 end:36:45:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- mem[1] == %b\", mem[1])"
                       vpiName Identifier name:$display start:36:3 end:36:11:
                       vpiArgument (2 items):
                         NamedArgument start:36:12 end:36:36:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:36:12 end:36:36:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- mem[1] == %b\""
                             vpiConstType: string (6)
                             vpiSize: 176
-                            vpiDecompile: "\"FAILED -- mem[1] == %b\""
                             vpiValue: FAILED -- mem[1] == %b
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                         NamedArgument start:36:38 end:36:44:
                           vpiParent: SysTaskCall name:$display
-                          vpiHighConn BitSelect name:mem[1] start:36:38 end:36:44:
+                          vpiHighConn BitSelect name:mem start:36:38 end:36:44:
                             vpiParent: NamedArgument
-                            vpiName: mem[1]
-                            vpiFullName: main.mem[1]
+                            vpiDecompile: mem[1]
+                            vpiName: mem
+                            vpiFullName: main.mem
                             vpiConstantSelect: true
                             vpiPrefix RefObj name:mem start:36:38 end:36:41:
-                              vpiParent: BitSelect name:mem[1]
+                              vpiParent: BitSelect name:mem
+                              vpiDecompile: mem
                               vpiName: mem
                               vpiFullName: main.mem
                               vpiActual: Variable name:mem
                             vpiIndex Constant start:36:42 end:36:43:
-                              vpiParent: BitSelect name:mem[1]
+                              vpiParent: BitSelect name:mem
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: main.mem[1]
+                                vpiDecompile: int
+                                vpiFullName: main.mem
                                 vpiActual: IntTypespec
                     SysTaskCall name:$finish start:37:3 end:37:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:37:3 end:37:10:
                       vpiIsProperty: true
               SysTaskCall name:$display start:40:7 end:40:25:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\")"
                 vpiName Identifier name:$display start:40:7 end:40:15:
                 vpiArgument (1 items):
                   NamedArgument start:40:16 end:40:24:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:40:16 end:40:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\""
                       vpiConstType: string (6)
                       vpiSize: 48
-                      vpiDecompile: "\"PASSED\""
                       vpiValue: PASSED
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
       vpiSysTaskCall (5 items):

@@ -177,32 +177,37 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:words start:18:8 end:18:13:
           vpiParent: Module name:top
+          vpiDecompile: words
           vpiName: words
           vpiFullName: top.words
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Operation start:18:22 end:18:41:
             vpiParent: Variable name:words
+            vpiDecompile: "'{default: \"hello\"}"
             vpiOpType: assign pattern (87)
             vpiOperand (1 items):
               TaggedPattern start:18:24 end:18:40:
                 vpiParent: Operation
                 vpiTag RefObj name:default start:18:24 end:18:31:
                   vpiParent: TaggedPattern
+                  vpiDecompile: default
                   vpiName: default
                   vpiFullName: top.words.default
                 vpiPattern Constant start:18:33 end:18:40:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "\"hello\""
                   vpiConstType: string (6)
                   vpiSize: 40
-                  vpiDecompile: "\"hello\""
                   vpiValue: hello
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: top.words
                     vpiActual: StringTypespec
           vpiTypespec RefTypespec name:string [int] start:18:1 end:18:7:
             vpiParent: Variable name:words
+            vpiDecompile: string [int]
             vpiName: string [int]
             vpiFullName: top.words.string [int]
             vpiActual: ArrayTypespec
@@ -212,10 +217,12 @@ Design name:unnamed:
           vpiArrayType: associative (3)
           vpiIndexTypespec RefTypespec start:18:15 end:18:18:
             vpiParent: ArrayTypespec
+            vpiDecompile: int
             vpiFullName: top
             vpiActual: IntTypespec
           vpiElemTypespec RefTypespec start:18:1 end:18:7:
             vpiParent: ArrayTypespec
+            vpiDecompile: string
             vpiFullName: top
             vpiActual: StringTypespec
       vpiDefName: top
@@ -228,6 +235,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:16:8 end:16:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -247,6 +255,7 @@ Design name:unnamed:
             vpiStmt (3 items):
               SysTaskCall name:$display start:21:2 end:21:50:
                 vpiParent: Begin
+                vpiDecompile: "$display(\":assert: ('%s' == 'hello')\", words[1])"
                 vpiName Identifier name:$display start:21:2 end:21:10:
                 vpiTaskFunc: Task name:$display
                 vpiArgument (2 items):
@@ -254,70 +263,79 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:21:11 end:21:39:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\":assert: ('%s' == 'hello')\""
                       vpiConstType: string (6)
                       vpiSize: 208
-                      vpiDecompile: "\":assert: ('%s' == 'hello')\""
                       vpiValue: ":assert: ('%s' == 'hello')"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: top
                         vpiActual: StringTypespec
                   NamedArgument start:21:41 end:21:49:
                     vpiParent: SysTaskCall name:$display
-                    vpiHighConn BitSelect name:words[1] start:21:41 end:21:49:
+                    vpiHighConn BitSelect name:words start:21:41 end:21:49:
                       vpiParent: NamedArgument
-                      vpiName: words[1]
-                      vpiFullName: top.words[1]
+                      vpiDecompile: words[1]
+                      vpiName: words
+                      vpiFullName: top.words
                       vpiPrefix RefObj name:words start:21:41 end:21:46:
-                        vpiParent: BitSelect name:words[1]
+                        vpiParent: BitSelect name:words
+                        vpiDecompile: words
                         vpiName: words
                         vpiFullName: top.words
                         vpiActual: Variable name:words
                       vpiIndex Constant start:21:47 end:21:48:
-                        vpiParent: BitSelect name:words[1]
+                        vpiParent: BitSelect name:words
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: top.words[1]
+                          vpiDecompile: int
+                          vpiFullName: top.words
                           vpiActual: IntTypespec
               Assignment start:22:2 end:22:20:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs BitSelect name:words[1] start:22:2 end:22:10:
+                vpiLhs BitSelect name:words start:22:2 end:22:10:
                   vpiParent: Assignment
-                  vpiName: words[1]
-                  vpiFullName: top.words[1]
+                  vpiDecompile: words[1]
+                  vpiName: words
+                  vpiFullName: top.words
                   vpiPrefix RefObj name:words start:22:2 end:22:7:
-                    vpiParent: BitSelect name:words[1]
+                    vpiParent: BitSelect name:words
+                    vpiDecompile: words
                     vpiName: words
                     vpiFullName: top.words
                     vpiActual: Variable name:words
                   vpiIndex Constant start:22:8 end:22:9:
-                    vpiParent: BitSelect name:words[1]
+                    vpiParent: BitSelect name:words
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: top.words[1]
+                      vpiDecompile: int
+                      vpiFullName: top.words
                       vpiActual: IntTypespec
                 vpiRhs Constant start:22:13 end:22:20:
                   vpiParent: Assignment
+                  vpiDecompile: "\"world\""
                   vpiConstType: string (6)
                   vpiSize: 40
-                  vpiDecompile: "\"world\""
                   vpiValue: world
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: top
                     vpiActual: StringTypespec
               SysTaskCall name:$display start:23:2 end:24:22:
                 vpiParent: Begin
+                vpiDecompile: "$display(\":assert: (('%s' == 'hello') and ('%s' == 'world'))\", words[0], words[1])"
                 vpiName Identifier name:$display start:23:2 end:23:10:
                 vpiTaskFunc: Task name:$display
                 vpiArgument (3 items):
@@ -325,55 +343,62 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:23:11 end:23:63:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\":assert: (('%s' == 'hello') and ('%s' == 'world'))\""
                       vpiConstType: string (6)
                       vpiSize: 400
-                      vpiDecompile: "\":assert: (('%s' == 'hello') and ('%s' == 'world'))\""
                       vpiValue: ":assert: (('%s' == 'hello') and ('%s' == 'world'))"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: top
                         vpiActual: StringTypespec
                   NamedArgument start:24:3 end:24:11:
                     vpiParent: SysTaskCall name:$display
-                    vpiHighConn BitSelect name:words[0] start:24:3 end:24:11:
+                    vpiHighConn BitSelect name:words start:24:3 end:24:11:
                       vpiParent: NamedArgument
-                      vpiName: words[0]
-                      vpiFullName: top.words[0]
+                      vpiDecompile: words[0]
+                      vpiName: words
+                      vpiFullName: top.words
                       vpiPrefix RefObj name:words start:24:3 end:24:8:
-                        vpiParent: BitSelect name:words[0]
+                        vpiParent: BitSelect name:words
+                        vpiDecompile: words
                         vpiName: words
                         vpiFullName: top.words
                         vpiActual: Variable name:words
                       vpiIndex Constant start:24:9 end:24:10:
-                        vpiParent: BitSelect name:words[0]
+                        vpiParent: BitSelect name:words
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: top.words[0]
+                          vpiDecompile: int
+                          vpiFullName: top.words
                           vpiActual: IntTypespec
                   NamedArgument start:24:13 end:24:21:
                     vpiParent: SysTaskCall name:$display
-                    vpiHighConn BitSelect name:words[1] start:24:13 end:24:21:
+                    vpiHighConn BitSelect name:words start:24:13 end:24:21:
                       vpiParent: NamedArgument
-                      vpiName: words[1]
-                      vpiFullName: top.words[1]
+                      vpiDecompile: words[1]
+                      vpiName: words
+                      vpiFullName: top.words
                       vpiPrefix RefObj name:words start:24:13 end:24:18:
-                        vpiParent: BitSelect name:words[1]
+                        vpiParent: BitSelect name:words
+                        vpiDecompile: words
                         vpiName: words
                         vpiFullName: top.words
                         vpiActual: Variable name:words
                       vpiIndex Constant start:24:19 end:24:20:
-                        vpiParent: BitSelect name:words[1]
+                        vpiParent: BitSelect name:words
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: top.words[1]
+                          vpiDecompile: int
+                          vpiFullName: top.words
                           vpiActual: IntTypespec
       vpiSysTaskCall (2 items):
         SysTaskCall name:$display:

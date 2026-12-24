@@ -247,28 +247,34 @@ Design name:unnamed:
             vpiParent: Assert name:a_rw
             vpiClockingEvent Operation start:13:28 end:13:41:
               vpiParent: PropertySpec
+              vpiDecompile: posedge clock
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clock start:13:36 end:13:41:
                   vpiParent: Operation
+                  vpiDecompile: clock
                   vpiName: clock
                   vpiFullName: top.a_rw.clock
                   vpiActual: Net name:clock
             vpiPropertyExpr Operation start:13:43 end:13:59:
               vpiParent: PropertySpec
+              vpiDecompile: "!(read && write)"
               vpiOpType: not (3)
               vpiOperand (1 items):
                 Operation start:13:45 end:13:58:
                   vpiParent: Operation
+                  vpiDecompile: read && write
                   vpiOpType: logical and (26)
                   vpiOperand (2 items):
                     RefObj name:read start:13:45 end:13:49:
                       vpiParent: Operation
+                      vpiDecompile: read
                       vpiName: read
                       vpiFullName: top.a_rw.read
                       vpiActual: Variable name:read
                     RefObj name:write start:13:53 end:13:58:
                       vpiParent: Operation
+                      vpiDecompile: write
                       vpiName: write
                       vpiFullName: top.a_rw.write
                       vpiActual: Variable name:write
@@ -282,56 +288,67 @@ Design name:unnamed:
             vpiParent: Assert name:a_wr
             vpiClockingEvent Operation start:17:28 end:17:41:
               vpiParent: PropertySpec
+              vpiDecompile: posedge clock
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clock start:17:36 end:17:41:
                   vpiParent: Operation
+                  vpiDecompile: clock
                   vpiName: clock
                   vpiFullName: top.a_wr.clock
                   vpiActual: Net name:clock
             vpiPropertyExpr Operation start:17:43 end:17:58:
               vpiParent: PropertySpec
+              vpiDecompile: write |=> ready
               vpiOpType: non overlap imply (51)
               vpiOperand (2 items):
                 RefObj name:write start:17:43 end:17:48:
                   vpiParent: Operation
+                  vpiDecompile: write
                   vpiName: write
                   vpiFullName: top.a_wr.write
                   vpiActual: Variable name:write
                 RefObj name:ready start:17:53 end:17:58:
                   vpiParent: Operation
+                  vpiDecompile: ready
                   vpiName: ready
                   vpiFullName: top.a_wr.ready
                   vpiActual: Variable name:ready
       vpiVariable (3 items):
         Variable name:read start:2:8 end:2:12:
           vpiParent: Module name:top
+          vpiDecompile: read
           vpiName: read
           vpiFullName: top.read
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:2 end:2:7:
             vpiParent: Variable name:read
+            vpiDecompile: logic
             vpiFullName: top.read
             vpiActual: LogicTypespec
         Variable name:write start:2:14 end:2:19:
           vpiParent: Module name:top
+          vpiDecompile: write
           vpiName: write
           vpiFullName: top.write
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:2 end:2:7:
             vpiParent: Variable name:write
+            vpiDecompile: logic
             vpiFullName: top.write
             vpiActual: LogicTypespec
         Variable name:ready start:2:21 end:2:26:
           vpiParent: Module name:top
+          vpiDecompile: ready
           vpiName: ready
           vpiFullName: top.ready
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:2 end:2:7:
             vpiParent: Variable name:ready
+            vpiDecompile: logic
             vpiFullName: top.ready
             vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -351,6 +368,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -358,22 +376,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:clock start:1:25 end:1:30:
           vpiParent: Module name:top
+          vpiDecompile: clock
           vpiName: clock
           vpiFullName: top.clock
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:1:19 end:1:24:
             vpiParent: Net name:clock
+            vpiDecompile: logic
             vpiFullName: top.clock
             vpiActual: LogicTypespec
         Net name:ctrl start:1:32 end:1:36:
           vpiParent: Module name:top
+          vpiDecompile: ctrl
           vpiName: ctrl
           vpiFullName: top.ctrl
           vpiConstantSelect: true
           vpiNetType: wire (1)
-          vpiTypespec RefTypespec:
+          vpiTypespec RefTypespec start:1:19 end:1:24:
             vpiParent: Net name:ctrl
+            vpiDecompile: logic
             vpiFullName: top.ctrl
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -385,11 +407,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clock start:1:25 end:1:30:
             vpiParent: Port name:clock
+            vpiDecompile: clock
             vpiName: clock
             vpiFullName: top.clock.clock
             vpiActual: Net name:clock
           vpiTypespec RefTypespec start:1:19 end:1:24:
             vpiParent: Port name:clock
+            vpiDecompile: logic
             vpiFullName: top.clock
             vpiActual: LogicTypespec
         Port name:ctrl start:1:32 end:1:36:
@@ -400,11 +424,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:ctrl start:1:32 end:1:36:
             vpiParent: Port name:ctrl
+            vpiDecompile: ctrl
             vpiName: ctrl
             vpiFullName: top.ctrl.ctrl
             vpiActual: Net name:ctrl
-          vpiTypespec RefTypespec:
+          vpiTypespec RefTypespec start:1:19 end:1:24:
             vpiParent: Port name:ctrl
+            vpiDecompile: logic
             vpiFullName: top.ctrl
             vpiActual: LogicTypespec
       vpiContAssign (3 items):
@@ -414,21 +440,25 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:read start:9:9 end:9:13:
             vpiParent: ContAssign
+            vpiDecompile: read
             vpiName: read
             vpiFullName: top.read
             vpiActual: Variable name:read
-          vpiRhs RefObj name:uut.read start:9:16 end:9:24:
+          vpiRhs RefObj name:read start:9:16 end:9:24:
             vpiParent: ContAssign
-            vpiName: uut.read
-            vpiFullName: top.uut.read
+            vpiDecompile: uut.read
+            vpiName: read
+            vpiFullName: top.read
             vpiPathElem (2 items):
               RefObj name:uut start:9:16 end:9:19:
-                vpiParent: RefObj name:uut.read
+                vpiParent: RefObj name:read
+                vpiDecompile: uut
                 vpiName: uut
                 vpiFullName: top.uut
                 vpiActual: RefInstance name:uut
               RefObj name:read start:9:20 end:9:24:
-                vpiParent: RefObj name:uut.read
+                vpiParent: RefObj name:read
+                vpiDecompile: read
                 vpiName: read
                 vpiFullName: top.read
                 vpiActual: Variable name:read
@@ -439,21 +469,25 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:write start:10:9 end:10:14:
             vpiParent: ContAssign
+            vpiDecompile: write
             vpiName: write
             vpiFullName: top.write
             vpiActual: Variable name:write
-          vpiRhs RefObj name:uut.write start:10:17 end:10:26:
+          vpiRhs RefObj name:write start:10:17 end:10:26:
             vpiParent: ContAssign
-            vpiName: uut.write
-            vpiFullName: top.uut.write
+            vpiDecompile: uut.write
+            vpiName: write
+            vpiFullName: top.write
             vpiPathElem (2 items):
               RefObj name:uut start:10:17 end:10:20:
-                vpiParent: RefObj name:uut.write
+                vpiParent: RefObj name:write
+                vpiDecompile: uut
                 vpiName: uut
                 vpiFullName: top.uut
                 vpiActual: RefInstance name:uut
               RefObj name:write start:10:21 end:10:26:
-                vpiParent: RefObj name:uut.write
+                vpiParent: RefObj name:write
+                vpiDecompile: write
                 vpiName: write
                 vpiFullName: top.write
                 vpiActual: Variable name:write
@@ -464,21 +498,25 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:ready start:11:9 end:11:14:
             vpiParent: ContAssign
+            vpiDecompile: ready
             vpiName: ready
             vpiFullName: top.ready
             vpiActual: Variable name:ready
-          vpiRhs RefObj name:uut.ready start:11:17 end:11:26:
+          vpiRhs RefObj name:ready start:11:17 end:11:26:
             vpiParent: ContAssign
-            vpiName: uut.ready
-            vpiFullName: top.uut.ready
+            vpiDecompile: uut.ready
+            vpiName: ready
+            vpiFullName: top.ready
             vpiPathElem (2 items):
               RefObj name:uut start:11:17 end:11:20:
-                vpiParent: RefObj name:uut.ready
+                vpiParent: RefObj name:ready
+                vpiDecompile: uut
                 vpiName: uut
                 vpiFullName: top.uut
                 vpiActual: RefInstance name:uut
               RefObj name:ready start:11:21 end:11:26:
-                vpiParent: RefObj name:uut.ready
+                vpiParent: RefObj name:ready
+                vpiDecompile: ready
                 vpiName: ready
                 vpiFullName: top.ready
                 vpiActual: Variable name:ready
@@ -491,6 +529,7 @@ Design name:unnamed:
           vpiExpr: Net name:clock
           vpiTypespec RefTypespec start:1:19 end:1:24:
             vpiParent: IODecl name:clock
+            vpiDecompile: logic
             vpiFullName: top.clock
             vpiActual: LogicTypespec
         IODecl name:ctrl start:1:32 end:1:36:
@@ -500,6 +539,7 @@ Design name:unnamed:
           vpiExpr: Net name:ctrl
           vpiTypespec RefTypespec start:1:32 end:1:36:
             vpiParent: IODecl name:ctrl
+            vpiDecompile: logic
             vpiFullName: top.ctrl
             vpiActual: LogicTypespec
       vpiRefInstance (1 items):
@@ -508,6 +548,7 @@ Design name:unnamed:
           vpiName: uut
           vpiTypespec RefTypespec name:demo start:4:2 end:4:6:
             vpiParent: RefInstance name:uut
+            vpiDecompile: demo
             vpiName: demo
             vpiFullName: top.uut.demo
             vpiActual: UnsupportedTypespec name:demo
@@ -517,10 +558,12 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:clock start:5:4 end:5:9:
                 vpiParent: NamedArgument
+                vpiDecompile: clock
                 vpiName: clock
                 vpiFullName: top.uut.clock
               vpiHighConn RefObj name:clock start:5:10 end:5:15:
                 vpiParent: NamedArgument
+                vpiDecompile: clock
                 vpiName: clock
                 vpiFullName: top.uut.clock
                 vpiActual: Net name:clock
@@ -529,10 +572,12 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:ctrl start:6:4 end:6:8:
                 vpiParent: NamedArgument
+                vpiDecompile: ctrl
                 vpiName: ctrl
                 vpiFullName: top.uut.ctrl
               vpiHighConn RefObj name:ctrl start:6:9 end:6:13:
                 vpiParent: NamedArgument
+                vpiDecompile: ctrl
                 vpiName: ctrl
                 vpiFullName: top.uut.ctrl
                 vpiActual: Net name:ctrl

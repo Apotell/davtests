@@ -399,7 +399,7 @@ AST_DEBUG_END
 [WRN:CP3141] $Source01/dut.sv:41:1: No time unit or time precision is specified for "top".
 [INF:CP3001] $Source01/dut.sv:49:1: Compiling module "aes".
 [INF:CP3006] $Source01/dut.sv:52:43: Compiling generate block "gen_alert_tx".
-[WRN:CP3141] $Source01/dut.sv:49:1: No time unit or time precision is specified for "aes #(.AlertAsyncOn({4{{1'b1}}}))".
+[WRN:CP3141] $Source01/dut.sv:49:1: No time unit or time precision is specified for "aes #(.AlertAsyncOn({4{1'b1}}))".
 [NTE:EL4021] The design has more than one top-level module.
 [NTE:EL4020] $Source01/dut.sv:7:1: Top-level module "test".
 [NTE:EL4020] $Source01/dut.sv:41:1: Top-level module "top".
@@ -425,40 +425,46 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:NAlerts start:3:17 end:3:24:
           vpiParent: Package name:alert_handler_reg_pkg
+          vpiDecompile: NAlerts
           vpiName: NAlerts
           vpiFullName: alert_handler_reg_pkg::NAlerts
           vpiLocalParam: true
           vpiTypespec RefTypespec start:3:13 end:3:16:
             vpiParent: Parameter name:NAlerts
+            vpiDecompile: int
             vpiFullName: alert_handler_reg_pkg::NAlerts
             vpiActual: IntTypespec
           vpiExpr Constant start:3:27 end:3:29:
             vpiParent: Parameter name:NAlerts
+            vpiDecompile: "35"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "35"
             vpiValue: 35
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: alert_handler_reg_pkg::NAlerts
               vpiActual: IntTypespec
         Parameter name:AsyncOn start:4:33 end:4:40:
           vpiParent: Package name:alert_handler_reg_pkg
+          vpiDecompile: AsyncOn
           vpiName: AsyncOn
           vpiFullName: alert_handler_reg_pkg::AsyncOn
           vpiLocalParam: true
           vpiTypespec RefTypespec start:4:13 end:4:32:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: logic [NAlerts - 1:0]
             vpiFullName: alert_handler_reg_pkg::AsyncOn
             vpiActual: LogicTypespec
           vpiExpr Constant start:4:43 end:4:82:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: "35'b11111111111111111100000000000000000"
             vpiConstType: binary (3)
             vpiSize: 35
-            vpiDecompile: "35'b11111111111111111100000000000000000"
             vpiValue: "11111111111111111100000000000000000"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: alert_handler_reg_pkg::AsyncOn
               vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -469,31 +475,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:4:20 end:4:29:
                 vpiParent: Range
+                vpiDecompile: NAlerts - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:NAlerts start:4:20 end:4:27:
                     vpiParent: Operation
+                    vpiDecompile: NAlerts
                     vpiName: NAlerts
                     vpiFullName: alert_handler_reg_pkg::NAlerts
                     vpiActual: Parameter name:NAlerts
                   Constant start:4:28 end:4:29:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: alert_handler_reg_pkg
                       vpiActual: IntTypespec
               vpiRightRange Constant start:4:30 end:4:31:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: alert_handler_reg_pkg
                   vpiActual: IntTypespec
           vpiVector: true
@@ -503,6 +513,7 @@ Design name:unnamed:
       vpiDefLineNo: 2
       vpiLibrary RefObj name:work start:2:9 end:2:30:
         vpiParent: Package name:alert_handler_reg_pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: alert_handler_reg_pkg::work
         vpiActual: Library name:work
@@ -516,55 +527,63 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:Toto start:9:12 end:9:16:
           vpiParent: Module name:test
+          vpiDecompile: Toto
           vpiName: Toto
           vpiFullName: test.Toto
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:Toto
+            vpiDecompile: logic
             vpiFullName: test.Toto
             vpiActual: LogicTypespec
-          vpiExpr RefObj name:alert_handler_reg_pkg::AsyncOn[22:21] start:9:19:
+          vpiExpr RefObj name:AsyncOn start:9:19:
             vpiParent: Parameter name:Toto
-            vpiName: alert_handler_reg_pkg::AsyncOn[22:21]
-            vpiFullName: test.Toto.alert_handler_reg_pkg::AsyncOn[22:21]
+            vpiDecompile: alert_handler_reg_pkg::AsyncOn[22:21]
+            vpiName: AsyncOn
+            vpiFullName: test.Toto.AsyncOn
             vpiPathElem (2 items):
               RefObj name:alert_handler_reg_pkg start:9:19 end:9:40:
-                vpiParent: RefObj name:alert_handler_reg_pkg::AsyncOn[22:21]
+                vpiParent: RefObj name:AsyncOn
+                vpiDecompile: alert_handler_reg_pkg
                 vpiName: alert_handler_reg_pkg
                 vpiFullName: test.Toto.alert_handler_reg_pkg
                 vpiActual: Package name:alert_handler_reg_pkg
-              PartSelect name:AsyncOn[22:21] start:9:42 end:9:56:
-                vpiParent: RefObj name:alert_handler_reg_pkg::AsyncOn[22:21]
-                vpiName: AsyncOn[22:21]
-                vpiFullName: test.Toto.alert_handler_reg_pkg::AsyncOn[22:21].AsyncOn[22:21]
+              PartSelect name:AsyncOn start:9:42 end:9:56:
+                vpiParent: RefObj name:AsyncOn
+                vpiDecompile: AsyncOn[22:21]
+                vpiName: AsyncOn
+                vpiFullName: test.Toto.AsyncOn.AsyncOn
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:AsyncOn start:9:42 end:9:49:
-                  vpiParent: PartSelect name:AsyncOn[22:21]
+                  vpiParent: PartSelect name:AsyncOn
+                  vpiDecompile: AsyncOn
                   vpiName: AsyncOn
-                  vpiFullName: test.Toto.alert_handler_reg_pkg::AsyncOn[22:21].AsyncOn[22:21].AsyncOn
+                  vpiFullName: test.Toto.AsyncOn.AsyncOn.AsyncOn
                   vpiActual: Parameter name:AsyncOn
                 vpiRange Range start:9:50 end:9:55:
-                  vpiParent: PartSelect name:AsyncOn[22:21]
+                  vpiParent: PartSelect name:AsyncOn
                   vpiLeftRange Constant start:9:50 end:9:52:
                     vpiParent: Range
+                    vpiDecompile: "22"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "22"
                     vpiValue: 22
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: test.Toto.alert_handler_reg_pkg::AsyncOn[22:21].AsyncOn[22:21]
+                      vpiDecompile: int
+                      vpiFullName: test.Toto.AsyncOn.AsyncOn
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:9:53 end:9:55:
                     vpiParent: Range
+                    vpiDecompile: "21"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "21"
                     vpiValue: 21
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: test.Toto.alert_handler_reg_pkg::AsyncOn[22:21].AsyncOn[22:21]
+                      vpiDecompile: int
+                      vpiFullName: test.Toto.AsyncOn.AsyncOn
                       vpiActual: IntTypespec
-            vpiActual: PartSelect name:AsyncOn[22:21]
+            vpiActual: PartSelect name:AsyncOn
       vpiTypespec (1 items):
         LogicTypespec:
           vpiParent: Module name:test
@@ -577,6 +596,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:7:8 end:7:12:
         vpiParent: Module name:test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test.work
         vpiActual: Library name:work
@@ -594,38 +614,44 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:AsyncOn start:15:17 end:15:24:
           vpiParent: "Module name:prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0))"
+          vpiDecompile: AsyncOn
           vpiName: AsyncOn
           vpiFullName: "prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0)).AsyncOn"
           vpiTypespec RefTypespec start:15:13 end:15:16:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: bit
             vpiFullName: "prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0)).AsyncOn"
             vpiActual: BitTypespec
           vpiExpr Constant start:15:27 end:15:31:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: "1'b1"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b1"
             vpiValue: "1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: "prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0)).AsyncOn"
               vpiActual: LogicTypespec
         Parameter name:IsFatal start:16:17 end:16:24:
           vpiParent: "Module name:prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0))"
+          vpiDecompile: IsFatal
           vpiName: IsFatal
           vpiFullName: "prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0)).IsFatal"
           vpiTypespec RefTypespec start:16:13 end:16:16:
             vpiParent: Parameter name:IsFatal
+            vpiDecompile: bit
             vpiFullName: "prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0)).IsFatal"
             vpiActual: BitTypespec
           vpiExpr Constant start:16:27 end:16:31:
             vpiParent: Parameter name:IsFatal
+            vpiDecompile: "1'b0"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b0"
             vpiValue: "0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: "prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0)).IsFatal"
               vpiActual: LogicTypespec
       vpiTypespec (3 items):
@@ -643,6 +669,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:13:8 end:13:25:
         vpiParent: "Module name:prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0))"
+        vpiDecompile: work
         vpiName: work
         vpiFullName: "prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0)).work"
         vpiActual: Library name:work
@@ -659,6 +686,7 @@ Design name:unnamed:
           vpiName: dec_ack
           vpiTypespec RefTypespec name:prim_diff_decode start:19:3 end:19:19:
             vpiParent: RefInstance name:dec_ack
+            vpiDecompile: prim_diff_decode #(.AsyncOn(AsyncOn))
             vpiName: prim_diff_decode
             vpiFullName: "prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0)).dec_ack.prim_diff_decode"
             vpiActual: ModuleTypespec name:prim_diff_decode #(.AsyncOn(AsyncOn))
@@ -667,6 +695,7 @@ Design name:unnamed:
           vpiParent: "Module name:prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0))"
           vpiCondition RefObj name:AsyncOn start:23:9 end:23:16:
             vpiParent: GenIf
+            vpiDecompile: AsyncOn
             vpiName: AsyncOn
             vpiFullName: "prim_alert_sender #(.AsyncOn(1'b1), .IsFatal(1'b0)).AsyncOn"
             vpiActual: Parameter name:AsyncOn
@@ -686,6 +715,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:28:8 end:28:12:
         vpiParent: Module name:GOOD
+        vpiDecompile: work
         vpiName: work
         vpiFullName: GOOD.work
         vpiActual: Library name:work
@@ -703,20 +733,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:AsyncOn start:32:17 end:32:24:
           vpiParent: "Module name:prim_diff_decode #(.AsyncOn(1'b0))"
+          vpiDecompile: AsyncOn
           vpiName: AsyncOn
           vpiFullName: "prim_diff_decode #(.AsyncOn(1'b0)).AsyncOn"
           vpiTypespec RefTypespec start:32:13 end:32:16:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: bit
             vpiFullName: "prim_diff_decode #(.AsyncOn(1'b0)).AsyncOn"
             vpiActual: BitTypespec
           vpiExpr Constant start:32:27 end:32:31:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: "1'b0"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b0"
             vpiValue: "0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: "prim_diff_decode #(.AsyncOn(1'b0)).AsyncOn"
               vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -733,6 +766,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:31:8 end:31:24:
         vpiParent: "Module name:prim_diff_decode #(.AsyncOn(1'b0))"
+        vpiDecompile: work
         vpiName: work
         vpiFullName: "prim_diff_decode #(.AsyncOn(1'b0)).work"
         vpiActual: Library name:work
@@ -748,6 +782,7 @@ Design name:unnamed:
           vpiParent: "Module name:prim_diff_decode #(.AsyncOn(1'b0))"
           vpiCondition RefObj name:AsyncOn start:35:7 end:35:14:
             vpiParent: GenIf
+            vpiDecompile: AsyncOn
             vpiName: AsyncOn
             vpiFullName: "prim_diff_decode #(.AsyncOn(1'b0)).AsyncOn"
             vpiActual: Parameter name:AsyncOn
@@ -763,6 +798,7 @@ Design name:unnamed:
                 vpiName: good
                 vpiTypespec RefTypespec name:GOOD start:36:6 end:36:10:
                   vpiParent: RefInstance name:good
+                  vpiDecompile: GOOD
                   vpiName: GOOD
                   vpiFullName: "prim_diff_decode #(.AsyncOn(1'b0)).gen_async.good.GOOD"
                   vpiActual: ModuleTypespec name:GOOD
@@ -780,6 +816,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:41:8 end:41:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -796,91 +833,102 @@ Design name:unnamed:
           vpiName: u_aes
           vpiTypespec RefTypespec name:aes start:43:3 end:43:6:
             vpiParent: RefInstance name:u_aes
+            vpiDecompile: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21]))
             vpiName: aes
             vpiFullName: top.u_aes.aes
             vpiActual: ModuleTypespec name:aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21]))
-    "Module name:aes #(.AlertAsyncOn({4{{1'b1}}})) file:$Source01/dut.sv start:49:1 end:60:10":
+    "Module name:aes #(.AlertAsyncOn({4{1'b1}})) file:$Source01/dut.sv start:49:1 end:60:10":
       vpiParent: Design name:unnamed
-      "vpiName Identifier name:aes #(.AlertAsyncOn({4{{1'b1}}})) start:49:8 end:49:11":
-      vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}}))"
+      "vpiName Identifier name:aes #(.AlertAsyncOn({4{1'b1}})) start:49:8 end:49:11":
+      vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}}))"
       vpiParameter (1 items):
         Parameter name:AlertAsyncOn start:50:28 end:50:40:
-          vpiParent: "Module name:aes #(.AlertAsyncOn({4{{1'b1}}}))"
+          vpiParent: "Module name:aes #(.AlertAsyncOn({4{1'b1}}))"
+          vpiDecompile: AlertAsyncOn
           vpiName: AlertAsyncOn
-          vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).AlertAsyncOn"
+          vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).AlertAsyncOn"
           vpiTypespec RefTypespec start:50:14 end:50:27:
             vpiParent: Parameter name:AlertAsyncOn
-            vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).AlertAsyncOn"
+            vpiDecompile: logic [4 - 1:0]
+            vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).AlertAsyncOn"
             vpiActual: LogicTypespec
           vpiExpr Operation start:50:43 end:50:52:
             vpiParent: Parameter name:AlertAsyncOn
+            vpiDecompile: "{4{1'b1}}"
             vpiOpType: multi-concatenation (34)
             vpiOperand (2 items):
               Constant start:50:44 end:50:45:
                 vpiParent: Operation
+                vpiDecompile: "4"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "4"
                 vpiValue: 4
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
-                  vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).AlertAsyncOn"
+                  vpiDecompile: int
+                  vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).AlertAsyncOn"
                   vpiActual: IntTypespec
               Operation start:50:45 end:50:51:
                 vpiParent: Operation
+                vpiDecompile: "{1'b1}"
                 vpiOpType: concatenation (33)
                 vpiOperand (1 items):
                   Constant start:50:46 end:50:50:
                     vpiParent: Operation
+                    vpiDecompile: "1'b1"
                     vpiConstType: binary (3)
                     vpiSize: 1
-                    vpiDecompile: "1'b1"
                     vpiValue: "1"
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).AlertAsyncOn"
+                      vpiDecompile: logic
+                      vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).AlertAsyncOn"
                       vpiActual: LogicTypespec
       vpiTypespec (2 items):
         LogicTypespec:
-          vpiParent: "Module name:aes #(.AlertAsyncOn({4{{1'b1}}}))"
+          vpiParent: "Module name:aes #(.AlertAsyncOn({4{1'b1}}))"
         LogicTypespec:
-          vpiParent: "Module name:aes #(.AlertAsyncOn({4{{1'b1}}}))"
+          vpiParent: "Module name:aes #(.AlertAsyncOn({4{1'b1}}))"
           vpiRange (1 items):
             Range start:50:20 end:50:27:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:50:21 end:50:24:
                 vpiParent: Range
+                vpiDecompile: "4 - 1"
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   Constant start:50:21 end:50:22:
                     vpiParent: Operation
+                    vpiDecompile: "4"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "4"
                     vpiValue: 4
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}}))"
+                      vpiDecompile: int
+                      vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}}))"
                       vpiActual: IntTypespec
                   Constant start:50:23 end:50:24:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}}))"
+                      vpiDecompile: int
+                      vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}}))"
                       vpiActual: IntTypespec
               vpiRightRange Constant start:50:25 end:50:26:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
-                  vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}}))"
+                  vpiDecompile: int
+                  vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}}))"
                   vpiActual: IntTypespec
           vpiVector: true
       vpiDefName: aes
@@ -890,26 +938,28 @@ Design name:unnamed:
       vpiDefDelayMode: none (1)
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:49:8 end:49:11:
-        vpiParent: "Module name:aes #(.AlertAsyncOn({4{{1'b1}}}))"
+        vpiParent: "Module name:aes #(.AlertAsyncOn({4{1'b1}}))"
+        vpiDecompile: work
         vpiName: work
-        vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).work"
+        vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).work"
         vpiActual: Library name:work
       vpiCell: aes
       vpiUnit: Unit
       vpiPort (1 items):
         Port start:50:53 end:50:55:
-          vpiParent: "Module name:aes #(.AlertAsyncOn({4{{1'b1}}}))"
+          vpiParent: "Module name:aes #(.AlertAsyncOn({4{1'b1}}))"
           vpiPortType: port (44)
           vpiDirection: no direction (5)
       vpiGenStmt (1 items):
         GenFor start:52:4 end:58:6:
-          vpiParent: "Module name:aes #(.AlertAsyncOn({4{{1'b1}}}))"
-          vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}}))"
+          vpiParent: "Module name:aes #(.AlertAsyncOn({4{1'b1}}))"
+          vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}}))"
           vpiGenVar (1 items):
             GenVar name:i start:52:16 end:52:17:
               vpiParent: GenFor
+              vpiDecompile: i
               vpiName: i
-              vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).i"
+              vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).i"
           vpiForInitStmt (1 items):
             Assignment start:52:16 end:52:21:
               vpiParent: GenFor
@@ -917,47 +967,53 @@ Design name:unnamed:
               vpiLhs: GenVar name:i
               vpiRhs Constant start:52:20 end:52:21:
                 vpiParent: Assignment
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
-                  vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}}))"
+                  vpiDecompile: int
+                  vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}}))"
                   vpiActual: IntTypespec
           vpiForIncStmt (1 items):
             Operation start:52:30 end:52:33:
               vpiParent: GenFor
+              vpiDecompile: i++
               vpiOpType: post inc (64)
               vpiOperand (1 items):
                 RefObj name:i start:52:30 end:52:31:
                   vpiParent: Operation
+                  vpiDecompile: i
                   vpiName: i
-                  vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).i"
+                  vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).i"
                   vpiActual: GenVar name:i
           vpiCondition Operation start:52:23 end:52:28:
             vpiParent: GenFor
+            vpiDecompile: i < 4
             vpiOpType: less than (20)
             vpiOperand (2 items):
               RefObj name:i start:52:23 end:52:24:
                 vpiParent: Operation
+                vpiDecompile: i
                 vpiName: i
-                vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).i"
+                vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).i"
                 vpiActual: GenVar name:i
               Constant start:52:27 end:52:28:
                 vpiParent: Operation
+                vpiDecompile: "4"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "4"
                 vpiValue: 4
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
-                  vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}}))"
+                  vpiDecompile: int
+                  vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}}))"
                   vpiActual: IntTypespec
           vpiStmt GenBlock name:gen_alert_tx start:52:35 end:58:6:
             vpiParent: GenFor
             vpiName Identifier name:gen_alert_tx start:52:43 end:52:55:
-            vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).gen_alert_tx"
+            vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).gen_alert_tx"
             vpiTypespec (1 items):
               ModuleTypespec name:prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)):
             vpiRefInstance (1 items):
@@ -966,8 +1022,9 @@ Design name:unnamed:
                 vpiName: alert_sender
                 vpiTypespec RefTypespec name:prim_alert_sender start:53:5 end:53:22:
                   vpiParent: RefInstance name:alert_sender
+                  vpiDecompile: prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i))
                   vpiName: prim_alert_sender
-                  vpiFullName: "aes #(.AlertAsyncOn({4{{1'b1}}})).gen_alert_tx.alert_sender.prim_alert_sender"
+                  vpiFullName: "aes #(.AlertAsyncOn({4{1'b1}})).gen_alert_tx.alert_sender.prim_alert_sender"
                   vpiActual: ModuleTypespec name:prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i))
     "Module name:prim_diff_decode #(.AsyncOn(1'b1)) file:$Source01/dut.sv start:31:1 end:39:10":
       vpiParent: Design name:unnamed
@@ -976,20 +1033,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:AsyncOn start:32:17 end:32:24:
           vpiParent: "Module name:prim_diff_decode #(.AsyncOn(1'b1))"
+          vpiDecompile: AsyncOn
           vpiName: AsyncOn
           vpiFullName: "prim_diff_decode #(.AsyncOn(1'b1)).AsyncOn"
           vpiTypespec RefTypespec start:32:13 end:32:16:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: bit
             vpiFullName: "prim_diff_decode #(.AsyncOn(1'b1)).AsyncOn"
             vpiActual: BitTypespec
           vpiExpr Constant start:15:27 end:15:31:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: "1'b1"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b1"
             vpiValue: "1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: "prim_diff_decode #(.AsyncOn(1'b1)).AsyncOn"
               vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -1006,6 +1066,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:31:8 end:31:24:
         vpiParent: "Module name:prim_diff_decode #(.AsyncOn(1'b1))"
+        vpiDecompile: work
         vpiName: work
         vpiFullName: "prim_diff_decode #(.AsyncOn(1'b1)).work"
         vpiActual: Library name:work
@@ -1021,6 +1082,7 @@ Design name:unnamed:
           vpiParent: "Module name:prim_diff_decode #(.AsyncOn(1'b1))"
           vpiCondition RefObj name:AsyncOn start:35:7 end:35:14:
             vpiParent: GenIf
+            vpiDecompile: AsyncOn
             vpiName: AsyncOn
             vpiFullName: "prim_diff_decode #(.AsyncOn(1'b1)).AsyncOn"
             vpiActual: Parameter name:AsyncOn
@@ -1036,6 +1098,7 @@ Design name:unnamed:
                 vpiName: good
                 vpiTypespec RefTypespec name:GOOD start:36:6 end:36:10:
                   vpiParent: RefInstance name:good
+                  vpiDecompile: GOOD
                   vpiName: GOOD
                   vpiFullName: "prim_diff_decode #(.AsyncOn(1'b1)).gen_async.good.GOOD"
                   vpiActual: ModuleTypespec name:GOOD
@@ -1076,7 +1139,7 @@ Design name:unnamed:
       vpiParent: Design name:unnamed
       vpiName Identifier name:aes start:49:8 end:49:11:
       vpiDefName: aes
-      vpiModule: "Module name:aes #(.AlertAsyncOn({4{{1'b1}}}))"
+      vpiModule: "Module name:aes #(.AlertAsyncOn({4{1'b1}}))"
     ModuleTypespec name:aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])) start:43:3 end:43:6:
       vpiParent: Design name:unnamed
       vpiName Identifier name:aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])) start:43:3 end:43:6:
@@ -1087,53 +1150,60 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:AlertAsyncOn start:44:6 end:44:18:
             vpiParent: ParamAssign
+            vpiDecompile: AlertAsyncOn
             vpiName: AlertAsyncOn
             vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).AlertAsyncOn
             vpiActual: Parameter name:AlertAsyncOn
-          vpiRhs RefObj name:alert_handler_reg_pkg::AsyncOn[22:21] start:44:19 end:44:56:
+          vpiRhs RefObj name:AsyncOn start:44:19 end:44:56:
             vpiParent: ParamAssign
-            vpiName: alert_handler_reg_pkg::AsyncOn[22:21]
-            vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).alert_handler_reg_pkg::AsyncOn[22:21]
+            vpiDecompile: alert_handler_reg_pkg::AsyncOn[22:21]
+            vpiName: AsyncOn
+            vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).AsyncOn
             vpiPathElem (2 items):
               RefObj name:alert_handler_reg_pkg start:44:19 end:44:40:
-                vpiParent: RefObj name:alert_handler_reg_pkg::AsyncOn[22:21]
+                vpiParent: RefObj name:AsyncOn
+                vpiDecompile: alert_handler_reg_pkg
                 vpiName: alert_handler_reg_pkg
                 vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).alert_handler_reg_pkg
                 vpiActual: Package name:alert_handler_reg_pkg
-              PartSelect name:AsyncOn[22:21] start:44:42 end:44:56:
-                vpiParent: RefObj name:alert_handler_reg_pkg::AsyncOn[22:21]
-                vpiName: AsyncOn[22:21]
-                vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).alert_handler_reg_pkg::AsyncOn[22:21].AsyncOn[22:21]
+              PartSelect name:AsyncOn start:44:42 end:44:56:
+                vpiParent: RefObj name:AsyncOn
+                vpiDecompile: AsyncOn[22:21]
+                vpiName: AsyncOn
+                vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).AsyncOn.AsyncOn
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:AsyncOn start:44:42 end:44:49:
-                  vpiParent: PartSelect name:AsyncOn[22:21]
+                  vpiParent: PartSelect name:AsyncOn
+                  vpiDecompile: AsyncOn
                   vpiName: AsyncOn
-                  vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).alert_handler_reg_pkg::AsyncOn[22:21].AsyncOn[22:21].AsyncOn
+                  vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).AsyncOn.AsyncOn.AsyncOn
                   vpiActual: Parameter name:AsyncOn
                 vpiRange Range start:44:50 end:44:55:
-                  vpiParent: PartSelect name:AsyncOn[22:21]
+                  vpiParent: PartSelect name:AsyncOn
                   vpiLeftRange Constant start:44:50 end:44:52:
                     vpiParent: Range
+                    vpiDecompile: "22"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "22"
                     vpiValue: 22
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).alert_handler_reg_pkg::AsyncOn[22:21].AsyncOn[22:21]
+                      vpiDecompile: int
+                      vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).AsyncOn.AsyncOn
                       vpiActual: IntTypespec
                   vpiRightRange Constant start:44:53 end:44:55:
                     vpiParent: Range
+                    vpiDecompile: "21"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "21"
                     vpiValue: 21
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).alert_handler_reg_pkg::AsyncOn[22:21].AsyncOn[22:21]
+                      vpiDecompile: int
+                      vpiFullName: aes #(.AlertAsyncOn(alert_handler_reg_pkg::AsyncOn[22:21])).AsyncOn.AsyncOn
                       vpiActual: IntTypespec
-            vpiActual: PartSelect name:AsyncOn[22:21]
-      vpiModule: "Module name:aes #(.AlertAsyncOn({4{{1'b1}}}))"
+            vpiActual: PartSelect name:AsyncOn
+      vpiModule: "Module name:aes #(.AlertAsyncOn({4{1'b1}}))"
     ModuleTypespec name:prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)) start:53:5 end:53:22:
       vpiParent: Design name:unnamed
       vpiName Identifier name:prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)) start:53:5 end:53:22:
@@ -1144,21 +1214,25 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:AsyncOn start:54:8 end:54:15:
             vpiParent: ParamAssign
+            vpiDecompile: AsyncOn
             vpiName: AsyncOn
             vpiFullName: prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)).AsyncOn
             vpiActual: Parameter name:AsyncOn
-          vpiRhs BitSelect name:AlertAsyncOn[i] start:54:16 end:54:31:
+          vpiRhs BitSelect name:AlertAsyncOn start:54:16 end:54:31:
             vpiParent: ParamAssign
-            vpiName: AlertAsyncOn[i]
-            vpiFullName: prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)).AlertAsyncOn[i]
+            vpiDecompile: AlertAsyncOn[i]
+            vpiName: AlertAsyncOn
+            vpiFullName: prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)).AlertAsyncOn
             vpiConstantSelect: true
             vpiPrefix RefObj name:AlertAsyncOn start:54:16 end:54:28:
-              vpiParent: BitSelect name:AlertAsyncOn[i]
+              vpiParent: BitSelect name:AlertAsyncOn
+              vpiDecompile: AlertAsyncOn
               vpiName: AlertAsyncOn
               vpiFullName: prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)).AlertAsyncOn
               vpiActual: Parameter name:AlertAsyncOn
             vpiIndex RefObj name:i start:54:29 end:54:30:
-              vpiParent: BitSelect name:AlertAsyncOn[i]
+              vpiParent: BitSelect name:AlertAsyncOn
+              vpiDecompile: i
               vpiName: i
               vpiFullName: prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)).i
               vpiActual: GenVar name:i
@@ -1167,11 +1241,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:IsFatal start:55:8 end:55:15:
             vpiParent: ParamAssign
+            vpiDecompile: IsFatal
             vpiName: IsFatal
             vpiFullName: prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)).IsFatal
             vpiActual: Parameter name:IsFatal
           vpiRhs RefObj name:i start:55:16 end:55:17:
             vpiParent: ParamAssign
+            vpiDecompile: i
             vpiName: i
             vpiFullName: prim_alert_sender #(.AsyncOn(AlertAsyncOn[i]), .IsFatal(i)).i
             vpiActual: GenVar name:i
@@ -1186,11 +1262,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:AsyncOn start:20:6 end:20:13:
             vpiParent: ParamAssign
+            vpiDecompile: AsyncOn
             vpiName: AsyncOn
             vpiFullName: prim_diff_decode #(.AsyncOn(AsyncOn)).AsyncOn
             vpiActual: Parameter name:AsyncOn
           vpiRhs RefObj name:AsyncOn start:20:14 end:20:21:
             vpiParent: ParamAssign
+            vpiDecompile: AsyncOn
             vpiName: AsyncOn
             vpiFullName: prim_diff_decode #(.AsyncOn(AsyncOn)).AsyncOn
             vpiActual: Parameter name:AsyncOn

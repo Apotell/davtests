@@ -299,6 +299,7 @@ Design name:unnamed:
               vpiName: x
               vpiTypespec RefTypespec start:3:5 end:3:15:
                 vpiParent: TypespecMember name:x
+                vpiDecompile: logic [7:0]
                 vpiFullName: pkg::x
                 vpiActual: LogicTypespec
             TypespecMember name:z start:4:16 end:4:17:
@@ -306,6 +307,7 @@ Design name:unnamed:
               vpiName: z
               vpiTypespec RefTypespec start:4:5 end:4:10:
                 vpiParent: TypespecMember name:z
+                vpiDecompile: logic
                 vpiFullName: pkg::z
                 vpiActual: LogicTypespec
       vpiTypedef (1 items):
@@ -324,22 +326,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:3:11 end:3:12:
                 vpiParent: Range
+                vpiDecompile: "7"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "7"
                 vpiValue: 7
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: pkg
                   vpiActual: IntTypespec
               vpiRightRange Constant start:3:13 end:3:14:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: pkg
                   vpiActual: IntTypespec
           vpiVector: true
@@ -360,6 +364,7 @@ Design name:unnamed:
       vpiDefLineNo: 1
       vpiLibrary RefObj name:work start:1:9 end:1:12:
         vpiParent: Package name:pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: pkg::work
         vpiActual: Library name:work
@@ -374,20 +379,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:Width start:8:28 end:8:33:
           vpiParent: Module name:dut #(.Width(1))
+          vpiDecompile: Width
           vpiName: Width
           vpiFullName: dut #(.Width(1)).Width
           vpiTypespec RefTypespec start:8:24 end:8:27:
             vpiParent: Parameter name:Width
+            vpiDecompile: int
             vpiFullName: dut #(.Width(1)).Width
             vpiActual: IntTypespec
           vpiExpr Constant start:8:36 end:8:37:
             vpiParent: Parameter name:Width
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: dut #(.Width(1)).Width
               vpiActual: IntTypespec
       vpiDefName: dut
@@ -398,6 +406,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:8:8 end:8:11:
         vpiParent: Module name:dut #(.Width(1))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: dut #(.Width(1)).work
         vpiActual: Library name:work
@@ -415,40 +424,48 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:SyncWidth start:12:19 end:12:28:
           vpiParent: Module name:top
+          vpiDecompile: SyncWidth
           vpiName: SyncWidth
           vpiFullName: top.SyncWidth
           vpiLocalParam: true
           vpiTypespec RefTypespec start:12:15 end:12:18:
             vpiParent: Parameter name:SyncWidth
+            vpiDecompile: int
             vpiFullName: top.SyncWidth
             vpiActual: IntTypespec
           vpiExpr SysFuncCall name:$bits start:12:31 end:12:47:
             vpiParent: Parameter name:SyncWidth
+            vpiDecompile: "$bits({in, in.x})"
             vpiName Identifier name:$bits start:12:31 end:12:36:
             vpiArgument (1 items):
               NamedArgument start:12:37 end:12:46:
                 vpiParent: SysFuncCall name:$bits
                 vpiHighConn Operation start:12:37 end:12:46:
                   vpiParent: NamedArgument
+                  vpiDecompile: "{in, in.x}"
                   vpiOpType: concatenation (33)
                   vpiOperand (2 items):
                     RefObj name:in start:12:38 end:12:40:
                       vpiParent: Operation
+                      vpiDecompile: in
                       vpiName: in
                       vpiFullName: top.SyncWidth.in
                       vpiActual: Net name:in
-                    RefObj name:in.x start:12:41 end:12:45:
+                    RefObj name:x start:12:41 end:12:45:
                       vpiParent: Operation
-                      vpiName: in.x
-                      vpiFullName: top.SyncWidth.in.x
+                      vpiDecompile: in.x
+                      vpiName: x
+                      vpiFullName: top.SyncWidth.x
                       vpiPathElem (2 items):
                         RefObj name:in start:12:41 end:12:43:
-                          vpiParent: RefObj name:in.x
+                          vpiParent: RefObj name:x
+                          vpiDecompile: in
                           vpiName: in
                           vpiFullName: top.SyncWidth.in
                           vpiActual: Net name:in
                         RefObj name:x start:12:44 end:12:45:
-                          vpiParent: RefObj name:in.x
+                          vpiParent: RefObj name:x
+                          vpiDecompile: x
                           vpiName: x
                           vpiFullName: top.SyncWidth.x
                           vpiActual: TypespecMember name:x
@@ -466,6 +483,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:11:8 end:11:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -473,24 +491,28 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:in start:11:33 end:11:35:
           vpiParent: Module name:top
+          vpiDecompile: in
           vpiName: in
           vpiFullName: top.in
           vpiConstantSelect: true
           vpiNetType: wire (1)
-          vpiTypespec RefTypespec name:pkg::struct_t start:11:19 end:11:32:
+          vpiTypespec RefTypespec name:struct_t start:11:19 end:11:32:
             vpiParent: Net name:in
-            vpiName: pkg::struct_t
-            vpiFullName: top.in.pkg::struct_t
+            vpiDecompile: pkg::struct_t
+            vpiName: struct_t
+            vpiFullName: top.in.struct_t
             vpiPathElem (2 items):
               RefObj name:pkg start:11:19 end:11:22:
-                vpiParent: RefTypespec name:pkg::struct_t
+                vpiParent: RefTypespec name:struct_t
+                vpiDecompile: pkg
                 vpiName: pkg
                 vpiFullName: top.in.pkg
                 vpiActual: Package name:pkg
               RefTypespec name:struct_t start:11:24 end:11:32:
-                vpiParent: RefTypespec name:pkg::struct_t
+                vpiParent: RefTypespec name:struct_t
+                vpiDecompile: struct_t
                 vpiName: struct_t
-                vpiFullName: top.in.pkg::struct_t.struct_t
+                vpiFullName: top.in.struct_t.struct_t
                 vpiActual: TypedefTypespec name:struct_t
             vpiActual: TypedefTypespec name:struct_t
       vpiUnit: Unit
@@ -502,23 +524,27 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:in start:11:33 end:11:35:
             vpiParent: Port name:in
+            vpiDecompile: in
             vpiName: in
             vpiFullName: top.in.in
             vpiActual: Net name:in
-          vpiTypespec RefTypespec name:pkg::struct_t start:11:19 end:11:32:
+          vpiTypespec RefTypespec name:struct_t start:11:19 end:11:32:
             vpiParent: Port name:in
-            vpiName: pkg::struct_t
-            vpiFullName: top.in.pkg::struct_t
+            vpiDecompile: pkg::struct_t
+            vpiName: struct_t
+            vpiFullName: top.in.struct_t
             vpiPathElem (2 items):
               RefObj name:pkg start:11:19 end:11:22:
-                vpiParent: RefTypespec name:pkg::struct_t
+                vpiParent: RefTypespec name:struct_t
+                vpiDecompile: pkg
                 vpiName: pkg
                 vpiFullName: top.in.pkg
                 vpiActual: Package name:pkg
               RefTypespec name:struct_t start:11:24 end:11:32:
-                vpiParent: RefTypespec name:pkg::struct_t
+                vpiParent: RefTypespec name:struct_t
+                vpiDecompile: struct_t
                 vpiName: struct_t
-                vpiFullName: top.in.pkg::struct_t.struct_t
+                vpiFullName: top.in.struct_t.struct_t
                 vpiActual: TypedefTypespec name:struct_t
             vpiActual: TypedefTypespec name:struct_t
       vpiIODecl (1 items):
@@ -527,20 +553,23 @@ Design name:unnamed:
           vpiName: in
           vpiDirection: input (1)
           vpiExpr: Net name:in
-          vpiTypespec RefTypespec name:pkg::struct_t start:11:19 end:11:32:
+          vpiTypespec RefTypespec name:struct_t start:11:19 end:11:32:
             vpiParent: IODecl name:in
-            vpiName: pkg::struct_t
-            vpiFullName: top.in.pkg::struct_t
+            vpiDecompile: pkg::struct_t
+            vpiName: struct_t
+            vpiFullName: top.in.struct_t
             vpiPathElem (2 items):
               RefObj name:pkg start:11:19 end:11:22:
-                vpiParent: RefTypespec name:pkg::struct_t
+                vpiParent: RefTypespec name:struct_t
+                vpiDecompile: pkg
                 vpiName: pkg
                 vpiFullName: top.in.pkg
                 vpiActual: Package name:pkg
               RefTypespec name:struct_t start:11:24 end:11:32:
-                vpiParent: RefTypespec name:pkg::struct_t
+                vpiParent: RefTypespec name:struct_t
+                vpiDecompile: struct_t
                 vpiName: struct_t
-                vpiFullName: top.in.pkg::struct_t.struct_t
+                vpiFullName: top.in.struct_t.struct_t
                 vpiActual: TypedefTypespec name:struct_t
             vpiActual: TypedefTypespec name:struct_t
       vpiSysTaskCall (5 items):
@@ -555,6 +584,7 @@ Design name:unnamed:
           vpiName: dut1
           vpiTypespec RefTypespec name:dut start:13:4 end:13:7:
             vpiParent: RefInstance name:dut1
+            vpiDecompile: dut #(.Width($bits({in.x})))
             vpiName: dut
             vpiFullName: top.dut1.dut
             vpiActual: ModuleTypespec name:dut #(.Width($bits({in.x})))
@@ -563,6 +593,7 @@ Design name:unnamed:
           vpiName: dut2
           vpiTypespec RefTypespec name:dut start:14:4 end:14:7:
             vpiParent: RefInstance name:dut2
+            vpiDecompile: dut #(.Width($bits({in})))
             vpiName: dut
             vpiFullName: top.dut2.dut
             vpiActual: ModuleTypespec name:dut #(.Width($bits({in})))
@@ -571,6 +602,7 @@ Design name:unnamed:
           vpiName: dut3
           vpiTypespec RefTypespec name:dut start:15:4 end:15:7:
             vpiParent: RefInstance name:dut3
+            vpiDecompile: dut #(.Width($bits(in)))
             vpiName: dut
             vpiFullName: top.dut3.dut
             vpiActual: ModuleTypespec name:dut #(.Width($bits(in)))
@@ -579,6 +611,7 @@ Design name:unnamed:
           vpiName: dut4
           vpiTypespec RefTypespec name:dut start:16:4 end:16:7:
             vpiParent: RefInstance name:dut4
+            vpiDecompile: dut #(.Width($bits({in, in.x})))
             vpiName: dut
             vpiFullName: top.dut4.dut
             vpiActual: ModuleTypespec name:dut #(.Width($bits({in, in.x})))
@@ -606,17 +639,20 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:Width start:15:11 end:15:16:
             vpiParent: ParamAssign
+            vpiDecompile: Width
             vpiName: Width
             vpiFullName: dut #(.Width($bits(in))).Width
             vpiActual: Parameter name:Width
           vpiRhs SysFuncCall name:$bits start:15:17 end:15:26:
             vpiParent: ParamAssign
+            vpiDecompile: "$bits(in)"
             vpiName Identifier name:$bits start:15:17 end:15:22:
             vpiArgument (1 items):
               NamedArgument start:15:23 end:15:25:
                 vpiParent: SysFuncCall name:$bits
                 vpiHighConn RefObj name:in start:15:23 end:15:25:
                   vpiParent: NamedArgument
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: dut #(.Width($bits(in))).in
                   vpiActual: Net name:in
@@ -631,36 +667,43 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:Width start:16:11 end:16:16:
             vpiParent: ParamAssign
+            vpiDecompile: Width
             vpiName: Width
             vpiFullName: dut #(.Width($bits({in, in.x}))).Width
             vpiActual: Parameter name:Width
           vpiRhs SysFuncCall name:$bits start:16:17 end:16:33:
             vpiParent: ParamAssign
+            vpiDecompile: "$bits({in, in.x})"
             vpiName Identifier name:$bits start:16:17 end:16:22:
             vpiArgument (1 items):
               NamedArgument start:16:23 end:16:32:
                 vpiParent: SysFuncCall name:$bits
                 vpiHighConn Operation start:16:23 end:16:32:
                   vpiParent: NamedArgument
+                  vpiDecompile: "{in, in.x}"
                   vpiOpType: concatenation (33)
                   vpiOperand (2 items):
                     RefObj name:in start:16:24 end:16:26:
                       vpiParent: Operation
+                      vpiDecompile: in
                       vpiName: in
                       vpiFullName: dut #(.Width($bits({in, in.x}))).in
                       vpiActual: Net name:in
-                    RefObj name:in.x start:16:27 end:16:31:
+                    RefObj name:x start:16:27 end:16:31:
                       vpiParent: Operation
-                      vpiName: in.x
-                      vpiFullName: dut #(.Width($bits({in, in.x}))).in.x
+                      vpiDecompile: in.x
+                      vpiName: x
+                      vpiFullName: dut #(.Width($bits({in, in.x}))).x
                       vpiPathElem (2 items):
                         RefObj name:in start:16:27 end:16:29:
-                          vpiParent: RefObj name:in.x
+                          vpiParent: RefObj name:x
+                          vpiDecompile: in
                           vpiName: in
                           vpiFullName: dut #(.Width($bits({in, in.x}))).in
                           vpiActual: Net name:in
                         RefObj name:x start:16:30 end:16:31:
-                          vpiParent: RefObj name:in.x
+                          vpiParent: RefObj name:x
+                          vpiDecompile: x
                           vpiName: x
                           vpiFullName: dut #(.Width($bits({in, in.x}))).x
                           vpiActual: TypespecMember name:x
@@ -676,31 +719,37 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:Width start:13:11 end:13:16:
             vpiParent: ParamAssign
+            vpiDecompile: Width
             vpiName: Width
             vpiFullName: dut #(.Width($bits({in.x}))).Width
             vpiActual: Parameter name:Width
           vpiRhs SysFuncCall name:$bits start:13:17 end:13:30:
             vpiParent: ParamAssign
+            vpiDecompile: "$bits({in.x})"
             vpiName Identifier name:$bits start:13:17 end:13:22:
             vpiArgument (1 items):
               NamedArgument start:13:23 end:13:29:
                 vpiParent: SysFuncCall name:$bits
                 vpiHighConn Operation start:13:23 end:13:29:
                   vpiParent: NamedArgument
+                  vpiDecompile: "{in.x}"
                   vpiOpType: concatenation (33)
                   vpiOperand (1 items):
-                    RefObj name:in.x start:13:24 end:13:28:
+                    RefObj name:x start:13:24 end:13:28:
                       vpiParent: Operation
-                      vpiName: in.x
-                      vpiFullName: dut #(.Width($bits({in.x}))).in.x
+                      vpiDecompile: in.x
+                      vpiName: x
+                      vpiFullName: dut #(.Width($bits({in.x}))).x
                       vpiPathElem (2 items):
                         RefObj name:in start:13:24 end:13:26:
-                          vpiParent: RefObj name:in.x
+                          vpiParent: RefObj name:x
+                          vpiDecompile: in
                           vpiName: in
                           vpiFullName: dut #(.Width($bits({in.x}))).in
                           vpiActual: Net name:in
                         RefObj name:x start:13:27 end:13:28:
-                          vpiParent: RefObj name:in.x
+                          vpiParent: RefObj name:x
+                          vpiDecompile: x
                           vpiName: x
                           vpiFullName: dut #(.Width($bits({in.x}))).x
                           vpiActual: TypespecMember name:x
@@ -716,21 +765,25 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:Width start:14:11 end:14:16:
             vpiParent: ParamAssign
+            vpiDecompile: Width
             vpiName: Width
             vpiFullName: dut #(.Width($bits({in}))).Width
             vpiActual: Parameter name:Width
           vpiRhs SysFuncCall name:$bits start:14:17 end:14:28:
             vpiParent: ParamAssign
+            vpiDecompile: "$bits({in})"
             vpiName Identifier name:$bits start:14:17 end:14:22:
             vpiArgument (1 items):
               NamedArgument start:14:23 end:14:27:
                 vpiParent: SysFuncCall name:$bits
                 vpiHighConn Operation start:14:23 end:14:27:
                   vpiParent: NamedArgument
+                  vpiDecompile: "{in}"
                   vpiOpType: concatenation (33)
                   vpiOperand (1 items):
                     RefObj name:in start:14:24 end:14:26:
                       vpiParent: Operation
+                      vpiDecompile: in
                       vpiName: in
                       vpiFullName: dut #(.Width($bits({in}))).in
                       vpiActual: Net name:in

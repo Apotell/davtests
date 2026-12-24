@@ -339,6 +339,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:15:8 end:15:18:
         vpiParent: Module name:process_tb
+        vpiDecompile: work
         vpiName: work
         vpiFullName: process_tb.work
         vpiActual: Library name:work
@@ -351,16 +352,19 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:N start:16:27 end:16:28:
               vpiParent: Task name:test
+              vpiDecompile: N
               vpiName: N
               vpiFullName: process_tb.test.N
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:16:23 end:16:26:
                 vpiParent: Variable name:N
+                vpiDecompile: int
                 vpiFullName: process_tb.test.N
                 vpiActual: IntTypespec
             Variable name:job start:17:11 end:17:14:
               vpiParent: Task name:test
+              vpiDecompile: job
               vpiName: job
               vpiFullName: process_tb.test.job
               vpiAutomatic: true
@@ -371,11 +375,13 @@ Design name:unnamed:
                 vpiExpr (1 items):
                   RefObj name:N start:17:24 end:17:25:
                     vpiParent: ArrayExpr
+                    vpiDecompile: N
                     vpiName: N
                     vpiFullName: process_tb.test.job.N
                     vpiActual: Variable name:N
               vpiTypespec RefTypespec name:process [] start:17:3 end:17:16:
                 vpiParent: Variable name:job
+                vpiDecompile: process []
                 vpiName: process []
                 vpiFullName: process_tb.test.job.process []
                 vpiActual: ArrayTypespec
@@ -387,6 +393,7 @@ Design name:unnamed:
                 vpiParent: ArrayTypespec
               vpiElemTypespec RefTypespec name:process start:17:3 end:17:10:
                 vpiParent: ArrayTypespec
+                vpiDecompile: process
                 vpiName: process
                 vpiFullName: process_tb.test.process
           vpiVisibility: public (1)
@@ -398,6 +405,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:16:23 end:16:26:
                 vpiParent: IODecl name:N
+                vpiDecompile: int
                 vpiFullName: process_tb.test.N
                 vpiActual: IntTypespec
           vpiStmt Begin:
@@ -410,6 +418,7 @@ Design name:unnamed:
                 vpiVariable (1 items):
                   Variable name:i start:19:15 end:19:16:
                     vpiParent: ForeachStmt
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: process_tb.test.i
                     vpiAutomatic: true
@@ -418,6 +427,7 @@ Design name:unnamed:
                     vpiVisibility: public (1)
                 vpiVariable RefObj name:job start:19:11 end:19:14:
                   vpiParent: ForeachStmt
+                  vpiDecompile: job
                   vpiName: job
                   vpiFullName: process_tb.test.job
                   vpiActual: Variable name:job
@@ -429,6 +439,7 @@ Design name:unnamed:
                   vpiVariable (1 items):
                     Variable name:k start:21:19 end:21:20:
                       vpiParent: ForkStmt
+                      vpiDecompile: k
                       vpiName: k
                       vpiFullName: process_tb.test.k
                       vpiAutomatic: true
@@ -436,11 +447,13 @@ Design name:unnamed:
                       vpiVisibility: public (1)
                       vpiExpr RefObj name:i start:21:23 end:21:24:
                         vpiParent: Variable name:k
+                        vpiDecompile: i
                         vpiName: i
                         vpiFullName: process_tb.test.k.i
                         vpiActual: Variable name:i
                       vpiTypespec RefTypespec start:21:15 end:21:18:
                         vpiParent: Variable name:k
+                        vpiDecompile: int
                         vpiFullName: process_tb.test.k
                         vpiActual: IntTypespec
                   vpiJoinType: none (1)
@@ -453,69 +466,82 @@ Design name:unnamed:
                           vpiParent: Begin
                           vpiBlocking: true
                           vpiOpType: assignment (96)
-                          vpiLhs BitSelect name:job[k] start:23:6 end:23:12:
+                          vpiLhs BitSelect name:job start:23:6 end:23:12:
                             vpiParent: Assignment
-                            vpiName: job[k]
-                            vpiFullName: process_tb.test.job[k]
+                            vpiDecompile: job[k]
+                            vpiName: job
+                            vpiFullName: process_tb.test.job
                             vpiPrefix RefObj name:job start:23:6 end:23:9:
-                              vpiParent: BitSelect name:job[k]
+                              vpiParent: BitSelect name:job
+                              vpiDecompile: job
                               vpiName: job
                               vpiFullName: process_tb.test.job
                               vpiActual: Variable name:job
                             vpiIndex RefObj name:k start:23:10 end:23:11:
-                              vpiParent: BitSelect name:job[k]
+                              vpiParent: BitSelect name:job
+                              vpiDecompile: k
                               vpiName: k
                               vpiFullName: process_tb.test.k
                               vpiActual: Variable name:k
-                          vpiRhs RefObj name:process.self() start:23:15 end:23:30:
+                          vpiRhs RefObj name:self start:23:15 end:23:30:
                             vpiParent: Assignment
-                            vpiName: process.self()
-                            vpiFullName: process_tb.test.process.self()
+                            vpiDecompile: process.self()
+                            vpiName: self
+                            vpiFullName: process_tb.test.self
                             vpiPathElem (2 items):
                               RefObj name:process start:23:15 end:23:22:
-                                vpiParent: RefObj name:process.self()
+                                vpiParent: RefObj name:self
+                                vpiDecompile: process
                                 vpiName: process
                                 vpiFullName: process_tb.test.process
                               FuncCall name:self start:23:24 end:23:30:
-                                vpiParent: RefObj name:process.self()
+                                vpiParent: RefObj name:self
+                                vpiDecompile: self()
                                 vpiName Identifier name:self start:23:24 end:23:28:
                         FuncCall name:suspend start:24:6 end:24:22:
                           vpiParent: Begin
+                          vpiDecompile: job[k].suspend()
                           vpiName Identifier name:suspend start:24:13 end:24:20:
-                          vpiPrefix BitSelect name:job[k] start:24:6 end:24:11:
+                          vpiPrefix BitSelect name:job start:24:6 end:24:11:
                             vpiParent: FuncCall name:suspend
-                            vpiName: job[k]
-                            vpiFullName: process_tb.test.job[k]
+                            vpiDecompile: job[k]
+                            vpiName: job
+                            vpiFullName: process_tb.test.job
                             vpiPrefix RefObj name:job start:24:6 end:24:9:
-                              vpiParent: BitSelect name:job[k]
+                              vpiParent: BitSelect name:job
+                              vpiDecompile: job
                               vpiName: job
                               vpiFullName: process_tb.test.job
                               vpiActual: Variable name:job
                             vpiIndex RefObj name:k start:24:10 end:24:11:
-                              vpiParent: BitSelect name:job[k]
+                              vpiParent: BitSelect name:job
+                              vpiDecompile: k
                               vpiName: k
                               vpiFullName: process_tb.test.k
                               vpiActual: Variable name:k
                         SysTaskCall name:$display start:25:6 end:25:31:
                           vpiParent: Begin
+                          vpiDecompile: "$display(\"process %d\", k)"
                           vpiName Identifier name:$display start:25:6 end:25:14:
                           vpiArgument (2 items):
                             NamedArgument start:25:15 end:25:27:
                               vpiParent: SysTaskCall name:$display
                               vpiHighConn Constant start:25:15 end:25:27:
                                 vpiParent: NamedArgument
+                                vpiDecompile: "\"process %d\""
                                 vpiConstType: string (6)
                                 vpiSize: 80
-                                vpiDecompile: "\"process %d\""
                                 vpiValue: process %d
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: string
                                   vpiFullName: process_tb.test
                                   vpiActual: StringTypespec
                             NamedArgument start:25:29 end:25:30:
                               vpiParent: SysTaskCall name:$display
                               vpiHighConn RefObj name:k start:25:29 end:25:30:
                                 vpiParent: NamedArgument
+                                vpiDecompile: k
                                 vpiName: k
                                 vpiFullName: process_tb.test.k
                                 vpiActual: Variable name:k
@@ -525,6 +551,7 @@ Design name:unnamed:
                 vpiVariable (1 items):
                   Variable name:i start:29:15 end:29:16:
                     vpiParent: ForeachStmt
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: process_tb.test.i
                     vpiAutomatic: true
@@ -533,6 +560,7 @@ Design name:unnamed:
                     vpiVisibility: public (1)
                 vpiVariable RefObj name:job start:29:11 end:29:14:
                   vpiParent: ForeachStmt
+                  vpiDecompile: job
                   vpiName: job
                   vpiFullName: process_tb.test.job
                   vpiActual: Variable name:job
@@ -544,32 +572,37 @@ Design name:unnamed:
                     vpiParent: WaitStmt
                   vpiCondition Operation start:30:9 end:30:23:
                     vpiParent: WaitStmt
+                    vpiDecompile: job[i] != null
                     vpiOpType: not equal (15)
                     vpiOperand (2 items):
-                      BitSelect name:job[i] start:30:9 end:30:15:
+                      BitSelect name:job start:30:9 end:30:15:
                         vpiParent: Operation
-                        vpiName: job[i]
-                        vpiFullName: process_tb.test.job[i]
+                        vpiDecompile: job[i]
+                        vpiName: job
+                        vpiFullName: process_tb.test.job
                         vpiPrefix RefObj name:job start:30:9 end:30:12:
-                          vpiParent: BitSelect name:job[i]
+                          vpiParent: BitSelect name:job
+                          vpiDecompile: job
                           vpiName: job
                           vpiFullName: process_tb.test.job
                           vpiActual: Variable name:job
                         vpiIndex RefObj name:i start:30:13 end:30:14:
-                          vpiParent: BitSelect name:job[i]
+                          vpiParent: BitSelect name:job
+                          vpiDecompile: i
                           vpiName: i
                           vpiFullName: process_tb.test.i
                           vpiActual: Variable name:i
                       Constant start:30:19 end:30:23:
                         vpiParent: Operation
-                        vpiConstType: null (12)
                         vpiDecompile: null
+                        vpiConstType: null (12)
               ForeachStmt start:32:3 end:33:20:
                 vpiParent: Begin
                 vpiFullName: process_tb.test
                 vpiVariable (1 items):
                   Variable name:i start:32:15 end:32:16:
                     vpiParent: ForeachStmt
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: process_tb.test.i
                     vpiAutomatic: true
@@ -578,6 +611,7 @@ Design name:unnamed:
                     vpiVisibility: public (1)
                 vpiVariable RefObj name:job start:32:11 end:32:14:
                   vpiParent: ForeachStmt
+                  vpiDecompile: job
                   vpiName: job
                   vpiFullName: process_tb.test.job
                   vpiActual: Variable name:job
@@ -585,42 +619,50 @@ Design name:unnamed:
                   Variable name:i:
                 vpiStmt FuncCall name:resume start:33:4 end:33:19:
                   vpiParent: ForeachStmt
+                  vpiDecompile: job[i].resume()
                   vpiName Identifier name:resume start:33:11 end:33:17:
-                  vpiPrefix BitSelect name:job[i] start:33:4 end:33:9:
+                  vpiPrefix BitSelect name:job start:33:4 end:33:9:
                     vpiParent: FuncCall name:resume
-                    vpiName: job[i]
-                    vpiFullName: process_tb.test.job[i]
+                    vpiDecompile: job[i]
+                    vpiName: job
+                    vpiFullName: process_tb.test.job
                     vpiPrefix RefObj name:job start:33:4 end:33:7:
-                      vpiParent: BitSelect name:job[i]
+                      vpiParent: BitSelect name:job
+                      vpiDecompile: job
                       vpiName: job
                       vpiFullName: process_tb.test.job
                       vpiActual: Variable name:job
                     vpiIndex RefObj name:i start:33:8 end:33:9:
-                      vpiParent: BitSelect name:job[i]
+                      vpiParent: BitSelect name:job
+                      vpiDecompile: i
                       vpiName: i
                       vpiFullName: process_tb.test.i
                       vpiActual: Variable name:i
               TaskCall name:await start:35:3 end:35:17:
                 vpiParent: Begin
+                vpiDecompile: job[1].await()
                 vpiName Identifier name:await start:35:10 end:35:15:
-                vpiPrefix BitSelect name:job[1] start:35:3 end:35:8:
+                vpiPrefix BitSelect name:job start:35:3 end:35:8:
                   vpiParent: TaskCall name:await
-                  vpiName: job[1]
-                  vpiFullName: process_tb.test.job[1]
+                  vpiDecompile: job[1]
+                  vpiName: job
+                  vpiFullName: process_tb.test.job
                   vpiPrefix RefObj name:job start:35:3 end:35:6:
-                    vpiParent: BitSelect name:job[1]
+                    vpiParent: BitSelect name:job
+                    vpiDecompile: job
                     vpiName: job
                     vpiFullName: process_tb.test.job
                     vpiActual: Variable name:job
                   vpiIndex Constant start:35:7 end:35:8:
-                    vpiParent: BitSelect name:job[1]
+                    vpiParent: BitSelect name:job
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
-                      vpiFullName: process_tb.test.job[1]
+                      vpiDecompile: int
+                      vpiFullName: process_tb.test.job
                       vpiActual: IntTypespec
               ForeachStmt start:37:3 end:39:19:
                 vpiParent: Begin
@@ -628,6 +670,7 @@ Design name:unnamed:
                 vpiVariable (1 items):
                   Variable name:i start:37:15 end:37:16:
                     vpiParent: ForeachStmt
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: process_tb.test.i
                     vpiAutomatic: true
@@ -636,6 +679,7 @@ Design name:unnamed:
                     vpiVisibility: public (1)
                 vpiVariable RefObj name:job start:37:11 end:37:14:
                   vpiParent: ForeachStmt
+                  vpiDecompile: job
                   vpiName: job
                   vpiFullName: process_tb.test.job
                   vpiActual: Variable name:job
@@ -645,53 +689,65 @@ Design name:unnamed:
                   vpiParent: ForeachStmt
                   vpiCondition Operation start:38:7 end:38:41:
                     vpiParent: IfStmt
+                    vpiDecompile: job[i].status != process.FINISHED
                     vpiOpType: not equal (15)
                     vpiOperand (2 items):
                       SubroutineCall name:status start:38:7 end:38:20:
                         vpiParent: Operation
+                        vpiDecompile: job[i].status
                         vpiName Identifier name:status start:38:14 end:38:20:
                         vpiIsProperty: true
-                        vpiPrefix BitSelect name:job[i] start:38:7 end:38:12:
+                        vpiPrefix BitSelect name:job start:38:7 end:38:12:
                           vpiParent: SubroutineCall name:status
-                          vpiName: job[i]
-                          vpiFullName: process_tb.test.job[i]
+                          vpiDecompile: job[i]
+                          vpiName: job
+                          vpiFullName: process_tb.test.job
                           vpiPrefix RefObj name:job start:38:7 end:38:10:
-                            vpiParent: BitSelect name:job[i]
+                            vpiParent: BitSelect name:job
+                            vpiDecompile: job
                             vpiName: job
                             vpiFullName: process_tb.test.job
                             vpiActual: Variable name:job
                           vpiIndex RefObj name:i start:38:11 end:38:12:
-                            vpiParent: BitSelect name:job[i]
+                            vpiParent: BitSelect name:job
+                            vpiDecompile: i
                             vpiName: i
                             vpiFullName: process_tb.test.i
                             vpiActual: Variable name:i
-                      RefObj name:process.FINISHED start:38:24 end:38:41:
+                      RefObj name:FINISHED start:38:24 end:38:41:
                         vpiParent: Operation
-                        vpiName: process.FINISHED
-                        vpiFullName: process_tb.test.process.FINISHED
+                        vpiDecompile: process.FINISHED
+                        vpiName: FINISHED
+                        vpiFullName: process_tb.test.FINISHED
                         vpiPathElem (2 items):
                           RefObj name:process start:38:24 end:38:31:
-                            vpiParent: RefObj name:process.FINISHED
+                            vpiParent: RefObj name:FINISHED
+                            vpiDecompile: process
                             vpiName: process
                             vpiFullName: process_tb.test.process
                           RefObj name:FINISHED start:38:33 end:38:41:
-                            vpiParent: RefObj name:process.FINISHED
+                            vpiParent: RefObj name:FINISHED
+                            vpiDecompile: FINISHED
                             vpiName: FINISHED
                             vpiFullName: process_tb.test.FINISHED
                   vpiStmt FuncCall name:kill start:39:5 end:39:18:
                     vpiParent: IfStmt
+                    vpiDecompile: job[i].kill()
                     vpiName Identifier name:kill start:39:12 end:39:16:
-                    vpiPrefix BitSelect name:job[i] start:39:5 end:39:10:
+                    vpiPrefix BitSelect name:job start:39:5 end:39:10:
                       vpiParent: FuncCall name:kill
-                      vpiName: job[i]
-                      vpiFullName: process_tb.test.job[i]
+                      vpiDecompile: job[i]
+                      vpiName: job
+                      vpiFullName: process_tb.test.job
                       vpiPrefix RefObj name:job start:39:5 end:39:8:
-                        vpiParent: BitSelect name:job[i]
+                        vpiParent: BitSelect name:job
+                        vpiDecompile: job
                         vpiName: job
                         vpiFullName: process_tb.test.job
                         vpiActual: Variable name:job
                       vpiIndex RefObj name:i start:39:9 end:39:10:
-                        vpiParent: BitSelect name:job[i]
+                        vpiParent: BitSelect name:job
+                        vpiDecompile: i
                         vpiName: i
                         vpiFullName: process_tb.test.i
                         vpiActual: Variable name:i
@@ -710,6 +766,7 @@ Design name:unnamed:
             vpiStmt (1 items):
               TaskCall name:test start:43:3 end:43:10:
                 vpiParent: Begin
+                vpiDecompile: test(8)
                 vpiName Identifier name:test start:43:3 end:43:7:
                 vpiTaskFunc: Task name:test
                 vpiArgument (1 items):
@@ -717,12 +774,13 @@ Design name:unnamed:
                     vpiParent: TaskCall name:test
                     vpiHighConn Constant start:43:8 end:43:9:
                       vpiParent: NamedArgument
+                      vpiDecompile: "8"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "8"
                       vpiValue: 8
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: process_tb
                         vpiActual: IntTypespec
       vpiSysTaskCall (1 items):

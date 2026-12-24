@@ -266,6 +266,7 @@ Design name:unnamed:
           vpiClassType: userdefined class (3)
           vpiLibrary RefObj name:work start:2:7 end:2:9:
             vpiParent: ClassDefn name:c1
+            vpiDecompile: work
             vpiName: work
             vpiFullName: c1::work
             vpiActual: Library name:work
@@ -278,6 +279,7 @@ Design name:unnamed:
               vpiVariable (1 items):
                 Variable name:f start:3:12 end:3:13:
                   vpiParent: Function name:f
+                  vpiDecompile: f
                   vpiName: f
                   vpiFullName: c1::f::f
                   vpiAutomatic: true
@@ -285,6 +287,7 @@ Design name:unnamed:
                   vpiVisibility: public (1)
                   vpiTypespec RefTypespec start:3:12 end:3:12:
                     vpiParent: Variable name:f
+                    vpiDecompile: logic
                     vpiFullName: c1::f::f
                     vpiActual: LogicTypespec
               vpiTypespec (1 items):
@@ -296,6 +299,7 @@ Design name:unnamed:
               vpiAutomatic: true
               vpiReturn RefTypespec start:3:12 end:3:12:
                 vpiParent: Function name:f
+                vpiDecompile: logic
                 vpiFullName: c1::f
                 vpiActual: LogicTypespec
         ClassDefn name:c2 file:$Source01/top.v start:7:1 end:22:9:
@@ -307,6 +311,7 @@ Design name:unnamed:
           vpiClassType: userdefined class (3)
           vpiLibrary RefObj name:work start:7:7 end:7:9:
             vpiParent: ClassDefn name:c2
+            vpiDecompile: work
             vpiName: work
             vpiFullName: c2::work
             vpiActual: Library name:work
@@ -319,16 +324,19 @@ Design name:unnamed:
               vpiVariable (3 items):
                 Variable name:ar start:9:24 end:9:26:
                   vpiParent: Function name:main
+                  vpiDecompile: ar
                   vpiName: ar
                   vpiFullName: c2::main::ar
                   vpiRandType: (1)
                   vpiVisibility: public (1)
                   vpiTypespec RefTypespec start:9:20 end:9:23:
                     vpiParent: Variable name:ar
+                    vpiDecompile: int
                     vpiFullName: c2::main::ar
                     vpiActual: IntTypespec
                 Variable name:q start:10:10 end:10:11:
                   vpiParent: Function name:main
+                  vpiDecompile: q
                   vpiName: q
                   vpiFullName: c2::main::q
                   vpiAutomatic: true
@@ -336,11 +344,13 @@ Design name:unnamed:
                   vpiVisibility: public (1)
                   vpiTypespec RefTypespec name:string [$:] start:10:3 end:10:9:
                     vpiParent: Variable name:q
+                    vpiDecompile: string [$:]
                     vpiName: string [$:]
                     vpiFullName: c2::main::q::string [$:]
                     vpiActual: ArrayTypespec
                 Variable name:q2 start:11:7 end:11:9:
                   vpiParent: Function name:main
+                  vpiDecompile: q2
                   vpiName: q2
                   vpiFullName: c2::main::q2
                   vpiAutomatic: true
@@ -348,6 +358,7 @@ Design name:unnamed:
                   vpiVisibility: public (1)
                   vpiTypespec RefTypespec name:c1 [$:] start:11:3 end:11:5:
                     vpiParent: Variable name:q2
+                    vpiDecompile: c1 [$:]
                     vpiName: c1 [$:]
                     vpiFullName: c2::main::q2::c1 [$:]
                     vpiActual: ArrayTypespec
@@ -359,15 +370,17 @@ Design name:unnamed:
                     vpiParent: ArrayTypespec
                     vpiLeftRange Constant start:10:12 end:10:13:
                       vpiParent: Range
-                      vpiConstType: unbounded (11)
                       vpiDecompile: "$"
+                      vpiConstType: unbounded (11)
                       vpiValue: "$"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: c2::main
                         vpiActual: StringTypespec
                   vpiElemTypespec RefTypespec start:10:3 end:10:9:
                     vpiParent: ArrayTypespec
+                    vpiDecompile: string
                     vpiFullName: c2::main
                     vpiActual: StringTypespec
                 ClassTypespec name:c1:
@@ -378,15 +391,17 @@ Design name:unnamed:
                     vpiParent: ArrayTypespec
                     vpiLeftRange Constant start:11:10 end:11:11:
                       vpiParent: Range
-                      vpiConstType: unbounded (11)
                       vpiDecompile: "$"
+                      vpiConstType: unbounded (11)
                       vpiValue: "$"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: c2::main
                         vpiActual: StringTypespec
                   vpiElemTypespec RefTypespec name:c1 start:11:3 end:11:5:
                     vpiParent: ArrayTypespec
+                    vpiDecompile: c1
                     vpiName: c1
                     vpiFullName: c2::main::c1
                     vpiActual: ClassTypespec name:c1
@@ -400,6 +415,7 @@ Design name:unnamed:
                   vpiDirection: input (1)
                   vpiTypespec RefTypespec start:9:20 end:9:23:
                     vpiParent: IODecl name:ar
+                    vpiDecompile: int
                     vpiFullName: c2::main::ar
                     vpiActual: IntTypespec
               vpiStmt Begin:
@@ -408,6 +424,7 @@ Design name:unnamed:
                 vpiStmt (8 items):
                   FuncCall name:atoi start:12:3 end:12:16:
                     vpiParent: Begin
+                    vpiDecompile: q[1].atoi(ar)
                     vpiName Identifier name:atoi start:12:8 end:12:12:
                     vpiTaskFunc: Function name:atoi
                     vpiArgument (1 items):
@@ -415,60 +432,70 @@ Design name:unnamed:
                         vpiParent: FuncCall name:atoi
                         vpiHighConn RefObj name:ar start:12:13 end:12:15:
                           vpiParent: NamedArgument
+                          vpiDecompile: ar
                           vpiName: ar
                           vpiFullName: c2::main::ar
                           vpiActual: Variable name:ar
-                    vpiPrefix BitSelect name:q[1] start:12:3 end:12:6:
+                    vpiPrefix BitSelect name:q start:12:3 end:12:6:
                       vpiParent: FuncCall name:atoi
-                      vpiName: q[1]
-                      vpiFullName: c2::main::q[1]
+                      vpiDecompile: q[1]
+                      vpiName: q
+                      vpiFullName: c2::main::q
                       vpiPrefix RefObj name:q start:12:3 end:12:4:
-                        vpiParent: BitSelect name:q[1]
+                        vpiParent: BitSelect name:q
+                        vpiDecompile: q
                         vpiName: q
                         vpiFullName: c2::main::q
                         vpiActual: Variable name:q
                       vpiIndex Constant start:12:5 end:12:6:
-                        vpiParent: BitSelect name:q[1]
+                        vpiParent: BitSelect name:q
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: c2::main::q[1]
+                          vpiDecompile: int
+                          vpiFullName: c2::main::q
                           vpiActual: IntTypespec
                   SubroutineCall name:atoiq start:13:3 end:13:17:
                     vpiParent: Begin
+                    vpiDecompile: q[1].atoiq(ar)
                     vpiName Identifier name:atoiq start:13:8 end:13:13:
                     vpiArgument (1 items):
                       NamedArgument start:13:14 end:13:16:
                         vpiParent: SubroutineCall name:atoiq
                         vpiHighConn RefObj name:ar start:13:14 end:13:16:
                           vpiParent: NamedArgument
+                          vpiDecompile: ar
                           vpiName: ar
                           vpiFullName: c2::main::ar
                           vpiActual: Variable name:ar
-                    vpiPrefix BitSelect name:q[1] start:13:3 end:13:6:
+                    vpiPrefix BitSelect name:q start:13:3 end:13:6:
                       vpiParent: SubroutineCall name:atoiq
-                      vpiName: q[1]
-                      vpiFullName: c2::main::q[1]
+                      vpiDecompile: q[1]
+                      vpiName: q
+                      vpiFullName: c2::main::q
                       vpiPrefix RefObj name:q start:13:3 end:13:4:
-                        vpiParent: BitSelect name:q[1]
+                        vpiParent: BitSelect name:q
+                        vpiDecompile: q
                         vpiName: q
                         vpiFullName: c2::main::q
                         vpiActual: Variable name:q
                       vpiIndex Constant start:13:5 end:13:6:
-                        vpiParent: BitSelect name:q[1]
+                        vpiParent: BitSelect name:q
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: c2::main::q[1]
+                          vpiDecompile: int
+                          vpiFullName: c2::main::q
                           vpiActual: IntTypespec
                   FuncCall name:push_back start:14:3 end:14:17:
                     vpiParent: Begin
+                    vpiDecompile: q.push_back(a)
                     vpiName Identifier name:push_back start:14:5 end:14:14:
                     vpiTaskFunc: Function name:push_back
                     vpiArgument (1 items):
@@ -476,30 +503,36 @@ Design name:unnamed:
                         vpiParent: FuncCall name:push_back
                         vpiHighConn RefObj name:a start:14:15 end:14:16:
                           vpiParent: NamedArgument
+                          vpiDecompile: a
                           vpiName: a
                           vpiFullName: c2::main::a
                     vpiPrefix RefObj name:q start:14:3 end:14:4:
                       vpiParent: FuncCall name:push_back
+                      vpiDecompile: q
                       vpiName: q
                       vpiFullName: c2::main::q
                       vpiActual: Variable name:q
                   SubroutineCall name:toto start:15:3 end:15:12:
                     vpiParent: Begin
+                    vpiDecompile: q.toto(b)
                     vpiName Identifier name:toto start:15:5 end:15:9:
                     vpiArgument (1 items):
                       NamedArgument start:15:10 end:15:11:
                         vpiParent: SubroutineCall name:toto
                         vpiHighConn RefObj name:b start:15:10 end:15:11:
                           vpiParent: NamedArgument
+                          vpiDecompile: b
                           vpiName: b
                           vpiFullName: c2::main::b
                     vpiPrefix RefObj name:q start:15:3 end:15:4:
                       vpiParent: SubroutineCall name:toto
+                      vpiDecompile: q
                       vpiName: q
                       vpiFullName: c2::main::q
                       vpiActual: Variable name:q
                   FuncCall name:f start:16:3 end:16:14:
                     vpiParent: Begin
+                    vpiDecompile: q2[1].f(ar)
                     vpiName Identifier name:f start:16:9 end:16:10:
                     vpiTaskFunc: Function name:f
                     vpiArgument (1 items):
@@ -507,61 +540,71 @@ Design name:unnamed:
                         vpiParent: FuncCall name:f
                         vpiHighConn RefObj name:ar start:16:11 end:16:13:
                           vpiParent: NamedArgument
+                          vpiDecompile: ar
                           vpiName: ar
                           vpiFullName: c2::main::ar
                           vpiActual: Variable name:ar
                     vpiUserDefn: true
-                    vpiPrefix BitSelect name:q2[1] start:16:3 end:16:7:
+                    vpiPrefix BitSelect name:q2 start:16:3 end:16:7:
                       vpiParent: FuncCall name:f
-                      vpiName: q2[1]
-                      vpiFullName: c2::main::q2[1]
+                      vpiDecompile: q2[1]
+                      vpiName: q2
+                      vpiFullName: c2::main::q2
                       vpiPrefix RefObj name:q2 start:16:3 end:16:5:
-                        vpiParent: BitSelect name:q2[1]
+                        vpiParent: BitSelect name:q2
+                        vpiDecompile: q2
                         vpiName: q2
                         vpiFullName: c2::main::q2
                         vpiActual: Variable name:q2
                       vpiIndex Constant start:16:6 end:16:7:
-                        vpiParent: BitSelect name:q2[1]
+                        vpiParent: BitSelect name:q2
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: c2::main::q2[1]
+                          vpiDecompile: int
+                          vpiFullName: c2::main::q2
                           vpiActual: IntTypespec
                   SubroutineCall name:atoiq start:17:3 end:17:18:
                     vpiParent: Begin
+                    vpiDecompile: q2[1].atoiq(ar)
                     vpiName Identifier name:atoiq start:17:9 end:17:14:
                     vpiArgument (1 items):
                       NamedArgument start:17:15 end:17:17:
                         vpiParent: SubroutineCall name:atoiq
                         vpiHighConn RefObj name:ar start:17:15 end:17:17:
                           vpiParent: NamedArgument
+                          vpiDecompile: ar
                           vpiName: ar
                           vpiFullName: c2::main::ar
                           vpiActual: Variable name:ar
-                    vpiPrefix BitSelect name:q2[1] start:17:3 end:17:7:
+                    vpiPrefix BitSelect name:q2 start:17:3 end:17:7:
                       vpiParent: SubroutineCall name:atoiq
-                      vpiName: q2[1]
-                      vpiFullName: c2::main::q2[1]
+                      vpiDecompile: q2[1]
+                      vpiName: q2
+                      vpiFullName: c2::main::q2
                       vpiPrefix RefObj name:q2 start:17:3 end:17:5:
-                        vpiParent: BitSelect name:q2[1]
+                        vpiParent: BitSelect name:q2
+                        vpiDecompile: q2
                         vpiName: q2
                         vpiFullName: c2::main::q2
                         vpiActual: Variable name:q2
                       vpiIndex Constant start:17:6 end:17:7:
-                        vpiParent: BitSelect name:q2[1]
+                        vpiParent: BitSelect name:q2
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: c2::main::q2[1]
+                          vpiDecompile: int
+                          vpiFullName: c2::main::q2
                           vpiActual: IntTypespec
                   FuncCall name:push_back start:18:3 end:18:18:
                     vpiParent: Begin
+                    vpiDecompile: q2.push_back(a)
                     vpiName Identifier name:push_back start:18:6 end:18:15:
                     vpiTaskFunc: Function name:push_back
                     vpiArgument (1 items):
@@ -569,30 +612,36 @@ Design name:unnamed:
                         vpiParent: FuncCall name:push_back
                         vpiHighConn RefObj name:a start:18:16 end:18:17:
                           vpiParent: NamedArgument
+                          vpiDecompile: a
                           vpiName: a
                           vpiFullName: c2::main::a
                     vpiPrefix RefObj name:q2 start:18:3 end:18:5:
                       vpiParent: FuncCall name:push_back
+                      vpiDecompile: q2
                       vpiName: q2
                       vpiFullName: c2::main::q2
                       vpiActual: Variable name:q2
                   SubroutineCall name:toto start:19:3 end:19:13:
                     vpiParent: Begin
+                    vpiDecompile: q2.toto(b)
                     vpiName Identifier name:toto start:19:6 end:19:10:
                     vpiArgument (1 items):
                       NamedArgument start:19:11 end:19:12:
                         vpiParent: SubroutineCall name:toto
                         vpiHighConn RefObj name:b start:19:11 end:19:12:
                           vpiParent: NamedArgument
+                          vpiDecompile: b
                           vpiName: b
                           vpiFullName: c2::main::b
                     vpiPrefix RefObj name:q2 start:19:3 end:19:5:
                       vpiParent: SubroutineCall name:toto
+                      vpiDecompile: q2
                       vpiName: q2
                       vpiFullName: c2::main::q2
                       vpiActual: Variable name:q2
               vpiReturn RefTypespec start:9:10 end:9:14:
                 vpiParent: Function name:main
+                vpiDecompile: void
                 vpiFullName: c2::main
                 vpiActual: VoidTypespec
   vpiTypespec (8 items):

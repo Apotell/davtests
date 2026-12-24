@@ -360,12 +360,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:data start:3:25 end:3:29:
           vpiParent: Module name:foo
+          vpiDecompile: data
           vpiName: data
           vpiFullName: foo.data
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:logic [10:0] [5] start:3:12 end:3:24:
             vpiParent: Variable name:data
+            vpiDecompile: logic [10:0] [5]
             vpiName: logic [10:0] [5]
             vpiFullName: foo.data.logic [10:0] [5]
             vpiActual: ArrayTypespec
@@ -380,22 +382,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:3:19 end:3:21:
                 vpiParent: Range
+                vpiDecompile: "10"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "10"
                 vpiValue: 10
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: foo
                   vpiActual: IntTypespec
               vpiRightRange Constant start:3:22 end:3:23:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: foo
                   vpiActual: IntTypespec
           vpiVector: true
@@ -406,20 +410,23 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiRightRange Operation:
               vpiParent: Range
+              vpiDecompile: "5"
               vpiOpType: subtract (11)
               vpiOperand (1 items):
                 Constant start:3:31 end:3:32:
                   vpiParent: Operation
+                  vpiDecompile: "5"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "5"
                   vpiValue: 5
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: foo
                     vpiActual: IntTypespec
           vpiElemTypespec RefTypespec start:3:12 end:3:24:
             vpiParent: ArrayTypespec
+            vpiDecompile: logic [10:0]
             vpiFullName: foo
             vpiActual: LogicTypespec
       vpiDefName: foo
@@ -432,6 +439,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:foo
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo.work
         vpiActual: Library name:work
@@ -439,12 +447,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:clock start:2:17 end:2:22:
           vpiParent: Module name:foo
+          vpiDecompile: clock
           vpiName: clock
           vpiFullName: foo.clock
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:2:11 end:2:16:
             vpiParent: Net name:clock
+            vpiDecompile: logic
             vpiFullName: foo.clock
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -456,11 +466,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clock start:2:17 end:2:22:
             vpiParent: Port name:clock
+            vpiDecompile: clock
             vpiName: clock
             vpiFullName: foo.clock.clock
             vpiActual: Net name:clock
           vpiTypespec RefTypespec start:2:11 end:2:16:
             vpiParent: Port name:clock
+            vpiDecompile: logic
             vpiFullName: foo.clock
             vpiActual: LogicTypespec
         Port name:data start:1:19 end:1:23:
@@ -471,11 +483,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:data start:3:25 end:3:29:
             vpiParent: Port name:data
+            vpiDecompile: data
             vpiName: data
             vpiFullName: foo.data.data
             vpiActual: Variable name:data
           vpiTypespec RefTypespec name:logic [10:0] [5] start:3:12 end:3:24:
             vpiParent: Port name:data
+            vpiDecompile: logic [10:0] [5]
             vpiName: logic [10:0] [5]
             vpiFullName: foo.data.logic [10:0] [5]
             vpiActual: ArrayTypespec
@@ -486,49 +500,55 @@ Design name:unnamed:
             vpiParent: Initial
             vpiBlocking: true
             vpiOpType: assignment (96)
-            vpiLhs BitSelect name:data[0][0] start:4:17 end:4:23:
+            vpiLhs BitSelect name:data start:4:17 end:4:23:
               vpiParent: Assignment
-              vpiName: data[0][0]
-              vpiFullName: foo.data[0][0]
+              vpiDecompile: data[0][0]
+              vpiName: data
+              vpiFullName: foo.data
               vpiConstantSelect: true
-              vpiPrefix BitSelect name:data[0] start:4:13 end:4:19:
-                vpiParent: BitSelect name:data[0][0]
-                vpiName: data[0]
-                vpiFullName: foo.data[0][0].data[0]
+              vpiPrefix BitSelect name:data start:4:13 end:4:19:
+                vpiParent: BitSelect name:data
+                vpiDecompile: data[0]
+                vpiName: data
+                vpiFullName: foo.data.data
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:data start:4:13 end:4:17:
-                  vpiParent: BitSelect name:data[0]
+                  vpiParent: BitSelect name:data
+                  vpiDecompile: data
                   vpiName: data
-                  vpiFullName: foo.data[0][0].data
+                  vpiFullName: foo.data.data
                   vpiActual: Variable name:data
                 vpiIndex Constant start:4:18 end:4:19:
-                  vpiParent: BitSelect name:data[0]
+                  vpiParent: BitSelect name:data
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: foo.data[0][0].data[0]
+                    vpiDecompile: int
+                    vpiFullName: foo.data.data
                     vpiActual: IntTypespec
               vpiIndex Constant start:4:21 end:4:22:
-                vpiParent: BitSelect name:data[0][0]
+                vpiParent: BitSelect name:data
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
-                  vpiFullName: foo.data[0][0]
+                  vpiDecompile: int
+                  vpiFullName: foo.data
                   vpiActual: IntTypespec
             vpiRhs Constant start:4:26 end:4:27:
               vpiParent: Assignment
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: foo
                 vpiActual: IntTypespec
         Always start:5:5 end:15:8:
@@ -537,6 +557,7 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition RefObj name:clock start:5:14 end:5:19:
               vpiParent: EventControl
+              vpiDecompile: clock
               vpiName: clock
               vpiFullName: foo.clock
               vpiActual: Net name:clock
@@ -546,22 +567,26 @@ Design name:unnamed:
               vpiVariable (2 items):
                 Variable name:i start:6:17 end:6:18:
                   vpiParent: Begin
+                  vpiDecompile: i
                   vpiName: i
                   vpiFullName: foo.i
                   vpiRandType: (1)
                   vpiVisibility: public (1)
                   vpiTypespec RefTypespec start:6:9 end:6:16:
                     vpiParent: Variable name:i
+                    vpiDecompile: integer
                     vpiFullName: foo.i
                     vpiActual: IntegerTypespec
                 Variable name:j start:6:20 end:6:21:
                   vpiParent: Begin
+                  vpiDecompile: j
                   vpiName: j
                   vpiFullName: foo.j
                   vpiRandType: (1)
                   vpiVisibility: public (1)
                   vpiTypespec RefTypespec start:6:9 end:6:16:
                     vpiParent: Variable name:j
+                    vpiDecompile: integer
                     vpiFullName: foo.j
                     vpiActual: IntegerTypespec
               vpiTypespec (1 items):
@@ -579,46 +604,53 @@ Design name:unnamed:
                       vpiOpType: assignment (96)
                       vpiLhs RefObj name:i start:7:14 end:7:15:
                         vpiParent: Assignment
+                        vpiDecompile: i
                         vpiName: i
                         vpiFullName: foo.i
                         vpiActual: Variable name:i
                       vpiRhs Constant start:7:18 end:7:19:
                         vpiParent: Assignment
+                        vpiDecompile: "4"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "4"
                         vpiValue: 4
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: foo
                           vpiActual: IntTypespec
                   vpiForIncStmt (1 items):
                     Operation start:7:29 end:7:32:
                       vpiParent: ForStmt
+                      vpiDecompile: i--
                       vpiOpType: post dec (66)
                       vpiOperand (1 items):
                         RefObj name:i start:7:29 end:7:30:
                           vpiParent: Operation
+                          vpiDecompile: i
                           vpiName: i
                           vpiFullName: foo.i
                           vpiActual: Variable name:i
                   vpiCondition Operation start:7:21 end:7:27:
                     vpiParent: ForStmt
+                    vpiDecompile: i >= 0
                     vpiOpType: greater or equal (19)
                     vpiOperand (2 items):
                       RefObj name:i start:7:21 end:7:22:
                         vpiParent: Operation
+                        vpiDecompile: i
                         vpiName: i
                         vpiFullName: foo.i
                         vpiActual: Variable name:i
                       Constant start:7:26 end:7:27:
                         vpiParent: Operation
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: foo
                           vpiActual: IntTypespec
                   vpiStmt Begin start:7:34 end:13:12:
@@ -635,46 +667,53 @@ Design name:unnamed:
                             vpiOpType: assignment (96)
                             vpiLhs RefObj name:j start:8:18 end:8:19:
                               vpiParent: Assignment
+                              vpiDecompile: j
                               vpiName: j
                               vpiFullName: foo.j
                               vpiActual: Variable name:j
                             vpiRhs Constant start:8:22 end:8:23:
                               vpiParent: Assignment
+                              vpiDecompile: "9"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "9"
                               vpiValue: 9
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: foo
                                 vpiActual: IntTypespec
                         vpiForIncStmt (1 items):
                           Operation start:8:33 end:8:36:
                             vpiParent: ForStmt
+                            vpiDecompile: j--
                             vpiOpType: post dec (66)
                             vpiOperand (1 items):
                               RefObj name:j start:8:33 end:8:34:
                                 vpiParent: Operation
+                                vpiDecompile: j
                                 vpiName: j
                                 vpiFullName: foo.j
                                 vpiActual: Variable name:j
                         vpiCondition Operation start:8:25 end:8:31:
                           vpiParent: ForStmt
+                          vpiDecompile: j >= 0
                           vpiOpType: greater or equal (19)
                           vpiOperand (2 items):
                             RefObj name:j start:8:25 end:8:26:
                               vpiParent: Operation
+                              vpiDecompile: j
                               vpiName: j
                               vpiFullName: foo.j
                               vpiActual: Variable name:j
                             Constant start:8:30 end:8:31:
                               vpiParent: Operation
+                              vpiDecompile: "0"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "0"
                               vpiValue: 0
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: foo
                                 vpiActual: IntTypespec
                         vpiStmt Begin start:8:38 end:10:16:
@@ -685,63 +724,75 @@ Design name:unnamed:
                               vpiParent: Begin
                               vpiBlocking: true
                               vpiOpType: assignment (96)
-                              vpiLhs BitSelect name:data[i][j + 1] start:9:21 end:9:31:
+                              vpiLhs BitSelect name:data start:9:21 end:9:31:
                                 vpiParent: Assignment
-                                vpiName: data[i][j + 1]
-                                vpiFullName: foo.data[i][j + 1]
-                                vpiPrefix BitSelect name:data[i] start:9:17 end:9:23:
-                                  vpiParent: BitSelect name:data[i][j + 1]
-                                  vpiName: data[i]
-                                  vpiFullName: foo.data[i][j + 1].data[i]
+                                vpiDecompile: data[i][j + 1]
+                                vpiName: data
+                                vpiFullName: foo.data
+                                vpiPrefix BitSelect name:data start:9:17 end:9:23:
+                                  vpiParent: BitSelect name:data
+                                  vpiDecompile: data[i]
+                                  vpiName: data
+                                  vpiFullName: foo.data.data
                                   vpiPrefix RefObj name:data start:9:17 end:9:21:
-                                    vpiParent: BitSelect name:data[i]
+                                    vpiParent: BitSelect name:data
+                                    vpiDecompile: data
                                     vpiName: data
-                                    vpiFullName: foo.data[i][j + 1].data
+                                    vpiFullName: foo.data.data
                                     vpiActual: Variable name:data
                                   vpiIndex RefObj name:i start:9:22 end:9:23:
-                                    vpiParent: BitSelect name:data[i]
+                                    vpiParent: BitSelect name:data
+                                    vpiDecompile: i
                                     vpiName: i
-                                    vpiFullName: foo.data[i][j + 1].i
+                                    vpiFullName: foo.data.i
                                     vpiActual: Variable name:i
                                 vpiIndex Operation start:9:25 end:9:30:
-                                  vpiParent: BitSelect name:data[i][j + 1]
+                                  vpiParent: BitSelect name:data
+                                  vpiDecompile: j + 1
                                   vpiOpType: add (24)
                                   vpiOperand (2 items):
                                     RefObj name:j start:9:25 end:9:26:
                                       vpiParent: Operation
+                                      vpiDecompile: j
                                       vpiName: j
-                                      vpiFullName: foo.data[i][j + 1].j
+                                      vpiFullName: foo.data.j
                                       vpiActual: Variable name:j
                                     Constant start:9:29 end:9:30:
                                       vpiParent: Operation
+                                      vpiDecompile: "1"
                                       vpiConstType: int (7)
                                       vpiSize: 32
-                                      vpiDecompile: "1"
                                       vpiValue: 1
                                       vpiTypespec RefTypespec:
                                         vpiParent: Constant
-                                        vpiFullName: foo.data[i][j + 1]
+                                        vpiDecompile: int
+                                        vpiFullName: foo.data
                                         vpiActual: IntTypespec
-                              vpiRhs BitSelect name:data[i][j] start:9:34 end:9:44:
+                              vpiRhs BitSelect name:data start:9:34 end:9:44:
                                 vpiParent: Assignment
-                                vpiName: data[i][j]
-                                vpiFullName: foo.data[i][j]
-                                vpiPrefix BitSelect name:data[i] start:9:34 end:9:40:
-                                  vpiParent: BitSelect name:data[i][j]
-                                  vpiName: data[i]
-                                  vpiFullName: foo.data[i][j].data[i]
+                                vpiDecompile: data[i][j]
+                                vpiName: data
+                                vpiFullName: foo.data
+                                vpiPrefix BitSelect name:data start:9:34 end:9:40:
+                                  vpiParent: BitSelect name:data
+                                  vpiDecompile: data[i]
+                                  vpiName: data
+                                  vpiFullName: foo.data.data
                                   vpiPrefix RefObj name:data start:9:34 end:9:38:
-                                    vpiParent: BitSelect name:data[i]
+                                    vpiParent: BitSelect name:data
+                                    vpiDecompile: data
                                     vpiName: data
-                                    vpiFullName: foo.data[i][j].data
+                                    vpiFullName: foo.data.data
                                     vpiActual: Variable name:data
                                   vpiIndex RefObj name:i start:9:39 end:9:40:
-                                    vpiParent: BitSelect name:data[i]
+                                    vpiParent: BitSelect name:data
+                                    vpiDecompile: i
                                     vpiName: i
-                                    vpiFullName: foo.data[i][j].i
+                                    vpiFullName: foo.data.i
                                     vpiActual: Variable name:i
                                 vpiIndex RefObj name:j start:9:42 end:9:43:
-                                  vpiParent: BitSelect name:data[i][j]
+                                  vpiParent: BitSelect name:data
+                                  vpiDecompile: j
                                   vpiName: j
                                   vpiFullName: foo.j
                                   vpiActual: Variable name:j
@@ -749,174 +800,200 @@ Design name:unnamed:
                         vpiParent: Begin
                         vpiCondition Operation start:11:17 end:11:23:
                           vpiParent: IfStmt
+                          vpiDecompile: i != 0
                           vpiOpType: not equal (15)
                           vpiOperand (2 items):
                             RefObj name:i start:11:17 end:11:18:
                               vpiParent: Operation
+                              vpiDecompile: i
                               vpiName: i
                               vpiFullName: foo.i
                               vpiActual: Variable name:i
                             Constant start:11:22 end:11:23:
                               vpiParent: Operation
+                              vpiDecompile: "0"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "0"
                               vpiValue: 0
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: foo
                                 vpiActual: IntTypespec
                         vpiStmt Assignment start:12:17 end:12:43:
                           vpiParent: IfStmt
                           vpiBlocking: true
                           vpiOpType: assignment (96)
-                          vpiLhs BitSelect name:data[i][0] start:12:21 end:12:27:
+                          vpiLhs BitSelect name:data start:12:21 end:12:27:
                             vpiParent: Assignment
-                            vpiName: data[i][0]
-                            vpiFullName: foo.data[i][0]
-                            vpiPrefix BitSelect name:data[i] start:12:17 end:12:23:
-                              vpiParent: BitSelect name:data[i][0]
-                              vpiName: data[i]
-                              vpiFullName: foo.data[i][0].data[i]
+                            vpiDecompile: data[i][0]
+                            vpiName: data
+                            vpiFullName: foo.data
+                            vpiPrefix BitSelect name:data start:12:17 end:12:23:
+                              vpiParent: BitSelect name:data
+                              vpiDecompile: data[i]
+                              vpiName: data
+                              vpiFullName: foo.data.data
                               vpiPrefix RefObj name:data start:12:17 end:12:21:
-                                vpiParent: BitSelect name:data[i]
+                                vpiParent: BitSelect name:data
+                                vpiDecompile: data
                                 vpiName: data
-                                vpiFullName: foo.data[i][0].data
+                                vpiFullName: foo.data.data
                                 vpiActual: Variable name:data
                               vpiIndex RefObj name:i start:12:22 end:12:23:
-                                vpiParent: BitSelect name:data[i]
+                                vpiParent: BitSelect name:data
+                                vpiDecompile: i
                                 vpiName: i
-                                vpiFullName: foo.data[i][0].i
+                                vpiFullName: foo.data.i
                                 vpiActual: Variable name:i
                             vpiIndex Constant start:12:25 end:12:26:
-                              vpiParent: BitSelect name:data[i][0]
+                              vpiParent: BitSelect name:data
+                              vpiDecompile: "0"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "0"
                               vpiValue: 0
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: foo.data[i][0]
+                                vpiDecompile: int
+                                vpiFullName: foo.data
                                 vpiActual: IntTypespec
-                          vpiRhs BitSelect name:data[i - 1][10] start:12:30 end:12:43:
+                          vpiRhs BitSelect name:data start:12:30 end:12:43:
                             vpiParent: Assignment
-                            vpiName: data[i - 1][10]
-                            vpiFullName: foo.data[i - 1][10]
-                            vpiPrefix BitSelect name:data[i - 1] start:12:30 end:12:38:
-                              vpiParent: BitSelect name:data[i - 1][10]
-                              vpiName: data[i - 1]
-                              vpiFullName: foo.data[i - 1][10].data[i - 1]
+                            vpiDecompile: data[i - 1][10]
+                            vpiName: data
+                            vpiFullName: foo.data
+                            vpiPrefix BitSelect name:data start:12:30 end:12:38:
+                              vpiParent: BitSelect name:data
+                              vpiDecompile: data[i - 1]
+                              vpiName: data
+                              vpiFullName: foo.data.data
                               vpiPrefix RefObj name:data start:12:30 end:12:34:
-                                vpiParent: BitSelect name:data[i - 1]
+                                vpiParent: BitSelect name:data
+                                vpiDecompile: data
                                 vpiName: data
-                                vpiFullName: foo.data[i - 1][10].data
+                                vpiFullName: foo.data.data
                                 vpiActual: Variable name:data
                               vpiIndex Operation start:12:35 end:12:38:
-                                vpiParent: BitSelect name:data[i - 1]
+                                vpiParent: BitSelect name:data
+                                vpiDecompile: i - 1
                                 vpiOpType: subtract (11)
                                 vpiOperand (2 items):
                                   RefObj name:i start:12:35 end:12:36:
                                     vpiParent: Operation
+                                    vpiDecompile: i
                                     vpiName: i
-                                    vpiFullName: foo.data[i - 1][10].data[i - 1].i
+                                    vpiFullName: foo.data.data.i
                                     vpiActual: Variable name:i
                                   Constant start:12:37 end:12:38:
                                     vpiParent: Operation
+                                    vpiDecompile: "1"
                                     vpiConstType: int (7)
                                     vpiSize: 32
-                                    vpiDecompile: "1"
                                     vpiValue: 1
                                     vpiTypespec RefTypespec:
                                       vpiParent: Constant
-                                      vpiFullName: foo.data[i - 1][10].data[i - 1]
+                                      vpiDecompile: int
+                                      vpiFullName: foo.data.data
                                       vpiActual: IntTypespec
                             vpiIndex Constant start:12:40 end:12:42:
-                              vpiParent: BitSelect name:data[i - 1][10]
+                              vpiParent: BitSelect name:data
+                              vpiDecompile: "10"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "10"
                               vpiValue: 10
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: foo.data[i - 1][10]
+                                vpiDecompile: int
+                                vpiFullName: foo.data
                                 vpiActual: IntTypespec
                 Assignment start:14:9 end:14:33:
                   vpiParent: Begin
                   vpiBlocking: true
                   vpiOpType: assignment (96)
-                  vpiLhs BitSelect name:data[0][0] start:14:13 end:14:19:
+                  vpiLhs BitSelect name:data start:14:13 end:14:19:
                     vpiParent: Assignment
-                    vpiName: data[0][0]
-                    vpiFullName: foo.data[0][0]
+                    vpiDecompile: data[0][0]
+                    vpiName: data
+                    vpiFullName: foo.data
                     vpiConstantSelect: true
-                    vpiPrefix BitSelect name:data[0] start:14:9 end:14:15:
-                      vpiParent: BitSelect name:data[0][0]
-                      vpiName: data[0]
-                      vpiFullName: foo.data[0][0].data[0]
+                    vpiPrefix BitSelect name:data start:14:9 end:14:15:
+                      vpiParent: BitSelect name:data
+                      vpiDecompile: data[0]
+                      vpiName: data
+                      vpiFullName: foo.data.data
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:data start:14:9 end:14:13:
-                        vpiParent: BitSelect name:data[0]
+                        vpiParent: BitSelect name:data
+                        vpiDecompile: data
                         vpiName: data
-                        vpiFullName: foo.data[0][0].data
+                        vpiFullName: foo.data.data
                         vpiActual: Variable name:data
                       vpiIndex Constant start:14:14 end:14:15:
-                        vpiParent: BitSelect name:data[0]
+                        vpiParent: BitSelect name:data
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: foo.data[0][0].data[0]
+                          vpiDecompile: int
+                          vpiFullName: foo.data.data
                           vpiActual: IntTypespec
                     vpiIndex Constant start:14:17 end:14:18:
-                      vpiParent: BitSelect name:data[0][0]
+                      vpiParent: BitSelect name:data
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: foo.data[0][0]
+                        vpiDecompile: int
+                        vpiFullName: foo.data
                         vpiActual: IntTypespec
                   vpiRhs Operation start:14:22 end:14:33:
                     vpiParent: Assignment
+                    vpiDecompile: "~data[0][0]"
                     vpiOpType: bitwise negation (4)
                     vpiOperand (1 items):
-                      BitSelect name:data[0][0] start:14:23 end:14:33:
+                      BitSelect name:data start:14:23 end:14:33:
                         vpiParent: Operation
-                        vpiName: data[0][0]
-                        vpiFullName: foo.data[0][0]
+                        vpiDecompile: data[0][0]
+                        vpiName: data
+                        vpiFullName: foo.data
                         vpiConstantSelect: true
-                        vpiPrefix BitSelect name:data[0] start:14:23 end:14:29:
-                          vpiParent: BitSelect name:data[0][0]
-                          vpiName: data[0]
-                          vpiFullName: foo.data[0][0].data[0]
+                        vpiPrefix BitSelect name:data start:14:23 end:14:29:
+                          vpiParent: BitSelect name:data
+                          vpiDecompile: data[0]
+                          vpiName: data
+                          vpiFullName: foo.data.data
                           vpiConstantSelect: true
                           vpiPrefix RefObj name:data start:14:23 end:14:27:
-                            vpiParent: BitSelect name:data[0]
+                            vpiParent: BitSelect name:data
+                            vpiDecompile: data
                             vpiName: data
-                            vpiFullName: foo.data[0][0].data
+                            vpiFullName: foo.data.data
                             vpiActual: Variable name:data
                           vpiIndex Constant start:14:28 end:14:29:
-                            vpiParent: BitSelect name:data[0]
+                            vpiParent: BitSelect name:data
+                            vpiDecompile: "0"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "0"
                             vpiValue: 0
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
-                              vpiFullName: foo.data[0][0].data[0]
+                              vpiDecompile: int
+                              vpiFullName: foo.data.data
                               vpiActual: IntTypespec
                         vpiIndex Constant start:14:31 end:14:32:
-                          vpiParent: BitSelect name:data[0][0]
+                          vpiParent: BitSelect name:data
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: foo.data[0][0]
+                            vpiDecompile: int
+                            vpiFullName: foo.data
                             vpiActual: IntTypespec
           vpiAlwaysType: always (1)
       vpiIODecl (2 items):
@@ -927,6 +1004,7 @@ Design name:unnamed:
           vpiExpr: Net name:clock
           vpiTypespec RefTypespec start:2:11 end:2:16:
             vpiParent: IODecl name:clock
+            vpiDecompile: logic
             vpiFullName: foo.clock
             vpiActual: LogicTypespec
         IODecl name:data start:3:25 end:3:29:
@@ -936,6 +1014,7 @@ Design name:unnamed:
           vpiExpr: Variable name:data
           vpiTypespec RefTypespec name:logic [10:0] [5] start:3:12 end:3:24:
             vpiParent: IODecl name:data
+            vpiDecompile: logic [10:0] [5]
             vpiName: logic [10:0] [5]
             vpiFullName: foo.data.logic [10:0] [5]
             vpiActual: ArrayTypespec

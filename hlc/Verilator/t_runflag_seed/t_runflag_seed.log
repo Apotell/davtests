@@ -321,6 +321,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:8:8 end:8:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -335,26 +336,31 @@ Design name:unnamed:
             vpiVariable (2 items):
               Variable name:r start:10:15 end:10:16:
                 vpiParent: Begin
+                vpiDecompile: r
                 vpiName: r
                 vpiFullName: t.r
                 vpiRandType: (1)
                 vpiVisibility: public (1)
                 vpiExpr SysFuncCall name:$random start:10:19 end:10:26:
                   vpiParent: Variable name:r
+                  vpiDecompile: "$random"
                   vpiName Identifier name:$random start:10:19 end:10:26:
                   vpiIsProperty: true
                 vpiTypespec RefTypespec start:10:7 end:10:14:
                   vpiParent: Variable name:r
+                  vpiDecompile: integer
                   vpiFullName: t.r
                   vpiActual: IntegerTypespec
               Variable name:ex start:11:15 end:11:17:
                 vpiParent: Begin
+                vpiDecompile: ex
                 vpiName: ex
                 vpiFullName: t.ex
                 vpiRandType: (1)
                 vpiVisibility: public (1)
                 vpiTypespec RefTypespec start:11:7 end:11:14:
                   vpiParent: Variable name:ex
+                  vpiDecompile: integer
                   vpiFullName: t.ex
                   vpiActual: IntegerTypespec
             vpiTypespec (1 items):
@@ -366,43 +372,49 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:12:11 end:12:47:
                   vpiParent: IfStmt
+                  vpiDecompile: "$value$plusargs(\"SEED=%x\", ex) !== 1"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
                     SysFuncCall name:$value$plusargs start:12:11 end:12:41:
                       vpiParent: Operation
+                      vpiDecompile: "$value$plusargs(\"SEED=%x\", ex)"
                       vpiName Identifier name:$value$plusargs start:12:11 end:12:26:
                       vpiArgument (2 items):
                         NamedArgument start:12:27 end:12:36:
                           vpiParent: SysFuncCall name:$value$plusargs
                           vpiHighConn Constant start:12:27 end:12:36:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"SEED=%x\""
                             vpiConstType: string (6)
                             vpiSize: 56
-                            vpiDecompile: "\"SEED=%x\""
                             vpiValue: SEED=%x
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: t
                               vpiActual: StringTypespec
                         NamedArgument start:12:38 end:12:40:
                           vpiParent: SysFuncCall name:$value$plusargs
                           vpiHighConn RefObj name:ex start:12:38 end:12:40:
                             vpiParent: NamedArgument
+                            vpiDecompile: ex
                             vpiName: ex
                             vpiFullName: t.ex
                             vpiActual: Variable name:ex
                     Constant start:12:46 end:12:47:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$stop start:12:49 end:12:54:
                   vpiParent: IfStmt
+                  vpiDecompile: "$stop"
                   vpiName Identifier name:$stop start:12:49 end:12:54:
                   vpiIsProperty: true
       vpiSysTaskCall (7 items):
@@ -413,36 +425,42 @@ Design name:unnamed:
         SysTaskCall name:$stop:
         SysTaskCall name:$write start:14:7 end:14:40:
           vpiParent: Module name:t
+          vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
           vpiName Identifier name:$write start:14:8 end:14:13:
           vpiArgument (1 items):
             NamedArgument start:14:14 end:14:38:
               vpiParent: SysTaskCall name:$write
               vpiHighConn Constant start:14:14 end:14:38:
                 vpiParent: NamedArgument
+                vpiDecompile: "\"*-* All Finished *-*\\n\""
                 vpiConstType: string (6)
                 vpiSize: 168
-                vpiDecompile: "\"*-* All Finished *-*\\n\""
                 vpiValue: "*-* All Finished *-*\\n"
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: string
                   vpiFullName: t
                   vpiActual: StringTypespec
         SysTaskCall name:$finish start:15:7 end:15:15:
           vpiParent: Module name:t
+          vpiDecompile: "$finish()"
           vpiName Identifier name:$finish start:15:8 end:15:14:
       vpiGenStmt (1 items):
         GenIf start:6:30 end:6:157:
           vpiParent: Module name:t
           vpiCondition Operation start:6:34 end:6:46:
             vpiParent: GenIf
+            vpiDecompile: r !== ex
             vpiOpType: case neq (17)
             vpiOperand (2 items):
               RefObj name:r start:6:35 end:6:36:
                 vpiParent: Operation
+                vpiDecompile: r
                 vpiName: r
                 vpiFullName: t.r
               RefObj name:ex start:6:43 end:6:45:
                 vpiParent: Operation
+                vpiDecompile: ex
                 vpiName: ex
                 vpiFullName: t.ex
           vpiStmt GenBlock start:6:48 end:6:157:
@@ -452,58 +470,65 @@ Design name:unnamed:
             vpiStmt (2 items):
               SysTaskCall name:$write start:6:54 end:6:146:
                 vpiParent: GenBlock
+                vpiDecompile: "$write(\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\", \"$Source01/t_runflag_seed.v\", 13, r, ex)"
                 vpiName Identifier name:$write start:6:55 end:6:60:
                 vpiArgument (5 items):
                   NamedArgument start:6:61 end:6:100:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:6:61 end:6:100:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\""
                       vpiConstType: string (6)
                       vpiSize: 288
-                      vpiDecompile: "\"%%Error: %s:%0d:  got='h%x exp='h%x\\n\""
                       vpiValue: "%%Error: %s:%0d:  got='h%x exp='h%x\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
                   NamedArgument start:6:102 end:6:130:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:6:102 end:6:130:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"$Source01/t_runflag_seed.v\""
                       vpiConstType: string (6)
                       vpiSize: 208
-                      vpiDecompile: "\"$Source01/t_runflag_seed.v\""
                       vpiValue: "$Source01/t_runflag_seed.v"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
                   NamedArgument start:6:131 end:6:133:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:6:131 end:6:133:
                       vpiParent: NamedArgument
+                      vpiDecompile: "13"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "13"
                       vpiValue: 13
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                   NamedArgument start:6:135 end:6:138:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn RefObj name:r start:6:136 end:6:137:
                       vpiParent: NamedArgument
+                      vpiDecompile: r
                       vpiName: r
                       vpiFullName: t.r
                   NamedArgument start:6:140 end:6:144:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn RefObj name:ex start:6:141 end:6:143:
                       vpiParent: NamedArgument
+                      vpiDecompile: ex
                       vpiName: ex
                       vpiFullName: t.ex
               SysTaskCall name:$stop start:6:147 end:6:153:
                 vpiParent: GenBlock
+                vpiDecompile: "$stop()"
                 vpiName Identifier name:$stop start:6:148 end:6:152:
   vpiTypespec (3 items):
     ModuleTypespec name:t:

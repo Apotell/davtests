@@ -210,31 +210,36 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:a start:22:15 end:22:16:
           vpiParent: Module name:blahblah
+          vpiDecompile: a
           vpiName: a
           vpiFullName: blahblah.a
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:22:4 end:22:14:
             vpiParent: Variable name:a
+            vpiDecompile: logic [31:0]
             vpiFullName: blahblah.a
             vpiActual: LogicTypespec
       vpiParameter (1 items):
         Parameter name:foo start:20:14 end:20:17:
           vpiParent: Module name:blahblah
+          vpiDecompile: foo
           vpiName: foo
           vpiFullName: blahblah.foo
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:foo
+            vpiDecompile: logic
             vpiFullName: blahblah.foo
             vpiActual: LogicTypespec
           vpiExpr Constant start:20:20 end:20:21:
             vpiParent: Parameter name:foo
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: blahblah.foo
               vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -248,22 +253,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:22:9 end:22:11:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: blahblah
                   vpiActual: IntTypespec
               vpiRightRange Constant start:22:12 end:22:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: blahblah
                   vpiActual: IntTypespec
           vpiVector: true
@@ -277,6 +284,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:19:8 end:19:16:
         vpiParent: Module name:blahblah
+        vpiDecompile: work
         vpiName: work
         vpiFullName: blahblah.work
         vpiActual: Library name:work
@@ -289,12 +297,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:blah start:35:14 end:35:18:
               vpiParent: Task name:test
+              vpiDecompile: blah
               vpiName: blah
               vpiFullName: blahblah.test.blah
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec:
                 vpiParent: Variable name:blah
+                vpiDecompile: logic
                 vpiFullName: blahblah.test.blah
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -309,6 +319,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiTypespec RefTypespec:
                 vpiParent: IODecl name:blah
+                vpiDecompile: logic
                 vpiFullName: blahblah.test.blah
                 vpiActual: LogicTypespec
           vpiStmt Begin start:36:7 end:38:10:
@@ -321,11 +332,13 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:blah start:37:10 end:37:14:
                   vpiParent: Assignment
+                  vpiDecompile: blah
                   vpiName: blah
                   vpiFullName: blahblah.test.blah
                   vpiActual: Variable name:blah
                 vpiRhs RefObj name:foo start:37:17 end:37:20:
                   vpiParent: Assignment
+                  vpiDecompile: foo
                   vpiName: foo
                   vpiFullName: blahblah.test.foo
                   vpiActual: Parameter name:foo
@@ -344,6 +357,7 @@ Design name:unnamed:
             vpiStmt (2 items):
               TaskCall name:test start:26:8 end:26:15:
                 vpiParent: Begin
+                vpiDecompile: test(a)
                 vpiName Identifier name:test start:26:8 end:26:12:
                 vpiTaskFunc: Task name:test
                 vpiArgument (1 items):
@@ -351,6 +365,7 @@ Design name:unnamed:
                     vpiParent: TaskCall name:test
                     vpiHighConn RefObj name:a start:26:13 end:26:14:
                       vpiParent: NamedArgument
+                      vpiDecompile: a
                       vpiName: a
                       vpiFullName: blahblah.a
                       vpiActual: Variable name:a
@@ -358,53 +373,60 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:27:11 end:27:17:
                   vpiParent: IfElse
+                  vpiDecompile: a != 1
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
                     RefObj name:a start:27:11 end:27:12:
                       vpiParent: Operation
+                      vpiDecompile: a
                       vpiName: a
                       vpiFullName: blahblah.a
                       vpiActual: Variable name:a
                     Constant start:27:16 end:27:17:
                       vpiParent: Operation
+                      vpiDecompile: "1"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "1"
                       vpiValue: 1
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: blahblah
                         vpiActual: IntTypespec
                 vpiStmt SysTaskCall name:$display start:28:10 end:28:80:
                   vpiParent: IfElse
+                  vpiDecompile: "$display(\"FAILED - contrib 8.1  foo not passed into task - bad scope\")"
                   vpiName Identifier name:$display start:28:10 end:28:18:
                   vpiArgument (1 items):
                     NamedArgument start:28:19 end:28:79:
                       vpiParent: SysTaskCall name:$display
                       vpiHighConn Constant start:28:19 end:28:79:
                         vpiParent: NamedArgument
+                        vpiDecompile: "\"FAILED - contrib 8.1  foo not passed into task - bad scope\""
                         vpiConstType: string (6)
                         vpiSize: 464
-                        vpiDecompile: "\"FAILED - contrib 8.1  foo not passed into task - bad scope\""
                         vpiValue: FAILED - contrib 8.1  foo not passed into task - bad scope
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: string
                           vpiFullName: blahblah
                           vpiActual: StringTypespec
                 vpiElseStmt SysTaskCall name:$display start:30:10 end:30:28:
                   vpiParent: IfElse
+                  vpiDecompile: "$display(\"PASSED\")"
                   vpiName Identifier name:$display start:30:10 end:30:18:
                   vpiArgument (1 items):
                     NamedArgument start:30:19 end:30:27:
                       vpiParent: SysTaskCall name:$display
                       vpiHighConn Constant start:30:19 end:30:27:
                         vpiParent: NamedArgument
+                        vpiDecompile: "\"PASSED\""
                         vpiConstType: string (6)
                         vpiSize: 48
-                        vpiDecompile: "\"PASSED\""
                         vpiValue: PASSED
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: string
                           vpiFullName: blahblah
                           vpiActual: StringTypespec
       vpiSysTaskCall (2 items):
