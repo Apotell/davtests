@@ -143,22 +143,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:1:26 end:1:28:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:1:29 end:1:30:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
@@ -170,6 +172,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -177,12 +180,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:instr_rdata_i start:1:32 end:1:45:
           vpiParent: Module name:top
+          vpiDecompile: instr_rdata_i
           vpiName: instr_rdata_i
           vpiFullName: top.instr_rdata_i
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:1:19 end:1:31:
             vpiParent: Net name:instr_rdata_i
+            vpiDecompile: logic [31:0]
             vpiFullName: top.instr_rdata_i
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -194,11 +199,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:instr_rdata_i start:1:32 end:1:45:
             vpiParent: Port name:instr_rdata_i
+            vpiDecompile: instr_rdata_i
             vpiName: instr_rdata_i
             vpiFullName: top.instr_rdata_i.instr_rdata_i
             vpiActual: Net name:instr_rdata_i
           vpiTypespec RefTypespec start:1:19 end:1:31:
             vpiParent: Port name:instr_rdata_i
+            vpiDecompile: logic [31:0]
             vpiFullName: top.instr_rdata_i
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -213,50 +220,58 @@ Design name:unnamed:
                 vpiParent: Begin name:csr_pipeline_flushes
                 vpiCondition Operation start:5:9 end:5:50:
                   vpiParent: IfStmt
+                  vpiDecompile: "int'(instr_rdata_i[31:20]) == CSR_MSTATUS"
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     Operation start:5:9 end:5:35:
                       vpiParent: Operation
+                      vpiDecompile: "int'(instr_rdata_i[31:20])"
                       vpiOpType: cast (81)
                       vpiOperand (2 items):
                         RefTypespec start:5:9 end:5:12:
                           vpiParent: Operation
+                          vpiDecompile: int
                           vpiFullName: top.csr_pipeline_flushes
                           vpiActual: IntTypespec
-                        PartSelect name:instr_rdata_i[31:20] start:5:14 end:5:34:
+                        PartSelect name:instr_rdata_i start:5:14 end:5:34:
                           vpiParent: Operation
-                          vpiName: instr_rdata_i[31:20]
-                          vpiFullName: top.csr_pipeline_flushes.instr_rdata_i[31:20]
+                          vpiDecompile: instr_rdata_i[31:20]
+                          vpiName: instr_rdata_i
+                          vpiFullName: top.csr_pipeline_flushes.instr_rdata_i
                           vpiConstantSelect: true
                           vpiPrefix RefObj name:instr_rdata_i start:5:14 end:5:27:
-                            vpiParent: PartSelect name:instr_rdata_i[31:20]
+                            vpiParent: PartSelect name:instr_rdata_i
+                            vpiDecompile: instr_rdata_i
                             vpiName: instr_rdata_i
-                            vpiFullName: top.csr_pipeline_flushes.instr_rdata_i[31:20].instr_rdata_i
+                            vpiFullName: top.csr_pipeline_flushes.instr_rdata_i.instr_rdata_i
                             vpiActual: Net name:instr_rdata_i
                           vpiRange Range start:5:28 end:5:33:
-                            vpiParent: PartSelect name:instr_rdata_i[31:20]
+                            vpiParent: PartSelect name:instr_rdata_i
                             vpiLeftRange Constant start:5:28 end:5:30:
                               vpiParent: Range
+                              vpiDecompile: "31"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "31"
                               vpiValue: 31
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: top.csr_pipeline_flushes.instr_rdata_i[31:20]
+                                vpiDecompile: int
+                                vpiFullName: top.csr_pipeline_flushes.instr_rdata_i
                                 vpiActual: IntTypespec
                             vpiRightRange Constant start:5:31 end:5:33:
                               vpiParent: Range
+                              vpiDecompile: "20"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "20"
                               vpiValue: 20
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: top.csr_pipeline_flushes.instr_rdata_i[31:20]
+                                vpiDecompile: int
+                                vpiFullName: top.csr_pipeline_flushes.instr_rdata_i
                                 vpiActual: IntTypespec
                     RefObj name:CSR_MSTATUS start:5:39 end:5:50:
                       vpiParent: Operation
+                      vpiDecompile: CSR_MSTATUS
                       vpiName: CSR_MSTATUS
                       vpiFullName: top.csr_pipeline_flushes.CSR_MSTATUS
                 vpiStmt Begin start:5:52 end:7:10:
@@ -272,16 +287,18 @@ Design name:unnamed:
                       vpiOpType: assignment (96)
                       vpiLhs RefObj name:csr_pipe_flush start:6:9 end:6:23:
                         vpiParent: Assignment
+                        vpiDecompile: csr_pipe_flush
                         vpiName: csr_pipe_flush
                         vpiFullName: top.csr_pipeline_flushes.csr_pipe_flush
                       vpiRhs Constant start:6:26 end:6:30:
                         vpiParent: Assignment
+                        vpiDecompile: "1'b1"
                         vpiConstType: binary (3)
                         vpiSize: 1
-                        vpiDecompile: "1'b1"
                         vpiValue: "1"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: logic
                           vpiFullName: top.csr_pipeline_flushes
                           vpiActual: LogicTypespec
           vpiAlwaysType: comb (2)
@@ -293,6 +310,7 @@ Design name:unnamed:
           vpiExpr: Net name:instr_rdata_i
           vpiTypespec RefTypespec start:1:19 end:1:31:
             vpiParent: IODecl name:instr_rdata_i
+            vpiDecompile: logic [31:0]
             vpiFullName: top.instr_rdata_i
             vpiActual: LogicTypespec
   vpiTypespec (9 items):

@@ -213,20 +213,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:AsyncOn start:3:17 end:3:24:
           vpiParent: "Module name:alert_sender #(.AsyncOn(1'b0))"
+          vpiDecompile: AsyncOn
           vpiName: AsyncOn
           vpiFullName: "alert_sender #(.AsyncOn(1'b0)).AsyncOn"
           vpiTypespec RefTypespec start:3:13 end:3:16:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: bit
             vpiFullName: "alert_sender #(.AsyncOn(1'b0)).AsyncOn"
             vpiActual: BitTypespec
           vpiExpr Constant start:3:27 end:3:31:
             vpiParent: Parameter name:AsyncOn
+            vpiDecompile: "1'b0"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b0"
             vpiValue: "0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: "alert_sender #(.AsyncOn(1'b0)).AsyncOn"
               vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -243,6 +246,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:20:
         vpiParent: "Module name:alert_sender #(.AsyncOn(1'b0))"
+        vpiDecompile: work
         vpiName: work
         vpiFullName: "alert_sender #(.AsyncOn(1'b0)).work"
         vpiActual: Library name:work
@@ -260,80 +264,94 @@ Design name:unnamed:
       vpiParameter (3 items):
         Parameter name:NumAlerts start:7:33 end:7:42:
           vpiParent: Module name:dut
+          vpiDecompile: NumAlerts
           vpiName: NumAlerts
           vpiFullName: dut.NumAlerts
           vpiTypespec RefTypespec start:7:11 end:7:14:
             vpiParent: Parameter name:NumAlerts
+            vpiDecompile: int
             vpiFullName: dut.NumAlerts
             vpiActual: IntTypespec
           vpiExpr Constant start:7:45 end:7:46:
             vpiParent: Parameter name:NumAlerts
+            vpiDecompile: "3"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "3"
             vpiValue: 3
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: dut.NumAlerts
               vpiActual: IntTypespec
         Parameter name:AlertAsyncOn start:8:33 end:8:45:
           vpiParent: Module name:dut
+          vpiDecompile: AlertAsyncOn
           vpiName: AlertAsyncOn
           vpiFullName: dut.AlertAsyncOn
           vpiTypespec RefTypespec start:8:11 end:8:32:
             vpiParent: Parameter name:AlertAsyncOn
+            vpiDecompile: logic [NumAlerts - 1:0]
             vpiFullName: dut.AlertAsyncOn
             vpiActual: LogicTypespec
           vpiExpr Operation start:8:48 end:8:65:
             vpiParent: Parameter name:AlertAsyncOn
+            vpiDecompile: "{NumAlerts{1'b1}}"
             vpiOpType: multi-concatenation (34)
             vpiOperand (2 items):
               RefObj name:NumAlerts start:8:49 end:8:58:
                 vpiParent: Operation
+                vpiDecompile: NumAlerts
                 vpiName: NumAlerts
                 vpiFullName: dut.AlertAsyncOn.NumAlerts
                 vpiActual: Parameter name:NumAlerts
               Operation start:8:58 end:8:64:
                 vpiParent: Operation
+                vpiDecompile: "{1'b1}"
                 vpiOpType: concatenation (33)
                 vpiOperand (1 items):
                   Constant start:8:59 end:8:63:
                     vpiParent: Operation
+                    vpiDecompile: "1'b1"
                     vpiConstType: binary (3)
                     vpiSize: 1
-                    vpiDecompile: "1'b1"
                     vpiValue: "1"
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: logic
                       vpiFullName: dut.AlertAsyncOn
                       vpiActual: LogicTypespec
         Parameter name:res start:9:11 end:9:14:
           vpiParent: Module name:dut
+          vpiDecompile: res
           vpiName: res
           vpiFullName: dut.res
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:res
+            vpiDecompile: logic
             vpiFullName: dut.res
             vpiActual: LogicTypespec
-          vpiExpr BitSelect name:AlertAsyncOn[0] start:9:18 end:9:33:
+          vpiExpr BitSelect name:AlertAsyncOn start:9:18 end:9:33:
             vpiParent: Parameter name:res
-            vpiName: AlertAsyncOn[0]
-            vpiFullName: dut.res.AlertAsyncOn[0]
+            vpiDecompile: AlertAsyncOn[0]
+            vpiName: AlertAsyncOn
+            vpiFullName: dut.res.AlertAsyncOn
             vpiConstantSelect: true
             vpiPrefix RefObj name:AlertAsyncOn start:9:18 end:9:30:
-              vpiParent: BitSelect name:AlertAsyncOn[0]
+              vpiParent: BitSelect name:AlertAsyncOn
+              vpiDecompile: AlertAsyncOn
               vpiName: AlertAsyncOn
               vpiFullName: dut.res.AlertAsyncOn
               vpiActual: Parameter name:AlertAsyncOn
             vpiIndex Constant start:9:31 end:9:32:
-              vpiParent: BitSelect name:AlertAsyncOn[0]
+              vpiParent: BitSelect name:AlertAsyncOn
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
-                vpiFullName: dut.res.AlertAsyncOn[0]
+                vpiDecompile: int
+                vpiFullName: dut.res.AlertAsyncOn
                 vpiActual: IntTypespec
       vpiTypespec (3 items):
         LogicTypespec:
@@ -345,31 +363,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:8:18 end:8:29:
                 vpiParent: Range
+                vpiDecompile: NumAlerts - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:NumAlerts start:8:18 end:8:27:
                     vpiParent: Operation
+                    vpiDecompile: NumAlerts
                     vpiName: NumAlerts
                     vpiFullName: dut.NumAlerts
                     vpiActual: Parameter name:NumAlerts
                   Constant start:8:28 end:8:29:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: dut
                       vpiActual: IntTypespec
               vpiRightRange Constant start:8:30 end:8:31:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: dut
                   vpiActual: IntTypespec
           vpiVector: true
@@ -384,6 +406,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:11:
         vpiParent: Module name:dut
+        vpiDecompile: work
         vpiName: work
         vpiFullName: dut.work
         vpiActual: Library name:work
@@ -401,6 +424,7 @@ Design name:unnamed:
           vpiGenVar (1 items):
             GenVar name:i start:10:13 end:10:14:
               vpiParent: GenFor
+              vpiDecompile: i
               vpiName: i
               vpiFullName: dut.i
           vpiForInitStmt (1 items):
@@ -410,35 +434,41 @@ Design name:unnamed:
               vpiLhs: GenVar name:i
               vpiRhs Constant start:10:17 end:10:18:
                 vpiParent: Assignment
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: dut
                   vpiActual: IntTypespec
           vpiForIncStmt (1 items):
             Operation start:10:35 end:10:38:
               vpiParent: GenFor
+              vpiDecompile: i++
               vpiOpType: post inc (64)
               vpiOperand (1 items):
                 RefObj name:i start:10:35 end:10:36:
                   vpiParent: Operation
+                  vpiDecompile: i
                   vpiName: i
                   vpiFullName: dut.i
                   vpiActual: GenVar name:i
           vpiCondition Operation start:10:20 end:10:33:
             vpiParent: GenFor
+            vpiDecompile: i < NumAlerts
             vpiOpType: less than (20)
             vpiOperand (2 items):
               RefObj name:i start:10:20 end:10:21:
                 vpiParent: Operation
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: dut.i
                 vpiActual: GenVar name:i
               RefObj name:NumAlerts start:10:24 end:10:33:
                 vpiParent: Operation
+                vpiDecompile: NumAlerts
                 vpiName: NumAlerts
                 vpiFullName: dut.NumAlerts
                 vpiActual: Parameter name:NumAlerts
@@ -454,6 +484,7 @@ Design name:unnamed:
                 vpiName: i_alert_sender
                 vpiTypespec RefTypespec name:alert_sender start:11:3 end:11:15:
                   vpiParent: RefInstance name:i_alert_sender
+                  vpiDecompile: alert_sender #(.AsyncOn(AlertAsyncOn[i]))
                   vpiName: alert_sender
                   vpiFullName: dut.gen_alert_tx.i_alert_sender.alert_sender
                   vpiActual: ModuleTypespec name:alert_sender #(.AsyncOn(AlertAsyncOn[i]))
@@ -481,21 +512,25 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:AsyncOn start:12:6 end:12:13:
             vpiParent: ParamAssign
+            vpiDecompile: AsyncOn
             vpiName: AsyncOn
             vpiFullName: alert_sender #(.AsyncOn(AlertAsyncOn[i])).AsyncOn
             vpiActual: Parameter name:AsyncOn
-          vpiRhs BitSelect name:AlertAsyncOn[i] start:12:14 end:12:29:
+          vpiRhs BitSelect name:AlertAsyncOn start:12:14 end:12:29:
             vpiParent: ParamAssign
-            vpiName: AlertAsyncOn[i]
-            vpiFullName: alert_sender #(.AsyncOn(AlertAsyncOn[i])).AlertAsyncOn[i]
+            vpiDecompile: AlertAsyncOn[i]
+            vpiName: AlertAsyncOn
+            vpiFullName: alert_sender #(.AsyncOn(AlertAsyncOn[i])).AlertAsyncOn
             vpiConstantSelect: true
             vpiPrefix RefObj name:AlertAsyncOn start:12:14 end:12:26:
-              vpiParent: BitSelect name:AlertAsyncOn[i]
+              vpiParent: BitSelect name:AlertAsyncOn
+              vpiDecompile: AlertAsyncOn
               vpiName: AlertAsyncOn
               vpiFullName: alert_sender #(.AsyncOn(AlertAsyncOn[i])).AlertAsyncOn
               vpiActual: Parameter name:AlertAsyncOn
             vpiIndex RefObj name:i start:12:27 end:12:28:
-              vpiParent: BitSelect name:AlertAsyncOn[i]
+              vpiParent: BitSelect name:AlertAsyncOn
+              vpiDecompile: i
               vpiName: i
               vpiFullName: alert_sender #(.AsyncOn(AlertAsyncOn[i])).i
               vpiActual: GenVar name:i

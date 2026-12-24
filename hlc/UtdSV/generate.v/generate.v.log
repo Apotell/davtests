@@ -220,6 +220,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:2:8 end:2:19:
         vpiParent: Module name:tb_generate
+        vpiDecompile: work
         vpiName: work
         vpiFullName: tb_generate.work
         vpiActual: Library name:work
@@ -238,17 +239,19 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:i start:6:10 end:6:11:
                     vpiParent: Assignment
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: tb_generate.i
                     vpiActual: GenVar name:i
                   vpiRhs Constant start:6:12 end:6:13:
                     vpiParent: Assignment
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tb_generate
                       vpiActual: IntTypespec
               vpiForIncStmt (1 items):
@@ -258,45 +261,52 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:i start:6:22 end:6:23:
                     vpiParent: Assignment
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: tb_generate.i
                     vpiActual: GenVar name:i
                   vpiRhs Operation start:6:24 end:6:27:
                     vpiParent: Assignment
+                    vpiDecompile: i + 1
                     vpiOpType: add (24)
                     vpiOperand (2 items):
                       RefObj name:i start:6:24 end:6:25:
                         vpiParent: Operation
+                        vpiDecompile: i
                         vpiName: i
                         vpiFullName: tb_generate.i
                         vpiActual: GenVar name:i
                       Constant start:6:26 end:6:27:
                         vpiParent: Operation
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: tb_generate
                           vpiActual: IntTypespec
               vpiCondition Operation start:6:15 end:6:20:
                 vpiParent: GenFor
+                vpiDecompile: i < 4
                 vpiOpType: less than (20)
                 vpiOperand (2 items):
                   RefObj name:i start:6:15 end:6:16:
                     vpiParent: Operation
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: tb_generate.i
                     vpiActual: GenVar name:i
                   Constant start:6:19 end:6:20:
                     vpiParent: Operation
+                    vpiDecompile: "4"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "4"
                     vpiValue: 4
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: tb_generate
                       vpiActual: IntTypespec
               vpiStmt GenBlock name:MEM start:6:29 end:10:8:
@@ -313,6 +323,7 @@ Design name:unnamed:
                     vpiName: U
                     vpiTypespec RefTypespec name:memory start:7:7 end:7:13:
                       vpiParent: RefInstance name:U
+                      vpiDecompile: memory
                       vpiName: memory
                       vpiFullName: tb_generate.MEM.U.memory
                       vpiActual: UnsupportedTypespec name:memory
@@ -324,6 +335,7 @@ Design name:unnamed:
                           vpiFullName: tb_generate.MEM.U
                         vpiHighConn RefObj name:read start:7:17 end:7:21:
                           vpiParent: NamedArgument
+                          vpiDecompile: read
                           vpiName: read
                           vpiFullName: tb_generate.MEM.U.read
                       NamedArgument start:7:23 end:7:28:
@@ -333,6 +345,7 @@ Design name:unnamed:
                           vpiFullName: tb_generate.MEM.U
                         vpiHighConn RefObj name:write start:7:23 end:7:28:
                           vpiParent: NamedArgument
+                          vpiDecompile: write
                           vpiName: write
                           vpiFullName: tb_generate.MEM.U.write
                       NamedArgument start:8:17 end:8:39:
@@ -340,67 +353,77 @@ Design name:unnamed:
                         vpiLowConn RefObj:
                           vpiParent: NamedArgument
                           vpiFullName: tb_generate.MEM.U
-                        vpiHighConn PartSelect name:data_in[i*8+7:i*8] start:8:17 end:8:39:
+                        vpiHighConn PartSelect name:data_in start:8:17 end:8:39:
                           vpiParent: NamedArgument
-                          vpiName: data_in[i*8+7:i*8]
-                          vpiFullName: tb_generate.MEM.U.data_in[i*8+7:i*8]
+                          vpiDecompile: data_in[i * 8 + 7:i * 8]
+                          vpiName: data_in
+                          vpiFullName: tb_generate.MEM.U.data_in
                           vpiPrefix RefObj name:data_in start:8:17 end:8:24:
-                            vpiParent: PartSelect name:data_in[i*8+7:i*8]
+                            vpiParent: PartSelect name:data_in
+                            vpiDecompile: data_in
                             vpiName: data_in
-                            vpiFullName: tb_generate.MEM.U.data_in[i*8+7:i*8].data_in
+                            vpiFullName: tb_generate.MEM.U.data_in.data_in
                           vpiRange Range start:8:25 end:8:38:
-                            vpiParent: PartSelect name:data_in[i*8+7:i*8]
+                            vpiParent: PartSelect name:data_in
                             vpiLeftRange Operation start:8:25 end:8:32:
                               vpiParent: Range
+                              vpiDecompile: i * 8 + 7
                               vpiOpType: add (24)
                               vpiOperand (2 items):
                                 Operation start:8:26 end:8:29:
                                   vpiParent: Operation
+                                  vpiDecompile: i * 8
                                   vpiOpType: multiply (25)
                                   vpiOperand (2 items):
                                     RefObj name:i start:8:26 end:8:27:
                                       vpiParent: Operation
+                                      vpiDecompile: i
                                       vpiName: i
-                                      vpiFullName: tb_generate.MEM.U.data_in[i*8+7:i*8].i
+                                      vpiFullName: tb_generate.MEM.U.data_in.i
                                       vpiActual: GenVar name:i
                                     Constant start:8:28 end:8:29:
                                       vpiParent: Operation
+                                      vpiDecompile: "8"
                                       vpiConstType: int (7)
                                       vpiSize: 32
-                                      vpiDecompile: "8"
                                       vpiValue: 8
                                       vpiTypespec RefTypespec:
                                         vpiParent: Constant
-                                        vpiFullName: tb_generate.MEM.U.data_in[i*8+7:i*8]
+                                        vpiDecompile: int
+                                        vpiFullName: tb_generate.MEM.U.data_in
                                         vpiActual: IntTypespec
                                 Constant start:8:31 end:8:32:
                                   vpiParent: Operation
+                                  vpiDecompile: "7"
                                   vpiConstType: int (7)
                                   vpiSize: 32
-                                  vpiDecompile: "7"
                                   vpiValue: 7
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
-                                    vpiFullName: tb_generate.MEM.U.data_in[i*8+7:i*8]
+                                    vpiDecompile: int
+                                    vpiFullName: tb_generate.MEM.U.data_in
                                     vpiActual: IntTypespec
                             vpiRightRange Operation start:8:34 end:8:37:
                               vpiParent: Range
+                              vpiDecompile: i * 8
                               vpiOpType: multiply (25)
                               vpiOperand (2 items):
                                 RefObj name:i start:8:34 end:8:35:
                                   vpiParent: Operation
+                                  vpiDecompile: i
                                   vpiName: i
-                                  vpiFullName: tb_generate.MEM.U.data_in[i*8+7:i*8].i
+                                  vpiFullName: tb_generate.MEM.U.data_in.i
                                   vpiActual: GenVar name:i
                                 Constant start:8:36 end:8:37:
                                   vpiParent: Operation
+                                  vpiDecompile: "8"
                                   vpiConstType: int (7)
                                   vpiSize: 32
-                                  vpiDecompile: "8"
                                   vpiValue: 8
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
-                                    vpiFullName: tb_generate.MEM.U.data_in[i*8+7:i*8]
+                                    vpiDecompile: int
+                                    vpiFullName: tb_generate.MEM.U.data_in
                                     vpiActual: IntTypespec
                       NamedArgument start:9:17 end:9:24:
                         vpiParent: RefInstance name:U
@@ -409,6 +432,7 @@ Design name:unnamed:
                           vpiFullName: tb_generate.MEM.U
                         vpiHighConn RefObj name:address start:9:17 end:9:24:
                           vpiParent: NamedArgument
+                          vpiDecompile: address
                           vpiName: address
                           vpiFullName: tb_generate.MEM.U.address
                       NamedArgument start:9:25 end:9:48:
@@ -416,71 +440,82 @@ Design name:unnamed:
                         vpiLowConn RefObj:
                           vpiParent: NamedArgument
                           vpiFullName: tb_generate.MEM.U
-                        vpiHighConn PartSelect name:data_out[i*8+7:i*8] start:9:25 end:9:48:
+                        vpiHighConn PartSelect name:data_out start:9:25 end:9:48:
                           vpiParent: NamedArgument
-                          vpiName: data_out[i*8+7:i*8]
-                          vpiFullName: tb_generate.MEM.U.data_out[i*8+7:i*8]
+                          vpiDecompile: data_out[i * 8 + 7:i * 8]
+                          vpiName: data_out
+                          vpiFullName: tb_generate.MEM.U.data_out
                           vpiPrefix RefObj name:data_out start:9:25 end:9:33:
-                            vpiParent: PartSelect name:data_out[i*8+7:i*8]
+                            vpiParent: PartSelect name:data_out
+                            vpiDecompile: data_out
                             vpiName: data_out
-                            vpiFullName: tb_generate.MEM.U.data_out[i*8+7:i*8].data_out
+                            vpiFullName: tb_generate.MEM.U.data_out.data_out
                           vpiRange Range start:9:34 end:9:47:
-                            vpiParent: PartSelect name:data_out[i*8+7:i*8]
+                            vpiParent: PartSelect name:data_out
                             vpiLeftRange Operation start:9:34 end:9:41:
                               vpiParent: Range
+                              vpiDecompile: i * 8 + 7
                               vpiOpType: add (24)
                               vpiOperand (2 items):
                                 Operation start:9:35 end:9:38:
                                   vpiParent: Operation
+                                  vpiDecompile: i * 8
                                   vpiOpType: multiply (25)
                                   vpiOperand (2 items):
                                     RefObj name:i start:9:35 end:9:36:
                                       vpiParent: Operation
+                                      vpiDecompile: i
                                       vpiName: i
-                                      vpiFullName: tb_generate.MEM.U.data_out[i*8+7:i*8].i
+                                      vpiFullName: tb_generate.MEM.U.data_out.i
                                       vpiActual: GenVar name:i
                                     Constant start:9:37 end:9:38:
                                       vpiParent: Operation
+                                      vpiDecompile: "8"
                                       vpiConstType: int (7)
                                       vpiSize: 32
-                                      vpiDecompile: "8"
                                       vpiValue: 8
                                       vpiTypespec RefTypespec:
                                         vpiParent: Constant
-                                        vpiFullName: tb_generate.MEM.U.data_out[i*8+7:i*8]
+                                        vpiDecompile: int
+                                        vpiFullName: tb_generate.MEM.U.data_out
                                         vpiActual: IntTypespec
                                 Constant start:9:40 end:9:41:
                                   vpiParent: Operation
+                                  vpiDecompile: "7"
                                   vpiConstType: int (7)
                                   vpiSize: 32
-                                  vpiDecompile: "7"
                                   vpiValue: 7
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
-                                    vpiFullName: tb_generate.MEM.U.data_out[i*8+7:i*8]
+                                    vpiDecompile: int
+                                    vpiFullName: tb_generate.MEM.U.data_out
                                     vpiActual: IntTypespec
                             vpiRightRange Operation start:9:43 end:9:46:
                               vpiParent: Range
+                              vpiDecompile: i * 8
                               vpiOpType: multiply (25)
                               vpiOperand (2 items):
                                 RefObj name:i start:9:43 end:9:44:
                                   vpiParent: Operation
+                                  vpiDecompile: i
                                   vpiName: i
-                                  vpiFullName: tb_generate.MEM.U.data_out[i*8+7:i*8].i
+                                  vpiFullName: tb_generate.MEM.U.data_out.i
                                   vpiActual: GenVar name:i
                                 Constant start:9:45 end:9:46:
                                   vpiParent: Operation
+                                  vpiDecompile: "8"
                                   vpiConstType: int (7)
                                   vpiSize: 32
-                                  vpiDecompile: "8"
                                   vpiValue: 8
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
-                                    vpiFullName: tb_generate.MEM.U.data_out[i*8+7:i*8]
+                                    vpiDecompile: int
+                                    vpiFullName: tb_generate.MEM.U.data_out
                                     vpiActual: IntTypespec
       vpiGenVar (1 items):
         GenVar name:i start:3:8 end:3:9:
           vpiParent: Module name:tb_generate
+          vpiDecompile: i
           vpiName: i
           vpiFullName: tb_generate.i
   vpiTypespec (2 items):

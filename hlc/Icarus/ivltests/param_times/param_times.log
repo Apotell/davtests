@@ -235,20 +235,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:blah start:28:14 end:28:18:
           vpiParent: Module name:foo
+          vpiDecompile: blah
           vpiName: blah
           vpiFullName: foo.blah
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:blah
+            vpiDecompile: logic
             vpiFullName: foo.blah
             vpiActual: LogicTypespec
           vpiExpr Constant start:28:21 end:28:22:
             vpiParent: Parameter name:blah
+            vpiDecompile: "2"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "2"
             vpiValue: 2
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: foo.blah
               vpiActual: IntTypespec
       vpiTypespec (1 items):
@@ -265,6 +268,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:27:8 end:27:11:
         vpiParent: Module name:foo
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo.work
         vpiActual: Library name:work
@@ -272,22 +276,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:in start:30:14 end:30:16:
           vpiParent: Module name:foo
+          vpiDecompile: in
           vpiName: in
           vpiFullName: foo.in
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:in
+            vpiDecompile: logic
             vpiFullName: foo.in
             vpiActual: LogicTypespec
         Net name:out start:31:14 end:31:17:
           vpiParent: Module name:foo
+          vpiDecompile: out
           vpiName: out
           vpiFullName: foo.out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:out
+            vpiDecompile: logic
             vpiFullName: foo.out
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -299,11 +307,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:in start:30:14 end:30:16:
             vpiParent: Port name:in
+            vpiDecompile: in
             vpiName: in
             vpiFullName: foo.in.in
             vpiActual: Net name:in
           vpiTypespec RefTypespec:
             vpiParent: Port name:in
+            vpiDecompile: logic
             vpiFullName: foo.in
             vpiActual: LogicTypespec
         Port name:out start:27:15 end:27:18:
@@ -314,11 +324,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:out start:31:14 end:31:17:
             vpiParent: Port name:out
+            vpiDecompile: out
             vpiName: out
             vpiFullName: foo.out.out
             vpiActual: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: Port name:out
+            vpiDecompile: logic
             vpiFullName: foo.out
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -332,21 +344,24 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:34:11 end:34:20:
                   vpiParent: IfStmt
+                  vpiDecompile: blah != 4
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
                     RefObj name:blah start:34:11 end:34:15:
                       vpiParent: Operation
+                      vpiDecompile: blah
                       vpiName: blah
                       vpiFullName: foo.blah
                       vpiActual: Parameter name:blah
                     Constant start:34:19 end:34:20:
                       vpiParent: Operation
+                      vpiDecompile: "4"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "4"
                       vpiValue: 4
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: foo
                         vpiActual: IntTypespec
                 vpiStmt Begin start:34:22 end:37:10:
@@ -355,45 +370,51 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:35:3 end:35:68:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- parameter override of blah failed: %d\", blah)"
                       vpiName Identifier name:$display start:35:3 end:35:11:
                       vpiArgument (2 items):
                         NamedArgument start:35:12 end:35:61:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:35:12 end:35:61:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- parameter override of blah failed: %d\""
                             vpiConstType: string (6)
                             vpiSize: 376
-                            vpiDecompile: "\"FAILED -- parameter override of blah failed: %d\""
                             vpiValue: "FAILED -- parameter override of blah failed: %d"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: foo
                               vpiActual: StringTypespec
                         NamedArgument start:35:63 end:35:67:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:blah start:35:63 end:35:67:
                             vpiParent: NamedArgument
+                            vpiDecompile: blah
                             vpiName: blah
                             vpiFullName: foo.blah
                             vpiActual: Parameter name:blah
                     SysTaskCall name:$finish start:36:3 end:36:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:36:3 end:36:10:
                       vpiIsProperty: true
               SysTaskCall name:$display start:39:7 end:39:25:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\")"
                 vpiName Identifier name:$display start:39:7 end:39:15:
                 vpiArgument (1 items):
                   NamedArgument start:39:16 end:39:24:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:39:16 end:39:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\""
                       vpiConstType: string (6)
                       vpiSize: 48
-                      vpiDecompile: "\"PASSED\""
                       vpiValue: PASSED
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: foo
                         vpiActual: StringTypespec
       vpiIODecl (2 items):
@@ -404,6 +425,7 @@ Design name:unnamed:
           vpiExpr: Net name:in
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:in
+            vpiDecompile: logic
             vpiFullName: foo.in
             vpiActual: LogicTypespec
         IODecl name:out start:31:14 end:31:17:
@@ -413,6 +435,7 @@ Design name:unnamed:
           vpiExpr: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:out
+            vpiDecompile: logic
             vpiFullName: foo.out
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -435,6 +458,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:44:8 end:44:11:
         vpiParent: Module name:bar
+        vpiDecompile: work
         vpiName: work
         vpiFullName: bar.work
         vpiActual: Library name:work
@@ -446,6 +470,7 @@ Design name:unnamed:
           vpiName: yak
           vpiTypespec RefTypespec name:foo start:46:2 end:46:5:
             vpiParent: RefInstance name:yak
+            vpiDecompile: foo #(.blah(1 * 2 + 2))
             vpiName: foo
             vpiFullName: bar.yak.foo
             vpiActual: ModuleTypespec name:foo #(.blah(1 * 2 + 2))
@@ -454,6 +479,7 @@ Design name:unnamed:
               vpiParent: RefInstance name:yak
               vpiLowConn RefObj name:in:
                 vpiParent: NamedArgument
+                vpiDecompile: in
                 vpiName: in
                 vpiFullName: bar.yak.in
                 vpiActual: Port name:in
@@ -461,6 +487,7 @@ Design name:unnamed:
               vpiParent: RefInstance name:yak
               vpiLowConn RefObj name:out:
                 vpiParent: NamedArgument
+                vpiDecompile: out
                 vpiName: out
                 vpiFullName: bar.yak.out
                 vpiActual: Port name:out
@@ -471,48 +498,55 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:blah start:28:14 end:28:18:
           vpiParent: Module name:foo #(.blah(1 * 2 + 2))
+          vpiDecompile: blah
           vpiName: blah
           vpiFullName: foo #(.blah(1 * 2 + 2)).blah
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:blah
+            vpiDecompile: logic
             vpiFullName: foo #(.blah(1 * 2 + 2)).blah
             vpiActual: LogicTypespec
           vpiExpr Operation start:46:8 end:46:23:
             vpiParent: Parameter name:blah
+            vpiDecompile: "1 * 2 + 2"
             vpiOpType: add (24)
             vpiOperand (2 items):
               Operation start:46:8 end:46:16:
                 vpiParent: Operation
+                vpiDecompile: "1 * 2"
                 vpiOpType: multiply (25)
                 vpiOperand (2 items):
                   Constant start:24:13 end:24:14:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: foo #(.blah(1 * 2 + 2)).blah
                       vpiActual: IntTypespec
                   Constant start:46:15 end:46:16:
                     vpiParent: Operation
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: foo #(.blah(1 * 2 + 2)).blah
                       vpiActual: IntTypespec
               Constant start:25:13 end:25:14:
                 vpiParent: Operation
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: foo #(.blah(1 * 2 + 2)).blah
                   vpiActual: IntTypespec
       vpiTypespec (1 items):
@@ -529,6 +563,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:27:8 end:27:11:
         vpiParent: Module name:foo #(.blah(1 * 2 + 2))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo #(.blah(1 * 2 + 2)).work
         vpiActual: Library name:work
@@ -536,22 +571,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:in start:30:14 end:30:16:
           vpiParent: Module name:foo #(.blah(1 * 2 + 2))
+          vpiDecompile: in
           vpiName: in
           vpiFullName: foo #(.blah(1 * 2 + 2)).in
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:in
+            vpiDecompile: logic
             vpiFullName: foo #(.blah(1 * 2 + 2)).in
             vpiActual: LogicTypespec
         Net name:out start:31:14 end:31:17:
           vpiParent: Module name:foo #(.blah(1 * 2 + 2))
+          vpiDecompile: out
           vpiName: out
           vpiFullName: foo #(.blah(1 * 2 + 2)).out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:out
+            vpiDecompile: logic
             vpiFullName: foo #(.blah(1 * 2 + 2)).out
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -563,11 +602,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:in start:30:14 end:30:16:
             vpiParent: Port name:in
+            vpiDecompile: in
             vpiName: in
             vpiFullName: foo #(.blah(1 * 2 + 2)).in.in
             vpiActual: Net name:in
           vpiTypespec RefTypespec:
             vpiParent: Port name:in
+            vpiDecompile: logic
             vpiFullName: foo #(.blah(1 * 2 + 2)).in
             vpiActual: LogicTypespec
         Port name:out start:27:15 end:27:18:
@@ -578,11 +619,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:out start:31:14 end:31:17:
             vpiParent: Port name:out
+            vpiDecompile: out
             vpiName: out
             vpiFullName: foo #(.blah(1 * 2 + 2)).out.out
             vpiActual: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: Port name:out
+            vpiDecompile: logic
             vpiFullName: foo #(.blah(1 * 2 + 2)).out
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -596,21 +639,24 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:34:11 end:34:20:
                   vpiParent: IfStmt
+                  vpiDecompile: blah != 4
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
                     RefObj name:blah start:34:11 end:34:15:
                       vpiParent: Operation
+                      vpiDecompile: blah
                       vpiName: blah
                       vpiFullName: foo #(.blah(1 * 2 + 2)).blah
                       vpiActual: Parameter name:blah
                     Constant start:34:19 end:34:20:
                       vpiParent: Operation
+                      vpiDecompile: "4"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "4"
                       vpiValue: 4
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: foo #(.blah(1 * 2 + 2))
                         vpiActual: IntTypespec
                 vpiStmt Begin start:34:22 end:37:10:
@@ -619,45 +665,51 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:35:3 end:35:68:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- parameter override of blah failed: %d\", blah)"
                       vpiName Identifier name:$display start:35:3 end:35:11:
                       vpiArgument (2 items):
                         NamedArgument start:35:12 end:35:61:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:35:12 end:35:61:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- parameter override of blah failed: %d\""
                             vpiConstType: string (6)
                             vpiSize: 376
-                            vpiDecompile: "\"FAILED -- parameter override of blah failed: %d\""
                             vpiValue: "FAILED -- parameter override of blah failed: %d"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: foo #(.blah(1 * 2 + 2))
                               vpiActual: StringTypespec
                         NamedArgument start:35:63 end:35:67:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:blah start:35:63 end:35:67:
                             vpiParent: NamedArgument
+                            vpiDecompile: blah
                             vpiName: blah
                             vpiFullName: foo #(.blah(1 * 2 + 2)).blah
                             vpiActual: Parameter name:blah
                     SysTaskCall name:$finish start:36:3 end:36:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:36:3 end:36:10:
                       vpiIsProperty: true
               SysTaskCall name:$display start:39:7 end:39:25:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\")"
                 vpiName Identifier name:$display start:39:7 end:39:15:
                 vpiArgument (1 items):
                   NamedArgument start:39:16 end:39:24:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:39:16 end:39:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\""
                       vpiConstType: string (6)
                       vpiSize: 48
-                      vpiDecompile: "\"PASSED\""
                       vpiValue: PASSED
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: foo #(.blah(1 * 2 + 2))
                         vpiActual: StringTypespec
       vpiIODecl (2 items):
@@ -668,6 +720,7 @@ Design name:unnamed:
           vpiExpr: Net name:in
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:in
+            vpiDecompile: logic
             vpiFullName: foo #(.blah(1 * 2 + 2)).in
             vpiActual: LogicTypespec
         IODecl name:out start:31:14 end:31:17:
@@ -677,6 +730,7 @@ Design name:unnamed:
           vpiExpr: Net name:out
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:out
+            vpiDecompile: logic
             vpiFullName: foo #(.blah(1 * 2 + 2)).out
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -710,45 +764,51 @@ Design name:unnamed:
           vpiParent: ModuleTypespec name:foo #(.blah(1 * 2 + 2))
           vpiLhs RefObj name:blah start:28:14 end:28:18:
             vpiParent: ParamAssign
+            vpiDecompile: blah
             vpiName: blah
             vpiFullName: foo #(.blah(1 * 2 + 2)).blah
             vpiActual: Parameter name:blah
           vpiRhs Operation start:46:8 end:46:23:
             vpiParent: ParamAssign
+            vpiDecompile: "1 * 2 + 2"
             vpiOpType: add (24)
             vpiOperand (2 items):
               Operation start:46:8 end:46:16:
                 vpiParent: Operation
+                vpiDecompile: "1 * 2"
                 vpiOpType: multiply (25)
                 vpiOperand (2 items):
                   Constant start:24:13 end:24:14:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: foo #(.blah(1 * 2 + 2))
                       vpiActual: IntTypespec
                   Constant start:46:15 end:46:16:
                     vpiParent: Operation
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: foo #(.blah(1 * 2 + 2))
                       vpiActual: IntTypespec
               Constant start:25:13 end:25:14:
                 vpiParent: Operation
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: foo #(.blah(1 * 2 + 2))
                   vpiActual: IntTypespec
       vpiModule: Module name:foo #(.blah(1 * 2 + 2))

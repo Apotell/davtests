@@ -165,6 +165,7 @@ Design name:unnamed:
               vpiName: x
               vpiTypespec RefTypespec start:3:7 end:3:12:
                 vpiParent: TypespecMember name:x
+                vpiDecompile: logic
                 vpiFullName: pkg::x
                 vpiActual: LogicTypespec
       vpiTypedef (2 items):
@@ -180,6 +181,7 @@ Design name:unnamed:
           vpiName Identifier name:b start:5:14 end:5:15:
           vpiTypedefAlias RefTypespec name:a [5:0] start:5:12 end:5:13:
             vpiParent: Typedef name:b
+            vpiDecompile: a [5:0]
             vpiName: a [5:0]
             vpiFullName: pkg::b::a [5:0]
             vpiActual: ArrayTypespec
@@ -202,26 +204,29 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Constant start:5:16 end:5:17:
               vpiParent: Range
+              vpiDecompile: "5"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "5"
               vpiValue: 5
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: pkg
                 vpiActual: IntTypespec
             vpiRightRange Constant start:5:18 end:5:19:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: pkg
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:a start:5:12 end:5:13:
             vpiParent: ArrayTypespec
+            vpiDecompile: a
             vpiName: a
             vpiFullName: pkg::a
             vpiActual: TypedefTypespec name:a
@@ -235,6 +240,7 @@ Design name:unnamed:
       vpiDefLineNo: 1
       vpiLibrary RefObj name:work start:1:9 end:1:12:
         vpiParent: Package name:pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: pkg::work
         vpiActual: Library name:work
@@ -248,24 +254,28 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:c start:9:11 end:9:12:
           vpiParent: Module name:dut
+          vpiDecompile: c
           vpiName: c
           vpiFullName: dut.c
           vpiRandType: (1)
           vpiVisibility: public (1)
-          vpiTypespec RefTypespec name:pkg::b start:9:4 end:9:10:
+          vpiTypespec RefTypespec name:b start:9:4 end:9:10:
             vpiParent: Variable name:c
-            vpiName: pkg::b
-            vpiFullName: dut.c.pkg::b
+            vpiDecompile: pkg::b
+            vpiName: b
+            vpiFullName: dut.c.b
             vpiPathElem (2 items):
               RefObj name:pkg start:9:4 end:9:7:
-                vpiParent: RefTypespec name:pkg::b
+                vpiParent: RefTypespec name:b
+                vpiDecompile: pkg
                 vpiName: pkg
                 vpiFullName: dut.c.pkg
                 vpiActual: Package name:pkg
               RefTypespec name:b start:9:9 end:9:10:
-                vpiParent: RefTypespec name:pkg::b
+                vpiParent: RefTypespec name:b
+                vpiDecompile: b
                 vpiName: b
-                vpiFullName: dut.c.pkg::b.b
+                vpiFullName: dut.c.b.b
                 vpiActual: TypedefTypespec name:b
             vpiActual: TypedefTypespec name:b
       vpiTypespec (1 items):
@@ -280,6 +290,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:8:8 end:8:11:
         vpiParent: Module name:dut
+        vpiDecompile: work
         vpiName: work
         vpiFullName: dut.work
         vpiActual: Library name:work
@@ -287,12 +298,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:o start:8:19 end:8:20:
           vpiParent: Module name:dut
+          vpiDecompile: o
           vpiName: o
           vpiFullName: dut.o
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:o
+            vpiDecompile: logic
             vpiFullName: dut.o
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -304,11 +317,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:o start:8:19 end:8:20:
             vpiParent: Port name:o
+            vpiDecompile: o
             vpiName: o
             vpiFullName: dut.o.o
             vpiActual: Net name:o
           vpiTypespec RefTypespec:
             vpiParent: Port name:o
+            vpiDecompile: logic
             vpiFullName: dut.o
             vpiActual: LogicTypespec
       vpiContAssign (2 items):
@@ -316,45 +331,51 @@ Design name:unnamed:
           vpiParent: Module name:dut
           vpiStrength0: strong (64)
           vpiStrength1: strong (64)
-          vpiLhs RefObj name:c[1].x start:10:11 end:10:17:
+          vpiLhs RefObj name:x start:10:11 end:10:17:
             vpiParent: ContAssign
-            vpiName: c[1].x
-            vpiFullName: dut.c[1].x
+            vpiDecompile: c[1].x
+            vpiName: x
+            vpiFullName: dut.x
             vpiPathElem (2 items):
-              BitSelect name:c[1] start:10:11 end:10:14:
-                vpiParent: RefObj name:c[1].x
-                vpiName: c[1]
-                vpiFullName: dut.c[1].x.c[1]
+              BitSelect name:c start:10:11 end:10:14:
+                vpiParent: RefObj name:x
+                vpiDecompile: c[1]
+                vpiName: c
+                vpiFullName: dut.x.c
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:c start:10:11 end:10:12:
-                  vpiParent: BitSelect name:c[1]
+                  vpiParent: BitSelect name:c
+                  vpiDecompile: c
                   vpiName: c
-                  vpiFullName: dut.c[1].x.c
+                  vpiFullName: dut.x.c
                   vpiActual: Variable name:c
                 vpiIndex Constant start:10:13 end:10:14:
-                  vpiParent: BitSelect name:c[1]
+                  vpiParent: BitSelect name:c
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: dut.c[1].x.c[1]
+                    vpiDecompile: int
+                    vpiFullName: dut.x.c
                     vpiActual: IntTypespec
               RefObj name:x start:10:16 end:10:17:
-                vpiParent: RefObj name:c[1].x
+                vpiParent: RefObj name:x
+                vpiDecompile: x
                 vpiName: x
                 vpiFullName: dut.x
                 vpiActual: TypespecMember name:x
             vpiActual: TypespecMember name:x
           vpiRhs Constant start:10:20 end:10:21:
             vpiParent: ContAssign
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: dut
               vpiActual: IntTypespec
         ContAssign start:11:11 end:11:21:
@@ -363,36 +384,42 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:o start:11:11 end:11:12:
             vpiParent: ContAssign
+            vpiDecompile: o
             vpiName: o
             vpiFullName: dut.o
             vpiActual: Net name:o
-          vpiRhs RefObj name:c[1].x start:11:15 end:11:21:
+          vpiRhs RefObj name:x start:11:15 end:11:21:
             vpiParent: ContAssign
-            vpiName: c[1].x
-            vpiFullName: dut.c[1].x
+            vpiDecompile: c[1].x
+            vpiName: x
+            vpiFullName: dut.x
             vpiPathElem (2 items):
-              BitSelect name:c[1] start:11:15 end:11:18:
-                vpiParent: RefObj name:c[1].x
-                vpiName: c[1]
-                vpiFullName: dut.c[1].x.c[1]
+              BitSelect name:c start:11:15 end:11:18:
+                vpiParent: RefObj name:x
+                vpiDecompile: c[1]
+                vpiName: c
+                vpiFullName: dut.x.c
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:c start:11:15 end:11:16:
-                  vpiParent: BitSelect name:c[1]
+                  vpiParent: BitSelect name:c
+                  vpiDecompile: c
                   vpiName: c
-                  vpiFullName: dut.c[1].x.c
+                  vpiFullName: dut.x.c
                   vpiActual: Variable name:c
                 vpiIndex Constant start:11:17 end:11:18:
-                  vpiParent: BitSelect name:c[1]
+                  vpiParent: BitSelect name:c
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: dut.c[1].x.c[1]
+                    vpiDecompile: int
+                    vpiFullName: dut.x.c
                     vpiActual: IntTypespec
               RefObj name:x start:11:20 end:11:21:
-                vpiParent: RefObj name:c[1].x
+                vpiParent: RefObj name:x
+                vpiDecompile: x
                 vpiName: x
                 vpiFullName: dut.x
                 vpiActual: TypespecMember name:x
@@ -405,6 +432,7 @@ Design name:unnamed:
           vpiExpr: Net name:o
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:o
+            vpiDecompile: logic
             vpiFullName: dut.o
             vpiActual: LogicTypespec
   vpiTypespec (2 items):

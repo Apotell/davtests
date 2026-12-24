@@ -234,12 +234,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:hello start:4:20 end:4:25:
           vpiParent: Module name:main
+          vpiDecompile: hello
           vpiName: hello
           vpiFullName: main.hello
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:4:4 end:4:19:
             vpiParent: Variable name:hello
+            vpiDecompile: logic [5 * 8 - 1:0]
             vpiFullName: main.hello
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -250,50 +252,56 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:4:9 end:4:14:
                 vpiParent: Range
+                vpiDecompile: "5 * 8 - 1"
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   Operation start:4:9 end:4:12:
                     vpiParent: Operation
+                    vpiDecompile: "5 * 8"
                     vpiOpType: multiply (25)
                     vpiOperand (2 items):
                       Constant start:4:9 end:4:10:
                         vpiParent: Operation
+                        vpiDecompile: "5"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "5"
                         vpiValue: 5
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: main
                           vpiActual: IntTypespec
                       Constant start:4:11 end:4:12:
                         vpiParent: Operation
+                        vpiDecompile: "8"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "8"
                         vpiValue: 8
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: main
                           vpiActual: IntTypespec
                   Constant start:4:13 end:4:14:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: main
                       vpiActual: IntTypespec
               vpiRightRange Constant start:4:17 end:4:18:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: main
                   vpiActual: IntTypespec
           vpiVector: true
@@ -307,6 +315,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:2:8 end:2:12:
         vpiParent: Module name:main
+        vpiDecompile: work
         vpiName: work
         vpiFullName: main.work
         vpiActual: Library name:work
@@ -325,38 +334,43 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:hello start:7:7 end:7:12:
                   vpiParent: Assignment
+                  vpiDecompile: hello
                   vpiName: hello
                   vpiFullName: main.hello
                   vpiActual: Variable name:hello
                 vpiRhs Constant start:7:15 end:7:22:
                   vpiParent: Assignment
+                  vpiDecompile: "\"XXXXX\""
                   vpiConstType: string (6)
                   vpiSize: 40
-                  vpiDecompile: "\"XXXXX\""
                   vpiValue: XXXXX
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: main
                     vpiActual: StringTypespec
               IfStmt start:9:7 end:12:10:
                 vpiParent: Begin
                 vpiCondition Operation start:9:11 end:9:28:
                   vpiParent: IfStmt
+                  vpiDecompile: hello !== "XXXXX"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
                     RefObj name:hello start:9:11 end:9:16:
                       vpiParent: Operation
+                      vpiDecompile: hello
                       vpiName: hello
                       vpiFullName: main.hello
                       vpiActual: Variable name:hello
                     Constant start:9:21 end:9:28:
                       vpiParent: Operation
+                      vpiDecompile: "\"XXXXX\""
                       vpiConstType: string (6)
                       vpiSize: 40
-                      vpiDecompile: "\"XXXXX\""
                       vpiValue: XXXXX
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
                 vpiStmt Begin start:9:30 end:12:10:
@@ -365,39 +379,45 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:10:3 end:10:38:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- X = %h\", hello)"
                       vpiName Identifier name:$display start:10:3 end:10:11:
                       vpiArgument (2 items):
                         NamedArgument start:10:12 end:10:30:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:10:12 end:10:30:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- X = %h\""
                             vpiConstType: string (6)
                             vpiSize: 128
-                            vpiDecompile: "\"FAILED -- X = %h\""
                             vpiValue: FAILED -- X = %h
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                         NamedArgument start:10:32 end:10:37:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:hello start:10:32 end:10:37:
                             vpiParent: NamedArgument
+                            vpiDecompile: hello
                             vpiName: hello
                             vpiFullName: main.hello
                             vpiActual: Variable name:hello
                     SysTaskCall name:$finish start:11:3 end:11:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:11:3 end:11:10:
                       vpiIsProperty: true
               SysTaskCall name:$hello_poke start:14:7 end:14:25:
                 vpiParent: Begin
+                vpiDecompile: "$hello_poke(hello)"
                 vpiName Identifier name:$hello_poke start:14:7 end:14:18:
                 vpiArgument (1 items):
                   NamedArgument start:14:19 end:14:24:
                     vpiParent: SysTaskCall name:$hello_poke
                     vpiHighConn RefObj name:hello start:14:19 end:14:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: hello
                       vpiName: hello
                       vpiFullName: main.hello
                       vpiActual: Variable name:hello
@@ -405,21 +425,24 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:16:11 end:16:28:
                   vpiParent: IfStmt
+                  vpiDecompile: hello !== "Hello"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
                     RefObj name:hello start:16:11 end:16:16:
                       vpiParent: Operation
+                      vpiDecompile: hello
                       vpiName: hello
                       vpiFullName: main.hello
                       vpiActual: Variable name:hello
                     Constant start:16:21 end:16:28:
                       vpiParent: Operation
+                      vpiDecompile: "\"Hello\""
                       vpiConstType: string (6)
                       vpiSize: 40
-                      vpiDecompile: "\"Hello\""
                       vpiValue: Hello
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
                 vpiStmt Begin start:16:30 end:19:10:
@@ -428,45 +451,51 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:17:3 end:17:42:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- Hello = %h\", hello)"
                       vpiName Identifier name:$display start:17:3 end:17:11:
                       vpiArgument (2 items):
                         NamedArgument start:17:12 end:17:34:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:17:12 end:17:34:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- Hello = %h\""
                             vpiConstType: string (6)
                             vpiSize: 160
-                            vpiDecompile: "\"FAILED -- Hello = %h\""
                             vpiValue: FAILED -- Hello = %h
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                         NamedArgument start:17:36 end:17:41:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:hello start:17:36 end:17:41:
                             vpiParent: NamedArgument
+                            vpiDecompile: hello
                             vpiName: hello
                             vpiFullName: main.hello
                             vpiActual: Variable name:hello
                     SysTaskCall name:$finish start:18:3 end:18:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:18:3 end:18:10:
                       vpiIsProperty: true
               SysTaskCall name:$display start:21:7 end:21:25:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\")"
                 vpiName Identifier name:$display start:21:7 end:21:15:
                 vpiArgument (1 items):
                   NamedArgument start:21:16 end:21:24:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:21:16 end:21:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\""
                       vpiConstType: string (6)
                       vpiSize: 48
-                      vpiDecompile: "\"PASSED\""
                       vpiValue: PASSED
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
       vpiSysTaskCall (6 items):

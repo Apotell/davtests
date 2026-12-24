@@ -116,24 +116,28 @@ Design name:unnamed:
           vpiImplements Implements start:20:11 end:20:21:
             vpiParent: ClassDefn name:Foo
             vpiClassTypespec (1 items):
-              RefTypespec name:Package::Bar start:20:22 end:20:34:
+              RefTypespec name:Bar start:20:22 end:20:34:
                 vpiParent: Implements
-                vpiName: Package::Bar
-                vpiFullName: Foo::Package::Bar
+                vpiDecompile: Package::Bar #(.A(1), .B(2))
+                vpiName: Bar
+                vpiFullName: Foo::Bar
                 vpiPathElem (2 items):
                   RefObj name:Package start:20:22 end:20:29:
-                    vpiParent: RefTypespec name:Package::Bar
+                    vpiParent: RefTypespec name:Bar
+                    vpiDecompile: Package
                     vpiName: Package
                     vpiFullName: Foo::Package
                     vpiActual: Package name:Package
                   RefTypespec name:Bar start:20:31 end:20:34:
-                    vpiParent: RefTypespec name:Package::Bar
+                    vpiParent: RefTypespec name:Bar
+                    vpiDecompile: Bar #(.A(1), .B(2))
                     vpiName: Bar
-                    vpiFullName: Foo::Package::Bar::Bar
+                    vpiFullName: Foo::Bar::Bar
                     vpiActual: ClassTypespec name:Bar #(.A(1), .B(2))
                 vpiActual: ClassTypespec name:Bar #(.A(1), .B(2))
           vpiLibrary RefObj name:work start:20:7 end:20:10:
             vpiParent: ClassDefn name:Foo
+            vpiDecompile: work
             vpiName: work
             vpiFullName: Foo::work
             vpiActual: Library name:work
@@ -158,34 +162,38 @@ Design name:unnamed:
               vpiParent: ClassTypespec name:Bar #(.A(1), .B(2))
               vpiLhs RefObj name:A start:17:35 end:17:36:
                 vpiParent: ParamAssign
+                vpiDecompile: A
                 vpiName: A
                 vpiFullName: Package::Bar #(.A(1), .B(2))::A
                 vpiActual: Parameter name:A
               vpiRhs Constant start:20:36 end:20:37:
                 vpiParent: ParamAssign
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Package::Bar #(.A(1), .B(2))
                   vpiActual: IntTypespec
             ParamAssign start:20:39 end:20:40:
               vpiParent: ClassTypespec name:Bar #(.A(1), .B(2))
               vpiLhs RefObj name:B start:17:38 end:17:39:
                 vpiParent: ParamAssign
+                vpiDecompile: B
                 vpiName: B
                 vpiFullName: Package::Bar #(.A(1), .B(2))::B
                 vpiActual: Parameter name:B
               vpiRhs Constant start:20:39 end:20:40:
                 vpiParent: ParamAssign
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Package::Bar #(.A(1), .B(2))
                   vpiActual: IntTypespec
           vpiClassDefn: ClassDefn name:Bar #(.A(), .B())
@@ -197,6 +205,7 @@ Design name:unnamed:
       vpiTimeUnit: -9
       vpiLibrary RefObj name:work start:16:9 end:16:16:
         vpiParent: Package name:Package
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Package::work
         vpiActual: Library name:work
@@ -209,18 +218,22 @@ Design name:unnamed:
           vpiParameter (2 items):
             Parameter name:A start:17:35 end:17:36:
               vpiParent: ClassDefn name:Bar #(.A(), .B())
+              vpiDecompile: A
               vpiName: A
               vpiFullName: Package::Bar #(.A(), .B())::A
               vpiTypespec RefTypespec:
                 vpiParent: Parameter name:A
+                vpiDecompile: logic
                 vpiFullName: Package::Bar #(.A(), .B())::A
                 vpiActual: LogicTypespec
             Parameter name:B start:17:38 end:17:39:
               vpiParent: ClassDefn name:Bar #(.A(), .B())
+              vpiDecompile: B
               vpiName: B
               vpiFullName: Package::Bar #(.A(), .B())::B
               vpiTypespec RefTypespec:
                 vpiParent: Parameter name:B
+                vpiDecompile: logic
                 vpiFullName: Package::Bar #(.A(), .B())::B
                 vpiActual: LogicTypespec
           vpiTypespec (1 items):
@@ -233,6 +246,7 @@ Design name:unnamed:
           vpiClassType: userdefined class (3)
           vpiLibrary RefObj name:work start:17:19 end:17:22:
             vpiParent: ClassDefn name:Bar #(.A(), .B())
+            vpiDecompile: work
             vpiName: work
             vpiFullName: Package::Bar #(.A(), .B())::work
             vpiActual: Library name:work
@@ -253,6 +267,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:22:8 end:22:12:
         vpiParent: Module name:test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test.work
         vpiActual: Library name:work

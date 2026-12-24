@@ -194,20 +194,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:a start:18:14 end:18:15:
           vpiParent: Module name:t
+          vpiDecompile: a
           vpiName: a
           vpiFullName: t.a
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:a
+            vpiDecompile: logic
             vpiFullName: t.a
             vpiActual: LogicTypespec
           vpiExpr Constant start:18:18 end:18:22:
             vpiParent: Parameter name:a
+            vpiDecompile: "1'b0"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b0"
             vpiValue: "0"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: t.a
               vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -226,6 +229,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:11:8 end:11:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -233,16 +237,19 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:clk start:15:10 end:15:13:
           vpiParent: Module name:t
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: t.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
         Net name:b start:19:10 end:19:11:
           vpiParent: Module name:t
+          vpiDecompile: b
           vpiName: b
           vpiFullName: t.b
           vpiConstantSelect: true
@@ -250,27 +257,31 @@ Design name:unnamed:
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:b
+            vpiDecompile: logic
             vpiFullName: t.b
             vpiActual: LogicTypespec
-          vpiValue BitSelect name:a[0] start:19:14 end:19:18:
+          vpiValue BitSelect name:a start:19:14 end:19:18:
             vpiParent: Net name:b
-            vpiName: a[0]
-            vpiFullName: t.b.a[0]
+            vpiDecompile: a[0]
+            vpiName: a
+            vpiFullName: t.b.a
             vpiConstantSelect: true
             vpiPrefix RefObj name:a start:19:14 end:19:15:
-              vpiParent: BitSelect name:a[0]
+              vpiParent: BitSelect name:a
+              vpiDecompile: a
               vpiName: a
               vpiFullName: t.b.a
               vpiActual: Parameter name:a
             vpiIndex Constant start:19:16 end:19:17:
-              vpiParent: BitSelect name:a[0]
+              vpiParent: BitSelect name:a
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
-                vpiFullName: t.b.a[0]
+                vpiDecompile: int
+                vpiFullName: t.b.a
                 vpiActual: IntTypespec
       vpiUnit: Unit
       vpiPort (1 items):
@@ -281,11 +292,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:15:10 end:15:13:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: t.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -295,10 +308,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:22:13 end:22:24:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:22:21 end:22:24:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: t.clk
                   vpiActual: Net name:clk
@@ -313,21 +328,24 @@ Design name:unnamed:
                   vpiParent: Begin
                   vpiCondition Operation start:23:11 end:23:20:
                     vpiParent: IfElse
+                    vpiDecompile: "b == 1'b0"
                     vpiOpType: equal (14)
                     vpiOperand (2 items):
                       RefObj name:b start:23:11 end:23:12:
                         vpiParent: Operation
+                        vpiDecompile: b
                         vpiName: b
                         vpiFullName: t.b
                         vpiActual: Net name:b
                       Constant start:23:16 end:23:20:
                         vpiParent: Operation
+                        vpiDecompile: "1'b0"
                         vpiConstType: binary (3)
                         vpiSize: 1
-                        vpiDecompile: "1'b0"
                         vpiValue: "0"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: logic
                           vpiFullName: t
                           vpiActual: LogicTypespec
                   vpiStmt Begin start:23:22 end:26:10:
@@ -336,22 +354,25 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$write start:24:3 end:24:35:
                         vpiParent: Begin
+                        vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                         vpiName Identifier name:$write start:24:3 end:24:9:
                         vpiArgument (1 items):
                           NamedArgument start:24:10 end:24:34:
                             vpiParent: SysTaskCall name:$write
                             vpiHighConn Constant start:24:10 end:24:34:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"*-* All Finished *-*\\n\""
                               vpiConstType: string (6)
                               vpiSize: 168
-                              vpiDecompile: "\"*-* All Finished *-*\\n\""
                               vpiValue: "*-* All Finished *-*\\n"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: t
                                 vpiActual: StringTypespec
                       SysTaskCall name:$finish start:25:3 end:25:10:
                         vpiParent: Begin
+                        vpiDecompile: "$finish"
                         vpiName Identifier name:$finish start:25:3 end:25:10:
                         vpiIsProperty: true
                   vpiElseStmt Begin start:27:12 end:29:10:
@@ -360,6 +381,7 @@ Design name:unnamed:
                     vpiStmt (1 items):
                       SysTaskCall name:$stop start:28:3 end:28:8:
                         vpiParent: Begin
+                        vpiDecompile: "$stop"
                         vpiName Identifier name:$stop start:28:3 end:28:8:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -371,6 +393,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):

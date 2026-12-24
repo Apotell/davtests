@@ -284,12 +284,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:a start:26:14 end:26:15:
           vpiParent: Module name:main
+          vpiDecompile: a
           vpiName: a
           vpiFullName: main.a
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:26:4 end:26:13:
             vpiParent: Variable name:a
+            vpiDecompile: logic [3:0]
             vpiFullName: main.a
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -300,22 +302,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:26:9 end:26:10:
                 vpiParent: Range
+                vpiDecompile: "3"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "3"
                 vpiValue: 3
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: main
                   vpiActual: IntTypespec
               vpiRightRange Constant start:26:11 end:26:12:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: main
                   vpiActual: IntTypespec
           vpiVector: true
@@ -329,6 +333,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:24:8 end:24:12:
         vpiParent: Module name:main
+        vpiDecompile: work
         vpiName: work
         vpiFullName: main.work
         vpiActual: Library name:work
@@ -347,44 +352,50 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:a start:29:7 end:29:8:
                   vpiParent: Assignment
+                  vpiDecompile: a
                   vpiName: a
                   vpiFullName: main.a
                   vpiActual: Variable name:a
                 vpiRhs Constant start:29:11 end:29:16:
                   vpiParent: Assignment
+                  vpiDecompile: "4'd12"
                   vpiConstType: decimal (1)
                   vpiSize: 4
-                  vpiDecompile: "4'd12"
                   vpiValue: "12"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int unsigned
                     vpiFullName: main
                     vpiActual: IntTypespec
               IfStmt start:32:7 end:35:10:
                 vpiParent: Begin
                 vpiCondition Operation start:32:11 end:32:33:
                   vpiParent: IfStmt
+                  vpiDecompile: "$signed(a) !== 4'b1100"
                   vpiOpType: case neq (17)
                   vpiOperand (2 items):
                     SysFuncCall name:$signed start:32:11 end:32:21:
                       vpiParent: Operation
+                      vpiDecompile: "$signed(a)"
                       vpiName Identifier name:$signed start:32:11 end:32:18:
                       vpiArgument (1 items):
                         NamedArgument start:32:19 end:32:20:
                           vpiParent: SysFuncCall name:$signed
                           vpiHighConn RefObj name:a start:32:19 end:32:20:
                             vpiParent: NamedArgument
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: main.a
                             vpiActual: Variable name:a
                     Constant start:32:26 end:32:33:
                       vpiParent: Operation
+                      vpiDecompile: "4'b1100"
                       vpiConstType: binary (3)
                       vpiSize: 4
-                      vpiDecompile: "4'b1100"
                       vpiValue: "1100"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: main
                         vpiActual: LogicTypespec
                 vpiStmt Begin start:32:35 end:35:10:
@@ -393,24 +404,27 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:33:3 end:33:58:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- $signed(%b) === %b\", a, $signed(a))"
                       vpiName Identifier name:$display start:33:3 end:33:11:
                       vpiArgument (3 items):
                         NamedArgument start:33:12 end:33:42:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:33:12 end:33:42:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- $signed(%b) === %b\""
                             vpiConstType: string (6)
                             vpiSize: 224
-                            vpiDecompile: "\"FAILED -- $signed(%b) === %b\""
                             vpiValue: FAILED -- $signed(%b) === %b
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                         NamedArgument start:33:44 end:33:45:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:a start:33:44 end:33:45:
                             vpiParent: NamedArgument
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: main.a
                             vpiActual: Variable name:a
@@ -418,44 +432,51 @@ Design name:unnamed:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn SysFuncCall name:$signed start:33:47 end:33:57:
                             vpiParent: NamedArgument
+                            vpiDecompile: "$signed(a)"
                             vpiName Identifier name:$signed start:33:47 end:33:54:
                             vpiArgument (1 items):
                               NamedArgument start:33:55 end:33:56:
                                 vpiParent: SysFuncCall name:$signed
                                 vpiHighConn RefObj name:a start:33:55 end:33:56:
                                   vpiParent: NamedArgument
+                                  vpiDecompile: a
                                   vpiName: a
                                   vpiFullName: main.a
                                   vpiActual: Variable name:a
                     SysTaskCall name:$finish start:34:3 end:34:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:34:3 end:34:10:
                       vpiIsProperty: true
               IfStmt start:37:7 end:40:10:
                 vpiParent: Begin
                 vpiCondition Operation start:37:11 end:37:26:
                   vpiParent: IfStmt
+                  vpiDecompile: "$signed(a) == 4"
                   vpiOpType: equal (14)
                   vpiOperand (2 items):
                     SysFuncCall name:$signed start:37:11 end:37:21:
                       vpiParent: Operation
+                      vpiDecompile: "$signed(a)"
                       vpiName Identifier name:$signed start:37:11 end:37:18:
                       vpiArgument (1 items):
                         NamedArgument start:37:19 end:37:20:
                           vpiParent: SysFuncCall name:$signed
                           vpiHighConn RefObj name:a start:37:19 end:37:20:
                             vpiParent: NamedArgument
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: main.a
                             vpiActual: Variable name:a
                     Constant start:37:25 end:37:26:
                       vpiParent: Operation
+                      vpiDecompile: "4"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "4"
                       vpiValue: 4
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: main
                         vpiActual: IntTypespec
                 vpiStmt Begin start:37:28 end:40:10:
@@ -464,56 +485,64 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:38:3 end:38:44:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- $signed(%b) == 4\", a)"
                       vpiName Identifier name:$display start:38:3 end:38:11:
                       vpiArgument (2 items):
                         NamedArgument start:38:12 end:38:40:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:38:12 end:38:40:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- $signed(%b) == 4\""
                             vpiConstType: string (6)
                             vpiSize: 208
-                            vpiDecompile: "\"FAILED -- $signed(%b) == 4\""
                             vpiValue: FAILED -- $signed(%b) == 4
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                         NamedArgument start:38:42 end:38:43:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:a start:38:42 end:38:43:
                             vpiParent: NamedArgument
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: main.a
                             vpiActual: Variable name:a
                     SysTaskCall name:$finish start:39:3 end:39:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:39:3 end:39:10:
                       vpiIsProperty: true
               IfStmt start:43:7 end:46:10:
                 vpiParent: Begin
                 vpiCondition Operation start:43:11 end:43:26:
                   vpiParent: IfStmt
+                  vpiDecompile: "$signed(a) >= 0"
                   vpiOpType: greater or equal (19)
                   vpiOperand (2 items):
                     SysFuncCall name:$signed start:43:11 end:43:21:
                       vpiParent: Operation
+                      vpiDecompile: "$signed(a)"
                       vpiName Identifier name:$signed start:43:11 end:43:18:
                       vpiArgument (1 items):
                         NamedArgument start:43:19 end:43:20:
                           vpiParent: SysFuncCall name:$signed
                           vpiHighConn RefObj name:a start:43:19 end:43:20:
                             vpiParent: NamedArgument
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: main.a
                             vpiActual: Variable name:a
                     Constant start:43:25 end:43:26:
                       vpiParent: Operation
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: main
                         vpiActual: IntTypespec
                 vpiStmt Begin start:43:28 end:46:10:
@@ -522,45 +551,51 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:44:3 end:44:43:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED -- $signed(%b) > 0\", a)"
                       vpiName Identifier name:$display start:44:3 end:44:11:
                       vpiArgument (2 items):
                         NamedArgument start:44:12 end:44:39:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:44:12 end:44:39:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED -- $signed(%b) > 0\""
                             vpiConstType: string (6)
                             vpiSize: 200
-                            vpiDecompile: "\"FAILED -- $signed(%b) > 0\""
                             vpiValue: FAILED -- $signed(%b) > 0
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                         NamedArgument start:44:41 end:44:42:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:a start:44:41 end:44:42:
                             vpiParent: NamedArgument
+                            vpiDecompile: a
                             vpiName: a
                             vpiFullName: main.a
                             vpiActual: Variable name:a
                     SysTaskCall name:$finish start:45:3 end:45:10:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:45:3 end:45:10:
                       vpiIsProperty: true
               SysTaskCall name:$display start:48:7 end:48:25:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\")"
                 vpiName Identifier name:$display start:48:7 end:48:15:
                 vpiArgument (1 items):
                   NamedArgument start:48:16 end:48:24:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:48:16 end:48:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\""
                       vpiConstType: string (6)
                       vpiSize: 48
-                      vpiDecompile: "\"PASSED\""
                       vpiValue: PASSED
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
       vpiSysTaskCall (11 items):

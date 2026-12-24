@@ -184,6 +184,7 @@ Design name:unnamed:
               vpiName: p
               vpiTypespec RefTypespec start:3:7 end:3:12:
                 vpiParent: TypespecMember name:p
+                vpiDecompile: logic
                 vpiFullName: my_pkg::p
                 vpiActual: LogicTypespec
         Struct start:6:12 end:8:5:
@@ -195,6 +196,7 @@ Design name:unnamed:
               vpiName: alerts_ack
               vpiTypespec RefTypespec name:ast_dif_t [1:0] start:7:7 end:7:22:
                 vpiParent: TypespecMember name:alerts_ack
+                vpiDecompile: ast_dif_t [1:0]
                 vpiName: ast_dif_t [1:0]
                 vpiFullName: my_pkg::alerts_ack::ast_dif_t [1:0]
                 vpiActual: ArrayTypespec
@@ -233,26 +235,29 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiLeftRange Constant start:7:18 end:7:19:
               vpiParent: Range
+              vpiDecompile: "1"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "1"
               vpiValue: 1
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: my_pkg
                 vpiActual: IntTypespec
             vpiRightRange Constant start:7:20 end:7:21:
               vpiParent: Range
+              vpiDecompile: "0"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "0"
               vpiValue: 0
               vpiTypespec RefTypespec:
                 vpiParent: Constant
+                vpiDecompile: int
                 vpiFullName: my_pkg
                 vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:ast_dif_t start:7:7 end:7:16:
             vpiParent: ArrayTypespec
+            vpiDecompile: ast_dif_t
             vpiName: ast_dif_t
             vpiFullName: my_pkg::ast_dif_t
             vpiActual: TypedefTypespec name:ast_dif_t
@@ -270,6 +275,7 @@ Design name:unnamed:
       vpiDefLineNo: 1
       vpiLibrary RefObj name:work start:1:9 end:1:15:
         vpiParent: Package name:my_pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: my_pkg::work
         vpiActual: Library name:work
@@ -283,24 +289,28 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:ast_alert_o start:12:28 end:12:39:
           vpiParent: Module name:top
+          vpiDecompile: ast_alert_o
           vpiName: ast_alert_o
           vpiFullName: top.ast_alert_o
           vpiRandType: (1)
           vpiVisibility: public (1)
-          vpiTypespec RefTypespec name:my_pkg::ast_alert_rsp_t start:12:4 end:12:27:
+          vpiTypespec RefTypespec name:ast_alert_rsp_t start:12:4 end:12:27:
             vpiParent: Variable name:ast_alert_o
-            vpiName: my_pkg::ast_alert_rsp_t
-            vpiFullName: top.ast_alert_o.my_pkg::ast_alert_rsp_t
+            vpiDecompile: my_pkg::ast_alert_rsp_t
+            vpiName: ast_alert_rsp_t
+            vpiFullName: top.ast_alert_o.ast_alert_rsp_t
             vpiPathElem (2 items):
               RefObj name:my_pkg start:12:4 end:12:10:
-                vpiParent: RefTypespec name:my_pkg::ast_alert_rsp_t
+                vpiParent: RefTypespec name:ast_alert_rsp_t
+                vpiDecompile: my_pkg
                 vpiName: my_pkg
                 vpiFullName: top.ast_alert_o.my_pkg
                 vpiActual: Package name:my_pkg
               RefTypespec name:ast_alert_rsp_t start:12:12 end:12:27:
-                vpiParent: RefTypespec name:my_pkg::ast_alert_rsp_t
+                vpiParent: RefTypespec name:ast_alert_rsp_t
+                vpiDecompile: ast_alert_rsp_t
                 vpiName: ast_alert_rsp_t
-                vpiFullName: top.ast_alert_o.my_pkg::ast_alert_rsp_t.ast_alert_rsp_t
+                vpiFullName: top.ast_alert_o.ast_alert_rsp_t.ast_alert_rsp_t
                 vpiActual: TypedefTypespec name:ast_alert_rsp_t
             vpiActual: TypedefTypespec name:ast_alert_rsp_t
       vpiTypespec (1 items):
@@ -315,6 +325,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:11:8 end:11:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -322,12 +333,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:o start:11:19 end:11:20:
           vpiParent: Module name:top
+          vpiDecompile: o
           vpiName: o
           vpiFullName: top.o
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:o
+            vpiDecompile: logic
             vpiFullName: top.o
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -339,11 +352,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:o start:11:19 end:11:20:
             vpiParent: Port name:o
+            vpiDecompile: o
             vpiName: o
             vpiFullName: top.o.o
             vpiActual: Net name:o
           vpiTypespec RefTypespec:
             vpiParent: Port name:o
+            vpiDecompile: logic
             vpiFullName: top.o
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -360,49 +375,56 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs RefObj name:ast_alert_o.alerts_ack[0].p start:14:7 end:14:34:
+                vpiLhs RefObj name:p start:14:7 end:14:34:
                   vpiParent: Assignment
-                  vpiName: ast_alert_o.alerts_ack[0].p
-                  vpiFullName: top.ast_alert_o.alerts_ack[0].p
+                  vpiDecompile: ast_alert_o.alerts_ack[0].p
+                  vpiName: p
+                  vpiFullName: top.p
                   vpiPathElem (3 items):
                     RefObj name:ast_alert_o start:14:7 end:14:18:
-                      vpiParent: RefObj name:ast_alert_o.alerts_ack[0].p
+                      vpiParent: RefObj name:p
+                      vpiDecompile: ast_alert_o
                       vpiName: ast_alert_o
                       vpiFullName: top.ast_alert_o
                       vpiActual: Variable name:ast_alert_o
-                    BitSelect name:alerts_ack[0] start:14:19 end:14:31:
-                      vpiParent: RefObj name:ast_alert_o.alerts_ack[0].p
-                      vpiName: alerts_ack[0]
-                      vpiFullName: top.ast_alert_o.alerts_ack[0].p.alerts_ack[0]
+                    BitSelect name:alerts_ack start:14:19 end:14:31:
+                      vpiParent: RefObj name:p
+                      vpiDecompile: alerts_ack[0]
+                      vpiName: alerts_ack
+                      vpiFullName: top.p.alerts_ack
                       vpiPrefix RefObj name:alerts_ack start:14:19 end:14:29:
-                        vpiParent: BitSelect name:alerts_ack[0]
+                        vpiParent: BitSelect name:alerts_ack
+                        vpiDecompile: alerts_ack
                         vpiName: alerts_ack
-                        vpiFullName: top.ast_alert_o.alerts_ack[0].p.alerts_ack
+                        vpiFullName: top.p.alerts_ack
                         vpiActual: TypespecMember name:alerts_ack
                       vpiIndex Constant start:14:30 end:14:31:
-                        vpiParent: BitSelect name:alerts_ack[0]
+                        vpiParent: BitSelect name:alerts_ack
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
-                          vpiFullName: top.ast_alert_o.alerts_ack[0].p.alerts_ack[0]
+                          vpiDecompile: int
+                          vpiFullName: top.p.alerts_ack
                           vpiActual: IntTypespec
                     RefObj name:p start:14:33 end:14:34:
-                      vpiParent: RefObj name:ast_alert_o.alerts_ack[0].p
+                      vpiParent: RefObj name:p
+                      vpiDecompile: p
                       vpiName: p
                       vpiFullName: top.p
                       vpiActual: TypespecMember name:p
                   vpiActual: TypespecMember name:p
                 vpiRhs Constant start:14:37 end:14:41:
                   vpiParent: Assignment
+                  vpiDecompile: "1'b1"
                   vpiConstType: binary (3)
                   vpiSize: 1
-                  vpiDecompile: "1'b1"
                   vpiValue: "1"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: logic
                     vpiFullName: top
                     vpiActual: LogicTypespec
           vpiAlwaysType: comb (2)
@@ -413,40 +435,47 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:o start:16:11 end:16:12:
             vpiParent: ContAssign
+            vpiDecompile: o
             vpiName: o
             vpiFullName: top.o
             vpiActual: Net name:o
-          vpiRhs RefObj name:ast_alert_o.alerts_ack[0].p start:16:15 end:16:42:
+          vpiRhs RefObj name:p start:16:15 end:16:42:
             vpiParent: ContAssign
-            vpiName: ast_alert_o.alerts_ack[0].p
-            vpiFullName: top.ast_alert_o.alerts_ack[0].p
+            vpiDecompile: ast_alert_o.alerts_ack[0].p
+            vpiName: p
+            vpiFullName: top.p
             vpiPathElem (3 items):
               RefObj name:ast_alert_o start:16:15 end:16:26:
-                vpiParent: RefObj name:ast_alert_o.alerts_ack[0].p
+                vpiParent: RefObj name:p
+                vpiDecompile: ast_alert_o
                 vpiName: ast_alert_o
                 vpiFullName: top.ast_alert_o
                 vpiActual: Variable name:ast_alert_o
-              BitSelect name:alerts_ack[0] start:16:27 end:16:39:
-                vpiParent: RefObj name:ast_alert_o.alerts_ack[0].p
-                vpiName: alerts_ack[0]
-                vpiFullName: top.ast_alert_o.alerts_ack[0].p.alerts_ack[0]
+              BitSelect name:alerts_ack start:16:27 end:16:39:
+                vpiParent: RefObj name:p
+                vpiDecompile: alerts_ack[0]
+                vpiName: alerts_ack
+                vpiFullName: top.p.alerts_ack
                 vpiPrefix RefObj name:alerts_ack start:16:27 end:16:37:
-                  vpiParent: BitSelect name:alerts_ack[0]
+                  vpiParent: BitSelect name:alerts_ack
+                  vpiDecompile: alerts_ack
                   vpiName: alerts_ack
-                  vpiFullName: top.ast_alert_o.alerts_ack[0].p.alerts_ack
+                  vpiFullName: top.p.alerts_ack
                   vpiActual: TypespecMember name:alerts_ack
                 vpiIndex Constant start:16:38 end:16:39:
-                  vpiParent: BitSelect name:alerts_ack[0]
+                  vpiParent: BitSelect name:alerts_ack
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: top.ast_alert_o.alerts_ack[0].p.alerts_ack[0]
+                    vpiDecompile: int
+                    vpiFullName: top.p.alerts_ack
                     vpiActual: IntTypespec
               RefObj name:p start:16:41 end:16:42:
-                vpiParent: RefObj name:ast_alert_o.alerts_ack[0].p
+                vpiParent: RefObj name:p
+                vpiDecompile: p
                 vpiName: p
                 vpiFullName: top.p
                 vpiActual: TypespecMember name:p
@@ -459,6 +488,7 @@ Design name:unnamed:
           vpiExpr: Net name:o
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:o
+            vpiDecompile: logic
             vpiFullName: top.o
             vpiActual: LogicTypespec
   vpiTypespec (2 items):

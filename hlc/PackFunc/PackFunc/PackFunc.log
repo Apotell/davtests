@@ -173,6 +173,7 @@ Design name:unnamed:
               vpiName: vc
               vpiTypespec RefTypespec start:3:5 end:3:17:
                 vpiParent: TypespecMember name:vc
+                vpiDecompile: logic [10:0]
                 vpiFullName: b::vc
                 vpiActual: LogicTypespec
       vpiTypedef (1 items):
@@ -191,22 +192,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:3:12 end:3:14:
                 vpiParent: Range
+                vpiDecompile: "10"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "10"
                 vpiValue: 10
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: b
                   vpiActual: IntTypespec
               vpiRightRange Constant start:3:15 end:3:16:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: b
                   vpiActual: IntTypespec
           vpiVector: true
@@ -224,6 +227,7 @@ Design name:unnamed:
       vpiDefLineNo: 1
       vpiLibrary RefObj name:work start:1:9 end:1:10:
         vpiParent: Package name:b
+        vpiDecompile: work
         vpiName: work
         vpiFullName: b::work
         vpiActual: Library name:work
@@ -239,6 +243,7 @@ Design name:unnamed:
       vpiDefLineNo: 8
       vpiLibrary RefObj name:work start:8:9 end:8:11:
         vpiParent: Package name:aa
+        vpiDecompile: work
         vpiName: work
         vpiFullName: aa::work
         vpiActual: Library name:work
@@ -251,51 +256,60 @@ Design name:unnamed:
           vpiVariable (4 items):
             Variable name:a start:12:24 end:12:25:
               vpiParent: Function name:foo_bar
+              vpiDecompile: a
               vpiName: a
               vpiFullName: aa::foo_bar::a
               vpiRandType: (1)
               vpiVisibility: public (1)
-              vpiTypespec RefTypespec name:b::foo_bar_t start:12:11 end:12:23:
+              vpiTypespec RefTypespec name:foo_bar_t start:12:11 end:12:23:
                 vpiParent: Variable name:a
-                vpiName: b::foo_bar_t
-                vpiFullName: aa::foo_bar::a::b::foo_bar_t
+                vpiDecompile: b::foo_bar_t
+                vpiName: foo_bar_t
+                vpiFullName: aa::foo_bar::a::foo_bar_t
                 vpiPathElem (2 items):
                   RefObj name:b start:12:11 end:12:12:
-                    vpiParent: RefTypespec name:b::foo_bar_t
+                    vpiParent: RefTypespec name:foo_bar_t
+                    vpiDecompile: b
                     vpiName: b
                     vpiFullName: aa::foo_bar::a::b
                     vpiActual: Package name:b
                   RefTypespec name:foo_bar_t start:12:14 end:12:23:
-                    vpiParent: RefTypespec name:b::foo_bar_t
+                    vpiParent: RefTypespec name:foo_bar_t
+                    vpiDecompile: foo_bar_t
                     vpiName: foo_bar_t
-                    vpiFullName: aa::foo_bar::a::b::foo_bar_t::foo_bar_t
+                    vpiFullName: aa::foo_bar::a::foo_bar_t::foo_bar_t
                     vpiActual: TypedefTypespec name:foo_bar_t
                 vpiActual: TypedefTypespec name:foo_bar_t
             Variable name:y start:14:18 end:14:19:
               vpiParent: Function name:foo_bar
+              vpiDecompile: y
               vpiName: y
               vpiFullName: aa::foo_bar::y
               vpiAutomatic: true
               vpiRandType: (1)
               vpiVisibility: public (1)
-              vpiTypespec RefTypespec name:b::foo_bar_t start:14:5 end:14:17:
+              vpiTypespec RefTypespec name:foo_bar_t start:14:5 end:14:17:
                 vpiParent: Variable name:y
-                vpiName: b::foo_bar_t
-                vpiFullName: aa::foo_bar::y::b::foo_bar_t
+                vpiDecompile: b::foo_bar_t
+                vpiName: foo_bar_t
+                vpiFullName: aa::foo_bar::y::foo_bar_t
                 vpiPathElem (2 items):
                   RefObj name:b start:14:5 end:14:6:
-                    vpiParent: RefTypespec name:b::foo_bar_t
+                    vpiParent: RefTypespec name:foo_bar_t
+                    vpiDecompile: b
                     vpiName: b
                     vpiFullName: aa::foo_bar::y::b
                     vpiActual: Package name:b
                   RefTypespec name:foo_bar_t start:14:8 end:14:17:
-                    vpiParent: RefTypespec name:b::foo_bar_t
+                    vpiParent: RefTypespec name:foo_bar_t
+                    vpiDecompile: foo_bar_t
                     vpiName: foo_bar_t
-                    vpiFullName: aa::foo_bar::y::b::foo_bar_t::foo_bar_t
+                    vpiFullName: aa::foo_bar::y::foo_bar_t::foo_bar_t
                     vpiActual: TypedefTypespec name:foo_bar_t
                 vpiActual: TypedefTypespec name:foo_bar_t
             Variable name:a_vec start:15:24 end:15:29:
               vpiParent: Function name:foo_bar
+              vpiDecompile: a_vec
               vpiName: a_vec
               vpiFullName: aa::foo_bar::a_vec
               vpiAutomatic: true
@@ -303,29 +317,34 @@ Design name:unnamed:
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:15:5 end:15:23:
                 vpiParent: Variable name:a_vec
+                vpiDecompile: logic [$bits(a) - 1:0]
                 vpiFullName: aa::foo_bar::a_vec
                 vpiActual: LogicTypespec
             Variable name:foo_bar start:10:35 end:10:42:
               vpiParent: Function name:foo_bar
+              vpiDecompile: foo_bar
               vpiName: foo_bar
               vpiFullName: aa::foo_bar::foo_bar
               vpiAutomatic: true
               vpiRandType: (1)
               vpiVisibility: public (1)
-              vpiTypespec RefTypespec name:b::foo_bar_t start:10:22 end:10:34:
+              vpiTypespec RefTypespec name:foo_bar_t start:10:22 end:10:34:
                 vpiParent: Variable name:foo_bar
-                vpiName: b::foo_bar_t
-                vpiFullName: aa::foo_bar::foo_bar::b::foo_bar_t
+                vpiDecompile: b::foo_bar_t
+                vpiName: foo_bar_t
+                vpiFullName: aa::foo_bar::foo_bar::foo_bar_t
                 vpiPathElem (2 items):
                   RefObj name:b start:10:22 end:10:23:
-                    vpiParent: RefTypespec name:b::foo_bar_t
+                    vpiParent: RefTypespec name:foo_bar_t
+                    vpiDecompile: b
                     vpiName: b
                     vpiFullName: aa::foo_bar::foo_bar::b
                     vpiActual: Package name:b
                   RefTypespec name:foo_bar_t start:10:25 end:10:34:
-                    vpiParent: RefTypespec name:b::foo_bar_t
+                    vpiParent: RefTypespec name:foo_bar_t
+                    vpiDecompile: foo_bar_t
                     vpiName: foo_bar_t
-                    vpiFullName: aa::foo_bar::foo_bar::b::foo_bar_t::foo_bar_t
+                    vpiFullName: aa::foo_bar::foo_bar::foo_bar_t::foo_bar_t
                     vpiActual: TypedefTypespec name:foo_bar_t
                 vpiActual: TypedefTypespec name:foo_bar_t
           vpiTypespec (1 items):
@@ -336,37 +355,42 @@ Design name:unnamed:
                   vpiParent: LogicTypespec
                   vpiLeftRange Operation start:15:10 end:15:20:
                     vpiParent: Range
+                    vpiDecompile: "$bits(a) - 1"
                     vpiOpType: subtract (11)
                     vpiOperand (2 items):
                       SysFuncCall name:$bits start:15:10 end:15:18:
                         vpiParent: Operation
+                        vpiDecompile: "$bits(a)"
                         vpiName Identifier name:$bits start:15:10 end:15:15:
                         vpiArgument (1 items):
                           NamedArgument start:15:16 end:15:17:
                             vpiParent: SysFuncCall name:$bits
                             vpiHighConn RefObj name:a start:15:16 end:15:17:
                               vpiParent: NamedArgument
+                              vpiDecompile: a
                               vpiName: a
                               vpiFullName: aa::foo_bar::a
                               vpiActual: Variable name:a
                       Constant start:15:19 end:15:20:
                         vpiParent: Operation
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: aa::foo_bar
                           vpiActual: IntTypespec
                   vpiRightRange Constant start:15:21 end:15:22:
                     vpiParent: Range
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: aa::foo_bar
                       vpiActual: IntTypespec
               vpiVector: true
@@ -377,20 +401,23 @@ Design name:unnamed:
               vpiParent: Function name:foo_bar
               vpiName: a
               vpiDirection: input (1)
-              vpiTypespec RefTypespec name:b::foo_bar_t start:12:11 end:12:23:
+              vpiTypespec RefTypespec name:foo_bar_t start:12:11 end:12:23:
                 vpiParent: IODecl name:a
-                vpiName: b::foo_bar_t
-                vpiFullName: aa::foo_bar::a::b::foo_bar_t
+                vpiDecompile: b::foo_bar_t
+                vpiName: foo_bar_t
+                vpiFullName: aa::foo_bar::a::foo_bar_t
                 vpiPathElem (2 items):
                   RefObj name:b start:12:11 end:12:12:
-                    vpiParent: RefTypespec name:b::foo_bar_t
+                    vpiParent: RefTypespec name:foo_bar_t
+                    vpiDecompile: b
                     vpiName: b
                     vpiFullName: aa::foo_bar::a::b
                     vpiActual: Package name:b
                   RefTypespec name:foo_bar_t start:12:14 end:12:23:
-                    vpiParent: RefTypespec name:b::foo_bar_t
+                    vpiParent: RefTypespec name:foo_bar_t
+                    vpiDecompile: foo_bar_t
                     vpiName: foo_bar_t
-                    vpiFullName: aa::foo_bar::a::b::foo_bar_t::foo_bar_t
+                    vpiFullName: aa::foo_bar::a::foo_bar_t::foo_bar_t
                     vpiActual: TypedefTypespec name:foo_bar_t
                 vpiActual: TypedefTypespec name:foo_bar_t
           vpiStmt Begin start:17:5 end:19:8:
@@ -403,28 +430,33 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:foo_bar start:18:7 end:18:14:
                   vpiParent: Assignment
+                  vpiDecompile: foo_bar
                   vpiName: foo_bar
                   vpiFullName: aa::foo_bar::foo_bar
                   vpiActual: Variable name:foo_bar
                 vpiRhs RefObj name:y start:18:17 end:18:18:
                   vpiParent: Assignment
+                  vpiDecompile: y
                   vpiName: y
                   vpiFullName: aa::foo_bar::y
                   vpiActual: Variable name:y
-          vpiReturn RefTypespec name:b::foo_bar_t start:10:22 end:10:34:
+          vpiReturn RefTypespec name:foo_bar_t start:10:22 end:10:34:
             vpiParent: Function name:foo_bar
-            vpiName: b::foo_bar_t
-            vpiFullName: aa::foo_bar::b::foo_bar_t
+            vpiDecompile: b::foo_bar_t
+            vpiName: foo_bar_t
+            vpiFullName: aa::foo_bar::foo_bar_t
             vpiPathElem (2 items):
               RefObj name:b start:10:22 end:10:23:
-                vpiParent: RefTypespec name:b::foo_bar_t
+                vpiParent: RefTypespec name:foo_bar_t
+                vpiDecompile: b
                 vpiName: b
                 vpiFullName: aa::foo_bar::b
                 vpiActual: Package name:b
               RefTypespec name:foo_bar_t start:10:25 end:10:34:
-                vpiParent: RefTypespec name:b::foo_bar_t
+                vpiParent: RefTypespec name:foo_bar_t
+                vpiDecompile: foo_bar_t
                 vpiName: foo_bar_t
-                vpiFullName: aa::foo_bar::b::foo_bar_t::foo_bar_t
+                vpiFullName: aa::foo_bar::foo_bar_t::foo_bar_t
                 vpiActual: TypedefTypespec name:foo_bar_t
             vpiActual: TypedefTypespec name:foo_bar_t
       vpiUnit: Unit

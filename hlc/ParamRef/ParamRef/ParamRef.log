@@ -239,21 +239,24 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:ADDR_SPACE_DEBUG_MEM start:2:19 end:2:39:
           vpiParent: Package name:tl_main_pkg
+          vpiDecompile: ADDR_SPACE_DEBUG_MEM
           vpiName: ADDR_SPACE_DEBUG_MEM
           vpiFullName: tl_main_pkg::ADDR_SPACE_DEBUG_MEM
           vpiLocalParam: true
           vpiTypespec RefTypespec start:2:15 end:2:18:
             vpiParent: Parameter name:ADDR_SPACE_DEBUG_MEM
+            vpiDecompile: int
             vpiFullName: tl_main_pkg::ADDR_SPACE_DEBUG_MEM
             vpiActual: IntTypespec
           vpiExpr Constant start:2:42 end:2:43:
             vpiParent: Parameter name:ADDR_SPACE_DEBUG_MEM
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: tl_main_pkg::ADDR_SPACE_DEBUG_MEM
               vpiActual: IntTypespec
       vpiDefName: tl_main_pkg
@@ -262,6 +265,7 @@ Design name:unnamed:
       vpiDefLineNo: 1
       vpiLibrary RefObj name:work start:1:9 end:1:20:
         vpiParent: Package name:tl_main_pkg
+        vpiDecompile: work
         vpiName: work
         vpiFullName: tl_main_pkg::work
         vpiActual: Library name:work
@@ -274,49 +278,57 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:HaltAddress start:6:19 end:6:30:
           vpiParent: Package name:dm
+          vpiDecompile: HaltAddress
           vpiName: HaltAddress
           vpiFullName: dm::HaltAddress
           vpiLocalParam: true
           vpiTypespec RefTypespec start:6:15 end:6:18:
             vpiParent: Parameter name:HaltAddress
+            vpiDecompile: int
             vpiFullName: dm::HaltAddress
             vpiActual: IntTypespec
           vpiExpr Constant start:6:33 end:6:35:
             vpiParent: Parameter name:HaltAddress
+            vpiDecompile: "10"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "10"
             vpiValue: 10
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: dm::HaltAddress
               vpiActual: IntTypespec
         Parameter name:ExceptionAddress start:7:28 end:7:44:
           vpiParent: Package name:dm
+          vpiDecompile: ExceptionAddress
           vpiName: ExceptionAddress
           vpiFullName: dm::ExceptionAddress
           vpiLocalParam: true
           vpiTypespec RefTypespec start:7:15 end:7:27:
             vpiParent: Parameter name:ExceptionAddress
+            vpiDecompile: logic [31:0]
             vpiFullName: dm::ExceptionAddress
             vpiActual: LogicTypespec
           vpiExpr Operation start:7:47 end:7:62:
             vpiParent: Parameter name:ExceptionAddress
+            vpiDecompile: HaltAddress + 2
             vpiOpType: add (24)
             vpiOperand (2 items):
               RefObj name:HaltAddress start:7:47 end:7:58:
                 vpiParent: Operation
+                vpiDecompile: HaltAddress
                 vpiName: HaltAddress
                 vpiFullName: dm::ExceptionAddress::HaltAddress
                 vpiActual: Parameter name:HaltAddress
               Constant start:7:61 end:7:62:
                 vpiParent: Operation
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: dm::ExceptionAddress
                   vpiActual: IntTypespec
       vpiTypespec (1 items):
@@ -327,22 +339,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:7:22 end:7:24:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: dm
                   vpiActual: IntTypespec
               vpiRightRange Constant start:7:25 end:7:26:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: dm
                   vpiActual: IntTypespec
           vpiVector: true
@@ -352,6 +366,7 @@ Design name:unnamed:
       vpiDefLineNo: 5
       vpiLibrary RefObj name:work start:5:9 end:5:11:
         vpiParent: Package name:dm
+        vpiDecompile: work
         vpiName: work
         vpiFullName: dm::work
         vpiActual: Library name:work
@@ -380,6 +395,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:10:8 end:10:20:
         vpiParent: Module name:top_earlgrey
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top_earlgrey.work
         vpiActual: Library name:work
@@ -391,6 +407,7 @@ Design name:unnamed:
           vpiName: u_rv_core_ibex
           vpiTypespec RefTypespec name:rv_core_ibex start:13:3 end:13:15:
             vpiParent: RefInstance name:u_rv_core_ibex
+            vpiDecompile: rv_core_ibex #(.DmExceptionAddr(ADDR_SPACE_DEBUG_MEM + dm::ExceptionAddress))
             vpiName: rv_core_ibex
             vpiFullName: top_earlgrey.u_rv_core_ibex.rv_core_ibex
             vpiActual: ModuleTypespec name:rv_core_ibex #(.DmExceptionAddr(ADDR_SPACE_DEBUG_MEM + dm::ExceptionAddress))
@@ -401,20 +418,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:DmExceptionAddr start:19:27 end:19:42:
           vpiParent: Module name:rv_core_ibex
+          vpiDecompile: DmExceptionAddr
           vpiName: DmExceptionAddr
           vpiFullName: rv_core_ibex.DmExceptionAddr
           vpiTypespec RefTypespec start:19:14 end:19:26:
             vpiParent: Parameter name:DmExceptionAddr
+            vpiDecompile: int unsigned
             vpiFullName: rv_core_ibex.DmExceptionAddr
             vpiActual: IntTypespec
           vpiExpr Constant start:19:45 end:19:46:
             vpiParent: Parameter name:DmExceptionAddr
+            vpiDecompile: "3"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "3"
             vpiValue: 3
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: rv_core_ibex.DmExceptionAddr
               vpiActual: IntTypespec
       vpiTypespec (1 items):
@@ -427,6 +447,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:18:8 end:18:20:
         vpiParent: Module name:rv_core_ibex
+        vpiDecompile: work
         vpiName: work
         vpiFullName: rv_core_ibex.work
         vpiActual: Library name:work
@@ -438,6 +459,7 @@ Design name:unnamed:
           vpiName: u_core
           vpiTypespec RefTypespec name:ibex_core start:20:4 end:20:13:
             vpiParent: RefInstance name:u_core
+            vpiDecompile: ibex_core #(.DmExceptionAddr(DmExceptionAddr))
             vpiName: ibex_core
             vpiFullName: rv_core_ibex.u_core.ibex_core
             vpiActual: ModuleTypespec name:ibex_core #(.DmExceptionAddr(DmExceptionAddr))
@@ -448,20 +470,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:DmExceptionAddr start:26:27 end:26:42:
           vpiParent: Module name:ibex_core
+          vpiDecompile: DmExceptionAddr
           vpiName: DmExceptionAddr
           vpiFullName: ibex_core.DmExceptionAddr
           vpiTypespec RefTypespec start:26:14 end:26:26:
             vpiParent: Parameter name:DmExceptionAddr
+            vpiDecompile: int unsigned
             vpiFullName: ibex_core.DmExceptionAddr
             vpiActual: IntTypespec
           vpiExpr Constant start:26:45 end:26:46:
             vpiParent: Parameter name:DmExceptionAddr
+            vpiDecompile: "4"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "4"
             vpiValue: 4
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: ibex_core.DmExceptionAddr
               vpiActual: IntTypespec
       vpiDefName: ibex_core
@@ -472,6 +497,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:8 end:25:17:
         vpiParent: Module name:ibex_core
+        vpiDecompile: work
         vpiName: work
         vpiFullName: ibex_core.work
         vpiActual: Library name:work
@@ -484,20 +510,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:DmExceptionAddr start:26:27 end:26:42:
           vpiParent: Module name:ibex_core #(.DmExceptionAddr(3))
+          vpiDecompile: DmExceptionAddr
           vpiName: DmExceptionAddr
           vpiFullName: ibex_core #(.DmExceptionAddr(3)).DmExceptionAddr
           vpiTypespec RefTypespec start:26:14 end:26:26:
             vpiParent: Parameter name:DmExceptionAddr
+            vpiDecompile: int unsigned
             vpiFullName: ibex_core #(.DmExceptionAddr(3)).DmExceptionAddr
             vpiActual: IntTypespec
           vpiExpr Constant start:19:45 end:19:46:
             vpiParent: Parameter name:DmExceptionAddr
+            vpiDecompile: "3"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "3"
             vpiValue: 3
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: ibex_core #(.DmExceptionAddr(3)).DmExceptionAddr
               vpiActual: IntTypespec
       vpiDefName: ibex_core
@@ -508,6 +537,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:8 end:25:17:
         vpiParent: Module name:ibex_core #(.DmExceptionAddr(3))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: ibex_core #(.DmExceptionAddr(3)).work
         vpiActual: Library name:work
@@ -546,11 +576,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:DmExceptionAddr start:21:8 end:21:23:
             vpiParent: ParamAssign
+            vpiDecompile: DmExceptionAddr
             vpiName: DmExceptionAddr
             vpiFullName: ibex_core #(.DmExceptionAddr(DmExceptionAddr)).DmExceptionAddr
             vpiActual: Parameter name:DmExceptionAddr
           vpiRhs RefObj name:DmExceptionAddr start:21:24 end:21:39:
             vpiParent: ParamAssign
+            vpiDecompile: DmExceptionAddr
             vpiName: DmExceptionAddr
             vpiFullName: ibex_core #(.DmExceptionAddr(DmExceptionAddr)).DmExceptionAddr
             vpiActual: Parameter name:DmExceptionAddr
@@ -565,30 +597,36 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:DmExceptionAddr start:14:7 end:14:22:
             vpiParent: ParamAssign
+            vpiDecompile: DmExceptionAddr
             vpiName: DmExceptionAddr
             vpiFullName: rv_core_ibex #(.DmExceptionAddr(ADDR_SPACE_DEBUG_MEM + dm::ExceptionAddress)).DmExceptionAddr
             vpiActual: Parameter name:DmExceptionAddr
           vpiRhs Operation start:14:23 end:14:66:
             vpiParent: ParamAssign
+            vpiDecompile: ADDR_SPACE_DEBUG_MEM + dm::ExceptionAddress
             vpiOpType: add (24)
             vpiOperand (2 items):
               RefObj name:ADDR_SPACE_DEBUG_MEM start:14:23 end:14:43:
                 vpiParent: Operation
+                vpiDecompile: ADDR_SPACE_DEBUG_MEM
                 vpiName: ADDR_SPACE_DEBUG_MEM
                 vpiFullName: rv_core_ibex #(.DmExceptionAddr(ADDR_SPACE_DEBUG_MEM + dm::ExceptionAddress)).ADDR_SPACE_DEBUG_MEM
                 vpiActual: Parameter name:ADDR_SPACE_DEBUG_MEM
-              RefObj name:dm::ExceptionAddress start:14:46 end:14:66:
+              RefObj name:ExceptionAddress start:14:46 end:14:66:
                 vpiParent: Operation
-                vpiName: dm::ExceptionAddress
-                vpiFullName: rv_core_ibex #(.DmExceptionAddr(ADDR_SPACE_DEBUG_MEM + dm::ExceptionAddress)).dm::ExceptionAddress
+                vpiDecompile: dm::ExceptionAddress
+                vpiName: ExceptionAddress
+                vpiFullName: rv_core_ibex #(.DmExceptionAddr(ADDR_SPACE_DEBUG_MEM + dm::ExceptionAddress)).ExceptionAddress
                 vpiPathElem (2 items):
                   RefObj name:dm start:14:46 end:14:48:
-                    vpiParent: RefObj name:dm::ExceptionAddress
+                    vpiParent: RefObj name:ExceptionAddress
+                    vpiDecompile: dm
                     vpiName: dm
                     vpiFullName: rv_core_ibex #(.DmExceptionAddr(ADDR_SPACE_DEBUG_MEM + dm::ExceptionAddress)).dm
                     vpiActual: Package name:dm
                   RefObj name:ExceptionAddress start:14:50 end:14:66:
-                    vpiParent: RefObj name:dm::ExceptionAddress
+                    vpiParent: RefObj name:ExceptionAddress
+                    vpiDecompile: ExceptionAddress
                     vpiName: ExceptionAddress
                     vpiFullName: rv_core_ibex #(.DmExceptionAddr(ADDR_SPACE_DEBUG_MEM + dm::ExceptionAddress)).ExceptionAddress
                     vpiActual: Parameter name:ExceptionAddress

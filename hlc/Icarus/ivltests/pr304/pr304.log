@@ -171,12 +171,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:foo start:21:10 end:21:13:
           vpiParent: Module name:stimulus
+          vpiDecompile: foo
           vpiName: foo
           vpiFullName: stimulus.foo
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:21:1 end:21:9:
             vpiParent: Variable name:foo
+            vpiDecompile: logic [9:0]
             vpiFullName: stimulus.foo
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -187,22 +189,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:21:5 end:21:6:
                 vpiParent: Range
+                vpiDecompile: "9"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "9"
                 vpiValue: 9
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: stimulus
                   vpiActual: IntTypespec
               vpiRightRange Constant start:21:7 end:21:8:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: stimulus
                   vpiActual: IntTypespec
           vpiVector: true
@@ -216,6 +220,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:19:8 end:19:16:
         vpiParent: Module name:stimulus
+        vpiDecompile: work
         vpiName: work
         vpiFullName: stimulus.work
         vpiActual: Library name:work
@@ -233,31 +238,35 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:foo start:25:3 end:25:6:
                   vpiParent: Assignment
+                  vpiDecompile: foo
                   vpiName: foo
                   vpiFullName: stimulus.foo
                   vpiActual: Variable name:foo
                 vpiRhs Operation start:25:10 end:25:15:
                   vpiParent: Assignment
+                  vpiDecompile: "0 - 155"
                   vpiOpType: subtract (11)
                   vpiOperand (2 items):
                     Constant start:25:10 end:25:11:
                       vpiParent: Operation
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: stimulus
                         vpiActual: IntTypespec
                     Constant start:25:12 end:25:15:
                       vpiParent: Operation
+                      vpiDecompile: "155"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "155"
                       vpiValue: 155
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: stimulus
                         vpiActual: IntTypespec
               DelayControl start:26:3 end:29:6:
@@ -267,21 +276,24 @@ Design name:unnamed:
                   vpiParent: DelayControl
                   vpiCondition Operation start:26:13 end:26:28:
                     vpiParent: IfStmt
+                    vpiDecompile: "foo !== 10'h365"
                     vpiOpType: case neq (17)
                     vpiOperand (2 items):
                       RefObj name:foo start:26:13 end:26:16:
                         vpiParent: Operation
+                        vpiDecompile: foo
                         vpiName: foo
                         vpiFullName: stimulus.foo
                         vpiActual: Variable name:foo
                       Constant start:26:21 end:26:28:
                         vpiParent: Operation
+                        vpiDecompile: "10'h365"
                         vpiConstType: hexadecimal (5)
                         vpiSize: 10
-                        vpiDecompile: "10'h365"
                         vpiValue: "365"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int unsigned
                           vpiFullName: stimulus
                           vpiActual: IntTypespec
                   vpiStmt Begin start:26:30 end:29:6:
@@ -290,55 +302,62 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:27:6 end:27:41:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"FAILED -- foo = %b\", foo)"
                         vpiName Identifier name:$display start:27:6 end:27:14:
                         vpiArgument (2 items):
                           NamedArgument start:27:15 end:27:35:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:27:15 end:27:35:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"FAILED -- foo = %b\""
                               vpiConstType: string (6)
                               vpiSize: 144
-                              vpiDecompile: "\"FAILED -- foo = %b\""
                               vpiValue: FAILED -- foo = %b
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: stimulus
                                 vpiActual: StringTypespec
                           NamedArgument start:27:37 end:27:40:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:foo start:27:37 end:27:40:
                               vpiParent: NamedArgument
+                              vpiDecompile: foo
                               vpiName: foo
                               vpiFullName: stimulus.foo
                               vpiActual: Variable name:foo
                       SysTaskCall name:$finish start:28:6 end:28:13:
                         vpiParent: Begin
+                        vpiDecompile: "$finish"
                         vpiName Identifier name:$finish start:28:6 end:28:13:
                         vpiIsProperty: true
                 vpiDelay Constant start:26:4 end:26:8:
                   vpiParent: DelayControl
+                  vpiDecompile: "1000"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1000"
                   vpiValue: 1000
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: stimulus
                     vpiActual: IntTypespec
               SysTaskCall name:$display start:31:3 end:31:21:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\")"
                 vpiName Identifier name:$display start:31:3 end:31:11:
                 vpiArgument (1 items):
                   NamedArgument start:31:12 end:31:20:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:31:12 end:31:20:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\""
                       vpiConstType: string (6)
                       vpiSize: 48
-                      vpiDecompile: "\"PASSED\""
                       vpiValue: PASSED
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: stimulus
                         vpiActual: StringTypespec
       vpiSysTaskCall (3 items):

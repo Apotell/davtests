@@ -218,59 +218,69 @@ Design name:unnamed:
       vpiParameter (3 items):
         Parameter name:WIDTH start:4:26 end:4:31:
           vpiParent: Module name:lzc #(.WIDTH(64))
+          vpiDecompile: WIDTH
           vpiName: WIDTH
           vpiFullName: lzc #(.WIDTH(64)).WIDTH
           vpiTypespec RefTypespec start:4:13 end:4:25:
             vpiParent: Parameter name:WIDTH
+            vpiDecompile: int unsigned
             vpiFullName: lzc #(.WIDTH(64)).WIDTH
             vpiActual: IntTypespec
           vpiExpr Constant start:4:34 end:4:36:
             vpiParent: Parameter name:WIDTH
+            vpiDecompile: "64"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "64"
             vpiValue: 64
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: lzc #(.WIDTH(64)).WIDTH
               vpiActual: IntTypespec
         Parameter name:NUM_LEVELS start:9:18 end:9:28:
           vpiParent: Module name:lzc #(.WIDTH(64))
+          vpiDecompile: NUM_LEVELS
           vpiName: NUM_LEVELS
           vpiFullName: lzc #(.WIDTH(64)).NUM_LEVELS
           vpiLocalParam: true
           vpiTypespec RefTypespec start:9:14 end:9:17:
             vpiParent: Parameter name:NUM_LEVELS
+            vpiDecompile: int
             vpiFullName: lzc #(.WIDTH(64)).NUM_LEVELS
             vpiActual: IntTypespec
           vpiExpr SysFuncCall name:$clog2 start:9:31 end:9:44:
             vpiParent: Parameter name:NUM_LEVELS
+            vpiDecompile: "$clog2(WIDTH)"
             vpiName Identifier name:$clog2 start:9:31 end:9:37:
             vpiArgument (1 items):
               NamedArgument start:9:38 end:9:43:
                 vpiParent: SysFuncCall name:$clog2
                 vpiHighConn RefObj name:WIDTH start:9:38 end:9:43:
                   vpiParent: NamedArgument
+                  vpiDecompile: WIDTH
                   vpiName: WIDTH
                   vpiFullName: lzc #(.WIDTH(64)).NUM_LEVELS.WIDTH
                   vpiActual: Parameter name:WIDTH
         Parameter name:level start:10:19 end:10:24:
           vpiParent: Module name:lzc #(.WIDTH(64))
+          vpiDecompile: level
           vpiName: level
           vpiFullName: lzc #(.WIDTH(64)).level
           vpiLocalParam: true
           vpiTypespec RefTypespec start:10:14 end:10:17:
             vpiParent: Parameter name:level
+            vpiDecompile: int
             vpiFullName: lzc #(.WIDTH(64)).level
             vpiActual: IntTypespec
           vpiExpr Constant start:10:27 end:10:28:
             vpiParent: Parameter name:level
+            vpiDecompile: "4"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "4"
             vpiValue: 4
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: lzc #(.WIDTH(64)).level
               vpiActual: IntTypespec
       vpiDefName: lzc
@@ -281,6 +291,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:3:8 end:3:11:
         vpiParent: Module name:lzc #(.WIDTH(64))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: lzc #(.WIDTH(64)).work
         vpiActual: Library name:work
@@ -298,30 +309,35 @@ Design name:unnamed:
           vpiParent: Module name:lzc #(.WIDTH(64))
           vpiCondition Operation start:12:7 end:12:28:
             vpiParent: GenIfElse
+            vpiDecompile: level == NUM_LEVELS - 1
             vpiOpType: equal (14)
             vpiOperand (2 items):
               RefObj name:level start:12:7 end:12:12:
                 vpiParent: Operation
+                vpiDecompile: level
                 vpiName: level
                 vpiFullName: lzc #(.WIDTH(64)).level
                 vpiActual: Parameter name:level
               Operation start:12:16 end:12:28:
                 vpiParent: Operation
+                vpiDecompile: NUM_LEVELS - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:NUM_LEVELS start:12:16 end:12:26:
                     vpiParent: Operation
+                    vpiDecompile: NUM_LEVELS
                     vpiName: NUM_LEVELS
                     vpiFullName: lzc #(.WIDTH(64)).NUM_LEVELS
                     vpiActual: Parameter name:NUM_LEVELS
                   Constant start:12:27 end:12:28:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: lzc #(.WIDTH(64))
                       vpiActual: IntTypespec
           vpiStmt GenBlock name:g_last_level start:12:30 end:13:6:
@@ -337,12 +353,13 @@ Design name:unnamed:
                 vpiParent: GenBlock
                 vpiCondition Constant start:14:9 end:14:10:
                   vpiParent: GenIf
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: lzc #(.WIDTH(64))
                     vpiActual: IntTypespec
                 vpiStmt GenBlock name:all_true start:14:12 end:18:8:
@@ -352,29 +369,34 @@ Design name:unnamed:
                   vpiParameter (1 items):
                     Parameter name:POWER start:15:22 end:15:27:
                       vpiParent: GenBlock name:all_true
+                      vpiDecompile: POWER
                       vpiName: POWER
                       vpiFullName: lzc #(.WIDTH(64)).all_true.POWER
                       vpiLocalParam: true
                       vpiTypespec RefTypespec start:15:18 end:15:21:
                         vpiParent: Parameter name:POWER
+                        vpiDecompile: int
                         vpiFullName: lzc #(.WIDTH(64)).all_true.POWER
                         vpiActual: IntTypespec
                       vpiExpr Operation start:15:31 end:15:39:
                         vpiParent: Parameter name:POWER
+                        vpiDecompile: "2 ** level"
                         vpiOpType: arith power (43)
                         vpiOperand (2 items):
                           Constant start:15:31 end:15:32:
                             vpiParent: Operation
+                            vpiDecompile: "2"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "2"
                             vpiValue: 2
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: lzc #(.WIDTH(64)).all_true.POWER
                               vpiActual: IntTypespec
                           RefObj name:level start:15:34 end:15:39:
                             vpiParent: Operation
+                            vpiDecompile: level
                             vpiName: level
                             vpiFullName: lzc #(.WIDTH(64)).all_true.POWER.level
                             vpiActual: Parameter name:level
@@ -385,6 +407,7 @@ Design name:unnamed:
                       vpiGenVar (1 items):
                         GenVar name:l start:16:19 end:16:20:
                           vpiParent: GenFor
+                          vpiDecompile: l
                           vpiName: l
                           vpiFullName: lzc #(.WIDTH(64)).all_true.l
                       vpiForInitStmt (1 items):
@@ -394,49 +417,57 @@ Design name:unnamed:
                           vpiLhs: GenVar name:l
                           vpiRhs Constant start:16:23 end:16:24:
                             vpiParent: Assignment
+                            vpiDecompile: "0"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "0"
                             vpiValue: 0
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: lzc #(.WIDTH(64)).all_true
                               vpiActual: IntTypespec
                       vpiForIncStmt (1 items):
                         Operation start:16:40 end:16:43:
                           vpiParent: GenFor
+                          vpiDecompile: l++
                           vpiOpType: post inc (64)
                           vpiOperand (1 items):
                             RefObj name:l start:16:40 end:16:41:
                               vpiParent: Operation
+                              vpiDecompile: l
                               vpiName: l
                               vpiFullName: lzc #(.WIDTH(64)).all_true.l
                               vpiActual: GenVar name:l
                       vpiCondition Operation start:16:26 end:16:38:
                         vpiParent: GenFor
+                        vpiDecompile: l < 2 ** level
                         vpiOpType: less than (20)
                         vpiOperand (2 items):
                           RefObj name:l start:16:26 end:16:27:
                             vpiParent: Operation
+                            vpiDecompile: l
                             vpiName: l
                             vpiFullName: lzc #(.WIDTH(64)).all_true.l
                             vpiActual: GenVar name:l
                           Operation start:16:30 end:16:38:
                             vpiParent: Operation
+                            vpiDecompile: "2 ** level"
                             vpiOpType: arith power (43)
                             vpiOperand (2 items):
                               Constant start:16:30 end:16:31:
                                 vpiParent: Operation
+                                vpiDecompile: "2"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "2"
                                 vpiValue: 2
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
+                                  vpiDecompile: int
                                   vpiFullName: lzc #(.WIDTH(64)).all_true
                                   vpiActual: IntTypespec
                               RefObj name:level start:16:33 end:16:38:
                                 vpiParent: Operation
+                                vpiDecompile: level
                                 vpiName: level
                                 vpiFullName: lzc #(.WIDTH(64)).all_true.level
                                 vpiActual: Parameter name:level

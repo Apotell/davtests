@@ -183,6 +183,7 @@ Design name:unnamed:
               vpiName: Invalid
               vpiTypespec RefTypespec start:19:2 end:19:6:
                 vpiParent: TypespecMember name:Invalid
+                vpiDecompile: void
                 vpiFullName: top.Invalid
                 vpiActual: VoidTypespec
             TypespecMember name:Valid start:20:6 end:20:11:
@@ -190,28 +191,33 @@ Design name:unnamed:
               vpiName: Valid
               vpiTypespec RefTypespec start:20:2 end:20:5:
                 vpiParent: TypespecMember name:Valid
+                vpiDecompile: int
                 vpiFullName: top.Valid
                 vpiActual: IntTypespec
       vpiVariable (2 items):
         Variable name:a start:23:7 end:23:8:
           vpiParent: Module name:top
+          vpiDecompile: a
           vpiName: a
           vpiFullName: top.a
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:u_int start:23:1 end:23:6:
             vpiParent: Variable name:a
+            vpiDecompile: u_int
             vpiName: u_int
             vpiFullName: top.a.u_int
             vpiActual: TypedefTypespec name:u_int
         Variable name:b start:25:5 end:25:6:
           vpiParent: Module name:top
+          vpiDecompile: b
           vpiName: b
           vpiFullName: top.b
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:25:1 end:25:4:
             vpiParent: Variable name:b
+            vpiDecompile: int
             vpiFullName: top.b
             vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -233,6 +239,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:16:8 end:16:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -256,20 +263,22 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:a start:28:2 end:28:3:
                   vpiParent: Assignment
+                  vpiDecompile: a
                   vpiName: a
                   vpiFullName: top.a
                   vpiActual: Variable name:a
                 vpiRhs TaggedPattern name:Valid start:28:6 end:28:22:
                   vpiParent: Assignment
                   vpiName Identifier name:Valid start:28:13 end:28:18:
-                  vpiTag Constant start:28:19 end:28:21:
+                  vpiPattern Constant start:28:19 end:28:21:
                     vpiParent: TaggedPattern name:Valid
+                    vpiDecompile: "42"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "42"
                     vpiValue: 42
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: top.Valid
                       vpiActual: IntTypespec
               Assignment start:29:2 end:29:13:
@@ -278,45 +287,52 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:b start:29:2 end:29:3:
                   vpiParent: Assignment
+                  vpiDecompile: b
                   vpiName: b
                   vpiFullName: top.b
                   vpiActual: Variable name:b
-                vpiRhs RefObj name:a.Valid start:29:6 end:29:13:
+                vpiRhs RefObj name:Valid start:29:6 end:29:13:
                   vpiParent: Assignment
-                  vpiName: a.Valid
-                  vpiFullName: top.a.Valid
+                  vpiDecompile: a.Valid
+                  vpiName: Valid
+                  vpiFullName: top.Valid
                   vpiPathElem (2 items):
                     RefObj name:a start:29:6 end:29:7:
-                      vpiParent: RefObj name:a.Valid
+                      vpiParent: RefObj name:Valid
+                      vpiDecompile: a
                       vpiName: a
                       vpiFullName: top.a
                       vpiActual: Variable name:a
                     RefObj name:Valid start:29:8 end:29:13:
-                      vpiParent: RefObj name:a.Valid
+                      vpiParent: RefObj name:Valid
+                      vpiDecompile: Valid
                       vpiName: Valid
                       vpiFullName: top.Valid
                       vpiActual: TypespecMember name:Valid
                   vpiActual: TypespecMember name:Valid
               SysTaskCall name:$display start:30:5 end:30:39:
                 vpiParent: Begin
+                vpiDecompile: "$display(\":assert: (42 == %d)\", b)"
                 vpiName Identifier name:$display start:30:5 end:30:13:
                 vpiArgument (2 items):
                   NamedArgument start:30:14 end:30:35:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:30:14 end:30:35:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\":assert: (42 == %d)\""
                       vpiConstType: string (6)
                       vpiSize: 152
-                      vpiDecompile: "\":assert: (42 == %d)\""
                       vpiValue: ":assert: (42 == %d)"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: top
                         vpiActual: StringTypespec
                   NamedArgument start:30:37 end:30:38:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:b start:30:37 end:30:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: b
                       vpiName: b
                       vpiFullName: top.b
                       vpiActual: Variable name:b

@@ -280,6 +280,7 @@ Design name:unnamed:
               vpiName: a
               vpiTypespec RefTypespec start:4:3 end:4:8:
                 vpiParent: TypespecMember name:a
+                vpiDecompile: logic
                 vpiFullName: dut.a
                 vpiActual: LogicTypespec
             TypespecMember name:b start:5:9 end:5:10:
@@ -287,6 +288,7 @@ Design name:unnamed:
               vpiName: b
               vpiTypespec RefTypespec start:5:3 end:5:8:
                 vpiParent: TypespecMember name:b
+                vpiDecompile: logic
                 vpiFullName: dut.b
                 vpiActual: LogicTypespec
         Struct start:15:9 end:18:2:
@@ -298,6 +300,7 @@ Design name:unnamed:
               vpiName: b
               vpiTypespec RefTypespec start:16:3 end:16:8:
                 vpiParent: TypespecMember name:b
+                vpiDecompile: logic
                 vpiFullName: dut.b
                 vpiActual: LogicTypespec
             TypespecMember name:inner start:17:18 end:17:23:
@@ -305,6 +308,7 @@ Design name:unnamed:
               vpiName: inner
               vpiTypespec RefTypespec name:typedef_struct start:17:3 end:17:17:
                 vpiParent: TypespecMember name:inner
+                vpiDecompile: typedef_struct
                 vpiName: typedef_struct
                 vpiFullName: dut.inner.typedef_struct
                 vpiActual: TypedefTypespec name:typedef_struct
@@ -326,54 +330,63 @@ Design name:unnamed:
       vpiVariable (4 items):
         Variable name:c start:8:16 end:8:17:
           vpiParent: Module name:dut
+          vpiDecompile: c
           vpiName: c
           vpiFullName: dut.c
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:typedef_struct start:8:1 end:8:15:
             vpiParent: Variable name:c
+            vpiDecompile: typedef_struct
             vpiName: typedef_struct
             vpiFullName: dut.c.typedef_struct
             vpiActual: TypedefTypespec name:typedef_struct
         Variable name:test start:9:7 end:9:11:
           vpiParent: Module name:dut
+          vpiDecompile: test
           vpiName: test
           vpiFullName: dut.test
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Constant start:9:14 end:9:18:
             vpiParent: Variable name:test
+            vpiDecompile: "1'b1"
             vpiConstType: binary (3)
             vpiSize: 1
-            vpiDecompile: "1'b1"
             vpiValue: "1"
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: logic
               vpiFullName: dut.test
               vpiActual: LogicTypespec
           vpiTypespec RefTypespec start:9:1 end:9:6:
             vpiParent: Variable name:test
+            vpiDecompile: logic
             vpiFullName: dut.test
             vpiActual: LogicTypespec
         Variable name:o start:20:14 end:20:15:
           vpiParent: Module name:dut
+          vpiDecompile: o
           vpiName: o
           vpiFullName: dut.o
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:outer_struct start:20:1 end:20:13:
             vpiParent: Variable name:o
+            vpiDecompile: outer_struct
             vpiName: outer_struct
             vpiFullName: dut.o.outer_struct
             vpiActual: TypedefTypespec name:outer_struct
         Variable name:arr start:23:16 end:23:19:
           vpiParent: Module name:dut
+          vpiDecompile: arr
           vpiName: arr
           vpiFullName: dut.arr
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:typedef_struct [2] start:23:1 end:23:15:
             vpiParent: Variable name:arr
+            vpiDecompile: typedef_struct [2]
             vpiName: typedef_struct [2]
             vpiFullName: dut.arr.typedef_struct [2]
             vpiActual: ArrayTypespec
@@ -406,20 +419,23 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiRightRange Operation:
               vpiParent: Range
+              vpiDecompile: "2"
               vpiOpType: subtract (11)
               vpiOperand (1 items):
                 Constant start:23:21 end:23:22:
                   vpiParent: Operation
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: dut
                     vpiActual: IntTypespec
           vpiElemTypespec RefTypespec name:typedef_struct start:23:1 end:23:15:
             vpiParent: ArrayTypespec
+            vpiDecompile: typedef_struct
             vpiName: typedef_struct
             vpiFullName: dut.typedef_struct
             vpiActual: TypedefTypespec name:typedef_struct
@@ -431,6 +447,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:dut
+        vpiDecompile: work
         vpiName: work
         vpiFullName: dut.work
         vpiActual: Library name:work
@@ -448,102 +465,116 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:c start:10:8 end:10:9:
             vpiParent: ContAssign
+            vpiDecompile: c
             vpiName: c
             vpiFullName: dut.c
             vpiActual: Variable name:c
           vpiRhs Operation start:10:12 end:13:2:
             vpiParent: ContAssign
+            vpiDecompile: "'{a: test == 1'b1 ? 1'b0 : 1'b1, b: 1'b1 ? 1'b1 : 1'b0}"
             vpiOpType: assign pattern (87)
             vpiOperand (2 items):
               TaggedPattern start:11:3 end:11:33:
                 vpiParent: Operation
                 vpiTag RefObj name:a start:11:3 end:11:4:
                   vpiParent: TaggedPattern
+                  vpiDecompile: a
                   vpiName: a
                   vpiFullName: dut.a
                   vpiActual: TypespecMember name:a
                 vpiPattern Operation start:11:7 end:11:33:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "test == 1'b1 ? 1'b0 : 1'b1"
                   vpiOpType: condition (32)
                   vpiOperand (3 items):
                     Operation start:11:7 end:11:19:
                       vpiParent: Operation
+                      vpiDecompile: "test == 1'b1"
                       vpiOpType: equal (14)
                       vpiOperand (2 items):
                         RefObj name:test start:11:7 end:11:11:
                           vpiParent: Operation
+                          vpiDecompile: test
                           vpiName: test
                           vpiFullName: dut.test
                           vpiActual: Variable name:test
                         Constant start:11:15 end:11:19:
                           vpiParent: Operation
+                          vpiDecompile: "1'b1"
                           vpiConstType: binary (3)
                           vpiSize: 1
-                          vpiDecompile: "1'b1"
                           vpiValue: "1"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: logic
                             vpiFullName: dut
                             vpiActual: LogicTypespec
                     Constant start:11:22 end:11:26:
                       vpiParent: Operation
+                      vpiDecompile: "1'b0"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b0"
                       vpiValue: "0"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: dut
                         vpiActual: LogicTypespec
                     Constant start:11:29 end:11:33:
                       vpiParent: Operation
+                      vpiDecompile: "1'b1"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b1"
                       vpiValue: "1"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: dut
                         vpiActual: LogicTypespec
               TaggedPattern start:12:3 end:12:25:
                 vpiParent: Operation
                 vpiTag RefObj name:b start:12:3 end:12:4:
                   vpiParent: TaggedPattern
+                  vpiDecompile: b
                   vpiName: b
                   vpiFullName: dut.b
                   vpiActual: TypespecMember name:b
                 vpiPattern Operation start:12:7 end:12:25:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "1'b1 ? 1'b1 : 1'b0"
                   vpiOpType: condition (32)
                   vpiOperand (3 items):
                     Constant start:12:7 end:12:11:
                       vpiParent: Operation
+                      vpiDecompile: "1'b1"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b1"
                       vpiValue: "1"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: dut
                         vpiActual: LogicTypespec
                     Constant start:12:14 end:12:18:
                       vpiParent: Operation
+                      vpiDecompile: "1'b1"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b1"
                       vpiValue: "1"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: dut
                         vpiActual: LogicTypespec
                     Constant start:12:21 end:12:25:
                       vpiParent: Operation
+                      vpiDecompile: "1'b0"
                       vpiConstType: binary (3)
                       vpiSize: 1
-                      vpiDecompile: "1'b0"
                       vpiValue: "0"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: logic
                         vpiFullName: dut
                         vpiActual: LogicTypespec
         ContAssign start:21:8 end:21:54:
@@ -552,135 +583,153 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:o start:21:8 end:21:9:
             vpiParent: ContAssign
+            vpiDecompile: o
             vpiName: o
             vpiFullName: dut.o
             vpiActual: Variable name:o
           vpiRhs Operation start:21:12 end:21:54:
             vpiParent: ContAssign
+            vpiDecompile: "'{b: 1'b0, inner: '{a: 1'b1, b: 1'b0}}"
             vpiOpType: assign pattern (87)
             vpiOperand (2 items):
               TaggedPattern start:21:14 end:21:22:
                 vpiParent: Operation
                 vpiTag RefObj name:b start:21:14 end:21:15:
                   vpiParent: TaggedPattern
+                  vpiDecompile: b
                   vpiName: b
                   vpiFullName: dut.b
                   vpiActual: TypespecMember name:b
                 vpiPattern Constant start:21:18 end:21:22:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "1'b0"
                   vpiConstType: binary (3)
                   vpiSize: 1
-                  vpiDecompile: "1'b0"
                   vpiValue: "0"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: logic
                     vpiFullName: dut
                     vpiActual: LogicTypespec
               TaggedPattern start:21:24 end:21:53:
                 vpiParent: Operation
                 vpiTag RefObj name:inner start:21:24 end:21:29:
                   vpiParent: TaggedPattern
+                  vpiDecompile: inner
                   vpiName: inner
                   vpiFullName: dut.inner
                   vpiActual: TypespecMember name:inner
                 vpiPattern Operation start:21:32 end:21:53:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "'{a: 1'b1, b: 1'b0}"
                   vpiOpType: assign pattern (87)
                   vpiOperand (2 items):
                     TaggedPattern start:21:34 end:21:42:
                       vpiParent: Operation
                       vpiTag RefObj name:a start:21:34 end:21:35:
                         vpiParent: TaggedPattern
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: dut.a
                         vpiActual: TypespecMember name:a
                       vpiPattern Constant start:21:38 end:21:42:
                         vpiParent: TaggedPattern
+                        vpiDecompile: "1'b1"
                         vpiConstType: binary (3)
                         vpiSize: 1
-                        vpiDecompile: "1'b1"
                         vpiValue: "1"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: logic
                           vpiFullName: dut
                           vpiActual: LogicTypespec
                     TaggedPattern start:21:44 end:21:52:
                       vpiParent: Operation
                       vpiTag RefObj name:b start:21:44 end:21:45:
                         vpiParent: TaggedPattern
+                        vpiDecompile: b
                         vpiName: b
                         vpiFullName: dut.b
                         vpiActual: TypespecMember name:b
                       vpiPattern Constant start:21:48 end:21:52:
                         vpiParent: TaggedPattern
+                        vpiDecompile: "1'b0"
                         vpiConstType: binary (3)
                         vpiSize: 1
-                        vpiDecompile: "1'b0"
                         vpiValue: "0"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: logic
                           vpiFullName: dut
                           vpiActual: LogicTypespec
         ContAssign start:24:8 end:24:38:
           vpiParent: Module name:dut
           vpiStrength0: strong (64)
           vpiStrength1: strong (64)
-          vpiLhs BitSelect name:arr[1] start:24:8 end:24:14:
+          vpiLhs BitSelect name:arr start:24:8 end:24:14:
             vpiParent: ContAssign
-            vpiName: arr[1]
-            vpiFullName: dut.arr[1]
+            vpiDecompile: arr[1]
+            vpiName: arr
+            vpiFullName: dut.arr
             vpiConstantSelect: true
             vpiPrefix RefObj name:arr start:24:8 end:24:11:
-              vpiParent: BitSelect name:arr[1]
+              vpiParent: BitSelect name:arr
+              vpiDecompile: arr
               vpiName: arr
               vpiFullName: dut.arr
               vpiActual: Variable name:arr
             vpiIndex Constant start:24:12 end:24:13:
-              vpiParent: BitSelect name:arr[1]
+              vpiParent: BitSelect name:arr
+              vpiDecompile: "1"
               vpiConstType: int (7)
               vpiSize: 32
-              vpiDecompile: "1"
               vpiValue: 1
               vpiTypespec RefTypespec:
                 vpiParent: Constant
-                vpiFullName: dut.arr[1]
+                vpiDecompile: int
+                vpiFullName: dut.arr
                 vpiActual: IntTypespec
           vpiRhs Operation start:24:17 end:24:38:
             vpiParent: ContAssign
+            vpiDecompile: "'{a: 1'b1, b: 1'b1}"
             vpiOpType: assign pattern (87)
             vpiOperand (2 items):
               TaggedPattern start:24:19 end:24:27:
                 vpiParent: Operation
                 vpiTag RefObj name:a start:24:19 end:24:20:
                   vpiParent: TaggedPattern
+                  vpiDecompile: a
                   vpiName: a
                   vpiFullName: dut.a
                   vpiActual: TypespecMember name:a
                 vpiPattern Constant start:24:23 end:24:27:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "1'b1"
                   vpiConstType: binary (3)
                   vpiSize: 1
-                  vpiDecompile: "1'b1"
                   vpiValue: "1"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: logic
                     vpiFullName: dut
                     vpiActual: LogicTypespec
               TaggedPattern start:24:29 end:24:37:
                 vpiParent: Operation
                 vpiTag RefObj name:b start:24:29 end:24:30:
                   vpiParent: TaggedPattern
+                  vpiDecompile: b
                   vpiName: b
                   vpiFullName: dut.b
                   vpiActual: TypespecMember name:b
                 vpiPattern Constant start:24:33 end:24:37:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "1'b1"
                   vpiConstType: binary (3)
                   vpiSize: 1
-                  vpiDecompile: "1'b1"
                   vpiValue: "1"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: logic
                     vpiFullName: dut
                     vpiActual: LogicTypespec
   vpiTypespec (2 items):

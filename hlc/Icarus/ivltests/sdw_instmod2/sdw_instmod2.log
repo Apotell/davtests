@@ -874,12 +874,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:out start:28:8 end:28:11:
           vpiParent: Module name:test_mod
+          vpiDecompile: out
           vpiName: out
           vpiFullName: test_mod.out
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:30:1 end:30:4:
             vpiParent: Variable name:out
+            vpiDecompile: logic
             vpiFullName: test_mod.out
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -896,6 +898,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:8 end:25:16:
         vpiParent: Module name:test_mod
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test_mod.work
         vpiActual: Library name:work
@@ -903,22 +906,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:reset start:26:7 end:26:12:
           vpiParent: Module name:test_mod
+          vpiDecompile: reset
           vpiName: reset
           vpiFullName: test_mod.reset
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:reset
+            vpiDecompile: logic
             vpiFullName: test_mod.reset
             vpiActual: LogicTypespec
         Net name:clka start:27:7 end:27:11:
           vpiParent: Module name:test_mod
+          vpiDecompile: clka
           vpiName: clka
           vpiFullName: test_mod.clka
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clka
+            vpiDecompile: logic
             vpiFullName: test_mod.clka
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -930,11 +937,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:reset start:26:7 end:26:12:
             vpiParent: Port name:reset
+            vpiDecompile: reset
             vpiName: reset
             vpiFullName: test_mod.reset.reset
             vpiActual: Net name:reset
           vpiTypespec RefTypespec:
             vpiParent: Port name:reset
+            vpiDecompile: logic
             vpiFullName: test_mod.reset
             vpiActual: LogicTypespec
         Port name:clka start:25:24 end:25:28:
@@ -945,11 +954,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clka start:27:7 end:27:11:
             vpiParent: Port name:clka
+            vpiDecompile: clka
             vpiName: clka
             vpiFullName: test_mod.clka.clka
             vpiActual: Net name:clka
           vpiTypespec RefTypespec:
             vpiParent: Port name:clka
+            vpiDecompile: logic
             vpiFullName: test_mod.clka
             vpiActual: LogicTypespec
         Port name:out start:25:29 end:25:32:
@@ -960,6 +971,7 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:out start:28:8 end:28:11:
             vpiParent: Port name:out
+            vpiDecompile: out
             vpiName: out
             vpiFullName: test_mod.out.out
             vpiActual: Variable name:out
@@ -970,23 +982,28 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:32:10 end:32:39:
               vpiParent: EventControl
+              vpiDecompile: posedge clka or posedge reset
               vpiOpType: event or (35)
               vpiOperand (2 items):
                 Operation start:32:10 end:32:22:
                   vpiParent: Operation
+                  vpiDecompile: posedge clka
                   vpiOpType: posedge (39)
                   vpiOperand (1 items):
                     RefObj name:clka start:32:18 end:32:22:
                       vpiParent: Operation
+                      vpiDecompile: clka
                       vpiName: clka
                       vpiFullName: test_mod.clka
                       vpiActual: Net name:clka
                 Operation start:32:26 end:32:39:
                   vpiParent: Operation
+                  vpiDecompile: posedge reset
                   vpiOpType: posedge (39)
                   vpiOperand (1 items):
                     RefObj name:reset start:32:34 end:32:39:
                       vpiParent: Operation
+                      vpiDecompile: reset
                       vpiName: reset
                       vpiFullName: test_mod.reset
                       vpiActual: Net name:reset
@@ -994,6 +1011,7 @@ Design name:unnamed:
               vpiParent: EventControl
               vpiCondition RefObj name:reset start:33:6 end:33:11:
                 vpiParent: IfElse
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: test_mod.reset
                 vpiActual: Net name:reset
@@ -1003,17 +1021,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:out start:34:6 end:34:9:
                   vpiParent: Assignment
+                  vpiDecompile: out
                   vpiName: out
                   vpiFullName: test_mod.out
                   vpiActual: Variable name:out
                 vpiRhs Constant start:34:12 end:34:13:
                   vpiParent: Assignment
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: test_mod
                     vpiActual: IntTypespec
               vpiElseStmt Assignment start:36:6 end:36:16:
@@ -1022,15 +1042,18 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:out start:36:6 end:36:9:
                   vpiParent: Assignment
+                  vpiDecompile: out
                   vpiName: out
                   vpiFullName: test_mod.out
                   vpiActual: Variable name:out
                 vpiRhs Operation start:36:12 end:36:16:
                   vpiParent: Assignment
+                  vpiDecompile: "~out"
                   vpiOpType: bitwise negation (4)
                   vpiOperand (1 items):
                     RefObj name:out start:36:13 end:36:16:
                       vpiParent: Operation
+                      vpiDecompile: out
                       vpiName: out
                       vpiFullName: test_mod.out
                       vpiActual: Variable name:out
@@ -1043,6 +1066,7 @@ Design name:unnamed:
           vpiExpr: Net name:reset
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:reset
+            vpiDecompile: logic
             vpiFullName: test_mod.reset
             vpiActual: LogicTypespec
         IODecl name:clka start:27:7 end:27:11:
@@ -1052,6 +1076,7 @@ Design name:unnamed:
           vpiExpr: Net name:clka
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clka
+            vpiDecompile: logic
             vpiFullName: test_mod.clka
             vpiActual: LogicTypespec
         IODecl name:out start:28:8 end:28:11:
@@ -1061,6 +1086,7 @@ Design name:unnamed:
           vpiExpr: Variable name:out
           vpiTypespec RefTypespec start:30:1 end:30:4:
             vpiParent: IODecl name:out
+            vpiDecompile: logic
             vpiFullName: test_mod.out
             vpiActual: LogicTypespec
     Module name:main file:$Source01/sdw_instmod2.v start:40:1 end:108:10:
@@ -1070,32 +1096,38 @@ Design name:unnamed:
       vpiVariable (3 items):
         Variable name:reset start:42:5 end:42:10:
           vpiParent: Module name:main
+          vpiDecompile: reset
           vpiName: reset
           vpiFullName: main.reset
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:42:1 end:42:4:
             vpiParent: Variable name:reset
+            vpiDecompile: logic
             vpiFullName: main.reset
             vpiActual: LogicTypespec
         Variable name:clk_0 start:42:11 end:42:16:
           vpiParent: Module name:main
+          vpiDecompile: clk_0
           vpiName: clk_0
           vpiFullName: main.clk_0
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:42:1 end:42:4:
             vpiParent: Variable name:clk_0
+            vpiDecompile: logic
             vpiFullName: main.clk_0
             vpiActual: LogicTypespec
         Variable name:clk_1 start:42:17 end:42:22:
           vpiParent: Module name:main
+          vpiDecompile: clk_1
           vpiName: clk_1
           vpiFullName: main.clk_1
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:42:1 end:42:4:
             vpiParent: Variable name:clk_1
+            vpiDecompile: logic
             vpiFullName: main.clk_1
             vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -1113,6 +1145,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:40:8 end:40:12:
         vpiParent: Module name:main
+        vpiDecompile: work
         vpiName: work
         vpiFullName: main.work
         vpiActual: Library name:work
@@ -1120,22 +1153,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:out_0 start:43:6 end:43:11:
           vpiParent: Module name:main
+          vpiDecompile: out_0
           vpiName: out_0
           vpiFullName: main.out_0
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:out_0
+            vpiDecompile: logic
             vpiFullName: main.out_0
             vpiActual: LogicTypespec
         Net name:out_1 start:43:12 end:43:17:
           vpiParent: Module name:main
+          vpiDecompile: out_1
           vpiName: out_1
           vpiFullName: main.out_1
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:out_1
+            vpiDecompile: logic
             vpiFullName: main.out_1
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1157,17 +1194,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:clk_0 start:50:5 end:50:10:
                   vpiParent: Assignment
+                  vpiDecompile: clk_0
                   vpiName: clk_0
                   vpiFullName: main.clk_0
                   vpiActual: Variable name:clk_0
                 vpiRhs Constant start:50:13 end:50:14:
                   vpiParent: Assignment
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               Assignment start:51:5 end:51:14:
@@ -1176,17 +1215,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:clk_1 start:51:5 end:51:10:
                   vpiParent: Assignment
+                  vpiDecompile: clk_1
                   vpiName: clk_1
                   vpiFullName: main.clk_1
                   vpiActual: Variable name:clk_1
                 vpiRhs Constant start:51:13 end:51:14:
                   vpiParent: Assignment
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               DelayControl start:52:5 end:52:18:
@@ -1198,27 +1239,30 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:reset start:52:8 end:52:13:
                     vpiParent: Assignment
+                    vpiDecompile: reset
                     vpiName: reset
                     vpiFullName: main.reset
                     vpiActual: Variable name:reset
                   vpiRhs Constant start:52:16 end:52:17:
                     vpiParent: Assignment
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: main
                       vpiActual: IntTypespec
                 vpiDelay Constant start:52:6 end:52:7:
                   vpiParent: DelayControl
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               DelayControl start:53:5 end:53:9:
@@ -1228,39 +1272,44 @@ Design name:unnamed:
                   vpiParent: DelayControl
                 vpiDelay Constant start:53:7 end:53:8:
                   vpiParent: DelayControl
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               SysTaskCall name:$display start:54:5 end:55:33:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\", $time(), reset, clk_0, clk_1, out_0, out_1)"
                 vpiName Identifier name:$display start:54:5 end:54:13:
                 vpiArgument (7 items):
                   NamedArgument start:54:14 end:54:57:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:54:14 end:54:57:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\""
                       vpiConstType: string (6)
                       vpiSize: 320
-                      vpiDecompile: "\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\""
                       vpiValue: time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\n
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
                   NamedArgument start:54:58 end:54:63:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn SysFuncCall name:$time start:54:58 end:54:63:
                       vpiParent: NamedArgument
+                      vpiDecompile: "$time()"
                       vpiName Identifier name:$time start:54:58 end:54:63:
                   NamedArgument start:54:64 end:54:69:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:reset start:54:64 end:54:69:
                       vpiParent: NamedArgument
+                      vpiDecompile: reset
                       vpiName: reset
                       vpiFullName: main.reset
                       vpiActual: Variable name:reset
@@ -1268,6 +1317,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:clk_0 start:54:70 end:54:75:
                       vpiParent: NamedArgument
+                      vpiDecompile: clk_0
                       vpiName: clk_0
                       vpiFullName: main.clk_0
                       vpiActual: Variable name:clk_0
@@ -1275,6 +1325,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:clk_1 start:55:15 end:55:20:
                       vpiParent: NamedArgument
+                      vpiDecompile: clk_1
                       vpiName: clk_1
                       vpiFullName: main.clk_1
                       vpiActual: Variable name:clk_1
@@ -1282,6 +1333,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:out_0 start:55:21 end:55:26:
                       vpiParent: NamedArgument
+                      vpiDecompile: out_0
                       vpiName: out_0
                       vpiFullName: main.out_0
                       vpiActual: Net name:out_0
@@ -1289,6 +1341,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:out_1 start:55:27 end:55:32:
                       vpiParent: NamedArgument
+                      vpiDecompile: out_1
                       vpiName: out_1
                       vpiFullName: main.out_1
                       vpiActual: Net name:out_1
@@ -1296,6 +1349,7 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition RefObj name:out_0 start:57:8 end:57:13:
                   vpiParent: IfStmt
+                  vpiDecompile: out_0
                   vpiName: out_0
                   vpiFullName: main.out_0
                   vpiActual: Net name:out_0
@@ -1305,28 +1359,32 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:59:9 end:59:47:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED - out_0 not reset\\n\")"
                       vpiName Identifier name:$display start:59:9 end:59:17:
                       vpiArgument (1 items):
                         NamedArgument start:59:18 end:59:46:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:59:18 end:59:46:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED - out_0 not reset\\n\""
                             vpiConstType: string (6)
                             vpiSize: 200
-                            vpiDecompile: "\"FAILED - out_0 not reset\\n\""
                             vpiValue: FAILED - out_0 not reset\n
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                     SysTaskCall name:$finish start:60:9 end:60:16:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:60:9 end:60:16:
                       vpiIsProperty: true
               IfStmt start:63:5 end:67:10:
                 vpiParent: Begin
                 vpiCondition RefObj name:out_1 start:63:8 end:63:13:
                   vpiParent: IfStmt
+                  vpiDecompile: out_1
                   vpiName: out_1
                   vpiFullName: main.out_1
                   vpiActual: Net name:out_1
@@ -1336,22 +1394,25 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:65:9 end:65:47:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED - out_1 not reset\\n\")"
                       vpiName Identifier name:$display start:65:9 end:65:17:
                       vpiArgument (1 items):
                         NamedArgument start:65:18 end:65:46:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:65:18 end:65:46:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED - out_1 not reset\\n\""
                             vpiConstType: string (6)
                             vpiSize: 200
-                            vpiDecompile: "\"FAILED - out_1 not reset\\n\""
                             vpiValue: FAILED - out_1 not reset\n
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                     SysTaskCall name:$finish start:66:9 end:66:16:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:66:9 end:66:16:
                       vpiIsProperty: true
               Assignment start:68:6 end:68:15:
@@ -1360,44 +1421,50 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:reset start:68:6 end:68:11:
                   vpiParent: Assignment
+                  vpiDecompile: reset
                   vpiName: reset
                   vpiFullName: main.reset
                   vpiActual: Variable name:reset
                 vpiRhs Constant start:68:14 end:68:15:
                   vpiParent: Assignment
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               SysTaskCall name:$display start:69:5 end:70:33:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\", $time(), reset, clk_0, clk_1, out_0, out_1)"
                 vpiName Identifier name:$display start:69:5 end:69:13:
                 vpiArgument (7 items):
                   NamedArgument start:69:14 end:69:57:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:69:14 end:69:57:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\""
                       vpiConstType: string (6)
                       vpiSize: 320
-                      vpiDecompile: "\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\""
                       vpiValue: time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\n
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
                   NamedArgument start:69:58 end:69:63:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn SysFuncCall name:$time start:69:58 end:69:63:
                       vpiParent: NamedArgument
+                      vpiDecompile: "$time()"
                       vpiName Identifier name:$time start:69:58 end:69:63:
                   NamedArgument start:69:64 end:69:69:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:reset start:69:64 end:69:69:
                       vpiParent: NamedArgument
+                      vpiDecompile: reset
                       vpiName: reset
                       vpiFullName: main.reset
                       vpiActual: Variable name:reset
@@ -1405,6 +1472,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:clk_0 start:69:70 end:69:75:
                       vpiParent: NamedArgument
+                      vpiDecompile: clk_0
                       vpiName: clk_0
                       vpiFullName: main.clk_0
                       vpiActual: Variable name:clk_0
@@ -1412,6 +1480,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:clk_1 start:70:15 end:70:20:
                       vpiParent: NamedArgument
+                      vpiDecompile: clk_1
                       vpiName: clk_1
                       vpiFullName: main.clk_1
                       vpiActual: Variable name:clk_1
@@ -1419,6 +1488,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:out_0 start:70:21 end:70:26:
                       vpiParent: NamedArgument
+                      vpiDecompile: out_0
                       vpiName: out_0
                       vpiFullName: main.out_0
                       vpiActual: Net name:out_0
@@ -1426,6 +1496,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:out_1 start:70:27 end:70:32:
                       vpiParent: NamedArgument
+                      vpiDecompile: out_1
                       vpiName: out_1
                       vpiFullName: main.out_1
                       vpiActual: Net name:out_1
@@ -1436,12 +1507,13 @@ Design name:unnamed:
                   vpiParent: DelayControl
                 vpiDelay Constant start:71:8 end:71:9:
                   vpiParent: DelayControl
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               Assignment start:72:5 end:72:14:
@@ -1450,17 +1522,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:clk_0 start:72:5 end:72:10:
                   vpiParent: Assignment
+                  vpiDecompile: clk_0
                   vpiName: clk_0
                   vpiFullName: main.clk_0
                   vpiActual: Variable name:clk_0
                 vpiRhs Constant start:72:13 end:72:14:
                   vpiParent: Assignment
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               DelayControl start:73:5 end:73:9:
@@ -1470,39 +1544,44 @@ Design name:unnamed:
                   vpiParent: DelayControl
                 vpiDelay Constant start:73:7 end:73:8:
                   vpiParent: DelayControl
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               SysTaskCall name:$display start:74:5 end:75:33:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\", $time(), reset, clk_0, clk_1, out_0, out_1)"
                 vpiName Identifier name:$display start:74:5 end:74:13:
                 vpiArgument (7 items):
                   NamedArgument start:74:14 end:74:57:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:74:14 end:74:57:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\""
                       vpiConstType: string (6)
                       vpiSize: 320
-                      vpiDecompile: "\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\""
                       vpiValue: time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\n
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
                   NamedArgument start:74:58 end:74:63:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn SysFuncCall name:$time start:74:58 end:74:63:
                       vpiParent: NamedArgument
+                      vpiDecompile: "$time()"
                       vpiName Identifier name:$time start:74:58 end:74:63:
                   NamedArgument start:74:64 end:74:69:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:reset start:74:64 end:74:69:
                       vpiParent: NamedArgument
+                      vpiDecompile: reset
                       vpiName: reset
                       vpiFullName: main.reset
                       vpiActual: Variable name:reset
@@ -1510,6 +1589,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:clk_0 start:74:70 end:74:75:
                       vpiParent: NamedArgument
+                      vpiDecompile: clk_0
                       vpiName: clk_0
                       vpiFullName: main.clk_0
                       vpiActual: Variable name:clk_0
@@ -1517,6 +1597,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:clk_1 start:75:15 end:75:20:
                       vpiParent: NamedArgument
+                      vpiDecompile: clk_1
                       vpiName: clk_1
                       vpiFullName: main.clk_1
                       vpiActual: Variable name:clk_1
@@ -1524,6 +1605,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:out_0 start:75:21 end:75:26:
                       vpiParent: NamedArgument
+                      vpiDecompile: out_0
                       vpiName: out_0
                       vpiFullName: main.out_0
                       vpiActual: Net name:out_0
@@ -1531,6 +1613,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:out_1 start:75:27 end:75:32:
                       vpiParent: NamedArgument
+                      vpiDecompile: out_1
                       vpiName: out_1
                       vpiFullName: main.out_1
                       vpiActual: Net name:out_1
@@ -1538,10 +1621,12 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:76:8 end:76:14:
                   vpiParent: IfStmt
+                  vpiDecompile: "!out_0"
                   vpiOpType: not (3)
                   vpiOperand (1 items):
                     RefObj name:out_0 start:76:9 end:76:14:
                       vpiParent: Operation
+                      vpiDecompile: out_0
                       vpiName: out_0
                       vpiFullName: main.out_0
                       vpiActual: Net name:out_0
@@ -1551,28 +1636,32 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:78:9 end:78:57:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED - out_0 didn't set on clk_0\\n\")"
                       vpiName Identifier name:$display start:78:9 end:78:17:
                       vpiArgument (1 items):
                         NamedArgument start:78:18 end:78:56:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:78:18 end:78:56:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED - out_0 didn't set on clk_0\\n\""
                             vpiConstType: string (6)
                             vpiSize: 280
-                            vpiDecompile: "\"FAILED - out_0 didn't set on clk_0\\n\""
                             vpiValue: "FAILED - out_0 didn't set on clk_0\\n"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                     SysTaskCall name:$finish start:79:9 end:79:16:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:79:9 end:79:16:
                       vpiIsProperty: true
               IfStmt start:82:5 end:86:10:
                 vpiParent: Begin
                 vpiCondition RefObj name:out_1 start:82:8 end:82:13:
                   vpiParent: IfStmt
+                  vpiDecompile: out_1
                   vpiName: out_1
                   vpiFullName: main.out_1
                   vpiActual: Net name:out_1
@@ -1582,22 +1671,25 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:84:9 end:84:55:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED - out_1 set on wrong clk!\\n\")"
                       vpiName Identifier name:$display start:84:9 end:84:17:
                       vpiArgument (1 items):
                         NamedArgument start:84:18 end:84:54:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:84:18 end:84:54:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED - out_1 set on wrong clk!\\n\""
                             vpiConstType: string (6)
                             vpiSize: 264
-                            vpiDecompile: "\"FAILED - out_1 set on wrong clk!\\n\""
                             vpiValue: FAILED - out_1 set on wrong clk!\n
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                     SysTaskCall name:$finish start:85:9 end:85:16:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:85:9 end:85:16:
                       vpiIsProperty: true
               Assignment start:88:5 end:88:14:
@@ -1606,17 +1698,19 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:clk_1 start:88:5 end:88:10:
                   vpiParent: Assignment
+                  vpiDecompile: clk_1
                   vpiName: clk_1
                   vpiFullName: main.clk_1
                   vpiActual: Variable name:clk_1
                 vpiRhs Constant start:88:13 end:88:14:
                   vpiParent: Assignment
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               DelayControl start:89:5 end:89:9:
@@ -1626,39 +1720,44 @@ Design name:unnamed:
                   vpiParent: DelayControl
                 vpiDelay Constant start:89:7 end:89:8:
                   vpiParent: DelayControl
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: main
                     vpiActual: IntTypespec
               SysTaskCall name:$display start:90:5 end:91:33:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\", $time(), reset, clk_0, clk_1, out_0, out_1)"
                 vpiName Identifier name:$display start:90:5 end:90:13:
                 vpiArgument (7 items):
                   NamedArgument start:90:14 end:90:57:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:90:14 end:90:57:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\""
                       vpiConstType: string (6)
                       vpiSize: 320
-                      vpiDecompile: "\"time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\\n\""
                       vpiValue: time %d r=%b, c0=%b, c1=%b, o0=%b,o1=%b\n
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
                   NamedArgument start:90:58 end:90:63:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn SysFuncCall name:$time start:90:58 end:90:63:
                       vpiParent: NamedArgument
+                      vpiDecompile: "$time()"
                       vpiName Identifier name:$time start:90:58 end:90:63:
                   NamedArgument start:90:64 end:90:69:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:reset start:90:64 end:90:69:
                       vpiParent: NamedArgument
+                      vpiDecompile: reset
                       vpiName: reset
                       vpiFullName: main.reset
                       vpiActual: Variable name:reset
@@ -1666,6 +1765,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:clk_0 start:90:70 end:90:75:
                       vpiParent: NamedArgument
+                      vpiDecompile: clk_0
                       vpiName: clk_0
                       vpiFullName: main.clk_0
                       vpiActual: Variable name:clk_0
@@ -1673,6 +1773,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:clk_1 start:91:15 end:91:20:
                       vpiParent: NamedArgument
+                      vpiDecompile: clk_1
                       vpiName: clk_1
                       vpiFullName: main.clk_1
                       vpiActual: Variable name:clk_1
@@ -1680,6 +1781,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:out_0 start:91:21 end:91:26:
                       vpiParent: NamedArgument
+                      vpiDecompile: out_0
                       vpiName: out_0
                       vpiFullName: main.out_0
                       vpiActual: Net name:out_0
@@ -1687,6 +1789,7 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn RefObj name:out_1 start:91:27 end:91:32:
                       vpiParent: NamedArgument
+                      vpiDecompile: out_1
                       vpiName: out_1
                       vpiFullName: main.out_1
                       vpiActual: Net name:out_1
@@ -1694,10 +1797,12 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:92:8 end:92:14:
                   vpiParent: IfStmt
+                  vpiDecompile: "!out_1"
                   vpiOpType: not (3)
                   vpiOperand (1 items):
                     RefObj name:out_1 start:92:9 end:92:14:
                       vpiParent: Operation
+                      vpiDecompile: out_1
                       vpiName: out_1
                       vpiFullName: main.out_1
                       vpiActual: Net name:out_1
@@ -1707,32 +1812,37 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:94:9 end:94:57:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED - out_1 didn't set on clk_1\\n\")"
                       vpiName Identifier name:$display start:94:9 end:94:17:
                       vpiArgument (1 items):
                         NamedArgument start:94:18 end:94:56:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:94:18 end:94:56:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED - out_1 didn't set on clk_1\\n\""
                             vpiConstType: string (6)
                             vpiSize: 280
-                            vpiDecompile: "\"FAILED - out_1 didn't set on clk_1\\n\""
                             vpiValue: "FAILED - out_1 didn't set on clk_1\\n"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                     SysTaskCall name:$finish start:95:9 end:95:16:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:95:9 end:95:16:
                       vpiIsProperty: true
               IfStmt start:98:5 end:102:10:
                 vpiParent: Begin
                 vpiCondition Operation start:98:8 end:98:14:
                   vpiParent: IfStmt
+                  vpiDecompile: "!out_0"
                   vpiOpType: not (3)
                   vpiOperand (1 items):
                     RefObj name:out_0 start:98:9 end:98:14:
                       vpiParent: Operation
+                      vpiDecompile: out_0
                       vpiName: out_0
                       vpiFullName: main.out_0
                       vpiActual: Net name:out_0
@@ -1742,42 +1852,48 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:100:9 end:100:58:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"FAILED - out_0 changed due to clk_0\\n\")"
                       vpiName Identifier name:$display start:100:9 end:100:17:
                       vpiArgument (1 items):
                         NamedArgument start:100:18 end:100:57:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:100:18 end:100:57:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"FAILED - out_0 changed due to clk_0\\n\""
                             vpiConstType: string (6)
                             vpiSize: 288
-                            vpiDecompile: "\"FAILED - out_0 changed due to clk_0\\n\""
                             vpiValue: FAILED - out_0 changed due to clk_0\n
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: main
                               vpiActual: StringTypespec
                     SysTaskCall name:$finish start:101:9 end:101:16:
                       vpiParent: Begin
+                      vpiDecompile: "$finish"
                       vpiName Identifier name:$finish start:101:9 end:101:16:
                       vpiIsProperty: true
               SysTaskCall name:$display start:105:5 end:105:25:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"PASSED\\n\")"
                 vpiName Identifier name:$display start:105:5 end:105:13:
                 vpiArgument (1 items):
                   NamedArgument start:105:14 end:105:24:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:105:14 end:105:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"PASSED\\n\""
                       vpiConstType: string (6)
                       vpiSize: 56
-                      vpiDecompile: "\"PASSED\\n\""
                       vpiValue: PASSED\n
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: main
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:106:5 end:106:12:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:106:5 end:106:12:
                 vpiIsProperty: true
       vpiSysTaskCall (22 items):
@@ -1809,6 +1925,7 @@ Design name:unnamed:
           vpiName: module_1
           vpiTypespec RefTypespec name:test_mod start:45:1 end:45:9:
             vpiParent: RefInstance name:module_1
+            vpiDecompile: test_mod
             vpiName: test_mod
             vpiFullName: main.module_1.test_mod
             vpiActual: ModuleTypespec name:test_mod
@@ -1818,11 +1935,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:reset start:45:21 end:45:26:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: main.module_1.reset
                 vpiActual: Port name:reset
               vpiHighConn RefObj name:reset start:45:27 end:45:32:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: main.module_1.reset
                 vpiActual: Variable name:reset
@@ -1831,11 +1950,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:clka start:45:35 end:45:39:
                 vpiParent: NamedArgument
+                vpiDecompile: clka
                 vpiName: clka
                 vpiFullName: main.module_1.clka
                 vpiActual: Port name:clka
               vpiHighConn RefObj name:clk_0 start:45:40 end:45:45:
                 vpiParent: NamedArgument
+                vpiDecompile: clk_0
                 vpiName: clk_0
                 vpiFullName: main.module_1.clk_0
                 vpiActual: Variable name:clk_0
@@ -1844,11 +1965,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:out start:45:48 end:45:51:
                 vpiParent: NamedArgument
+                vpiDecompile: out
                 vpiName: out
                 vpiFullName: main.module_1.out
                 vpiActual: Port name:out
               vpiHighConn RefObj name:out_0 start:45:52 end:45:57:
                 vpiParent: NamedArgument
+                vpiDecompile: out_0
                 vpiName: out_0
                 vpiFullName: main.module_1.out_0
                 vpiActual: Net name:out_0
@@ -1857,6 +1980,7 @@ Design name:unnamed:
           vpiName: module_2
           vpiTypespec RefTypespec name:test_mod start:46:1 end:46:9:
             vpiParent: RefInstance name:module_2
+            vpiDecompile: test_mod
             vpiName: test_mod
             vpiFullName: main.module_2.test_mod
             vpiActual: ModuleTypespec name:test_mod
@@ -1866,11 +1990,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:reset start:46:21 end:46:26:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: main.module_2.reset
                 vpiActual: Port name:reset
               vpiHighConn RefObj name:reset start:46:27 end:46:32:
                 vpiParent: NamedArgument
+                vpiDecompile: reset
                 vpiName: reset
                 vpiFullName: main.module_2.reset
                 vpiActual: Variable name:reset
@@ -1879,11 +2005,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:clka start:46:35 end:46:39:
                 vpiParent: NamedArgument
+                vpiDecompile: clka
                 vpiName: clka
                 vpiFullName: main.module_2.clka
                 vpiActual: Port name:clka
               vpiHighConn RefObj name:clk_1 start:46:40 end:46:45:
                 vpiParent: NamedArgument
+                vpiDecompile: clk_1
                 vpiName: clk_1
                 vpiFullName: main.module_2.clk_1
                 vpiActual: Variable name:clk_1
@@ -1892,11 +2020,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:out start:46:48 end:46:51:
                 vpiParent: NamedArgument
+                vpiDecompile: out
                 vpiName: out
                 vpiFullName: main.module_2.out
                 vpiActual: Port name:out
               vpiHighConn RefObj name:out_1 start:46:52 end:46:57:
                 vpiParent: NamedArgument
+                vpiDecompile: out_1
                 vpiName: out_1
                 vpiFullName: main.module_2.out_1
                 vpiActual: Net name:out_1

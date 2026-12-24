@@ -988,6 +988,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:18:
         vpiParent: Module name:assert_dff
+        vpiDecompile: work
         vpiName: work
         vpiFullName: assert_dff.work
         vpiActual: Library name:work
@@ -995,32 +996,38 @@ Design name:unnamed:
       vpiNet (3 items):
         Net name:clk start:1:25 end:1:28:
           vpiParent: Module name:assert_dff
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: assert_dff.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: assert_dff.clk
             vpiActual: LogicTypespec
         Net name:test start:1:36 end:1:40:
           vpiParent: Module name:assert_dff
+          vpiDecompile: test
           vpiName: test
           vpiFullName: assert_dff.test
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:test
+            vpiDecompile: logic
             vpiFullName: assert_dff.test
             vpiActual: LogicTypespec
         Net name:pat start:1:48 end:1:51:
           vpiParent: Module name:assert_dff
+          vpiDecompile: pat
           vpiName: pat
           vpiFullName: assert_dff.pat
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:pat
+            vpiDecompile: logic
             vpiFullName: assert_dff.pat
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1032,11 +1039,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:1:25 end:1:28:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: assert_dff.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: assert_dff.clk
             vpiActual: LogicTypespec
         Port name:test start:1:36 end:1:40:
@@ -1047,11 +1056,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:test start:1:36 end:1:40:
             vpiParent: Port name:test
+            vpiDecompile: test
             vpiName: test
             vpiFullName: assert_dff.test.test
             vpiActual: Net name:test
           vpiTypespec RefTypespec:
             vpiParent: Port name:test
+            vpiDecompile: logic
             vpiFullName: assert_dff.test
             vpiActual: LogicTypespec
         Port name:pat start:1:48 end:1:51:
@@ -1062,11 +1073,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:pat start:1:48 end:1:51:
             vpiParent: Port name:pat
+            vpiDecompile: pat
             vpiName: pat
             vpiFullName: assert_dff.pat.pat
             vpiActual: Net name:pat
           vpiTypespec RefTypespec:
             vpiParent: Port name:pat
+            vpiDecompile: logic
             vpiFullName: assert_dff.pat
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -1076,10 +1089,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:2:14 end:2:25:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:2:22 end:2:25:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: assert_dff.clk
                   vpiActual: Net name:clk
@@ -1094,27 +1109,31 @@ Design name:unnamed:
                     vpiParent: DelayControl
                   vpiDelay Constant start:4:10 end:4:11:
                     vpiParent: DelayControl
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: assert_dff
                       vpiActual: IntTypespec
                 IfStmt start:5:9 end:9:12:
                   vpiParent: Begin
                   vpiCondition Operation start:5:13 end:5:24:
                     vpiParent: IfStmt
+                    vpiDecompile: test != pat
                     vpiOpType: not equal (15)
                     vpiOperand (2 items):
                       RefObj name:test start:5:13 end:5:17:
                         vpiParent: Operation
+                        vpiDecompile: test
                         vpiName: test
                         vpiFullName: assert_dff.test
                         vpiActual: Net name:test
                       RefObj name:pat start:5:21 end:5:24:
                         vpiParent: Operation
+                        vpiDecompile: pat
                         vpiName: pat
                         vpiFullName: assert_dff.pat
                         vpiActual: Net name:pat
@@ -1124,27 +1143,31 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:7:13 end:7:61:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"ERROR: ASSERTION FAILED in %m:\", $time())"
                         vpiName Identifier name:$display start:7:13 end:7:21:
                         vpiArgument (2 items):
                           NamedArgument start:7:22 end:7:54:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:7:22 end:7:54:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiConstType: string (6)
                               vpiSize: 240
-                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiValue: "ERROR: ASSERTION FAILED in %m:"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_dff
                                 vpiActual: StringTypespec
                           NamedArgument start:7:55 end:7:60:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn SysFuncCall name:$time start:7:55 end:7:60:
                               vpiParent: NamedArgument
+                              vpiDecompile: "$time()"
                               vpiName Identifier name:$time start:7:55 end:7:60:
                       SysTaskCall name:$stop start:8:13 end:8:18:
                         vpiParent: Begin
+                        vpiDecompile: "$stop"
                         vpiName Identifier name:$stop start:8:13 end:8:18:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -1156,6 +1179,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: assert_dff.clk
             vpiActual: LogicTypespec
         IODecl name:test start:1:36 end:1:40:
@@ -1165,6 +1189,7 @@ Design name:unnamed:
           vpiExpr: Net name:test
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:test
+            vpiDecompile: logic
             vpiFullName: assert_dff.test
             vpiActual: LogicTypespec
         IODecl name:pat start:1:48 end:1:51:
@@ -1174,6 +1199,7 @@ Design name:unnamed:
           vpiExpr: Net name:pat
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:pat
+            vpiDecompile: logic
             vpiFullName: assert_dff.pat
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -1198,6 +1224,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:13:8 end:13:18:
         vpiParent: Module name:assert_tri
+        vpiDecompile: work
         vpiName: work
         vpiFullName: assert_tri.work
         vpiActual: Library name:work
@@ -1205,32 +1232,38 @@ Design name:unnamed:
       vpiNet (3 items):
         Net name:en start:13:25 end:13:27:
           vpiParent: Module name:assert_tri
+          vpiDecompile: en
           vpiName: en
           vpiFullName: assert_tri.en
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:en
+            vpiDecompile: logic
             vpiFullName: assert_tri.en
             vpiActual: LogicTypespec
         Net name:A start:13:35 end:13:36:
           vpiParent: Module name:assert_tri
+          vpiDecompile: A
           vpiName: A
           vpiFullName: assert_tri.A
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:A
+            vpiDecompile: logic
             vpiFullName: assert_tri.A
             vpiActual: LogicTypespec
         Net name:B start:13:44 end:13:45:
           vpiParent: Module name:assert_tri
+          vpiDecompile: B
           vpiName: B
           vpiFullName: assert_tri.B
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:B
+            vpiDecompile: logic
             vpiFullName: assert_tri.B
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1242,11 +1275,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:en start:13:25 end:13:27:
             vpiParent: Port name:en
+            vpiDecompile: en
             vpiName: en
             vpiFullName: assert_tri.en.en
             vpiActual: Net name:en
           vpiTypespec RefTypespec:
             vpiParent: Port name:en
+            vpiDecompile: logic
             vpiFullName: assert_tri.en
             vpiActual: LogicTypespec
         Port name:A start:13:35 end:13:36:
@@ -1257,11 +1292,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:A start:13:35 end:13:36:
             vpiParent: Port name:A
+            vpiDecompile: A
             vpiName: A
             vpiFullName: assert_tri.A.A
             vpiActual: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: Port name:A
+            vpiDecompile: logic
             vpiFullName: assert_tri.A
             vpiActual: LogicTypespec
         Port name:B start:13:44 end:13:45:
@@ -1272,11 +1309,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:B start:13:44 end:13:45:
             vpiParent: Port name:B
+            vpiDecompile: B
             vpiName: B
             vpiFullName: assert_tri.B.B
             vpiActual: Net name:B
           vpiTypespec RefTypespec:
             vpiParent: Port name:B
+            vpiDecompile: logic
             vpiFullName: assert_tri.B
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -1286,10 +1325,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:14:14 end:14:24:
               vpiParent: EventControl
+              vpiDecompile: posedge en
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:en start:14:22 end:14:24:
                   vpiParent: Operation
+                  vpiDecompile: en
                   vpiName: en
                   vpiFullName: assert_tri.en
                   vpiActual: Net name:en
@@ -1304,27 +1345,31 @@ Design name:unnamed:
                     vpiParent: DelayControl
                   vpiDelay Constant start:16:10 end:16:11:
                     vpiParent: DelayControl
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: assert_tri
                       vpiActual: IntTypespec
                 IfStmt start:17:9 end:21:12:
                   vpiParent: Begin
                   vpiCondition Operation start:17:13 end:17:20:
                     vpiParent: IfStmt
+                    vpiDecompile: A !== B
                     vpiOpType: case neq (17)
                     vpiOperand (2 items):
                       RefObj name:A start:17:13 end:17:14:
                         vpiParent: Operation
+                        vpiDecompile: A
                         vpiName: A
                         vpiFullName: assert_tri.A
                         vpiActual: Net name:A
                       RefObj name:B start:17:19 end:17:20:
                         vpiParent: Operation
+                        vpiDecompile: B
                         vpiName: B
                         vpiFullName: assert_tri.B
                         vpiActual: Net name:B
@@ -1334,41 +1379,46 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:19:13 end:19:73:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"ERROR: ASSERTION FAILED in %m:\", $time(), \" \", A, \" \", B)"
                         vpiName Identifier name:$display start:19:13 end:19:21:
                         vpiArgument (6 items):
                           NamedArgument start:19:22 end:19:54:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:19:22 end:19:54:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiConstType: string (6)
                               vpiSize: 240
-                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiValue: "ERROR: ASSERTION FAILED in %m:"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_tri
                                 vpiActual: StringTypespec
                           NamedArgument start:19:55 end:19:60:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn SysFuncCall name:$time start:19:55 end:19:60:
                               vpiParent: NamedArgument
+                              vpiDecompile: "$time()"
                               vpiName Identifier name:$time start:19:55 end:19:60:
                           NamedArgument start:19:61 end:19:64:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:19:61 end:19:64:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_tri
                                 vpiActual: StringTypespec
                           NamedArgument start:19:65 end:19:66:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:A start:19:65 end:19:66:
                               vpiParent: NamedArgument
+                              vpiDecompile: A
                               vpiName: A
                               vpiFullName: assert_tri.A
                               vpiActual: Net name:A
@@ -1376,23 +1426,26 @@ Design name:unnamed:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:19:67 end:19:70:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_tri
                                 vpiActual: StringTypespec
                           NamedArgument start:19:71 end:19:72:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:B start:19:71 end:19:72:
                               vpiParent: NamedArgument
+                              vpiDecompile: B
                               vpiName: B
                               vpiFullName: assert_tri.B
                               vpiActual: Net name:B
                       SysTaskCall name:$stop start:20:13 end:20:18:
                         vpiParent: Begin
+                        vpiDecompile: "$stop"
                         vpiName Identifier name:$stop start:20:13 end:20:18:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -1404,6 +1457,7 @@ Design name:unnamed:
           vpiExpr: Net name:en
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:en
+            vpiDecompile: logic
             vpiFullName: assert_tri.en
             vpiActual: LogicTypespec
         IODecl name:A start:13:35 end:13:36:
@@ -1413,6 +1467,7 @@ Design name:unnamed:
           vpiExpr: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:A
+            vpiDecompile: logic
             vpiFullName: assert_tri.A
             vpiActual: LogicTypespec
         IODecl name:B start:13:44 end:13:45:
@@ -1422,6 +1477,7 @@ Design name:unnamed:
           vpiExpr: Net name:B
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:B
+            vpiDecompile: logic
             vpiFullName: assert_tri.B
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -1446,6 +1502,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:8 end:25:16:
         vpiParent: Module name:assert_Z
+        vpiDecompile: work
         vpiName: work
         vpiFullName: assert_Z.work
         vpiActual: Library name:work
@@ -1453,22 +1510,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:clk start:25:23 end:25:26:
           vpiParent: Module name:assert_Z
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: assert_Z.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: assert_Z.clk
             vpiActual: LogicTypespec
         Net name:A start:25:34 end:25:35:
           vpiParent: Module name:assert_Z
+          vpiDecompile: A
           vpiName: A
           vpiFullName: assert_Z.A
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:A
+            vpiDecompile: logic
             vpiFullName: assert_Z.A
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1480,11 +1541,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:25:23 end:25:26:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: assert_Z.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: assert_Z.clk
             vpiActual: LogicTypespec
         Port name:A start:25:34 end:25:35:
@@ -1495,11 +1558,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:A start:25:34 end:25:35:
             vpiParent: Port name:A
+            vpiDecompile: A
             vpiName: A
             vpiFullName: assert_Z.A.A
             vpiActual: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: Port name:A
+            vpiDecompile: logic
             vpiFullName: assert_Z.A
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -1509,10 +1574,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:26:14 end:26:25:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:26:22 end:26:25:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: assert_Z.clk
                   vpiActual: Net name:clk
@@ -1527,33 +1594,37 @@ Design name:unnamed:
                     vpiParent: DelayControl
                   vpiDelay Constant start:28:10 end:28:11:
                     vpiParent: DelayControl
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: assert_Z
                       vpiActual: IntTypespec
                 IfStmt start:29:9 end:33:12:
                   vpiParent: Begin
                   vpiCondition Operation start:29:13 end:29:23:
                     vpiParent: IfStmt
+                    vpiDecompile: "A === 1'bZ"
                     vpiOpType: case eq (16)
                     vpiOperand (2 items):
                       RefObj name:A start:29:13 end:29:14:
                         vpiParent: Operation
+                        vpiDecompile: A
                         vpiName: A
                         vpiFullName: assert_Z.A
                         vpiActual: Net name:A
                       Constant start:29:19 end:29:23:
                         vpiParent: Operation
+                        vpiDecompile: "1'bZ"
                         vpiConstType: binary (3)
                         vpiSize: 1
-                        vpiDecompile: "1'bZ"
                         vpiValue: Z
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: logic
                           vpiFullName: assert_Z
                           vpiActual: LogicTypespec
                   vpiStmt Begin start:30:9 end:33:12:
@@ -1562,46 +1633,52 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:31:13 end:31:67:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"ERROR: ASSERTION FAILED in %m:\", $time(), \" \", A)"
                         vpiName Identifier name:$display start:31:13 end:31:21:
                         vpiArgument (4 items):
                           NamedArgument start:31:22 end:31:54:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:31:22 end:31:54:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiConstType: string (6)
                               vpiSize: 240
-                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiValue: "ERROR: ASSERTION FAILED in %m:"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_Z
                                 vpiActual: StringTypespec
                           NamedArgument start:31:55 end:31:60:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn SysFuncCall name:$time start:31:55 end:31:60:
                               vpiParent: NamedArgument
+                              vpiDecompile: "$time()"
                               vpiName Identifier name:$time start:31:55 end:31:60:
                           NamedArgument start:31:61 end:31:64:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:31:61 end:31:64:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_Z
                                 vpiActual: StringTypespec
                           NamedArgument start:31:65 end:31:66:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:A start:31:65 end:31:66:
                               vpiParent: NamedArgument
+                              vpiDecompile: A
                               vpiName: A
                               vpiFullName: assert_Z.A
                               vpiActual: Net name:A
                       SysTaskCall name:$stop start:32:13 end:32:18:
                         vpiParent: Begin
+                        vpiDecompile: "$stop"
                         vpiName Identifier name:$stop start:32:13 end:32:18:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -1613,6 +1690,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: assert_Z.clk
             vpiActual: LogicTypespec
         IODecl name:A start:25:34 end:25:35:
@@ -1622,6 +1700,7 @@ Design name:unnamed:
           vpiExpr: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:A
+            vpiDecompile: logic
             vpiFullName: assert_Z.A
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -1646,6 +1725,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:37:8 end:37:19:
         vpiParent: Module name:assert_comb
+        vpiDecompile: work
         vpiName: work
         vpiFullName: assert_comb.work
         vpiActual: Library name:work
@@ -1653,22 +1733,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:A start:37:26 end:37:27:
           vpiParent: Module name:assert_comb
+          vpiDecompile: A
           vpiName: A
           vpiFullName: assert_comb.A
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:A
+            vpiDecompile: logic
             vpiFullName: assert_comb.A
             vpiActual: LogicTypespec
         Net name:B start:37:35 end:37:36:
           vpiParent: Module name:assert_comb
+          vpiDecompile: B
           vpiName: B
           vpiFullName: assert_comb.B
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:B
+            vpiDecompile: logic
             vpiFullName: assert_comb.B
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1680,11 +1764,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:A start:37:26 end:37:27:
             vpiParent: Port name:A
+            vpiDecompile: A
             vpiName: A
             vpiFullName: assert_comb.A.A
             vpiActual: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: Port name:A
+            vpiDecompile: logic
             vpiFullName: assert_comb.A
             vpiActual: LogicTypespec
         Port name:B start:37:35 end:37:36:
@@ -1695,11 +1781,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:B start:37:35 end:37:36:
             vpiParent: Port name:B
+            vpiDecompile: B
             vpiName: B
             vpiFullName: assert_comb.B.B
             vpiActual: Net name:B
           vpiTypespec RefTypespec:
             vpiParent: Port name:B
+            vpiDecompile: logic
             vpiFullName: assert_comb.B
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -1718,27 +1806,31 @@ Design name:unnamed:
                     vpiParent: DelayControl
                   vpiDelay Constant start:40:10 end:40:11:
                     vpiParent: DelayControl
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: assert_comb
                       vpiActual: IntTypespec
                 IfStmt start:41:9 end:45:12:
                   vpiParent: Begin
                   vpiCondition Operation start:41:13 end:41:20:
                     vpiParent: IfStmt
+                    vpiDecompile: A !== B
                     vpiOpType: case neq (17)
                     vpiOperand (2 items):
                       RefObj name:A start:41:13 end:41:14:
                         vpiParent: Operation
+                        vpiDecompile: A
                         vpiName: A
                         vpiFullName: assert_comb.A
                         vpiActual: Net name:A
                       RefObj name:B start:41:19 end:41:20:
                         vpiParent: Operation
+                        vpiDecompile: B
                         vpiName: B
                         vpiFullName: assert_comb.B
                         vpiActual: Net name:B
@@ -1748,41 +1840,46 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:43:13 end:43:73:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"ERROR: ASSERTION FAILED in %m:\", $time(), \" \", A, \" \", B)"
                         vpiName Identifier name:$display start:43:13 end:43:21:
                         vpiArgument (6 items):
                           NamedArgument start:43:22 end:43:54:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:43:22 end:43:54:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiConstType: string (6)
                               vpiSize: 240
-                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiValue: "ERROR: ASSERTION FAILED in %m:"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_comb
                                 vpiActual: StringTypespec
                           NamedArgument start:43:55 end:43:60:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn SysFuncCall name:$time start:43:55 end:43:60:
                               vpiParent: NamedArgument
+                              vpiDecompile: "$time()"
                               vpiName Identifier name:$time start:43:55 end:43:60:
                           NamedArgument start:43:61 end:43:64:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:43:61 end:43:64:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_comb
                                 vpiActual: StringTypespec
                           NamedArgument start:43:65 end:43:66:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:A start:43:65 end:43:66:
                               vpiParent: NamedArgument
+                              vpiDecompile: A
                               vpiName: A
                               vpiFullName: assert_comb.A
                               vpiActual: Net name:A
@@ -1790,23 +1887,26 @@ Design name:unnamed:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:43:67 end:43:70:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_comb
                                 vpiActual: StringTypespec
                           NamedArgument start:43:71 end:43:72:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:B start:43:71 end:43:72:
                               vpiParent: NamedArgument
+                              vpiDecompile: B
                               vpiName: B
                               vpiFullName: assert_comb.B
                               vpiActual: Net name:B
                       SysTaskCall name:$stop start:44:13 end:44:18:
                         vpiParent: Begin
+                        vpiDecompile: "$stop"
                         vpiName Identifier name:$stop start:44:13 end:44:18:
                         vpiIsProperty: true
             vpiIsImplicitControl: true
@@ -1819,6 +1919,7 @@ Design name:unnamed:
           vpiExpr: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:A
+            vpiDecompile: logic
             vpiFullName: assert_comb.A
             vpiActual: LogicTypespec
         IODecl name:B start:37:35 end:37:36:
@@ -1828,6 +1929,7 @@ Design name:unnamed:
           vpiExpr: Net name:B
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:B
+            vpiDecompile: logic
             vpiFullName: assert_comb.B
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -1852,6 +1954,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -1859,62 +1962,74 @@ Design name:unnamed:
       vpiNet (6 items):
         Net name:x start:3:8 end:3:9:
           vpiParent: Module name:top
+          vpiDecompile: x
           vpiName: x
           vpiFullName: top.x
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:x
+            vpiDecompile: logic
             vpiFullName: top.x
             vpiActual: LogicTypespec
         Net name:y start:4:8 end:4:9:
           vpiParent: Module name:top
+          vpiDecompile: y
           vpiName: y
           vpiFullName: top.y
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:y
+            vpiDecompile: logic
             vpiFullName: top.y
             vpiActual: LogicTypespec
         Net name:cin start:5:8 end:5:11:
           vpiParent: Module name:top
+          vpiDecompile: cin
           vpiName: cin
           vpiFullName: top.cin
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:cin
+            vpiDecompile: logic
             vpiFullName: top.cin
             vpiActual: LogicTypespec
         Net name:clk start:6:8 end:6:11:
           vpiParent: Module name:top
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: top.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
         Net name:A start:8:9 end:8:10:
           vpiParent: Module name:top
+          vpiDecompile: A
           vpiName: A
           vpiFullName: top.A
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:A
+            vpiDecompile: logic
             vpiFullName: top.A
             vpiActual: LogicTypespec
         Net name:cout start:9:9 end:9:13:
           vpiParent: Module name:top
+          vpiDecompile: cout
           vpiName: cout
           vpiFullName: top.cout
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:cout
+            vpiDecompile: logic
             vpiFullName: top.cout
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1926,11 +2041,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:x start:3:8 end:3:9:
             vpiParent: Port name:x
+            vpiDecompile: x
             vpiName: x
             vpiFullName: top.x.x
             vpiActual: Net name:x
           vpiTypespec RefTypespec:
             vpiParent: Port name:x
+            vpiDecompile: logic
             vpiFullName: top.x
             vpiActual: LogicTypespec
         Port name:y start:4:8 end:4:9:
@@ -1941,11 +2058,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:y start:4:8 end:4:9:
             vpiParent: Port name:y
+            vpiDecompile: y
             vpiName: y
             vpiFullName: top.y.y
             vpiActual: Net name:y
           vpiTypespec RefTypespec:
             vpiParent: Port name:y
+            vpiDecompile: logic
             vpiFullName: top.y
             vpiActual: LogicTypespec
         Port name:cin start:5:8 end:5:11:
@@ -1956,11 +2075,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:cin start:5:8 end:5:11:
             vpiParent: Port name:cin
+            vpiDecompile: cin
             vpiName: cin
             vpiFullName: top.cin.cin
             vpiActual: Net name:cin
           vpiTypespec RefTypespec:
             vpiParent: Port name:cin
+            vpiDecompile: logic
             vpiFullName: top.cin
             vpiActual: LogicTypespec
         Port name:clk start:6:8 end:6:11:
@@ -1971,11 +2092,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:6:8 end:6:11:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: top.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
         Port name:A start:8:9 end:8:10:
@@ -1986,11 +2109,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:A start:8:9 end:8:10:
             vpiParent: Port name:A
+            vpiDecompile: A
             vpiName: A
             vpiFullName: top.A.A
             vpiActual: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: Port name:A
+            vpiDecompile: logic
             vpiFullName: top.A
             vpiActual: LogicTypespec
         Port name:cout start:9:9 end:9:13:
@@ -2001,11 +2126,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:cout start:9:9 end:9:13:
             vpiParent: Port name:cout
+            vpiDecompile: cout
             vpiName: cout
             vpiFullName: top.cout.cout
             vpiActual: Net name:cout
           vpiTypespec RefTypespec:
             vpiParent: Port name:cout
+            vpiDecompile: logic
             vpiFullName: top.cout
             vpiActual: LogicTypespec
       vpiContAssign (2 items):
@@ -2015,20 +2142,24 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:A start:13:12 end:13:13:
             vpiParent: ContAssign
+            vpiDecompile: A
             vpiName: A
             vpiFullName: top.A
             vpiActual: Net name:A
           vpiRhs Operation start:13:17 end:13:24:
             vpiParent: ContAssign
+            vpiDecompile: y + cin
             vpiOpType: add (24)
             vpiOperand (2 items):
               RefObj name:y start:13:17 end:13:18:
                 vpiParent: Operation
+                vpiDecompile: y
                 vpiName: y
                 vpiFullName: top.y
                 vpiActual: Net name:y
               RefObj name:cin start:13:21 end:13:24:
                 vpiParent: Operation
+                vpiDecompile: cin
                 vpiName: cin
                 vpiFullName: top.cin
                 vpiActual: Net name:cin
@@ -2038,20 +2169,24 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:cout start:14:11 end:14:15:
             vpiParent: ContAssign
+            vpiDecompile: cout
             vpiName: cout
             vpiFullName: top.cout
             vpiActual: Net name:cout
           vpiRhs Operation start:14:19 end:14:24:
             vpiParent: ContAssign
+            vpiDecompile: x + A
             vpiOpType: add (24)
             vpiOperand (2 items):
               RefObj name:x start:14:19 end:14:20:
                 vpiParent: Operation
+                vpiDecompile: x
                 vpiName: x
                 vpiFullName: top.x
                 vpiActual: Net name:x
               RefObj name:A start:14:23 end:14:24:
                 vpiParent: Operation
+                vpiDecompile: A
                 vpiName: A
                 vpiFullName: top.A
                 vpiActual: Net name:A
@@ -2063,6 +2198,7 @@ Design name:unnamed:
           vpiExpr: Net name:x
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:x
+            vpiDecompile: logic
             vpiFullName: top.x
             vpiActual: LogicTypespec
         IODecl name:y start:4:8 end:4:9:
@@ -2072,6 +2208,7 @@ Design name:unnamed:
           vpiExpr: Net name:y
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:y
+            vpiDecompile: logic
             vpiFullName: top.y
             vpiActual: LogicTypespec
         IODecl name:cin start:5:8 end:5:11:
@@ -2081,6 +2218,7 @@ Design name:unnamed:
           vpiExpr: Net name:cin
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:cin
+            vpiDecompile: logic
             vpiFullName: top.cin
             vpiActual: LogicTypespec
         IODecl name:clk start:6:8 end:6:11:
@@ -2090,6 +2228,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
         IODecl name:A start:8:9 end:8:10:
@@ -2099,6 +2238,7 @@ Design name:unnamed:
           vpiExpr: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:A
+            vpiDecompile: logic
             vpiFullName: top.A
             vpiActual: LogicTypespec
         IODecl name:cout start:9:9 end:9:13:
@@ -2108,6 +2248,7 @@ Design name:unnamed:
           vpiExpr: Net name:cout
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:cout
+            vpiDecompile: logic
             vpiFullName: top.cout
             vpiActual: LogicTypespec
     Module name:testbench file:$Source01/read/testbench.v start:1:1 end:35:10:
@@ -2117,12 +2258,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:in start:2:15 end:2:17:
           vpiParent: Module name:testbench
+          vpiDecompile: in
           vpiName: in
           vpiFullName: testbench.in
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:5 end:2:14:
             vpiParent: Variable name:in
+            vpiDecompile: logic [2:0]
             vpiFullName: testbench.in
             vpiActual: LogicTypespec
       vpiTypespec (4 items):
@@ -2133,22 +2276,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:2:10 end:2:11:
                 vpiParent: Range
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testbench
                   vpiActual: IntTypespec
               vpiRightRange Constant start:2:12 end:2:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: testbench
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2167,6 +2312,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:17:
         vpiParent: Module name:testbench
+        vpiDecompile: work
         vpiName: work
         vpiFullName: testbench.work
         vpiActual: Library name:work
@@ -2174,42 +2320,50 @@ Design name:unnamed:
       vpiNet (4 items):
         Net name:patt_out start:4:7 end:4:15:
           vpiParent: Module name:testbench
+          vpiDecompile: patt_out
           vpiName: patt_out
           vpiFullName: testbench.patt_out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:patt_out
+            vpiDecompile: logic
             vpiFullName: testbench.patt_out
             vpiActual: LogicTypespec
         Net name:patt_carry_out start:5:7 end:5:21:
           vpiParent: Module name:testbench
+          vpiDecompile: patt_carry_out
           vpiName: patt_carry_out
           vpiFullName: testbench.patt_carry_out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:patt_carry_out
+            vpiDecompile: logic
             vpiFullName: testbench.patt_carry_out
             vpiActual: LogicTypespec
         Net name:out start:6:7 end:6:10:
           vpiParent: Module name:testbench
+          vpiDecompile: out
           vpiName: out
           vpiFullName: testbench.out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:out
+            vpiDecompile: logic
             vpiFullName: testbench.out
             vpiActual: LogicTypespec
         Net name:carryout start:7:10 end:7:18:
           vpiParent: Module name:testbench
+          vpiDecompile: carryout
           vpiName: carryout
           vpiFullName: testbench.carryout
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:carryout
+            vpiDecompile: logic
             vpiFullName: testbench.carryout
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -2229,39 +2383,43 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:in start:13:12 end:13:14:
                     vpiParent: Assignment
+                    vpiDecompile: in
                     vpiName: in
                     vpiFullName: testbench.in
                     vpiActual: Variable name:in
                   vpiRhs Constant start:13:17 end:13:18:
                     vpiParent: Assignment
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: testbench
                       vpiActual: IntTypespec
                 vpiDelay Constant start:13:10 end:13:11:
                   vpiParent: DelayControl
+                  vpiDecompile: "5"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "5"
                   vpiValue: 5
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: testbench
                     vpiActual: IntTypespec
               Repeat start:14:9 end:16:12:
                 vpiParent: Begin
                 vpiCondition Constant start:14:17 end:14:22:
                   vpiParent: Repeat
+                  vpiDecompile: "10000"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "10000"
                   vpiValue: 10000
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: testbench
                     vpiActual: IntTypespec
                 vpiStmt Begin start:14:24 end:16:12:
@@ -2277,52 +2435,59 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:in start:15:16 end:15:18:
                           vpiParent: Assignment
+                          vpiDecompile: in
                           vpiName: in
                           vpiFullName: testbench.in
                           vpiActual: Variable name:in
                         vpiRhs Operation start:15:21 end:15:27:
                           vpiParent: Assignment
+                          vpiDecompile: in + 1
                           vpiOpType: add (24)
                           vpiOperand (2 items):
                             RefObj name:in start:15:21 end:15:23:
                               vpiParent: Operation
+                              vpiDecompile: in
                               vpiName: in
                               vpiFullName: testbench.in
                               vpiActual: Variable name:in
                             Constant start:15:26 end:15:27:
                               vpiParent: Operation
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: testbench
                                 vpiActual: IntTypespec
                       vpiDelay Constant start:15:14 end:15:15:
                         vpiParent: DelayControl
+                        vpiDecompile: "5"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "5"
                         vpiValue: 5
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: testbench
                           vpiActual: IntTypespec
               SysTaskCall name:$display start:18:9 end:18:25:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"OKAY\")"
                 vpiName Identifier name:$display start:18:9 end:18:17:
                 vpiArgument (1 items):
                   NamedArgument start:18:18 end:18:24:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:18:18 end:18:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"OKAY\""
                       vpiConstType: string (6)
                       vpiSize: 32
-                      vpiDecompile: "\"OKAY\""
                       vpiValue: OKAY
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: testbench
                         vpiActual: StringTypespec
       vpiContAssign (2 items):
@@ -2332,52 +2497,60 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:patt_out start:29:15 end:29:23:
             vpiParent: ContAssign
+            vpiDecompile: patt_out
             vpiName: patt_out
             vpiFullName: testbench.patt_out
             vpiActual: Net name:patt_out
           vpiRhs Operation start:29:27 end:29:40:
             vpiParent: ContAssign
+            vpiDecompile: in[1] + in[2]
             vpiOpType: add (24)
             vpiOperand (2 items):
-              BitSelect name:in[1] start:29:27 end:29:32:
+              BitSelect name:in start:29:27 end:29:32:
                 vpiParent: Operation
-                vpiName: in[1]
-                vpiFullName: testbench.in[1]
+                vpiDecompile: in[1]
+                vpiName: in
+                vpiFullName: testbench.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:29:27 end:29:29:
-                  vpiParent: BitSelect name:in[1]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: testbench.in
                   vpiActual: Variable name:in
                 vpiIndex Constant start:29:30 end:29:31:
-                  vpiParent: BitSelect name:in[1]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: testbench.in[1]
+                    vpiDecompile: int
+                    vpiFullName: testbench.in
                     vpiActual: IntTypespec
-              BitSelect name:in[2] start:29:35 end:29:40:
+              BitSelect name:in start:29:35 end:29:40:
                 vpiParent: Operation
-                vpiName: in[2]
-                vpiFullName: testbench.in[2]
+                vpiDecompile: in[2]
+                vpiName: in
+                vpiFullName: testbench.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:29:35 end:29:37:
-                  vpiParent: BitSelect name:in[2]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: testbench.in
                   vpiActual: Variable name:in
                 vpiIndex Constant start:29:38 end:29:39:
-                  vpiParent: BitSelect name:in[2]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: testbench.in[2]
+                    vpiDecompile: int
+                    vpiFullName: testbench.in
                     vpiActual: IntTypespec
         ContAssign start:30:15 end:30:49:
           vpiParent: Module name:testbench
@@ -2385,35 +2558,41 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:patt_carry_out start:30:15 end:30:29:
             vpiParent: ContAssign
+            vpiDecompile: patt_carry_out
             vpiName: patt_carry_out
             vpiFullName: testbench.patt_carry_out
             vpiActual: Net name:patt_carry_out
           vpiRhs Operation start:30:33 end:30:49:
             vpiParent: ContAssign
+            vpiDecompile: in[0] + patt_out
             vpiOpType: add (24)
             vpiOperand (2 items):
-              BitSelect name:in[0] start:30:33 end:30:38:
+              BitSelect name:in start:30:33 end:30:38:
                 vpiParent: Operation
-                vpiName: in[0]
-                vpiFullName: testbench.in[0]
+                vpiDecompile: in[0]
+                vpiName: in
+                vpiFullName: testbench.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:30:33 end:30:35:
-                  vpiParent: BitSelect name:in[0]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: testbench.in
                   vpiActual: Variable name:in
                 vpiIndex Constant start:30:36 end:30:37:
-                  vpiParent: BitSelect name:in[0]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: testbench.in[0]
+                    vpiDecompile: int
+                    vpiFullName: testbench.in
                     vpiActual: IntTypespec
               RefObj name:patt_out start:30:41 end:30:49:
                 vpiParent: Operation
+                vpiDecompile: patt_out
                 vpiName: patt_out
                 vpiFullName: testbench.patt_out
                 vpiActual: Net name:patt_out
@@ -2425,6 +2604,7 @@ Design name:unnamed:
           vpiName: uut
           vpiTypespec RefTypespec name:top start:21:5 end:21:8:
             vpiParent: RefInstance name:uut
+            vpiDecompile: top
             vpiName: top
             vpiFullName: testbench.uut.top
             vpiActual: ModuleTypespec name:top
@@ -2434,95 +2614,109 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:x start:22:3 end:22:4:
                 vpiParent: NamedArgument
+                vpiDecompile: x
                 vpiName: x
                 vpiFullName: testbench.uut.x
                 vpiActual: Port name:x
-              vpiHighConn BitSelect name:in[0] start:22:5 end:22:10:
+              vpiHighConn BitSelect name:in start:22:5 end:22:10:
                 vpiParent: NamedArgument
-                vpiName: in[0]
-                vpiFullName: testbench.uut.in[0]
+                vpiDecompile: in[0]
+                vpiName: in
+                vpiFullName: testbench.uut.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:22:5 end:22:7:
-                  vpiParent: BitSelect name:in[0]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: testbench.uut.in
                   vpiActual: Variable name:in
                 vpiIndex Constant start:22:8 end:22:9:
-                  vpiParent: BitSelect name:in[0]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: testbench.uut.in[0]
+                    vpiDecompile: int
+                    vpiFullName: testbench.uut.in
                     vpiActual: IntTypespec
             NamedArgument start:23:2 end:23:11:
               vpiParent: RefInstance name:uut
               vpiConnByName: true
               vpiLowConn RefObj name:y start:23:3 end:23:4:
                 vpiParent: NamedArgument
+                vpiDecompile: y
                 vpiName: y
                 vpiFullName: testbench.uut.y
                 vpiActual: Port name:y
-              vpiHighConn BitSelect name:in[1] start:23:5 end:23:10:
+              vpiHighConn BitSelect name:in start:23:5 end:23:10:
                 vpiParent: NamedArgument
-                vpiName: in[1]
-                vpiFullName: testbench.uut.in[1]
+                vpiDecompile: in[1]
+                vpiName: in
+                vpiFullName: testbench.uut.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:23:5 end:23:7:
-                  vpiParent: BitSelect name:in[1]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: testbench.uut.in
                   vpiActual: Variable name:in
                 vpiIndex Constant start:23:8 end:23:9:
-                  vpiParent: BitSelect name:in[1]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: testbench.uut.in[1]
+                    vpiDecompile: int
+                    vpiFullName: testbench.uut.in
                     vpiActual: IntTypespec
             NamedArgument start:24:2 end:24:13:
               vpiParent: RefInstance name:uut
               vpiConnByName: true
               vpiLowConn RefObj name:cin start:24:3 end:24:6:
                 vpiParent: NamedArgument
+                vpiDecompile: cin
                 vpiName: cin
                 vpiFullName: testbench.uut.cin
                 vpiActual: Port name:cin
-              vpiHighConn BitSelect name:in[2] start:24:7 end:24:12:
+              vpiHighConn BitSelect name:in start:24:7 end:24:12:
                 vpiParent: NamedArgument
-                vpiName: in[2]
-                vpiFullName: testbench.uut.in[2]
+                vpiDecompile: in[2]
+                vpiName: in
+                vpiFullName: testbench.uut.in
                 vpiConstantSelect: true
                 vpiPrefix RefObj name:in start:24:7 end:24:9:
-                  vpiParent: BitSelect name:in[2]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: in
                   vpiName: in
                   vpiFullName: testbench.uut.in
                   vpiActual: Variable name:in
                 vpiIndex Constant start:24:10 end:24:11:
-                  vpiParent: BitSelect name:in[2]
+                  vpiParent: BitSelect name:in
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
-                    vpiFullName: testbench.uut.in[2]
+                    vpiDecompile: int
+                    vpiFullName: testbench.uut.in
                     vpiActual: IntTypespec
             NamedArgument start:25:2 end:25:9:
               vpiParent: RefInstance name:uut
               vpiConnByName: true
               vpiLowConn RefObj name:A start:25:3 end:25:4:
                 vpiParent: NamedArgument
+                vpiDecompile: A
                 vpiName: A
                 vpiFullName: testbench.uut.A
                 vpiActual: Port name:A
               vpiHighConn RefObj name:out start:25:5 end:25:8:
                 vpiParent: NamedArgument
+                vpiDecompile: out
                 vpiName: out
                 vpiFullName: testbench.uut.out
                 vpiActual: Net name:out
@@ -2531,11 +2725,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:cout start:26:3 end:26:7:
                 vpiParent: NamedArgument
+                vpiDecompile: cout
                 vpiName: cout
                 vpiFullName: testbench.uut.cout
                 vpiActual: Port name:cout
               vpiHighConn RefObj name:carryout start:26:8 end:26:16:
                 vpiParent: NamedArgument
+                vpiDecompile: carryout
                 vpiName: carryout
                 vpiFullName: testbench.uut.carryout
                 vpiActual: Net name:carryout
@@ -2544,6 +2740,7 @@ Design name:unnamed:
           vpiName: out_test
           vpiTypespec RefTypespec name:assert_comb start:32:2 end:32:13:
             vpiParent: RefInstance name:out_test
+            vpiDecompile: assert_comb
             vpiName: assert_comb
             vpiFullName: testbench.out_test.assert_comb
             vpiActual: ModuleTypespec name:assert_comb
@@ -2553,11 +2750,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:A start:32:24 end:32:25:
                 vpiParent: NamedArgument
+                vpiDecompile: A
                 vpiName: A
                 vpiFullName: testbench.out_test.A
                 vpiActual: Port name:A
               vpiHighConn RefObj name:patt_out start:32:26 end:32:34:
                 vpiParent: NamedArgument
+                vpiDecompile: patt_out
                 vpiName: patt_out
                 vpiFullName: testbench.out_test.patt_out
                 vpiActual: Net name:patt_out
@@ -2566,11 +2765,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:B start:32:38 end:32:39:
                 vpiParent: NamedArgument
+                vpiDecompile: B
                 vpiName: B
                 vpiFullName: testbench.out_test.B
                 vpiActual: Port name:B
               vpiHighConn RefObj name:out start:32:40 end:32:43:
                 vpiParent: NamedArgument
+                vpiDecompile: out
                 vpiName: out
                 vpiFullName: testbench.out_test.out
                 vpiActual: Net name:out
@@ -2579,6 +2780,7 @@ Design name:unnamed:
           vpiName: carry_test
           vpiTypespec RefTypespec name:assert_comb start:33:2 end:33:13:
             vpiParent: RefInstance name:carry_test
+            vpiDecompile: assert_comb
             vpiName: assert_comb
             vpiFullName: testbench.carry_test.assert_comb
             vpiActual: ModuleTypespec name:assert_comb
@@ -2588,11 +2790,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:A start:33:26 end:33:27:
                 vpiParent: NamedArgument
+                vpiDecompile: A
                 vpiName: A
                 vpiFullName: testbench.carry_test.A
                 vpiActual: Port name:A
               vpiHighConn RefObj name:patt_carry_out start:33:28 end:33:42:
                 vpiParent: NamedArgument
+                vpiDecompile: patt_carry_out
                 vpiName: patt_carry_out
                 vpiFullName: testbench.carry_test.patt_carry_out
                 vpiActual: Net name:patt_carry_out
@@ -2601,11 +2805,13 @@ Design name:unnamed:
               vpiConnByName: true
               vpiLowConn RefObj name:B start:33:46 end:33:47:
                 vpiParent: NamedArgument
+                vpiDecompile: B
                 vpiName: B
                 vpiFullName: testbench.carry_test.B
                 vpiActual: Port name:B
               vpiHighConn RefObj name:carryout start:33:48 end:33:56:
                 vpiParent: NamedArgument
+                vpiDecompile: carryout
                 vpiName: carryout
                 vpiFullName: testbench.carry_test.carryout
                 vpiActual: Net name:carryout

@@ -327,6 +327,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -346,22 +347,25 @@ Design name:unnamed:
             vpiStmt (2 items):
               SysTaskCall name:$write start:16:7 end:16:39:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:16:7 end:16:13:
                 vpiArgument (1 items):
                   NamedArgument start:16:14 end:16:38:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:16:14 end:16:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:17:7 end:17:14:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:17:7 end:17:14:
                 vpiIsProperty: true
       vpiSysTaskCall (2 items):
@@ -373,6 +377,7 @@ Design name:unnamed:
           vpiName: u_test_inst
           vpiTypespec RefTypespec name:Test start:8:4 end:8:8:
             vpiParent: RefInstance name:u_test_inst
+            vpiDecompile: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
             vpiName: Test
             vpiFullName: t.u_test_inst.Test
             vpiActual: ModuleTypespec name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
@@ -383,58 +388,69 @@ Design name:unnamed:
       vpiParameter (3 items):
         Parameter name:BIT_WIDTH start:24:14 end:24:23:
           vpiParent: Module name:Test
+          vpiDecompile: BIT_WIDTH
           vpiName: BIT_WIDTH
           vpiFullName: Test.BIT_WIDTH
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BIT_WIDTH
+            vpiDecompile: logic
             vpiFullName: Test.BIT_WIDTH
             vpiActual: LogicTypespec
           vpiExpr Constant start:24:28 end:24:30:
             vpiParent: Parameter name:BIT_WIDTH
-            vpiConstType: string (6)
             vpiDecompile: "\"\""
+            vpiConstType: string (6)
             vpiValue: ""
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: string
               vpiFullName: Test.BIT_WIDTH
               vpiActual: StringTypespec
         Parameter name:BYTE_WIDTH start:25:14 end:25:24:
           vpiParent: Module name:Test
+          vpiDecompile: BYTE_WIDTH
           vpiName: BYTE_WIDTH
           vpiFullName: Test.BYTE_WIDTH
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BYTE_WIDTH
+            vpiDecompile: logic
             vpiFullName: Test.BYTE_WIDTH
             vpiActual: LogicTypespec
           vpiExpr Constant start:25:28 end:25:30:
             vpiParent: Parameter name:BYTE_WIDTH
-            vpiConstType: string (6)
             vpiDecompile: "\"\""
+            vpiConstType: string (6)
             vpiValue: ""
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: string
               vpiFullName: Test.BYTE_WIDTH
               vpiActual: StringTypespec
         Parameter name:BYTES start:27:15 end:27:20:
           vpiParent: Module name:Test
+          vpiDecompile: BYTES
           vpiName: BYTES
           vpiFullName: Test.BYTES
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BYTES
+            vpiDecompile: logic
             vpiFullName: Test.BYTES
             vpiActual: LogicTypespec
           vpiExpr Operation start:27:23 end:27:45:
             vpiParent: Parameter name:BYTES
+            vpiDecompile: BIT_WIDTH / BYTE_WIDTH
             vpiOpType: divide (12)
             vpiOperand (2 items):
               RefObj name:BIT_WIDTH start:27:23 end:27:32:
                 vpiParent: Operation
+                vpiDecompile: BIT_WIDTH
                 vpiName: BIT_WIDTH
                 vpiFullName: Test.BYTES.BIT_WIDTH
                 vpiActual: Parameter name:BIT_WIDTH
               RefObj name:BYTE_WIDTH start:27:35 end:27:45:
                 vpiParent: Operation
+                vpiDecompile: BYTE_WIDTH
                 vpiName: BYTE_WIDTH
                 vpiFullName: Test.BYTES.BYTE_WIDTH
                 vpiActual: Parameter name:BYTE_WIDTH
@@ -449,31 +465,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:29:10 end:29:19:
                 vpiParent: Range
+                vpiDecompile: BYTES - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:BYTES start:29:10 end:29:15:
                     vpiParent: Operation
+                    vpiDecompile: BYTES
                     vpiName: BYTES
                     vpiFullName: Test.BYTES
                     vpiActual: Parameter name:BYTES
                   Constant start:29:18 end:29:19:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Test
                       vpiActual: IntTypespec
               vpiRightRange Constant start:29:20 end:29:21:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Test
                   vpiActual: IntTypespec
           vpiVector: true
@@ -484,31 +504,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:30:10 end:30:19:
                 vpiParent: Range
+                vpiDecompile: BYTES - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:BYTES start:30:10 end:30:15:
                     vpiParent: Operation
+                    vpiDecompile: BYTES
                     vpiName: BYTES
                     vpiFullName: Test.BYTES
                     vpiActual: Parameter name:BYTES
                   Constant start:30:18 end:30:19:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Test
                       vpiActual: IntTypespec
               vpiRightRange Constant start:30:20 end:30:21:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Test
                   vpiActual: IntTypespec
           vpiVector: true
@@ -522,6 +546,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:22:8 end:22:12:
         vpiParent: Module name:Test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Test.work
         vpiActual: Library name:work
@@ -529,22 +554,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:i start:29:23 end:29:24:
           vpiParent: Module name:Test
+          vpiDecompile: i
           vpiName: i
           vpiFullName: Test.i
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:29:9 end:29:22:
             vpiParent: Net name:i
+            vpiDecompile: logic [BYTES - 1:0]
             vpiFullName: Test.i
             vpiActual: LogicTypespec
         Net name:o start:30:23 end:30:24:
           vpiParent: Module name:Test
+          vpiDecompile: o
           vpiName: o
           vpiFullName: Test.o
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:30:9 end:30:22:
             vpiParent: Net name:o
+            vpiDecompile: logic [BYTES - 1:0]
             vpiFullName: Test.o
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -566,17 +595,19 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:g start:34:12 end:34:13:
                     vpiParent: Assignment
+                    vpiDecompile: g
                     vpiName: g
                     vpiFullName: Test.g
                     vpiActual: GenVar name:g
                   vpiRhs Constant start:34:16 end:34:17:
                     vpiParent: Assignment
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Test
                       vpiActual: IntTypespec
               vpiForIncStmt (1 items):
@@ -586,39 +617,46 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:g start:34:30 end:34:31:
                     vpiParent: Assignment
+                    vpiDecompile: g
                     vpiName: g
                     vpiFullName: Test.g
                     vpiActual: GenVar name:g
                   vpiRhs Operation start:34:34 end:34:39:
                     vpiParent: Assignment
+                    vpiDecompile: g + 1
                     vpiOpType: add (24)
                     vpiOperand (2 items):
                       RefObj name:g start:34:34 end:34:35:
                         vpiParent: Operation
+                        vpiDecompile: g
                         vpiName: g
                         vpiFullName: Test.g
                         vpiActual: GenVar name:g
                       Constant start:34:38 end:34:39:
                         vpiParent: Operation
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: Test
                           vpiActual: IntTypespec
               vpiCondition Operation start:34:19 end:34:28:
                 vpiParent: GenFor
+                vpiDecompile: g < BYTES
                 vpiOpType: less than (20)
                 vpiOperand (2 items):
                   RefObj name:g start:34:19 end:34:20:
                     vpiParent: Operation
+                    vpiDecompile: g
                     vpiName: g
                     vpiFullName: Test.g
                     vpiActual: GenVar name:g
                   RefObj name:BYTES start:34:23 end:34:28:
                     vpiParent: Operation
+                    vpiDecompile: BYTES
                     vpiName: BYTES
                     vpiFullName: Test.BYTES
                     vpiActual: Parameter name:BYTES
@@ -634,53 +672,62 @@ Design name:unnamed:
                     vpiParent: GenBlock name:gen
                     vpiStrength0: strong (64)
                     vpiStrength1: strong (64)
-                    vpiLhs BitSelect name:o[g] start:35:19 end:35:23:
+                    vpiLhs BitSelect name:o start:35:19 end:35:23:
                       vpiParent: ContAssign
-                      vpiName: o[g]
-                      vpiFullName: Test.gen.o[g]
+                      vpiDecompile: o[g]
+                      vpiName: o
+                      vpiFullName: Test.gen.o
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:o start:35:19 end:35:20:
-                        vpiParent: BitSelect name:o[g]
+                        vpiParent: BitSelect name:o
+                        vpiDecompile: o
                         vpiName: o
                         vpiFullName: Test.gen.o
                         vpiActual: Net name:o
                       vpiIndex RefObj name:g start:35:21 end:35:22:
-                        vpiParent: BitSelect name:o[g]
+                        vpiParent: BitSelect name:o
+                        vpiDecompile: g
                         vpiName: g
                         vpiFullName: Test.gen.g
                         vpiActual: GenVar name:g
                     vpiRhs Operation start:35:27 end:35:40:
                       vpiParent: ContAssign
+                      vpiDecompile: "i[g] !== 1'b0"
                       vpiOpType: case neq (17)
                       vpiOperand (2 items):
-                        BitSelect name:i[g] start:35:27 end:35:31:
+                        BitSelect name:i start:35:27 end:35:31:
                           vpiParent: Operation
-                          vpiName: i[g]
-                          vpiFullName: Test.gen.i[g]
+                          vpiDecompile: i[g]
+                          vpiName: i
+                          vpiFullName: Test.gen.i
                           vpiConstantSelect: true
                           vpiPrefix RefObj name:i start:35:27 end:35:28:
-                            vpiParent: BitSelect name:i[g]
+                            vpiParent: BitSelect name:i
+                            vpiDecompile: i
                             vpiName: i
                             vpiFullName: Test.gen.i
                             vpiActual: Net name:i
                           vpiIndex RefObj name:g start:35:29 end:35:30:
-                            vpiParent: BitSelect name:i[g]
+                            vpiParent: BitSelect name:i
+                            vpiDecompile: g
                             vpiName: g
                             vpiFullName: Test.gen.g
                             vpiActual: GenVar name:g
                         Constant start:35:36 end:35:40:
                           vpiParent: Operation
+                          vpiDecompile: "1'b0"
                           vpiConstType: binary (3)
                           vpiSize: 1
-                          vpiDecompile: "1'b0"
                           vpiValue: "0"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: logic
                             vpiFullName: Test.gen
                             vpiActual: LogicTypespec
       vpiGenVar (1 items):
         GenVar name:g start:32:11 end:32:12:
           vpiParent: Module name:Test
+          vpiDecompile: g
           vpiName: g
           vpiFullName: Test.g
     Module name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)) file:$Source01/t_gen_div0.v start:22:1 end:38:10:
@@ -690,60 +737,71 @@ Design name:unnamed:
       vpiParameter (3 items):
         Parameter name:BIT_WIDTH start:24:14 end:24:23:
           vpiParent: Module name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
+          vpiDecompile: BIT_WIDTH
           vpiName: BIT_WIDTH
           vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BIT_WIDTH
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BIT_WIDTH
+            vpiDecompile: logic
             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BIT_WIDTH
             vpiActual: LogicTypespec
           vpiExpr Constant start:9:25 end:9:27:
             vpiParent: Parameter name:BIT_WIDTH
+            vpiDecompile: "72"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "72"
             vpiValue: 72
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BIT_WIDTH
               vpiActual: IntTypespec
         Parameter name:BYTE_WIDTH start:25:14 end:25:24:
           vpiParent: Module name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
+          vpiDecompile: BYTE_WIDTH
           vpiName: BYTE_WIDTH
           vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTE_WIDTH
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BYTE_WIDTH
+            vpiDecompile: logic
             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTE_WIDTH
             vpiActual: LogicTypespec
           vpiExpr Constant start:10:25 end:10:26:
             vpiParent: Parameter name:BYTE_WIDTH
+            vpiDecompile: "9"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "9"
             vpiValue: 9
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTE_WIDTH
               vpiActual: IntTypespec
         Parameter name:BYTES start:27:15 end:27:20:
           vpiParent: Module name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
+          vpiDecompile: BYTES
           vpiName: BYTES
           vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTES
           vpiLocalParam: true
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BYTES
+            vpiDecompile: logic
             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTES
             vpiActual: LogicTypespec
           vpiExpr Operation start:27:23 end:27:45:
             vpiParent: Parameter name:BYTES
+            vpiDecompile: BIT_WIDTH / BYTE_WIDTH
             vpiOpType: divide (12)
             vpiOperand (2 items):
               RefObj name:BIT_WIDTH start:27:23 end:27:32:
                 vpiParent: Operation
+                vpiDecompile: BIT_WIDTH
                 vpiName: BIT_WIDTH
                 vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTES.BIT_WIDTH
                 vpiActual: Parameter name:BIT_WIDTH
               RefObj name:BYTE_WIDTH start:27:35 end:27:45:
                 vpiParent: Operation
+                vpiDecompile: BYTE_WIDTH
                 vpiName: BYTE_WIDTH
                 vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTES.BYTE_WIDTH
                 vpiActual: Parameter name:BYTE_WIDTH
@@ -758,31 +816,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:29:10 end:29:19:
                 vpiParent: Range
+                vpiDecompile: BYTES - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:BYTES start:29:10 end:29:15:
                     vpiParent: Operation
+                    vpiDecompile: BYTES
                     vpiName: BYTES
                     vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTES
                     vpiActual: Parameter name:BYTES
                   Constant start:29:18 end:29:19:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:29:20 end:29:21:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -793,31 +855,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:30:10 end:30:19:
                 vpiParent: Range
+                vpiDecompile: BYTES - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:BYTES start:30:10 end:30:15:
                     vpiParent: Operation
+                    vpiDecompile: BYTES
                     vpiName: BYTES
                     vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTES
                     vpiActual: Parameter name:BYTES
                   Constant start:30:18 end:30:19:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:30:20 end:30:21:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -831,6 +897,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:22:8 end:22:12:
         vpiParent: Module name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).work
         vpiActual: Library name:work
@@ -838,22 +905,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:i start:29:23 end:29:24:
           vpiParent: Module name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
+          vpiDecompile: i
           vpiName: i
           vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).i
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:29:9 end:29:22:
             vpiParent: Net name:i
+            vpiDecompile: logic [BYTES - 1:0]
             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).i
             vpiActual: LogicTypespec
         Net name:o start:30:23 end:30:24:
           vpiParent: Module name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
+          vpiDecompile: o
           vpiName: o
           vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).o
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:30:9 end:30:22:
             vpiParent: Net name:o
+            vpiDecompile: logic [BYTES - 1:0]
             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).o
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -875,17 +946,19 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:g start:34:12 end:34:13:
                     vpiParent: Assignment
+                    vpiDecompile: g
                     vpiName: g
                     vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).g
                     vpiActual: GenVar name:g
                   vpiRhs Constant start:34:16 end:34:17:
                     vpiParent: Assignment
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
                       vpiActual: IntTypespec
               vpiForIncStmt (1 items):
@@ -895,39 +968,46 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:g start:34:30 end:34:31:
                     vpiParent: Assignment
+                    vpiDecompile: g
                     vpiName: g
                     vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).g
                     vpiActual: GenVar name:g
                   vpiRhs Operation start:34:34 end:34:39:
                     vpiParent: Assignment
+                    vpiDecompile: g + 1
                     vpiOpType: add (24)
                     vpiOperand (2 items):
                       RefObj name:g start:34:34 end:34:35:
                         vpiParent: Operation
+                        vpiDecompile: g
                         vpiName: g
                         vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).g
                         vpiActual: GenVar name:g
                       Constant start:34:38 end:34:39:
                         vpiParent: Operation
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
                           vpiActual: IntTypespec
               vpiCondition Operation start:34:19 end:34:28:
                 vpiParent: GenFor
+                vpiDecompile: g < BYTES
                 vpiOpType: less than (20)
                 vpiOperand (2 items):
                   RefObj name:g start:34:19 end:34:20:
                     vpiParent: Operation
+                    vpiDecompile: g
                     vpiName: g
                     vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).g
                     vpiActual: GenVar name:g
                   RefObj name:BYTES start:34:23 end:34:28:
                     vpiParent: Operation
+                    vpiDecompile: BYTES
                     vpiName: BYTES
                     vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTES
                     vpiActual: Parameter name:BYTES
@@ -943,53 +1023,62 @@ Design name:unnamed:
                     vpiParent: GenBlock name:gen
                     vpiStrength0: strong (64)
                     vpiStrength1: strong (64)
-                    vpiLhs BitSelect name:o[g] start:35:19 end:35:23:
+                    vpiLhs BitSelect name:o start:35:19 end:35:23:
                       vpiParent: ContAssign
-                      vpiName: o[g]
-                      vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).gen.o[g]
+                      vpiDecompile: o[g]
+                      vpiName: o
+                      vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).gen.o
                       vpiConstantSelect: true
                       vpiPrefix RefObj name:o start:35:19 end:35:20:
-                        vpiParent: BitSelect name:o[g]
+                        vpiParent: BitSelect name:o
+                        vpiDecompile: o
                         vpiName: o
                         vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).gen.o
                         vpiActual: Net name:o
                       vpiIndex RefObj name:g start:35:21 end:35:22:
-                        vpiParent: BitSelect name:o[g]
+                        vpiParent: BitSelect name:o
+                        vpiDecompile: g
                         vpiName: g
                         vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).gen.g
                         vpiActual: GenVar name:g
                     vpiRhs Operation start:35:27 end:35:40:
                       vpiParent: ContAssign
+                      vpiDecompile: "i[g] !== 1'b0"
                       vpiOpType: case neq (17)
                       vpiOperand (2 items):
-                        BitSelect name:i[g] start:35:27 end:35:31:
+                        BitSelect name:i start:35:27 end:35:31:
                           vpiParent: Operation
-                          vpiName: i[g]
-                          vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).gen.i[g]
+                          vpiDecompile: i[g]
+                          vpiName: i
+                          vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).gen.i
                           vpiConstantSelect: true
                           vpiPrefix RefObj name:i start:35:27 end:35:28:
-                            vpiParent: BitSelect name:i[g]
+                            vpiParent: BitSelect name:i
+                            vpiDecompile: i
                             vpiName: i
                             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).gen.i
                             vpiActual: Net name:i
                           vpiIndex RefObj name:g start:35:29 end:35:30:
-                            vpiParent: BitSelect name:i[g]
+                            vpiParent: BitSelect name:i
+                            vpiDecompile: g
                             vpiName: g
                             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).gen.g
                             vpiActual: GenVar name:g
                         Constant start:35:36 end:35:40:
                           vpiParent: Operation
+                          vpiDecompile: "1'b0"
                           vpiConstType: binary (3)
                           vpiSize: 1
-                          vpiDecompile: "1'b0"
                           vpiValue: "0"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: logic
                             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).gen
                             vpiActual: LogicTypespec
       vpiGenVar (1 items):
         GenVar name:g start:32:11 end:32:12:
           vpiParent: Module name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
+          vpiDecompile: g
           vpiName: g
           vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).g
       vpiIsSpecialization: true
@@ -1020,17 +1109,19 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:BIT_WIDTH start:9:12 end:9:21:
             vpiParent: ParamAssign
+            vpiDecompile: BIT_WIDTH
             vpiName: BIT_WIDTH
             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BIT_WIDTH
             vpiActual: Parameter name:BIT_WIDTH
           vpiRhs Constant start:9:25 end:9:27:
             vpiParent: ParamAssign
+            vpiDecompile: "72"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "72"
             vpiValue: 72
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
               vpiActual: IntTypespec
         ParamAssign start:10:11 end:10:27:
@@ -1038,17 +1129,19 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:BYTE_WIDTH start:10:12 end:10:22:
             vpiParent: ParamAssign
+            vpiDecompile: BYTE_WIDTH
             vpiName: BYTE_WIDTH
             vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9)).BYTE_WIDTH
             vpiActual: Parameter name:BYTE_WIDTH
           vpiRhs Constant start:10:25 end:10:26:
             vpiParent: ParamAssign
+            vpiDecompile: "9"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "9"
             vpiValue: 9
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))
               vpiActual: IntTypespec
       vpiModule: Module name:Test #(.BIT_WIDTH(72), .BYTE_WIDTH(9))

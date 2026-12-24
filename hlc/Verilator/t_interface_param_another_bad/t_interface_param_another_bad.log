@@ -160,27 +160,31 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:dummy start:16:10 end:16:15:
           vpiParent: Interface name:simple_bus #(.PARAMETER(0))
+          vpiDecompile: dummy
           vpiName: dummy
           vpiFullName: simple_bus #(.PARAMETER(0)).dummy
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:16:4 end:16:9:
             vpiParent: Variable name:dummy
+            vpiDecompile: logic
             vpiFullName: simple_bus #(.PARAMETER(0)).dummy
             vpiActual: LogicTypespec
       vpiParameter (1 items):
         Parameter name:PARAMETER start:15:24 end:15:33:
           vpiParent: Interface name:simple_bus #(.PARAMETER(0))
+          vpiDecompile: PARAMETER
           vpiName: PARAMETER
           vpiFullName: simple_bus #(.PARAMETER(0)).PARAMETER
           vpiExpr Constant start:15:36 end:15:37:
             vpiParent: Parameter name:PARAMETER
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: simple_bus #(.PARAMETER(0)).PARAMETER
               vpiActual: IntTypespec
       vpiTypespec (1 items):
@@ -196,6 +200,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:15:11 end:15:21:
         vpiParent: Interface name:simple_bus #(.PARAMETER(0))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: simple_bus #(.PARAMETER(0)).work
         vpiActual: Library name:work
@@ -218,6 +223,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -237,22 +243,25 @@ Design name:unnamed:
             vpiStmt (2 items):
               SysTaskCall name:$write start:10:7 end:10:39:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:10:7 end:10:13:
                 vpiArgument (1 items):
                   NamedArgument start:10:14 end:10:38:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:10:14 end:10:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:11:7 end:11:14:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:11:7 end:11:14:
                 vpiIsProperty: true
       vpiSysTaskCall (3 items):
@@ -265,6 +274,7 @@ Design name:unnamed:
           vpiName: sb_intf
           vpiTypespec RefTypespec name:simple_bus start:7:4 end:7:14:
             vpiParent: RefInstance name:sb_intf
+            vpiDecompile: simple_bus
             vpiName: simple_bus
             vpiFullName: t.sb_intf.simple_bus
             vpiActual: InterfaceTypespec name:simple_bus
@@ -273,6 +283,7 @@ Design name:unnamed:
           vpiName: simple
           vpiTypespec RefTypespec name:simple_bus #(.PARAMETER($bits(sb_intf.dummy))) start:8:4 end:8:14:
             vpiParent: RefInstance name:simple
+            vpiDecompile: simple_bus #(.PARAMETER($bits(sb_intf.dummy)))
             vpiName: simple_bus #(.PARAMETER($bits(sb_intf.dummy)))
             vpiFullName: t.simple.simple_bus #(.PARAMETER($bits(sb_intf.dummy)))
             vpiActual: InterfaceTypespec name:simple_bus #(.PARAMETER($bits(sb_intf.dummy)))
@@ -302,27 +313,32 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:PARAMETER start:8:18 end:8:27:
             vpiParent: ParamAssign
+            vpiDecompile: PARAMETER
             vpiName: PARAMETER
             vpiFullName: simple_bus #(.PARAMETER($bits(sb_intf.dummy))).PARAMETER
             vpiActual: Parameter name:PARAMETER
           vpiRhs SysFuncCall name:$bits start:8:28 end:8:48:
             vpiParent: ParamAssign
+            vpiDecompile: "$bits(sb_intf.dummy)"
             vpiName Identifier name:$bits start:8:28 end:8:33:
             vpiArgument (1 items):
               NamedArgument start:8:34 end:8:47:
                 vpiParent: SysFuncCall name:$bits
-                vpiHighConn RefObj name:sb_intf.dummy start:8:34 end:8:47:
+                vpiHighConn RefObj name:dummy start:8:34 end:8:47:
                   vpiParent: NamedArgument
-                  vpiName: sb_intf.dummy
-                  vpiFullName: simple_bus #(.PARAMETER($bits(sb_intf.dummy))).sb_intf.dummy
+                  vpiDecompile: sb_intf.dummy
+                  vpiName: dummy
+                  vpiFullName: simple_bus #(.PARAMETER($bits(sb_intf.dummy))).dummy
                   vpiPathElem (2 items):
                     RefObj name:sb_intf start:8:34 end:8:41:
-                      vpiParent: RefObj name:sb_intf.dummy
+                      vpiParent: RefObj name:dummy
+                      vpiDecompile: sb_intf
                       vpiName: sb_intf
                       vpiFullName: simple_bus #(.PARAMETER($bits(sb_intf.dummy))).sb_intf
                       vpiActual: RefInstance name:sb_intf
                     RefObj name:dummy start:8:42 end:8:47:
-                      vpiParent: RefObj name:sb_intf.dummy
+                      vpiParent: RefObj name:dummy
+                      vpiDecompile: dummy
                       vpiName: dummy
                       vpiFullName: simple_bus #(.PARAMETER($bits(sb_intf.dummy))).dummy
                       vpiActual: Variable name:dummy

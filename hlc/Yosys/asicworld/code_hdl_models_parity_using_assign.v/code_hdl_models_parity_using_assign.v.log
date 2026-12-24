@@ -220,22 +220,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:12:8 end:12:9:
                 vpiParent: Range
+                vpiDecompile: "7"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "7"
                 vpiValue: 7
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: parity_using_assign
                   vpiActual: IntTypespec
               vpiRightRange Constant start:12:10 end:12:11:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: parity_using_assign
                   vpiActual: IntTypespec
           vpiVector: true
@@ -252,6 +254,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:7:8 end:7:27:
         vpiParent: Module name:parity_using_assign
+        vpiDecompile: work
         vpiName: work
         vpiFullName: parity_using_assign.work
         vpiActual: Library name:work
@@ -259,22 +262,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:parity_out start:11:9 end:11:19:
           vpiParent: Module name:parity_using_assign
+          vpiDecompile: parity_out
           vpiName: parity_out
           vpiFullName: parity_using_assign.parity_out
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:parity_out
+            vpiDecompile: logic
             vpiFullName: parity_using_assign.parity_out
             vpiActual: LogicTypespec
         Net name:data_in start:12:13 end:12:20:
           vpiParent: Module name:parity_using_assign
+          vpiDecompile: data_in
           vpiName: data_in
           vpiFullName: parity_using_assign.data_in
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:12:7 end:12:12:
             vpiParent: Net name:data_in
+            vpiDecompile: logic [7:0]
             vpiFullName: parity_using_assign.data_in
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -286,11 +293,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:data_in start:12:13 end:12:20:
             vpiParent: Port name:data_in
+            vpiDecompile: data_in
             vpiName: data_in
             vpiFullName: parity_using_assign.data_in.data_in
             vpiActual: Net name:data_in
           vpiTypespec RefTypespec start:12:7 end:12:12:
             vpiParent: Port name:data_in
+            vpiDecompile: logic [7:0]
             vpiFullName: parity_using_assign.data_in
             vpiActual: LogicTypespec
         Port name:parity_out start:9:1 end:9:11:
@@ -301,6 +310,7 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:parity_out start:11:9 end:11:19:
             vpiParent: Port name:parity_out
+            vpiDecompile: parity_out
             vpiName: parity_out
             vpiFullName: parity_using_assign.parity_out.parity_out
             vpiActual: Net name:parity_out
@@ -311,196 +321,228 @@ Design name:unnamed:
           vpiStrength1: strong (64)
           vpiLhs RefObj name:parity_out start:16:8 end:16:18:
             vpiParent: ContAssign
+            vpiDecompile: parity_out
             vpiName: parity_out
             vpiFullName: parity_using_assign.parity_out
             vpiActual: Net name:parity_out
           vpiRhs Operation start:16:22 end:19:47:
             vpiParent: ContAssign
+            vpiDecompile: data_in[0] ^ data_in[1] ^ (data_in[2] ^ data_in[3]) ^ (data_in[4] ^ data_in[5]) ^ (data_in[6] ^ data_in[7])
             vpiOpType: bitwise xor (30)
             vpiOperand (2 items):
               Operation start:16:22 end:18:47:
                 vpiParent: Operation
+                vpiDecompile: data_in[0] ^ data_in[1] ^ (data_in[2] ^ data_in[3]) ^ (data_in[4] ^ data_in[5])
                 vpiOpType: bitwise xor (30)
                 vpiOperand (2 items):
                   Operation start:16:22 end:17:47:
                     vpiParent: Operation
+                    vpiDecompile: data_in[0] ^ data_in[1] ^ (data_in[2] ^ data_in[3])
                     vpiOpType: bitwise xor (30)
                     vpiOperand (2 items):
                       Operation start:16:23 end:16:46:
                         vpiParent: Operation
+                        vpiDecompile: data_in[0] ^ data_in[1]
                         vpiOpType: bitwise xor (30)
                         vpiOperand (2 items):
-                          BitSelect name:data_in[0] start:16:23 end:16:33:
+                          BitSelect name:data_in start:16:23 end:16:33:
                             vpiParent: Operation
-                            vpiName: data_in[0]
-                            vpiFullName: parity_using_assign.data_in[0]
+                            vpiDecompile: data_in[0]
+                            vpiName: data_in
+                            vpiFullName: parity_using_assign.data_in
                             vpiConstantSelect: true
                             vpiPrefix RefObj name:data_in start:16:23 end:16:30:
-                              vpiParent: BitSelect name:data_in[0]
+                              vpiParent: BitSelect name:data_in
+                              vpiDecompile: data_in
                               vpiName: data_in
                               vpiFullName: parity_using_assign.data_in
                               vpiActual: Net name:data_in
                             vpiIndex Constant start:16:31 end:16:32:
-                              vpiParent: BitSelect name:data_in[0]
+                              vpiParent: BitSelect name:data_in
+                              vpiDecompile: "0"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "0"
                               vpiValue: 0
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: parity_using_assign.data_in[0]
+                                vpiDecompile: int
+                                vpiFullName: parity_using_assign.data_in
                                 vpiActual: IntTypespec
-                          BitSelect name:data_in[1] start:16:36 end:16:46:
+                          BitSelect name:data_in start:16:36 end:16:46:
                             vpiParent: Operation
-                            vpiName: data_in[1]
-                            vpiFullName: parity_using_assign.data_in[1]
+                            vpiDecompile: data_in[1]
+                            vpiName: data_in
+                            vpiFullName: parity_using_assign.data_in
                             vpiConstantSelect: true
                             vpiPrefix RefObj name:data_in start:16:36 end:16:43:
-                              vpiParent: BitSelect name:data_in[1]
+                              vpiParent: BitSelect name:data_in
+                              vpiDecompile: data_in
                               vpiName: data_in
                               vpiFullName: parity_using_assign.data_in
                               vpiActual: Net name:data_in
                             vpiIndex Constant start:16:44 end:16:45:
-                              vpiParent: BitSelect name:data_in[1]
+                              vpiParent: BitSelect name:data_in
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: parity_using_assign.data_in[1]
+                                vpiDecompile: int
+                                vpiFullName: parity_using_assign.data_in
                                 vpiActual: IntTypespec
                       Operation start:17:23 end:17:46:
                         vpiParent: Operation
+                        vpiDecompile: data_in[2] ^ data_in[3]
                         vpiOpType: bitwise xor (30)
                         vpiOperand (2 items):
-                          BitSelect name:data_in[2] start:17:23 end:17:33:
+                          BitSelect name:data_in start:17:23 end:17:33:
                             vpiParent: Operation
-                            vpiName: data_in[2]
-                            vpiFullName: parity_using_assign.data_in[2]
+                            vpiDecompile: data_in[2]
+                            vpiName: data_in
+                            vpiFullName: parity_using_assign.data_in
                             vpiConstantSelect: true
                             vpiPrefix RefObj name:data_in start:17:23 end:17:30:
-                              vpiParent: BitSelect name:data_in[2]
+                              vpiParent: BitSelect name:data_in
+                              vpiDecompile: data_in
                               vpiName: data_in
                               vpiFullName: parity_using_assign.data_in
                               vpiActual: Net name:data_in
                             vpiIndex Constant start:17:31 end:17:32:
-                              vpiParent: BitSelect name:data_in[2]
+                              vpiParent: BitSelect name:data_in
+                              vpiDecompile: "2"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "2"
                               vpiValue: 2
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: parity_using_assign.data_in[2]
+                                vpiDecompile: int
+                                vpiFullName: parity_using_assign.data_in
                                 vpiActual: IntTypespec
-                          BitSelect name:data_in[3] start:17:36 end:17:46:
+                          BitSelect name:data_in start:17:36 end:17:46:
                             vpiParent: Operation
-                            vpiName: data_in[3]
-                            vpiFullName: parity_using_assign.data_in[3]
+                            vpiDecompile: data_in[3]
+                            vpiName: data_in
+                            vpiFullName: parity_using_assign.data_in
                             vpiConstantSelect: true
                             vpiPrefix RefObj name:data_in start:17:36 end:17:43:
-                              vpiParent: BitSelect name:data_in[3]
+                              vpiParent: BitSelect name:data_in
+                              vpiDecompile: data_in
                               vpiName: data_in
                               vpiFullName: parity_using_assign.data_in
                               vpiActual: Net name:data_in
                             vpiIndex Constant start:17:44 end:17:45:
-                              vpiParent: BitSelect name:data_in[3]
+                              vpiParent: BitSelect name:data_in
+                              vpiDecompile: "3"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "3"
                               vpiValue: 3
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
-                                vpiFullName: parity_using_assign.data_in[3]
+                                vpiDecompile: int
+                                vpiFullName: parity_using_assign.data_in
                                 vpiActual: IntTypespec
                   Operation start:18:23 end:18:46:
                     vpiParent: Operation
+                    vpiDecompile: data_in[4] ^ data_in[5]
                     vpiOpType: bitwise xor (30)
                     vpiOperand (2 items):
-                      BitSelect name:data_in[4] start:18:23 end:18:33:
+                      BitSelect name:data_in start:18:23 end:18:33:
                         vpiParent: Operation
-                        vpiName: data_in[4]
-                        vpiFullName: parity_using_assign.data_in[4]
+                        vpiDecompile: data_in[4]
+                        vpiName: data_in
+                        vpiFullName: parity_using_assign.data_in
                         vpiConstantSelect: true
                         vpiPrefix RefObj name:data_in start:18:23 end:18:30:
-                          vpiParent: BitSelect name:data_in[4]
+                          vpiParent: BitSelect name:data_in
+                          vpiDecompile: data_in
                           vpiName: data_in
                           vpiFullName: parity_using_assign.data_in
                           vpiActual: Net name:data_in
                         vpiIndex Constant start:18:31 end:18:32:
-                          vpiParent: BitSelect name:data_in[4]
+                          vpiParent: BitSelect name:data_in
+                          vpiDecompile: "4"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "4"
                           vpiValue: 4
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: parity_using_assign.data_in[4]
+                            vpiDecompile: int
+                            vpiFullName: parity_using_assign.data_in
                             vpiActual: IntTypespec
-                      BitSelect name:data_in[5] start:18:36 end:18:46:
+                      BitSelect name:data_in start:18:36 end:18:46:
                         vpiParent: Operation
-                        vpiName: data_in[5]
-                        vpiFullName: parity_using_assign.data_in[5]
+                        vpiDecompile: data_in[5]
+                        vpiName: data_in
+                        vpiFullName: parity_using_assign.data_in
                         vpiConstantSelect: true
                         vpiPrefix RefObj name:data_in start:18:36 end:18:43:
-                          vpiParent: BitSelect name:data_in[5]
+                          vpiParent: BitSelect name:data_in
+                          vpiDecompile: data_in
                           vpiName: data_in
                           vpiFullName: parity_using_assign.data_in
                           vpiActual: Net name:data_in
                         vpiIndex Constant start:18:44 end:18:45:
-                          vpiParent: BitSelect name:data_in[5]
+                          vpiParent: BitSelect name:data_in
+                          vpiDecompile: "5"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "5"
                           vpiValue: 5
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
-                            vpiFullName: parity_using_assign.data_in[5]
+                            vpiDecompile: int
+                            vpiFullName: parity_using_assign.data_in
                             vpiActual: IntTypespec
               Operation start:19:23 end:19:46:
                 vpiParent: Operation
+                vpiDecompile: data_in[6] ^ data_in[7]
                 vpiOpType: bitwise xor (30)
                 vpiOperand (2 items):
-                  BitSelect name:data_in[6] start:19:23 end:19:33:
+                  BitSelect name:data_in start:19:23 end:19:33:
                     vpiParent: Operation
-                    vpiName: data_in[6]
-                    vpiFullName: parity_using_assign.data_in[6]
+                    vpiDecompile: data_in[6]
+                    vpiName: data_in
+                    vpiFullName: parity_using_assign.data_in
                     vpiConstantSelect: true
                     vpiPrefix RefObj name:data_in start:19:23 end:19:30:
-                      vpiParent: BitSelect name:data_in[6]
+                      vpiParent: BitSelect name:data_in
+                      vpiDecompile: data_in
                       vpiName: data_in
                       vpiFullName: parity_using_assign.data_in
                       vpiActual: Net name:data_in
                     vpiIndex Constant start:19:31 end:19:32:
-                      vpiParent: BitSelect name:data_in[6]
+                      vpiParent: BitSelect name:data_in
+                      vpiDecompile: "6"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "6"
                       vpiValue: 6
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: parity_using_assign.data_in[6]
+                        vpiDecompile: int
+                        vpiFullName: parity_using_assign.data_in
                         vpiActual: IntTypespec
-                  BitSelect name:data_in[7] start:19:36 end:19:46:
+                  BitSelect name:data_in start:19:36 end:19:46:
                     vpiParent: Operation
-                    vpiName: data_in[7]
-                    vpiFullName: parity_using_assign.data_in[7]
+                    vpiDecompile: data_in[7]
+                    vpiName: data_in
+                    vpiFullName: parity_using_assign.data_in
                     vpiConstantSelect: true
                     vpiPrefix RefObj name:data_in start:19:36 end:19:43:
-                      vpiParent: BitSelect name:data_in[7]
+                      vpiParent: BitSelect name:data_in
+                      vpiDecompile: data_in
                       vpiName: data_in
                       vpiFullName: parity_using_assign.data_in
                       vpiActual: Net name:data_in
                     vpiIndex Constant start:19:44 end:19:45:
-                      vpiParent: BitSelect name:data_in[7]
+                      vpiParent: BitSelect name:data_in
+                      vpiDecompile: "7"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "7"
                       vpiValue: 7
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: parity_using_assign.data_in[7]
+                        vpiDecompile: int
+                        vpiFullName: parity_using_assign.data_in
                         vpiActual: IntTypespec
       vpiIODecl (2 items):
         IODecl name:parity_out start:11:9 end:11:19:
@@ -510,6 +552,7 @@ Design name:unnamed:
           vpiExpr: Net name:parity_out
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:parity_out
+            vpiDecompile: logic
             vpiFullName: parity_using_assign.parity_out
             vpiActual: LogicTypespec
         IODecl name:data_in start:12:13 end:12:20:
@@ -519,6 +562,7 @@ Design name:unnamed:
           vpiExpr: Net name:data_in
           vpiTypespec RefTypespec start:12:7 end:12:12:
             vpiParent: IODecl name:data_in
+            vpiDecompile: logic [7:0]
             vpiFullName: parity_using_assign.data_in
             vpiActual: LogicTypespec
   vpiTypespec (2 items):

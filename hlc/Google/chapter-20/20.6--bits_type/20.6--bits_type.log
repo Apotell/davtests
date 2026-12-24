@@ -138,6 +138,7 @@ Design name:unnamed:
               vpiName: val1
               vpiTypespec RefTypespec start:20:2 end:20:7:
                 vpiParent: TypespecMember name:val1
+                vpiDecompile: logic
                 vpiFullName: top.val1
                 vpiActual: LogicTypespec
             TypespecMember name:val2 start:21:12 end:21:16:
@@ -145,6 +146,7 @@ Design name:unnamed:
               vpiName: val2
               vpiTypespec RefTypespec start:21:2 end:21:11:
                 vpiParent: TypespecMember name:val2
+                vpiDecompile: bit [7:0]
                 vpiFullName: top.val2
                 vpiActual: BitTypespec
       vpiTypedef (1 items):
@@ -166,22 +168,24 @@ Design name:unnamed:
               vpiParent: BitTypespec
               vpiLeftRange Constant start:21:7 end:21:8:
                 vpiParent: Range
+                vpiDecompile: "7"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "7"
                 vpiValue: 7
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:21:9 end:21:10:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
@@ -203,6 +207,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:17:8 end:17:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -222,30 +227,34 @@ Design name:unnamed:
             vpiStmt (1 items):
               SysTaskCall name:$display start:25:2 end:25:49:
                 vpiParent: Begin
+                vpiDecompile: "$display(\":assert: (%d == 9)\", $bits(mystruct))"
                 vpiName Identifier name:$display start:25:2 end:25:10:
                 vpiArgument (2 items):
                   NamedArgument start:25:11 end:25:31:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:25:11 end:25:31:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\":assert: (%d == 9)\""
                       vpiConstType: string (6)
                       vpiSize: 144
-                      vpiDecompile: "\":assert: (%d == 9)\""
                       vpiValue: ":assert: (%d == 9)"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: top
                         vpiActual: StringTypespec
                   NamedArgument start:25:33 end:25:48:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn SysFuncCall name:$bits start:25:33 end:25:48:
                       vpiParent: NamedArgument
+                      vpiDecompile: "$bits(mystruct)"
                       vpiName Identifier name:$bits start:25:33 end:25:38:
                       vpiArgument (1 items):
                         NamedArgument start:25:39 end:25:47:
                           vpiParent: SysFuncCall name:$bits
                           vpiHighConn RefTypespec name:mystruct start:25:39 end:25:47:
                             vpiParent: NamedArgument
+                            vpiDecompile: mystruct
                             vpiName: mystruct
                             vpiFullName: top.mystruct
                             vpiActual: TypedefTypespec name:mystruct

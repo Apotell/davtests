@@ -500,6 +500,7 @@ Design name:unnamed:
               vpiDirection: no direction (5)
               vpiTypespec RefTypespec start:9:18 end:9:21:
                 vpiParent: PropFormalDecl name:x
+                vpiDecompile: bit
                 vpiFullName: m.toggles.x
                 vpiActual: BitTypespec
               vpiFormalType: data (1)
@@ -509,6 +510,7 @@ Design name:unnamed:
               vpiDirection: no direction (5)
               vpiTypespec RefTypespec:
                 vpiParent: PropFormalDecl name:y
+                vpiDecompile: logic
                 vpiFullName: m.toggles.y
                 vpiActual: LogicTypespec
               vpiFormalType: data (1)
@@ -516,69 +518,85 @@ Design name:unnamed:
             vpiParent: PropertyDecl name:toggles
             vpiPropertyExpr Operation start:10:1 end:10:58:
               vpiParent: PropertySpec
+              vpiDecompile: "logic'(x) === logic'(y) |=> !(logic'(x) === logic'(y))"
               vpiOpType: non overlap imply (51)
               vpiOperand (2 items):
                 Operation start:10:2 end:10:25:
                   vpiParent: Operation
+                  vpiDecompile: "logic'(x) === logic'(y)"
                   vpiOpType: case eq (16)
                   vpiOperand (2 items):
                     Operation start:10:2 end:10:11:
                       vpiParent: Operation
+                      vpiDecompile: "logic'(x)"
                       vpiOpType: cast (81)
                       vpiOperand (2 items):
                         RefTypespec start:10:2 end:10:7:
                           vpiParent: Operation
+                          vpiDecompile: logic
                           vpiFullName: m.toggles
                           vpiActual: LogicTypespec
                         RefObj name:x start:10:9 end:10:10:
                           vpiParent: Operation
+                          vpiDecompile: x
                           vpiName: x
                           vpiFullName: m.toggles.x
                           vpiActual: PropFormalDecl name:x
                     Operation start:10:16 end:10:25:
                       vpiParent: Operation
+                      vpiDecompile: "logic'(y)"
                       vpiOpType: cast (81)
                       vpiOperand (2 items):
                         RefTypespec start:10:16 end:10:21:
                           vpiParent: Operation
+                          vpiDecompile: logic
                           vpiFullName: m.toggles
                           vpiActual: LogicTypespec
                         RefObj name:y start:10:23 end:10:24:
                           vpiParent: Operation
+                          vpiDecompile: y
                           vpiName: y
                           vpiFullName: m.toggles.y
                           vpiActual: PropFormalDecl name:y
                 Operation start:10:31 end:10:58:
                   vpiParent: Operation
+                  vpiDecompile: "!(logic'(x) === logic'(y))"
                   vpiOpType: not (3)
                   vpiOperand (1 items):
                     Operation start:10:34 end:10:57:
                       vpiParent: Operation
+                      vpiDecompile: "logic'(x) === logic'(y)"
                       vpiOpType: case eq (16)
                       vpiOperand (2 items):
                         Operation start:10:34 end:10:43:
                           vpiParent: Operation
+                          vpiDecompile: "logic'(x)"
                           vpiOpType: cast (81)
                           vpiOperand (2 items):
                             RefTypespec start:10:34 end:10:39:
                               vpiParent: Operation
+                              vpiDecompile: logic
                               vpiFullName: m.toggles
                               vpiActual: LogicTypespec
                             RefObj name:x start:10:41 end:10:42:
                               vpiParent: Operation
+                              vpiDecompile: x
                               vpiName: x
                               vpiFullName: m.toggles.x
                               vpiActual: PropFormalDecl name:x
                         Operation start:10:48 end:10:57:
                           vpiParent: Operation
+                          vpiDecompile: "logic'(y)"
                           vpiOpType: cast (81)
                           vpiOperand (2 items):
                             RefTypespec start:10:48 end:10:53:
                               vpiParent: Operation
+                              vpiDecompile: logic
                               vpiFullName: m.toggles
                               vpiActual: LogicTypespec
                             RefObj name:y start:10:55 end:10:56:
                               vpiParent: Operation
+                              vpiDecompile: y
                               vpiName: y
                               vpiFullName: m.toggles.y
                               vpiActual: PropFormalDecl name:y
@@ -588,6 +606,7 @@ Design name:unnamed:
           vpiName Identifier name:bits start:4:20 end:4:24:
           vpiTypedefAlias RefTypespec start:4:9 end:4:19:
             vpiParent: Typedef name:bits
+            vpiDecompile: bit [15:0]
             vpiFullName: m.bits
             vpiActual: BitTypespec
       vpiConcurrentAssertions (1 items):
@@ -601,10 +620,12 @@ Design name:unnamed:
             vpiParent: Assert name:a2
             vpiClockingEvent Operation start:12:24 end:12:37:
               vpiParent: PropertySpec
+              vpiDecompile: posedge clock
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clock start:12:32 end:12:37:
                   vpiParent: Operation
+                  vpiDecompile: clock
                   vpiName: clock
                   vpiFullName: m.a2.clock
                   vpiActual: Net name:clock
@@ -616,11 +637,13 @@ Design name:unnamed:
                   vpiParent: PropertyInst name:toggles
                   vpiLowConn RefObj name:x:
                     vpiParent: NamedArgument
+                    vpiDecompile: x
                     vpiName: x
                     vpiFullName: m.a2.toggles.x
                     vpiActual: PropFormalDecl name:x
                   vpiHighConn RefObj name:c start:12:47 end:12:48:
                     vpiParent: NamedArgument
+                    vpiDecompile: c
                     vpiName: c
                     vpiFullName: m.a2.toggles.c
                     vpiActual: Variable name:c
@@ -628,11 +651,13 @@ Design name:unnamed:
                   vpiParent: PropertyInst name:toggles
                   vpiLowConn RefObj name:y:
                     vpiParent: NamedArgument
+                    vpiDecompile: y
                     vpiName: y
                     vpiFullName: m.a2.toggles.y
                     vpiActual: PropFormalDecl name:y
                   vpiHighConn RefObj name:d start:12:50 end:12:51:
                     vpiParent: NamedArgument
+                    vpiDecompile: d
                     vpiName: d
                     vpiFullName: m.a2.toggles.d
                     vpiActual: Variable name:d
@@ -640,42 +665,50 @@ Design name:unnamed:
       vpiVariable (4 items):
         Variable name:a start:2:14 end:2:15:
           vpiParent: Module name:m
+          vpiDecompile: a
           vpiName: a
           vpiFullName: m.a
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:1 end:2:13:
             vpiParent: Variable name:a
+            vpiDecompile: logic [15:0]
             vpiFullName: m.a
             vpiActual: LogicTypespec
         Variable name:b start:2:17 end:2:18:
           vpiParent: Module name:m
+          vpiDecompile: b
           vpiName: b
           vpiFullName: m.b
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:1 end:2:13:
             vpiParent: Variable name:b
+            vpiDecompile: logic [15:0]
             vpiFullName: m.b
             vpiActual: LogicTypespec
         Variable name:c start:3:7 end:3:8:
           vpiParent: Module name:m
+          vpiDecompile: c
           vpiName: c
           vpiFullName: m.c
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:3:1 end:3:6:
             vpiParent: Variable name:c
+            vpiDecompile: logic
             vpiFullName: m.c
             vpiActual: LogicTypespec
         Variable name:d start:3:10 end:3:11:
           vpiParent: Module name:m
+          vpiDecompile: d
           vpiName: d
           vpiFullName: m.d
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:3:1 end:3:6:
             vpiParent: Variable name:d
+            vpiDecompile: logic
             vpiFullName: m.d
             vpiActual: LogicTypespec
       vpiTypespec (6 items):
@@ -689,22 +722,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:2:8 end:2:10:
                 vpiParent: Range
+                vpiDecompile: "15"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "15"
                 vpiValue: 15
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: m
                   vpiActual: IntTypespec
               vpiRightRange Constant start:2:11 end:2:12:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: m
                   vpiActual: IntTypespec
           vpiVector: true
@@ -715,22 +750,24 @@ Design name:unnamed:
               vpiParent: BitTypespec
               vpiLeftRange Constant start:4:14 end:4:16:
                 vpiParent: Range
+                vpiDecompile: "15"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "15"
                 vpiValue: 15
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: m
                   vpiActual: IntTypespec
               vpiRightRange Constant start:4:17 end:4:18:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: m
                   vpiActual: IntTypespec
           vpiVector: true
@@ -753,6 +790,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:9:
         vpiParent: Module name:m
+        vpiDecompile: work
         vpiName: work
         vpiFullName: m.work
         vpiActual: Library name:work
@@ -760,12 +798,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:clock start:1:16 end:1:21:
           vpiParent: Module name:m
+          vpiDecompile: clock
           vpiName: clock
           vpiFullName: m.clock
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clock
+            vpiDecompile: logic
             vpiFullName: m.clock
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -777,11 +817,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clock start:1:16 end:1:21:
             vpiParent: Port name:clock
+            vpiDecompile: clock
             vpiName: clock
             vpiFullName: m.clock.clock
             vpiActual: Net name:clock
           vpiTypespec RefTypespec:
             vpiParent: Port name:clock
+            vpiDecompile: logic
             vpiFullName: m.clock
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -792,33 +834,40 @@ Design name:unnamed:
             vpiName Identifier name:a1 start:8:1 end:8:3:
             vpiExpr Operation start:8:12 end:8:32:
               vpiParent: ImmediateAssert name:a1
+              vpiDecompile: "bits'(a) == bits'(b)"
               vpiOpType: equal (14)
               vpiOperand (2 items):
                 Operation start:8:12 end:8:20:
                   vpiParent: Operation
+                  vpiDecompile: "bits'(a)"
                   vpiOpType: cast (81)
                   vpiOperand (2 items):
                     RefTypespec name:bits start:8:12 end:8:16:
                       vpiParent: Operation
+                      vpiDecompile: bits
                       vpiName: bits
                       vpiFullName: m.a1.bits
                       vpiActual: TypedefTypespec name:bits
                     RefObj name:a start:8:18 end:8:19:
                       vpiParent: Operation
+                      vpiDecompile: a
                       vpiName: a
                       vpiFullName: m.a1.a
                       vpiActual: Variable name:a
                 Operation start:8:24 end:8:32:
                   vpiParent: Operation
+                  vpiDecompile: "bits'(b)"
                   vpiOpType: cast (81)
                   vpiOperand (2 items):
                     RefTypespec name:bits start:8:24 end:8:28:
                       vpiParent: Operation
+                      vpiDecompile: bits
                       vpiName: bits
                       vpiFullName: m.a1.bits
                       vpiActual: TypedefTypespec name:bits
                     RefObj name:b start:8:30 end:8:31:
                       vpiParent: Operation
+                      vpiDecompile: b
                       vpiName: b
                       vpiFullName: m.a1.b
                       vpiActual: Variable name:b
@@ -833,6 +882,7 @@ Design name:unnamed:
           vpiExpr: Net name:clock
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clock
+            vpiDecompile: logic
             vpiFullName: m.clock
             vpiActual: LogicTypespec
       vpiEndLabel Identifier name:m start:13:13 end:13:14:
@@ -851,21 +901,25 @@ Design name:unnamed:
             vpiParent: Assert name:a4
             vpiClockingEvent Operation start:26:23 end:26:36:
               vpiParent: PropertySpec
+              vpiDecompile: posedge clock
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clock start:26:31 end:26:36:
                   vpiParent: Operation
+                  vpiDecompile: clock
                   vpiName: clock
                   vpiFullName: m.a4.clock
                   vpiActual: Net name:clock
             vpiPropertyExpr LetExpr name:p1 start:26:38 end:26:43:
               vpiParent: PropertySpec
+              vpiDecompile: p1(a)
               vpiName: p1
               vpiArgument (1 items):
                 NamedArgument start:26:41 end:26:42:
                   vpiParent: LetExpr name:p1
                   vpiHighConn RefObj name:a start:26:41 end:26:42:
                     vpiParent: NamedArgument
+                    vpiDecompile: a
                     vpiName: a
                     vpiFullName: m.a4.p1.a
                     vpiActual: Variable name:a
@@ -873,12 +927,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:a start:17:7 end:17:8:
           vpiParent: Module name:m
+          vpiDecompile: a
           vpiName: a
           vpiFullName: m.a
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:17:1 end:17:6:
             vpiParent: Variable name:a
+            vpiDecompile: logic
             vpiFullName: m.a
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -891,12 +947,14 @@ Design name:unnamed:
           vpiName Identifier name:p1 start:18:5 end:18:7:
           vpiExpr SysFuncCall name:$past start:18:13 end:18:21:
             vpiParent: LetDecl name:p1
+            vpiDecompile: "$past(x)"
             vpiName Identifier name:$past start:18:13 end:18:18:
             vpiArgument (1 items):
               NamedArgument start:18:19 end:18:20:
                 vpiParent: SysFuncCall name:$past
                 vpiHighConn RefObj name:x start:18:19 end:18:20:
                   vpiParent: NamedArgument
+                  vpiDecompile: x
                   vpiName: x
                   vpiFullName: m.p1.x
                   vpiActual: SeqFormalDecl name:x
@@ -907,6 +965,7 @@ Design name:unnamed:
               vpiDirection: no direction (5)
               vpiTypespec RefTypespec:
                 vpiParent: SeqFormalDecl name:x
+                vpiDecompile: logic
                 vpiFullName: m.p1.x
                 vpiActual: LogicTypespec
         LetDecl name:p2 start:19:1 end:19:41:
@@ -914,12 +973,14 @@ Design name:unnamed:
           vpiName Identifier name:p2 start:19:5 end:19:7:
           vpiExpr SysFuncCall name:$past start:19:13 end:19:40:
             vpiParent: LetDecl name:p2
+            vpiDecompile: "$past(x, , , )"
             vpiName Identifier name:$past start:19:13 end:19:18:
             vpiArgument (4 items):
               NamedArgument start:19:19 end:19:20:
                 vpiParent: SysFuncCall name:$past
                 vpiHighConn RefObj name:x start:19:19 end:19:20:
                   vpiParent: NamedArgument
+                  vpiDecompile: x
                   vpiName: x
                   vpiFullName: m.p2.x
                   vpiActual: SeqFormalDecl name:x
@@ -939,10 +1000,12 @@ Design name:unnamed:
                   vpiParent: NamedArgument
                   vpiCondition Operation start:19:25 end:19:38:
                     vpiParent: EventControl
+                    vpiDecompile: posedge clock
                     vpiOpType: posedge (39)
                     vpiOperand (1 items):
                       RefObj name:clock start:19:33 end:19:38:
                         vpiParent: Operation
+                        vpiDecompile: clock
                         vpiName: clock
                         vpiFullName: m.p2.clock
                         vpiActual: Net name:clock
@@ -953,6 +1016,7 @@ Design name:unnamed:
               vpiDirection: no direction (5)
               vpiTypespec RefTypespec:
                 vpiParent: SeqFormalDecl name:x
+                vpiDecompile: logic
                 vpiFullName: m.p2.x
                 vpiActual: LogicTypespec
         LetDecl name:s start:20:1 end:20:24:
@@ -960,12 +1024,14 @@ Design name:unnamed:
           vpiName Identifier name:s start:20:5 end:20:6:
           vpiExpr SysFuncCall name:$sampled start:20:12 end:20:23:
             vpiParent: LetDecl name:s
+            vpiDecompile: "$sampled(x)"
             vpiName Identifier name:$sampled start:20:12 end:20:20:
             vpiArgument (1 items):
               NamedArgument start:20:21 end:20:22:
                 vpiParent: SysFuncCall name:$sampled
                 vpiHighConn RefObj name:x start:20:21 end:20:22:
                   vpiParent: NamedArgument
+                  vpiDecompile: x
                   vpiName: x
                   vpiFullName: m.s.x
                   vpiActual: SeqFormalDecl name:x
@@ -976,6 +1042,7 @@ Design name:unnamed:
               vpiDirection: no direction (5)
               vpiTypespec RefTypespec:
                 vpiParent: SeqFormalDecl name:x
+                vpiDecompile: logic
                 vpiFullName: m.s.x
                 vpiActual: LogicTypespec
       vpiDefName: m
@@ -986,6 +1053,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:16:8 end:16:9:
         vpiParent: Module name:m
+        vpiDecompile: work
         vpiName: work
         vpiFullName: m.work
         vpiActual: Library name:work
@@ -993,12 +1061,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:clock start:16:16 end:16:21:
           vpiParent: Module name:m
+          vpiDecompile: clock
           vpiName: clock
           vpiFullName: m.clock
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clock
+            vpiDecompile: logic
             vpiFullName: m.clock
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1010,11 +1080,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clock start:16:16 end:16:21:
             vpiParent: Port name:clock
+            vpiDecompile: clock
             vpiName: clock
             vpiFullName: m.clock.clock
             vpiActual: Net name:clock
           vpiTypespec RefTypespec:
             vpiParent: Port name:clock
+            vpiDecompile: logic
             vpiFullName: m.clock
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -1029,12 +1101,14 @@ Design name:unnamed:
                 vpiName Identifier name:a1 start:22:1 end:22:3:
                 vpiExpr LetExpr name:p1 start:22:12 end:22:17:
                   vpiParent: ImmediateAssert name:a1
+                  vpiDecompile: p1(a)
                   vpiName: p1
                   vpiArgument (1 items):
                     NamedArgument start:22:15 end:22:16:
                       vpiParent: LetExpr name:p1
                       vpiHighConn RefObj name:a start:22:15 end:22:16:
                         vpiParent: NamedArgument
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: m.a1.p1.a
                         vpiActual: Variable name:a
@@ -1046,12 +1120,14 @@ Design name:unnamed:
                 vpiName Identifier name:a2 start:23:1 end:23:3:
                 vpiExpr LetExpr name:p2 start:23:12 end:23:17:
                   vpiParent: ImmediateAssert name:a2
+                  vpiDecompile: p2(a)
                   vpiName: p2
                   vpiArgument (1 items):
                     NamedArgument start:23:15 end:23:16:
                       vpiParent: LetExpr name:p2
                       vpiHighConn RefObj name:a start:23:15 end:23:16:
                         vpiParent: NamedArgument
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: m.a2.p2.a
                         vpiActual: Variable name:a
@@ -1063,12 +1139,14 @@ Design name:unnamed:
                 vpiName Identifier name:a3 start:24:1 end:24:3:
                 vpiExpr LetExpr name:s start:24:12 end:24:16:
                   vpiParent: ImmediateAssert name:a3
+                  vpiDecompile: s(a)
                   vpiName: s
                   vpiArgument (1 items):
                     NamedArgument start:24:14 end:24:15:
                       vpiParent: LetExpr name:s
                       vpiHighConn RefObj name:a start:24:14 end:24:15:
                         vpiParent: NamedArgument
+                        vpiDecompile: a
                         vpiName: a
                         vpiFullName: m.a3.s.a
                         vpiActual: Variable name:a
@@ -1084,6 +1162,7 @@ Design name:unnamed:
           vpiExpr: Net name:clock
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clock
+            vpiDecompile: logic
             vpiFullName: m.clock
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):

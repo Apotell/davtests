@@ -186,6 +186,7 @@ Design name:unnamed:
               vpiName: operand_a
               vpiTypespec RefTypespec start:3:7 end:3:10:
                 vpiParent: TypespecMember name:operand_a
+                vpiDecompile: int
                 vpiFullName: top.operand_a
                 vpiActual: IntTypespec
             TypespecMember name:unused start:4:11 end:4:17:
@@ -193,6 +194,7 @@ Design name:unnamed:
               vpiName: unused
               vpiTypespec RefTypespec start:4:7 end:4:10:
                 vpiParent: TypespecMember name:unused
+                vpiDecompile: int
                 vpiFullName: top.unused
                 vpiActual: IntTypespec
       vpiTypedef (1 items):
@@ -206,59 +208,68 @@ Design name:unnamed:
       vpiVariable (2 items):
         Variable name:o start:1:23 end:1:24:
           vpiParent: Module name:top
+          vpiDecompile: o
           vpiName: o
           vpiFullName: top.o
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:1:19 end:1:22:
             vpiParent: Variable name:o
+            vpiDecompile: int
             vpiFullName: top.o
             vpiActual: IntTypespec
         Variable name:operation_i start:7:27 end:7:38:
           vpiParent: Module name:top
+          vpiDecompile: operation_i
           vpiName: operation_i
           vpiFullName: top.operation_i
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Operation start:7:41 end:7:70:
             vpiParent: Variable name:operation_i
+            vpiDecompile: "'{operand_a: '1, default: '0}"
             vpiOpType: assign pattern (87)
             vpiOperand (2 items):
               TaggedPattern start:7:43 end:7:56:
                 vpiParent: Operation
                 vpiTag RefObj name:operand_a start:7:43 end:7:52:
                   vpiParent: TaggedPattern
+                  vpiDecompile: operand_a
                   vpiName: operand_a
                   vpiFullName: top.operation_i.operand_a
                   vpiActual: TypespecMember name:operand_a
                 vpiPattern Constant start:7:54 end:7:56:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "'1"
                   vpiConstType: binary (3)
                   vpiSize: 1
-                  vpiDecompile: "'1"
                   vpiValue: "1"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: logic
                     vpiFullName: top.operation_i
                     vpiActual: LogicTypespec
               TaggedPattern start:7:58 end:7:69:
                 vpiParent: Operation
                 vpiTag RefObj name:default start:7:58 end:7:65:
                   vpiParent: TaggedPattern
+                  vpiDecompile: default
                   vpiName: default
                   vpiFullName: top.operation_i.default
                 vpiPattern Constant start:7:67 end:7:69:
                   vpiParent: TaggedPattern
+                  vpiDecompile: "'0"
                   vpiConstType: binary (3)
                   vpiSize: 1
-                  vpiDecompile: "'0"
                   vpiValue: "0"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: logic
                     vpiFullName: top.operation_i
                     vpiActual: LogicTypespec
           vpiTypespec RefTypespec name:mac_bignum_operation_t start:7:4 end:7:26:
             vpiParent: Variable name:operation_i
+            vpiDecompile: mac_bignum_operation_t
             vpiName: mac_bignum_operation_t
             vpiFullName: top.operation_i.mac_bignum_operation_t
             vpiActual: TypedefTypespec name:mac_bignum_operation_t
@@ -281,6 +292,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -294,11 +306,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:o start:1:23 end:1:24:
             vpiParent: Port name:o
+            vpiDecompile: o
             vpiName: o
             vpiFullName: top.o.o
             vpiActual: Variable name:o
           vpiTypespec RefTypespec start:1:19 end:1:22:
             vpiParent: Port name:o
+            vpiDecompile: int
             vpiFullName: top.o
             vpiActual: IntTypespec
       vpiProcess (1 items):
@@ -317,12 +331,13 @@ Design name:unnamed:
                 vpiQualifier: unique (1)
                 vpiCondition Constant start:10:20 end:10:21:
                   vpiParent: CaseStmt
+                  vpiDecompile: "0"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "0"
                   vpiValue: 0
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: top
                     vpiActual: IntTypespec
                 vpiCaseItem (2 items):
@@ -331,12 +346,13 @@ Design name:unnamed:
                     vpiExpr (1 items):
                       Constant start:11:10 end:11:11:
                         vpiParent: CaseItem
+                        vpiDecompile: "0"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "0"
                         vpiValue: 0
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: top
                           vpiActual: IntTypespec
                     vpiStmt Assignment start:11:13 end:11:45:
@@ -345,52 +361,59 @@ Design name:unnamed:
                       vpiOpType: assignment (96)
                       vpiLhs RefObj name:o start:11:13 end:11:14:
                         vpiParent: Assignment
+                        vpiDecompile: o
                         vpiName: o
                         vpiFullName: top.o
                         vpiActual: Variable name:o
-                      vpiRhs RefObj name:operation_i.operand_a[0+:32] start:11:17 end:11:45:
+                      vpiRhs RefObj name:operand_a start:11:17 end:11:45:
                         vpiParent: Assignment
-                        vpiName: operation_i.operand_a[0+:32]
-                        vpiFullName: top.operation_i.operand_a[0+:32]
+                        vpiDecompile: operation_i.operand_a[0+:32]
+                        vpiName: operand_a
+                        vpiFullName: top.operand_a
                         vpiPathElem (2 items):
                           RefObj name:operation_i start:11:17 end:11:28:
-                            vpiParent: RefObj name:operation_i.operand_a[0+:32]
+                            vpiParent: RefObj name:operand_a
+                            vpiDecompile: operation_i
                             vpiName: operation_i
                             vpiFullName: top.operation_i
                             vpiActual: Variable name:operation_i
-                          IndexedPartSelect name:operand_a[0+:32] start:11:29 end:11:45:
-                            vpiParent: RefObj name:operation_i.operand_a[0+:32]
-                            vpiName: operand_a[0+:32]
-                            vpiFullName: top.operation_i.operand_a[0+:32].operand_a[0+:32]
+                          IndexedPartSelect name:operand_a start:11:29 end:11:45:
+                            vpiParent: RefObj name:operand_a
+                            vpiDecompile: operand_a[0+:32]
+                            vpiName: operand_a
+                            vpiFullName: top.operand_a.operand_a
                             vpiPrefix RefObj name:operand_a start:11:29 end:11:38:
-                              vpiParent: IndexedPartSelect name:operand_a[0+:32]
+                              vpiParent: IndexedPartSelect name:operand_a
+                              vpiDecompile: operand_a
                               vpiName: operand_a
-                              vpiFullName: top.operation_i.operand_a[0+:32].operand_a
+                              vpiFullName: top.operand_a.operand_a
                               vpiActual: TypespecMember name:operand_a
                             vpiRange IndexedRange start:11:39 end:11:44:
-                              vpiParent: IndexedPartSelect name:operand_a[0+:32]
+                              vpiParent: IndexedPartSelect name:operand_a
                               vpiIndexedPartSelectType: pos indexed (1)
                               vpiBaseExpr Constant start:11:39 end:11:40:
                                 vpiParent: IndexedRange
+                                vpiDecompile: "0"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "0"
                                 vpiValue: 0
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
-                                  vpiFullName: top.operation_i.operand_a[0+:32].operand_a[0+:32]
+                                  vpiDecompile: int
+                                  vpiFullName: top.operand_a.operand_a
                                   vpiActual: IntTypespec
                               vpiWidthExpr Constant start:11:42 end:11:44:
                                 vpiParent: IndexedRange
+                                vpiDecompile: "32"
                                 vpiConstType: int (7)
                                 vpiSize: 32
-                                vpiDecompile: "32"
                                 vpiValue: 32
                                 vpiTypespec RefTypespec:
                                   vpiParent: Constant
-                                  vpiFullName: top.operation_i.operand_a[0+:32].operand_a[0+:32]
+                                  vpiDecompile: int
+                                  vpiFullName: top.operand_a.operand_a
                                   vpiActual: IntTypespec
-                        vpiActual: IndexedPartSelect name:operand_a[0+:32]
+                        vpiActual: IndexedPartSelect name:operand_a
                   CaseItem start:12:10 end:12:26:
                     vpiParent: CaseStmt
                     vpiStmt Assignment start:12:19 end:12:25:
@@ -399,17 +422,19 @@ Design name:unnamed:
                       vpiOpType: assignment (96)
                       vpiLhs RefObj name:o start:12:19 end:12:20:
                         vpiParent: Assignment
+                        vpiDecompile: o
                         vpiName: o
                         vpiFullName: top.o
                         vpiActual: Variable name:o
                       vpiRhs Constant start:12:23 end:12:25:
                         vpiParent: Assignment
+                        vpiDecompile: "'0"
                         vpiConstType: binary (3)
                         vpiSize: 1
-                        vpiDecompile: "'0"
                         vpiValue: "0"
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: logic
                           vpiFullName: top
                           vpiActual: LogicTypespec
           vpiAlwaysType: comb (2)
@@ -421,6 +446,7 @@ Design name:unnamed:
           vpiExpr: Variable name:o
           vpiTypespec RefTypespec start:1:19 end:1:22:
             vpiParent: IODecl name:o
+            vpiDecompile: int
             vpiFullName: top.o
             vpiActual: IntTypespec
   vpiTypespec (2 items):

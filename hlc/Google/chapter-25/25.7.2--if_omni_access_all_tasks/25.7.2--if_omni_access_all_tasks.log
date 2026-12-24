@@ -263,12 +263,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:mode start:24:15 end:24:19:
           vpiParent: Interface name:simple_bus
+          vpiDecompile: mode
           vpiName: mode
           vpiFullName: simple_bus.mode
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:24:3 end:24:14:
             vpiParent: Variable name:mode
+            vpiDecompile: logic [1:0]
             vpiFullName: simple_bus.mode
             vpiActual: LogicTypespec
       vpiTypespec (4 items):
@@ -282,22 +284,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:24:10 end:24:11:
                 vpiParent: Range
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: simple_bus
                   vpiActual: IntTypespec
               vpiRightRange Constant start:24:12 end:24:13:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: simple_bus
                   vpiActual: IntTypespec
           vpiVector: true
@@ -322,6 +326,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:23:11 end:23:21:
         vpiParent: Interface name:simple_bus
+        vpiDecompile: work
         vpiName: work
         vpiFullName: simple_bus.work
         vpiActual: Library name:work
@@ -340,12 +345,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:clk start:23:35 end:23:38:
           vpiParent: Interface name:simple_bus
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: simple_bus.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:23:29 end:23:34:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: simple_bus.clk
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -360,6 +367,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiExpr RefObj name:clk start:25:25 end:25:28:
                 vpiParent: IODecl name:clk
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: simple_bus.target.clk.clk
                 vpiActual: Net name:clk
@@ -369,6 +377,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiExpr RefObj name:mode start:25:30 end:25:34:
                 vpiParent: IODecl name:mode
+                vpiDecompile: mode
                 vpiName: mode
                 vpiFullName: simple_bus.target.mode.mode
                 vpiActual: Variable name:mode
@@ -387,6 +396,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiExpr RefObj name:clk start:26:28 end:26:31:
                 vpiParent: IODecl name:clk
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: simple_bus.initiator.clk.clk
                 vpiActual: Net name:clk
@@ -396,6 +406,7 @@ Design name:unnamed:
               vpiDirection: output (2)
               vpiExpr RefObj name:mode start:26:40 end:26:44:
                 vpiParent: IODecl name:mode
+                vpiDecompile: mode
                 vpiName: mode
                 vpiFullName: simple_bus.initiator.mode.mode
                 vpiActual: Variable name:mode
@@ -412,11 +423,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:23:35 end:23:38:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: simple_bus.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec start:23:29 end:23:34:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: simple_bus.clk
             vpiActual: LogicTypespec
       vpiIODecl (1 items):
@@ -427,6 +440,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec start:23:29 end:23:34:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: simple_bus.clk
             vpiActual: LogicTypespec
       vpiEndLabel Identifier name:simple_bus start:31:16 end:31:26:
@@ -445,6 +459,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:33:8 end:33:15:
         vpiParent: Module name:omniMod
+        vpiDecompile: work
         vpiName: work
         vpiFullName: omniMod.work
         vpiActual: Library name:work
@@ -458,12 +473,14 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiLowConn RefObj name:b start:33:28 end:33:29:
             vpiParent: Port name:b
+            vpiDecompile: b
             vpiName: b
             vpiFullName: omniMod.b.b
             vpiGeneric: true
             vpiActual: Interface name:simple_bus
           vpiTypespec RefTypespec name:simple_bus start:33:17 end:33:27:
             vpiParent: Port name:b
+            vpiDecompile: simple_bus
             vpiName: simple_bus
             vpiFullName: omniMod.b.simple_bus
             vpiActual: InterfaceTypespec name:simple_bus
@@ -474,76 +491,89 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:34:12 end:34:25:
               vpiParent: EventControl
+              vpiDecompile: posedge b.clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
-                RefObj name:b.clk start:34:20 end:34:25:
+                RefObj name:clk start:34:20 end:34:25:
                   vpiParent: Operation
-                  vpiName: b.clk
-                  vpiFullName: omniMod.b.clk
+                  vpiDecompile: b.clk
+                  vpiName: clk
+                  vpiFullName: omniMod.clk
                   vpiPathElem (2 items):
                     RefObj name:b start:34:20 end:34:21:
-                      vpiParent: RefObj name:b.clk
+                      vpiParent: RefObj name:clk
+                      vpiDecompile: b
                       vpiName: b
                       vpiFullName: omniMod.b
                       vpiActual: Interface name:simple_bus
                     RefObj name:clk start:34:22 end:34:25:
-                      vpiParent: RefObj name:b.clk
+                      vpiParent: RefObj name:clk
+                      vpiDecompile: clk
                       vpiName: clk
                       vpiFullName: omniMod.clk
                       vpiActual: Net name:clk
                   vpiActual: Net name:clk
             vpiStmt IfElse start:35:5 end:36:23:
               vpiParent: EventControl
-              vpiCondition RefObj name:b.mode[0] start:35:9 end:35:18:
+              vpiCondition RefObj name:mode start:35:9 end:35:18:
                 vpiParent: IfElse
-                vpiName: b.mode[0]
-                vpiFullName: omniMod.b.mode[0]
+                vpiDecompile: b.mode[0]
+                vpiName: mode
+                vpiFullName: omniMod.mode
                 vpiPathElem (2 items):
                   RefObj name:b start:35:9 end:35:10:
-                    vpiParent: RefObj name:b.mode[0]
+                    vpiParent: RefObj name:mode
+                    vpiDecompile: b
                     vpiName: b
                     vpiFullName: omniMod.b
                     vpiActual: Interface name:simple_bus
-                  BitSelect name:mode[0] start:35:11 end:35:17:
-                    vpiParent: RefObj name:b.mode[0]
-                    vpiName: mode[0]
-                    vpiFullName: omniMod.b.mode[0].mode[0]
+                  BitSelect name:mode start:35:11 end:35:17:
+                    vpiParent: RefObj name:mode
+                    vpiDecompile: mode[0]
+                    vpiName: mode
+                    vpiFullName: omniMod.mode.mode
                     vpiConstantSelect: true
                     vpiPrefix RefObj name:mode start:35:11 end:35:15:
-                      vpiParent: BitSelect name:mode[0]
+                      vpiParent: BitSelect name:mode
+                      vpiDecompile: mode
                       vpiName: mode
-                      vpiFullName: omniMod.b.mode[0].mode
+                      vpiFullName: omniMod.mode.mode
                       vpiActual: Variable name:mode
                     vpiIndex Constant start:35:16 end:35:17:
-                      vpiParent: BitSelect name:mode[0]
+                      vpiParent: BitSelect name:mode
+                      vpiDecompile: "0"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "0"
                       vpiValue: 0
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
-                        vpiFullName: omniMod.b.mode[0].mode[0]
+                        vpiDecompile: int
+                        vpiFullName: omniMod.mode.mode
                         vpiActual: IntTypespec
-                vpiActual: BitSelect name:mode[0]
+                vpiActual: BitSelect name:mode
               vpiStmt TaskCall name:initiatorRead start:35:20 end:35:35:
                 vpiParent: IfElse
+                vpiDecompile: b.initiatorRead
                 vpiName Identifier name:initiatorRead start:35:22 end:35:35:
                 vpiIsProperty: true
                 vpiTaskFunc: Task name:initiatorRead
                 vpiUserDefn: true
                 vpiPrefix RefObj name:b start:35:20 end:35:21:
                   vpiParent: TaskCall name:initiatorRead
+                  vpiDecompile: b
                   vpiName: b
                   vpiFullName: omniMod.b
                   vpiActual: Interface name:simple_bus
               vpiElseStmt TaskCall name:targetRead start:36:10 end:36:22:
                 vpiParent: IfElse
+                vpiDecompile: b.targetRead
                 vpiName Identifier name:targetRead start:36:12 end:36:22:
                 vpiIsProperty: true
                 vpiTaskFunc: Task name:targetRead
                 vpiUserDefn: true
                 vpiPrefix RefObj name:b start:36:10 end:36:11:
                   vpiParent: TaskCall name:targetRead
+                  vpiDecompile: b
                   vpiName: b
                   vpiFullName: omniMod.b
                   vpiActual: Interface name:simple_bus
@@ -555,11 +585,13 @@ Design name:unnamed:
           vpiDirection: no direction (5)
           vpiExpr RefObj name:b start:33:28 end:33:29:
             vpiParent: IODecl name:b
+            vpiDecompile: b
             vpiName: b
             vpiFullName: omniMod.b.b
             vpiActual: Interface name:simple_bus
           vpiTypespec RefTypespec name:simple_bus start:33:17 end:33:27:
             vpiParent: IODecl name:b
+            vpiDecompile: simple_bus
             vpiName: simple_bus
             vpiFullName: omniMod.b.simple_bus
             vpiActual: InterfaceTypespec name:simple_bus
@@ -570,22 +602,25 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:clk start:40:9 end:40:12:
           vpiParent: Module name:top
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: top.clk
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Constant start:40:15 end:40:16:
             vpiParent: Variable name:clk
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: top.clk
               vpiActual: IntTypespec
           vpiTypespec RefTypespec start:40:3 end:40:8:
             vpiParent: Variable name:clk
+            vpiDecompile: logic
             vpiFullName: top.clk
             vpiActual: LogicTypespec
       vpiTypespec (2 items):
@@ -603,6 +638,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:39:8 end:39:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -614,6 +650,7 @@ Design name:unnamed:
           vpiName: sb_intf
           vpiTypespec RefTypespec name:simple_bus start:41:3 end:41:13:
             vpiParent: RefInstance name:sb_intf
+            vpiDecompile: simple_bus
             vpiName: simple_bus
             vpiFullName: top.sb_intf.simple_bus
             vpiActual: InterfaceTypespec name:simple_bus
@@ -622,11 +659,13 @@ Design name:unnamed:
               vpiParent: RefInstance name:sb_intf
               vpiLowConn RefObj name:clk:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: top.sb_intf.clk
                 vpiActual: Port name:clk
               vpiHighConn RefObj name:clk start:41:22 end:41:25:
                 vpiParent: NamedArgument
+                vpiDecompile: clk
                 vpiName: clk
                 vpiFullName: top.sb_intf.clk
                 vpiActual: Variable name:clk
@@ -635,6 +674,7 @@ Design name:unnamed:
           vpiName: omni
           vpiTypespec RefTypespec name:omniMod start:42:3 end:42:10:
             vpiParent: RefInstance name:omni
+            vpiDecompile: omniMod
             vpiName: omniMod
             vpiFullName: top.omni.omniMod
             vpiActual: ModuleTypespec name:omniMod
@@ -643,11 +683,13 @@ Design name:unnamed:
               vpiParent: RefInstance name:omni
               vpiLowConn RefObj name:b:
                 vpiParent: NamedArgument
+                vpiDecompile: b
                 vpiName: b
                 vpiFullName: top.omni.b
                 vpiActual: Port name:b
               vpiHighConn RefObj name:sb_intf start:42:16 end:42:23:
                 vpiParent: NamedArgument
+                vpiDecompile: sb_intf
                 vpiName: sb_intf
                 vpiFullName: top.omni.sb_intf
                 vpiActual: RefInstance name:sb_intf

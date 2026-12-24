@@ -1558,6 +1558,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:18:
         vpiParent: Module name:assert_dff
+        vpiDecompile: work
         vpiName: work
         vpiFullName: assert_dff.work
         vpiActual: Library name:work
@@ -1565,32 +1566,38 @@ Design name:unnamed:
       vpiNet (3 items):
         Net name:clk start:1:25 end:1:28:
           vpiParent: Module name:assert_dff
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: assert_dff.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: assert_dff.clk
             vpiActual: LogicTypespec
         Net name:test start:1:36 end:1:40:
           vpiParent: Module name:assert_dff
+          vpiDecompile: test
           vpiName: test
           vpiFullName: assert_dff.test
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:test
+            vpiDecompile: logic
             vpiFullName: assert_dff.test
             vpiActual: LogicTypespec
         Net name:pat start:1:48 end:1:51:
           vpiParent: Module name:assert_dff
+          vpiDecompile: pat
           vpiName: pat
           vpiFullName: assert_dff.pat
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:pat
+            vpiDecompile: logic
             vpiFullName: assert_dff.pat
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1602,11 +1609,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:1:25 end:1:28:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: assert_dff.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: assert_dff.clk
             vpiActual: LogicTypespec
         Port name:test start:1:36 end:1:40:
@@ -1617,11 +1626,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:test start:1:36 end:1:40:
             vpiParent: Port name:test
+            vpiDecompile: test
             vpiName: test
             vpiFullName: assert_dff.test.test
             vpiActual: Net name:test
           vpiTypespec RefTypespec:
             vpiParent: Port name:test
+            vpiDecompile: logic
             vpiFullName: assert_dff.test
             vpiActual: LogicTypespec
         Port name:pat start:1:48 end:1:51:
@@ -1632,11 +1643,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:pat start:1:48 end:1:51:
             vpiParent: Port name:pat
+            vpiDecompile: pat
             vpiName: pat
             vpiFullName: assert_dff.pat.pat
             vpiActual: Net name:pat
           vpiTypespec RefTypespec:
             vpiParent: Port name:pat
+            vpiDecompile: logic
             vpiFullName: assert_dff.pat
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -1646,10 +1659,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:2:14 end:2:25:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:2:22 end:2:25:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: assert_dff.clk
                   vpiActual: Net name:clk
@@ -1664,27 +1679,31 @@ Design name:unnamed:
                     vpiParent: DelayControl
                   vpiDelay Constant start:4:10 end:4:11:
                     vpiParent: DelayControl
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: assert_dff
                       vpiActual: IntTypespec
                 IfStmt start:5:9 end:9:12:
                   vpiParent: Begin
                   vpiCondition Operation start:5:13 end:5:24:
                     vpiParent: IfStmt
+                    vpiDecompile: test != pat
                     vpiOpType: not equal (15)
                     vpiOperand (2 items):
                       RefObj name:test start:5:13 end:5:17:
                         vpiParent: Operation
+                        vpiDecompile: test
                         vpiName: test
                         vpiFullName: assert_dff.test
                         vpiActual: Net name:test
                       RefObj name:pat start:5:21 end:5:24:
                         vpiParent: Operation
+                        vpiDecompile: pat
                         vpiName: pat
                         vpiFullName: assert_dff.pat
                         vpiActual: Net name:pat
@@ -1694,27 +1713,31 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:7:13 end:7:61:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"ERROR: ASSERTION FAILED in %m:\", $time())"
                         vpiName Identifier name:$display start:7:13 end:7:21:
                         vpiArgument (2 items):
                           NamedArgument start:7:22 end:7:54:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:7:22 end:7:54:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiConstType: string (6)
                               vpiSize: 240
-                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiValue: "ERROR: ASSERTION FAILED in %m:"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_dff
                                 vpiActual: StringTypespec
                           NamedArgument start:7:55 end:7:60:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn SysFuncCall name:$time start:7:55 end:7:60:
                               vpiParent: NamedArgument
+                              vpiDecompile: "$time()"
                               vpiName Identifier name:$time start:7:55 end:7:60:
                       SysTaskCall name:$stop start:8:13 end:8:18:
                         vpiParent: Begin
+                        vpiDecompile: "$stop"
                         vpiName Identifier name:$stop start:8:13 end:8:18:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -1726,6 +1749,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: assert_dff.clk
             vpiActual: LogicTypespec
         IODecl name:test start:1:36 end:1:40:
@@ -1735,6 +1759,7 @@ Design name:unnamed:
           vpiExpr: Net name:test
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:test
+            vpiDecompile: logic
             vpiFullName: assert_dff.test
             vpiActual: LogicTypespec
         IODecl name:pat start:1:48 end:1:51:
@@ -1744,6 +1769,7 @@ Design name:unnamed:
           vpiExpr: Net name:pat
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:pat
+            vpiDecompile: logic
             vpiFullName: assert_dff.pat
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -1768,6 +1794,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:13:8 end:13:18:
         vpiParent: Module name:assert_tri
+        vpiDecompile: work
         vpiName: work
         vpiFullName: assert_tri.work
         vpiActual: Library name:work
@@ -1775,32 +1802,38 @@ Design name:unnamed:
       vpiNet (3 items):
         Net name:en start:13:25 end:13:27:
           vpiParent: Module name:assert_tri
+          vpiDecompile: en
           vpiName: en
           vpiFullName: assert_tri.en
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:en
+            vpiDecompile: logic
             vpiFullName: assert_tri.en
             vpiActual: LogicTypespec
         Net name:A start:13:35 end:13:36:
           vpiParent: Module name:assert_tri
+          vpiDecompile: A
           vpiName: A
           vpiFullName: assert_tri.A
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:A
+            vpiDecompile: logic
             vpiFullName: assert_tri.A
             vpiActual: LogicTypespec
         Net name:B start:13:44 end:13:45:
           vpiParent: Module name:assert_tri
+          vpiDecompile: B
           vpiName: B
           vpiFullName: assert_tri.B
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:B
+            vpiDecompile: logic
             vpiFullName: assert_tri.B
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -1812,11 +1845,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:en start:13:25 end:13:27:
             vpiParent: Port name:en
+            vpiDecompile: en
             vpiName: en
             vpiFullName: assert_tri.en.en
             vpiActual: Net name:en
           vpiTypespec RefTypespec:
             vpiParent: Port name:en
+            vpiDecompile: logic
             vpiFullName: assert_tri.en
             vpiActual: LogicTypespec
         Port name:A start:13:35 end:13:36:
@@ -1827,11 +1862,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:A start:13:35 end:13:36:
             vpiParent: Port name:A
+            vpiDecompile: A
             vpiName: A
             vpiFullName: assert_tri.A.A
             vpiActual: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: Port name:A
+            vpiDecompile: logic
             vpiFullName: assert_tri.A
             vpiActual: LogicTypespec
         Port name:B start:13:44 end:13:45:
@@ -1842,11 +1879,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:B start:13:44 end:13:45:
             vpiParent: Port name:B
+            vpiDecompile: B
             vpiName: B
             vpiFullName: assert_tri.B.B
             vpiActual: Net name:B
           vpiTypespec RefTypespec:
             vpiParent: Port name:B
+            vpiDecompile: logic
             vpiFullName: assert_tri.B
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -1856,10 +1895,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:14:14 end:14:24:
               vpiParent: EventControl
+              vpiDecompile: posedge en
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:en start:14:22 end:14:24:
                   vpiParent: Operation
+                  vpiDecompile: en
                   vpiName: en
                   vpiFullName: assert_tri.en
                   vpiActual: Net name:en
@@ -1874,27 +1915,31 @@ Design name:unnamed:
                     vpiParent: DelayControl
                   vpiDelay Constant start:16:10 end:16:11:
                     vpiParent: DelayControl
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: assert_tri
                       vpiActual: IntTypespec
                 IfStmt start:17:9 end:21:12:
                   vpiParent: Begin
                   vpiCondition Operation start:17:13 end:17:20:
                     vpiParent: IfStmt
+                    vpiDecompile: A !== B
                     vpiOpType: case neq (17)
                     vpiOperand (2 items):
                       RefObj name:A start:17:13 end:17:14:
                         vpiParent: Operation
+                        vpiDecompile: A
                         vpiName: A
                         vpiFullName: assert_tri.A
                         vpiActual: Net name:A
                       RefObj name:B start:17:19 end:17:20:
                         vpiParent: Operation
+                        vpiDecompile: B
                         vpiName: B
                         vpiFullName: assert_tri.B
                         vpiActual: Net name:B
@@ -1904,41 +1949,46 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:19:13 end:19:73:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"ERROR: ASSERTION FAILED in %m:\", $time(), \" \", A, \" \", B)"
                         vpiName Identifier name:$display start:19:13 end:19:21:
                         vpiArgument (6 items):
                           NamedArgument start:19:22 end:19:54:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:19:22 end:19:54:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiConstType: string (6)
                               vpiSize: 240
-                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiValue: "ERROR: ASSERTION FAILED in %m:"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_tri
                                 vpiActual: StringTypespec
                           NamedArgument start:19:55 end:19:60:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn SysFuncCall name:$time start:19:55 end:19:60:
                               vpiParent: NamedArgument
+                              vpiDecompile: "$time()"
                               vpiName Identifier name:$time start:19:55 end:19:60:
                           NamedArgument start:19:61 end:19:64:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:19:61 end:19:64:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_tri
                                 vpiActual: StringTypespec
                           NamedArgument start:19:65 end:19:66:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:A start:19:65 end:19:66:
                               vpiParent: NamedArgument
+                              vpiDecompile: A
                               vpiName: A
                               vpiFullName: assert_tri.A
                               vpiActual: Net name:A
@@ -1946,23 +1996,26 @@ Design name:unnamed:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:19:67 end:19:70:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_tri
                                 vpiActual: StringTypespec
                           NamedArgument start:19:71 end:19:72:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:B start:19:71 end:19:72:
                               vpiParent: NamedArgument
+                              vpiDecompile: B
                               vpiName: B
                               vpiFullName: assert_tri.B
                               vpiActual: Net name:B
                       SysTaskCall name:$stop start:20:13 end:20:18:
                         vpiParent: Begin
+                        vpiDecompile: "$stop"
                         vpiName Identifier name:$stop start:20:13 end:20:18:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -1974,6 +2027,7 @@ Design name:unnamed:
           vpiExpr: Net name:en
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:en
+            vpiDecompile: logic
             vpiFullName: assert_tri.en
             vpiActual: LogicTypespec
         IODecl name:A start:13:35 end:13:36:
@@ -1983,6 +2037,7 @@ Design name:unnamed:
           vpiExpr: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:A
+            vpiDecompile: logic
             vpiFullName: assert_tri.A
             vpiActual: LogicTypespec
         IODecl name:B start:13:44 end:13:45:
@@ -1992,6 +2047,7 @@ Design name:unnamed:
           vpiExpr: Net name:B
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:B
+            vpiDecompile: logic
             vpiFullName: assert_tri.B
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -2016,6 +2072,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:8 end:25:16:
         vpiParent: Module name:assert_Z
+        vpiDecompile: work
         vpiName: work
         vpiFullName: assert_Z.work
         vpiActual: Library name:work
@@ -2023,22 +2080,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:clk start:25:23 end:25:26:
           vpiParent: Module name:assert_Z
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: assert_Z.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: assert_Z.clk
             vpiActual: LogicTypespec
         Net name:A start:25:34 end:25:35:
           vpiParent: Module name:assert_Z
+          vpiDecompile: A
           vpiName: A
           vpiFullName: assert_Z.A
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:A
+            vpiDecompile: logic
             vpiFullName: assert_Z.A
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -2050,11 +2111,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:25:23 end:25:26:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: assert_Z.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: assert_Z.clk
             vpiActual: LogicTypespec
         Port name:A start:25:34 end:25:35:
@@ -2065,11 +2128,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:A start:25:34 end:25:35:
             vpiParent: Port name:A
+            vpiDecompile: A
             vpiName: A
             vpiFullName: assert_Z.A.A
             vpiActual: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: Port name:A
+            vpiDecompile: logic
             vpiFullName: assert_Z.A
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -2079,10 +2144,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:26:14 end:26:25:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:26:22 end:26:25:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: assert_Z.clk
                   vpiActual: Net name:clk
@@ -2097,33 +2164,37 @@ Design name:unnamed:
                     vpiParent: DelayControl
                   vpiDelay Constant start:28:10 end:28:11:
                     vpiParent: DelayControl
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: assert_Z
                       vpiActual: IntTypespec
                 IfStmt start:29:9 end:33:12:
                   vpiParent: Begin
                   vpiCondition Operation start:29:13 end:29:23:
                     vpiParent: IfStmt
+                    vpiDecompile: "A === 1'bZ"
                     vpiOpType: case eq (16)
                     vpiOperand (2 items):
                       RefObj name:A start:29:13 end:29:14:
                         vpiParent: Operation
+                        vpiDecompile: A
                         vpiName: A
                         vpiFullName: assert_Z.A
                         vpiActual: Net name:A
                       Constant start:29:19 end:29:23:
                         vpiParent: Operation
+                        vpiDecompile: "1'bZ"
                         vpiConstType: binary (3)
                         vpiSize: 1
-                        vpiDecompile: "1'bZ"
                         vpiValue: Z
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: logic
                           vpiFullName: assert_Z
                           vpiActual: LogicTypespec
                   vpiStmt Begin start:30:9 end:33:12:
@@ -2132,46 +2203,52 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:31:13 end:31:67:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"ERROR: ASSERTION FAILED in %m:\", $time(), \" \", A)"
                         vpiName Identifier name:$display start:31:13 end:31:21:
                         vpiArgument (4 items):
                           NamedArgument start:31:22 end:31:54:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:31:22 end:31:54:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiConstType: string (6)
                               vpiSize: 240
-                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiValue: "ERROR: ASSERTION FAILED in %m:"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_Z
                                 vpiActual: StringTypespec
                           NamedArgument start:31:55 end:31:60:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn SysFuncCall name:$time start:31:55 end:31:60:
                               vpiParent: NamedArgument
+                              vpiDecompile: "$time()"
                               vpiName Identifier name:$time start:31:55 end:31:60:
                           NamedArgument start:31:61 end:31:64:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:31:61 end:31:64:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_Z
                                 vpiActual: StringTypespec
                           NamedArgument start:31:65 end:31:66:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:A start:31:65 end:31:66:
                               vpiParent: NamedArgument
+                              vpiDecompile: A
                               vpiName: A
                               vpiFullName: assert_Z.A
                               vpiActual: Net name:A
                       SysTaskCall name:$stop start:32:13 end:32:18:
                         vpiParent: Begin
+                        vpiDecompile: "$stop"
                         vpiName Identifier name:$stop start:32:13 end:32:18:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -2183,6 +2260,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: assert_Z.clk
             vpiActual: LogicTypespec
         IODecl name:A start:25:34 end:25:35:
@@ -2192,6 +2270,7 @@ Design name:unnamed:
           vpiExpr: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:A
+            vpiDecompile: logic
             vpiFullName: assert_Z.A
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -2216,6 +2295,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:37:8 end:37:19:
         vpiParent: Module name:assert_comb
+        vpiDecompile: work
         vpiName: work
         vpiFullName: assert_comb.work
         vpiActual: Library name:work
@@ -2223,22 +2303,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:A start:37:26 end:37:27:
           vpiParent: Module name:assert_comb
+          vpiDecompile: A
           vpiName: A
           vpiFullName: assert_comb.A
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:A
+            vpiDecompile: logic
             vpiFullName: assert_comb.A
             vpiActual: LogicTypespec
         Net name:B start:37:35 end:37:36:
           vpiParent: Module name:assert_comb
+          vpiDecompile: B
           vpiName: B
           vpiFullName: assert_comb.B
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:B
+            vpiDecompile: logic
             vpiFullName: assert_comb.B
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -2250,11 +2334,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:A start:37:26 end:37:27:
             vpiParent: Port name:A
+            vpiDecompile: A
             vpiName: A
             vpiFullName: assert_comb.A.A
             vpiActual: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: Port name:A
+            vpiDecompile: logic
             vpiFullName: assert_comb.A
             vpiActual: LogicTypespec
         Port name:B start:37:35 end:37:36:
@@ -2265,11 +2351,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:B start:37:35 end:37:36:
             vpiParent: Port name:B
+            vpiDecompile: B
             vpiName: B
             vpiFullName: assert_comb.B.B
             vpiActual: Net name:B
           vpiTypespec RefTypespec:
             vpiParent: Port name:B
+            vpiDecompile: logic
             vpiFullName: assert_comb.B
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -2288,27 +2376,31 @@ Design name:unnamed:
                     vpiParent: DelayControl
                   vpiDelay Constant start:40:10 end:40:11:
                     vpiParent: DelayControl
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: assert_comb
                       vpiActual: IntTypespec
                 IfStmt start:41:9 end:45:12:
                   vpiParent: Begin
                   vpiCondition Operation start:41:13 end:41:20:
                     vpiParent: IfStmt
+                    vpiDecompile: A !== B
                     vpiOpType: case neq (17)
                     vpiOperand (2 items):
                       RefObj name:A start:41:13 end:41:14:
                         vpiParent: Operation
+                        vpiDecompile: A
                         vpiName: A
                         vpiFullName: assert_comb.A
                         vpiActual: Net name:A
                       RefObj name:B start:41:19 end:41:20:
                         vpiParent: Operation
+                        vpiDecompile: B
                         vpiName: B
                         vpiFullName: assert_comb.B
                         vpiActual: Net name:B
@@ -2318,41 +2410,46 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$display start:43:13 end:43:73:
                         vpiParent: Begin
+                        vpiDecompile: "$display(\"ERROR: ASSERTION FAILED in %m:\", $time(), \" \", A, \" \", B)"
                         vpiName Identifier name:$display start:43:13 end:43:21:
                         vpiArgument (6 items):
                           NamedArgument start:43:22 end:43:54:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:43:22 end:43:54:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiConstType: string (6)
                               vpiSize: 240
-                              vpiDecompile: "\"ERROR: ASSERTION FAILED in %m:\""
                               vpiValue: "ERROR: ASSERTION FAILED in %m:"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_comb
                                 vpiActual: StringTypespec
                           NamedArgument start:43:55 end:43:60:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn SysFuncCall name:$time start:43:55 end:43:60:
                               vpiParent: NamedArgument
+                              vpiDecompile: "$time()"
                               vpiName Identifier name:$time start:43:55 end:43:60:
                           NamedArgument start:43:61 end:43:64:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:43:61 end:43:64:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_comb
                                 vpiActual: StringTypespec
                           NamedArgument start:43:65 end:43:66:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:A start:43:65 end:43:66:
                               vpiParent: NamedArgument
+                              vpiDecompile: A
                               vpiName: A
                               vpiFullName: assert_comb.A
                               vpiActual: Net name:A
@@ -2360,23 +2457,26 @@ Design name:unnamed:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn Constant start:43:67 end:43:70:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\" \""
                               vpiConstType: string (6)
                               vpiSize: 8
-                              vpiDecompile: "\" \""
                               vpiValue: ""
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: assert_comb
                                 vpiActual: StringTypespec
                           NamedArgument start:43:71 end:43:72:
                             vpiParent: SysTaskCall name:$display
                             vpiHighConn RefObj name:B start:43:71 end:43:72:
                               vpiParent: NamedArgument
+                              vpiDecompile: B
                               vpiName: B
                               vpiFullName: assert_comb.B
                               vpiActual: Net name:B
                       SysTaskCall name:$stop start:44:13 end:44:18:
                         vpiParent: Begin
+                        vpiDecompile: "$stop"
                         vpiName Identifier name:$stop start:44:13 end:44:18:
                         vpiIsProperty: true
             vpiIsImplicitControl: true
@@ -2389,6 +2489,7 @@ Design name:unnamed:
           vpiExpr: Net name:A
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:A
+            vpiDecompile: logic
             vpiFullName: assert_comb.A
             vpiActual: LogicTypespec
         IODecl name:B start:37:35 end:37:36:
@@ -2398,6 +2499,7 @@ Design name:unnamed:
           vpiExpr: Net name:B
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:B
+            vpiDecompile: logic
             vpiFullName: assert_comb.B
             vpiActual: LogicTypespec
       vpiSysTaskCall (3 items):
@@ -2411,28 +2513,32 @@ Design name:unnamed:
       vpiVariable (3 items):
         Variable name:P start:2:174 end:2:175:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: P
           vpiName: P
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).P
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:158 end:2:173:
             vpiParent: Variable name:P
+            vpiDecompile: logic [AW + BW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).P
             vpiActual: LogicTypespec
         Variable name:Ar start:3:25 end:3:27:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: Ar
           vpiAttribute (1 items):
             Attribute name:keep start:3:4 end:3:8:
               vpiParent: Variable name:Ar
               vpiName: keep
               vpiValue Constant start:3:4 end:3:8:
                 vpiParent: Attribute name:keep
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int unsigned
                   vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Ar.keep
                   vpiActual: IntTypespec
           vpiName: Ar
@@ -2441,22 +2547,25 @@ Design name:unnamed:
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:3:12 end:3:24:
             vpiParent: Variable name:Ar
+            vpiDecompile: logic [AW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Ar
             vpiActual: LogicTypespec
         Variable name:Br start:4:25 end:4:27:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: Br
           vpiAttribute (1 items):
             Attribute name:keep start:4:4 end:4:8:
               vpiParent: Variable name:Br
               vpiName: keep
               vpiValue Constant start:4:4 end:4:8:
                 vpiParent: Attribute name:keep
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int unsigned
                   vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Br.keep
                   vpiActual: IntTypespec
           vpiName: Br
@@ -2465,97 +2574,113 @@ Design name:unnamed:
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:4:12 end:4:24:
             vpiParent: Variable name:Br
+            vpiDecompile: logic [BW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Br
             vpiActual: LogicTypespec
       vpiParameter (5 items):
         Parameter name:AW start:2:39 end:2:41:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: AW
           vpiName: AW
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AW
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:AW
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AW
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:42 end:2:44:
             vpiParent: Parameter name:AW
+            vpiDecompile: "16"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "16"
             vpiValue: 16
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AW
               vpiActual: IntTypespec
         Parameter name:BW start:2:46 end:2:48:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: BW
           vpiName: BW
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BW
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BW
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BW
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:49 end:2:51:
             vpiParent: Parameter name:BW
+            vpiDecompile: "16"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "16"
             vpiValue: 16
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BW
               vpiActual: IntTypespec
         Parameter name:AREG start:2:53 end:2:57:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: AREG
           vpiName: AREG
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AREG
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:AREG
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AREG
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:58 end:2:59:
             vpiParent: Parameter name:AREG
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AREG
               vpiActual: IntTypespec
         Parameter name:BREG start:2:61 end:2:65:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: BREG
           vpiName: BREG
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BREG
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BREG
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BREG
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:66 end:2:67:
             vpiParent: Parameter name:BREG
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BREG
               vpiActual: IntTypespec
         Parameter name:PREG start:2:69 end:2:73:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: PREG
           vpiName: PREG
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).PREG
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:PREG
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).PREG
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:74 end:2:75:
             vpiParent: Parameter name:PREG
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).PREG
               vpiActual: IntTypespec
       vpiTypespec (6 items):
@@ -2569,31 +2694,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:2:111 end:2:115:
                 vpiParent: Range
+                vpiDecompile: AW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:AW start:2:111 end:2:113:
                     vpiParent: Operation
+                    vpiDecompile: AW
                     vpiName: AW
                     vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AW
                     vpiActual: Parameter name:AW
                   Constant start:2:114 end:2:115:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:2:116 end:2:117:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2604,31 +2733,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:2:129 end:2:133:
                 vpiParent: Range
+                vpiDecompile: BW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:BW start:2:129 end:2:131:
                     vpiParent: Operation
+                    vpiDecompile: BW
                     vpiName: BW
                     vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BW
                     vpiActual: Parameter name:BW
                   Constant start:2:132 end:2:133:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:2:134 end:2:135:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2639,40 +2772,46 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:2:163 end:2:170:
                 vpiParent: Range
+                vpiDecompile: AW + BW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   Operation start:2:163 end:2:168:
                     vpiParent: Operation
+                    vpiDecompile: AW + BW
                     vpiOpType: add (24)
                     vpiOperand (2 items):
                       RefObj name:AW start:2:163 end:2:165:
                         vpiParent: Operation
+                        vpiDecompile: AW
                         vpiName: AW
                         vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AW
                         vpiActual: Parameter name:AW
                       RefObj name:BW start:2:166 end:2:168:
                         vpiParent: Operation
+                        vpiDecompile: BW
                         vpiName: BW
                         vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BW
                         vpiActual: Parameter name:BW
                   Constant start:2:169 end:2:170:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:2:171 end:2:172:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2683,31 +2822,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:3:17 end:3:21:
                 vpiParent: Range
+                vpiDecompile: AW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:AW start:3:17 end:3:19:
                     vpiParent: Operation
+                    vpiDecompile: AW
                     vpiName: AW
                     vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AW
                     vpiActual: Parameter name:AW
                   Constant start:3:20 end:3:21:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:3:22 end:3:23:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2718,31 +2861,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:4:17 end:4:21:
                 vpiParent: Range
+                vpiDecompile: BW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:BW start:4:17 end:4:19:
                     vpiParent: Operation
+                    vpiDecompile: BW
                     vpiName: BW
                     vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BW
                     vpiActual: Parameter name:BW
                   Constant start:4:20 end:4:21:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:4:22 end:4:23:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -2752,12 +2899,13 @@ Design name:unnamed:
           vpiName: top
           vpiValue Constant start:1:4 end:1:7:
             vpiParent: Attribute name:top
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int unsigned
               vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).top
               vpiActual: IntTypespec
       vpiDefName: mul_16_16_keepABP_
@@ -2770,6 +2918,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:2:8 end:2:26:
         vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).work
         vpiActual: Library name:work
@@ -2777,62 +2926,74 @@ Design name:unnamed:
       vpiNet (6 items):
         Net name:clk start:2:84 end:2:87:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).clk
             vpiActual: LogicTypespec
         Net name:A start:2:119 end:2:120:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: A
           vpiName: A
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).A
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:2:110 end:2:118:
             vpiParent: Net name:A
+            vpiDecompile: logic [AW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).A
             vpiActual: LogicTypespec
         Net name:B start:2:137 end:2:138:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: B
           vpiName: B
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).B
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:2:128 end:2:136:
             vpiParent: Net name:B
+            vpiDecompile: logic [BW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).B
             vpiActual: LogicTypespec
         Net name:CEA start:2:89 end:2:92:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: CEA
           vpiName: CEA
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEA
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:CEA
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEA
             vpiActual: LogicTypespec
         Net name:CEB start:2:94 end:2:97:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: CEB
           vpiName: CEB
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEB
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:CEB
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEB
             vpiActual: LogicTypespec
         Net name:CEP start:2:99 end:2:102:
           vpiParent: Module name:mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
+          vpiDecompile: CEP
           vpiName: CEP
           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEP
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:CEP
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEP
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -2844,11 +3005,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:2:84 end:2:87:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).clk
             vpiActual: LogicTypespec
         Port name:CEA start:2:89 end:2:92:
@@ -2859,11 +3022,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:CEA start:2:89 end:2:92:
             vpiParent: Port name:CEA
+            vpiDecompile: CEA
             vpiName: CEA
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEA.CEA
             vpiActual: Net name:CEA
           vpiTypespec RefTypespec:
             vpiParent: Port name:CEA
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEA
             vpiActual: LogicTypespec
         Port name:CEB start:2:94 end:2:97:
@@ -2874,11 +3039,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:CEB start:2:94 end:2:97:
             vpiParent: Port name:CEB
+            vpiDecompile: CEB
             vpiName: CEB
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEB.CEB
             vpiActual: Net name:CEB
           vpiTypespec RefTypespec:
             vpiParent: Port name:CEB
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEB
             vpiActual: LogicTypespec
         Port name:CEP start:2:99 end:2:102:
@@ -2889,11 +3056,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:CEP start:2:99 end:2:102:
             vpiParent: Port name:CEP
+            vpiDecompile: CEP
             vpiName: CEP
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEP.CEP
             vpiActual: Net name:CEP
           vpiTypespec RefTypespec:
             vpiParent: Port name:CEP
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEP
             vpiActual: LogicTypespec
         Port name:A start:2:119 end:2:120:
@@ -2904,11 +3073,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:A start:2:119 end:2:120:
             vpiParent: Port name:A
+            vpiDecompile: A
             vpiName: A
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).A.A
             vpiActual: Net name:A
           vpiTypespec RefTypespec start:2:110 end:2:118:
             vpiParent: Port name:A
+            vpiDecompile: logic [AW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).A
             vpiActual: LogicTypespec
         Port name:B start:2:137 end:2:138:
@@ -2919,11 +3090,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:B start:2:137 end:2:138:
             vpiParent: Port name:B
+            vpiDecompile: B
             vpiName: B
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).B.B
             vpiActual: Net name:B
           vpiTypespec RefTypespec start:2:128 end:2:136:
             vpiParent: Port name:B
+            vpiDecompile: logic [BW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).B
             vpiActual: LogicTypespec
         Port name:P start:2:174 end:2:175:
@@ -2934,11 +3107,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:P start:2:174 end:2:175:
             vpiParent: Port name:P
+            vpiDecompile: P
             vpiName: P
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).P.P
             vpiActual: Variable name:P
           vpiTypespec RefTypespec start:2:158 end:2:173:
             vpiParent: Port name:P
+            vpiDecompile: logic [AW + BW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).P
             vpiActual: LogicTypespec
           vpiAttribute (1 items):
@@ -2947,12 +3122,13 @@ Design name:unnamed:
               vpiName: keep
               vpiValue Constant start:2:143 end:2:147:
                 vpiParent: Attribute name:keep
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int unsigned
                   vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).P.keep
                   vpiActual: IntTypespec
       vpiIODecl (7 items):
@@ -2963,6 +3139,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).clk
             vpiActual: LogicTypespec
         IODecl name:CEA start:2:89 end:2:92:
@@ -2972,6 +3149,7 @@ Design name:unnamed:
           vpiExpr: Net name:CEA
           vpiTypespec RefTypespec start:2:89 end:2:92:
             vpiParent: IODecl name:CEA
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEA
             vpiActual: LogicTypespec
         IODecl name:CEB start:2:94 end:2:97:
@@ -2981,6 +3159,7 @@ Design name:unnamed:
           vpiExpr: Net name:CEB
           vpiTypespec RefTypespec start:2:94 end:2:97:
             vpiParent: IODecl name:CEB
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEB
             vpiActual: LogicTypespec
         IODecl name:CEP start:2:99 end:2:102:
@@ -2990,6 +3169,7 @@ Design name:unnamed:
           vpiExpr: Net name:CEP
           vpiTypespec RefTypespec start:2:99 end:2:102:
             vpiParent: IODecl name:CEP
+            vpiDecompile: logic
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).CEP
             vpiActual: LogicTypespec
         IODecl name:A start:2:119 end:2:120:
@@ -2999,6 +3179,7 @@ Design name:unnamed:
           vpiExpr: Net name:A
           vpiTypespec RefTypespec start:2:110 end:2:118:
             vpiParent: IODecl name:A
+            vpiDecompile: logic [AW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).A
             vpiActual: LogicTypespec
         IODecl name:B start:2:137 end:2:138:
@@ -3008,6 +3189,7 @@ Design name:unnamed:
           vpiExpr: Net name:B
           vpiTypespec RefTypespec start:2:128 end:2:136:
             vpiParent: IODecl name:B
+            vpiDecompile: logic [BW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).B
             vpiActual: LogicTypespec
         IODecl name:P start:2:174 end:2:175:
@@ -3017,6 +3199,7 @@ Design name:unnamed:
           vpiExpr: Variable name:P
           vpiTypespec RefTypespec start:2:158 end:2:173:
             vpiParent: IODecl name:P
+            vpiDecompile: logic [AW + BW - 1:0]
             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).P
             vpiActual: LogicTypespec
       vpiGenStmt (1 items):
@@ -3027,6 +3210,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:AREG start:6:9 end:6:13:
                 vpiParent: GenIfElse
+                vpiDecompile: AREG
                 vpiName: AREG
                 vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).AREG
                 vpiActual: Parameter name:AREG
@@ -3041,10 +3225,12 @@ Design name:unnamed:
                       vpiParent: Always
                       vpiCondition Operation start:7:18 end:7:29:
                         vpiParent: EventControl
+                        vpiDecompile: posedge clk
                         vpiOpType: posedge (39)
                         vpiOperand (1 items):
                           RefObj name:clk start:7:26 end:7:29:
                             vpiParent: Operation
+                            vpiDecompile: clk
                             vpiName: clk
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).clk
                             vpiActual: Net name:clk
@@ -3052,12 +3238,13 @@ Design name:unnamed:
                         vpiParent: EventControl
                         vpiCondition Constant start:7:35 end:7:36:
                           vpiParent: IfStmt
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                             vpiActual: IntTypespec
                         vpiStmt Assignment start:7:38 end:7:45:
@@ -3065,11 +3252,13 @@ Design name:unnamed:
                           vpiOpType: assignment (96)
                           vpiLhs RefObj name:Ar start:7:38 end:7:40:
                             vpiParent: Assignment
+                            vpiDecompile: Ar
                             vpiName: Ar
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Ar
                             vpiActual: Variable name:Ar
                           vpiRhs RefObj name:A start:7:44 end:7:45:
                             vpiParent: Assignment
+                            vpiDecompile: A
                             vpiName: A
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).A
                             vpiActual: Net name:A
@@ -3088,11 +3277,13 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:Ar start:10:19 end:10:21:
                           vpiParent: Assignment
+                          vpiDecompile: Ar
                           vpiName: Ar
                           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Ar
                           vpiActual: Variable name:Ar
                         vpiRhs RefObj name:A start:10:25 end:10:26:
                           vpiParent: Assignment
+                          vpiDecompile: A
                           vpiName: A
                           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).A
                           vpiActual: Net name:A
@@ -3102,6 +3293,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:BREG start:11:9 end:11:13:
                 vpiParent: GenIfElse
+                vpiDecompile: BREG
                 vpiName: BREG
                 vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).BREG
                 vpiActual: Parameter name:BREG
@@ -3116,10 +3308,12 @@ Design name:unnamed:
                       vpiParent: Always
                       vpiCondition Operation start:12:18 end:12:29:
                         vpiParent: EventControl
+                        vpiDecompile: posedge clk
                         vpiOpType: posedge (39)
                         vpiOperand (1 items):
                           RefObj name:clk start:12:26 end:12:29:
                             vpiParent: Operation
+                            vpiDecompile: clk
                             vpiName: clk
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).clk
                             vpiActual: Net name:clk
@@ -3127,12 +3321,13 @@ Design name:unnamed:
                         vpiParent: EventControl
                         vpiCondition Constant start:12:35 end:12:36:
                           vpiParent: IfStmt
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                             vpiActual: IntTypespec
                         vpiStmt Assignment start:12:38 end:12:45:
@@ -3140,11 +3335,13 @@ Design name:unnamed:
                           vpiOpType: assignment (96)
                           vpiLhs RefObj name:Br start:12:38 end:12:40:
                             vpiParent: Assignment
+                            vpiDecompile: Br
                             vpiName: Br
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Br
                             vpiActual: Variable name:Br
                           vpiRhs RefObj name:B start:12:44 end:12:45:
                             vpiParent: Assignment
+                            vpiDecompile: B
                             vpiName: B
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).B
                             vpiActual: Net name:B
@@ -3163,11 +3360,13 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:Br start:15:19 end:15:21:
                           vpiParent: Assignment
+                          vpiDecompile: Br
                           vpiName: Br
                           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Br
                           vpiActual: Variable name:Br
                         vpiRhs RefObj name:B start:15:25 end:15:26:
                           vpiParent: Assignment
+                          vpiDecompile: B
                           vpiName: B
                           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).B
                           vpiActual: Net name:B
@@ -3177,6 +3376,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:PREG start:16:9 end:16:13:
                 vpiParent: GenIfElse
+                vpiDecompile: PREG
                 vpiName: PREG
                 vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).PREG
                 vpiActual: Parameter name:PREG
@@ -3191,10 +3391,12 @@ Design name:unnamed:
                       vpiParent: Always
                       vpiCondition Operation start:17:18 end:17:29:
                         vpiParent: EventControl
+                        vpiDecompile: posedge clk
                         vpiOpType: posedge (39)
                         vpiOperand (1 items):
                           RefObj name:clk start:17:26 end:17:29:
                             vpiParent: Operation
+                            vpiDecompile: clk
                             vpiName: clk
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).clk
                             vpiActual: Net name:clk
@@ -3202,12 +3404,13 @@ Design name:unnamed:
                         vpiParent: EventControl
                         vpiCondition Constant start:17:35 end:17:36:
                           vpiParent: IfStmt
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1))
                             vpiActual: IntTypespec
                         vpiStmt Assignment start:17:38 end:17:50:
@@ -3215,20 +3418,24 @@ Design name:unnamed:
                           vpiOpType: assignment (96)
                           vpiLhs RefObj name:P start:17:38 end:17:39:
                             vpiParent: Assignment
+                            vpiDecompile: P
                             vpiName: P
                             vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).P
                             vpiActual: Variable name:P
                           vpiRhs Operation start:17:43 end:17:50:
                             vpiParent: Assignment
+                            vpiDecompile: Ar * Br
                             vpiOpType: multiply (25)
                             vpiOperand (2 items):
                               RefObj name:Ar start:17:43 end:17:45:
                                 vpiParent: Operation
+                                vpiDecompile: Ar
                                 vpiName: Ar
                                 vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Ar
                                 vpiActual: Variable name:Ar
                               RefObj name:Br start:17:48 end:17:50:
                                 vpiParent: Operation
+                                vpiDecompile: Br
                                 vpiName: Br
                                 vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Br
                                 vpiActual: Variable name:Br
@@ -3247,20 +3454,24 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:P start:20:19 end:20:20:
                           vpiParent: Assignment
+                          vpiDecompile: P
                           vpiName: P
                           vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).P
                           vpiActual: Variable name:P
                         vpiRhs Operation start:20:24 end:20:31:
                           vpiParent: Assignment
+                          vpiDecompile: Ar * Br
                           vpiOpType: multiply (25)
                           vpiOperand (2 items):
                             RefObj name:Ar start:20:24 end:20:26:
                               vpiParent: Operation
+                              vpiDecompile: Ar
                               vpiName: Ar
                               vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Ar
                               vpiActual: Variable name:Ar
                             RefObj name:Br start:20:29 end:20:31:
                               vpiParent: Operation
+                              vpiDecompile: Br
                               vpiName: Br
                               vpiFullName: mul_16_16_keepABP_ #(.AW(16), .BW(16), .AREG(1), .BREG(1), .PREG(1)).Br
                               vpiActual: Variable name:Br
@@ -3278,22 +3489,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:26:11 end:26:15:
                 vpiParent: Range
+                vpiDecompile: "4095"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "4095"
                 vpiValue: 4095
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: "__test"
                   vpiActual: IntTypespec
               vpiRightRange Constant start:26:16 end:26:17:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: "__test"
                   vpiActual: IntTypespec
           vpiVector: true
@@ -3307,6 +3520,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:8 end:25:14:
         vpiParent: Module name:__test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: "__test.work"
         vpiActual: Library name:work
@@ -3314,6 +3528,7 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:assert_area start:26:19 end:26:30:
           vpiParent: Module name:__test
+          vpiDecompile: assert_area
           vpiName: assert_area
           vpiFullName: "__test.assert_area"
           vpiConstantSelect: true
@@ -3321,16 +3536,18 @@ Design name:unnamed:
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:26:10 end:26:18:
             vpiParent: Net name:assert_area
+            vpiDecompile: logic [4095:0]
             vpiFullName: "__test.assert_area"
             vpiActual: LogicTypespec
           vpiValue Constant start:26:33 end:26:126:
             vpiParent: Net name:assert_area
+            vpiDecompile: "\"cd mul_16_16_keepABP_; select t:SB_MAC16 -assert-count 1; select t:SB_DFF* -assert-count 32\""
             vpiConstType: string (6)
             vpiSize: 728
-            vpiDecompile: "\"cd mul_16_16_keepABP_; select t:SB_MAC16 -assert-count 1; select t:SB_DFF* -assert-count 32\""
             vpiValue: cd mul_16_16_keepABP_; select t:SB_MAC16 -assert-count 1; select t:SB_DFF* -assert-count 32
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: string
               vpiFullName: "__test.assert_area"
               vpiActual: StringTypespec
       vpiUnit: Unit
@@ -3341,38 +3558,44 @@ Design name:unnamed:
       vpiVariable (3 items):
         Variable name:P start:2:161 end:2:162:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: P
           vpiName: P
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).P
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:2:145 end:2:160:
             vpiParent: Variable name:P
+            vpiDecompile: logic [AW + BW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).P
             vpiActual: LogicTypespec
         Variable name:Ar start:3:14 end:3:16:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: Ar
           vpiName: Ar
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Ar
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:3:1 end:3:13:
             vpiParent: Variable name:Ar
+            vpiDecompile: logic [AW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Ar
             vpiActual: LogicTypespec
         Variable name:Br start:4:25 end:4:27:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: Br
           vpiAttribute (1 items):
             Attribute name:keep start:4:4 end:4:8:
               vpiParent: Variable name:Br
               vpiName: keep
               vpiValue Constant start:4:4 end:4:8:
                 vpiParent: Attribute name:keep
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int unsigned
                   vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Br.keep
                   vpiActual: IntTypespec
           vpiName: Br
@@ -3381,97 +3604,113 @@ Design name:unnamed:
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:4:12 end:4:24:
             vpiParent: Variable name:Br
+            vpiDecompile: logic [BW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Br
             vpiActual: LogicTypespec
       vpiParameter (5 items):
         Parameter name:AW start:2:37 end:2:39:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: AW
           vpiName: AW
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AW
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:AW
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AW
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:40 end:2:42:
             vpiParent: Parameter name:AW
+            vpiDecompile: "32"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "32"
             vpiValue: 32
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AW
               vpiActual: IntTypespec
         Parameter name:BW start:2:44 end:2:46:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: BW
           vpiName: BW
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BW
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BW
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BW
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:47 end:2:49:
             vpiParent: Parameter name:BW
+            vpiDecompile: "32"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "32"
             vpiValue: 32
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BW
               vpiActual: IntTypespec
         Parameter name:AREG start:2:51 end:2:55:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: AREG
           vpiName: AREG
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AREG
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:AREG
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AREG
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:56 end:2:57:
             vpiParent: Parameter name:AREG
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AREG
               vpiActual: IntTypespec
         Parameter name:BREG start:2:59 end:2:63:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: BREG
           vpiName: BREG
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BREG
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BREG
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BREG
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:64 end:2:65:
             vpiParent: Parameter name:BREG
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BREG
               vpiActual: IntTypespec
         Parameter name:PREG start:2:67 end:2:71:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: PREG
           vpiName: PREG
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).PREG
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:PREG
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).PREG
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:72 end:2:73:
             vpiParent: Parameter name:PREG
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).PREG
               vpiActual: IntTypespec
       vpiTypespec (6 items):
@@ -3485,31 +3724,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:2:109 end:2:113:
                 vpiParent: Range
+                vpiDecompile: AW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:AW start:2:109 end:2:111:
                     vpiParent: Operation
+                    vpiDecompile: AW
                     vpiName: AW
                     vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AW
                     vpiActual: Parameter name:AW
                   Constant start:2:112 end:2:113:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:2:114 end:2:115:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -3520,31 +3763,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:2:127 end:2:131:
                 vpiParent: Range
+                vpiDecompile: BW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:BW start:2:127 end:2:129:
                     vpiParent: Operation
+                    vpiDecompile: BW
                     vpiName: BW
                     vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BW
                     vpiActual: Parameter name:BW
                   Constant start:2:130 end:2:131:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:2:132 end:2:133:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -3555,40 +3802,46 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:2:150 end:2:157:
                 vpiParent: Range
+                vpiDecompile: AW + BW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   Operation start:2:150 end:2:155:
                     vpiParent: Operation
+                    vpiDecompile: AW + BW
                     vpiOpType: add (24)
                     vpiOperand (2 items):
                       RefObj name:AW start:2:150 end:2:152:
                         vpiParent: Operation
+                        vpiDecompile: AW
                         vpiName: AW
                         vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AW
                         vpiActual: Parameter name:AW
                       RefObj name:BW start:2:153 end:2:155:
                         vpiParent: Operation
+                        vpiDecompile: BW
                         vpiName: BW
                         vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BW
                         vpiActual: Parameter name:BW
                   Constant start:2:156 end:2:157:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:2:158 end:2:159:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -3599,31 +3852,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:3:6 end:3:10:
                 vpiParent: Range
+                vpiDecompile: AW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:AW start:3:6 end:3:8:
                     vpiParent: Operation
+                    vpiDecompile: AW
                     vpiName: AW
                     vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AW
                     vpiActual: Parameter name:AW
                   Constant start:3:9 end:3:10:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:3:11 end:3:12:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -3634,31 +3891,35 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Operation start:4:17 end:4:21:
                 vpiParent: Range
+                vpiDecompile: BW - 1
                 vpiOpType: subtract (11)
                 vpiOperand (2 items):
                   RefObj name:BW start:4:17 end:4:19:
                     vpiParent: Operation
+                    vpiDecompile: BW
                     vpiName: BW
                     vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BW
                     vpiActual: Parameter name:BW
                   Constant start:4:20 end:4:21:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                       vpiActual: IntTypespec
               vpiRightRange Constant start:4:22 end:4:23:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                   vpiActual: IntTypespec
           vpiVector: true
@@ -3668,12 +3929,13 @@ Design name:unnamed:
           vpiName: top
           vpiValue Constant start:1:4 end:1:7:
             vpiParent: Attribute name:top
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int unsigned
               vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).top
               vpiActual: IntTypespec
       vpiDefName: mul_32_32_keepB_
@@ -3686,6 +3948,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:2:8 end:2:24:
         vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).work
         vpiActual: Library name:work
@@ -3693,62 +3956,74 @@ Design name:unnamed:
       vpiNet (6 items):
         Net name:clk start:2:82 end:2:85:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).clk
             vpiActual: LogicTypespec
         Net name:A start:2:117 end:2:118:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: A
           vpiName: A
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).A
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:2:108 end:2:116:
             vpiParent: Net name:A
+            vpiDecompile: logic [AW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).A
             vpiActual: LogicTypespec
         Net name:B start:2:135 end:2:136:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: B
           vpiName: B
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).B
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:2:126 end:2:134:
             vpiParent: Net name:B
+            vpiDecompile: logic [BW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).B
             vpiActual: LogicTypespec
         Net name:CEA start:2:87 end:2:90:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: CEA
           vpiName: CEA
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEA
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:CEA
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEA
             vpiActual: LogicTypespec
         Net name:CEB start:2:92 end:2:95:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: CEB
           vpiName: CEB
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEB
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:CEB
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEB
             vpiActual: LogicTypespec
         Net name:CEP start:2:97 end:2:100:
           vpiParent: Module name:mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
+          vpiDecompile: CEP
           vpiName: CEP
           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEP
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:CEP
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEP
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -3760,11 +4035,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:2:82 end:2:85:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).clk
             vpiActual: LogicTypespec
         Port name:CEA start:2:87 end:2:90:
@@ -3775,11 +4052,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:CEA start:2:87 end:2:90:
             vpiParent: Port name:CEA
+            vpiDecompile: CEA
             vpiName: CEA
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEA.CEA
             vpiActual: Net name:CEA
           vpiTypespec RefTypespec:
             vpiParent: Port name:CEA
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEA
             vpiActual: LogicTypespec
         Port name:CEB start:2:92 end:2:95:
@@ -3790,11 +4069,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:CEB start:2:92 end:2:95:
             vpiParent: Port name:CEB
+            vpiDecompile: CEB
             vpiName: CEB
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEB.CEB
             vpiActual: Net name:CEB
           vpiTypespec RefTypespec:
             vpiParent: Port name:CEB
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEB
             vpiActual: LogicTypespec
         Port name:CEP start:2:97 end:2:100:
@@ -3805,11 +4086,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:CEP start:2:97 end:2:100:
             vpiParent: Port name:CEP
+            vpiDecompile: CEP
             vpiName: CEP
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEP.CEP
             vpiActual: Net name:CEP
           vpiTypespec RefTypespec:
             vpiParent: Port name:CEP
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEP
             vpiActual: LogicTypespec
         Port name:A start:2:117 end:2:118:
@@ -3820,11 +4103,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:A start:2:117 end:2:118:
             vpiParent: Port name:A
+            vpiDecompile: A
             vpiName: A
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).A.A
             vpiActual: Net name:A
           vpiTypespec RefTypespec start:2:108 end:2:116:
             vpiParent: Port name:A
+            vpiDecompile: logic [AW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).A
             vpiActual: LogicTypespec
         Port name:B start:2:135 end:2:136:
@@ -3835,11 +4120,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:B start:2:135 end:2:136:
             vpiParent: Port name:B
+            vpiDecompile: B
             vpiName: B
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).B.B
             vpiActual: Net name:B
           vpiTypespec RefTypespec start:2:126 end:2:134:
             vpiParent: Port name:B
+            vpiDecompile: logic [BW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).B
             vpiActual: LogicTypespec
         Port name:P start:2:161 end:2:162:
@@ -3850,11 +4137,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:P start:2:161 end:2:162:
             vpiParent: Port name:P
+            vpiDecompile: P
             vpiName: P
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).P.P
             vpiActual: Variable name:P
           vpiTypespec RefTypespec start:2:145 end:2:160:
             vpiParent: Port name:P
+            vpiDecompile: logic [AW + BW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).P
             vpiActual: LogicTypespec
       vpiIODecl (7 items):
@@ -3865,6 +4154,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).clk
             vpiActual: LogicTypespec
         IODecl name:CEA start:2:87 end:2:90:
@@ -3874,6 +4164,7 @@ Design name:unnamed:
           vpiExpr: Net name:CEA
           vpiTypespec RefTypespec start:2:87 end:2:90:
             vpiParent: IODecl name:CEA
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEA
             vpiActual: LogicTypespec
         IODecl name:CEB start:2:92 end:2:95:
@@ -3883,6 +4174,7 @@ Design name:unnamed:
           vpiExpr: Net name:CEB
           vpiTypespec RefTypespec start:2:92 end:2:95:
             vpiParent: IODecl name:CEB
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEB
             vpiActual: LogicTypespec
         IODecl name:CEP start:2:97 end:2:100:
@@ -3892,6 +4184,7 @@ Design name:unnamed:
           vpiExpr: Net name:CEP
           vpiTypespec RefTypespec start:2:97 end:2:100:
             vpiParent: IODecl name:CEP
+            vpiDecompile: logic
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).CEP
             vpiActual: LogicTypespec
         IODecl name:A start:2:117 end:2:118:
@@ -3901,6 +4194,7 @@ Design name:unnamed:
           vpiExpr: Net name:A
           vpiTypespec RefTypespec start:2:108 end:2:116:
             vpiParent: IODecl name:A
+            vpiDecompile: logic [AW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).A
             vpiActual: LogicTypespec
         IODecl name:B start:2:135 end:2:136:
@@ -3910,6 +4204,7 @@ Design name:unnamed:
           vpiExpr: Net name:B
           vpiTypespec RefTypespec start:2:126 end:2:134:
             vpiParent: IODecl name:B
+            vpiDecompile: logic [BW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).B
             vpiActual: LogicTypespec
         IODecl name:P start:2:161 end:2:162:
@@ -3919,6 +4214,7 @@ Design name:unnamed:
           vpiExpr: Variable name:P
           vpiTypespec RefTypespec start:2:145 end:2:160:
             vpiParent: IODecl name:P
+            vpiDecompile: logic [AW + BW - 1:0]
             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).P
             vpiActual: LogicTypespec
       vpiGenStmt (1 items):
@@ -3929,6 +4225,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:AREG start:6:9 end:6:13:
                 vpiParent: GenIfElse
+                vpiDecompile: AREG
                 vpiName: AREG
                 vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).AREG
                 vpiActual: Parameter name:AREG
@@ -3943,10 +4240,12 @@ Design name:unnamed:
                       vpiParent: Always
                       vpiCondition Operation start:7:18 end:7:29:
                         vpiParent: EventControl
+                        vpiDecompile: posedge clk
                         vpiOpType: posedge (39)
                         vpiOperand (1 items):
                           RefObj name:clk start:7:26 end:7:29:
                             vpiParent: Operation
+                            vpiDecompile: clk
                             vpiName: clk
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).clk
                             vpiActual: Net name:clk
@@ -3954,12 +4253,13 @@ Design name:unnamed:
                         vpiParent: EventControl
                         vpiCondition Constant start:7:35 end:7:36:
                           vpiParent: IfStmt
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                             vpiActual: IntTypespec
                         vpiStmt Assignment start:7:38 end:7:45:
@@ -3967,11 +4267,13 @@ Design name:unnamed:
                           vpiOpType: assignment (96)
                           vpiLhs RefObj name:Ar start:7:38 end:7:40:
                             vpiParent: Assignment
+                            vpiDecompile: Ar
                             vpiName: Ar
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Ar
                             vpiActual: Variable name:Ar
                           vpiRhs RefObj name:A start:7:44 end:7:45:
                             vpiParent: Assignment
+                            vpiDecompile: A
                             vpiName: A
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).A
                             vpiActual: Net name:A
@@ -3990,11 +4292,13 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:Ar start:10:19 end:10:21:
                           vpiParent: Assignment
+                          vpiDecompile: Ar
                           vpiName: Ar
                           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Ar
                           vpiActual: Variable name:Ar
                         vpiRhs RefObj name:A start:10:25 end:10:26:
                           vpiParent: Assignment
+                          vpiDecompile: A
                           vpiName: A
                           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).A
                           vpiActual: Net name:A
@@ -4004,6 +4308,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:BREG start:11:9 end:11:13:
                 vpiParent: GenIfElse
+                vpiDecompile: BREG
                 vpiName: BREG
                 vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).BREG
                 vpiActual: Parameter name:BREG
@@ -4018,10 +4323,12 @@ Design name:unnamed:
                       vpiParent: Always
                       vpiCondition Operation start:12:18 end:12:29:
                         vpiParent: EventControl
+                        vpiDecompile: posedge clk
                         vpiOpType: posedge (39)
                         vpiOperand (1 items):
                           RefObj name:clk start:12:26 end:12:29:
                             vpiParent: Operation
+                            vpiDecompile: clk
                             vpiName: clk
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).clk
                             vpiActual: Net name:clk
@@ -4029,12 +4336,13 @@ Design name:unnamed:
                         vpiParent: EventControl
                         vpiCondition Constant start:12:35 end:12:36:
                           vpiParent: IfStmt
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                             vpiActual: IntTypespec
                         vpiStmt Assignment start:12:38 end:12:45:
@@ -4042,11 +4350,13 @@ Design name:unnamed:
                           vpiOpType: assignment (96)
                           vpiLhs RefObj name:Br start:12:38 end:12:40:
                             vpiParent: Assignment
+                            vpiDecompile: Br
                             vpiName: Br
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Br
                             vpiActual: Variable name:Br
                           vpiRhs RefObj name:B start:12:44 end:12:45:
                             vpiParent: Assignment
+                            vpiDecompile: B
                             vpiName: B
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).B
                             vpiActual: Net name:B
@@ -4065,11 +4375,13 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:Br start:15:19 end:15:21:
                           vpiParent: Assignment
+                          vpiDecompile: Br
                           vpiName: Br
                           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Br
                           vpiActual: Variable name:Br
                         vpiRhs RefObj name:B start:15:25 end:15:26:
                           vpiParent: Assignment
+                          vpiDecompile: B
                           vpiName: B
                           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).B
                           vpiActual: Net name:B
@@ -4079,6 +4391,7 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition RefObj name:PREG start:16:9 end:16:13:
                 vpiParent: GenIfElse
+                vpiDecompile: PREG
                 vpiName: PREG
                 vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).PREG
                 vpiActual: Parameter name:PREG
@@ -4093,10 +4406,12 @@ Design name:unnamed:
                       vpiParent: Always
                       vpiCondition Operation start:17:18 end:17:29:
                         vpiParent: EventControl
+                        vpiDecompile: posedge clk
                         vpiOpType: posedge (39)
                         vpiOperand (1 items):
                           RefObj name:clk start:17:26 end:17:29:
                             vpiParent: Operation
+                            vpiDecompile: clk
                             vpiName: clk
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).clk
                             vpiActual: Net name:clk
@@ -4104,12 +4419,13 @@ Design name:unnamed:
                         vpiParent: EventControl
                         vpiCondition Constant start:17:35 end:17:36:
                           vpiParent: IfStmt
+                          vpiDecompile: "1"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "1"
                           vpiValue: 1
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0))
                             vpiActual: IntTypespec
                         vpiStmt Assignment start:17:38 end:17:50:
@@ -4117,20 +4433,24 @@ Design name:unnamed:
                           vpiOpType: assignment (96)
                           vpiLhs RefObj name:P start:17:38 end:17:39:
                             vpiParent: Assignment
+                            vpiDecompile: P
                             vpiName: P
                             vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).P
                             vpiActual: Variable name:P
                           vpiRhs Operation start:17:43 end:17:50:
                             vpiParent: Assignment
+                            vpiDecompile: Ar * Br
                             vpiOpType: multiply (25)
                             vpiOperand (2 items):
                               RefObj name:Ar start:17:43 end:17:45:
                                 vpiParent: Operation
+                                vpiDecompile: Ar
                                 vpiName: Ar
                                 vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Ar
                                 vpiActual: Variable name:Ar
                               RefObj name:Br start:17:48 end:17:50:
                                 vpiParent: Operation
+                                vpiDecompile: Br
                                 vpiName: Br
                                 vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Br
                                 vpiActual: Variable name:Br
@@ -4149,20 +4469,24 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:P start:20:19 end:20:20:
                           vpiParent: Assignment
+                          vpiDecompile: P
                           vpiName: P
                           vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).P
                           vpiActual: Variable name:P
                         vpiRhs Operation start:20:24 end:20:31:
                           vpiParent: Assignment
+                          vpiDecompile: Ar * Br
                           vpiOpType: multiply (25)
                           vpiOperand (2 items):
                             RefObj name:Ar start:20:24 end:20:26:
                               vpiParent: Operation
+                              vpiDecompile: Ar
                               vpiName: Ar
                               vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Ar
                               vpiActual: Variable name:Ar
                             RefObj name:Br start:20:29 end:20:31:
                               vpiParent: Operation
+                              vpiDecompile: Br
                               vpiName: Br
                               vpiFullName: mul_32_32_keepB_ #(.AW(32), .BW(32), .AREG(1), .BREG(1), .PREG(0)).Br
                               vpiActual: Variable name:Br
@@ -4180,22 +4504,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:26:11 end:26:15:
                 vpiParent: Range
+                vpiDecompile: "4095"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "4095"
                 vpiValue: 4095
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: "__test"
                   vpiActual: IntTypespec
               vpiRightRange Constant start:26:16 end:26:17:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: "__test"
                   vpiActual: IntTypespec
           vpiVector: true
@@ -4209,6 +4535,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:25:8 end:25:14:
         vpiParent: Module name:__test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: "__test.work"
         vpiActual: Library name:work
@@ -4216,6 +4543,7 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:assert_area start:26:19 end:26:30:
           vpiParent: Module name:__test
+          vpiDecompile: assert_area
           vpiName: assert_area
           vpiFullName: "__test.assert_area"
           vpiConstantSelect: true
@@ -4223,16 +4551,18 @@ Design name:unnamed:
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:26:10 end:26:18:
             vpiParent: Net name:assert_area
+            vpiDecompile: logic [4095:0]
             vpiFullName: "__test.assert_area"
             vpiActual: LogicTypespec
           vpiValue Constant start:26:33 end:26:124:
             vpiParent: Net name:assert_area
+            vpiDecompile: "\"cd mul_32_32_keepB_; select t:SB_MAC16 -assert-count 4; select t:SB_DFF* -assert-count 32\""
             vpiConstType: string (6)
             vpiSize: 712
-            vpiDecompile: "\"cd mul_32_32_keepB_; select t:SB_MAC16 -assert-count 4; select t:SB_DFF* -assert-count 32\""
             vpiValue: cd mul_32_32_keepB_; select t:SB_MAC16 -assert-count 4; select t:SB_DFF* -assert-count 32
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: string
               vpiFullName: "__test.assert_area"
               vpiActual: StringTypespec
       vpiUnit: Unit

@@ -142,79 +142,93 @@ Design name:unnamed:
             vpiParent: Assume name:aw_select
             vpiClockingEvent Operation start:4:35 end:4:48:
               vpiParent: PropertySpec
+              vpiDecompile: posedge clk_i
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk_i start:4:43 end:4:48:
                   vpiParent: Operation
+                  vpiDecompile: clk_i
                   vpiName: clk_i
                   vpiFullName: dut.aw_select.clk_i
             vpiPropertyExpr Operation start:4:51 end:5:80:
               vpiParent: PropertySpec
+              vpiDecompile: slv_req_i.aw_valid |-> slv_aw_select_i < NoMstPorts
               vpiOpType: overlap imply (52)
               vpiOperand (2 items):
-                RefObj name:slv_req_i.aw_valid start:4:51 end:4:69:
+                RefObj name:aw_valid start:4:51 end:4:69:
                   vpiParent: Operation
-                  vpiName: slv_req_i.aw_valid
-                  vpiFullName: dut.aw_select.slv_req_i.aw_valid
+                  vpiDecompile: slv_req_i.aw_valid
+                  vpiName: aw_valid
+                  vpiFullName: dut.aw_select.aw_valid
                   vpiPathElem (2 items):
                     RefObj name:slv_req_i start:4:51 end:4:60:
-                      vpiParent: RefObj name:slv_req_i.aw_valid
+                      vpiParent: RefObj name:aw_valid
+                      vpiDecompile: slv_req_i
                       vpiName: slv_req_i
                       vpiFullName: dut.aw_select.slv_req_i
                     RefObj name:aw_valid start:4:61 end:4:69:
-                      vpiParent: RefObj name:slv_req_i.aw_valid
+                      vpiParent: RefObj name:aw_valid
+                      vpiDecompile: aw_valid
                       vpiName: aw_valid
                       vpiFullName: dut.aw_select.aw_valid
                 Operation start:5:51 end:5:79:
                   vpiParent: Operation
+                  vpiDecompile: slv_aw_select_i < NoMstPorts
                   vpiOpType: less than (20)
                   vpiOperand (2 items):
                     RefObj name:slv_aw_select_i start:5:51 end:5:66:
                       vpiParent: Operation
+                      vpiDecompile: slv_aw_select_i
                       vpiName: slv_aw_select_i
                       vpiFullName: dut.aw_select.slv_aw_select_i
                     RefObj name:NoMstPorts start:5:69 end:5:79:
                       vpiParent: Operation
+                      vpiDecompile: NoMstPorts
                       vpiName: NoMstPorts
                       vpiFullName: dut.aw_select.NoMstPorts
           vpiElseStmt SysTaskCall name:$fatal start:6:7 end:7:63:
             vpiParent: Assume name:aw_select
+            vpiDecompile: "$fatal(1, \"slv_aw_select_i is %d: AW has selected a slave that is not defined.\\\n                 NoMstPorts: %d\", slv_aw_select_i, NoMstPorts)"
             vpiName Identifier name:$fatal start:6:7 end:6:13:
             vpiArgument (4 items):
               NamedArgument start:6:14 end:6:15:
                 vpiParent: SysTaskCall name:$fatal
                 vpiHighConn Constant start:6:14 end:6:15:
                   vpiParent: NamedArgument
+                  vpiDecompile: "1"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "1"
                   vpiValue: 1
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: dut.aw_select
                     vpiActual: IntTypespec
               NamedArgument start:6:17 end:7:33:
                 vpiParent: SysTaskCall name:$fatal
                 vpiHighConn Constant start:6:17 end:7:33:
                   vpiParent: NamedArgument
+                  vpiDecompile: "\"slv_aw_select_i is %d: AW has selected a slave that is not defined.\\\n                 NoMstPorts: %d\""
                   vpiConstType: string (6)
                   vpiSize: 784
-                  vpiDecompile: "\"slv_aw_select_i is %d: AW has selected a slave that is not defined.\\\n                 NoMstPorts: %d\""
                   vpiValue: "slv_aw_select_i is %d: AW has selected a slave that is not defined.                 NoMstPorts: %d"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: string
                     vpiFullName: dut.aw_select
                     vpiActual: StringTypespec
               NamedArgument start:7:35 end:7:50:
                 vpiParent: SysTaskCall name:$fatal
                 vpiHighConn RefObj name:slv_aw_select_i start:7:35 end:7:50:
                   vpiParent: NamedArgument
+                  vpiDecompile: slv_aw_select_i
                   vpiName: slv_aw_select_i
                   vpiFullName: dut.aw_select.slv_aw_select_i
               NamedArgument start:7:52 end:7:62:
                 vpiParent: SysTaskCall name:$fatal
                 vpiHighConn RefObj name:NoMstPorts start:7:52 end:7:62:
                   vpiParent: NamedArgument
+                  vpiDecompile: NoMstPorts
                   vpiName: NoMstPorts
                   vpiFullName: dut.aw_select.NoMstPorts
       vpiDefName: dut
@@ -225,6 +239,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:dut
+        vpiDecompile: work
         vpiName: work
         vpiFullName: dut.work
         vpiActual: Library name:work

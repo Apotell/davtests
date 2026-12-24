@@ -293,41 +293,47 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:cyc start:14:12 end:14:15:
           vpiParent: Module name:t
+          vpiDecompile: cyc
           vpiName: cyc
           vpiFullName: t.cyc
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiExpr Constant start:14:16 end:14:17:
             vpiParent: Variable name:cyc
+            vpiDecompile: "1"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "1"
             vpiValue: 1
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: t.cyc
               vpiActual: IntTypespec
           vpiTypespec RefTypespec start:14:4 end:14:11:
             vpiParent: Variable name:cyc
+            vpiDecompile: integer
             vpiFullName: t.cyc
             vpiActual: IntegerTypespec
       vpiParameter (1 items):
         Parameter name:UNSIZED start:12:17 end:12:24:
           vpiParent: Module name:t
+          vpiDecompile: UNSIZED
           vpiName: UNSIZED
           vpiFullName: t.UNSIZED
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:UNSIZED
+            vpiDecompile: logic
             vpiFullName: t.UNSIZED
             vpiActual: LogicTypespec
           vpiExpr Constant start:12:27 end:12:29:
             vpiParent: Parameter name:UNSIZED
+            vpiDecompile: "10"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "10"
             vpiValue: 10
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: t.UNSIZED
               vpiActual: IntTypespec
       vpiTypespec (2 items):
@@ -347,6 +353,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -354,12 +361,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:clk start:10:10 end:10:13:
           vpiParent: Module name:t
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: t.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -371,11 +380,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:10:10 end:10:13:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: t.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -385,10 +396,12 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:15:14 end:15:25:
               vpiParent: EventControl
+              vpiDecompile: posedge clk
               vpiOpType: posedge (39)
               vpiOperand (1 items):
                 RefObj name:clk start:15:22 end:15:25:
                   vpiParent: Operation
+                  vpiDecompile: clk
                   vpiName: clk
                   vpiFullName: t.clk
                   vpiActual: Net name:clk
@@ -401,47 +414,54 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:cyc start:16:7 end:16:10:
                     vpiParent: Assignment
+                    vpiDecompile: cyc
                     vpiName: cyc
                     vpiFullName: t.cyc
                     vpiActual: Variable name:cyc
                   vpiRhs Operation start:16:14 end:16:21:
                     vpiParent: Assignment
+                    vpiDecompile: cyc + 1
                     vpiOpType: add (24)
                     vpiOperand (2 items):
                       RefObj name:cyc start:16:14 end:16:17:
                         vpiParent: Operation
+                        vpiDecompile: cyc
                         vpiName: cyc
                         vpiFullName: t.cyc
                         vpiActual: Variable name:cyc
                       Constant start:16:20 end:16:21:
                         vpiParent: Operation
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t
                           vpiActual: IntTypespec
                 IfStmt start:17:7 end:20:10:
                   vpiParent: Begin
                   vpiCondition Operation start:17:11 end:17:17:
                     vpiParent: IfStmt
+                    vpiDecompile: cyc == 1
                     vpiOpType: equal (14)
                     vpiOperand (2 items):
                       RefObj name:cyc start:17:11 end:17:14:
                         vpiParent: Operation
+                        vpiDecompile: cyc
                         vpiName: cyc
                         vpiFullName: t.cyc
                         vpiActual: Variable name:cyc
                       Constant start:17:16 end:17:17:
                         vpiParent: Operation
+                        vpiDecompile: "1"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "1"
                         vpiValue: 1
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t
                           vpiActual: IntTypespec
                   vpiStmt Begin start:17:19 end:20:10:
@@ -452,140 +472,162 @@ Design name:unnamed:
                         vpiParent: Begin
                         vpiCondition Operation start:18:14 end:18:53:
                           vpiParent: IfStmt
+                          vpiDecompile: "{UNSIZED, UNSIZED + 1} != {32'd10, 32'd11}"
                           vpiOpType: not equal (15)
                           vpiOperand (2 items):
                             Operation start:18:14 end:18:33:
                               vpiParent: Operation
+                              vpiDecompile: "{UNSIZED, UNSIZED + 1}"
                               vpiOpType: concatenation (33)
                               vpiOperand (2 items):
                                 RefObj name:UNSIZED start:18:15 end:18:22:
                                   vpiParent: Operation
+                                  vpiDecompile: UNSIZED
                                   vpiName: UNSIZED
                                   vpiFullName: t.UNSIZED
                                   vpiActual: Parameter name:UNSIZED
                                 Operation start:18:23 end:18:32:
                                   vpiParent: Operation
+                                  vpiDecompile: UNSIZED + 1
                                   vpiOpType: add (24)
                                   vpiOperand (2 items):
                                     RefObj name:UNSIZED start:18:23 end:18:30:
                                       vpiParent: Operation
+                                      vpiDecompile: UNSIZED
                                       vpiName: UNSIZED
                                       vpiFullName: t.UNSIZED
                                       vpiActual: Parameter name:UNSIZED
                                     Constant start:18:31 end:18:32:
                                       vpiParent: Operation
+                                      vpiDecompile: "1"
                                       vpiConstType: int (7)
                                       vpiSize: 32
-                                      vpiDecompile: "1"
                                       vpiValue: 1
                                       vpiTypespec RefTypespec:
                                         vpiParent: Constant
+                                        vpiDecompile: int
                                         vpiFullName: t
                                         vpiActual: IntTypespec
                             Operation start:18:37 end:18:53:
                               vpiParent: Operation
+                              vpiDecompile: "{32'd10, 32'd11}"
                               vpiOpType: concatenation (33)
                               vpiOperand (2 items):
                                 Constant start:18:38 end:18:44:
                                   vpiParent: Operation
+                                  vpiDecompile: "32'd10"
                                   vpiConstType: decimal (1)
                                   vpiSize: 32
-                                  vpiDecompile: "32'd10"
                                   vpiValue: "10"
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
+                                    vpiDecompile: int unsigned
                                     vpiFullName: t
                                     vpiActual: IntTypespec
                                 Constant start:18:46 end:18:52:
                                   vpiParent: Operation
+                                  vpiDecompile: "32'd11"
                                   vpiConstType: decimal (1)
                                   vpiSize: 32
-                                  vpiDecompile: "32'd11"
                                   vpiValue: "11"
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
+                                    vpiDecompile: int unsigned
                                     vpiFullName: t
                                     vpiActual: IntTypespec
                         vpiStmt SysTaskCall name:$stop start:18:55 end:18:60:
                           vpiParent: IfStmt
+                          vpiDecompile: "$stop"
                           vpiName Identifier name:$stop start:18:55 end:18:60:
                           vpiIsProperty: true
                       IfStmt start:19:10 end:19:54:
                         vpiParent: Begin
                         vpiCondition Operation start:19:14 end:19:46:
                           vpiParent: IfStmt
+                          vpiDecompile: "{2{UNSIZED}} != {32'd10, 32'd10}"
                           vpiOpType: not equal (15)
                           vpiOperand (2 items):
                             Operation start:19:14 end:19:26:
                               vpiParent: Operation
+                              vpiDecompile: "{2{UNSIZED}}"
                               vpiOpType: multi-concatenation (34)
                               vpiOperand (2 items):
                                 Constant start:19:15 end:19:16:
                                   vpiParent: Operation
+                                  vpiDecompile: "2"
                                   vpiConstType: int (7)
                                   vpiSize: 32
-                                  vpiDecompile: "2"
                                   vpiValue: 2
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
+                                    vpiDecompile: int
                                     vpiFullName: t
                                     vpiActual: IntTypespec
                                 Operation start:19:16 end:19:25:
                                   vpiParent: Operation
+                                  vpiDecompile: "{UNSIZED}"
                                   vpiOpType: concatenation (33)
                                   vpiOperand (1 items):
                                     RefObj name:UNSIZED start:19:17 end:19:24:
                                       vpiParent: Operation
+                                      vpiDecompile: UNSIZED
                                       vpiName: UNSIZED
                                       vpiFullName: t.UNSIZED
                                       vpiActual: Parameter name:UNSIZED
                             Operation start:19:30 end:19:46:
                               vpiParent: Operation
+                              vpiDecompile: "{32'd10, 32'd10}"
                               vpiOpType: concatenation (33)
                               vpiOperand (2 items):
                                 Constant start:19:31 end:19:37:
                                   vpiParent: Operation
+                                  vpiDecompile: "32'd10"
                                   vpiConstType: decimal (1)
                                   vpiSize: 32
-                                  vpiDecompile: "32'd10"
                                   vpiValue: "10"
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
+                                    vpiDecompile: int unsigned
                                     vpiFullName: t
                                     vpiActual: IntTypespec
                                 Constant start:19:39 end:19:45:
                                   vpiParent: Operation
+                                  vpiDecompile: "32'd10"
                                   vpiConstType: decimal (1)
                                   vpiSize: 32
-                                  vpiDecompile: "32'd10"
                                   vpiValue: "10"
                                   vpiTypespec RefTypespec:
                                     vpiParent: Constant
+                                    vpiDecompile: int unsigned
                                     vpiFullName: t
                                     vpiActual: IntTypespec
                         vpiStmt SysTaskCall name:$stop start:19:48 end:19:53:
                           vpiParent: IfStmt
+                          vpiDecompile: "$stop"
                           vpiName Identifier name:$stop start:19:48 end:19:53:
                           vpiIsProperty: true
                 IfStmt start:21:7 end:24:10:
                   vpiParent: Begin
                   vpiCondition Operation start:21:11 end:21:17:
                     vpiParent: IfStmt
+                    vpiDecompile: cyc == 9
                     vpiOpType: equal (14)
                     vpiOperand (2 items):
                       RefObj name:cyc start:21:11 end:21:14:
                         vpiParent: Operation
+                        vpiDecompile: cyc
                         vpiName: cyc
                         vpiFullName: t.cyc
                         vpiActual: Variable name:cyc
                       Constant start:21:16 end:21:17:
                         vpiParent: Operation
+                        vpiDecompile: "9"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "9"
                         vpiValue: 9
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t
                           vpiActual: IntTypespec
                   vpiStmt Begin start:21:19 end:24:10:
@@ -594,22 +636,25 @@ Design name:unnamed:
                     vpiStmt (2 items):
                       SysTaskCall name:$write start:22:10 end:22:42:
                         vpiParent: Begin
+                        vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                         vpiName Identifier name:$write start:22:10 end:22:16:
                         vpiArgument (1 items):
                           NamedArgument start:22:17 end:22:41:
                             vpiParent: SysTaskCall name:$write
                             vpiHighConn Constant start:22:17 end:22:41:
                               vpiParent: NamedArgument
+                              vpiDecompile: "\"*-* All Finished *-*\\n\""
                               vpiConstType: string (6)
                               vpiSize: 168
-                              vpiDecompile: "\"*-* All Finished *-*\\n\""
                               vpiValue: "*-* All Finished *-*\\n"
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: string
                                 vpiFullName: t
                                 vpiActual: StringTypespec
                       SysTaskCall name:$finish start:23:10 end:23:17:
                         vpiParent: Begin
+                        vpiDecompile: "$finish"
                         vpiName Identifier name:$finish start:23:10 end:23:17:
                         vpiIsProperty: true
           vpiAlwaysType: always (1)
@@ -621,6 +666,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: t.clk
             vpiActual: LogicTypespec
       vpiSysTaskCall (4 items):

@@ -137,12 +137,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:o start:4:16 end:4:17:
           vpiParent: Module name:tristate
+          vpiDecompile: o
           vpiName: o
           vpiFullName: tristate.o
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:4:12 end:4:15:
             vpiParent: Variable name:o
+            vpiDecompile: logic
             vpiFullName: tristate.o
             vpiActual: LogicTypespec
       vpiTypespec (1 items):
@@ -159,6 +161,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:16:
         vpiParent: Module name:tristate
+        vpiDecompile: work
         vpiName: work
         vpiFullName: tristate.work
         vpiActual: Library name:work
@@ -166,22 +169,26 @@ Design name:unnamed:
       vpiNet (2 items):
         Net name:en start:2:11 end:2:13:
           vpiParent: Module name:tristate
+          vpiDecompile: en
           vpiName: en
           vpiFullName: tristate.en
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:en
+            vpiDecompile: logic
             vpiFullName: tristate.en
             vpiActual: LogicTypespec
         Net name:i start:3:11 end:3:12:
           vpiParent: Module name:tristate
+          vpiDecompile: i
           vpiName: i
           vpiFullName: tristate.i
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec:
             vpiParent: Net name:i
+            vpiDecompile: logic
             vpiFullName: tristate.i
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -193,11 +200,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:en start:2:11 end:2:13:
             vpiParent: Port name:en
+            vpiDecompile: en
             vpiName: en
             vpiFullName: tristate.en.en
             vpiActual: Net name:en
           vpiTypespec RefTypespec:
             vpiParent: Port name:en
+            vpiDecompile: logic
             vpiFullName: tristate.en
             vpiActual: LogicTypespec
         Port name:i start:1:21 end:1:22:
@@ -208,11 +217,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:i start:3:11 end:3:12:
             vpiParent: Port name:i
+            vpiDecompile: i
             vpiName: i
             vpiFullName: tristate.i.i
             vpiActual: Net name:i
           vpiTypespec RefTypespec:
             vpiParent: Port name:i
+            vpiDecompile: logic
             vpiFullName: tristate.i
             vpiActual: LogicTypespec
         Port name:o start:1:24 end:1:25:
@@ -223,11 +234,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:o start:4:16 end:4:17:
             vpiParent: Port name:o
+            vpiDecompile: o
             vpiName: o
             vpiFullName: tristate.o.o
             vpiActual: Variable name:o
           vpiTypespec RefTypespec start:4:12 end:4:15:
             vpiParent: Port name:o
+            vpiDecompile: logic
             vpiFullName: tristate.o
             vpiActual: LogicTypespec
       vpiProcess (1 items):
@@ -237,15 +250,18 @@ Design name:unnamed:
             vpiParent: Always
             vpiCondition Operation start:6:14 end:6:21:
               vpiParent: EventControl
+              vpiDecompile: en or i
               vpiOpType: event or (35)
               vpiOperand (2 items):
                 RefObj name:en start:6:14 end:6:16:
                   vpiParent: Operation
+                  vpiDecompile: en
                   vpiName: en
                   vpiFullName: tristate.en
                   vpiActual: Net name:en
                 RefObj name:i start:6:20 end:6:21:
                   vpiParent: Operation
+                  vpiDecompile: i
                   vpiName: i
                   vpiFullName: tristate.i
                   vpiActual: Net name:i
@@ -254,31 +270,36 @@ Design name:unnamed:
               vpiOpType: assignment (96)
               vpiLhs RefObj name:o start:7:9 end:7:10:
                 vpiParent: Assignment
+                vpiDecompile: o
                 vpiName: o
                 vpiFullName: tristate.o
                 vpiActual: Variable name:o
               vpiRhs Operation start:7:14 end:7:28:
                 vpiParent: Assignment
+                vpiDecompile: "en ? i : 1'bZ"
                 vpiOpType: condition (32)
                 vpiOperand (3 items):
                   RefObj name:en start:7:15 end:7:17:
                     vpiParent: Operation
+                    vpiDecompile: en
                     vpiName: en
                     vpiFullName: tristate.en
                     vpiActual: Net name:en
                   RefObj name:i start:7:20 end:7:21:
                     vpiParent: Operation
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: tristate.i
                     vpiActual: Net name:i
                   Constant start:7:24 end:7:28:
                     vpiParent: Operation
+                    vpiDecompile: "1'bZ"
                     vpiConstType: binary (3)
                     vpiSize: 1
-                    vpiDecompile: "1'bZ"
                     vpiValue: Z
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: logic
                       vpiFullName: tristate
                       vpiActual: LogicTypespec
           vpiAlwaysType: always (1)
@@ -290,6 +311,7 @@ Design name:unnamed:
           vpiExpr: Net name:en
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:en
+            vpiDecompile: logic
             vpiFullName: tristate.en
             vpiActual: LogicTypespec
         IODecl name:i start:3:11 end:3:12:
@@ -299,6 +321,7 @@ Design name:unnamed:
           vpiExpr: Net name:i
           vpiTypespec RefTypespec:
             vpiParent: IODecl name:i
+            vpiDecompile: logic
             vpiFullName: tristate.i
             vpiActual: LogicTypespec
         IODecl name:o start:4:16 end:4:17:
@@ -308,6 +331,7 @@ Design name:unnamed:
           vpiExpr: Variable name:o
           vpiTypespec RefTypespec start:4:12 end:4:15:
             vpiParent: IODecl name:o
+            vpiDecompile: logic
             vpiFullName: tristate.o
             vpiActual: LogicTypespec
   vpiTypespec (2 items):

@@ -517,22 +517,26 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:bar start:6:40 end:6:43:
               vpiParent: Function name:get_baz
+              vpiDecompile: bar
               vpiName: bar
               vpiFullName: get_baz.bar
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:6:32 end:6:39:
                 vpiParent: Variable name:bar
+                vpiDecompile: integer
                 vpiFullName: get_baz.bar
                 vpiActual: IntegerTypespec
             Variable name:get_baz start:6:18 end:6:25:
               vpiParent: Function name:get_baz
+              vpiDecompile: get_baz
               vpiName: get_baz
               vpiFullName: get_baz.get_baz
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:6:10 end:6:17:
                 vpiParent: Variable name:get_baz
+                vpiDecompile: integer
                 vpiFullName: get_baz.get_baz
                 vpiActual: IntegerTypespec
           vpiTypespec (1 items):
@@ -547,6 +551,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:6:32 end:6:39:
                 vpiParent: IODecl name:bar
+                vpiDecompile: integer
                 vpiFullName: get_baz.bar
                 vpiActual: IntegerTypespec
           vpiStmt Begin:
@@ -559,44 +564,50 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:get_baz start:7:4 end:7:11:
                   vpiParent: Assignment
+                  vpiDecompile: get_baz
                   vpiName: get_baz
                   vpiFullName: get_baz.get_baz
                   vpiActual: Variable name:get_baz
                 vpiRhs RefObj name:bar start:7:14 end:7:17:
                   vpiParent: Assignment
+                  vpiDecompile: bar
                   vpiName: bar
                   vpiFullName: get_baz.bar
                   vpiActual: Variable name:bar
               SysTaskCall name:$fatal start:8:4 end:8:21:
                 vpiParent: Begin
+                vpiDecompile: "$fatal(2, \"boom\")"
                 vpiName Identifier name:$fatal start:8:4 end:8:10:
                 vpiArgument (2 items):
                   NamedArgument start:8:11 end:8:12:
                     vpiParent: SysTaskCall name:$fatal
                     vpiHighConn Constant start:8:11 end:8:12:
                       vpiParent: NamedArgument
+                      vpiDecompile: "2"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "2"
                       vpiValue: 2
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: get_baz
                         vpiActual: IntTypespec
                   NamedArgument start:8:14 end:8:20:
                     vpiParent: SysTaskCall name:$fatal
                     vpiHighConn Constant start:8:14 end:8:20:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"boom\""
                       vpiConstType: string (6)
                       vpiSize: 32
-                      vpiDecompile: "\"boom\""
                       vpiValue: boom
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: get_baz
                         vpiActual: StringTypespec
           vpiReturn RefTypespec start:6:10 end:6:17:
             vpiParent: Function name:get_baz
+            vpiDecompile: integer
             vpiFullName: get_baz
             vpiActual: IntegerTypespec
   vpiAllModules (7 items):
@@ -607,33 +618,39 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:BAR start:11:24 end:11:27:
           vpiParent: Module name:foo #(.BAR(0))
+          vpiDecompile: BAR
           vpiName: BAR
           vpiFullName: foo #(.BAR(0)).BAR
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BAR
+            vpiDecompile: logic
             vpiFullName: foo #(.BAR(0)).BAR
             vpiActual: LogicTypespec
           vpiExpr Constant start:11:30 end:11:31:
             vpiParent: Parameter name:BAR
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: foo #(.BAR(0)).BAR
               vpiActual: IntTypespec
         Parameter name:BAZ start:12:23 end:12:26:
           vpiParent: Module name:foo #(.BAR(0))
+          vpiDecompile: BAZ
           vpiName: BAZ
           vpiFullName: foo #(.BAR(0)).BAZ
           vpiLocalParam: true
           vpiTypespec RefTypespec start:12:15 end:12:22:
             vpiParent: Parameter name:BAZ
+            vpiDecompile: integer
             vpiFullName: foo #(.BAR(0)).BAZ
             vpiActual: IntegerTypespec
           vpiExpr FuncCall name:get_baz start:12:29 end:12:41:
             vpiParent: Parameter name:BAZ
+            vpiDecompile: get_baz(BAR)
             vpiName Identifier name:get_baz start:12:29 end:12:36:
             vpiTaskFunc: Function name:get_baz
             vpiArgument (1 items):
@@ -641,6 +658,7 @@ Design name:unnamed:
                 vpiParent: FuncCall name:get_baz
                 vpiHighConn RefObj name:BAR start:12:37 end:12:40:
                   vpiParent: NamedArgument
+                  vpiDecompile: BAR
                   vpiName: BAR
                   vpiFullName: foo #(.BAR(0)).BAZ.BAR
                   vpiActual: Parameter name:BAR
@@ -661,6 +679,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:11:8 end:11:11:
         vpiParent: Module name:foo #(.BAR(0))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo #(.BAR(0)).work
         vpiActual: Library name:work
@@ -673,20 +692,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:QUX start:15:25 end:15:28:
           vpiParent: Module name:foo2 #(.QUX(0))
+          vpiDecompile: QUX
           vpiName: QUX
           vpiFullName: foo2 #(.QUX(0)).QUX
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:QUX
+            vpiDecompile: logic
             vpiFullName: foo2 #(.QUX(0)).QUX
             vpiActual: LogicTypespec
           vpiExpr Constant start:15:31 end:15:32:
             vpiParent: Parameter name:QUX
+            vpiDecompile: "0"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "0"
             vpiValue: 0
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: foo2 #(.QUX(0)).QUX
               vpiActual: IntTypespec
       vpiTypespec (1 items):
@@ -703,6 +725,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:15:8 end:15:12:
         vpiParent: Module name:foo2 #(.QUX(0))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo2 #(.QUX(0)).work
         vpiActual: Library name:work
@@ -721,46 +744,53 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:x start:18:12 end:18:13:
                     vpiParent: Assignment
+                    vpiDecompile: x
                     vpiName: x
                     vpiFullName: foo2 #(.QUX(0)).x
                     vpiActual: GenVar name:x
                   vpiRhs Constant start:18:16 end:18:17:
                     vpiParent: Assignment
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: foo2 #(.QUX(0))
                       vpiActual: IntTypespec
               vpiForIncStmt (1 items):
                 Operation start:18:26 end:18:29:
                   vpiParent: GenFor
+                  vpiDecompile: x++
                   vpiOpType: post inc (64)
                   vpiOperand (1 items):
                     RefObj name:x start:18:26 end:18:27:
                       vpiParent: Operation
+                      vpiDecompile: x
                       vpiName: x
                       vpiFullName: foo2 #(.QUX(0)).x
                       vpiActual: GenVar name:x
               vpiCondition Operation start:18:19 end:18:24:
                 vpiParent: GenFor
+                vpiDecompile: x < 2
                 vpiOpType: less than (20)
                 vpiOperand (2 items):
                   RefObj name:x start:18:19 end:18:20:
                     vpiParent: Operation
+                    vpiDecompile: x
                     vpiName: x
                     vpiFullName: foo2 #(.QUX(0)).x
                     vpiActual: GenVar name:x
                   Constant start:18:23 end:18:24:
                     vpiParent: Operation
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: foo2 #(.QUX(0))
                       vpiActual: IntTypespec
               vpiStmt GenBlock name:foo2_loop start:18:31 end:20:10:
@@ -775,12 +805,14 @@ Design name:unnamed:
                     vpiName: foo_in_foo2_inst
                     vpiTypespec RefTypespec name:foo start:19:10 end:19:13:
                       vpiParent: RefInstance name:foo_in_foo2_inst
+                      vpiDecompile: foo #(.BAR(QUX + x))
                       vpiName: foo
                       vpiFullName: foo2 #(.QUX(0)).foo2_loop.foo_in_foo2_inst.foo
                       vpiActual: ModuleTypespec name:foo #(.BAR(QUX + x))
       vpiGenVar (1 items):
         GenVar name:x start:16:11 end:16:12:
           vpiParent: Module name:foo2 #(.QUX(0))
+          vpiDecompile: x
           vpiName: x
           vpiFullName: foo2 #(.QUX(0)).x
     Module name:t file:$Source01/t_generate_fatal_bad.v start:24:1 end:45:10:
@@ -797,6 +829,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:24:8 end:24:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -815,46 +848,53 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:i start:27:12 end:27:13:
                     vpiParent: Assignment
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: t.i
                     vpiActual: GenVar name:i
                   vpiRhs Constant start:27:16 end:27:17:
                     vpiParent: Assignment
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiForIncStmt (1 items):
                 Operation start:27:26 end:27:29:
                   vpiParent: GenFor
+                  vpiDecompile: i++
                   vpiOpType: post inc (64)
                   vpiOperand (1 items):
                     RefObj name:i start:27:26 end:27:27:
                       vpiParent: Operation
+                      vpiDecompile: i
                       vpiName: i
                       vpiFullName: t.i
                       vpiActual: GenVar name:i
               vpiCondition Operation start:27:19 end:27:24:
                 vpiParent: GenFor
+                vpiDecompile: i < 2
                 vpiOpType: less than (20)
                 vpiOperand (2 items):
                   RefObj name:i start:27:19 end:27:20:
                     vpiParent: Operation
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: t.i
                     vpiActual: GenVar name:i
                   Constant start:27:23 end:27:24:
                     vpiParent: Operation
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiStmt GenBlock name:genloop start:27:31 end:29:10:
@@ -869,6 +909,7 @@ Design name:unnamed:
                     vpiName: foo_inst
                     vpiTypespec RefTypespec name:foo start:28:10 end:28:13:
                       vpiParent: RefInstance name:foo_inst
+                      vpiDecompile: foo #(.BAR(i))
                       vpiName: foo
                       vpiFullName: t.genloop.foo_inst.foo
                       vpiActual: ModuleTypespec name:foo #(.BAR(i))
@@ -881,46 +922,53 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:i start:30:12 end:30:13:
                     vpiParent: Assignment
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: t.i
                     vpiActual: GenVar name:i
                   vpiRhs Constant start:30:16 end:30:17:
                     vpiParent: Assignment
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiForIncStmt (1 items):
                 Operation start:30:26 end:30:29:
                   vpiParent: GenFor
+                  vpiDecompile: i++
                   vpiOpType: post inc (64)
                   vpiOperand (1 items):
                     RefObj name:i start:30:26 end:30:27:
                       vpiParent: Operation
+                      vpiDecompile: i
                       vpiName: i
                       vpiFullName: t.i
                       vpiActual: GenVar name:i
               vpiCondition Operation start:30:19 end:30:24:
                 vpiParent: GenFor
+                vpiDecompile: i < 4
                 vpiOpType: less than (20)
                 vpiOperand (2 items):
                   RefObj name:i start:30:19 end:30:20:
                     vpiParent: Operation
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: t.i
                     vpiActual: GenVar name:i
                   Constant start:30:23 end:30:24:
                     vpiParent: Operation
+                    vpiDecompile: "4"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "4"
                     vpiValue: 4
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiStmt GenBlock name:gen_l1 start:30:31 end:34:10:
@@ -937,46 +985,53 @@ Design name:unnamed:
                         vpiOpType: assignment (96)
                         vpiLhs RefObj name:j start:31:15 end:31:16:
                           vpiParent: Assignment
+                          vpiDecompile: j
                           vpiName: j
                           vpiFullName: t.gen_l1.j
                           vpiActual: GenVar name:j
                         vpiRhs Constant start:31:19 end:31:20:
                           vpiParent: Assignment
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: t.gen_l1
                             vpiActual: IntTypespec
                     vpiForIncStmt (1 items):
                       Operation start:31:29 end:31:32:
                         vpiParent: GenFor
+                        vpiDecompile: j++
                         vpiOpType: post inc (64)
                         vpiOperand (1 items):
                           RefObj name:j start:31:29 end:31:30:
                             vpiParent: Operation
+                            vpiDecompile: j
                             vpiName: j
                             vpiFullName: t.gen_l1.j
                             vpiActual: GenVar name:j
                     vpiCondition Operation start:31:22 end:31:27:
                       vpiParent: GenFor
+                      vpiDecompile: j < 2
                       vpiOpType: less than (20)
                       vpiOperand (2 items):
                         RefObj name:j start:31:22 end:31:23:
                           vpiParent: Operation
+                          vpiDecompile: j
                           vpiName: j
                           vpiFullName: t.gen_l1.j
                           vpiActual: GenVar name:j
                         Constant start:31:26 end:31:27:
                           vpiParent: Operation
+                          vpiDecompile: "2"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "2"
                           vpiValue: 2
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: t.gen_l1
                             vpiActual: IntTypespec
                     vpiStmt GenBlock name:gen_l2 start:31:34 end:33:13:
@@ -991,6 +1046,7 @@ Design name:unnamed:
                           vpiName: foo_inst2
                           vpiTypespec RefTypespec name:foo start:32:13 end:32:16:
                             vpiParent: RefInstance name:foo_inst2
+                            vpiDecompile: foo #(.BAR(i + j * 2))
                             vpiName: foo
                             vpiFullName: t.gen_l1.gen_l2.foo_inst2.foo
                             vpiActual: ModuleTypespec name:foo #(.BAR(i + j * 2))
@@ -998,26 +1054,29 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition Operation start:35:11 end:35:17:
                 vpiParent: GenIf
+                vpiDecompile: "1 == 1"
                 vpiOpType: equal (14)
                 vpiOperand (2 items):
                   Constant start:35:11 end:35:12:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
                   Constant start:35:16 end:35:17:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiStmt GenBlock name:cond_true start:35:19 end:37:10:
@@ -1032,6 +1091,7 @@ Design name:unnamed:
                     vpiName: foo_inst3
                     vpiTypespec RefTypespec name:foo start:36:10 end:36:13:
                       vpiParent: RefInstance name:foo_inst3
+                      vpiDecompile: foo #(.BAR(6))
                       vpiName: foo
                       vpiFullName: t.cond_true.foo_inst3.foo
                       vpiActual: ModuleTypespec name:foo #(.BAR(6))
@@ -1039,26 +1099,29 @@ Design name:unnamed:
               vpiParent: GenRegion
               vpiCondition Operation start:38:11 end:38:17:
                 vpiParent: GenIf
+                vpiDecompile: "1 == 1"
                 vpiOpType: equal (14)
                 vpiOperand (2 items):
                   Constant start:38:11 end:38:12:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
                   Constant start:38:16 end:38:17:
                     vpiParent: Operation
+                    vpiDecompile: "1"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "1"
                     vpiValue: 1
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiStmt GenBlock start:38:19 end:40:10:
@@ -1073,6 +1136,7 @@ Design name:unnamed:
                     vpiName: foo_inst4
                     vpiTypespec RefTypespec name:foo start:39:10 end:39:13:
                       vpiParent: RefInstance name:foo_inst4
+                      vpiDecompile: foo #(.BAR(7))
                       vpiName: foo
                       vpiFullName: t.foo_inst4.foo
                       vpiActual: ModuleTypespec name:foo #(.BAR(7))
@@ -1085,17 +1149,19 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:i start:41:12 end:41:13:
                     vpiParent: Assignment
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: t.i
                     vpiActual: GenVar name:i
                   vpiRhs Constant start:41:16 end:41:17:
                     vpiParent: Assignment
+                    vpiDecompile: "8"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "8"
                     vpiValue: 8
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiForIncStmt (1 items):
@@ -1105,45 +1171,52 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:i start:41:27 end:41:28:
                     vpiParent: Assignment
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: t.i
                     vpiActual: GenVar name:i
                   vpiRhs Operation start:41:31 end:41:36:
                     vpiParent: Assignment
+                    vpiDecompile: i + 2
                     vpiOpType: add (24)
                     vpiOperand (2 items):
                       RefObj name:i start:41:31 end:41:32:
                         vpiParent: Operation
+                        vpiDecompile: i
                         vpiName: i
                         vpiFullName: t.i
                         vpiActual: GenVar name:i
                       Constant start:41:35 end:41:36:
                         vpiParent: Operation
+                        vpiDecompile: "2"
                         vpiConstType: int (7)
                         vpiSize: 32
-                        vpiDecompile: "2"
                         vpiValue: 2
                         vpiTypespec RefTypespec:
                           vpiParent: Constant
+                          vpiDecompile: int
                           vpiFullName: t
                           vpiActual: IntTypespec
               vpiCondition Operation start:41:19 end:41:25:
                 vpiParent: GenFor
+                vpiDecompile: i < 12
                 vpiOpType: less than (20)
                 vpiOperand (2 items):
                   RefObj name:i start:41:19 end:41:20:
                     vpiParent: Operation
+                    vpiDecompile: i
                     vpiName: i
                     vpiFullName: t.i
                     vpiActual: GenVar name:i
                   Constant start:41:23 end:41:25:
                     vpiParent: Operation
+                    vpiDecompile: "12"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "12"
                     vpiValue: 12
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: t
                       vpiActual: IntTypespec
               vpiStmt GenBlock name:nested_loop start:41:38 end:43:10:
@@ -1158,16 +1231,19 @@ Design name:unnamed:
                     vpiName: foo2_inst
                     vpiTypespec RefTypespec name:foo2 start:42:10 end:42:14:
                       vpiParent: RefInstance name:foo2_inst
+                      vpiDecompile: foo2 #(.QUX(i))
                       vpiName: foo2
                       vpiFullName: t.nested_loop.foo2_inst.foo2
                       vpiActual: ModuleTypespec name:foo2 #(.QUX(i))
       vpiGenVar (2 items):
         GenVar name:i start:25:11 end:25:12:
           vpiParent: Module name:t
+          vpiDecompile: i
           vpiName: i
           vpiFullName: t.i
         GenVar name:j start:25:14 end:25:15:
           vpiParent: Module name:t
+          vpiDecompile: j
           vpiName: j
           vpiFullName: t.j
     Module name:foo #(.BAR(i)) file:$Source01/t_generate_fatal_bad.v start:11:1 end:13:10:
@@ -1177,27 +1253,33 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:BAR start:11:24 end:11:27:
           vpiParent: Module name:foo #(.BAR(i))
+          vpiDecompile: BAR
           vpiName: BAR
           vpiFullName: foo #(.BAR(i)).BAR
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BAR
+            vpiDecompile: logic
             vpiFullName: foo #(.BAR(i)).BAR
             vpiActual: LogicTypespec
           vpiExpr RefObj name:i start:28:22 end:28:23:
             vpiParent: Parameter name:BAR
+            vpiDecompile: i
             vpiName: i
             vpiFullName: foo #(.BAR(i)).BAR.i
         Parameter name:BAZ start:12:23 end:12:26:
           vpiParent: Module name:foo #(.BAR(i))
+          vpiDecompile: BAZ
           vpiName: BAZ
           vpiFullName: foo #(.BAR(i)).BAZ
           vpiLocalParam: true
           vpiTypespec RefTypespec start:12:15 end:12:22:
             vpiParent: Parameter name:BAZ
+            vpiDecompile: integer
             vpiFullName: foo #(.BAR(i)).BAZ
             vpiActual: IntegerTypespec
           vpiExpr FuncCall name:get_baz start:12:29 end:12:41:
             vpiParent: Parameter name:BAZ
+            vpiDecompile: get_baz(BAR)
             vpiName Identifier name:get_baz start:12:29 end:12:36:
             vpiTaskFunc: Function name:get_baz
             vpiArgument (1 items):
@@ -1205,6 +1287,7 @@ Design name:unnamed:
                 vpiParent: FuncCall name:get_baz
                 vpiHighConn RefObj name:BAR start:12:37 end:12:40:
                   vpiParent: NamedArgument
+                  vpiDecompile: BAR
                   vpiName: BAR
                   vpiFullName: foo #(.BAR(i)).BAZ.BAR
                   vpiActual: Parameter name:BAR
@@ -1223,6 +1306,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:11:8 end:11:11:
         vpiParent: Module name:foo #(.BAR(i))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo #(.BAR(i)).work
         vpiActual: Library name:work
@@ -1237,33 +1321,39 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:BAR start:11:24 end:11:27:
           vpiParent: Module name:foo #(.BAR(6))
+          vpiDecompile: BAR
           vpiName: BAR
           vpiFullName: foo #(.BAR(6)).BAR
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BAR
+            vpiDecompile: logic
             vpiFullName: foo #(.BAR(6)).BAR
             vpiActual: LogicTypespec
           vpiExpr Constant start:36:22 end:36:23:
             vpiParent: Parameter name:BAR
+            vpiDecompile: "6"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "6"
             vpiValue: 6
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: foo #(.BAR(6)).BAR
               vpiActual: IntTypespec
         Parameter name:BAZ start:12:23 end:12:26:
           vpiParent: Module name:foo #(.BAR(6))
+          vpiDecompile: BAZ
           vpiName: BAZ
           vpiFullName: foo #(.BAR(6)).BAZ
           vpiLocalParam: true
           vpiTypespec RefTypespec start:12:15 end:12:22:
             vpiParent: Parameter name:BAZ
+            vpiDecompile: integer
             vpiFullName: foo #(.BAR(6)).BAZ
             vpiActual: IntegerTypespec
           vpiExpr FuncCall name:get_baz start:12:29 end:12:41:
             vpiParent: Parameter name:BAZ
+            vpiDecompile: get_baz(BAR)
             vpiName Identifier name:get_baz start:12:29 end:12:36:
             vpiTaskFunc: Function name:get_baz
             vpiArgument (1 items):
@@ -1271,6 +1361,7 @@ Design name:unnamed:
                 vpiParent: FuncCall name:get_baz
                 vpiHighConn RefObj name:BAR start:12:37 end:12:40:
                   vpiParent: NamedArgument
+                  vpiDecompile: BAR
                   vpiName: BAR
                   vpiFullName: foo #(.BAR(6)).BAZ.BAR
                   vpiActual: Parameter name:BAR
@@ -1289,6 +1380,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:11:8 end:11:11:
         vpiParent: Module name:foo #(.BAR(6))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo #(.BAR(6)).work
         vpiActual: Library name:work
@@ -1303,33 +1395,39 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:BAR start:11:24 end:11:27:
           vpiParent: Module name:foo #(.BAR(7))
+          vpiDecompile: BAR
           vpiName: BAR
           vpiFullName: foo #(.BAR(7)).BAR
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:BAR
+            vpiDecompile: logic
             vpiFullName: foo #(.BAR(7)).BAR
             vpiActual: LogicTypespec
           vpiExpr Constant start:39:22 end:39:23:
             vpiParent: Parameter name:BAR
+            vpiDecompile: "7"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "7"
             vpiValue: 7
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: foo #(.BAR(7)).BAR
               vpiActual: IntTypespec
         Parameter name:BAZ start:12:23 end:12:26:
           vpiParent: Module name:foo #(.BAR(7))
+          vpiDecompile: BAZ
           vpiName: BAZ
           vpiFullName: foo #(.BAR(7)).BAZ
           vpiLocalParam: true
           vpiTypespec RefTypespec start:12:15 end:12:22:
             vpiParent: Parameter name:BAZ
+            vpiDecompile: integer
             vpiFullName: foo #(.BAR(7)).BAZ
             vpiActual: IntegerTypespec
           vpiExpr FuncCall name:get_baz start:12:29 end:12:41:
             vpiParent: Parameter name:BAZ
+            vpiDecompile: get_baz(BAR)
             vpiName Identifier name:get_baz start:12:29 end:12:36:
             vpiTaskFunc: Function name:get_baz
             vpiArgument (1 items):
@@ -1337,6 +1435,7 @@ Design name:unnamed:
                 vpiParent: FuncCall name:get_baz
                 vpiHighConn RefObj name:BAR start:12:37 end:12:40:
                   vpiParent: NamedArgument
+                  vpiDecompile: BAR
                   vpiName: BAR
                   vpiFullName: foo #(.BAR(7)).BAZ.BAR
                   vpiActual: Parameter name:BAR
@@ -1355,6 +1454,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:11:8 end:11:11:
         vpiParent: Module name:foo #(.BAR(7))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo #(.BAR(7)).work
         vpiActual: Library name:work
@@ -1369,14 +1469,17 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:QUX start:15:25 end:15:28:
           vpiParent: Module name:foo2 #(.QUX(i))
+          vpiDecompile: QUX
           vpiName: QUX
           vpiFullName: foo2 #(.QUX(i)).QUX
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:QUX
+            vpiDecompile: logic
             vpiFullName: foo2 #(.QUX(i)).QUX
             vpiActual: LogicTypespec
           vpiExpr RefObj name:i start:42:23 end:42:24:
             vpiParent: Parameter name:QUX
+            vpiDecompile: i
             vpiName: i
             vpiFullName: foo2 #(.QUX(i)).QUX.i
       vpiTypespec (1 items):
@@ -1393,6 +1496,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:15:8 end:15:12:
         vpiParent: Module name:foo2 #(.QUX(i))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: foo2 #(.QUX(i)).work
         vpiActual: Library name:work
@@ -1411,46 +1515,53 @@ Design name:unnamed:
                   vpiOpType: assignment (96)
                   vpiLhs RefObj name:x start:18:12 end:18:13:
                     vpiParent: Assignment
+                    vpiDecompile: x
                     vpiName: x
                     vpiFullName: foo2 #(.QUX(i)).x
                     vpiActual: GenVar name:x
                   vpiRhs Constant start:18:16 end:18:17:
                     vpiParent: Assignment
+                    vpiDecompile: "0"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "0"
                     vpiValue: 0
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: foo2 #(.QUX(i))
                       vpiActual: IntTypespec
               vpiForIncStmt (1 items):
                 Operation start:18:26 end:18:29:
                   vpiParent: GenFor
+                  vpiDecompile: x++
                   vpiOpType: post inc (64)
                   vpiOperand (1 items):
                     RefObj name:x start:18:26 end:18:27:
                       vpiParent: Operation
+                      vpiDecompile: x
                       vpiName: x
                       vpiFullName: foo2 #(.QUX(i)).x
                       vpiActual: GenVar name:x
               vpiCondition Operation start:18:19 end:18:24:
                 vpiParent: GenFor
+                vpiDecompile: x < 2
                 vpiOpType: less than (20)
                 vpiOperand (2 items):
                   RefObj name:x start:18:19 end:18:20:
                     vpiParent: Operation
+                    vpiDecompile: x
                     vpiName: x
                     vpiFullName: foo2 #(.QUX(i)).x
                     vpiActual: GenVar name:x
                   Constant start:18:23 end:18:24:
                     vpiParent: Operation
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: foo2 #(.QUX(i))
                       vpiActual: IntTypespec
               vpiStmt GenBlock name:foo2_loop start:18:31 end:20:10:
@@ -1465,12 +1576,14 @@ Design name:unnamed:
                     vpiName: foo_in_foo2_inst
                     vpiTypespec RefTypespec name:foo start:19:10 end:19:13:
                       vpiParent: RefInstance name:foo_in_foo2_inst
+                      vpiDecompile: foo #(.BAR(QUX + x))
                       vpiName: foo
                       vpiFullName: foo2 #(.QUX(i)).foo2_loop.foo_in_foo2_inst.foo
                       vpiActual: ModuleTypespec name:foo #(.BAR(QUX + x))
       vpiGenVar (1 items):
         GenVar name:x start:16:11 end:16:12:
           vpiParent: Module name:foo2 #(.QUX(i))
+          vpiDecompile: x
           vpiName: x
           vpiFullName: foo2 #(.QUX(i)).x
       vpiIsSpecialization: true
@@ -1506,11 +1619,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:QUX start:42:18 end:42:21:
             vpiParent: ParamAssign
+            vpiDecompile: QUX
             vpiName: QUX
             vpiFullName: foo2 #(.QUX(i)).QUX
             vpiActual: Parameter name:QUX
           vpiRhs RefObj name:i start:42:23 end:42:24:
             vpiParent: ParamAssign
+            vpiDecompile: i
             vpiName: i
             vpiFullName: foo2 #(.QUX(i)).i
             vpiActual: GenVar name:i
@@ -1525,11 +1640,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:BAR start:28:17 end:28:20:
             vpiParent: ParamAssign
+            vpiDecompile: BAR
             vpiName: BAR
             vpiFullName: foo #(.BAR(i)).BAR
             vpiActual: Parameter name:BAR
           vpiRhs RefObj name:i start:28:22 end:28:23:
             vpiParent: ParamAssign
+            vpiDecompile: i
             vpiName: i
             vpiFullName: foo #(.BAR(i)).i
             vpiActual: GenVar name:i
@@ -1544,17 +1661,19 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:BAR start:36:17 end:36:20:
             vpiParent: ParamAssign
+            vpiDecompile: BAR
             vpiName: BAR
             vpiFullName: foo #(.BAR(6)).BAR
             vpiActual: Parameter name:BAR
           vpiRhs Constant start:36:22 end:36:23:
             vpiParent: ParamAssign
+            vpiDecompile: "6"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "6"
             vpiValue: 6
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: foo #(.BAR(6))
               vpiActual: IntTypespec
       vpiModule: Module name:foo #(.BAR(6))
@@ -1568,17 +1687,19 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:BAR start:39:17 end:39:20:
             vpiParent: ParamAssign
+            vpiDecompile: BAR
             vpiName: BAR
             vpiFullName: foo #(.BAR(7)).BAR
             vpiActual: Parameter name:BAR
           vpiRhs Constant start:39:22 end:39:23:
             vpiParent: ParamAssign
+            vpiDecompile: "7"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "7"
             vpiValue: 7
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: foo #(.BAR(7))
               vpiActual: IntTypespec
       vpiModule: Module name:foo #(.BAR(7))
@@ -1592,20 +1713,24 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:BAR start:19:17 end:19:20:
             vpiParent: ParamAssign
+            vpiDecompile: BAR
             vpiName: BAR
             vpiFullName: foo #(.BAR(QUX + x)).BAR
             vpiActual: Parameter name:BAR
           vpiRhs Operation start:19:22 end:19:29:
             vpiParent: ParamAssign
+            vpiDecompile: QUX + x
             vpiOpType: add (24)
             vpiOperand (2 items):
               RefObj name:QUX start:19:22 end:19:25:
                 vpiParent: Operation
+                vpiDecompile: QUX
                 vpiName: QUX
                 vpiFullName: foo #(.BAR(QUX + x)).QUX
                 vpiActual: Parameter name:QUX
               RefObj name:x start:19:28 end:19:29:
                 vpiParent: Operation
+                vpiDecompile: x
                 vpiName: x
                 vpiFullName: foo #(.BAR(QUX + x)).x
                 vpiActual: GenVar name:x
@@ -1620,35 +1745,41 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:BAR start:32:20 end:32:23:
             vpiParent: ParamAssign
+            vpiDecompile: BAR
             vpiName: BAR
             vpiFullName: foo #(.BAR(i + j * 2)).BAR
             vpiActual: Parameter name:BAR
           vpiRhs Operation start:32:25 end:32:32:
             vpiParent: ParamAssign
+            vpiDecompile: i + j * 2
             vpiOpType: add (24)
             vpiOperand (2 items):
               RefObj name:i start:32:25 end:32:26:
                 vpiParent: Operation
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: foo #(.BAR(i + j * 2)).i
                 vpiActual: GenVar name:i
               Operation start:32:29 end:32:32:
                 vpiParent: Operation
+                vpiDecompile: j * 2
                 vpiOpType: multiply (25)
                 vpiOperand (2 items):
                   RefObj name:j start:32:29 end:32:30:
                     vpiParent: Operation
+                    vpiDecompile: j
                     vpiName: j
                     vpiFullName: foo #(.BAR(i + j * 2)).j
                     vpiActual: GenVar name:j
                   Constant start:32:31 end:32:32:
                     vpiParent: Operation
+                    vpiDecompile: "2"
                     vpiConstType: int (7)
                     vpiSize: 32
-                    vpiDecompile: "2"
                     vpiValue: 2
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: int
                       vpiFullName: foo #(.BAR(i + j * 2))
                       vpiActual: IntTypespec
       vpiModule: Module name:foo #(.BAR(0))

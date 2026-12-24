@@ -104,20 +104,23 @@ Design name:unnamed:
       vpiParameter (1 items):
         Parameter name:W start:23:30 end:23:31:
           vpiParent: Program name:test #(.W(8))
+          vpiDecompile: W
           vpiName: W
           vpiFullName: test #(.W(8)).W
           vpiTypespec RefTypespec start:23:26 end:23:29:
             vpiParent: Parameter name:W
+            vpiDecompile: int
             vpiFullName: test #(.W(8)).W
             vpiActual: IntTypespec
           vpiExpr Constant start:23:34 end:23:35:
             vpiParent: Parameter name:W
+            vpiDecompile: "8"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "8"
             vpiValue: 8
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: test #(.W(8)).W
               vpiActual: IntTypespec
       vpiDefName: test
@@ -129,6 +132,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:23:9 end:23:13:
         vpiParent: Program name:test #(.W(8))
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test #(.W(8)).work
         vpiActual: Library name:work
@@ -141,21 +145,24 @@ Design name:unnamed:
           vpiParent: Program name:test #(.W(8))
           vpiCondition Operation start:24:7 end:24:12:
             vpiParent: GenIf
+            vpiDecompile: W > 4
             vpiOpType: greater than (18)
             vpiOperand (2 items):
               RefObj name:W start:24:7 end:24:8:
                 vpiParent: Operation
+                vpiDecompile: W
                 vpiName: W
                 vpiFullName: test #(.W(8)).W
                 vpiActual: Parameter name:W
               Constant start:24:11 end:24:12:
                 vpiParent: Operation
+                vpiDecompile: "4"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "4"
                 vpiValue: 4
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test #(.W(8))
                   vpiActual: IntTypespec
           vpiStmt GenBlock name:g_check start:24:14 end:26:6:
@@ -165,6 +172,7 @@ Design name:unnamed:
             vpiStmt (1 items):
               SysTaskCall name:$info start:25:5 end:25:26:
                 vpiParent: GenBlock name:g_check
+                vpiDecompile: "$info(\"W is %0d\", W)"
                 vpiName Identifier name:$info start:25:6 end:25:10:
                 vpiTaskFunc: Task name:$info
                 vpiArgument (2 items):
@@ -172,18 +180,20 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$info
                     vpiHighConn Constant start:25:11 end:25:21:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"W is %0d\""
                       vpiConstType: string (6)
                       vpiSize: 64
-                      vpiDecompile: "\"W is %0d\""
                       vpiValue: W is %0d
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: test #(.W(8)).g_check
                         vpiActual: StringTypespec
                   NamedArgument start:25:23 end:25:24:
                     vpiParent: SysTaskCall name:$info
                     vpiHighConn RefObj name:W start:25:23 end:25:24:
                       vpiParent: NamedArgument
+                      vpiDecompile: W
                       vpiName: W
                       vpiFullName: test #(.W(8)).g_check.W
                       vpiActual: Parameter name:W

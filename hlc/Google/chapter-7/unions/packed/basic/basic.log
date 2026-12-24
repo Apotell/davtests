@@ -187,6 +187,7 @@ Design name:unnamed:
               vpiName: v1
               vpiTypespec RefTypespec start:19:2 end:19:11:
                 vpiParent: TypespecMember name:v1
+                vpiDecompile: bit [7:0]
                 vpiFullName: top.v1
                 vpiActual: BitTypespec
             TypespecMember name:v2 start:20:12 end:20:14:
@@ -194,11 +195,13 @@ Design name:unnamed:
               vpiName: v2
               vpiTypespec RefTypespec start:20:2 end:20:11:
                 vpiParent: TypespecMember name:v2
+                vpiDecompile: bit [7:0]
                 vpiFullName: top.v2
                 vpiActual: BitTypespec
       vpiVariable (1 items):
         Variable name:un start:21:3 end:21:5:
           vpiParent: Module name:top
+          vpiDecompile: un
           vpiName: un
           vpiFullName: top.un
           vpiRandType: (1)
@@ -215,22 +218,24 @@ Design name:unnamed:
               vpiParent: BitTypespec
               vpiLeftRange Constant start:19:7 end:19:8:
                 vpiParent: Range
+                vpiDecompile: "7"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "7"
                 vpiValue: 7
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:19:9 end:19:10:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
@@ -241,22 +246,24 @@ Design name:unnamed:
               vpiParent: BitTypespec
               vpiLeftRange Constant start:20:7 end:20:8:
                 vpiParent: Range
+                vpiDecompile: "7"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "7"
                 vpiValue: 7
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:20:9 end:20:10:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
@@ -273,6 +280,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:16:8 end:16:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -294,34 +302,39 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs RefObj name:un.v1 start:24:2 end:24:7:
+                vpiLhs RefObj name:v1 start:24:2 end:24:7:
                   vpiParent: Assignment
-                  vpiName: un.v1
-                  vpiFullName: top.un.v1
+                  vpiDecompile: un.v1
+                  vpiName: v1
+                  vpiFullName: top.v1
                   vpiPathElem (2 items):
                     RefObj name:un start:24:2 end:24:4:
-                      vpiParent: RefObj name:un.v1
+                      vpiParent: RefObj name:v1
+                      vpiDecompile: un
                       vpiName: un
                       vpiFullName: top.un
                       vpiActual: Variable name:un
                     RefObj name:v1 start:24:5 end:24:7:
-                      vpiParent: RefObj name:un.v1
+                      vpiParent: RefObj name:v1
+                      vpiDecompile: v1
                       vpiName: v1
                       vpiFullName: top.v1
                       vpiActual: TypespecMember name:v1
                   vpiActual: TypespecMember name:v1
                 vpiRhs Constant start:24:10 end:24:16:
                   vpiParent: Assignment
+                  vpiDecompile: "8'd140"
                   vpiConstType: decimal (1)
                   vpiSize: 8
-                  vpiDecompile: "8'd140"
                   vpiValue: "140"
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int unsigned
                     vpiFullName: top
                     vpiActual: IntTypespec
               SysTaskCall name:$display start:25:2 end:25:41:
                 vpiParent: Begin
+                vpiDecompile: "$display(\":assert: (%d == 140)\", un.v1)"
                 vpiName Identifier name:$display start:25:2 end:25:10:
                 vpiTaskFunc: Task name:$display
                 vpiArgument (2 items):
@@ -329,34 +342,39 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:25:11 end:25:33:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\":assert: (%d == 140)\""
                       vpiConstType: string (6)
                       vpiSize: 160
-                      vpiDecompile: "\":assert: (%d == 140)\""
                       vpiValue: ":assert: (%d == 140)"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: top
                         vpiActual: StringTypespec
                   NamedArgument start:25:35 end:25:40:
                     vpiParent: SysTaskCall name:$display
-                    vpiHighConn RefObj name:un.v1 start:25:35 end:25:40:
+                    vpiHighConn RefObj name:v1 start:25:35 end:25:40:
                       vpiParent: NamedArgument
-                      vpiName: un.v1
-                      vpiFullName: top.un.v1
+                      vpiDecompile: un.v1
+                      vpiName: v1
+                      vpiFullName: top.v1
                       vpiPathElem (2 items):
                         RefObj name:un start:25:35 end:25:37:
-                          vpiParent: RefObj name:un.v1
+                          vpiParent: RefObj name:v1
+                          vpiDecompile: un
                           vpiName: un
                           vpiFullName: top.un
                           vpiActual: Variable name:un
                         RefObj name:v1 start:25:38 end:25:40:
-                          vpiParent: RefObj name:un.v1
+                          vpiParent: RefObj name:v1
+                          vpiDecompile: v1
                           vpiName: v1
                           vpiFullName: top.v1
                           vpiActual: TypespecMember name:v1
                       vpiActual: TypespecMember name:v1
               SysTaskCall name:$display start:26:2 end:26:41:
                 vpiParent: Begin
+                vpiDecompile: "$display(\":assert: (%d == 140)\", un.v2)"
                 vpiName Identifier name:$display start:26:2 end:26:10:
                 vpiTaskFunc: Task name:$display
                 vpiArgument (2 items):
@@ -364,28 +382,32 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:26:11 end:26:33:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\":assert: (%d == 140)\""
                       vpiConstType: string (6)
                       vpiSize: 160
-                      vpiDecompile: "\":assert: (%d == 140)\""
                       vpiValue: ":assert: (%d == 140)"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: top
                         vpiActual: StringTypespec
                   NamedArgument start:26:35 end:26:40:
                     vpiParent: SysTaskCall name:$display
-                    vpiHighConn RefObj name:un.v2 start:26:35 end:26:40:
+                    vpiHighConn RefObj name:v2 start:26:35 end:26:40:
                       vpiParent: NamedArgument
-                      vpiName: un.v2
-                      vpiFullName: top.un.v2
+                      vpiDecompile: un.v2
+                      vpiName: v2
+                      vpiFullName: top.v2
                       vpiPathElem (2 items):
                         RefObj name:un start:26:35 end:26:37:
-                          vpiParent: RefObj name:un.v2
+                          vpiParent: RefObj name:v2
+                          vpiDecompile: un
                           vpiName: un
                           vpiFullName: top.un
                           vpiActual: Variable name:un
                         RefObj name:v2 start:26:38 end:26:40:
-                          vpiParent: RefObj name:un.v2
+                          vpiParent: RefObj name:v2
+                          vpiDecompile: v2
                           vpiName: v2
                           vpiFullName: top.v2
                           vpiActual: TypespecMember name:v2

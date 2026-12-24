@@ -182,6 +182,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:23:9 end:23:13:
         vpiParent: Program name:test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test.work
         vpiActual: Library name:work
@@ -194,26 +195,31 @@ Design name:unnamed:
           vpiVariable (3 items):
             Variable name:a start:24:34 end:24:35:
               vpiParent: Function name:add
+              vpiDecompile: a
               vpiName: a
               vpiFullName: test.add.a
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:24:30 end:24:33:
                 vpiParent: Variable name:a
+                vpiDecompile: int
                 vpiFullName: test.add.a
                 vpiActual: IntTypespec
             Variable name:b start:24:41 end:24:42:
               vpiParent: Function name:add
+              vpiDecompile: b
               vpiName: b
               vpiFullName: test.add.b
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:24:37 end:24:40:
                 vpiParent: Variable name:b
+                vpiDecompile: int
                 vpiFullName: test.add.b
                 vpiActual: IntTypespec
             Variable name:add start:24:26 end:24:29:
               vpiParent: Function name:add
+              vpiDecompile: add
               vpiName: add
               vpiFullName: test.add.add
               vpiAutomatic: true
@@ -221,6 +227,7 @@ Design name:unnamed:
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:24:22 end:24:25:
                 vpiParent: Variable name:add
+                vpiDecompile: int
                 vpiFullName: test.add.add
                 vpiActual: IntTypespec
           vpiVisibility: public (1)
@@ -232,6 +239,7 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:24:30 end:24:33:
                 vpiParent: IODecl name:a
+                vpiDecompile: int
                 vpiFullName: test.add.a
                 vpiActual: IntTypespec
             IODecl name:b start:24:41 end:24:42:
@@ -240,26 +248,31 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:24:37 end:24:40:
                 vpiParent: IODecl name:b
+                vpiDecompile: int
                 vpiFullName: test.add.b
                 vpiActual: IntTypespec
           vpiStmt ReturnStmt start:25:5 end:25:18:
             vpiParent: Function name:add
             vpiCondition Operation start:25:12 end:25:17:
               vpiParent: ReturnStmt
+              vpiDecompile: a + b
               vpiOpType: add (24)
               vpiOperand (2 items):
                 RefObj name:a start:25:12 end:25:13:
                   vpiParent: Operation
+                  vpiDecompile: a
                   vpiName: a
                   vpiFullName: test.add.a
                   vpiActual: Variable name:a
                 RefObj name:b start:25:16 end:25:17:
                   vpiParent: Operation
+                  vpiDecompile: b
                   vpiName: b
                   vpiFullName: test.add.b
                   vpiActual: Variable name:b
           vpiReturn RefTypespec start:24:22 end:24:25:
             vpiParent: Function name:add
+            vpiDecompile: int
             vpiFullName: test.add
             vpiActual: IntTypespec
         Task name:wait_cycles start:28:3 end:30:10:
@@ -269,12 +282,14 @@ Design name:unnamed:
           vpiVariable (1 items):
             Variable name:n start:28:34 end:28:35:
               vpiParent: Task name:wait_cycles
+              vpiDecompile: n
               vpiName: n
               vpiFullName: test.wait_cycles.n
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec start:28:30 end:28:33:
                 vpiParent: Variable name:n
+                vpiDecompile: int
                 vpiFullName: test.wait_cycles.n
                 vpiActual: IntTypespec
           vpiVisibility: public (1)
@@ -286,12 +301,14 @@ Design name:unnamed:
               vpiDirection: input (1)
               vpiTypespec RefTypespec start:28:30 end:28:33:
                 vpiParent: IODecl name:n
+                vpiDecompile: int
                 vpiFullName: test.wait_cycles.n
                 vpiActual: IntTypespec
           vpiStmt Repeat start:29:5 end:29:19:
             vpiParent: Task name:wait_cycles
             vpiCondition RefObj name:n start:29:13 end:29:14:
               vpiParent: Repeat
+              vpiDecompile: n
               vpiName: n
               vpiFullName: test.wait_cycles.n
               vpiActual: Variable name:n
@@ -302,12 +319,13 @@ Design name:unnamed:
                 vpiParent: DelayControl
               vpiDelay Constant start:29:17 end:29:18:
                 vpiParent: DelayControl
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test.wait_cycles
                   vpiActual: IntTypespec
       vpiUnit: Unit
@@ -320,6 +338,7 @@ Design name:unnamed:
             vpiStmt (2 items):
               TaskCall name:wait_cycles start:33:5 end:33:19:
                 vpiParent: Begin
+                vpiDecompile: wait_cycles(2)
                 vpiName Identifier name:wait_cycles start:33:5 end:33:16:
                 vpiTaskFunc: Task name:wait_cycles
                 vpiArgument (1 items):
@@ -327,16 +346,18 @@ Design name:unnamed:
                     vpiParent: TaskCall name:wait_cycles
                     vpiHighConn Constant start:33:17 end:33:18:
                       vpiParent: NamedArgument
+                      vpiDecompile: "2"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "2"
                       vpiValue: 2
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: test
                         vpiActual: IntTypespec
               SysTaskCall name:$display start:34:5 end:34:31:
                 vpiParent: Begin
+                vpiDecompile: "$display(\"%0d\", add(1, 2))"
                 vpiName Identifier name:$display start:34:5 end:34:13:
                 vpiTaskFunc: Task name:$display
                 vpiArgument (2 items):
@@ -344,18 +365,20 @@ Design name:unnamed:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn Constant start:34:14 end:34:19:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"%0d\""
                       vpiConstType: string (6)
                       vpiSize: 24
-                      vpiDecompile: "\"%0d\""
                       vpiValue: "%0d"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: test
                         vpiActual: StringTypespec
                   NamedArgument start:34:21 end:34:30:
                     vpiParent: SysTaskCall name:$display
                     vpiHighConn FuncCall name:add start:34:21 end:34:30:
                       vpiParent: NamedArgument
+                      vpiDecompile: add(1, 2)
                       vpiName Identifier name:add start:34:21 end:34:24:
                       vpiTaskFunc: Function name:add
                       vpiArgument (2 items):
@@ -363,24 +386,26 @@ Design name:unnamed:
                           vpiParent: FuncCall name:add
                           vpiHighConn Constant start:34:25 end:34:26:
                             vpiParent: NamedArgument
+                            vpiDecompile: "1"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "1"
                             vpiValue: 1
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: test
                               vpiActual: IntTypespec
                         NamedArgument start:34:28 end:34:29:
                           vpiParent: FuncCall name:add
                           vpiHighConn Constant start:34:28 end:34:29:
                             vpiParent: NamedArgument
+                            vpiDecompile: "2"
                             vpiConstType: int (7)
                             vpiSize: 32
-                            vpiDecompile: "2"
                             vpiValue: 2
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: int
                               vpiFullName: test
                               vpiActual: IntTypespec
   vpiTypespec (9 items):

@@ -534,6 +534,7 @@ Design name:unnamed:
           vpiName Identifier name:uint2_t start:6:22 end:6:29:
           vpiTypedefAlias RefTypespec start:6:10 end:6:21:
             vpiParent: Typedef name:uint2_t
+            vpiDecompile: logic [1:0]
             vpiFullName: top.uint2_t
             vpiActual: LogicTypespec
         Typedef name:int4_t start:7:2 end:7:36:
@@ -541,6 +542,7 @@ Design name:unnamed:
           vpiName Identifier name:int4_t start:7:29 end:7:35:
           vpiTypedefAlias RefTypespec start:7:10 end:7:28:
             vpiParent: Typedef name:int4_t
+            vpiDecompile: logic signed [3:0]
             vpiFullName: top.int4_t
             vpiActual: LogicTypespec
         Typedef name:int8_t start:8:2 end:8:36:
@@ -548,6 +550,7 @@ Design name:unnamed:
           vpiName Identifier name:int8_t start:8:29 end:8:35:
           vpiTypedefAlias RefTypespec start:8:10 end:8:28:
             vpiParent: Typedef name:int8_t
+            vpiDecompile: logic signed [7:0]
             vpiFullName: top.int8_t
             vpiActual: LogicTypespec
       vpiTypespec (7 items):
@@ -558,22 +561,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:6:17 end:6:18:
                 vpiParent: Range
+                vpiDecompile: "1"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "1"
                 vpiValue: 1
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:6:19 end:6:20:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiVector: true
@@ -588,22 +593,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:7:24 end:7:25:
                 vpiParent: Range
+                vpiDecompile: "3"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "3"
                 vpiValue: 3
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:7:26 end:7:27:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiSigned: true
@@ -619,22 +626,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:8:24 end:8:25:
                 vpiParent: Range
+                vpiDecompile: "7"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "7"
                 vpiValue: 7
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
               vpiRightRange Constant start:8:26 end:8:27:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiSigned: true
@@ -655,6 +664,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:4:8 end:4:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -670,24 +680,28 @@ Design name:unnamed:
           vpiParent: Module name:top
           vpiCondition Operation start:2:29 end:2:45:
             vpiParent: GenIf
+            vpiDecompile: "!(int2 == 2'b10)"
             vpiOpType: not (3)
             vpiOperand (1 items):
               Operation start:2:31 end:2:44:
                 vpiParent: Operation
+                vpiDecompile: "int2 == 2'b10"
                 vpiOpType: equal (14)
                 vpiOperand (2 items):
                   RefObj name:int2 start:2:31 end:2:35:
                     vpiParent: Operation
+                    vpiDecompile: int2
                     vpiName: int2
                     vpiFullName: top.int2
                   Constant start:2:39 end:2:44:
                     vpiParent: Operation
+                    vpiDecompile: "2'b10"
                     vpiConstType: binary (3)
                     vpiSize: 2
-                    vpiDecompile: "2'b10"
                     vpiValue: "10"
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: logic
                       vpiFullName: top
                       vpiActual: LogicTypespec
           vpiStmt GenBlock start:17:23 end:17:32:
@@ -697,56 +711,64 @@ Design name:unnamed:
             vpiStmt (1 items):
               SysTaskCall name:$error start:17:23 end:17:32:
                 vpiParent: GenBlock
+                vpiDecompile: "$error({\"assert failed: \", \"int2 == 2'b10\"})"
                 vpiName Identifier name:$error start:2:48 end:2:53:
                 vpiArgument (1 items):
                   NamedArgument start:2:54 end:2:100:
                     vpiParent: SysTaskCall name:$error
                     vpiHighConn Operation start:2:54 end:2:100:
                       vpiParent: NamedArgument
+                      vpiDecompile: "{\"assert failed: \", \"int2 == 2'b10\"}"
                       vpiOpType: concatenation (33)
                       vpiOperand (2 items):
                         Constant start:2:55 end:2:72:
                           vpiParent: Operation
+                          vpiDecompile: "\"assert failed: \""
                           vpiConstType: string (6)
                           vpiSize: 120
-                          vpiDecompile: "\"assert failed: \""
                           vpiValue: "assert failed:"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: top
                             vpiActual: StringTypespec
                         Constant start:1:22 end:1:37:
                           vpiParent: Operation
+                          vpiDecompile: "\"int2 == 2'b10\""
                           vpiConstType: string (6)
                           vpiSize: 104
-                          vpiDecompile: "\"int2 == 2'b10\""
                           vpiValue: "int2 == 2'b10"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: top
                             vpiActual: StringTypespec
         GenIf start:18:2 end:18:34:
           vpiParent: Module name:top
           vpiCondition Operation start:2:29 end:2:47:
             vpiParent: GenIf
+            vpiDecompile: "!(int4 == 4'b1111)"
             vpiOpType: not (3)
             vpiOperand (1 items):
               Operation start:2:31 end:2:46:
                 vpiParent: Operation
+                vpiDecompile: "int4 == 4'b1111"
                 vpiOpType: equal (14)
                 vpiOperand (2 items):
                   RefObj name:int4 start:2:31 end:2:35:
                     vpiParent: Operation
+                    vpiDecompile: int4
                     vpiName: int4
                     vpiFullName: top.int4
                   Constant start:2:39 end:2:46:
                     vpiParent: Operation
+                    vpiDecompile: "4'b1111"
                     vpiConstType: binary (3)
                     vpiSize: 4
-                    vpiDecompile: "4'b1111"
                     vpiValue: "1111"
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: logic
                       vpiFullName: top
                       vpiActual: LogicTypespec
           vpiStmt GenBlock start:18:25 end:18:34:
@@ -756,56 +778,64 @@ Design name:unnamed:
             vpiStmt (1 items):
               SysTaskCall name:$error start:18:25 end:18:34:
                 vpiParent: GenBlock
+                vpiDecompile: "$error({\"assert failed: \", \"int4 == 4'b1111\"})"
                 vpiName Identifier name:$error start:2:50 end:2:55:
                 vpiArgument (1 items):
                   NamedArgument start:2:56 end:2:104:
                     vpiParent: SysTaskCall name:$error
                     vpiHighConn Operation start:2:56 end:2:104:
                       vpiParent: NamedArgument
+                      vpiDecompile: "{\"assert failed: \", \"int4 == 4'b1111\"}"
                       vpiOpType: concatenation (33)
                       vpiOperand (2 items):
                         Constant start:2:57 end:2:74:
                           vpiParent: Operation
+                          vpiDecompile: "\"assert failed: \""
                           vpiConstType: string (6)
                           vpiSize: 120
-                          vpiDecompile: "\"assert failed: \""
                           vpiValue: "assert failed:"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: top
                             vpiActual: StringTypespec
                         Constant start:1:22 end:1:39:
                           vpiParent: Operation
+                          vpiDecompile: "\"int4 == 4'b1111\""
                           vpiConstType: string (6)
                           vpiSize: 120
-                          vpiDecompile: "\"int4 == 4'b1111\""
                           vpiValue: "int4 == 4'b1111"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: top
                             vpiActual: StringTypespec
         GenIf start:19:2 end:19:38:
           vpiParent: Module name:top
           vpiCondition Operation start:2:29 end:2:51:
             vpiParent: GenIf
+            vpiDecompile: "!(int8 == 8'b11111111)"
             vpiOpType: not (3)
             vpiOperand (1 items):
               Operation start:2:31 end:2:50:
                 vpiParent: Operation
+                vpiDecompile: "int8 == 8'b11111111"
                 vpiOpType: equal (14)
                 vpiOperand (2 items):
                   RefObj name:int8 start:2:31 end:2:35:
                     vpiParent: Operation
+                    vpiDecompile: int8
                     vpiName: int8
                     vpiFullName: top.int8
                   Constant start:2:39 end:2:50:
                     vpiParent: Operation
+                    vpiDecompile: "8'b11111111"
                     vpiConstType: binary (3)
                     vpiSize: 8
-                    vpiDecompile: "8'b11111111"
                     vpiValue: "11111111"
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: logic
                       vpiFullName: top
                       vpiActual: LogicTypespec
           vpiStmt GenBlock start:19:29 end:19:38:
@@ -815,56 +845,64 @@ Design name:unnamed:
             vpiStmt (1 items):
               SysTaskCall name:$error start:19:29 end:19:38:
                 vpiParent: GenBlock
+                vpiDecompile: "$error({\"assert failed: \", \"int8 == 8'b11111111\"})"
                 vpiName Identifier name:$error start:2:54 end:2:59:
                 vpiArgument (1 items):
                   NamedArgument start:2:60 end:2:112:
                     vpiParent: SysTaskCall name:$error
                     vpiHighConn Operation start:2:60 end:2:112:
                       vpiParent: NamedArgument
+                      vpiDecompile: "{\"assert failed: \", \"int8 == 8'b11111111\"}"
                       vpiOpType: concatenation (33)
                       vpiOperand (2 items):
                         Constant start:2:61 end:2:78:
                           vpiParent: Operation
+                          vpiDecompile: "\"assert failed: \""
                           vpiConstType: string (6)
                           vpiSize: 120
-                          vpiDecompile: "\"assert failed: \""
                           vpiValue: "assert failed:"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: top
                             vpiActual: StringTypespec
                         Constant start:1:22 end:1:43:
                           vpiParent: Operation
+                          vpiDecompile: "\"int8 == 8'b11111111\""
                           vpiConstType: string (6)
                           vpiSize: 152
-                          vpiDecompile: "\"int8 == 8'b11111111\""
                           vpiValue: "int8 == 8'b11111111"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: top
                             vpiActual: StringTypespec
         GenIf start:20:2 end:20:38:
           vpiParent: Module name:top
           vpiCondition Operation start:2:29 end:2:51:
             vpiParent: GenIf
+            vpiDecompile: "!(ch == 8'b11111111)"
             vpiOpType: not (3)
             vpiOperand (1 items):
               Operation start:2:31 end:2:50:
                 vpiParent: Operation
+                vpiDecompile: "ch == 8'b11111111"
                 vpiOpType: equal (14)
                 vpiOperand (2 items):
                   RefObj name:ch start:2:31 end:2:33:
                     vpiParent: Operation
+                    vpiDecompile: ch
                     vpiName: ch
                     vpiFullName: top.ch
                   Constant start:2:39 end:2:50:
                     vpiParent: Operation
+                    vpiDecompile: "8'b11111111"
                     vpiConstType: binary (3)
                     vpiSize: 8
-                    vpiDecompile: "8'b11111111"
                     vpiValue: "11111111"
                     vpiTypespec RefTypespec:
                       vpiParent: Constant
+                      vpiDecompile: logic
                       vpiFullName: top
                       vpiActual: LogicTypespec
           vpiStmt GenBlock start:20:29 end:20:38:
@@ -874,32 +912,36 @@ Design name:unnamed:
             vpiStmt (1 items):
               SysTaskCall name:$error start:20:29 end:20:38:
                 vpiParent: GenBlock
+                vpiDecompile: "$error({\"assert failed: \", \"ch   == 8'b11111111\"})"
                 vpiName Identifier name:$error start:2:54 end:2:59:
                 vpiArgument (1 items):
                   NamedArgument start:2:60 end:2:112:
                     vpiParent: SysTaskCall name:$error
                     vpiHighConn Operation start:2:60 end:2:112:
                       vpiParent: NamedArgument
+                      vpiDecompile: "{\"assert failed: \", \"ch   == 8'b11111111\"}"
                       vpiOpType: concatenation (33)
                       vpiOperand (2 items):
                         Constant start:2:61 end:2:78:
                           vpiParent: Operation
+                          vpiDecompile: "\"assert failed: \""
                           vpiConstType: string (6)
                           vpiSize: 120
-                          vpiDecompile: "\"assert failed: \""
                           vpiValue: "assert failed:"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: top
                             vpiActual: StringTypespec
                         Constant start:1:22 end:1:43:
                           vpiParent: Operation
+                          vpiDecompile: "\"ch   == 8'b11111111\""
                           vpiConstType: string (6)
                           vpiSize: 152
-                          vpiDecompile: "\"ch   == 8'b11111111\""
                           vpiValue: "ch   == 8'b11111111"
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: string
                             vpiFullName: top
                             vpiActual: StringTypespec
   vpiTypespec (4 items):

@@ -138,12 +138,14 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:count start:25:7 end:25:12:
           vpiParent: Program name:test
+          vpiDecompile: count
           vpiName: count
           vpiFullName: test.count
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec name:int [2] start:25:3 end:25:6:
             vpiParent: Variable name:count
+            vpiDecompile: int [2]
             vpiName: int [2]
             vpiFullName: test.count.int [2]
             vpiActual: ArrayTypespec
@@ -158,20 +160,23 @@ Design name:unnamed:
             vpiParent: ArrayTypespec
             vpiRightRange Operation:
               vpiParent: Range
+              vpiDecompile: "2"
               vpiOpType: subtract (11)
               vpiOperand (1 items):
                 Constant start:25:14 end:25:15:
                   vpiParent: Operation
+                  vpiDecompile: "2"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "2"
                   vpiValue: 2
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: test
                     vpiActual: IntTypespec
           vpiElemTypespec RefTypespec start:25:3 end:25:6:
             vpiParent: ArrayTypespec
+            vpiDecompile: int
             vpiFullName: test
             vpiActual: IntTypespec
       vpiDefName: test
@@ -183,6 +188,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:24:9 end:24:13:
         vpiParent: Program name:test
+        vpiDecompile: work
         vpiName: work
         vpiFullName: test.work
         vpiActual: Library name:work
@@ -190,12 +196,14 @@ Design name:unnamed:
       vpiNet (1 items):
         Net name:clk start:24:27 end:24:30:
           vpiParent: Program name:test
+          vpiDecompile: clk
           vpiName: clk
           vpiFullName: test.clk
           vpiConstantSelect: true
           vpiNetType: wire (1)
           vpiTypespec RefTypespec start:24:21 end:24:26:
             vpiParent: Net name:clk
+            vpiDecompile: logic
             vpiFullName: test.clk
             vpiActual: LogicTypespec
       vpiUnit: Unit
@@ -207,11 +215,13 @@ Design name:unnamed:
           vpiDirection: input (1)
           vpiLowConn RefObj name:clk start:24:27 end:24:30:
             vpiParent: Port name:clk
+            vpiDecompile: clk
             vpiName: clk
             vpiFullName: test.clk.clk
             vpiActual: Net name:clk
           vpiTypespec RefTypespec start:24:21 end:24:26:
             vpiParent: Port name:clk
+            vpiDecompile: logic
             vpiFullName: test.clk
             vpiActual: LogicTypespec
       vpiIODecl (1 items):
@@ -222,6 +232,7 @@ Design name:unnamed:
           vpiExpr: Net name:clk
           vpiTypespec RefTypespec start:24:21 end:24:26:
             vpiParent: IODecl name:clk
+            vpiDecompile: logic
             vpiFullName: test.clk
             vpiActual: LogicTypespec
       vpiGenStmt (1 items):
@@ -231,6 +242,7 @@ Design name:unnamed:
           vpiGenVar (1 items):
             GenVar name:i start:26:15 end:26:16:
               vpiParent: GenFor
+              vpiDecompile: i
               vpiName: i
               vpiFullName: test.i
           vpiForInitStmt (1 items):
@@ -240,41 +252,47 @@ Design name:unnamed:
               vpiLhs: GenVar name:i
               vpiRhs Constant start:26:19 end:26:20:
                 vpiParent: Assignment
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test
                   vpiActual: IntTypespec
           vpiForIncStmt (1 items):
             Operation start:26:29 end:26:32:
               vpiParent: GenFor
+              vpiDecompile: i++
               vpiOpType: post inc (64)
               vpiOperand (1 items):
                 RefObj name:i start:26:29 end:26:30:
                   vpiParent: Operation
+                  vpiDecompile: i
                   vpiName: i
                   vpiFullName: test.i
                   vpiActual: GenVar name:i
           vpiCondition Operation start:26:22 end:26:27:
             vpiParent: GenFor
+            vpiDecompile: i < 2
             vpiOpType: less than (20)
             vpiOperand (2 items):
               RefObj name:i start:26:22 end:26:23:
                 vpiParent: Operation
+                vpiDecompile: i
                 vpiName: i
                 vpiFullName: test.i
                 vpiActual: GenVar name:i
               Constant start:26:26 end:26:27:
                 vpiParent: Operation
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: test
                   vpiActual: IntTypespec
           vpiStmt GenBlock name:g_loop start:26:34 end:28:6:
@@ -288,29 +306,35 @@ Design name:unnamed:
                   vpiParent: Always
                   vpiCondition Operation start:27:14 end:27:25:
                     vpiParent: EventControl
+                    vpiDecompile: posedge clk
                     vpiOpType: posedge (39)
                     vpiOperand (1 items):
                       RefObj name:clk start:27:22 end:27:25:
                         vpiParent: Operation
+                        vpiDecompile: clk
                         vpiName: clk
                         vpiFullName: test.g_loop.clk
                         vpiActual: Net name:clk
                   vpiStmt Operation start:27:27 end:27:37:
                     vpiParent: EventControl
+                    vpiDecompile: count[i]++
                     vpiOpType: post inc (64)
                     vpiOperand (1 items):
-                      BitSelect name:count[i] start:27:27 end:27:35:
+                      BitSelect name:count start:27:27 end:27:35:
                         vpiParent: Operation
-                        vpiName: count[i]
-                        vpiFullName: test.g_loop.count[i]
+                        vpiDecompile: count[i]
+                        vpiName: count
+                        vpiFullName: test.g_loop.count
                         vpiConstantSelect: true
                         vpiPrefix RefObj name:count start:27:27 end:27:32:
-                          vpiParent: BitSelect name:count[i]
+                          vpiParent: BitSelect name:count
+                          vpiDecompile: count
                           vpiName: count
                           vpiFullName: test.g_loop.count
                           vpiActual: Variable name:count
                         vpiIndex RefObj name:i start:27:33 end:27:34:
-                          vpiParent: BitSelect name:count[i]
+                          vpiParent: BitSelect name:count
+                          vpiDecompile: i
                           vpiName: i
                           vpiFullName: test.g_loop.i
                           vpiActual: GenVar name:i

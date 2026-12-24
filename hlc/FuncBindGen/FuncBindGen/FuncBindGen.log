@@ -214,50 +214,58 @@ Design name:unnamed:
       vpiVariable (1 items):
         Variable name:o start:1:23 end:1:24:
           vpiParent: Module name:top
+          vpiDecompile: o
           vpiName: o
           vpiFullName: top.o
           vpiRandType: (1)
           vpiVisibility: public (1)
           vpiTypespec RefTypespec start:1:19 end:1:22:
             vpiParent: Variable name:o
+            vpiDecompile: int
             vpiFullName: top.o
             vpiActual: IntTypespec
       vpiParameter (2 items):
         Parameter name:Depth start:2:28 end:2:33:
           vpiParent: Module name:top
+          vpiDecompile: Depth
           vpiName: Depth
           vpiFullName: top.Depth
           vpiTypespec RefTypespec start:2:15 end:2:27:
             vpiParent: Parameter name:Depth
+            vpiDecompile: int unsigned
             vpiFullName: top.Depth
             vpiActual: IntTypespec
           vpiExpr Constant start:2:37 end:2:40:
             vpiParent: Parameter name:Depth
+            vpiDecompile: "500"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "500"
             vpiValue: 500
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: top.Depth
               vpiActual: IntTypespec
         Parameter name:PTR_WIDTH start:3:28 end:3:37:
           vpiParent: Module name:top
+          vpiDecompile: PTR_WIDTH
           vpiName: PTR_WIDTH
           vpiFullName: top.PTR_WIDTH
           vpiLocalParam: true
           vpiTypespec RefTypespec start:3:15 end:3:27:
             vpiParent: Parameter name:PTR_WIDTH
+            vpiDecompile: int unsigned
             vpiFullName: top.PTR_WIDTH
             vpiActual: IntTypespec
           vpiExpr Constant start:3:40 end:3:41:
             vpiParent: Parameter name:PTR_WIDTH
+            vpiDecompile: "3"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "3"
             vpiValue: 3
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: top.PTR_WIDTH
               vpiActual: IntTypespec
       vpiDefName: top
@@ -268,6 +276,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -281,11 +290,13 @@ Design name:unnamed:
           vpiDirection: output (2)
           vpiLowConn RefObj name:o start:1:23 end:1:24:
             vpiParent: Port name:o
+            vpiDecompile: o
             vpiName: o
             vpiFullName: top.o.o
             vpiActual: Variable name:o
           vpiTypespec RefTypespec start:1:19 end:1:22:
             vpiParent: Port name:o
+            vpiDecompile: int
             vpiFullName: top.o
             vpiActual: IntTypespec
       vpiIODecl (1 items):
@@ -296,6 +307,7 @@ Design name:unnamed:
           vpiExpr: Variable name:o
           vpiTypespec RefTypespec start:1:19 end:1:22:
             vpiParent: IODecl name:o
+            vpiDecompile: int
             vpiFullName: top.o
             vpiActual: IntTypespec
       vpiGenStmt (1 items):
@@ -303,21 +315,24 @@ Design name:unnamed:
           vpiParent: Module name:top
           vpiCondition Operation start:5:8 end:5:17:
             vpiParent: GenIf
+            vpiDecompile: Depth > 2
             vpiOpType: greater than (18)
             vpiOperand (2 items):
               RefObj name:Depth start:5:8 end:5:13:
                 vpiParent: Operation
+                vpiDecompile: Depth
                 vpiName: Depth
                 vpiFullName: top.Depth
                 vpiActual: Parameter name:Depth
               Constant start:5:16 end:5:17:
                 vpiParent: Operation
+                vpiDecompile: "2"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "2"
                 vpiValue: 2
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: top
                   vpiActual: IntTypespec
           vpiStmt GenBlock name:gen_block start:5:19 end:12:7:
@@ -331,19 +346,23 @@ Design name:unnamed:
                 vpiStrength1: strong (64)
                 vpiLhs RefObj name:o start:11:14 end:11:15:
                   vpiParent: ContAssign
+                  vpiDecompile: o
                   vpiName: o
                   vpiFullName: top.gen_block.o
                   vpiActual: Variable name:o
                 vpiRhs Operation start:11:18 end:11:42:
                   vpiParent: ContAssign
+                  vpiDecompile: "int'(get_casted_param())"
                   vpiOpType: cast (81)
                   vpiOperand (2 items):
                     RefTypespec start:11:18 end:11:21:
                       vpiParent: Operation
+                      vpiDecompile: int
                       vpiFullName: top.gen_block
                       vpiActual: IntTypespec
                     FuncCall name:get_casted_param start:11:23 end:11:41:
                       vpiParent: Operation
+                      vpiDecompile: get_casted_param()
                       vpiName Identifier name:get_casted_param start:11:23 end:11:39:
                       vpiTaskFunc: Function name:get_casted_param
             vpiTaskFunc (1 items):
@@ -354,6 +373,7 @@ Design name:unnamed:
                 vpiVariable (2 items):
                   Variable name:dec_tmp_sub start:7:32 end:7:43:
                     vpiParent: Function name:get_casted_param
+                    vpiDecompile: dec_tmp_sub
                     vpiName: dec_tmp_sub
                     vpiFullName: top.gen_block.get_casted_param.dec_tmp_sub
                     vpiAutomatic: true
@@ -361,24 +381,29 @@ Design name:unnamed:
                     vpiVisibility: public (1)
                     vpiExpr Operation start:7:46 end:7:65:
                       vpiParent: Variable name:dec_tmp_sub
+                      vpiDecompile: "PTR_WIDTH'(Depth)"
                       vpiOpType: cast (81)
                       vpiOperand (2 items):
                         RefObj name:PTR_WIDTH start:7:47 end:7:56:
                           vpiParent: Operation
+                          vpiDecompile: PTR_WIDTH
                           vpiName: PTR_WIDTH
                           vpiFullName: top.gen_block.get_casted_param.dec_tmp_sub.PTR_WIDTH
                           vpiActual: Parameter name:PTR_WIDTH
                         RefObj name:Depth start:7:59 end:7:64:
                           vpiParent: Operation
+                          vpiDecompile: Depth
                           vpiName: Depth
                           vpiFullName: top.gen_block.get_casted_param.dec_tmp_sub.Depth
                           vpiActual: Parameter name:Depth
                     vpiTypespec RefTypespec start:7:10 end:7:31:
                       vpiParent: Variable name:dec_tmp_sub
+                      vpiDecompile: logic [PTR_WIDTH - 1:0]
                       vpiFullName: top.gen_block.get_casted_param.dec_tmp_sub
                       vpiActual: LogicTypespec
                   Variable name:get_casted_param start:6:42 end:6:58:
                     vpiParent: Function name:get_casted_param
+                    vpiDecompile: get_casted_param
                     vpiName: get_casted_param
                     vpiFullName: top.gen_block.get_casted_param.get_casted_param
                     vpiAutomatic: true
@@ -386,6 +411,7 @@ Design name:unnamed:
                     vpiVisibility: public (1)
                     vpiTypespec RefTypespec start:6:26 end:6:41:
                       vpiParent: Variable name:get_casted_param
+                      vpiDecompile: logic [PTR_WIDTH - 1:0]
                       vpiFullName: top.gen_block.get_casted_param.get_casted_param
                       vpiActual: LogicTypespec
                 vpiTypespec (2 items):
@@ -396,31 +422,35 @@ Design name:unnamed:
                         vpiParent: LogicTypespec
                         vpiLeftRange Operation start:6:27 end:6:38:
                           vpiParent: Range
+                          vpiDecompile: PTR_WIDTH - 1
                           vpiOpType: subtract (11)
                           vpiOperand (2 items):
                             RefObj name:PTR_WIDTH start:6:27 end:6:36:
                               vpiParent: Operation
+                              vpiDecompile: PTR_WIDTH
                               vpiName: PTR_WIDTH
                               vpiFullName: top.gen_block.get_casted_param.PTR_WIDTH
                               vpiActual: Parameter name:PTR_WIDTH
                             Constant start:6:37 end:6:38:
                               vpiParent: Operation
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: top.gen_block.get_casted_param
                                 vpiActual: IntTypespec
                         vpiRightRange Constant start:6:39 end:6:40:
                           vpiParent: Range
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: top.gen_block.get_casted_param
                             vpiActual: IntTypespec
                     vpiVector: true
@@ -431,31 +461,35 @@ Design name:unnamed:
                         vpiParent: LogicTypespec
                         vpiLeftRange Operation start:7:17 end:7:28:
                           vpiParent: Range
+                          vpiDecompile: PTR_WIDTH - 1
                           vpiOpType: subtract (11)
                           vpiOperand (2 items):
                             RefObj name:PTR_WIDTH start:7:17 end:7:26:
                               vpiParent: Operation
+                              vpiDecompile: PTR_WIDTH
                               vpiName: PTR_WIDTH
                               vpiFullName: top.gen_block.get_casted_param.PTR_WIDTH
                               vpiActual: Parameter name:PTR_WIDTH
                             Constant start:7:27 end:7:28:
                               vpiParent: Operation
+                              vpiDecompile: "1"
                               vpiConstType: int (7)
                               vpiSize: 32
-                              vpiDecompile: "1"
                               vpiValue: 1
                               vpiTypespec RefTypespec:
                                 vpiParent: Constant
+                                vpiDecompile: int
                                 vpiFullName: top.gen_block.get_casted_param
                                 vpiActual: IntTypespec
                         vpiRightRange Constant start:7:29 end:7:30:
                           vpiParent: Range
+                          vpiDecompile: "0"
                           vpiConstType: int (7)
                           vpiSize: 32
-                          vpiDecompile: "0"
                           vpiValue: 0
                           vpiTypespec RefTypespec:
                             vpiParent: Constant
+                            vpiDecompile: int
                             vpiFullName: top.gen_block.get_casted_param
                             vpiActual: IntTypespec
                     vpiVector: true
@@ -465,11 +499,13 @@ Design name:unnamed:
                   vpiParent: Function name:get_casted_param
                   vpiCondition RefObj name:dec_tmp_sub start:8:17 end:8:28:
                     vpiParent: ReturnStmt
+                    vpiDecompile: dec_tmp_sub
                     vpiName: dec_tmp_sub
                     vpiFullName: top.gen_block.get_casted_param.dec_tmp_sub
                     vpiActual: Variable name:dec_tmp_sub
                 vpiReturn RefTypespec start:6:26 end:6:41:
                   vpiParent: Function name:get_casted_param
+                  vpiDecompile: logic [PTR_WIDTH - 1:0]
                   vpiFullName: top.gen_block.get_casted_param
                   vpiActual: LogicTypespec
   vpiTypespec (3 items):

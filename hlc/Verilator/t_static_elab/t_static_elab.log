@@ -388,6 +388,7 @@ Design name:unnamed:
           vpiParent: Module name:t
           vpiBaseTypespec RefTypespec:
             vpiParent: Enum
+            vpiDecompile: int
             vpiFullName: t
             vpiActual: IntTypespec
           vpiEnumConst (2 items):
@@ -396,12 +397,13 @@ Design name:unnamed:
               vpiName Identifier name:LOW_FIVE start:13:8 end:13:16:
               vpiValue Constant start:13:19 end:13:31:
                 vpiParent: EnumConst name:LOW_FIVE
+                vpiDecompile: "32'hdeadbeef"
                 vpiConstType: hexadecimal (5)
                 vpiSize: 32
-                vpiDecompile: "32'hdeadbeef"
                 vpiValue: deadbeef
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t.LOW_FIVE
                   vpiActual: IntTypespec
             EnumConst name:HIGH_FIVE start:14:8 end:14:17:
@@ -417,6 +419,7 @@ Design name:unnamed:
               vpiName: "_five"
               vpiTypespec RefTypespec start:9:7 end:9:23:
                 vpiParent: TypespecMember name:_five
+                vpiDecompile: logic [31:0]
                 vpiFullName: t._five
                 vpiActual: LogicTypespec
       vpiTypedef (2 items):
@@ -437,30 +440,36 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:FIVE start:33:22 end:33:26:
           vpiParent: Module name:t
+          vpiDecompile: FIVE
           vpiName: FIVE
           vpiFullName: t.FIVE
           vpiLocalParam: true
           vpiTypespec RefTypespec name:five_t start:33:15 end:33:21:
             vpiParent: Parameter name:FIVE
+            vpiDecompile: five_t
             vpiName: five_t
             vpiFullName: t.FIVE.five_t
             vpiActual: TypedefTypespec name:five_t
           vpiExpr FuncCall name:gimme_five start:33:29 end:33:41:
             vpiParent: Parameter name:FIVE
+            vpiDecompile: gimme_five()
             vpiName Identifier name:gimme_five start:33:29 end:33:39:
             vpiTaskFunc: Function name:gimme_five
         Parameter name:THE_HIGH_FIVE start:34:28 end:34:41:
           vpiParent: Module name:t
+          vpiDecompile: THE_HIGH_FIVE
           vpiName: THE_HIGH_FIVE
           vpiFullName: t.THE_HIGH_FIVE
           vpiLocalParam: true
           vpiTypespec RefTypespec name:five_style_t start:34:15 end:34:27:
             vpiParent: Parameter name:THE_HIGH_FIVE
+            vpiDecompile: five_style_t
             vpiName: five_style_t
             vpiFullName: t.THE_HIGH_FIVE.five_style_t
             vpiActual: TypedefTypespec name:five_style_t
           vpiExpr FuncCall name:gimme_high_five start:34:44 end:34:61:
             vpiParent: Parameter name:THE_HIGH_FIVE
+            vpiDecompile: gimme_high_five()
             vpiName Identifier name:gimme_high_five start:34:44 end:34:59:
             vpiTaskFunc: Function name:gimme_high_five
       vpiTypespec (5 items):
@@ -471,22 +480,24 @@ Design name:unnamed:
               vpiParent: LogicTypespec
               vpiLeftRange Constant start:9:15 end:9:17:
                 vpiParent: Range
+                vpiDecompile: "31"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "31"
                 vpiValue: 31
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
               vpiRightRange Constant start:9:20 end:9:21:
                 vpiParent: Range
+                vpiDecompile: "0"
                 vpiConstType: int (7)
                 vpiSize: 32
-                vpiDecompile: "0"
                 vpiValue: 0
                 vpiTypespec RefTypespec:
                   vpiParent: Constant
+                  vpiDecompile: int
                   vpiFullName: t
                   vpiActual: IntTypespec
           vpiVector: true
@@ -516,6 +527,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:6:8 end:6:9:
         vpiParent: Module name:t
+        vpiDecompile: work
         vpiName: work
         vpiFullName: t.work
         vpiActual: Library name:work
@@ -528,6 +540,7 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:result start:18:24 end:18:30:
               vpiParent: Function name:gimme_five
+              vpiDecompile: result
               vpiName: result
               vpiFullName: t.gimme_five.result
               vpiAutomatic: true
@@ -535,17 +548,20 @@ Design name:unnamed:
               vpiVisibility: public (1)
               vpiTypespec RefTypespec name:five_t start:18:17 end:18:23:
                 vpiParent: Variable name:result
+                vpiDecompile: five_t
                 vpiName: five_t
                 vpiFullName: t.gimme_five.result.five_t
                 vpiActual: TypedefTypespec name:five_t
             Variable name:gimme_five start:17:20 end:17:30:
               vpiParent: Function name:gimme_five
+              vpiDecompile: gimme_five
               vpiName: gimme_five
               vpiFullName: t.gimme_five.gimme_five
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec name:five_t start:17:13 end:17:19:
                 vpiParent: Variable name:gimme_five
+                vpiDecompile: five_t
                 vpiName: five_t
                 vpiFullName: t.gimme_five.gimme_five.five_t
                 vpiActual: TypedefTypespec name:five_t
@@ -558,41 +574,47 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiBlocking: true
                 vpiOpType: assignment (96)
-                vpiLhs RefObj name:result._five start:20:7 end:20:19:
+                vpiLhs RefObj name:_five start:20:7 end:20:19:
                   vpiParent: Assignment
-                  vpiName: result._five
-                  vpiFullName: t.gimme_five.result._five
+                  vpiDecompile: result._five
+                  vpiName: "_five"
+                  vpiFullName: t.gimme_five._five
                   vpiPathElem (2 items):
                     RefObj name:result start:20:7 end:20:13:
-                      vpiParent: RefObj name:result._five
+                      vpiParent: RefObj name:_five
+                      vpiDecompile: result
                       vpiName: result
                       vpiFullName: t.gimme_five.result
                       vpiActual: Variable name:result
                     RefObj name:_five start:20:14 end:20:19:
-                      vpiParent: RefObj name:result._five
+                      vpiParent: RefObj name:_five
+                      vpiDecompile: "_five"
                       vpiName: "_five"
                       vpiFullName: t.gimme_five._five
                       vpiActual: TypespecMember name:_five
                   vpiActual: TypespecMember name:_five
                 vpiRhs Constant start:20:22 end:20:23:
                   vpiParent: Assignment
+                  vpiDecompile: "5"
                   vpiConstType: int (7)
                   vpiSize: 32
-                  vpiDecompile: "5"
                   vpiValue: 5
                   vpiTypespec RefTypespec:
                     vpiParent: Constant
+                    vpiDecompile: int
                     vpiFullName: t.gimme_five
                     vpiActual: IntTypespec
               ReturnStmt start:22:7 end:22:21:
                 vpiParent: Begin
                 vpiCondition RefObj name:result start:22:14 end:22:20:
                   vpiParent: ReturnStmt
+                  vpiDecompile: result
                   vpiName: result
                   vpiFullName: t.gimme_five.result
                   vpiActual: Variable name:result
           vpiReturn RefTypespec name:five_t start:17:13 end:17:19:
             vpiParent: Function name:gimme_five
+            vpiDecompile: five_t
             vpiName: five_t
             vpiFullName: t.gimme_five.five_t
             vpiActual: TypedefTypespec name:five_t
@@ -603,6 +625,7 @@ Design name:unnamed:
           vpiVariable (2 items):
             Variable name:result start:26:30 end:26:36:
               vpiParent: Function name:gimme_high_five
+              vpiDecompile: result
               vpiName: result
               vpiFullName: t.gimme_high_five.result
               vpiAutomatic: true
@@ -610,17 +633,20 @@ Design name:unnamed:
               vpiVisibility: public (1)
               vpiTypespec RefTypespec name:five_style_t start:26:17 end:26:29:
                 vpiParent: Variable name:result
+                vpiDecompile: five_style_t
                 vpiName: five_style_t
                 vpiFullName: t.gimme_high_five.result.five_style_t
                 vpiActual: TypedefTypespec name:five_style_t
             Variable name:gimme_high_five start:25:26 end:25:41:
               vpiParent: Function name:gimme_high_five
+              vpiDecompile: gimme_high_five
               vpiName: gimme_high_five
               vpiFullName: t.gimme_high_five.gimme_high_five
               vpiRandType: (1)
               vpiVisibility: public (1)
               vpiTypespec RefTypespec name:five_style_t start:25:13 end:25:25:
                 vpiParent: Variable name:gimme_high_five
+                vpiDecompile: five_style_t
                 vpiName: five_style_t
                 vpiFullName: t.gimme_high_five.gimme_high_five.five_style_t
                 vpiActual: TypedefTypespec name:five_style_t
@@ -635,11 +661,13 @@ Design name:unnamed:
                 vpiOpType: assignment (96)
                 vpiLhs RefObj name:result start:28:7 end:28:13:
                   vpiParent: Assignment
+                  vpiDecompile: result
                   vpiName: result
                   vpiFullName: t.gimme_high_five.result
                   vpiActual: Variable name:result
                 vpiRhs RefObj name:HIGH_FIVE start:28:16 end:28:25:
                   vpiParent: Assignment
+                  vpiDecompile: HIGH_FIVE
                   vpiName: HIGH_FIVE
                   vpiFullName: t.gimme_high_five.HIGH_FIVE
                   vpiActual: EnumConst name:HIGH_FIVE
@@ -647,11 +675,13 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition RefObj name:result start:30:14 end:30:20:
                   vpiParent: ReturnStmt
+                  vpiDecompile: result
                   vpiName: result
                   vpiFullName: t.gimme_high_five.result
                   vpiActual: Variable name:result
           vpiReturn RefTypespec name:five_style_t start:25:13 end:25:25:
             vpiParent: Function name:gimme_high_five
+            vpiDecompile: five_style_t
             vpiName: five_style_t
             vpiFullName: t.gimme_high_five.five_style_t
             vpiActual: TypedefTypespec name:five_style_t
@@ -672,32 +702,37 @@ Design name:unnamed:
                 vpiParent: Begin
                 vpiCondition Operation start:37:11 end:37:26:
                   vpiParent: IfStmt
+                  vpiDecompile: FIVE._five != 5
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
-                    RefObj name:FIVE._five start:37:11 end:37:21:
+                    RefObj name:_five start:37:11 end:37:21:
                       vpiParent: Operation
-                      vpiName: FIVE._five
-                      vpiFullName: t.FIVE._five
+                      vpiDecompile: FIVE._five
+                      vpiName: "_five"
+                      vpiFullName: t._five
                       vpiPathElem (2 items):
                         RefObj name:FIVE start:37:11 end:37:15:
-                          vpiParent: RefObj name:FIVE._five
+                          vpiParent: RefObj name:_five
+                          vpiDecompile: FIVE
                           vpiName: FIVE
                           vpiFullName: t.FIVE
                           vpiActual: Parameter name:FIVE
                         RefObj name:_five start:37:16 end:37:21:
-                          vpiParent: RefObj name:FIVE._five
+                          vpiParent: RefObj name:_five
+                          vpiDecompile: "_five"
                           vpiName: "_five"
                           vpiFullName: t._five
                           vpiActual: TypespecMember name:_five
                       vpiActual: TypespecMember name:_five
                     Constant start:37:25 end:37:26:
                       vpiParent: Operation
+                      vpiDecompile: "5"
                       vpiConstType: int (7)
                       vpiSize: 32
-                      vpiDecompile: "5"
                       vpiValue: 5
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: int
                         vpiFullName: t
                         vpiActual: IntTypespec
                 vpiStmt Begin start:37:28 end:40:10:
@@ -706,55 +741,64 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:38:10 end:38:64:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"%%Error: Got 0b%b instead of 5\", FIVE._five)"
                       vpiName Identifier name:$display start:38:10 end:38:18:
                       vpiArgument (2 items):
                         NamedArgument start:38:19 end:38:51:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:38:19 end:38:51:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"%%Error: Got 0b%b instead of 5\""
                             vpiConstType: string (6)
                             vpiSize: 240
-                            vpiDecompile: "\"%%Error: Got 0b%b instead of 5\""
                             vpiValue: "%%Error: Got 0b%b instead of 5"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: t
                               vpiActual: StringTypespec
                         NamedArgument start:38:53 end:38:63:
                           vpiParent: SysTaskCall name:$display
-                          vpiHighConn RefObj name:FIVE._five start:38:53 end:38:63:
+                          vpiHighConn RefObj name:_five start:38:53 end:38:63:
                             vpiParent: NamedArgument
-                            vpiName: FIVE._five
-                            vpiFullName: t.FIVE._five
+                            vpiDecompile: FIVE._five
+                            vpiName: "_five"
+                            vpiFullName: t._five
                             vpiPathElem (2 items):
                               RefObj name:FIVE start:38:53 end:38:57:
-                                vpiParent: RefObj name:FIVE._five
+                                vpiParent: RefObj name:_five
+                                vpiDecompile: FIVE
                                 vpiName: FIVE
                                 vpiFullName: t.FIVE
                                 vpiActual: Parameter name:FIVE
                               RefObj name:_five start:38:58 end:38:63:
-                                vpiParent: RefObj name:FIVE._five
+                                vpiParent: RefObj name:_five
+                                vpiDecompile: "_five"
                                 vpiName: "_five"
                                 vpiFullName: t._five
                                 vpiActual: TypespecMember name:_five
                             vpiActual: TypespecMember name:_five
                     SysTaskCall name:$stop start:39:10 end:39:15:
                       vpiParent: Begin
+                      vpiDecompile: "$stop"
                       vpiName Identifier name:$stop start:39:10 end:39:15:
                       vpiIsProperty: true
               IfStmt start:42:7 end:45:10:
                 vpiParent: Begin
                 vpiCondition Operation start:42:11 end:42:37:
                   vpiParent: IfStmt
+                  vpiDecompile: THE_HIGH_FIVE != HIGH_FIVE
                   vpiOpType: not equal (15)
                   vpiOperand (2 items):
                     RefObj name:THE_HIGH_FIVE start:42:11 end:42:24:
                       vpiParent: Operation
+                      vpiDecompile: THE_HIGH_FIVE
                       vpiName: THE_HIGH_FIVE
                       vpiFullName: t.THE_HIGH_FIVE
                       vpiActual: Parameter name:THE_HIGH_FIVE
                     RefObj name:HIGH_FIVE start:42:28 end:42:37:
                       vpiParent: Operation
+                      vpiDecompile: HIGH_FIVE
                       vpiName: HIGH_FIVE
                       vpiFullName: t.HIGH_FIVE
                       vpiActual: EnumConst name:HIGH_FIVE
@@ -764,49 +808,56 @@ Design name:unnamed:
                   vpiStmt (2 items):
                     SysTaskCall name:$display start:43:10 end:43:75:
                       vpiParent: Begin
+                      vpiDecompile: "$display(\"%%Error: Got 0b%b instead of HIGH_FIVE\", THE_HIGH_FIVE)"
                       vpiName Identifier name:$display start:43:10 end:43:18:
                       vpiArgument (2 items):
                         NamedArgument start:43:19 end:43:59:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn Constant start:43:19 end:43:59:
                             vpiParent: NamedArgument
+                            vpiDecompile: "\"%%Error: Got 0b%b instead of HIGH_FIVE\""
                             vpiConstType: string (6)
                             vpiSize: 304
-                            vpiDecompile: "\"%%Error: Got 0b%b instead of HIGH_FIVE\""
                             vpiValue: "%%Error: Got 0b%b instead of HIGH_FIVE"
                             vpiTypespec RefTypespec:
                               vpiParent: Constant
+                              vpiDecompile: string
                               vpiFullName: t
                               vpiActual: StringTypespec
                         NamedArgument start:43:61 end:43:74:
                           vpiParent: SysTaskCall name:$display
                           vpiHighConn RefObj name:THE_HIGH_FIVE start:43:61 end:43:74:
                             vpiParent: NamedArgument
+                            vpiDecompile: THE_HIGH_FIVE
                             vpiName: THE_HIGH_FIVE
                             vpiFullName: t.THE_HIGH_FIVE
                             vpiActual: Parameter name:THE_HIGH_FIVE
                     SysTaskCall name:$stop start:44:10 end:44:15:
                       vpiParent: Begin
+                      vpiDecompile: "$stop"
                       vpiName Identifier name:$stop start:44:10 end:44:15:
                       vpiIsProperty: true
               SysTaskCall name:$write start:47:7 end:47:39:
                 vpiParent: Begin
+                vpiDecompile: "$write(\"*-* All Finished *-*\\n\")"
                 vpiName Identifier name:$write start:47:7 end:47:13:
                 vpiArgument (1 items):
                   NamedArgument start:47:14 end:47:38:
                     vpiParent: SysTaskCall name:$write
                     vpiHighConn Constant start:47:14 end:47:38:
                       vpiParent: NamedArgument
+                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiConstType: string (6)
                       vpiSize: 168
-                      vpiDecompile: "\"*-* All Finished *-*\\n\""
                       vpiValue: "*-* All Finished *-*\\n"
                       vpiTypespec RefTypespec:
                         vpiParent: Constant
+                        vpiDecompile: string
                         vpiFullName: t
                         vpiActual: StringTypespec
               SysTaskCall name:$finish start:48:7 end:48:14:
                 vpiParent: Begin
+                vpiDecompile: "$finish"
                 vpiName Identifier name:$finish start:48:7 end:48:14:
                 vpiIsProperty: true
       vpiSysTaskCall (6 items):

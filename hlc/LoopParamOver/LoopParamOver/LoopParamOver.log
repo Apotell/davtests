@@ -170,41 +170,49 @@ Design name:unnamed:
       vpiParameter (2 items):
         Parameter name:P1 start:2:12 end:2:14:
           vpiParent: Module name:Foo
+          vpiDecompile: P1
           vpiName: P1
           vpiFullName: Foo.P1
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:P1
+            vpiDecompile: logic
             vpiFullName: Foo.P1
             vpiActual: LogicTypespec
           vpiExpr Constant start:2:17 end:2:19:
             vpiParent: Parameter name:P1
+            vpiDecompile: "10"
             vpiConstType: int (7)
             vpiSize: 32
-            vpiDecompile: "10"
             vpiValue: 10
             vpiTypespec RefTypespec:
               vpiParent: Constant
+              vpiDecompile: int
               vpiFullName: Foo.P1
               vpiActual: IntTypespec
         Parameter name:P2 start:3:12 end:3:14:
           vpiParent: Module name:Foo
+          vpiDecompile: P2
           vpiName: P2
           vpiFullName: Foo.P2
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:P2
+            vpiDecompile: logic
             vpiFullName: Foo.P2
             vpiActual: LogicTypespec
           vpiExpr Operation start:3:17 end:3:24:
             vpiParent: Parameter name:P2
+            vpiDecompile: P1 + P2
             vpiOpType: add (24)
             vpiOperand (2 items):
               RefObj name:P1 start:3:17 end:3:19:
                 vpiParent: Operation
+                vpiDecompile: P1
                 vpiName: P1
                 vpiFullName: Foo.P2.P1
                 vpiActual: Parameter name:P1
               RefObj name:P2 start:3:22 end:3:24:
                 vpiParent: Operation
+                vpiDecompile: P2
                 vpiName: P2
                 vpiFullName: Foo.P2.P2
                 vpiActual: Parameter name:P2
@@ -220,6 +228,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:1:8 end:1:11:
         vpiParent: Module name:Foo
+        vpiDecompile: work
         vpiName: work
         vpiFullName: Foo.work
         vpiActual: Library name:work
@@ -237,40 +246,49 @@ Design name:unnamed:
       vpiParameter (3 items):
         Parameter name:P3 start:9:13 end:9:15:
           vpiParent: Module name:top
+          vpiDecompile: P3
           vpiName: P3
           vpiFullName: top.P3
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:P3
+            vpiDecompile: logic
             vpiFullName: top.P3
             vpiActual: LogicTypespec
           vpiExpr RefObj name:P1 start:9:18 end:9:20:
             vpiParent: Parameter name:P3
+            vpiDecompile: P1
             vpiName: P1
             vpiFullName: top.P3.P1
             vpiActual: Parameter name:P1
         Parameter name:P2 start:10:13 end:10:15:
           vpiParent: Module name:top
+          vpiDecompile: P2
           vpiName: P2
           vpiFullName: top.P2
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:P2
+            vpiDecompile: logic
             vpiFullName: top.P2
             vpiActual: LogicTypespec
           vpiExpr RefObj name:P3 start:10:18 end:10:20:
             vpiParent: Parameter name:P2
+            vpiDecompile: P3
             vpiName: P3
             vpiFullName: top.P2.P3
             vpiActual: Parameter name:P3
         Parameter name:P1 start:11:13 end:11:15:
           vpiParent: Module name:top
+          vpiDecompile: P1
           vpiName: P1
           vpiFullName: top.P1
           vpiTypespec RefTypespec:
             vpiParent: Parameter name:P1
+            vpiDecompile: logic
             vpiFullName: top.P1
             vpiActual: LogicTypespec
           vpiExpr RefObj name:P2 start:11:18 end:11:20:
             vpiParent: Parameter name:P1
+            vpiDecompile: P2
             vpiName: P2
             vpiFullName: top.P1.P2
             vpiActual: Parameter name:P2
@@ -287,6 +305,7 @@ Design name:unnamed:
       vpiUnconnDrive: highz (1)
       vpiLibrary RefObj name:work start:8:8 end:8:11:
         vpiParent: Module name:top
+        vpiDecompile: work
         vpiName: work
         vpiFullName: top.work
         vpiActual: Library name:work
@@ -303,6 +322,7 @@ Design name:unnamed:
           vpiName: sub
           vpiTypespec RefTypespec name:Foo start:12:1 end:12:4:
             vpiParent: RefInstance name:sub
+            vpiDecompile: Foo #(.P1(P2))
             vpiName: Foo
             vpiFullName: top.sub.Foo
             vpiActual: ModuleTypespec name:Foo #(.P1(P2))
@@ -330,11 +350,13 @@ Design name:unnamed:
           vpiConnByName: true
           vpiLhs RefObj name:P1 start:12:8 end:12:10:
             vpiParent: ParamAssign
+            vpiDecompile: P1
             vpiName: P1
             vpiFullName: Foo #(.P1(P2)).P1
             vpiActual: Parameter name:P1
           vpiRhs RefObj name:P2 start:12:11 end:12:13:
             vpiParent: ParamAssign
+            vpiDecompile: P2
             vpiName: P2
             vpiFullName: Foo #(.P1(P2)).P2
             vpiActual: Parameter name:P2
