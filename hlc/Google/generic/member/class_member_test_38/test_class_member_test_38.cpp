@@ -31,9 +31,8 @@
 //     "virtual interface_name.modport_name"). "subroutine" is a virtual,
 //     non-pure, public method Function with automatic lifetime (Sec 8.6)
 //     and no formals.
-//   - The return type reference names the interface "array_if" followed by
-//     its modport "modport_x" (HLC joins them as "array_if::modport_x"; the
-//     separator is not asserted).
+//   - The return type reference is a path: the interface "array_if" followed
+//     by its modport "modport_x", and is named after the last one (Sec 37.58).
 //   - Sec 25.9: "array_if" is never declared as an interface anywhere (so
 //     its modport "modport_x" cannot exist either), and the virtual
 //     interface type cannot resolve and must be flagged as an error.
@@ -131,13 +130,14 @@ TEST_F(ClassMemberTest38Test, ReturnTypeReferenceNamesArrayIf) {
   ASSERT_NE(fn, nullptr);
   const hldb::RefTypespec *const rts = fn->getReturn();
   ASSERT_NE(rts, nullptr) << "'function virtual array_if.modport_x' should carry a return RefTypespec";
-  // The separator between interface and modport is an HLDB naming detail
-  // (not fixed by the LRM); only the two names and their order matter.
-  const std::string_view name = rts->getName();
-  EXPECT_EQ(name.substr(0, 8), "array_if")
-      << "the reference should start with interface 'array_if', got '" << name << "'";
-  EXPECT_TRUE(name.size() >= 9 && name.substr(name.size() - 9) == "modport_x")
-      << "the reference should end with modport 'modport_x', got '" << name << "'";
+  // Sec 37.58: a path is named after what its last element names; the whole of
+  // it is in the path elements, whose order is the source's.
+  EXPECT_EQ(rts->getName(), std::string_view("modport_x"));
+  const hldb::AnyCollection *const elements = rts->getPathElems();
+  ASSERT_NE(elements, nullptr) << "'array_if.modport_x' should be a path";
+  ASSERT_EQ(elements->size(), 2u);
+  EXPECT_EQ(elements->at(0)->getName(), std::string_view("array_if"));
+  EXPECT_EQ(elements->at(1)->getName(), std::string_view("modport_x"));
 }
 
 TEST_F(ClassMemberTest38Test, UndefinedInterfaceArrayIfIsReported) {

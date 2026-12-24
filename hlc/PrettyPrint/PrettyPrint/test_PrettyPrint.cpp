@@ -50,7 +50,8 @@ TEST_F(PrettyPrint, MinusOp) {
   const hldb::Expr *const expr = range->getLeftExpr();
   ASSERT_NE(expr, nullptr) << "Module/Parameter/Typespec/Range/Left is null";
 
-  ASSERT_EQ(hldb::prettyPrint(expr), "SIZE-1");
+  // IEEE 1800-2023 Sec 37.59, detail 2: operands and operators are separated by a single space.
+  ASSERT_EQ(hldb::prettyPrint(expr), std::string_view("SIZE - 1"));
 }
 
 TEST_F(PrettyPrint, Select) {
