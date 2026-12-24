@@ -21,6 +21,9 @@
 // Source under test: tests/YosysTests/equiv/common.v (46 lines), tests/YosysTests/equiv/equiv_add_error/top.v
 // (10 lines), tests/YosysTests/equiv/equiv_add_error/testbench.v (47 lines); the lines checked are quoted with
 // each test.
+// (synth_top.v and logic.v in the same directory are the gate design the original flow compares with top.v, a
+// separate input, and are not compiled. In this directory the original flow expects Yosys to stop with an
+// error, so testbench.v is never simulated there; it is checked here as written.)
 // Checked:
 //   - 23.2.2.2: the ports of top: clk and rst ('input wire', nets), count ('output reg', a variable)
 //   - 9.2.2, 9.4.2: top has one always procedure on 'posedge clk or posedge rst'

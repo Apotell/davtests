@@ -26,7 +26,7 @@
 // Checked:
 //   - 6.7, 6.8: the variable in (2 bits) and the nets pat, pat1, c, s of testbench
 //   - 23.3.2.2, 11.5.1: uut is an instance of top connected by name to c, s, in[0] and in[1]
-//   - 10.3.2, 11.4.8: pat is driven by in[1] ^ in[0], pat1 by in[1] & in[0]
+//   - 10.3.2, 11.4.8, 11.5.1: pat is driven by in[1] ^ in[0], pat1 by in[1] & in[0], operands in that order
 //   - 9.2.1: testbench has one initial procedure
 //   - 23.3.2.2: out_test and out1_test are instances of assert_comb
 //   - common.v: the checker modules assert_dff, assert_tri, assert_Z, assert_comb take inputs and hold one always
@@ -198,7 +198,22 @@ TEST_F(YosysTestsReadAigerLogicTest, TestbenchContinuousAssignments) {
     ASSERT_NE(operation, nullptr) << "11.4.8: the value of " << e.m_net << " is an operation";
     EXPECT_EQ(operation->getOpType(), e.m_op) << "11.4.8: the operator that drives " << e.m_net;
     ASSERT_NE(operation->getOperands(), nullptr) << "11.4.8: the operation has no operand";
-    EXPECT_EQ(operation->getOperands()->size(), 2u) << "11.4.8: a binary operator on in[1] and in[0]";
+    ASSERT_EQ(operation->getOperands()->size(), 2u) << "11.4.8: a binary operator on in[1] and in[0]";
+    const hldb::Variable *const in = hldb::findByName<hldb::Variable>("in", module->getVariables());
+    ASSERT_NE(in, nullptr) << "6.8: the variable in is not declared";
+    struct Operand {
+      size_t m_index;
+      std::string_view m_bit;
+    };
+    for (const Operand &o : {Operand{0, "1"}, Operand{1, "0"}}) {
+      const hldb::BitSelect *const select = any_cast<hldb::BitSelect>(operation->getOperands()->at(o.m_index));
+      ASSERT_NE(select, nullptr) << "11.5.1: operand " << o.m_index << " of " << e.m_net << " is a bit-select";
+      EXPECT_EQ(hldb::getActual<hldb::Variable>(select->getPrefix()), in) << "11.5.1: the bit-select selects in";
+      const hldb::Constant *const index = select->getIndex<hldb::Constant>();
+      ASSERT_NE(index, nullptr) << "11.5.1: the index of operand " << o.m_index << " is a constant";
+      EXPECT_EQ(index->getDecompile(), o.m_bit)
+          << "11.5.1: operand " << o.m_index << " of " << e.m_net << " is in[" << o.m_bit << "]";
+    }
   }
 }
 

@@ -22,6 +22,9 @@
 // tests/YosysTests/equiv/equiv_make_fsm_error/top.v (114 lines),
 // tests/YosysTests/equiv/equiv_make_fsm_error/testbench.v (72 lines); the lines checked are quoted with each
 // test.
+// (synth_top.v and logic.v in the same directory are the gate design the original flow compares with top.v, a
+// separate input, and are not compiled. In this directory the original flow expects Yosys to stop with an
+// error, so testbench.v is never simulated there; it is checked here as written.)
 // Checked:
 //   - 23.2.2.1: the ports of FSM: clk, rst, en, ls, rs inputs and stop, busy, finish outputs, all 'wire' (nets)
 //   - 6.20.2: the state parameters S0 to S14 of FSM

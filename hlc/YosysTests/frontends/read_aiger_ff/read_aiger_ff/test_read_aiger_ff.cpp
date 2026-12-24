@@ -26,10 +26,12 @@
 // Checked:
 //   - 6.7, 6.8: the nets and variables of testbench; only n2 of 'reg n1,n2 = 0;' has an initializer
 //   - 23.3.2.2: uut is an instance of top connected by name to clk, n1, n2, n3 and n3_inv
-//   - 10.3.2: testbench has three continuous assignments
+//   - 10.3.2, 11.4.8: the continuous assignments 'assign _0_ = ~(n3p ^ n1);', 'assign n4p = n2 & ~(_0_);' and
+//     'assign n3ip = ~n3p;'
 //   - 9.2.1, 9.2.2, 9.4.2: one initial and two always procedures on 'posedge clk'
-//   - 9.4.1, 10.4.2: the block '#3; n1 <= n1 + 1; #1; n2 <= n2 + 1;' holds two delay controls and two nonblocking
-//     assignments
+//   - 9.4.1, 10.4.2, 11.4.3: the block '#3; n1 <= n1 + 1; #1; n2 <= n2 + 1;' holds two delay controls and two
+//     nonblocking assignments
+//   - 9.4.2, 10.4.2: 'always @(posedge clk) n3p <= n4p;'
 //   - 23.3.2.2: dff_test is an instance of assert_dff connected to clk, n3 and n3p
 //   - common.v: the checker modules assert_dff, assert_tri, assert_Z, assert_comb take inputs and hold one always
 //     procedure
@@ -41,6 +43,7 @@
 #include <hldb/assignment.h>
 #include <hldb/begin.h>
 #include <hldb/constant.h>
+#include <hldb/cont_assign.h>
 #include <hldb/delay_control.h>
 #include <hldb/design.h>
 #include <hldb/event_control.h>
@@ -238,13 +241,78 @@ TEST_F(YosysTestsReadAigerFfTest, TestbenchUut) {
   }
 }
 
-// 10.3.2: testbench.v lines 42-44, 'assign _0_ = ~(n3p ^ n1);', 'assign n4p = n2 & ~(_0_);',
+// 10.3.2, 11.4.8: testbench.v lines 42-44, 'assign _0_ = ~(n3p ^ n1);', 'assign n4p = n2 & ~(_0_);',
 // 'assign n3ip = ~n3p;'
 TEST_F(YosysTestsReadAigerFfTest, TestbenchContinuousAssignments) {
   const hldb::Module *const module = getModule("testbench");
   ASSERT_NE(module, nullptr) << "23.2: module 'testbench' not found";
   ASSERT_NE(module->getContAssigns(), nullptr) << "10.3.2: testbench has no continuous assignment";
-  EXPECT_EQ(module->getContAssigns()->size(), 3u) << "10.3.2: testbench has 3 continuous assignments";
+  ASSERT_EQ(module->getContAssigns()->size(), 3u) << "10.3.2: testbench has 3 continuous assignments";
+  const hldb::Variable *const n1 = hldb::findByName<hldb::Variable>("n1", module->getVariables());
+  ASSERT_NE(n1, nullptr) << "6.8: the variable n1 is not declared";
+  const hldb::Variable *const n2 = hldb::findByName<hldb::Variable>("n2", module->getVariables());
+  ASSERT_NE(n2, nullptr) << "6.8: the variable n2 is not declared";
+  const hldb::Variable *const n3p = hldb::findByName<hldb::Variable>("n3p", module->getVariables());
+  ASSERT_NE(n3p, nullptr) << "6.8: the variable n3p is not declared";
+  const hldb::Net *const zero = hldb::findByName<hldb::Net>("_0_", module->getNets());
+  ASSERT_NE(zero, nullptr) << "6.7: the net _0_ is not declared";
+  const hldb::Net *const n4p = hldb::findByName<hldb::Net>("n4p", module->getNets());
+  ASSERT_NE(n4p, nullptr) << "6.7: the net n4p is not declared";
+  const hldb::Net *const n3ip = hldb::findByName<hldb::Net>("n3ip", module->getNets());
+  ASSERT_NE(n3ip, nullptr) << "6.7: the net n3ip is not declared";
+  const hldb::ContAssign *driveZero = nullptr;
+  const hldb::ContAssign *driveN4p = nullptr;
+  const hldb::ContAssign *driveN3ip = nullptr;
+  for (const hldb::ContAssign *const assign : *module->getContAssigns()) {
+    const hldb::Net *const lhs = hldb::getActual<hldb::Net>(assign->getLhs());
+    if (lhs == zero) driveZero = assign;
+    if (lhs == n4p) driveN4p = assign;
+    if (lhs == n3ip) driveN3ip = assign;
+  }
+  {
+    // assign _0_ = ~(n3p ^ n1);
+    ASSERT_NE(driveZero, nullptr) << "10.3.2: no continuous assignment drives _0_";
+    const hldb::Operation *const negation = driveZero->getRhs<hldb::Operation>();
+    ASSERT_NE(negation, nullptr) << "11.4.8: the value of _0_ is an operation";
+    EXPECT_EQ(negation->getOpType(), vpiBitNegOp) << "11.4.8: '~(n3p ^ n1)' is a bitwise negation";
+    ASSERT_NE(negation->getOperands(), nullptr) << "11.4.8: the negation has no operand";
+    ASSERT_EQ(negation->getOperands()->size(), 1u) << "11.4.8: the negation has one operand";
+    const hldb::Operation *const either = any_cast<hldb::Operation>(negation->getOperands()->at(0));
+    ASSERT_NE(either, nullptr) << "11.4.8: the negated value is an operation";
+    EXPECT_EQ(either->getOpType(), vpiBitXorOp) << "11.4.8: 'n3p ^ n1' is a bitwise exclusive or";
+    ASSERT_NE(either->getOperands(), nullptr) << "11.4.8: the exclusive or has no operand";
+    ASSERT_EQ(either->getOperands()->size(), 2u) << "11.4.8: the exclusive or has two operands";
+    EXPECT_EQ(hldb::getActual<hldb::Variable>(either->getOperands()->at(0)), n3p)
+        << "11.4.8: 'n3p ^ n1' reads n3p first";
+    EXPECT_EQ(hldb::getActual<hldb::Variable>(either->getOperands()->at(1)), n1)
+        << "11.4.8: 'n3p ^ n1' reads n1 second";
+  }
+  {
+    // assign n4p = n2 & ~(_0_);
+    ASSERT_NE(driveN4p, nullptr) << "10.3.2: no continuous assignment drives n4p";
+    const hldb::Operation *const both = driveN4p->getRhs<hldb::Operation>();
+    ASSERT_NE(both, nullptr) << "11.4.8: the value of n4p is an operation";
+    EXPECT_EQ(both->getOpType(), vpiBitAndOp) << "11.4.8: 'n2 & ~(_0_)' is a bitwise and";
+    ASSERT_NE(both->getOperands(), nullptr) << "11.4.8: the and has no operand";
+    ASSERT_EQ(both->getOperands()->size(), 2u) << "11.4.8: the and has two operands";
+    EXPECT_EQ(hldb::getActual<hldb::Variable>(both->getOperands()->at(0)), n2) << "11.4.8: the first operand is n2";
+    const hldb::Operation *const negation = any_cast<hldb::Operation>(both->getOperands()->at(1));
+    ASSERT_NE(negation, nullptr) << "11.4.8: the second operand is an operation";
+    EXPECT_EQ(negation->getOpType(), vpiBitNegOp) << "11.4.8: '~(_0_)' is a bitwise negation";
+    ASSERT_NE(negation->getOperands(), nullptr) << "11.4.8: the negation has no operand";
+    ASSERT_EQ(negation->getOperands()->size(), 1u) << "11.4.8: the negation has one operand";
+    EXPECT_EQ(hldb::getActual<hldb::Net>(negation->getOperands()->at(0)), zero) << "11.4.8: '~(_0_)' negates _0_";
+  }
+  {
+    // assign n3ip = ~n3p;
+    ASSERT_NE(driveN3ip, nullptr) << "10.3.2: no continuous assignment drives n3ip";
+    const hldb::Operation *const negation = driveN3ip->getRhs<hldb::Operation>();
+    ASSERT_NE(negation, nullptr) << "11.4.8: the value of n3ip is an operation";
+    EXPECT_EQ(negation->getOpType(), vpiBitNegOp) << "11.4.8: '~n3p' is a bitwise negation";
+    ASSERT_NE(negation->getOperands(), nullptr) << "11.4.8: the negation has no operand";
+    ASSERT_EQ(negation->getOperands()->size(), 1u) << "11.4.8: the negation has one operand";
+    EXPECT_EQ(hldb::getActual<hldb::Variable>(negation->getOperands()->at(0)), n3p) << "11.4.8: '~n3p' negates n3p";
+  }
 }
 
 // 9.2.1, 9.2.2: testbench.v lines 4, 31 and 45 -- one initial and two always procedures.
@@ -353,7 +421,40 @@ TEST_F(YosysTestsReadAigerFfTest, TestbenchDelayedUpdates) {
     ASSERT_NE(variable, nullptr) << "6.8: the variable " << u.m_variable << " is not declared";
     EXPECT_EQ(hldb::getActual<hldb::Variable>(assignment->getLhs()), variable)
         << "10.4.2: statement " << u.m_index << " assigns " << u.m_variable;
+    const hldb::Operation *const sum = assignment->getRhs<hldb::Operation>();
+    ASSERT_NE(sum, nullptr) << "11.4.3: the value of statement " << u.m_index << " is an operation";
+    EXPECT_EQ(sum->getOpType(), vpiAddOp) << "11.4.3: '" << u.m_variable << " + 1' is an addition";
+    ASSERT_NE(sum->getOperands(), nullptr) << "11.4.3: the addition has no operand";
+    ASSERT_EQ(sum->getOperands()->size(), 2u) << "11.4.3: the addition has two operands";
+    EXPECT_EQ(hldb::getActual<hldb::Variable>(sum->getOperands()->at(0)), variable)
+        << "11.4.3: the first operand is " << u.m_variable;
+    const hldb::Constant *const one = any_cast<hldb::Constant>(sum->getOperands()->at(1));
+    ASSERT_NE(one, nullptr) << "11.4.3: the second operand is a constant";
+    EXPECT_EQ(one->getDecompile(), std::string_view("1")) << "11.4.3: '" << u.m_variable << " + 1'";
   }
+}
+
+// 9.4.2, 10.4.2: testbench.v lines 45-46, 'always @(posedge clk) n3p <= n4p;'
+TEST_F(YosysTestsReadAigerFfTest, TestbenchPatternRegister) {
+  const hldb::Module *const module = getModule("testbench");
+  ASSERT_NE(module, nullptr) << "23.2: module 'testbench' not found";
+  ASSERT_NE(module->getProcesses(), nullptr) << "9.2: testbench has no procedure";
+  const hldb::Assignment *assignment = nullptr;
+  for (const hldb::Process *const process : *module->getProcesses()) {
+    if (process->getAnyType() != hldb::AnyType::Always) continue;
+    const hldb::EventControl *const control = process->getStmt<hldb::EventControl>();
+    if ((control != nullptr) && (control->getStmt<hldb::Assignment>() != nullptr)) {
+      assignment = control->getStmt<hldb::Assignment>();
+    }
+  }
+  ASSERT_NE(assignment, nullptr) << "9.4.2: the always procedure of line 45 controls a single assignment";
+  EXPECT_FALSE(assignment->getBlocking()) << "10.4.2: '<=' is a nonblocking assignment";
+  const hldb::Variable *const n3p = hldb::findByName<hldb::Variable>("n3p", module->getVariables());
+  ASSERT_NE(n3p, nullptr) << "6.8: the variable n3p is not declared";
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(assignment->getLhs()), n3p) << "10.4.2: the assignment writes n3p";
+  const hldb::Net *const n4p = hldb::findByName<hldb::Net>("n4p", module->getNets());
+  ASSERT_NE(n4p, nullptr) << "6.7: the net n4p is not declared";
+  EXPECT_EQ(hldb::getActual<hldb::Net>(assignment->getRhs()), n4p) << "10.4.2: the value is n4p";
 }
 
 // 23.3.2.2: testbench.v line 50, 'assert_dff dff_test(.clk(clk), .test(n3), .pat(n3p));'

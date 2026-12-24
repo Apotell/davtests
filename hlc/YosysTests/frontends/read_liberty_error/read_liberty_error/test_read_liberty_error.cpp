@@ -21,8 +21,9 @@
 // Source under test: tests/YosysTests/frontends/common.v (47 lines),
 // tests/YosysTests/frontends/read_liberty_error/testbench.v (25 lines); the lines checked are quoted with each
 // test.
-// (The module top that testbench instantiates is written by Yosys from lib.lib (Liberty), which is not in the
-// tree; there is no Verilog definition of top, so it is not compiled and uut is checked as written.)
+// (In this directory the original flow runs Yosys on Liberty files that hold deliberate errors and expects it
+// to stop, so no module top is written and testbench.v is never simulated there; there is no Verilog
+// definition of top, so it is not compiled and uut is checked as written.)
 // Checked:
 //   - 6.7, 6.8: the variable a and the net b of testbench
 //   - 23.3.2.2: uut is an instance of top connected by name to a and b

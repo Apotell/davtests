@@ -25,10 +25,11 @@
 // Verilog definition of top, so it is not compiled and uut is checked as written.)
 // Checked:
 //   - 6.7, 6.8: the nets and variables of testbench; dinA and lat are initialized to 0
-//   - 23.3.2.2: uut is an instance of top connected by name to en and doutB (the third connection is a comment)
+//   - 23.3.2.2: uut is an instance of top connected by name to en and doutB (the connection of __1__ is a comment)
 //   - 9.2.1, 9.2.2: one initial and two always procedures
 //   - 9.4.2, 9.4.2.2, 12.4, 10.4.2: 'always @(posedge en)', and 'always @(* ) if ( en ) lat <= dinA;' with an
 //     implicit event control
+//   - 9.3.1, 9.4.1, 10.4.2, 11.4.3: the block '#3; dinA <= dinA + 1;' of 'always @(posedge en)'
 //   - 23.3.2.2: lat_test is an instance of assert_dff connected to en, doutB and lat
 //   - common.v: the checker modules assert_dff, assert_tri, assert_Z, assert_comb take inputs and hold one always
 //     procedure
@@ -38,7 +39,9 @@
 #include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/assignment.h>
+#include <hldb/begin.h>
 #include <hldb/constant.h>
+#include <hldb/delay_control.h>
 #include <hldb/design.h>
 #include <hldb/event_control.h>
 #include <hldb/if_stmt.h>
@@ -235,6 +238,43 @@ TEST_F(YosysTestsReadAigerLatchTest, TestbenchEventControls) {
   const hldb::Variable *const dinA = hldb::findByName<hldb::Variable>("dinA", module->getVariables());
   ASSERT_NE(dinA, nullptr) << "6.8: the variable dinA is not declared";
   EXPECT_EQ(hldb::getActual<hldb::Variable>(assignment->getRhs()), dinA) << "10.4.2: the value is dinA";
+}
+
+// 9.3.1, 9.4.1, 10.4.2: testbench.v lines 28-31, 'always @(posedge en) begin #3; dinA <= dinA + 1; end'
+// -- '#3;' is a delay control with a null statement, so the block holds two statements.
+TEST_F(YosysTestsReadAigerLatchTest, TestbenchDelayedUpdate) {
+  const hldb::Module *const module = getModule("testbench");
+  ASSERT_NE(module, nullptr) << "23.2: module 'testbench' not found";
+  ASSERT_NE(module->getProcesses(), nullptr) << "9.2: testbench has no procedure";
+  const hldb::Begin *block = nullptr;
+  for (const hldb::Process *const process : *module->getProcesses()) {
+    if (process->getAnyType() != hldb::AnyType::Always) continue;
+    const hldb::EventControl *const control = process->getStmt<hldb::EventControl>();
+    if ((control != nullptr) && (control->getStmt<hldb::Begin>() != nullptr)) block = control->getStmt<hldb::Begin>();
+  }
+  ASSERT_NE(block, nullptr) << "9.3.1: the always procedure of line 28 controls a begin-end block";
+  ASSERT_NE(block->getStmts(), nullptr) << "9.3.1: the block is empty";
+  ASSERT_EQ(block->getStmts()->size(), 2u) << "9.3.1: '#3;', 'dinA <= dinA + 1;'";
+  const hldb::DelayControl *const delay = any_cast<hldb::DelayControl>(block->getStmts()->at(0));
+  ASSERT_NE(delay, nullptr) << "9.4.1: the first statement is a delay control";
+  const hldb::Constant *const value = delay->getDelay<hldb::Constant>();
+  ASSERT_NE(value, nullptr) << "9.4.1: the delay is a constant";
+  EXPECT_EQ(value->getDecompile(), std::string_view("3")) << "9.4.1: the first statement is #3";
+  const hldb::Assignment *const assignment = any_cast<hldb::Assignment>(block->getStmts()->at(1));
+  ASSERT_NE(assignment, nullptr) << "10.4.2: the second statement is an assignment";
+  EXPECT_FALSE(assignment->getBlocking()) << "10.4.2: '<=' is a nonblocking assignment";
+  const hldb::Variable *const dinA = hldb::findByName<hldb::Variable>("dinA", module->getVariables());
+  ASSERT_NE(dinA, nullptr) << "6.8: the variable dinA is not declared";
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(assignment->getLhs()), dinA) << "10.4.2: the assignment writes dinA";
+  const hldb::Operation *const sum = assignment->getRhs<hldb::Operation>();
+  ASSERT_NE(sum, nullptr) << "11.4.3: the value is an operation";
+  EXPECT_EQ(sum->getOpType(), vpiAddOp) << "11.4.3: 'dinA + 1' is an addition";
+  ASSERT_NE(sum->getOperands(), nullptr) << "11.4.3: the addition has no operand";
+  ASSERT_EQ(sum->getOperands()->size(), 2u) << "11.4.3: the addition has two operands";
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(sum->getOperands()->at(0)), dinA) << "11.4.3: the first operand is dinA";
+  const hldb::Constant *const one = any_cast<hldb::Constant>(sum->getOperands()->at(1));
+  ASSERT_NE(one, nullptr) << "11.4.3: the second operand is a constant";
+  EXPECT_EQ(one->getDecompile(), std::string_view("1")) << "11.4.3: 'dinA + 1'";
 }
 
 // 23.3.2.2: testbench.v line 41, 'assert_dff lat_test(.clk(en), .test(doutB), .pat(lat));'
