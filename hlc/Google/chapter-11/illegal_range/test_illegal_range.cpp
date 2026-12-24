@@ -36,7 +36,7 @@ TEST_F(IllegalRangeTest, ReportsZeroWidth) {
 }
 
 TEST_F(IllegalRangeTest, ReportsNegativeWidth) {
-  EXPECT_NE(findEvent(EventType::IllegalRange, "a[i-:- 2]", 24, 14), nullptr) << "width -2 is not positive";
+  EXPECT_NE(findEvent(EventType::IllegalRange, "a[i-:-2]", 24, 14), nullptr) << "width -2 is not positive";
 }
 
 TEST_F(IllegalRangeTest, ReportsSizedZeroWidth) {

@@ -431,7 +431,7 @@ TEST_F(QueuesSliceTest, FourthSliceAssignmentIsRAssignedQNegativeTwoToTwo) {
   const hldb::PartSelect *const rhs = assign->getRhs<hldb::PartSelect>();
   ASSERT_NE(rhs, nullptr) << "'q[-2:2]' should be a PartSelect";
   EXPECT_EQ(rhs->getName(), std::string_view("q"));
-  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[- 2:2]"));
+  EXPECT_EQ(rhs->getDecompile(), std::string_view("q[-2:2]"));
   const hldb::RefObj *const prefix = rhs->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr);
   EXPECT_EQ(prefix->getName(), "q");

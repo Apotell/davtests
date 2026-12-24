@@ -43,7 +43,7 @@ TEST_F(IllegalReplicationCountTest, ReportsXMultiplier) {
 }
 
 TEST_F(IllegalReplicationCountTest, ReportsNegativeMultiplier) {
-  EXPECT_NE(findEvent(EventType::IllegalReplicationCount, "- 1", 24, 15), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalReplicationCount, "-1", 24, 15), nullptr)
       << "the multiplier is negative";
 }
 
