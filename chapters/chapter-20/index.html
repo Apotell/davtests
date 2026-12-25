@@ -1,0 +1,1755 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-19/">
+      
+      
+        <link rel="next" href="../chapter-21/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>20. Utility system tasks and system functions - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-20-utility-system-tasks-and-system-functions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              20. Utility system tasks and system functions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-20-utility-system-tasks-and-system-functions">Chapter 20: Utility system tasks and system functions<a class="headerlink" href="#chapter-20-utility-system-tasks-and-system-functions" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>93 requirements</td><td>15 Supported<br>5 Partially supported<br>22 Not supported<br>44 Not tested<br>6 Not applicable<br>1 UNVERIFIED</td><td>17 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>20.1</td><td>General: the list of the system tasks and system functions of clause 20, grouped by subclause</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>20.2</td><td>Syntax 20-1: $stop [ ( n ) ] ;, $finish [ ( n ) ] ; and $exit [ ( ) ] ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--stop/test_20.2--stop.cpp">20.2--stop</a> <span title="InitialStmtIsStopSysTaskCall, StopCallHasNoArguments, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--stop/test_20.2--stop.cpp#L96">InitialStmtIsStopSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--stop/test_20.2--stop.cpp#L102">StopCallHasNoArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--stop/test_20.2--stop.cpp#L111">CompilesWithNoErrors</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--finish/test_20.2--finish.cpp">20.2--finish</a> <span title="InitialStmtIsFinishSysTaskCall, FinishCallHasNoArguments, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--finish/test_20.2--finish.cpp#L99">InitialStmtIsFinishSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--finish/test_20.2--finish.cpp#L105">FinishCallHasNoArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--finish/test_20.2--finish.cpp#L114">CompilesWithNoErrors</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--exit/test_20.2--exit.cpp">20.2--exit</a> <span title="InitialStmtIsExitSysTaskCall, ExitCallHasNoArguments, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--exit/test_20.2--exit.cpp#L95">InitialStmtIsExitSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--exit/test_20.2--exit.cpp#L101">ExitCallHasNoArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.2--exit/test_20.2--exit.cpp#L109">CompilesWithNoErrors</a>)</span></td><td></td></tr>
+<tr><td>20.2</td><td>"The $stop and $finish system tasks take an optional expression argument (0, 1, or 2) that determines what type of diagnostic message is printed"; Syntax 20-1 gives $exit no argument</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.2</td><td>What the tasks do: $stop suspends the simulation, $finish ends it, $exit waits for all program blocks and then calls $finish; the diagnostics of Table 20-1, with 1 as the default argument</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.3</td><td>Syntax 20-2: $time, $stime and $realtime, called without arguments</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--time/test_20.3--time.cpp">20.3--time</a> <span title="TimeCallIsNamedCorrectly, TimeCallHasNoArguments, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--time/test_20.3--time.cpp#L140">TimeCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--time/test_20.3--time.cpp#L146">TimeCallHasNoArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--time/test_20.3--time.cpp#L154">CompilesWithNoErrors</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--stime/test_20.3--stime.cpp">20.3--stime</a> <span title="StimeCallIsNamedCorrectly, StimeCallHasNoArguments, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--stime/test_20.3--stime.cpp#L139">StimeCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--stime/test_20.3--stime.cpp#L145">StimeCallHasNoArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--stime/test_20.3--stime.cpp#L153">CompilesWithNoErrors</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--realtime/test_20.3--realtime.cpp">20.3--realtime</a> <span title="RealtimeCallIsNamedCorrectly, RealtimeCallHasNoArguments, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--realtime/test_20.3--realtime.cpp#L139">RealtimeCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--realtime/test_20.3--realtime.cpp#L145">RealtimeCallHasNoArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.3--realtime/test_20.3--realtime.cpp#L154">CompilesWithNoErrors</a>)</span></td><td></td></tr>
+<tr><td>20.3</td><td>Syntax 20-2 gives the time functions no argument</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.3.1</td><td>"The $time system function returns an integer that is a 64-bit time, scaled to the time unit of the module that invoked it."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.3.2</td><td>"The $stime system function returns an unsigned integer that is a 32-bit time, scaled to the time unit of the module that invoked it.", with the low 32 bits when the time does not fit</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.3.3</td><td>"The $realtime system function returns a real number time that, like $time, is scaled to the time unit of the module that invoked it."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.4</td><td>Overview: the four timescale tasks and functions, and a pointer to 22.7</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>20.4.1</td><td>Syntax 20-3: $timeunit [ ( hierarchical_identifier ) ] and $timeprecision [ ( hierarchical_identifier ) ], called with no argument, a design element, $unit or $root</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.4.1</td><td>"The return value shall be an integer in the range from 2 to -15.", by Table 20-2: the unit or precision of the current scope, of the design element passed, of the compilation unit for $unit, and the simulation time unit for $root</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.4.2</td><td>Syntax 20-4: $printtimescale [ ( hierarchical_identifier ) ] ;, with no argument or a design element</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--printtimescale/test_20.4--printtimescale.cpp">20.4--printtimescale</a> <span title="InitialStmtIsPrintTimescaleSysTaskCall, PrintTimescaleCallHasNoArguments, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--printtimescale/test_20.4--printtimescale.cpp#L124">InitialStmtIsPrintTimescaleSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--printtimescale/test_20.4--printtimescale.cpp#L130">PrintTimescaleCallHasNoArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--printtimescale/test_20.4--printtimescale.cpp#L139">CompilesWithNoErrors</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--printtimescale-hier/test_20.4--printtimescale-hier.cpp">20.4--printtimescale-hier</a> <span title="PrintTimescaleCallHasOneHierPathArgument, HierPathArgHasPathElemsModZeroThenM, HierPathArgBindsToMod0InstanceM, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--printtimescale-hier/test_20.4--printtimescale-hier.cpp#L221">PrintTimescaleCallHasOneHierPathArgument</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--printtimescale-hier/test_20.4--printtimescale-hier.cpp#L233">HierPathArgHasPathElemsModZeroThenM</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--printtimescale-hier/test_20.4--printtimescale-hier.cpp#L250">HierPathArgBindsToMod0InstanceM</a>, &hellip;)</span></td><td></td></tr>
+<tr><td>20.4.2</td><td>"When the argument specified is $unit, $printtimescale displays the time unit and precision of the compilation unit." and "When the argument specified is $root, $printtimescale displays the simulation time unit"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.4.2</td><td>The argument is the hierarchical_identifier of a design element: "When an argument is specified, $printtimescale displays the time unit and precision of the design element passed to it."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>20.4.2</td><td>The printed line Time scale of (<design_element_name>) is <unit> / <precision>, with $unit or $root as the name for those arguments</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.4.3</td><td>Syntax 20-5: $timeformat [ ( units_number , precision_number , suffix_string , minimum_field_width ) ] ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--timeformat/test_20.4--timeformat.cpp">20.4--timeformat</a> <span title="FirstStmtIsTimeformatSysTaskCall, TimeformatCallHasFourArgumentsInOrder, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--timeformat/test_20.4--timeformat.cpp#L174">FirstStmtIsTimeformatSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--timeformat/test_20.4--timeformat.cpp#L180">TimeformatCallHasFourArgumentsInOrder</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.4--timeformat/test_20.4--timeformat.cpp#L242">CompilesWithNoErrors</a>)</span></td><td></td></tr>
+<tr><td>20.4.3</td><td>"The units number and precision number argument shall be integers in the range from 2 to -15."; Syntax 20-5 takes all four arguments or none</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.4.3</td><td>How %t shows time after $timeformat, and the defaults of Table 20-3</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.5</td><td>The conversion functions integer $rtoi ( real_val ), real $itor ( int_val ), [63:0] $realtobits ( real_val ), real $bitstoreal ( bit_val ), [31:0] $shortrealtobits ( shortreal_val ) and shortreal $bitstoshortreal ( bit_val )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--rtoi/test_20.5--rtoi.cpp">20.5--rtoi</a> <span title="RtoiCallIsNamedCorrectly, RtoiCallHasOneRealArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--rtoi/test_20.5--rtoi.cpp#L158">RtoiCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--rtoi/test_20.5--rtoi.cpp#L164">RtoiCallHasOneRealArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--itor/test_20.5--itor.cpp">20.5--itor</a> <span title="ItorCallIsNamedCorrectly, ItorCallHasOneIntegerArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--itor/test_20.5--itor.cpp#L158">ItorCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--itor/test_20.5--itor.cpp#L164">ItorCallHasOneIntegerArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--real-bits-conv/test_20.5--real-bits-conv.cpp">20.5--real-bits-conv</a> <span title="RealToBitsCallHasOneRealArgument, BitsToRealCallHasRealToBitsArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--real-bits-conv/test_20.5--real-bits-conv.cpp#L193">RealToBitsCallHasOneRealArgument</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--real-bits-conv/test_20.5--real-bits-conv.cpp#L177">BitsToRealCallHasRealToBitsArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--shortreal-bits-conv/test_20.5--shortreal-bits-conv.cpp">20.5--shortreal-bits-conv</a> <span title="ShortRealToBitsCallHasOneRealArgument, BitsToShortRealCallHasShortRealToBitsArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--shortreal-bits-conv/test_20.5--shortreal-bits-conv.cpp#L252">ShortRealToBitsCallHasOneRealArgument</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.5--shortreal-bits-conv/test_20.5--shortreal-bits-conv.cpp#L243">BitsToShortRealCallHasShortRealToBitsArgument</a>)</span></td><td></td></tr>
+<tr><td>20.5</td><td>Each conversion function takes one argument</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.5</td><td>"These conversion system functions may be used in constant expressions, as specified in 11.2.1."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.5</td><td>$rtoi truncates and $itor converts; NOTE 1: "The real numbers accepted or generated by these functions shall conform to the IEEE Std 754 representation of the single precision and double precision floating-point numbers. The conversion shall round the result to the nearest valid representation."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.5</td><td>$signed and $unsigned "shall evaluate the input expression and return a value with the same size and value of the input expression and the type defined by the function"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.6</td><td>Overview: the data query functions $typename, $bits and $isunbounded</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>20.6.1</td><td>Syntax 20-6: $typename ( expression ) and $typename ( data_type )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--typename/test_20.6--typename.cpp">20.6--typename</a> <span title="TypenameCallIsNamedCorrectly, TypenameCallHasValArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--typename/test_20.6--typename.cpp#L186">TypenameCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--typename/test_20.6--typename.cpp#L192">TypenameCallHasValArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--typename_type/test_20.6--typename_type.cpp">20.6--typename_type</a> <span title="TypenameCallIsNamedCorrectly, TypenameCallHasOneArgument, TypenameCallTypespecIsScalarLogic">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--typename_type/test_20.6--typename_type.cpp#L188">TypenameCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--typename_type/test_20.6--typename_type.cpp#L194">TypenameCallHasOneArgument</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--typename_type/test_20.6--typename_type.cpp#L203">TypenameCallTypespecIsScalarLogic</a>)</span></td><td></td></tr>
+<tr><td>20.6.1</td><td>The string returned, by rules a) to h): typedefs resolved, default signing removed, generated names for anonymous types, a $ for an anonymous unpacked array, encoded enum values, scope prefixes, decimal ranges, white space</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.6.1</td><td>"When used as an elaboration-time constant, the expression shall not contain any hierarchical references or references to elements of dynamic objects."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.6.2</td><td>Syntax 20-7: $bits ( expression ) and $bits ( data_type )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--bits/test_20.6--bits.cpp">20.6--bits</a> <span title="BitsCallIsNamedCorrectly, BitsCallHasValArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--bits/test_20.6--bits.cpp#L216">BitsCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--bits/test_20.6--bits.cpp#L222">BitsCallHasValArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--bits_type/test_20.6--bits_type.cpp">20.6--bits_type</a> <span title="BitsCallHasMystructArgument, BitsArgumentResolvesToTypedefTypespec">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--bits_type/test_20.6--bits_type.cpp#L303">BitsCallHasMystructArgument</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--bits_type/test_20.6--bits_type.cpp#L316">BitsArgumentResolvesToTypedefTypespec</a>)</span></td><td></td></tr>
+<tr><td>20.6.2</td><td>Values: for logic [31:0] v;, "then $bits(v) shall return 32", "the expression $bits(MyType) shall return 9", "The value returned by $bits shall be determined without actual evaluation of the expression it encloses.", and 0 for an empty dynamically sized expression</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.6.2</td><td>"The $bits function can be used as an elaboration-time constant when used on fixed-size data types; hence, it can be used in the declaration of other data types, variables, or nets."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.6.2</td><td>"It shall be an error to enclose a function that returns a dynamically sized data type." and "The $bits return value shall be valid at elaboration only if the expression contains fixed-size data types."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.6.2</td><td>"It shall be an error to:" "Use the $bits system function directly with a dynamically sized data type identifier." and "Use the $bits system function on an object of an interface class type (see 8.26)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.6.3</td><td>Syntax 20-8: the argument is a ps_parameter_identifier or a hierarchical_parameter_identifier ; "The argument shall be a parameter name."</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.6--isunbounded/test_20.6--isunbounded.cpp">20.6--isunbounded</a> <span class="nonstd" title="SecondIsUnboundedArgumentIsParameterI). 20.6--isunbounded (FirstIsUnboundedArgumentIsLiteral1 holds $isunbounded(1) as a legal call">(non standard)</span></td><td></td></tr>
+<tr><td>20.6.3</td><td>"The $isunbounded system function returns true (1'b1) if the argument is $. Otherwise, it returns false (1'b0)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.7</td><td>The forms array_dimension_function ( array_expression [ , dimension_expression ] ) and array_dimension_function ( data_type [ , dimension_expression ] ) for $left, $right, $low, $high, $increment and $size, and array_dimensions_function ( array_expression ) or ( data_type ) for $dimensions and $unpacked_dimensions</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.7--array-queries/test_20.7--array-queries.cpp">20.7--array-queries</a> <span title="UnpackedDimensionsCall, DimensionsCall, IncrementCall, RightCall, LeftCall, LowCall, HighCall, SizeCall">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.7--array-queries/test_20.7--array-queries.cpp#L238">UnpackedDimensionsCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.7--array-queries/test_20.7--array-queries.cpp#L242">DimensionsCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.7--array-queries/test_20.7--array-queries.cpp#L244">IncrementCall</a>, &hellip;)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.7--array-queries-multi-dim/test_20.7--array-queries-multi-dim.cpp">20.7--array-queries-multi-dim</a> <span title="DimensionsCall, IncrementDim2Call, RightDim2Call, LeftDim2Call, RightDim1Call, LeftDim1Call, LowDim2Call, HighDim2Call, SizeDim2Call">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.7--array-queries-multi-dim/test_20.7--array-queries-multi-dim.cpp#L273">DimensionsCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.7--array-queries-multi-dim/test_20.7--array-queries-multi-dim.cpp#L275">IncrementDim2Call</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.7--array-queries-multi-dim/test_20.7--array-queries-multi-dim.cpp#L277">RightDim2Call</a>, &hellip;)</span></td><td></td></tr>
+<tr><td>20.7</td><td>Values: what each function returns for fixed-size, dynamic, queue and associative dimensions, the numbering of dimensions ("the slowest varying dimension (packed or unpacked) is dimension 1"), and 'x when $dimensions would return 0 or the dimension is out of range</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.7</td><td>"It is an error to use these functions directly on a dynamically sized type identifier."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.7</td><td>"Use on associative array dimensions is restricted to index types with integral values."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.7</td><td>"It shall be legal to call any of these query functions within a constant expression if all three of the following conditions are true: (1) the call would be legal in an expression, (2) the type operator (see 6.23) applied to the first argument would be legal and return some fixed-size type, and (3) any optional dimension expression is a constant expression."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>20.7.1</td><td>"If any of the functions described in 20.7 are called with arguments (v, n) where v denotes some array variable and n is greater than 1, then it shall be an error if the dimension indicated by n is a variable-sized dimension."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.8</td><td>"The math system functions may be used in constant expressions, as specified in 11.2.1."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.8.1</td><td>$clog2 takes one argument: "The argument can be an integer or an arbitrary sized vector value."</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--clog2/test_20.8--clog2.cpp">20.8--clog2</a> <span title="Clog2CallIsNamedCorrectly, Clog2CallHasOneIntArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--clog2/test_20.8--clog2.cpp#L156">Clog2CallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--clog2/test_20.8--clog2.cpp#L162">Clog2CallHasOneIntArgument</a>)</span></td><td></td></tr>
+<tr><td>20.8.1</td><td>"The system function $clog2 shall return the ceiling of the log base 2 of the argument (the log rounded up to an integer value)." and "The argument shall be treated as an unsigned value, and an argument value of 0 shall produce a result of 0."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.8.2</td><td>Table 20-4: $ln(x), $log10(x), $exp(x), $sqrt(x) and $pow(x,y)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--ln/test_20.8--ln.cpp">20.8--ln</a> <span title="LnCallIsNamedCorrectly, LnCallHasOneIntArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--ln/test_20.8--ln.cpp#L155">LnCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--ln/test_20.8--ln.cpp#L161">LnCallHasOneIntArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--log10/test_20.8--log10.cpp">20.8--log10</a> <span title="Log10CallIsNamedCorrectly, Log10CallHasOneIntArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--log10/test_20.8--log10.cpp#L155">Log10CallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--log10/test_20.8--log10.cpp#L161">Log10CallHasOneIntArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--exp/test_20.8--exp.cpp">20.8--exp</a> <span title="FirstExpCallHasOneIntArgument, SecondExpCallHasOneIntArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--exp/test_20.8--exp.cpp#L176">FirstExpCallHasOneIntArgument</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--exp/test_20.8--exp.cpp#L178">SecondExpCallHasOneIntArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--sqrt/test_20.8--sqrt.cpp">20.8--sqrt</a> <span title="SqrtCallIsNamedCorrectly, SqrtCallHasOneIntArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--sqrt/test_20.8--sqrt.cpp#L155">SqrtCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--sqrt/test_20.8--sqrt.cpp#L161">SqrtCallHasOneIntArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--pow/test_20.8--pow.cpp">20.8--pow</a> <span title="PowCallIsNamedCorrectly, PowCallHasTwoArguments, PowFirstArgumentIsRealX, PowSecondArgumentIsIntY">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--pow/test_20.8--pow.cpp#L160">PowCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--pow/test_20.8--pow.cpp#L166">PowCallHasTwoArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--pow/test_20.8--pow.cpp#L173">PowFirstArgumentIsRealX</a>, &hellip;)</span></td><td></td></tr>
+<tr><td>20.8.2</td><td>Table 20-4: $floor(x), $ceil(x), $atan2(y,x) and $hypot(x,y)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--floor/test_20.8--floor.cpp">20.8--floor</a> <span title="FloorCallIsNamedCorrectly, FloorCallHasOneRealArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--floor/test_20.8--floor.cpp#L155">FloorCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--floor/test_20.8--floor.cpp#L161">FloorCallHasOneRealArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--ceil/test_20.8--ceil.cpp">20.8--ceil</a> <span title="CeilCallIsNamedCorrectly, CeilCallHasOneRealArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--ceil/test_20.8--ceil.cpp#L155">CeilCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--ceil/test_20.8--ceil.cpp#L161">CeilCallHasOneRealArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--atan2/test_20.8--atan2.cpp">20.8--atan2</a> <span title="Atan2CallHasTwoRealArguments, Atan2FirstArgumentIsRealY, Atan2SecondArgumentIsRealX">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--atan2/test_20.8--atan2.cpp#L175">Atan2CallHasTwoRealArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--atan2/test_20.8--atan2.cpp#L182">Atan2FirstArgumentIsRealY</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--atan2/test_20.8--atan2.cpp#L190">Atan2SecondArgumentIsRealX</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--hypot/test_20.8--hypot.cpp">20.8--hypot</a> <span title="HypotCallHasTwoRealArguments, HypotFirstArgumentIsRealX, HypotSecondArgumentIsRealY">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--hypot/test_20.8--hypot.cpp#L175">HypotCallHasTwoRealArguments</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--hypot/test_20.8--hypot.cpp#L182">HypotFirstArgumentIsRealX</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.8--hypot/test_20.8--hypot.cpp#L190">HypotSecondArgumentIsRealY</a>)</span></td><td></td></tr>
+<tr><td>20.8.2</td><td>Table 20-4: the 12 functions no test calls, $sin, $cos, $tan, $asin, $acos, $atan, $sinh, $cosh, $tanh, $asinh, $acosh and $atanh</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.8.2</td><td>Each function of Table 20-4 takes one argument, or two for $pow(x,y), $atan2(y,x) and $hypot(x,y)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.8.2</td><td>"The system functions in Table 20-4 shall accept real value arguments and return a real result type. Their behavior shall match the equivalent C language standard math library function indicated."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.9</td><td>Syntax 20-10: $countbits ( expression , list_of_control_bits ), $countones ( expression ), $onehot ( expression ), $onehot0 ( expression ) and $isunknown ( expression )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--countbits/test_20.9--countbits.cpp">20.9--countbits</a> <span title="CountbitsOfOnes, CountonesOfVal, CountbitsOfZeros, CountbitsOfZerosAndOnes, CountbitsOfXAndZ">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--countbits/test_20.9--countbits.cpp#L258">CountbitsOfOnes</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--countbits/test_20.9--countbits.cpp#L270">CountonesOfVal</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--countbits/test_20.9--countbits.cpp#L281">CountbitsOfZeros</a>, &hellip;)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--isunknown/test_20.9--isunknown.cpp">20.9--isunknown</a> <span title="DisplayIsunknownOfVal0, DisplayIsunknownOfVal1, DisplayIsunknownOfVal2, DisplayIsunknownOfVal3">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--isunknown/test_20.9--isunknown.cpp#L255">DisplayIsunknownOfVal0</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--isunknown/test_20.9--isunknown.cpp#L257">DisplayIsunknownOfVal1</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--isunknown/test_20.9--isunknown.cpp#L259">DisplayIsunknownOfVal2</a>, &hellip;)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot/test_20.9--onehot.cpp">20.9--onehot</a> <span title="DisplayOnehotOfVal0, DisplayOnehotOfVal1, DisplayOnehotOfVal2">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot/test_20.9--onehot.cpp#L230">DisplayOnehotOfVal0</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot/test_20.9--onehot.cpp#L232">DisplayOnehotOfVal1</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot/test_20.9--onehot.cpp#L234">DisplayOnehotOfVal2</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot0/test_20.9--onehot0.cpp">20.9--onehot0</a> <span title="DisplayOnehot0OfVal0, DisplayOnehot0OfVal1, DisplayOnehot0OfVal2">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot0/test_20.9--onehot0.cpp#L230">DisplayOnehot0OfVal0</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot0/test_20.9--onehot0.cpp#L232">DisplayOnehot0OfVal1</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot0/test_20.9--onehot0.cpp#L234">DisplayOnehot0OfVal2</a>)</span></td><td></td></tr>
+<tr><td>20.9</td><td>"The expression argument to $countbits shall be of a bit-stream type.", and "The expression argument to each of the preceding functions follows the same rules as the expression argument to $countbits."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.9</td><td>list_of_control_bits ::= control_bit { , control_bit }: $countbits takes one control bit or more, and the other four functions one expression</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.9</td><td>Values: "If a value with a width greater than 1 is passed in, only the LSB is used.", a repeated control bit counts once, the return types (int for $countbits and $countones, bit for the others) and the definitions of $onehot, $onehot0 and $isunknown</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.9</td><td>"These functions may be used as constant expressions as specified in 11.2.1 as long as all their arguments are also constant expressions."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.10</td><td>Syntax 20-11: $fatal [ ( finish_number [, list_of_arguments ] ) ] ;, and $error, $warning and $info with an optional list of arguments; "The user-defined message shall use the same syntax as the $display system task (see 21.2.1)"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--fatal/test_20.10--fatal.cpp">20.10--fatal</a> <span title="StmtIsFatalSysTaskCall, FatalCallHasFinishNumberAndStringArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--fatal/test_20.10--fatal.cpp#L119">StmtIsFatalSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--fatal/test_20.10--fatal.cpp#L125">FatalCallHasFinishNumberAndStringArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--error/test_20.10--error.cpp">20.10--error</a> <span title="StmtIsErrorSysTaskCall, ErrorCallHasOneStringArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--error/test_20.10--error.cpp#L114">StmtIsErrorSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--error/test_20.10--error.cpp#L120">ErrorCallHasOneStringArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--warning/test_20.10--warning.cpp">20.10--warning</a> <span title="StmtIsWarningSysTaskCall, WarningCallHasOneStringArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--warning/test_20.10--warning.cpp#L114">StmtIsWarningSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--warning/test_20.10--warning.cpp#L120">WarningCallHasOneStringArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--info/test_20.10--info.cpp">20.10--info</a> <span title="StmtIsInfoSysTaskCall, InfoCallHasOneStringArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--info/test_20.10--info.cpp#L113">StmtIsInfoSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.10--info/test_20.10--info.cpp#L119">InfoCallHasOneStringArgument</a>)</span></td><td></td></tr>
+<tr><td>20.10</td><td>The finish_number of $fatal is 0, 1 or 2 (Syntax 20-11), and "The first argument passed to $fatal shall be consistent with the corresponding argument to the $finish system task (see 20.2)"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.10</td><td>Run-time effects: "$fatal shall generate a run-time fatal error, which terminates the simulation with an error code.", $error a run-time error, $warning a warning and $info a message; the printed message holds the file name and line, the scope, the simulation time and the user message; the default fail action of an assertion is a call to $error</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.10.1</td><td>"the elaboration severity system tasks shall be called outside procedural code and their activation can be controlled by conditional generate constructs"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.10.1</td><td>"In elaboration severity system tasks, the list_of_arguments may only contain a formatting string and constant expressions, including constant function calls."; the finish_number of $fatal is 0, 1 or 2</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.10.1</td><td>Execution during elaboration: "If $fatal is executed, then after outputting the message, the elaboration may be aborted, and simulation shall not be started.", $error lets elaboration go on but simulation shall not start, $warning and $info only print; the message holds the file name, line and scope</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>20.11</td><td>Syntax 20-12: $asserton, $assertoff, $assertkill, the six action tasks from $assertpasson to $assertvacuousoff, each with optional levels and scopes, and $assertcontrol ( control_type [ , [ assertion_type ] [ , [ directive_type ] [ , [ levels ] [ , list_of_scopes_or_assertions ] ] ] ] )</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.11</td><td>The list_of_scopes_or_assertions: "These arguments can specify any scopes or individual assertions."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.11</td><td>control_type is required, and "This argument shall be an integer expression."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.11</td><td>The effect of each control_type value 1 to 11 (Table 20-5), the assertion_type and directive_type masks (Tables 20-6 and 20-7) with 255 as the default, and the control of unique, unique0 and priority violation reports</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.12</td><td>Pointer: the sampled value functions are described in 16.9.3 and the global clocking functions in 16.9.4</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>20.13</td><td>Pointer: the coverage functions are described in 40.3.2, and the coverage database tasks and functions in 19.9</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>20.14</td><td>"The value generation algorithm for these system functions is part of this standard, ensuring repeatable random value sets across different implementations."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.14.1</td><td>Syntax 20-14: $random [ ( seed ) ]</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--random/test_20.15--random.cpp">20.15--random</a> <span title="RandomCallIsNamedCorrectly, RandomCallHasNoSeedArgument, CompilesWithNoErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--random/test_20.15--random.cpp#L164">RandomCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--random/test_20.15--random.cpp#L170">RandomCallHasNoSeedArgument</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--random/test_20.15--random.cpp#L179">CompilesWithNoErrors</a>)</span></td><td></td></tr>
+<tr><td>20.14.1</td><td>"The seed argument shall be an integral variable."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>20.14.1</td><td>"The function returns a new 32-bit random number each time it is called. The random number is a signed integer; it can be positive or negative."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.14.2</td><td>Syntax 20-15: $dist_uniform ( seed , start , end ), $dist_normal ( seed , mean , standard_deviation ), $dist_exponential ( seed , mean ) and $dist_poisson ( seed , mean )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_uniform/test_20.15--dist_uniform.cpp">20.15--dist_uniform</a> <span title="DistUniformCallIsNamedCorrectly, DistUniformCallHasSeedStartAndEndArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_uniform/test_20.15--dist_uniform.cpp#L208">DistUniformCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_uniform/test_20.15--dist_uniform.cpp#L214">DistUniformCallHasSeedStartAndEndArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_normal/test_20.15--dist_normal.cpp">20.15--dist_normal</a> <span title="DistNormalCallIsNamedCorrectly, DistNormalCallHasSeedMeanAndStdDevArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_normal/test_20.15--dist_normal.cpp#L207">DistNormalCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_normal/test_20.15--dist_normal.cpp#L213">DistNormalCallHasSeedMeanAndStdDevArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_exponential/test_20.15--dist_exponential.cpp">20.15--dist_exponential</a> <span title="DistExponentialCallIsNamedCorrectly, DistExponentialCallHasSeedAndMeanArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_exponential/test_20.15--dist_exponential.cpp#L191">DistExponentialCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_exponential/test_20.15--dist_exponential.cpp#L197">DistExponentialCallHasSeedAndMeanArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_poisson/test_20.15--dist_poisson.cpp">20.15--dist_poisson</a> <span title="DistPoissonCallIsNamedCorrectly, DistPoissonCallHasSeedAndMeanArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_poisson/test_20.15--dist_poisson.cpp#L207">DistPoissonCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_poisson/test_20.15--dist_poisson.cpp#L213">DistPoissonCallHasSeedAndMeanArguments</a>)</span></td><td></td></tr>
+<tr><td>20.14.2</td><td>Syntax 20-15: $dist_chi_square ( seed , degree_of_freedom ), $dist_t ( seed , degree_of_freedom ) and $dist_erlang ( seed , k_stage , mean )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_chi_square/test_20.15--dist_chi_square.cpp">20.15--dist_chi_square</a> <span title="DistChiSquareCallIsNamedCorrectly, DistChiSquareCallHasSeedAndDfArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_chi_square/test_20.15--dist_chi_square.cpp#L191">DistChiSquareCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_chi_square/test_20.15--dist_chi_square.cpp#L197">DistChiSquareCallHasSeedAndDfArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_t/test_20.15--dist_t.cpp">20.15--dist_t</a> <span title="DistTCallIsNamedCorrectly, DistTCallHasSeedAndDfArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_t/test_20.15--dist_t.cpp#L205">DistTCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_t/test_20.15--dist_t.cpp#L211">DistTCallHasSeedAndDfArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_erlang/test_20.15--dist_erlang.cpp">20.15--dist_erlang</a> <span title="DistErlangCallIsNamedCorrectly, DistErlangCallHasSeedKAndMeanArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_erlang/test_20.15--dist_erlang.cpp#L191">DistErlangCallIsNamedCorrectly</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_erlang/test_20.15--dist_erlang.cpp#L197">DistErlangCallHasSeedKAndMeanArguments</a>)</span></td><td></td></tr>
+<tr><td>20.14.2</td><td>The arguments of Syntax 20-15, and "For each system function, the seed argument is an inout argument"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.14.2</td><td>"For the exponential, poisson, chi-square, t, and erlang functions, the arguments mean, degree_of_freedom, and k_stage shall be greater than 0."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.14.2</td><td>"The system functions shall always return the same value given the same seed.", and the distribution each function draws from</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.15</td><td>The five forms $q_initialize ( q_id , q_type , max_length , status ) ;, $q_add ( q_id , job_id , inform_id , status ) ;, $q_remove ( q_id , job_id , inform_id , status ) ;, $q_full (q_id , status ) and $q_exam (q_id , q_stat_code , q_stat_value , status ) ;</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.15</td><td>Each of the five takes the arguments of its form</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.15.1</td><td>$q_initialize: "The q_id argument is an integer input that shall uniquely identify the new queue.", the queue types of Table 20-9 and the status returned</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.15.2</td><td>$q_add places an entry on a queue and returns a status</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.15.3</td><td>$q_remove takes an entry from a queue and returns a status</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.15.4</td><td>$q_full tells whether there is room for another entry on the queue</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.15.5</td><td>$q_exam gives the statistics of Table 20-10</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.15.6</td><td>The status codes of Table 20-11</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.16</td><td>Syntax 20-16 and Table 20-12: the 16 tasks $array_type$logic$format ( memory_identifier , input_terms , output_terms ) ;, for example $async$and$array and $sync$nor$plane</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.16</td><td>"The input terms can be nets or variables whereas the output terms shall only be variables."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.16.1</td><td>"The synchronous forms control the time at which the logic array shall be evaluated and the outputs shall be updated."; the asynchronous forms evaluate on every change</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.16.2</td><td>The and, or, nand and nor logic planes</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.16.3</td><td>"As shown in the examples in 20.16, PLA input terms, output terms, and memory shall be specified in ascending order."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>20.16.3</td><td>Loading the personality from a file or by assignments; "The new personality shall be reflected on the outputs of the logic array at the next evaluation."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.16.4</td><td>The array and plane personality formats</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.17</td><td>Overview: $system and $stacktrace</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>20.17.1</td><td>$system ( [ " terminal_command_line " ] ): "$system can be called as either a task or a function."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>20.17.2</td><td>"$stacktrace can be called as either a task or a function."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.21<br><small>outside clause 20</small></td><td>"However, an explicit static keyword shall be required when an initialization value is specified as part of a static variable's declaration to indicate the user's intent of executing that initialization only once at the beginning of simulation."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--countbits/test_20.9--countbits.cpp">20.9--countbits</a> <span title="StaticInitializerNeedsExplicitLifetime">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--countbits/test_20.9--countbits.cpp#L320">StaticInitializerNeedsExplicitLifetime</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot/test_20.9--onehot.cpp">20.9--onehot</a> <span title="StaticInitializerNeedsExplicitLifetime">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot/test_20.9--onehot.cpp#L239">StaticInitializerNeedsExplicitLifetime</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot0/test_20.9--onehot0.cpp">20.9--onehot0</a> <span title="StaticInitializerNeedsExplicitLifetime">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.9--onehot0/test_20.9--onehot0.cpp#L239">StaticInitializerNeedsExplicitLifetime</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_chi_square/test_20.15--dist_chi_square.cpp">20.15--dist_chi_square</a> <span title="StaticInitializerNeedsExplicitLifetime">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_chi_square/test_20.15--dist_chi_square.cpp#L222">StaticInitializerNeedsExplicitLifetime</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_erlang/test_20.15--dist_erlang.cpp">20.15--dist_erlang</a> <span title="StaticInitializerNeedsExplicitLifetime">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_erlang/test_20.15--dist_erlang.cpp#L229">StaticInitializerNeedsExplicitLifetime</a>)</span></td><td></td></tr>
+<tr><td>6.21<br><small>outside clause 20</small></td><td>The same 6.21 rule, for the seed of the other distribution fixtures</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_exponential/test_20.15--dist_exponential.cpp">20.15--dist_exponential</a> <span title="StaticInitializerNeedsExplicitLifetime">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_exponential/test_20.15--dist_exponential.cpp#L222">StaticInitializerNeedsExplicitLifetime</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_normal/test_20.15--dist_normal.cpp">20.15--dist_normal</a> <span title="LocalSeedInitializerWithoutLifetimeIsReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_normal/test_20.15--dist_normal.cpp#L240">LocalSeedInitializerWithoutLifetimeIsReported</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_poisson/test_20.15--dist_poisson.cpp">20.15--dist_poisson</a> <span title="LocalSeedInitializerWithoutLifetimeIsReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_poisson/test_20.15--dist_poisson.cpp#L236">LocalSeedInitializerWithoutLifetimeIsReported</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_t/test_20.15--dist_t.cpp">20.15--dist_t</a> <span title="LocalSeedInitializerWithoutLifetimeIsReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_t/test_20.15--dist_t.cpp#L233">LocalSeedInitializerWithoutLifetimeIsReported</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_uniform/test_20.15--dist_uniform.cpp">20.15--dist_uniform</a> <span title="LocalSeedInitializerWithoutLifetimeIsReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-20/20.15--dist_uniform/test_20.15--dist_uniform.cpp#L241">LocalSeedInitializerWithoutLifetimeIsReported</a>)</span></td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>93 requirements</td><td>15 Supported<br>5 Partially supported<br>22 Not supported<br>44 Not tested<br>6 Not applicable<br>1 UNVERIFIED</td><td>17 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+<p>Rows marked "outside clause 20" are rules of other clauses that a chapter 20 test asserts; they are not counted in the totals.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

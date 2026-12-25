@@ -1,0 +1,1754 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-21/">
+      
+      
+        <link rel="next" href="../chapter-23/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>22. Compiler directives - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-22-compiler-directives" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              22. Compiler directives
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-22-compiler-directives">Chapter 22: Compiler directives<a class="headerlink" href="#chapter-22-compiler-directives" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>93 requirements</td><td>37 Supported<br>8 Partially supported<br>8 Not supported<br>36 Not tested<br>3 Not applicable<br>1 UNVERIFIED</td><td>46 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>22.1</td><td>General: the compiler directives of clause 22 and the subclauses that define them</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>22.2</td><td>"Unless otherwise specified below, each directive whose syntax shows a defined end to the directive may be followed by another valid language element on the same line as the end."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.2</td><td>"A compiler directive may appear within a conditional compilation block of text (see 22.6) or within the macro text in a text macro definition (see 22.5.1)", and "shall be processed if the block of text is not ignored or where the text macro is used"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_via_define/test_22.4--include_via_define.cpp">22.4--include_via_define</a> <span title="DoIncludeIsTheOnlyMacroDefinition, TwoUsagesOfDoIncludeOnLine19, DummyIncludeIsIncludedThroughTheMacro, IgnoredBlockIncludesNothing">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_via_define/test_22.4--include_via_define.cpp#L277">DoIncludeIsTheOnlyMacroDefinition</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_via_define/test_22.4--include_via_define.cpp#L293">TwoUsagesOfDoIncludeOnLine19</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_via_define/test_22.4--include_via_define.cpp#L322">DummyIncludeIsIncludedThroughTheMacro</a>, &hellip;)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--include-define-expansion/test_22.5.1--include-define-expansion.cpp">22.5.1--include-define-expansion</a> <span title="IncludesDummyIncludeFile">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--include-define-expansion/test_22.5.1--include-define-expansion.cpp#L292">IncludesDummyIncludeFile</a>)</span></td><td></td></tr>
+<tr><td>22.2</td><td>"Otherwise, a compiler directive shall not appear in the middle of another directive (a macro usage is not considered a directive)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.2</td><td>"Macro expansion shall occur within a compiler directive."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_via_define/test_22.4--include_via_define.cpp">22.4--include_via_define</a> <span title="DummyIncludeIsIncludedThroughTheMacro">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_via_define/test_22.4--include_via_define.cpp#L322">DummyIncludeIsIncludedThroughTheMacro</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--include-define-expansion/test_22.5.1--include-define-expansion.cpp">22.5.1--include-define-expansion</a> <span title="IncludesDummyIncludeFile">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--include-define-expansion/test_22.5.1--include-define-expansion.cpp#L292">IncludesDummyIncludeFile</a>)</span></td><td></td></tr>
+<tr><td>22.2</td><td>"Unless specified below as supporting multiple lines, compiler directives shall be all on one line."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.3</td><td>"When the <code>resetall compiler directive is encountered during compilation, all compiler directives are set to the default values." Defaults after</code>resetall: net type wire (22.8), unconnected inputs not driven (22.9), not a cell (22.10)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp">22.3--resetall_basic</a> <span title="ModuleTopDefNetTypeIsWire, ModuleTopUnconnDriveIsHighZ, ModuleTopIsNotCellInstance">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp#L192">ModuleTopDefNetTypeIsWire</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp#L200">ModuleTopUnconnDriveIsHighZ</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp#L208">ModuleTopIsNotCellInstance</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_multiple/test_22.3--resetall_multiple.cpp">22.3--resetall_multiple</a> <span title="ModuleTopDirectiveStateIsDefault">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_multiple/test_22.3--resetall_multiple.cpp#L179">ModuleTopDirectiveStateIsDefault</a>)</span></td><td></td></tr>
+<tr><td>22.3</td><td>"It shall be illegal for the `resetall directive to be specified within a design element."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_illegal/test_22.3--resetall_illegal.cpp">22.3--resetall_illegal</a> <span title="IllegalResetallReportedOnceAtLine19, IllegalDirectiveSeverityIsErrorClass, CompilerReportsExactlyOneError">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_illegal/test_22.3--resetall_illegal.cpp#L165">IllegalResetallReportedOnceAtLine19</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_illegal/test_22.3--resetall_illegal.cpp#L179">IllegalDirectiveSeverityIsErrorClass</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_illegal/test_22.3--resetall_illegal.cpp#L191">CompilerReportsExactlyOneError</a>)</span></td><td></td></tr>
+<tr><td>22.3</td><td>Directives without a default are not affected by <code>resetall; the text macros stay defined (22.5.1: "The text macro facility is not affected by the compiler directive</code>resetall.")</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define_and_resetall/test_22.5.1--define_and_resetall.cpp">22.5.1--define_and_resetall</a> <span title="SomeStringIsUsedAfterResetall, DisplayReceivesExpandedMacroString">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define_and_resetall/test_22.5.1--define_and_resetall.cpp#L285">SomeStringIsUsedAfterResetall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define_and_resetall/test_22.5.1--define_and_resetall.cpp#L404">DisplayReceivesExpandedMacroString</a>)</span></td><td></td></tr>
+<tr><td>22.4</td><td>"The compiler directive `include can be specified anywhere within the SystemVerilog source description."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_basic/test_22.4--include_basic.cpp">22.4--include_basic</a> <span title="MainFileIncludesDummyInclude">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_basic/test_22.4--include_basic.cpp#L168">MainFileIncludesDummyInclude</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_from_other_directory/test_22.4--include_from_other_directory.cpp">22.4--include_from_other_directory</a> <span title="MainFileIncludesDefsSv">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_from_other_directory/test_22.4--include_from_other_directory.cpp#L232">MainFileIncludesDefsSv</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_via_define/test_22.4--include_via_define.cpp">22.4--include_via_define</a> <span title="DummyIncludeIsIncludedThroughTheMacro">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_via_define/test_22.4--include_via_define.cpp#L322">DummyIncludeIsIncludedThroughTheMacro</a>)</span></td><td></td></tr>
+<tr><td>22.4</td><td>"The result is as though the contents of the included source file appeared in place of the `include compiler directive."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--check_included_definitions/test_22.4--check_included_definitions.cpp">22.4--check_included_definitions</a> <span title="DefineVarDefinition, TwoPlusTwoDefinition, SecondDisplayReceivesExpandedMacroString">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--check_included_definitions/test_22.4--check_included_definitions.cpp#L297">DefineVarDefinition</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--check_included_definitions/test_22.4--check_included_definitions.cpp#L307">TwoPlusTwoDefinition</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--check_included_definitions/test_22.4--check_included_definitions.cpp#L437">SecondDisplayReceivesExpandedMacroString</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_from_other_directory/test_22.4--include_from_other_directory.cpp">22.4--include_from_other_directory</a> <span title="DefineVarDefinition, TwoPlusTwoDefinition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_from_other_directory/test_22.4--include_from_other_directory.cpp#L257">DefineVarDefinition</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_from_other_directory/test_22.4--include_from_other_directory.cpp#L267">TwoPlusTwoDefinition</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_basic/test_22.4--include_basic.cpp">22.4--include_basic</a> <span title="MainFileIncludesDummyInclude">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_basic/test_22.4--include_basic.cpp#L168">MainFileIncludesDummyInclude</a>)</span></td><td></td></tr>
+<tr><td>22.4</td><td>"Only white space or a comment may appear on the same line as the `include compiler directive."</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_with_comment/test_22.4--include_with_comment.cpp">22.4--include_with_comment</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_with_comment/test_22.4--include_with_comment.cpp#L176">MainFileIncludesDummyIncludeOnce</a>: a comment is legal)<br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_two_in_one_line/test_22.4--include_two_in_one_line.cpp">22.4--include_two_in_one_line</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_two_in_one_line/test_22.4--include_two_in_one_line.cpp#L219">SameLineIncludeIsAnErrorOnLine8</a>, skipped)</td><td></td></tr>
+<tr><td>22.4</td><td>"The filename can be a full or relative path name."; "When the filename is an absolute path, only that filename is included and only the double quote form of the `include can be used."</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_from_other_directory/test_22.4--include_from_other_directory.cpp">22.4--include_from_other_directory</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_from_other_directory/test_22.4--include_from_other_directory.cpp#L232">MainFileIncludesDefsSv</a>: a relative path with a directory)<br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_basic/test_22.4--include_basic.cpp">22.4--include_basic</a> <span title="MainFileIncludesDummyInclude">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_basic/test_22.4--include_basic.cpp#L168">MainFileIncludesDummyInclude</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_basic_rpath/test_22.4--include_basic_rpath.cpp">22.4--include_basic_rpath</a> <span title="MainFileIncludesDummyInclude">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_basic_rpath/test_22.4--include_basic_rpath.cpp#L155">MainFileIncludesDummyInclude</a>)</span></td><td></td></tr>
+<tr><td>22.4</td><td>"When the filename is enclosed in angle brackets (<filename>), then only an implementation- dependent location containing files defined by the language standard is searched."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_two_in_one_line/test_22.4--include_two_in_one_line.cpp">22.4--include_two_in_one_line</a> <span title="AngleBracketIncludeIsNotFoundBesideTheSource">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--include_two_in_one_line/test_22.4--include_two_in_one_line.cpp#L356">AngleBracketIncludeIsNotFoundBesideTheSource</a>)</span></td><td></td></tr>
+<tr><td>22.4</td><td>"A file included in the source using the <code>include compiler directive may contain other</code>include compiler directives."; "The number of nesting levels for include files shall be finite."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/recursive_include/test_recursive_include.cpp">recursive_include</a> <span title="ReportsSelfInclude">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/recursive_include/test_recursive_include.cpp#L33">ReportsSelfInclude</a>)</span></td><td></td></tr>
+<tr><td>22.4</td><td>"Implementations may limit the maximum number of levels to which include files can be nested, but the limit shall be at least 15."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.4</td><td>An <code>include with no file name is illegal (the file name is part of the syntax:</code>include " filename ")</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/include_empty_macro/test_include_empty_macro.cpp">include_empty_macro</a> <span title="ReportsEmptyIncludeTarget">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/include_empty_macro/test_include_empty_macro.cpp#L33">ReportsEmptyIncludeTarget</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>A text macro can be defined inside or outside a design element, and "The compiler shall substitute the text of the macro for the string `text_macro_name and any actual arguments that follow it."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define/test_22.5.1--define.cpp">22.5.1--define</a> <span title="FourDefinition, SomestringDefinition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define/test_22.5.1--define.cpp#L312">FourDefinition</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define/test_22.5.1--define.cpp#L341">SomestringDefinition</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_19/test_22.5.1--define-expansion_19.cpp">22.5.1--define-expansion_19</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_26/test_22.5.1--define-expansion_26.cpp">22.5.1--define-expansion_26</a> <span title="DoubleBacktickBuildsOneIdentifier">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_26/test_22.5.1--define-expansion_26.cpp#L485">DoubleBacktickBuildsOneIdentifier</a>)</span><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_19">22.5.1--define-expansion_19</a> (MacroDefinition, MacroUsage, DataRangeIsOneToWordsize) , <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_20">22.5.1--define-expansion_20</a> (MacroUsages, GateG121, GateG122)</td><td></td></tr>
+<tr><td>22.5.1</td><td>"The macro name may be either a simple_identifier or an escaped_identifier (see 5.6)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>"It shall be illegal to redefine a compiler directive as a macro name."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_23/test_22.5.1--define-expansion_23.cpp">22.5.1--define-expansion_23</a> <span title="DiagnosesTheReservedMacroName">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_23/test_22.5.1--define-expansion_23.cpp#L238">DiagnosesTheReservedMacroName</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/reserved_macro_name/test_reserved_macro_name.cpp">reserved_macro_name</a> <span title="ReportsTimescaleAsMacroName, ReportsLineAsMacroName, ReportsIncludeAsMacroName">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/reserved_macro_name/test_reserved_macro_name.cpp#L33">ReportsTimescaleAsMacroName</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/reserved_macro_name/test_reserved_macro_name.cpp#L37">ReportsLineAsMacroName</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/reserved_macro_name/test_reserved_macro_name.cpp#L41">ReportsIncludeAsMacroName</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"If more than one line is necessary to specify the text, the newline character shall be immediately preceded by a backslash ( \ )." and "The newline character preceded by a backslash shall be replaced in the expanded macro with a newline character (but without the preceding backslash character)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>"If a one-line comment or block comment (see 5.4) is included in the text, then the comment shall not become part of the substituted text."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>"The macro text can be blank, in which case the text macro is defined to be empty and no text is substituted when the macro is used."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-nested/test_22.6--ifdef-nested.cpp">22.6--ifdef-nested</a> <span title="FourEmptyMacroDefinitions">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-nested/test_22.6--ifdef-nested.cpp#L495">FourEmptyMacroDefinitions</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/include_empty_macro/test_include_empty_macro.cpp">include_empty_macro</a> <span title="ReportsEmptyIncludeTarget">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/include_empty_macro/test_include_empty_macro.cpp#L33">ReportsEmptyIncludeTarget</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"If formal arguments are used, the list of formal argument names shall be enclosed in parentheses immediately following the name of the macro."; with a space before the parenthesis the parenthesis is macro text</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>A formal argument may have a default, which may be empty (=); a macro with arguments is expanded by substituting each formal argument with the actual argument</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_1/test_22.5.1--define-expansion_1.cpp">22.5.1--define-expansion_1</a> <span title="DisplayReceivesSubstitutedArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_1/test_22.5.1--define-expansion_1.cpp#L375">DisplayReceivesSubstitutedArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_9/test_22.5.1--define-expansion_9.cpp">22.5.1--define-expansion_9</a> <span title="DisplayNonEmptyArgumentsAreDefaultAndActuals">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_9/test_22.5.1--define-expansion_9.cpp#L581">DisplayNonEmptyArgumentsAreDefaultAndActuals</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_10/test_22.5.1--define-expansion_10.cpp">22.5.1--define-expansion_10</a> <span title="DisplayNonEmptyArgumentsAreActualsAndDefault">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_10/test_22.5.1--define-expansion_10.cpp#L600">DisplayNonEmptyArgumentsAreActualsAndDefault</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_16/test_22.5.1--define-expansion_16.cpp">22.5.1--define-expansion_16</a> <span title="DisplayNonEmptyArgumentsAreActualAndDefaults">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_16/test_22.5.1--define-expansion_16.cpp#L609">DisplayNonEmptyArgumentsAreActualAndDefaults</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_17/test_22.5.1--define-expansion_17.cpp">22.5.1--define-expansion_17</a> <span title="DisplayNonEmptyArgumentsAreAllDefaults">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_17/test_22.5.1--define-expansion_17.cpp#L623">DisplayNonEmptyArgumentsAreAllDefaults</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"An actual argument may be empty or white space only, in which case the formal argument is substituted by the argument default if one is specified or by nothing if no default is specified."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_2/test_22.5.1--define-expansion_2.cpp">22.5.1--define-expansion_2</a> <span title="DisplayReceivesExpandedArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_2/test_22.5.1--define-expansion_2.cpp#L391">DisplayReceivesExpandedArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_3/test_22.5.1--define-expansion_3.cpp">22.5.1--define-expansion_3</a> <span title="DisplayReceivesExpandedArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_3/test_22.5.1--define-expansion_3.cpp#L391">DisplayReceivesExpandedArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_4/test_22.5.1--define-expansion_4.cpp">22.5.1--define-expansion_4</a> <span title="DisplayReceivesExpandedArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_4/test_22.5.1--define-expansion_4.cpp#L378">DisplayReceivesExpandedArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_5/test_22.5.1--define-expansion_5.cpp">22.5.1--define-expansion_5</a> <span title="DisplayReceivesExpandedArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_5/test_22.5.1--define-expansion_5.cpp#L384">DisplayReceivesExpandedArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_11/test_22.5.1--define-expansion_11.cpp">22.5.1--define-expansion_11</a> <span title="DisplayEmptyArgumentsAreNullOperations">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_11/test_22.5.1--define-expansion_11.cpp#L575">DisplayEmptyArgumentsAreNullOperations</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"It shall be an error if any of the remaining formal arguments does not have a default specified."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_12/test_22.5.1--define-expansion_12.cpp">22.5.1--define-expansion_12</a> <span title="DiagnosesTheMissingDefault">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_12/test_22.5.1--define-expansion_12.cpp#L348">DiagnosesTheMissingDefault</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_6/test_22.5.1--define-expansion_6.cpp">22.5.1--define-expansion_6</a> <span title="ReportedAsMacroNoDefaultValue">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_6/test_22.5.1--define-expansion_6.cpp#L313">ReportedAsMacroNoDefaultValue</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_7/test_22.5.1--define-expansion_7.cpp">22.5.1--define-expansion_7</a> <span title="ReportedAsMacroNoDefaultValue">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_7/test_22.5.1--define-expansion_7.cpp#L310">ReportedAsMacroNoDefaultValue</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"It shall be an error to specify more actual arguments than the number of formal arguments."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_8/test_22.5.1--define-expansion_8.cpp">22.5.1--define-expansion_8</a> <span title="ReportsTooManyActualArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_8/test_22.5.1--define-expansion_8.cpp#L289">ReportsTooManyActualArguments</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"To use a macro defined with arguments, the name of the text macro shall be followed by a list of actual arguments in parentheses, separated by commas."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_18/test_22.5.1--define-expansion_18.cpp">22.5.1--define-expansion_18</a> <span title="DiagnosesTheMissingParentheses">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_18/test_22.5.1--define-expansion_18.cpp#L344">DiagnosesTheMissingParentheses</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"Actual arguments and defaults shall not contain comma or right parenthesis characters outside matched pairs of left and right parentheses (), square brackets [], braces {}, double quotes " ", triple quotes """ """, or an escaped identifier."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>"The text specified for macro text shall not be split across the following lexical tokens: Comments, Numbers, String literals, Identifiers, Keywords, Operators" (the example splits a string)</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_21/test_22.5.1--define-expansion_21.cpp">22.5.1--define-expansion_21</a> <span title="DiagnosesAnUnterminatedString, UnterminatedStringIsReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_21/test_22.5.1--define-expansion_21.cpp#L286">DiagnosesAnUnterminatedString</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_21/test_22.5.1--define-expansion_21.cpp#L413">UnterminatedStringIsReported</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"Text macro names can reuse names being used as ordinary identifiers."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>"The macro text and argument defaults may contain usages of other text macros. Such usages shall be substituted after the outer macro is substituted, not when it is defined."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>"Any compiler directives appearing within the macro text shall be ignored until the macro is used."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>"It shall be an error for a macro to expand directly or indirectly to text containing another usage of itself (a recursive macro)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>"Macro substitution and argument substitution shall not occur within string literals." (macro substitution)</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_24/test_22.5.1--define-expansion_24.cpp">22.5.1--define-expansion_24</a> <span class="nonstd" title=": (StringLiteralInSourceIsNotExpanded and StringLiteralInMacroTextIsNotExpanded expect the substituted text, TEST-2">(non standard)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--check_included_definitions/test_22.4--check_included_definitions.cpp">22.4--check_included_definitions</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.4--check_included_definitions/test_22.4--check_included_definitions.cpp#L424">FirstDisplayKeepsMacroTextInsideString</a>, skipped)</td><td></td></tr>
+<tr><td>22.5.1</td><td>"Macro substitution and argument substitution shall not occur within string literals." (argument substitution)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_24/test_22.5.1--define-expansion_24.cpp">22.5.1--define-expansion_24</a> <span title="FormalArgumentInsideAStringIsNotSubstituted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_24/test_22.5.1--define-expansion_24.cpp#L615">FormalArgumentInsideAStringIsNotSubstituted</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"The <code>define macro text can also include</code>", <code>\</code>", and <code>`": "A</code>" overrides the usual lexical meaning of " and indicates that the expansion shall include the quotation mark, substitution of actual arguments, and expansions of embedded macros."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_25/test_22.5.1--define-expansion_25.cpp">22.5.1--define-expansion_25</a> <span title="DisplayArgumentIsAStringConstant, BacktickQuoteSubstitutesArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_25/test_22.5.1--define-expansion_25.cpp#L518">DisplayArgumentIsAStringConstant</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_25/test_22.5.1--define-expansion_25.cpp#L529">BacktickQuoteSubstitutesArguments</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_26/test_22.5.1--define-expansion_26.cpp">22.5.1--define-expansion_26</a> <span title="DoubleBacktickBuildsOneIdentifier">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.1--define-expansion_26/test_22.5.1--define-expansion_26.cpp#L485">DoubleBacktickBuildsOneIdentifier</a>)</span></td><td></td></tr>
+<tr><td>22.5.1</td><td>"Similar to a <code>", a</code>""" overrides the usual meaning of """, indicating that the expansion shall include the triple quotation mark, substitution of actual arguments, and expansions of embedded macros."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.5.1</td><td>The expanded text is located where the macro is used (interpretation, from 22.13 "`<strong>LINE</strong> expands to the current input line number" and Annex K "vpiLineNo: line number where the object is used")</td><td>Not supported</td><td>17 of the 22.5.1--define-expansion_* programs have a skipped case that expects it (numbers 1 to 5, 9 to 11, 13 to 17, 19 and 24 to 26)</td><td></td></tr>
+<tr><td>22.5.2</td><td>"The directive <code>undef shall undefine the specified text macro if previously defined by a</code>define compiler directive within the compilation unit."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.2--undef-basic/test_22.5.2--undef-basic.cpp">22.5.2--undef-basic</a> <span title="DefineAndUndefAreBothRecorded, FooDefinition, FooUndef">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.2--undef-basic/test_22.5.2--undef-basic.cpp#L297">DefineAndUndefAreBothRecorded</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.2--undef-basic/test_22.5.2--undef-basic.cpp#L310">FooDefinition</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.2--undef-basic/test_22.5.2--undef-basic.cpp#L334">FooUndef</a>)</span></td><td></td></tr>
+<tr><td>22.5.2</td><td>"An attempt to undefine a text macro that was not previously defined using a `define compiler directive can issue a warning."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.2--undef-nonexisting/test_22.5.2--undef-nonexisting.cpp">22.5.2--undef-nonexisting</a> <span title="UndefOfUnknownMacroIsAtMostAWarning, ReportsEachUndefOfAnUnknownMacro">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.2--undef-nonexisting/test_22.5.2--undef-nonexisting.cpp#L274">UndefOfUnknownMacroIsAtMostAWarning</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.2--undef-nonexisting/test_22.5.2--undef-nonexisting.cpp#L298">ReportsEachUndefOfAnUnknownMacro</a>)</span></td><td></td></tr>
+<tr><td>22.5.3</td><td>"The <code>undefineall directive shall undefine all text macros previously defined by</code>define compiler directives within the compilation unit."; it "takes no arguments and may appear anywhere in the source description"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.3--undefineall-basic/test_22.5.3--undefineall-basic.cpp">22.5.3--undefineall-basic</a> <span title="UndefineAllEntry">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.3--undefineall-basic/test_22.5.3--undefineall-basic.cpp#L265">UndefineAllEntry</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.3--undefineall-and-redefine/test_22.5.3--undefineall-and-redefine.cpp">22.5.3--undefineall-and-redefine</a> <span title="FiveEntriesThreeDefinesTwoUndefineAlls, UndefineAllEntries">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.3--undefineall-and-redefine/test_22.5.3--undefineall-and-redefine.cpp#L315">FiveEntriesThreeDefinesTwoUndefineAlls</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.5.3--undefineall-and-redefine/test_22.5.3--undefineall-and-redefine.cpp#L369">UndefineAllEntries</a>)</span></td><td></td></tr>
+<tr><td>22.6</td><td>The conditional directives <code>ifdef,</code>ifndef, <code>else,</code>elsif and <code>endif: the block after</code>ifdef or <code>elsif ends at</code>elsif, <code>else or</code>endif; nesting "shall be permitted" and inner directives "shall not terminate the block_of_text in the outer construct"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-behavioral/test_22.6--ifdef-behavioral.cpp">22.6--ifdef-behavioral</a> <span title="ElseBlockIsCompiled, IfdefBlockIsIgnored">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-behavioral/test_22.6--ifdef-behavioral.cpp#L368">ElseBlockIsCompiled</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-behavioral/test_22.6--ifdef-behavioral.cpp#L408">IfdefBlockIsIgnored</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-chained-nested/test_22.6--ifdef-chained-nested.cpp">22.6--ifdef-chained-nested</a> <span title="OnlyLine27IsCompiled">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-chained-nested/test_22.6--ifdef-chained-nested.cpp#L402">OnlyLine27IsCompiled</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-nested/test_22.6--ifdef-nested.cpp">22.6--ifdef-nested</a> <span title="ProcessedBlocksAreCompiled, IgnoredBlocksAreNotCompiled">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-nested/test_22.6--ifdef-nested.cpp#L567">ProcessedBlocksAreCompiled</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.6--ifdef-nested/test_22.6--ifdef-nested.cpp#L601">IgnoredBlocksAreNotCompiled</a>)</span></td><td></td></tr>
+<tr><td>22.6</td><td>"A directive within a comment, string literal, or text macro definition is hidden and shall not terminate a block_of_text."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.6</td><td>The ifdef_macro_expression holds "identifiers", "logical operators (see 11.4.7)" and "parentheses"; ifdef_condition is a text_macro_identifier or a parenthesized ifdef_macro_expression (Syntax 22-5)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>22.6</td><td>The construct is <code>ifdef with optional</code>elsif blocks, an optional <code>else and a closing</code>endif (Syntax 22-5); what the syntax does not derive is illegal (interpretation)</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/illegal_elseif/test_illegal_elseif.cpp">illegal_elseif</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/illegal_elseif/test_illegal_elseif.cpp#L33">ReportsElseifAsIllegalDirective</a>: `elseif is not a directive)</td><td></td></tr>
+<tr><td>22.6</td><td>"Any block_of_text that the compiler ignores shall still follow the SystemVerilog lexical conventions as specified in Clause 5."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>22.7</td><td>`timescale time_unit / time_precision with the values 1, 10 and 100 and the units of 22.7 (Syntax 22-6)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-basic-1/test_22.7--timescale-basic-1.cpp">22.7--timescale-basic-1</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-reset/test_22.7--timescale-reset.cpp">22.7--timescale-reset</a> <span title="Line16TimescaleIsAccepted, Line18TimescaleIsAccepted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-reset/test_22.7--timescale-reset.cpp#L272">Line16TimescaleIsAccepted</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-reset/test_22.7--timescale-reset.cpp#L290">Line18TimescaleIsAccepted</a>)</span><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-basic-1">22.7--timescale-basic-1</a> (Line16TimescaleIsAccepted) , <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-basic-2">22.7--timescale-basic-2</a> (Line16TimescaleIsAccepted) , <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-basic-3">22.7--timescale-basic-3</a> (DiagnosesTheInvalidTimescaleValue)</td><td></td></tr>
+<tr><td>22.7</td><td>"The time_precision argument shall be at least as precise as the time_unit argument; it cannot specify a longer unit of time than time_unit."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-basic-4/test_22.7--timescale-basic-4.cpp">22.7--timescale-basic-4</a> <span title="DiagnosesThePrecisionCoarserThanTheUnit">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-basic-4/test_22.7--timescale-basic-4.cpp#L245">DiagnosesThePrecisionCoarserThanTheUnit</a>)</span></td><td></td></tr>
+<tr><td>22.7</td><td>"It shall be illegal for the `timescale directive to be specified within a design element."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.7</td><td>The directive sets the time unit and precision of the modules that follow, until the next <code>timescale or a</code>resetall</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-module/test_22.7--timescale-module.cpp">22.7--timescale-module</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-module/test_22.7--timescale-module.cpp#L488">TimeUnitOfTestIs10Nanoseconds</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-module/test_22.7--timescale-module.cpp#L504">TimePrecisionOfTestIs1Nanosecond</a>: elaboration only)<br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-reset/test_22.7--timescale-reset.cpp">22.7--timescale-reset</a> <span title="Line17ResetallIsAccepted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.7--timescale-reset/test_22.7--timescale-reset.cpp#L280">Line17ResetallIsAccepted</a>)</span></td><td></td></tr>
+<tr><td>22.8</td><td><code>default_nettype with wire, tri, tri0, tri1, wand, triand, wor, trior, trireg, uwire or none (Syntax 22-7); "Multiple</code>default_nettype directives are allowed."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.8--default_nettype/test_22.8--default_nettype.cpp">22.8--default_nettype</a> <span title="Line16WireIsAccepted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.8--default_nettype/test_22.8--default_nettype.cpp#L236">Line16WireIsAccepted</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.8--default_nettype-redefinition/test_22.8--default_nettype-redefinition.cpp">22.8--default_nettype-redefinition</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.8--default_nettype-redefinition/test_22.8--default_nettype-redefinition.cpp#L271">Line16WireIsAccepted</a> to <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.8--default_nettype-redefinition/test_22.8--default_nettype-redefinition.cpp#L302">Line26NoneIsAccepted</a>: 11 values)</td><td></td></tr>
+<tr><td>22.8</td><td>"The latest occurrence of this directive in the source controls the type of nets that will be implicitly declared."; "When no <code>default_nettype directive is present or if the</code>resetall directive is specified, implicit nets are of type wire."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp">22.3--resetall_basic</a> <span title="ModuleTopDefNetTypeIsWire">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp#L192">ModuleTopDefNetTypeIsWire</a>)</span></td><td></td></tr>
+<tr><td>22.8</td><td>"When the `default_nettype is set to none, all nets shall be explicitly declared. If a net is not explicitly declared, an error is generated."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.8</td><td>"It can be used only outside design elements."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.9</td><td><code>unconnected_drive takes pull1 or pull0;</code>nounconnected_drive takes no argument</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-basic/test_22.9--unconnected_drive-basic.cpp">22.9--unconnected_drive-basic</a> <span title="Line16UnconnectedDrivePull1IsAccepted, Line17NounconnectedDriveIsAccepted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-basic/test_22.9--unconnected_drive-basic.cpp#L240">Line16UnconnectedDrivePull1IsAccepted</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-basic/test_22.9--unconnected_drive-basic.cpp#L244">Line17NounconnectedDriveIsAccepted</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-basic-2/test_22.9--unconnected_drive-basic-2.cpp">22.9--unconnected_drive-basic-2</a> <span title="Line16UnconnectedDrivePull1IsAccepted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-basic-2/test_22.9--unconnected_drive-basic-2.cpp#L241">Line16UnconnectedDrivePull1IsAccepted</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-invalid-1/test_22.9--unconnected_drive-invalid-1.cpp">22.9--unconnected_drive-invalid-1</a> <span title="ReportsAnErrorForTheMissingArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-invalid-1/test_22.9--unconnected_drive-invalid-1.cpp#L287">ReportsAnErrorForTheMissingArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-invalid-2/test_22.9--unconnected_drive-invalid-2.cpp">22.9--unconnected_drive-invalid-2</a> <span title="ReportsTheIllegalArgumentPull2">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-invalid-2/test_22.9--unconnected_drive-invalid-2.cpp#L288">ReportsTheIllegalArgumentPull2</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-invalid-3/test_22.9--unconnected_drive-invalid-3.cpp">22.9--unconnected_drive-invalid-3</a> <span title="ReportsAnErrorOnLine18">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.9--unconnected_drive-invalid-3/test_22.9--unconnected_drive-invalid-3.cpp#L302">ReportsAnErrorOnLine18</a>)</span></td><td></td></tr>
+<tr><td>22.9</td><td>"All unconnected input ports of a module, program or interface appearing between the directives <code>unconnected_drive and</code>nounconnected_drive are pulled up or pulled down instead of the normal default."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.9</td><td>"These directives shall be specified outside the design element declarations."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.9</td><td>"The <code>resetall directive includes the effects of a</code>nounconnected_drive directive."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp">22.3--resetall_basic</a> <span title="ModuleTopUnconnDriveIsHighZ">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp#L200">ModuleTopUnconnDriveIsHighZ</a>)</span></td><td></td></tr>
+<tr><td>22.10</td><td>"The directives <code>celldefine and</code>endcelldefine tag modules as cell modules."; "The most recent occurrence of either directive in the source controls whether modules are tagged as cell modules."</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.10--celldefine-basic-1/test_22.10--celldefine-basic-1.cpp">22.10--celldefine-basic-1</a> <span title="Line16CelldefineIsAccepted, Line17EndcelldefineIsAccepted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.10--celldefine-basic-1/test_22.10--celldefine-basic-1.cpp#L233">Line16CelldefineIsAccepted</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.10--celldefine-basic-1/test_22.10--celldefine-basic-1.cpp#L237">Line17EndcelldefineIsAccepted</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.10--celldefine-basic-2/test_22.10--celldefine-basic-2.cpp">22.10--celldefine-basic-2</a> <span title="Line16CelldefineIsAccepted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.10--celldefine-basic-2/test_22.10--celldefine-basic-2.cpp#L239">Line16CelldefineIsAccepted</a>)</span></td><td></td></tr>
+<tr><td>22.10</td><td>"These directives may appear anywhere in the source description"; a stray token after the directive is illegal (syntax)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.10--celldefine-invalid/test_22.10--celldefine-invalid.cpp">22.10--celldefine-invalid</a> <span title="ReportsAnErrorForTheStrayFoo">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.10--celldefine-invalid/test_22.10--celldefine-invalid.cpp#L286">ReportsAnErrorForTheStrayFoo</a>)</span></td><td></td></tr>
+<tr><td>22.10</td><td>"The <code>resetall directive includes the effects of a</code>endcelldefine directive."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp">22.3--resetall_basic</a> <span title="ModuleTopIsNotCellInstance">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.3--resetall_basic/test_22.3--resetall_basic.cpp#L208">ModuleTopIsNotCellInstance</a>)</span></td><td></td></tr>
+<tr><td>22.11</td><td>`pragma pragma_name with optional pragma_expressions (Syntax 22-8): names, values, key = value pairs and parenthesized expressions; "pragma directives for pragma_names that are not recognized by an implementation shall have no effect"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-basic/test_22.11--pragma-basic.cpp">22.11--pragma-basic</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-nested/test_22.11--pragma-nested.cpp">22.11--pragma-nested</a> <span title="PragmaHasFivePragmaExpressions, FourthExpressionIsAParenthesizedValue">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-nested/test_22.11--pragma-nested.cpp#L516">PragmaHasFivePragmaExpressions</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-nested/test_22.11--pragma-nested.cpp#L578">FourthExpressionIsAParenthesizedValue</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-number/test_22.11--pragma-number.cpp">22.11--pragma-number</a> <span title="PragmaValueIsAnIntegerLiteral, PragmaValueIs123">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-number/test_22.11--pragma-number.cpp#L477">PragmaValueIsAnIntegerLiteral</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-number/test_22.11--pragma-number.cpp#L490">PragmaValueIs123</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-number-multi/test_22.11--pragma-number-multi.cpp">22.11--pragma-number-multi</a> <span title="PragmaHasTwoPragmaExpressions">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-number-multi/test_22.11--pragma-number-multi.cpp#L442">PragmaHasTwoPragmaExpressions</a>)</span><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-basic">22.11--pragma-basic</a> (PragmaNameIsPragmaName , PragmaValueIsAStringLiteral) , <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-complex">22.11--pragma-complex</a> (PragmaHasThreePragmaExpressions, SecondExpressionIsAKeywordValuePair)</td><td></td></tr>
+<tr><td>22.11</td><td>A `pragma without a pragma_name is illegal (the name is part of Syntax 22-8)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-invalid/test_22.11--pragma-invalid.cpp">22.11--pragma-invalid</a> <span title="ReportsAnErrorForTheMissingPragmaName">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.11--pragma-invalid/test_22.11--pragma-invalid.cpp#L278">ReportsAnErrorForTheMissingPragmaName</a>)</span></td><td></td></tr>
+<tr><td>22.11.1</td><td>"The reset and resetall pragmas shall restore the default values and state of pragma_keywords associated with the affected pragmas."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.11.1</td><td>"The protect pragma is used to specify protected envelopes, as described in Clause 34."</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>22.12</td><td>`line number "filename" level (Syntax 22-9); "The level parameter shall be 0, 1, or 2."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-basic/test_22.12--line-basic.cpp">22.12--line-basic</a> <span title="Line16LineDirectiveIsAccepted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-basic/test_22.12--line-basic.cpp#L350">Line16LineDirectiveIsAccepted</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-complex/test_22.12--line-complex.cpp">22.12--line-complex</a> <span title="Line16LineDirectiveIsAccepted, SourceFileRecordsFiveDirectives">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-complex/test_22.12--line-complex.cpp#L397">Line16LineDirectiveIsAccepted</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-complex/test_22.12--line-complex.cpp#L451">SourceFileRecordsFiveDirectives</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-1/test_22.12--line-illegal-1.cpp">22.12--line-illegal-1</a> <span title="IllegalLevelValueIsReportedAtTheLevel">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-1/test_22.12--line-illegal-1.cpp#L354">IllegalLevelValueIsReportedAtTheLevel</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-4/test_22.12--line-illegal-4.cpp">22.12--line-illegal-4</a> <span title="ReportsAnErrorForTheMissingLevel">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-4/test_22.12--line-illegal-4.cpp#L289">ReportsAnErrorForTheMissingLevel</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-5/test_22.12--line-illegal-5.cpp">22.12--line-illegal-5</a> <span title="ReportsAnErrorForTheMissingFileNameAndLevel">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-5/test_22.12--line-illegal-5.cpp#L278">ReportsAnErrorForTheMissingFileNameAndLevel</a>)</span></td><td></td></tr>
+<tr><td>22.12</td><td>"The number parameter shall be a positive integer that specifies the new line number of the following text line."</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-3/test_22.12--line-illegal-3.cpp">22.12--line-illegal-3</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-3/test_22.12--line-illegal-3.cpp#L293">ReportsAnErrorForTheIllegalNumberAndLevel</a>: -12 together with a bad level)</td><td></td></tr>
+<tr><td>22.12</td><td>"The filename parameter shall be a string literal that is treated as the new name of the file."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-2/test_22.12--line-illegal-2.cpp">22.12--line-illegal-2</a> <span title="ReportsAnErrorForTheUnquotedFileName">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-illegal-2/test_22.12--line-illegal-2.cpp#L288">ReportsAnErrorForTheUnquotedFileName</a>)</span></td><td></td></tr>
+<tr><td>22.12</td><td>"The `line directive shall set the line number and file name of the following line to those specified in the directive."; "the line number shall be incremented as each line is read"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-complex/test_22.12--line-complex.cpp">22.12--line-complex</a> <span title="Line17DirectiveIsOnLine1OfSomefile, Line18DirectiveIsOnLine123OfSomeother, Line19ResetallIsOnLine8273OfSomefile, Line20DirectiveIsOnLine8274OfSomefile">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-complex/test_22.12--line-complex.cpp#L464">Line17DirectiveIsOnLine1OfSomefile</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-complex/test_22.12--line-complex.cpp#L467">Line18DirectiveIsOnLine123OfSomeother</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/22.12--line-complex/test_22.12--line-complex.cpp#L472">Line19ResetallIsOnLine8273OfSomefile</a>, &hellip;)</span></td><td></td></tr>
+<tr><td>22.12</td><td>"However, only white space may appear on the same line as the <code>line directive. Comments are not allowed on the same line as a</code>line directive."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>22.12</td><td>"The line number shall be reset to 1 at the beginning of each file."; the current line and file name are stored and restored around an include file</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.13</td><td>"`<strong>LINE</strong> expands to the current input line number, in the form of a simple decimal number."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.13</td><td>"`<strong>FILE</strong> expands to the name of the current input file, in the form of a string literal. This is the path by which a tool opened the file"; "The format of this path name may be implementation dependent."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.13</td><td>"An <code>include directive changes the expansions of</code><strong>FILE</strong> and <code>__LINE__ to correspond to the included file."; after the include "the expansions of</code><strong>FILE</strong> and <code>__LINE__ revert to the values they had before the</code>include"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14</td><td>"These are two distinct directives, but they shall be used in a pair with <code>begin_keywords appearing first and</code>end_keywords appearing sometime later."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>22.14</td><td>`begin_keywords "version_specifier" with 1800-2023, 1800-2017, 1800-2012, 1800-2009, 1800-2005, 1364-2005, 1364-2001, 1364-2001-noconfig or 1364-1995 (Syntax 22-10)</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>22.14</td><td>"The version_specifier specifies that only the identifiers listed as reserved keywords in the specified version are considered to be reserved words."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>22.14</td><td>"It shall be an error if an implementation does not recognize the version_specifier used with the `begin_keywords directive."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14</td><td>"The <code>begin_keywords and</code>end_keywords directives can only be specified outside a design element (see 3.2)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14</td><td>"The <code>begin_keywords...</code>end_keywords directive pair can be nested." Each nested pair is stacked; at `end_keywords the previous version_specifier is in effect</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14</td><td>"The results of these directives are not affected by the `resetall directive."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14</td><td>"The <code>begin_keywords directive affects all source code that follows the directive, even across source code file boundaries, until the matching</code>end_keywords directive."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14</td><td>"If no `begin_keywords directive is specified, then the reserved keyword list shall be the implementation's default set of keywords. The default set of reserved keywords used by an implementation shall be implementation dependent."</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>22.14.1</td><td>Examples: m1 with no directive uses the default set; m2 in "1364-2001" may name a variable logic; m2 in "1800-2005" "shall result in an error because logic is reserved"; if1 in "1800-2005" is legal; if2 in "1364-2005" "shall result in errors because the identifiers interface and endinterface are not reserved keywords"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>22.14.2</td><td>IEEE Std 1364-1995 keywords (Table 22-1)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14.3</td><td>IEEE Std 1364-2001 keywords (Table 22-2)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14.4</td><td>IEEE Std 1364-2001-noconfig keywords (Table 22-3)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>22.14.5</td><td>IEEE Std 1364-2005 keywords (Table 22-4)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>22.14.6</td><td>IEEE Std 1800-2005 keywords (Table 22-5)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14.7</td><td>IEEE Std 1800-2009 keywords (Table 22-6)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>22.14.8</td><td>IEEE Std 1800-2012 keywords (Table 22-7)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>34.3<br><small>outside clause 22</small></td><td>An encryption envelope opened by `pragma protect begin is closed by an end (an end_protected without a begin, and a begin without an end, are errors)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/illegal_protect_pragma/test_illegal_protect_pragma.cpp">illegal_protect_pragma</a> <span title="ReportsEndProtectedWithoutBegin, ReportsUnclosedBegin">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/illegal_protect_pragma/test_illegal_protect_pragma.cpp#L39">ReportsEndProtectedWithoutBegin</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-22/illegal_protect_pragma/test_illegal_protect_pragma.cpp#L43">ReportsUnclosedBegin</a>)</span></td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>93 requirements</td><td>37 Supported<br>8 Partially supported<br>8 Not supported<br>36 Not tested<br>3 Not applicable<br>1 UNVERIFIED</td><td>46 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+<p>Rows marked "outside clause 22" are rules of other clauses that a chapter 22 test asserts; they are not counted in the totals.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

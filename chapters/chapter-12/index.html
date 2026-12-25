@@ -1,0 +1,1736 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-11/">
+      
+      
+        <link rel="next" href="../chapter-13/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>12. Procedural programming statements - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-12-procedural-programming-statements" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              12. Procedural programming statements
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-12-procedural-programming-statements">Chapter 12: Procedural programming statements<a class="headerlink" href="#chapter-12-procedural-programming-statements" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>73 requirements</td><td>22 Supported<br>3 Partially supported<br>8 Not supported<br>36 Not tested<br>3 Not applicable<br>1 UNVERIFIED</td><td>41 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>12.1</td><td>Lists the statements that the clause describes</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>12.2</td><td>"Procedural programming statements shall be contained within" an initial, always, always_comb, always_latch, always_ff or final procedure, or a task or function</td><td>Supported</td><td>No dedicated program<br>the fixtures place their statements in initial (<a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.1--for">12.7.1--for</a>)<br>always (<a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4--if">12.4--if</a>) and a function (<a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--return">12.8--return</a>)</td><td></td></tr>
+<tr><td>12.3</td><td>Syntax 12-1 lists the procedural statements</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>12.4</td><td>"If the cond_predicate expression evaluates to true ..., the first statement shall be executed"; on false, x or z it is not, and the else statement is</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4--if_else/test_12.4_if_else.cpp">12.4--if_else</a><br>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4--if">12.4--if</a></td><td></td></tr>
+<tr><td>12.4</td><td>The else goes "with the closest previous if that lacks an else"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.1--if_else_if/test_12.4.1_if_else_if.cpp">12.4.1--if_else_if</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.1--if_else_if/test_12.4.1_if_else_if.cpp#L198">InnerIfElseElseBranchAssignsZeroToVariableB</a>: the final else belongs to the inner if(c))</td><td></td></tr>
+<tr><td>12.4</td><td>"a begin-end block statement shall be used to force the proper association"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.4.1</td><td>"The if-else construct can be chained"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.1--if_else_if/test_12.4.1_if_else_if.cpp">12.4.1--if_else_if</a></td><td></td></tr>
+<tr><td>12.4.1</td><td>"The expressions shall be evaluated in order"; the first true one ends the chain</td><td>Not tested</td><td>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.1--if_else_if">12.4.1--if_else_if</a></td><td></td></tr>
+<tr><td>12.4.2</td><td>"The keywords unique, unique0, and priority can be used before an if"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.2--unique_if/test_12.4.2_unique_if.cpp">12.4.2--unique_if</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.2--unique0_if/test_12.4.2_unique0_if.cpp">12.4.2--unique0_if</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.2--priority_if/test_12.4.2_priority_if.cpp">12.4.2--priority_if</a></td><td></td></tr>
+<tr><td>12.4.2</td><td>unique and priority report a violation when no condition matches and there is no else; unique0 does not</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.4.2</td><td>unique-if and unique0-if report a violation when more than one condition is true and run the first; priority-if conditions "shall be evaluated in the order listed"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.4.2</td><td>The keywords "apply to the entire series of if-else-if conditions"; "it would have been illegal to insert any of these keywords after any of the occurrences of else"</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.2--unique_if/test_12.4.2_unique_if.cpp">12.4.2--unique_if</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.2--unique0_if/test_12.4.2_unique0_if.cpp">12.4.2--unique0_if</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.2--priority_if/test_12.4.2_priority_if.cpp">12.4.2--priority_if</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.4.2--priority_if">12.4.2--priority_if</a> read the qualifier from the outer IfElse<br>no program checks the illegal form</td><td></td></tr>
+<tr><td>12.4.2.1</td><td>Violation reports wait for the Observed region, are flushed at flush points and are "immune to false violation reports due to zero-delay glitches"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.4.2.2</td><td>A violation report belongs to the process that runs the check, also inside a task or function</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.5</td><td>"The default statement shall be optional"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5--case/test_12.5_case.cpp">12.5--case</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.1--casex/test_12.5.1_casex.cpp">12.5.1--casex</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.1--casez/test_12.5.1_casez.cpp">12.5.1--casez</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.2--case_const/test_12.5.2_case_const.cpp">12.5.2--case_const</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.4--case_set/test_12.5.4_case_set.cpp">12.5.4--case_set</a></td><td></td></tr>
+<tr><td>12.5</td><td>"Use of multiple default statements in one case statement shall be illegal"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.5</td><td>The case_expression is evaluated once, the items in order, the first match runs, else the default</td><td>Not tested</td><td>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5--case">12.5--case</a></td><td></td></tr>
+<tr><td>12.5</td><td>The comparison "only succeeds when each bit matches exactly with respect to the values 0, 1, x, and z"</td><td>Not tested</td><td>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5--case">12.5--case</a> (case type vpiCaseExact)</td><td></td></tr>
+<tr><td>12.5</td><td>All expressions are extended to the longest length; unsigned if any is unsigned, signed if all are signed</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>12.5.1</td><td>casez and casex case statements</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.1--casez/test_12.5.1_casez.cpp">12.5.1--casez</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.1--casex/test_12.5.1_casex.cpp">12.5.1--casex</a></td><td></td></tr>
+<tr><td>12.5.1</td><td>Do-not-care bits (z for casez, z and x for casex) "shall be treated as do-not-care conditions during the comparison"</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.1--casex/test_12.5.1_casex.cpp">12.5.1--casex</a><br>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.1--casez">12.5.1--casez</a></td><td></td></tr>
+<tr><td>12.5.1</td><td>? can replace z in the literal numbers of these case statements</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.1--casez/test_12.5.1_casez.cpp">12.5.1--casez</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.1--casex/test_12.5.1_casex.cpp">12.5.1--casex</a></td><td></td></tr>
+<tr><td>12.5.2</td><td>"A constant expression can be used for the case_expression"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.2--case_const/test_12.5.2_case_const.cpp">12.5.2--case_const</a></td><td></td></tr>
+<tr><td>12.5.3</td><td>case, casez and casex "can be qualified by priority, unique, or unique0 keywords"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.5.3</td><td>priority-case acts on the first match; unique-case and unique0-case report overlapping matches; unique and priority report no match, unique0 does not</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.5.3.1</td><td>Case violation reports are immune to zero-delay glitches, as if violation reports are</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.5.3.2</td><td>"Case violation reports shall behave in the same manner as if violation reports when dealing with multiple processes"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.5.4</td><td>"The keyword inside can be used after the parenthesized expression to indicate a set membership"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.4--case_set/test_12.5.4_case_set.cpp">12.5.4--case_set</a></td><td></td></tr>
+<tr><td>12.5.4</td><td>An item matches when inside returns 1'b1, not on 1'b0 or 1'bx; the default runs when none matches</td><td>Not tested</td><td>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.5.4--case_set">12.5.4--case_set</a></td><td></td></tr>
+<tr><td>12.6</td><td>"A constant expression pattern shall be of integral type"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.6</td><td>"Each pattern identifier is implicitly declared as a new variable within the pattern's scope"</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--case_pattern/test_12.6.1_case_pattern.cpp">12.6.1--case_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casex_pattern/test_12.6.1_casex_pattern.cpp">12.6.1--casex_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casez_pattern/test_12.6.1_casez_pattern.cpp">12.6.1--casez_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.2--if_pattern/test_12.6.2_if_pattern.cpp">12.6.2--if_pattern</a> (7 cases skipped for BUG-1)</td><td></td></tr>
+<tr><td>12.6</td><td>"Pattern identifiers shall be unique in the pattern"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>12.6</td><td>A match gives a 1-bit determined value and binds the identifiers; identifier, wildcard, constant, tagged union and structure patterns match as listed</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.6</td><td>"In structure patterns with named members, the textual order of members does not matter, and members can be omitted"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.6.1</td><td>case (...) matches with items made of a pattern, an optional &amp;&amp;&amp; filter and a statement</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--case_pattern/test_12.6.1_case_pattern.cpp">12.6.1--case_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casex_pattern/test_12.6.1_casex_pattern.cpp">12.6.1--casex_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casez_pattern/test_12.6.1_casez_pattern.cpp">12.6.1--casez_pattern</a> (their case expression v is undeclared, TEST-3)</td><td></td></tr>
+<tr><td>12.6.1</td><td>The pattern's scope "extends to the optional filter expression and the statement in the right-hand side of the same case item"</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--case_pattern/test_12.6.1_case_pattern.cpp">12.6.1--case_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casex_pattern/test_12.6.1_casex_pattern.cpp">12.6.1--casex_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casez_pattern/test_12.6.1_casez_pattern.cpp">12.6.1--casez_pattern</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casez_pattern/test_12.6.1_casez_pattern.cpp#L228">FirstItemDisplayReferencesPatternBoundV</a> and <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casez_pattern/test_12.6.1_casez_pattern.cpp#L274">FourthItemDisplayReferencesPatternBoundV</a> skipped)</td><td></td></tr>
+<tr><td>12.6.1</td><td>"The expression being tested in the pattern-matching case statement shall have a known type, which is the same as the type of the pattern in each case item"</td><td>Not supported</td><td>none: the 12.6.1 fixtures test the undeclared v (TEST-3)</td><td></td></tr>
+<tr><td>12.6.1</td><td>The expression is evaluated once and matched against the items in order; the filter must be true</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.6.1</td><td>"The casez and casex keywords can be used instead of case, with the same semantics"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casez_pattern/test_12.6.1_casez_pattern.cpp">12.6.1--casez_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casex_pattern/test_12.6.1_casex_pattern.cpp">12.6.1--casex_pattern</a></td><td></td></tr>
+<tr><td>12.6.1</td><td>"The priority and unique qualifiers can also be used"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.6.2</td><td>The if predicate can be clauses separated with &amp;&amp;&amp;, each an expression or e matches p</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.2--if_pattern/test_12.6.2_if_pattern.cpp">12.6.2--if_pattern</a> (one matches clause)</td><td></td></tr>
+<tr><td>12.6.2</td><td>The pattern's scope "extends to the remaining clauses in the predicate and to the corresponding "true" arm"</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.2--if_pattern/test_12.6.2_if_pattern.cpp">12.6.2--if_pattern</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.2--if_pattern/test_12.6.2_if_pattern.cpp#L195">TrueArmDisplayReferencesPatternBoundV</a> skipped)</td><td></td></tr>
+<tr><td>12.6.2</td><td>"In each e matches p clause, e and p shall have the same known statically known type"</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.2--if_pattern/test_12.6.2_if_pattern.cpp">12.6.2--if_pattern</a> <span title="TaggedPatternTagIsAAndResolvesToUnionMember">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.2--if_pattern/test_12.6.2_if_pattern.cpp#L159">TaggedPatternTagIsAAndResolvesToUnionMember</a>)</span></td><td></td></tr>
+<tr><td>12.6.2</td><td>The first statement runs only if the predicate is a determined value other than 0; the clauses are a sequential conjunction</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.6.2</td><td>"The priority and unique qualifiers can be used even if they use pattern matching"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.6.3</td><td>The predicate of e1 ? e2 : e3 can be expressions and matches clauses "separated with the &amp;&amp;&amp; operator"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.3--conditional_pattern/test_12.6.3_conditional_pattern.cpp">12.6.3--conditional_pattern</a> (one matches clause)</td><td></td></tr>
+<tr><td>12.6.3</td><td>The pattern's scope extends "to the remaining clauses in the predicate and to the consequent expression e2"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.6.3</td><td>e1 can be true, false or ambiguous, with the semantics of 11.4.11</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.7</td><td>Syntax 12-5 lists the six loop statements</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>12.7.1</td><td>The for-loop runs its initialization, test and step; a false, x or z test exits</td><td>Not tested</td><td>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.1--for">12.7.1--for</a></td><td></td></tr>
+<tr><td>12.7.1</td><td>"The variables used to control a for-loop can be declared prior to the loop"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--break/test_12.8_break.cpp">12.8--break</a></td><td></td></tr>
+<tr><td>12.7.1</td><td>Variables declared in the for initialization live in an implicit block around the loop, with automatic lifetime</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.1--for/test_12.7.1_for.cpp">12.7.1--for</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--continue/test_12.8_continue.cpp">12.8--continue</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--return/test_12.8_return.cpp">12.8--return</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--return_val/test_12.8_return_val.cpp">12.8--return_val</a></td><td></td></tr>
+<tr><td>12.7.1</td><td>The initialization and the step can be comma-separated lists; a step can be an assignment, an increment or decrement, or a function call</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.7.1</td><td>"In a for-loop initialization, either all or none of the control variables shall be locally declared"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.7.1</td><td>"the initialization expression of a local variable can use earlier local variables"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.7.2</td><td>The repeat expression is evaluated once; a negative, x or z count runs nothing</td><td>Not tested</td><td>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.2--repeat">12.7.2--repeat</a></td><td></td></tr>
+<tr><td>12.7.3</td><td>foreach iterates over a packed or unpacked array (a string as a dynamic array of bytes), one loop variable per dimension</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.3--foreach/test_12.7.3_foreach.cpp">12.7.3--foreach</a></td><td></td></tr>
+<tr><td>12.7.3</td><td>"It shall be an error to include a function call as an implicit variable declaration in the identifier"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.7.3</td><td>"The number of loop variables shall not be greater than the number of dimensions of the array variable"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/illegal_loop_variable/test_illegal_loop_variable.cpp">illegal_loop_variable</a> <span title="ReportsTooManyInStatement">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/illegal_loop_variable/test_illegal_loop_variable.cpp#L46">ReportsTooManyInStatement</a>)</span></td><td></td></tr>
+<tr><td>12.7.3</td><td>"Loop variables may be omitted ... and trailing commas in the list may also be omitted"</td><td>Supported</td><td>No dedicated case<br>the <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/illegal_loop_variable">illegal_loop_variable</a> fixture holds foreach (a[, y2])</td><td></td></tr>
+<tr><td>12.7.3</td><td>The loop variables are automatic and local to an implicit block around the loop</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.3--foreach/test_12.7.3_foreach.cpp">12.7.3--foreach</a></td><td></td></tr>
+<tr><td>12.7.3</td><td>"foreach-loop variables are read-only"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>12.7.3</td><td>"It shall be an error for any loop variable to have the same identifier as the array"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/illegal_loop_variable/test_illegal_loop_variable.cpp">illegal_loop_variable</a> <span title="ReportsArrayNameInStatement">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/illegal_loop_variable/test_illegal_loop_variable.cpp#L51">ReportsArrayNameInStatement</a>)</span></td><td></td></tr>
+<tr><td>12.7.3</td><td>Each loop variable's type follows the array's index type (int for fixed-size and dynamic arrays)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>12.7.4</td><td>A while-loop whose expression is false at the start runs nothing</td><td>Not tested</td><td>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.4--while">12.7.4--while</a></td><td></td></tr>
+<tr><td>12.7.5</td><td>A do...while-loop tests its condition after the statement</td><td>Not tested</td><td>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.5--dowhile">12.7.5--dowhile</a></td><td></td></tr>
+<tr><td>12.7.6</td><td>A forever-loop "should only be used in conjunction with the timing controls or the disable statement"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.6--forever/test_12.7.6_forever.cpp">12.7.6--forever</a></td><td></td></tr>
+<tr><td>12.8</td><td>The jump statements break, continue, return and return expression</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--break/test_12.8_break.cpp">12.8--break</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--continue/test_12.8_continue.cpp">12.8--continue</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--return/test_12.8_return.cpp">12.8--return</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--return_val/test_12.8_return_val.cpp">12.8--return_val</a></td><td></td></tr>
+<tr><td>12.8</td><td>continue jumps to the end of the loop, break leaves it, also in a multidimensional foreach</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--continue/test_12.8_continue.cpp">12.8--continue</a><br>Shape only: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--break">12.8--break</a></td><td></td></tr>
+<tr><td>12.8</td><td>"The continue and break statements can only be used in a loop"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>12.8</td><td>"The continue and break statements cannot be used inside a fork-join block to control a loop outside the fork-join block"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>12.8</td><td>"The return statement can only be used in a subroutine"</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--return/test_12.8_return.cpp">12.8--return</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--return_val/test_12.8_return_val.cpp">12.8--return_val</a> (legal returns only)</td><td></td></tr>
+<tr><td>12.8</td><td>"In a function returning a value, the return statement shall have an expression of the correct type"</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.8--return_val/test_12.8_return_val.cpp">12.8--return_val</a> (legal return only)</td><td></td></tr>
+<tr><td>6.5<br><small>outside clause 12</small></td><td>"Data shall be declared before they are used, apart from implicit nets"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--case_pattern/test_12.6.1_case_pattern.cpp">12.6.1--case_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casex_pattern/test_12.6.1_casex_pattern.cpp">12.6.1--casex_pattern</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casez_pattern/test_12.6.1_casez_pattern.cpp">12.6.1--casez_pattern</a> <span title="CaseExpressionVIsUndeclaredAndFailsToBind">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.6.1--casez_pattern/test_12.6.1_casez_pattern.cpp#L197">CaseExpressionVIsUndeclaredAndFailsToBind</a>)</span></td><td></td></tr>
+<tr><td>6.21<br><small>outside clause 12</small></td><td>"an explicit static keyword shall be required when an initialization value is specified as part of a static variable's declaration"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.4--while/test_12.7.4_while.cpp">12.7.4--while</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.5--dowhile/test_12.7.5_dowhile.cpp">12.7.5--dowhile</a> <span title="StaticInitializerNeedsExplicitLifetime">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/12.7.5--dowhile/test_12.7.5_dowhile.cpp#L205">StaticInitializerNeedsExplicitLifetime</a>)</span></td><td></td></tr>
+<tr><td>18.5.7.1<br><small>outside clause 12</small></td><td>"The number of loop variables shall not exceed the number of dimensions of the array variable"; "It shall be an error for any loop variable to have the same identifier as the array"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/illegal_loop_variable/test_illegal_loop_variable.cpp">illegal_loop_variable</a> <span title="ReportsTooManyInConstraint, ReportsArrayNameInConstraint">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/illegal_loop_variable/test_illegal_loop_variable.cpp#L36">ReportsTooManyInConstraint</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-12/illegal_loop_variable/test_illegal_loop_variable.cpp#L41">ReportsArrayNameInConstraint</a>)</span></td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>73 requirements</td><td>22 Supported<br>3 Partially supported<br>8 Not supported<br>36 Not tested<br>3 Not applicable<br>1 UNVERIFIED</td><td>41 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+<p>Rows marked "outside clause 12" are rules of other clauses that a chapter 12 test asserts; they are not counted in the totals.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

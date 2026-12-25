@@ -1,0 +1,1724 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-26/">
+      
+      
+        <link rel="next" href="../chapter-28/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>27. Generate constructs - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-27-generate-constructs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              27. Generate constructs
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-27-generate-constructs">Chapter 27: Generate constructs<a class="headerlink" href="#chapter-27-generate-constructs" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>63 requirements</td><td>30 Supported<br>1 Partially supported<br>17 Not supported<br>3 Not tested<br>1 Not applicable<br>11 UNVERIFIED</td><td>57 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>27.1</td><td>General: the clause covers loop generate constructs, conditional generate constructs and external names of unnamed generate blocks</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>27.2</td><td>"A generate block may not contain port declarations": input logic b; in if (1) begin : g</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_port_decl_err/test_27.2--gen_block_port_decl_err.cpp">27.2--gen_block_port_decl_err</a></td><td></td></tr>
+<tr><td>27.2</td><td>"A generate block may not contain ... specify blocks": specify inside if (1) begin : g</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_specify_err/test_27.2--gen_block_specify_err.cpp">27.2--gen_block_specify_err</a></td><td></td></tr>
+<tr><td>27.2</td><td>"A generate block may not contain ... specparam declarations": specparam d = 1; in if (1) begin : g</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_specparam_err/test_27.2--gen_block_specparam_err.cpp">27.2--gen_block_specparam_err</a></td><td></td></tr>
+<tr><td>27.2</td><td>"Parameters declared in generate blocks shall be treated as localparams (see 6.20.4)": parameter int P in an if-generate block and parameter int R in a loop block</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_param_localparam/test_27.2--gen_block_param_localparam.cpp">27.2--gen_block_param_localparam</a></td><td></td></tr>
+<tr><td>27.2</td><td>"All other module items, including other generate constructs, are allowed in a generate block": net, variables, continuous assignment, always_comb, initial, function, module instance, nested if-generate, typedef, class, task, genvar with a nested loop</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_items/test_27.2--gen_block_items.cpp">27.2--gen_block_items</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_item_relations/test_27.2--gen_block_item_relations.cpp">27.2--gen_block_item_relations</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_items">27.2--gen_block_items</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_decl_items">27.2--gen_block_decl_items</a></td><td></td></tr>
+<tr><td>27.2</td><td>The same sentence: a covergroup, a property declaration and a let declaration in a generate block</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_decl_items/test_27.2--gen_block_decl_items.cpp">27.2--gen_block_decl_items</a></td><td></td></tr>
+<tr><td>27.3</td><td>"all expressions in generate schemes shall be constant expressions, deterministic at elaboration time": legal forms: parameter, localparam, constant function call, $clog2 and $bits in an if condition and a loop bound</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_scheme_constant/test_27.3--gen_scheme_constant.cpp">27.3--gen_scheme_constant</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_scheme_constant">27.3--gen_scheme_constant</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_scheme_sysfunc">27.3--gen_scheme_sysfunc</a></td><td></td></tr>
+<tr><td>27.3</td><td>The same sentence: a port in an if-generate condition, a variable in a loop bound and a variable in a loop initialization are illegal</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_scheme_nonconst_err">27.3--gen_scheme_nonconst_err</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_init_nonconst_err">27.4--gen_for_init_nonconst_err</a>: all three cases skipped (BUG-6)</td><td></td></tr>
+<tr><td>27.3</td><td>"These constructs act the same as they would if they were in a module brought into existence with a module instantiation, except that object declarations from the enclosing scope can be referenced directly (see 23.9)"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_block_upward_ref/test_27.3--gen_block_upward_ref.cpp">27.3--gen_block_upward_ref</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_block_upward_ref">27.3--gen_block_upward_ref</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_block_items">27.2--gen_block_items</a></td><td></td></tr>
+<tr><td>27.3</td><td>"Names in instantiated named generate blocks can be referenced hierarchically as described in 23.6"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_hier_ref/test_27.4--gen_for_hier_ref.cpp">27.4--gen_for_hier_ref</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_hier_ref">27.4--gen_for_hier_ref</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_sparse">27.4--gen_for_sparse</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_cond_hier_ref">27.5--gen_cond_hier_ref</a></td><td></td></tr>
+<tr><td>27.3</td><td>"Use of generate regions is optional. There is no semantic difference in the module when a generate region is used."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_region_optional/test_27.3--gen_region_optional.cpp">27.3--gen_region_optional</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_region_optional">27.3--gen_region_optional</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_gray2bin">27.4--gen_for_gray2bin</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_multilevel">27.4--gen_for_multilevel</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_multiplier">27.5--gen_if_multiplier</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_case_adder">27.5--gen_case_adder</a></td><td></td></tr>
+<tr><td>27.3</td><td>"Generate regions do not nest"</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_region_nested_err/test_27.3--gen_region_nested_err.cpp">27.3--gen_region_nested_err</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_region_nested_err">27.3--gen_region_nested_err</a>: ReportsError skipped (BUG-5)</td><td></td></tr>
+<tr><td>27.3</td><td>"[Generate regions] may only occur directly within a module": a generate region inside a generate block</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_region_in_block_err/test_27.3--gen_region_in_block_err.cpp">27.3--gen_region_in_block_err</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_region_in_block_err">27.3--gen_region_in_block_err</a>: ReportsError skipped (BUG-4)</td><td></td></tr>
+<tr><td>27.3</td><td>"If the generate keyword is used, it shall be matched by an endgenerate keyword."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.3--gen_region_no_endgenerate_err/test_27.3--gen_region_no_endgenerate_err.cpp">27.3--gen_region_no_endgenerate_err</a></td><td></td></tr>
+<tr><td>27.3</td><td>Syntax 27-1, loop_generate_construct: genvar optional in genvar_initialization; genvar_iteration by assignment operator, ++ and --; a block with begin and end, with a label before begin, after begin and after end</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_iteration_forms/test_27.4--gen_for_iteration_forms.cpp">27.4--gen_for_iteration_forms</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_iteration_forms">27.4--gen_for_iteration_forms</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_genvar_in_scheme">27.4--gen_for_genvar_in_scheme</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_genvar_in_block">27.4--gen_for_genvar_in_block</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_gray2bin">27.4--gen_for_gray2bin</a></td><td></td></tr>
+<tr><td>27.3</td><td>Syntax 27-1, if_generate_construct and case_generate_construct: else, an else with a null block (else ;), case items with several expressions, default</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_else_if_chain/test_27.5--gen_else_if_chain.cpp">27.5--gen_else_if_chain</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_else_if_chain">27.5--gen_else_if_chain</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_case_adder">27.5--gen_case_adder</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_case_no_default">27.5--gen_case_no_default</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_else_if_case">27.5--gen_if_else_if_case</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_dangling_else">27.5--gen_if_dangling_else</a></td><td></td></tr>
+<tr><td>27.3</td><td>Footnote 35: "Within an interface_declaration, it shall only be legal for a generate_item to be an interface_or_generate_item ." Legal items: an if-generate with a variable and a continuous assignment, a loop generate</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_in_interface/test_27.2--gen_in_interface.cpp">27.2--gen_in_interface</a></td><td></td></tr>
+<tr><td>27.3</td><td>Footnote 35, illegal case: a modport declaration is not an interface_or_generate_item (A.1.6)</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_interface_modport_err">27.2--gen_interface_modport_err</a>: ReportsModportInGenerate skipped (BUG-2)</td><td></td></tr>
+<tr><td>27.3</td><td>Footnote 35: "Within a module_declaration, except when also within an interface_declaration, it shall only be legal for a generate_item to be a module_or_generate_item." An extern function declaration is an interface item (A.1.6), not a module_or_generate_item (A.1.4)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>27.3</td><td>Footnote 35: "Within a checker_declaration, it shall only be legal for a generate_item to be a checker_or_generate_item." Legal items: an if-generate with assert property and cover property blocks</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_in_checker/test_27.2--gen_in_checker.cpp">27.2--gen_in_checker</a></td><td></td></tr>
+<tr><td>27.4</td><td>"The loop index shall be declared in a genvar declaration prior to its use in a loop generate scheme." Undeclared index k</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_genvar_undeclared_err/test_27.4--gen_for_genvar_undeclared_err.cpp">27.4--gen_for_genvar_undeclared_err</a></td><td></td></tr>
+<tr><td>27.4</td><td>The same sentence: the loop index declared as int k</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_index_not_genvar_err/test_27.4--gen_for_index_not_genvar_err.cpp">27.4--gen_for_index_not_genvar_err</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_index_not_genvar_err">27.4--gen_for_index_not_genvar_err</a> : ReportsError skipped (BUG-10)</td><td></td></tr>
+<tr><td>27.4</td><td>"A genvar shall not be referenced anywhere other than in a loop generate scheme." assign w = i;</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_genvar_ref_outside_err">27.4--gen_for_genvar_ref_outside_err</a>: ReportsError skipped (BUG-9)</td><td></td></tr>
+<tr><td>27.4</td><td>A genvar may be declared in the module, in a generate block or in the scheme (for (genvar j = ...)), and sequential loops may reuse it</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_genvar_in_block">27.4--gen_for_genvar_in_block</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_genvar_in_scheme">27.4--gen_for_genvar_in_scheme</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_genvar_sequential_reuse">27.4--gen_for_genvar_sequential_reuse</a></td><td></td></tr>
+<tr><td>27.4</td><td>"Both the initialization and iteration assignments in the loop generate scheme shall assign to the same genvar."</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_init_inc_mismatch_err/test_27.4--gen_for_init_inc_mismatch_err.cpp">27.4--gen_for_init_inc_mismatch_err</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_init_inc_mismatch_err">27.4--gen_for_init_inc_mismatch_err</a> : ReportsError skipped (BUG-11)</td><td></td></tr>
+<tr><td>27.4</td><td>"The initialization assignment shall not reference the loop index on the right-hand side." for (i = i + 1; ...)</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_init_self_ref_err/test_27.4--gen_for_init_self_ref_err.cpp">27.4--gen_for_init_self_ref_err</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_init_self_ref_err">27.4--gen_for_init_self_ref_err</a>: ReportsError skipped (BUG-12)</td><td></td></tr>
+<tr><td>27.4</td><td>"Within the generate block of a loop generate construct, there is an implicit localparam declaration. ... any reference to this name inside the loop generate block will be a reference to the localparam, not to the genvar" (interpretation: the definition model must not bind the reference to the genvar)</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_implicit_localparam">27.4--gen_for_implicit_localparam</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_chain_ref">27.4--gen_for_chain_ref</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_dependent_bound">27.4--gen_for_dependent_bound</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_gray2bin">27.4--gen_for_gray2bin</a>: 5 cases skipped (BUG-8)</td><td></td></tr>
+<tr><td>27.4</td><td>"It can be referenced with a hierarchical name.": blk[2].i names the implicit localparam</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_implicit_localparam">27.4--gen_for_implicit_localparam</a>: HierarchicalNameReachesImplicitLocalparam skipped (BUG-8)</td><td></td></tr>
+<tr><td>27.4</td><td>"its value within each instance of the generate block is the value of the loop index at the time the instance was elaborated"</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>27.4</td><td>"As a consequence, it is not possible to have two nested loop generate constructs that use the same genvar."</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_nested_same_genvar_err">27.4--gen_for_nested_same_genvar_err</a>: ReportsError skipped (BUG-15)</td><td></td></tr>
+<tr><td>27.4</td><td>Loop generate blocks "can be named or unnamed, and they can consist of only one item, which need not be surrounded by begin-end keywords"; even then it is a generate block and a separate scope</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_unnamed_single_item/test_27.4--gen_for_unnamed_single_item.cpp">27.4--gen_for_unnamed_single_item</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_unnamed_single_item">27.4--gen_for_unnamed_single_item</a> , <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_loop_not_direct">27.5--gen_loop_not_direct</a></td><td></td></tr>
+<tr><td>27.4</td><td>"If the generate block is named, it is a declaration of an array of generate block instances. ... This can be a sparse array because the genvar values do not have to form a contiguous range of integers."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_hier_ref/test_27.4--gen_for_hier_ref.cpp">27.4--gen_for_hier_ref</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_hier_ref">27.4--gen_for_hier_ref</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_sparse">27.4--gen_for_sparse</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_multilevel">27.4--gen_for_multilevel</a></td><td></td></tr>
+<tr><td>27.4</td><td>"The array is considered to be declared even if the loop generate scheme resulted in no instances of the generate block."</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>27.4</td><td>"If the generate block is not named, the declarations within it cannot be referenced using hierarchical names other than from within the hierarchy instantiated by the generate block itself." (interpretation: such a reference is illegal)</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_unnamed_hier_ref_err">27.4--gen_for_unnamed_hier_ref_err</a>: ReportsError skipped (TEST-3)</td><td></td></tr>
+<tr><td>27.4</td><td>"It shall be an error if the name of a generate block instance array conflicts with any other declaration": the array a and a variable a</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_name_conflict_var_err">27.4--gen_for_name_conflict_var_err</a>: ReportsError skipped (BUG-14)</td><td></td></tr>
+<tr><td>27.4</td><td>"... including any other generate block instance array": two loops with the block name a and disjoint index values</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_name_conflict_array_err">27.4--gen_for_name_conflict_array_err</a>: ReportsError skipped (BUG-13)</td><td></td></tr>
+<tr><td>27.4</td><td>"It shall be an error if the loop generate scheme does not terminate.": i = i + 0</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_nonterminating_err">27.4--gen_for_nonterminating_err</a>: ReportsError skipped, needs elaboration</td><td></td></tr>
+<tr><td>27.4</td><td>"It shall be an error if a genvar value is repeated during the evaluation of the loop generate scheme."</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>27.4</td><td>"It shall be an error if any bit of the genvar is set to x or z during the evaluation of the loop generate scheme.": i = 'x</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_genvar_x_err/test_27.4--gen_for_genvar_x_err.cpp">27.4--gen_for_genvar_x_err</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_genvar_x_err">27.4--gen_for_genvar_x_err</a>: ReportsError skipped, needs elaboration</td><td></td></tr>
+<tr><td>27.4</td><td>Example 2, the gray-code-to-binary converter gray2bin1: a loop in a generate region with assign bin[i] = ^gray[SIZE-1:i];</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_gray2bin/test_27.4--gen_for_gray2bin.cpp">27.4--gen_for_gray2bin</a></td><td></td></tr>
+<tr><td>27.4</td><td>Examples 3 to 5: the ripple adders (gate primitives in a loop, a two-dimensional net outside the loop, nets declared inside the loop) and the multilevel loop B1 to B5</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_adder_2d_net/test_27.4--gen_for_adder_2d_net.cpp">27.4--gen_for_adder_2d_net</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_adder_2d_net">27.4--gen_for_adder_2d_net</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_adder_local_nets">27.4--gen_for_adder_local_nets</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_multilevel">27.4--gen_for_multilevel</a></td><td></td></tr>
+<tr><td>27.5</td><td>"select at most one generate block from a set of alternative generate blocks based on constant expressions evaluated during elaboration"; "The selected generate block, if any, is instantiated into the model."</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_cond_hier_ref/test_27.5--gen_cond_hier_ref.cpp">27.5--gen_cond_hier_ref</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_cond_hier_ref">27.5--gen_cond_hier_ref</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_multiplier">27.5--gen_if_multiplier</a></td><td></td></tr>
+<tr><td>27.5</td><td>Conditional generate blocks "can be named or unnamed, and they may consist of only one item, which need not be surrounded by begin-end keywords"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names/test_27.6--gen_external_names.cpp">27.6--gen_external_names</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names">27.6--gen_external_names</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names_case">27.6--gen_external_names_case</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_else_if_case">27.5--gen_if_else_if_case</a></td><td></td></tr>
+<tr><td>27.5</td><td>"it is permissible for there to be more than one block with the same name within a single conditional generate construct": if, else-if chains and case items with the block name impl, u1, mult or adder</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_else_if_chain/test_27.5--gen_else_if_chain.cpp">27.5--gen_else_if_chain</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_else_if_chain">27.5--gen_else_if_chain</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_cond_loop_inside">27.5--gen_cond_loop_inside</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_case_adder">27.5--gen_case_adder</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_multiplier">27.5--gen_if_multiplier</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_cond_hier_ref">27.5--gen_cond_hier_ref</a></td><td></td></tr>
+<tr><td>27.5</td><td>"It is not permissible for any of the named generate blocks to have the same name as generate blocks in any other conditional or loop generate construct in the same scope": two if-generate constructs with a block g</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_cond_name_other_construct_err">27.5--gen_cond_name_other_construct_err</a>: ReportsError skipped (BUG-17)</td><td></td></tr>
+<tr><td>27.5</td><td>"It is not permissible for any of the named generate blocks to have the same name as any other declaration in the same scope": logic g; and if (0) begin : g</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_cond_name_vs_decl_err">27.5--gen_cond_name_vs_decl_err</a>: ReportsError skipped (BUG-18)</td><td></td></tr>
+<tr><td>27.5</td><td>"If the generate block selected for instantiation is named, then this name declares a generate block instance and is the name for the scope it creates. Normal rules for hierarchical naming apply."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_cond_hier_ref/test_27.5--gen_cond_hier_ref.cpp">27.5--gen_cond_hier_ref</a></td><td></td></tr>
+<tr><td>27.5</td><td>"If the generate block selected for instantiation is not named, it still creates a scope; but the declarations within it cannot be referenced using hierarchical names other than from within the hierarchy instantiated by the generate block itself." (interpretation: such a reference is illegal)</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_cond_unnamed_hier_ref_err">27.5--gen_cond_unnamed_hier_ref_err</a>: ReportsError skipped (TEST-3)</td><td></td></tr>
+<tr><td>27.5</td><td>A conditional generate construct that is the only item of a block, without begin-end, "is not treated as a separate scope" (direct nesting): an if-generate in an if-generate, a case-generate in an if-generate, an else-if chain</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_else_if_case/test_27.5--gen_if_else_if_case.cpp">27.5--gen_if_else_if_case</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_else_if_case">27.5--gen_if_else_if_case</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_dangling_else">27.5--gen_if_dangling_else</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_begin_end_not_direct">27.5--gen_begin_end_not_direct</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_else_if_chain">27.5--gen_else_if_chain</a></td><td></td></tr>
+<tr><td>27.5</td><td>Direct nesting in a case item: a case-generate in a case item and an if-generate in a case item</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_case_in_case/test_27.5--gen_case_in_case.cpp">27.5--gen_case_in_case</a></td><td></td></tr>
+<tr><td>27.5</td><td>The blocks of a directly nested construct "can have the same name as the generate blocks of the outer construct"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_else_if_case/test_27.5--gen_if_else_if_case.cpp">27.5--gen_if_else_if_case</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_else_if_case">27.5--gen_if_else_if_case</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_else_if_chain">27.5--gen_else_if_chain</a></td><td></td></tr>
+<tr><td>27.5</td><td>The blocks of a directly nested construct "cannot have the same name as any declaration in the scope enclosing the outer construct": logic u1; and if (P == 1) if (Q == 0) begin : u1</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_direct_nesting_name_err">27.5--gen_direct_nesting_name_err</a>: ReportsError skipped (BUG-19)</td><td></td></tr>
+<tr><td>27.5</td><td>"Direct nesting applies only to conditional generate constructs nested in conditional generate constructs. It does not apply in any way to loop generate constructs."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_loop_not_direct/test_27.5--gen_loop_not_direct.cpp">27.5--gen_loop_not_direct</a></td><td></td></tr>
+<tr><td>27.5</td><td>"When nesting if-generate constructs, the else always belongs to the nearest if construct"; an else ; null block ends an inner if</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_dangling_else/test_27.5--gen_if_dangling_else.cpp">27.5--gen_if_dangling_else</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_dangling_else">27.5--gen_if_dangling_else</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_else_if_case">27.5--gen_if_else_if_case</a></td><td></td></tr>
+<tr><td>27.5</td><td>"Conditional generate constructs make it possible for a module to contain an instantiation of itself."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_recursive_instance/test_27.5--gen_recursive_instance.cpp">27.5--gen_recursive_instance</a></td><td></td></tr>
+<tr><td>27.5</td><td>"Because of the rules for determining top-level modules, a module containing an instantiation of itself will not be a top-level module."</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_recursive_instance/test_27.5--gen_recursive_instance.cpp">27.5--gen_recursive_instance</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_recursive_instance">27.5--gen_recursive_instance</a>: OnlyTopIsTopLevel skipped, needs elaboration</td><td></td></tr>
+<tr><td>27.5</td><td>Examples 1 to 3: the u1 gates in nested if and case generate, the parameterized multiplier with mult.u1, the adder selected by a case on WIDTH</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_else_if_case/test_27.5--gen_if_else_if_case.cpp">27.5--gen_if_else_if_case</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_else_if_case">27.5--gen_if_else_if_case</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_if_multiplier">27.5--gen_if_multiplier</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.5--gen_case_adder">27.5--gen_case_adder</a></td><td></td></tr>
+<tr><td>27.5</td><td>Example 4, the memory module dimm: a case-generate on a concatenation, a loop block word16 and a task in the block, called as word16[3].p.read_mem</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>27.6</td><td>"All unnamed generate blocks will be given the name "genblk<n>" where <n> is the number assigned to its enclosing generate construct."</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names/test_27.6--gen_external_names.cpp">27.6--gen_external_names</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names">27.6--gen_external_names</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names_case">27.6--gen_external_names_case</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.4--gen_for_unnamed_single_item">27.4--gen_for_unnamed_single_item</a></td><td></td></tr>
+<tr><td>27.6</td><td>"Each generate construct in a given scope is assigned a number. The number will be 1 for the construct that appears textually first in that scope and will increase by 1 for each subsequent generate construct in that scope."; constructs with no unnamed block are numbered too</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names/test_27.6--gen_external_names.cpp">27.6--gen_external_names</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names">27.6--gen_external_names</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names_case">27.6--gen_external_names_case</a></td><td></td></tr>
+<tr><td>27.6</td><td>"If such a name would conflict with an explicitly declared name, then leading zeros are added in front of the number until the name does not conflict." (genblk02, genblk01, genblk001)</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names/test_27.6--gen_external_names.cpp">27.6--gen_external_names</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names">27.6--gen_external_names</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names_conflict">27.6--gen_external_names_conflict</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names_two_zeros">27.6--gen_external_names_two_zeros</a></td><td></td></tr>
+<tr><td>27.6</td><td>Numbering restarts inside a block: the first nested construct of g1 and of the unnamed loop block is genblk1</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.6--gen_external_names/test_27.6--gen_external_names.cpp">27.6--gen_external_names</a></td><td></td></tr>
+<tr><td>A.1.7<br><small>outside clause 27</small></td><td>program_generate_item: a program may hold if-generate and loop generate constructs, a generate region and an elaboration severity task (Annex A.1.7, Sec 27)</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_in_program/test_27.2--gen_in_program.cpp">27.2--gen_in_program</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-27/27.2--gen_in_program">27.2--gen_in_program</a>: BUILD ERROR (TEST-1)</td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>63 requirements</td><td>30 Supported<br>1 Partially supported<br>17 Not supported<br>3 Not tested<br>1 Not applicable<br>11 UNVERIFIED</td><td>57 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+<p>Rows marked "outside clause 27" are rules of other clauses that a chapter 27 test asserts; they are not counted in the totals.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

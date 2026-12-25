@@ -1,0 +1,1771 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-5/">
+      
+      
+        <link rel="next" href="../chapter-7/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>6. Data types - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-6-data-types" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6. Data types
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-6-data-types">Chapter 6: Data types<a class="headerlink" href="#chapter-6-data-types" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>112 requirements</td><td>51 Supported<br>6 Partially supported<br>10 Not supported<br>37 Not tested<br>5 Not applicable<br>3 UNVERIFIED</td><td>67 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>6.1</td><td>Overview of the clause (informative)</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>6.2</td><td>Definitions of data type and data object</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>6.3</td><td>Four-value logic set; 4-state vs 2-state storage (6.3, 6.3.1)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.3.2</td><td>Charge strength only on a trireg net</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/illegal_net_declarations/test_illegal_net_declarations.cpp">illegal_net_declarations</a></td><td></td></tr>
+<tr><td>6.3.2</td><td>Drive strength only with a net declaration assignment</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/illegal_net_declarations/test_illegal_net_declarations.cpp">illegal_net_declarations</a></td><td></td></tr>
+<tr><td>6.3.2.1</td><td>Legal charge strengths (small, medium, large) and drive strengths; charge decay in the delay (6.3.2.1, 6.3.2.2)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.4</td><td>Singular and aggregate types (definitions)</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>6.5</td><td>A net cannot be procedurally assigned</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.2.1--parameter_unbounded/test_6.20.2.1--parameter_unbounded.cpp">6.20.2.1--parameter_unbounded</a> <span class="nonstd" title="treats `a[0:p] = 23` on a wire as legal (TEST-31)">(non standard)</span></td><td></td></tr>
+<tr><td>6.5</td><td>A variable may have one continuous assignment</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.5--variable_assignment/test_6.5_variable_assignment.cpp">6.5--variable_assignment</a></td><td></td></tr>
+<tr><td>6.5</td><td>Error for multiple continuous assignments to a variable</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.5--variable_multiple_assignments/test_6.5_variable_multiple_assignments.cpp">6.5--variable_multiple_assignments</a></td><td></td></tr>
+<tr><td>6.5</td><td>Error for mixed continuous and procedural writes</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.5--variable_mixed_assignments/test_6.5_variable_mixed_assignments.cpp">6.5--variable_mixed_assignments</a></td><td></td></tr>
+<tr><td>6.5</td><td>Redeclaring a name is illegal</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.5--variable_redeclare/test_6.5_variable_redeclare.cpp">6.5--variable_redeclare</a></td><td></td></tr>
+<tr><td>6.5</td><td>Element-wise drivers; initializer counts as a procedural write; writes to input-port variables; variables on inout; declare before use</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.6</td><td>Built-in net types; wire and tri identical; values from drivers (6.6, 6.6.1)</td><td>Not tested</td><td>tri1 only incidentally</td><td></td></tr>
+<tr><td>6.6.2</td><td>Error for a uwire on a bidirectional pass-switch terminal</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/uwire_on_pass_switch/test_uwire_on_pass_switch.cpp">uwire_on_pass_switch</a></td><td></td></tr>
+<tr><td>6.6.2</td><td>Error for more than one driver on a uwire bit</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.6.3</td><td>Wired, trireg, tri0/tri1 and supply nets: resolution, charge storage, decay (6.6.3 to 6.6.6)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.6.7</td><td>nettype declaration with a data type</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.7--nettype/test_6.6.7_nettype.cpp">6.6.7--nettype</a></td><td></td></tr>
+<tr><td>6.6.7</td><td><code>nettype ... with</code> binds to the resolution function</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.7--nettype_resolution_fn/test_6.6.7_nettype_resolution_fn.cpp">6.6.7--nettype_resolution_fn</a></td><td></td></tr>
+<tr><td>6.6.7</td><td>Alias form; allowed data types; resolution-function rules; nettype only for nets; multiple drivers without resolution</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.6.8</td><td>Legal interconnect declarations, arrays, ports, selects, alias, scopes, user nettypes</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_decl_forms/test_6.6.8_ic_decl_forms.cpp">6.6.8--ic_decl_forms</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_decl_dimensions/test_6.6.8_ic_decl_dimensions.cpp">6.6.8--ic_decl_dimensions</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_net_alias/test_6.6.8_ic_net_alias.cpp">6.6.8--ic_net_alias</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_scopes/test_6.6.8_ic_scopes.cpp">6.6.8--ic_scopes</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_selects_in_connections/test_6.6.8_ic_selects_in_connections.cpp">6.6.8--ic_selects_in_connections</a><br>(+5 more)</td><td></td></tr>
+<tr><td>6.6.8</td><td>Interconnect not allowed in continuous or procedural assignments, force, expressions or procedural context</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_err_continuous_assign/test_6.6.8_ic_err_continuous_assign.cpp">6.6.8--ic_err_continuous_assign</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_err_expressions/test_6.6.8_ic_err_expressions.cpp">6.6.8--ic_err_expressions</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_err_procedural/test_6.6.8_ic_err_procedural.cpp">6.6.8--ic_err_procedural</a></td><td></td></tr>
+<tr><td>6.6.8</td><td>Interconnect has no data type, strength or declaration assignment, at most one delay and two names (6.6.8, 6.7.1)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_err_syntax_data_type/test_6.6.8_ic_err_syntax_data_type.cpp">6.6.8--ic_err_syntax_data_type</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_err_syntax_strength/test_6.6.8_ic_err_syntax_strength.cpp">6.6.8--ic_err_syntax_strength</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_err_syntax_decl_assignment/test_6.6.8_ic_err_syntax_decl_assignment.cpp">6.6.8--ic_err_syntax_decl_assignment</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_err_syntax_three_delays/test_6.6.8_ic_err_syntax_three_delays.cpp">6.6.8--ic_err_syntax_three_delays</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_err_syntax_three_names/test_6.6.8_ic_err_syntax_three_names.cpp">6.6.8--ic_err_syntax_three_names</a><br>(+1 more)</td><td></td></tr>
+<tr><td>6.6.8</td><td>An interconnect net takes its type from its connections</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--interconnect/test_6.6.8_interconnect.cpp">6.6.8--interconnect</a><br>(case skipped)</td><td></td></tr>
+<tr><td>6.6.8</td><td>assign/deassign/release, primitive terminals, signed interconnect, charge strength</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.7</td><td>vectored/scalared need a packed dimension</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/illegal_net_declarations/test_illegal_net_declarations.cpp">illegal_net_declarations</a></td><td></td></tr>
+<tr><td>6.7.1</td><td>A net type keyword followed by reg is an error</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/illegal_reg_after_net_type/test_illegal_reg_after_net_type.cpp">illegal_reg_after_net_type</a></td><td></td></tr>
+<tr><td>6.7.1</td><td>Allowed net data types; default value z</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.7.2</td><td>Nets of user-defined nettypes</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_user_nettype/test_6.6.8_ic_user_nettype.cpp">6.6.8--ic_user_nettype</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.6.8--ic_lrm_mixed_nettypes/test_6.6.8_ic_lrm_mixed_nettypes.cpp">6.6.8--ic_lrm_mixed_nettypes</a><br>(incidental)</td><td></td></tr>
+<tr><td>6.7.3</td><td>Initialization of nets of user-defined nettypes</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.8</td><td>automatic declaration outside a procedural context is illegal</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/illegal_declaration_location/test_illegal_declaration_location.cpp">illegal_declaration_location</a></td><td></td></tr>
+<tr><td>6.8</td><td>Other declaration rules (data type required without var; packed dimensions on unpacked struct)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.9</td><td>An object without a range is 1 bit</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.9.1</td><td>Vector range <code>[msb:lsb]</code></td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.9.1--logic_vector/test_6.9.1_logic_vector.cpp">6.9.1--logic_vector</a></td><td></td></tr>
+<tr><td>6.9.1</td><td>Negative or ascending bounds; x/z in bounds illegal; signed; 65536-bit vectors</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.9.2</td><td>vectored / scalared recorded on vector nets</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.9.2--vector_vectored/test_6.9.2_vector_vectored.cpp">6.9.2--vector_vectored</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.9.2--vector_scalared/test_6.9.2_vector_scalared.cpp">6.9.2--vector_scalared</a></td><td></td></tr>
+<tr><td>6.9.2</td><td>vectored only in a net declaration</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.9.2--vector_vectored_inv/test_6.9.2_vector_vectored_inv.cpp">6.9.2--vector_vectored_inv</a></td><td></td></tr>
+<tr><td>6.10</td><td>Implicit net for an undeclared identifier in a port connection or on a continuous-assignment LHS</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.10--implicit_port_connection/test_6.10_implicit_port_connection.cpp">6.10--implicit_port_connection</a> <span class="nonstd" title="asserts no net, by project decision">(non standard)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.10--implicit_continuous_assignment/test_6.10_implicit_continuous_assignment.cpp">6.10--implicit_continuous_assignment</a> <span class="nonstd" title="asserts no net, by project decision">(non standard)</span></td><td></td></tr>
+<tr><td>6.10</td><td>Implicit net from a non-ANSI port declaration, a primitive terminal, interface or program ports; generate scoping; <code>`default_nettype</code></td><td>Not tested</td><td><code><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.10--implicit_port">6.10--implicit_port</a></code> uses ANSI ports</td><td></td></tr>
+<tr><td>6.11</td><td>Integer types: widths, 2-state vs 4-state, signedness, conversions (6.11 to 6.11.3)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.12</td><td>real, shortreal, realtime declarations; realtime same as real</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.12--real/test_6.12_real.cpp">6.12--real</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.12--shortreal/test_6.12_shortreal.cpp">6.12--shortreal</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.12--realtime/test_6.12_realtime.cpp">6.12--realtime</a></td><td></td></tr>
+<tr><td>6.12</td><td>Edge event controls on real variables are illegal</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.12--real_edge/test_6.12_real_edge.cpp">6.12--real_edge</a></td><td></td></tr>
+<tr><td>6.12</td><td>Real index expressions of selects are illegal</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.12--real_bit_select_idx/test_6.12_real_bit_select_idx.cpp">6.12--real_bit_select_idx</a></td><td></td></tr>
+<tr><td>6.12</td><td>Bit- and part-selects of real variables are illegal</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.12--real_bit_select/test_6.12_real_bit_select.cpp">6.12--real_bit_select</a><br>(case skipped)</td><td></td></tr>
+<tr><td>6.12.1</td><td>Real-to-integer rounding; implicit and explicit conversion</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.13</td><td>void function return type</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.13--void/test_6.13_void.cpp">6.13--void</a></td><td></td></tr>
+<tr><td>6.13</td><td>void tagged-union member</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.14</td><td>chandle declaration</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.14--chandle/test_6.14_chandle.cpp">6.14--chandle</a></td><td></td></tr>
+<tr><td>6.14</td><td>Allowed chandle operators; illegal uses (ports, continuous assignments, sensitivity lists, other types)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.15</td><td>Class (informative)</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>6.16</td><td>string declaration, default ""</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.16--string/test_6.16_string.cpp">6.16--string</a></td><td></td></tr>
+<tr><td>6.16</td><td>Table 6-9 string operators; integral-to-string casts; <code>"\0"</code></td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.16.1</td><td>Built-in string methods are callable and bind to the built-in (6.16.1 to 6.16.15)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.16.1--string_len/test_6.16.1_string_len.cpp">6.16.1--string_len</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.16.2--string_putc/test_6.16.2_string_putc.cpp">6.16.2--string_putc</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.16.8--string_substr/test_6.16.8_string_substr.cpp">6.16.8--string_substr</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.16.9--string_atoi/test_6.16.9_string_atoi.cpp">6.16.9--string_atoi</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.16.15--string_realtoa/test_6.16.15_string_realtoa.cpp">6.16.15--string_realtoa</a><br>(+13 more)<br>9 gated cases are AGAINST THE STANDARD: they expect run-time results (TEST-16)</td><td></td></tr>
+<tr><td>6.16.1</td><td>Method prototypes (return and argument types); results (6.16.1 to 6.16.15)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.17</td><td>event declaration</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.17--event/test_6.17_event.cpp">6.17--event</a></td><td></td></tr>
+<tr><td>6.17</td><td>Event assignment, comparison and null</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.18</td><td>typedef of a type</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.18--typedef/test_6.18_typedef.cpp">6.18--typedef</a></td><td></td></tr>
+<tr><td>6.18</td><td>Hierarchical type references are illegal</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/illegal_hier_type_reference/test_illegal_hier_type_reference.cpp">illegal_hier_type_reference</a></td><td></td></tr>
+<tr><td>6.18</td><td>Forward typedefs; interface-based typedef; typedef with unpacked dimensions</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.19</td><td>Anonymous enum, default base int</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19--enum_anon/test_6.19_enum_anon.cpp">6.19--enum_anon</a></td><td></td></tr>
+<tr><td>6.19</td><td>An x/z value on a 2-state or default base is an error; on a 4-state base it is legal</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19--enum_xx_inv/test_6.19_enum_xx_inv.cpp">6.19--enum_xx_inv</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19--enum_xx/test_6.19_enum_xx.cpp">6.19--enum_xx</a></td><td></td></tr>
+<tr><td>6.19</td><td>An unassigned name after an x/z-valued name is an error</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19--enum_xx_inv_order/test_6.19_enum_xx_inv_order.cpp">6.19--enum_xx_inv_order</a></td><td></td></tr>
+<tr><td>6.19</td><td>A sized literal must match the base width</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19--enum_value_inv/test_6.19_enum_value_inv.cpp">6.19--enum_value_inv</a></td><td></td></tr>
+<tr><td>6.19</td><td>Duplicate values, out-of-range values, increment past the maximum are errors</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>6.19</td><td>Allowed base types; packed dimension after the braces; implicit values 0, +1</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.19.1</td><td>typedef enum</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.1--enum_typedef/test_6.19.1_enum_typedef.cpp">6.19.1--enum_typedef</a></td><td></td></tr>
+<tr><td>6.19.2</td><td><code>name[N]</code> and <code>name[N:M]</code> generate named constants</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.2--enum_sequence/test_6.19.2_enum_sequence.cpp">6.19.2--enum_sequence</a> <span class="nonstd" title="asserts the collapsed model (TEST-24)">(non standard)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.2--enum_sequence_range/test_6.19.2_enum_sequence_range.cpp">6.19.2--enum_sequence_range</a> <span class="nonstd" title="asserts the collapsed model (TEST-24)">(non standard)</span></td><td></td></tr>
+<tr><td>6.19.3</td><td>Assigning an integer to an enum needs a cast</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.3--enum_type_checking_inv/test_6.19.3_enum_type_checking_inv.cpp">6.19.3--enum_type_checking_inv</a></td><td></td></tr>
+<tr><td>6.19.3</td><td>Assigning an enum constant of the same type is legal</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.3--enum_type_checking/test_6.19.3_enum_type_checking.cpp">6.19.3--enum_type_checking</a></td><td></td></tr>
+<tr><td>6.19.4</td><td>Enums in numeric expressions auto-cast; a cast back to the enum is legal</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.4--enum_numerical_expr/test_6.19.4_enum_numerical_expr.cpp">6.19.4--enum_numerical_expr</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.4--enum_numerical_expr_cast/test_6.19.4_enum_numerical_expr_cast.cpp">6.19.4--enum_numerical_expr_cast</a></td><td></td></tr>
+<tr><td>6.19.4</td><td>Assigning a non-enum expression to an enum without a cast is illegal</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.4--enum_numerical_expr_no_cast/test_6.19.4_enum_numerical_expr_no_cast.cpp">6.19.4--enum_numerical_expr_no_cast</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.4--enum_assign_contexts_err/test_6.19.4_enum_assign_contexts_err.cpp">6.19.4--enum_assign_contexts_err</a><br>(<code>+=</code><br>and, since run 1118, a value of another enum type in returns, initializers, parameter values, continuous assignments, port connections, branches, arguments, array elements and struct members)</td><td></td></tr>
+<tr><td>6.19.5.1</td><td>Enum methods first, last, next, prev, num, name bind to the built-ins (6.19.5.1 to 6.19.5.6)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.5.1--enum_first/test_6.19.5.1_enum_first.cpp">6.19.5.1--enum_first</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.5.2--enum_last/test_6.19.5.2_enum_last.cpp">6.19.5.2--enum_last</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.5.3--enum_next/test_6.19.5.3_enum_next.cpp">6.19.5.3--enum_next</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.5.5--enum_num/test_6.19.5.5_enum_num.cpp">6.19.5.5--enum_num</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.5.6--enum_name/test_6.19.5.6_enum_name.cpp">6.19.5.6--enum_name</a><br>(+1 more)<br>the fixtures violate 6.21 (TEST-26)</td><td></td></tr>
+<tr><td>6.19.5.7</td><td>Example of iterating with the methods</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.20</td><td>Per-instance parameter overrides (ordered, named, defparam)</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>6.20.1</td><td>A parameter may omit its value only in a parameter port list</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/localparam_no_value/test_localparam_no_value.cpp">localparam_no_value</a><br>(local parameters only)</td><td></td></tr>
+<tr><td>6.20.1</td><td>A parameter with no default value must be overridden in every instantiation (and every class specialization, 8.25)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/missing_parameter_override/test_missing_parameter_override.cpp">missing_parameter_override</a></td><td></td></tr>
+<tr><td>6.20.1</td><td>A body parameter is local when a parameter port list exists</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.20.2</td><td>Value parameters with literal, dependent, typed and aggregate defaults</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.2--parameter/test_6.20.2--parameter.cpp">6.20.2--parameter</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.2--parameter_dep/test_6.20.2--parameter_dep.cpp">6.20.2--parameter_dep</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.2--parameter_aggregate/test_6.20.2--parameter_aggregate.cpp">6.20.2--parameter_aggregate</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.2--parameter_port_list/test_6.20.2--parameter_port_list.cpp">6.20.2--parameter_port_list</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.4--localparam_int/test_6.20.4--localparam_int.cpp">6.20.4--localparam_int</a></td><td></td></tr>
+<tr><td>6.20.2</td><td>An untyped parameter takes the type and range of its final value</td><td>UNVERIFIED</td><td><code><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.2--parameter">6.20.2--parameter</a></code> asserts a range-less logic type (TEST-27)</td><td></td></tr>
+<tr><td>6.20.2</td><td>Hierarchical names are not allowed in a parameter value</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>6.20.3</td><td>Type parameter with a default</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.3--parameter_type/test_6.20.3--parameter_type.cpp">6.20.3--parameter_type</a></td><td></td></tr>
+<tr><td>6.20.3</td><td>Restricted type parameter <code>type enum T</code></td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>6.20.3</td><td>defparam on a type parameter is illegal</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.20.4</td><td>localparam declarations</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.4--localparam/test_6.20.4--localparam.cpp">6.20.4--localparam</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.4--localparam_int/test_6.20.4--localparam_int.cpp">6.20.4--localparam_int</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.4--localparam_logic/test_6.20.4--localparam_logic.cpp">6.20.4--localparam_logic</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.4--localparam_string/test_6.20.4--localparam_string.cpp">6.20.4--localparam_string</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.4--localparam_unsigned_int/test_6.20.4--localparam_unsigned_int.cpp">6.20.4--localparam_unsigned_int</a></td><td></td></tr>
+<tr><td>6.20.4</td><td>A localparam cannot be overridden</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.20.5</td><td>specparam declaration</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.5--specparam/test_6.20.5--specparam.cpp">6.20.5--specparam</a></td><td></td></tr>
+<tr><td>6.20.5</td><td>A specparam is not allowed in a parameter value</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.5--specparam_inv/test_6.20.5--specparam_inv.cpp">6.20.5--specparam_inv</a></td><td></td></tr>
+<tr><td>6.20.5</td><td>A specparam is not allowed in a declaration range</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>6.20.5</td><td>Specparam uses bind (later specparams, expressions, path delays)</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.5--specparam_inv/test_6.20.5--specparam_inv.cpp">6.20.5--specparam_inv</a> <span class="nonstd" title="asserts the reference stays unbound (TEST-29)">(non standard)</span></td><td></td></tr>
+<tr><td>6.20.6</td><td>const variables</td><td>Not tested</td><td><code><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.6--const">6.20.6--const</a></code> never asserts const (TEST-30)</td><td></td></tr>
+<tr><td>6.20.7</td><td><code>$</code> as a parameter value</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.2.1--parameter_unbounded/test_6.20.2.1--parameter_unbounded.cpp">6.20.2.1--parameter_unbounded</a></td><td></td></tr>
+<tr><td>6.20.7</td><td>A <code>$</code> parameter only where a literal <code>$</code> is allowed</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.20.2.1--parameter_unbounded/test_6.20.2.1--parameter_unbounded.cpp">6.20.2.1--parameter_unbounded</a> <span class="nonstd" title="treats a `$` parameter as a select bound as legal (TEST-31)">(non standard)</span></td><td></td></tr>
+<tr><td>6.20.7</td><td><code>$</code> in queues, value ranges, cycle-delay ranges; <code>$isunbounded</code></td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.21</td><td>An initialized variable in a static block needs explicit static/automatic</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/missing_lifetime_keyword/test_missing_lifetime_keyword.cpp">missing_lifetime_keyword</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.5.1--enum_first/test_6.19.5.1_enum_first.cpp">6.19.5.1--enum_first</a><br>(<code><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.19.5.1--enum_first">6.19.5.1--enum_first</a></code> incidentally)</td><td></td></tr>
+<tr><td>6.21</td><td>Automatic variables cannot be written with nonblocking assignments</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>6.21</td><td>Non-static class properties may take nonblocking assignments</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.21</td><td>Default lifetimes (loop variables, methods, arguments, compilation unit)</td><td>Not tested</td><td><code><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/missing_lifetime_keyword">missing_lifetime_keyword</a></code> checks <code>svar1</code> only</td><td></td></tr>
+<tr><td>6.22</td><td>Type compatibility levels: matching, equivalent, assignment and cast compatible, incompatible; matching nettypes (6.22 to 6.22.6)</td><td>Not tested</td><td>only incidentally through 6.19.3</td><td></td></tr>
+<tr><td>6.23</td><td><code>type(expr)</code> in a declaration</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.23--type_op/test_6.23--type_op.cpp">6.23--type_op</a></td><td></td></tr>
+<tr><td>6.23</td><td>A type reference in a declaration needs var or a net type keyword</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/missing_var_keyword/test_missing_var_keyword.cpp">missing_var_keyword</a></td><td></td></tr>
+<tr><td>6.23</td><td>Type comparisons <code>==</code>, <code>!=</code>, <code>===</code>, <code>!==</code>, case</td><td>Not tested</td><td><code><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.23--type_op_compare">6.23--type_op_compare</a></code> compiles them but never asserts them</td><td></td></tr>
+<tr><td>6.23</td><td><code>type(expr)</code> as a cast type</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>6.23</td><td>The operand is not evaluated; no hierarchical references</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.24</td><td>Overview</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>6.24.1</td><td>Type cast <code>int'(expr)</code></td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.24.1--cast_op/test_6.24.1_cast_op.cpp">6.24.1--cast_op</a></td><td></td></tr>
+<tr><td>6.24.1</td><td>Error for a zero or negative size cast</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>6.24.1</td><td>Size, signed, unsigned and const casts</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.24.2</td><td><code>$cast</code> as a task and as a function</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.24.2--cast_task/test_6.24.2_cast_task.cpp">6.24.2--cast_task</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.24.2--cast_fn/test_6.24.2_cast_fn.cpp">6.24.2--cast_fn</a></td><td></td></tr>
+<tr><td>6.24.3</td><td>Packed-to-integral cast</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-6/6.24.3--bitstream_cast/test_6.24.3_bitstream_cast.cpp">6.24.3--bitstream_cast</a></td><td></td></tr>
+<tr><td>6.24.3</td><td>Compile-time error for fixed-size types of different sizes when either is unpacked</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>6.24.3</td><td>Dynamic-type casts; illegal destinations (associative array, class)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.25</td><td>Parameterized data types through class typedefs</td><td>Not tested</td><td></td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>112 requirements</td><td>51 Supported<br>6 Partially supported<br>10 Not supported<br>37 Not tested<br>5 Not applicable<br>3 UNVERIFIED</td><td>67 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

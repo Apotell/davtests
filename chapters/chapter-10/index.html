@@ -1,0 +1,1737 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-9/">
+      
+      
+        <link rel="next" href="../chapter-11/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>10. Assignment statements - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-10-assignment-statements" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              10. Assignment statements
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-10-assignment-statements">Chapter 10: Assignment statements<a class="headerlink" href="#chapter-10-assignment-statements" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>78 requirements</td><td>17 Supported<br>1 Partially supported<br>12 Not supported<br>46 Not tested<br>1 Not applicable<br>1 UNVERIFIED</td><td>23 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>10.1</td><td>General: introduction to the clause</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>10.2</td><td>Table 10-1 and 10.4: the left-hand side of a procedural assignment is a variable form ("The left-hand side shall be a variable that receives the assignment"); a net such as wire w is not</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.3--proc-assignment--bad/test_10.3_proc-assignment--bad.cpp">10.3--proc-assignment--bad</a></td><td></td></tr>
+<tr><td>10.2</td><td>A delay in an assignment statement can carry a time unit: #1ns r = a;, r = #1ns a;, assign #2.5ns sum = a + b;</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3</td><td>"Continuous assignments shall drive values onto nets or variables, both vector (packed) and scalar"; Table 10-1 also allows constant bit-selects and part-selects</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.3.2--cont-assignment/test_10.3.2_cont-assignment.cpp">10.3.2--cont-assignment</a> (net w)<br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.3.1--one-net/test_10.3.1_one-net.cpp">10.3.1--one-net</a> (output net b)<br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/strength_lost_on_variable/test_strength_lost_on_variable.cpp">strength_lost_on_variable</a> (variables v and u, the select vb[0] of a vector variable)</td><td></td></tr>
+<tr><td>10.3</td><td>"This assignment shall occur whenever the value of the right-hand side changes."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3</td><td>"A charge strength shall only be used with the trireg keyword." (footnote 16 to Syntax 10-1)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3</td><td>"When the vectored or scalared keyword is used, there shall be at least one packed dimension."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.1</td><td>A net declaration assignment places a continuous assignment on a net in the statement that declares it: wire w = a &amp; b;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.3.1--net-decl-assignment/test_10.3.1_net-decl-assignment.cpp">10.3.1--net-decl-assignment</a></td><td></td></tr>
+<tr><td>10.3.1</td><td>"Because a net can be declared only once, only one net declaration assignment can be made for a particular net."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.1</td><td>"An interconnect net (see 6.6.8) shall not have a net declaration assignment."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.2</td><td>"The continuous assignment statement shall place a continuous assignment on a net or variable data type."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.3.2--cont-assignment/test_10.3.2_cont-assignment.cpp">10.3.2--cont-assignment</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.3.1--one-net/test_10.3.1_one-net.cpp">10.3.1--one-net</a></td><td></td></tr>
+<tr><td>10.3.2</td><td>"The net may be explicitly declared or may inherit an implicit declaration in accordance with the implicit declaration rules defined in 6.10."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.2</td><td>"Variables shall be explicitly declared prior to the continuous assignment statement."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.3.2</td><td>"Nets can be driven by multiple continuous assignments or by a mixture of primitive outputs, module outputs, and continuous assignments." (10.3.1: "one net can receive multiple assignments of the continuous assignment form")</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.3.2</td><td>"Variables can only be driven by one continuous assignment or by one primitive output or module output."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.2</td><td>"It shall be an error for a variable driven by a continuous assignment or output to have ... any procedural assignment."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.2</td><td>"It shall be an error for a variable driven by a continuous assignment or output to have an initializer in the declaration"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.3.2</td><td>"whenever an operand in the right-hand expression changes value, the whole right-hand side shall be evaluated", and a new value is assigned when it differs</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.2</td><td>"A continuous assignment to an atomic net shall not drive part of the net": no indexing or select into the data type of a user-defined nettype</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.3</td><td>A continuous assignment statement can carry a delay: assign #10 w = a &amp; b;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.3.3--cont-assignment-delay/test_10.3.3_cont-assignment-delay.cpp">10.3.3--cont-assignment-delay</a></td><td></td></tr>
+<tr><td>10.3.3</td><td>A net delay in a net declaration, wire #10 w;, belongs to the net, not to a later continuous assignment to that net</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.3.3--cont-assignment-net-delay/test_10.3.3_cont-assignment-net-delay.cpp">10.3.3--cont-assignment-net-delay</a></td><td></td></tr>
+<tr><td>10.3.3</td><td>"Specifying the delay in a continuous assignment that is part of the net declaration shall be treated differently from specifying a net delay" (wire #10 w = a;)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.3</td><td>Rise, fall and turn-off delay selection; a net delay "shall not be added to the delay of other drivers on the net"; per-bit delays of vector nets</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.3</td><td>"If the left-hand side references a net of a user-defined nettype or an array of such nets, then only a single delay may be applied."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.4</td><td>Drive strength "applies only to assignments to scalar nets, except for nets of types supply0 and supply1"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/strength_lost_on_variable/test_strength_lost_on_variable.cpp">strength_lost_on_variable</a></td><td></td></tr>
+<tr><td>10.3.4</td><td>A drive strength can be given in a net declaration (wire (strong1, pull0) mynet = enable;) or in a stand-alone continuous assignment</td><td>Not tested</td><td>No dedicated program<br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/strength_lost_on_variable">strength_lost_on_variable</a> uses the stand-alone form</td><td></td></tr>
+<tr><td>10.3.4</td><td>"The strength specification, if provided, shall immediately follow the keyword (either the keyword for the net type or assign) and precede any delay specified."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.4</td><td>One strength value for 1 and one for 0; "The order of the two strength specifications shall be arbitrary."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.4</td><td>"The strength specifications (highz1, highz0) and (highz0, highz1) shall be treated as illegal constructs": the (highz0, highz1) form</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.4</td><td>"The strength specifications (highz1, highz0) and (highz0, highz1) shall be treated as illegal constructs": the (highz1, highz0) form</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.4</td><td>"If drive strength is not specified, it shall default to (strong1, strong0)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.3.4</td><td>"Whenever the continuous assignment drives the net, the strength of the value shall be simulated as specified."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.4.1</td><td>Syntax 10-2: a blocking assignment, with or without an intra-assignment delay (a = 1;, w = #10 a &amp; b;)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.4.1--blocking-assignment/test_10.4.1_blocking-assignment.cpp">10.4.1--blocking-assignment</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.3--proc-assignment--bad/test_10.3_proc-assignment--bad.cpp">10.3--proc-assignment--bad</a></td><td></td></tr>
+<tr><td>10.4.1</td><td>A blocking assignment "shall be executed before the execution of the statements that follow it in a sequential block" and "shall not prevent the execution of statements that follow it in a parallel block"; when the left-hand side is evaluated</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.4.1--blocking-assignment/test_10.4.1_blocking-assignment.cpp">10.4.1--blocking-assignment</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.4.1--blocking-assignment/test_10.4.1_blocking-assignment.cpp#L201">RuntimeBlockingAssignmentValuesRequireSimulation</a>, skipped)</td><td></td></tr>
+<tr><td>10.4.2</td><td>&lt;= in a statement is a nonblocking assignment; "when &lt;= is used in an expression, it shall be interpreted as a relational operator"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.4.2--non-blocking-assignment/test_10.4.2_non-blocking-assignment.cpp">10.4.2--non-blocking-assignment</a> (statement form only)</td><td></td></tr>
+<tr><td>10.4.2</td><td>"It shall be illegal to make nonblocking assignments to automatic variables"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.4.2</td><td>"It shall be illegal to make nonblocking assignments ... to elements of dynamically sized array variables."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.4.2</td><td>Two-step evaluation, scheduling and the preserved order of nonblocking updates to one variable</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.5</td><td>"An assignment as part of the declaration of a variable is a variable initialization, not a continuous assignment."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.4.1--blocking-assignment/test_10.4.1_blocking-assignment.cpp">10.4.1--blocking-assignment</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.4.1--blocking-assignment">10.4.1--blocking-assignment</a> (logic a = 3<br>, logic b = 2<br>)</td><td></td></tr>
+<tr><td>10.5</td><td>"Setting the initial value of a static variable as part of the variable declaration (including static class members) shall occur before any initial or always procedures are started."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.6</td><td>The right-hand side of assign or force "shall be reevaluated while the assign or force is in effect"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.6.1</td><td>Syntax 10-4: assign variable_assignment and deassign variable_lvalue</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.6.1--assign-deassign/test_10.6.1_assign-deassign.cpp">10.6.1--assign-deassign</a></td><td></td></tr>
+<tr><td>10.6.1</td><td>"The left-hand side of the assignment in the assign statement shall be a singular variable reference or a concatenation of variables. It shall not be a bit-select or a part-select of a variable."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.6.1</td><td>assign overrides procedural assignments until deassign; the value then holds; a second assign deassigns first</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.6.1--assign-deassign/test_10.6.1_assign-deassign.cpp">10.6.1--assign-deassign</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.6.1--assign-deassign/test_10.6.1_assign-deassign.cpp#L301">RuntimeAssignDeassignOverrideRequiresSimulation</a>, skipped)</td><td></td></tr>
+<tr><td>10.6.2</td><td>Syntax 10-4: force and release on a variable</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.6.2--force-release/test_10.6.2_force-release.cpp">10.6.2--force-release</a></td><td></td></tr>
+<tr><td>10.6.2</td><td>The left-hand side "can be a reference to a singular variable, a net, a constant bit-select of a vector net, a constant part-select of a vector net, or a concatenation of these. It shall not be a bit-select or a part-select of a variable"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.6.2</td><td>The left-hand side shall not be a bit-select or a part-select "of a net with a user-defined nettype"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.6.2</td><td>"A force or release statement shall not be applied to a variable that is being assigned by a mixture of continuous and procedural assignments."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.6.2</td><td>force overrides every other assignment or driver until release; what a released variable or net then holds</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.6.2--force-release/test_10.6.2_force-release.cpp">10.6.2--force-release</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/10.6.2--force-release/test_10.6.2_force-release.cpp#L291">RuntimeForceReleaseOverrideRequiresSimulation</a>, skipped)</td><td></td></tr>
+<tr><td>10.7</td><td>"the MSBs of the right-hand expression shall be discarded to match the size of the left-hand side"; a narrower right-hand side is padded or sign-extended</td><td>Not tested</td><td>none (<a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/assignment_truncation">assignment_truncation</a> checks warnings, not values)</td><td></td></tr>
+<tr><td>10.7</td><td>"Implementations may, but are not required to, warn or report any errors related to assignment size mismatch or truncation."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/assignment_truncation/test_assignment_truncation.cpp">assignment_truncation</a></td><td></td></tr>
+<tr><td>10.8</td><td>"No other contexts shall be considered assignment-like contexts."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.9</td><td>An assignment pattern on the left-hand side of an assignment-like context requires positional notation, and each member has the same number of bits as its target</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.9</td><td>"In a constant_assignment_pattern_expression, all member expressions shall be constant expressions."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.9</td><td>A typed assignment pattern expression "shall yield the value that a variable of the data type would hold"; a self-determined right-hand side shall be assignment compatible and the same number of bits</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.9</td><td>"An assignment pattern expression shall not be used in a port expression in a module, interface, or program declaration."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.9.1</td><td>"The expressions shall match element for element, and the braces shall match the array dimensions."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.9.1</td><td>"Each replication shall represent an entire single dimension."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.9.1</td><td>"It shall be an error to specify the same index more than once in a single array pattern expression."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/duplicate_pattern_index/test_duplicate_pattern_index.cpp">duplicate_pattern_index</a></td><td></td></tr>
+<tr><td>10.9.1</td><td>A default: or type: value "shall be castable" to the element or subarray type; when several types match, "the last value shall be used"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.9.1</td><td>"Every element shall be covered by one of these rules."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.9.2</td><td>A structure pattern lists member expressions "in declaration order"; "Every member shall be covered by one of these rules."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.9.2</td><td>"The named member shall be at the top level of the structure; a member with the same name in some level of substructure shall not be set."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.9.2</td><td>"The value shall be castable to the member type and is evaluated in the context of an assignment to the named member; otherwise, an error is generated."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.10</td><td>"An unpacked array concatenation may appear as the source expression in an assignment-like context and shall not appear in any other context."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.10</td><td>"A target of any other type (including associative array) shall be illegal."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.10</td><td>"An item of any other type, or an item that has no self-determined type, shall be illegal"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.10</td><td>"It shall be an error if the size of the resulting array differs from the number of elements in a fixed-size target."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.10</td><td>For a bounded queue, "elements beyond the upper bound of the target shall be ignored and a warning shall be issued"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.10.1</td><td>"every element item in an array assignment pattern shall be of the same type as the element type of the target array"; no replication in an unpacked array concatenation (the examples marked illegal)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.10.2</td><td>Braces in an assignment-like context with an unpacked array target "act as an unpacked array concatenation and shall conform to the rules given in 10.10"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>10.10.3</td><td>"it shall be illegal for an unpacked array concatenation to appear as an item in another unpacked array concatenation"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.11</td><td>"The nets connected with an alias statement shall be type compatible, that is, they have to be of the same net type."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/illegal_alias/test_illegal_alias.cpp">illegal_alias</a></td><td></td></tr>
+<tr><td>10.11</td><td>"Variables and hierarchical references cannot be used in alias statements."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/illegal_alias/test_illegal_alias.cpp">illegal_alias</a></td><td></td></tr>
+<tr><td>10.11</td><td>"each member shall be the same size"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>10.11</td><td>"it is not allowed to specify an alias from an individual signal to itself or to specify a given alias more than once"</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/illegal_alias/test_illegal_alias.cpp">illegal_alias</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/illegal_alias">illegal_alias</a> (alias c = c<br>)</td><td></td></tr>
+<tr><td>10.11</td><td>"Any violation of these rules shall be considered a fatal error."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-10/illegal_alias/test_illegal_alias.cpp">illegal_alias</a></td><td></td></tr>
+<tr><td>10.11</td><td>"Aliasing is performed at elaboration time and cannot be undone."</td><td>UNVERIFIED</td><td></td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>78 requirements</td><td>17 Supported<br>1 Partially supported<br>12 Not supported<br>46 Not tested<br>1 Not applicable<br>1 UNVERIFIED</td><td>23 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

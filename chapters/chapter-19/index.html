@@ -1,0 +1,1762 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-18/">
+      
+      
+        <link rel="next" href="../chapter-20/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>19. Functional coverage - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-19-functional-coverage" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              19. Functional coverage
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-19-functional-coverage">Chapter 19: Functional coverage<a class="headerlink" href="#chapter-19-functional-coverage" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>101 requirements</td><td>1 Supported<br>12 Partially supported<br>46 Not supported<br>39 Not tested<br>3 Not applicable</td><td>2 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>19.1</td><td>General: the list of what clause 19 describes</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>19.2</td><td>Overview: why functional coverage is used and how it differs from code coverage, for example "Broadly speaking, there are two types of coverage metrics: those that can be automatically extracted from the design code, such as code coverage, and those that are user-specified"</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>19.3</td><td>"A covergroup can be defined in a package, module, program, interface, checker, or class (see Syntax 19-1)."</td><td>Not tested</td><td>No dedicated program<br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-19/covergroup_output_argument">covergroup_output_argument</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-19/duplicate_covergroup">duplicate_covergroup</a> declare their covergroups in a module</td><td></td></tr>
+<tr><td>19.3</td><td>"The extends variation of covergroup declaration is allowed only for a covergroup defined within a class (see 19.4.1)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.3</td><td>"When the covergroup specifies a list of formal arguments, its instances shall provide to the new operator all the actual arguments that are not defaulted."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.3</td><td>"An output or inout shall be illegal as a formal argument."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-19/covergroup_output_argument/test_covergroup_output_argument.cpp">covergroup_output_argument</a> <span title="ReportsOutputCovergroupArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-19/covergroup_output_argument/test_covergroup_output_argument.cpp#L33">ReportsOutputCovergroupArgument</a>)</span></td><td></td></tr>
+<tr><td>19.3</td><td>"Since a covergroup cannot modify any argument to the new operator, a ref argument will be treated the same as a read-only const ref argument."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.3</td><td>"The formal arguments of a covergroup cannot be accessed using a hierarchical name (the formals cannot be accessed outside the covergroup declaration)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.3</td><td>"This coverage_event may be a clocking event, a block event expression, or a sample() method with customized arguments (see 19.8.1)."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.3</td><td>"A clocking event may refer to arguments of the covergroup."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.3</td><td>"The strobe option can be used to specify that coverage points are sampled in the Postponed region, thereby filtering multiple clocking events so that only one sample per time slot is taken." and "It shall have no effect on sampling due to a block event expression or procedural calls to the sample() method."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.3</td><td>"Block event expressions that specify the begin keyword followed by a hierarchical identifier denoting a named block, task, function, or class method shall be triggered immediately before the corresponding block, task, function, or method begins executing its first statement." The end form triggers after the last statement and "shall not be triggered if the block, task, function, or method is disabled."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.3</td><td>"A covergroup can contain one or more coverage points. A coverage point can cover a variable or an expression."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.4</td><td>"An embedded covergroup can define a coverage model for protected and local class properties without any changes to the class data encapsulation."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.4</td><td>"An embedded covergroup declaration declares an anonymous covergroup type and an instance variable of the anonymous type. The covergroup_identifier defines the name of the instance variable." and "An embedded coverage group may be instantiated in the new() method of the covergroup's parent class by assigning the result of the new() operator to the covergroup variable."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.4</td><td>"A class can have more than one covergroup."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.4</td><td>"The covergroup variable shall not be assigned outside the new() method of the parent class."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.4</td><td>"A derived covergroup (see 19.4.1) in a derived class may inherit a coverage model for local class properties from the base covergroup, but it shall not define a new coverage model for class properties that are local to the base class."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.4.1</td><td>"It shall be an error to use the extends declaration if the covergroup_identifier has not previously been defined in a base class of the enclosing class."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.4.1</td><td>"A derived covergroup in one class may act as the base covergroup for covergroup inheritance in another class. A derived covergroup may refer to any of the components in its base covergroup (see 19.3)." and "If the base covergroup has a coverage event specified, the derived covergroup shall use that coverage event."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"A data type for the coverpoint may be specified explicitly or implicitly in data_type_or_implicit." and "The data type shall be an integral or real type."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"If a data type is specified, then a cover_point_identifier shall also be specified."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"If a data type is specified, then the coverpoint expression shall be assignment compatible with the data type."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"Values for the coverpoint shall be of the specified data type and shall be determined as though the coverpoint expression were assigned to a variable of the specified data type." and "If no data type is specified, then the inferred data type for the coverpoint shall be the self-determined type of the coverpoint expression."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>A coverpoint label names a scope: the LRM example marks x: coverpoint y; after coverpoint x; with "// INVALID: coverpoint label "x" already exists" and b: cross y, x; after b: coverpoint y; with "// INVALID: coverpoint label "b" already exists"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"An identifier can only refer to a coverpoint in the following contexts:" the LRM example marks e.option.weight = 2; inside the covergroup as "INVALID use of "e", also syntax error"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"The expression shall be evaluated in a procedural context, and therefore it shall be legal for the expression to make access through a virtual interface (see 25.9)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"Only constant expressions (see 11.2.1), global and instance constants (for an embedded covergroup, see 19.4 and 8.19), or non-ref arguments to the covergroup are allowed to be used as variables in a covergroup_expression."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"Global and instance constants referenced from a covergroup_expression shall be members of the enclosing class."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"The initializers for such instance constants shall appear before the referring covergroup constructor call in the class constructor. These initializers shall not appear with the covergroup constructor call in the body of any looping statement (see 12.7) or fork-join_none, either before or after."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"Functions shall not contain output, inout, or ref arguments (const ref is allowed)."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"Functions shall be automatic (or preserve no state information) and have no side effects." "Functions shall not reference non-constant variables outside the local scope of the function." "System function calls are restricted to constant system function calls (see 11.2.1)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"A coverage point can sample the values that correspond to a particular scheduling region (see Clause 4) by specifying a clocking block signal."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"The expression within the iff construct specifies an optional condition that disables coverage for that coverpoint."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"Bins shall not be automatically created for coverpoints of real expressions; therefore, coverpoints of real expressions shall specify at least one explicit bins construct."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"The coverage calculation for a coverage point shall not take into account the coverage captured by default bins."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"A default bin cannot be explicitly ignored (see 19.5.5)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5</td><td>"The default sequence form can be used to catch all transitions (or sequences) that do not lie within any of the defined transition bins (see 19.5.2)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.1</td><td>"To create a separate bin for each value (an open array of bins), empty square brackets, [], shall follow the bin name." "It shall be legal to use the $ primary in a covergroup_value_range" and "Duplicate values are retained; thus the same value can be assigned to multiple bins."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.1</td><td>"A coverpoint bin may partition a range of real values into intervals" and the naming rule "For real open bin arrays declared as "binname[]", the bin names of intervals shall use "[" and "]" to denote inclusivity and ")" to denote exclusivity of the end points"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.1</td><td>"A default bin for real expressions shall not have an array of bins (i.e., the [] or [N] notation is not allowed)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.1</td><td>"The +/- and +%- tokens (see 11.4.13) may be specified to designate a tolerance around explicit single real values to designate an implicit range."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.1.1</td><td>"In the expression, the name item shall be used to represent the candidate value."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.1.1</td><td>"The name of the coverpoint itself may be used in place of the covergroup_range_list to denote all values of the coverpoint. Only the name of the coverpoint containing the bin being defined shall be allowed; no other coverpoint names shall be permitted."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.1.1</td><td>"with expressions are not allowed for bins of a real type."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.1.1</td><td>"If the distribution of values is desired before with_covergroup_expression application, the distribute_first covergroup option (see 19.7.1) can be used to achieve this ordering." and "The result of applying a with_covergroup_expression shall preserve multiple, equivalent bin items as well as bin order."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.1.2</td><td>"Any array whose element type is assignment compatible with the coverpoint type is permitted, with the exception that associative arrays are not permitted."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.2</td><td>Transition bins use "a subset of the sequence syntax described in 16.9": trans_list ::= ( trans_set ) { , ( trans_set ) }, trans_set ::= trans_range_list { =&gt; trans_range_list }, with the [*, [-&gt; and [= repetitions</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.2</td><td>"Transition bins of real values are not allowed."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.2</td><td>"Transitions that specify sequences of unbounded or undetermined varying length cannot be used with the multiple bins construct (the [] notation)." and "An attempt to specify multiple bins with such sequences shall result in an error."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.2</td><td>"A default sequence specification shall not accept multiple transition bins (i.e., the [] notation is not allowed)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.2</td><td>"Transition bin specifications of length 0 shall be illegal."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.2</td><td>Repetition semantics, for example "The transition following the goto repetition shall immediately follow the last occurrence of the repetition."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.3</td><td>"If a coverage point of an integral expression does not define any bins except ignored or illegal bins (see 19.5.5 and 19.5.6), SystemVerilog automatically creates state bins." "Automatically created bins only consider 2-state values; sampled values containing x or z are excluded."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.3</td><td>"Bins shall not be automatically created for a coverpoint of real expressions."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.4</td><td>"By default, an integral value or transition bin definition can specify 4-state values." and the wildcard forms, for which "A wildcard bin definition only considers 2-state values"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.4</td><td>"Wildcard specification of coverpoint bins of real types is not allowed."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.5</td><td>"A set of values or transitions associated with a coverage point can be explicitly excluded from coverage by specifying them as ignore_bins." and "The removal of ignored values shall occur after the distribution of values to the specified bins."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.5</td><td>"Ignored transition bins cannot specify a sequence of unbounded or undetermined varying length."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.6</td><td>"If an illegal value or transition occurs, a run-time error is issued." and "Illegal bins take precedence over any other bins"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.6</td><td>"Illegal transition bins cannot specify a sequence of unbounded or undetermined varying length."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.5.7</td><td>"An implementation shall issue a warning under the following conditions: 1) If the effective type of e is unsigned and b is signed with a negative value. 2) If assigning b to a variable of the effective type of e would yield a value that is not equal to b under normal comparison rules for ==. 3) If b yields a value with any x or z bits."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.5.7</td><td>"If a warning is issued for a bins element, the following rules shall apply:" the element is dropped, or a range is cut to the values the coverpoint type can hold</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.6</td><td>"Expressions cannot be used directly in a cross; a coverage point shall be explicitly defined first."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.6</td><td>"A cross shall not directly include a real variable but may include coverpoints of real expressions."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.6</td><td>"Cross coverage is allowed only between coverage points defined within the same coverage group." and "Attempts to cross items from different coverage groups shall result in a compiler error."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.6</td><td>"An identifier can only refer to a cross in the following contexts: -- In a hierarchical name where the prefix specifies the name of a covergroup variable."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.6</td><td>"Functions declared within the cross shall not be visible outside that scope."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.6</td><td>"No cross coverage bins shall be created for coverpoint bins that are specified as default, ignored, or illegal bins."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.6.1</td><td>"The binsof construct yields the bins of its expression, which can be either a coverage point (explicitly defined or implicitly defined for a single variable) or a coverage point bin." Selected bins can be combined with the logical operators</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.6.1</td><td>"User-defined cross bins and automatically generated bins may coexist in the same cross." "This may be controlled using the cross_retain_auto_bins option."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.6.1.1</td><td>Example of user-defined cross coverage and select expressions, with the bins it creates</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>19.6.1.2</td><td>"The with clause in a select_expression specifies that only those bin tuples in the subordinate select_expression for which sufficiently many value tuples satisfy the given with_covergroup_expression ... are selected." and "When used with a with clause, the cross bin can be completely described using a with_covergroup_expression."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.6.1.2</td><td>"Only the cross_identifier of the enclosing cross may be used; other cross_identifiers shall be disallowed."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.6.1.2</td><td>"The integer_covergroup_expression shall evaluate to a positive integer or $, representing the minimum number of satisfying value tuples required to select the candidate bin tuple."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.6.1.3</td><td>"The types are named CrossValType and CrossQueueType. The scope of the type names is the cross itself and the types are not accessible outside this scope." and "The cross types shall be considered as implicit typedefs in the body of the cross"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.6.1.4</td><td>"for cross bins the type of the queue shall be the cross's CrossQueueType, whose elements are of type CrossValType (see 19.6.1.3)." "In general, literal arrays are not required; any expression may be used as long as it evaluates to the cross's CrossQueueType."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.6.2</td><td>"A group of bins can be excluded from coverage by specifying a select expression using ignore_bins."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.6.3</td><td>"A group of bins can be marked as illegal by specifying a select expression using illegal_bins." and "Illegal cross products take precedence over any other cross products"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.7</td><td>"Specifying a value for the same option more than once within the same covergroup definition shall be an error."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.7</td><td>"The specified weight shall be a non-negative integral value." (Table 19-1, and Table 19-3 for type_option.weight)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.7</td><td>"Table 19-2 summarizes the syntactical level (covergroup, coverpoint, or cross) at which instance options can be specified." name, per_instance and get_inst_coverage are covergroup-only, auto_bin_max and detect_overlap are not allowed in a cross, cross_num_print_missing is not allowed in a coverpoint</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.7</td><td>"The per_instance and get_inst_coverage options can only be set in the covergroup definition. The auto_bin_max, detect_overlap, and cross_retain_auto_bins options can only be set in the covergroup or coverpoint definition. Other instance-specific options can be assigned procedurally after a covergroup has been instantiated."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.7</td><td>Instance options such as goal, at_least and auto_bin_max set how coverage is computed (Table 19-1)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.7.1</td><td>"Different instances of a covergroup cannot assign different values to type options. This is syntactically disallowed because these options can only be initialized via constant expressions (see 11.2.1)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.7.1</td><td>"Table 19-4 summarizes the syntactical level (covergroup, coverpoint, or cross) in which type options can be specified." strobe, merge_instances and distribute_first are covergroup-only; real_interval is not allowed in a cross</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.7.1</td><td>"The strobe and real_interval type options can only be set in the covergroup definition. Other type options can be assigned procedurally at any time during simulation."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.8</td><td>"The coverage methods in Table 19-5 are provided for the covergroup. These methods can be invoked procedurally at any time." sample(), get_coverage(), get_inst_coverage(), set_inst_name(), start() and stop(), most of them also on coverpoints and crosses</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>19.8</td><td>"the get_inst_coverage() method returns the coverage of the specific instance on which it is invoked; thus, it can only be invoked via the . operator."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.8</td><td>Table 19-5: sample() and set_inst_name() can be called on a covergroup only, not on a coverpoint or cross</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.8</td><td>"When the optional arguments are specified, the get_coverage() and get_inst_coverage() methods assign to the first argument the number of covered bins and to the second argument the number of coverage bins defined for the given coverage item."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.8.1</td><td>"The formal arguments of an overridden sample method shall be searched before the enclosing scope"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.8.1</td><td>"each such argument may only designate a coverpoint or conditional guard expression. It shall be an error to use a sample formal argument in any context other than a coverpoint or conditional guard expression."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.8.1</td><td>"Formal sample arguments shall not designate an output direction."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.8.1</td><td>"The formal arguments of an overridden sample method belong to the same lexical scope as the formal arguments to the covergroup (consumed by the covergroup new operator). Hence, it shall be an error for the same argument name to be specified in both argument lists."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.9</td><td>"$set_coverage_db_name(filename)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.10</td><td>"The option and type_option members of a covergroup, coverpoint, and cross are implicitly declared structures with the following composition:" a covergroup option has name, weight, goal, comment, at_least, auto_bin_max, cross_num_print_missing, cross_retain_auto_bins, detect_overlap, per_instance and get_inst_coverage; a coverpoint option has no cross_num_print_missing and a cross option no auto_bin_max</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>19.11</td><td>"There are two different ways in which type coverage can be computed, selected with type_option.merge_instances." and "The rules for computation of the coverage Ci of an item may indicate that the item is to be excluded from the coverage computation."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.11.1</td><td>"Coverage of a coverpoint item is computed differently depending on whether the bins of the coverage point are explicitly defined by the user (see 19.5.1, 19.5.2) or automatically created by the tool (see 19.5.3)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.11.2</td><td>"The coverage of a cross item is computed according to the following equation:" covered bins over the sum of the bins Bc and Bu</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>19.11.3</td><td>"Cumulative (or type) coverage is computed in two ways. When type_option.merge_instances is false, type coverage is computed as the weighted average of all instances."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>3.13<br><small>outside clause 19</small></td><td>"Within a name space, it shall be illegal to redeclare a name already declared by a prior declaration." (applied to two covergroups named cg in one module)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-19/duplicate_covergroup/test_duplicate_covergroup.cpp">duplicate_covergroup</a> <span title="ReportsMultiplyDefinedCovergroup">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-19/duplicate_covergroup/test_duplicate_covergroup.cpp#L35">ReportsMultiplyDefinedCovergroup</a>)</span></td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>101 requirements</td><td>1 Supported<br>12 Partially supported<br>46 Not supported<br>39 Not tested<br>3 Not applicable</td><td>2 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+<p>Rows marked "outside clause 19" are rules of other clauses that a chapter 19 test asserts; they are not counted in the totals.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

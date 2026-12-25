@@ -1,0 +1,1783 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-17/">
+      
+      
+        <link rel="next" href="../chapter-19/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>18. Constrained random value generation - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-18-constrained-random-value-generation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              18. Constrained random value generation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-18-constrained-random-value-generation">Chapter 18: Constrained random value generation<a class="headerlink" href="#chapter-18-constrained-random-value-generation" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>124 requirements</td><td>52 Supported<br>2 Partially supported<br>20 Not supported<br>45 Not tested<br>5 Not applicable</td><td>68 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>18.1</td><td>General: the list of what clause 18 describes</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>18.2</td><td>Overview: why constrained random testing is used, for example "By specifying constraints, one can easily create tests that can find hard-to-reach corner cases."</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>18.3</td><td>"A constraint may be any expression containing operands of integral or real types only."</td><td>Not tested</td><td>No program uses an operand of another type in a constraint</td><td></td></tr>
+<tr><td>18.3</td><td>"Constraints support only 2-state values. The 4-state values (x or z) or 4-state operators (e.g., ===, !== ) are illegal and shall result in an error."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.3</td><td>Solver rules: "If a solution exists, the constraint solver shall find it." and "The solver shall not assign a value to a random variable of enum type that lies outside its associated named constant set"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.4</td><td>"Real variables shall not be declared randc."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/randc_real/test_randc_real.cpp">randc_real</a> <span title="ReportsRandcReal">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/randc_real/test_randc_real.cpp#L33">ReportsRandcReal</a>)</span></td><td></td></tr>
+<tr><td>18.4</td><td>"In any one declaration, only one of protected or local is allowed, only one of rand or randc is allowed, and static and/or virtual can appear only once." (footnote 10 of the class_property syntax)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.4</td><td>"Object handles shall not be declared randc." "Unpacked structures shall not be declared randc." "Unpacked unions shall not be declared rand or randc." "Packed tagged unions shall not be declared rand or randc."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.4</td><td>"Members of packed untagged unions shall not have a rand or randc modifier." "Members of packed structures shall not have a rand or randc modifier."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.4</td><td>"Arrays can be declared rand or randc, in which case all of their member elements are treated as rand or randc." "Dynamic arrays, associative arrays and queues can be declared rand or randc."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.1--foreach-iterative-constraints_0/test_18.5.8.1--foreach-iterative-constraints_0.cpp">18.5.8.1--foreach-iterative-constraints_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.1--foreach-iterative-constraints_0">18.5.8.1--foreach-iterative-constraints_0</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.2--array-reduction-iterative-constraints_0">18.5.8.2--array-reduction-iterative-constraints_0</a>(BIsRandFixedSizeUnpackedIntArray)</td><td></td></tr>
+<tr><td>18.4</td><td>"An object handle can be declared rand, in which case all of that object's variables and constraints are solved concurrently with the variables and constraints of the object that contains the handle."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.9--global-constraints_0/test_18.5.9--global-constraints_0.cpp">18.5.9--global-constraints_0</a> <span title="AObjIsRandHandleOfClassA">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.9--global-constraints_0/test_18.5.9--global-constraints_0.cpp#L217">AObjIsRandHandleOfClassA</a>)</span></td><td></td></tr>
+<tr><td>18.4</td><td>Array sizing at run time: "the array shall be resized according to the size constraint, and then all the array elements shall be randomized."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.4.1</td><td>"Variables declared with the rand keyword are standard random variables."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.4.1--rand-modifier/test_18.4.1_rand-modifier.cpp">18.4.1--rand-modifier</a> <span title="PropertyBIsMarkedRand, PropertyBIsSignedIntTypespec">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.4.1--rand-modifier/test_18.4.1_rand-modifier.cpp#L77">PropertyBIsMarkedRand</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.4.1--rand-modifier/test_18.4.1_rand-modifier.cpp#L87">PropertyBIsSignedIntTypespec</a>)</span></td><td></td></tr>
+<tr><td>18.4.1</td><td>"If unconstrained, this variable shall be assigned any value in the range of 0 to 255 with equal probability."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.4.2</td><td>"Variables declared with the randc keyword are random-cyclic variables that cycle through all the values in a random permutation of their declared range."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.4.2--randc-modifier/test_18.4.2_randc-modifier.cpp">18.4.2--randc-modifier</a> <span title="PropertyBIsMarkedRandC">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.4.2--randc-modifier/test_18.4.2_randc-modifier.cpp#L78">PropertyBIsMarkedRandC</a>)</span></td><td></td></tr>
+<tr><td>18.4.2</td><td>Permutation rules: "The permutation sequence shall contain only 2-state values." "If a random variable is declared as static, the randc state of the variable shall also be static."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5</td><td>"Constraint blocks are class members, like tasks, functions, and variables."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5--constraint-blocks_0/test_18.5--constraint-blocks_0.cpp">18.5--constraint-blocks_0</a> <span title="ClassHasOneConstraint, CIsPlainEnabledConstraint, CIsBEquals0">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5--constraint-blocks_0/test_18.5--constraint-blocks_0.cpp#L160">ClassHasOneConstraint</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5--constraint-blocks_0/test_18.5--constraint-blocks_0.cpp#L169">CIsPlainEnabledConstraint</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5--constraint-blocks_0/test_18.5--constraint-blocks_0.cpp#L178">CIsBEquals0</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5--constraint-blocks_1/test_18.5--constraint-blocks_1.cpp">18.5--constraint-blocks_1</a> <span title="CIsBEquals5">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5--constraint-blocks_1/test_18.5--constraint-blocks_1.cpp#L347">CIsBEquals5</a>)</span></td><td></td></tr>
+<tr><td>18.5</td><td>"Constraint block names shall be unique within a class."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5</td><td>"Operators with side effects, such as ++ and --, are not allowed."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5</td><td>"Parentheses are allowed only when the constraint_primary is an array built-in method, such as size()." (footnote 12)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.1</td><td>"An external constraint block shall appear in the same scope as the corresponding class declaration and shall appear after the class declaration in that scope."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.1--explicit-external-constraint_0/test_18.5.1_explicit-external-constraint_0.cpp">18.5.1--explicit-external-constraint_0</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/external_constraint_in_package/test_external_constraint_in_package.cpp">external_constraint_in_package</a> <span title="BodyMergedIntoPrototype">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/external_constraint_in_package/test_external_constraint_in_package.cpp#L47">BodyMergedIntoPrototype</a>)</span><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.1--explicit-external-constraint_0">18.5.1--explicit-external-constraint_0</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.1--implicit-external-constraint_0">18.5.1--implicit-external-constraint_0</a> (OutOfClassConstraintIsRegisteredAtDesignLevelWithPrefixToClassA)</td><td></td></tr>
+<tr><td>18.5.1</td><td>"If the explicit form of constraint prototype is used, it shall be an error if no corresponding external constraint block is provided."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.1--explicit-external-constraint_1/test_18.5.1_explicit-external-constraint_1.cpp">18.5.1--explicit-external-constraint_1</a> <span title="MissingExternalBlockReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.1--explicit-external-constraint_1/test_18.5.1_explicit-external-constraint_1.cpp#L76">MissingExternalBlockReported</a>)</span></td><td></td></tr>
+<tr><td>18.5.1</td><td>"If the implicit form of prototype is used and there is no corresponding external constraint block, the constraint shall be treated as an empty constraint and a warning may be issued."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.1--implicit-external-constraint_1/test_18.5.1_implicit-external-constraint_1.cpp">18.5.1--implicit-external-constraint_1</a> <span title="MissingExternalBlockReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.1--implicit-external-constraint_1/test_18.5.1_implicit-external-constraint_1.cpp#L77">MissingExternalBlockReported</a>)</span></td><td></td></tr>
+<tr><td>18.5.1</td><td>"For either form, it shall be an error if more than one external constraint block is provided for any given prototype"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.1</td><td>"it shall be an error if a constraint block of the same name as a prototype appears in the same class declaration."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.2</td><td>"A derived class shall inherit all constraints from its superclass." "Any constraint in a derived class that does not have the same name as a constraint in the superclass shall be an additional constraint."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--constraint-inheritance_0/test_18.5.2--constraint-inheritance_0.cpp">18.5.2--constraint-inheritance_0</a> <span title="DerivedClassExtendsBase, DerivedConstraintUsesInheritedMember, BaseShouldListDerivedClassButDoesNot">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--constraint-inheritance_0/test_18.5.2--constraint-inheritance_0.cpp#L169">DerivedClassExtendsBase</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--constraint-inheritance_0/test_18.5.2--constraint-inheritance_0.cpp#L207">DerivedConstraintUsesInheritedMember</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--constraint-inheritance_0/test_18.5.2--constraint-inheritance_0.cpp#L180">BaseShouldListDerivedClassButDoesNot</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--constraint-inheritance_1/test_18.5.2--constraint-inheritance_1.cpp">18.5.2--constraint-inheritance_1</a></td><td></td></tr>
+<tr><td>18.5.2</td><td>"Any constraint in a derived class having the same name as a constraint in its superclass shall replace the inherited constraint of that name."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.2</td><td>"An abstract class (i.e., a class declared using the syntax virtual class, as described in 8.21) may contain pure constraints."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--pure-constraint_0/test_18.5.2--pure-constraint_0.cpp">18.5.2--pure-constraint_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--pure-constraint_0">18.5.2--pure-constraint_0</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--pure-constraint_2">18.5.2--pure-constraint_2</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--pure-constraint_3">18.5.2--pure-constraint_3</a> (AbstractBaseHoldsPureConstraint, AbstractDerivedClassMayLeavePureUnimplemented)</td><td></td></tr>
+<tr><td>18.5.2</td><td>"It shall be an error if a non-abstract class does not have an implementation of every pure constraint that it inherits."</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--pure-constraint_2/test_18.5.2--pure-constraint_2.cpp">18.5.2--pure-constraint_2</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--pure-constraint_2/test_18.5.2--pure-constraint_2.cpp#L114">MissingPureConstraintImplementationIsError</a>, skipped)</td><td></td></tr>
+<tr><td>18.5.2</td><td>"It shall be an error to declare a pure constraint in a non-abstract class."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.2</td><td>"It shall be an error if a class containing a pure constraint also has a constraint block, constraint prototype or external constraint block of the same name."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.2</td><td>A constraint of the same name as an inherited pure constraint "shall override the pure constraint, and shall be a non-pure constraint for the class and any class derived from it."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--pure-constraint_0/test_18.5.2--pure-constraint_0.cpp">18.5.2--pure-constraint_0</a> <span title="DerivedConstraintOverridesPureAndIsNotPure">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.2--pure-constraint_0/test_18.5.2--pure-constraint_0.cpp#L147">DerivedConstraintOverridesPureAndIsNotPure</a>)</span></td><td></td></tr>
+<tr><td>18.5.2</td><td>"The initial specifier, preceded by a colon, when applied to constraints, specifies that the constraint shall not be an override." "The extends specifier specifies that the constraint shall be an override." "The final specifier, when applied to constraints, specifies that no further replacements of the constraint shall be allowed."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.2</td><td>The errors for these specifiers: initial on an override, extends with nothing to override, both specifiers, replacing a final constraint, and a specifier on only one of a prototype and its external block ("It shall be an error if one but not the other uses the specifier.")</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.3</td><td>"Optionally, each term in the list can have a weight, which is specified using the := or :/ operator."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.4--distribution_0/test_18.5.4--distribution_0.cpp">18.5.4--distribution_0</a> <span title="DistItemsValuesWeightsAndKind">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.4--distribution_0/test_18.5.4--distribution_0.cpp#L157">DistItemsValuesWeightsAndKind</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.4--distribution_1/test_18.5.4--distribution_1.cpp">18.5.4--distribution_1</a> <span title="ZeroWeightItemIsKept">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.4--distribution_1/test_18.5.4--distribution_1.cpp#L236">ZeroWeightItemIsKept</a>)</span></td><td></td></tr>
+<tr><td>18.5.3</td><td>Set membership, introduced with the distribution: "In addition to the set membership operator (inside, see 11.4.13)", a constraint can hold an inside test</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.3--set-membership_0/test_18.5.3--set-membership_0.cpp">18.5.3--set-membership_0</a> <span title="ConstraintHoldsSingleInsideOperation, InsideOperandsAreBThenSetInOrder">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.3--set-membership_0/test_18.5.3--set-membership_0.cpp#L125">ConstraintHoldsSingleInsideOperation</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.3--set-membership_0/test_18.5.3--set-membership_0.cpp#L143">InsideOperandsAreBThenSetInOrder</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.3--set-membership_1/test_18.5.3--set-membership_1.cpp">18.5.3--set-membership_1</a></td><td></td></tr>
+<tr><td>18.5.3</td><td>"However, a range of real values shall use the :/ operator and shall specify a weight."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.3</td><td>"The default specification shall always use the :/ operator." "It shall be an error if the :/ operator is omitted or if the := operator is used." "There shall be at most one default specification in a distribution."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.3</td><td>"A dist operation shall not be applied to randc variables."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.4--distribution_2/test_18.5.4--distribution_2.cpp">18.5.4--distribution_2</a> <span title="DistOnRandcVariableIsError">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.4--distribution_2/test_18.5.4--distribution_2.cpp#L126">DistOnRandcVariableIsError</a>)</span></td><td></td></tr>
+<tr><td>18.5.3</td><td>"A dist expression requires that the expression contain at least one rand variable."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.3</td><td>"Absent any other constraints, the probability that the left-hand expression matches any item in the list shall be proportional to the item's weight."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.4</td><td>"A group of variables can be constrained using the unique constraint so that no two members of the group have the same value after randomization."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.5--uniqueness-constraints_0/test_18.5.5--uniqueness-constraints_0.cpp">18.5.5--uniqueness-constraints_0</a> <span title="UniqueGroupIsB1AndB2">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.5--uniqueness-constraints_0/test_18.5.5--uniqueness-constraints_0.cpp#L197">UniqueGroupIsB1AndB2</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.5--uniqueness-constraints_1/test_18.5.5--uniqueness-constraints_1.cpp">18.5.5--uniqueness-constraints_1</a></td><td></td></tr>
+<tr><td>18.5.4</td><td>"All members of the group of variables so specified (that is, the singular variables, and the leaf elements of the arrays and slices) shall be of equivalent type."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.4</td><td>"No randc variable shall appear in the group."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.4</td><td>"If the group of variables so specified contains fewer than two members, the constraint shall have no effect and shall not cause a constraint contradiction."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.5</td><td>"The implication operator ( -&gt; ) can be used to declare an expression that implies a constraint."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.6--implication_0/test_18.5.6--implication_0.cpp">18.5.6--implication_0</a> <span title="C2IsImplicationWithConditionAndBody">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.6--implication_0/test_18.5.6--implication_0.cpp#L156">C2IsImplicationWithConditionAndBody</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.6--implication_1/test_18.5.6--implication_1.cpp">18.5.6--implication_1</a></td><td></td></tr>
+<tr><td>18.5.6</td><td>"If the expression is true, all of the constraints in the first constraint or constraint set shall be satisfied; otherwise, all of the constraints in the optional else constraint or constraint set shall be satisfied."</td><td>Supported</td><td><code>18.5.7--if-else-constraints_*</code> (5 programs)<br>18.5.7--if-else-constraints_* (5 programs:C2IsIfWithoutElse, C2IsIfElse, BranchesShouldBeKeptButAreDropped)</td><td></td></tr>
+<tr><td>18.5.6</td><td>"This is resolved by always associating the else with the closest previous if that lacks an else."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.7--if-else-constraints_2/test_18.5.7--if-else-constraints_2.cpp">18.5.7--if-else-constraints_2</a> <span title="ElseIfIsNestedInOuterElse">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.7--if-else-constraints_2/test_18.5.7--if-else-constraints_2.cpp#L198">ElseIfIsNestedInOuterElse</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.7--if-else-constraints_3/test_18.5.7--if-else-constraints_3.cpp">18.5.7--if-else-constraints_3</a> <span title="OuterIfHasNoElse, InnerIfElseOwnsTheElse">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.7--if-else-constraints_3/test_18.5.7--if-else-constraints_3.cpp#L180">OuterIfHasNoElse</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.7--if-else-constraints_3/test_18.5.7--if-else-constraints_3.cpp#L195">InnerIfElseOwnsTheElse</a>)</span></td><td></td></tr>
+<tr><td>18.5.7</td><td>"Iterative constraints allow arrayed variables to be constrained using loop variables and indexing expressions" (introduction to 18.5.7.1 and 18.5.7.2)</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>18.5.7.1</td><td>The foreach constraint: "Each loop variable corresponds to one of the dimensions of the array."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.1--foreach-iterative-constraints_0/test_18.5.8.1--foreach-iterative-constraints_0.cpp">18.5.8.1--foreach-iterative-constraints_0</a> <span title="ConstraintHoldsSingleForeach, ForeachArrayAndLoopVariable, LoopVariableShouldBeKeptButIsNot, BodyShouldBeBiEq5ButIsDropped">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.1--foreach-iterative-constraints_0/test_18.5.8.1--foreach-iterative-constraints_0.cpp#L169">ConstraintHoldsSingleForeach</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.1--foreach-iterative-constraints_0/test_18.5.8.1--foreach-iterative-constraints_0.cpp#L183">ForeachArrayAndLoopVariable</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.1--foreach-iterative-constraints_0/test_18.5.8.1--foreach-iterative-constraints_0.cpp#L193">LoopVariableShouldBeKeptButIsNot</a>, &hellip;)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.1--foreach-iterative-constraints_1/test_18.5.8.1--foreach-iterative-constraints_1.cpp">18.5.8.1--foreach-iterative-constraints_1</a></td><td></td></tr>
+<tr><td>18.5.7.1</td><td>"The number of loop variables shall not exceed the number of dimensions of the array variable."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.7.1</td><td>"It shall be an error for any loop variable to have the same identifier as the array."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.7.1</td><td>Guards and sizes: predicates on loop variables "behave as guards against the creation of constraints", and "the size method shall be treated as a state variable within the foreach block of the corresponding array."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.7.2</td><td>"The array reduction methods can produce a single integral value from an unpacked array of integral values (see 7.12.3)."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.2--array-reduction-iterative-constraints_0/test_18.5.8.2--array-reduction-iterative-constraints_0.cpp">18.5.8.2--array-reduction-iterative-constraints_0</a> <span title="LhsIsSumCallWithoutArgsOrWith, SumReceiverIsB, SumResultTypeShouldBeIntButIsMissing">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.2--array-reduction-iterative-constraints_0/test_18.5.8.2--array-reduction-iterative-constraints_0.cpp#L179">LhsIsSumCallWithoutArgsOrWith</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.2--array-reduction-iterative-constraints_0/test_18.5.8.2--array-reduction-iterative-constraints_0.cpp#L189">SumReceiverIsB</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.2--array-reduction-iterative-constraints_0/test_18.5.8.2--array-reduction-iterative-constraints_0.cpp#L198">SumResultTypeShouldBeIntButIsMissing</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.8.2--array-reduction-iterative-constraints_1/test_18.5.8.2--array-reduction-iterative-constraints_1.cpp">18.5.8.2--array-reduction-iterative-constraints_1</a></td><td></td></tr>
+<tr><td>18.5.8</td><td>Global constraints: "The definition is recursive and includes all of the active random objects that can be reached from the starting object."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.9--global-constraints_0/test_18.5.9--global-constraints_0.cpp">18.5.9--global-constraints_0</a> <span title="LhsIsAObjDotV, RhsIsBV">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.9--global-constraints_0/test_18.5.9--global-constraints_0.cpp#L262">LhsIsAObjDotV</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.9--global-constraints_0/test_18.5.9--global-constraints_0.cpp#L271">RhsIsBV</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.9--global-constraints_1/test_18.5.9--global-constraints_1.cpp">18.5.9--global-constraints_1</a></td><td></td></tr>
+<tr><td>18.5.9</td><td>The solve before constraint orders variables; "a "solve...before..." constraint does not change the solution space"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.10--variable-ordering_0/test_18.5.10_variable-ordering_0.cpp">18.5.10--variable-ordering_0</a> <span title="C2IsSolveB1BeforeB2">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.10--variable-ordering_0/test_18.5.10_variable-ordering_0.cpp#L230">C2IsSolveB1BeforeB2</a>)</span></td><td></td></tr>
+<tr><td>18.5.9</td><td>"Only random variables are allowed, that is, they shall be rand." "randc variables are not allowed."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.10--variable-ordering_1/test_18.5.10_variable-ordering_1.cpp">18.5.10--variable-ordering_1</a> <span title="CompilerRejectsRandcVariableInSolveBefore, IllegalConstraintErrorOnSolveBeforeConstraintC2">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.10--variable-ordering_1/test_18.5.10_variable-ordering_1.cpp#L148">CompilerRejectsRandcVariableInSolveBefore</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.10--variable-ordering_1/test_18.5.10_variable-ordering_1.cpp#L156">IllegalConstraintErrorOnSolveBeforeConstraintC2</a>)</span></td><td></td></tr>
+<tr><td>18.5.9</td><td>"There shall be no circular dependencies in the ordering, such as "solve a before b" combined with "solve b before a.""</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.9</td><td>"The solver shall assure that the random values are selected to give a uniform value distribution over legal value combinations"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.10</td><td>"A constraint block can be defined as static by including the static keyword in its definition."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.11--static-constraint-blocks_0/test_18.5.11_static-constraint-blocks_0.cpp">18.5.11--static-constraint-blocks_0</a> <span title="C1IsStaticConstraint">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.11--static-constraint-blocks_0/test_18.5.11_static-constraint-blocks_0.cpp#L138">C1IsStaticConstraint</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.11--static-constraint-blocks_1/test_18.5.11_static-constraint-blocks_1.cpp">18.5.11--static-constraint-blocks_1</a></td><td></td></tr>
+<tr><td>18.5.10</td><td>"the static keyword shall be applied to both the constraint prototype and the external constraint block, or to neither. It shall be an error if one but not the other is qualified static."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.10</td><td>"It shall be illegal to use the dynamic_override_specifiers with static constraints." (footnote 11)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.5.10</td><td>"If a constraint block is declared as static, then calls to constraint_mode() shall affect all instances of the specified constraint in all objects."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.11</td><td>A function can be called in a constraint; its return values "shall be treated as state variables"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.12--functions-in-constraint_0/test_18.5.12_functions-in-constraint_0.cpp">18.5.12--functions-in-constraint_0</a> <span title="FunctionFIsAutomaticWithOneInputArgument, C2IsB2EqualsCallOfFOnB1">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.12--functions-in-constraint_0/test_18.5.12_functions-in-constraint_0.cpp#L166">FunctionFIsAutomaticWithOneInputArgument</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.12--functions-in-constraint_0/test_18.5.12_functions-in-constraint_0.cpp#L242">C2IsB2EqualsCallOfFOnB1</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.12--functions-in-constraint_1/test_18.5.12_functions-in-constraint_1.cpp">18.5.12--functions-in-constraint_1</a></td><td></td></tr>
+<tr><td>18.5.11</td><td>"Functions that appear in constraint expressions shall not contain output, inout, or ref arguments (const ref is allowed)."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>18.5.11</td><td>"Functions that appear in constraint expressions shall be automatic (or preserve no state information) and have no side effects." "Circular dependencies created by the implicit variable ordering shall result in an error."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.5.12</td><td>Constraint guards: "Both implication ( -&gt;) and if...else can be used as guards."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.13--constraint-guards_0/test_18.5.13_constraint-guards_0.cpp">18.5.13--constraint-guards_0</a> <span title="C1IsIfNextIsNullThenB1EqualsFive">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.13--constraint-guards_0/test_18.5.13_constraint-guards_0.cpp#L175">C1IsIfNextIsNullThenB1EqualsFive</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.13--constraint-guards_1/test_18.5.13_constraint-guards_1.cpp">18.5.13--constraint-guards_1</a></td><td></td></tr>
+<tr><td>18.5.13</td><td>Soft constraints: "the solver shall discard that soft constraint and find a solution that satisfies the remaining constraints."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.14--soft-constraints_0/test_18.5.14_soft-constraints_0.cpp">18.5.14--soft-constraints_0</a> <span title="CHasTwoSoftItemsInOrder">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.14--soft-constraints_0/test_18.5.14_soft-constraints_0.cpp#L156">CHasTwoSoftItemsInOrder</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.14--soft-constraints_1/test_18.5.14_soft-constraints_1.cpp">18.5.14--soft-constraints_1</a></td><td></td></tr>
+<tr><td>18.5.13.1</td><td>"Soft constraints can only be specified on random variables; they may not be specified for randc variables."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.14--soft-constraints_2/test_18.5.14_soft-constraints_2.cpp">18.5.14--soft-constraints_2</a> <span title="CompilerRejectsSoftConstraintOnRandcVariable, IllegalConstraintErrorOnConstraintC">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.14--soft-constraints_2/test_18.5.14_soft-constraints_2.cpp#L125">CompilerRejectsSoftConstraintOnRandcVariable</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.5.14--soft-constraints_2/test_18.5.14_soft-constraints_2.cpp#L133">IllegalConstraintErrorOnConstraintC</a>)</span></td><td></td></tr>
+<tr><td>18.5.13.1</td><td>Priorities: "Constraints in a derived class shall have higher priority than all constraints in its superclasses." and the other priority rules</td><td>Supported</td><td><code>18.5.14.1--soft-constraint-priorities_*</code> (5 programs)<br>18.5.14.1--soft-constraint-priorities_* (5 programs:A2C2IsSoftBEqualsTwentyOnInheritedB,A2C3IsExternWithOutOfBodySoftBGreaterThan100)</td><td></td></tr>
+<tr><td>18.5.13.2</td><td>"A disable soft constraint on a random variable (including array.size, see 18.4) specifies that all lower priority soft constraints that reference the given random variable shall be discarded."</td><td>Supported</td><td><code>18.5.14.2--discarding-soft-constraints_*</code> (5 programs)<br>18.5.14.2--discarding-soft-constraints_* (5 programs:C2IsDisableSoftB,C2IsDisableSoftBThenSoftBEqualsTwenty)</td><td></td></tr>
+<tr><td>18.6</td><td>Introduction to the randomization methods</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>18.6.1</td><td>"The randomize() method is a virtual function that generates random values for all the active random variables in the object, subject to the active constraints."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.1--randomize-method_0/test_18.6.1--randomize-method_0.cpp">18.6.1--randomize-method_0</a> <span title="SuccessIsInitializedWithObjRandomize, IfConditionIsSuccessEqualsOne">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.1--randomize-method_0/test_18.6.1--randomize-method_0.cpp#L978">SuccessIsInitializedWithObjRandomize</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.1--randomize-method_0/test_18.6.1--randomize-method_0.cpp#L995">IfConditionIsSuccessEqualsOne</a>)</span></td><td></td></tr>
+<tr><td>18.6.1</td><td>"The randomize() method returns 1 if it successfully sets all the random variables and objects to valid values; otherwise, it returns 0."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.6.2</td><td>"Users can override the pre_randomize() in any class" and "the post_randomize() in any class"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.2--pre-randomize-method_0/test_18.6.2--pre-randomize-method_0.cpp">18.6.2--pre-randomize-method_0</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.2--post-randomize_method_0/test_18.6.2--post-randomize_method_0.cpp">18.6.2--post-randomize_method_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.2--pre-randomize-method_0">18.6.2--pre-randomize-method_0</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.2--pre-randomize-method_1">18.6.2--pre-randomize-method_1</a> (PreRandomizeIsVoidFunctionWithNoFormals)<br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.2--post-randomize_method_0">18.6.2--post-randomize_method_0</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.2--post-randomize_method_1">18.6.2--post-randomize_method_1</a> (PostRandomizeIsVoidFunctionWithNoFormals)</td><td></td></tr>
+<tr><td>18.6.2</td><td>"If these methods are overridden, they shall call their associated base class methods; otherwise, their pre- and post-randomization processing steps shall be skipped."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.6.3</td><td>"The randomize() method is built-in and cannot be overridden."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.3--behavior-of-randomization-methods_4/test_18.6.3--behavior-of-randomization-methods_4.cpp">18.6.3--behavior-of-randomization-methods_4</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.3--behavior-of-randomization-methods_4">18.6.3--behavior-of-randomization-methods_4</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.3--behavior-of-randomization-methods_5">18.6.3--behavior-of-randomization-methods_5</a> (RandomizeOverrideIsReportedAsError)</td><td></td></tr>
+<tr><td>18.6.3</td><td>"Random variables declared as static are shared by all instances of the class in which they are declared."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.3--behavior-of-randomization-methods_0/test_18.6.3--behavior-of-randomization-methods_0.cpp">18.6.3--behavior-of-randomization-methods_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.3--behavior-of-randomization-methods_0">18.6.3--behavior-of-randomization-methods_0</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.6.3--behavior-of-randomization-methods_1">18.6.3--behavior-of-randomization-methods_1</a> (BIsStaticRandSignedInt)</td><td></td></tr>
+<tr><td>18.6.3</td><td>"If randomize() fails, post_randomize() is not called." "The built-in methods pre_randomize() and post_randomize() are functions and cannot block."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.7</td><td>"By using the randomize() with construct, users can declare inline constraints at the point where the randomize() method is called." Unqualified names resolve first in the object class, then in the calling scope</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7--in-line-constraints--randomize_0/test_18.7--in-line-constraints--randomize_0.cpp">18.7--in-line-constraints--randomize_0</a> <span title="XAndYInWithBindToClassAProperties">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7--in-line-constraints--randomize_0/test_18.7--in-line-constraints--randomize_0.cpp#L1014">XAndYInWithBindToClassAProperties</a>)</span><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7--in-line-constraints--randomize_1">18.7--in-line-constraints--randomize_1</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7--in-line-constraints--randomize_2">18.7--in-line-constraints--randomize_2</a> (BothXInWithBindToClassA1Property, YInWithBindsToClassA2Property, ZInWithBindsToFormalZ)</td><td></td></tr>
+<tr><td>18.7</td><td>"In a restricted constraint block, only variables whose name resolution begins with identifiers in the identifier_list shall resolve into the randomize() with object class"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7--in-line-constraints--randomize_3">18.7--in-line-constraints--randomize_3</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7--in-line-constraints--randomize_4">18.7--in-line-constraints--randomize_4</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7--in-line-constraints--randomize_5">18.7--in-line-constraints--randomize_5</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7--in-line-constraints--randomize_6">18.7--in-line-constraints--randomize_6</a> (BothXInWithBindToClassAProperty, YInWithBindsToFormalOfF)</td><td></td></tr>
+<tr><td>18.7.1</td><td>"When the parenthesized identifier_list is present and the local:: qualifier is used, the qualified name shall resolve starting in the scope containing the randomize() method call"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7.1--local-scope-resolution_0/test_18.7.1--local-scope-resolution_0.cpp">18.7.1--local-scope-resolution_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7.1--local-scope-resolution_0">18.7.1--local-scope-resolution_0</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.7.1--local-scope-resolution_1">18.7.1--local-scope-resolution_1</a> (BareXInWithBindsToClassAProperty, LocalXBindsToFormalOfF)</td><td></td></tr>
+<tr><td>18.7</td><td>"Names qualified by this or super shall bind to the class of the object handle used in the call to the randomize() with method." "Hence, it shall be an error if the qualified name fails to resolve within the randomize() with object class."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.7</td><td>"In a randomize_call that is not a method call of an object of class type (i.e., a scope randomize), the optional parenthesized identifier_list after the keyword with shall be illegal, and the use of null shall be illegal." (footnote 43)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.8</td><td>"function void object[.random_variable].rand_mode(bit on_off);" and "function int object.random_variable.rand_mode();"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.8--disabling-random-variables-with-rand_mode_0/test_18.8--disabling-random-variables-with-rand_mode_0.cpp">18.8--disabling-random-variables-with-rand_mode_0</a> <span class="nonstd" title=", 18.8--disabling-random-variables-with-rand_mode_1, 18.8--disabling-random-variables-with-rand_mode_2, 18.8--disabling-random-variables-with-rand_mode_3 (Ret1IsAssignedFromRandModeFunctionFormOnObjX, ObjXRandModePathIsObjThenXThenRandMode; the skipped RandModeStatementIsTaskFormOnObjX expects a MethodTaskCall, the IEEE 1800-2017 task form, TEST-5">(non standard)</span></td><td></td></tr>
+<tr><td>18.8</td><td>"A compiler error shall be issued if the specified variable does not exist within the class hierarchy or it exists but is not declared as rand or randc."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.8</td><td>"The rand_mode() method is built-in and cannot be overridden."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.8--disabling-random-variables-with-rand_mode_4/test_18.8--disabling-random-variables-with-rand_mode_4.cpp">18.8--disabling-random-variables-with-rand_mode_4</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.8--disabling-random-variables-with-rand_mode_4">18.8--disabling-random-variables-with-rand_mode_4</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.8--disabling-random-variables-with-rand_mode_5">18.8--disabling-random-variables-with-rand_mode_5</a> (RedefiningRandModeIsReportedOnItsDeclaration, RedefinitionDiagnosticIsAnError)</td><td></td></tr>
+<tr><td>18.8</td><td>"If a random variable is declared as static, the rand_mode state of the variable shall also be static."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.9</td><td>"function void object[.constraint_identifier].constraint_mode(bit on_off);" and "function int object.constraint_identifier.constraint_mode();"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.9--controlling-constraints-with-constraint_mode_0/test_18.9--controlling-constraints-with-constraint_mode_0.cpp">18.9--controlling-constraints-with-constraint_mode_0</a> <span title="ConstraintModeStatementIsTaskFormOnObjC1, Ret1IsAssignedFromConstraintModeFunctionFormOnObjC1">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.9--controlling-constraints-with-constraint_mode_0/test_18.9--controlling-constraints-with-constraint_mode_0.cpp#L1080">ConstraintModeStatementIsTaskFormOnObjC1</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.9--controlling-constraints-with-constraint_mode_0/test_18.9--controlling-constraints-with-constraint_mode_0.cpp#L1098">Ret1IsAssignedFromConstraintModeFunctionFormOnObjC1</a>)</span></td><td></td></tr>
+<tr><td>18.9</td><td>"A compiler error shall be issued if the specified constraint block does not exist within the class hierarchy."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.9</td><td>"The constraint_mode() method is built-in and cannot be overridden."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.9--controlling-constraints-with-constraint_mode_1/test_18.9--controlling-constraints-with-constraint_mode_1.cpp">18.9--controlling-constraints-with-constraint_mode_1</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.9--controlling-constraints-with-constraint_mode_1">18.9--controlling-constraints-with-constraint_mode_1</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.9--controlling-constraints-with-constraint_mode_2">18.9--controlling-constraints-with-constraint_mode_2</a> (RedefiningConstraintModeIsReportedOnItsDeclaration)</td><td></td></tr>
+<tr><td>18.10</td><td>"The weights in a dist constraint can be changed, affecting the probability that particular values in the set are chosen."</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.10--dynamic-constraint-modification_0/test_18.10_dynamic-constraint-modification_0.cpp">18.10--dynamic-constraint-modification_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.10--dynamic-constraint-modification_0">18.10--dynamic-constraint-modification_0</a> checks only the class constraint(InClassConstraintHasDistWithTwoWeightedItems)</td><td></td></tr>
+<tr><td>18.11</td><td>"The randomize() method can be used to temporarily control the set of random and state variables within a class instance or object."</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.11--in-line-random-variable-control_0/test_18.11_in-line-random-variable-control_0.cpp">18.11--in-line-random-variable-control_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.11--in-line-random-variable-control_0">18.11--in-line-random-variable-control_0</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.11--in-line-random-variable-control_1">18.11--in-line-random-variable-control_1</a> check only the class(RandPropertiesXYAndPlainPropertiesVWExist)</td><td></td></tr>
+<tr><td>18.11</td><td>"Arguments are limited to the names of properties of the calling object; expressions are not allowed."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.11</td><td>The mechanism "cannot change a nonrandom variable into a cyclical random variable (randc) and cannot change a cyclical random variable into a noncyclical random variable"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.11.1</td><td>randomize(null) as a checker: "it assigns no random values and only returns a status"</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.11.1--in-line-constraint-checker_0/test_18.11.1_in-line-constraint-checker_0.cpp">18.11.1--in-line-constraint-checker_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.11.1--in-line-constraint-checker_0">18.11.1--in-line-constraint-checker_0</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.11.1--in-line-constraint-checker_1">18.11.1--in-line-constraint-checker_1</a> check only the class(ClassAWithRandXAndPlainVExist)</td><td></td></tr>
+<tr><td>18.12</td><td>The scope randomize function std::randomize() randomizes variables of the current scope; "If the scope randomize function is called with no argument, it shall not change the value of any variable but instead it shall check its constraints."</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.12--randomization-of-scope-variables_0/test_18.12_randomization-of-scope-variables_0.cpp">18.12--randomization-of-scope-variables_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.12--randomization-of-scope-variables_0">18.12--randomization-of-scope-variables_0</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.12--randomization-of-scope-variables_1">18.12--randomization-of-scope-variables_1</a> check only the method declarations</td><td></td></tr>
+<tr><td>18.12.1</td><td>std::randomize() with adds constraints to scope variables</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.12.1--adding-constraints-to-scope-variables_0/test_18.12.1_adding-constraints-to-scope-variables_0.cpp">18.12.1--adding-constraints-to-scope-variables_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.12.1--adding-constraints-to-scope-variables_0">18.12.1--adding-constraints-to-scope-variables_0</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.12.1--adding-constraints-to-scope-variables_1">18.12.1--adding-constraints-to-scope-variables_1</a> check only the method declarations</td><td></td></tr>
+<tr><td>18.13</td><td>Introduction to the random number functions and methods</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>18.13.1</td><td>"The number shall be unsigned." (the value of $urandom)</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.1--urandom_0/test_18.13.1_urandom_0.cpp">18.13.1--urandom_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.1--urandom_0">18.13.1--urandom_0</a> to <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.1--urandom_3">18.13.1--urandom_3</a> check only the method and its local(LocalVariableXIsUnsignedInt)</td><td></td></tr>
+<tr><td>18.13.2</td><td>"The function shall return an unsigned integer in the range of maxval ... minval." "If minval is omitted, the function shall return a value in the range of maxval ... 0."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.2--urandom_range_0/test_18.13.2--urandom_range_0.cpp">18.13.2--urandom_range_0</a> <span title="AssignmentRhsIsUrandomRangeSystemFunctionCall, UrandomRangeArgumentsAreMaxvalThenMinval">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.2--urandom_range_0/test_18.13.2--urandom_range_0.cpp#L457">AssignmentRhsIsUrandomRangeSystemFunctionCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.2--urandom_range_0/test_18.13.2--urandom_range_0.cpp#L469">UrandomRangeArgumentsAreMaxvalThenMinval</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.2--urandom_range_3/test_18.13.2--urandom_range_3.cpp">18.13.2--urandom_range_3</a> <span title="UrandomRangeHasOneArgumentMaxval">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.2--urandom_range_3/test_18.13.2--urandom_range_3.cpp#L867">UrandomRangeHasOneArgumentMaxval</a>)</span></td><td></td></tr>
+<tr><td>18.13.3</td><td>The srandom() method of an object or process seeds its RNG</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.3--srandom_0/test_18.13.3--srandom_0.cpp">18.13.3--srandom_0</a> <span title="FirstSrandomSeedsObjWithSeed, SecondSrandomSeedsObjWithSeed">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.3--srandom_0/test_18.13.3--srandom_0.cpp#L1120">FirstSrandomSeedsObjWithSeed</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.3--srandom_0/test_18.13.3--srandom_0.cpp#L1132">SecondSrandomSeedsObjWithSeed</a>)</span></td><td></td></tr>
+<tr><td>18.13.4</td><td>The get_randstate() method returns the RNG state as a string</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.4--get_randstate_0/test_18.13.4--get_randstate_0.cpp">18.13.4--get_randstate_0</a> <span title="RandstateIsAssignedObjGetRandstate">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.4--get_randstate_0/test_18.13.4--get_randstate_0.cpp#L993">RandstateIsAssignedObjGetRandstate</a>)</span></td><td></td></tr>
+<tr><td>18.13.5</td><td>The set_randstate() method restores an RNG state</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.5--set_randstate_0/test_18.13.5_set_randstate_0.cpp">18.13.5--set_randstate_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.13.5--set_randstate_0">18.13.5--set_randstate_0</a> (RandstateMethodsBindToBuiltinMethods<br>RuntimeSecondRandomizeReproducesFirstValue skipped)</td><td></td></tr>
+<tr><td>18.14</td><td>Random stability: the RNG is local to threads and objects</td><td>Not tested</td><td><code>18.14--random-stability_*</code> (4 programs)<br>18.14--random-stability_* (4 programs:StateIsRestoredBetweenTheTwoDraws, TwoRandcasesWithFiveEqualWeightBranches)</td><td></td></tr>
+<tr><td>18.14.1</td><td>"An initialization RNG shall be used in the creation of static processes and static initializers" and "Object stability shall be preserved when object and thread creation and random number generation are done in the same order as before."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.14.2</td><td>Thread stability: each thread has its own RNG, seeded from its parent</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.14.2--thread-stability_0/test_18.14.2_thread-stability_0.cpp">18.14.2--thread-stability_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.14.2--thread-stability_0">18.14.2--thread-stability_0</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.14.2--thread-stability_1">18.14.2--thread-stability_1</a> (EachForkedThreadUsesItsOwnProcess<br>the value cases skipped)</td><td></td></tr>
+<tr><td>18.14.3</td><td>Object stability: "Each instance has a unique source of random values that can be seeded independently."</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.14.3--object-stability_0/test_18.14.3_object-stability_0.cpp">18.14.3--object-stability_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.14.3--object-stability_0">18.14.3--object-stability_0</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.14.3--object-stability_1">18.14.3--object-stability_1</a> (ClassA1SrandomBindsToBuiltinMethod<br>the value cases skipped)</td><td></td></tr>
+<tr><td>18.15</td><td>Manual seeding of randomize through srandom(), "either in a class method or external to the class definition"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.15--manually-seeding-randomize_0/test_18.15_manually-seeding-randomize_0.cpp">18.15--manually-seeding-randomize_0</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.15--manually-seeding-randomize_0">18.15--manually-seeding-randomize_0</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.15--manually-seeding-randomize_1">18.15--manually-seeding-randomize_1</a> (ClassASrandomBindsToBuiltinMethod, RunPhaseRandomizesReseedsAndRandomizesAgain)</td><td></td></tr>
+<tr><td>18.16</td><td>The randcase statement: "randcase_item expressions are non-negative integral values that constitute the branch weights."</td><td>Supported</td><td><code>18.16--random-weighted-case-randcase_*</code> (4 programs)<br>18.16--random-weighted-case-randcase_* (4 programs:RandcaseHasZeroAndOneWeightBranches, RandcaseHasExpressionWeightBranches)</td><td></td></tr>
+<tr><td>18.16</td><td>"If all randcase_items specify zero weights, then no branch is taken and a warning can be issued."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.17</td><td>"The randsequence statement creates an automatic scope. All production identifiers are local to the scope."</td><td>Supported</td><td><code>18.17--random-sequence-generation-randsequence_*</code> (4 programs)<br>18.17--random-sequence-generation-randsequence_* (4 programs:ProductionNamesAreLocalToTheRandsequence, FunctionFBodyIsRandsequenceThenReturn)</td><td></td></tr>
+<tr><td>18.17</td><td>A production item names a production of the randsequence</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.17.3--case-production-statements_0/test_18.17.3_case-production-statements_0.cpp">18.17.3--case-production-statements_0</a> <span title="CaseItemNamingAnUndefinedProductionIsReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.17.3--case-production-statements_0/test_18.17.3_case-production-statements_0.cpp#L252">CaseItemNamingAnUndefinedProductionIsReported</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.17.6--aborting-productions-break-and-return_2/test_18.17.6_aborting-productions-break-and-return_2.cpp">18.17.6--aborting-productions-break-and-return_2</a> <span title="UndefinedProductionSecondiIsReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.17.6--aborting-productions-break-and-return_2/test_18.17.6_aborting-productions-break-and-return_2.cpp#L180">UndefinedProductionSecondiIsReported</a>)</span></td><td></td></tr>
+<tr><td>18.17</td><td>"Hierarchical references to the variables declared within the code blocks are not allowed."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.17.1</td><td>Weights on alternative production lists: rs_rule ::= rs_production_list [ := rs_weight_specification [ rs_code_block ] ]; "If no weight is specified, a production shall use a weight of 1."</td><td>Partially supported</td><td><code>18.17.1--random-production-weights_*</code> (2 programs)<br>18.17.1--random-production-weights_* (2 programs) check only that line 19, which gives the alternatives first := 1 and second := 0, compiles(CompilerReportsNoErrors)</td><td></td></tr>
+<tr><td>18.17.1</td><td>"An rs_weight_specification shall evaluate to an integral non-negative value."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>18.17.2</td><td>"A production can be made conditionally by means of an if-else production statement."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.17.2--if-else-production-statements_2/test_18.17.2_if-else-production-statements_2.cpp">18.17.2--if-else-production-statements_2</a> <span title="FunctionFBodyIsRandsequenceThenReturn, UnresolvedIdentifierDiagnosticNamesSwitch">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.17.2--if-else-production-statements_2/test_18.17.2_if-else-production-statements_2.cpp#L215">FunctionFBodyIsRandsequenceThenReturn</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.17.2--if-else-production-statements_2/test_18.17.2_if-else-production-statements_2.cpp#L178">UnresolvedIdentifierDiagnosticNamesSwitch</a>)</span></td><td></td></tr>
+<tr><td>18.17.3</td><td>"A production can be selected from a set of alternatives using a case production statement."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.17.3--case-production-statements_0/test_18.17.3_case-production-statements_0.cpp">18.17.3--case-production-statements_0</a> <span title="CaseItemNamingAnUndefinedProductionIsReported">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-18/18.17.3--case-production-statements_0/test_18.17.3_case-production-statements_0.cpp#L252">CaseItemNamingAnUndefinedProductionIsReported</a>)</span></td><td></td></tr>
+<tr><td>18.17.3</td><td>"Multiple default statements in one case production statement shall be illegal."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.17.4</td><td>"The repeat expression shall evaluate to a non-negative integral value."</td><td>Not supported</td><td><code>18.17.4--repeat-production-statements_*</code> (2 programs)<br>18.17.4--repeat-production-statements_* (2 programs)check only the randsequence</td><td></td></tr>
+<tr><td>18.17.5</td><td>"The optional expression following the rand join keywords shall be a real number in the range of 0.0 to 1.0."</td><td>Not supported</td><td><code>18.17.5--interleaving-productions-rand-join_*</code> (4 programs)<br>18.17.5--interleaving-productions-rand-join_* (4 programs) check only therandsequence</td><td></td></tr>
+<tr><td>18.17.6</td><td>"Two procedural statements can be used to terminate a production prematurely: break and return."</td><td>Not tested</td><td><code>18.17.6--aborting-productions-break-and-return_*</code> (4 programs)<br>18.17.6--aborting-productions-break-and-return_* (4 programs) do not check the break or return statement</td><td></td></tr>
+<tr><td>18.17.7</td><td>"When the return statement is used with a production that returns a value, it shall specify an expression of the correct type, just like nonvoid functions."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>18.17.7</td><td>"Data can be passed down to a production about to be generated, and generated productions can return data to the nonterminals that triggered their generation."</td><td>Not tested</td><td><code>18.17.7--value-passing-between-productions_*</code> (2 programs)<br>18.17.7--value-passing-between-productions_* (2 programs) check only therandsequence</td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>124 requirements</td><td>52 Supported<br>2 Partially supported<br>20 Not supported<br>45 Not tested<br>5 Not applicable</td><td>68 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

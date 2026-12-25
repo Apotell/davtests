@@ -1,0 +1,1796 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-22/">
+      
+      
+        <link rel="next" href="../chapter-24/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>23. Modules and hierarchy - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-23-modules-and-hierarchy" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              23. Modules and hierarchy
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-23-modules-and-hierarchy">Chapter 23: Modules and hierarchy<a class="headerlink" href="#chapter-23-modules-and-hierarchy" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>135 requirements</td><td>66 Supported<br>2 Partially supported<br>18 Not supported<br>35 Not tested<br>4 Not applicable<br>10 UNVERIFIED</td><td>78 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>23.1</td><td>General: the introduction to modules and the hierarchy</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>23.2</td><td>"A module definition shall be enclosed between the keywords module and endmodule" and "The identifier following the keyword module shall be the name of the module being defined."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2--module-definition/test_23.2--module-definition.cpp">23.2--module-definition</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2--module-definition">23.2--module-definition</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/module_keyword_basic">module_keyword_basic</a></td><td></td></tr>
+<tr><td>23.2</td><td>"The keyword macromodule can be used interchangeably with the keyword module to define a module."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2--macromodule-definition/test_23.2--macromodule-definition.cpp">23.2--macromodule-definition</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2--macromodule-definition">23.2--macromodule-definition</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/macromodule_keyword_basic">macromodule_keyword_basic</a></td><td></td></tr>
+<tr><td>23.2</td><td>"An implementation may choose to treat module definitions beginning with the macromodule keyword differently."</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>23.2.1</td><td>Syntax 23-1: the ANSI style and the non-ANSI style module header</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_ansi_basic/test_header_ansi_basic.cpp">header_ansi_basic</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_ansi_basic">header_ansi_basic</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_non_ansi_basic">header_non_ansi_basic</a></td><td></td></tr>
+<tr><td>23.2.1</td><td>Syntax 23-1: the header carries an optional lifetime</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_lifetime_automatic/test_header_lifetime_automatic.cpp">header_lifetime_automatic</a></td><td></td></tr>
+<tr><td>23.2.1</td><td>Syntax 23-1: package imports in the header and the optional timeunit and timeprecision declarations after it</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_package_import/test_header_package_import.cpp">header_package_import</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_package_import">header_package_import</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_timeunits_declaration">header_timeunits_declaration</a></td><td></td></tr>
+<tr><td>23.2.1</td><td>Footnote 1: "A package_import_declaration in a module_ansi_header ... shall be followed by a parameter_port_list or list_of_port_declarations, or both."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.2.1</td><td>Syntax 23-1: the third form module m(.*); takes the ports of the extern declaration of m (23.5)</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_wildcard_ports/test_header_wildcard_ports.cpp">header_wildcard_ports</a> (3 of 6 casesskipped)</td><td></td></tr>
+<tr><td>23.2.2</td><td>"A port can be a declaration of an interface, an event, or a variable or net of any allowed data type, including an array, a structure, or a union." for variables, nets, arrays, structures, unions and interfaces</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_data_types/test_port_data_types.cpp">port_data_types</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_data_types">port_data_types</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_unpacked_array">port_unpacked_array</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_interface_port">non_ansi_interface_port</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_generic_interface">ansi_generic_interface</a></td><td></td></tr>
+<tr><td>23.2.2</td><td>The same sentence for an event port: input event e</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_event/test_port_event.cpp">port_event</a></td><td></td></tr>
+<tr><td>23.2.2</td><td>"Implementations may limit the maximum number of ports in a module definition, but the limit shall be at least 256."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_count_256/test_port_count_256.cpp">port_count_256</a></td><td></td></tr>
+<tr><td>23.2.2</td><td>Port names can differ from the names of the internal nets and variables; a module is instantiated with connections suited to the instantiating module</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>A port reference is a simple or escaped identifier, a bit-select, a part-select or a concatenation of these; the first kind of port, with only a port expression, is an implicit port</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_escaped_identifier/test_non_ansi_escaped_identifier.cpp">non_ansi_escaped_identifier</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_escaped_identifier">non_ansi_escaped_identifier</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_split_ports">non_ansi_split_ports</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_complex_ports">non_ansi_complex_ports</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_explicit_named">non_ansi_explicit_named</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_same_port">non_ansi_same_port</a></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>"The port expression is optional because ports can be defined that do not connect to anything internal to the module."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_empty_port/test_non_ansi_empty_port.cpp">non_ansi_empty_port</a></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>"Named port connections shall not be used for implicit ports unless the port_expression is a simple identifier or escaped identifier"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>"Once a port has been defined, there shall not be another port definition with this same name."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_duplicate_port_name/test_non_ansi_duplicate_port_name.cpp">non_ansi_duplicate_port_name</a></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>"Each port_identifier in a port_expression ... shall also be declared in the body of the module as one of the following port declarations: input, output, inout (bidirectional), ref, or as an interface port"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_undeclared_port/test_non_ansi_undeclared_port.cpp">non_ansi_undeclared_port</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_undeclared_port">non_ansi_undeclared_port</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_undeclared_port_expression">non_ansi_undeclared_port_expression</a></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>"If a port declaration includes a net or variable type, then the port is considered completely declared, and it is an error for the port to be declared again in a variable or net data type declaration."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_complete_port_redeclared/test_non_ansi_complete_port_redeclared.cpp">non_ansi_complete_port_redeclared</a></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>"If the net or variable is declared as a vector, the range specification between the two declarations of a port shall be identical."</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_range_mismatch/test_non_ansi_range_mismatch.cpp">non_ansi_range_mismatch</a> (1 of 3 casesskipped)</td><td></td></tr>
+<tr><td>23.2.2.1</td><td>"Once a name is used in a port declaration, it shall not be declared again in another port declaration or in a data type declaration."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_duplicate_port_decl/test_non_ansi_duplicate_port_decl.cpp">non_ansi_duplicate_port_decl</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_duplicate_port_decl">non_ansi_duplicate_port_decl</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_duplicate_port_direction">non_ansi_duplicate_port_direction</a></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>"If either the port or the net/variable is declared as signed, then the other shall also be considered signed"; nets connected to ports without an explicit net declaration are unsigned unless the port is signed</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_signedness/test_non_ansi_signedness.cpp">non_ansi_signedness</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_signedness">non_ansi_signedness</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_signedness_output">non_ansi_signedness_output</a></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>"It shall be illegal to specify signed for a port declared as an interconnect port."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_interconnect_signed/test_non_ansi_interconnect_signed.cpp">non_ansi_interconnect_signed</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_interconnect_signed">non_ansi_interconnect_signed</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2.2--ic_err_port_declarations">23.2.2--ic_err_port_declarations</a></td><td></td></tr>
+<tr><td>23.2.2.1</td><td>Syntax 23-3: input, output, inout and ref port declarations and the interface port declaration; one explicit port made of an input and an output part (Example 7)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_port_directions/test_non_ansi_port_directions.cpp">non_ansi_port_directions</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_port_directions">non_ansi_port_directions</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_mixed_direction">non_ansi_mixed_direction</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_interface_port">non_ansi_interface_port</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2.2--ic_non_ansi_ports">23.2.2--ic_non_ansi_ports</a></td><td></td></tr>
+<tr><td>23.2.2.2</td><td>"Each module shall be declared either entirely with the list_of_ports syntax ... or entirely with the list_of_port_declarations syntax"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_mixed_styles/test_ansi_mixed_styles.cpp">ansi_mixed_styles</a></td><td></td></tr>
+<tr><td>23.2.2.2</td><td>Footnote 1: the package import must be followed by a parameter port list or a list of port declarations</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.2.2.2</td><td>Footnote 2: "a ref port shall be of a variable type and an inout port shall not be"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_ref_net/test_ansi_ref_net.cpp">ansi_ref_net</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_ref_net">ansi_ref_net</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_inout_variable">ansi_inout_variable</a></td><td></td></tr>
+<tr><td>23.2.2.2</td><td>"It shall be illegal to initialize a port that is not a variable output port or to specify a default value for a port that is not an input port."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_output_net_initialized/test_ansi_output_net_initialized.cpp">ansi_output_net_initialized</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_output_net_initialized">ansi_output_net_initialized</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_output_variable_initialized">ansi_output_variable_initialized</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_inout_illegal">default_value_inout_illegal</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_ref_illegal">default_value_ref_illegal</a></td><td></td></tr>
+<tr><td>23.2.2.2</td><td>"The port identifier shall not be redeclared, in part or in full, inside the module body."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_port_redeclared/test_ansi_port_redeclared.cpp">ansi_port_redeclared</a></td><td></td></tr>
+<tr><td>23.2.2.2</td><td>"Generic interface ports ... cannot be declared using the non-ANSI style list_of_ports syntax" and can only be declared in the ANSI style</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_generic_interface/test_ansi_generic_interface.cpp">ansi_generic_interface</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_generic_interface">ansi_generic_interface</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/generic_interface_non_ansi">generic_interface_non_ansi</a></td><td></td></tr>
+<tr><td>23.2.2.2</td><td>ANSI style ports can be explicitly named; "Once a port identifier has been defined, there shall not be another port definition with this same name."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_explicit_named/test_ansi_explicit_named.cpp">ansi_explicit_named</a></td><td></td></tr>
+<tr><td>23.2.2.2</td><td>"The port expression shall not be considered an assignment-like context." and "shall resolve to a legal expression for type of module port"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.2.2.2</td><td>Ports that share all attributes can be declared together</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_shared_attributes/test_ansi_shared_attributes.cpp">ansi_shared_attributes</a></td><td></td></tr>
+<tr><td>23.2.2.3</td><td>Port kind, data type and direction of the first port: direction defaults to inout, data type to logic, port kind to a net of the default net type for input and inout ports and to a net or variable for output ports as the data type says, and ref is a variable</td><td>Supported</td><td><code>port_rules_mh*</code> (24 programs)<br>port_rules_mh*, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_rules_default_nettype">port_rules_default_nettype</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/inherited_direction">inherited_direction</a></td><td></td></tr>
+<tr><td>23.2.2.3</td><td>"module mh4 (var x); // ERROR: direction defaults to inout, which cannot be var"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_rules_mh4/test_port_rules_mh4.cpp">port_rules_mh4</a></td><td></td></tr>
+<tr><td>23.2.2.3</td><td>"If the direction, port kind and data type are all omitted, then they shall be inherited from the previous port"; an interconnect port is followed by an interconnect port; a port without a direction inherits it</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_rules_interconnect_inherited/test_port_rules_interconnect_inherited.cpp">port_rules_interconnect_inherited</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2.2.3--interface-inherited/test_23.2.2.3--interface-inherited.cpp">23.2.2.3--interface-inherited</a><br>(since run 1118 also interface ports, whose kind and modport are inherited, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2.2.3--interface-inherited">23.2.2.3--interface-inherited</a>)</td><td></td></tr>
+<tr><td>23.2.2.3</td><td>"Unpacked dimensions shall not be inherited from the previous port declaration and shall be repeated for each port with the same dimensions."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_rules_mh21/test_port_rules_mh21.cpp">port_rules_mh21</a></td><td></td></tr>
+<tr><td>23.2.2.3</td><td>"If the direction, port kind, and data type are all omitted for the first port in the port list, then all ports shall be assumed to be non-ANSI style"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_rules_mh_nonansi/test_port_rules_mh_nonansi.cpp">port_rules_mh_nonansi</a></td><td></td></tr>
+<tr><td>23.2.2.3</td><td>"Explicit port declarations shall inherit only the port direction from the preceding port ... but not other properties." (mh22)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/port_rules_mh22/test_port_rules_mh22.cpp">port_rules_mh22</a></td><td></td></tr>
+<tr><td>23.2.2.4</td><td>"A module declaration may specify a default value for each singular input port." Read as: a default on an unpacked array input port is illegal (interpretation)</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_input_variable/test_default_value_input_variable.cpp">default_value_input_variable</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_input_variable">default_value_input_variable</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_unpacked_illegal">default_value_unpacked_illegal</a> (1 of 2 cases skipped)</td><td></td></tr>
+<tr><td>23.2.2.4</td><td>"These default values shall be constant expressions evaluated in the scope of the module where they are defined, not in the scope of the instantiating module."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_not_constant_illegal/test_default_value_not_constant_illegal.cpp">default_value_not_constant_illegal</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_not_constant_illegal">default_value_not_constant_illegal</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_scope">default_value_scope</a></td><td></td></tr>
+<tr><td>23.2.2.4</td><td>"Defaults can be specified only for input ports and only in ANSI style declarations."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_inout_illegal/test_default_value_inout_illegal.cpp">default_value_inout_illegal</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_inout_illegal">default_value_inout_illegal</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_ref_illegal">default_value_ref_illegal</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_non_ansi_illegal">default_value_non_ansi_illegal</a></td><td></td></tr>
+<tr><td>23.2.2.4</td><td>"A default shall not be specified for a port declared as interconnect (an interconnect port)."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_interconnect_illegal/test_default_value_interconnect_illegal.cpp">default_value_interconnect_illegal</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_interconnect_illegal">default_value_interconnect_illegal</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2.2--ic_err_port_declarations">23.2.2--ic_err_port_declarations</a></td><td></td></tr>
+<tr><td>23.2.2.4</td><td>"input ports with default values can be omitted from the instantiation, and the compiler shall insert the corresponding default values."</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_input_variable/test_default_value_input_variable.cpp">default_value_input_variable</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_input_variable">default_value_input_variable</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_scope">default_value_scope</a> (2 cases skipped)</td><td></td></tr>
+<tr><td>23.2.2.4</td><td>A port without a default that is omitted is left unconnected or is an error, depending on the connection style</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.2.3</td><td>"Port declarations can be based on parameter declarations": parameter and localparam in the parameter port list, typed parameters, type parameters, an empty list #()</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_port_list_empty/test_parameter_port_list_empty.cpp">parameter_port_list_empty</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_port_list_empty">parameter_port_list_empty</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_port_type_parameter">parameter_port_type_parameter</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_port_typed">parameter_port_typed</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_ansi">parameterized_ansi</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_localparam">parameterized_localparam</a></td><td></td></tr>
+<tr><td>23.2.3</td><td>The three examples of a parameterized module (ANSI header, local parameters, non-ANSI header)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_ansi/test_parameterized_ansi.cpp">parameterized_ansi</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_ansi">parameterized_ansi</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_localparam">parameterized_localparam</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_non_ansi">parameterized_non_ansi</a></td><td></td></tr>
+<tr><td>23.2.3</td><td>"Parameter types can be redefined for each instance of a module"; the port widths of an instance</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_port_typed/test_parameter_port_typed.cpp">parameter_port_typed</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_port_typed">parameter_port_typed</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_port_type_parameter">parameter_port_type_parameter</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_ansi">parameterized_ansi</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_localparam">parameterized_localparam</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_non_ansi">parameterized_non_ansi</a> (5 cases skipped)</td><td></td></tr>
+<tr><td>23.2.4</td><td>Syntax 23-5: a module holds zero or more module items (declarations, continuous assignments, aliases, processes, generate constructs, gate, UDP, module, interface and program instances, clocking declarations, assertions)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/items_behavior/test_items_behavior.cpp">items_behavior</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/items_behavior">items_behavior</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/items_declarations">items_declarations</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/items_generate">items_generate</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/items_instances">items_instances</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/items_clocking_assertions">items_clocking_assertions</a></td><td></td></tr>
+<tr><td>23.2.4</td><td>Syntax 23-5: specparam declarations and the specify block</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/items_specify/test_items_specify.cpp">items_specify</a> (2 of 4 cases skipped)</td><td></td></tr>
+<tr><td>23.2.4</td><td>Footnote 3: a timeunits declaration in the body is legal "only if it repeats and matches a previous timeunits_declaration within the same time scope"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/timeunits_repeated/test_timeunits_repeated.cpp">timeunits_repeated</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/timeunits_repeated">timeunits_repeated</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/timeunits_mismatch_illegal">timeunits_mismatch_illegal</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_timeunits_declaration">header_timeunits_declaration</a></td><td></td></tr>
+<tr><td>23.2.4</td><td>An ANSI module body holds only non-port module items: "module_ansi_header ... { non_port_module_item }"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_body_port_declaration_illegal/test_ansi_body_port_declaration_illegal.cpp">ansi_body_port_declaration_illegal</a></td><td></td></tr>
+<tr><td>23.3</td><td>A module is instantiated hierarchically or at top level; hierarchical modules are instantiated explicitly or as nested modules</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>23.3.1</td><td>A module that is not instantiated anywhere is a top-level module, "even if the module instantiation appears in a generate block that is not itself instantiated"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/top_level_single/test_top_level_single.cpp">top_level_single</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/top_level_single">top_level_single</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/top_level_multiple">top_level_multiple</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/top_level_ungenerated_instance">top_level_ungenerated_instance</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/root_path">root_path</a></td><td></td></tr>
+<tr><td>23.3.1</td><td>"A top-level module is implicitly instantiated once, and its instance name is the same as the module name."; instance paths</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/top_level_single/test_top_level_single.cpp">top_level_single</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/top_level_single">top_level_single</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/top_level_multiple">top_level_multiple</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/top_level_ungenerated_instance">top_level_ungenerated_instance</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/root_path">root_path</a> (15 cases skipped)</td><td></td></tr>
+<tr><td>23.3.1</td><td>"A design shall contain at least one top-level module." Read as: a design that holds no module is illegal (interpretation)</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/top_level_none_illegal/test_top_level_none_illegal.cpp">top_level_none_illegal</a> (1 of 2 casesskipped)</td><td></td></tr>
+<tr><td>23.3.1</td><td>A local path takes precedence over a top-level path of the same names; $root gives explicit access to the top (A.B.C)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/root_path/test_root_path.cpp">root_path</a></td><td></td></tr>
+<tr><td>23.3.2</td><td>Syntax 23-6: instantiation with parameter value assignment, instance names and port connections by order, by name, by .name and by .*</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/forward_reference/test_forward_reference.cpp">forward_reference</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/forward_reference">forward_reference</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/multiple_instances">multiple_instances</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_assignments">parameter_assignments</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/portless_parentheses">portless_parentheses</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.7.1--ic_port_connection_styles">23.3.3.7.1--ic_port_connection_styles</a></td><td></td></tr>
+<tr><td>23.3.2</td><td>"The module name can be a module previously declared or one declared later."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/forward_reference/test_forward_reference.cpp">forward_reference</a> (3 of 6 casesskipped)</td><td></td></tr>
+<tr><td>23.3.2</td><td>"Parameter assignments can be named or ordered." including an empty named assignment .W() that keeps the default (23.10.2.2)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_assignments/test_parameter_assignments.cpp">parameter_assignments</a> (4 of 10 casesskipped)</td><td></td></tr>
+<tr><td>23.3.2</td><td>"The instantiations of modules can contain a range specification." (arrays of instances)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/instance_array/test_instance_array.cpp">instance_array</a> (4 of 7 cases skipped)</td><td></td></tr>
+<tr><td>23.3.2</td><td>"The list of port connections shall be provided only for modules defined with ports."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ports_on_portless_illegal/test_ports_on_portless_illegal.cpp">ports_on_portless_illegal</a></td><td></td></tr>
+<tr><td>23.3.2</td><td>"The parentheses shall be required on all module instantiations, even when the instantiated module does not have ports."</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/portless_parentheses/test_portless_parentheses.cpp">portless_parentheses</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/portless_parentheses">portless_parentheses</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/no_parentheses_illegal">no_parentheses_illegal</a> (1 of 3 cases skipped)</td><td></td></tr>
+<tr><td>23.3.2</td><td>"One or more module instances ... can be specified in a single module instantiation statement." (ffnand)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/multiple_instances/test_multiple_instances.cpp">multiple_instances</a> (3 of 6 casesskipped)</td><td></td></tr>
+<tr><td>23.3.2</td><td>"Positional and named module port connections shall not be mixed in the same module instantiation"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/mixed_connections_illegal/test_mixed_connections_illegal.cpp">mixed_connections_illegal</a></td><td></td></tr>
+<tr><td>23.3.2</td><td>"The three forms of named port connections can be mixed."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.2</td><td>"The .* token pair shall appear at most once in a list of port connections."</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/wildcard_twice_illegal/test_wildcard_twice_illegal.cpp">wildcard_twice_illegal</a> (1 of 3 casesskipped)</td><td></td></tr>
+<tr><td>23.3.2.1</td><td>Connection by ordered list: the port expressions "shall be in the same order as the ports listed in the module declaration"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/forward_reference/test_forward_reference.cpp">forward_reference</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/forward_reference">forward_reference</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/default_value_scope">default_value_scope</a></td><td></td></tr>
+<tr><td>23.3.2.1</td><td>"A blank port connection shall represent the situation where the port is not to be connected."; an omitted connection to an input with a default uses the default</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.2.2</td><td>Connection by name: "The port_name shall be the name specified in the module declaration."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.2.2</td><td>Named connections to ports and the optional empty .port_name() connection</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/multiple_instances/test_multiple_instances.cpp">multiple_instances</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/multiple_instances">multiple_instances</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/instance_array">instance_array</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.7.1--ic_port_connection_styles">23.3.3.7.1--ic_port_connection_styles</a></td><td></td></tr>
+<tr><td>23.3.2.2</td><td>"Multiple module instance port connections are not allowed." (the same port connected twice)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.3.2.3</td><td>.name connection: "if the instance port name matches the connecting port name"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.7.1--ic_port_connection_styles/test_23.3.3.7.1_ic_port_connection_styles.cpp">23.3.3.7.1--ic_port_connection_styles</a></td><td></td></tr>
+<tr><td>23.3.2.3</td><td>A .name connection with no signal of that name "shall not create an implicit net declaration and an error shall be issued, even if the port has a specified default value"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.2.3</td><td>"The declarations on each side of the port connection shall have equivalent data types." for .name and for .* (an implicit .* is equivalent to .name for every port)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.3.2.3</td><td>An implicit .port_identifier connection between nets of two dissimilar net types shall issue an error</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.2.4</td><td>.* connects every port whose name and equivalent type match; ports that do not match are unconnected or take their default</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.7.1--ic_port_connection_styles/test_23.3.3.7.1_ic_port_connection_styles.cpp">23.3.3.7.1--ic_port_connection_styles</a></td><td></td></tr>
+<tr><td>23.3.3</td><td>"Each port connection shall be a continuous assignment of source to sink"; values of all data types pass through ports; matching user-defined nettypes merge</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.3.1</td><td>"A port that is declared as input (output) but used as an output (input) or inout may be coerced to inout. If not coerced to inout, a warning shall be issued."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.3.2</td><td>"Assignments to variables declared as input ports shall be illegal."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/non_ansi_mixed_direction_write/test_non_ansi_mixed_direction_write.cpp">non_ansi_mixed_direction_write</a></td><td></td></tr>
+<tr><td>23.3.3.2</td><td>"Procedural or continuous assignments to a variable connected to the output port of an instance shall be illegal."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.3.3.2</td><td>"A variable data type is not permitted on either side of an inout port." and an output port can be connected to a net with multiple drivers</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3--ic_err_variable_connections/test_23.3.3_ic_err_variable_connections.cpp">23.3.3--ic_err_variable_connections</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3--ic_err_variable_connections">23.3.3--ic_err_variable_connections</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_inout_variable">ansi_inout_variable</a></td><td></td></tr>
+<tr><td>23.3.3.2</td><td>"A ref port shall be connected to an equivalent variable data type."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.3.3.2</td><td>A ref port "cannot be left unconnected"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.3.2</td><td>"It shall be illegal to connect a port variable to an interconnect port or interconnect net."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3--ic_err_variable_connections/test_23.3.3_ic_err_variable_connections.cpp">23.3.3--ic_err_variable_connections</a></td><td></td></tr>
+<tr><td>23.3.3.2</td><td>An input port that is left unconnected has the initial value of its data type; an input port accepts any expression of a compatible type</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.3.3</td><td>"An inout can be connected to a net (or a concatenation of nets) of a compatible data type or left unconnected, but cannot be connected to a variable."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3--ic_err_variable_connections/test_23.3.3_ic_err_variable_connections.cpp">23.3.3--ic_err_variable_connections</a></td><td></td></tr>
+<tr><td>23.3.3.3</td><td>An input net port left unconnected has the value z; an input accepts any expression; an initial value change can occur</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.3.4</td><td>"An interface port instance shall always be connected to an interface instance or a higher level interface port. An interface port cannot be left unconnected."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.4--if_err_module_port_connections/test_23.3.3.4_if_err_module_port_connections.cpp">23.3.3.4--if_err_module_port_connections</a></td><td></td></tr>
+<tr><td>23.3.3.4</td><td>A named interface port "shall be connected to an interface instance of the identical type"; a generic interface port accepts an interface instance of any type</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.4--if_err_module_port_connections">23.3.3.4--if_err_module_port_connections</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/ansi_generic_interface">ansi_generic_interface</a></td><td></td></tr>
+<tr><td>23.3.3.5</td><td>Unpacked array ports: the port and the connected array "shall have the same number of unpacked dimensions, and each dimension of the port shall have the same size"; an array of instances: a mismatch "shall be considered an error"; a packed connection that has too many or too few bits is an error</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.3.3.6</td><td>"If the net on either side of a port has the net type uwire, a warning shall be issued if the nets are not merged into a single net"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.3.3.7</td><td>Dissimilar net types: the nets merge as Table 23-1 gives (external, internal, or a warning); delay and trireg strength</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>23.3.3.7.1</td><td>"Any port connection with an interconnect net shall merge the dominating and dominated nets into a single net."; both interconnect gives an interconnect net; otherwise the type of the other net</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.7.1--ic_merge_net_types/test_23.3.3.7.1_ic_merge_net_types.cpp">23.3.3.7.1--ic_merge_net_types</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.7.1--ic_merge_net_types">23.3.3.7.1--ic_merge_net_types</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.7.1--ic_port_connection_styles">23.3.3.7.1--ic_port_connection_styles</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2.2--ic_ansi_ports">23.2.2--ic_ansi_ports</a></td><td></td></tr>
+<tr><td>23.3.3.7.1</td><td>"It shall be illegal for the type of a simulated net at the end of elaboration to be an interconnect net."</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.7.1--ic_err_unresolved/test_23.3.3.7.1_ic_err_unresolved.cpp">23.3.3.7.1--ic_err_unresolved</a> (1 of 2cases skipped)</td><td></td></tr>
+<tr><td>23.3.3.7.2</td><td>"When connected to a primitive or user-defined primitive (UDP) terminal, an interconnect net shall be treated as though connecting to a scalar wire."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.3.3.7.2--ic_primitive_terminals/test_23.3.3.7.2_ic_primitive_terminals.cpp">23.3.3.7.2--ic_primitive_terminals</a></td><td></td></tr>
+<tr><td>23.3.3.8</td><td>"The sign attribute shall not cross hierarchy."; port expressions are typed, sized and evaluated as in an assignment</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.4</td><td>"The outer name space is visible to the inner module so that any name declared there can be used, unless hidden by a local name" for nested modules</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.4</td><td>"Nested modules with no ports that are not explicitly instantiated shall be implicitly instantiated once with an instance name identical to the module name."</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>23.5</td><td>An extern declaration declares the ports of a module "without defining the module itself"</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_wildcard_ports/test_header_wildcard_ports.cpp">header_wildcard_ports</a> (1 of 6 casesskipped)</td><td></td></tr>
+<tr><td>23.5</td><td>"If an extern declaration exists for a module, it is possible to use .* as the ports of the module. This usage shall be equivalent to placing the ports (and possibly parameters) of the extern declaration on the module."</td><td>Not supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/header_wildcard_ports/test_header_wildcard_ports.cpp">header_wildcard_ports</a> (2 of 6 casesskipped)</td><td></td></tr>
+<tr><td>23.5</td><td>"An extern module declaration shall match the actual module declaration's port and parameter lists in correspondence of names, positions, and their equivalent types."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.5</td><td>Extern declarations "can appear at any level of the instantiation hierarchy, but are visible only within the level of hierarchy in which they are declared"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.6</td><td>Hierarchical names: downward names, absolute names from a top-level module, $root, and an instance array element arr[1].x; names of tasks and functions</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.6</td><td>"Named blocks within named blocks and within tasks and functions shall create new branches", and an object declared in them is referenced by its full hierarchical name</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.6</td><td>"Objects declared in automatic tasks and functions are exceptions and cannot be accessed by hierarchical name references."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.6</td><td>"Hierarchical references into checkers (see Clause 17) shall not be permitted."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.6</td><td>Every identifier has a unique hierarchical path name; each scope declares an identifier at most once</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.6</td><td>"The expression shall evaluate to one of the legal index values of the array." for an instance array or loop generate block name followed by a constant expression</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.6</td><td>Named assertion labels and named action blocks create branches that are referenced by hierarchical names (Example 3)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.7</td><td>A dotted name is a select of a data object or interface port, or a hierarchical name, as the prefix says</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.7.1</td><td>"A name with a package or class scope resolution prefix (::) shall always resolve in a downwards manner"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.8</td><td>"For tasks, functions, named blocks, and generate blocks, SystemVerilog shall look in the enclosing module for the name until it is found or until the root of the hierarchy is reached."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.8</td><td>Variables can be referenced from a lower module if the name of the higher module or its instance is known</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.8.1</td><td>Task and function names resolve in the compilation unit of the reference first</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.9</td><td>"An identifier shall be used to declare only one item within a scope": two variables of one name, a task named as a variable, a gate instance named as the net on its output</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>23.9</td><td>A directly referenced variable is searched upward to the module boundary only; an identifier used in a task, function or block is found locally first</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.9</td><td>Hierarchical paths start at a module, instance, task, function, named block or generate block name; "precedence is given to instance names" over module names</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.10</td><td>Value and type parameters can be overridden; "These constants are local, and cannot be overridden." for localparam</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.10</td><td>The rules for the type and range of a value parameter after an override (no type or range, range only, type only, signed with range)</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>23.10.1</td><td>"The expression on the right-hand side of defparam assignments shall be a constant expression involving only numbers and references to parameters."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.10.1</td><td>A defparam right-hand side refers only to parameters "declared in the same module as the defparam statement"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.10.1</td><td>A defparam in a generate block or in an instance array "shall not change a parameter value outside that hierarchy"</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>23.10.2</td><td>"The two types of module instance parameter value assignment shall not be mixed" (ordered and named)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.10.2.1</td><td>Ordered list: "The order of the assignments ... shall follow the order of declaration of the parameters within the module"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_assignments/test_parameter_assignments.cpp">parameter_assignments</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/too_many_parameter_overrides/test_too_many_parameter_overrides.cpp">too_many_parameter_overrides</a><br>(since run 1118: more ordered overrides than parameters gets [ERR:CP3160], <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/too_many_parameter_overrides">too_many_parameter_overrides</a>)</td><td></td></tr>
+<tr><td>23.10.2.2</td><td>By name: "The name of the parameter shall be the name specified in the instantiated module."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>23.10.2.2</td><td>"Once a parameter is assigned a value, there shall not be another assignment to this parameter name."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.10.2--parameter-overridden-twice/test_23.10.2--parameter-overridden-twice.cpp">23.10.2--parameter-overridden-twice</a></td><td></td></tr>
+<tr><td>23.10.2.2</td><td>The parameter expression is optional: .W() keeps the default</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_assignments/test_parameter_assignments.cpp">parameter_assignments</a> (4 of 10 casesskipped)</td><td></td></tr>
+<tr><td>23.10.3</td><td>A parameter can be defined with an expression of another parameter, and parameters can have type dependencies</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_localparam/test_parameterized_localparam.cpp">parameterized_localparam</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameterized_localparam">parameterized_localparam</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_port_type_parameter">parameter_port_type_parameter</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/parameter_port_typed">parameter_port_typed</a></td><td></td></tr>
+<tr><td>23.10.4.1</td><td>Order of elaboration: any defparam whose target can be resolved in the hierarchy elaborated so far has its value applied, the others are deferred</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>23.10.4.2</td><td>Early resolution of hierarchical names in defparam: "It shall be an error if a hierarchical name in a defparam is resolved before the hierarchy is completely elaborated and that name would resolve differently"</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>23.11</td><td>"A bind target scope shall be a module or an interface."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/illegal_bind/test_illegal_bind.cpp">illegal_bind</a></td><td></td></tr>
+<tr><td>23.11</td><td>"it shall be an error for a bind_instantiation to introduce an instance name that clashes with another name in the module name space of the target scope"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/illegal_bind/test_illegal_bind.cpp">illegal_bind</a></td><td></td></tr>
+<tr><td>23.11</td><td>Footnote 4: "If the bind_target_scope or the bind_target_instance is an interface, then the bind_instantiation shall be an interface_instantiation or a checker_instantiation."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>23.11</td><td>Instance lists, the second form with one instance, a name that is both an instance and a module, parameter and port association in the bind instantiation, wildcard imports, configurations, defparam and hierarchical references in a bind instantiation, and an error for a bind under another bind</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.6.8<br><small>outside clause 23</small></td><td>Rules for using an interconnect net: no continuous assignment to it, no procedural read, no $display of it</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-23/23.2.2--ic_err_port_declarations/test_23.2.2_ic_err_port_declarations.cpp">23.2.2--ic_err_port_declarations</a></td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>135 requirements</td><td>66 Supported<br>2 Partially supported<br>18 Not supported<br>35 Not tested<br>4 Not applicable<br>10 UNVERIFIED</td><td>78 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+<p>Rows marked "outside clause 23" are rules of other clauses that a chapter 23 test asserts; they are not counted in the totals.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

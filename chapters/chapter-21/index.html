@@ -1,0 +1,1791 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-20/">
+      
+      
+        <link rel="next" href="../chapter-22/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>21. Input/output system tasks and system functions - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-21-inputoutput-system-tasks-and-system-functions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              21. Input/output system tasks and system functions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-21-inputoutput-system-tasks-and-system-functions">Chapter 21: Input/output system tasks and system functions<a class="headerlink" href="#chapter-21-inputoutput-system-tasks-and-system-functions" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>130 requirements</td><td>27 Supported<br>30 Partially supported<br>64 Not tested<br>9 Not applicable</td><td>28 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>21.1</td><td>General: the list of the input and output system tasks and system functions of clause 21</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>21.2</td><td>Display system tasks: the introduction to the display, write, strobe and monitor families</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>21.2.1</td><td>Syntax 21-1: display_tasks ::= display_task_name [ ( list_of_arguments ) ] ; with $display, $write and their b, o and h forms</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--display/test_21.2_display.cpp">21.2--display</a> <span title="OnlyStatementIsASysTaskCallNamedDisplay, DisplayCallTakesExactlyOneArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--display/test_21.2_display.cpp#L281">OnlyStatementIsASysTaskCallNamedDisplay</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--display/test_21.2_display.cpp#L292">DisplayCallTakesExactlyOneArgument</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--display-boh/test_21.2_display-boh.cpp">21.2--display-boh</a> <span title="ThreeCallsKeepTheirDistinctRadixTaskNamesInSourceOrder">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--display-boh/test_21.2_display-boh.cpp#L238">ThreeCallsKeepTheirDistinctRadixTaskNamesInSourceOrder</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--write/test_21.2_write.cpp">21.2--write</a> <span title="InitialBlockHasOneStatementWritingVal">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--write/test_21.2_write.cpp#L135">InitialBlockHasOneStatementWritingVal</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--write-boh/test_21.2--write-boh.cpp">21.2--write-boh</a> <span title="WriteTasksAreWritebWriteoWritehInSourceOrder">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--write-boh/test_21.2--write-boh.cpp#L259">WriteTasksAreWritebWriteoWritehInSourceOrder</a>)</span></td><td></td></tr>
+<tr><td>21.2.1</td><td>"$display automatically adds a newline character to the end of its output, whereas the $write system task does not."</td><td>Not tested</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--write/test_21.2_write.cpp">21.2--write</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--write/test_21.2_write.cpp#L191">WriteOmitsTheTrailingNewlineDisplayWouldAdd</a>, skipped)</td><td></td></tr>
+<tr><td>21.2.1.1</td><td>"For each % character (except %m, %l, and %%) that appears in a string literal, a corresponding expression shall follow the string in the argument list."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.1.1</td><td>"It shall be an error if an undefined format specifier appears in a string literal argument."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.1.1</td><td>"An expression argument of any other unpacked data type that has no corresponding format specification shall be illegal." (a string or an unpacked array of byte is formatted as a character string)</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.2.1.1</td><td>The integer format specifiers %h, %x, %d, %o, %b, %c, %u and %z "may be used with any of the SystemVerilog integral data types" and "shall not be used with any unpacked aggregate type"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.2.1.1</td><td>Table 21-1: the escape sequences and the specifiers %m, %l, %p, %0p, %e, %f, %g are legal where the table lists them</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.1.1</td><td>What the specifiers display: values, library.cell for %l, the 2-value and 4-value binary data of %u and %z, the native byte order</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.1.2</td><td>"The field width shall be a non-negative decimal integer constant." and the automatic sizing of displayed data</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.1.3</td><td>How unknown and high-impedance values display</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.1.4</td><td>"For each %v specification that appears in a string literal, a corresponding scalar reference shall follow the string literal in the argument list."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.2.1.4</td><td>What %v displays: the strength mnemonics and logic values of Tables 21-3 to 21-5</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.1.5</td><td>%m displays the hierarchical name</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.1.6</td><td>%p and %0p print aggregates as assignment patterns, with a limit of at least 1024 characters, truncation and a warning</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.1.7</td><td>"For each %s specification that appears in a string, a corresponding argument shall follow the string in the argument list."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.2</td><td>Syntax 21-2: strobe_tasks ::= strobe_task_name [ ( list_of_arguments ) ] ; with $strobe, $strobeb, $strobeo and $strobeh</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--strobe/test_21.2_strobe.cpp">21.2--strobe</a> <span title="FourStrobeVariantsCalledInSourceOrder, StrobeVariantsAreRecognizedStrobedMonitoringTasks, AlwaysIsEdgeTriggeredOnPosedgeClk">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--strobe/test_21.2_strobe.cpp#L327">FourStrobeVariantsCalledInSourceOrder</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--strobe/test_21.2_strobe.cpp#L372">StrobeVariantsAreRecognizedStrobedMonitoringTasks</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--strobe/test_21.2_strobe.cpp#L271">AlwaysIsEdgeTriggeredOnPosedgeClk</a>)</span></td><td></td></tr>
+<tr><td>21.2.2</td><td>"The action shall occur just before simulation time is advanced and after all other events at that time have occurred"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.2.3</td><td>Syntax 21-3: $monitor, $monitorb, $monitoro and $monitorh with an optional argument list, and $monitoron ; and $monitoroff ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--monitor/test_21.2_monitor.cpp">21.2--monitor</a> <span title="MonitorFamilyIsRecordedByNameInSourceOrder, EveryFormattedMonitorCallReferencesTheModuleVariableA, SingleInitialWrapsAnUnnamedSequentialBlockOfSixStatements">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--monitor/test_21.2_monitor.cpp#L231">MonitorFamilyIsRecordedByNameInSourceOrder</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--monitor/test_21.2_monitor.cpp#L250">EveryFormattedMonitorCallReferencesTheModuleVariableA</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--monitor/test_21.2_monitor.cpp#L211">SingleInitialWrapsAnUnnamedSequentialBlockOfSixStatements</a>)</span></td><td></td></tr>
+<tr><td>21.2.3</td><td>Syntax 21-3 gives $monitoron and $monitoroff no argument list</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.2.3</td><td>What the monitor tasks do: display on a value change, one display for simultaneous changes, one active $monitor at a time, a display at $monitoron</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3</td><td>File input/output system tasks and system functions: the introduction to the file tasks</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>21.3.1</td><td>Syntax 21-4: fd = $fopen ( filename , type ) ; and $fclose ( fd ) ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--file/test_21.3--file.cpp">21.3--file</a> <span title="FirstStatementAssignsFopenResultToFd, SecondStatementIsFcloseSysTaskCall, OpenAndCloseShareOneDescriptorObject">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--file/test_21.3--file.cpp#L288">FirstStatementAssignsFopenResultToFd</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--file/test_21.3--file.cpp#L342">SecondStatementIsFcloseSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--file/test_21.3--file.cpp#L363">OpenAndCloseShareOneDescriptorObject</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fdisplay/test_21.3--fdisplay.cpp">21.3--fdisplay</a> <span title="FopenAssignmentIsBlockingIntoFd">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fdisplay/test_21.3--fdisplay.cpp#L300">FopenAssignmentIsBlockingIntoFd</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--feof/test_21.3--feof.cpp">21.3--feof</a> <span title="FcloseCallClosesTheSameDescriptor">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--feof/test_21.3--feof.cpp#L365">FcloseCallClosesTheSameDescriptor</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fflush/test_21.3--fflush.cpp">21.3--fflush</a> <span title="FcloseCallClosesTheSameDescriptor">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fflush/test_21.3--fflush.cpp#L356">FcloseCallClosesTheSameDescriptor</a>)</span></td><td></td></tr>
+<tr><td>21.3.1</td><td>Syntax 21-4 also gives mcd = $fopen ( filename ) ; and $fclose ( multi_channel_descriptor ) ;</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.1</td><td>Syntax 21-4 gives $fopen one or two arguments and $fclose one; "type is an expression that is a string literal, string data type, or an integral data type containing a character string of one of the forms in Table 21-6"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.1</td><td>The descriptors: the MSB of a multichannel descriptor is always cleared and that of a file descriptor always set, a failed open returns zero, $fopen reuses closed channels</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.2</td><td>Syntax 21-5: $fdisplay, $fwrite, $fstrobe and $fmonitor with their b, o and h forms take a descriptor and then an optional argument list</td><td>Supported</td><td><code>21.3--fwrite*</code> (2 programs)<br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fmonitor/test_21.3--fmonitor.cpp">21.3--fmonitor</a><br>: <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fdisplay">21.3--fdisplay</a>* (2 programs)<br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fwrite">21.3--fwrite</a>* (2 programs)<br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fmonitor">21.3--fmonitor</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fstrobe">21.3--fstrobe</a><br>each program's cases check that the call is a SysTaskCall with the descriptor first and the value after it</td><td></td></tr>
+<tr><td>21.3.2</td><td>"The first argument shall be either a multichannel descriptor or a file descriptor, which indicates where to direct the file output."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.2</td><td>What the file output tasks do: output to the files, any number of $fmonitor tasks active, one value to several channels</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.3</td><td>Syntax 21-6: $swrite, $sformat ( output_var , format_string [ , list_of_arguments ] ) ; and $sformatf ( format_string [ , list_of_arguments ] )</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.3</td><td>"The first argument to $swrite shall be a variable of integral, unpacked array of byte, or string data types"; $sformat and $sformatf need a format argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.3</td><td>"The application, if possible, can statically determine a mismatch in format specifiers and number of arguments and issue a compile-time error message." (either outcome is allowed)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.3</td><td>What the formatting tasks write into the string, and the run-time warning for a mismatch</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.4</td><td>"Files opened using file descriptors (fd) can be read from only if they were opened with either the r or r+ type values."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.4.1</td><td>Syntax 21-7: $fgetc ( fd ) and $ungetc ( c , fd )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fgetc/test_21.3--fgetc.cpp">21.3--fgetc</a> <span title="FgetcAssignmentIsBlockingIntoC, FgetcRhsIsSysFuncCallOnTheDescriptor">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fgetc/test_21.3--fgetc.cpp#L356">FgetcAssignmentIsBlockingIntoC</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fgetc/test_21.3--fgetc.cpp#L371">FgetcRhsIsSysFuncCallOnTheDescriptor</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--ungetc/test_21.3--ungetc.cpp">21.3--ungetc</a> <span title="SecondStatementIsUngetcSysFuncCall, UngetcArgumentsAreCharacterThenDescriptor, FgetcTakesTheDescriptorAlone">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--ungetc/test_21.3--ungetc.cpp#L412">SecondStatementIsUngetcSysFuncCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--ungetc/test_21.3--ungetc.cpp#L429">UngetcArgumentsAreCharacterThenDescriptor</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--ungetc/test_21.3--ungetc.cpp#L481">FgetcTakesTheDescriptorAlone</a>)</span></td><td></td></tr>
+<tr><td>21.3.4.1</td><td>Syntax 21-7 gives $fgetc one argument and $ungetc two</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.4.1</td><td>What the calls return: the next character, EOF (-1) on an error, a pushed back character returned by the next $fgetc</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.4.2</td><td>Syntax 21-7: $fgets ( str , fd )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fgets/test_21.3--fgets.cpp">21.3--fgets</a> <span title="SecondStatementIsFgetsSysFuncCall, FgetsArgumentsAreDestinationThenDescriptor, FgetsDestinationAndDescriptorAreNotSwapped">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fgets/test_21.3--fgets.cpp#L406">SecondStatementIsFgetsSysFuncCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fgets/test_21.3--fgets.cpp#L419">FgetsArgumentsAreDestinationThenDescriptor</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fgets/test_21.3--fgets.cpp#L438">FgetsDestinationAndDescriptorAreNotSwapped</a>)</span></td><td></td></tr>
+<tr><td>21.3.4.2</td><td>Syntax 21-7 gives $fgets two arguments</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.4.2</td><td>What $fgets reads and returns, and zero on an error</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.4.3</td><td>Syntax 21-7: $fscanf ( fd , format , args ) and $sscanf ( str , format , args )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fscanf/test_21.3--fscanf.cpp">21.3--fscanf</a> <span title="SecondStatementIsFscanfSysFuncCall, FscanfArgumentsAreDescriptorFormatThenDestination">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fscanf/test_21.3--fscanf.cpp#L391">SecondStatementIsFscanfSysFuncCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fscanf/test_21.3--fscanf.cpp#L405">FscanfArgumentsAreDescriptorFormatThenDestination</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--sscanf/test_21.3--sscanf.cpp">21.3--sscanf</a> <span title="FirstStatementIsSscanfSysFuncCall, SscanfArgumentsAreSourceFormatThenDestination">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--sscanf/test_21.3--sscanf.cpp#L356">FirstStatementIsSscanfSysFuncCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--sscanf/test_21.3--sscanf.cpp#L372">SscanfArgumentsAreSourceFormatThenDestination</a>)</span></td><td></td></tr>
+<tr><td>21.3.4.3</td><td>Syntax 21-7 gives $fscanf a descriptor and a format, and $sscanf a string and a format</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.4.3</td><td>The integer format specifiers "shall not be used with any unpacked aggregate data type"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.4.3</td><td>What the scan functions match and store, the return value and EOF on unknown bits</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.4.4</td><td>Syntax 21-7: $fread ( integral_var , fd )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fread/test_21.3--fread.cpp">21.3--fread</a> <span title="SecondStatementIsFreadSysFuncCall, FreadArgumentsAreDestinationThenDescriptor">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fread/test_21.3--fread.cpp#L377">SecondStatementIsFreadSysFuncCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fread/test_21.3--fread.cpp#L393">FreadArgumentsAreDestinationThenDescriptor</a>)</span></td><td></td></tr>
+<tr><td>21.3.4.4</td><td>Syntax 21-7: $fread ( mem , fd [ , [ start ] [ , count ] ] )</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.4.4</td><td>Syntax 21-7 gives $fread an integral variable or a memory, a descriptor, and at most a start and a count</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.4.4</td><td>What $fread loads: start and count, byte by byte, zero on an error</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.5</td><td>Syntax 21-8: $ftell ( fd ), $fseek ( fd , offset , operation ) and $rewind ( fd )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fpos/test_21.3--fpos.cpp">21.3--fpos</a> <span title="FseekIsASysFuncCallInStatementPosition, FseekArgumentsAreFdOffsetTwelveAndWhenceZero, RewindIsItsOwnCallOnFd">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fpos/test_21.3--fpos.cpp#L419">FseekIsASysFuncCallInStatementPosition</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fpos/test_21.3--fpos.cpp#L433">FseekArgumentsAreFdOffsetTwelveAndWhenceZero</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fpos/test_21.3--fpos.cpp#L466">RewindIsItsOwnCallOnFd</a>)</span></td><td></td></tr>
+<tr><td>21.3.5</td><td>Syntax 21-8 gives $ftell and $rewind one argument and $fseek three</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.5</td><td>What the positioning functions do: the offset, $fseek and $rewind cancel $ungetc, -1 on an error, append mode</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.6</td><td>Syntax 21-9: $fflush with an optional argument, a multichannel descriptor or a file descriptor</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fflush/test_21.3--fflush.cpp">21.3--fflush</a> <span title="FflushStatementIsATaskCallNamedFflush, FflushCallIsAZeroArgumentSysTaskCall, FflushTakesNoOperandWhileFcloseTakesOne">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fflush/test_21.3--fflush.cpp#L328">FflushStatementIsATaskCallNamedFflush</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fflush/test_21.3--fflush.cpp#L346">FflushCallIsAZeroArgumentSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--fflush/test_21.3--fflush.cpp#L377">FflushTakesNoOperandWhileFcloseTakesOne</a>)</span></td><td></td></tr>
+<tr><td>21.3.6</td><td>Syntax 21-9 gives $fflush at most one argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.6</td><td>$fflush writes buffered output to the files</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.7</td><td>Syntax 21-10: $ferror ( fd , str )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--ferror/test_21.3--ferror.cpp">21.3--ferror</a> <span title="FerrorRhsIsSysFuncCallOnDescriptorAndStringVariable, FerrorAssignmentIsBlockingIntoLocalErrno">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--ferror/test_21.3--ferror.cpp#L397">FerrorRhsIsSysFuncCallOnDescriptorAndStringVariable</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--ferror/test_21.3--ferror.cpp#L381">FerrorAssignmentIsBlockingIntoLocalErrno</a>)</span></td><td></td></tr>
+<tr><td>21.3.7</td><td>Syntax 21-10 gives $ferror a descriptor and a string</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.7</td><td>What $ferror writes into str and returns; zero and a cleared str when there was no error</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.3.8</td><td>Syntax 21-11: $feof ( fd )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--feof/test_21.3--feof.cpp">21.3--feof</a> <span title="DisplayArgumentIsFeofSysFuncCallOnFd, DisplayCallTakesExactlyOneComputedValue">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--feof/test_21.3--feof.cpp#L339">DisplayArgumentIsFeofSysFuncCallOnFd</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.3--feof/test_21.3--feof.cpp#L322">DisplayCallTakesExactlyOneComputedValue</a>)</span></td><td></td></tr>
+<tr><td>21.3.8</td><td>Syntax 21-11 gives $feof one argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.3.8</td><td>What $feof returns</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.4</td><td>Syntax 21-12: $readmemb ( filename , memory_name [ , start_addr [ , finish_addr ] ] ) ; and $readmemh</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.4--readmemb/test_21.4--readmemb.cpp">21.4--readmemb</a> <span title="InitialBodyStatementIsReadmembSysTaskCall, ReadmembArgumentsAreFilenameThenMemory, ReadmembFilenameAndMemoryAreNotSwapped">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.4--readmemb/test_21.4--readmemb.cpp#L384">InitialBodyStatementIsReadmembSysTaskCall</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.4--readmemb/test_21.4--readmemb.cpp#L402">ReadmembArgumentsAreFilenameThenMemory</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.4--readmemb/test_21.4--readmemb.cpp#L427">ReadmembFilenameAndMemoryAreNotSwapped</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.4--readmemh/test_21.4--readmemh.cpp">21.4--readmemh</a> <span title="InitialBodyStatementIsReadmemhAndNotReadmemb, ReadmemhArgumentsAreFilenameThenMemory">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.4--readmemh/test_21.4--readmemh.cpp#L395">InitialBodyStatementIsReadmemhAndNotReadmemb</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.4--readmemh/test_21.4--readmemh.cpp#L415">ReadmemhArgumentsAreFilenameThenMemory</a>)</span></td><td></td></tr>
+<tr><td>21.4</td><td>The forms with a start address and with a start and a finish address</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.4</td><td>Syntax 21-12 requires a file name and a memory, and allows at most two addresses; "The memory_name can be an unpacked array"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.4</td><td>"Higher order dimensions shall be specified with an index, rather than a complete or partial dimension range." and, for a slice, the addresses "shall fall within the bounds of the slice's range" (interpretation: checked at compile time for constants)</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.4</td><td>What the load does: the file contents, default and given addresses, the warnings and errors for the data and address ranges, execution at any time</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.4.1</td><td>A dynamic array or a queue is loaded without resizing; an associative array has an integral index</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.4.1</td><td>"When loading associative arrays, indices shall be of integral types."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.4.2</td><td>"If a numeric value is out of range for a given type, then an error shall be issued and no further reading shall take place."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.4.3</td><td>The tasks work with multidimensional unpacked arrays</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.5</td><td>Syntax 21-13: $writememb ( filename , memory_name [ , start_addr [ , finish_addr ] ] ) ; and $writememh</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.5</td><td>Syntax 21-13 requires a file name and a memory, and allows at most two addresses</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.5.1</td><td>Writing packed data: what is written to the file</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.5.2</td><td>"$writememb and $writememh can write out data corresponding to unpacked arrays of 2-state types"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.5.3</td><td>Address specifiers are not written for unpacked or dynamic arrays and are written for associative arrays</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.6</td><td>$test$plusargs ( string ) returns whether a plusarg matches</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.6--test/test_21.6--test.cpp">21.6--test</a> <span title="IfConditionIsTestPlusargsOnTheStringTEST, StatementIsAnUnqualifiedIfElse">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.6--test/test_21.6--test.cpp#L277">IfConditionIsTestPlusargsOnTheStringTEST</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.6--test/test_21.6--test.cpp#L259">StatementIsAnUnqualifiedIfElse</a>)</span></td><td></td></tr>
+<tr><td>21.6</td><td>$value$plusargs ( user_string, variable )</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.6--value/test_21.6--value.cpp">21.6--value</a> <span title="IfConditionIsValuePlusargsMatchingTestEqualsPercentD, ValuePlusargsSecondArgumentIsTheDestinationVariable">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.6--value/test_21.6--value.cpp#L333">IfConditionIsValuePlusargsMatchingTestEqualsPercentD</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.6--value/test_21.6--value.cpp#L359">ValuePlusargsSecondArgumentIsTheDestinationVariable</a>)</span></td><td></td></tr>
+<tr><td>21.6</td><td>$test$plusargs takes a string and $value$plusargs a user string and a variable; "The following are the only valid format strings" %d, %o, %h, %x, %b, %e, %f, %g, %s (interpretation: checked for a literal)</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.6</td><td>How a plusarg is matched and converted: the first match, the remainder, truncation, 'bx for illegal characters</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7</td><td>Value change dump (VCD) files: the introduction</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>21.7.1</td><td>Creating 4-state VCD file: "Several system tasks can be inserted in the source description to create and control the VCD file."</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>21.7.1.1</td><td>Syntax 21-14: $dumpfile ( filename ) ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp">21.7--dumpfile</a> <span title="DumpfileNamesOutVcd, AllSevenVcdRoutinesAreTasksWithSevenDistinctNames">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp#L359">DumpfileNamesOutVcd</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp#L487">AllSevenVcdRoutinesAreTasksWithSevenDistinctNames</a>)</span></td><td></td></tr>
+<tr><td>21.7.1.1</td><td>Syntax 21-14 gives $dumpfile one argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.7.1.1</td><td>"The $dumpfile task shall be used to specify the name of the VCD file."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.1.2</td><td>Syntax 21-15: $dumpvars without arguments</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp">21.7--dumpfile</a> <span title="DumpvarsIsCalledWithNoArguments">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp#L380">DumpvarsIsCalledWithNoArguments</a>)</span></td><td></td></tr>
+<tr><td>21.7.1.2</td><td>$dumpvars with a number of levels and a module or a variable</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.1.2</td><td>"the execution of all the $dumpvars tasks shall be at the same simulation time"; which variables are dumped</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.1.3</td><td>Syntax 21-16: $dumpoff ; and $dumpon ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp">21.7--dumpfile</a> <span title="TheFourDelayedDumpTasksAreOffOnFlushAll">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp#L470">TheFourDelayedDumpTasksAreOffOnFlushAll</a>)</span></td><td></td></tr>
+<tr><td>21.7.1.3</td><td>Syntax 21-16 gives $dumpoff and $dumpon no argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.7.1.3</td><td>"To suspend the dump, the $dumpoff task can be invoked." and $dumpon resumes it</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.1.4</td><td>Syntax 21-17: $dumpall ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp">21.7--dumpfile</a> <span title="TheFourDelayedDumpTasksAreOffOnFlushAll">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp#L470">TheFourDelayedDumpTasksAreOffOnFlushAll</a>)</span></td><td></td></tr>
+<tr><td>21.7.1.4</td><td>Syntax 21-17 gives $dumpall no argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.7.1.4</td><td>$dumpall creates a checkpoint with the current value of all selected variables</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.1.5</td><td>Syntax 21-18: $dumplimit ( filesize ) ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp">21.7--dumpfile</a> <span title="DumplimitArgumentIsTheWrittenMultiplication">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp#L389">DumplimitArgumentIsTheWrittenMultiplication</a>)</span></td><td></td></tr>
+<tr><td>21.7.1.5</td><td>Syntax 21-18 gives $dumplimit one argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.7.1.5</td><td>"The $dumplimit task can be used to set the size of the VCD file."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.1.6</td><td>Syntax 21-19: $dumpflush ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp">21.7--dumpfile</a> <span title="TheFourDelayedDumpTasksAreOffOnFlushAll">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpfile/test_21.7--dumpfile.cpp#L470">TheFourDelayedDumpTasksAreOffOnFlushAll</a>)</span></td><td></td></tr>
+<tr><td>21.7.1.6</td><td>Syntax 21-19 gives $dumpflush no argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.7.1.6</td><td>$dumpflush empties the operating system buffer of the VCD file</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.2</td><td>Format of 4-state VCD file: the heading of 21.7.2.1 to 21.7.2.4</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>21.7.2.1</td><td>Syntax 21-20: the layout of a 4-state VCD file, the values that can be dumped, no part-select or expression</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.2.2</td><td>"Dumps of value changes to scalar variables shall not have any white space between the value and the identifier code." and the vector form, Tables 21-8 and 21-9</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.2.3</td><td>The keyword commands of Table 21-10, "In the $var section, a net of net type uwire shall have a var_type of wire."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.3</td><td>Creating extended VCD file: the heading of 21.7.3.1 to 21.7.3.7</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>21.7.3.1</td><td>Syntax 21-21: $dumpports ( scope_list , filename ) ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp">21.7--dumpports</a> <span title="DumpportsNamesTheTopScopeAndTheFile">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp#L429">DumpportsNamesTheTopScopeAndTheFile</a>)</span></td><td></td></tr>
+<tr><td>21.7.3.1</td><td>"String literals are not allowed for the module_identifier." and only modules are allowed</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.3.1</td><td>"Each scope specified in the scope_list shall be unique." and the scope lists of several calls are unique; "Specifying the same filename multiple times is not allowed."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.7.3.1</td><td>The defaults (the calling module, dumpports.vcd), start of dumping and file checks</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.3.2</td><td>Syntax 21-22: $dumpportsoff ( filename ) ; and $dumpportson ( filename ) ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp">21.7--dumpports</a> <span title="TheFourDelayedDumpportsCallsAreOffOnFlushAll">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp#L547">TheFourDelayedDumpportsCallsAreOffOnFlushAll</a>)</span></td><td></td></tr>
+<tr><td>21.7.3.2</td><td>Syntax 21-22 gives $dumpportsoff and $dumpportson one argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.7.3.2</td><td>What the off and on tasks do, with and without a file name</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.3.3</td><td>Syntax 21-23: $dumpportsall ( filename ) ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp">21.7--dumpports</a> <span title="TheFourDelayedDumpportsCallsAreOffOnFlushAll">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp#L547">TheFourDelayedDumpportsCallsAreOffOnFlushAll</a>)</span></td><td></td></tr>
+<tr><td>21.7.3.3</td><td>Syntax 21-23 gives $dumpportsall one argument</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.7.3.3</td><td>$dumpportsall creates a checkpoint of the ports</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.3.4</td><td>Syntax 21-24: $dumpportslimit ( filesize , filename ) ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp">21.7--dumpports</a> <span title="DumpportslimitTakesTheWrittenMultiplicationThenTheFile">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp#L459">DumpportslimitTakesTheWrittenMultiplicationThenTheFile</a>)</span></td><td></td></tr>
+<tr><td>21.7.3.4</td><td>"The filesize integer argument is required"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>21.7.3.4</td><td>$dumpportslimit stops dumping at the file size</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.3.5</td><td>Syntax 21-25: $dumpportsflush ( filename ) ;</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp">21.7--dumpports</a> <span title="TheFourDelayedDumpportsCallsAreOffOnFlushAll">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.7--dumpports/test_21.7--dumpports.cpp#L547">TheFourDelayedDumpportsCallsAreOffOnFlushAll</a>)</span></td><td></td></tr>
+<tr><td>21.7.3.5</td><td>$dumpportsflush flushes the VCD buffers, of all files when no file name is given</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.3.6</td><td>Description of keyword commands of the extended VCD file</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.3.6.1</td><td>Syntax 21-26: $vcdclose final_simulation_time $end is a keyword of the VCD file</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.3.7</td><td>"If a filename is specified that does not match a filename specified in a $dumpports call, the control task shall be ignored."; with no argument the name or empty parentheses mean the default</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.4</td><td>Format of extended VCD file: the heading of 21.7.4.1 to 21.7.4.4</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>21.7.4.1</td><td>Syntax 21-27: the layout of an extended VCD file</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.4.2</td><td>Syntax 21-28: extended VCD node information, the port and vector index</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.4.3</td><td>Syntax 21-29: the value change section</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.4.3.1</td><td>The state characters of extended VCD</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.4.3.2</td><td>"Drivers are considered only in terms of primitives, continuous assignments, and procedural continuous assignments."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>21.7.4.4</td><td>Extended VCD file format example</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>21.7.5</td><td>VCD SystemVerilog type mappings of Table 21-11</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>6.21<br><small>outside clause 21</small></td><td>A variable with an initialization value in a static procedural block needs an explicit static or automatic: int val = 1234; in an initial block is an error</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--display/test_21.2_display.cpp">21.2--display</a><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--display">21.2--display</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--display-boh">21.2--display-boh</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--write">21.2--write</a>, <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-21/21.2--write-boh">21.2--write-boh</a> (LocalValInitializerWithoutLifetimeIsReported)</td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>130 requirements</td><td>27 Supported<br>30 Partially supported<br>64 Not tested<br>9 Not applicable</td><td>28 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+<p>Rows marked "outside clause 21" are rules of other clauses that a chapter 21 test asserts; they are not counted in the totals.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

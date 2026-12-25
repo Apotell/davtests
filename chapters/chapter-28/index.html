@@ -1,0 +1,1743 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-27/">
+      
+      
+        <link rel="next" href="../chapter-29/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>28. Gate-level and switch-level modeling - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-28-gate-level-and-switch-level-modeling" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              28. Gate-level and switch-level modeling
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-16/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-28-gate-level-and-switch-level-modeling">Chapter 28: Gate-level and switch-level modeling<a class="headerlink" href="#chapter-28-gate-level-and-switch-level-modeling" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>81 requirements</td><td>50 Supported<br>2 Partially supported<br>1 Not supported<br>25 Not tested<br>2 Not applicable<br>1 UNVERIFIED</td><td>52 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>28.1</td><td>General: the clause describes the built-in gate and switch primitives</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>28.2</td><td>Overview: the clause describes the syntax and semantics of the built-in primitives</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>28.3</td><td>Syntax 28-1: a gate or switch instance declaration has the keyword of the primitive, an optional drive strength, an optional delay, an optional name, an optional range and the terminal list</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--gate_decl_list/test_28.3--gate_decl_list.cpp">28.3--gate_decl_list</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--enable_gate_list/test_28.3--enable_gate_list.cpp">28.3--enable_gate_list</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--mos_cmos_switch_list/test_28.3--mos_cmos_switch_list.cpp">28.3--mos_cmos_switch_list</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--pass_switch_list/test_28.3--pass_switch_list.cpp">28.3--pass_switch_list</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--pull_gate_list/test_28.3--pull_gate_list.cpp">28.3--pull_gate_list</a></td><td></td></tr>
+<tr><td>28.3</td><td>Several instances of one primitive type can be declared as a comma-separated list, and all of them have the same drive strength and delay</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--n_input_gate_list/test_28.3--n_input_gate_list.cpp">28.3--n_input_gate_list</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--n_output_gate_list/test_28.3--n_output_gate_list.cpp">28.3--n_output_gate_list</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--decl_list_instance_delay_err/test_28.3--decl_list_instance_delay_err.cpp">28.3--decl_list_instance_delay_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--decl_list_instance_strength_err/test_28.3--decl_list_instance_strength_err.cpp">28.3--decl_list_instance_strength_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--decl_list_mixed_type_err/test_28.3--decl_list_mixed_type_err.cpp">28.3--decl_list_mixed_type_err</a></td><td></td></tr>
+<tr><td>28.3.1</td><td>Table 28-1: a declaration begins with one of and, nand, nor, or, xnor, xor, buf, not, bufif0, bufif1, notif0, notif1, pulldown, pullup, cmos, nmos, pmos, rcmos, rnmos, rpmos, tran, tranif0, tranif1, rtran, rtranif0, rtranif1</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.1--gate_all_types/test_28.3.1--gate_all_types.cpp">28.3.1--gate_all_types</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.1--gate_keyword_case/test_28.3.1--gate_keyword_case.cpp">28.3.1--gate_keyword_case</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.1--gate_in_generate/test_28.3.1--gate_in_generate.cpp">28.3.1--gate_in_generate</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.1--decl_without_keyword_err/test_28.3.1--decl_without_keyword_err.cpp">28.3.1--decl_without_keyword_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.1--gate_keyword_as_name_err/test_28.3.1--gate_keyword_as_name_err.cpp">28.3.1--gate_keyword_as_name_err</a></td><td></td></tr>
+<tr><td>28.3.2</td><td>"Only the instances of the gate primitives shown in Table 28-2 can have the drive strength specification" (and, nand, or, nor, xor, xnor, buf, bufif0, bufif1, not, notif0, notif1, pulldown, pullup)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--gate_strength_spec/test_28.3.2--gate_strength_spec.cpp">28.3.2--gate_strength_spec</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_on_mos_err/test_28.3.2--strength_on_mos_err.cpp">28.3.2--strength_on_mos_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_on_cmos_err/test_28.3.2--strength_on_cmos_err.cpp">28.3.2--strength_on_cmos_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_on_tran_err/test_28.3.2--strength_on_tran_err.cpp">28.3.2--strength_on_tran_err</a></td><td></td></tr>
+<tr><td>28.3.2</td><td>A drive strength has both a strength1 and a strength0 specification (pullup and pulldown excepted)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_single_on_and_err/test_28.3.2--strength_single_on_and_err.cpp">28.3.2--strength_single_on_and_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--gate_strength_spec/test_28.3.2--gate_strength_spec.cpp">28.3.2--gate_strength_spec</a></td><td></td></tr>
+<tr><td>28.3.2</td><td>The strength follows the gate type keyword and precedes any delay; strength0 can precede or follow strength1; the two are separated by a comma and enclosed in parentheses</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_after_delay_err/test_28.3.2--strength_after_delay_err.cpp">28.3.2--strength_after_delay_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_no_comma_err/test_28.3.2--strength_no_comma_err.cpp">28.3.2--strength_no_comma_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_same_level_err/test_28.3.2--strength_same_level_err.cpp">28.3.2--strength_same_level_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--gate_strength_spec/test_28.3.2--gate_strength_spec.cpp">28.3.2--gate_strength_spec</a></td><td></td></tr>
+<tr><td>28.3.2</td><td>pullup has no strength, only strength1, or both; pulldown has no strength, only strength0, or both</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--pullup_strength0_only_err/test_28.3.2--pullup_strength0_only_err.cpp">28.3.2--pullup_strength0_only_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--pulldown_strength1_only_err/test_28.3.2--pulldown_strength1_only_err.cpp">28.3.2--pulldown_strength1_only_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.10--pull_sources/test_28.10--pull_sources.cpp">28.10--pull_sources</a></td><td></td></tr>
+<tr><td>28.3.2</td><td>strength1 is one of supply1, strong1, pull1, weak1 and strength0 one of supply0, strong0, pull0, weak0</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_all_levels/test_28.3.2--strength_all_levels.cpp">28.3.2--strength_all_levels</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_same_level_err/test_28.3.2--strength_same_level_err.cpp">28.3.2--strength_same_level_err</a></td><td></td></tr>
+<tr><td>28.3.2</td><td>"Specifying highz1 as strength1 shall cause the gate or switch to output a logic value z in place of a 1" (highz0 likewise for 0)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.3.2</td><td>"The strength specifications (highz0, highz1) and (highz1, highz0) shall be considered invalid"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_highz_pair_err/test_28.3.2--strength_highz_pair_err.cpp">28.3.2--strength_highz_pair_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--strength_highz_pair_rev_err/test_28.3.2--strength_highz_pair_rev_err.cpp">28.3.2--strength_highz_pair_rev_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.2--pullup_highz_err/test_28.3.2--pullup_highz_err.cpp">28.3.2--pullup_highz_err</a></td><td></td></tr>
+<tr><td>28.3.2</td><td>"In the absence of a strength specification, the instances shall have the default strengths strong1 and strong0"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.3.3</td><td>A delay specification can contain up to three delay values, depending on the gate type; each value can be min:typ:max (28.16.1); a declaration with no delay has none</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--gate_delay_spec/test_28.3.3--gate_delay_spec.cpp">28.3.3--gate_delay_spec</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--delay_value_forms/test_28.3.3--delay_value_forms.cpp">28.3.3--delay_value_forms</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--delay_mintypmax/test_28.3.3--delay_mintypmax.cpp">28.3.3--delay_mintypmax</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--delay_empty_err/test_28.3.3--delay_empty_err.cpp">28.3.3--delay_empty_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--delay_missing_value_err/test_28.3.3--delay_missing_value_err.cpp">28.3.3--delay_missing_value_err</a></td><td></td></tr>
+<tr><td>28.3.3</td><td>"The pullup and pulldown instance declarations shall not include delay specifications"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--pull_delay_err/test_28.3.3--pull_delay_err.cpp">28.3.3--pull_delay_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--pulldown_delay_err/test_28.3.3--pulldown_delay_err.cpp">28.3.3--pulldown_delay_err</a></td><td></td></tr>
+<tr><td>28.3.4</td><td>An optional name can be given to a gate or switch instance</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.4--unnamed_instances/test_28.3.4--unnamed_instances.cpp">28.3.4--unnamed_instances</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.4--escaped_names/test_28.3.4--escaped_names.cpp">28.3.4--escaped_names</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.4--instance_name_dup_err/test_28.3.4--instance_name_dup_err.cpp">28.3.4--instance_name_dup_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.4--instance_name_dup_net_err/test_28.3.4--instance_name_dup_net_err.cpp">28.3.4--instance_name_dup_net_err</a></td><td></td></tr>
+<tr><td>28.3.4</td><td>"If multiple instances are declared as an array of instances, an identifier shall be used to name the instances"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.5--gate_array_no_name_err/test_28.3.5--gate_array_no_name_err.cpp">28.3.5--gate_array_no_name_err</a></td><td></td></tr>
+<tr><td>28.3.5</td><td>The range is two constant expressions, lhi and rhi, separated by a colon in square brackets; neither is required to be zero and lhi is not required to be larger than rhi (read as applying to arrays of module instances too (interpretation))</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_instance_array/test_28.3_ic_instance_array.cpp">28.3--ic_instance_array</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_err_instance_array/test_28.3_ic_err_instance_array.cpp">28.3--ic_err_instance_array</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.5--array_range_param/test_28.3.5--array_range_param.cpp">28.3.5--array_range_param</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.5--gate_array_range/test_28.3.5--gate_array_range.cpp">28.3.5--gate_array_range</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.5--array_range_nonconst_err/test_28.3.5--array_range_nonconst_err.cpp">28.3.5--array_range_nonconst_err</a><br>(the instance counts are checked only in an elaborated model<br>those cases are skipped)</td><td></td></tr>
+<tr><td>28.3.5</td><td>A [lhi:rhi] range represents abs(lhi-rhi)+1 instances; if both expressions are equal, one instance is generated</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.3.5</td><td>"An array of instances shall have a continuous range. One instance identifier shall be associated with only one range" (the illegal nand #2 t_nand[0:3] ( ... ), t_nand[4:7] ( ... );)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.5--array_two_ranges_err/test_28.3.5--array_two_ranges_err.cpp">28.3.5--array_two_ranges_err</a></td><td></td></tr>
+<tr><td>28.3.5</td><td>The range specification is optional; with none, a single instance is created</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.5--gate_array_range/test_28.3.5--gate_array_range.cpp">28.3.5--gate_array_range</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.5--array_all_categories/test_28.3.5--array_all_categories.cpp">28.3.5--array_all_categories</a></td><td></td></tr>
+<tr><td>28.3.6</td><td>The connection list is enclosed in parentheses with commas between terminals; the number of terminals follows Syntax 28-1 (n-input: output and 1 or more inputs; n-output: 1 or more outputs and an input; enable gates and MOS switches: 3; cmos: 4; pass switches: 2; pass switches with enable: 3; pull gates: 1)</td><td>Supported</td><td><code>28.3.6--conn_list_*_err</code> (3 programs)<br><code>28.*--*_terms_err</code> (9 programs)<br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.4--and_no_input_err/test_28.4--and_no_input_err.cpp">28.4--and_no_input_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.5--buf_no_input_err/test_28.5--buf_no_input_err.cpp">28.5--buf_no_input_err</a></td><td></td></tr>
+<tr><td>28.3.6</td><td>"The output or bidirectional terminals shall always come first in the terminal list, followed by the input terminals"; an output or bidirectional terminal is a net lvalue</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.6--gate_output_variable_err/test_28.3.6--gate_output_variable_err.cpp">28.3.6--gate_output_variable_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.4--n_input_output_not_lvalue_err/test_28.4--n_input_output_not_lvalue_err.cpp">28.4--n_input_output_not_lvalue_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.5--buf_output_not_lvalue_err/test_28.5--buf_output_not_lvalue_err.cpp">28.5--buf_output_not_lvalue_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.6--gate_terminal_exprs/test_28.3.6--gate_terminal_exprs.cpp">28.3.6--gate_terminal_exprs</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.6--inout_terminal_selects/test_28.3.6--inout_terminal_selects.cpp">28.3.6--inout_terminal_selects</a></td><td></td></tr>
+<tr><td>28.3.6</td><td>For a port whose bit length equals the bit length of the single-instance port, the expression is connected to each instance</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.3.6</td><td>"If the instance-array port expression is an interconnect port or interconnect net expression, the bit-length of the port expression shall be the same as the instance array length"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_err_instance_array/test_28.3_ic_err_instance_array.cpp">28.3--ic_err_instance_array</a> <span title="EightBitsOnFourInstancesIsRejected, ThreeBitsOnFourInstancesIsRejected, SixBitsOnTwoInstancesIsRejected, InterconnectPortOnArrayIsRejected">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_err_instance_array/test_28.3_ic_err_instance_array.cpp#L183">EightBitsOnFourInstancesIsRejected</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_err_instance_array/test_28.3_ic_err_instance_array.cpp#L189">ThreeBitsOnFourInstancesIsRejected</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_err_instance_array/test_28.3_ic_err_instance_array.cpp#L195">SixBitsOnTwoInstancesIsRejected</a>, &hellip;)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_instance_array/test_28.3_ic_instance_array.cpp">28.3--ic_instance_array</a> <span title="InterconnectWidthMatchesArrayLength, ArrayConnections, ElementOfUnpackedArray, InterconnectPortForwardedToArray, CompilesWithoutErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_instance_array/test_28.3_ic_instance_array.cpp#L280">InterconnectWidthMatchesArrayLength</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_instance_array/test_28.3_ic_instance_array.cpp#L311">ArrayConnections</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_instance_array/test_28.3_ic_instance_array.cpp#L335">ElementOfUnpackedArray</a>, &hellip;)</span></td><td></td></tr>
+<tr><td>28.3.6</td><td>"If bit lengths are different, each instance shall get a part-select of the port expression, of a bit length equal to the instance port bit length. The LSB of the port expression shall be connected to the instance corresponding to the right-hand index of the array range"</td><td>UNVERIFIED</td><td></td><td></td></tr>
+<tr><td>28.3.6</td><td>"Too many or too few bits to connect to all the instances shall be considered an error": gate arrays</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.6--gate_array_bits_err/test_28.3.6--gate_array_bits_err.cpp">28.3.6--gate_array_bits_err</a></td><td></td></tr>
+<tr><td>28.3.6</td><td>"Too many or too few bits to connect to all the instances shall be considered an error": arrays of module instances with ordinary ports</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>28.3.6</td><td>An individual instance of an array is referenced like an element of an array of logic types (nand_array[1])</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.3.6</td><td>Examples 2 to 4: driver, busdriver, busdriver_equiv and dffn with MxN_pipeline are legal</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.4</td><td>A declaration of a multiple input gate begins with and, nand, nor, or, xor or xnor</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.4--gate_n_input/test_28.4--gate_n_input.cpp">28.4--gate_n_input</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.4--n_input_wide/test_28.4--n_input_wide.cpp">28.4--n_input_wide</a></td><td></td></tr>
+<tr><td>28.4</td><td>The delay specification has zero, one or two delays: the first is the rise delay, the second the fall delay, and one delay gives both</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.4--and_three_delays_err/test_28.4--and_three_delays_err.cpp">28.4--and_three_delays_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--delay_value_forms/test_28.3.3--delay_value_forms.cpp">28.3.3--delay_value_forms</a></td><td></td></tr>
+<tr><td>28.4</td><td>These six gates have one output and one or more inputs; the first terminal is the output and the others are inputs</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.4--gate_n_input/test_28.4--gate_n_input.cpp">28.4--gate_n_input</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.4--n_input_wide/test_28.4--n_input_wide.cpp">28.4--n_input_wide</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.4--and_no_input_err/test_28.4--and_no_input_err.cpp">28.4--and_no_input_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.4--n_input_output_not_lvalue_err/test_28.4--n_input_output_not_lvalue_err.cpp">28.4--n_input_output_not_lvalue_err</a></td><td></td></tr>
+<tr><td>28.4</td><td>Truth tables (Table 28-3); more than two inputs are a natural extension and do not alter propagation delays</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.5</td><td>A declaration of a multiple output gate begins with buf or not</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.5--gate_buf_not/test_28.5--gate_buf_not.cpp">28.5--gate_buf_not</a></td><td></td></tr>
+<tr><td>28.5</td><td>The delay specification has zero, one or two delays</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.5--buf_three_delays_err/test_28.5--buf_three_delays_err.cpp">28.5--buf_three_delays_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.5--gate_buf_not/test_28.5--gate_buf_not.cpp">28.5--gate_buf_not</a></td><td></td></tr>
+<tr><td>28.5</td><td>"The last terminal in the terminal list shall connect to the input of the logic gate, and the other terminals shall connect to the outputs of the logic gate"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.5--buf_not_terminals/test_28.5--buf_not_terminals.cpp">28.5--buf_not_terminals</a></td><td></td></tr>
+<tr><td>28.5</td><td>Truth tables for buf and not (Table 28-4)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.6</td><td>A declaration of a three-state gate begins with bufif0, bufif1, notif0 or notif1</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.6--gate_three_state/test_28.6--gate_three_state.cpp">28.6--gate_three_state</a></td><td></td></tr>
+<tr><td>28.6</td><td>The delay specification has zero, one, two or three delays (rise, fall, transition to z)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.6</td><td>One output, one data input and one control input; the order is output, data input, control input</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.6--three_state_terminal_exprs/test_28.6--three_state_terminal_exprs.cpp">28.6--three_state_terminal_exprs</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.6--bufif_four_terms_err/test_28.6--bufif_four_terms_err.cpp">28.6--bufif_four_terms_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.6--three_state_two_terms_err/test_28.6--three_state_two_terms_err.cpp">28.6--three_state_two_terms_err</a></td><td></td></tr>
+<tr><td>28.6</td><td>The gates can output z; the symbols L and H; delays to H and L are as to x; truth tables (Table 28-5)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.7</td><td>A declaration of a MOS switch begins with nmos, pmos, rnmos or rpmos</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.7--mos_switches/test_28.7--mos_switches.cpp">28.7--mos_switches</a></td><td></td></tr>
+<tr><td>28.7</td><td>The delay specification has zero, one, two or three delays</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.7--mos_four_delays_err/test_28.7--mos_four_delays_err.cpp">28.7--mos_four_delays_err</a></td><td></td></tr>
+<tr><td>28.7</td><td>One output, one data input and one control input; the order is output, data input, control input</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.7--mos_terminal_exprs/test_28.7--mos_terminal_exprs.cpp">28.7--mos_terminal_exprs</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.7--mos_four_terms_err/test_28.7--mos_four_terms_err.cpp">28.7--mos_four_terms_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.7--nmos_two_terms_err/test_28.7--nmos_two_terms_err.cpp">28.7--nmos_two_terms_err</a></td><td></td></tr>
+<tr><td>28.7</td><td>Truth tables (Table 28-6), the symbols L and H, and the strength change of nmos and pmos (28.13) and rnmos and rpmos (28.14)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.8</td><td>A declaration of a bidirectional pass switch begins with tran, tranif0, tranif1, rtran, rtranif0 or rtranif1</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--bidir_switches/test_28.8--bidir_switches.cpp">28.8--bidir_switches</a></td><td></td></tr>
+<tr><td>28.8</td><td>tran and rtran have two bidirectional terminals and "shall not accept delay specifications"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--tran_delay_err/test_28.8--tran_delay_err.cpp">28.8--tran_delay_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--tran_three_terms_err/test_28.8--tran_three_terms_err.cpp">28.8--tran_three_terms_err</a></td><td></td></tr>
+<tr><td>28.8</td><td>tranif0, tranif1, rtranif0 and rtranif1 have three items (two bidirectional terminals and a control input) and may accept one or two delays</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--bidir_switches/test_28.8--bidir_switches.cpp">28.8--bidir_switches</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--tranif_three_delays_err/test_28.8--tranif_three_delays_err.cpp">28.8--tranif_three_delays_err</a></td><td></td></tr>
+<tr><td>28.8</td><td>"The first two shall be bidirectional terminals that conduct signals to and from the devices"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--bidir_switches/test_28.8--bidir_switches.cpp">28.8--bidir_switches</a></td><td></td></tr>
+<tr><td>28.8</td><td>"The control input shall be one of three types: A 4-state net, a 4-state variable, or a 2-state variable"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--tranif_control_kinds/test_28.8--tranif_control_kinds.cpp">28.8--tranif_control_kinds</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--tranif_control_type_err/test_28.8--tranif_control_type_err.cpp">28.8--tranif_control_type_err</a></td><td></td></tr>
+<tr><td>28.8</td><td>The bidirectional terminals of rtran, rtranif1 and rtranif0 are connected only to scalar nets or bit-selects of vector nets</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--rtran_vector_err/test_28.8--rtran_vector_err.cpp">28.8--rtran_vector_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--bidir_switches/test_28.8--bidir_switches.cpp">28.8--bidir_switches</a></td><td></td></tr>
+<tr><td>28.8</td><td>"A bidirectional switch may not connect nets of two different user-defined net types or a user-defined net type and a built-in net type"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--tran_udnt_err/test_28.8--tran_udnt_err.cpp">28.8--tran_udnt_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--tran_udnt/test_28.8--tran_udnt.cpp">28.8--tran_udnt</a></td><td></td></tr>
+<tr><td>28.8</td><td>tran, tranif1 and tranif0 may be connected to nets of user-defined net types; rtran, rtranif1 and rtranif0 are limited to scalar nets and bit-selects of built-in nets (so a user-defined net on rtran is illegal (interpretation))</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--tran_udnt/test_28.8--tran_udnt.cpp">28.8--tran_udnt</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.8--tran_udnt_err/test_28.8--tran_udnt_err.cpp">28.8--tran_udnt_err</a></td><td></td></tr>
+<tr><td>28.8</td><td>Switches on user-defined net types are off for x and z controls; no delay through the bidirectional terminals; strength rules (28.13, 28.14); no strength reduction on user-defined net types</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.9</td><td>A declaration of a CMOS switch begins with cmos or rcmos</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.9--cmos_switches/test_28.9--cmos_switches.cpp">28.9--cmos_switches</a></td><td></td></tr>
+<tr><td>28.9</td><td>The delay specification has zero, one, two or three delays</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.9--rcmos_four_delays_err/test_28.9--rcmos_four_delays_err.cpp">28.9--rcmos_four_delays_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.9--cmos_switches/test_28.9--cmos_switches.cpp">28.9--cmos_switches</a></td><td></td></tr>
+<tr><td>28.9</td><td>A CMOS switch has a data output, a data input and two control inputs; the order is output, data input, n-channel control, p-channel control</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.9--cmos_terminal_exprs/test_28.9--cmos_terminal_exprs.cpp">28.9--cmos_terminal_exprs</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.9--cmos_three_terms_err/test_28.9--cmos_three_terms_err.cpp">28.9--cmos_three_terms_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.9--cmos_five_terms_err/test_28.9--cmos_five_terms_err.cpp">28.9--cmos_five_terms_err</a></td><td></td></tr>
+<tr><td>28.9</td><td>cmos is a pmos and an nmos sharing data terminals with separate controls; rcmos is an rpmos and an rnmos; strength rules (28.13, 28.14)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.10</td><td>A declaration of a pullup or pulldown source begins with pullup or pulldown; each instance has one terminal</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.10--pull_sources/test_28.10--pull_sources.cpp">28.10--pull_sources</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.10--pull_terminal_selects/test_28.10--pull_terminal_selects.cpp">28.10--pull_terminal_selects</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.10--pull_no_terms_err/test_28.10--pull_no_terms_err.cpp">28.10--pull_no_terms_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.10--pullup_two_terms_err/test_28.10--pullup_two_terms_err.cpp">28.10--pullup_two_terms_err</a></td><td></td></tr>
+<tr><td>28.10</td><td>A pullup places 1 and a pulldown 0 on the nets, with pull strength without a strength specification; a strength1 on pullup or a strength0 on pulldown gives the strength; a strength0 on pullup or strength1 on pulldown is ignored</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.10</td><td>There shall be no delay specifications for these sources</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--pull_delay_err/test_28.3.3--pull_delay_err.cpp">28.3.3--pull_delay_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3.3--pulldown_delay_err/test_28.3.3--pulldown_delay_err.cpp">28.3.3--pulldown_delay_err</a></td><td></td></tr>
+<tr><td>28.11</td><td>The strength0 and strength1 components of a strength specification; "The combinations (highz0, highz1) and (highz1, highz0) shall be considered illegal" (nets and continuous assignments)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.11--net_decl_highz_pair_err/test_28.11--net_decl_highz_pair_err.cpp">28.11--net_decl_highz_pair_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.11--assign_highz_pair_err/test_28.11--assign_highz_pair_err.cpp">28.11--assign_highz_pair_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.11--assign_strength_levels/test_28.11--assign_strength_levels.cpp">28.11--assign_strength_levels</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.11--net_drive_strength_no_assign_err/test_28.11--net_drive_strength_no_assign_err.cpp">28.11--net_drive_strength_no_assign_err</a></td><td></td></tr>
+<tr><td>28.11</td><td>Driving strengths come from gate and continuous assignment outputs, charge storage strengths from trireg; the strength levels of a known, unknown and z value lie in the parts of the scale of Figure 28-2</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.12</td><td>A net has a value and one unambiguous or one ambiguous strength; signals combine by 28.12.1 to 28.12.4; nets of user-defined net types have no strength levels, combine by 6.6.7 and ignore the strength of their drivers</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.12.1</td><td>The stronger signal dominates; like values take the greater strength; identical signals give the same signal; unlike values of the same strength have three possible results</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.12.2</td><td>Ambiguous strengths: opposite values of one strength give x with the strength levels of both and all smaller ones; combinations of ambiguous signals give a range that includes the components</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.12.3</td><td>An ambiguous signal combined with an unambiguous one: levels above remain, levels at or below disappear, a gap between opposite values is filled (rules a, b, c)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.12.4</td><td>triand, wand, trior and wor resolve conflicts of equal strength by treating the signals as inputs of logic functions</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.13</td><td>nmos, pmos and cmos pass the strength of the data input, with supply reduced to strong; tran, tranif0 and tranif1 do not affect strength, with supply reduced to strong</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.14</td><td>rnmos, rpmos, rcmos, rtran, rtranif1 and rtranif0 reduce the strength of signals by Table 28-8</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.15</td><td>tri0, tri1, supply0 and supply1 generate signals of specific strengths; trireg can specify one of two strengths besides the default</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15--net_type_strengths/test_28.15--net_type_strengths.cpp">28.15--net_type_strengths</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15--trireg_charge_decl_forms/test_28.15--trireg_charge_decl_forms.cpp">28.15--trireg_charge_decl_forms</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15--strength_net_drivers/test_28.15--strength_net_drivers.cpp">28.15--strength_net_drivers</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15--charge_strength_strength_nets_err/test_28.15--charge_strength_strength_nets_err.cpp">28.15--charge_strength_strength_nets_err</a></td><td></td></tr>
+<tr><td>28.15.1</td><td>tri0 holds value 0 and tri1 value 1 with pull strength in the absence of an overriding source</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.15.2</td><td>A trireg charge storage strength is large, medium or small, given in the net declaration; the default is medium</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15.2--trireg_charge_storage/test_28.15.2--trireg_charge_storage.cpp">28.15.2--trireg_charge_storage</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15--trireg_charge_decl_forms/test_28.15--trireg_charge_decl_forms.cpp">28.15--trireg_charge_decl_forms</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15.2--trireg_unknown_charge_err/test_28.15.2--trireg_unknown_charge_err.cpp">28.15.2--trireg_unknown_charge_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15--trireg_two_charges_err/test_28.15--trireg_two_charges_err.cpp">28.15--trireg_two_charges_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15.2--trireg_decl_assign/test_28.15.2--trireg_decl_assign.cpp">28.15.2--trireg_decl_assign</a></td><td></td></tr>
+<tr><td>28.15.3</td><td>supply0 and supply1 nets have supply driving strengths</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15.3--supply_drive_strength_err/test_28.15.3--supply_drive_strength_err.cpp">28.15.3--supply_drive_strength_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15.3--supply_extra_drivers/test_28.15.3--supply_extra_drivers.cpp">28.15.3--supply_extra_drivers</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.15.3--supply_data_type_err/test_28.15.3--supply_data_type_err.cpp">28.15.3--supply_data_type_err</a></td><td></td></tr>
+<tr><td>28.16</td><td>Up to three delays per gate output or net (rise, fall, turn-off); the default is zero; one delay is used for all; two are rise and fall; the delay to z or x is the lesser</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16--net_delays/test_28.16--net_delays.cpp">28.16--net_delays</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16--assign_delay_forms/test_28.16--assign_delay_forms.cpp">28.16--assign_delay_forms</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16--zero_delays_and_net_kinds/test_28.16--zero_delays_and_net_kinds.cpp">28.16--zero_delays_and_net_kinds</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16--net_four_delays_err/test_28.16--net_four_delays_err.cpp">28.16--net_four_delays_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16--gate_four_delays_err/test_28.16--gate_four_delays_err.cpp">28.16--gate_four_delays_err</a></td><td></td></tr>
+<tr><td>28.16</td><td>The strength of the input signal does not affect the propagation delay</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.16.1</td><td>Delays take three values each for rise, fall and turn-off, as min:typ:max expressions; no relation between the three is required</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16.1--gate_min_typ_max/test_28.16.1--gate_min_typ_max.cpp">28.16.1--gate_min_typ_max</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16.1--mintypmax_expressions/test_28.16.1--mintypmax_expressions.cpp">28.16.1--mintypmax_expressions</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16.1--mintypmax_udp_delays/test_28.16.1--mintypmax_udp_delays.cpp">28.16.1--mintypmax_udp_delays</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16.1--mintypmax_no_parens_err/test_28.16.1--mintypmax_no_parens_err.cpp">28.16.1--mintypmax_no_parens_err</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16.1--mintypmax_two_values_err/test_28.16.1--mintypmax_two_values_err.cpp">28.16.1--mintypmax_two_values_err</a></td><td></td></tr>
+<tr><td>28.16.2</td><td>A trireg delay has up to three values: rise, fall and charge decay time</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16.2--trireg_charge_decay/test_28.16.2--trireg_charge_decay.cpp">28.16.2--trireg_charge_decay</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16.2--trireg_four_delays_err/test_28.16.2--trireg_four_delays_err.cpp">28.16.2--trireg_four_delays_err</a></td><td></td></tr>
+<tr><td>28.16.2.1</td><td>The charge decay process begins when the drivers turn off and ends on two conditions</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>28.16.2.2</td><td>The third delay of a trireg declaration is the charge decay time and is preceded by a rise and a fall delay</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16.2.2--decay_delay_forms/test_28.16.2.2--decay_delay_forms.cpp">28.16.2.2--decay_delay_forms</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.16.2.2--decay_without_rise_fall_err/test_28.16.2.2--decay_without_rise_fall_err.cpp">28.16.2.2--decay_without_rise_fall_err</a></td><td></td></tr>
+<tr><td>6.6.8<br><small>outside clause 28</small></td><td>Interconnect nets and ports declared with interconnect have the interconnect net type</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_err_instance_array/test_28.3_ic_err_instance_array.cpp">28.3--ic_err_instance_array</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_err_instance_array/test_28.3_ic_err_instance_array.cpp#L207">DeclarationsAndArrays</a>: n1 to n4 and the port q)<br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_instance_array/test_28.3_ic_instance_array.cpp">28.3--ic_instance_array</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_instance_array/test_28.3_ic_instance_array.cpp#L248">InterconnectDeclarations</a>: n4, n8, arr, aBus, f and the port q)</td><td></td></tr>
+<tr><td>23.3.3.7.1<br><small>outside clause 28</small></td><td>The resolved net type of an interconnect net is that of the net it connects to (wire for the nets of the fixture)</td><td>UNVERIFIED</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_instance_array/test_28.3_ic_instance_array.cpp">28.3--ic_instance_array</a> (<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-28/28.3--ic_instance_array/test_28.3_ic_instance_array.cpp#L363">ResolvedNetTypeIsWire</a>, gated on the elaborated model)</td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>81 requirements</td><td>50 Supported<br>2 Partially supported<br>1 Not supported<br>25 Not tested<br>2 Not applicable<br>1 UNVERIFIED</td><td>52 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+<p>Rows marked "outside clause 28" are rules of other clauses that a chapter 28 test asserts; they are not counted in the totals.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>

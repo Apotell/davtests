@@ -1,0 +1,1809 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Which IEEE 1800-2023 (SystemVerilog) requirements HLC meets, chapter by chapter, from the davtests suite">
+      
+      
+      
+      
+        <link rel="prev" href="../chapter-15/">
+      
+      
+        <link rel="next" href="../chapter-17/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>16. Assertions - IEEE 1800-2023 coverage of Davenche's compiler (HLC)</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/coverage.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#chapter-16-assertions" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-header__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              16. Assertions
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="IEEE 1800-2023 coverage of Davenche&#39;s compiler (HLC)" class="md-nav__button md-logo" aria-label="IEEE 1800-2023 coverage of Davenche's compiler (HLC)" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    IEEE 1800-2023 coverage of Davenche's compiler (HLC)
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Apotell/davtests" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Apotell/davtests
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chapters
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Chapters
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Lexical conventions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Aggregate data types
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Classes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. Processes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Assignment statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Operators and expressions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Procedural programming statements
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. Tasks and functions (subroutines)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-14/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Clocking blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-15/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. Interprocess synchronization and communication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Assertions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-17/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Checkers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-18/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Constrained random value generation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-19/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Functional coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-20/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20. Utility system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-21/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    21. Input/output system tasks and system functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-22/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    22. Compiler directives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-23/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    23. Modules and hierarchy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-24/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    24. Programs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-25/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    25. Interfaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-26/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    26. Packages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-27/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    27. Generate constructs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-28/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    28. Gate-level and switch-level modeling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-29/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    29. User-defined primitives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-30/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    30. Specify blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-31/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    31. Timing checks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-32/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    32. Backannotation using the standard delay format
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-33/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    33. Configuring the contents of a design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-34/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    34. Protected envelopes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-35/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    35. Direct programming interface
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-36/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    36. Programming language interface (PLI/VPI) overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-37/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    37. VPI object model diagrams
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-38/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    38. VPI routine definitions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-39/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    39. Assertion API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter-40/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    40. Code coverage control and API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../events/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Events index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Regression status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+                
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" hidden>
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+  
+
+
+
+
+<h1 id="chapter-16-assertions">Chapter 16: Assertions<a class="headerlink" href="#chapter-16-assertions" title="Permanent link">&para;</a></h1>
+<div class="cov-build">
+<dl>
+<dt>Last updated at<sup><a href="#build-note">*</a></sup></dt><dd>2026-12-24 20:02 UTC</dd>
+<dt>Platform</dt><dd>Linux X64</dd>
+<dt>davtests</dt><dd>SHA <a href="https://github.com/Apotell/davtests/commit/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df"><code>7af5ded75f</code></a>, 2026-12-24</dd>
+<dt>HLC build used</dt><dd>Version 0.1.0, SHA <code>78e128d6fa</code>, 2026-12-24</dd>
+<dt>HLDB build used</dt><dd>Version 0.1.0, SHA <code>3ef9550b1e</code>, 2026-12-24</dd>
+</dl>
+<p id="build-note"><sup>*</sup> These pages are regenerated by hand from one regression run (<a href="https://github.com/Apotell/davtests/actions/runs/51577939644">run 1118</a>); the tests and HLC may have changed since.</p>
+</div>
+
+<div class="cov-wrap">
+<table class="cov reqs sortable" >
+<thead>
+<tr data-sort-method="thead"><th>Clause</th><th>Requirement</th><th>Status</th><th>Asserted by</th><th>Issues</th></tr>
+<tr class="total" data-sort-method="none"><td>Total</td><td>148 requirements</td><td>39 Supported<br>9 Partially supported<br>36 Not supported<br>60 Not tested<br>4 Not applicable</td><td>49 asserted</td><td></td></tr>
+</thead>
+<tbody>
+<tr><td>16.1</td><td>Lists what the clause describes</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>16.2</td><td>Overview: "The statement shall be of one of the following kinds:" assert, assume, cover and restrict; their rules are given in 16.3, 16.4 and 16.14</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>16.3</td><td>"The immediate_assertion_statement is a statement_item and can be specified anywhere a procedural statement is specified." "An immediate assertion statement may be an immediate assert, an immediate assume, or an immediate cover."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert/test_16.2--assert.cpp">16.2--assert</a> <span title="InitialHasDirectImmediateAssert">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert/test_16.2--assert.cpp#L187">InitialHasDirectImmediateAssert</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume/test_16.2--assume.cpp">16.2--assume</a> <span title="InitialBindsAssumeDirectlyWithNoBeginWrapper">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume/test_16.2--assume.cpp#L109">InitialBindsAssumeDirectlyWithNoBeginWrapper</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover/test_16.2--cover.cpp">16.2--cover</a> <span title="InitialBindsCoverDirectlyWithNoBeginWrapper">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover/test_16.2--cover.cpp#L111">InitialBindsCoverDirectlyWithNoBeginWrapper</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert-uvm/test_16.2--assert-uvm.cpp">16.2--assert-uvm</a> <span title="ConnectPhaseContainsPlainImmediateAssert">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert-uvm/test_16.2--assert-uvm.cpp#L253">ConnectPhaseContainsPlainImmediateAssert</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume-uvm/test_16.2--assume-uvm.cpp">16.2--assume-uvm</a> <span title="RunPhaseContainsPlainImmediateAssume">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume-uvm/test_16.2--assume-uvm.cpp#L284">RunPhaseContainsPlainImmediateAssume</a>)</span></td><td></td></tr>
+<tr><td>16.3</td><td>The pass statement "shall be executed if the expression evaluates to true"; "The statement associated with else is called the fail statement"; "The else clause can also be omitted entirely."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert/test_16.2--assert.cpp">16.2--assert</a> <span title="Assert_PassActionBlock_Exists, Assert_FailActionBlock_Exists">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert/test_16.2--assert.cpp#L292">Assert_PassActionBlock_Exists</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert/test_16.2--assert.cpp#L357">Assert_FailActionBlock_Exists</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume/test_16.2--assume.cpp">16.2--assume</a> <span title="AssumeHasNoPassStmtAndNoElseStmt">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume/test_16.2--assume.cpp#L159">AssumeHasNoPassStmtAndNoElseStmt</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0/test_16.2--assert0.cpp">16.2--assert0</a> <span title="Assert_NoPassActionBlock, Assert_NoFailActionBlock">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0/test_16.2--assert0.cpp#L288">Assert_NoPassActionBlock</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0/test_16.2--assert0.cpp#L296">Assert_NoFailActionBlock</a>)</span></td><td></td></tr>
+<tr><td>16.3</td><td>An immediate cover has a pass statement only: cover ( expression ) statement_or_null (Syntax 16-1); "A pass statement for an immediate cover may be specified in statement_or_null."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover/test_16.2--cover.cpp">16.2--cover</a> <span title="CoverIsPlainImmediateCover, CoverHasNoPassStmt">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover/test_16.2--cover.cpp#L128">CoverIsPlainImmediateCover</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover/test_16.2--cover.cpp#L161">CoverHasNoPassStmt</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover0/test_16.2--cover0.cpp">16.2--cover0</a> <span title="CoverHasNoPassStmt">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover0/test_16.2--cover0.cpp#L151">CoverHasNoPassStmt</a>)</span></td><td></td></tr>
+<tr><td>16.3</td><td>If the else clause is omitted, "the tool shall, by default, call $error"; "The action_block shall be enabled to execute immediately after the evaluation of the assert expression"; coverage results of an immediate cover</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.4</td><td>"Deferred assertions use #0 (for an observed deferred assertion) or final (for a final deferred assertion) after the verification directive."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0/test_16.2--assert0.cpp">16.2--assert0</a> <span title="Assert_IsDeferred, Assert_IsNotFinal">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0/test_16.2--assert0.cpp#L189">Assert_IsDeferred</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0/test_16.2--assert0.cpp#L200">Assert_IsNotFinal</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert-final/test_16.2--assert-final.cpp">16.2--assert-final</a> <span title="AssertIsFinalDeferredImmediateAssert">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert-final/test_16.2--assert-final.cpp#L123">AssertIsFinalDeferredImmediateAssert</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume0/test_16.2--assume0.cpp">16.2--assume0</a> <span title="AssumeIsZeroDeferredImmediateAssume">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume0/test_16.2--assume0.cpp#L113">AssumeIsZeroDeferredImmediateAssume</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover-final/test_16.2--cover-final.cpp">16.2--cover-final</a> <span title="CoverIsFinalDeferredImmediateCover">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover-final/test_16.2--cover-final.cpp#L121">CoverIsFinalDeferredImmediateCover</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0-uvm/test_16.2--assert0-uvm.cpp">16.2--assert0-uvm</a> <span title="RunPhaseContainsZeroDeferredImmediateAssert">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0-uvm/test_16.2--assert0-uvm.cpp#L238">RunPhaseContainsZeroDeferredImmediateAssert</a>)</span></td><td></td></tr>
+<tr><td>16.4</td><td>"The pass and fail statements in a deferred assertion's action_block, if present, shall each consist of a single subroutine call." "The requirement of a single subroutine call implies that no begin-end block shall surround the pass or fail statements"</td><td>Not tested</td><td>none (<a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0-uvm">16.2--assert0-uvm</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert-final-uvm">16.2--assert-final-uvm</a> compile such an action block, but no case checks the error: TEST-2)</td><td></td></tr>
+<tr><td>16.4</td><td>"The subroutine can be a task, task method, void function, void function method, or system task." A call of a non-void function is therefore illegal (interpretation)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.4</td><td>"It shall be an error to pass automatic or dynamic variables as actuals to a ref or const ref formal."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.4</td><td>Observed deferred actions run in the Reactive region and final ones in the Postponed region; "In the case of a final deferred assertion, the subroutine shall be one that may be legally called in the Postponed region"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.4.1</td><td>"In the Observed region of each simulation time step, each pending observed deferred assertion report that has not been flushed from its queue shall mature, or be confirmed for reporting."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.4.2</td><td>Flush points: pending deferred reports of a process are flushed when it resumes or is disabled</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.4.3</td><td>"A deferred assertion statement may also appear outside procedural code, in which case it is referred to as a static deferred assertion."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0/test_16.2--assert0.cpp">16.2--assert0</a> <span title="ModuleLevelAssertInAssertionsCollection">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert0/test_16.2--assert0.cpp#L168">ModuleLevelAssertInAssertionsCollection</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume0/test_16.2--assume0.cpp">16.2--assume0</a> <span title="AssumeIsReachableAsModuleItemNotProcess">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assume0/test_16.2--assume0.cpp#L100">AssumeIsReachableAsModuleItemNotProcess</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover0/test_16.2--cover0.cpp">16.2--cover0</a> <span title="CoverIsReachableAsModuleItemNotProcess">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover0/test_16.2--cover0.cpp#L104">CoverIsReachableAsModuleItemNotProcess</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert-final/test_16.2--assert-final.cpp">16.2--assert-final</a> <span title="AssertIsReachableAsModuleItemNotProcess">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--assert-final/test_16.2--assert-final.cpp#L110">AssertIsReachableAsModuleItemNotProcess</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover-final/test_16.2--cover-final.cpp">16.2--cover-final</a> <span title="CoverIsReachableAsModuleItemNotProcess">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.2--cover-final/test_16.2--cover-final.cpp#L108">CoverIsReachableAsModuleItemNotProcess</a>)</span></td><td></td></tr>
+<tr><td>16.4.4</td><td>"The disable statement shall interact with deferred assertions as follows": a disabled block flushes its pending reports</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.4.5</td><td>"a deferred assertion within a function may be executed several times due to the function being called by several different processes, and each of these different process executions is independent."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.5</td><td>"a concurrent assertion is evaluated only at the occurrence of a clock tick"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.5.1</td><td>"If a variable is an input variable of a clocking block, the variable shall be sampled by the clocking block with #1step sampling. Any other type of sampling for the clocking block variable shall result in an error." A clocking block input with a #2 skew read in an assertion is such other sampling (interpretation)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.5.2</td><td>"Expressions such as clk iff gating_signal can be used to represent a gated clock." "A sequence (see 16.7) may also be used in the clocking event for an assertion"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.6</td><td>"An expression shall result in a type that is cast compatible with an integral type."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.6</td><td>"Expressions shall not reference non-static class properties or methods."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>16.6</td><td>"Expressions shall not reference variables of the chandle data type."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.6</td><td>"evaluation of an expression shall not have any side effects (e.g., the increment and decrement operators are not allowed)"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.6</td><td>"Functions that appear in expressions shall not contain output, inout, or ref arguments (const ref is allowed)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.6</td><td>"Otherwise, expressions in concurrent assertions shall not reference automatic variables."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.6</td><td>"The Boolean expressions used in defining a sequence or property expression shall be evaluated over the sampled values of all variables."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.7</td><td>Concatenation with ##n, ## [m:n] and ##0</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence/test_16.7--sequence.cpp">16.7--sequence</a> <span title="SeqDecl_ClockedSeq_SeqExpr_IsCycleDelayOp">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence/test_16.7--sequence.cpp#L337">SeqDecl_ClockedSeq_SeqExpr_IsCycleDelayOp</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-cons-repetition/test_16.9--sequence-cons-repetition.cpp">16.9--sequence-cons-repetition</a> <span title="Seq_OuterSeqOp_IsCycleDelayOp">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-cons-repetition/test_16.9--sequence-cons-repetition.cpp#L309">Seq_OuterSeqOp_IsCycleDelayOp</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-and-uvm/test_16.7--sequence-and-uvm.cpp">16.7--sequence-and-uvm</a> <span title="SequenceExprOutermostOperatorIsZeroCycleDelay">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-and-uvm/test_16.7--sequence-and-uvm.cpp#L366">SequenceExprOutermostOperatorIsZeroCycleDelay</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var/test_16.10--property-local-var.cpp">16.10--property-local-var</a> <span title="ConsequentIsCycleDelayedEqualityWithLocalVariable">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var/test_16.10--property-local-var.cpp#L268">ConsequentIsCycleDelayedEqualityWithLocalVariable</a>)</span><br>clock_mismatch (SingleDelayJoinsTwoClocks)</td><td></td></tr>
+<tr><td>16.7</td><td>"constant_expression and the bounds in cycle_delay_const_range_expression can only be 0 or greater"; "When a range is specified with two expressions, the second expression shall be greater than or equal to the first expression."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.8</td><td>A named sequence may be declared in a module and other scopes, and "instantiated anywhere that a sequence_expr may be written, including prior to its declaration"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence/test_16.7--sequence.cpp">16.7--sequence</a> <span title="SeqDecl_Collection_HasOneEntry">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence/test_16.7--sequence.cpp#L237">SeqDecl_Collection_HasOneEntry</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-uvm/test_16.7--sequence-uvm.cpp">16.7--sequence-uvm</a> <span title="SequenceSeqDeclaredInModuleTop">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-uvm/test_16.7--sequence-uvm.cpp#L250">SequenceSeqDeclaredInModuleTop</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-cons-repetition/test_16.9--sequence-cons-repetition.cpp">16.9--sequence-cons-repetition</a> <span title="SeqDecl_Collection_HasTwoEntries">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-cons-repetition/test_16.9--sequence-cons-repetition.cpp#L251">SeqDecl_Collection_HasTwoEntries</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.13--sequence-multiclock-uvm/test_16.13--sequence-multiclock-uvm.cpp">16.13--sequence-multiclock-uvm</a> <span title="AssertPropertyIsReachableAndReferencesSeq">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.13--sequence-multiclock-uvm/test_16.13--sequence-multiclock-uvm.cpp#L303">AssertPropertyIsReachableAndReferencesSeq</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp">illegal_sequence_property_local_variable</a> <span title="InstanceOfAnotherSequence">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp#L90">InstanceOfAnotherSequence</a>)</span></td><td></td></tr>
+<tr><td>16.8</td><td>"It shall be an error if a cyclic dependency among named sequences results from their instantiations."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp">illegal_sequence_property_local_variable</a> <span title="MutuallyDependentSequences, SequenceInstantiatingItself">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp#L61">MutuallyDependentSequences</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp#L66">SequenceInstantiatingItself</a>)</span></td><td></td></tr>
+<tr><td>16.8</td><td>"The instance shall provide an actual argument in the list of arguments for each formal argument that does not have a default actual argument declared."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.8</td><td>"If $ is an actual argument, then the corresponding formal argument shall be untyped"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.8.1</td><td>"If the formal argument is of type event, then the actual argument shall be an event_expression"; the LRM's own example declares sequence event_arg_example (event ev);</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.8.1</td><td>"If a formal argument of a named sequence is typed, then the type shall be sequence or one of the types allowed in 16.6." A class handle is not cast compatible with an integral type, so a class type is not allowed (interpretation)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.8.1</td><td>"If a reference to a typed formal argument appears in the specification of a cycle_delay_range, a boolean_abbrev, or a sequence_abbrev (see 16.9.2), then the type of the formal argument shall be shortint, int, or longint."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.8.2</td><td>"If no direction is specified explicitly, then the direction input shall be inferred." The local designation, direction and type of a port item carry to the following identifiers</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/sequence_local_formals/test_sequence_local_formals.cpp">sequence_local_formals</a> <span title="LocalDirectionCarriesToFollowingFormal, CompilesWithoutErrors">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/sequence_local_formals/test_sequence_local_formals.cpp#L46">LocalDirectionCarriesToFollowingFormal</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/sequence_local_formals/test_sequence_local_formals.cpp#L65">CompilesWithoutErrors</a>)</span></td><td></td></tr>
+<tr><td>16.8.2</td><td>"If one of the directions input, inout, or output is specified in a port item, then the keyword local shall be specified in that port item."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.8.2</td><td>"If the keyword local is specified in a port item, then the type of that argument shall be specified explicitly in that port item and shall not be inferred from a previous argument."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.8.2</td><td>"It shall be illegal to specify a default actual argument for a local variable argument of direction inout or output."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.8.2</td><td>"The type of a local variable argument shall be one of the types allowed in 16.6"; the LRM's example marks local event e illegal</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.8.2</td><td>"It shall be an error to apply any of the sequence methods triggered (see 16.9.11, 16.13.6) or matched (see 16.13.5) to an instance of a named sequence with an input or inout local variable formal argument."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.8.2</td><td>"The entire actual argument expression bound to an inout or output local variable formal argument shall itself be a reference to a local variable"; "It shall be an error for an instance of a named sequence with an inout or output local variable formal argument to admit an empty match"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.9.1</td><td>Precedence and associativity of the sequence and property operators (Table 16-1)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.9.2</td><td>Consecutive [<em>n] and [</em>m:n], goto [-&gt;n] and nonconsecutive [=n] repetition</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-cons-repetition/test_16.9--sequence-cons-repetition.cpp">16.9--sequence-cons-repetition</a> <span title="Seq_RepOp_LowerBound_IsTwo, Seq_RepOp_UpperBound_IsTen">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-cons-repetition/test_16.9--sequence-cons-repetition.cpp#L403">Seq_RepOp_LowerBound_IsTwo</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-cons-repetition/test_16.9--sequence-cons-repetition.cpp#L413">Seq_RepOp_UpperBound_IsTen</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-goto-repetition/test_16.9--sequence-goto-repetition.cpp">16.9--sequence-goto-repetition</a> <span title="Seq_RepOp_IsGotoRepeatOp">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-goto-repetition/test_16.9--sequence-goto-repetition.cpp#L358">Seq_RepOp_IsGotoRepeatOp</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-noncons-repetition/test_16.9--sequence-noncons-repetition.cpp">16.9--sequence-noncons-repetition</a> <span title="Seq_RepOp_IsNonConsecRepeat">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-noncons-repetition/test_16.9--sequence-noncons-repetition.cpp#L379">Seq_RepOp_IsNonConsecRepeat</a>)</span></td><td></td></tr>
+<tr><td>16.9.2</td><td>"If both the minimum and maximum numbers of iterations are defined by non-negative integer constant expressions, then the minimum number shall be less than or equal to the maximum number."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.9.2</td><td>"the goto repetition and nonconsecutive repetition operators can be applied only to Boolean expressions"; they "cannot be applied to a Boolean expression to which a sequence match item (see 16.10, 16.11) has been attached"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>16.9.2.1</td><td>Repetition, concatenation and empty matches: how empty ##0 seq, seq ##1 empty and similar forms match</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.9.3</td><td>$rose, $fell, $stable, $changed and $past in a sequence</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-rose-uvm/test_16.9--sequence-rose-uvm.cpp">16.9--sequence-rose-uvm</a> <span title="SequenceExprIsRoseSysFuncCallOnOut">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-rose-uvm/test_16.9--sequence-rose-uvm.cpp#L253">SequenceExprIsRoseSysFuncCallOnOut</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-fell-uvm/test_16.9--sequence-fell-uvm.cpp">16.9--sequence-fell-uvm</a> <span title="SequenceExprIsFellSysFuncCallOnOut">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-fell-uvm/test_16.9--sequence-fell-uvm.cpp#L256">SequenceExprIsFellSysFuncCallOnOut</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-stable-uvm/test_16.9--sequence-stable-uvm.cpp">16.9--sequence-stable-uvm</a> <span title="SequenceExprIsStableSysFuncCallOnOut">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-stable-uvm/test_16.9--sequence-stable-uvm.cpp#L246">SequenceExprIsStableSysFuncCallOnOut</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-changed-uvm/test_16.9--sequence-changed-uvm.cpp">16.9--sequence-changed-uvm</a> <span title="SequenceExprIsChangedSysFuncCallOnOut">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-changed-uvm/test_16.9--sequence-changed-uvm.cpp#L261">SequenceExprIsChangedSysFuncCallOnOut</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-past-uvm/test_16.9--sequence-past-uvm.cpp">16.9--sequence-past-uvm</a> <span title="SequenceExprIsBitwiseAndOfNegatedPastAndOut">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.9--sequence-past-uvm/test_16.9--sequence-past-uvm.cpp#L309">SequenceExprIsBitwiseAndOfNegatedPastAndOut</a>)</span></td><td></td></tr>
+<tr><td>16.9.3</td><td>"Local variables (see 16.10) and the sequence method matched are not allowed in the argument expressions passed to these functions."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.9.3</td><td>"number_of_ticks shall be 1 or greater and shall be an elaboration-time constant expression."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>16.9.3</td><td>"The clocking event for $past shall be explicitly specified through the clocking_event argument or inferred from the code where $past is called." The LRM marks x = $past(y, 5); after @(negedge clk2) "illegal if not within default clocking"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.9.3</td><td>"It shall be illegal to use automatic variables in clocking events and expression2 of $past."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.9.3</td><td>"The results of value change functions shall be determined as follows", from sampled values at clock ticks</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.9.4</td><td>The global clocking sampled value functions "may be used only if global clocking is defined (see 14.14)"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.9.4</td><td>The future functions "may be invoked only in property_expr or in sequence_expr; this implies that they shall not be used in assertion action blocks"; "they shall not be nested and they shall not be used in assertions containing sequence match items"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>16.9.5</td><td>"The requirement for the match of the and operation is that both the operands shall match."</td><td>Not tested</td><td>none (the cases of <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-and-uvm">16.7--sequence-and-uvm</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-and-range-uvm">16.7--sequence-and-range-uvm</a> that check the and skip before any check: TEST-3)</td><td></td></tr>
+<tr><td>16.9.6</td><td>"The lengths of the two matches of the operand sequences shall be the same."</td><td>Not tested</td><td>none (the cases of <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-intersect-uvm">16.7--sequence-intersect-uvm</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-intersect-uvm-fail">16.7--sequence-intersect-uvm-fail</a> that check the intersect skip before any check: TEST-3)</td><td></td></tr>
+<tr><td>16.9.7</td><td>The or of two sequences matches when at least one operand matches</td><td>Not tested</td><td>none (the case of <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-or-uvm">16.7--sequence-or-uvm</a> that checks the or skips before any check: TEST-3)</td><td></td></tr>
+<tr><td>16.9.8</td><td>first_match keeps only the first match of its operand</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.9.9</td><td>expression_or_dist throughout sequence_expr</td><td>Not tested</td><td>none (the two cases of <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-throughout-uvm">16.7--sequence-throughout-uvm</a> and <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.7--sequence-throughout-uvm-fail">16.7--sequence-throughout-uvm-fail</a> that check it are skipped: TEST-3)</td><td></td></tr>
+<tr><td>16.9.10</td><td>"The start point of the match of seq1 shall be no earlier than the start point of the match of seq2." (within)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.9.11</td><td>"the ending clock of the sequence instance to which triggered is applied shall always be the same as the clock in the context where the application of method triggered appears"; "If a sequence admits an empty match, such empty matches shall not activate the .triggered method."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.10</td><td>Local variables declared in a sequence or property and assigned in a match item</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var/test_16.10--property-local-var.cpp">16.10--property-local-var</a> <span title="PropertyPropDeclaredWithLocalVariableX">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var/test_16.10--property-local-var.cpp#L224">PropertyPropDeclaredWithLocalVariableX</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var-uvm/test_16.10--property-local-var-uvm.cpp">16.10--property-local-var-uvm</a> <span title="PropertyPropDeclaredWithLocalVariableX">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var-uvm/test_16.10--property-local-var-uvm.cpp#L277">PropertyPropDeclaredWithLocalVariableX</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--sequence-local-var/test_16.10--sequence-local-var.cpp">16.10--sequence-local-var</a> <span title="SequenceSeqDeclaredWithLocalVariableX">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--sequence-local-var/test_16.10--sequence-local-var.cpp#L206">SequenceSeqDeclaredWithLocalVariableX</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--sequence-local-var-uvm/test_16.10--sequence-local-var-uvm.cpp">16.10--sequence-local-var-uvm</a> <span title="SequenceSeqDeclaredWithLocalVariableX">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--sequence-local-var-uvm/test_16.10--sequence-local-var-uvm.cpp#L269">SequenceSeqDeclaredWithLocalVariableX</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp">illegal_sequence_property_local_variable</a> <span title="LocalVariableBelongsToItsProperty">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp#L107">LocalVariableBelongsToItsProperty</a>)</span></td><td></td></tr>
+<tr><td>16.10</td><td>"The data type of an assertion variable declaration shall be specified explicitly. The data type shall be one of the types allowed within assertions as defined in 16.6."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.10</td><td>"A local variable shall not be used in a clocking event expression."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp">illegal_sequence_property_local_variable</a> <span title="LocalVariableInClockingEvent">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp#L78">LocalVariableInClockingEvent</a>)</span></td><td></td></tr>
+<tr><td>16.10</td><td>"The subsequence to which a local variable assignment is attached shall not admit an empty match (see 16.12.22)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.10</td><td>"The sequence or property shall assign a value to the local variable prior to the point at which the reference is made." "a local variable shall be assigned a value prior to being updated with an inc_or_dec_operator or with an assignment operator other than "="."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.10</td><td>A local variable shall not have the name of a formal argument: sequence sub_seq3(lv); int lv; // illegal because lv is a formal argument</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.10</td><td>"Variables assigned on parallel threads cannot be accessed in sibling threads."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.10</td><td>"Hierarchical references to a local variable are not allowed."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.11</td><td>Subroutine calls attached to a sequence are executed at each match</td><td>Not tested</td><td>none (<a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.11--sequence-subroutine-uvm">16.11--sequence-subroutine-uvm</a> checks only that the sequence body is an Operation: TEST-5)</td><td></td></tr>
+<tr><td>16.11</td><td>"It shall be an error to attach a subroutine call or any sequence_match_item to a sequence that admits an empty match (see 16.12.22)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.11</td><td>"An automatic variable shall not be passed by reference nor passed as a non-constant input to a subroutine call from an assertion statement in procedural code."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.11</td><td>"If a local variable appears in an actual argument expression, then that argument shall be passed by value."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12</td><td>assert property with a property_spec: an optional clocking event and a property expression</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp">16.12--property</a> <span title="ConcAssert0_Property_IsPropertySpec, ConcAssert0_ClockingEvent_IsPosedge">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp#L236">ConcAssert0_Property_IsPropertySpec</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp#L242">ConcAssert0_ClockingEvent_IsPosedge</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-uvm/test_16.12--property-uvm.cpp">16.12--property-uvm</a> <span title="PropertySpecHasPosedgeClockingEvent">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-uvm/test_16.12--property-uvm.cpp#L243">PropertySpecHasPosedgeClockingEvent</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-interface-uvm/test_16.12--property-interface-uvm.cpp">16.12--property-interface-uvm</a> <span title="AssertPropertyIsReachableOnInterface">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-interface-uvm/test_16.12--property-interface-uvm.cpp#L249">AssertPropertyIsReachableOnInterface</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-disj/test_16.12--property-disj.cpp">16.12--property-disj</a> <span title="PropertyExprIsLogicalOrOfAAndB">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-disj/test_16.12--property-disj.cpp#L145">PropertyExprIsLogicalOrOfAAndB</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-uvm-fail/test_16.12--property-uvm-fail.cpp">16.12--property-uvm-fail</a> <span title="PropertyExprIsNegatedBitwiseAndOfReadAndWrite">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-uvm-fail/test_16.12--property-uvm-fail.cpp#L268">PropertyExprIsNegatedBitwiseAndOfReadAndWrite</a>)</span></td><td></td></tr>
+<tr><td>16.12</td><td>disable iff ( expression_or_dist ) in a property_spec</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-disable-iff/test_16.12--property-disable-iff.cpp">16.12--property-disable-iff</a> <span title="PropertySpecHasPosedgeClockingEventAndDisableCondition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-disable-iff/test_16.12--property-disable-iff.cpp#L138">PropertySpecHasPosedgeClockingEventAndDisableCondition</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-disable-iff/test_16.15--property-disable-iff.cpp">16.15--property-disable-iff</a> <span title="PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-disable-iff/test_16.15--property-disable-iff.cpp#L153">PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-iff-uvm/test_16.15--property-iff-uvm.cpp">16.15--property-iff-uvm</a> <span title="PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-iff-uvm/test_16.15--property-iff-uvm.cpp#L207">PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition</a>)</span></td><td></td></tr>
+<tr><td>16.12</td><td>A property instance must name a declared property</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/unresolved_property/test_unresolved_property.cpp">unresolved_property</a> <span title="ReportsUnresolvedPropertyName">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/unresolved_property/test_unresolved_property.cpp#L33">ReportsUnresolvedPropertyName</a>)</span></td><td></td></tr>
+<tr><td>16.12</td><td>"The disable conditions shall not contain any reference to local variables or the sequence method matched."</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp">illegal_sequence_property_local_variable</a> <span title="LocalVariableInDisableCondition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp#L82">LocalVariableInDisableCondition</a>)</span></td><td></td></tr>
+<tr><td>16.12</td><td>"If a sampled value function other than $sampled is used in the disable condition, the sampling clock shall be explicitly specified in its actual argument list"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12</td><td>"A named property may be instantiated in a place where a property_expr may be written provided the instance does not produce an illegal disable iff clause"; "Nesting of disable iff clauses, explicitly or through property instantiations, is not allowed."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12.1</td><td>A named property is instantiated by its name in a property expression</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp">no_inferred_clock</a> <span title="NamedPropertyCarriesItsClock">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp#L199">NamedPropertyCarriesItsClock</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp">illegal_recursive_property</a> <span title="RecursiveInstanceNamesItsOwnDeclaration">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L135">RecursiveInstanceNamesItsOwnDeclaration</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var/test_16.10--property-local-var.cpp">16.10--property-local-var</a> <span title="AssertPropertyIsReachableAndReferencesProp">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var/test_16.10--property-local-var.cpp#L290">AssertPropertyIsReachableAndReferencesProp</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-disable-iff/test_16.15--property-disable-iff.cpp">16.15--property-disable-iff</a> <span title="AssertPropertyIsReachableAndReferencesProp">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-disable-iff/test_16.15--property-disable-iff.cpp#L190">AssertPropertyIsReachableAndReferencesProp</a>)</span></td><td></td></tr>
+<tr><td>16.12.2</td><td>"The sequence_expr of a sequential property shall not admit an empty match (see 16.12.22)."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12.3</td><td>not property_expr</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp">16.12--property</a> <span title="ConcAssert1_PropertyExpr_IsNotOp">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp#L357">ConcAssert1_PropertyExpr_IsNotOp</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp">illegal_recursive_property</a> <span title="PropertyExpressionAsActualArgument">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L73">PropertyExpressionAsActualArgument</a>)</span></td><td></td></tr>
+<tr><td>16.12.4</td><td>property_expr or property_expr</td><td>Not tested</td><td>none (<a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-disj">16.12--property-disj</a> asserts the Boolean a || b, not a property or)</td><td></td></tr>
+<tr><td>16.12.5</td><td>property_expr and property_expr</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp">illegal_recursive_property</a> <span title="RecursiveInstanceNamesItsOwnDeclaration">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L135">RecursiveInstanceNamesItsOwnDeclaration</a>)</span></td><td></td></tr>
+<tr><td>16.12.6</td><td>if ( expression_or_dist ) property_expr [ else property_expr ]</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.12.7</td><td>Overlapped |-&gt; and nonoverlapped |=&gt; implication</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-prec/test_16.12--property-prec.cpp">16.12--property-prec</a> <span title="PropertyExprIsOverlappedImplicationOfAAndB">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-prec/test_16.12--property-prec.cpp#L145">PropertyExprIsOverlappedImplicationOfAAndB</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-prec-uvm/test_16.12--property-prec-uvm.cpp">16.12--property-prec-uvm</a> <span title="PropertyExprIsNonOverlappedImplicationOfReadAndWrite">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-prec-uvm/test_16.12--property-prec-uvm.cpp#L243">PropertyExprIsNonOverlappedImplicationOfReadAndWrite</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-interface-prec-uvm/test_16.12--property-interface-prec-uvm.cpp">16.12--property-interface-prec-uvm</a> <span title="PropertyExprIsNonOverlappedImplicationOfReadAndWrite">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-interface-prec-uvm/test_16.12--property-interface-prec-uvm.cpp#L261">PropertyExprIsNonOverlappedImplicationOfReadAndWrite</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-disable-iff/test_16.12--property-disable-iff.cpp">16.12--property-disable-iff</a> <span title="PropertyExprIsOverlappedImplicationOfBAndC">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-disable-iff/test_16.12--property-disable-iff.cpp#L162">PropertyExprIsOverlappedImplicationOfBAndC</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var/test_16.10--property-local-var.cpp">16.10--property-local-var</a> <span title="PropertyExprIsOverlappedImplication">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.10--property-local-var/test_16.10--property-local-var.cpp#L251">PropertyExprIsOverlappedImplication</a>)</span></td><td></td></tr>
+<tr><td>16.12.8</td><td>implies and iff</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-iff/test_16.12--property-iff.cpp">16.12--property-iff</a> <span title="PropertyExprIsIffOfAAndB">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-iff/test_16.12--property-iff.cpp#L144">PropertyExprIsIffOfAAndB</a>)</span></td><td></td></tr>
+<tr><td>16.12.9</td><td>"For overlapped followed-by, there shall be a match for the antecedent sequence_expr, where the end point of this match is the start point of the evaluation of the consequent property_expr."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.12.10</td><td>"The number of clock ticks given by constant_expression shall be a non-negative integer constant expression."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12.11</td><td>"The range for a strong always shall be bounded."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp">illegal_sequence_property_local_variable</a> <span title="StrongAlwaysWithUnboundedRange">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp#L70">StrongAlwaysWithUnboundedRange</a>)</span></td><td></td></tr>
+<tr><td>16.12.11</td><td>"If both the minimum and maximum numbers of clock ticks are defined by non-negative integer constant expressions (see 11.2.1), then the minimum number shall be less than or equal to the maximum number."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12.12</td><td>until, s_until, until_with and s_until_with</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.12.13</td><td>"The range for a weak eventually shall be bounded."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12.14</td><td>"Abort conditions shall not contain any reference to local variables and the sequence methods triggered and matched."</td><td>Partially supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp">illegal_sequence_property_local_variable</a> <span title="LocalVariableInAbortCondition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp#L86">LocalVariableInAbortCondition</a>)</span></td><td></td></tr>
+<tr><td>16.12.14</td><td>"When sampled value functions other than $sampled are used in the abort condition, the clock argument shall be explicitly specified."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12.15</td><td>strong(sequence_expr) and weak(sequence_expr)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/property_operators/test_property_operators.cpp">property_operators</a></td><td></td></tr>
+<tr><td>16.12.16</td><td>"Use of multiple default statements in one property case statement shall be illegal."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp">illegal_sequence_property_local_variable</a> <span title="SecondDefaultInPropertyCase">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_sequence_property_local_variable/test_illegal_sequence_property_local_variable.cpp#L74">SecondDefaultInPropertyCase</a>)</span></td><td></td></tr>
+<tr><td>16.12.17</td><td>"Restriction 1: The negation operator not and strong operators s_nexttime, s_eventually, s_always, s_until, and s_until_with cannot be applied to any property expression that instantiates a recursive property."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp">illegal_recursive_property</a> <span title="NotAppliedToRecursiveInstance, NotAppliedToRecursiveInstanceWithPropertyArgument, StrongOperatorAppliedToRecursiveProperty, NotAppliedToPropertyDependingOnRecursiveProperty, NegatedRecursivePropertyAsserted">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L64">NotAppliedToRecursiveInstance</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L68">NotAppliedToRecursiveInstanceWithPropertyArgument</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L100">StrongOperatorAppliedToRecursiveProperty</a>, &hellip;)</span></td><td></td></tr>
+<tr><td>16.12.17</td><td>"Restriction 2: The operator disable iff cannot be used in the declaration of a recursive property."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp">illegal_recursive_property</a> <span title="DisableIffInRecursiveProperty">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L92">DisableIffInRecursiveProperty</a>)</span></td><td></td></tr>
+<tr><td>16.12.17</td><td>"Restriction 3: If p is a recursive property, then, in the declaration of p, every instance of p shall occur after a positive advance in time."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp">illegal_recursive_property</a> <span title="RecursiveInstanceWithoutTimeAdvance">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L96">RecursiveInstanceWithoutTimeAdvance</a>)</span></td><td></td></tr>
+<tr><td>16.12.17</td><td>"Restriction 4: For every recursive instance of property q in the declaration of property p, each actual argument expression e of the instance satisfies at least one of the following conditions" (e is a formal of p, uses no formal of p, or is bound to a local variable formal of q)</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp">illegal_recursive_property</a> <span title="ActualArgumentUsingFormalMustBeLocal, LocalCarriesToFollowingFormals">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L112">ActualArgumentUsingFormalMustBeLocal</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/illegal_recursive_property/test_illegal_recursive_property.cpp#L119">LocalCarriesToFollowingFormals</a>)</span></td><td></td></tr>
+<tr><td>16.12.18</td><td>"If a formal argument of a named property is typed, then the type shall be property, sequence, event, or one of the types allowed in 16.6." An event formal is allowed</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.12.18</td><td>"A formal argument of type property may not be referenced as the antecedent of |-&gt; or |=&gt; (see 16.12.7), regardless of the corresponding actual argument"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12.18</td><td>The type of a typed property formal "shall be property, sequence, event, or one of the types allowed in 16.6"; a class type is not allowed (interpretation, as in 16.8.1)</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.12.19</td><td>"It shall be illegal to declare a local variable formal argument of a named property with direction inout or output."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.12.20</td><td>Property examples</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>16.12.21</td><td>"In dynamic verification, only behaviors that are finite in length are considered."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.12.22</td><td>"a) Any sequence that is used as a property shall be nondegenerate and shall not admit any empty match. b) Any sequence that is used as the antecedent of an overlapping implication (|-&gt;) shall be nondegenerate. c) Any sequence that is used as the antecedent of a nonoverlapping implication (|=&gt;) shall admit at least one match."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.13.1</td><td>"Differently clocked or multiclocked sequence operands cannot be combined with any sequence operators other than ##1 and ##0."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/multiclock/test_multiclock.cpp">multiclock</a><br>clock_mismatch (CycleDelayOtherThanOneOrZero, Intersect, Within, CycleDelayRange, InAssertion)</td><td></td></tr>
+<tr><td>16.13.1</td><td>A multiclocked sequence joins differently clocked sequences with ##1 or ##0</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.13--sequence-multiclock-uvm/test_16.13--sequence-multiclock-uvm.cpp">16.13--sequence-multiclock-uvm</a> <span title="SequenceExprContainsNestedClockedSeqWithPosedgeClk1">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.13--sequence-multiclock-uvm/test_16.13--sequence-multiclock-uvm.cpp#L278">SequenceExprContainsNestedClockedSeqWithPosedgeClk1</a>)</span><br>clock_mismatch (SingleDelayJoinsTwoClocks)</td><td></td></tr>
+<tr><td>16.13.1</td><td>A multiclocked sequence that "is illegal because of the possibility of an empty match of sig1[*0:1], which would make ambiguous whether the ending clocking event is @(posedge clk0) or @(posedge clk1)"</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.13.2</td><td>Multiclocked properties: and, or and implication of differently clocked properties</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/multiclock/test_multiclock.cpp">multiclock</a><br>(<a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/multiclock">multiclock</a>, since run 1118: implication, not and always bodies and property instances keep their own clock<br>and/or of differently clocked properties are not checked)</td><td></td></tr>
+<tr><td>16.13.3</td><td>Clock flow: the clock flows across operators until another clocking event replaces it</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.13.4</td><td>Examples</td><td>Not applicable</td><td></td><td></td></tr>
+<tr><td>16.13.5</td><td>"the ending clock of the sequence instance to which triggered is applied shall be the same as the clock in the context where the application of method triggered appears"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.13.6</td><td>"The operand sequence shall be a named sequence instance, with or without arguments, an untyped formal argument, or a formal argument of type sequence"</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>16.13.6</td><td>"There shall be no circular dependencies between sequences induced by the use of triggered."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.13.6</td><td>The method matched "can only be used in sequence expressions"; "It shall be considered an error to use the sequence method matched in sampled value functions (see 16.9.3)."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>16.13.7</td><td>Local variable initialization assignments of multiclocked sequences and properties happen at the semantic leading clock</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14</td><td>"A concurrent assertion statement may be specified in any of the following": an always or initial procedure, a module, an interface, a program, a generate block or a checker. "When a name is not provided, a tool shall assign a name to the statement for the purpose of reporting."</td><td>Not tested</td><td>none for a program, a generate block or a checker (assertions in modules, interfaces and procedures are asserted under 16.14.5 and 16.14.6)</td><td></td></tr>
+<tr><td>16.14.1</td><td>assert property ( property_spec ) action_block</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp">16.12--property</a> <span title="ConcAssert_Collection_HasTwoEntries, ConcAssert0_HasNoActionBlock">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp#L218">ConcAssert_Collection_HasTwoEntries</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp#L229">ConcAssert0_HasNoActionBlock</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-uvm/test_16.12--property-uvm.cpp">16.12--property-uvm</a><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.13--sequence-multiclock-uvm/test_16.13--sequence-multiclock-uvm.cpp">16.13--sequence-multiclock-uvm</a> <span title="AssertPropertyIsReachableAndReferencesSeq">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.13--sequence-multiclock-uvm/test_16.13--sequence-multiclock-uvm.cpp#L303">AssertPropertyIsReachableAndReferencesSeq</a>)</span><br><a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-uvm">16.12--property-uvm</a> (AssertPropertyIsReachable) , <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-uvm-fail">16.12--property-uvm-fail</a> (AssertPropertyIsReachable) , <a href="https://github.com/Apotell/davtests/tree/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-interface-uvm-fail">16.12--property-interface-uvm-fail</a> (AssertPropertyIsReachableOnInterface)</td><td></td></tr>
+<tr><td>16.14.1</td><td>"The action_block shall not include any concurrent assert, assume, or cover statement."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14.2</td><td>assume property ( property_spec ) action_block</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.14--assume-property/test_16.14--assume-property.cpp">16.14--assume-property</a> <span title="AssumePropertyIsReachable">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.14--assume-property/test_16.14--assume-property.cpp#L127">AssumePropertyIsReachable</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.14--assume-property-uvm/test_16.14--assume-property-uvm.cpp">16.14--assume-property-uvm</a> <span title="AssumePropertyIsReachable">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.14--assume-property-uvm/test_16.14--assume-property-uvm.cpp#L228">AssumePropertyIsReachable</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.14--assume-property-uvm-fail/test_16.14--assume-property-uvm-fail.cpp">16.14--assume-property-uvm-fail</a> <span title="AssumePropertyIsReachable">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.14--assume-property-uvm-fail/test_16.14--assume-property-uvm-fail.cpp#L232">AssumePropertyIsReachable</a>)</span></td><td></td></tr>
+<tr><td>16.14.3</td><td>cover property ( property_spec ) statement_or_null and cover sequence</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14.3</td><td>"The pass statement shall not include any concurrent assert, assume, or cover statement."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14.4</td><td>restrict_property_statement ::= restrict property ( property_spec ) ; (no action block)</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14.5</td><td>Concurrent assertions may be written outside procedural code, as module items</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp">16.12--property</a> <span title="ConcAssert_Collection_HasTwoEntries">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property/test_16.12--property.cpp#L218">ConcAssert_Collection_HasTwoEntries</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.14--assume-property/test_16.14--assume-property.cpp">16.14--assume-property</a> <span title="AssumePropertyIsReachable">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.14--assume-property/test_16.14--assume-property.cpp#L127">AssumePropertyIsReachable</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp">no_inferred_clock</a> <span title="ExplicitClockIsOnThePropertySpec">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp#L191">ExplicitClockIsOnThePropertySpec</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-interface-uvm/test_16.12--property-interface-uvm.cpp">16.12--property-interface-uvm</a> <span title="AssertPropertyIsReachableOnInterface">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.12--property-interface-uvm/test_16.12--property-interface-uvm.cpp#L249">AssertPropertyIsReachableOnInterface</a>)</span></td><td></td></tr>
+<tr><td>16.14.6</td><td>"If no clocking event is specified in a procedural concurrent assertion, the leading clocking event of the assertion shall be inferred from the procedural context, if possible." Without an inferred or default clock, "the code above results in an error"</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp">no_inferred_clock</a> <span title="ReportsAssertInInitialProcedure">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp#L183">ReportsAssertInInitialProcedure</a>)</span></td><td></td></tr>
+<tr><td>16.14.6</td><td>"It shall be illegal to use automatic variables in clocking events."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.14.6.1</td><td>Constant and automatic values in procedural assertions are captured when the assertion is queued</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14.6.2</td><td>Procedural assertion flush points</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14.6.3</td><td>Procedural concurrent assertions and glitches</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14.6.4</td><td>"The disable statement shall interact with procedural concurrent assertions as follows"</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14.7</td><td>"$inferred_clock shall only be used as the default value for a formal argument that is untyped or of type event."</td><td>Not supported</td><td></td><td></td></tr>
+<tr><td>16.14.7</td><td>"An inferred clocking or disable function shall only be used as the entire default value expression for a formal argument to a property, sequence, or checker declaration."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.14.8</td><td>Nonvacuous evaluations</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.15</td><td>"If an assertion has a disable iff clause, then the disable condition specified in this clause shall be used and any default disable iff declaration ignored for this assertion."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-disable-iff/test_16.15--property-disable-iff.cpp">16.15--property-disable-iff</a> <span title="PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-disable-iff/test_16.15--property-disable-iff.cpp#L153">PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-disable-iff-fail/test_16.15--property-disable-iff-fail.cpp">16.15--property-disable-iff-fail</a> <span title="PropertyPropDeclaredWithPosedgeClockingEventAndNegatedDisableCondition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-disable-iff-fail/test_16.15--property-disable-iff-fail.cpp#L155">PropertyPropDeclaredWithPosedgeClockingEventAndNegatedDisableCondition</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-iff-uvm/test_16.15--property-iff-uvm.cpp">16.15--property-iff-uvm</a> <span title="PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-iff-uvm/test_16.15--property-iff-uvm.cpp#L207">PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-iff-uvm-fail/test_16.15--property-iff-uvm-fail.cpp">16.15--property-iff-uvm-fail</a> <span title="PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.15--property-iff-uvm-fail/test_16.15--property-iff-uvm-fail.cpp#L217">PropertyPropDeclaredWithPosedgeClockingEventAndDisableCondition</a>)</span></td><td></td></tr>
+<tr><td>16.15</td><td>"More than one default disable iff declaration within the same module, interface, program declaration, or generate block shall be an error."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.15</td><td>A default disable iff applies to the assertions of its scope that have no disable iff clause</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.16</td><td>"f) If a concurrent assertion statement has no explicit leading clocking event, there is no default clocking event, and no contextually inferred clocking event applies to the assertion statement, then the maximal property of the assertion statement shall be an instance of a sequence or property for which a unique leading clocking event is determined."</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp">no_inferred_clock</a> <span title="ReportsUnclockedAssert, ReportsUnclockedCover, ReportsInstanceOfUnclockedProperty">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp#L175">ReportsUnclockedAssert</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp#L179">ReportsUnclockedCover</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp#L187">ReportsInstanceOfUnclockedProperty</a>)</span></td><td></td></tr>
+<tr><td>16.16</td><td>The default clocking supplies the leading clock of an assertion with none of its own</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp">no_inferred_clock</a> <span title="DefaultClockingOfTheScope">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/no_inferred_clock/test_no_inferred_clock.cpp#L213">DefaultClockingOfTheScope</a>)</span></td><td></td></tr>
+<tr><td>16.16</td><td>In a clocking block: "1) No explicit clocking event is allowed in any property or sequence declaration within the clocking block." "2) Multiclocked sequences and properties are not allowed within the clocking block."</td><td>Partially supported</td><td></td><td></td></tr>
+<tr><td>16.16</td><td>"If a multiclocked property is the maximal property of a concurrent assertion statement, then the property shall have a unique semantic leading clock (see 16.16.1)."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.16.1</td><td>Semantic leading clocks for multiclocked sequences and properties</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.17</td><td>expect ( property_spec ) action_block</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.17--expect/test_16.17--expect.cpp">16.17--expect</a> <span title="InitialBeginWrapsSingleExpectStmt, ExpectStmtHasNoPassStmtAndNoElseStmt">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.17--expect/test_16.17--expect.cpp#L126">InitialBeginWrapsSingleExpectStmt</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.17--expect/test_16.17--expect.cpp#L196">ExpectStmtHasNoPassStmtAndNoElseStmt</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.17--expect-uvm/test_16.17--expect-uvm.cpp">16.17--expect-uvm</a> <span title="ExpectStmtIsPresentInModuleTop, ExpectStmtHasNoPassStmtButHasElseStmt">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.17--expect-uvm/test_16.17--expect-uvm.cpp#L254">ExpectStmtIsPresentInModuleTop</a>, <a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.17--expect-uvm/test_16.17--expect-uvm.cpp#L300">ExpectStmtHasNoPassStmtButHasElseStmt</a>)</span><br><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.17--expect-uvm-fail/test_16.17--expect-uvm-fail.cpp">16.17--expect-uvm-fail</a> <span title="ExpectStmtHasNoPassStmtButHasElseStmt">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/16.17--expect-uvm-fail/test_16.17--expect-uvm-fail.cpp#L307">ExpectStmtHasNoPassStmtButHasElseStmt</a>)</span></td><td></td></tr>
+<tr><td>16.17</td><td>"The expect statement is a procedural blocking statement that allows waiting on a property evaluation."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>16.18</td><td>"If a variable used in a concurrent assertion is a clocking block variable, it will be sampled only in the clocking block."</td><td>Not tested</td><td></td><td></td></tr>
+<tr><td>3.13<br><small>outside clause 16</small></td><td>A name may be declared only once in a name space: two properties named p in one module</td><td>Supported</td><td><a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/duplicate_property/test_duplicate_property.cpp">duplicate_property</a> <span title="ReportsMultiplyDefinedProperty">(<a href="https://github.com/Apotell/davtests/blob/7af5ded75f83c7c8b9a1d7879ba460024c6ff4df/hlc/Google/chapter-16/duplicate_property/test_duplicate_property.cpp#L35">ReportsMultiplyDefinedProperty</a>)</span></td><td></td></tr>
+</tbody>
+<tfoot><tr class="total"><td>Total</td><td>148 requirements</td><td>39 Supported<br>9 Partially supported<br>36 Not supported<br>60 Not tested<br>4 Not applicable</td><td>49 asserted</td><td></td></tr></tfoot>
+</table>
+</div>
+
+<div class="cov-notes">
+<p><b>Asserted by</b>: the test programs that assert the requirement, one per line, linked to their test file, with the test cases that assert it (at most three shown; hover for all); <i>(non standard)</i> marks one whose cases expect the opposite.</p>
+<p><b>Issues</b>: the open davtests issues behind the row.</p>
+<p>Rows marked "outside clause 16" are rules of other clauses that a chapter 16 test asserts; they are not counted in the totals.</p>
+</div>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+  
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.sections", "navigation.top", "navigation.indexes", "search.highlight", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/tablesort.min.js"></script>
+      
+        <script src="https://unpkg.com/tablesort@5.3.0/dist/sorts/tablesort.number.min.js"></script>
+      
+        <script src="../../assets/tablesort.js"></script>
+      
+    
+  </body>
+</html>
