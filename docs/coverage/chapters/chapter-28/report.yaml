@@ -1,0 +1,971 @@
+# Chapter 28 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 28
+title: Gate-level and switch-level modeling
+lrm_pages: 829-859
+suite_commit: '7af5ded75f'
+reported: '2026-12-18'
+reported_hlc: '1.84'
+subclauses:
+- clause: '28.1'
+  title: General
+  status: Not applicable
+- clause: '28.2'
+  title: Overview
+  status: Not applicable
+- clause: '28.3'
+  title: Gate and switch declaration syntax
+  status: Supported
+- clause: 28.3.1
+  title: The gate type specification
+  status: Supported
+- clause: 28.3.2
+  title: The drive strength specification
+  status: Supported
+- clause: 28.3.3
+  title: The delay specification
+  status: Supported
+- clause: 28.3.4
+  title: The primitive instance identifier
+  status: Supported
+- clause: 28.3.5
+  title: The range specification
+  status: Supported
+- clause: 28.3.6
+  title: Primitive instance connection list
+  status: Partially supported
+  bugs:
+  - BUG-5
+- clause: '28.4'
+  title: and, nand, nor, or, xor and xnor gates
+  status: Supported
+- clause: '28.5'
+  title: buf and not gates
+  status: Supported
+- clause: '28.6'
+  title: bufif1, bufif0, notif1 and notif0 gates
+  status: Supported
+- clause: '28.7'
+  title: MOS switches
+  status: Supported
+- clause: '28.8'
+  title: Bidirectional pass switches
+  status: Supported
+- clause: '28.9'
+  title: CMOS switches
+  status: Supported
+- clause: '28.10'
+  title: pullup and pulldown sources
+  status: Supported
+- clause: '28.11'
+  title: Logic strength modeling
+  status: Supported
+- clause: '28.12'
+  title: Strengths and values of combined signals
+  status: Not tested
+- clause: 28.12.1
+  title: Combined signals of unambiguous strength
+  status: Not tested
+- clause: 28.12.2
+  title: 'Ambiguous strengths: sources and combinations'
+  status: Not tested
+- clause: 28.12.3
+  title: Ambiguous strength signals and unambiguous signals
+  status: Not tested
+- clause: 28.12.4
+  title: Wired logic net types
+  status: Not tested
+- clause: '28.13'
+  title: Strength reduction by nonresistive devices
+  status: Not tested
+- clause: '28.14'
+  title: Strength reduction by resistive devices
+  status: Not tested
+- clause: '28.15'
+  title: Strengths of net types
+  status: Supported
+- clause: 28.15.1
+  title: tri0 and tri1 net strengths
+  status: Not tested
+- clause: 28.15.2
+  title: trireg strength
+  status: Partially supported
+  bugs:
+  - BUG-11
+- clause: 28.15.3
+  title: supply0 and supply1 net strengths
+  status: Partially supported
+  bugs:
+  - BUG-11
+  - BUG-12
+- clause: '28.16'
+  title: Gate and net delays
+  status: Supported
+- clause: 28.16.1
+  title: min:typ:max delays
+  status: Supported
+- clause: 28.16.2
+  title: trireg net charge decay
+  status: Supported
+- clause: 28.16.2.1
+  title: Charge decay process
+  status: Not tested
+- clause: 28.16.2.2
+  title: Delay specification for charge decay time
+  status: Supported
+requirements:
+- clause: '28.1'
+  requirement: 'General: the clause describes the built-in gate and switch primitives'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '28.2'
+  requirement: 'Overview: the clause describes the syntax and semantics of the built-in primitives'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '28.3'
+  requirement: 'Syntax 28-1: a gate or switch instance declaration has the keyword of the primitive, an optional
+    drive strength, an optional delay, an optional name, an optional range and the terminal list'
+  asserted_by:
+  - 28.3--gate_decl_list
+  - 28.3--enable_gate_list
+  - 28.3--mos_cmos_switch_list
+  - 28.3--pass_switch_list
+  - 28.3--pull_gate_list
+  hlc_reports: No message; each instance is a primitive object with its strength, delay, name and range (run 1118)
+  status: Supported
+- clause: '28.3'
+  requirement: Several instances of one primitive type can be declared as a comma-separated list, and all of them
+    have the same drive strength and delay
+  asserted_by:
+  - 28.3--n_input_gate_list
+  - 28.3--n_output_gate_list
+  - 28.3--decl_list_instance_delay_err
+  - 28.3--decl_list_instance_strength_err
+  - 28.3--decl_list_mixed_type_err
+  hlc_reports: 'The instances of a list share the strength and delay; a delay or strength on one instance, or another
+    primitive type in the list, gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.3.1
+  requirement: 'Table 28-1: a declaration begins with one of and, nand, nor, or, xnor, xor, buf, not, bufif0, bufif1,
+    notif0, notif1, pulldown, pullup, cmos, nmos, pmos, rcmos, rnmos, rpmos, tran, tranif0, tranif1, rtran, rtranif0,
+    rtranif1'
+  asserted_by:
+  - 28.3.1--gate_all_types
+  - 28.3.1--gate_keyword_case
+  - 28.3.1--gate_in_generate
+  - 28.3.1--decl_without_keyword_err
+  - 28.3.1--gate_keyword_as_name_err
+  hlc_reports: 'No message for the 26 keywords; a declaration without a keyword, an upper-case keyword or a keyword
+    used as a name gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.3.2
+  requirement: '"Only the instances of the gate primitives shown in Table 28-2 can have the drive strength specification"
+    (and, nand, or, nor, xor, xnor, buf, bufif0, bufif1, not, notif0, notif1, pulldown, pullup)'
+  asserted_by:
+  - 28.3.2--gate_strength_spec
+  - 28.3.2--strength_on_mos_err
+  - 28.3.2--strength_on_cmos_err
+  - 28.3.2--strength_on_tran_err
+  hlc_reports: 'A strength on a gate of Table 28-2 is kept; on a MOS, CMOS or pass switch it gives [SNT:PA1510]
+    Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.3.2
+  requirement: A drive strength has both a strength1 and a strength0 specification (pullup and pulldown excepted)
+  asserted_by:
+  - 28.3.2--strength_single_on_and_err
+  - 28.3.2--gate_strength_spec
+  hlc_reports: 'A single strength on and gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.3.2
+  requirement: The strength follows the gate type keyword and precedes any delay; strength0 can precede or follow
+    strength1; the two are separated by a comma and enclosed in parentheses
+  asserted_by:
+  - 28.3.2--strength_after_delay_err
+  - 28.3.2--strength_no_comma_err
+  - 28.3.2--strength_same_level_err
+  - 28.3.2--gate_strength_spec
+  hlc_reports: 'Both orders are accepted; a strength after the delay, without a comma or with two strengths of one
+    value gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.3.2
+  requirement: pullup has no strength, only strength1, or both; pulldown has no strength, only strength0, or both
+  asserted_by:
+  - 28.3.2--pullup_strength0_only_err
+  - 28.3.2--pulldown_strength1_only_err
+  - 28.10--pull_sources
+  hlc_reports: 'pullup (strong0) and pulldown (strong1) give [SNT:PA1510] Syntax error: ...; the allowed forms are
+    kept (run 1118)'
+  status: Supported
+- clause: 28.3.2
+  requirement: strength1 is one of supply1, strong1, pull1, weak1 and strength0 one of supply0, strong0, pull0,
+    weak0
+  asserted_by:
+  - 28.3.2--strength_all_levels
+  - 28.3.2--strength_same_level_err
+  hlc_reports: 'Each level is kept; a strength0 keyword in the strength1 place gives [SNT:PA1510] Syntax error:
+    ... (run 1118)'
+  status: Supported
+- clause: 28.3.2
+  requirement: '"Specifying highz1 as strength1 shall cause the gate or switch to output a logic value z in place
+    of a 1" (highz0 likewise for 0)'
+  asserted_by: []
+  hlc_reports: 'Run-time behaviour; the model keeps the keyword: r02 nor (highz1, strong0) g3 holds vpiStrength1:
+    highz (1) (dump line 173)'
+  status: Not tested
+- clause: 28.3.2
+  requirement: '"The strength specifications (highz0, highz1) and (highz1, highz0) shall be considered invalid"'
+  asserted_by:
+  - 28.3.2--strength_highz_pair_err
+  - 28.3.2--strength_highz_pair_rev_err
+  - 28.3.2--pullup_highz_err
+  hlc_reports: 'Both pairs on a gate give [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.3.2
+  requirement: '"In the absence of a strength specification, the instances shall have the default strengths strong1
+    and strong0"'
+  asserted_by: []
+  hlc_reports: 'r01: and g_and (o, a, b); holds vpiStrength0: strong (64) and vpiStrength1: strong (64) (dump lines
+    152-153)'
+  status: Not tested
+- clause: 28.3.3
+  requirement: A delay specification can contain up to three delay values, depending on the gate type; each value
+    can be min:typ:max (28.16.1); a declaration with no delay has none
+  asserted_by:
+  - 28.3.3--gate_delay_spec
+  - 28.3.3--delay_value_forms
+  - 28.3.3--delay_mintypmax
+  - 28.3.3--delay_empty_err
+  - 28.3.3--delay_missing_value_err
+  hlc_reports: 'One to three delays and min:typ:max values are kept; an empty delay, a missing value or an expression
+    without parentheses gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.3.3
+  requirement: '"The pullup and pulldown instance declarations shall not include delay specifications"'
+  asserted_by:
+  - 28.3.3--pull_delay_err
+  - 28.3.3--pulldown_delay_err
+  hlc_reports: 'A delay on pullup or pulldown gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.3.4
+  requirement: An optional name can be given to a gate or switch instance
+  asserted_by:
+  - 28.3.4--unnamed_instances
+  - 28.3.4--escaped_names
+  - 28.3.4--instance_name_dup_err
+  - 28.3.4--instance_name_dup_net_err
+  hlc_reports: 'Named, escaped and unnamed instances are kept; a name used twice gets [ERR:CP3080] Duplicate declaration
+    or default item: "..." (run 1118)'
+  status: Supported
+- clause: 28.3.4
+  requirement: '"If multiple instances are declared as an array of instances, an identifier shall be used to name
+    the instances"'
+  asserted_by:
+  - 28.3.5--gate_array_no_name_err
+  hlc_reports: 'An unnamed array gives [SNT:PA1510] Syntax error: ... (run 1118), with follow-on messages (OBS-3)'
+  status: Supported
+  findings:
+  - OBS-3
+- clause: 28.3.5
+  requirement: The range is two constant expressions, lhi and rhi, separated by a colon in square brackets; neither
+    is required to be zero and lhi is not required to be larger than rhi (read as applying to arrays of module instances
+    too (interpretation))
+  asserted_by:
+  - 28.3--ic_instance_array
+  - 28.3--ic_err_instance_array
+  - 28.3.5--array_range_param
+  - 28.3.5--gate_array_range
+  - 28.3.5--array_range_nonconst_err
+  asserted_note: (the instance counts are checked only in an elaborated model; those cases are skipped)
+  hlc_reports: Parameter, negative and ascending bounds give no message; a non-constant bound gets [ERR:CP3321]
+    A constant expression is required (see "...") (run 1118; BUG-3 fixed)
+  status: Supported
+- clause: 28.3.5
+  requirement: A [lhi:rhi] range represents abs(lhi-rhi)+1 instances; if both expressions are equal, one instance
+    is generated
+  asserted_by: []
+  hlc_reports: r21 line 9 and g3 [2:2] (o1, a1, b1); gives no message; HLC computes the instance count for the terminal
+    check (r26 line 14 and g4 [1:0] (a4, a4, b4); is rejected as 4 bits for 2 instances)
+  status: Not tested
+- clause: 28.3.5
+  requirement: '"An array of instances shall have a continuous range. One instance identifier shall be associated
+    with only one range" (the illegal nand #2 t_nand[0:3] ( ... ), t_nand[4:7] ( ... );)'
+  asserted_by:
+  - 28.3.5--array_two_ranges_err
+  hlc_reports: 'nand #2 t_nand[0:3] (...), t_nand[4:7] (...); gets [ERR:CP3080] Duplicate declaration or default
+    item: "t_nand" (run 1118; BUG-2 fixed)'
+  status: Supported
+- clause: 28.3.5
+  requirement: The range specification is optional; with none, a single instance is created
+  asserted_by:
+  - 28.3.5--gate_array_range
+  - 28.3.5--array_all_categories
+  hlc_reports: A gate without a range is one primitive, one with a range an array (run 1118)
+  status: Supported
+- clause: 28.3.6
+  requirement: 'The connection list is enclosed in parentheses with commas between terminals; the number of terminals
+    follows Syntax 28-1 (n-input: output and 1 or more inputs; n-output: 1 or more outputs and an input; enable
+    gates and MOS switches: 3; cmos: 4; pass switches: 2; pass switches with enable: 3; pull gates: 1)'
+  asserted_by:
+  - 28.3.6--conn_list_*_err
+  - 28.*--*_terms_err
+  - 28.4--and_no_input_err
+  - 28.5--buf_no_input_err
+  hlc_reports: 'A wrong number of terminals, an empty terminal, a named connection or a list without parentheses
+    gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.3.6
+  requirement: '"The output or bidirectional terminals shall always come first in the terminal list, followed by
+    the input terminals"; an output or bidirectional terminal is a net lvalue'
+  asserted_by:
+  - 28.3.6--gate_output_variable_err
+  - 28.4--n_input_output_not_lvalue_err
+  - 28.5--buf_output_not_lvalue_err
+  - 28.3.6--gate_terminal_exprs
+  - 28.3.6--inout_terminal_selects
+  hlc_reports: 'An output that is not a net lvalue gives [ERR:CP3213] Invalid connection to a primitive terminal:
+    "..." or a syntax error; expressions on inputs are kept (run 1118)'
+  status: Supported
+- clause: 28.3.6
+  requirement: For a port whose bit length equals the bit length of the single-instance port, the expression is
+    connected to each instance
+  asserted_by: []
+  hlc_reports: r21 line 10 and g5 [3:0] (o1, a1, b1); (scalar nets) gives no message
+  status: Not tested
+- clause: 28.3.6
+  requirement: '"If the instance-array port expression is an interconnect port or interconnect net expression, the
+    bit-length of the port expression shall be the same as the instance array length"'
+  asserted_by:
+  - 28.3--ic_err_instance_array
+  - 28.3--ic_instance_array
+  asserted_note: 28.3--ic_err_instance_array (EightBitsOnFourInstancesIsRejected, ThreeBitsOnFourInstancesIsRejected,
+    SixBitsOnTwoInstancesIsRejected, InterconnectPortOnArrayIsRejected); 28.3--ic_instance_array (InterconnectWidthMatchesArrayLength,
+    ArrayConnections, ElementOfUnpackedArray, InterconnectPortForwardedToArray, CompilesWithoutErrors)
+  hlc_reports: '[ERR:CP3208] 50:17: The width (8) of interconnect net "n1" does not match the 4 connected instances. (also 52:17
+    "n2" 3 bits for 4, 54:17 "n3" 6 bits for 2, and 41:16 "q" 8 bits for 4); the legal file gives 0 errors'
+  status: Supported
+- clause: 28.3.6
+  requirement: '"If bit lengths are different, each instance shall get a part-select of the port expression, of
+    a bit length equal to the instance port bit length. The LSB of the port expression shall be connected to the
+    instance corresponding to the right-hand index of the array range"'
+  asserted_by: []
+  hlc_reports: r21 line 12 leaf l1 [3:0] (w8); and the 28.3.6 examples 2 to 4 (r44) give no error; which bits reach
+    which instance needs the elaborated model (section 7)
+  status: UNVERIFIED
+- clause: 28.3.6
+  requirement: '"Too many or too few bits to connect to all the instances shall be considered an error": gate arrays'
+  asserted_by:
+  - 28.3.6--gate_array_bits_err
+  hlc_reports: '[ERR:CP3213] Invalid connection to a primitive terminal: "..." for a wrong width on the output and
+    on a later terminal (run 1118; BUG-4 fixed)'
+  status: Supported
+- clause: 28.3.6
+  requirement: '"Too many or too few bits to connect to all the instances shall be considered an error": arrays
+    of module instances with ordinary ports'
+  asserted_by: []
+  hlc_reports: 'r26: leaf l2 [3:0] (w7); (line 17, 7 bits for four 2-bit ports), leaf l3 [3:0] (w9); (line 18) and
+    leaf2 l4 [3:0] (w8, w3); (line 19, 3 bits for four 1-bit ports) give no message. Control: line 16 leaf l1 [3:0]
+    (w8); is legal (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 28.3.6
+  requirement: An individual instance of an array is referenced like an element of an array of logic types (nand_array[1])
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 28.3.6
+  requirement: 'Examples 2 to 4: driver, busdriver, busdriver_equiv and dffn with MxN_pipeline are legal'
+  asserted_by: []
+  hlc_reports: 'r44 holds the three examples: no error; one note, [NTE:CP3180] 1:20: Port "q" has no type and is an implicit wire. for the port output q of the helper module DFF'
+  status: Not tested
+- clause: '28.4'
+  requirement: A declaration of a multiple input gate begins with and, nand, nor, or, xor or xnor
+  asserted_by:
+  - 28.4--gate_n_input
+  - 28.4--n_input_wide
+  hlc_reports: No message for the six keywords (run 1118)
+  status: Supported
+- clause: '28.4'
+  requirement: 'The delay specification has zero, one or two delays: the first is the rise delay, the second the
+    fall delay, and one delay gives both'
+  asserted_by:
+  - 28.4--and_three_delays_err
+  - 28.3.3--delay_value_forms
+  hlc_reports: 'Up to two delays are kept; three give [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: '28.4'
+  requirement: These six gates have one output and one or more inputs; the first terminal is the output and the
+    others are inputs
+  asserted_by:
+  - 28.4--gate_n_input
+  - 28.4--n_input_wide
+  - 28.4--and_no_input_err
+  - 28.4--n_input_output_not_lvalue_err
+  hlc_reports: 'The first terminal is the output and the others inputs; a gate with no input gives [SNT:PA1510]
+    Syntax error: ... (run 1118)'
+  status: Supported
+- clause: '28.4'
+  requirement: Truth tables (Table 28-3); more than two inputs are a natural extension and do not alter propagation
+    delays
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.5'
+  requirement: A declaration of a multiple output gate begins with buf or not
+  asserted_by:
+  - 28.5--gate_buf_not
+  hlc_reports: No message for buf and not (run 1118)
+  status: Supported
+- clause: '28.5'
+  requirement: The delay specification has zero, one or two delays
+  asserted_by:
+  - 28.5--buf_three_delays_err
+  - 28.5--gate_buf_not
+  hlc_reports: 'Up to two delays are kept; three give [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: '28.5'
+  requirement: '"The last terminal in the terminal list shall connect to the input of the logic gate, and the other
+    terminals shall connect to the outputs of the logic gate"'
+  asserted_by:
+  - 28.5--buf_not_terminals
+  hlc_reports: Every terminal but the last is an output, the last an input (run 1118; BUG-6 fixed)
+  status: Supported
+- clause: '28.5'
+  requirement: Truth tables for buf and not (Table 28-4)
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.6'
+  requirement: A declaration of a three-state gate begins with bufif0, bufif1, notif0 or notif1
+  asserted_by:
+  - 28.6--gate_three_state
+  hlc_reports: No message for the four keywords (run 1118)
+  status: Supported
+- clause: '28.6'
+  requirement: The delay specification has zero, one, two or three delays (rise, fall, transition to z)
+  asserted_by: []
+  hlc_reports: 'r13: bufif1 #(1, 2, 3) g5 (o, a, c); gives no message (3 items). r16: bufif1 #(1, 2, 3, 4) g1 (o,
+    a, c); gives [SNT:PA1510] 3:18: Syntax error: no viable alternative at input ''3,'','
+  status: Not tested
+- clause: '28.6'
+  requirement: One output, one data input and one control input; the order is output, data input, control input
+  asserted_by:
+  - 28.6--three_state_terminal_exprs
+  - 28.6--bufif_four_terms_err
+  - 28.6--three_state_two_terms_err
+  hlc_reports: 'Output, data and control in that order; two or four terminals give [SNT:PA1510] Syntax error: ...
+    (run 1118)'
+  status: Supported
+- clause: '28.6'
+  requirement: The gates can output z; the symbols L and H; delays to H and L are as to x; truth tables (Table 28-5)
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.7'
+  requirement: A declaration of a MOS switch begins with nmos, pmos, rnmos or rpmos
+  asserted_by:
+  - 28.7--mos_switches
+  hlc_reports: No message for the four keywords (run 1118)
+  status: Supported
+- clause: '28.7'
+  requirement: The delay specification has zero, one, two or three delays
+  asserted_by:
+  - 28.7--mos_four_delays_err
+  hlc_reports: 'Four delays give [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: '28.7'
+  requirement: One output, one data input and one control input; the order is output, data input, control input
+  asserted_by:
+  - 28.7--mos_terminal_exprs
+  - 28.7--mos_four_terms_err
+  - 28.7--nmos_two_terms_err
+  hlc_reports: 'Output, data and control in that order; two or four terminals give [SNT:PA1510] Syntax error: ...
+    (run 1118)'
+  status: Supported
+- clause: '28.7'
+  requirement: Truth tables (Table 28-6), the symbols L and H, and the strength change of nmos and pmos (28.13)
+    and rnmos and rpmos (28.14)
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.8'
+  requirement: A declaration of a bidirectional pass switch begins with tran, tranif0, tranif1, rtran, rtranif0
+    or rtranif1
+  asserted_by:
+  - 28.8--bidir_switches
+  hlc_reports: No message for the six keywords (run 1118)
+  status: Supported
+- clause: '28.8'
+  requirement: tran and rtran have two bidirectional terminals and "shall not accept delay specifications"
+  asserted_by:
+  - 28.8--tran_delay_err
+  - 28.8--tran_three_terms_err
+  hlc_reports: 'A delay or a third terminal on tran gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: '28.8'
+  requirement: tranif0, tranif1, rtranif0 and rtranif1 have three items (two bidirectional terminals and a control
+    input) and may accept one or two delays
+  asserted_by:
+  - 28.8--bidir_switches
+  - 28.8--tranif_three_delays_err
+  hlc_reports: 'Up to two delays are kept; three give [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: '28.8'
+  requirement: '"The first two shall be bidirectional terminals that conduct signals to and from the devices"'
+  asserted_by:
+  - 28.8--bidir_switches
+  hlc_reports: Both data terminals are inout and the control input (run 1118; BUG-7 fixed)
+  status: Supported
+- clause: '28.8'
+  requirement: '"The control input shall be one of three types: A 4-state net, a 4-state variable, or a 2-state
+    variable"'
+  asserted_by:
+  - 28.8--tranif_control_kinds
+  - 28.8--tranif_control_type_err
+  hlc_reports: 'A real variable or a net of a real user-defined net type as control gets [ERR:CP3213] Invalid connection
+    to a primitive terminal: "..." (run 1118; BUG-8 fixed)'
+  status: Supported
+- clause: '28.8'
+  requirement: The bidirectional terminals of rtran, rtranif1 and rtranif0 are connected only to scalar nets or
+    bit-selects of vector nets
+  asserted_by:
+  - 28.8--rtran_vector_err
+  - 28.8--bidir_switches
+  hlc_reports: 'A vector net on rtran gets [ERR:CP3213] Invalid connection to a primitive terminal: "..."; bit-selects
+    are accepted (run 1118)'
+  status: Supported
+  findings:
+  - OBS-5
+- clause: '28.8'
+  requirement: '"A bidirectional switch may not connect nets of two different user-defined net types or a user-defined
+    net type and a built-in net type"'
+  asserted_by:
+  - 28.8--tran_udnt_err
+  - 28.8--tran_udnt
+  hlc_reports: '[ERR:CP3213] Invalid connection to a primitive terminal: "..." for nets of two user-defined net
+    types and for a user-defined and a built-in net type (run 1118; BUG-9 fixed)'
+  status: Supported
+- clause: '28.8'
+  requirement: tran, tranif1 and tranif0 may be connected to nets of user-defined net types; rtran, rtranif1 and
+    rtranif0 are limited to scalar nets and bit-selects of built-in nets (so a user-defined net on rtran is illegal
+    (interpretation))
+  asserted_by:
+  - 28.8--tran_udnt
+  - 28.8--tran_udnt_err
+  hlc_reports: tran on nets of one user-defined net type gives no message; rtran on them gets [ERR:CP3213] (run
+    1118; BUG-10 fixed)
+  status: Supported
+- clause: '28.8'
+  requirement: Switches on user-defined net types are off for x and z controls; no delay through the bidirectional
+    terminals; strength rules (28.13, 28.14); no strength reduction on user-defined net types
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.9'
+  requirement: A declaration of a CMOS switch begins with cmos or rcmos
+  asserted_by:
+  - 28.9--cmos_switches
+  hlc_reports: No message for cmos and rcmos (run 1118)
+  status: Supported
+- clause: '28.9'
+  requirement: The delay specification has zero, one, two or three delays
+  asserted_by:
+  - 28.9--rcmos_four_delays_err
+  - 28.9--cmos_switches
+  hlc_reports: 'Four delays give [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: '28.9'
+  requirement: A CMOS switch has a data output, a data input and two control inputs; the order is output, data input,
+    n-channel control, p-channel control
+  asserted_by:
+  - 28.9--cmos_terminal_exprs
+  - 28.9--cmos_three_terms_err
+  - 28.9--cmos_five_terms_err
+  hlc_reports: 'Output, data, n and p control in that order; three or five terminals give [SNT:PA1510] Syntax error:
+    ... (run 1118)'
+  status: Supported
+- clause: '28.9'
+  requirement: cmos is a pmos and an nmos sharing data terminals with separate controls; rcmos is an rpmos and an
+    rnmos; strength rules (28.13, 28.14)
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.10'
+  requirement: A declaration of a pullup or pulldown source begins with pullup or pulldown; each instance has one
+    terminal
+  asserted_by:
+  - 28.10--pull_sources
+  - 28.10--pull_terminal_selects
+  - 28.10--pull_no_terms_err
+  - 28.10--pullup_two_terms_err
+  hlc_reports: 'One terminal, a net or a select; none or two give [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: '28.10'
+  requirement: A pullup places 1 and a pulldown 0 on the nets, with pull strength without a strength specification;
+    a strength1 on pullup or a strength0 on pulldown gives the strength; a strength0 on pullup or strength1 on pulldown
+    is ignored
+  asserted_by: []
+  hlc_reports: 'Run-time behaviour; the model keeps what is written: r02 pullup g9 (o); holds pull and pull, pullup
+    (strong1) g10 (o); holds vpiStrength1 strong and pullup (strong0, pull1) g11 (o); holds vpiStrength0 strong'
+  status: Not tested
+- clause: '28.10'
+  requirement: There shall be no delay specifications for these sources
+  asserted_by:
+  - 28.3.3--pull_delay_err
+  - 28.3.3--pulldown_delay_err
+  hlc_reports: 'A delay gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: '28.11'
+  requirement: The strength0 and strength1 components of a strength specification; "The combinations (highz0, highz1)
+    and (highz1, highz0) shall be considered illegal" (nets and continuous assignments)
+  asserted_by:
+  - 28.11--net_decl_highz_pair_err
+  - 28.11--assign_highz_pair_err
+  - 28.11--assign_strength_levels
+  - 28.11--net_drive_strength_no_assign_err
+  hlc_reports: 'Run 1118: wire (highz1, highz0) w = a; and assign (highz0, highz1) w = a; give [SNT:PA1510] Syntax
+    error: ...; a drive strength without a net declaration assignment gets [ERR:CP3253] A drive strength requires
+    an assignment in the declaration of net "...". assign (highz1, highz0) has no test; repro r39 gives [SNT:PA1510]
+    3:18: Syntax error: mismatched input ''highz0'' expecting {''supply0'', ''strong0'', ''pull0'', ''weak0''}.'
+  status: Supported
+- clause: '28.11'
+  requirement: Driving strengths come from gate and continuous assignment outputs, charge storage strengths from
+    trireg; the strength levels of a known, unknown and z value lie in the parts of the scale of Figure 28-2
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.12'
+  requirement: A net has a value and one unambiguous or one ambiguous strength; signals combine by 28.12.1 to 28.12.4;
+    nets of user-defined net types have no strength levels, combine by 6.6.7 and ignore the strength of their drivers
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 28.12.1
+  requirement: The stronger signal dominates; like values take the greater strength; identical signals give the
+    same signal; unlike values of the same strength have three possible results
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 28.12.2
+  requirement: 'Ambiguous strengths: opposite values of one strength give x with the strength levels of both and
+    all smaller ones; combinations of ambiguous signals give a range that includes the components'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 28.12.3
+  requirement: 'An ambiguous signal combined with an unambiguous one: levels above remain, levels at or below disappear,
+    a gap between opposite values is filled (rules a, b, c)'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 28.12.4
+  requirement: triand, wand, trior and wor resolve conflicts of equal strength by treating the signals as inputs
+    of logic functions
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.13'
+  requirement: nmos, pmos and cmos pass the strength of the data input, with supply reduced to strong; tran, tranif0
+    and tranif1 do not affect strength, with supply reduced to strong
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.14'
+  requirement: rnmos, rpmos, rcmos, rtran, rtranif1 and rtranif0 reduce the strength of signals by Table 28-8
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '28.15'
+  requirement: tri0, tri1, supply0 and supply1 generate signals of specific strengths; trireg can specify one of
+    two strengths besides the default
+  asserted_by:
+  - 28.15--net_type_strengths
+  - 28.15--trireg_charge_decl_forms
+  - 28.15--strength_net_drivers
+  - 28.15--charge_strength_strength_nets_err
+  hlc_reports: The net types and trireg charge strengths are kept; a charge strength on another net gets [ERR:CP3254]
+    A charge strength is only allowed on a trireg net, not on "..." (run 1118)
+  status: Supported
+- clause: 28.15.1
+  requirement: tri0 holds value 0 and tri1 value 1 with pull strength in the absence of an overriding source
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 28.15.2
+  requirement: A trireg charge storage strength is large, medium or small, given in the net declaration; the default
+    is medium
+  asserted_by:
+  - 28.15.2--trireg_charge_storage
+  - 28.15--trireg_charge_decl_forms
+  - 28.15.2--trireg_unknown_charge_err
+  - 28.15--trireg_two_charges_err
+  - 28.15.2--trireg_decl_assign
+  hlc_reports: 'large, medium (default) and small are kept; an unknown or second charge strength gives [SNT:PA1510]
+    Syntax error: .... trireg (large) tl = a; keeps only the value, not a continuous assignment with its strength
+    (two cases of 28.15.2--trireg_decl_assign skipped, BUG-11)'
+  status: Partially supported
+  findings:
+  - BUG-11
+- clause: 28.15.3
+  requirement: supply0 and supply1 nets have supply driving strengths
+  asserted_by:
+  - 28.15.3--supply_drive_strength_err
+  - 28.15.3--supply_extra_drivers
+  - 28.15.3--supply_data_type_err
+  hlc_reports: 'Run 1118: a data type on a supply net gets [ERR:CP3250] The data type of net "..." is not allowed
+    for a net. A drive strength on an assignment to a supply net gives no error (two cases skipped, BUG-12), and
+    supply0 gnd = 1''b1; keeps only the value (one case skipped, BUG-11); the supply strength itself is run time'
+  status: Partially supported
+  findings:
+  - BUG-11
+  - BUG-12
+- clause: '28.16'
+  requirement: Up to three delays per gate output or net (rise, fall, turn-off); the default is zero; one delay
+    is used for all; two are rise and fall; the delay to z or x is the lesser
+  asserted_by:
+  - 28.16--net_delays
+  - 28.16--assign_delay_forms
+  - 28.16--zero_delays_and_net_kinds
+  - 28.16--net_four_delays_err
+  - 28.16--gate_four_delays_err
+  hlc_reports: 'Up to three delays on nets, assignments and gates are kept; four give [SNT:PA1510] Syntax error:
+    ... (run 1118); the delay values used are run time'
+  status: Supported
+- clause: '28.16'
+  requirement: The strength of the input signal does not affect the propagation delay
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 28.16.1
+  requirement: Delays take three values each for rise, fall and turn-off, as min:typ:max expressions; no relation
+    between the three is required
+  asserted_by:
+  - 28.16.1--gate_min_typ_max
+  - 28.16.1--mintypmax_expressions
+  - 28.16.1--mintypmax_udp_delays
+  - 28.16.1--mintypmax_no_parens_err
+  - 28.16.1--mintypmax_two_values_err
+  hlc_reports: 'min:typ:max values are kept on gates, nets, UDPs and procedural delays; a missing value or missing
+    parentheses gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.16.2
+  requirement: 'A trireg delay has up to three values: rise, fall and charge decay time'
+  asserted_by:
+  - 28.16.2--trireg_charge_decay
+  - 28.16.2--trireg_four_delays_err
+  hlc_reports: 'Up to three delays are kept; four give [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 28.16.2.1
+  requirement: The charge decay process begins when the drivers turn off and ends on two conditions
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 28.16.2.2
+  requirement: The third delay of a trireg declaration is the charge decay time and is preceded by a rise and a
+    fall delay
+  asserted_by:
+  - 28.16.2.2--decay_delay_forms
+  - 28.16.2.2--decay_without_rise_fall_err
+  hlc_reports: 'The third delay is kept; # (,,50) gives [SNT:PA1510] Syntax error: ... (run 1118)'
+  status: Supported
+- clause: 6.6.8
+  requirement: Interconnect nets and ports declared with interconnect have the interconnect net type
+  asserted_by:
+  - 28.3--ic_err_instance_array
+  - 28.3--ic_instance_array
+  asserted_note: '28.3--ic_err_instance_array (DeclarationsAndArrays: n1 to n4 and the port q); 28.3--ic_instance_array
+    (InterconnectDeclarations: n4, n8, arr, aBus, f and the port q)'
+  hlc_reports: The model holds vpiNetType vpiInterconnect for each; the cases pass
+  status: Supported
+  outside_clause: true
+- clause: 23.3.3.7.1
+  requirement: The resolved net type of an interconnect net is that of the net it connects to (wire for the nets
+    of the fixture)
+  asserted_by:
+  - 28.3--ic_instance_array
+  asserted_note: 28.3--ic_instance_array (ResolvedNetTypeIsWire, gated on the elaborated model)
+  hlc_reports: 'The case passed in this run by skipping its checks: no run produced an elaborated model'
+  status: UNVERIFIED
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: The strength pair (highz1, highz0) is accepted on gates, nets and continuous assignments
+  clause: 28.3.2 and 28.11
+  repro: 'r05: or (highz1, highz0) g2 (o, a, b); (line 3). r39: assign (highz1, highz0) w = 1''b1; (line 3). r40:
+    wire (highz1, highz0) w2 = 1''b1; (line 2). Control: r04 and (highz0, highz1) g1 (o, a, b); and r41 wire (highz0,
+    highz1) w2 = 1''b1;, the reverse pair'
+  expected: '28.3.2: "The strength specifications (highz0, highz1) and (highz1, highz0) shall be considered invalid."
+    28.11: "The combinations (highz0, highz1) and (highz1, highz0) shall be considered illegal."'
+  actual: 'No message for r05, r39 or r40 (0 errors, 0 warnings). Run 1118: the pair on a gate (28.3.2--strength_highz_pair_rev_err)
+    and on a net declaration (28.11--net_decl_highz_pair_err) is a syntax error now; the continuous assignment form
+    was not checked again'
+  component: Parser
+  covered_by: 'Partly: 28.3.2--strength_highz_pair_rev_err and 28.11--net_decl_highz_pair_err (pass); assign (highz1,
+    highz0) needs a test'
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r05, r39 and r40 now give [SNT:PA1510] Syntax error:
+    mismatched input ''highz0'' expecting {''supply0'', ''strong0'', ''pull0'', ''weak0''}.'
+- id: BUG-2
+  title: Two instance arrays with one name in one declaration are accepted
+  clause: 28.3.5
+  repro: 'r23: nand #2 t_nand[0:3] (o, a, b), t_nand[4:7] (o2, a2, b2); (line 5). Control: nand #2 x_nand[0:3] (o,
+    a, b), y_nand[4:7] (o2, a2, b2); (line 4)'
+  expected: '28.3.5: "One instance identifier shall be associated with only one range to declare an array of instances."
+    and "The following declaration is illegal:" followed by nand #2 t_nand[0:3] ( ... ), t_nand[4:7] ( ... );'
+  actual: No message for line 5 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 28.3.5--array_two_ranges_err (added since the report) passes; [ERR:CP3080]
+    for t_nand'
+- id: BUG-3
+  title: A parameter or constant expression as a bound of a gate array is reported as an illegal terminal connection
+  clause: 28.3.5
+  repro: 'r22: and g2 [N:0] (o, a, b); (line 7, parameter N = 3;), and g3 [M:0] (p, q, r); (line 8, localparam M
+    = 1;) and and g4 [1+2:0] (o, a, b); (line 9). Control: and g1 [3:0] (o, a, b); (line 6). r44: module arrays
+    with parameter bounds (DFF dff[bits-1:0], dffn #(M) p[1:N]) give no error'
+  expected: '28.3.5: "The range shall be specified by two constant expressions, left-hand index (lhi) and right-hand
+    index (rhi), separated by a colon and enclosed within a pair of square brackets."'
+  actual: '[ERR:CP3213] 7:17: Invalid connection to a primitive terminal: "o", 4:14: net declaration., [ERR:CP3213]
+    8:17: Invalid connection to a primitive terminal: "p", 5:14: net declaration. and [ERR:CP3213] 9:19: Invalid
+    connection to a primitive terminal: "o", 4:14: net declaration.; nothing for line 6'
+  component: Semantic checks
+  covered_by: No. New test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 28.3.5--array_range_param (added since the report) compiles without
+    errors'
+- id: BUG-4
+  title: The width of a gate array terminal is checked only on the first terminal
+  clause: 28.3.6
+  repro: 'r26: and g2 [3:0] (a4, w3, b4); (line 12, 3-bit second terminal) and and g3 [3:0] (a4, a4, w3); (line
+    13, 3-bit third terminal). Control: and g1 [3:0] (o8, a4, b4); (line 11) and and g4 [1:0] (a4, a4, b4); (line
+    14) are rejected; and g5 [3:0] (a4, a4, b4); (line 15) is legal'
+  expected: '28.3.6: "The bit length of each port expression in the declared instance-array shall be compared with
+    the bit length of each single-instance port or terminal" and "Too many or too few bits to connect to all the
+    instances shall be considered an error."'
+  actual: 'No message for lines 12 and 13. Control: [ERR:CP3213] 11:17: Invalid connection to a primitive terminal:
+    "o8", 7:14: net declaration. and [ERR:CP3213] 14:17: Invalid connection to a primitive terminal: "a4", 8:14:
+    net declaration.'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 28.3.6--gate_array_bits_err (added since the report) passes; a wrong
+    width on the second terminal gets [ERR:CP3213]'
+- id: BUG-5
+  title: The port widths of an array of module instances are not checked against the instance count
+  clause: 28.3.6
+  repro: 'r26: leaf l2 [3:0] (w7); (line 17, 7 bits for four 2-bit ports), leaf l3 [3:0] (w9); (line 18, 9 bits)
+    and leaf2 l4 [3:0] (w8, w3); (line 19, 3 bits for four 1-bit ports). Control: leaf l1 [3:0] (w8); (line 16,
+    8 bits) is legal'
+  expected: '28.3.6: "Too many or too few bits to connect to all the instances shall be considered an error."'
+  actual: No message for lines 17-19 (the only messages of r26 are those of lines 11 and 14). Only an interconnect
+    expression is checked (the two chapter 28 programs)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-6
+  title: Outputs of a not or buf gate after the first are marked as inputs in the model
+  clause: '28.5'
+  repro: 'r29: not g1 (o1, o2, a); (line 3) and buf g2 (o1, o2, o3, a); (line 4). Control: not g5 (o1, a); (line
+    7)'
+  expected: '28.5: "The last terminal in the terminal list shall connect to the input of the logic gate, and the
+    other terminals shall connect to the outputs of the logic gate."'
+  actual: 'No message. Dump: g1 terminal o2 has vpiDirection: input (1) (lines 145-147) and g2 terminals o2 and
+    o3 have vpiDirection: input (1) (lines 180-191); the first terminal is output (2)'
+  component: Definition model
+  covered_by: No. New test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 28.5--buf_not_terminals (added since the report) passes; every terminal
+    but the last is an output'
+- id: BUG-7
+  title: The second bidirectional terminal of a pass switch is marked as an input in the model
+  clause: '28.8'
+  repro: 'r29: tran g3 (a, b); (line 5) and rtranif1 g4 (a, b, c); (line 6)'
+  expected: '28.8: "The first two shall be bidirectional terminals that conduct signals to and from the devices"
+    (tranif0, tranif1, rtranif0 and rtranif1) and "The tran and rtran devices shall have terminal lists containing
+    two bidirectional terminals."'
+  actual: 'No message. Dump: g3 terminal a has vpiDirection: inout (3) and b has input (1) (lines 214 and 222);
+    g4: a inout (3), b input (1), c input (1) (lines 238, 246 and 255)'
+  component: Definition model
+  covered_by: No. New test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 28.8--bidir_switches (added since the report) passes; both data terminals
+    are inout'
+- id: BUG-8
+  title: A real control input of a pass switch with enable is accepted
+  clause: '28.8'
+  repro: 'r30: tranif1 g10 (s, t, r); with real r; (line 16). Control: lines 9-11 with a wire, a logic and a bit
+    control'
+  expected: '28.8: "The control input shall be one of three types: A 4-state net, a 4-state variable, or a 2-state
+    variable."'
+  actual: No message for line 16 (the only messages of r30 are the four CP3213 errors of lines 12-15)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 28.8--tranif_control_type_err (added since the report) passes; a real
+    control gets [ERR:CP3213]'
+- id: BUG-9
+  title: A pass switch between nets of two different user-defined net types, or of a user-defined and a built-in
+    net type, is accepted
+  clause: '28.8'
+  repro: 'r31: tran g2 (a1, a2); (line 8, types nt1 and nt2) and tran g3 (a1, w); (line 9, nt1 and wire). Control:
+    tran g1 (a1, b1); (line 7, both nt1)'
+  expected: '28.8: "A bidirectional switch may not connect nets of two different user-defined net types or a user-defined
+    net type and a built-in net type."'
+  actual: No message for lines 8 and 9 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 28.8--tran_udnt_err (added since the report) passes; [ERR:CP3213] for
+    both connections'
+- id: BUG-10
+  title: rtran on nets of a user-defined net type is accepted (interpretation)
+  clause: '28.8'
+  repro: 'r31: rtran g4 (a1, b1); (line 10). Control: the same nets on tran g1 (line 7)'
+  expected: '28.8: "The bidirectional terminals of rtran, rtranif1, and rtranif0 devices shall be connected only
+    to scalar nets or bit-selects of vector nets. tran, tranif1, and tranif0 devices may also be connected to nets
+    of user-defined net types." Interpretation: the second sentence allows user-defined net types on the tran family
+    only'
+  actual: No message for line 10 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 28.8--tran_udnt_err (added since the report) passes; rtran on nets
+    of a user-defined net type gets [ERR:CP3213]'
+- id: BUG-11
+  title: A net declaration assignment is kept as a value only, without a continuous assignment
+  clause: 28.15.2
+  repro: '28.15.2--trireg_decl_assign: trireg (large) tl = a; and trireg (weak0, weak1) tw = a;; 28.15.3--supply_extra_drivers:
+    supply0 gnd = 1''b1;'
+  expected: '10.3.1: a net declaration assignment places a continuous assignment on the net, with the strength of
+    the declaration (10.3.4)'
+  actual: The net holds the value; no continuous assignment drives it (three cases skipped, run 1118)
+  component: Definition model
+  covered_by: 'Yes: the three skipped cases'
+- id: BUG-12
+  title: A drive strength on an assignment to a supply net is accepted
+  clause: 28.15.3
+  repro: '28.15.3--supply_drive_strength_err: supply0 (strong0, strong1) gnd = 1''b0; and assign (weak0, weak1)
+    vdd = a;'
+  expected: '10.3.4: a drive strength may be given in a net declaration assignment or a continuous assignment, except
+    for nets of types supply0 and supply1'
+  actual: No error (two cases skipped, run 1118)
+  component: Semantic checks
+  covered_by: 'Yes: 28.15.3--supply_drive_strength_err (skipped)'
+- id: OBS-1
+  program: 28.3--ic_err_instance_array, 28.3--ic_instance_array
+  observation: 'Both programs are named 28.3--... and tagged :tags: 28.3 , while their headers cite 28.3.6 and their
+    cases test the instance-array rule of 28.3.6. This report counts them under 28.3.6 ( clause_map.json , section
+    7)'
+- id: OBS-2
+  program: 28.3--ic_err_instance_array, 28.3--ic_instance_array
+  observation: 'HLC prints [NTE:CP3180] Implicit port type (wire) for ports that declare wire themselves: inout
+    wire p (ic_err fixture line 30), inout wire [1:0] p (line 33), inout wire [2:0] p (line 36) and output wire
+    out[0:1] (ic_instance_array line 33). It is not printed for input wire inA[0:1] or inout interconnect [7:0]
+    q . The message says the type is implicit; the notes are harmless but misleading'
+- id: OBS-3
+  program: Repros r07, r25, r33
+  observation: 'After a syntax error HLC prints follow-on messages: [WRN:DV4830] 3:27: Cannot resolve "g1". after
+    the strength error of r07, three [ERR:CP3080] "Duplicate" messages for o , a and b after the unnamed array of
+    r25, and [ERR:CP3032] 2:11: Type "huge" is not defined. after trireg (huge) t; in r33'
+- id: OBS-4
+  program: Repro r24
+  observation: 'A non-constant bound of a gate array, and g1 [n:0] (o, a, b); with int n = 3; (line 4), is rejected
+    as it must be, but the message names a terminal, not the range: [ERR:CP3213] 4:17: Invalid connection to a primitive terminal: "o", 3:14: net declaration. The same message appears for the legal constant bounds of BUG-3'
+- id: OBS-5
+  program: Repro r30
+  observation: 'tran g6 (v, w); on two 4-bit nets (line 12) is rejected with [ERR:CP3213] 12:12: Invalid connection to a primitive
+    terminal: "v", 2:14: net declaration. The text of 28.8 limits only rtran, rtranif1 and rtranif0 to
+    scalar nets and bit-selects; whether tran may connect vectors is not stated, so no verdict is given'

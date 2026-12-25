@@ -1,0 +1,577 @@
+# Chapter 29 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 29
+title: User-defined primitives
+lrm_pages: 860-870
+suite_commit: '7af5ded75f'
+reported: '2026-12-18'
+reported_hlc: '1.84'
+subclauses:
+- clause: '29.1'
+  title: General
+  status: Not applicable
+- clause: '29.2'
+  title: Overview
+  status: Not supported
+  bugs:
+  - BUG-1
+- clause: '29.3'
+  title: UDP definition
+  status: Partially supported
+  bugs:
+  - BUG-2
+- clause: 29.3.1
+  title: UDP header
+  status: Not tested
+- clause: 29.3.2
+  title: UDP port declarations
+  status: Partially supported
+  bugs:
+  - BUG-3
+  - BUG-4
+- clause: 29.3.3
+  title: Sequential UDP initial statement
+  status: Not supported
+  bugs:
+  - BUG-5
+- clause: 29.3.4
+  title: UDP state table
+  status: Partially supported
+  bugs:
+  - BUG-6
+  - BUG-7
+- clause: 29.3.5
+  title: z values in UDP
+  status: Not supported
+  bugs:
+  - BUG-8
+- clause: 29.3.6
+  title: Summary of symbols
+  status: Partially supported
+  bugs:
+  - BUG-9
+- clause: '29.4'
+  title: Combinational UDPs
+  status: Not tested
+- clause: '29.5'
+  title: Level-sensitive sequential UDPs
+  status: Not tested
+- clause: '29.6'
+  title: Edge-sensitive sequential UDPs
+  status: Partially supported
+  bugs:
+  - BUG-10
+- clause: '29.7'
+  title: Sequential UDP initialization
+  status: Partially supported
+  bugs:
+  - BUG-5
+- clause: '29.8'
+  title: UDP instances
+  status: Partially supported
+  bugs:
+  - BUG-12
+- clause: '29.9'
+  title: Mixing level-sensitive and edge-sensitive descriptions
+  status: Not tested
+- clause: '29.10'
+  title: Level-sensitive dominance
+  status: Not tested
+requirements:
+- clause: '29.1'
+  requirement: 'General: the clause describes UDP definitions, combinational, level-sensitive and edge-sensitive
+    UDPs, initialization and instantiation'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '29.2'
+  requirement: '"Instances of these new UDPs can be used in exactly the same manner as the gate primitives to represent
+    the circuit being modeled."'
+  asserted_by: []
+  hlc_reports: 'r43: a named, an unnamed, a delayed, a strength-driven and a two-instance statement of the UDP ctl2
+    (lines 13-17, 19) and an array of its instances (line 18): no message; the instance of r11 line 3 binds to its
+    UDP definition (dump line 322)'
+  status: Not tested
+- clause: '29.2'
+  requirement: A combinational UDP and a sequential UDP; a sequential UDP can model level-sensitive and edge-sensitive
+    behaviour
+  asserted_by: []
+  hlc_reports: 'r42: a latch, a rising-edge flip-flop, the srff of 29.7 and a mixed jk flip-flop (lines 10-46)
+    and r36: no message'
+  status: Not tested
+- clause: '29.2'
+  requirement: '"Each UDP has exactly one output, which can be in one of three states: 0, 1, or x."'
+  asserted_by: []
+  hlc_reports: 'r01: no message for two_out with two output declarations (line 9). Control: ctl (line 1) (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: '29.2'
+  requirement: '"The z values passed to UDP inputs shall be treated the same as x values."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '29.3'
+  requirement: UDP definitions are independent of modules and "can appear anywhere in the source text, either before
+    or after they are instantiated inside a module"
+  asserted_by:
+  - 29.3--udp-prim-type
+  hlc_reports: No message for combinational and sequential UDPs declared before or after the module that uses them
+    (29.3--udp-prim-type, run 1118)
+  status: Supported
+- clause: '29.3'
+  requirement: '"They shall not appear between the keywords module...endmodule, program...endprogram, interface...endinterface,
+    or package...endpackage."'
+  asserted_by: []
+  hlc_reports: 'r07, r08, r09 and r10 (a UDP inside a module, a program, an interface and a package): 5, 6, 6 and
+    6 syntax errors, the first at 10:2, 2:2, 2:2 and 2:2, for example [SNT:PA1510] 10:2: Syntax error: extraneous
+    input ''primitive'' expecting {'';'', ''default'', ''module'', ''endmodule'''
+  status: Not tested
+- clause: '29.3'
+  requirement: '"Implementations may limit the maximum number of UDP definitions in a model, but they shall allow
+    at least 256."'
+  asserted_by: []
+  hlc_reports: 'r19: 256 UDP definitions, two instantiated: 256 Compile udp notes, no error'
+  status: Not tested
+- clause: '29.3'
+  requirement: 'Syntax 29-1: non-ANSI and ANSI headers, an attribute before primitive, the (.*) header, an end label
+    endprimitive : name and an extern ANSI declaration'
+  asserted_by: []
+  hlc_reports: 'r11 (lines 7-25) and r12 (line 9): no message (control)'
+  status: Not tested
+- clause: '29.3'
+  requirement: 'Syntax 29-1: extern udp_nonansi_declaration'
+  asserted_by: []
+  hlc_reports: 'r13: [ERR:CP3480] 9:18: Invalid ports or declarations in primitive "ext_form". for extern primitive ext_form (o, a);
+    (BUG-2). Control: the extern ANSI form (r12 line 9)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: 29.3.1
+  requirement: 'A UDP definition has one of two forms, each "terminated by the keyword endprimitive": non-ANSI
+    (header, port declarations, state table) or ANSI (header with port declarations, state table)'
+  asserted_by: []
+  hlc_reports: 'r14: [SNT:PA1510] 15: Syntax error: missing ''endprimitive'' at ''module'',. Both forms without
+    error: r11 (lines 7 and 14), r12'
+  status: Not tested
+- clause: 29.3.1
+  requirement: '"UDPs have multiple input ports": a UDP needs at least one input port'
+  asserted_by: []
+  hlc_reports: 'r15: [SNT:PA1510] 9:21: Syntax error: mismatched input '')'' expecting '','', for no_input (o),
+    then 2 more syntax errors (12:4, 13:2). HLC rejects the UDP'
+  status: Not tested
+- clause: 29.3.1
+  requirement: '"bidirectional inout ports are not permitted on UDPs"'
+  asserted_by: []
+  hlc_reports: 'r04: [SNT:PA1510] 10:2: Syntax error: mismatched input ''inout'' expecting {''input'', ''output'',
+    ''reg'', ''(*''},, Syntax error: mismatched input ''inout'' expecting {''input'', ''output'', ''reg'', ''(*''},
+    [SNT:PA1510] 11:2: Syntax error: mismatched input ''input'' expecting <EOF>, and Illegal UDP declaration:'
+  status: Not tested
+- clause: 29.3.1
+  requirement: '"All ports of a UDP shall be scalar; vector ports are not permitted."'
+  asserted_by: []
+  hlc_reports: 'r05: [SNT:PA1510] 11:8: Syntax error: mismatched input ''['' expecting {''this'', ''randomize'',
+    ''sample'', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER}, for a vector input and a second error at 12:2. r06: [SNT:PA1510]
+    10:9: Syntax error: no viable alternative at input ''output ['''
+  status: Not tested
+- clause: 29.3.1
+  requirement: '"The output port shall be the first port in the port list."'
+  asserted_by: []
+  hlc_reports: 'r03: [ERR:CP3480] 9:11: Invalid ports or declarations in primitive "out_last". for out_last (a, b, o). HLC rejects the
+    UDP'
+  status: Not tested
+- clause: 29.3.2
+  requirement: '"UDPs shall contain input and output port declarations."'
+  asserted_by: []
+  hlc_reports: 'r16: [ERR:CP3481] 13:5: Invalid row in the table of primitive "0" 0 : 0. for no_decl, whose port b is not declared
+    (line 9), and [ERR:CP3480] 16:11: Illegal UDP 16:11: Illegal UD declaration: no_out_decl. for a UDP without
+    an output declaration. HLC rejects both, the first with a message about a table entry (OBS-1)'
+  status: Not tested
+  findings:
+  - OBS-1
+- clause: 29.3.2
+  requirement: The output port declaration is followed by "one output port name"
+  asserted_by: []
+  hlc_reports: 'r02: [SNT:PA1510] 9:31: Syntax error: mismatched input ''o2'' expecting {''input'', ''(*''}, and
+    input ''o2'' expecting {''input'', ''(*''}, [SNT:PA1510] 10:2: Syntax error: mismatched input ''table'' expecting
+    <EOF>, for output o1, o2 in an ANSI header. HLC rejects it'
+  status: Not tested
+- clause: 29.3.2
+  requirement: '"Sequential UDPs shall contain a reg declaration for the output port, either in addition to the
+    output declaration ... or as part of the output_declaration."'
+  asserted_by: []
+  hlc_reports: 'r17: no message for seq_noreg (line 1), a UDP with three-field rows and output q; only (BUG-3).
+    Control: the reg forms of lines 24, 33 and 39 (no message)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 29.3.2
+  requirement: '"Combinational UDPs cannot contain a reg declaration."'
+  asserted_by: []
+  hlc_reports: 'r17: no message for reg o; in comb_reg (line 9) or output reg o in comb_ansi_reg (line 18) (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: 29.3.2
+  requirement: '"Implementations may limit the maximum number of inputs to a UDP, but they shall allow at least
+    9 inputs for sequential UDPs and 10 inputs for combinational UDPs."'
+  asserted_by: []
+  hlc_reports: 'r18: a combinational UDP with 10 inputs (line 1) and a sequential UDP with 9 inputs (line 9), both
+    instantiated: no message'
+  status: Not tested
+- clause: 29.3.2
+  requirement: '"Wherever primitive terminals are mentioned, the text shall also apply to UDP terminals."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 29.3.3
+  requirement: '"The statement that follows shall be an assignment statement that assigns a single-bit literal value
+    to the output port."'
+  asserted_by: []
+  hlc_reports: 'r20: no message for initial q = 2''b01; (line 26), initial q = 1''bz; (line 32) or initial q = 5;
+    (line 38) (BUG-5). Control: 1''b1, 0 and 1''bX (lines 5, 12, 19)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 29.3.4
+  requirement: Combinational rows have "one field per input and one field for the output", separated by a colon
+  asserted_by:
+  - illegal_udp_table
+  asserted_note: illegal_udp_table (ReportsWrongFieldCount)
+  hlc_reports: '[ERR:CP3481] 26:5: Invalid row in the table of primitive "0" : 1. for a row with one input field of two. r37: 13:5:
+    Illegal UDP table entry: 0 : 1.; r38: 13:5: Illegal UDP table entry: 0 0 1 : 1.'
+  status: Supported
+- clause: 29.3.4
+  requirement: Sequential rows have "an additional field" for the current state, delimited by colons
+  asserted_by: []
+  hlc_reports: 'r39: [SNT:PA1510] 14:14: Syntax error: mismatched input '';'' expecting '':'', for the row (01)
+    0 : 0; without a current state. HLC rejects it'
+  status: Not tested
+- clause: 29.3.4
+  requirement: '"A row such as the following one is illegal: (01) (10) 0 : 0 : 1 ;"'
+  asserted_by: []
+  hlc_reports: 'r26: [SNT:PA1510] 17:9: Syntax error: mismatched input ''('' expecting '':'',, [ERR:CP3481] 17:5:
+    Invalid row in the table of primitive "(01") : : . and [ERR:CP3481] 17:10: Invalid row in the table of primitive "(10") : 0 : 1.. HLC rejects
+    the row (the same rule with edge symbols is row 29.6)'
+  status: Not tested
+- clause: 29.3.4
+  requirement: '"If all input values are specified as x, then the output state shall be specified as x."'
+  asserted_by:
+  - illegal_udp_table
+  asserted_note: illegal_udp_table (ReportsAllXInputsWithoutXOutput)
+  hlc_reports: '[ERR:CP3481] 23:5: Invalid row in the table of primitive "x" x : 1. 6:5: Illegal UDP table entry: x x : ? : 1.'
+  status: Partially supported
+- clause: 29.3.4
+  requirement: '"All combinations of input values that are not explicitly specified result in a default output state
+    of x."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 29.3.4
+  requirement: '"It shall be illegal to have the same combination of inputs, including edges, specify different
+    output values."'
+  asserted_by:
+  - illegal_udp_table
+  asserted_note: illegal_udp_table (ReportsConflictingOutput)
+  hlc_reports: '[ERR:CP3481] 25:5: Invalid row in the table of primitive "0" 1 : 0.. r40: 0 1 : 0. [ERR:CP3481] 7:5: Invalid row in the
+    table of primitive "(01") 0 : ? : 1.'
+  status: Partially supported
+- clause: 29.3.4
+  requirement: '"The order of the input state fields of each row of the state table is taken directly from the port
+    list in the UDP definition. It is not related to the order of the input port declarations."'
+  asserted_by: []
+  hlc_reports: Observable only by evaluating the UDP; run-time behaviour
+  status: Not tested
+- clause: 29.3.5
+  requirement: '"The z value in a table entry is not supported, and it is considered illegal."'
+  asserted_by: []
+  hlc_reports: 'r25: no message for z 1 : 1; (line 14), 0 0 : z; (line 21) or 1 0 : z : 0; (line 29) (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: 29.3.6
+  requirement: 'Table 29-1: the symbols 0, 1, x, ?, b, -, (vw), *, r, f, p and n (in either case) are valid in the
+    table part, in their permitted fields'
+  asserted_by: []
+  hlc_reports: 'r36: every symbol in a legal field, and the abbreviated multiplexer of 29.4: no message'
+  status: Not tested
+- clause: 29.3.6
+  requirement: 'Output fields take only 0, 1 and x (Annex A: output_symbol), and - only in a sequential UDP; ?,
+    b, edge symbols and transitions are not permitted there'
+  asserted_by: []
+  hlc_reports: 'r29 (- in a combinational output), r30 (?) and r33 (a transition) are syntax errors (13:8, 13:9,
+    13:8). No message for 0 : b; (r31 line 13) or 0 : r; (r32 line 13) (BUG-9)'
+  status: Partially supported
+  findings:
+  - BUG-9
+- clause: 29.3.6
+  requirement: 'Combinational entries use level symbols only (Annex A: combinational_entry ::= level_input_list
+    : output_symbol ;): no transition and no edge symbol'
+  asserted_by: []
+  hlc_reports: 'r34 ((01) : 1;) and r35 (* : 1;): [SNT:PA1510] 13:12: Syntax error: mismatched input '';'' expecting
+    '':'', and 13:9. HLC rejects both'
+  status: Not tested
+- clause: '29.4'
+  requirement: A combinational UDP drives its output from the current input states; the two multiplexers of 29.4
+  asserted_by: []
+  hlc_reports: 'r36 (sym_mux, line 21): no message. The output value is run-time behaviour'
+  status: Not tested
+- clause: '29.5'
+  requirement: A level-sensitive sequential UDP is a combinational-style table with a reg output and a current-state
+    field; the latch of 29.5
+  asserted_by: []
+  hlc_reports: 'r42 (latch, line 36): no message. Behaviour is run time'
+  status: Not tested
+- clause: '29.6'
+  requirement: '"Each table entry can have a transition specification on at most one input." (Annex A: one edge_indicator
+    per row)'
+  asserted_by: []
+  hlc_reports: 'r26 ((01) (10)) is rejected (rows above). No message for r f : 0 : 1; (r27 line 17) or (01) r :
+    0 : 1; (r28 line 17) (BUG-10)'
+  status: Partially supported
+  findings:
+  - BUG-10
+- clause: '29.6'
+  requirement: '"All transitions that do not affect the output shall be explicitly specified"; unspecified transitions
+    default to x, so the LRM requires no diagnostic'
+  asserted_by: []
+  hlc_reports: 'r42 (edge_unspec, line 1): a flip-flop with two rows only: no message, as the default x makes it
+    legal'
+  status: Not tested
+- clause: '29.6'
+  requirement: The rising-edge D flip-flop d_edge_ff of 29.6
+  asserted_by: []
+  hlc_reports: 'r42 (line 23): no message'
+  status: Not tested
+- clause: '29.7'
+  requirement: The initial statement is optional and holds "one procedural assignment statement", not a block
+  asserted_by: []
+  hlc_reports: 'r22: [SNT:PA1511] 2:10: "begin" is a reserved keyword and cannot be used as a name. and [SNT:PA1510] 2:26: Syntax error: extraneous
+    input ''end'' expecting ''table'', for initial begin q = 1''b1; end. HLC rejects it. Without an initial statement:
+    no message (r42 line 1)'
+  status: Not tested
+- clause: '29.7'
+  requirement: '"The procedural assignment statement shall assign a value to a reg whose identifier matches the
+    identifier of the output port"; Syntax 29-1 allows initial only in a sequential UDP'
+  asserted_by: []
+  hlc_reports: 'r21: [ERR:CP3340] 6:11: The left-hand side cannot be assigned (see "x"). for a reg that is not the output.
+    r24: [SNT:PA1510] 6:9: Syntax error: mismatched input '';'' expecting '':'', and 7:4 for initial in a combinational
+    UDP. HLC rejects both'
+  status: Not tested
+- clause: '29.7'
+  requirement: '"The procedural assignment statement shall assign one of the following values: 1''b1, 1''b0, 1''bx,
+    1, 0"'
+  asserted_by: []
+  hlc_reports: 'r20: no message for 2''b01, 1''bz or 5 (lines 26, 32, 38) (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: '29.7'
+  requirement: '"Delays are not permitted in a UDP initial statement."'
+  asserted_by: []
+  hlc_reports: 'r23: [SNT:PA1510] 2:10: Syntax error: extraneous input ''#1'' expecting {''this'', ''randomize'',
+    ''sample'', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER}, for initial #1 q = 1''b1;. HLC rejects it'
+  status: Not tested
+- clause: '29.7'
+  requirement: The initial value is the state when simulation starts and "a delay specification on an instantiated
+    UDP does not delay the simulation time of the assignment"
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '29.8'
+  requirement: 'Syntax 29-2: an optional instance name, one or more instances per statement, drive strength and
+    delay2 on a UDP instance'
+  asserted_by: []
+  hlc_reports: 'r43 (lines 13-17, 19): no message (control)'
+  status: Not tested
+- clause: '29.8'
+  requirement: '"Only two delays may be specified because z is not supported for UDPs."'
+  asserted_by: []
+  hlc_reports: 'r44: [SNT:PA1510] 12:21: Syntax error: mismatched input ''('' expecting '';'', for #(1, 2, 3). HLC
+    rejects it. Two delays: no message (r43 line 16)'
+  status: Not tested
+- clause: '29.8'
+  requirement: '"An optional range may be specified for an array of UDP instances."'
+  asserted_by: []
+  hlc_reports: 'r43: no message for ctl2 i6 [3:0] (ya, a, b); with the 4-bit net ya, as for the array of gates g6
+    [3:0] (yb, a, b); (line 20)'
+  status: Not tested
+- clause: '29.8'
+  requirement: '"The terminal connection order is as specified in the UDP definition": one terminal for each port
+    (interpretation)'
+  asserted_by: []
+  hlc_reports: 'r45: no message for ctl4 i2 (y2, a); (line 13) or ctl4 i3 (y3, a, b, a); (line 14), UDP ctl4 with
+    three ports (BUG-12). Control: three terminals (line 12)'
+  status: Not supported
+  findings:
+  - BUG-12
+- clause: '29.8'
+  requirement: '"The terminal connection rules remain the same as outlined in 28.3.6."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '29.9'
+  requirement: A table may mix level-sensitive and edge-sensitive entries; the jk flip-flop of 29.9
+  asserted_by: []
+  hlc_reports: 'r42 (jk_edge_ff, line 46): no message'
+  status: Not tested
+- clause: '29.9'
+  requirement: '"the edge-sensitive cases are processed first, followed by level-sensitive cases"; the level-sensitive
+    case decides when they differ'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '29.10'
+  requirement: 'Table 29-3: for the same inputs and current state, a level-sensitive entry dominates an edge-sensitive
+    one'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate. The rows of the table compile without a message (r42 line
+    46)
+  status: Not tested
+findings:
+- id: BUG-1
+  title: A UDP with two output declarations is accepted
+  clause: '29.2'
+  repro: 'r01: primitive two_out (o1, o2, a); with output o1; and output o2; (line 9). Control: ctl (line 1)'
+  expected: '29.2: "Each UDP has exactly one output, which can be in one of three states: 0, 1, or x." 29.3.1: "UDPs
+    have multiple input ports and exactly one output port"'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-2
+  title: An extern UDP declaration with a non-ANSI header is rejected
+  clause: '29.3'
+  repro: 'r13: extern primitive ext_form (o, a); (line 9). Control: extern primitive ext_ansi (output o, input a);
+    (r12 line 9)'
+  expected: 'Syntax 29-1: udp_declaration has the alternatives extern udp_nonansi_declaration and extern udp_ansi_declaration'
+  actual: '[ERR:CP3480] 9:18: Invalid ports or declarations in primitive "ext_form". The ANSI form has no message'
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-3
+  title: A sequential UDP without a reg declaration for its output is accepted
+  clause: 29.3.2
+  repro: 'r17: seq_noreg (q, clk, d) with output q; and the rows (01) 0 : ? : 0; (line 1). Control: the reg forms
+    output q; reg q;, output reg q and output reg q = 1''b0 (lines 24, 33, 39)'
+  expected: '"Sequential UDPs shall contain a reg declaration for the output port, either in addition to the output
+    declaration, when the UDP is declared using the first form of a UDP header, or as part of the output_declaration."'
+  actual: No message for line 1
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-4
+  title: A combinational UDP with a reg declaration for its output is accepted
+  clause: 29.3.2
+  repro: 'r17: reg o; in comb_reg (line 9) and output reg o in comb_ansi_reg (line 18), both with two-field rows'
+  expected: '"Combinational UDPs cannot contain a reg declaration."'
+  actual: No message for lines 9 and 18
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-5
+  title: An initial value other than 1'b0, 1'b1, 1'bx, 1 and 0 is accepted
+  clause: 29.3.3
+  repro: 'r20: initial q = 2''b01; (line 26), initial q = 1''bz; (line 32) and initial q = 5; (line 38). Control:
+    1''b1, 0 and 1''bX (lines 5, 12, 19)'
+  expected: '29.3.3: "The statement that follows shall be an assignment statement that assigns a single-bit literal
+    value to the output port." 29.7: "The procedural assignment statement shall assign one of the following values:
+    1''b1, 1''b0, 1''bx, 1, 0"'
+  actual: No message for lines 26, 32 and 38
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-6
+  title: Conflicting table rows are not reported when one uses ? (interpretation)
+  clause: 29.3.4
+  repro: 'r40: 0 ? : 0; (line 14) then 0 1 : 1; (line 15). Control: the conflicting edge rows (01) 0 : ? : 0; and
+    (01) 0 : ? : 1; (lines 6, 7) are reported, and the same row twice with one output (line 18) is not'
+  expected: '"It shall be illegal to have the same combination of inputs, including edges, specify different output
+    values." Interpretation: ? stands for 0, 1 and x (Table 29-1), so 0 ? and 0 1 specify the combination 0 1 twice,
+    with outputs 0 and 1'
+  actual: 'No message for line 15. Line 7: [ERR:CP3481] 7:5: Invalid row in the table of primitive "(01") 0 : ? : 1.'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-7
+  title: An all-? row with output 1 is not reported as an all-x row (interpretation)
+  clause: 29.3.4
+  repro: 'r41: ? ? : 1; (line 13). Control: x x : ? : 1; (line 6) is reported and x x : x; (line 17) is not'
+  expected: '"If all input values are specified as x, then the output state shall be specified as x." Interpretation:
+    ? includes x, so ? ? specifies the all-x combination with output 1'
+  actual: 'No message for line 13. Line 6: [ERR:CP3481] 6:5: Invalid row in the table of primitive "x" x : ? : 1.'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-8
+  title: z in a table entry is accepted
+  clause: 29.3.5
+  repro: 'r25: z 1 : 1; (line 14), 0 0 : z; (line 21) and 1 0 : z : 0; (line 29)'
+  expected: '"The z value in a table entry is not supported, and it is considered illegal."'
+  actual: No message for lines 14, 21 and 29
+  component: Parser; semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-9
+  title: b and an edge symbol in the output field of a table row are accepted
+  clause: 29.3.6
+  repro: 'r31: 0 : b; (line 13) and r32: 0 : r; (line 13). Control: 0 : -; (r29), 0 : ?; (r30) and 0 : (01); (r33),
+    each on line 13, are syntax errors'
+  expected: 'Syntax 29-1: combinational_entry ::= level_input_list : output_symbol ;, where output_symbol is 0,
+    1, x or X; Table 29-1 lists b and the edge symbols as not permitted in the output field'
+  actual: 'No message for r31 and r32. Controls: [SNT:PA1510] 13:8: Syntax error: no viable alternative at input
+    ''table\n 0 : -'',, [SNT:PA1510] 13:9: Syntax error: mismatched input '';'' expecting '':'', and [SNT:PA1510]
+    13:8: Syntax error: no viable alternative at input ''table\n 0 : ('','
+  component: Parser
+  covered_by: No. New should-fail test needed
+- id: BUG-10
+  title: A row with two edge symbols, or an edge symbol and a transition, is accepted
+  clause: '29.6'
+  repro: 'r27: r f : 0 : 1; (line 17) and r28: (01) r : 0 : 1; (line 17). Control: r26 (01) (10) : 0 : 1; (line
+    17)'
+  expected: '"Each table entry can have a transition specification on at most one input." Syntax 29-1: edge_input_list
+    ::= { level_symbol } edge_indicator { level_symbol }'
+  actual: 'No message for r27 and r28. r26: [SNT:PA1510] 17:9: Syntax error: mismatched input ''('' expecting '':'',,
+    [ERR:CP3481] 17:5: Invalid row in the table of primitive "(01") : : . and [ERR:CP3481] 17:10: Invalid row in the table of primitive "(10")
+    : 0 : 1.'
+  component: Parser; semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-11
+  title: An array of UDP instances on a vector net is rejected
+  clause: '29.8'
+  repro: 'r43: ctl2 i6 [3:0] (ya, a, b); with wire [3:0] ya; (line 18); variants v1 and v2. Control: and g6 [3:0]
+    (yb, a, b); (line 20) and variants v4, v5'
+  expected: '29.8: "An optional range may be specified for an array of UDP instances." Syntax 29-2: name_of_instance
+    ::= instance_identifier { unpacked_dimension }. 29.8: instances are specified "in the same manner as gates (see
+    28.3)"'
+  actual: '[ERR:CP3213] 18:18: Invalid connection to a primitive terminal: "ya",'
+  component: Semantic checks
+  covered_by: No. New test needed
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r43 compiles with no message, the array of UDP instances
+    i6 [3:0] included'
+- id: BUG-12
+  title: An instance with too few or too many terminals is accepted (interpretation)
+  clause: '29.8'
+  repro: 'r45: ctl4 i2 (y2, a); (line 13) and ctl4 i3 (y3, a, b, a); (line 14), UDP ctl4 (o, a, b). Control: ctl4
+    i1 (y1, a, b); (line 12)'
+  expected: '29.8: "The terminal connection order is as specified in the UDP definition." Interpretation: each terminal
+    matches one port, so an instance has as many terminals as the UDP has ports'
+  actual: No message for lines 13 and 14
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: TEST-1
+  program_case: illegal_udp_table, all three cases
+  program:
+  - illegal_udp_table
+  defect: Each case only looks for one error message. No case checks that the legal rows of p1 (lines 24, 27, 28)
+    and all of p2 (lines 31-39) draw no error, or that exactly three errors are reported, so the test would still
+    pass if HLC reported extra errors there, and would not notice a legal row turned illegal
+  fix: Add a case on the error count (3) and a case that no error is reported at lines 24, 27, 28 and 31-39
+- id: OBS-1
+  program: Repros r03, r04, r06, r13 and r16
+  observation: '[ERR:CP3480] 9:11: Invalid ports or declarations in primitive "out_last". and the same message for io_port , vec_out
+    , ext_form and no_out_decl name the UDP but not the reason. A UDP whose port b is not declared (r16 line 9)
+    is reported as [ERR:CP3481] 13:5: Invalid row in the table of primitive "0" 0 : 0. , a message about a table entry that is
+    legal on its own'
+- id: OBS-2
+  program: Repros r04, r06, r07, r08, r09, r10 and r26
+  observation: 'A syntax error in a UDP is followed by more messages: 5 or 6 syntax errors, one for nearly every
+    line of a UDP placed in a module, program, interface or package (r07 to r10), a CP3480 after the PA1510 of r04
+    and r06, and two CP3481 messages for the pieces of the row (01) (10) : 0 : 1; of r26, one of them Illegal UDP
+    table entry: (01) : : .'
+- id: OBS-3
+  program: Repros r07 to r10, r15, r26 and r39
+  observation: 'PA1510 columns count from 0: [SNT:PA1510] 10:2: points at primitive , which starts in column 3 of
+    line 10 of r07. CP3480, CP3481, CP3340 and CP3213 count from 1'

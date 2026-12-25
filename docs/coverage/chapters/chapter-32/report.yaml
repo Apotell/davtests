@@ -1,0 +1,244 @@
+# Chapter 32 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 32
+title: Backannotation using the standard delay format
+lrm_pages: 924-933
+suite_commit: '7af5ded75f'
+reported: '2026-12-19'
+reported_hlc: '1.84'
+subclauses:
+- clause: '32.1'
+  title: General
+  status: Not applicable
+- clause: '32.2'
+  title: Overview
+  status: Not applicable
+- clause: '32.3'
+  title: The SDF annotator
+  status: Not tested
+- clause: '32.4'
+  title: Mapping of SDF constructs to SystemVerilog
+  status: Not applicable
+- clause: 32.4.1
+  title: Mapping of SDF delay constructs to SystemVerilog declarations
+  status: Not tested
+- clause: 32.4.2
+  title: Mapping of SDF timing check constructs to SystemVerilog
+  status: Not tested
+- clause: 32.4.3
+  title: SDF annotation of specparams
+  status: Not tested
+- clause: 32.4.4
+  title: SDF annotation of interconnect delays
+  status: Not tested
+- clause: '32.5'
+  title: Multiple annotations
+  status: Not tested
+- clause: '32.6'
+  title: Multiple SDF files
+  status: Not tested
+- clause: '32.7'
+  title: Pulse limit annotation
+  status: Not tested
+- clause: '32.8'
+  title: SDF to SystemVerilog delay value mapping
+  status: Not tested
+- clause: '32.9'
+  title: Loading timing data from an SDF file
+  status: Partially supported
+  bugs:
+  - BUG-1
+requirements:
+- clause: '32.1'
+  requirement: Informative list of the clause's topics
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '32.2'
+  requirement: 'Overview of SDF: "SDF files can also contain other information in addition to simulation timing,
+    but these need not concern SystemVerilog simulation."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '32.3'
+  requirement: The SDF annotator "shall issue a warning for any data it is unable to annotate."
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: '32.3'
+  requirement: '"All constructs unrelated to SystemVerilog timing shall be ignored without any warnings issued."'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: '32.3'
+  requirement: '"Any SystemVerilog timing value for which the SDF file does not provide a value shall not be modified
+    during the backannotation process, and its prebackannotation value shall be unchanged."'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: 32.4.1
+  requirement: 'Table 32-1: which SystemVerilog structures each SDF construct of the DELAY section annotates'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: 32.4.1
+  requirement: "\"A conditional IOPATH delay between two ports shall annotate only to SystemVerilog specify paths\
+    \ between those same two ports with the same condition.\" \u2022 \"A nonconditional IOPATH delay between two\
+    \ ports shall annotate to all SystemVerilog specify paths between those same two ports.\""
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: 32.4.2
+  requirement: '"An SDF timing check with no conditions or edges on any of its signals shall match all corresponding
+    SystemVerilog timing checks regardless of whether conditions are present."'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: 32.4.2
+  requirement: '"When conditions and/or edges are associated with the signals in an SDF timing check, then they
+    shall match those in any corresponding SystemVerilog timing check before annotation shall happen."'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope. The model it would match against loses edge-control
+    specifiers (chapter 31 report, BUG-9)
+  status: Not tested
+- clause: 32.4.3
+  requirement: '"The SDF LABEL construct can be used to change the value of the specparam and cause reevaluation
+    of the expression."'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope. A specparam used as a timing check limit does not
+    bind (chapter 31 report, BUG-1)
+  status: Not tested
+  findings:
+  - BUG-1
+- clause: 32.4.4
+  requirement: '"Interconnect delays can only be annotated between module ports, never between primitive pins."'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: 32.4.4
+  requirement: '"When annotating a PORT construct, the SDF annotator shall search for the port and, if it exists,
+    shall annotate an interconnect delay to that port ...", with the matching rules for NETDELAY and INTERCONNECT'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: 32.4.4
+  requirement: '"Source ports shall be output or inout ports, while load ports shall be input or inout ports."'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: 32.4.4
+  requirement: '"In a SystemVerilog module, a reference to an annotated port, wherever it occurs, ... shall provide
+    the delayed signal value."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 32.4.4
+  requirement: "\"Up-hierarchy annotations shall be properly handled.\" \u2022 \"Down-hierarchy annotation shall\
+    \ also be properly handled.\" \u2022 \"SDF annotation shall properly resolve all the interactions.\""
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: '32.5'
+  requirement: "\"A PORT annotation followed by an INTERCONNECT annotation to the same load shall cause only the\
+    \ delay from the INTERCONNECT source to be affected.\" \u2022 \"An INTERCONNECT annotation followed by a PORT\
+    \ annotation shall cause the INTERCONNECT annotation to be overwritten.\""
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: '32.6'
+  requirement: "\"More than one SDF file can be annotated.\" \u2022 \"Different regions of a design can be annotated\
+    \ from different SDF files by specifying the region's hierarchy scope as the second argument to $sdf_annotate\
+    \ .\""
+  asserted_by: []
+  hlc_reports: 'r01: calls with u1 and ua[1] as the second argument get no message; each argument binds to a RefInstance
+    ( u1 , ua ). Annotation itself is run time'
+  status: Not tested
+- clause: '32.7'
+  requirement: "\"the default values annotated for pulse limits shall be calculated using the percentage settings\
+    \ for the reject and error limits.\" \u2022 \"Annotations in INCREMENT mode can result in pulse limits less\
+    \ than 0, in which case they shall be adjusted to 0.\""
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: '32.7'
+  requirement: '"When PATHPULSE sets the pulse limits to values greater than the delay, SystemVerilog shall exhibit
+    the same behavior as if the pulse limits had been set equal to the delay."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '32.8'
+  requirement: '"SystemVerilog specify paths and interconnects can have unique delays for up to 12 state transitions
+    (see 30.5.1).", and the expansion of fewer SDF delays into SystemVerilog delays'
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+- clause: '32.9'
+  requirement: 'Syntax 32-1: $sdf_annotate ( sdf_file [ , [ module_instance ] [ , [ "config_file" ] [ , [ "log_file"
+    ] [ , [ "mtm_spec" ] [ , [ "scale_factors" ] [ , [ "scale_type" ] ] ] ] ] ] ] ) ;'
+  asserted_by: []
+  hlc_reports: 'r01: calls with 1, 2, 4 (two of them empty) and 7 arguments get no message; each is a SysTaskCall
+    $sdf_annotate with that many vpiArgument items'
+  status: Not tested
+- clause: '32.9'
+  requirement: Syntax 32-1 allows at most 7 arguments
+  asserted_by: []
+  hlc_reports: 'r02: an 8-argument call (line 5) gets no message and is a SysTaskCall with 8 vpiArgument items (BUG-1,
+    interpretation); control: the 7-argument call of line 4'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: '32.9'
+  requirement: '"sdf_file--is an expression that is a string literal, string data type, or an integral data type
+    containing a character string that names the file to be opened."'
+  asserted_by: []
+  hlc_reports: 'r01: the string literal, the string variable s and the reg [8*7:1] variable f get no message; s
+    and f bind to their variables'
+  status: Not tested
+- clause: '32.9'
+  requirement: 'module_instance: "Array indices are permitted."'
+  asserted_by: []
+  hlc_reports: 'r01: ua[1] binds to the instance array ua . r05: the unknown u9 (line 5) gets [WRN:DV4830] 5:36:
+    Cannot resolve "u9". and [ERR:CP3030] 5:36: "u9" is not declared. (OBS-2); control: u1 (line 4)'
+  status: Not tested
+  findings:
+  - OBS-2
+- clause: '32.9'
+  requirement: "mtm_spec: \"The legal values for this string are described in Table 32-5.\" \u2022 scale_type: \"\
+    The legal values for this string are shown in Table 32-6.\""
+  asserted_by: []
+  hlc_reports: 'r03 "MEDIUM" and r04 "FROM_NOWHERE" (line 5) get no message (OBS-1); controls: "TYPICAL" and "FROM_TYPICAL"
+    (line 4)'
+  status: Not tested
+  findings:
+  - OBS-1
+- clause: '32.9'
+  requirement: mtm_spec specifies "which member of the min/typ/max triples shall be annotated"; scale_factors and
+    scale_type scale the annotated values
+  asserted_by: []
+  hlc_reports: Annotator behaviour at run time, out of scope
+  status: Not tested
+findings:
+- id: BUG-1
+  title: $sdf_annotate with more than 7 arguments is accepted
+  clause: '32.9'
+  repro: 'r02: $sdf_annotate("top.sdf", u1, "cfg.txt", "sdf.log", "MAXIMUM", "1.6:1.4:1.2", "FROM_MTM", "extra");
+    (line 5). Control: the same call without "extra" (line 4)'
+  expected: 'Syntax 32-1 gives sdf_file and at most 6 optional arguments after it. Interpretation: a call that does
+    not match the syntax is an error, as for other system tasks with a fixed argument list'
+  actual: No message; the model holds a SysTaskCall $sdf_annotate with 8 vpiArgument items
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: TEST-1
+  program_case: '(none: no chapter 32 program)'
+  program: []
+  defect: The suite has no test for clause 32, not even for the $sdf_annotate call that HLC compiles
+  fix: Add a should-pass program with the legal calls of repro r01 (1 to 7 arguments, a string and an integral sdf_file,
+    an instance array element), and a should-fail program with the 8-argument call of r02 once BUG-1 is decided
+- id: OBS-1
+  program: Repros r03 and r04
+  observation: 'HLC does not check the mtm_spec and scale_type strings against Tables 32-5 and 32-6: "MEDIUM" and
+    "FROM_NOWHERE" get no message. The arguments can be variables, and the annotator reads them at run time, so
+    a compile-time check is optional'
+- id: OBS-2
+  program: Repro r05
+  observation: 'An unknown module_instance argument is reported as a variable: [ERR:CP3030] 5:36: "u9" is not declared. , though the argument names a module instance'

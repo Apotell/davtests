@@ -1,0 +1,821 @@
+# Chapter 10 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 10
+title: Assignment statements
+lrm_pages: 247-268
+suite_commit: '7af5ded75f'
+reported: '2026-12-16'
+reported_hlc: '1.84'
+subclauses:
+- clause: '10.1'
+  title: General
+  status: Not applicable
+- clause: '10.2'
+  title: 'Overview: legal left-hand sides (Table 10-1)'
+  status: Supported
+- clause: '10.3'
+  title: Continuous assignments
+  status: Supported
+- clause: 10.3.1
+  title: The net declaration assignment
+  status: Supported
+- clause: 10.3.2
+  title: The continuous assignment statement
+  status: Partially supported
+  bugs:
+  - BUG-1
+  - BUG-2
+  - BUG-3
+- clause: 10.3.3
+  title: Continuous assignment delays
+  status: Supported
+- clause: 10.3.4
+  title: Continuous assignment strengths
+  status: Supported
+- clause: '10.4'
+  title: 'Procedural assignments: the left-hand side is a variable'
+  status: Supported
+- clause: 10.4.1
+  title: Blocking procedural assignments
+  status: Supported
+- clause: 10.4.2
+  title: Nonblocking procedural assignments
+  status: Partially supported
+  bugs:
+  - BUG-5
+- clause: '10.5'
+  title: Variable declaration assignment
+  status: Supported
+- clause: '10.6'
+  title: 'Procedural continuous assignments: re-evaluation while in effect'
+  status: Not tested
+- clause: 10.6.1
+  title: The assign and deassign procedural statements
+  status: Supported
+- clause: 10.6.2
+  title: The force and release procedural statements
+  status: Supported
+- clause: '10.7'
+  title: Assignment extension and truncation
+  status: Supported
+- clause: '10.8'
+  title: Assignment-like contexts
+  status: Not tested
+- clause: '10.9'
+  title: Assignment patterns
+  status: Not tested
+- clause: 10.9.1
+  title: Array assignment patterns
+  status: Partially supported
+  bugs:
+  - BUG-6
+- clause: 10.9.2
+  title: Structure assignment patterns
+  status: Not supported
+  bugs:
+  - BUG-7
+- clause: '10.10'
+  title: Unpacked array concatenation
+  status: Partially supported
+  bugs:
+  - BUG-8
+- clause: 10.10.1
+  title: Unpacked array concatenations compared with array assignment patterns
+  status: Not supported
+  bugs:
+  - BUG-8
+- clause: 10.10.2
+  title: Relationship with other constructs that use concatenation syntax
+  status: Not tested
+- clause: 10.10.3
+  title: Nesting of unpacked array concatenations
+  status: Not supported
+  bugs:
+  - BUG-8
+- clause: '10.11'
+  title: Net aliasing
+  status: Partially supported
+  bugs:
+  - BUG-9
+  - BUG-10
+requirements:
+- clause: '10.1'
+  requirement: 'General: introduction to the clause'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '10.2'
+  requirement: 'Table 10-1 and 10.4: the left-hand side of a procedural assignment is a variable form ("The left-hand
+    side shall be a variable that receives the assignment"); a net such as wire w is not'
+  asserted_by:
+  - 10.3--proc-assignment--bad
+  hlc_reports: '[ERR:CP3342] 23:2: Net "w" cannot be assigned in a procedural block. for w = #10 a & b;, followed by a model message
+    (OBS-1)'
+  status: Supported
+  findings:
+  - OBS-1
+- clause: '10.2'
+  requirement: 'A delay in an assignment statement can carry a time unit: #1ns r = a;, r = #1ns a;, assign #2.5ns
+    sum = a + b;'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '10.3'
+  requirement: '"Continuous assignments shall drive values onto nets or variables, both vector (packed) and scalar";
+    Table 10-1 also allows constant bit-selects and part-selects'
+  asserted_by:
+  - 10.3.2--cont-assignment
+  - 10.3.1--one-net
+  - strength_lost_on_variable
+  asserted_note: 10.3.2--cont-assignment (net w); 10.3.1--one-net (output net b); strength_lost_on_variable (variables
+    v and u, the select vb[0] of a vector variable)
+  hlc_reports: No error for any of these targets; in 10.3.2--cont-assignment and 10.3.1--one-net the left-hand side
+    binds to the Net
+  status: Supported
+- clause: '10.3'
+  requirement: '"This assignment shall occur whenever the value of the right-hand side changes."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '10.3'
+  requirement: '"A charge strength shall only be used with the trireg keyword." (footnote 16 to Syntax 10-1)'
+  asserted_by: []
+  hlc_reports: 'Repro r02: wire (small) w3; gives [ERR:CP3254] 4:16: A charge strength is only allowed on a trireg net, not on "w3".;
+    trireg (small) t1; is accepted'
+  status: Not tested
+- clause: '10.3'
+  requirement: '"When the vectored or scalared keyword is used, there shall be at least one packed dimension."'
+  asserted_by: []
+  hlc_reports: 'Repro r02: wire vectored w1; gives [ERR:CP3251] 2:17: Keywords vectored and scalared require a packed dimension on net "w1".; wire vectored [3:0] w2; is accepted'
+  status: Not tested
+- clause: 10.3.1
+  requirement: 'A net declaration assignment places a continuous assignment on a net in the statement that declares
+    it: wire w = a & b;'
+  asserted_by:
+  - 10.3.1--net-decl-assignment
+  hlc_reports: No message; the Net w holds the a & b operation and the module has no separate ContAssign
+  status: Supported
+- clause: 10.3.1
+  requirement: '"Because a net can be declared only once, only one net declaration assignment can be made for a
+    particular net."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.3.1
+  requirement: '"An interconnect net (see 6.6.8) shall not have a net declaration assignment."'
+  asserted_by: []
+  hlc_reports: 'Repro r02: interconnect ic = a; gives [SNT:PA1510] 6:18: Syntax error: mismatched input ''='' expecting
+    {'','', '';'', ''[''}, followed by the source line'
+  status: Not tested
+- clause: 10.3.2
+  requirement: '"The continuous assignment statement shall place a continuous assignment on a net or variable data
+    type."'
+  asserted_by:
+  - 10.3.2--cont-assignment
+  - 10.3.1--one-net
+  hlc_reports: No message; each assign is one ContAssign whose left-hand side binds to the Net (w, b)
+  status: Supported
+- clause: 10.3.2
+  requirement: '"The net may be explicitly declared or may inherit an implicit declaration in accordance with the
+    implicit declaration rules defined in 6.10."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.3.2
+  requirement: '"Variables shall be explicitly declared prior to the continuous assignment statement."'
+  asserted_by: []
+  hlc_reports: 'Repro r01: assign v4 = a; (line 10) before logic v4; (line 11) gives no message, and the left-hand
+    side binds to Variable v4 (model dump lines 263-267) (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 10.3.2
+  requirement: '"Nets can be driven by multiple continuous assignments or by a mixture of primitive outputs, module
+    outputs, and continuous assignments." (10.3.1: "one net can receive multiple assignments of the continuous assignment
+    form")'
+  asserted_by: []
+  hlc_reports: 'Repro r14: wire n; with assign n = a; and assign n = b; gives [ERR:CP3262] 3:10: "n" has more than one continuous
+    assignment.; the same two assignments to wand wa give no message (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: 10.3.2
+  requirement: '"Variables can only be driven by one continuous assignment or by one primitive output or module
+    output."'
+  asserted_by: []
+  hlc_reports: 'Repro r01: two continuous assignments to logic v3 (lines 8-9) give [ERR:CP3262] 8:10: "v3" has more than one continuous
+    assignment.'
+  status: Not tested
+- clause: 10.3.2
+  requirement: '"It shall be an error for a variable driven by a continuous assignment or output to have ... any
+    procedural assignment."'
+  asserted_by: []
+  hlc_reports: 'Repro r01: initial v1 = 0; (line 4) with assign v1 = a; (line 3) gives [ERR:CP3362] 4:11: Variable "v1" is
+    assigned by more than one process, 3:10: other process.'
+  status: Not tested
+- clause: 10.3.2
+  requirement: '"It shall be an error for a variable driven by a continuous assignment or output to have an initializer
+    in the declaration"'
+  asserted_by: []
+  hlc_reports: 'Repro r01: logic v2 = 0; with assign v2 = a; (lines 5-6) gives no message (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: 10.3.2
+  requirement: '"whenever an operand in the right-hand expression changes value, the whole right-hand side shall
+    be evaluated", and a new value is assigned when it differs'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 10.3.2
+  requirement: '"A continuous assignment to an atomic net shall not drive part of the net": no indexing or select
+    into the data type of a user-defined nettype'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.3.3
+  requirement: 'A continuous assignment statement can carry a delay: assign #10 w = a & b;'
+  asserted_by:
+  - 10.3.3--cont-assignment-delay
+  hlc_reports: No message; the ContAssign holds the delay Constant 10
+  status: Supported
+- clause: 10.3.3
+  requirement: 'A net delay in a net declaration, wire #10 w;, belongs to the net, not to a later continuous assignment
+    to that net'
+  asserted_by:
+  - 10.3.3--cont-assignment-net-delay
+  hlc_reports: No message; the Net w holds the delay 10 and the ContAssign has none
+  status: Supported
+- clause: 10.3.3
+  requirement: '"Specifying the delay in a continuous assignment that is part of the net declaration shall be treated
+    differently from specifying a net delay" (wire #10 w = a;)'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.3.3
+  requirement: Rise, fall and turn-off delay selection; a net delay "shall not be added to the delay of other drivers
+    on the net"; per-bit delays of vector nets
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 10.3.3
+  requirement: '"If the left-hand side references a net of a user-defined nettype or an array of such nets, then
+    only a single delay may be applied."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.3.4
+  requirement: Drive strength "applies only to assignments to scalar nets, except for nets of types supply0 and
+    supply1"
+  asserted_by:
+  - strength_lost_on_variable
+  hlc_reports: "[WRN:CP3255] 25:27: The drive strength is lost on variable \"v\". \u2022 [WRN:CP3255] 26:25: The drive strength is lost\
+    \ on variable \"vb\".; no message for the net w (line 27). The LRM requires no diagnostic (interpretation);\
+    \ HLC chose a warning. Vector and supply nets are not tested"
+  status: Supported
+- clause: 10.3.4
+  requirement: A drive strength can be given in a net declaration (wire (strong1, pull0) mynet = enable;) or in
+    a stand-alone continuous assignment
+  asserted_by: []
+  asserted_note: No dedicated program; strength_lost_on_variable uses the stand-alone form
+  hlc_reports: The strength_lost_on_variable run log has no error for assign (strong0, weak1) w = a; (line 27);
+    the declaration form is not tried
+  status: Not tested
+- clause: 10.3.4
+  requirement: '"The strength specification, if provided, shall immediately follow the keyword (either the keyword
+    for the net type or assign) and precede any delay specified."'
+  asserted_by: []
+  hlc_reports: 'Repro r04: assign #1 (strong0, strong1) w = a; gives [SNT:PA1510] 3:12: Syntax error: no viable
+    alternative at input ''assign #1 ('', followed by the source line; repro r03 line 5, assign (strong0, strong1)
+    #1 w4 = a;, is accepted'
+  status: Not tested
+- clause: 10.3.4
+  requirement: One strength value for 1 and one for 0; "The order of the two strength specifications shall be arbitrary."
+  asserted_by: []
+  hlc_reports: Repro r03 line 4, assign (weak1, strong0) w3 = a;, is accepted
+  status: Not tested
+- clause: 10.3.4
+  requirement: '"The strength specifications (highz1, highz0) and (highz0, highz1) shall be treated as illegal constructs":
+    the (highz0, highz1) form'
+  asserted_by: []
+  hlc_reports: 'Repro r13: assign (highz0, highz1) w2 = a; gives [SNT:PA1510] 3:18: Syntax error: mismatched input
+    ''highz1'' expecting {''supply1'', ''strong1'', ''pull1'', ''weak1''}, followed by the source line'
+  status: Not tested
+- clause: 10.3.4
+  requirement: '"The strength specifications (highz1, highz0) and (highz0, highz1) shall be treated as illegal constructs":
+    the (highz1, highz0) form'
+  asserted_by: []
+  hlc_reports: 'Repro r03: [SNT:PA1510] 3:18: Syntax error: mismatched input ''highz0'' expecting {''supply0'',
+    ''strong0'', ''pull0'', ''weak0''}. for assign (highz1, highz0) w1 = a;'
+  status: Not tested
+- clause: 10.3.4
+  requirement: '"If drive strength is not specified, it shall default to (strong1, strong0)."'
+  asserted_by: []
+  hlc_reports: 'Repro r01: assign v4 = a;, which gives no strength, carries vpiStrength0: strong (64) and vpiStrength1:
+    strong (64) in the model dump (lines 261-262)'
+  status: Not tested
+- clause: 10.3.4
+  requirement: '"Whenever the continuous assignment drives the net, the strength of the value shall be simulated
+    as specified."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 10.4.1
+  requirement: 'Syntax 10-2: a blocking assignment, with or without an intra-assignment delay (a = 1;, w = #10 a
+    & b;)'
+  asserted_by:
+  - 10.4.1--blocking-assignment
+  - 10.3--proc-assignment--bad
+  hlc_reports: 'No message for 10.4.1--blocking-assignment; a = 1; and b = a; are blocking Assignments in source
+    order, and in 10.3--proc-assignment--bad the delay #10 wraps the right-hand side'
+  status: Supported
+- clause: 10.4.1
+  requirement: A blocking assignment "shall be executed before the execution of the statements that follow it in
+    a sequential block" and "shall not prevent the execution of statements that follow it in a parallel block";
+    when the left-hand side is evaluated
+  asserted_by:
+  - 10.4.1--blocking-assignment
+  asserted_note: 10.4.1--blocking-assignment (RuntimeBlockingAssignmentValuesRequireSimulation, skipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 10.4.2
+  requirement: <= in a statement is a nonblocking assignment; "when <= is used in an expression, it shall be interpreted
+    as a relational operator"
+  asserted_by:
+  - 10.4.2--non-blocking-assignment
+  asserted_note: 10.4.2--non-blocking-assignment (statement form only)
+  hlc_reports: No message; a <= 2; is a nonblocking Assignment whose left-hand side binds to Variable a
+  status: Supported
+- clause: 10.4.2
+  requirement: '"It shall be illegal to make nonblocking assignments to automatic variables"'
+  asserted_by: []
+  hlc_reports: 'Repro r05: x <= 1; in an automatic task gives [ERR:CP3341] 4:5: "x" cannot be the target of this kind of assignment.'
+  status: Not tested
+- clause: 10.4.2
+  requirement: '"It shall be illegal to make nonblocking assignments ... to elements of dynamically sized array
+    variables."'
+  asserted_by: []
+  hlc_reports: 'Repro r05: da[0] <= 1; (dynamic array, line 11) and q[0] <= 1; (queue, line 12) give no message;
+    fa[0] <= 1; to a fixed-size array (line 14) is accepted, as it should be (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 10.4.2
+  requirement: Two-step evaluation, scheduling and the preserved order of nonblocking updates to one variable
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '10.5'
+  requirement: '"An assignment as part of the declaration of a variable is a variable initialization, not a continuous
+    assignment."'
+  asserted_by:
+  - 10.4.1--blocking-assignment
+  asserted_note: 10.4.1--blocking-assignment (logic a = 3;, logic b = 2;)
+  hlc_reports: No message; the Variables a and b hold their initializers 3 and 2
+  status: Supported
+- clause: '10.5'
+  requirement: '"Setting the initial value of a static variable as part of the variable declaration (including static
+    class members) shall occur before any initial or always procedures are started."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '10.6'
+  requirement: The right-hand side of assign or force "shall be reevaluated while the assign or force is in effect"
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 10.6.1
+  requirement: 'Syntax 10-4: assign variable_assignment and deassign variable_lvalue'
+  asserted_by:
+  - 10.6.1--assign-deassign
+  hlc_reports: No message; assign q = 0;, assign q = 1; and deassign q; are in the model with the left-hand side
+    q
+  status: Supported
+- clause: 10.6.1
+  requirement: '"The left-hand side of the assignment in the assign statement shall be a singular variable reference
+    or a concatenation of variables. It shall not be a bit-select or a part-select of a variable."'
+  asserted_by: []
+  hlc_reports: 'Repro r06: assign v[0] = 1; and assign v[1:0] = 0; give [ERR:CP3340] 6:5: The left-hand side
+    cannot be assigned (see "top")'
+  status: Not tested
+- clause: 10.6.1
+  requirement: assign overrides procedural assignments until deassign; the value then holds; a second assign deassigns
+    first
+  asserted_by:
+  - 10.6.1--assign-deassign
+  asserted_note: 10.6.1--assign-deassign (RuntimeAssignDeassignOverrideRequiresSimulation, skipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 10.6.2
+  requirement: 'Syntax 10-4: force and release on a variable'
+  asserted_by:
+  - 10.6.2--force-release
+  hlc_reports: No message; force q = 0;, force q = 1; and release q; are in the model with the left-hand side q
+  status: Supported
+- clause: 10.6.2
+  requirement: The left-hand side "can be a reference to a singular variable, a net, a constant bit-select of a
+    vector net, a constant part-select of a vector net, or a concatenation of these. It shall not be a bit-select
+    or a part-select of a variable"
+  asserted_by: []
+  hlc_reports: 'Repro r07: force v[0] = 1; and force v[2:1] = 0; give [ERR:CP3340] 5:5: The left-hand side cannot be assigned (see "top"). and [ERR:CP3340] 6:5: The left-hand side cannot be assigned (see "top"). (OBS-3); force v, force n[0],
+    force n[3:2], force n, release v and release n are accepted'
+  status: Not tested
+  findings:
+  - OBS-3
+- clause: 10.6.2
+  requirement: The left-hand side shall not be a bit-select or a part-select "of a net with a user-defined nettype"
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.6.2
+  requirement: '"A force or release statement shall not be applied to a variable that is being assigned by a mixture
+    of continuous and procedural assignments."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.6.2
+  requirement: force overrides every other assignment or driver until release; what a released variable or net then
+    holds
+  asserted_by:
+  - 10.6.2--force-release
+  asserted_note: 10.6.2--force-release (RuntimeForceReleaseOverrideRequiresSimulation, skipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '10.7'
+  requirement: '"the MSBs of the right-hand expression shall be discarded to match the size of the left-hand side";
+    a narrower right-hand side is padded or sign-extended'
+  asserted_by: []
+  asserted_note: none (assignment_truncation checks warnings, not values)
+  hlc_reports: '-'
+  status: Not tested
+- clause: '10.7'
+  requirement: '"Implementations may, but are not required to, warn or report any errors related to assignment size
+    mismatch or truncation."'
+  asserted_by:
+  - assignment_truncation
+  hlc_reports: "[WRN:CP3344] 22:19: The value does not fit in \"z\" and is truncated. \u2022 [WRN:CP3344] 23:14: The value does not fit in \"w\" and is truncated. \u2022 [WRN:CP3344] 25:9: The value does not fit in \"x\" and is truncated.\
+    \ \u2022 [WRN:CP3344] 29:9: The value does not fit in \"y\" and is truncated.; no warning for y = 8'h0F;, x = 4'd9;\
+    \ or the unsized x = 255; (lines 26-28). Either outcome is allowed"
+  status: Supported
+- clause: '10.8'
+  requirement: '"No other contexts shall be considered assignment-like contexts."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '10.9'
+  requirement: An assignment pattern on the left-hand side of an assignment-like context requires positional notation,
+    and each member has the same number of bits as its target
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '10.9'
+  requirement: '"In a constant_assignment_pattern_expression, all member expressions shall be constant expressions."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '10.9'
+  requirement: A typed assignment pattern expression "shall yield the value that a variable of the data type would
+    hold"; a self-determined right-hand side shall be assignment compatible and the same number of bits
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '10.9'
+  requirement: '"An assignment pattern expression shall not be used in a port expression in a module, interface,
+    or program declaration."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.9.1
+  requirement: '"The expressions shall match element for element, and the braces shall match the array dimensions."'
+  asserted_by: []
+  hlc_reports: 'Repro r08: int a1[3] = ''{1, 2}; (line 2) and int a2[2][2] = ''{1, 2, 3, 4}; (line 3) give no message
+    (BUG-6)'
+  status: Not supported
+  findings:
+  - BUG-6
+- clause: 10.9.1
+  requirement: '"Each replication shall represent an entire single dimension."'
+  asserted_by: []
+  hlc_reports: Repro r08 line 8, int ok4[3] = '{3{7}};, is accepted, as it should be
+  status: Not tested
+- clause: 10.9.1
+  requirement: '"It shall be an error to specify the same index more than once in a single array pattern expression."'
+  asserted_by:
+  - duplicate_pattern_index
+  hlc_reports: '[ERR:CP3348] 20:29: Key "0" is used more than once in the assignment pattern, 20:19: previous key.; no message for
+    ''{0:1, 1:2} (line 21)'
+  status: Supported
+- clause: 10.9.1
+  requirement: 'A default: or type: value "shall be castable" to the element or subarray type; when several types
+    match, "the last value shall be used"'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.9.1
+  requirement: '"Every element shall be covered by one of these rules."'
+  asserted_by: []
+  hlc_reports: 'Repro r08: int a3[3] = ''{0:1, 1:2}; (line 4, element 2 not covered) gives no message; ''{0:1, default:0}
+    (line 7) is accepted, as it should be (BUG-6)'
+  status: Not supported
+  findings:
+  - BUG-6
+- clause: 10.9.2
+  requirement: A structure pattern lists member expressions "in declaration order"; "Every member shall be covered
+    by one of these rules."
+  asserted_by: []
+  hlc_reports: 'Repro r09: s_t s1 = ''{a: 1}; (line 3) and s_t s2 = ''{1, 2}; (line 4) for a structure of 3 members
+    give no message (BUG-7)'
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: 10.9.2
+  requirement: '"The named member shall be at the top level of the structure; a member with the same name in some
+    level of substructure shall not be set."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.9.2
+  requirement: '"The value shall be castable to the member type and is evaluated in the context of an assignment
+    to the named member; otherwise, an error is generated."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '10.10'
+  requirement: '"An unpacked array concatenation may appear as the source expression in an assignment-like context
+    and shall not appear in any other context."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '10.10'
+  requirement: '"A target of any other type (including associative array) shall be illegal."'
+  asserted_by: []
+  hlc_reports: 'Repro r10: aa = {1, 2}; to int aa[int] gives [ERR:CP3340] 8:5: The left-hand side cannot be assigned (see "top"). (OBS-3)'
+  status: Not tested
+  findings:
+  - OBS-3
+- clause: '10.10'
+  requirement: '"An item of any other type, or an item that has no self-determined type, shall be illegal"'
+  asserted_by: []
+  hlc_reports: 'Repro r10: A9 = {A3, ''{4,5,6,7,8,9}}; (line 11) gives no message (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '10.10'
+  requirement: '"It shall be an error if the size of the resulting array differs from the number of elements in
+    a fixed-size target."'
+  asserted_by: []
+  hlc_reports: 'Repro r10: int A2[2] = {1, 2, 3}; (line 5) gives no message (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '10.10'
+  requirement: For a bounded queue, "elements beyond the upper bound of the target shall be ignored and a warning
+    shall be issued"
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.10.1
+  requirement: '"every element item in an array assignment pattern shall be of the same type as the element type
+    of the target array"; no replication in an unpacked array concatenation (the examples marked illegal)'
+  asserted_by: []
+  hlc_reports: 'Repro r10: A9 = {9{1}}; (line 9) and A9 = ''{3{A3}}; (line 12) give no message; the legal examples
+    on lines 7, 13 and 14 are accepted (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: 10.10.2
+  requirement: Braces in an assignment-like context with an unpacked array target "act as an unpacked array concatenation
+    and shall conform to the rules given in 10.10"
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 10.10.3
+  requirement: '"it shall be illegal for an unpacked array concatenation to appear as an item in another unpacked
+    array concatenation"'
+  asserted_by: []
+  hlc_reports: 'Repro r10: A9 = {A3, {4,5,6,7,8,9}}; (line 10) gives no message (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '10.11'
+  requirement: '"The nets connected with an alias statement shall be type compatible, that is, they have to be of
+    the same net type."'
+  asserted_by:
+  - illegal_alias
+  hlc_reports: '[ERR:CP3261] 23:13: Nets in an alias must be compatible: "b". for alias a = b; (a wand and a wor); no message
+    for alias c = d; (two wire nets, line 27)'
+  status: Supported
+- clause: '10.11'
+  requirement: '"Variables and hierarchical references cannot be used in alias statements."'
+  asserted_by:
+  - illegal_alias
+  hlc_reports: "[ERR:CP3261] 24:13: Nets in an alias must be compatible: \"v\"., followed by a model message (OBS-1) \u2022 [ERR:CP3261]\
+    \ 25:16: Nets in an alias must be compatible: \"u\".w."
+  status: Supported
+  findings:
+  - OBS-1
+- clause: '10.11'
+  requirement: '"each member shall be the same size"'
+  asserted_by: []
+  hlc_reports: 'Repro r12: alias p = q; (4 bits and 8 bits, line 2) gives no message; alias q = r; (line 3) is accepted,
+    as it should be (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: '10.11'
+  requirement: '"it is not allowed to specify an alias from an individual signal to itself or to specify a given
+    alias more than once"'
+  asserted_by:
+  - illegal_alias
+  asserted_note: illegal_alias (alias c = c;)
+  hlc_reports: '[ERR:CP3261] 26:13: Nets in an alias must be compatible: "c". Repro r11, the LRM''s own illegal examples: the
+    same bits aliased twice (lines 2-3) and bits of bus16 aliased to themselves (line 6) give no message (BUG-10)'
+  status: Partially supported
+  findings:
+  - BUG-10
+- clause: '10.11'
+  requirement: '"Any violation of these rules shall be considered a fatal error."'
+  asserted_by:
+  - illegal_alias
+  hlc_reports: 'Each of the 4 violations is an [ERR:CP3261] error, and HLC goes on to report the next one. Interpretation:
+    a fatal error is one that fails the compilation (interpretation)'
+  status: Supported
+- clause: '10.11'
+  requirement: '"Aliasing is performed at elaboration time and cannot be undone."'
+  asserted_by: []
+  hlc_reports: Needs the elaborated model; the HLC option that produces it is unknown (section 7)
+  status: UNVERIFIED
+findings:
+- id: BUG-1
+  title: A wire driven by two continuous assignments is rejected with "Multiple continuous assignments"
+  clause: 10.3.2
+  repro: 'r14_net_two_drivers: wire n; (line 2), assign n = a; (line 3), assign n = b; (line 4). Legal: wand wa
+    with two continuous assignments (lines 5-7), and one continuous assignment to each bit of wire [1:0] m (lines
+    8-10)'
+  expected: '"Nets can be driven by multiple continuous assignments or by a mixture of primitive outputs, module
+    outputs, and continuous assignments." 10.3.1: "one net can receive multiple assignments of the continuous assignment
+    form."'
+  actual: '[ERR:CP3262] 3:10: "n" has more than one continuous assignment.,'
+  component: Semantic checks
+  covered_by: 'No. New test needed: a wire with two continuous assignments compiles with 0 errors'
+  repro_id: r14_net_two_drivers
+- id: BUG-2
+  title: A variable with a declaration initializer and a continuous assignment is accepted
+  clause: 10.3.2
+  repro: 'r01_cont_assign_variable: logic v2 = 0; (line 5), assign v2 = a; (line 6). Control: assign v1 = a; (line
+    3) with initial v1 = 0; (line 4)'
+  expected: '"It shall be an error for a variable driven by a continuous assignment or output to have an initializer
+    in the declaration or any procedural assignment."'
+  actual: 'No message for lines 5-6. The control gives [ERR:CP3362] 4:11: Variable "v1" is assigned by more than one process, 3:10: other process.'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  repro_id: r01_cont_assign_variable
+- id: BUG-3
+  title: A continuous assignment to a variable that is declared after it is accepted
+  clause: 10.3.2
+  repro: 'r01_cont_assign_variable: assign v4 = a; (line 10), then logic v4; (line 11). Legal: logic ok; then assign
+    ok = a; (lines 12-13)'
+  expected: '"Variables shall be explicitly declared prior to the continuous assignment statement."'
+  actual: 'No message. The left-hand side RefObj name:v4 (model dump line 263) has vpiActual: Variable name:v4 (line
+    267), the Variable declared at 11:9 (line 80)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  repro_id: r01_cont_assign_variable
+- id: BUG-4
+  title: Drive strength (highz1, highz0) is accepted
+  clause: 10.3.4
+  repro: 'r03_drive_strength_highz: assign (highz1, highz0) w1 = a; (line 3). Legal: (weak1, strong0) (line 4) and
+    (strong0, strong1) #1 (line 5). Control: repro r13_strength_highz0_highz1, assign (highz0, highz1) w2 = a; (line
+    3)'
+  expected: '"The strength specifications (highz1, highz0) and (highz0, highz1) shall be treated as illegal constructs."
+    Annex A.2.2.2 allows a highz value only with a strength of the other value: ( strength0 , highz1 ), ( strength1
+    , highz0 ), ( highz0 , strength1 ), ( highz1 , strength0 )'
+  actual: 'r03: 0 errors and 0 warnings. The control gives [SNT:PA1510] 3:18: Syntax error: mismatched input ''highz1''
+    expecting {''supply1'', ''strong1'', ''pull1'', ''weak1''},'
+  component: Parser
+  covered_by: No. New should-fail test needed
+  repro_id: r03_drive_strength_highz
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r03 now gives [SNT:PA1510] 3:18: Syntax error: mismatched
+    input ''highz0'' expecting {''supply0'', ''strong0'', ''pull0'', ''weak0''}.'
+- id: BUG-5
+  title: A nonblocking assignment to an element of a dynamic array or a queue is accepted
+  clause: 10.4.2
+  repro: 'r05_nonblocking_dynamic: int da[];, int q[$];, then da[0] <= 1; (line 11) and q[0] <= 1; (line 12). Control:
+    x <= 1; to an automatic variable (line 4). Legal: s <= 1; and fa[0] <= 1; (lines 13-14)'
+  expected: '"It shall be illegal to make nonblocking assignments to automatic variables or to elements of dynamically
+    sized array variables."'
+  actual: 'No message for lines 11-12. The control gives [ERR:CP3341] 4:5: "x" cannot be the target of this kind of assignment.'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  repro_id: r05_nonblocking_dynamic
+- id: BUG-6
+  title: Array assignment patterns that do not match the array are accepted
+  clause: 10.9.1
+  repro: 'r08_array_pattern: int a1[3] = ''{1, 2}; (line 2), int a2[2][2] = ''{1, 2, 3, 4}; (line 3), int a3[3]
+    = ''{0:1, 1:2}; (line 4). Legal: ''{1, 2, 3}, ''{''{1, 2}, ''{3, 4}}, ''{0:1, default:0} and ''{3{7}} (lines
+    5-8)'
+  expected: '"The expressions shall match element for element, and the braces shall match the array dimensions."
+    "Every element shall be covered by one of these rules."'
+  actual: 0 errors and 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  repro_id: r08_array_pattern
+- id: BUG-7
+  title: Structure assignment patterns that leave members uncovered are accepted
+  clause: 10.9.2
+  repro: 'r09_struct_pattern: typedef struct { int a; int b; int c; } s_t; with s_t s1 = ''{a: 1}; (line 3) and
+    s_t s2 = ''{1, 2}; (line 4). Legal: ''{a: 1, b: 2, c: 3}, ''{a: 1, default: 0} and ''{1, 2, 3} (lines 5-7)'
+  expected: '"Every member shall be covered by one of these rules."'
+  actual: 0 errors and 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  repro_id: r09_struct_pattern
+- id: BUG-8
+  title: Illegal unpacked array concatenations, and the examples that 10.10.1 marks illegal, are accepted
+  clause: '10.10'
+  repro: 'r10_unpacked_concat: int A2[2] = {1, 2, 3}; (line 5), A9 = {9{1}}; (line 9), A9 = {A3, {4,5,6,7,8,9}};
+    (line 10), A9 = {A3, ''{4,5,6,7,8,9}}; (line 11), A9 = ''{3{A3}}; (line 12). Control: aa = {1, 2}; to an associative
+    array (line 8). Legal: lines 7, 13 and 14'
+  expected: '10.10: "It shall be an error if the size of the resulting array differs from the number of elements
+    in a fixed-size target." "An item of any other type, or an item that has no self-determined type, shall be illegal".
+    10.10.3: "it shall be illegal for an unpacked array concatenation to appear as an item in another unpacked array
+    concatenation". 10.10.1 marks lines 9-12 "illegal"'
+  actual: 'Only the control: [ERR:CP3340] 8:5: The left-hand side cannot be assigned (see "top"). No message for lines 5
+    and 9-12'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  repro_id: r10_unpacked_concat
+- id: BUG-9
+  title: An alias between nets of different sizes is accepted
+  clause: '10.11'
+  repro: 'r12_alias_size: ports inout wire [3:0] p and inout wire [7:0] q, alias p = q; (line 2). Legal: alias q
+    = r;, two 8-bit nets (line 3)'
+  expected: '"The bit overlay rules are the same as for a packed union with the same member types: each member shall
+    be the same size". "Any violation of these rules shall be considered a fatal error."'
+  actual: 'No error or warning; the log holds only the notes [NTE:CP3180] 1:29: Port "p" has no type and is an implicit wire., [NTE:CP3180] 1:49: Port "q" has no type and is an implicit wire. and [NTE:CP3180] 1:69: Port "r" has no type and is an implicit wire.'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  repro_id: r12_alias_size
+- id: BUG-10
+  title: Aliasing the same bits twice, or bits of a net to themselves, is accepted
+  clause: '10.11'
+  repro: 'r11_alias_overlap, the LRM''s own examples: alias bus16 = {high12[11:8], low12}; and alias bus16 = {high12,
+    low12[3:0]}; (lines 2-3); alias bus16 = {high12, bus16[3:0]} = {bus16[15:12], low12}; (line 6). Legal: alias
+    bus16[11:0] = low12; and alias bus16[15:4] = high12; (lines 9-10). Control: illegal_alias line 26, alias c =
+    c;'
+  expected: '"To avoid errors in specification, it is not allowed to specify an alias from an individual signal
+    to itself or to specify a given alias more than once." The LRM calls lines 2-3 "illegal because the top 4 bits
+    and bottom 4 bits are the same in both statements" and line 6 "illegal because the bits of bus16 are being aliased
+    to itself"'
+  actual: 'No error or warning; the log holds only [NTE:CP3180] notes for the ports. The control gives [ERR:CP3261]
+    26:13: Nets in an alias must be compatible: "c".'
+  component: Semantic checks
+  covered_by: No. illegal_alias asserts only the whole-net case alias c = c;; a new should-fail test is needed for
+    bit ranges
+  repro_id: r11_alias_overlap
+- id: TEST-1
+  program_case: 10.3--proc-assignment--bad (fixture header; CompilerRejectsProceduralAssignmentToWire)
+  program:
+  - 10.3--proc-assignment--bad
+  defect: 'The fixture''s :description: reads "continuous assignment with delay test", but the fixture is a procedural
+    assignment to a wire. The :tags: line says 10.3 and the case''s failure message cites "IEEE 1800-2023 10.3 Table
+    10-1"; Table 10-1 is in 10.2'
+  fix: Describe the fixture as an illegal procedural assignment to a wire, and cite 10.2 Table 10-1 in the tag and
+    the failure message
+- id: TEST-2
+  program_case: 10.3.1--one-net (fixture header)
+  program:
+  - 10.3.1--one-net
+  defect: Tagged 10.3.1 and described as "simple net declaration assignment test", but the fixture assign b = a;
+    is a continuous assignment statement (10.3.2), not a net declaration assignment
+  fix: Tag the fixture 10.3.2 and describe it as a continuous assignment to an output net, or change it to a net
+    declaration assignment such as wire c = a;
+- id: TEST-3
+  program_case: assignment_truncation (test header)
+  program:
+  - assignment_truncation
+  defect: The header quotes 10.7 as "If the width of the right-hand expression is larger than the width of the left-hand
+    side, the MSBs of the right-hand expression will always be discarded". IEEE 1800-2023 reads "... larger than
+    the width of the left-hand side in an assignment, the MSBs of the right-hand expression shall be discarded to
+    match the size of the left-hand side."
+  fix: Quote the 2023 text verbatim
+- id: OBS-1
+  program: "10.3--proc-assignment--bad \u2022 illegal_alias"
+  observation: 'After a real error HLC prints a model message for the same position: [ERR:DV4813] 23:2: Design model property
+    "Assignment/vpiLhs" has a value of invalid type "RefObj". after CP3342 in 10.3--proc-assignment--bad, and [ERR:DV4813]
+    24:13: Design model property "Alias/vpiRhs" has a value of invalid type "RefObj". after CP3261 in illegal_alias. Each
+    follow-on message counts as a second error and names model internals'
+- id: OBS-2
+  program: illegal_alias
+  observation: 'The notes [NTE:CP3180] 20:29: Port "a" has no type and is an implicit wire. and [NTE:CP3180] 20:48: Port "b" has no type and is an implicit wire. call the ports "wire", but a is declared wand and b wor . The model is right: vpiNetType:
+    wand (2) for a (dump line 237) and vpiNetType: wor (3) for b (line 247), from an HLC run on the program''s command
+    file with -d db added'
+- id: OBS-3
+  program: Repros r06_assign_deassign_lhs, r07_force_lhs, r10_unpacked_concat
+  observation: '[ERR:CP3340] ...: Illegal left-hand side of assignment: top. names the module top , not the illegal
+    target ( v[0] , v[1:0] , v[2:1] , aa )'
+- id: OBS-4
+  program: Repro r06_assign_deassign_lhs
+  observation: 'A procedural assign w = 1; to a net (line 8) is rejected only by the model message [ERR:DV4813]
+    8:12: Design model property "AssignStmt/vpiLhs" has a value of invalid type "RefObj". , which does not say that the
+    left-hand side must be a variable (10.6.1)'

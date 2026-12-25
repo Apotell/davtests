@@ -1,0 +1,898 @@
+# Chapter 26 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 26
+title: Packages
+lrm_pages: 806-817
+suite_commit: '7af5ded75f'
+reported: '2026-12-18'
+reported_hlc: '1.84'
+subclauses:
+- clause: '26.1'
+  title: General
+  status: Not applicable
+- clause: '26.2'
+  title: Package declarations
+  status: Partially supported
+  bugs:
+  - BUG-4
+  - BUG-5
+- clause: '26.3'
+  title: Referencing data in packages
+  status: Partially supported
+  bugs:
+  - BUG-10
+- clause: '26.4'
+  title: Using packages in module headers
+  status: Supported
+- clause: '26.5'
+  title: Search order rules
+  status: Supported
+- clause: '26.6'
+  title: Exporting imported names from packages
+  status: Supported
+- clause: '26.7'
+  title: The std built-in package
+  status: Supported
+requirements:
+- clause: '26.1'
+  requirement: 'General: the list of the topics of clause 26'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '26.2'
+  requirement: 'Syntax 26-1: package [lifetime] name; ... endpackage [: name], with a package_item that is a declaration,
+    an anonymous program, an export or a timeunits declaration'
+  asserted_by:
+  - 26.2--package-decl
+  asserted_note: 26.2--package-decl, 26.2--pkg_complex_example, 26.2--pkg_automatic, 26.2--pkg_anonymous_program,
+    26.2--pkg_items
+  hlc_reports: No message; the package, its end label, its lifetime (package automatic p) and the anonymous program
+    are held in the model
+  status: Supported
+- clause: '26.2'
+  requirement: '"Types, nets, variables, tasks, functions, sequences, properties, and checkers may be declared within
+    a package", parameters and classes too (the types, nets, variables, tasks, functions, parameters and classes
+    part)'
+  asserted_by:
+  - 26.2--pkg_items
+  asserted_note: 26.2--pkg_items, 26.2--package-decl, 26.2--pkg_complex_example
+  hlc_reports: No message; a parameter, a localparam, a variable, a net, an enum typedef, a struct typedef, a task,
+    a function and a class are all declared in the package
+  status: Supported
+- clause: '26.2'
+  requirement: '"Types, nets, variables, tasks, functions, sequences, properties, and checkers may be declared within
+    a package": the sequence, property and checker part'
+  asserted_by:
+  - 26.6--pkg_export_assertion_items
+  hlc_reports: No message; the sequence, property, let and checker of package p1 are found from p2 and m (26.6--pkg_export_assertion_items,
+    run 1118)
+  status: Supported
+- clause: '26.2'
+  requirement: '"Such declarations may be referenced within modules, interfaces, programs, checkers, and other packages
+    by either import or fully resolved name": a reference from a module'
+  asserted_by:
+  - 26.3--package-ref
+  asserted_note: 26.3--package-ref, 26.3--pkg_scope_resolution, 26.3--pkg_explicit_import_only_named_err, 26.5--pkg_wildcard_no_decl, 26.5--pkg_explicit_no_decl
+  hlc_reports: No message for ComplexPkg::mul(a, b) or import p::c; followed by a reference; each reference binds
+    to the package's declaration
+  status: Supported
+- clause: '26.2'
+  requirement: '"Such declarations may be referenced within modules, interfaces, programs, checkers, and other packages
+    by either import or fully resolved name": a reference from an interface or a program'
+  asserted_by: []
+  asserted_note: 26.4--pkg_header_import_interface, 26.4--pkg_header_import_program, 26.2--pkg_anonymous_program
+  hlc_reports: No message; the header-imported type is the type of an interface and a program port and item, and
+    p::f() in program tb binds to the package function
+  status: Supported
+- clause: '26.2'
+  requirement: '"Such declarations may be referenced within modules, interfaces, programs, checkers, and other packages
+    by either import or fully resolved name": a reference from a checker and from another package'
+  asserted_by: []
+  hlc_reports: 'r24: no message for int a = p::v; in a checker and for import p::*; followed by byte_t w = byte_t''(v);
+    in package q; the binding of those two references is not checked'
+  status: Not tested
+- clause: '26.2'
+  requirement: '"Such declarations may be referenced within modules, interfaces, programs, checkers, and other packages
+    by either import or fully resolved name", for a sequence, a property or a checker: referenced by import or by
+    p::name'
+  asserted_by:
+  - 26.6--pkg_export_assertion_items
+  hlc_reports: 'Through import: the property, sequence, let and checker of p1 bind from p2 and, through its export,
+    from m (26.6--pkg_export_assertion_items passes in run 1118). The p::name form (r05, r07) was not checked again
+    (BUG-4, BUG-5)'
+  status: Partially supported
+  findings:
+  - BUG-4
+  - BUG-5
+- clause: '26.2'
+  requirement: '"Packages may contain processes inside checkers only"'
+  asserted_by:
+  - 26.2--pkg_initial_err
+  hlc_reports: '[SNT:PA1510] 26:2: Syntax error: extraneous input ''initial'' for initial x = 1; inside a package;
+    Annex A''s package_item has no initial_construct, so the syntax error is right'
+  status: Supported
+- clause: '26.2'
+  requirement: '"Therefore, net declarations with implicit continuous assignments are not allowed"'
+  asserted_by:
+  - 26.2--pkg_net_cont_assign_err
+  hlc_reports: '[ERR:CP3127] Net ... in a package cannot be assigned in its declaration; the case skipped at the
+    report passes in run 1118 (BUG-3 fixed)'
+  status: Supported
+- clause: '26.2'
+  requirement: 'Footnote 3: "A timeunits_declaration shall be legal as a non_port_module_item, non_port_interface_item,
+    non_port_program_item, or package_item only if it repeats and matches a previous timeunits_declaration within
+    the same time scope" (package part)'
+  asserted_by:
+  - 26.2--pkg_timeunits
+  asserted_note: 26.2--pkg_timeunits, 26.2--pkg_timeunit_mismatch_err
+  hlc_reports: 'timeunit 1ns; repeated at line 27: no message. timeunit 1us; after timeunit 1ns;: [ERR:CP3140] 27:3:
+    Invalid time unit or time precision in "p".'
+  status: Supported
+- clause: '26.2'
+  requirement: '"Items within packages shall not have hierarchical references to identifiers except those created
+    within the package or made visible by import of another package"'
+  asserted_by:
+  - 26.2--pkg_hier_ref_err
+  hlc_reports: '[ERR:CP3061] Hierarchical reference ... is not allowed here (line 30); the case skipped at the report
+    passes in run 1118 (BUG-2 fixed)'
+  status: Supported
+- clause: '26.2'
+  requirement: '"A package shall not refer to items defined in the compilation-unit scope"'
+  asserted_by:
+  - 26.2--pkg_cu_ref_err
+  hlc_reports: '[ERR:CP3126] A package cannot refer to ..., it is declared outside of any package; the case skipped
+    at the report passes in run 1118 (BUG-1 fixed)'
+  status: Supported
+- clause: '26.2'
+  requirement: '"Variable declaration assignments within the package shall occur before any initial or always procedures
+    are started"'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '26.3'
+  requirement: '"The compilation of a package shall precede the compilation of scopes in which the package is imported"
+    (interpretation: the package comes first in the source)'
+  asserted_by: []
+  hlc_reports: 'r12: module m; import p::*; ... endmodule followed by package p; gives no message (BUG-10)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: '26.3'
+  requirement: 'A package item can be referenced with the package scope resolution operator: ComplexPkg::Complex
+    cout = ComplexPkg::mul(a, b); and p::c, p::TRUE'
+  asserted_by:
+  - 26.3--package-ref
+  asserted_note: 26.3--package-ref, 26.3--pkg_scope_resolution, 26.5--pkg_qualified_local_decl, 26.5--pkg_qualified_explicit_import, 26.5--pkg_qualified_wildcard_import
+  hlc_reports: No message; the type and the call bind to the package's typedef and function, and p::c binds to p's
+    constant in every scope
+  status: Supported
+- clause: '26.3'
+  requirement: 'Syntax 26-2: import pkg::name, pkg::*;. An import makes the identifier visible without a qualifier
+    and does not copy the declaration'
+  asserted_by:
+  - 26.3--pkg_import_same_twice
+  - 26.3--pkg_param_class_through_import
+  - 26.3--pkg_import_in_specialization
+  asserted_note: (since run 1118 also a parameterized class reached through an import, and imports used in class
+    specializations)
+  hlc_reports: No message; each unqualified reference binds to the package's own declaration. 26.3--pkg_explicit_import
+    (explicit import of a type, a type parameter and a function) does not build
+  status: Supported
+- clause: '26.3'
+  requirement: '"An explicit import only imports the symbols specifically referenced by the import"'
+  asserted_by:
+  - 26.3--pkg_explicit_import_only_named_err
+  hlc_reports: '[WRN:DV4830] 32:11: Cannot resolve "y". and [ERR:CP3030] 32:11: "y" is not declared. for the
+    reference to y after import p::x;'
+  status: Supported
+- clause: '26.3'
+  requirement: 'The import of the enum type teeth_t does not import its literals: myteeth = q::FALSE; is the literal
+    of q, and a bare FALSE is the literal imported from p'
+  asserted_by:
+  - 26.3--pkg_enum_type_import_err
+  asserted_note: 26.3--pkg_enum_type_import_err (QualifiedFalseBindsToQLiteral, UnqualifiedFalseBindsToPLiteral)
+  hlc_reports: No message; q::FALSE binds to q's literal and the bare FALSE to p's
+  status: Supported
+- clause: '26.3'
+  requirement: import q::teeth_t, q::ORIGINAL, q::FALSE; makes a bare FALSE the literal of q, ahead of the wildcard
+    import of p
+  asserted_by:
+  - 26.3--pkg_enum_literal_import
+  hlc_reports: No message; the bare FALSE binds to the literal of q (26.3--pkg_enum_literal_import, run 1118)
+  status: Supported
+- clause: '26.3'
+  requirement: '"Importing an identifier from the same package multiple times is allowed"'
+  asserted_by:
+  - 26.3--pkg_import_same_twice
+  hlc_reports: 'No message; both imports are recorded and c binds to q''s constant. r09: import p::c; twice (lines
+    12, 13) gives no message'
+  status: Supported
+- clause: '26.3'
+  requirement: '"An explicit import shall be illegal if the imported identifier is declared in the same scope"'
+  asserted_by:
+  - 26.3--pkg_import_local_conflict_err
+  - 26.4--pkg_header_import_conflict_err
+  - 26.5--pkg_explicit_local_decl_err
+  hlc_reports: '[ERR:CP3121] Cannot import ... from package ..., the name is already declared in this scope, in
+    all three programs (run 1118; BUG-6 fixed)'
+  status: Supported
+- clause: '26.3'
+  requirement: '"An explicit import shall be illegal if the imported identifier is ... explicitly imported from
+    another package"'
+  asserted_by:
+  - 26.3--pkg_import_two_pkgs_err
+  - 26.5--pkg_explicit_two_explicit_err
+  hlc_reports: '[ERR:CP3122] Cannot import ... from package ..., it is already imported from package ..., in both
+    programs (run 1118; BUG-7 fixed)'
+  status: Supported
+- clause: '26.3'
+  requirement: 'A reference to an identifier other than a call searches "the locally visible identifiers defined
+    at the point of the reference in the current scope" (Example 1: initial x = 1; before int x; in the block refers
+    to p::x)'
+  asserted_by:
+  - 26.3--pkg_wildcard_example1
+  hlc_reports: No message; the reference on line 31 binds to p::x and the one after the local declaration to the
+    block x (all cases pass in run 1118; BUG-11 fixed)
+  status: Supported
+- clause: '26.3'
+  requirement: '"If the reference is a function or task call, all of the locally visible identifiers to the end
+    of the current scope shall be searched"'
+  asserted_by:
+  - 26.3--pkg_wildcard_example3
+  hlc_reports: No message; the module-level call binds to the later local f, and in Example 3 the call in the block
+    binds to the later f of top (26.3--pkg_wildcard_example3 passes in run 1118; BUG-12 fixed)
+  status: Supported
+- clause: '26.3'
+  requirement: '"the potentially locally visible identifiers defined prior to the point of the reference" are searched,
+    in the scope and then in each outer scope: a wildcard import that follows the reference is not considered (Examples
+    2, 3 and 4)'
+  asserted_by:
+  - 26.5--pkg_wildcard_no_decl
+  - 26.3--pkg_wildcard_example3
+  - 26.3--pkg_wildcard_example4
+  - 26.3--pkg_wildcard_example2
+  hlc_reports: A wildcard import before the reference binds; in Examples 2, 3 and 4 a wildcard import that follows
+    the reference is not used (all cases pass in run 1118; BUG-12 fixed)
+  status: Supported
+- clause: '26.3'
+  requirement: A match among the potentially locally visible identifiers is imported into the scope and becomes
+    locally visible, so "any later locally visible declaration of the same name in that scope shall be illegal"
+    (Example 1, line 5)
+  asserted_by:
+  - 26.3--pkg_wildcard_example1_err
+  hlc_reports: '[ERR:CP3123] Cannot declare ..., an earlier reference already imported it from package ... (26.3--pkg_wildcard_example1_err,
+    run 1118; BUG-8 fixed)'
+  status: Supported
+- clause: '26.3'
+  requirement: '"For a reference to an identifier other than function or task call, it shall be illegal if no identifier
+    can be found that matches the reference"'
+  asserted_by: []
+  asserted_note: 26.3--pkg_explicit_import_only_named_err, 26.5--pkg_qualified_no_decl_err, 26.6--pkg_no_export_not_visible_err
+  hlc_reports: Each prints [WRN:DV4830] Failed to bind and [ERR:CP3030] Undefined variable for the unresolved name
+    (OBS-4)
+  status: Supported
+  findings:
+  - OBS-4
+- clause: '26.3'
+  requirement: '"If the reference is a function or task call, the search continues using upwards hierarchical identifier
+    resolution (see 23.8.1)"'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '26.3'
+  requirement: '"It shall be illegal if the wildcard import of more than one package within the same scope defines
+    the same potentially locally visible identifier and a search for a reference matches that identifier"'
+  asserted_by:
+  - 26.5--pkg_wildcard_two_wildcards_err
+  hlc_reports: '[ERR:CP3064] Reference to ... is ambiguous (run 1118; BUG-9 fixed)'
+  status: Supported
+- clause: '26.3'
+  requirement: '"The imported identifier shall not be visible outside that importing scope by hierarchical reference
+    into that scope or by interface port reference into that scope"'
+  asserted_by:
+  - 26.3--pkg_import_hier_ref_err
+  asserted_note: 26.3--pkg_import_hier_ref_err (the check is gated on the elaborated model and is skipped)
+  hlc_reports: 'r23: no message for int z = c.x; (line 10), where x is only imported into child; the check needs
+    the elaborated model'
+  status: UNVERIFIED
+- clause: '26.3'
+  requirement: '"It shall be illegal to have an import statement directly within a class scope"'
+  asserted_by:
+  - 26.3--pkg_import_in_class_err
+  hlc_reports: '[ERR:CP3124] 29:10: Package "p" cannot be imported in a class.'
+  status: Supported
+- clause: '26.4'
+  requirement: 'Syntax 26-3: a module, interface or program header takes import pkg::name, pkg::*; before its parameter
+    port list and ports (ANSI and non-ANSI headers), and the items are used in parameter and port declarations'
+  asserted_by: []
+  asserted_note: 26.4--pkg_header_import_example, 26.4--pkg_header_import_param, 26.4--pkg_header_import_nonansi, 26.4--pkg_header_import_interface, 26.4--pkg_header_import_program
+  hlc_reports: No message; the header imports are recorded and the port, parameter and item types bind to the package
+    types. Also 26.4--pkg_header_import_body and 26.4--pkg_header_import_multiple
+  status: Supported
+- clause: '26.4'
+  requirement: 'Footnote 1: "A package_import_declaration in a module_ansi_header, interface_ansi_header, or program_ansi_header
+    shall be followed by a parameter_port_list or list_of_port_declarations, or both"'
+  asserted_by:
+  - 26.4--pkg_header_import_no_ports_err
+  hlc_reports: '[SNT:PA1510] 29: Syntax error: no viable alternative at input ''module m import p::*;\nendmodule'',
+    for a module (OBS-5). r25 and r26: the same syntax error for an interface and a program'
+  status: Supported
+  findings:
+  - OBS-5
+- clause: '26.4'
+  requirement: '"Package items that are imported as part of a module, interface, or program header are visible throughout
+    the module, interface, or program, including in parameter and port declarations"'
+  asserted_by: []
+  asserted_note: 26.4--pkg_header_import_example, 26.4--pkg_header_import_param, 26.4--pkg_header_import_multiple, 26.4--pkg_header_import_nonansi
+  hlc_reports: No message; the port type instruction_t, the enum type boolean_t and the parameter default N bind
+    to the imported declarations
+  status: Supported
+- clause: '26.4'
+  requirement: 'A body import after the ports does not make a package item visible in the port declarations: a wildcard
+    import is "potentially locally visible" only "before that point" (26.3) (interpretation)'
+  asserted_by:
+  - 26.4--pkg_body_import_after_ports_err
+  hlc_reports: '[ERR:CP3032] Type ... is not defined, for the port type used before the body import (run 1118; BUG-13
+    fixed)'
+  status: Supported
+- clause: '26.5'
+  requirement: 'Table 26-1, row p::c: a qualified identifier is visible in any scope, with a local declaration,
+    with no declaration, with an explicit import of q::c and with a wildcard import of q'
+  asserted_by:
+  - 26.5--pkg_qualified_local_decl
+  asserted_note: 26.5--pkg_qualified_local_decl, 26.5--pkg_qualified_explicit_import, 26.5--pkg_qualified_wildcard_import, 26.5--pkg_qualified_no_decl_err
+  hlc_reports: No message for p::c or p::TRUE; each binds to the package's declaration, and the bare c binds to
+    the local, the imported or no declaration
+  status: Supported
+- clause: '26.5'
+  requirement: 'Table 26-1, row import p::*;, cell no local declaration: c and FALSE are p''s'
+  asserted_by:
+  - 26.5--pkg_wildcard_no_decl
+  hlc_reports: No message; FALSE and c bind to p's
+  status: Supported
+- clause: '26.5'
+  requirement: 'Table 26-1, row import p::*;, cell local declaration of c: the direct c is the local one, FALSE
+    is p''s'
+  asserted_by:
+  - 26.5--pkg_wildcard_local_decl
+  hlc_reports: No message; c binds to the local c and FALSE to p's
+  status: Supported
+- clause: '26.5'
+  requirement: 'Table 26-1, row import p::*;, cell explicit import q::c: c is q''s and FALSE is p''s'
+  asserted_by:
+  - 26.5--pkg_wildcard_explicit_import
+  hlc_reports: No message; c is qs and FALSE is ps (26.5--pkg_wildcard_explicit_import, run 1118)
+  status: Supported
+- clause: '26.5'
+  requirement: 'Table 26-1, row import p::*;, cell wildcard import of q: FALSE is p''s and a direct c is ambiguous,
+    an error'
+  asserted_by:
+  - 26.5--pkg_wildcard_two_wildcards_err
+  hlc_reports: '[ERR:CP3064] Reference to ... is ambiguous, for the direct c (run 1118; BUG-9 fixed)'
+  status: Supported
+- clause: '26.5'
+  requirement: 'Table 26-1, row import p::c;, cell no local declaration: the direct c is p''s'
+  asserted_by:
+  - 26.5--pkg_explicit_no_decl
+  hlc_reports: No message; c binds to p's constant
+  status: Supported
+- clause: '26.5'
+  requirement: 'Table 26-1, row import p::c;, cell local declaration of c: the import is illegal'
+  asserted_by:
+  - 26.5--pkg_explicit_local_decl_err
+  hlc_reports: '[ERR:CP3121] Cannot import ... from package ..., the name is already declared in this scope (run
+    1118; BUG-6 fixed)'
+  status: Supported
+- clause: '26.5'
+  requirement: 'Table 26-1, row import p::c;, cell explicit import q::c: the second import is illegal'
+  asserted_by:
+  - 26.5--pkg_explicit_two_explicit_err
+  hlc_reports: '[ERR:CP3122] Cannot import ... from package ..., it is already imported from package ... (run 1118;
+    BUG-7 fixed)'
+  status: Supported
+- clause: '26.5'
+  requirement: 'Table 26-1, row import p::c;, cell wildcard import of q with no earlier reference to c: the direct
+    c is p''s'
+  asserted_by:
+  - 26.5--pkg_explicit_after_wildcard
+  hlc_reports: No message; the direct c is ps (26.5--pkg_explicit_after_wildcard, run 1118)
+  status: Supported
+- clause: '26.5'
+  requirement: '"an error results if the same identifier is later declared or explicitly imported in the same scope"
+    after a reference imported it by wildcard: wire a = c; forces the import of q::c, then import p::c; is an error
+    (the explicit import part)'
+  asserted_by:
+  - 26.5--pkg_explicit_after_wildcard_ref_err
+  hlc_reports: '[ERR:CP3122] Cannot import ... from package ..., it is already imported from package ..., for import
+    p::c; after wire a = c; (all cases pass in run 1118; BUG-14 fixed)'
+  status: Supported
+- clause: '26.5'
+  requirement: '"an error results if the same identifier is later declared or explicitly imported in the same scope",
+    the later declaration part: int c; after the reference that imported c by wildcard is an error'
+  asserted_by:
+  - 26.3--pkg_wildcard_example1_err
+  hlc_reports: '[ERR:CP3123] Cannot declare ..., an earlier reference already imported it from package ... (26.3--pkg_wildcard_example1_err,
+    run 1118; BUG-8 fixed)'
+  status: Supported
+- clause: '26.6'
+  requirement: '"By default, declarations imported into a package are not visible by way of subsequent imports of
+    that package"'
+  asserted_by:
+  - 26.6--pkg_no_export_not_visible_err
+  hlc_reports: '[WRN:DV4830] 36:11: Cannot resolve "x". and [ERR:CP3030] 36:11: "x" is not declared. for the
+    x that p2 imports but does not export (OBS-4)'
+  status: Supported
+  findings:
+  - OBS-4
+- clause: '26.6'
+  requirement: 'Syntax 26-4: export *::*; and export pkg::name {, pkg::name};; "A package export may precede a corresponding
+    package import"'
+  asserted_by:
+  - 26.6--package-export
+  asserted_note: 26.6--package-export, 26.6--pkg_export_list, 26.6--pkg_export_before_import, 26.6--pkg_export_unreferenced_candidate
+  hlc_reports: No message; the exports are recorded in the package, an export before its import is accepted, and
+    names reached through the exports bind to p1's declarations
+  status: Supported
+- clause: '26.6'
+  requirement: 'A package export is a package item: an export in a module is not legal'
+  asserted_by:
+  - 26.6--pkg_export_in_module_err
+  - 26.6--pkg_export_in_unit_err
+  asserted_note: (since run 1118 also an export in the compilation-unit scope)
+  hlc_reports: '[SNT:PA1510] 30:9: Syntax error: missing QUOTED_STRING at ''p1'', and [SNT:PA1510] 30:11: Syntax
+    error: mismatched input ''::'' expecting ''='', (OBS-6)'
+  status: Supported
+  findings:
+  - OBS-6
+- clause: '26.6'
+  requirement: '"An export of the form package_name::* exports all declarations that were actually imported from
+    package_name": p2 exports p1::x, p3 exports what it imported from p2, p4 and p5 export p1::* and p1::x'
+  asserted_by:
+  - 26.6--package-export
+  hlc_reports: No message; x in module top binds to p1::x through the exports of p2 and p4
+  status: Supported
+- clause: '26.6'
+  requirement: '"Symbols that are candidates for import but not actually imported are not made available", for export
+    p1::*; and export *::*; (a name no reference imported is not exported)'
+  asserted_by:
+  - 26.6--pkg_export_wildcard_unreferenced_err
+  - 26.6--pkg_export_all_unreferenced_err
+  - 26.6--pkg_export_unreferenced_rebind
+  hlc_reports: '[ERR:CP3030] ... is not declared, for a name the wildcard export or export *::* never imported;
+    26.6--pkg_export_unreferenced_rebind builds and passes (run 1118; BUG-18 fixed)'
+  status: Supported
+- clause: '26.6'
+  requirement: '"The special wildcard export form, export *::*;, exports all imported declarations from all packages
+    from which imports occur": p8 imports p7::y and p1::x'
+  asserted_by:
+  - 26.6--package-export
+  hlc_reports: No message; the export of p8 is recorded
+  status: Supported
+- clause: '26.6'
+  requirement: '"An export of the form package_name::name makes the given declaration available": export p1::x;
+    and export p1::x, p1::y;'
+  asserted_by:
+  - 26.6--pkg_export_list
+  - 26.6--pkg_qualified_name_export_err
+  asserted_note: '(since run 1118 also p::name of an exported or imported-only name: an imported-only name is not
+    found through the package)'
+  hlc_reports: No message; x and y in module m bind to p1's declarations
+  status: Supported
+- clause: '26.6'
+  requirement: '"It shall be an error if the given declaration is not a candidate for import"'
+  asserted_by:
+  - 26.6--pkg_export_not_candidate_err
+  hlc_reports: '[ERR:CP3120] Cannot export ..., it is neither declared nor exported by package ... (run 1118; BUG-15
+    fixed)'
+  status: Supported
+- clause: '26.6'
+  requirement: '"It shall be an error ... if the declaration is not actually imported in the package. The declaration
+    being exported shall be imported from the same package_name used in the export"'
+  asserted_by:
+  - 26.6--pkg_export_other_package_err
+  hlc_reports: '[ERR:CP3122] Cannot export ... from package ..., it is already imported from package ... (run 1118;
+    BUG-16 fixed)'
+  status: Supported
+- clause: '26.6'
+  requirement: '"If the declaration is an unreferenced candidate for import, the export shall be considered to be
+    a reference and shall import the declaration into the package": export p1::y; makes y available'
+  asserted_by:
+  - 26.6--pkg_export_unreferenced_candidate
+  hlc_reports: No message; y in module m binds to p1::y
+  status: Supported
+- clause: '26.6'
+  requirement: An export of an unreferenced candidate is a reference, so in package p6 "a subsequent declaration
+    of x is illegal" after export p1::x;
+  asserted_by:
+  - 26.6--pkg_export_decl_after_err
+  hlc_reports: '[ERR:CP3121] (the name is already declared in this scope) for int x; after export p1::x; (run 1118;
+    BUG-17 fixed)'
+  status: Supported
+- clause: '26.6'
+  requirement: '"An import of a declaration made visible through an export is equivalent to an import of the original
+    declaration. Thus direct or wildcard import of a declaration by way of multiple exported paths does not cause
+    conflicts"; "It is valid to specify multiple exports that export the same actual declaration"'
+  asserted_by:
+  - 26.6--package-export
+  asserted_note: 26.6--package-export (moduletop, package p5)
+  hlc_reports: No message; top imports p2::* and p4::*, both exporting x, and p5 exports p1::x and p4::x, with no
+    conflict
+  status: Supported
+- clause: '26.6'
+  requirement: A property, sequence, let declaration or checker imported into a package is exported and imported
+    like other declarations (the assertion items of p1 reached from m through p2)
+  asserted_by:
+  - 26.6--pkg_export_assertion_items
+  hlc_reports: No message; the property, sequence, let and checker of p1 are found from m through p2 (26.6--pkg_export_assertion_items
+    passes in run 1118)
+  status: Supported
+- clause: '26.6'
+  requirement: '"Symbols that are candidates for import but not actually imported are not made available", for the
+    assertion items (interpretation): ones the package never referenced are not imported or exported, so pr(a),
+    sq(a), le(1) and ck c1(a) in m are undefined'
+  asserted_by:
+  - 26.6--pkg_export_assertion_items_unreferenced_err
+  hlc_reports: '[ERR:CP3042]/[ERR:CP3041]/[ERR:CP3044]/[ERR:CP3043]: the property, sequence, let and checker that
+    p2 never referenced are not defined in m (26.6--pkg_export_assertion_items_unreferenced_err, run 1118; BUG-19
+    fixed)'
+  status: Supported
+- clause: '26.7'
+  requirement: '"SystemVerilog provides a built-in package that can contain system types (e.g., classes), variables,
+    tasks, and functions": package std holds semaphore, mailbox, process and weak_reference'
+  asserted_by:
+  - 26.7--pkg_std_class_types
+  asserted_note: 26.7--pkg_std_class_types, 26.7--pkg_std_in_class, 26.7--pkg_std_in_package, 26.7--pkg_std_process_self, 26.7--pkg_std_weak_reference
+  hlc_reports: No message; each type and process::self() binds to a class of package std
+  status: Supported
+- clause: '26.7'
+  requirement: '"Users cannot insert additional declarations into the built-in package"'
+  asserted_by:
+  - 26.7--pkg_std_add_decl_err
+  hlc_reports: '[ERR:CP3083] Package "std" is defined more than once, 24:1: previous definition. and [ERR:CP3081] "std" is defined more than once, 24:1: previous usage. for package std; int extra; endpackage (OBS-7)'
+  status: Supported
+  findings:
+  - OBS-7
+- clause: '26.7'
+  requirement: 'The built-in package "is implicitly wildcard imported into the compilation-unit scope of every compilation
+    unit": its declarations are directly available "unless they are redefined by user code"'
+  asserted_by:
+  - 26.7--pkg_std_class_types
+  asserted_note: 26.7--pkg_std_class_types, 26.7--pkg_std_in_class, 26.7--pkg_std_user_class_shadows, 26.7--pkg_std_user_class_shadows_cu, 26.7--pkg_std_in_package
+  hlc_reports: No message; a bare semaphore binds to the built-in class, and to the user's own class when the module
+    or the compilation unit declares one
+  status: Supported
+- clause: '26.7'
+  requirement: 'Syntax 26-5: std:: before a data type or a function call accesses the built-in package unambiguously:
+    std::semaphore, std::randomize(x), import std::semaphore;'
+  asserted_by:
+  - 26.7--pkg_std_qualified_types
+  asserted_note: 26.7--pkg_std_qualified_types, 26.7--pkg_std_randomize_call, 26.7--pkg_std_explicit_import, 26.7--pkg_std_undefined_member_err, 26.7--pkg_std_user_class_shadows
+  hlc_reports: 'No message for the legal forms; [ERR:CP3032] 25:3: Type "std::no_such_t" is not defined. for
+    a name that std does not declare'
+  status: Supported
+- clause: '26.7'
+  requirement: '"The contents of the standard built-in package are defined in Annex G"'
+  asserted_by: []
+  hlc_reports: Pointer to another clause
+  status: Not applicable
+- clause: '24.6'
+  requirement: The items of an anonymous program are accessible from programs and "cannot be referenced outside
+    any program block"
+  asserted_by: []
+  asserted_note: 26.2--pkg_anonymous_program, 26.2--pkg_anonymous_program_from_module_err
+  hlc_reports: '[ERR:CP3067] 33:11: "f" is declared in an anonymous program and can be used only in a program.
+    for the call from a module; no message for the call from a program'
+  status: Supported
+  outside_clause: true
+- clause: 6.20.1
+  requirement: '"in a package the parameter keyword shall be a synonym for the localparam keyword"'
+  asserted_by:
+  - 26.2--pkg_items
+  asserted_note: 26.2--pkg_items (ParametersAreLocal)
+  hlc_reports: No message; P and L are both local parameters
+  status: Supported
+  outside_clause: true
+- clause: '6.21'
+  requirement: The lifetime of a package applies to the functions in it that have no lifetime of their own; the
+    default is static
+  asserted_by:
+  - 26.2--pkg_automatic
+  hlc_reports: No message; the function and its local in package automatic p are automatic, the function of package
+    q is static
+  status: Supported
+  outside_clause: true
+- clause: 6.19.4
+  requirement: '"A cast shall be required for an expression that is assigned to an enum variable where the type
+    of the expression is not equivalent to the enumeration type of the variable"'
+  asserted_by:
+  - 26.3--pkg_enum_type_import_err
+  hlc_reports: '[ERR:CP3270] ... cannot be assigned to ..., their types are not compatible, for myteeth = FALSE;
+    and v = a; (all 8 cases pass in run 1118; BUG-20 fixed)'
+  status: Supported
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: A package item that refers to a compilation-unit item is accepted
+  clause: '26.2'
+  repro: 'r01: int x = g; (line 4) and return g; (line 7), where g is a compilation-unit variable (line 1). Control:
+    int y = ok; (line 5)'
+  expected: '"A package shall not refer to items defined in the compilation-unit scope."'
+  actual: No message for lines 4 and 7 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 26.2--pkg_cu_ref_err (TEST-1)'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): ReportsErrorOnReferenceToCompilationUnitItem passes; [ERR:CP3126] is
+    reported'
+- id: BUG-2
+  title: A package function with a hierarchical reference out of the package is accepted
+  clause: '26.2'
+  repro: 'r02: return top.s; (line 10). Control: return own; (line 7)'
+  expected: '"Items within packages shall not have hierarchical references to identifiers except those created within
+    the package or made visible by import of another package."'
+  actual: No message for line 10
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 26.2--pkg_hier_ref_err (TEST-1)'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): ReportsErrorOnLine30 passes; [ERR:CP3061] is reported'
+- id: BUG-3
+  title: A net declaration assignment in a package is accepted
+  clause: '26.2'
+  repro: 'r03: wire w = 1''b1; (line 3) and wire [3:0] u = 4''hf; (line 4). Control: wire v; (line 2)'
+  expected: '"Packages may contain processes inside checkers only. Therefore, net declarations with implicit continuous
+    assignments are not allowed."'
+  actual: No message for lines 3 and 4
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 26.2--pkg_net_cont_assign_err (TEST-1)'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): ReportsErrorOnNetDeclAssignment passes; [ERR:CP3127] is reported'
+- id: BUG-4
+  title: A property or sequence declared in a package cannot be referenced by p::name
+  clause: '26.2'
+  repro: 'r04: pr1(b) and s1(b) after import p::*; (lines 20, 21). r05: p::pr1(b) and p::s1(b) (lines 11, 12). Control
+    in r04: pr_l(b) and s_l(b) declared in the module (lines 18, 19)'
+  expected: '"Types, nets, variables, tasks, functions, sequences, properties, and checkers may be declared within
+    a package. Such declarations may be referenced within modules, interfaces, programs, checkers, and other packages
+    by either import or fully resolved name."'
+  actual: 'r05: [WRN:DV4830] 11:38: Cannot resolve "pr1"., [ERR:CP3042] 11:35: Property "p::pr1(b)" is not defined.,
+    [ERR:DV4831] 11:38: Design model reference "id:73, type:SubroutineCall, name:pr1, relation:vpiPathElem" is not
+    bound., then the same three for s1 at line 12. r04 (through import p::*) compiles with no message'
+  component: Binding
+  covered_by: 'No: 26.6--pkg_export_assertion_items would show it but does not build (OBS-3)'
+- id: BUG-5
+  title: A checker declared in a package cannot be instantiated by p::name
+  clause: '26.2'
+  repro: 'r06: ck c1(b); after import p::*; (line 8). r07: p::ck c1(b); (line 7)'
+  expected: '"Types, nets, variables, tasks, functions, sequences, properties, and checkers may be declared within
+    a package. Such declarations may be referenced within modules, interfaces, programs, checkers, and other packages
+    by either import or fully resolved name." Annex A: checker_instantiation ::= ps_checker_identifier name_of_instance
+    ( [ list_of_checker_port_connections ] ) ; with ps_checker_identifier ::= [ package_scope ] checker_identifier'
+  actual: 'r07: [SNT:PA1510] 7:2: Syntax error: no viable alternative at input ''p''., [ERR:CP3032] 7:6: Type "ck"
+    is not defined. and [ERR:DV4840] Design model object has an invalid name: "id:56, type:RefObj, name:, relation:vpiLowConn".
+    r06 (through import p::*) compiles with no message'
+  component: Parser (qualified form); binding (imported form)
+  covered_by: 'No: 26.6--pkg_export_assertion_items would show it but does not build (OBS-3)'
+- id: BUG-6
+  title: An explicit import of an identifier declared in the same scope is accepted
+  clause: '26.3'
+  repro: 'r08: int c; import q::c; (lines 5, 6), import q::c; int c; (lines 9, 10) and module m3 import q::c; (input
+    int a); with int c; (lines 12, 13). Control: import q::*; int c; (line 17)'
+  expected: '"An explicit import shall be illegal if the imported identifier is declared in the same scope or explicitly
+    imported from another package."'
+  actual: No message for any of the three modules (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, failing: 26.3--pkg_import_local_conflict_err, 26.4--pkg_header_import_conflict_err, 26.5--pkg_explicit_local_decl_err'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): the three programs pass; [ERR:CP3121] is reported'
+- id: BUG-7
+  title: An explicit import of the same identifier from two packages is accepted
+  clause: '26.3'
+  repro: 'r09: import p::c; and import q::c; (lines 8, 9). Control: import p::c; twice (lines 12, 13)'
+  expected: '"An explicit import shall be illegal if the imported identifier is declared in the same scope or explicitly
+    imported from another package." and "Importing an identifier from the same package multiple times is allowed."'
+  actual: No message for line 9
+  component: Semantic checks
+  covered_by: 'Yes, failing: 26.3--pkg_import_two_pkgs_err, 26.5--pkg_explicit_two_explicit_err'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): both programs pass; [ERR:CP3122] is reported'
+- id: BUG-8
+  title: A declaration after a reference that made a wildcard-imported name visible is accepted
+  clause: '26.3'
+  repro: 'r10: int x; (line 10) after initial x = 1; (line 8) and int y; (line 12) after int z = y; (line 11). Fixture
+    of 26.3--pkg_wildcard_example1_err'
+  expected: '"If a wildcard imported symbol is made locally visible in a scope, any later locally visible declaration
+    of the same name in that scope shall be illegal." Example 1: "Line 5 is illegal since it is a local declaration
+    in scope top, which conflicts with the name x imported from p, which had already become a locally visible declaration."'
+  actual: No message for lines 10 and 12
+  component: Semantic checks
+  covered_by: 'No: 26.3--pkg_wildcard_example1_err does not build (OBS-3)'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.3--pkg_wildcard_example1_err passes; [ERR:CP3123] is reported for
+    int x; (the int y; of r10 was not checked again)'
+- id: BUG-9
+  title: A reference to a name that two wildcard imports provide is accepted
+  clause: '26.3'
+  repro: 'r11: int b = c; (line 11) after import p::*; and import q::*;. Control: int a = p::c; (line 10)'
+  expected: '"It shall be illegal if the wildcard import of more than one package within the same scope defines
+    the same potentially locally visible identifier and a search for a reference matches that identifier."'
+  actual: No message for line 11
+  component: Semantic checks
+  covered_by: 'Yes, failing: 26.5--pkg_wildcard_two_wildcards_err'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.5--pkg_wildcard_two_wildcards_err passes; [ERR:CP3064] is reported'
+- id: BUG-10
+  title: A package imported before the package is compiled is accepted
+  clause: '26.3'
+  repro: 'r12: module m; import p::*; ... in lines 1-4, package p; in line 5'
+  expected: '"The compilation of a package shall precede the compilation of scopes in which the package is imported."
+    (interpretation) the package must come first in the source'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-11
+  title: A reference binds to a local declaration that follows it in the same scope
+  clause: '26.3'
+  repro: 'r13: initial x = 1; (line 7) before int x; (line 8) in block b, with import p::*; in the module. Fixture
+    of 26.3--pkg_wildcard_example1'
+  expected: '"the locally visible identifiers defined at the point of the reference in the current scope shall be
+    searched". Example 1: "The reference in line 2 causes the potentially locally visible x from wildcard import
+    p::* ( p::x ) to become locally visible in scope top, and line 2 initializes p::x. Line 4 initializes top.b.x."'
+  actual: 'No message. The reference of line 7 is a RefObj with vpiActual: Variable name:x (dump lines 121-125),
+    the same text as the reference of line 9 (dump lines 142-146); in 26.3--pkg_wildcard_example1 the case XBeforeLocalDeclBindsToPackageX fails because the reference on line 31 is not bound to p::x, and the block holds the only other
+    variable named x'
+  component: Binding
+  covered_by: 'Yes, failing: 26.3--pkg_wildcard_example1 (XBeforeLocalDeclBindsToPackageX )'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.3--pkg_wildcard_example1 passes'
+- id: BUG-12
+  title: A reference binds through a wildcard import that follows it
+  clause: '26.3'
+  repro: 'r14: initial x = 1; (line 13) before import p2::*; (line 14) in top1; y = f(); (line 20) before import
+    p::*; (line 21) with the local f after (line 23) in top2. Fixtures of 26.3--pkg_wildcard_example2 and 26.3--pkg_wildcard_example3'
+  expected: 'Example 2: "Line 2 causes the import of p::x in scope top because the wildcard import p::* is in the
+    outer scope top and precedes the occurrence of x." Example 3: "f() on line 2 binds to top.f and not to p::f
+    since the import is after the function call reference." Example 4: "only the wildcard import p::* that is lexically
+    preceding the occurrence of f() is considered."'
+  actual: 'No message. The references bind (dump lines 181-185 for x, 293-296 for f() in r14), but not to the object
+    the standard names: XBindsToPNotP2 and CallBindsToTopF fail, and the only other x in the fixture is p2::x and
+    the only other f is p::f'
+  component: Binding
+  covered_by: 'Yes, failing: 26.3--pkg_wildcard_example2, 26.3--pkg_wildcard_example3'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.3--pkg_wildcard_example2 and 26.3--pkg_wildcard_example3 pass'
+- id: BUG-13
+  title: A package type used in a port declaration before a body import is accepted
+  clause: '26.4'
+  repro: 'r15: module m1 (input byte_t d); with import p::*; in the body (line 4). Control: module m2 import p::*;
+    (input byte_t d); (line 7)'
+  expected: '26.4: "Package items that are imported as part of a module, interface, or program header are visible
+    throughout the module" and 26.3: a wildcard-imported identifier is potentially locally visible "if there is
+    a wildcard import of a package before that point within the current scope", and "it shall be illegal if no identifier
+    can be found that matches the reference". (interpretation) the port declaration comes before the body import,
+    so byte_t is not found'
+  actual: No message for line 4 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, failing: 26.4--pkg_body_import_after_ports_err'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.4--pkg_body_import_after_ports_err passes; [ERR:CP3032] is reported'
+- id: BUG-14
+  title: An explicit import after a reference that imported the same name from another package is accepted
+  clause: '26.5'
+  repro: 'r16: wire a = c; (line 9) imports q::c, then import p::c; (line 10). Control: import p::c; with no earlier
+    reference (line 14)'
+  expected: '"However, an error results if the same identifier is later declared or explicitly imported in the same
+    scope." The example: wire a = c; // This statement forces the import of q::c; import p::c; // The conflict with
+    q::c and p::c creates an error.'
+  actual: No message for line 10
+  component: Semantic checks
+  covered_by: 'Yes, failing: 26.5--pkg_explicit_after_wildcard_ref_err'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.5--pkg_explicit_after_wildcard_ref_err passes; [ERR:CP3122] is reported'
+- id: BUG-15
+  title: An export of a name the package does not declare is accepted
+  clause: '26.6'
+  repro: 'r17: export p1::z; (line 7), where p1 declares no z. Control: export p1::x; (line 6)'
+  expected: '"It shall be an error if the given declaration is not a candidate for import or if the declaration
+    is not actually imported in the package."'
+  actual: No message for line 7
+  component: Semantic checks
+  covered_by: 'Yes, failing: 26.6--pkg_export_not_candidate_err'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.6--pkg_export_not_candidate_err passes; [ERR:CP3120] is reported'
+- id: BUG-16
+  title: An export from a package the name was not imported from is accepted
+  clause: '26.6'
+  repro: 'r18: export p7::x; (line 10), where x was imported from p1 only. Control: export p1::x; (line 9)'
+  expected: '"The declaration being exported shall be imported from the same package_name used in the export."'
+  actual: No message for line 10
+  component: Semantic checks
+  covered_by: 'Yes, failing: 26.6--pkg_export_other_package_err'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.6--pkg_export_other_package_err passes; [ERR:CP3122] is reported'
+- id: BUG-17
+  title: A declaration after an export of the same name is accepted
+  clause: '26.6'
+  repro: 'r19: int x; (line 7) after export p1::x; (line 6). Control: int y; (line 11) in a package with no export'
+  expected: '"If the declaration is an unreferenced candidate for import, the export shall be considered to be a
+    reference and shall import the declaration into the package following the same rules as for a direct import
+    of the name." The package p6 example: "Error. export p1::x is considered to be a reference to "x" so a subsequent
+    declaration of x is illegal."'
+  actual: No message for line 7
+  component: Semantic checks
+  covered_by: 'Yes, failing: 26.6--pkg_export_decl_after_err'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.6--pkg_export_decl_after_err passes; [ERR:CP3121] is reported'
+- id: BUG-18
+  title: A wildcard export makes available a name that was never imported
+  clause: '26.6'
+  repro: 'r20: int b = y; (line 16) after export p1::*; in p3, which references only x; int c = x; (line 20) after
+    export *::*; in p8, which imports nothing. Control: int a = x; (line 15)'
+  expected: '"Symbols that are candidates for import but not actually imported are not made available." The p3 example:
+    "Since p1::y is not imported, it is not made available by the export."'
+  actual: No message for lines 16 and 20
+  component: Binding
+  covered_by: 'Yes, failing: 26.6--pkg_export_wildcard_unreferenced_err, 26.6--pkg_export_all_unreferenced_err'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): both programs pass; [ERR:CP3030] is reported'
+- id: BUG-19
+  title: A property, sequence, let declaration or checker that a package never referenced is not reported as undefined
+    in an importer
+  clause: '26.6'
+  repro: 'r21: pr(a) (line 16), sq(a) (line 17), le(1) (line 18) and an instance of ck in m, after import p2::*;
+    where p2 has only import p1::*; export p1::*;'
+  expected: '"Symbols that are candidates for import but not actually imported are not made available.", applied
+    to the assertion items that 26.2 allows in a package (interpretation)'
+  actual: '[WRN:DV4830] 16:35: Cannot resolve "pr". and [WRN:DV4830] 17:35: Cannot resolve "sq".; no message for
+    le(1); no error for any of them'
+  component: Binding; semantic checks
+  covered_by: 'No: 26.6--pkg_export_assertion_items_unreferenced_err does not build (OBS-3)'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.6--pkg_export_assertion_items_unreferenced_err passes'
+- id: BUG-20
+  title: An enum variable or literal of another enum type is assigned without a cast
+  clause: 6.19.4
+  repro: 'r22: v = a; (line 9) and v = A; (line 10). Control: v = e2_t''(A); (line 8). Fixture of 26.3--pkg_enum_type_import_err (lines 40, 52, 53)'
+  expected: '"A cast shall be required for an expression that is assigned to an enum variable where the type of
+    the expression is not equivalent to the enumeration type of the variable."'
+  actual: No message for lines 9 and 10; in the fixture myteeth = FALSE; (line 40, FALSE of another enum) and v
+    = a; (line 52) give nothing
+  component: Semantic checks
+  covered_by: 'Yes, failing: 26.3--pkg_enum_type_import_err (ReportsErrorOnLine40, CompilerReportsAnError, OtherEnumVariableAndLiteralNeedACast)'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 26.3--pkg_enum_type_import_err passes; [ERR:CP3270] is reported'
+- id: TEST-1
+  program_case: 26.2--pkg_cu_ref_err (both cases), 26.2--pkg_hier_ref_err (both cases), 26.2--pkg_net_cont_assign_err
+    (both cases); in the source of 26.6--pkg_export_assertion_items_unreferenced_err the cases ReportsPropertyUndefined,
+    ReportsSequenceUndefined, ReportsLetUndefined and ReportsCheckerUndefined (the program does not build)
+  program:
+  - 26.2--pkg_cu_ref_err
+  - 26.2--pkg_hier_ref_err
+  - 26.2--pkg_net_cont_assign_err
+  - 26.6--pkg_export_assertion_items_unreferenced_err
+  defect: 'Each calls GTEST_SKIP() unconditionally with a note that HLC accepts the code and the fix is pending.
+    The expectations are right, but a known bug shows as SKIPPED, and the program that should fail does not: 6 cases
+    in 3 programs are skipped in the run. Only a BUG may make a test red, and these cases would be red'
+  fix: Remove the unconditional GTEST_SKIP() so each case fails until HLC rejects the code (BUG-1, BUG-2, BUG-3,
+    BUG-19), or keep the skip and say in the test name that it records a known gap; a skip must not stay after the
+    fix
+  fixed: 'Run 1118: the skips are gone and the cases pass (BUG-1, BUG-2, BUG-3 and BUG-19 are fixed)'
+- id: OBS-1
+  program: 26.2--pkg_anonymous_program, 26.4--pkg_header_import_program
+  observation: 'HLC prints [WRN:CP3242] 31:9: Program "tb" is used, programs are discouraged in favor of UVM.
+    (and the same for prg at 27:9) for every program block. The cases ProgramUsageWarning assert it. It is an HLC
+    policy warning, not an IEEE 1800-2023 rule, and every fixture that declares a program prints it'
+- id: OBS-2
+  program: 26.2--pkg_initial_err
+  observation: 'PA1510 syntax errors count columns from 0: initial starts in column 3 of line 26 and the message
+    says 26:2 . All other HLC messages count from 1'
+- id: OBS-3
+  program: 26.3--pkg_enum_literal_import, 26.3--pkg_explicit_import, 26.3--pkg_wildcard_example1_err, 26.3--pkg_wildcard_example4,
+    26.5--pkg_explicit_after_wildcard, 26.5--pkg_wildcard_explicit_import, 26.6--pkg_export_assertion_items, 26.6--pkg_export_assertion_items_unreferenced_err,
+    26.6--pkg_export_chain, 26.6--pkg_export_unreferenced_rebind
+  observation: 'The 10 programs do not build against HLC 1.84: 9 call the accessor getImportedItems of the package-import
+    object, one also calls isAncestor , and 26.3--pkg_wildcard_example1_err uses an event type for a declaration
+    after an import. The suite is ahead of the installed HLC (section 3); their rules are Not tested in section
+    1, with repros where a bug is expected'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): all ten programs build and pass'
+- id: OBS-4
+  program: 26.3--pkg_explicit_import_only_named_err, 26.5--pkg_qualified_no_decl_err, 26.6--pkg_no_export_not_visible_err
+  observation: 'An unresolved name gives [WRN:DV4830] 32:11: Cannot resolve "y". and then [ERR:CP3030] 32:11: "y" is not declared. ; the warning is a follow-on of the error. DV4830 also appears alone on legal lines (BUG-4, BUG-19),
+    so it does not prove that a rule was checked'
+- id: OBS-5
+  program: 26.4--pkg_header_import_no_ports_err
+  observation: 'The missing port list is reported as [SNT:PA1510] 29: Syntax error: no viable alternative at input
+    ''module m import p::*;\nendmodule'', at line 29 (the endmodule line) with no column, and a second message extraneous
+    input ''endmodule'' expecting <EOF>, follows; the declaration is on line 28. The case accepts line 28 or 29.
+    An interface (r25) and a program (r26) with a header import and no ports give the same two syntax errors'
+- id: OBS-6
+  program: 26.6--pkg_export_in_module_err
+  observation: 'The illegal export p1::*; in a module is read as a DPI export, so the messages are [SNT:PA1510]
+    30:9: Syntax error: missing QUOTED_STRING at ''p1'', and [SNT:PA1510] 30:11: Syntax error: mismatched input
+    ''::'' expecting ''='', ; neither names the package export. The error itself is right'
+- id: OBS-7
+  program: 26.7--pkg_std_add_decl_err
+  observation: 'Declaring package std; is reported as [ERR:CP3083] Package "std" is defined more than once, 24:1: previous
+    definition. and [ERR:CP3081] "std" is defined more than once, 24:1: previous usage. , not as an insertion
+    into the built-in package. 26.7 only requires that users cannot add declarations; the error satisfies it'

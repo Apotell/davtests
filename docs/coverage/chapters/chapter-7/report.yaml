@@ -1,0 +1,832 @@
+# Chapter 7 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 7
+title: Aggregate data types
+lrm_pages: 148-181
+suite_commit: '7af5ded75f'
+reported: '2026-12-15'
+reported_hlc: '1.84'
+subclauses:
+- clause: '7.1'
+  title: General
+  status: Not applicable
+- clause: '7.2'
+  title: Structures
+  status: Supported
+- clause: 7.2.1
+  title: Packed structures
+  status: Supported
+- clause: 7.2.2
+  title: Assigning to structures
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: '7.3'
+  title: Unions
+  status: Supported
+- clause: 7.3.1
+  title: Packed unions
+  status: Supported
+- clause: 7.3.2
+  title: Tagged unions
+  status: Supported
+- clause: '7.4'
+  title: Packed and unpacked arrays
+  status: Not applicable
+- clause: 7.4.1
+  title: Packed arrays
+  status: Supported
+- clause: 7.4.2
+  title: Unpacked arrays
+  status: Supported
+- clause: 7.4.3
+  title: Memories
+  status: Supported
+- clause: 7.4.4
+  title: Multidimensional arrays
+  status: Supported
+- clause: 7.4.5
+  title: Indexing and slicing of arrays
+  status: Supported
+- clause: 7.4.6
+  title: Operations on arrays
+  status: Supported
+  bugs:
+  - BUG-6
+- clause: '7.5'
+  title: Dynamic arrays
+  status: Supported
+- clause: 7.5.1
+  title: New[ ]
+  status: Supported
+- clause: 7.5.2
+  title: Size()
+  status: Supported
+- clause: 7.5.3
+  title: Delete()
+  status: Supported
+- clause: '7.6'
+  title: Array assignments
+  status: Partially supported
+  bugs:
+  - BUG-2
+- clause: '7.7'
+  title: Arrays as arguments to subroutines
+  status: Supported
+- clause: '7.8'
+  title: Associative arrays
+  status: Supported
+- clause: 7.8.1
+  title: Wildcard index type
+  status: Supported
+- clause: 7.8.2
+  title: String index
+  status: Supported
+- clause: 7.8.3
+  title: Class index
+  status: Supported
+- clause: 7.8.4
+  title: Integral index
+  status: Supported
+- clause: 7.8.5
+  title: Other user-defined types
+  status: Supported
+- clause: 7.8.6
+  title: Accessing invalid indices
+  status: Not tested
+- clause: 7.8.7
+  title: Allocating associative array elements
+  status: Not tested
+- clause: '7.9'
+  title: Associative array methods
+  status: Not applicable
+- clause: 7.9.1
+  title: Num() and size()
+  status: Supported
+- clause: 7.9.2
+  title: Delete()
+  status: Supported
+- clause: 7.9.3
+  title: Exists()
+  status: Supported
+- clause: 7.9.4
+  title: First()
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 7.9.5
+  title: Last()
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 7.9.6
+  title: Next()
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 7.9.7
+  title: Prev()
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 7.9.8
+  title: Arguments to traversal methods
+  status: Supported
+- clause: 7.9.9
+  title: Associative array assignment Associative array arguments
+  status: Partially supported
+  bugs:
+  - BUG-4
+- clause: 7.9.11
+  title: Associative array literals
+  status: Supported
+- clause: '7.10'
+  title: Queues
+  status: Supported
+- clause: 7.10.1
+  title: Queue operators
+  status: Supported
+- clause: 7.10.2
+  title: Queue methods
+  status: Not applicable
+- clause: 7.10.2.1
+  title: Size()
+  status: Supported
+- clause: 7.10.2.2
+  title: Insert()
+  status: Supported
+- clause: 7.10.2.3
+  title: Delete()
+  status: Supported
+- clause: 7.10.2.4
+  title: Pop_front()
+  status: Supported
+- clause: 7.10.2.5
+  title: Pop_back()
+  status: Supported
+- clause: 7.10.2.6
+  title: Push_front()
+  status: Supported
+- clause: 7.10.2.7
+  title: Push_back()
+  status: Supported
+- clause: 7.10.3
+  title: Persistence of references to elements of a queue
+  status: Not tested
+- clause: 7.10.4
+  title: Updating a queue using assignment and unpacked array concatenation
+  status: Supported
+- clause: 7.10.5
+  title: Bounded queues
+  status: Supported
+- clause: '7.11'
+  title: Array querying functions
+  status: Supported
+- clause: '7.12'
+  title: Array manipulation methods
+  status: Supported
+- clause: 7.12.1
+  title: Array locator methods
+  status: Supported
+- clause: 7.12.2
+  title: Array ordering methods
+  status: Supported
+- clause: 7.12.3
+  title: Array reduction methods
+  status: Supported
+- clause: 7.12.4
+  title: Iterator index querying
+  status: Not supported
+  bugs:
+  - BUG-5
+- clause: 7.12.5
+  title: Array mapping method
+  status: Supported
+requirements:
+- clause: '7.1'
+  requirement: General
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '7.2'
+  requirement: Unpacked structure; members referenced by name
+  asserted_by:
+  - 7.2_structures_unpacked_basic
+  hlc_reports: Unpacked struct typespec with members lo, hi; p1.lo binds to member lo; 0 errors
+  status: Supported
+- clause: '7.2'
+  requirement: '"It shall be legal to declare a void struct_union_member only within tagged unions."'
+  asserted_by:
+  - illegal_struct_union_member
+  hlc_reports: '[ERR:CP3271] 23:25 (struct), 24:24 (untagged union); the tagged union on line 25 is accepted'
+  status: Supported
+- clause: '7.2'
+  requirement: '"It shall be legal to declare a random_qualifier only within unpacked structures."'
+  asserted_by:
+  - packed_struct_rand_member
+  hlc_reports: '[ERR:CP3272] 20:36: Members of "a" cannot be rand or randc.'
+  status: Supported
+- clause: '7.2'
+  requirement: '"When a packed dimension is used with the struct keyword, the packed keyword shall also be used."'
+  asserted_by: []
+  hlc_reports: 'Repro r05: [ERR:CP3275] 3:3: The element type of "bad" is not allowed in a packed array.'
+  status: Not tested
+- clause: 7.2.1
+  requirement: A packed structure is one vector; signed or unsigned, unsigned by default
+  asserted_by:
+  - 7.2.1_structures_packed_basic
+  - 7.2.1_structures_packed_signed
+  - 7.2.1_structures_packed_unsigned
+  hlc_reports: 'Packed struct typespec and members; the dump holds vpiSigned: true for struct packed signed, but
+    no test checks it (TEST-3)'
+  status: Supported
+  findings:
+  - TEST-3
+- clause: 7.2.1
+  requirement: '"The signing of unpacked structures is not allowed."'
+  asserted_by: []
+  hlc_reports: 'Repro r04: [SNT:PA1510] 3:17: Syntax error: no viable alternative at input ''struct signed'''
+  status: Not tested
+- clause: 7.2.1
+  requirement: '"Only packed data types and the integer data types ... shall be legal in packed structures."'
+  asserted_by:
+  - illegal_struct_union_member
+  hlc_reports: '[ERR:CP3271] for real (26:32), an unpacked struct (27:32), a real typedef (28:34); legal ok4_t,
+    ok5_t accepted'
+  status: Supported
+- clause: 7.2.2
+  requirement: Members of an unpacked structure may have default values
+  asserted_by:
+  - 7.2.2_structures_unpacked_default-value
+  hlc_reports: Default lo = c kept on the member, bound to parameter c; 0 errors
+  status: Supported
+- clause: 7.2.2
+  requirement: Members of packed structures shall not be assigned default values
+  asserted_by:
+  - 7.2.2_structures_packed_default-value
+  hlc_reports: '[ERR:CP3274] 26:17: A member of a packed structure cannot have a default value.'
+  status: Supported
+- clause: 7.2.2
+  requirement: '"Members of unpacked structures containing a union ... shall not be assigned individual default
+    member values."'
+  asserted_by: []
+  hlc_reports: 'Repro r12: 0 errors, 0 warnings (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: 7.2.2
+  requirement: The default shall be a constant expression; it is ignored when the variable has an initial value
+    or is a net
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '7.3'
+  requirement: 'Union: one storage, named members'
+  asserted_by:
+  - 7.3_unions_basic
+  - 7.3_unions_unpacked_basic
+  hlc_reports: Unpacked, untagged union typespec with members v1, v2; 0 errors
+  status: Supported
+- clause: '7.3'
+  requirement: '"Dynamic types and chandle types can only be used in tagged unions."'
+  asserted_by:
+  - illegal_struct_union_member
+  hlc_reports: '[ERR:CP3271] for a queue (31:23), chandle (32:27), string (33:26); tagged ok2_t accepted'
+  status: Supported
+- clause: '7.3'
+  requirement: An unpacked union variable starts with the default of its first member
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 7.3.1
+  requirement: '"Packed unions shall only contain members that are of integral data types"'
+  asserted_by:
+  - illegal_struct_union_member
+  hlc_reports: '[ERR:CP3271] 29:36: A member of "r" has a type that is not allowed. (shortreal)'
+  status: Supported
+- clause: 7.3.1
+  requirement: Members of a hard packed union "shall all be the same size"
+  asserted_by: []
+  asserted_note: none (7.3.1_unions_packed_basic has equal sizes only)
+  hlc_reports: 'Repro r06: [ERR:CP3273] 3:3: The members of packed union "." must have the same size (OBS-1)'
+  status: Not tested
+  findings:
+  - OBS-1
+- clause: 7.3.2
+  requirement: Tagged union, tagged expressions, void members
+  asserted_by:
+  - 7.3.2_unions_tagged_basic
+  - 7.3.2_unions_tagged_packed
+  hlc_reports: Tagged flag, void member typespec; tagged valid (10) kept as a tagged expression with its member
+    name
+  status: Supported
+- clause: 7.3.2
+  requirement: Members of a packed tagged union shall have packed types
+  asserted_by:
+  - illegal_struct_union_member
+  hlc_reports: '[ERR:CP3271] 30:38: A member of "r" has a type that is not allowed.'
+  status: Supported
+- clause: 7.4.1
+  requirement: Packed arrays of bit, logic, reg; each dimension a [c:c] range
+  asserted_by:
+  - 7.4.1_arrays_packed_basic
+  - 7.4.5_array_multidimensional_basic
+  hlc_reports: Ranges kept as written; reg uses the logic typespec (section 6)
+  status: Supported
+- clause: 7.4.1
+  requirement: '"Integer types with predefined widths shall not have packed array dimensions declared."'
+  asserted_by: []
+  hlc_reports: 'Repro r07: [SNT:PA1510] 3:6: Syntax error: missing {...} at ''['' (expected-token list shortened)'
+  status: Not tested
+- clause: 7.4.2
+  requirement: Unpacked arrays of any type; [size] means [0:size-1]
+  asserted_by:
+  - 7.4.2_arrays_unpacked_basic
+  - 7.4.5_array_multidimensional_subarrays
+  hlc_reports: Static array typespec with its range; [2] kept as a size (section 6)
+  status: Supported
+- clause: 7.4.3
+  requirement: 'Memories: unpacked arrays of packed elements, element read and write'
+  asserted_by:
+  - 7.4.4_memories_basic
+  - 7.4.4_memories_read-write
+  hlc_reports: logic [7:0] mem [0:255] modeled; mem[5] is a bit-select bound to mem
+  status: Supported
+- clause: 7.4.4
+  requirement: Several packed and unpacked dimensions in one declaration; a comma list shares type and packed dimensions
+  asserted_by:
+  - 7.4.5_array_multidimensional_basic
+  - 7.4.5_array_multidimensional_multi
+  - 7.4.5_array_multidimensional_copy
+  - 7.4.5_array_multidimensional_subarrays
+  hlc_reports: Dimension order kept; arr_a and arr_b share one element typespec; subarray copy B[1] [1] = A[0][2]
+    modeled
+  status: Supported
+- clause: 7.4.5
+  requirement: Index and slice names; slice size constant, position variable
+  asserted_by:
+  - 7.4.3_arrays_packed_slice
+  - 7.4.3_arrays_packed_variable-slice
+  - 7.4.3_arrays_unpacked_slice
+  - 7.4.3_arrays_unpacked_variable-slice
+  - 7.4.3_arrays_packed_onebit
+  hlc_reports: Part-select, indexed part-select ([4+:c]) and bit-select modeled; 0 errors
+  status: Supported
+- clause: 7.4.5
+  requirement: Reads with an invalid index return the Table 7-1 value; writes are ignored
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 7.4.6
+  requirement: Read and write of whole arrays, slices and elements; equality on arrays and slices; a packed array
+    as an integer
+  asserted_by:
+  - 7.4.3_arrays_*
+  hlc_reports: Assignments, selects, ==/!= and arr_a + 29 modeled; 0 errors
+  status: Supported
+- clause: '7.5'
+  requirement: Dynamic array declared with []
+  asserted_by:
+  - 7.5_array_dynamic_basic
+  hlc_reports: Dynamic array typespec, element bit [7:0]
+  status: Supported
+- clause: 7.5.1
+  requirement: new[n] and new[n](src) on a dynamic array
+  asserted_by:
+  - 7.5.1_array_dynamic_op-new
+  - illegal_new_target
+  hlc_reports: new [ 4 ] kept as an array expression of size 4; lines 26-27 accepted
+  status: Supported
+- clause: 7.5.1
+  requirement: 'new[] only sets the size of a dynamic array (interpretation: illegal on fixed arrays, queues, associative
+    arrays, scalars)'
+  asserted_by:
+  - illegal_new_target
+  hlc_reports: '[ERR:CP3406] for fixed (28:5), q (29:5), assoc (30:5), scalar (31:5)'
+  status: Supported
+- clause: 7.5.1
+  requirement: A negative size is an error; size 0 empties the array
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 7.5.2, 7.5.3
+  requirement: size() and delete()
+  asserted_by:
+  - 7.5.2_array_dynamic_op-size
+  - 7.5.3_array_dynamic_op-delete
+  hlc_reports: Calls bind to the built-in methods, also without parentheses
+  status: Supported
+- clause: '7.6'
+  requirement: Whole unpacked array assignment between equivalent element types
+  asserted_by:
+  - 7.6_arrays_unpacked_assignments
+  hlc_reports: B = A modeled with both sides bound
+  status: Supported
+- clause: '7.6'
+  requirement: 'A fixed-size target needs the same number of elements: A = C; // type check error: different sizes'
+  asserted_by: []
+  hlc_reports: 'Repro r08: A = C (10 and 8 elements) gives 0 errors (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: '7.6'
+  requirement: '"A packed array cannot be directly assigned to an unpacked array without an explicit cast."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '7.7'
+  requirement: Arrays as subroutine arguments
+  asserted_by:
+  - 7.7_arrays_unpacked_subroutines
+  hlc_reports: fun(b) binds to task fun with int a [2:0]
+  status: Supported
+- clause: '7.7'
+  requirement: An incompatible array argument is an error (the LRM's four examples)
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '7.8'
+  requirement: '"It shall be illegal for index_type to declare a type."'
+  asserted_by:
+  - illegal_assoc_index_type
+  hlc_reports: '[ERR:CP3278] 23:10 (struct), 32:11 (enum)'
+  status: Supported
+- clause: 7.8.1
+  requirement: Wildcard index [*]
+  asserted_by:
+  - 7.8.1_array_associative_wildcard
+  - 7.8.5_array_associative_other
+  hlc_reports: Associative array type with no index typespec (section 6)
+  status: Supported
+- clause: 7.8.1
+  requirement: A wildcard-indexed array "shall not be used in a foreach loop ... or with an array manipulation method
+    ... that returns an index value"
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 7.8.2-7.8.4
+  requirement: String, class and integral index types
+  asserted_by:
+  - 7.8.2_array_associative_assoc_string
+  - 7.8.3_array_associative_class
+  - 7.8.4_array_associative_integral
+  hlc_reports: Index typespec string, class C, integer
+  status: Supported
+- clause: 7.8.5
+  requirement: Real, shortreal, or a type containing one, "shall be an illegal index type"
+  asserted_by:
+  - illegal_assoc_index_type
+  hlc_reports: '[ERR:CP3278] 24:10 (real), 25:10 (shortreal), 26:10 (Rt)'
+  status: Supported
+- clause: 7.8.5
+  requirement: A user-defined index type
+  asserted_by:
+  - 7.8.5_array_associative_other
+  hlc_reports: Index typespec bound to typedef Unpkt
+  status: Supported
+- clause: 7.8.6, 7.8.7
+  requirement: Nonexistent reads warn and return a default; writes allocate
+  asserted_by: []
+  asserted_note: 'No dedicated check: 7.8.6_array_associative_nonexistent and 7.8.7_array_associative_alloc check
+    only the statements'' model'
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 7.9.1-7.9.3
+  requirement: num(), size(), delete(), exists()
+  asserted_by:
+  - 7.9.1_arrays_associative_methods_num
+  - 7.9.1_arrays_associative_methods_size
+  - 7.9.2_arrays_associative_methods_delete
+  - 7.9.3_arrays_associative_methods_exists
+  hlc_reports: Calls bind to the built-ins; map.delete without parentheses is a call
+  status: Supported
+- clause: 7.9.4-7.9.7
+  requirement: first(), last(), next(), prev()
+  asserted_by:
+  - 7.9.4_arrays_associative_methods_first
+  - 7.9.5_arrays_associative_methods_last
+  - 7.9.6_arrays_associative_methods_next
+  - 7.9.7_arrays_associative_methods_prev
+  hlc_reports: Calls bind with the string argument
+  status: Supported
+- clause: 7.9.4-7.9.7
+  requirement: On a wildcard index type, each traversal method "shall not be allowed"
+  asserted_by: []
+  hlc_reports: 'Repro r10: w.first(i) and w.next(i), repro r13: w.last(i) and w.prev(i); all give 0 errors (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 7.9.8
+  requirement: The traversal argument shall be assignment compatible with the index type
+  asserted_by:
+  - 7.9.8_arrays_associative_methods_traversal
+  asserted_note: 7.9.8_arrays_associative_methods_traversal (legal case only)
+  hlc_reports: map.first(ix) with a byte index binds
+  status: Supported
+- clause: 7.9.9
+  requirement: Associative arrays assign only to associative arrays with the same index type
+  asserted_by:
+  - 7.9.9_array_associative_assignment
+  asserted_note: 7.9.9_array_associative_assignment (legalcase only)
+  hlc_reports: 'w = words accepted; repro r09: f = a and a = d give 0 errors (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: 7.9.10
+  requirement: Associative array arguments only to associative formals with the same index type
+  asserted_by:
+  - 7.9.10_array_associative_arguments
+  asserted_note: 7.9.10_array_associative_arguments (legalcase only)
+  hlc_reports: fun(arraya) binds to the formal string arrayb[int]
+  status: Supported
+- clause: 7.9.11
+  requirement: Associative array literal with a default
+  asserted_by:
+  - 7.9.11_array_associative_literals
+  hlc_reports: '''{default: "hello"} kept as an assignment pattern tagged default'
+  status: Supported
+- clause: '7.10'
+  requirement: Queue [$] and bounded queue [$:N]
+  asserted_by:
+  - 7.10_queues_basic
+  - 7.10_queues_bounded
+  - 7.10_queues_max-size
+  hlc_reports: Queue array type; $ kept as an unbounded constant, bound 5 or 2 as the range's right side
+  status: Supported
+- clause: 7.10.1
+  requirement: Index and slice with arbitrary bounds, $
+  asserted_by:
+  - 7.10_queues_slice
+  - 7.10_queues_pop_back_assing
+  hlc_reports: q[2:4], q[-2:2], q[2:10], q[0:$-1] modeled
+  status: Supported
+- clause: 7.10.2
+  requirement: size, insert, delete, pop_front, pop_back, push_front, push_back
+  asserted_by:
+  - 7.10_queues_size
+  - 7.10_queues_insert
+  - 7.10_queues_delete
+  - 7.10_queues_pop_front
+  - 7.10_queues_push_back
+  asserted_note: 7.10_queues_push_back (7 programs)
+  hlc_reports: Calls bind, with and without parentheses
+  status: Supported
+- clause: 7.10.1-7.10.2, 7.10.5
+  requirement: Invalid indices, empty-queue pops and over-bound writes are ignored with a warning
+  asserted_by: []
+  asserted_note: 'No dedicated check: 7.10_queues_bounded and 7.10_queues_max-size check only the model'
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 7.10.3
+  requirement: When a queue reference becomes outdated
+  asserted_by: []
+  asserted_note: 'No dedicated check: 7.10_queues_persistence checks the ref argument model'
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 7.10.4
+  requirement: Updating a queue by assignment and concatenation
+  asserted_by:
+  - 7.10_queues_*_assign
+  hlc_reports: Concatenations and slices modeled; q = {} keeps its right-hand side
+  status: Supported
+- clause: '7.11'
+  requirement: Array query functions
+  asserted_by:
+  - 7.11_*
+  hlc_reports: $left(arr), $size(arr) and the other calls modeled with argument arr; values not checked
+  status: Supported
+- clause: '7.12'
+  requirement: '"Specifying an iterator_argument without also specifying a with clause shall be illegal."'
+  asserted_by:
+  - missing_with_clause
+  hlc_reports: '[ERR:CP3327] 23:10: "find" requires a with clause. and 26:9 for sum'
+  status: Supported
+- clause: 7.12.1
+  requirement: Locator methods; "the with clause is mandatory" for find*
+  asserted_by:
+  - 7.12_arrays_associative_locator-methods_*
+  - missing_with_clause
+  hlc_reports: find* calls keep their with clause; [ERR:CP3327] 24:10 for find_index without one
+  status: Supported
+- clause: 7.12.1
+  requirement: min, max, unique, unique_index may omit the with clause
+  asserted_by:
+  - 7.12_arrays_associative_locator-methods_max
+  - 7.12_arrays_associative_locator-methods_min
+  - 7.12_arrays_associative_locator-methods_unique
+  - 7.12_arrays_associative_locator-methods_unique-index
+  hlc_reports: Calls modeled without a with clause
+  status: Supported
+- clause: 7.12.1
+  requirement: Wildcard-indexed arrays not allowed with locator methods that return an index
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 7.12.2
+  requirement: sort, rsort, reverse, shuffle
+  asserted_by:
+  - 7.12.2_arrays_unpacked_sort
+  - 7.12.2_arrays_unpacked_rsort
+  - 7.12.2_arrays_unpacked_reverse
+  - 7.12.2_arrays_unpacked_shuffle
+  hlc_reports: Calls bind, also without parentheses
+  status: Supported
+- clause: 7.12.2
+  requirement: A with clause on reverse or shuffle "shall be a compiler error"
+  asserted_by: []
+  hlc_reports: 'Repro r11: [ERR:CP3326] 5:5: A with clause is not allowed on "reverse". and 6:5 for shuffle'
+  status: Not tested
+- clause: 7.12.3
+  requirement: sum, product, and, or, xor
+  asserted_by:
+  - 7.12.3_arrays_unpacked_*
+  hlc_reports: Calls bind
+  status: Supported
+- clause: 7.12.4
+  requirement: item.index returns the iterator's index
+  asserted_by:
+  - 7.12.4_arrays_unpacked_index
+  asserted_note: 7.12.4_arrays_unpacked_index (1 case skipped)
+  hlc_reports: '[WRN:DV4830] 22:35: Cannot resolve "index".; the dump holds a path reference whose index is unbound
+    (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 7.12.5
+  requirement: map() needs a with clause
+  asserted_by:
+  - missing_with_clause
+  hlc_reports: '[ERR:CP3327] 25:9: "map" requires a with clause.'
+  status: Supported
+- clause: 7.12.5
+  requirement: The result's element type and index range
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 11.5.1
+  requirement: '"the width_expr shall be a positive constant integer expression"'
+  asserted_by:
+  - 7.4.3_arrays_packed_variable-slice-zero
+  asserted_note: 7.4.3_arrays_packed_variable-slice-zero (1 case skipped)
+  hlc_reports: 'Width 0 through a parameter: no diagnostic; a literal 0: [ERR:CP3301] 8:5: Invalid range: "b[4+:0]".
+    (repro r01, BUG-6)'
+  status: Partially supported
+  findings:
+  - BUG-6
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: A default member value in an unpacked struct that contains a union is accepted
+  clause: 7.2.2
+  repro: 'r12: typedef struct { union { int x; int y; } u; int c = 2; } bad_t; (line 3). Control: typedef struct
+    { int a = 1; int b; } ok_t; (line 2, legal)'
+  expected: '"Members of unpacked structures containing a union as well as members of packed structures shall not
+    be assigned individual default member values."'
+  actual: '0 errors, 0 warnings. The packed half of the same sentence is enforced: [ERR:CP3274] 26:17: A member of a packed structure cannot have a default
+    value. (7.2.2_structures_packed_default-value)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-2
+  title: Assignment between fixed-size unpacked arrays with different element counts is accepted
+  clause: '7.6'
+  repro: 'r08: int A[10:1]; int C[8]; then A = C; (line 7). Control: A = B; with int B[10] (line 6, legal)'
+  expected: '"If the target is a fixed-size array or a slice, the source array shall have the same number of elements
+    as the target." LRM example: "A = C; // type check error: different sizes"'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-3
+  title: Traversal methods first(), last(), next() and prev() are accepted on a wildcard-indexed associative array
+  clause: 7.9.4-7.9.7
+  repro: 'r10: int w[*]; then void''(w.first(i )); (line 8) and void''(w.next(i) ); (line 9). r13: w.last(i) (line
+    8) and w.prev(i) (line 9), with control s.last(k) (line 7). r10 control: void''(s.first(k )); on int s[string]
+    (line 7, legal)'
+  expected: '7.9.4: "Associative arrays that specify a wildcard index type shall not be allowed." The same sentence
+    is in 7.9.5, 7.9.6 and 7.9.7'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-4
+  title: Assignments between an associative array and a fixed-size or dynamic array are accepted
+  clause: 7.9.9
+  repro: 'r09: f = a; (line 8: int f[4] from int a[int]) and a = d; (line 9: from int d[]). Control: b = a; between
+    two int [int] arrays (line 7, legal)'
+  expected: '"Other types of arrays cannot be assigned to an associative array, nor can associative arrays be assigned
+    to other types of arrays, whether fixed-size or dynamic."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-5
+  title: The iterator index querying method item.index does not bind
+  clause: 7.12.4
+  repro: 'r02: q = arr.find with (item == item.index); (line 6). Control: q = arr.find with (item == 1); (line 5,
+    binds)'
+  expected: '"The index method of an iterator returns the index value of the specified dimension." "By default,
+    the index_method_na me shall be index."'
+  actual: '[WRN:DV4830] 6:37: Cannot resolve "index". Dump (hlc.log lines 226-239): RefObj name:item.index with
+    path elements item (bound to the iterator variable) and index with no vpiActual, instead of a method call on
+    item'
+  component: Definition model (binding)
+  covered_by: 'Yes: 7.12.4_arrays_unpa cked_index, WithClauseSecondOperandIsIndexMethodOfItem (skipped)'
+- id: BUG-6
+  title: A zero-width indexed part-select is accepted when the width comes from a parameter
+  clause: 11.5.1 (asserted by a 7.4.6 test)
+  repro: 'r01: parameter integer c = 0; then b[4+:c] = a[1+:c]; (line 7). Control: b[4+:0] = a[1+:0]; (line 8, rejected)'
+  expected: '"the width_expr shall be a positive constant integer expression"'
+  actual: "Line 8 only: [ERR:CP3301] 8:5: Invalid range: \"b[4+:0]\". \u2022 [ERR:CP3301] 8:15: Invalid range: \"a[1+:0]\".\
+    \ Nothing for line 7. The fixture variable-slice-zero.sv also gives 0 errors"
+  component: Semantic checks
+  covered_by: 'Yes: 7.4.3_arrays_pack ed_variable-slice-zero, CompilerShouldRejectZeroWidthIndexedPartSelect (skipped)'
+- id: TEST-1
+  program_case: '26 programs: 7.2_structures_unpacked_basic, 7.2.1_structures_packed_signed, 7.2.1_structures_packed_unsigned,
+    both 7.2.2, 7.3_unions_unpacked_basic, 7.3.1_unions_packed_basic, both 7.3.2, 7.4.2_arrays_unpacked_basic and
+    16 7.10_queues_* programs; also 7.12_arrays_associative_locator-methods_find-first-index'
+  program:
+  - 7.2_structures_unpacked_basic
+  - 7.2.1_structures_packed_signed
+  - 7.2.1_structures_packed_unsigned
+  - 7.3_unions_unpacked_basic
+  - 7.3.1_unions_packed_basic
+  - 7.4.2_arrays_unpacked_basic
+  - and
+  - 7.12_arrays_associative_locator-methods_find-first-index
+  defect: Case names and messages call variables nets (ModuleHasOneNet, NetQExists, BitNetIsArrayOfBitTypespecRangeSevenToZero, "each net should get its own distinct ArrayTypespec instance") while the cases read getVariables().
+    VariableQiTypespecIsStaticArray checks for a queue
+  fix: Rename to Variable, as 7.2.1_structures_packed_basic and 7.3_unions_basic already do; rename to VariableQiTypespecIsQueueArray
+- id: TEST-2
+  program_case: packed_struct_rand_member
+  program:
+  - packed_struct_rand_member
+  defect: The header quotes "Members of a packed structure shall not have a rand or randc modifier.", which is not
+    in IEEE 1800-2023
+  fix: 'Quote 7.2, footnote 20: "It shall be legal to declare a random_qualifier only within unpacked structures."'
+- id: TEST-3
+  program_case: 7.2.1_structures_packed_signed, 7.2.1_structures_packed_unsigned
+  program:
+  - 7.2.1_structures_packed_signed
+  - 7.2.1_structures_packed_unsigned
+  defect: 'No case checks the signing the programs are named for. The header says the struct typespec exposes only
+    its packed flag and members, but the dump holds vpiSigned: true under vpiStruct (hlc.log line 175 for signed.sv)'
+  fix: 'Add a case on the struct''s signing: true for signed.sv, false for unsigned.sv'
+- id: TEST-4
+  program_case: 7.3.2_unions_tagged_basic, 7.3.2_unions_tagged_packed
+  program:
+  - 7.3.2_unions_tagged_basic
+  - 7.3.2_unions_tagged_packed
+  defect: 'Names contradict the checks: AssignmentRhsShouldCaptureTaggedMemberButDoesNot, FirstStmtRhsShouldCaptureTaggedMemberButDoesNot and SecondStmtRhsShouldCaptureTaggedMemberButDoesNot pass; UnIsTaggedUntaggedPackedUnionWithTwoMembers checks a tagged, unpacked union; MemberInvalidIsVoidWithNoActualTypespec, and its message "correctly
+    has no backing Typespec instance", require an actual void typespec'
+  fix: Rename to what is checked, for example AssignmentRhsIsTaggedValidTen, UnIsTaggedUnpackedUnionWithTwoM embers,
+    MemberInvalidIsVoid
+- id: TEST-5
+  program_case: '20 programs: 7.4.3_arrays_* (14), 7.4.4_memories_* (2), 7.4.5_array_multidimensional_* (4); 22
+    test files cite "IEEE 1800-2017"'
+  program: []
+  defect: Names and headers use IEEE 1800-2017 subclause numbers; in IEEE 1800-2023 these topics are 7.4.6, 7.4.3
+    and 7.4.4
+  fix: Rename the targets to 7.4.6_*, 7.4.3_* and 7.4.4_* and cite IEEE 1800-2023; the third-party fixture tags
+    can stay
+- id: TEST-6
+  program_case: '24 cases in 24 programs: 7.11_* (8), 7.4.3_arrays_* (13), 7.4.4_memories_read-write, 7.6_arrays_unpacked_assignments,
+    7.12.4_arrays_unpacked_index'
+  program:
+  - 7.4.4_memories_read-write
+  - 7.6_arrays_unpacked_assignments
+  - 7.12.4_arrays_unpacked_index
+  defect: 'Cases named Runtime...RequiresSimulation pass: they check only the $display format string. 15 of them
+    still carry the commented-out GTEST_SKIP() text'
+  fix: Rename to what is checked (for example DisplayFormatAssertsHighIsSeven) and delete the commented-out skips
+- id: TEST-7
+  program_case: 7.4.3_arrays_packed_variable-slice-zero, CompilerShouldRejectZeroWidthIndexedPartSelect
+  program:
+  - 7.4.3_arrays_packed_variable-slice-zero
+  defect: The skip reason cites "IEEE 1800-2017 7.4.3" and says HLC "does not perform that width check". The rule
+    is IEEE 1800-2023 11.5.1, and HLC does reject a literal width 0 (repro r01)
+  fix: 'Cite 11.5.1 and state the gap with an example: b[4+:0] is rejected, b[4+:c] with parameter integer c = 0
+    is not (BUG-6)'
+- id: TEST-8
+  program_case: missing_with_clause
+  program:
+  - missing_with_clause
+  defect: The .hlc passes -nobuiltin, so the six legal calls on lines 27-32 cannot bind and get [ERR:DV4831] NullActual errors; no case checks that legal calls are accepted. Without -nobuiltin (repro r03) lines 27-32 give
+    no message. UndeclaredArgumentsAreReported requires [ERR:CP3030] Undefined variable for x and z, which are iterator
+    arguments the call declares (7.12, interpretation); the LRM error, the missing with clause, is already checked
+  fix: Drop -nobuiltin; add a case that lines 27-32 have no diagnostic; drop UndeclaredArgumentsAreReported or reword
+    it as a follow-on check
+- id: OBS-1
+  program: 7.3.1 (repro r06)
+  observation: 'For an anonymous packed union the message has no name: [ERR:CP3273] 3:3: The members of packed union "." must
+    have the same size'
+- id: OBS-2
+  program: 7.8.5_array_associative_other
+  observation: The third-party fixture other.sv is tagged 7.8.1 although it is the LRM's 7.8.5 example; the test's
+    header says so. Its results are counted under 7.8.5
+- id: OBS-3
+  program: missing_with_clause
+  observation: 'Follow-on and internal messages: [ERR:CP3030] 23:18: "x" is not declared. is printed for an iterator
+    argument next to the real error, and [ERR:DV4831] 23:10: Design model reference "id:42" is not bound, type:MethodFuncCall, name:find,
+    relation:vpiRhs. shows model internals (object ids, relation names)'
+- id: OBS-4
+  program: 10 programs 7.12_arrays_associative_locator-methods_*
+  observation: Named "associative" and kept under arrays/associative, but every fixture uses a dynamic array ( string
+    s[] , int s[] ). Locator methods on associative arrays, and the 7.12.1 rule for wildcard-indexed arrays, have
+    no test

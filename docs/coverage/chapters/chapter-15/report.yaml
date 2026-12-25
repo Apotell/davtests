@@ -1,0 +1,565 @@
+# Chapter 15 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 15
+title: Interprocess synchronization and communication
+lrm_pages: 372-382
+suite_commit: '7af5ded75f'
+reported: '2026-12-17'
+reported_hlc: '1.84'
+subclauses:
+- clause: '15.1'
+  title: General
+  status: Not applicable
+- clause: '15.2'
+  title: Overview
+  status: Not tested
+- clause: '15.3'
+  title: Semaphores
+  status: Not tested
+- clause: 15.3.1
+  title: New()
+  status: Not tested
+- clause: 15.3.2
+  title: Put()
+  status: Not tested
+- clause: 15.3.3
+  title: Get()
+  status: Not tested
+- clause: 15.3.4
+  title: Try_get()
+  status: Not tested
+  bugs:
+  - BUG-6
+- clause: '15.4'
+  title: Mailboxes
+  status: Supported
+- clause: 15.4.1
+  title: New()
+  status: Supported
+- clause: 15.4.2
+  title: Num()
+  status: Supported
+  bugs:
+  - BUG-6
+- clause: 15.4.3
+  title: Put()
+  status: Supported
+- clause: 15.4.4
+  title: Try_put()
+  status: Supported
+  bugs:
+  - BUG-6
+- clause: 15.4.5
+  title: Get()
+  status: Supported
+- clause: 15.4.6
+  title: Try_get()
+  status: Supported
+  bugs:
+  - BUG-6
+- clause: 15.4.7
+  title: Peek()
+  status: Supported
+- clause: 15.4.8
+  title: Try_peek()
+  status: Not tested
+- clause: 15.4.9
+  title: Parameterized mailboxes
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: '15.5'
+  title: Named events
+  status: Supported
+- clause: 15.5.1
+  title: Triggering an event
+  status: Supported
+- clause: 15.5.2
+  title: Waiting for an event
+  status: Supported
+- clause: 15.5.3
+  title: 'Persistent trigger: triggered built-in method'
+  status: Not tested
+- clause: 15.5.4
+  title: 'Event sequencing: wait_order()'
+  status: Not supported
+  bugs:
+  - BUG-4
+- clause: 15.5.5
+  title: Operations on named event variables
+  status: Not tested
+- clause: 15.5.5.1
+  title: Merging events
+  status: Not tested
+- clause: 15.5.5.2
+  title: Reclaiming events
+  status: Not tested
+- clause: 15.5.5.3
+  title: Events comparison
+  status: Partially supported
+  bugs:
+  - BUG-5
+requirements:
+- clause: '15.1'
+  requirement: Lists what the clause describes
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '15.2'
+  requirement: '"Semaphores and mailboxes are built-in types; nonetheless, they are classes and can be used as base
+    classes for deriving additional higher level classes."'
+  asserted_by: []
+  hlc_reports: 'r01: class my_mb extends mailbox; and class my_sem extends semaphore; compile with no message; m.put(1);
+    on a my_mb handle binds to the Task put and s.get(); on a my_sem handle to the Task get'
+  status: Not tested
+- clause: '15.2'
+  requirement: '"These built-in classes reside in the built-in std package (see 26.7); thus, they can be redefined
+    by user code in any other scope."'
+  asserted_by: []
+  hlc_reports: 'r02: the handle s is typed with the class semaphore declared in module top (2:3), not with the built-in
+    one; no message'
+  status: Not tested
+- clause: '15.3'
+  requirement: '"Processes using semaphores shall first procure a key from the bucket before they can continue to
+    execute."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 15.3.1
+  requirement: function new(int keyCount = 0);; "This initial value may be negative, but the number of available
+    keys shall be positive before get() or try_get() can procure keys."
+  asserted_by: []
+  hlc_reports: 'r03: semaphore s = new(2); binds to the Function new; the key count is run time'
+  status: Not tested
+- clause: 15.3.2
+  requirement: function void put(int keyCount = 1);; a negative key count "shall result in an error"
+  asserted_by: []
+  hlc_reports: 'r03: s.put(2); and s.put(); are MethodFuncCalls of the Function put; the negative count is a run-time
+    error'
+  status: Not tested
+- clause: 15.3.3
+  requirement: task get(int keyCount = 1);; a negative key count "shall result in an error"; "their arrival order
+    shall be preserved by the semaphore"
+  asserted_by: []
+  hlc_reports: 'r03: s.get(2); and s.get(); are MethodTaskCalls of the Task get; the rest is run time'
+  status: Not tested
+- clause: 15.3.4
+  requirement: function int try_get(int keyCount = 1);; "If the requested keyCount is negative, the method returns
+    0 and shall result in an error."
+  asserted_by: []
+  hlc_reports: 'r03: ok = s.try_get(1); is a MethodFuncCall of the Function try_get; the error is run time'
+  status: Not tested
+- clause: '15.4'
+  requirement: A mailbox is a handle of the built-in class mailbox
+  asserted_by:
+  - 15.4--mailbox-blocking
+  - 15.4--mailbox-non-blocking
+  asserted_note: 15.4--mailbox-non-blocking (MailboxVariableShouldHaveMailboxClassTypeButDoesNot)
+  hlc_reports: mailbox m; is a Variable typed with the ClassTypespec mailbox of the built-in class
+  status: Supported
+- clause: '15.4'
+  requirement: '"A process that attempts to place a message into a full mailbox shall be suspended until enough
+    room becomes available in the mailbox queue."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 15.4.1
+  requirement: function new(int bound = 0); creates a mailbox
+  asserted_by:
+  - 15.4--mailbox-blocking
+  - 15.4--mailbox-non-blocking
+  asserted_note: 15.4--mailbox-non-blocking (ConstructionAssignmentShouldExistButDoesNot)
+  hlc_reports: 'm = new(); is an Assignment to m with a right side; r04: new(4) binds to the Function new'
+  status: Supported
+- clause: 15.4.1
+  requirement: '"The bound shall be positive. Negative bounds are illegal and can result in indeterminate behavior,
+    but implementations can issue a warning."'
+  asserted_by: []
+  hlc_reports: 'r06: no message for new(-1) (line 2); the warning is optional and HLC chose not to warn (OBS-1)'
+  status: Not tested
+  findings:
+  - OBS-1
+- clause: 15.4.2
+  requirement: 'function int num();: "The number of messages in a mailbox can be obtained via the num() method."'
+  asserted_by:
+  - 15.4--mailbox-blocking
+  - 15.4--mailbox-non-blocking
+  asserted_note: 15.4--mailbox-non-blocking (NumShouldBeMethodFuncC allUsedAsDisplayArgumentB utDoesNot)
+  hlc_reports: m.num() is a MethodFuncCall with no arguments, its prefix bound to m
+  status: Supported
+- clause: 15.4.3
+  requirement: 'task put(data_type message);: "The message can be any singular expression, including object handles."'
+  asserted_by:
+  - 15.4--mailbox-blocking
+  asserted_note: 15.4--mailbox-blocking (PutShouldBeBlockingMetho dTaskCallWithOneArgument ButDoesNot)
+  hlc_reports: m.put(msg); is a MethodTaskCall with the argument msg, its prefix bound to m
+  status: Supported
+- clause: 15.4.4
+  requirement: function int try_put(data_type message);
+  asserted_by:
+  - 15.4--mailbox-non-blocking
+  asserted_note: 15.4--mailbox-non-blocking (TryPutShouldBeNonBlockin gMethodFuncCallWithOneAr gumentButDoesNot)
+  hlc_reports: m.try_put(msg); is a MethodFuncCall with the argument msg; called as a statement, it gets no unused-value
+    warning (BUG-6, a 13.4.1 bug)
+  status: Supported
+  findings:
+  - BUG-6
+- clause: 15.4.5
+  requirement: 'task get(ref data_type message);: "The message can be any singular expression, and it shall be a
+    valid left-hand expression."'
+  asserted_by:
+  - 15.4--mailbox-blocking
+  asserted_note: 15.4--mailbox-blocking (GetShouldBeBlockingMetho dTaskCallWithOneArgument ButDoesNot)
+  hlc_reports: 'm.get(r); is a MethodTaskCall with the argument r; r05: [ERR:CP3340] 5:11: The left-hand side
+    cannot be assigned (see "message"). for m.get(x + y);'
+  status: Supported
+- clause: 15.4.5
+  requirement: A message variable whose type is not equivalent to the message's gets a run-time error; "a mailbox
+    implementation shall maintain the message data type placed by put()"
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 15.4.6
+  requirement: 'function int try_get(ref data_type message);: "The message can be any singular expression, and it
+    shall be a valid left-hand expression."'
+  asserted_by:
+  - 15.4--mailbox-non-blocking
+  asserted_note: 15.4--mailbox-non-blocking (TryGetShouldBeNonBlockin gMethodFuncCallWithOneAr gumentButDoesNot)
+  hlc_reports: 'm.try_get(r); is a MethodFuncCall with the argument r; r05: [ERR:CP3340] 6:19: The left-hand
+    side cannot be assigned (see "message"). for m.try_get(5)'
+  status: Supported
+- clause: 15.4.7
+  requirement: 'task peek(ref data_type message);: "The message can be any singular expression, and it shall be
+    a valid left-hand expression."'
+  asserted_by:
+  - 15.4--mailbox-blocking
+  - 15.4--mailbox-non-blocking
+  asserted_note: 15.4--mailbox-non-blocking (PeekShouldBeBlockingMeth odTaskCallWithOneArgumen tButDoesNot)
+  hlc_reports: 'm.peek(r_peek); is a MethodTaskCall; r05: [ERR:CP3340] 7:12: The left-hand side cannot be assigned (see "message"). for m.peek(x + 1);'
+  status: Supported
+- clause: 15.4.7
+  requirement: '"As long as a message remains in the mailbox queue, any process blocked in either a peek() or get()
+    operation shall become unblocked."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 15.4.8
+  requirement: 'function int try_peek(ref data_type message);: "The message can be any singular expression, and
+    it shall be a valid left-hand expression."'
+  asserted_by: []
+  hlc_reports: 'r04: n = m.try_peek(x); is a MethodFuncCall of the Function try_peek; r05: [ERR:CP3340] 8:20: The
+    left-hand side cannot be assigned (see "message"). for m.try_peek(3)'
+  status: Not tested
+- clause: 15.4.9
+  requirement: '"A parameterized mailbox of a specific type is declared by specifying the type" (mailbox #(type
+    = dynamic_type))'
+  asserted_by: []
+  hlc_reports: 'r07: mailbox #(int) mi keeps the type mailbox # (.T(int)) (dump line 71)'
+  status: Not tested
+- clause: 15.4.9
+  requirement: '"for a parameterized mailbox, the compiler verifies that the calls to put, try_put, peek, try_peek,
+    get, and try_get methods use argument types equivalent to the mailbox type so that all type mismatches are caught
+    by the compiler and not at run time."'
+  asserted_by: []
+  hlc_reports: 'r07: no message for a class handle or a byte passed to the methods of mailbox # (int) (lines 8-12)
+    (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: '15.5'
+  requirement: '"A named event can be triggered explicitly. It can be used in an event expression to control the
+    execution of procedural statements in the same manner as event controls described in 9.4.2."'
+  asserted_by:
+  - 15.5.1--named-event-trigger-blocking
+  - 15.5.1--named-event-trigger-non-blocking
+  - 15.5.2--named-event-wait
+  - 15.5--event-array
+  asserted_note: (since run 1118 also elements of named event arrays, triggered blocking and nonblocking, 15.5--event-array)
+  hlc_reports: Triggers and event controls bind to the events of module top and class foo
+  status: Supported
+- clause: '15.5'
+  requirement: '"A named event may also be used as a handle assigned from another named event."'
+  asserted_by: []
+  hlc_reports: 'r09: e2 = e1; compiles; r12: the declaration event e2 = e1; compiles'
+  status: Not tested
+- clause: 15.5.1
+  requirement: -> hierarchical_event_identi fier triggers the event
+  asserted_by:
+  - 15.5.1--named-event-trigger-blocking
+  asserted_note: 15.5.1--named-event-trigger-blocking (InnerTriggerShouldBeBlockingEventStmtTargetingTopsEvent,
+    TopFirstTriggerShouldBeBlockingEventStmt, ClassFooTaskTriggerShouldBeBlockingEventStmtTargetingOwnEvent)
+  hlc_reports: EventStmts with getBlocking() true, bound to the event of top, also through top.e, and to the event
+    of class foo
+  status: Supported
+- clause: 15.5.1
+  requirement: '"Nonblocking events are triggered using the ->> operator.", with an optional delay or event control'
+  asserted_by:
+  - 15.5.1--named-event-trigger-blocking
+  - 15.5.1--named-event-trigger-non-blocking
+  asserted_note: 15.5.1--named-event-trigger-blocking (TopSecondTriggerShouldBeNonBlockingEventStmt); 15.5.1--named-event-trigger-non-blocking
+    (InnerTriggerShouldBeNonBlockingEventStmtTargetingTopsEvent, TopTriggerShouldBeNonBlockingEventStmt, ClassFooTaskTriggerShouldBeNonBlockingEventStmtTargetingOwnEvent)
+  hlc_reports: 'EventStmts with getBlocking() false; r09: - >> #5 e1; keeps the delay 5 and ->> @(e2) e1; the event
+    control (dump lines 284-317)'
+  status: Supported
+- clause: 15.5.1
+  requirement: 'The operand of -> and ->> is a named event (Syntax 15-1: hierarchical_event_identi fier)'
+  asserted_by: []
+  hlc_reports: 'r11: -> i; and ->> i; on an int get only [ERR:DV4813] 5:8: Design model property "EventStmt/vpiNamedEvent"
+    has a value of invalid type "RefObj". and the same at 6:9: rejected, but only by model-consistency errors (OBS-2)'
+  status: Not tested
+  findings:
+  - OBS-2
+- clause: 15.5.1
+  requirement: Triggered events behave like a one shot; for ->>, "The effect of this update event shall be to trigger
+    the referenced event in the nonblocking assignment region of the simulation cycle."
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 15.5.2
+  requirement: '"The basic mechanism to wait for an event to be triggered is via the event control operator, @."'
+  asserted_by:
+  - 15.5.2--named-event-wait
+  asserted_note: 15.5.2--named-event-wait (InnerHierarchicalEventReferenceResolvesTopAndEvent, TopInitialWrapsSingleEventControlInBegin, ClassFooWaitETaskBodyIsEventControlOnOwnEventField )
+  hlc_reports: '@top.e;, @ e; and @e; are EventControls with a null statement, bound to the events of top and class
+    foo'
+  status: Supported
+- clause: 15.5.2
+  requirement: '"For a trigger to unblock a process waiting on an event, the waiting process shall execute the @
+    statement before the triggering process executes the trigger operator, ->."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 15.5.3
+  requirement: function bit triggered();, used as wait ( hierarchical_event_identi fier.triggered )
+  asserted_by: []
+  hlc_reports: 'r09: wait (done.triggered); is a WaitStmt whose MethodFuncCall binds to the Function triggered and
+    its prefix to done (dump lines 270-283)'
+  status: Not tested
+- clause: 15.5.3
+  requirement: '"Using this mechanism, an event trigger shall unblock the waiting process whether the wait executes
+    before or at the same simulation time as the trigger operation."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 15.5.3
+  requirement: 'The example "shows how two event identifiers, done and done_too, refer to the same synchronization
+    object and also how an event can be passed to a generic task that triggers the event": event done_too = done;,
+    task trigger( event ev );'
+  asserted_by: []
+  hlc_reports: r12 (event e2 = e1;) and r13 (task trigger(event ev);) compile with no message
+  status: Not tested
+- clause: 15.5.4
+  requirement: wait_order ( hierarchical_identifier { , hierarchical_identifier } ) action_block (Syntax 15-2)
+  asserted_by: []
+  hlc_reports: 'r09: the OrderedWait keeps its three events, but its action block is lost and HLC reports [ERR:DV4811]
+    1:1: Design model has 2 orphan object(s). and [ERR:DV4812] Design model has 8 weakly referenced object(s).; r14: [ERR:DV4811] 1:1: Design model has 1 orphan object(s).
+    and [ERR:DV4812] Design model has 1 weakly referenced object(s). for wait_order(e1, e2); with no action (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: 15.5.4
+  requirement: The events "shall be triggered in the prescribed order"; a failure without an else clause "generates
+    a default run-time error by calling $error"
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 15.5.5
+  requirement: '"Named events can be assigned to one another."'
+  asserted_by: []
+  hlc_reports: 'r09: e2 = e1; compiles with no message'
+  status: Not tested
+- clause: 15.5.5.1
+  requirement: 'Merging: "If a process is blocked waiting for event1 when another event is assigned to event1, the
+    currently waiting process shall never unblock."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 15.5.5.2
+  requirement: An event can be set to null (event E1 = null; in the example); "Triggering a null event shall have
+    no effect."
+  asserted_by: []
+  hlc_reports: 'r09: e3 = null; compiles; r12: event e3 = null; compiles; the effect of a trigger is run time'
+  status: Not tested
+- clause: 15.5.5.3
+  requirement: '"Only the following operators are allowed for comparing event variables": ==, !=, === and !== with
+    another event or null, and a Boolean test'
+  asserted_by: []
+  hlc_reports: 'r09: all four operators with events and null, and if (e1), compile with no message; r10: no message
+    for e1 < e2 (line 6) or e1 + 1 (line 7, interpretation) (BUG-5)'
+  status: Partially supported
+  findings:
+  - BUG-5
+- clause: '6.17'
+  requirement: '"The event data type provides a handle to a synchronization object."'
+  asserted_by:
+  - 15.5.1--named-event-trigger-blocking
+  - 15.5.1--named-event-trigger-non-blocking
+  - 15.5.2--named-event-wait
+  asserted_note: 15.5.1--named-event-trigger-non-blocking (TopEventDeclarationShouldBeNamedEvent); 15.5.2--named-event-wait
+    (TopEventDeclarationShouldBeNamedEvent, ClassFooEventDeclarationShouldBeNamedEvent)
+  hlc_reports: event e; in module top and in class foo is a NamedEvent
+  status: Supported
+  outside_clause: true
+- clause: '6.21'
+  requirement: '"Variable declarations shall precede any statements within a procedural block."'
+  asserted_by:
+  - 15.4--mailbox-blocking
+  - 15.4--mailbox-non-blocking
+  asserted_note: 15.4--mailbox-non-blocking (DeclarationsAfterStatementAreReported)
+  hlc_reports: '[ERR:CP3100] 21:9: Declarations must come before the statements of a block (see "begin"). and the same at 22:9 and 23:9 (TEST-2)'
+  status: Supported
+  findings:
+  - TEST-2
+  outside_clause: true
+- clause: '6.21'
+  requirement: '"an explicit static keyword shall be required when an initialization value is specified as part
+    of a static variable''s declaration"'
+  asserted_by:
+  - 15.4--mailbox-blocking
+  - 15.4--mailbox-non-blocking
+  asserted_note: 15.4--mailbox-non-blocking (StaticInitializerNeedsExplicitLifetime)
+  hlc_reports: '[ERR:CP3103] 21:9: "msg" is initialized in a static scope and must be declared static or automatic. (TEST-2)'
+  status: Supported
+  findings:
+  - TEST-2
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: Arguments of the wrong type to the methods of a parameterized mailbox are accepted
+  clause: 15.4.9
+  repro: 'r07: mailbox # (int) mi = new; (line 3), then mi.put(c); and mi.get(c); with a class handle c (lines 8-9),
+    and mi.put(b);, i = mi.try_get(b); and mi.peek(b); with byte b (lines 10-12). Lines 13-14 (mi.put(i); and mi.get(i);
+    with int i) are legal'
+  expected: '"for a parameterized mailbox, the compiler verifies that the calls to put, try_put, peek, try_peek,
+    get, and try_get methods use argument types equivalent to the mailbox type so that all type mismatches are caught
+    by the compiler and not at run time."'
+  actual: 'No message for any line. The model keeps the parameter: mi is typed mailbox # (int), whose actual is
+    the ClassTypespec mailbox # (.T(int)) (dump lines 67-71)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-2
+  title: An event declaration with an initializer is a syntax error
+  clause: '15.5'
+  repro: 'r12: event e2 = e1; (line 3) and event e3 = null; (line 4). Control: event e1; (line 2)'
+  expected: '"A named event may also be used as a handle assigned from another named event." The 15.5.3 example
+    declares event done_too = done; and the 15.5.5.2 example event E1 = null;. The grammar allows both: event is
+    a data_type (A.2.2.1), and variable_decl_assignment ::= variable_identifier { variable_dimension } [ = expression
+    ] (A.2.4)'
+  actual: "[SNT:PA1510] 3:11: Syntax error: mismatched input '=' expecting ';', \u2022 [SNT:PA1510] 4:11: Syntax\
+    \ error: mismatched input '=' expecting ';', (PA1510 columns count from 0)"
+  component: Parser
+  covered_by: No. New test needed (legal code)
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r12 compiles with no message'
+- id: BUG-3
+  title: A task port of type event is a syntax error
+  clause: 15.5.3
+  repro: 'r13: task trigger(event ev); (line 3), -> ev; (line 4), endtask (line 5), called as initial trigger(done);
+    (line 6). Control: event done; (line 2)'
+  expected: 'The example "shows how two event identifiers, done and done_too, refer to the same synchronization
+    object and also how an event can be passed to a generic task that triggers the event": task trigger( event ev
+    ); -> ev; endtask. The grammar allows it: tf_port_item ::= { attribute_instance } [ tf_port_direction ] [ var
+    ] data_type_or_implicit [ port_identifier { variable_dimension } [ = expression ] ] (A.2.7), and event is a
+    data_type'
+  actual: "[SNT:PA1510] 3:15: Syntax error: no viable alternative at input '(event', \u2022 [SNT:PA1510] 3:23: Syntax\
+    \ error: extraneous input ')' expecting ';', \u2022 [SNT:PA1510] 4:4: Syntax error: extraneous input '->' expecting\
+    \ {';', 'default', 'module', 'endmodule', ... \u2022 [SNT:PA1510] 5:2: Syntax error: extraneous input 'endtask'\
+    \ expecting {';', 'default', 'module', 'endmodule', ... (expected-token lists shortened)"
+  component: Parser
+  covered_by: No. New test needed (legal code)
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r13 compiles with no message'
+- id: BUG-4
+  title: wait_order loses its action and else statements, and HLC reports orphan and weak nodes
+  clause: 15.5.4
+  repro: 'r09: wait_order(e1, e2, done) b = 1; else b = 0; (line 15). r14: wait_order(e1, e2); (line 3)'
+  expected: wait_order ( hierarchical_identifier { , hierarchical_identifier } ) action_block, where action_block
+    ::= statement_or_null or [ statement ] else statement_or_null (Syntax 15-2, A.6.5)
+  actual: "r09: [ERR:DV4811] 1:1: Design model has 2 orphan object(s). \u2022 [ERR:DV4812] Design model has 8 weakly referenced object(s). The OrderedWait\
+    \ (dump lines 318-335) holds its three events, bound to the NamedEvents, but neither b = 1; nor b = 0;. r14:\
+    \ [ERR:DV4811] 1:1: Design model has 1 orphan object(s). \u2022 [ERR:DV4812] Design model has 1 weakly referenced object(s). The OrderedWait (dump\
+    \ lines 83-95) holds only its two events"
+  component: Definition model
+  covered_by: No. New test needed (legal code)
+- id: BUG-5
+  title: A relational or arithmetic operator on an event variable is accepted
+  clause: 15.5.5.3
+  repro: 'r10: b = (e1 < e2); (line 6) and i = e1 + 1; (line 7). Line 8 (b = (e1 == e2);) is legal'
+  expected: '"Only the following operators are allowed for comparing event variables:" equality, inequality, case
+    equality and case inequality "with another event or with null", and a "Test for a Boolean value that shall be
+    0 if the event is null and 1 otherwise". For line 7, 6.17: "An event variable can be assigned or compared to
+    another event variable or assigned the special value null." (interpretation: no other operation on an event
+    is legal)'
+  actual: No message for any line
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-6
+  title: Calling a built-in method that returns a value as a statement gives no warning
+  clause: 13.4.1
+  repro: 'r08: m.try_put(1); (line 10), m.try_get(x); (line 11), s.try_get(1); (line 12) and m.num(); (line 13)
+    on a mailbox m and a semaphore s. Control: c.f(); (line 14), where f is a user function int f()'
+  expected: '"Calling a nonvoid function as if it has no return value shall be legal, but shall issue a warning."'
+  actual: 'Line 14 only: [WRN:CP3385] 14:5: The value returned by function "f" is not used. Nothing for lines 10-13. The 15.4--mailbox-non-blocking
+    fixture''s m.try_put(msg); and m.try_get(r); get no warning either'
+  component: Semantic checks
+  covered_by: No. The 15.4--mailbox-non-blocking fixture shows it, but no case checks the warning; a new test is
+    needed
+  locked_in_by:
+  - 15.4--mailbox-non-blocking
+- id: TEST-1
+  program_case: '15.4--mailbox-blocking and 15.4--mailbox-non-blocking: the 8 cases of each program whose names
+    end in ButDoesNot or ButDoNot (for example ModuleTopShouldExistButDoesNot, PutShouldBeBlockingMethodTaskCall
+    WithOneArgumentButDoesNot, TryPutShouldBeNonBlockingMethodF uncCallWithOneArgumentButDoesNo t)'
+  program:
+  - 15.4--mailbox-blocking
+  - 15.4--mailbox-non-blocking
+  defect: The names and messages describe a gap that is gone. ModuleTopShouldExistButDoesNot's message says "'mailbox
+    m;' is legal per IEEE 1800-2023 Sec 15.4, but HLC's parser currently rejects it with a syntax error (see file
+    header), so no module in this design ends up named 'top'.", yet all 20 cases pass
+  fix: Drop the ButDoesNot and ButDoNot suffixes (for example ModuleTopExists, MailboxVariableHasMailboxClassType)
+    and the parser-gap text from the messages and the file header
+- id: TEST-2
+  program_case: '15.4--mailbox-blocking and 15.4--mailbox-non-blocking: every mailbox case, plus DeclarationsAfterStatementAreReported and StaticInitializerNeedsExplicitLifetime'
+  program:
+  - 15.4--mailbox-blocking
+  - 15.4--mailbox-non-blocking
+  defect: 'The fixture is illegal as written: string msg = "abc";, string r; and string r_peek; (lines 21-23) follow
+    the statement m = new(); (line 20), and msg is a static variable with an initializer but no static keyword.
+    HLC reports 4 errors (one CP3103, three CP3100), so the mailbox cases check a model built from code HLC rejects,
+    and two cases assert 6.21 rules in a chapter 15 program'
+  fix: Move the three declarations above m = new(); and write static string msg = "abc";, so the mailbox cases check
+    legal code with 0 errors; move the two 6.21 checks to a chapter 6 should-fail test
+- id: TEST-3
+  program_case: 15.5.1--named-event-trigger-blocking, 15.5.1--named-event-trigger-non-blocking and 15.5.2--named-event-wait
+  program:
+  - 15.5.1--named-event-trigger-blocking
+  - 15.5.1--named-event-trigger-non-blocking
+  - 15.5.2--named-event-wait
+  defect: Failure messages misdescribe the checks. TopEventDeclarationShouldBeNamedEvent (all three programs) and
+    ClassFooEventDeclarationShouldBeNamedEvent (15.5.2--named-event-wait) cite "IEEE 1800-2023 Sec 6.7", which
+    is Net declarations (the event data type is 6.17), and say "HLC currently models" the event "as a plain Variable
+    typed with EventTypespec instead", though HLC builds a NamedEvent and the cases pass. TopFirstTriggerShouldBeBlockingEventStmt, TopSecondTriggerShouldBeNonBlockingEventStmt, ClassFooTaskTriggerShouldBeBlockingEventStmtTargetingOwnEvent, TopTriggerShouldBeNonBlockingEventStmt and ClassFooTaskTriggerShouldBeNonBlockingEventStmtTargetingOwnEvent
+    print "'top.e' should have bound" for a reference written e. ClassFooWaitETaskBodyIsEventControlOnOwnEventField
+    says "module top's 'e' should be locatable as a Variable (see gap note above)"
+  fix: Cite 6.17, drop the "currently models" and "gap note" text, and name the reference each trigger case checks
+    (e)
+- id: TEST-4
+  program_case: All 5 chapter 15 programs
+  program: []
+  defect: 'Missing checks: no program is should-fail and none checks a clause 15 diagnostic. Nothing covers semaphores
+    (15.3), try_peek (15.4.8), parameterized mailboxes (15.4.9), the triggered method (15.5.3), wait_order (15.5.4),
+    or event assignment, null and comparison (15.5.5). So no test catches BUG-1 to BUG-6, nor the non-lvalue message
+    argument that HLC rejects correctly (r05)'
+  fix: 'Add tests from the repros: legal-code tests from r01-r04, r09, r12, r13 and r14 (the last three fail today:
+    BUG-2 to BUG-4), and tests that expect a diagnostic from r05, r07, r08 (a warning), r10 and r11'
+- id: OBS-1
+  program: Repro r06 (15.4.1)
+  observation: 'mailbox m1 = new(-1); and mailbox m2 = new(0); (lines 2-3) get no message. The LRM says "Negative
+    bounds are illegal and can result in indeterminate behavior, but implementations can issue a warning.": the
+    warning is optional, and HLC chose not to warn'
+- id: OBS-2
+  program: Repro r11 (15.5.1, 15.5.3)
+  observation: 'Triggering or waiting on an int is rejected only by model-consistency errors, not by a message that
+    names the rule. -> i; and ->> i; (lines 5-6) get [ERR:DV4813] 5:8: Design model property "EventStmt/vpiNamedEvent"
+    has a value of invalid type "RefObj". and the same at 6:9. wait (i.triggered); (line 7) gets [WRN:DV4830] 7:13:
+    Cannot resolve "triggered". and [ERR:DV4831] 7:11: Design model reference "id:56" is not bound, type:SubroutineCall, name:triggered,
+    relation:vpiCondition. wait_order(e, i); (line 8) cannot be judged, because every wait_order gives DV4811 and
+    DV4812 (BUG-4). The control -> e; (line 9) gets no message'

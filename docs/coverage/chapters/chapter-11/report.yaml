@@ -1,0 +1,1126 @@
+# Chapter 11 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 11
+title: Operators and expressions
+lrm_pages: 269-313
+suite_commit: '7af5ded75f'
+reported: '2026-12-16'
+reported_hlc: '1.84'
+subclauses:
+- clause: '11.1'
+  title: General
+  status: Not applicable
+- clause: '11.2'
+  title: Overview
+  status: Not applicable
+- clause: 11.2.1
+  title: Constant expressions
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: 11.2.2
+  title: Aggregate expressions
+  status: Not supported
+  bugs:
+  - BUG-2
+- clause: '11.3'
+  title: Operators
+  status: Not applicable
+- clause: 11.3.1
+  title: Operators with real operands
+  status: Not supported
+  bugs:
+  - BUG-3
+- clause: 11.3.2
+  title: Operator precedence
+  status: Not tested
+- clause: 11.3.3
+  title: Using integer literals in expressions
+  status: Supported
+- clause: 11.3.4
+  title: Operations on 4-state and 2-state types
+  status: Supported
+- clause: 11.3.5
+  title: Operator expression short circuiting
+  status: Not tested
+- clause: 11.3.6
+  title: Assignment within an expression
+  status: Supported
+- clause: '11.4'
+  title: Operator descriptions
+  status: Not applicable
+- clause: 11.4.1
+  title: Assignment operators
+  status: Supported
+- clause: 11.4.2
+  title: Increment and decrement operators
+  status: Supported
+- clause: 11.4.3
+  title: Arithmetic operators
+  status: Not tested
+- clause: 11.4.3.1
+  title: Arithmetic expressions with unsigned and signed types
+  status: Supported
+- clause: 11.4.4
+  title: Relational operators
+  status: Not tested
+- clause: 11.4.5
+  title: Equality operators
+  status: Not tested
+- clause: 11.4.6
+  title: Wildcard equality operators
+  status: Not tested
+- clause: 11.4.7
+  title: Logical operators
+  status: Not tested
+- clause: 11.4.8
+  title: Bitwise operators
+  status: Not tested
+- clause: 11.4.9
+  title: Reduction operators
+  status: Supported
+- clause: 11.4.10
+  title: Shift operators
+  status: Supported
+- clause: 11.4.11
+  title: Conditional operator
+  status: Partially supported
+  bugs:
+  - BUG-4
+- clause: 11.4.12
+  title: Concatenation operators
+  status: Partially supported
+  bugs:
+  - BUG-5
+- clause: 11.4.12.1
+  title: Replication operator
+  status: Partially supported
+  bugs:
+  - BUG-7
+  - BUG-8
+- clause: 11.4.12.2
+  title: String concatenation and replication
+  status: Supported
+- clause: 11.4.13
+  title: Set membership operator
+  status: Supported
+- clause: 11.4.14
+  title: Streaming operators (pack/unpack)
+  status: Not supported
+  bugs:
+  - BUG-9
+  - BUG-10
+- clause: 11.4.14.1
+  title: Concatenation of stream_expressions
+  status: Not tested
+- clause: 11.4.14.2
+  title: Re-ordering of the generic stream
+  status: Partially supported
+  bugs:
+  - BUG-11
+- clause: 11.4.14.3
+  title: Streaming concatenation as an assignment target (unpack)
+  status: Partially supported
+  bugs:
+  - BUG-10
+- clause: 11.4.14.4
+  title: Streaming dynamically sized data
+  status: Supported
+- clause: '11.5'
+  title: Operands
+  status: Not applicable
+- clause: 11.5.1
+  title: Vector bit-select and part-select addressing
+  status: Partially supported
+  bugs:
+  - BUG-12
+  - BUG-13
+  - BUG-14
+- clause: 11.5.2
+  title: Array and memory addressing
+  status: Supported
+- clause: 11.5.3
+  title: Longest static prefix
+  status: Not applicable
+- clause: '11.6'
+  title: Expression bit lengths
+  status: UNVERIFIED
+- clause: 11.6.1
+  title: Rules for expression bit lengths
+  status: UNVERIFIED
+- clause: 11.6.2
+  title: Example of expression bit-length problem
+  status: Not applicable
+- clause: 11.6.3
+  title: Example of self-determined expressions
+  status: Not applicable
+- clause: '11.7'
+  title: Signed expressions
+  status: Supported
+- clause: '11.8'
+  title: Expression evaluation rules
+  status: Not applicable
+- clause: 11.8.1
+  title: Rules for expression types
+  status: UNVERIFIED
+- clause: 11.8.2
+  title: Steps for evaluating an expression
+  status: UNVERIFIED
+- clause: 11.8.3
+  title: Steps for evaluating an assignment
+  status: UNVERIFIED
+- clause: 11.8.4
+  title: Handling x and z in signed expressions
+  status: Not tested
+- clause: '11.9'
+  title: Tagged union expressions and member access
+  status: Partially supported
+  bugs:
+  - BUG-15
+- clause: '11.10'
+  title: String literal expressions
+  status: Supported
+- clause: 11.10.1
+  title: String literal operations
+  status: Supported
+- clause: 11.10.2
+  title: String literal value padding and potential problems
+  status: Not tested
+- clause: 11.10.3
+  title: Empty string literal handling
+  status: Not tested
+- clause: '11.11'
+  title: Minimum, typical, and maximum delay expressions
+  status: Supported
+- clause: '11.12'
+  title: Let construct
+  status: Partially supported
+  bugs:
+  - BUG-16
+requirements:
+- clause: '11.1'
+  requirement: 'General: introduction to the clause'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '11.2'
+  requirement: '"Wherever a value is needed in a SystemVerilog statement, an expression can be used."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 11.2.1
+  requirement: 'The operands of a constant expression are constants only: constant numbers, strings, parameters,
+    constant selects of parameters, constant function calls, constant system function calls and constant built-in
+    method calls'
+  asserted_by: []
+  hlc_reports: 'Repro r02: [ERR:CP3321] 4:22: A constant expression is required (see "v"). for parameter int P1
+    = v + 1; (line 4); no message for logic [v:0] bad; (line 6), where v is a variable (BUG-1)'
+  status: Partially supported
+  findings:
+  - BUG-1
+- clause: 11.2.1
+  requirement: '"When used in constant expressions, these function calls shall be evaluated at elaboration time."'
+  asserted_by: []
+  hlc_reports: Needs the elaborated model; the definition model keeps expressions as written
+  status: UNVERIFIED
+- clause: 11.2.1
+  requirement: '"Constant built-in method calls shall have no side effects"'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 11.2.2
+  requirement: Unpacked structures, arrays and multi-element slices are aggregate expressions that can be copied,
+    passed and compared
+  asserted_by: []
+  hlc_reports: 'Repro r12: a1 == a2 on two int [3] arrays (line 10) gives no message'
+  status: Not tested
+- clause: 11.2.2
+  requirement: '"If the two operands of a comparison operator are aggregate expressions, they shall be of equivalent
+    type as defined in 6.22.2."'
+  asserted_by: []
+  hlc_reports: 'Repro r12: no message for a1 == a3 (int and byte elements, line 8) or a1 == a4 (3 and 4 elements,
+    line 9) (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: 11.3.1
+  requirement: '"Table 11-1 shows what operators may be applied to real operands." %, ~, bitwise and reduction AND,
+    OR and XOR, the shifts, ===, !==, ==?, !=?, %= and the bitwise and shift assignment operators take integral
+    operands only (interpretation)'
+  asserted_by: []
+  hlc_reports: 'Repro r01: no message for r % s, r & s, ~r, r << 1, &r, r === s, r ==? s, r %= 2.0 or r <<= 1 on
+    real operands (lines 6-14) (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 11.3.1
+  requirement: '"The result of using logical or relational operators or the inside operator on real operands shall
+    be a single-bit value"; other operators with a real operand give a real result'
+  asserted_by: []
+  hlc_reports: Needs the elaborated model; operation result types are not in the definition model
+  status: UNVERIFIED
+- clause: 11.3.2
+  requirement: 'Table 11-2 precedence: "All operators shall associate left to right with the exception of the conditional
+    (?:), implication (->), and equivalence (<->) operators, which shall associate right to left" (restated in 11.4.4-11.4.6)'
+  asserted_by: []
+  hlc_reports: 'Repro r13: the model groups a + b * c as a + (b * c), a - b - c as (a -b) - c, a ** b ** c as (a
+    ** b) ** c, a ? b : c ? d : e as a ? b : (c ? d : e) and a == b < c as a == (b < c); the bitwise OR on line
+    8 takes b & c as its second operand'
+  status: Not tested
+- clause: 11.3.3
+  requirement: 'Integer literals can be operands: unsized unbased, unsized based and sized based'
+  asserted_by:
+  - 11.4.1--assignment-sim
+  - 11.4.10--arith-shift-unsigned
+  - 11.7--signed_func
+  - 11.4.12.1--repl_op
+  asserted_note: 11.4.1--assignment-sim (4'd12); 11.4.10--arith-shift-unsigned (8); 11.7--signed_func (4'b1000);
+    11.4.12.1--repl_op (multiplier 8)
+  hlc_reports: Each literal is a Constant with its text and value; no message
+  status: Supported
+- clause: 11.3.3
+  requirement: '"An integer with no base specifier shall be interpreted as a signed value in two''s-complement form.
+    An integer with an unsigned base specifier shall be interpreted as an unsigned value."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 11.3.4
+  requirement: '"Operators may be applied to 2-state values or to a mixture of 2-state and 4-state values."'
+  asserted_by:
+  - 11.4.12--concat_op
+  - 11.4.12.1--repl_op
+  - 11.4.12.1--nested_repl_op
+  - 11.4.14.2--reorder_stream
+  asserted_note: 11.4.12--concat_op (bit operands); 11.4.12.1--repl_op (bit); 11.4.12.1--nested_repl_op (bit); 11.4.14.2--reorder_stream
+    (int)
+  hlc_reports: No message
+  status: Supported
+- clause: 11.3.5
+  requirement: Logical AND, logical OR, implication and the conditional operator short-circuit; "All other operators
+    shall not use short-circuit evaluation"
+  asserted_by:
+  - 11.3.5--expr_short_circuit
+  asserted_note: 11.3.5--expr_short_circuit (shape only;its run-time case is skipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.3.6
+  requirement: '"An expression can include a blocking assignment, provided it does not have a timing control", also
+    nested and as an operand'
+  asserted_by:
+  - 11.3.6--assign_in_exp
+  - 11.3.6--assign_in_expr
+  - 11.3.6--assignment_in_expression
+  - 11.3.6--assign_in_expression
+  - 11.3.6--two_assign_in_expr
+  hlc_reports: Each inner assignment is a nested Assignment (++a a pre-increment Operation); no message
+  status: Supported
+- clause: 11.3.6
+  requirement: Such "blocking assignments shall be enclosed in parentheses"
+  asserted_by:
+  - 11.3.6--assign_in_expr_inv
+  hlc_reports: '[SNT:PA1510] 23:7: Syntax error: mismatched input ''='' expecting '';'', for a = b = c = 5;'
+  status: Supported
+- clause: 11.3.6
+  requirement: '"It shall be illegal to include an assignment operator in an event expression, in an expression
+    within a procedural continuous assignment, or in an expression that is not within a procedural statement."'
+  asserted_by: []
+  hlc_reports: 'Repro r03: [ERR:CP3320] 4:15: This expression is not allowed here (see "top"). (continuous assignment),
+    the same at 5:10 (event expression) and 7:17 (procedural continuous assignment), followed by model messages
+    (OBS-2); nothing for the legal line 10'
+  status: Not tested
+  findings:
+  - OBS-2
+- clause: 11.3.6
+  requirement: With a concatenation on the left-hand side, the value returned is unsigned integral with the summed
+    bit length
+  asserted_by: []
+  hlc_reports: Needs the elaborated model; operation result types are not in the definition model
+  status: UNVERIFIED
+- clause: 11.4.1
+  requirement: '"An assignment operator is semantically equivalent to a blocking assignment, with the exception
+    that any left-hand index expression is only evaluated once."'
+  asserted_by:
+  - 11.3.6--assign_in_exp
+  - 11.3.6--assignment_in_expression
+  - 11.4.10--arith-shift-assignment-signed
+  - 11.4.10--arith-shift-assignment-unsigned
+  - 11.4.1--assignment-sim
+  asserted_note: 11.3.6--assign_in_exp (-=); 11.3.6--assignment_in_expression (+=); 11.4.10--arith-shift-assignment-signed
+    (<<<=, >>>=); 11.4.10--arith-shift-assignment-unsigned (<<<=, >>>=); 11.4.1--assignment-sim (=)
+  hlc_reports: One blocking Assignment that holds the operator; no message, except CP3209 warnings on $display arguments
+    in 11.4.10--arith-shift-assignment-signed (OBS-1)
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 11.4.2
+  requirement: Increment and decrement operators ++ and --, prefix and postfix
+  asserted_by:
+  - 11.4.2--unary_op_inc
+  - 11.4.2--unary_op_dec
+  - 11.3.6--assign_in_expression
+  asserted_note: 11.3.6--assign_in_expression (++a)
+  hlc_reports: Post-increment, post-decrement and pre-increment Operations; no message
+  status: Supported
+- clause: 11.4.3
+  requirement: Integer division truncates toward zero; a zero second operand gives x; modulus takes the sign of
+    the first operand; any x or z operand bit gives x
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.3
+  requirement: 'Power operator: "If either operand of the power operator is real, then the result type shall be
+    real"; the second operand is self-determined'
+  asserted_by: []
+  hlc_reports: Needs the elaborated model; operation result types are not in the definition model
+  status: UNVERIFIED
+- clause: 11.4.3.1
+  requirement: '"Nets and variables can be explicitly declared as unsigned or signed."'
+  asserted_by:
+  - 11.4.10--arith-shift-signed
+  - 11.4.10--arith-shift-unsigned
+  - 11.4.10--arith-shift-assignment-signed
+  - 11.7--signed_func
+  - 11.7--unsigned_func
+  hlc_reports: The typespec's signed flag is set for logic signed [7:0] and clear for logic [7:0]
+  status: Supported
+- clause: 11.4.3.1
+  requirement: Signed values use two's complement; "Conversions between signed and unsigned values shall keep the
+    same bit representation"
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.4
+  requirement: Relational operators yield 1'b0, 1'b1 or 1'bx; unsigned operands compare unsigned with zero extension,
+    signed operands signed with sign extension, a real operand converts the other to real
+  asserted_by:
+  - 11.4.11--cond_op
+  asserted_note: 11.4.11--cond_op (a > b, shape only)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.5
+  requirement: == and != give 1'bx when x or z bits make the relation ambiguous; === and !== compare x and z bits
+    and "shall always be a known value"
+  asserted_by:
+  - 11.4.5--equality-op
+  asserted_note: 11.4.5--equality-op (shape only; its run-time case is skipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.6
+  requirement: 'Wildcard equality ==? and !=?: x and z bits of the right operand are wildcards'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 11.4.7
+  requirement: Logical operators yield 1'b1, 1'b0 or 1'bx; both operands of <-> are evaluated exactly once; logical
+    AND, logical OR and implication short-circuit
+  asserted_by:
+  - 11.3.5--expr_short_circuit
+  asserted_note: 11.3.5--expr_short_circuit (shape only)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.8
+  requirement: Bitwise operators extend the shorter operand, with zeros or with its sign
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.9
+  requirement: '"The unary reduction operators shall perform a bitwise operation on a single operand to produce
+    a single-bit result."'
+  asserted_by:
+  - 11.12--let_construct
+  asserted_note: 11.12--let_construct (the leading reduction OR of the let body)
+  hlc_reports: A unary OR reduction Operation over one operand; no message
+  status: Supported
+- clause: 11.4.10
+  requirement: The shift operators <<, >>, <<< and >>> shift the left operand by the number of bit positions given
+    by the right operand
+  asserted_by:
+  - 11.4.10--arith-shift-signed
+  - 11.4.10--arith-shift-unsigned
+  - 11.4.10--arith-shift-assignment-signed
+  - 11.4.10--arith-shift-assignment-unsigned
+  hlc_reports: Arithmetic shift Operations with both operands; no message in the unsigned programs, CP3209 warnings
+    on $display arguments in the signed ones (OBS-1)
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 11.4.10
+  requirement: Logical right shift fills with zeros; arithmetic right shift fills with zeros for an unsigned result
+    and with the sign bit for a signed one; an x or z shift amount gives an unknown result
+  asserted_by:
+  - 11.4.10--arith-shift-signed
+  - 11.4.10--arith-shift-unsigned
+  asserted_note: 11.4.10--arith-shift-unsigned (run-time casesskipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.11
+  requirement: '"The conditional operator shall be right associative and shall be constructed using three operands
+    separated by two operators"'
+  asserted_by:
+  - 11.4.11--cond_op
+  - 11.4.11--cond_op-sim
+  - 11.4.11_simple_cond_op-sim
+  hlc_reports: 'A condition Operation with 3 operands; in repro r13 (line 7) the right-hand ?: is nested in the
+    third operand'
+  status: Supported
+- clause: 11.4.11
+  requirement: An ambiguous condition evaluates both expressions and combines them bit by bit (Table 11-20)
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.11
+  requirement: For non-integral operands, "the type of the first expression and second expression shall be equivalent
+    (see 6.22.2)"
+  asserted_by: []
+  hlc_reports: 'Repro r11: no message for c ? s1 : s2 with two different unpacked structure types (line 8) (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: 11.4.12
+  requirement: '"The concatenation shall be expressed using the brace characters { and }, with commas separating
+    the expressions within"; "It can be used on the left-hand side of an assignment or in an expression."'
+  asserted_by:
+  - 11.4.12--concat_op
+  - 11.4.12--concat_op-sim
+  - 11.4.12_simple_concat_op-sim
+  hlc_reports: 'A concatenation Operation with its operands in order; no message. Repro r14 line 5: {p, q} = 4''b0;
+    gives no message'
+  status: Supported
+- clause: 11.4.12
+  requirement: '"Unsized constant numbers shall not be allowed in concatenations."'
+  asserted_by: []
+  hlc_reports: 'Repro r04: no message for {1, a} (line 6) or {a, ''hF} (line 7) (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 11.4.12
+  requirement: '"One or more bits of a concatenation can be selected as if the concatenation were a packed array
+    with the range [n-1:0]"'
+  asserted_by: []
+  hlc_reports: 'Repro r04: no message for y = {a, b} [5]; or the part-select {a, b}[3:0] (line 10)'
+  status: Not tested
+- clause: 11.4.12.1
+  requirement: A replication joins copies of a concatenation; replications nest
+  asserted_by:
+  - 11.4.12.1--repl_op
+  - 11.4.12.1--nested_repl_op
+  - 11.4.12.1_simple_repl_op-sim
+  - 11.4.12.2--string_repl_op
+  hlc_reports: A multiple-concatenation Operation that holds the count and an inner concatenation; no message
+  status: Supported
+- clause: 11.4.12.1
+  requirement: The multiplier is "a non-negative, non-x, and non-z constant expression"
+  asserted_by:
+  - illegal_replication_count
+  hlc_reports: "[ERR:CP3324] 22:15: The replication count must be a non-negative constant without x or z: \"1'bz\". \u2022 [ERR:CP3324] 23:15: The replication\
+    \ count must be a non-negative constant without x or z: \"1'bx\". \u2022 [ERR:CP3324] 24:15: The replication count must be a non-negative constant without x or z: \"-1\"."
+  status: Supported
+- clause: 11.4.12.1
+  requirement: '"expressions containing replications shall not appear on the left-hand side of an assignment and
+    shall not be connected to output or inout ports"'
+  asserted_by: []
+  hlc_reports: 'Repro r14: [SNT:PA1510] 6:5: Syntax error: no viable alternative at input ''{2'', for the left-hand
+    side; repro r05: no message for .q({2{a[1:0]}}) on the output port q (line 5) (BUG-7)'
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: 11.4.12.1
+  requirement: A zero replication "shall appear only within a concatenation in which at least one of the operands
+    of the concatenation has a positive size"
+  asserted_by: []
+  hlc_reports: 'Repro r05: no message for the LRM''s own illegal example { {{32- P{1''b1}}}, a[P-1:0] } with P =
+    32 (line 7) or for x = {0{1''b1}}; (line 9) (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: 11.4.12.1
+  requirement: '"the operands shall be evaluated exactly once, even if the multiplier is zero"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.12.2
+  requirement: '"String concatenation is not allowed on the left-hand side of an assignment, only as an expression."'
+  asserted_by: []
+  hlc_reports: 'Repro r06: [ERR:CP3340] 4:5: The left-hand side cannot be assigned (see "top"). for {s1, s2} = s; (OBS-4);
+    lines 5-6 give no message'
+  status: Not tested
+  findings:
+  - OBS-4
+- clause: 11.4.12.2
+  requirement: Concatenation and replication of strings
+  asserted_by:
+  - 11.4.12.2--string_concat_op
+  - 11.4.12.2--string_repl_op
+  hlc_reports: A concatenation and a replication whose operands have the string type; no message
+  status: Supported
+- clause: 11.4.12.2
+  requirement: '"if any of the operands is of the data type string, the concatenation is treated as a string"'
+  asserted_by:
+  - 11.4.12.2--string_concat_op
+  - 11.4.12.2--string_repl_op
+  asserted_note: 11.4.12.2--string_repl_op (the result-type check runs only on an elaborated model)
+  hlc_reports: Needs the elaborated model
+  status: UNVERIFIED
+- clause: 11.4.12.2
+  requirement: '"In the case of string replication, a non-constant multiplier is allowed."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 11.4.13
+  requirement: The inside operator matches its left operand against a list of expressions
+  asserted_by:
+  - 11.4.13--set_member
+  - 11.4.13--set_member-sim
+  - 11.4.13_simple_set_member-sim
+  hlc_reports: An inside Operation with the left operand and the list; no message
+  status: Supported
+- clause: 11.4.13
+  requirement: Ranges [low:high], $ bounds and tolerance ranges (+/-, +%-) in the list; range bounds of a singular
+    type with relational operators
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 11.4.13
+  requirement: '"If no match is found, but some of the comparisons result in x, the inside operator shall return
+    1''bx."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.14
+  requirement: '"It shall be an error to use a streaming_concatenation as an operand in an expression without first
+    casting it to a bit-stream type."'
+  asserted_by: []
+  hlc_reports: 'Repro r07: no message for x = {<<{a}} + 1; (line 10) (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: 11.4.14
+  requirement: '"If the target represents a fixed-size variable that is narrower (has fewer bits) than the stream,
+    an error shall be generated"; a wider one is filled with zeros on the right'
+  asserted_by:
+  - 11.4.14.3--unpack_stream_inv
+  - 11.4.14.3--unpack_stream_pad
+  asserted_note: 11.4.14.3--unpack_stream_inv (its width check is skipped as an HLCgap); 11.4.14.3--unpack_stream_pad
+    (128-bit target, shape only)
+  hlc_reports: 'Repro r07: no message for j = {>>{a, b, c}}; into the 32-bit int j (line 7) (BUG-10)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: 11.4.14.1
+  requirement: 'Stream expressions are appended in order: arrays element by element, structures member by member,
+    classes base members first'
+  asserted_by:
+  - 11.4.14.1--stream_concat
+  - 11.4.14.1--stream_concat-sim
+  asserted_note: 11.4.14.1--stream_concat-sim (run-time casesskipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.14.2
+  requirement: The slice size is a constant integral expression or a simple type
+  asserted_by:
+  - 11.4.14.2--reorder_stream
+  - 11.4.14.2--reorder_stream_byte
+  - 11.4.14.1--stream_concat
+  - 11.4.14.3_simple_unpack_stream-sim
+  asserted_note: 11.4.14.2--reorder_stream (<< 8); 11.4.14.2--reorder_stream_byte (<<byte); 11.4.14.1--stream_concat
+    (>>8); 11.4.14.3_simple_unpack_stream-sim (<<2)
+  hlc_reports: 'The slice size is the stream Operation''s first operand: a Constant, or for byte a typespec; no
+    message'
+  status: Supported
+- clause: 11.4.14.2
+  requirement: '"If a constant integral expression is used, it shall be an error for the value of the expression
+    to be zero or negative."'
+  asserted_by: []
+  hlc_reports: 'Repro r07: no message for {<<0{a}} (line 9) (BUG-11)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: 11.4.14.2
+  requirement: '>> ignores the slice size and keeps the order; << reverses the order of the blocks'
+  asserted_by:
+  - 11.4.14.2--reorder_stream
+  - 11.4.14.2--reorder_stream_byte
+  asserted_note: 11.4.14.2--reorder_stream_byte (run-time casesskipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.4.14.3
+  requirement: A streaming concatenation can be the target of an assignment (unpack)
+  asserted_by:
+  - 11.4.14.4--dynamic_array_stream
+  - 11.4.14.4--dynamic_array_stream_with
+  - 11.4.14.4--dynamic_array_stream-sim
+  hlc_reports: The left-hand side is a right-to-left stream Operation over the four targets; no message
+  status: Supported
+- clause: 11.4.14.3
+  requirement: '"if more bits are needed than are provided by the source expression, an error shall be generated"'
+  asserted_by: []
+  hlc_reports: 'Repro r07: no message for {>>{a, b, c}} = 23''b1; (line 8) (BUG-10)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: 11.4.14.4
+  requirement: with [range] streams part of a one-dimensional unpacked array, and the range may use data unpacked
+    earlier
+  asserted_by:
+  - 11.4.14.4--dynamic_array_stream_with
+  hlc_reports: 'The third unpack operand is o_data with [0 +: o_len]; no message'
+  status: Supported
+- clause: 11.4.14.4
+  requirement: The range is integral and within bounds; a variable-size array is resized on unpack
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.5.1
+  requirement: A bit-select addresses one bit with an index expression
+  asserted_by:
+  - 11.5.1--idx_select
+  - 11.5.1--idx_select-sim
+  - 11.5.1_simple_idx_select-sim
+  hlc_reports: A BitSelect with prefix and index; no message
+  status: Supported
+- clause: 11.5.1
+  requirement: '"A bit-select or part-select of a scalar, or of a real variable or real parameter, shall be illegal."'
+  asserted_by: []
+  hlc_reports: 'Repro r08: no message for s[0] on the scalar s (line 9) or r[0] on the real r (line 10) (BUG-12)'
+  status: Not supported
+  findings:
+  - BUG-12
+- clause: 11.5.1
+  requirement: '"Both msb_expr and lsb_expr shall be constant integer expressions"; "The first expression shall
+    address a more significant bit than the second expression."'
+  asserted_by:
+  - 11.5.1--non_idx_part_select
+  - 11.5.1--non_idx_part_select-sim
+  - 11.5.1_simple_non_idx_part_select-sim
+  hlc_reports: 'The constant part-selects are PartSelects with their bounds; repro r08: no message for v[i:0] (line
+    11) or v[0:3] of logic [7:0] v (line 12) (BUG-13, BUG-14)'
+  status: Partially supported
+  findings:
+  - BUG-13
+  - BUG-14
+- clause: 11.5.1
+  requirement: 'Indexed part-selects +: and -:: "the width_expr shall be a positive constant integer expression"'
+  asserted_by:
+  - 11.5.1--idx_pos_part_select
+  - 11.5.1--idx_neg_part_select
+  - 11.5.1_simple_idx_pos_part_select-sim
+  - 11.5.1_simple_idx_neg_part_select-sim
+  - illegal_range
+  hlc_reports: '[ERR:CP3301] 23:14: Invalid range: "a[i+:0]". and the same for a[i-:-2], a[i+:4''d0] and a[i+:1''bx];
+    repro r08: no message for the non-constant width v[i+:i] (line 14) (BUG-13)'
+  status: Partially supported
+  findings:
+  - BUG-13
+- clause: 11.5.1
+  requirement: An out-of-range or x/z select reads x (4-state) or 0 (2-state); a write through it has no effect
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.5.2
+  requirement: An array element is selected with one index per dimension; bit-selects and part-selects then apply
+    as in 11.5.1
+  asserted_by:
+  - 11.5.2--array_addressing
+  - 11.5.2--multi_dim_array_addressing
+  - 11.5.2_simple_array_addressing-sim
+  - 11.5.2--array_addressing-sim
+  - 11.5.2--multi_dim_array_addressing-sim
+  hlc_reports: Nested BitSelects with constant and variable indexes; no message
+  status: Supported
+- clause: 11.5.2
+  requirement: '"If the address is invalid (it is out of bounds or has one or more x or z bits), then the value
+    of the reference shall be as described in 7.4.5."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.5.3
+  requirement: 'Longest static prefix: a definition used by 9.2.2.2 and 6.5'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '11.6'
+  requirement: '"In the case of the addition operator, the bit length of the largest operand, including the left-hand
+    side of an assignment, shall be used."'
+  asserted_by: []
+  hlc_reports: Needs the elaborated model; expression sizes are not in the definition model
+  status: UNVERIFIED
+- clause: 11.6.1
+  requirement: '"Table 11-21 shows how the form of an expression shall determine the bit lengths of the results";
+    context-determined and self-determined operands'
+  asserted_by: []
+  hlc_reports: Needs the elaborated model; expression sizes are not in the definition model
+  status: UNVERIFIED
+- clause: '11.7'
+  requirement: '"Two system functions are used to handle type casting on expressions: $signed() and $unsigned()"'
+  asserted_by:
+  - 11.7--signed_func
+  - 11.7--unsigned_func
+  - 11.7--signed_func-sim
+  - 11.7--unsigned_func-sim
+  hlc_reports: Each call holds its argument (4'b1000, and -4 as a unary minus Operation); no message, except a CP3209
+    warning on a $display argument in 11.7--signed_func-sim (OBS-1)
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 11.8.1
+  requirement: '"Expression type depends only on the operands"; the rules for the type of each expression form'
+  asserted_by: []
+  hlc_reports: Needs the elaborated model; operation result types are not in the definition model
+  status: UNVERIFIED
+- clause: 11.8.2
+  requirement: Context-determined operands take the type and size of the result; propagation converts each simple
+    operand, sign-extending only for a signed type
+  asserted_by: []
+  hlc_reports: Needs the elaborated model
+  status: UNVERIFIED
+- clause: 11.8.3
+  requirement: 'Assignment evaluation: size the right-hand side, extend it (sign extension only if it is signed),
+    then truncate or assign'
+  asserted_by: []
+  hlc_reports: Needs the elaborated model
+  status: UNVERIFIED
+- clause: 11.8.4
+  requirement: A signed value with an x or z sign bit extends with x or z; any x or z bit makes a non-logical result
+    x
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '11.9'
+  requirement: '"the only member names allowed after the tagged keyword are the member names for the expression
+    type"'
+  asserted_by:
+  - 11.9--tagged_union
+  - 11.9--tagged_union_member_access
+  hlc_reports: 'Tagged patterns Invalid and Valid with 42; repro r09: [ERR:CP3046] 7:17: Member "Bogus" is not defined.'
+  status: Supported
+- clause: '11.9'
+  requirement: '"the member expression shall have the corresponding member type"'
+  asserted_by: []
+  hlc_reports: 'Repro r09: no message for tagged Rec 5, where Rec is a structure member (line 8) (BUG-15)'
+  status: Not supported
+  findings:
+  - BUG-15
+- clause: '11.9'
+  requirement: '"Members of tagged unions can be read or assigned using the usual dot notation."'
+  asserted_by:
+  - 11.9--tagged_union_member_access
+  - 11.9--tagged_union_member_access-sim
+  hlc_reports: b.Valid is a path to the member; no message
+  status: Supported
+- clause: '11.9'
+  requirement: '"An attempt to read or assign a value whose type is inconsistent with the tag results in a run-time
+    error."'
+  asserted_by:
+  - 11.9--tagged_union_member_access_inv
+  asserted_note: 11.9--tagged_union_member_access_inv (expects no compile error, in line with the run-time rule;
+    its run-time case is skipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '11.10'
+  requirement: '"String literal operands shall be treated as constant numbers consisting of a sequence of 8-bit
+    ASCII codes, one per character."'
+  asserted_by:
+  - 11.10--string_bit_array
+  - 11.10.1--string_compare
+  - 11.10.1--string_copy
+  - 11.10.1--string_concat
+  - 11.10.3--empty_string
+  hlc_reports: String Constants with their text, assigned to bit [8*14:1] variables; no message
+  status: Supported
+- clause: 11.10.1
+  requirement: Copy, comparison and concatenation of string literals use the ordinary assignment, equality and concatenation
+    operators
+  asserted_by:
+  - 11.10.1--string_copy
+  - 11.10.1--string_compare
+  - 11.10.1--string_concat
+  hlc_reports: Assignments, and $display arguments that compare or concatenate a and b; no message
+  status: Supported
+- clause: 11.10.2
+  requirement: '"When string literals are assigned to vectors, the values stored shall be padded on the left with
+    zeros"; comparison and concatenation do not distinguish padding zeros from NUL'
+  asserted_by:
+  - 11.10--string_bit_array
+  - 11.10.1--string_compare
+  asserted_note: 11.10.1--string_compare (run-time casesskipped)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 11.10.3
+  requirement: '"The empty string literal ("") shall be considered equivalent to the ASCII NUL ("\0")"'
+  asserted_by:
+  - 11.10.3--empty_string
+  - 11.10.3--empty_string-sim
+  asserted_note: 11.10.3--empty_string-sim (run-time casesskipped)
+  hlc_reports: '"" is a string Constant with an empty value; its comparison with 0 is run time'
+  status: Not tested
+- clause: '11.11'
+  requirement: '"The min:typ:max format can be used wherever expressions can appear", for example in delays'
+  asserted_by:
+  - 11.11--min_max_avg_delay
+  hlc_reports: '#(100:200:300) is a delay control over a min:typ:max Operation; no message'
+  status: Supported
+- clause: '11.12'
+  requirement: A let is declared with formal arguments and instantiated in an expression, here with named arguments
+  asserted_by:
+  - 11.12--let_construct
+  hlc_reports: The let declaration with its 3 formals, and a let expression with the arguments a, b, c; no message
+  status: Supported
+- clause: '11.12'
+  requirement: '"In the scope of declaration, a let body shall be defined before it is used."'
+  asserted_by: []
+  hlc_reports: 'Repro r10: no message for c = f1(a, b); on line 3, before the let on line 4 (BUG-16)'
+  status: Not supported
+  findings:
+  - BUG-16
+- clause: '11.12'
+  requirement: Hierarchical references to let expressions are not allowed
+  asserted_by: []
+  hlc_reports: 'Repro r10: [ERR:DV4813] 6:15: Design model property "Assignment/vpiRhs" has a value of invalid type "RefObj".
+    and [ERR:DV4813] 6:17: Design model property "RefObj/vpiActual" has a value of invalid type "LetExpr". for c = u.g(a);
+    (OBS-3)'
+  status: Not tested
+  findings:
+  - OBS-3
+- clause: '11.12'
+  requirement: Typed formals are event or a type allowed in 16.6, and actuals are cast to them; a let may be declared
+    in the scopes 11.12 lists
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '6.21'
+  requirement: '"an explicit static keyword shall be required when an initialization value is specified as part
+    of a static variable''s declaration"'
+  asserted_by:
+  - 11.4.14.3--unpack_stream
+  - 11.4.14.3--unpack_stream-sim
+  - 11.4.14.3--unpack_stream_pad
+  - 11.4.14.3--unpack_stream_pad-sim
+  - 11.4.14.3--unpack_stream_inv
+  hlc_reports: '[ERR:CP3103] 22:13: "d" is initialized in a static scope and must be declared static or automatic. and the same message in the other
+    four (TEST-4)'
+  status: Supported
+  findings:
+  - TEST-4
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: A range bound that reads a variable is accepted as a constant expression
+  clause: 11.2.1
+  repro: 'r02: int v; then parameter int P1 = v + 1; (line 4) and logic [v:0] bad; (line 6). Control: parameter
+    int P2 = W * 2 + $clog2(W); (line 5)'
+  expected: '"The operands of a constant expression consist of constant numbers, strings, parameters, constant bit-selects
+    and part-selects of parameters, non-void constant function calls (see 13.4.3), constant system function calls,
+    and constant built-in method calls only."'
+  actual: 'r02: [ERR:CP3321] 4:22: A constant expression is required (see "v"). for the parameter value (line 4);
+    no message for the range bound (line 6)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-2
+  title: A comparison of unpacked arrays of non-equivalent types is accepted
+  clause: 11.2.2
+  repro: 'r12: int a1[3]; byte a3[3]; int a4[4]; then b = (a1 == a3); (line 8) and b = (a1 == a4); (line 9). Control:
+    b = (a1 == a2); with int a2[3] (line 10)'
+  expected: '"If the two operands of a comparison operator are aggregate expressions, they shall be of equivalent
+    type as defined in 6.22.2."'
+  actual: No message for any line
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-3
+  title: Operators that take only integral operands are accepted on real operands
+  clause: 11.3.1
+  repro: 'r01: real r, s; then r % s, r & s, ~r, r << 1, &r, r === s, r ==? s, r %= 2.0 and r <<= 1 (lines 6-14).
+    Control: r + s * 2.0 / s - s ** 2.0, (r < s) && !r and r++ (lines 15-17)'
+  expected: '"Table 11-1 shows what operators may be applied to real operands." Table 11-1 gives %, ~, the bitwise
+    and reduction operators, the shifts, ==?, !=?, %= and the bitwise and shift assignments as Integral, and ===,
+    !== as "Any except real and shortreal". Interpretation: an operand type that Table 11-1 does not list is illegal'
+  actual: No message for any line
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-4
+  title: A conditional operator over unpacked structures of different types is accepted
+  clause: 11.4.11
+  repro: 'r11: typedef struct { int a; } S1; and an identical S2; r1 = c ? s1 : s2; (line 8). Control: r1 = c ?
+    s1 : r1; (line 9)'
+  expected: '"For all other cases, the type of the first expression and second expression shall be equivalent (see
+    6.22.2)."'
+  actual: No message for any line
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-5
+  title: Unsized constants in a concatenation are accepted
+  clause: 11.4.12
+  repro: 'r04: x = {1, a}; (line 6) and x = {a, ''hF}; (line 7). Control: x = {4''d1, a}; (line 8)'
+  expected: '"Unsized constant numbers shall not be allowed in concatenations."'
+  actual: No message for lines 6-8
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-6
+  title: A bit-select of a concatenation is modeled without a name and reported as an error
+  clause: 11.4.12
+  repro: 'r04: y = {a, b}[5]; (line 9). Control: x[3:0] = {a, b}[3:0]; (line 10)'
+  expected: '"One or more bits of a concatenation can be selected as if the concatenation were a packed array with
+    the range [n-1:0], where n is the number of bits in the concatenation."'
+  actual: '[ERR:DV4841] 9:9: Select name "" does not match pretty-printed name {a, b}[5]. The model dump shows the
+    BitSelect without a name (dump line 248), while the PartSelect of line 10 is named {a, b} [3:0] (dump lines
+    311-313)'
+  component: Definition model
+  covered_by: No. New test needed
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r04 compiles with no message, the select {a, b} [5] included'
+- id: BUG-7
+  title: A replication connected to an output port is accepted
+  clause: 11.4.12.1
+  repro: 'r05: sub u1(.q({2{a[1:0]}})); where q is output logic [3:0] (line 5)'
+  expected: '"expressions containing replications shall not appear on the left-hand side of an assignment and shall
+    not be connected to output or inout ports."'
+  actual: 'No message. The left-hand-side case is rejected: r14 gives [SNT:PA1510] 6:5: Syntax error: no viable
+    alternative at input ''{2'','
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-8
+  title: A zero replication outside a concatenation with a positive-size operand is accepted
+  clause: 11.4.12.1
+  repro: 'r05 with parameter P = 32;: assign c = { {{32-P{1''b1}}}, a[P- 1:0] }; (line 7, the LRM''s own illegal
+    example) and x = {0{1''b1}}; (line 9). Control: assign b = { {32-P{1''b1}}, a[P- 1:0] }; (line 6)'
+  expected: '"A replication with a zero multiplier is considered to have a size of zero and is ignored. Such a replication
+    shall appear only within a concatenation in which at least one of the operands of the concatenation has a positive
+    size."'
+  actual: No message for lines 7 and 9
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-9
+  title: A streaming concatenation used as an operand without a cast is accepted
+  clause: 11.4.14
+  repro: 'r07: x = {<<{a}} + 1; (line 10). Control: x = {<<8{a}}; (line 13)'
+  expected: '"It shall be an error to use a streaming_concatenation as an operand in an expression without first
+    casting it to a bit-stream type."'
+  actual: No message for line 10
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-10
+  title: 'Stream width errors are not reported: a stream wider than a fixed-size target, and an unpack source with
+    too few bits'
+  clause: 11.4.14, 11.4.14.3
+  repro: 'r07 with int a, b, c;: j = {>>{a, b, c}}; into int j (line 7) and {>>{a, b, c}} = 23''b1; (line 8). Control:
+    d = {>>{a, b, c}}; into bit [99:0] d and {>>{a, b, c}} = 96''b1; (lines 11-12)'
+  expected: "\"If the target represents a fixed-size variable that is narrower (has fewer bits) than the stream,\
+    \ an error shall be generated.\" (11.4.14) \u2022 \"However, if more bits are needed than are provided by the\
+    \ source expression, an error shall be generated.\" (11.4.14.3)"
+  actual: No message for lines 7-8
+  component: Semantic checks
+  covered_by: 'Partly: 11.4.14.3--unpack_stream_inv has the narrow-target check, skipped as an HLC gap; its fixture
+    also needs the TEST-4 fix'
+- id: BUG-11
+  title: A streaming slice size of zero is accepted
+  clause: 11.4.14.2
+  repro: 'r07: x = {<<0{a}}; (line 9). Control: x = {<<8{a}}; (line 13)'
+  expected: '"If a constant integral expression is used, it shall be an error for the value of the expression to
+    be zero or negative."'
+  actual: No message for line 9
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-12
+  title: Bit-selects of a scalar and of a real variable are accepted
+  clause: 11.5.1
+  repro: 'r08: logic s; real r; then t = s[0]; (line 9) and t = r[0]; (line 10). Control: p = v[7:4]; (line 16)'
+  expected: '"A bit-select or part-select of a scalar, or of a real variable or real parameter, shall be illegal."'
+  actual: No message for lines 9-10
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-13
+  title: Part-selects with a non-constant bound or width are accepted
+  clause: 11.5.1
+  repro: 'r08 with int i;: p = v[i:0]; (line 11) and p = v[i+:i]; (line 14). Control: p = v[i+:0]; (line 13) is
+    rejected; p = v[i+:4]; (line 15) is legal and accepted'
+  expected: "\"Both msb_expr and lsb_expr shall be constant integer expressions.\" \u2022 \"the width_expr shall\
+    \ be a positive constant integer expression.\""
+  actual: 'Line 13 only: [ERR:CP3301] 13:9: Invalid range: "v[i+:0]". Nothing for lines 11 and 14'
+  component: Semantic checks
+  covered_by: 'No: illegal_range covers non-positive constant widths only. New should-fail test needed'
+- id: BUG-14
+  title: A part-select whose bounds run against the declared direction is accepted
+  clause: 11.5.1
+  repro: 'r08: logic [7:0] v; then p = v[0:3]; (line 12). Control: p = v[7:4]; (line 16)'
+  expected: '"The first expression shall address a more significant bit than the second expression."'
+  actual: No message for line 12
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-15
+  title: A tagged union expression whose value does not have the member's type is accepted
+  clause: '11.9'
+  repro: 'r09: union tagged { void Invalid; int Valid; S Rec; } with S a structure; vi = tagged Rec 5; (line 8).
+    Control: vi = tagged Bogus 5; (line 7) is rejected; vi = tagged Rec sv; (line 10) is legal and accepted'
+  expected: '"the only member names allowed after the tagged keyword are the member names for the expression type,
+    and the member expression shall have the corresponding member type."'
+  actual: 'Line 7 only: [ERR:CP3046] 7:17: Member "Bogus" is not defined. Nothing for line 8'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-16
+  title: A let used before its declaration is accepted
+  clause: '11.12'
+  repro: 'r10: initial c = f1(a, b); (line 3) before let f1(x, y) = x & y; (line 4). Control: the same call after
+    the declaration (line 7)'
+  expected: '"In the scope of declaration, a let body shall be defined before it is used."'
+  actual: No message for line 3; the log has only the two DV4813 messages for line 6 (OBS-3)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: TEST-1
+  program_case: "11.3.6--assign_in_expression-sim (BEndsUpEqualToCPlusOne) \u2022 11.3.6--assignment_in_expression-sim\
+    \ (BEndsUpEqualToCPlusOne) \u2022 11.3.6--two_assign_in_expr-sim (BAndDBothEndUpEqualToEPlusCPlusTwo) \u2022\
+    \ 11.4.1--assignment-sim (AEndsUpTwelveThenFive)"
+  program:
+  - 11.3.6--assign_in_expression-sim
+  - 11.3.6--assignment_in_expression-sim
+  - 11.3.6--two_assign_in_expr-sim
+  - 11.4.1--assignment-sim
+  defect: The skip messages say HLC has "no post-execution value for a Net", but the fixtures declare int and reg
+    variables, which the model holds as Variables
+  fix: Say "Variable" in the four skip messages
+- id: TEST-2
+  program_case: "11.4.1--assignment-sim (DesignHasThreeTypespecs) \u2022 11.7--unsigned_func (AssignmentRhsIsSignedCallOfUnaryMinusFourOperation)"
+  program:
+  - 11.4.1--assignment-sim
+  - 11.7--unsigned_func
+  defect: 'Case names that do not match their checks: DesignHasThreeTypespecs expects 4 typespecs; AssignmentRhsIsSignedCallOfUnaryMinusFourOperation checks a $unsigned call'
+  fix: Rename the cases DesignHasFourTypespecs and AssignmentRhsIsUnsignedCallOfUnar yMinusFourOperation
+- id: TEST-3
+  program_case: "11.4.10--arith-shift-assignment-signed (CompilerReportsErrors) \u2022 11.4.10--arith-shift-signed\
+    \ (CompilerReportsErrors) \u2022 11.7--signed_func-sim (CompilerReportsErrors)"
+  program:
+  - 11.4.10--arith-shift-assignment-signed
+  - 11.4.10--arith-shift-signed
+  - 11.7--signed_func-sim
+  defect: The case is named for errors but requires the CP3209 "Signed vs Unsigned port connection" warnings for
+    $display arguments, which are not port connections (OBS-1); it locks in a misleading warning
+  fix: Drop the CP3209 expectations, check that no error is reported, and name the case for what it checks
+- id: TEST-4
+  program_case: "11.4.14.3--unpack_stream \u2022 11.4.14.3--unpack_stream-sim \u2022 11.4.14.3--unpack_stream_pad\
+    \ \u2022 11.4.14.3--unpack_stream_pad-sim \u2022 11.4.14.3--unpack_stream_inv"
+  program:
+  - 11.4.14.3--unpack_stream
+  - 11.4.14.3--unpack_stream-sim
+  - 11.4.14.3--unpack_stream_pad
+  - 11.4.14.3--unpack_stream_pad-sim
+  - 11.4.14.3--unpack_stream_inv
+  defect: Each fixture declares d with an initializer inside an initial block without static or automatic, which
+    6.21 makes illegal; HLC reports CP3103 and the tests expect it. The streaming examples are thus compiled from
+    illegal code, and the should-fail fixture fails for the 6.21 reason instead of its stream width. Its skip message
+    also calls this pack an unpack
+  fix: Declared at module level or with automatic, and expect no error in the four legal fixtures; 11.4.14.3--unpack_stream_inv
+    then fails only for the width (BUG-10). Call it a pack in the skip message
+- id: OBS-1
+  program: "11.4.10--arith-shift-assignment-signed \u2022 11.4.10--arith-shift-signed \u2022 11.7--signed_func-sim"
+  observation: 'HLC prints [WRN:CP3209] 25:39: Port "b" connects a signed and an unsigned signal. and similar for
+    signed variables passed to $display . A $display argument is not a port connection and the code is legal; the
+    warning is allowed but misleading'
+- id: OBS-2
+  program: None (repros r03 and r14)
+  observation: 'After real errors HLC adds [ERR:DV4811] 1:1: Design model has 1 orphan object(s). and [ERR:DV4812] Design model has 3 weakly referenced object(s). (r03; 2 weak nodes in r14): follow-on messages about model internals that count as extra errors'
+- id: OBS-3
+  program: None (repro r10)
+  observation: 'A hierarchical reference to a let, c = u.g(a); , is rejected only by two model messages, [ERR:DV4813]
+    6:15: Design model property "Assignment/vpiRhs" has a value of invalid type "RefObj". and [ERR:DV4813] 6:17: Design model
+    property "RefObj/vpiActual" has a value of invalid type "LetExpr". ; no message names the rule'
+- id: OBS-4
+  program: None (repros r03 and r06)
+  observation: 'CP3320 and CP3340 end with the module name instead of the offending expression: Illegal expression
+    in this context: top. and Illegal left-hand side of assignment: top.'

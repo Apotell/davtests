@@ -1,0 +1,237 @@
+# Chapter 40 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 40
+title: Code coverage control and API
+lrm_pages: ''
+suite_commit: '7af5ded75f'
+reported: '2026-12-19'
+reported_hlc: ''
+subclauses:
+- clause: '40.1'
+  title: General
+  status: Not applicable
+- clause: '40.2'
+  title: Overview
+  status: Not applicable
+- clause: 40.2.1
+  title: SystemVerilog coverage API
+  status: Not tested
+- clause: 40.2.2
+  title: Nomenclature
+  status: Not applicable
+- clause: '40.3'
+  title: SystemVerilog real-time coverage access
+  status: Not applicable
+- clause: 40.3.1
+  title: Predefined coverage constants in SystemVerilog
+  status: Not tested
+- clause: 40.3.2
+  title: Built-in coverage access system functions
+  status: Not tested
+- clause: 40.3.2.1
+  title: $coverage_control
+  status: Not tested
+- clause: 40.3.2.2
+  title: $coverage_get_max
+  status: Not tested
+- clause: 40.3.2.3
+  title: $coverage_get
+  status: Not tested
+- clause: 40.3.2.4
+  title: $coverage_merge
+  status: Not tested
+- clause: 40.3.2.5
+  title: $coverage_save
+  status: Not tested
+- clause: '40.4'
+  title: FSM recognition
+  status: Not tested
+- clause: 40.4.1
+  title: Specifying signal that holds current state
+  status: Not tested
+- clause: 40.4.2
+  title: Specifying part-select that holds current state
+  status: Not tested
+- clause: 40.4.3
+  title: Specifying concatenation that holds current state
+  status: Not tested
+- clause: 40.4.4
+  title: Specifying signal that holds next state
+  status: Not tested
+- clause: 40.4.5
+  title: Specifying current and next state signals in same declaration
+  status: Not tested
+- clause: 40.4.6
+  title: Specifying possible states of FSM
+  status: Not tested
+- clause: 40.4.7
+  title: Pragmas in one-line comments
+  status: Not tested
+- clause: 40.4.8
+  title: Example
+  status: Not tested
+- clause: '40.5'
+  title: VPI coverage extensions
+  status: Not applicable
+- clause: 40.5.1
+  title: Extensions to VPI enumerations
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: 40.5.2
+  title: Obtaining coverage information
+  status: Not tested
+- clause: 40.5.3
+  title: Controlling coverage
+  status: Not tested
+requirements:
+- clause: '40.1'
+  requirement: Informative description of the clause
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 40.2.1
+  requirement: '"This API shall be similar for all coverages." (a design criterion of the API itself)'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 40.2.1
+  requirement: '"At a minimum, the following types of coverage shall be supported": statement, toggle, FSM and assertion
+    coverage'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope: HLC collects no coverage'
+  status: Not tested
+- clause: 40.2.2
+  requirement: 'Nomenclature: "Full coverage means both are seen; otherwise, some implementations can query for
+    partial coverage."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 40.3.1
+  requirement: '"The following predefined `define macros represent basic real-time coverage capabilities accessible
+    directly from SystemVerilog"'
+  asserted_by: []
+  hlc_reports: 'Repro r01: `SV_COV_START , `SV_COV_OK and `SV_COV_STATEMENT are used with no definition in the file;
+    0 errors, 0 warnings, and the model dump gives the values "0" , "1" and "22"'
+  status: Not tested
+- clause: 40.3.2
+  requirement: The built-in coverage system functions; "The return value is an integer"
+  asserted_by: []
+  hlc_reports: 'Repro r02: $coverage_control , $coverage_get_max , $coverage_get , $coverage_merge and $coverage_save
+    compile with 0 errors, 0 warnings, each as a SysFuncCall bound to a built-in function integer'
+  status: Not tested
+- clause: 40.3.2.1
+  requirement: '"Starting coverage on an instance that has already had coverage started via a prior call to $coverage_control()
+    shall have no effect."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.3.2.1
+  requirement: '" `SV_COV_CHECK checks whether coverage information can be obtained from the specified hierarchy."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.3.2.2
+  requirement: '"This value shall remain constant across the duration of the simulation." ($coverage_get_max)'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.3.2.3
+  requirement: '"The return value follows the same pattern as $coverage_get_max() (see 40.3.2.2), but with pos_num
+    representing the current coverage level, i.e., the number of the coverable items that have been covered in this/these
+    hierarchy(ies)."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.3.2.4
+  requirement: '"If name does not exist or does not correspond to a coverage database from the same design, an error
+    shall occur." ($coverage_merge)'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.3.2.5
+  requirement: '"Data saved to the database shall be retrieved later by using $coverage_merge() and supplying the
+    same name."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.3.2.5
+  requirement: '"Saving coverage shall not have any effect on the state of coverage in this simulation."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.3.2.5
+  requirement: '"It is not an error to overwrite a previously existing name."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '40.4'
+  requirement: '"The presence of any of these standard FSM description additions shall override the tool''s default
+    extraction mechanism."'
+  asserted_by: []
+  hlc_reports: 'Coverage tool, out of scope. Repro r03: the FSM of Figure 40-2, with its pragmas in comments, compiles
+    with 0 errors, 0 warnings'
+  status: Not tested
+- clause: 40.4.3
+  requirement: '"Bit-selects or part-selects of signals cannot be used in the concatenation." (the state-vector
+    pragma)'
+  asserted_by: []
+  hlc_reports: Coverage tool, out of scope
+  status: Not tested
+- clause: 40.4.4
+  requirement: '"This pragma can be omitted if, and only if, the FSM does not have a signal for the next state."'
+  asserted_by: []
+  hlc_reports: Coverage tool, out of scope
+  status: Not tested
+- clause: 40.5.1
+  requirement: The extensions to the VPI enumerations, among them the coverage status property vpiCoveredMax (defined
+    in Annex M)
+  asserted_by: []
+  hlc_reports: 'The header check: 22 of the 23 names of 40.5.1 are in the install''s sv_vpi_user.h ; vpiCoveredMax
+    is not (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: 40.5.2
+  requirement: '"To obtain coverage information, the vpi_get() function is extended with additional VPI properties
+    that can be obtained from the following existing handles"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.5.2
+  requirement: '"The number returned shall always be 1 when applied to an assertion or FSM state handle." (vpiCoveredMax)'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.5.3
+  requirement: '"Control of the collection of coverage shall be through the vpi_control() routine"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 40.5.3
+  requirement: '"coverageControl shall be vpiCoverageStart, vpiCoverageStop, vpiCoverageReset, or vpiCoverageCheck,
+    as defined in 40.5.1."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope; the header check: the four names are in sv_vpi_user.h'
+  status: Not tested
+findings:
+- id: BUG-1
+  title: vpiCoveredMax is missing from sv_vpi_user.h
+  clause: 40.5.1
+  repro: Search the install's include/hldb/*vpi*.h for the 23 names that 40.5.1 adds to the VPI enumerations
+  expected: '40.5.1 lists vpiCoveredMax among the coverage status properties, and Annex M defines it in sv_vpi_user.h;
+    40.5.2 uses it: vpi_get(vpiCoveredMax, handle)'
+  actual: No vpiCoveredMax in any of the include files. sv_vpi_user.h has vpiCovered (765), vpiCoverMax (766) and
+    vpiCoveredCount (767). The other 22 names of 40.5.1 are present (also chapter 36, BUG-1)
+  component: VPI include files
+  covered_by: No. New test needed
+- id: TEST-1
+  program_case: '(none: no chapter 40 program)'
+  program: []
+  defect: No test checks the predefined coverage macros, the coverage system functions or the VPI coverage names
+  fix: Add a test from repros r01 and r02 that checks the macro values and the bound system functions in the model
+- id: OBS-1
+  program: r02_coverage_sysfuncs
+  observation: The built-in coverage functions are declared with no arguments, so HLC accepts any argument list;
+    40.3.2 leaves wrong arguments to run time ("An error occurred (typically due to using incorrect arguments)"
+    gives `SV_COV_ERROR )

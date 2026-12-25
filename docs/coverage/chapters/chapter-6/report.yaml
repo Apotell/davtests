@@ -1,0 +1,1671 @@
+# Chapter 6 report, migrated from the 2026-12-14 report (PDF) without changing its judgments.
+chapter: 6
+title: Data types
+run: "20261214-report"
+lrm_pages: 88-145
+suite_commit: '7af5ded75f'
+build: CMake + Ninja, LLVM clang, RelWithDebInfo
+verdict: >-
+  In run 1118 no case fails: the case the report counted as a test defect (TEST-21) passes, because HLC now gives an enum without a written base type the int base. One skip hides a real HLC bug (BUG-3); the other is a test
+  defect (TEST-3). The pass rate overstates conformance: minimal repros confirm the HLC bugs of
+  section 4, only BUG-3 is caught by a test, and several programs pass only because their cases
+  assert the buggy behaviour.
+clause_numbers: >-
+  Eight programs carry no clause number in their name. Each is counted under the clause its fixture
+  file is named after: `uwire_on_pass_switch` under 6.6.2, `illegal_net_declarations` and
+  `illegal_reg_after_net_type` under 6.7.1, `illegal_hier_type_reference` under 6.18,
+  `localparam_no_value` under 6.20.4, `illegal_declaration_location` and `missing_lifetime_keyword`
+  under 6.21, and `missing_var_keyword` under 6.23. `6.20.2.1--parameter_unbounded` uses a number that
+  IEEE 1800-2023 does not have; it tests `$` parameters and is counted under 6.20.7. These eight programs run without `-timescale`, so
+  each also prints `[WRN:CP3141] No timescale set`; that warning is left out of section 2.
+result_legend: >-
+  Several programs gate their elaboration-only checks on `getElaborated()`; HLC 1.84 produces
+  a definition model only, so those checks do not run.
+build_and_run_note: >-
+  PASS means a test's assertions held. Passing tests lock in BUG-1, BUG-8, BUG-12 and BUG-14
+  (TEST-24, TEST-29, TEST-31); section 2 names them per program, with HLC's messages.
+failure_note: >-
+  Every bug below was seen in HLC's default flow, run with the options the suite uses
+  (`-timescale=1ns/1ns -d db`). Whether the still-unnamed elaborating option reports any of them is
+  UNVERIFIED. Where a line of a repro is marked as the control, HLC reports it correctly, which shows
+  the check exists and only the stated case is missed.
+
+subclauses:
+  - {clause: "6.1", title: General, status: Not applicable, note: Informative}
+  - {clause: "6.2", title: Data types and data objects, status: Not applicable, note: Informative}
+  - {clause: "6.3", title: Value set, status: Not tested}
+  - {clause: "6.3.1", title: Logic values, status: Not tested}
+  - {clause: "6.3.2", title: Strengths, status: Supported, note: "`illegal_net_declarations` (counted under 6.7.1) gets `[ERR:CP3254]` and `[ERR:CP3253]` at the right lines"}
+  - {clause: "6.3.2.1", title: Charge strength, status: Not tested}
+  - {clause: "6.3.2.2", title: Drive strength, status: Not tested}
+  - {clause: "6.4", title: Singular and aggregate types, status: Not applicable, note: Informative}
+  - {clause: "6.5", title: Nets and variables, status: Partially supported, bugs: [BUG-1]}
+  - {clause: "6.6", title: Net types, status: Not tested, note: Resolution values are simulation (out of scope)}
+  - {clause: "6.6.1", title: Wire and tri nets, status: Not tested, note: Resolution values are simulation (out of scope)}
+  - {clause: "6.6.2", title: Unresolved nets, status: Supported}
+  - {clause: "6.6.3", title: Wired nets, status: Not tested, note: Simulation (out of scope); declarations not tested}
+  - {clause: "6.6.4", title: Trireg net, status: Not tested, note: Simulation (out of scope); declarations not tested}
+  - {clause: "6.6.4.1", title: Capacitive networks, status: Not tested, note: Simulation (out of scope); declarations not tested}
+  - {clause: "6.6.4.2", title: Ideal capacitive state and charge decay, status: Not tested, note: Simulation (out of scope); declarations not tested}
+  - {clause: "6.6.5", title: Tri0 and tri1 nets, status: Not tested, note: Simulation (out of scope); declarations not tested}
+  - {clause: "6.6.6", title: Supply nets, status: Not tested, note: Simulation (out of scope); declarations not tested}
+  - {clause: "6.6.7", title: User-defined nettypes, status: Supported}
+  - {clause: "6.6.8", title: Generic interconnect, status: Supported, note: "The type an interconnect net takes from its connections needs elaboration (UNVERIFIED)"}
+  - {clause: "6.7", title: Net declarations, status: Supported, note: "`illegal_net_declarations` (counted under 6.7.1) gets `[ERR:CP3251]`"}
+  - {clause: "6.7.1", title: Net declarations with built-in net types, status: Supported}
+  - {clause: "6.7.2", title: Net declarations with user-defined nettypes, status: Supported, note: "Asserted incidentally by `6.6.8--ic_user_nettype` and `6.6.8--ic_lrm_mixed_nettypes` (counted under 6.6.8): 0 errors"}
+  - {clause: "6.7.3", title: Initialization of nets with user-defined nettypes, status: Not tested, note: Simulation (out of scope)}
+  - {clause: "6.8", title: Variable declarations, status: Supported, note: "`illegal_declaration_location` (counted under 6.21) gets `[ERR:CP3104]` at each automatic declaration"}
+  - {clause: "6.9", title: Vector declarations, status: Not tested}
+  - {clause: "6.9.1", title: Specifying vectors, status: Supported}
+  - {clause: "6.9.2", title: Vector net accessibility, status: Supported}
+  - {clause: "6.10", title: Implicit declarations, status: Partially supported, bugs: [BUG-2]}
+  - {clause: "6.11", title: Integer data types, status: Not tested}
+  - {clause: "6.11.1", title: Integral types, status: Not tested}
+  - {clause: "6.11.2", title: 2-state (two-value) and 4-state (four-value) data types, status: Not tested}
+  - {clause: "6.11.3", title: Signed and unsigned integer types, status: Not tested}
+  - {clause: "6.12", title: "Real, shortreal, and realtime data types", status: Partially supported, bugs: [BUG-3, BUG-4, BUG-5]}
+  - {clause: "6.12.1", title: Conversion, status: Not tested, note: No constant reduction in the model (OBS-20)}
+  - {clause: "6.13", title: Void data type, status: Supported}
+  - {clause: "6.14", title: Chandle data type, status: Supported}
+  - {clause: "6.15", title: Class, status: Not applicable, note: Informative}
+  - {clause: "6.16", title: String data type, status: Supported}
+  - {clause: "6.16.1", title: Len(), status: Supported}
+  - {clause: "6.16.2", title: Putc(), status: Supported}
+  - {clause: "6.16.3", title: Getc(), status: Supported}
+  - {clause: "6.16.4", title: Toupper(), status: Supported}
+  - {clause: "6.16.5", title: Tolower(), status: Supported}
+  - {clause: "6.16.6", title: Compare(), status: Supported}
+  - {clause: "6.16.7", title: Icompare(), status: Supported}
+  - {clause: "6.16.8", title: Substr(), status: Supported}
+  - {clause: "6.16.9", title: "Atoi(), atohex(), atooct(), atobin()", status: Supported}
+  - {clause: "6.16.10", title: Atoreal(), status: Supported}
+  - {clause: "6.16.11", title: Itoa(), status: Supported}
+  - {clause: "6.16.12", title: Hextoa(), status: Supported}
+  - {clause: "6.16.13", title: Octtoa(), status: Supported}
+  - {clause: "6.16.14", title: Bintoa(), status: Supported}
+  - {clause: "6.16.15", title: Realtoa(), status: Supported}
+  - {clause: "6.17", title: Event data type, status: Supported}
+  - {clause: "6.18", title: User-defined types, status: Supported}
+  - {clause: "6.19", title: Enumerations, status: Partially supported, bugs: [BUG-7]}
+  - {clause: "6.19.1", title: Defining new data types as enumerated types, status: Supported}
+  - {clause: "6.19.2", title: Enumerated type ranges, status: Not supported, bugs: [BUG-8]}
+  - {clause: "6.19.3", title: Type checking, status: Supported}
+  - {clause: "6.19.4", title: Enumerated types in numerical expressions, status: Supported}
+  - {clause: "6.19.5", title: Enumerated type methods, status: Not applicable, note: Introduction; see 6.19.5.1 to 6.19.5.7}
+  - {clause: "6.19.5.1", title: First(), status: Supported}
+  - {clause: "6.19.5.2", title: Last(), status: Supported}
+  - {clause: "6.19.5.3", title: Next(), status: Supported}
+  - {clause: "6.19.5.4", title: Prev(), status: Supported}
+  - {clause: "6.19.5.5", title: Num(), status: Supported}
+  - {clause: "6.19.5.6", title: Name(), status: Supported}
+  - {clause: "6.19.5.7", title: Using enumerated type methods, status: Not tested}
+  - {clause: "6.20", title: Constants, status: UNVERIFIED, note: Per-instance parameter overrides need elaboration}
+  - {clause: "6.20.1", title: Parameter declaration syntax, status: Supported, note: "`localparam_no_value` is counted under 6.20.4"}
+  - {clause: "6.20.2", title: Value parameters, status: Partially supported, bugs: [BUG-10]}
+  - {clause: "6.20.3", title: Type parameters, status: Partially supported, bugs: [BUG-11]}
+  - {clause: "6.20.4", title: Local parameters (localparam), status: Supported}
+  - {clause: "6.20.5", title: Specify parameters, status: Partially supported, bugs: [BUG-12, BUG-13]}
+  - {clause: "6.20.6", title: Const constants, status: Not tested, note: No case checks const (TEST-30)}
+  - {clause: "6.20.7", title: "$ as a constant", status: Partially supported, bugs: [BUG-14], note: "Held as an unbounded constant; accepted in a vector select (BUG-14)"}
+  - {clause: "6.21", title: Scope and lifetime, status: Partially supported, bugs: [BUG-15]}
+  - {clause: "6.22", title: Type compatibility, status: Not tested}
+  - {clause: "6.22.1", title: Matching types, status: Not tested}
+  - {clause: "6.22.2", title: Equivalent types, status: Not tested}
+  - {clause: "6.22.3", title: Assignment compatible, status: Not tested}
+  - {clause: "6.22.4", title: Cast compatible, status: Not tested}
+  - {clause: "6.22.5", title: Type incompatible, status: Not tested}
+  - {clause: "6.22.6", title: Matching nettypes, status: Not tested}
+  - {clause: "6.23", title: Type operator, status: Partially supported, bugs: [BUG-17]}
+  - {clause: "6.24", title: Casting, status: Not applicable, note: Introduction; see 6.24.1 to 6.24.3}
+  - {clause: "6.24.1", title: Cast operator, status: Partially supported, bugs: [BUG-18]}
+  - {clause: "6.24.2", title: "$cast dynamic casting", status: Supported}
+  - {clause: "6.24.3", title: Bit-stream casting, status: Partially supported, bugs: [BUG-19]}
+  - {clause: "6.25", title: Parameterized data types, status: Not tested}
+
+requirements:
+  - clause: "6.1"
+    requirement: Overview of the clause (informative)
+    hlc_reports: "-"
+    status: Not applicable
+  - clause: "6.2"
+    requirement: Definitions of data type and data object
+    hlc_reports: "-"
+    status: Not applicable
+  - clause: "6.3"
+    requirement: Four-value logic set; 4-state vs 2-state storage (6.3, 6.3.1)
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.3.2"
+    requirement: Charge strength only on a trireg net
+    asserted_by: [illegal_net_declarations]
+    hlc_reports: "`[ERR:CP3254]` at the line"
+    status: Supported
+  - clause: "6.3.2"
+    requirement: Drive strength only with a net declaration assignment
+    asserted_by: [illegal_net_declarations]
+    hlc_reports: "`[ERR:CP3253]` at the line"
+    status: Supported
+  - clause: "6.3.2.1"
+    requirement: Legal charge strengths (small, medium, large) and drive strengths; charge decay in the delay (6.3.2.1, 6.3.2.2)
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.4"
+    requirement: Singular and aggregate types (definitions)
+    hlc_reports: "-"
+    status: Not applicable
+  - clause: "6.5"
+    requirement: A net cannot be procedurally assigned
+    asserted_by: []
+    against:
+      - program: 6.20.2.1--parameter_unbounded
+        note: "treats `a[0:p] = 23` on a wire as legal (TEST-31)"
+    hlc_reports: Whole net rejected (CP3342); a select of a net accepted (BUG-1)
+    status: Partially supported
+    findings: [BUG-1]
+  - clause: "6.5"
+    requirement: A variable may have one continuous assignment
+    asserted_by: [6.5--variable_assignment]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.5"
+    requirement: Error for multiple continuous assignments to a variable
+    asserted_by: [6.5--variable_multiple_assignments]
+    hlc_reports: "`[ERR:CP3262]` at 20:9"
+    status: Supported
+  - clause: "6.5"
+    requirement: Error for mixed continuous and procedural writes
+    asserted_by: [6.5--variable_mixed_assignments]
+    hlc_reports: "`[ERR:CP3362]` at 22:24"
+    status: Supported
+  - clause: "6.5"
+    requirement: Redeclaring a name is illegal
+    asserted_by: [6.5--variable_redeclare]
+    hlc_reports: "`[ERR:CP3080]` at 19:7"
+    status: Supported
+  - clause: "6.5"
+    requirement: Element-wise drivers; initializer counts as a procedural write; writes to input-port variables; variables on inout; declare before use
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.6"
+    requirement: Built-in net types; wire and tri identical; values from drivers (6.6, 6.6.1)
+    asserted_by: []
+    asserted_note: tri1 only incidentally
+    hlc_reports: Resolution values are simulation (out of scope)
+    status: Not tested
+  - clause: "6.6.2"
+    requirement: Error for a uwire on a bidirectional pass-switch terminal
+    asserted_by: [uwire_on_pass_switch]
+    hlc_reports: "`[ERR:CP3214]` at both terminals"
+    status: Supported
+  - clause: "6.6.2"
+    requirement: Error for more than one driver on a uwire bit
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.6.3"
+    requirement: "Wired, trireg, tri0/tri1 and supply nets: resolution, charge storage, decay (6.6.3 to 6.6.6)"
+    asserted_by: []
+    hlc_reports: Simulation (out of scope); declarations not tested
+    status: Not tested
+  - clause: "6.6.7"
+    requirement: nettype declaration with a data type
+    asserted_by: [6.6.7--nettype]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.6.7"
+    requirement: "`nettype ... with` binds to the resolution function"
+    asserted_by: [6.6.7--nettype_resolution_fn]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.6.7"
+    requirement: Alias form; allowed data types; resolution-function rules; nettype only for nets; multiple drivers without resolution
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.6.8"
+    requirement: Legal interconnect declarations, arrays, ports, selects, alias, scopes, user nettypes
+    asserted_by: [6.6.8--ic_decl_forms, 6.6.8--ic_decl_dimensions, 6.6.8--ic_net_alias, 6.6.8--ic_scopes, 6.6.8--ic_selects_in_connections]
+    asserted_note: (+5 more)
+    hlc_reports: 0 errors; net type interconnect
+    status: Supported
+  - clause: "6.6.8"
+    requirement: Interconnect not allowed in continuous or procedural assignments, force, expressions or procedural context
+    asserted_by: [6.6.8--ic_err_continuous_assign, 6.6.8--ic_err_expressions, 6.6.8--ic_err_procedural]
+    hlc_reports: "`[ERR:CP3256]`, `[ERR:CP3261]` at each use"
+    status: Supported
+  - clause: "6.6.8"
+    requirement: Interconnect has no data type, strength or declaration assignment, at most one delay and two names (6.6.8, 6.7.1)
+    asserted_by: [6.6.8--ic_err_syntax_data_type, 6.6.8--ic_err_syntax_strength, 6.6.8--ic_err_syntax_decl_assignment, 6.6.8--ic_err_syntax_three_delays, 6.6.8--ic_err_syntax_three_names]
+    asserted_note: (+1 more)
+    hlc_reports: "`[SNT:PA1510]` / `[SNT:PA1511]` at the line"
+    status: Supported
+  - clause: "6.6.8"
+    requirement: An interconnect net takes its type from its connections
+    asserted_by: [6.6.8--interconnect]
+    asserted_note: (case skipped)
+    hlc_reports: Needs elaboration
+    status: UNVERIFIED
+  - clause: "6.6.8"
+    requirement: assign/deassign/release, primitive terminals, signed interconnect, charge strength
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.7"
+    requirement: vectored/scalared need a packed dimension
+    asserted_by: [illegal_net_declarations]
+    hlc_reports: "`[ERR:CP3251]`"
+    status: Supported
+  - clause: "6.7.1"
+    requirement: A net type keyword followed by reg is an error
+    asserted_by: [illegal_reg_after_net_type]
+    hlc_reports: "`[ERR:CP3105]`"
+    status: Supported
+  - clause: "6.7.1"
+    requirement: Allowed net data types; default value z
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.7.2"
+    requirement: Nets of user-defined nettypes
+    asserted_by: [6.6.8--ic_user_nettype, 6.6.8--ic_lrm_mixed_nettypes]
+    asserted_note: (incidental)
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.7.3"
+    requirement: Initialization of nets of user-defined nettypes
+    asserted_by: []
+    hlc_reports: Simulation (out of scope)
+    status: Not tested
+  - clause: "6.8"
+    requirement: automatic declaration outside a procedural context is illegal
+    asserted_by: [illegal_declaration_location]
+    hlc_reports: "`[ERR:CP3104]` at each"
+    status: Supported
+  - clause: "6.8"
+    requirement: Other declaration rules (data type required without var; packed dimensions on unpacked struct)
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.9"
+    requirement: An object without a range is 1 bit
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.9.1"
+    requirement: "Vector range `[msb:lsb]`"
+    asserted_by: [6.9.1--logic_vector]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.9.1"
+    requirement: Negative or ascending bounds; x/z in bounds illegal; signed; 65536-bit vectors
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.9.2"
+    requirement: vectored / scalared recorded on vector nets
+    asserted_by: [6.9.2--vector_vectored, 6.9.2--vector_scalared]
+    hlc_reports: Flags set
+    status: Supported
+  - clause: "6.9.2"
+    requirement: vectored only in a net declaration
+    asserted_by: [6.9.2--vector_vectored_inv]
+    hlc_reports: "`[SNT:PA1512]` at 17:7"
+    status: Supported
+  - clause: "6.10"
+    requirement: Implicit net for an undeclared identifier in a port connection or on a continuous-assignment LHS
+    asserted_by: [6.10--implicit_port_connection, 6.10--implicit_continuous_assignment]
+    against:
+      - program: 6.10--implicit_port_connection
+        note: asserts no net, by project decision
+      - program: 6.10--implicit_continuous_assignment
+        note: asserts no net, by project decision
+    hlc_reports: Accepted; reads warn "Failed to bind" (BUG-2); no net in the model (OBS-8)
+    status: Partially supported
+    findings: [BUG-2, OBS-8]
+  - clause: "6.10"
+    requirement: "Implicit net from a non-ANSI port declaration, a primitive terminal, interface or program ports; generate scoping; `` `default_nettype ``"
+    asserted_by: []
+    asserted_note: "`6.10--implicit_port` uses ANSI ports"
+    hlc_reports: "Repros r07, r08: primitive terminal accepted with read warnings; none gives an error"
+    status: Not tested
+  - clause: "6.11"
+    requirement: "Integer types: widths, 2-state vs 4-state, signedness, conversions (6.11 to 6.11.3)"
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.12"
+    requirement: real, shortreal, realtime declarations; realtime same as real
+    asserted_by: [6.12--real, 6.12--shortreal, 6.12--realtime]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.12"
+    requirement: Edge event controls on real variables are illegal
+    asserted_by: [6.12--real_edge]
+    hlc_reports: "`[ERR:CP3364]` for real/realtime; shortreal accepted (BUG-4)"
+    status: Partially supported
+    findings: [BUG-4]
+  - clause: "6.12"
+    requirement: Real index expressions of selects are illegal
+    asserted_by: [6.12--real_bit_select_idx]
+    hlc_reports: "`[ERR:CP3304]` + `[ERR:CP3303]`; shortreal and part-select index accepted (BUG-4, BUG-5)"
+    status: Partially supported
+    findings: [BUG-4, BUG-5]
+  - clause: "6.12"
+    requirement: Bit- and part-selects of real variables are illegal
+    asserted_by: [6.12--real_bit_select]
+    asserted_note: (case skipped)
+    hlc_reports: Accepted, 0 errors (BUG-3)
+    status: Not supported
+    findings: [BUG-3]
+  - clause: "6.12.1"
+    requirement: Real-to-integer rounding; implicit and explicit conversion
+    asserted_by: []
+    hlc_reports: No constant reduction in the model (OBS-20)
+    status: Not tested
+  - clause: "6.13"
+    requirement: void function return type
+    asserted_by: [6.13--void]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.13"
+    requirement: void tagged-union member
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.14"
+    requirement: chandle declaration
+    asserted_by: [6.14--chandle]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.14"
+    requirement: Allowed chandle operators; illegal uses (ports, continuous assignments, sensitivity lists, other types)
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.15"
+    requirement: Class (informative)
+    hlc_reports: "-"
+    status: Not applicable
+  - clause: "6.16"
+    requirement: string declaration, default ""
+    asserted_by: [6.16--string]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.16"
+    requirement: "Table 6-9 string operators; integral-to-string casts; `\"\\0\"`"
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.16.1"
+    requirement: Built-in string methods are callable and bind to the built-in (6.16.1 to 6.16.15)
+    asserted_by: [6.16.1--string_len, 6.16.2--string_putc, 6.16.8--string_substr, 6.16.9--string_atoi, 6.16.15--string_realtoa]
+    asserted_note: "(+13 more); 9 gated cases are AGAINST THE STANDARD: they expect run-time results (TEST-16)"
+    hlc_reports: 0 errors; calls bound
+    status: Supported
+    findings: [TEST-16]
+  - clause: "6.16.1"
+    requirement: Method prototypes (return and argument types); results (6.16.1 to 6.16.15)
+    asserted_by: []
+    hlc_reports: Results are simulation (out of scope)
+    status: Not tested
+  - clause: "6.17"
+    requirement: event declaration
+    asserted_by: [6.17--event]
+    hlc_reports: Named event
+    status: Supported
+  - clause: "6.17"
+    requirement: Event assignment, comparison and null
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.18"
+    requirement: typedef of a type
+    asserted_by: [6.18--typedef]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.18"
+    requirement: Hierarchical type references are illegal
+    asserted_by: [illegal_hier_type_reference]
+    hlc_reports: "`[ERR:CP3062]` at 29:11, 30:11"
+    status: Supported
+  - clause: "6.18"
+    requirement: Forward typedefs; interface-based typedef; typedef with unpacked dimensions
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.19"
+    requirement: Anonymous enum, default base int
+    asserted_by: [6.19--enum_anon]
+    hlc_reports: 0 errors; the enum's base type is int (run 1118)
+    status: Supported
+  - clause: "6.19"
+    requirement: An x/z value on a 2-state or default base is an error; on a 4-state base it is legal
+    asserted_by: [6.19--enum_xx_inv, 6.19--enum_xx]
+    hlc_reports: "`[ERR:CP3290]` at 18:23; default base also rejected (repro r19)"
+    status: Supported
+  - clause: "6.19"
+    requirement: An unassigned name after an x/z-valued name is an error
+    asserted_by: [6.19--enum_xx_inv_order]
+    hlc_reports: "`[ERR:CP3290]` at 18:35"
+    status: Supported
+  - clause: "6.19"
+    requirement: A sized literal must match the base width
+    asserted_by: [6.19--enum_value_inv]
+    hlc_reports: '`[ERR:CP3293]` when a sized literal differs from the base type, explicit or the default int (repro
+      r02)'
+    status: Supported
+  - clause: "6.19"
+    requirement: Duplicate values, out-of-range values, increment past the maximum are errors
+    asserted_by: []
+    hlc_reports: Accepted (BUG-7)
+    status: Not supported
+    findings: [BUG-7]
+  - clause: "6.19"
+    requirement: Allowed base types; packed dimension after the braces; implicit values 0, +1
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.19.1"
+    requirement: typedef enum
+    asserted_by: [6.19.1--enum_typedef]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.19.2"
+    requirement: "`name[N]` and `name[N:M]` generate named constants"
+    asserted_by: [6.19.2--enum_sequence, 6.19.2--enum_sequence_range]
+    against:
+      - program: 6.19.2--enum_sequence
+        note: asserts the collapsed model (TEST-24)
+      - program: 6.19.2--enum_sequence_range
+        note: asserts the collapsed model (TEST-24)
+    hlc_reports: One constant named name; generated names fail to bind (BUG-8)
+    status: Not supported
+    findings: [BUG-8, TEST-24]
+  - clause: "6.19.3"
+    requirement: Assigning an integer to an enum needs a cast
+    asserted_by: [6.19.3--enum_type_checking_inv]
+    hlc_reports: "`[ERR:CP3270]` at 22:3"
+    status: Supported
+  - clause: "6.19.3"
+    requirement: Assigning an enum constant of the same type is legal
+    asserted_by: [6.19.3--enum_type_checking]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.19.4"
+    requirement: Enums in numeric expressions auto-cast; a cast back to the enum is legal
+    asserted_by: [6.19.4--enum_numerical_expr, 6.19.4--enum_numerical_expr_cast]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.19.4"
+    requirement: Assigning a non-enum expression to an enum without a cast is illegal
+    asserted_by: [6.19.4--enum_numerical_expr_no_cast, 6.19.4--enum_assign_contexts_err]
+    asserted_note: "(`+=`; and, since run 1118, a value of another enum type in returns, initializers, parameter values, continuous assignments, port connections, branches, arguments, array elements and struct members)"
+    hlc_reports: "`[ERR:CP3270]` at 23:3; `[ERR:CP3270]` in every context of 6.19.4--enum_assign_contexts_err"
+    status: Supported
+  - clause: "6.19.5.1"
+    requirement: Enum methods first, last, next, prev, num, name bind to the built-ins (6.19.5.1 to 6.19.5.6)
+    asserted_by: [6.19.5.1--enum_first, 6.19.5.2--enum_last, 6.19.5.3--enum_next, 6.19.5.5--enum_num, 6.19.5.6--enum_name]
+    asserted_note: (+1 more); the fixtures violate 6.21 (TEST-26)
+    hlc_reports: Calls bound; the fixtures' 6.21 error is reported correctly
+    status: Supported
+    findings: [TEST-26]
+  - clause: "6.19.5.7"
+    requirement: Example of iterating with the methods
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.20"
+    requirement: Per-instance parameter overrides (ordered, named, defparam)
+    asserted_by: []
+    hlc_reports: Needs elaboration
+    status: UNVERIFIED
+  - clause: "6.20.1"
+    requirement: A parameter may omit its value only in a parameter port list
+    asserted_by: [localparam_no_value]
+    asserted_note: (local parameters only)
+    hlc_reports: '`[ERR:CP3151]` for a localparam without a value, `[ERR:CP3150]` for a parameter without one outside
+      a parameter port list (repro r14)'
+    status: Supported
+  - clause: "6.20.1"
+    requirement: A parameter with no default value must be overridden in every instantiation (and every class specialization, 8.25)
+    asserted_by: [missing_parameter_override]
+    hlc_reports: "`[ERR:CP3157]` Parameter ... has no default value and must be overridden, at each use that leaves one without a value"
+    status: Supported
+  - clause: "6.20.1"
+    requirement: A body parameter is local when a parameter port list exists
+    asserted_by: []
+    hlc_reports: "Repro r18: flagged local"
+    status: Not tested
+  - clause: "6.20.2"
+    requirement: Value parameters with literal, dependent, typed and aggregate defaults
+    asserted_by: [6.20.2--parameter, 6.20.2--parameter_dep, 6.20.2--parameter_aggregate, 6.20.2--parameter_port_list, 6.20.4--localparam_int]
+    hlc_reports: 0 errors; defaults held as written
+    status: Supported
+  - clause: "6.20.2"
+    requirement: An untyped parameter takes the type and range of its final value
+    asserted_by: []
+    asserted_note: "`6.20.2--parameter` asserts a range-less logic type (TEST-27)"
+    hlc_reports: Range-less logic for every value (OBS-19); the final value needs elaboration
+    status: UNVERIFIED
+    findings: [TEST-27, OBS-19]
+  - clause: "6.20.2"
+    requirement: Hierarchical names are not allowed in a parameter value
+    asserted_by: []
+    hlc_reports: No error for the hierarchical name; a design model error only (BUG-10)
+    status: Not supported
+    findings: [BUG-10]
+  - clause: "6.20.3"
+    requirement: Type parameter with a default
+    asserted_by: [6.20.3--parameter_type]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.20.3"
+    requirement: "Restricted type parameter `type enum T`"
+    asserted_by: []
+    hlc_reports: Syntax errors (BUG-11)
+    status: Not supported
+    findings: [BUG-11]
+  - clause: "6.20.3"
+    requirement: defparam on a type parameter is illegal
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.20.4"
+    requirement: localparam declarations
+    asserted_by: [6.20.4--localparam, 6.20.4--localparam_int, 6.20.4--localparam_logic, 6.20.4--localparam_string, 6.20.4--localparam_unsigned_int]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.20.4"
+    requirement: A localparam cannot be overridden
+    asserted_by: []
+    hlc_reports: Needs elaboration
+    status: Not tested
+  - clause: "6.20.5"
+    requirement: specparam declaration
+    asserted_by: [6.20.5--specparam]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.20.5"
+    requirement: A specparam is not allowed in a parameter value
+    asserted_by: [6.20.5--specparam_inv]
+    hlc_reports: "`[ERR:CP3165]` at 19:16"
+    status: Supported
+  - clause: "6.20.5"
+    requirement: A specparam is not allowed in a declaration range
+    asserted_by: []
+    hlc_reports: Warning only (BUG-13)
+    status: Not supported
+    findings: [BUG-13]
+  - clause: "6.20.5"
+    requirement: Specparam uses bind (later specparams, expressions, path delays)
+    asserted_by: [6.20.5--specparam_inv]
+    against:
+      - program: 6.20.5--specparam_inv
+        note: asserts the reference stays unbound (TEST-29)
+    hlc_reports: '"Failed to bind" (BUG-12)'
+    status: Not supported
+    findings: [BUG-12, TEST-29]
+  - clause: "6.20.6"
+    requirement: const variables
+    asserted_by: []
+    asserted_note: "`6.20.6--const` never asserts const (TEST-30)"
+    hlc_reports: 0 errors
+    status: Not tested
+    findings: [TEST-30]
+  - clause: "6.20.7"
+    requirement: "`$` as a parameter value"
+    asserted_by: [6.20.2.1--parameter_unbounded]
+    hlc_reports: Held as an unbounded constant
+    status: Supported
+  - clause: "6.20.7"
+    requirement: "A `$` parameter only where a literal `$` is allowed"
+    asserted_by: [6.20.2.1--parameter_unbounded]
+    against:
+      - program: 6.20.2.1--parameter_unbounded
+        note: treats a `$` parameter as a select bound as legal (TEST-31)
+    hlc_reports: Accepted in a vector select (BUG-14)
+    status: Not supported
+    findings: [BUG-14, TEST-31]
+  - clause: "6.20.7"
+    requirement: "`$` in queues, value ranges, cycle-delay ranges; `$isunbounded`"
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.21"
+    requirement: An initialized variable in a static block needs explicit static/automatic
+    asserted_by: [missing_lifetime_keyword, 6.19.5.1--enum_first]
+    asserted_note: (`6.19.5.1--enum_first` incidentally)
+    hlc_reports: "`[ERR:CP3103]` at each"
+    status: Supported
+  - clause: "6.21"
+    requirement: Automatic variables cannot be written with nonblocking assignments
+    asserted_by: []
+    hlc_reports: Rejected for an automatic block variable; accepted for a for-loop variable (BUG-15)
+    status: Partially supported
+    findings: [BUG-15]
+  - clause: "6.21"
+    requirement: Non-static class properties may take nonblocking assignments
+    asserted_by: []
+    hlc_reports: Accepted with no message (repro r13)
+    status: Not tested
+  - clause: "6.21"
+    requirement: Default lifetimes (loop variables, methods, arguments, compilation unit)
+    asserted_by: []
+    asserted_note: "`missing_lifetime_keyword` checks `svar1` only"
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.22"
+    requirement: "Type compatibility levels: matching, equivalent, assignment and cast compatible, incompatible; matching nettypes (6.22 to 6.22.6)"
+    asserted_by: []
+    asserted_note: only incidentally through 6.19.3
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.23"
+    requirement: "`type(expr)` in a declaration"
+    asserted_by: [6.23--type_op]
+    hlc_reports: 0 errors; type not resolved (OBS-22)
+    status: Supported
+  - clause: "6.23"
+    requirement: A type reference in a declaration needs var or a net type keyword
+    asserted_by: [missing_var_keyword]
+    hlc_reports: "`[ERR:CP3102]` at 21:3, 25:5"
+    status: Supported
+  - clause: "6.23"
+    requirement: "Type comparisons `==`, `!=`, `===`, `!==`, case"
+    asserted_by: []
+    asserted_note: "`6.23--type_op_compare` compiles them but never asserts them"
+    hlc_reports: 0 errors
+    status: Not tested
+  - clause: "6.23"
+    requirement: "`type(expr)` as a cast type"
+    asserted_by: []
+    hlc_reports: Syntax errors (BUG-17)
+    status: Not supported
+    findings: [BUG-17]
+  - clause: "6.23"
+    requirement: The operand is not evaluated; no hierarchical references
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.24"
+    requirement: Overview
+    hlc_reports: "-"
+    status: Not applicable
+  - clause: "6.24.1"
+    requirement: "Type cast `int'(expr)`"
+    asserted_by: [6.24.1--cast_op]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.24.1"
+    requirement: Error for a zero or negative size cast
+    asserted_by: []
+    hlc_reports: Accepted (BUG-18)
+    status: Not supported
+    findings: [BUG-18]
+  - clause: "6.24.1"
+    requirement: Size, signed, unsigned and const casts
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.24.2"
+    requirement: "`$cast` as a task and as a function"
+    asserted_by: [6.24.2--cast_task, 6.24.2--cast_fn]
+    hlc_reports: 0 errors; validity is a run-time result (out of scope)
+    status: Supported
+  - clause: "6.24.3"
+    requirement: Packed-to-integral cast
+    asserted_by: [6.24.3--bitstream_cast]
+    hlc_reports: 0 errors
+    status: Supported
+  - clause: "6.24.3"
+    requirement: Compile-time error for fixed-size types of different sizes when either is unpacked
+    asserted_by: []
+    hlc_reports: Struct to int rejected (CP3283, repro r21); struct to unpacked array accepted (BUG-19)
+    status: Partially supported
+    findings: [BUG-19]
+  - clause: "6.24.3"
+    requirement: Dynamic-type casts; illegal destinations (associative array, class)
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+  - clause: "6.25"
+    requirement: Parameterized data types through class typedefs
+    asserted_by: []
+    hlc_reports: "-"
+    status: Not tested
+
+programs:
+  6.5--variable_assignment:
+    asserts: "`int v; assign v = 12;` is one variable; the continuous-assignment LHS binds to it; 0 errors"
+  6.5--variable_mixed_assignments:
+    asserts: "A variable written by `assign` and by `always ... v <= ~v` is rejected at the right place"
+    findings: [TEST-1]
+  6.5--variable_multiple_assignments:
+    asserts: "Two continuous assignments to `int v` are rejected"
+    findings: [TEST-1]
+  6.5--variable_redeclare:
+    asserts: "`reg v; wire v;` is rejected"
+    against: 5 cases pin HLC's error-recovery model (one merged wire net), not a rule of the standard
+    findings: [OBS-1]
+  uwire_on_pass_switch:
+    asserts: "A uwire on a `tran` / `rtranif0` bidirectional terminal is rejected. Not tested: more than one driver on a uwire"
+  6.6.7--nettype:
+    asserts: "`nettype real real_net;` is held with data type real and no resolution function. Not tested: the alias form `nettype A B;` and the data-type restrictions"
+    findings: [OBS-2]
+  6.6.7--nettype_resolution_fn:
+    asserts: "`with real_sum` binds to the function (returns real, `input real driver[]`). Not tested: the resolution-function rules (automatic, one dynamic-array input, static class method)"
+    findings: [OBS-2]
+  6.6.8--ic_decl_dimensions:
+    asserts: interconnect with packed and unpacked dimensions; net type interconnect, packed ranges, element-select bindings
+    findings: [TEST-5, OBS-3, OBS-27]
+  6.6.8--ic_decl_forms:
+    asserts: "Legal 6.7.1 forms (scalar, packed, packed+unpacked, two names, `#5`): net type, delay, ranges, bindings"
+    findings: [TEST-5, OBS-3]
+  6.6.8--ic_err_continuous_assign:
+    asserts: "Interconnect in an `assign` LHS/RHS, a net-to-net assign, `force`, and an assign to an interconnect output port are rejected. Not tested: assign/deassign/release on interconnect"
+  6.6.8--ic_err_expressions:
+    asserts: "Interconnect inside `~`, `+`, a mixed concatenation and `?:` connections is rejected; an alias with a wire is rejected"
+    findings: [TEST-6]
+  6.6.8--ic_err_procedural:
+    asserts: "Interconnect in `$display`, `@(w)`, `if (w)`, `@(posedge w)` and as a function argument is rejected"
+  6.6.8--ic_err_syntax_data_type:
+    asserts: "`interconnect logic [3:0] w4` is rejected"
+  6.6.8--ic_err_syntax_decl_assignment:
+    asserts: "`interconnect w = 1'b1` is rejected"
+  6.6.8--ic_err_syntax_int_port:
+    asserts: "`input interconnect int p` is rejected"
+  6.6.8--ic_err_syntax_strength:
+    asserts: "`interconnect (strong0, weak1) w` is rejected. Not tested: charge strength on interconnect"
+  6.6.8--ic_err_syntax_three_delays:
+    asserts: "`interconnect #(1,2,3) w5` is rejected"
+    findings: [OBS-4]
+  6.6.8--ic_err_syntax_three_names:
+    asserts: "`interconnect a, b, c` is rejected (at most two names)"
+    messages_note: The "Failed to bind" warning follows from the rejected line
+  6.6.8--ic_lrm_mixed_nettypes:
+    asserts: "The 6.6.8 example: interconnect array elements to logic and real drivers, the whole array to an interconnect port; 0 errors"
+    findings: [TEST-4]
+  6.6.8--ic_net_alias:
+    asserts: "Five alias forms among interconnect nets: structure and bindings"
+  6.6.8--ic_scopes:
+    asserts: "Interconnect in generate-for/if, nested modules and interfaces: bindings, net type"
+  6.6.8--ic_selects_in_connections:
+    asserts: Bit, part, indexed part, concatenation and 2-D selects of interconnect as port connections
+  6.6.8--ic_user_nettype:
+    asserts: "Interconnect to `realNet` and `sumNet` with `rsum` ports, forwarding to children"
+    findings: [TEST-4]
+  6.6.8--ic_wire_side_assignments:
+    asserts: Interconnect between wire ports assigned on the typed side; delays
+    findings: [OBS-5]
+  6.6.8--interconnect:
+    asserts: "`interconnect bus`: name, net type interconnect, instances, 0 errors"
+    against: Case names, the header and one failure message say the opposite (unnamed, plain net, 2 spurious errors)
+    findings: [TEST-2, TEST-3]
+  illegal_net_declarations:
+    asserts: Charge strength on a wire, drive strength without an assignment, and vectored/scalared without a packed dimension are rejected (6.7.1, 6.3.2)
+    findings: [TEST-6]
+  illegal_reg_after_net_type:
+    asserts: "`wire reg r` and `tri reg [3:0] t` are rejected"
+  6.9.1--logic_vector:
+    asserts: "`logic [15:0] a` is a variable with range `[15:0]`. Not tested: negative/ascending bounds, x/z in bounds, signed vectors"
+  6.9.2--vector_scalared:
+    asserts: "`tri1 scalared [15:0] a = 0`: net type, range, declaration assignment, explicit-scalared flag"
+    against: Names call the net declaration assignment an "initial value"
+    findings: [TEST-10, OBS-6]
+  6.9.2--vector_vectored:
+    asserts: "`tri1 vectored [15:0] a`: net type, range, explicit-vectored flag, null port of `top()`"
+    against: Two cases check nothing they claim; comments and citations contradict the log and the standard
+    findings: [TEST-6, TEST-7]
+  6.9.2--vector_vectored_inv:
+    asserts: "`logic vectored [15:0] a` is rejected: vectored belongs only in a net declaration"
+    against: 'The fixture''s stated reason ("bit selects are not permitted on vectored nets") is not a rule: 6.9.2 says they "may not be permitted"'
+    findings: [OBS-7]
+  6.10--implicit_continuous_assignment:
+    asserts: "Nets with declaration assignments; the `assign c = |(a | b)` tree"
+    against: Asserts that no implicit net `c` exists and that the LHS `c` is unbound; 6.10 says an implicit net shall be assumed
+    findings: [OBS-8, TEST-8, TEST-10]
+  6.10--implicit_port:
+    asserts: ANSI ports become wire nets bound through their low connection; 0 errors
+    against: Claims to cover 6.10's port-expression rule but uses ANSI ports
+    findings: [TEST-9, OBS-9]
+  6.10--implicit_port_connection:
+    asserts: Ports and assign of module `test`
+    against: Asserts no implicit net `c` and unbound references; the header promises a no-warning check that does not exist
+    findings: [BUG-2, OBS-8, TEST-8]
+  6.12--real:
+    asserts: "`real a = 0.5` is a variable of real type with a real constant"
+  6.12--real_bit_select:
+    asserts: "Model of `assign b = a[2]` on `real a`"
+    against: The rejection check is skipped unconditionally
+    messages_note: (HLC accepts the illegal select)
+    findings: [BUG-3, TEST-11]
+  6.12--real_bit_select_idx:
+    asserts: "A real index `b[a]` is rejected. Not tested: a shortreal index (BUG-4) and the real index of a part-select (BUG-5)"
+    against: The message cites 6.12.1; the rule is in 6.12
+    findings: [TEST-13, TEST-14, OBS-10]
+  6.12--real_edge:
+    asserts: "`@(posedge a)` on `real a` is rejected. Not tested: negedge/edge (repro r06: rejected) and shortreal (BUG-4)"
+    findings: [TEST-14]
+  6.12--realtime:
+    asserts: realtime resolves to the real type (synonym)
+    against: Case `ATypespecActualIsNull` asserts non-null; the header claims a skip that does not exist
+    findings: [TEST-12, OBS-11]
+  6.12--shortreal:
+    asserts: shortreal resolves to its own type; the literal 0.5 is a 64-bit real
+    against: Comments call correct literal typing a model limitation
+    findings: [TEST-15]
+  6.13--void:
+    asserts: "`function void fun()` returns void; the call binds. Not tested: a void tagged-union member"
+  6.14--chandle:
+    asserts: "`chandle a` has the chandle type and no initializer. Not tested: operators and illegal uses"
+    against: The header claims an unresolved type and a skip; both are false
+    findings: [TEST-12]
+  6.16--string:
+    asserts: "`string a` has the string type and no initializer. Not tested: Table 6-9 operators and conversions"
+  6.16.1--string_len:
+    asserts: "`a.len()` is kept as a method call on `a`, bound to the built-in"
+    against: A gated case expects the run-time value 4 and contradicts an ungated case
+    findings: [TEST-16, TEST-18, OBS-12]
+  6.16.2--string_putc:
+    asserts: Call shape, int and string arguments, binding
+    against: A gated case expects the declaration initializer to read "TeBt"
+    findings: [TEST-16, TEST-17, TEST-18]
+  6.16.3--string_getc:
+    asserts: Call shape, argument 2, binding
+    against: A gated case expects the run-time value 115
+    findings: [TEST-16, TEST-18]
+  6.16.4--string_toupper:
+    asserts: "`toupper()` call shape, binding"
+    against: A gated case expects "TEST"
+    findings: [TEST-16, TEST-18]
+  6.16.5--string_tolower:
+    asserts: "`tolower()` call shape, binding"
+    against: A gated case expects "test"
+    findings: [TEST-16, TEST-18]
+  6.16.6--string_compare:
+    asserts: Call shape, argument `b`, binding
+    against: A gated case expects a nonzero result
+    findings: [TEST-16, TEST-18]
+  6.16.7--string_icompare:
+    asserts: Call shape, argument `b`, binding
+    against: A gated case expects 0
+    findings: [TEST-16, TEST-18]
+  6.16.8--string_substr:
+    asserts: Call shape, arguments 1 and 2, binding
+    against: A gated case expects "es"
+    findings: [TEST-16, TEST-18]
+  6.16.9--string_atobin:
+    asserts: "`atobin()` call shape, binding"
+    against: A gated case expects 21
+    findings: [TEST-16, TEST-18]
+  6.16.9--string_atohex:
+    asserts: "`atohex()` call shape, binding"
+    findings: [TEST-18]
+  6.16.9--string_atoi:
+    asserts: "`atoi()` call shape, binding"
+    findings: [TEST-18]
+  6.16.9--string_atooct:
+    asserts: "`atooct()` call shape, binding"
+    findings: [TEST-18]
+  6.16.10--string_atoreal:
+    asserts: "`real b = a.atoreal()`: call shape, binding"
+    findings: [TEST-18]
+  6.16.11--string_itoa:
+    asserts: "`a.itoa(12)` statement: call shape, argument, binding"
+    findings: [TEST-18]
+  6.16.12--string_hextoa:
+    asserts: "`a.hextoa(12)` statement: call shape, argument, binding"
+    findings: [TEST-18]
+  6.16.13--string_octtoa:
+    asserts: "`a.octtoa(12)` statement: call shape, argument, binding"
+    findings: [TEST-18]
+  6.16.14--string_bintoa:
+    asserts: "`a.bintoa(12)` statement: call shape, argument, binding"
+    findings: [TEST-18]
+  6.16.15--string_realtoa:
+    asserts: "`a.realtoa(4.76)` statement: call shape, argument, binding"
+    findings: [TEST-18]
+  6.17--event:
+    asserts: "`event a` is a named event, not a net or variable"
+    against: The header lists checks that do not exist; a message cites 6.7
+    findings: [TEST-19, OBS-14]
+  6.18--typedef:
+    asserts: "`typedef logic logic_t; logic_t a;`: `a` resolves to the typedef, aliasing logic"
+    findings: [OBS-15]
+  illegal_hier_type_reference:
+    asserts: "`typedef i.T` and `typedef m.U` are rejected"
+    against: "The legal `typedef p.T` is not checked to stay silent"
+    findings: [TEST-20]
+  6.19--enum_anon:
+    asserts: Enum constants, variable binding
+    against: "`EnumBaseTypespecDefaultsToInt` requires an int base type in the definition model (failed at the report; passes in run 1118)"
+    findings: [TEST-21, OBS-16, OBS-18]
+  6.19--enum_value_inv:
+    asserts: "A sized literal of the wrong width on an explicit base is rejected for both constants. Not tested: the default int base (BUG-6)"
+    findings: [TEST-22]
+  6.19--enum_xx:
+    asserts: An x value on a 4-state integer base is accepted and stored
+  6.19--enum_xx_inv:
+    asserts: An x value on a 2-state base is rejected
+    against: The case name says HLC does not reject; the location is unchecked
+    findings: [TEST-22, OBS-17]
+  6.19--enum_xx_inv_order:
+    asserts: An unassigned name after an x-valued name is rejected
+    against: The case name says HLC does not reject; the location is unchecked
+    findings: [TEST-22, OBS-17]
+  6.19.1--enum_typedef:
+    asserts: Typedef enum, constants, variable type
+    against: "Case `ValVariableTypespecActualIsLogic` asserts the typedef type (name and comments wrong)"
+    findings: [TEST-23, OBS-15]
+  6.19.2--enum_sequence:
+    asserts: Variable binding; `start = 10`
+    against: "Asserts 2 constants, the second named `step`; the standard requires `step0`..`step9`"
+    findings: [BUG-8, TEST-24]
+  6.19.2--enum_sequence_range:
+    asserts: Variable binding; `start = 10`
+    against: "Asserts a constant named `stop`; the standard requires `stop11`..`stop13`"
+    findings: [BUG-8, TEST-24]
+  6.19.3--enum_type_checking:
+    asserts: "`val = a` is legal and binds to the enum constant"
+    against: Comments are wrong about the type; the standard's example is misquoted
+    findings: [TEST-23]
+  6.19.3--enum_type_checking_inv:
+    asserts: "`val = 1` to an enum variable is rejected"
+    findings: [TEST-22]
+  6.19.4--enum_numerical_expr:
+    asserts: "`i = val * 4`: operands and multiply"
+  6.19.4--enum_numerical_expr_cast:
+    asserts: "`e'(val+1)`: cast target, inner add"
+    against: Asserts the two-operand cast layout
+    findings: [OBS-23]
+  6.19.4--enum_numerical_expr_no_cast:
+    asserts: "`val += 1` without a cast is rejected. Not tested: `C = C + 1`, `C++`, `C = I`"
+    against: "`NoCastWrapperPresent` can never fail"
+    findings: [TEST-25, TEST-22]
+  6.19.5.1--enum_first:
+    asserts: "`val.first()`: call shape, receiver, built-in binding"
+    against: "Treats the fixture as legal; `e val = a;` in an initial block violates 6.21"
+    findings: [TEST-26]
+  6.19.5.2--enum_last:
+    asserts: "`val.last()`: call shape, receiver, built-in binding"
+    against: "Treats the fixture as legal; `e val = a;` in an initial block violates 6.21"
+    findings: [TEST-26]
+  6.19.5.3--enum_next:
+    asserts: "`val.next()`: call shape, receiver, built-in binding"
+    against: "Treats the fixture as legal; `e val = a;` in an initial block violates 6.21"
+    findings: [TEST-26]
+  6.19.5.4--enum_prev:
+    asserts: "`val.prev()`: call shape, receiver, built-in binding"
+    against: "Treats the fixture as legal; `e val = a;` in an initial block violates 6.21"
+    findings: [TEST-26]
+  6.19.5.5--enum_num:
+    asserts: "`int n = val.num()`: call shape, binding"
+    against: "Treats the fixture as legal; `e val = a;` in an initial block violates 6.21"
+    findings: [TEST-26]
+  6.19.5.6--enum_name:
+    asserts: "`string s = val.name()`: call shape, binding"
+    against: "Treats the fixture as legal; `e val = a;` in an initial block violates 6.21"
+    findings: [TEST-26]
+  6.20.2--parameter:
+    asserts: "`parameter p = 123`: the default is a 32-bit int constant"
+    against: "Asserts a range-less logic type for the parameter; case `SizeIs64` asserts 32"
+    findings: [TEST-27, TEST-28, OBS-19]
+  6.20.2--parameter_aggregate:
+    asserts: "Array type `[3:0]` of `logic [31:0]`; assignment-pattern default"
+    against: "Case `SizeIs64` asserts 32; comments quote Annex M op numbers"
+    findings: [TEST-28, OBS-25]
+  6.20.2--parameter_dep:
+    asserts: "`p2 = p1 * 3` kept as an expression; typed parameters"
+    findings: [TEST-28, OBS-20]
+  6.20.2--parameter_port_list:
+    asserts: Port-list parameter with default 12
+  6.20.2--parameter_range:
+    asserts: The default is a 16-bit constant
+    against: "The implied range `[15:0]` the fixture is named for is never checked"
+    findings: [TEST-27, OBS-19]
+  6.20.2--parameter_real:
+    asserts: The default is a real constant
+    against: The parameter's real type is never checked
+    findings: [TEST-27, OBS-19]
+  6.20.3--parameter_type:
+    asserts: "`type T = real`; a variable typed by `T`. Not tested: a restricted `type enum T` (BUG-11), defparam on a type parameter"
+  6.20.4--localparam:
+    asserts: Localparam flag, default 123
+    findings: [OBS-19]
+  6.20.4--localparam_int:
+    asserts: "`localparam int`: signed int type"
+  6.20.4--localparam_logic:
+    asserts: "`[10:0]` logic type, shift default"
+  6.20.4--localparam_string:
+    asserts: String constants; string type for `s2`
+    against: "`s1`'s type is left untested, for a wrong reason"
+    findings: [TEST-27, OBS-19]
+  6.20.4--localparam_unsigned_int:
+    asserts: "`int unsigned` type"
+    against: Comments say the literal's type reflects unsigned
+    findings: [TEST-28]
+  localparam_no_value:
+    asserts: A localparam without a value is rejected, in the port list and in the body (6.20.1, 6.20.4). Not tested, the non-local case (BUG-9)
+    findings: [BUG-9, TEST-20, OBS-21]
+  6.20.5--specparam:
+    asserts: "Module-body `specparam delay = 50`. Not tested: specparam uses (BUG-12) and a specparam in a range (BUG-13)"
+  6.20.5--specparam_inv:
+    asserts: A specparam in a parameter value is rejected
+    against: Asserts that the delay reference stays unbound, citing a rule the standard does not have
+    findings: [BUG-12, TEST-29]
+  6.20.6--const:
+    asserts: "Class members and methods; `test_obj` class type and `new`"
+    against: The const qualifier is never checked
+    findings: [TEST-30]
+  6.20.2.1--parameter_unbounded:
+    asserts: "`parameter p = $` is stored as an unbounded constant (6.20.7)"
+    against: "Treats an illegal fixture as legal: `a[0:p] = 23` writes a net procedurally and uses a `$` parameter as a select bound"
+    messages_note: (two errors are required)
+    findings: [BUG-1, BUG-14, TEST-31]
+  illegal_declaration_location:
+    asserts: Automatic variables in package, interface and module scope are rejected
+  missing_lifetime_keyword:
+    asserts: "Missing static/automatic on initialized block variables is rejected; `svar1` is static"
+    against: The header has a stray 23.2.2.3 line and claims checks that do not exist
+    findings: [TEST-32, TEST-20]
+  6.23--type_op:
+    asserts: "`var type(a+b) c` with `real a, b`: variables and types"
+    against: Asserts that the type of `c` stays unresolved; a stale KnownGap case
+    findings: [TEST-33, TEST-34, OBS-22]
+  6.23--type_op_compare:
+    asserts: "Type parameter default `type(logic[11:0])`"
+    against: Asserts it stays unresolved; the type comparisons are never checked
+    findings: [TEST-33, TEST-34]
+  missing_var_keyword:
+    asserts: "`type(a) b` without var is rejected (module and block)"
+  6.24.1--cast_op:
+    asserts: "`int'(2.1 * 3.7)` kept as a cast over a multiply. Not tested: a zero-size cast (BUG-18)"
+    against: Asserts 2 operands under a name that says 1
+    findings: [TEST-28, OBS-23]
+  6.24.2--cast_fn:
+    asserts: "`$cast` as a function inside `if`: structure, arguments"
+    against: Asserts no return type, with a wrong reason
+    findings: [TEST-28]
+  6.24.2--cast_task:
+    asserts: "`$cast` as a task: structure, arguments"
+  6.24.3--bitstream_cast:
+    asserts: "Packed struct to integer cast. Not tested: a size mismatch with unpacked types (BUG-19)"
+    against: Claims to cover bit-stream casting; it is an ordinary packed cast
+    findings: [TEST-28]
+
+skipped:
+  - case: 6.12--real_bit_select::RealBitSelectTest.CompilerShouldRejectBitSelectOnRealVariableButDoesNot
+    kind: hlc-bug
+    explanation: >-
+      Still true: for `real a = 0.5; wire b; assign b = a[2];` HLC reports 0 errors and 0 warnings
+      (BUG-3). The skip is unconditional (TEST-11).
+  - case: 6.6.8--interconnect::InterconnectTest.TopNetHasLogicTypespec
+    kind: other
+    explanation: >-
+      The check needs an elaborated model, but the skip is unconditional instead of gated on
+      `getElaborated()` (TEST-3). In the definition model `bus` is a net of type interconnect with no
+      typespec, as declared.
+
+findings:
+  - id: BUG-1
+    title: Procedural assignment to a bit-select or part-select of a net is accepted
+    clause: "6.5"
+    repro_id: r09_net_select_procedural
+    repro: "`wire [31:0] a;` then `always @(posedge clk) a[3:0] = 4'h1;` (line 4) and `a[1] = 1'b1;` (line 5). Control: `a = 23;` (line 3)"
+    expected: '"A net cannot be procedurally assigned."'
+    actual: >-
+      Line 3 only: `[ERR:CP3342] 3:25 Net "a" cannot be assigned in a procedural block.` (plus `[ERR:DV4813] 3:25 Design model
+      property "Assignment/vpiLhs" has a value of invalid type "RefObj".`). Nothing for lines 4-5
+    component: Semantic checks
+    covered_by: >-
+      No. `6.20.2.1--parameter_unbounded` contains `a[0:p] = 23` on a wire and treats it as legal
+      (TEST-31). A new should-fail test is needed
+    locked_in_by: [6.20.2.1--parameter_unbounded]
+  - id: BUG-2
+    title: '"Failed to bind" warnings on references to legal implicit nets'
+    clause: "6.10"
+    repro_id: r07_implicit_net_refs
+    repro: "`leaf u (i, c1); assign o1 = c1;`, `assign c2 = i; assign o2 = c2;`, `buf b0 (c3, i); assign o3 = c3;` with `c1`-`c3` undeclared"
+    expected: >-
+      An undeclared identifier in a port connection list, on the LHS of a continuous assignment or in
+      a primitive terminal list: "an implicit scalar net of default net type shall be assumed"
+    actual: >-
+      `[WRN:DV4830] 5:14 Cannot resolve "c1".`, 6:15 `"c1"`, 8:15 `"c2"`, 10:15 `"c3"`; 0 errors, 4
+      warnings. With `` `default_nettype none `` (repro r08) HLC correctly reports
+      `[ERR:CP3030] 3:10 "c" is not declared.`
+    component: Semantic checks
+    covered_by: >-
+      Partly: `6.10--implicit_port_connection` prints the same warnings (20:17, 22:13) but no case
+      checks warnings (TEST-8). Model side: OBS-8
+  - id: BUG-3
+    title: Bit-select and part-select of a real variable are accepted
+    clause: "6.12"
+    repro_id: r05_real_select
+    repro: "`assign b = a[2]; assign c = a[1:0]; assign d = s[0]; assign e = t[0];` with `real a`, `shortreal s`, `realtime t`"
+    expected: 'Prohibited: "Bit-select or part-select references of real variables"; real, shortreal and realtime variables are all "real variables"'
+    actual: "No diagnostic, 0 errors. The suite fixture `6.12--real_bit_select` (`a[2]`) also gives 0 errors"
+    component: Semantic checks
+    covered_by: "Yes, but SKIPPED: `RealBitSelectTest.CompilerShouldRejectBitSelectOnRealVariableButDoesNot` (TEST-11)"
+  - id: BUG-4
+    title: shortreal variables escape the real-index and edge-control prohibitions
+    clause: "6.12"
+    repro_id: r06_real_index_edge
+    repro: "`assign w2 = v[s];` (line 8), `always @(posedge s)` (line 12). Controls: the same with `real a` (lines 7, 11) and `realtime t` (lines 9, 13)"
+    expected: 'Prohibited: "Edge event controls (posedge, negedge, edge) applied to real variables" and "Real index expressions of bit-selects or part-selects of vectors"'
+    actual: >-
+      Controls: `[ERR:CP3364] 11:12 / 13:12 Illegal edge event control on real variable a / t.`,
+      `[ERR:CP3304] 7:17 / 9:17 Can't use a real type as bit select`, `[ERR:CP3303] 7:15 / 9:15
+      Illegal real index in select expression.` Nothing for lines 8 and 12
+    component: Semantic checks
+    covered_by: "No: every 6.12 should-fail fixture uses real. New tests are needed"
+  - id: BUG-5
+    title: Real index of an indexed part-select is accepted
+    clause: "6.12"
+    repro_id: r06_real_index_edge
+    repro: "Line 10 of r06: `assign w4 = v[a+:2];` with `real a`. Control: `v[a]` (line 7)"
+    expected: 'Prohibited: "Real index expressions of bit-selects or part-selects of vectors"'
+    actual: Nothing for line 10
+    component: Semantic checks
+    covered_by: "No"
+  - id: BUG-6
+    title: Enum sized-literal width is not checked when the base type is the default int
+    clause: "6.19"
+    repro_id: r02_enum_default_int_sized
+    repro: "Line 2: `enum {A = 8'h1, B} x;`. Control: `enum int {E = 8'h1, F} z;` (line 4)"
+    expected: >-
+      "In the absence of a data type declaration, the default data type shall be int." and "If the
+      integer value expression is a sized literal constant, it shall be an error if the size is
+      different from the enum base type"
+    actual: 'Line 4 only: `[ERR:CP3293] 4:13 The size of enumeration value "E" does not match the size of the base type.`'
+    component: Semantic checks
+    covered_by: "No: `6.19--enum_value_inv` uses an explicit base"
+    fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r02 now gives [ERR:CP3293] 2:9: The size of enumeration
+      value "A" does not match the size of the base type. for the default int base, as for the control (4:13)'
+  - id: BUG-7
+    title: Duplicate enum values, out-of-range values and increment past the maximum are not reported
+    clause: "6.19"
+    repro_id: r03_enum_duplicate_value
+    repro: >-
+      r03: `enum {a=0, b=7, c, d=8}` (the standard's example), `enum {p=1, q=1}`. r04: `enum bit [0:0]
+      {a, b, c}` (the standard's example), `enum bit [1:0] {p=5}`, `enum bit [1:0] {s0=3, s1}`.
+      Control: the standard's medal4 example (r04 line 5)
+    expected: >-
+      "It shall be an error to set two values to the same name or to set the same value to two
+      names"; "Any enumeration encoding value that is outside the representable range of the enum
+      base type shall be an error"; "It shall be an error to automatically increment the maximum
+      representable value of the enum."
+    actual: 'r03: 0 errors. r04: line 5 only, `[ERR:CP3293] 5:19 ... "bronze".`, `[ERR:CP3293] 5:41 ... "gold".`'
+    component: Semantic checks
+    covered_by: No. All values are literals, so no parameter needs resolving
+  - id: BUG-8
+    title: Enum ranges name[N] and name[N:M] collapse into one constant named name
+    clause: "6.19.2"
+    repro_id: r01_enum_name_range
+    repro: "`typedef enum {start=10, step[3], stop[5:4]} E;` then `e = step0; e = step2; e = stop5; e = stop4; e = step; e = stop;`"
+    expected: >-
+      `name[N]` "Generates N named constants in the sequence: name0, name1,..., nameN-1";
+      `name[N:M]` "Creates a sequence of named constants starting with nameN and incrementing or
+      decrementing until reaching named constant nameM"
+    actual: >-
+      The model has 3 constants: `start`, `step`, `stop`; N and M are dropped. Legal names fail:
+      `[WRN:DV4830] 5:9 Cannot resolve "step0".` (also `step2` 6:9, `stop5` 7:9, `stop4` 8:9). The
+      undeclared `step` and `stop` bind silently. 0 errors
+    component: Definition model
+    covered_by: >-
+      No: `6.19.2--enum_sequence` and `6.19.2--enum_sequence_range` pass because they assert the
+      collapsed model (TEST-24)
+    locked_in_by: [6.19.2--enum_sequence, 6.19.2--enum_sequence_range]
+  - id: BUG-9
+    title: A parameter without a value outside a parameter port list is accepted
+    clause: "6.20.1"
+    repro_id: r14_param_no_value
+    repro: "`module m1; parameter int x; parameter type t; localparam int L; endmodule`. Control: `L`"
+    expected: >-
+      Footnote 22 to Syntax 6-6: "It shall be legal to omit the constant_param_expression from a
+      param_assignment or the data_type from a type_assignment only within a parameter_port_list."
+    actual: "`[ERR:CP3151] 4:18 Local parameter \"L\" requires a value.` only. Nothing for `x`, `t`"
+    component: Semantic checks
+    covered_by: "No: `localparam_no_value` covers only local parameters (TEST-20)"
+    fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r14 now gives [ERR:CP3150] 2:17: Parameter "x" requires
+      a default value outside a parameter port list. (and 3:18 for t), and [ERR:CP3151] 4:18 for the localparam'
+  - id: BUG-10
+    title: A hierarchical name in a parameter value is accepted
+    clause: "6.20.2"
+    repro_id: r17_hier_param_value
+    repro: "`m_spr u(); parameter hp = u.v;`"
+    expected: 'Value parameters: "Hierarchical names are not allowed."'
+    actual: 'r17: `[ERR:DV4813] 6:18: Design model property "Parameter/vpiExpr" has a value of invalid type "RefObj".`,
+      a model error, not the error the rule asks for'
+    component: Semantic checks
+    covered_by: "No"
+  - id: BUG-11
+    title: Restricted type parameter type enum T gives syntax errors
+    clause: "6.20.3"
+    repro_id: r15_type_enum_param
+    repro: "`module m_enum #(parameter type enum E = ab_t) ();`"
+    expected: >-
+      `type_parameter_declaration ::= type [ forward_type ] list_of_type_assignments`,
+      `forward_type ::= enum | struct | union | class | interface class`; 6.20.3 shows
+      `type enum parameter_identifier`
+    actual: >-
+      `[SNT:PA1510] 2:31 Syntax error: no viable alternative at input 'module m_enum #(parameter type
+      enum'`, 4 more syntax errors and `[ERR:CP3102] 2:27`
+    component: Parser
+    covered_by: "No"
+  - id: BUG-12
+    title: Specparam references are never bound; legal uses warn "Failed to bind"
+    clause: "6.20.5"
+    repro_id: r11_specparam_refs
+    repro: "`specparam d = 3; specparam d2 = d + 1;`, `initial z = d;`, `specify (a => b) = d2; endspecify`"
+    expected: >-
+      "A specify parameter can be used as part of a constant expression for a subsequent specify
+      parameter declaration"; a specparam "can appear in any expression that is not assigned to a
+      parameter and is not part of the range specification of a declaration"
+    actual: >-
+      `[WRN:DV4830] 3:18 Cannot resolve "d".`, 5:15 `"d"`, 7:16 `"d2"`. The references have no
+      binding in the model
+    component: Definition model
+    covered_by: "No: `6.20.5--specparam_inv` asserts the unbound reference (TEST-29)"
+    locked_in_by: [6.20.5--specparam_inv]
+  - id: BUG-13
+    title: A specparam in a declaration range gets only a warning
+    clause: "6.20.5"
+    repro_id: r22_specparam_in_range
+    repro: "`specparam w = 4; logic [w:0] v;`"
+    expected: >-
+      A specparam can appear in any expression "that is not assigned to a parameter and is not part
+      of the range specification of a declaration". Interpretation: the range exclusion binds like
+      the parameter exclusion, which HLC enforces with CP3165
+    actual: '`[WRN:DV4830] 3:10 Cannot resolve "w".` 0 errors'
+    component: Semantic checks
+    covered_by: "No"
+  - id: BUG-14
+    title: A $-valued parameter is accepted as a vector select bound
+    clause: "6.20.7"
+    repro_id: r10_dollar_param_select
+    repro: "`parameter p = $; logic [31:0] v;` then `v[p:0] = 23; v[p] = 1;`"
+    expected: >-
+      "A parameter to which $ is assigned may be used only where $ may be specified as a literal
+      constant"; the list of `$` contexts has no vector select. Interpretation: `p` keeps `$`
+      because nothing overrides it
+    actual: 0 errors, 0 warnings
+    component: Semantic checks
+    covered_by: "No: `6.20.2.1--parameter_unbounded` treats `a[0:p]` as legal (TEST-31)"
+    locked_in_by: [6.20.2.1--parameter_unbounded]
+  - id: BUG-15
+    title: Nonblocking write to an automatic for-loop variable is not reported
+    clause: "6.21"
+    repro_id: r12_automatic_nonblocking
+    repro: "Line 4: `for (int i = 0; i < 2; i++) i <= 1;`. Control: `automatic int k; k <= 1;` (line 7)"
+    expected: >-
+      "declared for loop variables ... are by default automatic"; "Automatic variables ... shall not
+      be written with nonblocking, continuous, or procedural continuous assignments."
+    actual: "`[ERR:CP3341] 7:5 \"k\" cannot be the target of this kind of assignment.` only"
+    component: Semantic checks
+    covered_by: "No"
+  - id: BUG-16
+    title: Nonblocking write to a non-static class property is rejected
+    clause: "6.21"
+    repro_id: r13_class_property_nonblocking
+    repro: "`class C; int a; task t(); a <= 1; endtask endclass`"
+    expected: >-
+      "Non-static class properties shall not be written with continuous or procedural continuous
+      assignments." Nonblocking writes are not prohibited
+    actual: "`[ERR:CP3341] 4:5 \"a\" cannot be the target of this kind of assignment.` on legal code"
+    component: Semantic checks
+    covered_by: "No"
+    fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r13 compiles with no message'
+  - id: BUG-17
+    title: A cast to type(expr) gives syntax errors
+    clause: "6.23"
+    repro_id: r20_type_op_cast
+    repro: "`c = type(i+3)'(v[15:0]);` (the 6.23 example)"
+    expected: "`casting_type ::= ... | constant_primary | ...` and `constant_primary ::= ... | type_reference`"
+    actual: "`[SNT:PA1510] 5:23 Syntax error: mismatched input ''' expecting ';'` and `[SNT:PA1510] 5:32 ...`"
+    component: Parser
+    covered_by: "No"
+  - id: BUG-18
+    title: A zero-size cast 0'(x) is accepted
+    clause: "6.24.1"
+    repro_id: r16_zero_size_cast
+    repro: "`assign y = 0'(x);`"
+    expected: '"It shall be an error if the size specified is zero or negative."'
+    actual: 0 errors, 0 warnings
+    component: Semantic checks
+    covered_by: "No"
+  - id: BUG-19
+    title: A bit-stream cast between unpacked types of different sizes is accepted
+    clause: "6.24.3"
+    repro_id: r21_bitstream_size_mismatch
+    repro: "Line 8: `u = u_t'(s);`, a 16-bit unpacked struct to a 24-bit unpacked array. Control: the standard's `int'(a)` example (line 3)"
+    expected: >-
+      "If both source_t and dest_t are fixed-size types of different sizes and either type is
+      unpacked, then a cast generates a compile-time error."
+    actual: "`[ERR:CP3283] 3:11 The sizes in a bit-stream cast or streaming do not match: \"b\".` only"
+    component: Semantic checks
+    covered_by: "No: `6.24.3--bitstream_cast` uses a packed cast (TEST-28)"
+
+  - id: TEST-1
+    program: [6.5--variable_mixed_assignments, 6.5--variable_multiple_assignments]
+    case: (headers)
+    defect: >-
+      The headers say HLC reports no error and the check is "currently failing"; HLC reports CP3362 /
+      CP3262 and the cases pass. The mixed-assignment header quotes a 10.3.2 sentence that is not in
+      IEEE 1800-2023
+    fix: Drop the stale text; quote 6.5
+  - id: TEST-2
+    program: 6.6.8--interconnect
+    case: TopNetHasNoStoredName, TopNetCurrentlyTypedAsPlainNetNotInterconnect, CompilerShouldAcceptInterconnectPortConnectionsButReportsSpuriousErrors
+    defect: >-
+      Names, header and a failure message describe the opposite of the assertions (the net is named,
+      typed interconnect, 0 errors). The header also describes HLC's internal implementation, which
+      the public-repository rule forbids
+    fix: Rename; rewrite the header
+  - id: TEST-3
+    program: 6.6.8--interconnect
+    case: TopNetHasLogicTypespec
+    defect: Unconditional `GTEST_SKIP()`; the check needs elaboration, so it would stay skipped on an elaborated design too
+    fix: Gate on `m_design->getElaborated()`
+  - id: TEST-4
+    program: [6.6.8--ic_lrm_mixed_nettypes, 6.6.8--ic_user_nettype]
+    case: (headers)
+    defect: Claim a skip and a CP3032 error that no longer exist, and that no user-nettype net-type constant exists; HLC sets it (value 14)
+    fix: Remove the claims; assert the nettype net type
+  - id: TEST-5
+    program: [6.6.8--ic_decl_dimensions, 6.6.8--ic_decl_forms]
+    defect: The headers say unpacked dimensions are not in the model; they are reachable through the net's type. Never checked
+    fix: Assert the unpacked ranges
+  - id: TEST-6
+    program: ["6.6.8--ic_*", 6.9.2--vector_vectored, illegal_net_declarations]
+    defect: >-
+      Cite "37.17" for net properties (nets are 37.16); cite the drive-strength rule as a 6.7.1
+      footnote (it is 6.3.2); the header of `6.6.8--ic_err_expressions` says both codes are accepted,
+      the case accepts one
+    fix: Correct the citations
+  - id: TEST-7
+    program: 6.9.2--vector_vectored
+    case: LogicTypespecHasNoElemTypespec, LogicTypespecHasNoIndexTypespec, NetHasNoConstantSelect, RangeLeftConstTypeIsInt
+    defect: Two cases never call the accessor they are named after; a name and comments contradict the assertion and the log
+    fix: Assert what the names say
+  - id: TEST-8
+    program: [6.10--implicit_continuous_assignment, 6.10--implicit_port_connection]
+    defect: >-
+      Names such as `CShouldBeAnImplicitNetButIsNotCreated` contradict their assertions; the header
+      promises a no-warning check that does not exist, which hides BUG-2;
+      `TopRefInstanceModTypespecGetModuleIsNull` asserts non-null
+    fix: Rename; add a warning-count check
+  - id: TEST-9
+    program: 6.10--implicit_port
+    defect: Claims to cover implicit nets from port expression declarations (non-ANSI) but uses ANSI ports
+    fix: Add a non-ANSI fixture
+  - id: TEST-10
+    program: ["6.10--*", "6.5--*", "6.9.2--*"]
+    case: "...InitialValue... cases"
+    defect: Call a net declaration assignment an "initial value"; never assert the declaration-assignment flag true
+    fix: Rename; assert the flag
+  - id: TEST-11
+    program: 6.12--real_bit_select
+    case: CompilerShouldRejectBitSelectOnRealVariableButDoesNot
+    defect: Unconditional skip, so it cannot see a fix; expects a guessed event code although HLC has a select-specific one (CP3304)
+    fix: Keep the bug open (BUG-3); check CP3304 or any error at 21:13
+  - id: TEST-12
+    program: [6.12--realtime, 6.14--chandle]
+    case: ATypespecActualIsNull, ATypespecNameIsRealtime (6.12--realtime); the header (6.14--chandle)
+    defect: Names and headers say the type is unresolved and a skip exists; the cases assert a resolved type and there is no skip
+    fix: Rename; fix the headers
+  - id: TEST-13
+    program: 6.12--real_bit_select_idx
+    case: RealIndexIsRejected
+    defect: The message cites 6.12.1 (conversion); the rule is in 6.12
+    fix: Cite 6.12
+  - id: TEST-14
+    program: [6.12--real_bit_select_idx, 6.12--real_edge]
+    case: (headers)
+    defect: Say the error check is "currently failing"; it passes
+    fix: Drop the text
+  - id: TEST-15
+    program: 6.12--shortreal
+    case: StorageWidthNotObservableStatically
+    defect: Presents correct real-literal typing as a model limitation
+    fix: Fix the comment
+  - id: TEST-16
+    program: "6.16.?--*"
+    case: Nine ...IsPreEvaluated cases in 6.16.1 to 6.16.9
+    defect: >-
+      Gated on `getElaborated()`, so inert in this run; they expect run-time results (4, 115, "TEST",
+      ...), which no model holds, and contradict an ungated case in the same file
+    fix: Remove the value checks (simulation is out of scope)
+  - id: TEST-17
+    program: 6.16.2--string_putc
+    case: PutcMutationIsPreEvaluated
+    defect: Expects the declaration initializer of `a` to become "TeBt"; putc runs later in an initial block
+    fix: Remove
+  - id: TEST-18
+    program: "6.16.*--string_*"
+    case: CompilerReportsZeroErrors in 18 string-method programs
+    defect: Checks fatal and syntax counts only, not errors
+    fix: Check `m_errors` too
+  - id: TEST-19
+    program: 6.17--event
+    defect: The header lists checks that do not exist; a failure message cites 6.7 for something 6.17 contradicts; the event's type is never checked
+    fix: Fix the header; add the type check
+  - id: TEST-20
+    program: [illegal_hier_type_reference, localparam_no_value, missing_lifetime_keyword]
+    defect: Check only the expected errors, never that the fixture's legal lines stay silent
+    fix: Assert the exact error count
+  - id: TEST-21
+    program: 6.19--enum_anon
+    case: EnumBaseTypespecDefaultsToInt (the failed case)
+    defect: >-
+      Requires the definition model to state the default int base; the model keeps "no base written"
+      (OBS-16). Interpretation: the default belongs to elaboration
+    fix: Gate on `getElaborated()` or accept a null base
+    fixed: Run 1118 (HLC 0.1.0, 78e128d6fad) passes the case; HLC now gives the enum the int base type
+  - id: TEST-22
+    program: [6.19--enum_xx_inv, 6.19--enum_xx_inv_order, 6.19--enum_value_inv, 6.19.3--enum_type_checking_inv, 6.19.4--enum_numerical_expr_no_cast]
+    defect: >-
+      Names (...ButDoesNot) and headers say HLC misses errors it reports; `findEvent` without a name
+      or line; header claims about nets and variable counts are unchecked
+    fix: Rename; check the location
+  - id: TEST-23
+    program: [6.19.1--enum_typedef, 6.19.3--enum_type_checking]
+    case: ValVariableTypespecActualIsLogic; the 6.19.3 header
+    defect: The name and comments say the type resolves to logic; it resolves to the typedef. The 6.19.3 example is misquoted
+    fix: Rename; fix the quote
+  - id: TEST-24
+    program: [6.19.2--enum_sequence, 6.19.2--enum_sequence_range]
+    case: EnumHasTwoConsts, SecondConstIs..., ...HasNoExplicitValue
+    defect: Assert the collapsed model of BUG-8
+    fix: "Assert the generated names (`step0`..`step9`; `stop11`..`stop13`)"
+  - id: TEST-25
+    program: 6.19.4--enum_numerical_expr_no_cast
+    case: NoCastWrapperPresent, SecondAssignmentRhsIsAddOpNoCast
+    defect: The first can never fail (an assignment is never a cast); the second checks the assignment, not its RHS
+    fix: Assert the RHS
+  - id: TEST-26
+    program: "6.19.5.?--*"
+    case: CompilerReportsZeroErrors and the headers
+    defect: >-
+      The fixtures are illegal per 6.21 and HLC reports CP3103; the tests call them legal and skip the
+      error count; comments give a wrong reason for an untested return type
+    fix: "Make the fixtures legal (`static e val = a;`) or assert CP3103"
+  - id: TEST-27
+    program: [6.20.2--parameter, 6.20.2--parameter_range, 6.20.2--parameter_real, 6.20.4--localparam_string]
+    defect: The type rule of 6.20.2 for untyped parameters is never checked; comments misstate it
+    fix: Assert type and range (gated if elaboration is needed)
+  - id: TEST-28
+    program: [6.20.2--parameter, 6.20.2--parameter_aggregate, 6.20.2--parameter_dep, 6.20.3--parameter_type, 6.20.4--localparam, 6.20.4--localparam_int, 6.20.4--localparam_unsigned_int, 6.24.1--cast_op, 6.24.2--cast_fn, 6.24.3--bitstream_cast, 6.23--type_op]
+    defect: >-
+      Stale or false comments and names: `SizeIs64` cases assert 32; Annex M op numbers;
+      `CastHasOneOperand` asserts 2; the `$cast` return type is argued from run-time behaviour;
+      `bitstream_cast` claims 6.24.3 coverage; duplicate cases
+    fix: Rename; fix the comments
+  - id: TEST-29
+    program: 6.20.5--specparam_inv
+    case: P_Expr_LeftOperand_IsRefObj and the header
+    defect: Asserts the reference stays unbound and says specparams are usable only in specify blocks; the standard allows any expression except parameter values and ranges
+    fix: Expect a bound reference (BUG-12)
+  - id: TEST-30
+    program: 6.20.6--const
+    defect: Never checks const; claims the model has no accessor (it has one); says const is elaboration-time
+    fix: Assert the const flag
+  - id: TEST-31
+    program: 6.20.2.1--parameter_unbounded
+    defect: >-
+      The fixture is illegal (BUG-1, BUG-14) but tested as legal; the header says `$` parameters are
+      common in part-selects and queue sizes, which the standard forbids; stale comments
+    fix: Make it a should-fail fixture, or rewrite it with a legal use of `$`
+  - id: TEST-32
+    program: missing_lifetime_keyword
+    case: (header)
+    defect: A stray unfinished 23.2.2.3 line; claims lifetime checks that do not exist
+    fix: Fix the header
+  - id: TEST-33
+    program: [6.23--type_op, 6.23--type_op_compare]
+    case: KnownGap_TypeOperatorPathElemReportedAsInvalid
+    defect: Say HLC reports a spurious error; it reports none. Comments describe HLC's internal implementation
+    fix: Remove the cases
+  - id: TEST-34
+    program: [6.23--type_op, 6.23--type_op_compare]
+    case: C_Typespec_ResolvesToReal (6.23--type_op)
+    defect: Assert that `type()` stays unresolved, although nothing here depends on elaboration; the fixture's type comparisons are never checked
+    fix: Assert the comparisons
+
+  - id: OBS-1
+    program: 6.5--variable_redeclare
+    observation: "After `reg v; wire v;` HLC keeps one wire net. 5 of 9 cases pin this recovery shape"
+  - id: OBS-2
+    program: "6.6.7--*"
+    observation: A nettype is a typedef with a nettype flag; neither program asserts the flag. The dump labels the nettype net type `<<invalid>>` (14). Nothing is lost
+  - id: OBS-3
+    program: [6.6.8--ic_decl_dimensions, 6.6.8--ic_decl_forms]
+    observation: Interconnect nets get a logic/array type built from their declared dimensions. 6.6.8 calls them typeless; the net type keeps that recoverable
+  - id: OBS-4
+    program: 6.6.8--ic_err_syntax_three_delays
+    observation: "Internal model-consistency errors follow another error (`DV4811`, `DV4812`, and `DV4813` in repro r09). Noise in the error count"
+  - id: OBS-5
+    program: "6.6.8--*"
+    observation: "Note `[NTE:CP3180] Implicit port type (wire)` for ports declared wire. It misdescribes the source"
+  - id: OBS-6
+    program: 6.9.2--vector_scalared
+    observation: The expanded flag is not set on a scalared net (a PLI-facing property)
+  - id: OBS-7
+    program: 6.9.2--vector_vectored_inv
+    observation: Rejected for vectored on a variable, not for a bit-select. The fixture's reason is not a rule
+  - id: OBS-8
+    program: "6.10--*"
+    observation: >-
+      The definition model creates no net for an implicit net; references stay unbound. A documented
+      project decision for the definition model; see section 7
+  - id: OBS-9
+    program: "-"
+    observation: The implicit-declaration flag is not set on nets declared only by a non-ANSI port declaration (6.10). A PLI-facing property
+  - id: OBS-10
+    program: 6.12--real_bit_select_idx
+    observation: One real index gives two errors (CP3304, CP3303). Both are pinned by tests
+  - id: OBS-11
+    program: 6.12--realtime
+    observation: realtime is held as the real type. This matches "synonymous"
+  - id: OBS-12
+    program: "6.16.*--string_*"
+    observation: Built-in string methods bind to synthesized function declarations. Clause 37 returns NULL for built-in methods
+  - id: OBS-13
+    program: ["6.16*", 6.17--event, 6.18--typedef]
+    observation: "Full names of references inside declaration initializers are prefixed with the declared variable (`top.b.a`). The name matches no real object"
+  - id: OBS-14
+    program: 6.17--event
+    observation: The event's type carries the event's own name. Built-in types are unnamed elsewhere
+  - id: OBS-15
+    program: [6.18--typedef, 6.19.1--enum_typedef]
+    observation: A typedef is a typedef object plus a typedef type whose alias is the base type. Nothing is lost
+  - id: OBS-16
+    program: 6.19--enum_anon
+    observation: "An enum without a written base type has no base type in the model. This keeps \"not written\" distinct from int"
+    fixed: In run 1118 the enum gets the int base type
+  - id: OBS-17
+    program: [6.19--enum_xx_inv, 6.19--enum_xx_inv_order]
+    observation: "x/z violations are reported as errors, not syntax errors; for `c` the message says x/z although `c` has no value. The rejection is at the right place"
+  - id: OBS-18
+    program: "6.19*"
+    observation: Implicit enum values (0, +1) are not stored. Values may depend on parameters
+  - id: OBS-19
+    program: ["6.20.2--*", "6.20.4--*"]
+    observation: 'An untyped parameter gets a range-less logic type regardless of its value (`4.76`, `"foo"`). The final type depends on overrides; see section 7'
+  - id: OBS-20
+    program: "6.20.2--*"
+    observation: "Defaults are held as written, with no constant reduction (`p1 * 3`, `int'(2.1 * 3.7)`). Values cannot be checked"
+  - id: OBS-21
+    program: localparam_no_value
+    observation: A module whose port-list parameters have no defaults is still noted as a top-level module. Implicit instantiation is elaboration
+  - id: OBS-22
+    program: "6.23--*"
+    observation: "`type(expr)` is left unresolved. The expression is kept; nothing is lost"
+  - id: OBS-23
+    program: ["6.19.4--*", 6.24.1--cast_op]
+    observation: A cast is a two-operand operation with the target type as operand 0. Clause 37 draws a unary cast with a type; nothing is lost
+  - id: OBS-24
+    program: "-"
+    observation: Positional call arguments are wrapped in named-argument objects. Nothing is lost
+  - id: OBS-25
+    program: "-"
+    observation: "The installed HLDB headers give constant values that differ from Annex M (cast 81 vs 67, unbounded 11 vs 10). Comments quoting Annex M numbers are wrong for HLDB"
+  - id: OBS-26
+    program: "-"
+    observation: "Literal types: based literals such as `16'h1234` carry a signed int type; `\"foo\"` and `$` carry a string type. Clause 5 typing; see section 7"
+  - id: OBS-27
+    program: 6.6.8--ic_decl_dimensions
+    observation: "A C-style dimension `[N]` (7.4.2) is held as a range with no left bound and a one-operand subtract. A clause 7 matter"
+
+not_checked:
+  - behavior: Model conventions
+    where: OBS-2, OBS-3, OBS-11 to OBS-16, OBS-18, OBS-22 to OBS-25
+    why: HLC's definition model may represent a construct its own way as long as no source information is lost; such differences from the clause 37 object model are not graded as bugs
+  - behavior: Elaboration (UNVERIFIED)
+    where: >-
+      Final parameter values and types after overrides (6.20, 6.20.2, OBS-19); an interconnect net's
+      type taken from its connections (6.6.8); localparams not overridable (6.20.4); creating
+      implicit nets (OBS-8, by project decision). The `getElaborated()`-gated checks in 18 programs
+      did not run
+    why: Not checked until the elaborating option is known (section 7)
+  - behavior: Constant reduction
+    where: "Implicit enum values, real-to-integer rounding (6.12.1), cast results, `$bits`"
+    why: The definition model keeps values as written (OBS-20), so no test can check computed values
+  - behavior: Simulation (out of scope)
+    where: >-
+      Net resolution and strength values (6.6.1 to 6.6.6), trireg charge and decay, initialization of
+      user-nettype nets (6.7.3), results of string and enum methods, `$cast` validity, event
+      triggering, chandle values
+    why: Run-time behaviour is out of scope
+  - behavior: Platform
+    where: Linux and macOS
+    why: Windows only; the other platforms were not run
+
+inputs_needed:
+  - >-
+    Implicit nets (6.10). The 6.10 tests follow a recorded project decision: the definition model
+    creates no net for an implicit net, and the references stay unbound. The standard says such a
+    net "shall be assumed". Confirm that the decision stands; until then the 6.10 programs are marked
+    AGAINST THE STANDARD in section 1. BUG-2 (warnings on legal code) stands either way.
+  - Elaborating option. Still unknown, as in chapter 5. It is needed to check the UNVERIFIED requirements.
+  - >-
+    Untyped parameter type (OBS-19). Does a range-less logic type on a parameter mean "implicit,
+    taken from the value"? If not, the type of a localparam such as `localparam p = 4.76` is wrong
+    without any elaboration.
+  - >-
+    Literal types (OBS-26). Based literals such as `16'h1234` are typed signed int, and `"foo"` is
+    typed string. This belongs to clause 5 and is not in the chapter 5 report.
+  - Expanded and implicit-declaration flags (OBS-6, OBS-9). Should the definition model set them?
+  - >-
+    Public-repository rule. The comments of TEST-2 and TEST-33 describe HLC's internal
+    implementation. They should be cleaned up.
+
+interpretations:
+  - {reading: "The standard's exclusion of specparams from declaration ranges binds like the exclusion from parameter values", used_in: BUG-13}
+  - {reading: "A parameter keeps `$` as its final value when nothing overrides it", used_in: BUG-14}
+  - {reading: "ANSI port declarations are not the \"port expression declarations\" of 6.10, which refers to 23.2.2.1", used_in: TEST-9}
+  - {reading: The default int base of an enum is applied during elaboration, not stored in the definition model, used_in: TEST-21}
+  - {reading: "Reporting an x/z enum violation as an error, not as a syntax error, is a classification choice", used_in: OBS-17}

@@ -1,0 +1,861 @@
+# Chapter 27 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 27
+title: Generate constructs
+lrm_pages: 818-828
+suite_commit: '7af5ded75f'
+reported: '2026-12-18'
+reported_hlc: '1.84'
+subclauses:
+- clause: '27.1'
+  title: General
+  status: Not applicable
+- clause: '27.2'
+  title: 'Overview: what a generate block may hold'
+  status: Supported
+- clause: '27.3'
+  title: 'Generate construct syntax: schemes, regions, Syntax 27-1'
+  status: Partially supported
+  bugs:
+  - BUG-2
+  - BUG-3
+  - BUG-4
+  - BUG-5
+  - BUG-6
+- clause: '27.4'
+  title: Loop generate constructs
+  status: Partially supported
+  bugs:
+  - BUG-7
+  - BUG-8
+  - BUG-9
+  - BUG-10
+  - BUG-11
+  - BUG-12
+  - BUG-13
+  - BUG-14
+  - BUG-15
+- clause: '27.5'
+  title: Conditional generate constructs
+  status: Partially supported
+  bugs:
+  - BUG-17
+  - BUG-18
+  - BUG-19
+- clause: '27.6'
+  title: External names for unnamed generate blocks
+  status: UNVERIFIED
+requirements:
+- clause: '27.1'
+  requirement: 'General: the clause covers loop generate constructs, conditional generate constructs and external
+    names of unnamed generate blocks'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '27.2'
+  requirement: '"A generate block may not contain port declarations": input logic b; in if (1) begin : g'
+  asserted_by:
+  - 27.2--gen_block_port_decl_err
+  hlc_reports: '[SNT:PA1510] 26:4: Syntax error: extraneous input ''input'' (token list cut)'
+  status: Supported
+- clause: '27.2'
+  requirement: '"A generate block may not contain ... specify blocks": specify inside if (1) begin : g'
+  asserted_by:
+  - 27.2--gen_block_specify_err
+  hlc_reports: '[SNT:PA1510] 27:4: Syntax error: mismatched input ''specify'' (token list cut) and [SNT:PA1510]
+    30:2: Syntax error: extraneous input ''end'' (token list cut)'
+  status: Supported
+- clause: '27.2'
+  requirement: '"A generate block may not contain ... specparam declarations": specparam d = 1; in if (1) begin
+    : g'
+  asserted_by:
+  - 27.2--gen_block_specparam_err
+  hlc_reports: '[SNT:PA1510] 26:4: Syntax error: extraneous input ''specparam'' (token list cut) and [SNT:PA1510]
+    26:16: Syntax error: no viable alternative at input ''d ='','
+  status: Supported
+- clause: '27.2'
+  requirement: '"Parameters declared in generate blocks shall be treated as localparams (see 6.20.4)": parameter
+    int P in an if-generate block and parameter int R in a loop block'
+  asserted_by:
+  - 27.2--gen_block_param_localparam
+  hlc_reports: No message; P and R are localparams (the cases IfBlockParameterIsLocalparam, LoopBlockParameterIsLocalparam and BlockParameterValues pass) while the module parameter W stays overridable
+  status: Supported
+- clause: '27.2'
+  requirement: '"All other module items, including other generate constructs, are allowed in a generate block":
+    net, variables, continuous assignment, always_comb, initial, function, module instance, nested if-generate,
+    typedef, class, task, genvar with a nested loop'
+  asserted_by:
+  - 27.2--gen_block_items
+  - 27.2--gen_block_item_relations
+  asserted_note: 27.2--gen_block_items, 27.2--gen_block_decl_items
+  hlc_reports: No message for these items; each is held in the generate block (the 10 cases of gen_block_items and
+    8 of the 9 passing cases of gen_block_decl_items)
+  status: Supported
+- clause: '27.2'
+  requirement: 'The same sentence: a covergroup, a property declaration and a let declaration in a generate block'
+  asserted_by:
+  - 27.2--gen_block_decl_items
+  hlc_reports: No message; CompilesWithoutErrors of 27.2--gen_block_decl_items passes in run 1118 (BUG-1 fixed)
+  status: Supported
+- clause: '27.3'
+  requirement: '"all expressions in generate schemes shall be constant expressions, deterministic at elaboration
+    time": legal forms: parameter, localparam, constant function call, $clog2 and $bits in an if condition and a
+    loop bound'
+  asserted_by:
+  - 27.3--gen_scheme_constant
+  asserted_note: 27.3--gen_scheme_constant, 27.3--gen_scheme_sysfunc
+  hlc_reports: No message; the conditions and bounds are held as operations and calls
+  status: Supported
+- clause: '27.3'
+  requirement: 'The same sentence: a port in an if-generate condition, a variable in a loop bound and a variable
+    in a loop initialization are illegal'
+  asserted_by: []
+  asserted_note: '27.3--gen_scheme_nonconst_err, 27.4--gen_for_init_nonconst_err: all three cases skipped (BUG-6)'
+  hlc_reports: 'r04: no message for if (s) (line 7) or i < n (line 10); r10: no message for i = s (line 6). Controls:
+    if (P) (r04 line 4) and i = 1 (r10 line 4)'
+  status: Not supported
+  findings:
+  - BUG-6
+- clause: '27.3'
+  requirement: '"These constructs act the same as they would if they were in a module brought into existence with
+    a module instantiation, except that object declarations from the enclosing scope can be referenced directly
+    (see 23.9)"'
+  asserted_by:
+  - 27.3--gen_block_upward_ref
+  asserted_note: 27.3--gen_block_upward_ref, 27.2--gen_block_items
+  hlc_reports: No message; block g uses the module parameter W, the module function inv, the port d, the variable
+    q and the net en
+  status: Supported
+- clause: '27.3'
+  requirement: '"Names in instantiated named generate blocks can be referenced hierarchically as described in 23.6"'
+  asserted_by:
+  - 27.4--gen_for_hier_ref
+  asserted_note: 27.4--gen_for_hier_ref, 27.4--gen_for_sparse, 27.5--gen_cond_hier_ref
+  hlc_reports: 'No message; blk[4].v, pow[8].v and impl.r bind to the variable of a block. r15 controls: b[0].v
+    and g.v bind without a message'
+  status: Supported
+- clause: '27.3'
+  requirement: '"Use of generate regions is optional. There is no semantic difference in the module when a generate
+    region is used."'
+  asserted_by:
+  - 27.3--gen_region_optional
+  asserted_note: 27.3--gen_region_optional, 27.4--gen_for_gray2bin, 27.4--gen_for_multilevel, 27.5--gen_if_multiplier, 27.5--gen_case_adder
+  hlc_reports: No message; a module with a region and one without hold the same two constructs, the region as a
+    GenRegion
+  status: Supported
+- clause: '27.3'
+  requirement: '"Generate regions do not nest"'
+  asserted_by:
+  - 27.3--gen_region_nested_err
+  asserted_note: '27.3--gen_region_nested_err: ReportsError skipped (BUG-5)'
+  hlc_reports: 'r03: no message for the inner generate (line 3)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: '27.3'
+  requirement: '"[Generate regions] may only occur directly within a module": a generate region inside a generate
+    block'
+  asserted_by:
+  - 27.3--gen_region_in_block_err
+  asserted_note: '27.3--gen_region_in_block_err: ReportsError skipped (BUG-4)'
+  hlc_reports: 'r02: no message for the generate of line 6. Control: the region of line 2, directly in the module'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: '27.3'
+  requirement: '"If the generate keyword is used, it shall be matched by an endgenerate keyword."'
+  asserted_by:
+  - 27.3--gen_region_no_endgenerate_err
+  hlc_reports: '[SNT:PA1510] 27: Syntax error: extraneous input ''endmodule'' (token list cut; the message has no
+    column, OBS-1)'
+  status: Supported
+  findings:
+  - OBS-1
+- clause: '27.3'
+  requirement: 'Syntax 27-1, loop_generate_construct: genvar optional in genvar_initialization; genvar_iteration
+    by assignment operator, ++ and --; a block with begin and end, with a label before begin, after begin and after
+    end'
+  asserted_by:
+  - 27.4--gen_for_iteration_forms
+  asserted_note: 27.4--gen_for_iteration_forms, 27.4--gen_for_genvar_in_scheme, 27.4--gen_for_genvar_in_block,
+    27.4--gen_for_gray2bin
+  hlc_reports: 'No message; v9 (a variant, not a repro) has a: begin : a ... end : a, begin : b ... end : b and
+    b2: begin ... end, also without a message'
+  status: Supported
+- clause: '27.3'
+  requirement: 'Syntax 27-1, if_generate_construct and case_generate_construct: else, an else with a null block
+    (else ;), case items with several expressions, default'
+  asserted_by:
+  - 27.5--gen_else_if_chain
+  asserted_note: 27.5--gen_else_if_chain, 27.5--gen_case_adder, 27.5--gen_case_no_default, 27.5--gen_if_else_if_case, 27.5--gen_if_dangling_else
+  hlc_reports: No message (only CP3180 notes, OBS-2)
+  status: Supported
+  findings:
+  - OBS-2
+- clause: '27.3'
+  requirement: 'Footnote 35: "Within an interface_declaration, it shall only be legal for a generate_item to be
+    an interface_or_generate_item ." Legal items: an if-generate with a variable and a continuous assignment, a
+    loop generate'
+  asserted_by:
+  - 27.2--gen_in_interface
+  hlc_reports: No message; both constructs are held in the interface
+  status: Supported
+- clause: '27.3'
+  requirement: 'Footnote 35, illegal case: a modport declaration is not an interface_or_generate_item (A.1.6)'
+  asserted_by: []
+  asserted_note: '27.2--gen_interface_modport_err: ReportsModportInGenerate skipped (BUG-2)'
+  hlc_reports: 'r01: no message for the modport mp of line 5. Control: the modport ok of line 3, in the interface
+    itself'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: '27.3'
+  requirement: 'Footnote 35: "Within a module_declaration, except when also within an interface_declaration, it
+    shall only be legal for a generate_item to be a module_or_generate_item." An extern function declaration is
+    an interface item (A.1.6), not a module_or_generate_item (A.1.4)'
+  asserted_by: []
+  hlc_reports: 'r23: only [WRN:DV4830] 3:12: Cannot resolve "f". for the declaration in a module generate block.
+    v11, outside a generate block: [SNT:PA1510] 2:9: Syntax error: no viable alternative at input ''extern function'',
+    (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: '27.3'
+  requirement: 'Footnote 35: "Within a checker_declaration, it shall only be legal for a generate_item to be a checker_or_generate_item."
+    Legal items: an if-generate with assert property and cover property blocks'
+  asserted_by:
+  - 27.2--gen_in_checker
+  hlc_reports: No message; the if-generate on the package parameter cfg::STRICT is held in the checker
+  status: Supported
+- clause: '27.4'
+  requirement: '"The loop index shall be declared in a genvar declaration prior to its use in a loop generate scheme."
+    Undeclared index k'
+  asserted_by:
+  - 27.4--gen_for_genvar_undeclared_err
+  hlc_reports: '[ERR:CP3030] 25:8: "k" is not declared. and the same error at 25:15, 25:22 and 25:26, each after
+    a [WRN:DV4830] Cannot resolve "k". (OBS-3)'
+  status: Supported
+  findings:
+  - OBS-3
+- clause: '27.4'
+  requirement: 'The same sentence: the loop index declared as int k'
+  asserted_by:
+  - 27.4--gen_for_index_not_genvar_err
+  asserted_note: '27.4--gen_for_index_not_genvar_err : ReportsError skipped (BUG-10)'
+  hlc_reports: 'r08: no message for for (k = 0; ...) (line 6). Control: genvar j (line 4)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: '27.4'
+  requirement: '"A genvar shall not be referenced anywhere other than in a loop generate scheme." assign w = i;'
+  asserted_by: []
+  asserted_note: '27.4--gen_for_genvar_ref_outside_err: ReportsError skipped (BUG-9)'
+  hlc_reports: 'r07: no message for line 6'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: '27.4'
+  requirement: A genvar may be declared in the module, in a generate block or in the scheme (for (genvar j = ...)),
+    and sequential loops may reuse it
+  asserted_by: []
+  asserted_note: 27.4--gen_for_genvar_in_block, 27.4--gen_for_genvar_in_scheme, 27.4--gen_for_genvar_sequential_reuse
+  hlc_reports: No message; each loop is held with its genvar
+  status: Supported
+- clause: '27.4'
+  requirement: '"Both the initialization and iteration assignments in the loop generate scheme shall assign to the
+    same genvar."'
+  asserted_by:
+  - 27.4--gen_for_init_inc_mismatch_err
+  asserted_note: '27.4--gen_for_init_inc_mismatch_err : ReportsError skipped (BUG-11)'
+  hlc_reports: 'r09: no message for for (i = 0; i < 2; j = j + 1) (line 5). Control: the loop of line 3'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: '27.4'
+  requirement: '"The initialization assignment shall not reference the loop index on the right-hand side." for (i
+    = i + 1; ...)'
+  asserted_by:
+  - 27.4--gen_for_init_self_ref_err
+  asserted_note: '27.4--gen_for_init_self_ref_err: ReportsError skipped (BUG-12)'
+  hlc_reports: 'r11: no message for line 5. Control: i = 0 (line 3)'
+  status: Not supported
+  findings:
+  - BUG-12
+- clause: '27.4'
+  requirement: '"Within the generate block of a loop generate construct, there is an implicit localparam declaration.
+    ... any reference to this name inside the loop generate block will be a reference to the localparam, not to
+    the genvar" (interpretation: the definition model must not bind the reference to the genvar)'
+  asserted_by: []
+  asserted_note: '27.4--gen_for_implicit_localparam, 27.4--gen_for_chain_ref, 27.4--gen_for_dependent_bound, 27.4--gen_for_gray2bin:
+    5 cases skipped (BUG-8)'
+  hlc_reports: 'r06: localparam int K = i; (line 5), assign w[i] (line 6) and the reference of line 9 bind to the
+    GenVar i (dump lines 250-254, 273-277, 159-164); the block holds no parameter named i'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '27.4'
+  requirement: '"It can be referenced with a hierarchical name.": blk[2].i names the implicit localparam'
+  asserted_by: []
+  asserted_note: '27.4--gen_for_implicit_localparam: HierarchicalNameReachesImplicitLocalparam skipped (BUG-8)'
+  hlc_reports: 'r06: blk[2].i (line 9) binds the block blk and then the GenVar i (dump lines 140-164)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '27.4'
+  requirement: '"its value within each instance of the generate block is the value of the loop index at the time
+    the instance was elaborated"'
+  asserted_by: []
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only
+  status: UNVERIFIED
+- clause: '27.4'
+  requirement: '"As a consequence, it is not possible to have two nested loop generate constructs that use the same
+    genvar."'
+  asserted_by: []
+  asserted_note: '27.4--gen_for_nested_same_genvar_err: ReportsError skipped (BUG-15)'
+  hlc_reports: 'r14: no message for the inner for (i = 0; ...) (line 8). Control: nested loops with the genvars
+    i and j (lines 3-4)'
+  status: Not supported
+  findings:
+  - BUG-15
+- clause: '27.4'
+  requirement: Loop generate blocks "can be named or unnamed, and they can consist of only one item, which need
+    not be surrounded by begin-end keywords"; even then it is a generate block and a separate scope
+  asserted_by:
+  - 27.4--gen_for_unnamed_single_item
+  asserted_note: 27.4--gen_for_unnamed_single_item , 27.5--gen_loop_not_direct
+  hlc_reports: No message; the single item is held in a GenBlock without a name
+  status: Supported
+- clause: '27.4'
+  requirement: '"If the generate block is named, it is a declaration of an array of generate block instances. ...
+    This can be a sparse array because the genvar values do not have to form a contiguous range of integers."'
+  asserted_by:
+  - 27.4--gen_for_hier_ref
+  asserted_note: 27.4--gen_for_hier_ref, 27.4--gen_for_sparse, 27.4--gen_for_multilevel
+  hlc_reports: No message; blk[4].v (step 2) and pow[8].v (powers of 2) bind to the block variable, and the names
+    B1, B2, B3, B4 and B5 are held
+  status: Supported
+- clause: '27.4'
+  requirement: '"The array is considered to be declared even if the loop generate scheme resulted in no instances
+    of the generate block."'
+  asserted_by: []
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only
+  status: UNVERIFIED
+- clause: '27.4'
+  requirement: '"If the generate block is not named, the declarations within it cannot be referenced using hierarchical
+    names other than from within the hierarchy instantiated by the generate block itself." (interpretation: such
+    a reference is illegal)'
+  asserted_by: []
+  asserted_note: '27.4--gen_for_unnamed_hier_ref_err: ReportsError skipped (TEST-3)'
+  hlc_reports: 'r15: [WRN:DV4830] 10:14: Cannot resolve "genblk2". and [WRN:DV4830] 10:25: Cannot resolve "u". and
+    no error (OBS-4); the named block b[0].v (line 9) binds'
+  status: Not tested
+  findings:
+  - OBS-4
+  - TEST-3
+- clause: '27.4'
+  requirement: '"It shall be an error if the name of a generate block instance array conflicts with any other declaration":
+    the array a and a variable a'
+  asserted_by: []
+  asserted_note: '27.4--gen_for_name_conflict_var_err: ReportsError skipped (BUG-14)'
+  hlc_reports: 'r13: no message (the block a is on line 4, the variable on line 3)'
+  status: Not supported
+  findings:
+  - BUG-14
+- clause: '27.4'
+  requirement: '"... including any other generate block instance array": two loops with the block name a and disjoint
+    index values'
+  asserted_by: []
+  asserted_note: '27.4--gen_for_name_conflict_array_err: ReportsError skipped (BUG-13)'
+  hlc_reports: 'r12: no message for the second block a (line 7). Control: the block c (line 5)'
+  status: Not supported
+  findings:
+  - BUG-13
+- clause: '27.4'
+  requirement: '"It shall be an error if the loop generate scheme does not terminate.": i = i + 0'
+  asserted_by: []
+  asserted_note: '27.4--gen_for_nonterminating_err: ReportsError skipped, needs elaboration'
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only
+  status: UNVERIFIED
+- clause: '27.4'
+  requirement: '"It shall be an error if a genvar value is repeated during the evaluation of the loop generate scheme."'
+  asserted_by: []
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only
+  status: UNVERIFIED
+- clause: '27.4'
+  requirement: '"It shall be an error if any bit of the genvar is set to x or z during the evaluation of the loop
+    generate scheme.": i = ''x'
+  asserted_by:
+  - 27.4--gen_for_genvar_x_err
+  asserted_note: '27.4--gen_for_genvar_x_err: ReportsError skipped, needs elaboration'
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only
+  status: UNVERIFIED
+- clause: '27.4'
+  requirement: 'Example 2, the gray-code-to-binary converter gray2bin1: a loop in a generate region with assign
+    bin[i] = ^gray[SIZE-1:i];'
+  asserted_by:
+  - 27.4--gen_for_gray2bin
+  hlc_reports: No message; the region, the loop, the block bitnum and the reduction are held (8 of 9 cases pass);
+    the i inside the block binds the genvar (BUG-8)
+  status: Partially supported
+  findings:
+  - BUG-8
+- clause: '27.4'
+  requirement: 'Examples 3 to 5: the ripple adders (gate primitives in a loop, a two-dimensional net outside the
+    loop, nets declared inside the loop) and the multilevel loop B1 to B5'
+  asserted_by:
+  - 27.4--gen_for_adder_2d_net
+  asserted_note: 27.4--gen_for_adder_2d_net, 27.4--gen_for_adder_local_nets, 27.4--gen_for_multilevel
+  hlc_reports: No message; the five gates connect to the nets, and the blocks B1, B2, B3, B4 and B5 are nested as
+    in the example
+  status: Supported
+- clause: '27.5'
+  requirement: '"select at most one generate block from a set of alternative generate blocks based on constant expressions
+    evaluated during elaboration"; "The selected generate block, if any, is instantiated into the model."'
+  asserted_by:
+  - 27.5--gen_cond_hier_ref
+  asserted_note: 27.5--gen_cond_hier_ref, 27.5--gen_if_multiplier
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only; the elaborated half of ReferenceBindsToAnAlternative did not run
+  status: UNVERIFIED
+- clause: '27.5'
+  requirement: Conditional generate blocks "can be named or unnamed, and they may consist of only one item, which
+    need not be surrounded by begin-end keywords"
+  asserted_by:
+  - 27.6--gen_external_names
+  asserted_note: 27.6--gen_external_names, 27.6--gen_external_names_case, 27.5--gen_if_else_if_case
+  hlc_reports: No message; each single item is held in a GenBlock without a name
+  status: Supported
+- clause: '27.5'
+  requirement: '"it is permissible for there to be more than one block with the same name within a single conditional
+    generate construct": if, else-if chains and case items with the block name impl, u1, mult or adder'
+  asserted_by:
+  - 27.5--gen_else_if_chain
+  asserted_note: 27.5--gen_else_if_chain, 27.5--gen_cond_loop_inside, 27.5--gen_case_adder, 27.5--gen_if_multiplier, 27.5--gen_cond_hier_ref
+  hlc_reports: No message (only CP3180 notes, OBS-2)
+  status: Supported
+  findings:
+  - OBS-2
+- clause: '27.5'
+  requirement: '"It is not permissible for any of the named generate blocks to have the same name as generate blocks
+    in any other conditional or loop generate construct in the same scope": two if-generate constructs with a block
+    g'
+  asserted_by: []
+  asserted_note: '27.5--gen_cond_name_other_construct_err: ReportsError skipped (BUG-17)'
+  hlc_reports: 'r16: no message for the second block g (line 11). Control: two blocks ok in one if-else (lines 2
+    and 5)'
+  status: Not supported
+  findings:
+  - BUG-17
+- clause: '27.5'
+  requirement: '"It is not permissible for any of the named generate blocks to have the same name as any other declaration
+    in the same scope": logic g; and if (0) begin : g'
+  asserted_by: []
+  asserted_note: '27.5--gen_cond_name_vs_decl_err: ReportsError skipped (BUG-18)'
+  hlc_reports: 'r17: no message'
+  status: Not supported
+  findings:
+  - BUG-18
+- clause: '27.5'
+  requirement: '"If the generate block selected for instantiation is named, then this name declares a generate block
+    instance and is the name for the scope it creates. Normal rules for hierarchical naming apply."'
+  asserted_by:
+  - 27.5--gen_cond_hier_ref
+  hlc_reports: No message; impl.r binds to the variable r of a block named impl
+  status: Supported
+- clause: '27.5'
+  requirement: '"If the generate block selected for instantiation is not named, it still creates a scope; but the
+    declarations within it cannot be referenced using hierarchical names other than from within the hierarchy instantiated
+    by the generate block itself." (interpretation: such a reference is illegal)'
+  asserted_by: []
+  asserted_note: '27.5--gen_cond_unnamed_hier_ref_err: ReportsError skipped (TEST-3)'
+  hlc_reports: 'r15: [WRN:DV4830] 21:14: Cannot resolve "genblk2". and [WRN:DV4830] 21:22: Cannot resolve "u". and
+    no error (OBS-4); the named block g.v (line 20) binds'
+  status: Not tested
+  findings:
+  - OBS-4
+  - TEST-3
+- clause: '27.5'
+  requirement: 'A conditional generate construct that is the only item of a block, without begin-end, "is not treated
+    as a separate scope" (direct nesting): an if-generate in an if-generate, a case-generate in an if-generate,
+    an else-if chain'
+  asserted_by:
+  - 27.5--gen_if_else_if_case
+  asserted_note: 27.5--gen_if_else_if_case, 27.5--gen_if_dangling_else, 27.5--gen_begin_end_not_direct, 27.5--gen_else_if_chain
+  hlc_reports: No message; the directly nested construct is held as a GenIfElse without a GenBlock between, and
+    with begin-end the outer GenBlock is there
+  status: Supported
+- clause: '27.5'
+  requirement: 'Direct nesting in a case item: a case-generate in a case item and an if-generate in a case item'
+  asserted_by:
+  - 27.5--gen_case_in_case
+  hlc_reports: No message; CompilesWithoutErrors of 27.5--gen_case_in_case passes in run 1118 (BUG-16 fixed)
+  status: Supported
+- clause: '27.5'
+  requirement: The blocks of a directly nested construct "can have the same name as the generate blocks of the outer
+    construct"
+  asserted_by:
+  - 27.5--gen_if_else_if_case
+  asserted_note: 27.5--gen_if_else_if_case, 27.5--gen_else_if_chain
+  hlc_reports: No message; every alternative of the nested constructs is named u1 or impl
+  status: Supported
+- clause: '27.5'
+  requirement: 'The blocks of a directly nested construct "cannot have the same name as any declaration in the scope
+    enclosing the outer construct": logic u1; and if (P == 1) if (Q == 0) begin : u1'
+  asserted_by: []
+  asserted_note: '27.5--gen_direct_nesting_name_err: ReportsError skipped (BUG-19)'
+  hlc_reports: 'r18: no message for m_bad (line 4). Control: m_ok (lines 8-12), where begin-end makes the outer
+    block a scope'
+  status: Not supported
+  findings:
+  - BUG-19
+- clause: '27.5'
+  requirement: '"Direct nesting applies only to conditional generate constructs nested in conditional generate constructs.
+    It does not apply in any way to loop generate constructs."'
+  asserted_by:
+  - 27.5--gen_loop_not_direct
+  hlc_reports: No message; the body of the loop is a GenBlock that holds the if-generate, so its block b does not
+    clash with the variable b
+  status: Supported
+- clause: '27.5'
+  requirement: '"When nesting if-generate constructs, the else always belongs to the nearest if construct"; an else
+    ; null block ends an inner if'
+  asserted_by:
+  - 27.5--gen_if_dangling_else
+  asserted_note: 27.5--gen_if_dangling_else, 27.5--gen_if_else_if_case
+  hlc_reports: No message; the else is held in the inner if, and the null else of Example 1 is held
+  status: Supported
+- clause: '27.5'
+  requirement: '"Conditional generate constructs make it possible for a module to contain an instantiation of itself."'
+  asserted_by:
+  - 27.5--gen_recursive_instance
+  hlc_reports: No message; module r instantiates r with .N(N - 1) in the block sub
+  status: Supported
+- clause: '27.5'
+  requirement: '"Because of the rules for determining top-level modules, a module containing an instantiation of
+    itself will not be a top-level module."'
+  asserted_by:
+  - 27.5--gen_recursive_instance
+  asserted_note: '27.5--gen_recursive_instance: OnlyTopIsTopLevel skipped, needs elaboration'
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only
+  status: UNVERIFIED
+- clause: '27.5'
+  requirement: 'Examples 1 to 3: the u1 gates in nested if and case generate, the parameterized multiplier with
+    mult.u1, the adder selected by a case on WIDTH'
+  asserted_by:
+  - 27.5--gen_if_else_if_case
+  asserted_note: 27.5--gen_if_else_if_case, 27.5--gen_if_multiplier, 27.5--gen_case_adder
+  hlc_reports: No message (only CP3180 notes, OBS-2); the blocks, instances and port connections are held as in
+    the examples
+  status: Supported
+  findings:
+  - OBS-2
+- clause: '27.5'
+  requirement: 'Example 4, the memory module dimm: a case-generate on a concatenation, a loop block word16 and a
+    task in the block, called as word16[3].p.read_mem'
+  asserted_by: []
+  hlc_reports: 'r22: no message for a reduced version of the example (a case on {MEM_SIZE, MEM_WIDTH}, the loop,
+    the task and the hierarchical call)'
+  status: Not tested
+- clause: '27.6'
+  requirement: '"All unnamed generate blocks will be given the name "genblk<n>" where <n> is the number assigned
+    to its enclosing generate construct."'
+  asserted_by:
+  - 27.6--gen_external_names
+  asserted_note: 27.6--gen_external_names, 27.6--gen_external_names_case, 27.4--gen_for_unnamed_single_item
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only; the model holds an unnamed
+    GenBlock with vpiImplicitDecl true (dump lines 324-342 of gen_external_names); ExternalNames and BlockExternalNameIsGenblk1
+    are skipped
+  status: UNVERIFIED
+- clause: '27.6'
+  requirement: '"Each generate construct in a given scope is assigned a number. The number will be 1 for the construct
+    that appears textually first in that scope and will increase by 1 for each subsequent generate construct in
+    that scope."; constructs with no unnamed block are numbered too'
+  asserted_by:
+  - 27.6--gen_external_names
+  asserted_note: 27.6--gen_external_names, 27.6--gen_external_names_case
+  hlc_reports: 'Needs elaboration; HLC''s default flow builds the definition model only; the cases FiveGenerateConstructsInOrder and Constructs pass: the model keeps the constructs of a scope in source order'
+  status: UNVERIFIED
+- clause: '27.6'
+  requirement: '"If such a name would conflict with an explicitly declared name, then leading zeros are added in
+    front of the number until the name does not conflict." (genblk02, genblk01, genblk001)'
+  asserted_by:
+  - 27.6--gen_external_names
+  asserted_note: 27.6--gen_external_names, 27.6--gen_external_names_conflict, 27.6--gen_external_names_two_zeros
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only; the cases ExternalNameIsGenblk01
+    and ExternalNameIsGenblk001 are skipped
+  status: UNVERIFIED
+- clause: '27.6'
+  requirement: 'Numbering restarts inside a block: the first nested construct of g1 and of the unnamed loop block
+    is genblk1'
+  asserted_by:
+  - 27.6--gen_external_names
+  hlc_reports: Needs elaboration; HLC's default flow builds the definition model only; the case ExternalNames is
+    skipped
+  status: UNVERIFIED
+- clause: A.1.7
+  requirement: 'program_generate_item: a program may hold if-generate and loop generate constructs, a generate region
+    and an elaboration severity task (Annex A.1.7, Sec 27)'
+  asserted_by:
+  - 27.2--gen_in_program
+  asserted_note: '27.2--gen_in_program: BUILD ERROR (TEST-1)'
+  hlc_reports: 'r19: only [WRN:CP3242] 1:9: Program "prg" is used, programs are discouraged in favor of UVM. 27.2--gen_in_program
+    does not build (TEST-1)'
+  status: Not tested
+  findings:
+  - TEST-1
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: A covergroup, a property declaration or a let declaration in a generate block gives a model-consistency
+    error
+  clause: '27.2'
+  repro: 'r20: covergroup cg (line 4), property p_a (line 7) and let inc(x) = x + 1; (line 15), each inside if (1)
+    begin : g or begin : gl. Control: logic [3:0] n; (line 3) and ap: assert property (p_a); (line 10) in the same
+    block'
+  expected: '"All other module items, including other generate constructs, are allowed in a generate block." Syntax
+    27-1: package_or_generate_item_declaration includes covergroup_declaration and assertion_item_declaration,
+    and let is an assertion_item_declaration'
+  actual: '[ERR:DV4813] 4:5: Design model property "GenBlock/vpiStmt" has a value of invalid type "CoverGroup".,
+    [ERR:DV4813] 7:5: Design model property "GenBlock/vpiStmt" has a value of invalid type "PropertyDecl". and
+    [ERR:DV4813] 15:5: Design model property "GenBlock/vpiStmt" has a value of invalid type "LetDecl".'
+  component: Definition model
+  covered_by: 'Yes: 27.2--gen_block_decl_items CompilesWithoutErrors fails (3 errors)'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): CompilesWithoutErrors of 27.2--gen_block_decl_items passes'
+- id: BUG-2
+  title: A modport declaration in a generate block of an interface is accepted
+  clause: '27.3'
+  repro: 'r01: modport mp (input req); (line 5) in if (1) begin : g. Control: modport ok (input req); (line 3)'
+  expected: 'Footnote 35: "Within an interface_declaration, it shall only be legal for a generate_item to be an
+    interface_or_generate_item." A modport_declaration is a non_port_interface_item (A.1.6)'
+  actual: No message for line 5 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.2--gen_interface_modport_err ReportsModportInGenerate'
+- id: BUG-3
+  title: An extern function declaration in a generate block of a module is accepted
+  clause: '27.3'
+  repro: 'r23: extern function void f(); (line 3) in if (1) begin : g. Controls: v11 with the same line directly
+    in a module, and v12 with the same generate block in an interface'
+  expected: 'Footnote 35: "Within a module_declaration, except when also within an interface_declaration, it shall
+    only be legal for a generate_item to be a module_or_generate_item." extern_tf_declaration is an interface_or_generate_item (A.1.6), not a module_or_generate_item (A.1.4)'
+  actual: '[WRN:DV4830] 3:12: Cannot resolve "f". and no error. v11: [SNT:PA1510] 2:9: Syntax error: no viable alternative
+    at input ''extern function'', followed by one more syntax error for endmodule (token list cut)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-4
+  title: A generate region inside a generate block is accepted
+  clause: '27.3'
+  repro: 'r02: generate (line 6) inside if (1) begin : g. Control: the region of lines 2-4, directly in the module'
+  expected: '"Generate regions do not nest, and they may only occur directly within a module."'
+  actual: No message for lines 6-8 (0 errors, 0 warnings)
+  component: Parser
+  covered_by: 'Yes, skipped: 27.3--gen_region_in_block_err ReportsError'
+- id: BUG-5
+  title: A generate region nested in another generate region is accepted
+  clause: '27.3'
+  repro: 'r03: the inner generate (line 3) in the region of line 2'
+  expected: '"Generate regions do not nest"'
+  actual: No message (0 errors, 0 warnings)
+  component: Parser
+  covered_by: 'Yes, skipped: 27.3--gen_region_nested_err ReportsError'
+- id: BUG-6
+  title: A port, a variable or a non-constant expression in a generate scheme is accepted
+  clause: '27.3'
+  repro: 'r04: if (s) on the input port s (line 7) and i < n on the variable n (line 10). r10: for (i = s; ...)
+    on the variable s (line 6). Controls: if (P) on a parameter (r04 line 4) and i = 1 (r10 line 4)'
+  expected: '"Therefore, all expressions in generate schemes shall be constant expressions, deterministic at elaboration
+    time." Syntax 27-1: genvar_initialization ::= [ genvar ] genvar_identifier = constant_expression'
+  actual: No message for r04 lines 7 and 10 or r10 line 6 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.3--gen_scheme_nonconst_err (2 cases) and 27.4--gen_for_init_nonconst_err'
+- id: BUG-7
+  title: An assignment to the loop index inside a loop generate block is accepted
+  clause: '27.4'
+  repro: 'r05: initial i = 5; (line 6) in the block b of for (i = 0; i < 2; ...). Control: initial x = 5; (line
+    4) on a module variable'
+  expected: '"any reference to this name inside the loop generate block will be a reference to the localparam",
+    and a localparam cannot be assigned (6.20.4) (interpretation)'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.4--gen_for_assign_localparam_err ReportsError'
+- id: BUG-8
+  title: The loop index used inside a loop generate block is bound to the genvar, not to an implicit localparam
+  clause: '27.4'
+  repro: 'r06: localparam int K = i; (line 5), assign w[i] = 1''b0; (line 6) and assign L = blk[2].i; (line 9).
+    Control: the i of the scheme (line 4) binds the genvar, as it should (dump lines 173-225)'
+  expected: '"Within the generate block of a loop generate construct, there is an implicit localparam declaration.
+    This is an integer parameter that has the same name and type as the loop index ... It can be referenced with
+    a hierarchical name." and "any reference to this name inside the loop generate block will be a reference to
+    the localparam, not to the genvar" (interpretation: the model must not bind these references to the genvar)'
+  actual: 'No message; in the dump each reference has vpiActual: GenVar name:i (lines 250-254, 273-277 and 159-164) and the block blk holds only the parameter K'
+  component: Definition model; binding
+  covered_by: 'Yes, skipped: 27.4--gen_for_implicit_localparam (3 cases), 27.4--gen_for_chain_ref, 27.4--gen_for_dependent_bound, 27.4--gen_for_gray2bin'
+- id: BUG-9
+  title: A genvar read outside a loop generate scheme is accepted
+  clause: '27.4'
+  repro: 'r07: assign w = i; (line 6) after the loop that uses i'
+  expected: '"A genvar shall not be referenced anywhere other than in a loop generate scheme."'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.4--gen_for_genvar_ref_outside_err ReportsError'
+- id: BUG-10
+  title: An int variable as the loop index of a loop generate scheme is accepted
+  clause: '27.4'
+  repro: 'r08: for (k = 0; k < 2; k = k + 1) with int k; (line 6). Control: the loop on genvar j (line 4)'
+  expected: '"The loop index shall be declared in a genvar declaration prior to its use in a loop generate scheme."'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.4--gen_for_index_not_genvar_err ReportsError'
+- id: BUG-11
+  title: A loop generate scheme whose iteration assigns another genvar is accepted
+  clause: '27.4'
+  repro: 'r09: for (i = 0; i < 2; j = j + 1) (line 5). Control: the loop of line 3'
+  expected: '"Both the initialization and iteration assignments in the loop generate scheme shall assign to the
+    same genvar."'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.4--gen_for_init_inc_mismatch_err ReportsError'
+- id: BUG-12
+  title: A loop generate initialization that reads the loop index is accepted
+  clause: '27.4'
+  repro: 'r11: for (i = i + 1; i < 2; i = i + 1) (line 5). Control: i = 0 (line 3)'
+  expected: '"The initialization assignment shall not reference the loop index on the right-hand side."'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.4--gen_for_init_self_ref_err ReportsError'
+- id: BUG-13
+  title: Two generate block arrays with the same name are accepted
+  clause: '27.4'
+  repro: 'r12: the second begin : a (line 7) after the loop of lines 3-4 with the block a. Control: the block c
+    (line 5)'
+  expected: '"It shall be an error if the name of a generate block instance array conflicts with any other declaration,
+    including any other generate block instance array."'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.4--gen_for_name_conflict_array_err ReportsError'
+- id: BUG-14
+  title: A generate block array named like a variable is accepted
+  clause: '27.4'
+  repro: 'r13: logic a; (line 3) and for (...) begin : a (line 4)'
+  expected: '"It shall be an error if the name of a generate block instance array conflicts with any other declaration"'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.4--gen_for_name_conflict_var_err ReportsError'
+- id: BUG-15
+  title: Two nested loop generate constructs with the same genvar are accepted
+  clause: '27.4'
+  repro: 'r14: the inner for (i = 0; ...) (line 8) inside the loop on i (line 7). Control: nested loops on i and
+    j (lines 3-4)'
+  expected: '"As a consequence, it is not possible to have two nested loop generate constructs that use the same
+    genvar."'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.4--gen_for_nested_same_genvar_err ReportsError'
+- id: BUG-16
+  title: A case-generate or if-generate directly in a case item gives a model-consistency error
+  clause: '27.5'
+  repro: 'r21: case (Q) in the case item 0: of case (P) (module m, line 4) and 0: if (P == 0) begin : v ... end
+    (module m2, line 15)'
+  expected: 'Syntax 27-1: case_generate_item ::= constant_expression { , constant_expression } : generate_block
+    and a generate_block may be a generate_item such as a conditional_generate_construct ; 27.5: "Direct nesting
+    applies only to conditional generate constructs nested in conditional generate constructs."'
+  actual: '[ERR:DV4813] 4:7: Design model property "CaseItem/vpiStmt" has a value of invalid type "GenCase". and
+    [ERR:DV4813] 15:8: Design model property "CaseItem/vpiStmt" has a value of invalid type "GenIf".'
+  component: Definition model
+  covered_by: 'Yes: 27.5--gen_case_in_case CompilesWithoutErrors fails (2 errors)'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): CompilesWithoutErrors of 27.5--gen_case_in_case passes'
+- id: BUG-17
+  title: Two conditional generate constructs with a block of the same name are accepted
+  clause: '27.5'
+  repro: 'r16: if (P == 1) begin : g (line 11) after if (P == 0) begin : g (line 8). Control: two blocks ok in one
+    if-else (lines 2 and 5)'
+  expected: '"It is not permissible for any of the named generate blocks to have the same name as generate blocks
+    in any other conditional or loop generate construct in the same scope, even if the blocks with the same name
+    are not selected for instantiation."'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.5--gen_cond_name_other_construct_err ReportsError'
+- id: BUG-18
+  title: A conditional generate block named like a variable is accepted
+  clause: '27.5'
+  repro: 'r17: logic g; (line 2) and if (0) begin : g (line 3)'
+  expected: '"It is not permissible for any of the named generate blocks to have the same name as any other declaration
+    in the same scope, even if that block is not selected for instantiation."'
+  actual: No message (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.5--gen_cond_name_vs_decl_err ReportsError'
+- id: BUG-19
+  title: A directly nested block named like a variable of the enclosing scope is accepted
+  clause: '27.5'
+  repro: 'r18: if (P == 1) if (Q == 0) begin : u1 with logic u1; (module m_bad, lines 2-4). Control: module m_ok
+    (lines 8-12), where begin-end makes the outer block a scope'
+  expected: '"they cannot have the same name as any declaration in the scope enclosing the outer construct"'
+  actual: No message for m_bad (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes, skipped: 27.5--gen_direct_nesting_name_err ReportsError'
+- id: BUG-20
+  title: A program drops its generate constructs and elaboration severity tasks, and the model has a DV4812 error
+  clause: A.1.7 (breaks A.1.7, asserted by a chapter 27 test)
+  repro: 'r19: if (N == 2) begin : two, for (genvar i = 0; ...) begin : each and $info(...) in program prg; v1 is
+    the same text as a module, v2 to v5 are smaller programs'
+  expected: 'Annex A.1.7: program_generate_item is a loop_generate_construct, a conditional_generate_construct
+    , a generate_region or an elaboration_severity_system_task, so a program holds them as a module does'
+  actual: '[WRN:CP3242] 1:9: Program "prg" is used, programs are discouraged in favor of UVM., [ERR:DV4812] Design model has
+    30 weakly referenced object(s)., [WRN:DV4830] 8:11: Cannot resolve "two". and [WRN:DV4830] 8:15: Cannot resolve "cnt".; the
+    Program in the dump holds a parameter, an initial and a port only (dump lines 36-112). v2 (if only), v3 (loop
+    only), v4 ($info only) and v5 (a generate region) each give DV4812 with 9, 14, 7 and 8 weak nodes; v1 (module),
+    v6 (empty program), v7 and v8 give none'
+  component: Definition model
+  covered_by: 'Yes, but it does not build: 27.2--gen_in_program (TEST-1)'
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r19 gives only [WRN:CP3242] 1:9: Program "prg" is used,
+    programs are discouraged in favor of UVM.'
+- id: TEST-1
+  program_case: 27.2--gen_in_program, the whole program
+  program:
+  - 27.2--gen_in_program
+  defect: The test does not compile. It calls getGenStmts() on a program (lines 82-84, 106-108, 124-126 and 154),
+    and the Program class of the model in this suite has no such member, so the program is a BUILD ERROR and none
+    of its 8 cases runs
+  fix: Build the program only when the model has the member, or skip it until BUG-20 is fixed; the cases then run
+    and fail on the missing constructs
+- id: TEST-2
+  program_case: 27.2--gen_in_checker, 27.2--gen_in_interface, 27.2--gen_interface_modport_err
+  program:
+  - 27.2--gen_in_checker
+  - 27.2--gen_in_interface
+  - 27.2--gen_interface_modport_err
+  defect: Tagged 27.2, but the rule each asserts is footnote 35 of Syntax 27-1, which is in 27.3 (the headers cite
+    "Syntax 27-1, footnote 35")
+  fix: Rename the three programs from the prefix 27.2--to the prefix 27.3- -, keeping the rest of each name; this
+    report counts them under 27.3 through its clause map
+- id: TEST-3
+  program_case: 27.4--gen_for_unnamed_hier_ref_err and 27.5--gen_cond_unnamed_hier_ref_err, case ReportsError
+  program:
+  - 27.4--gen_for_unnamed_hier_ref_err
+  - 27.5--gen_cond_unnamed_hier_ref_err
+  defect: The skip text expects an error for a hierarchical reference into an unnamed block ("which is an error");
+    27.4 and 27.5 say only that the declarations "cannot be referenced using hierarchical names other than from
+    within the hierarchy", and HLC does give a diagnostic, the warning DV4830 (interpretation)
+  fix: Expect a diagnostic on the reference line (the warning is enough) or state the reading in the header; do
+    not skip the case as waiting for a fix
+- id: OBS-1
+  program: 27.2--gen_block_port_decl_err, 27.2--gen_block_specify_err, 27.2--gen_block_specparam_err, 27.3--gen_region_no_endgenerate_err
+  observation: 'The illegal construct is reported as a syntax error (PA1510) with a very long expected-token list.
+    The column counts from 0: input is at column 5 of line 26 and is reported as 26:4. The missing endgenerate is
+    reported as 27: with a line and no column, and the specify block gives a second error at its end (30:2) and
+    the specparam a second at 26:16'
+- id: OBS-2
+  program: 27.2--gen_block_specify_err, 27.5--gen_case_adder, 27.5--gen_if_multiplier
+  observation: The fixtures declare ports as output b , output co, sum or output [product_width-1:0] product ; HLC
+    prints 1, 8 and 2 [NTE:CP3180] Implicit port type (wire) notes. They are notes, and the ports are legal
+- id: OBS-3
+  program: 27.4--gen_for_genvar_undeclared_err
+  observation: 'Each of the 4 uses of the undeclared index k on line 25 gets a [WRN:DV4830] Cannot resolve "k".
+    and a [ERR:CP3030] "k" is not declared. : 8 messages for one mistake'
+- id: OBS-4
+  program: 27.4--gen_for_unnamed_hier_ref_err, 27.5--gen_cond_unnamed_hier_ref_err
+  observation: A reference into an unnamed block gives only [WRN:DV4830] Cannot resolve "genblk1". and one for the
+    member, with no error. genblk1 is the external name of 27.6 and exists only after elaboration (repro r15 shows
+    the same for genblk2 ). 27.4 and 27.5 say the declarations "cannot be referenced", not that it is an error (interpretation),
+    so either outcome is acceptable and HLC chose a warning
+- id: OBS-5
+  program: none (variant v12)
+  observation: 'A legal extern function void f(); in a generate block of an interface gets [WRN:DV4830] 3:12: Cannot resolve "f". on the legal line; no test covers it'

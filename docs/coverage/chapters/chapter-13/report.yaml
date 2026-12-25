@@ -1,0 +1,831 @@
+# Chapter 13 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 13
+title: Tasks and functions (subroutines)
+lrm_pages: 335-353
+suite_commit: '7af5ded75f'
+reported: '2026-12-17'
+reported_hlc: '1.84'
+subclauses:
+- clause: '13.1'
+  title: General
+  status: Not applicable
+- clause: '13.2'
+  title: 'Overview: tasks versus functions'
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: '13.3'
+  title: Tasks
+  status: Partially supported
+  bugs:
+  - BUG-2
+- clause: 13.3.1
+  title: Static and automatic tasks
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 13.3.2
+  title: Task memory usage and concurrent activation
+  status: Partially supported
+  bugs:
+  - BUG-4
+- clause: '13.4'
+  title: Functions
+  status: Partially supported
+  bugs:
+  - BUG-5
+  - BUG-6
+- clause: 13.4.1
+  title: Return values and void functions
+  status: Partially supported
+  bugs:
+  - BUG-7
+  - BUG-8
+- clause: 13.4.2
+  title: Static and automatic functions
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 13.4.3
+  title: Constant functions
+  status: UNVERIFIED
+- clause: 13.4.4
+  title: Background processes spawned by function calls
+  status: Supported
+- clause: '13.5'
+  title: Subroutine calls and argument passing
+  status: Partially supported
+  bugs:
+  - BUG-9
+- clause: 13.5.1
+  title: Pass by value
+  status: Not tested
+- clause: 13.5.2
+  title: Pass by reference
+  status: Partially supported
+  bugs:
+  - BUG-10
+  - BUG-11
+  - BUG-12
+  - BUG-13
+- clause: 13.5.3
+  title: Default argument values
+  status: Partially supported
+  bugs:
+  - BUG-14
+  - BUG-15
+- clause: 13.5.4
+  title: Argument binding by name
+  status: Not tested
+- clause: 13.5.5
+  title: Optional argument list
+  status: Supported
+- clause: '13.6'
+  title: Import and export functions
+  status: Not applicable
+- clause: '13.7'
+  title: Task and function names
+  status: Supported
+- clause: '13.8'
+  title: Parameterized tasks and functions
+  status: Not tested
+requirements:
+- clause: '13.1'
+  requirement: Lists what the clause describes
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '13.2'
+  requirement: A function runs in one time unit and cannot enable a task; a task may hold time controls and enable
+    tasks and functions (13.4 states these as rules a and b)
+  asserted_by: []
+  asserted_note: See the 13.4 rows
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '13.2'
+  requirement: '"A nonvoid function shall return a single value; a task or void function shall not return a value."'
+  asserted_by:
+  - 13.4.1--function-void-return
+  asserted_note: 13.4.1--function-void-return (CompilerShouldRejectVoidFunctionReturningAValueButDoesNot, skipped
+    for this bug)
+  hlc_reports: No message for return a + b; in a void function (fixture line 21), nor for r01 return a; in a void
+    function and return 1; in a task (lines 2-3) (BUG-1)
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: '13.2'
+  requirement: '"A nonvoid function can be used as an operand in an expression"'
+  asserted_by:
+  - 13.4--function
+  - 13.4.1--function-return
+  - 13.4.2--function-recursive
+  hlc_reports: The FuncCall inside $display(..., test(1)) binds to the Function
+  status: Supported
+- clause: '13.3'
+  requirement: '"A task shall be enabled from a statement" that passes the arguments; control returns when the task
+    completes'
+  asserted_by:
+  - 13.3--task
+  - 13.3.1--task-automatic
+  - 13.3.1--task-static
+  hlc_reports: Each mytask; or mytask(0); is a TaskCall bound to the Task; the return of control is run time
+  status: Supported
+- clause: '13.3'
+  requirement: Formal arguments are declared in parentheses (ANSI) or as declarations in the body
+  asserted_by:
+  - 13.3.1--task-static
+  asserted_note: 13.3.1--task-static (ANSI inttest)
+  hlc_reports: 'ANSI arguments become IODecls; r21: the body declarations input a, b; inout c; output d, e; become
+    IODecls too'
+  status: Supported
+- clause: '13.3'
+  requirement: '"Each formal argument has one of the following directions": input, output, inout, ref'
+  asserted_by:
+  - 13.3.1--task-static
+  asserted_note: 13.3.1--task-static (vpiInput)
+  hlc_reports: 'r22: the ANSI inout int q gets vpiDirection: inout (3), but the body declaration inout int r; (line
+    4), and inout c; in r21, get no direction (BUG-2)'
+  status: Partially supported
+  findings:
+  - BUG-2
+- clause: '13.3'
+  requirement: '"There is a default direction of input"; later formals take the previous direction'
+  asserted_by:
+  - 13.3.1--task-static
+  - 13.4.1--function-return
+  asserted_note: 13.4.1--function-return (formals with no direction arevpiInput)
+  hlc_reports: 'r21: a, b are input and u, v after output are output'
+  status: Supported
+- clause: '13.3'
+  requirement: The data type defaults to logic for the first argument or after a direction; otherwise it is inherited
+  asserted_by: []
+  hlc_reports: 'r21: a, b and ref z get a LogicTypespec, v shares the logic [15:0] typespec of u (2:24-2:36), and
+    y gets int from x'
+  status: Not tested
+- clause: '13.3'
+  requirement: An array can be a formal argument
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '13.3'
+  requirement: '"It shall also be legal to have no statements at all"'
+  asserted_by: []
+  asserted_note: No dedicated case; the multiply_defined_subroutine fixture holds empty tasks such as task u; endtask
+  hlc_reports: No message for them
+  status: Supported
+- clause: '13.3'
+  requirement: A return statement can exit a task before endtask
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '13.3'
+  requirement: Inputs and inouts are copied in at the call, outputs and inouts out at the end
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 13.3.1
+  requirement: Tasks in a module, interface, program or package default to static
+  asserted_by: []
+  asserted_note: No dedicated case; 13.3.1--task-static uses the keyword
+  hlc_reports: 'r21 and r23: tasks with no lifetime keyword carry no vpiAutomatic'
+  status: Not tested
+- clause: 13.3.1
+  requirement: The automatic keyword makes a task automatic
+  asserted_by:
+  - 13.3.1--task-automatic
+  asserted_note: 13.3.1--task-automatic (MytaskLifetimeIsAutomatic)
+  hlc_reports: getAutomatic() is true
+  status: Supported
+- clause: 13.3.1
+  requirement: A task in an automatic module, interface, program or package is automatic; "Tasks defined within
+    a class are always automatic"
+  asserted_by: []
+  hlc_reports: 'r23: the tasks of module automatic ma and of class C carry vpiAutomatic: true'
+  status: Not tested
+- clause: 13.3.1
+  requirement: '"Automatic task items cannot be accessed by hierarchical references"'
+  asserted_by: []
+  hlc_reports: 'r23: no message for $display(at.a) on the automatic task at (line 13) (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 13.3.1
+  requirement: Local variables can be automatic in a static task or static in an automatic task
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 13.3.2
+  requirement: Concurrent activations, replicated automatic variables, retained static values and their initialization
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 13.3.2
+  requirement: Automatic task variables "shall not be assigned values using nonblocking assignments or procedural
+    continuous assignments", nor be referenced by assign or force, used in intra-assignment event controls, or traced
+    by $monitor
+  asserted_by: []
+  hlc_reports: 'r07: [ERR:CP3341] 5:5: "a" cannot be the target of this kind of assignment. for a <= 1, but no message for assign g = a, force
+    g = a, g <= @(a) 1, $monitor(a) or assign a = 1 (lines 6-10) (BUG-4)'
+  status: Partially supported
+  findings:
+  - BUG-4
+- clause: '13.4'
+  requirement: '"A function shall not contain any time-controlling statements": #, ##, @, fork-join, fork-join_any,
+    wait, wait fork, wait_order or expect'
+  asserted_by:
+  - 13.4.4--fork-invalid
+  asserted_note: 13.4.4--fork-invalid (CompilerRejectsForkJoinAnyInsideFunction)
+  hlc_reports: '[ERR:CP3388] 20:2: Function "fun" cannot contain timing controls.; r02 gets CP3388 for #1, @(posedge clk),
+    wait (e), fork join, fork join_any and wait fork (lines 3-8), four of them also with DV4813 (OBS-1)'
+  status: Supported
+  findings:
+  - OBS-1
+- clause: '13.4'
+  requirement: '"A function shall not enable tasks regardless of whether those tasks contain time-controlling statements"'
+  asserted_by: []
+  hlc_reports: 'r03: no message for t; after other statements (line 7) or inside begin ... end (line 8); a lone
+    t; or t(); (lines 3-4) gets only [ERR:DV4813] 3:22: Design model property "Function/vpiStmt" has a value of invalid
+    type "TaskCall". (BUG-5, OBS-1)'
+  status: Not supported
+  findings:
+  - BUG-5
+  - OBS-1
+- clause: '13.4'
+  requirement: '"A function may call fine-grain process control methods"'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '13.4'
+  requirement: The return type is an explicit data type or void
+  asserted_by:
+  - 13.4--function
+  - 13.4.1--function-return
+  - 13.4.1--function-void-return
+  hlc_reports: IntTypespec and VoidTypespec returns
+  status: Supported
+- clause: '13.4'
+  requirement: With the implicit syntax, the return type is logic with the given packed dimensions, a logic scalar
+    when empty
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '13.4'
+  requirement: Function arguments take the directions and defaults of task arguments
+  asserted_by:
+  - 13.4--function
+  - 13.4.1--function-return
+  - 13.4.2--function-automatic
+  hlc_reports: Formals with no direction are vpiInput
+  status: Supported
+- clause: '13.4'
+  requirement: '"It shall be illegal to call a function with output, inout, or ref arguments in an event expression,
+    in an expression within a procedural continuous assignment, or in an expression that is not within a procedural
+    statement. However, a const ref function argument shall be legal in this context"'
+  asserted_by: []
+  hlc_reports: 'r04: [ERR:CP3320] 5:14: This expression is not allowed here (see "top")., and the same at 6:12 and 7:22,
+    for lines 5-7; but also [ERR:CP3320] 8:14: This expression is not allowed here (see "top"). for the legal assign w =
+    fc(a) with a const ref argument (BUG-6, OBS-2)'
+  status: Partially supported
+  findings:
+  - BUG-6
+  - OBS-2
+- clause: '13.4'
+  requirement: A function with no statements returns the value of its implicit variable
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 13.4.1
+  requirement: '"The function definition shall implicitly declare a variable, internal to the function, with the
+    same name as the function"; a value is returned by return or by assigning that variable'
+  asserted_by:
+  - 13.4.1--function-return-assignment
+  - 13.4.1--function-return
+  asserted_note: 13.4.1--function-return-assignment (BodyIsAssignmentToFunctionNameNotReturnStmt)
+  hlc_reports: add = a + b assigns the function's own int variable; return a + b keeps its expression
+  status: Supported
+- clause: 13.4.1
+  requirement: '"The return statement shall override any value assigned to the function name"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 13.4.1
+  requirement: '"When the return statement is used, nonvoid functions shall specify an expression with the return"'
+  asserted_by: []
+  hlc_reports: 'r01: [ERR:CP3383] 4:22: "f2" must return a value. for a bare return in an int function'
+  status: Not tested
+- clause: 13.4.1
+  requirement: In a function returning a structure or union, a hierarchical name that starts with the function name
+    is a member of the return value
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 13.4.1
+  requirement: '"Function calls may be used as expressions unless of type void, which are statements"'
+  asserted_by:
+  - 13.4.1--function-void-return
+  asserted_note: 13.4.1--function-void-return (CompilerShouldRejectVoidFunctionReturningAValueButDoesNot, skipped
+    for this bug)
+  hlc_reports: No message for $display("%d", add(45, 90)) with the void add (fixture line 25), nor for r01 x = f1(2)
+    and $display("%d", f1(3)) (lines 6-7) (BUG-7)
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: 13.4.1
+  requirement: '"Calling a nonvoid function as if it has no return value shall be legal, but shall issue a warning";
+    a void''() cast discards the value without a warning'
+  asserted_by: []
+  hlc_reports: 'r06: [WRN:CP3385] 4:5: The value returned by function "f" is not used. for f();, and nothing for void''(f());'
+  status: Not tested
+- clause: 13.4.1
+  requirement: '"It shall be illegal to declare another object with the same name as the function in the scope where
+    the function is declared", or inside the function scope'
+  asserted_by:
+  - multiply_defined_subroutine
+  asserted_note: multiply_defined_subroutine (ReportsPackageFunction, ReportsPackageFunctionAfterTask, ReportsPackageTaskAfterFunction, ReportsClassTaskAfterFunction, ReportsModuleTaskAfterFunction)
+  hlc_reports: '[ERR:CP3090] 23:3: Task or function "pf" is defined more than once, 22:3: previous definition. and five more
+    CP3090 for a task and a function of one name; r05: no message for int f; beside function int f (line 3) (BUG-8);
+    int g; inside g gets CP3088 (OBS-3)'
+  status: Partially supported
+  findings:
+  - BUG-8
+  - OBS-3
+- clause: 13.4.1
+  requirement: A nonvoid function call can be used as an implicit variable, as in F().member; the parentheses are
+    required
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 13.4.2
+  requirement: Functions in a module, interface, program or package default to static
+  asserted_by:
+  - 13.4--function
+  asserted_note: 13.4--function (getAutomatic() is false)
+  hlc_reports: getAutomatic() is false for function int test
+  status: Supported
+- clause: 13.4.2
+  requirement: The automatic keyword makes a function automatic and reentrant
+  asserted_by:
+  - 13.4.2--function-automatic
+  - 13.4.2--function-recursive
+  asserted_note: 13.4.2--function-recursive (getAutomatic() is true)
+  hlc_reports: The recursive call factorial(val-1) binds to the function itself
+  status: Supported
+- clause: 13.4.2
+  requirement: A function in an automatic module, interface, program or package is automatic; functions in a class
+    are always automatic
+  asserted_by: []
+  hlc_reports: 'r23: the function f of module automatic ma carries vpiAutomatic: true'
+  status: Not tested
+- clause: 13.4.2
+  requirement: '"Automatic function items cannot be accessed by hierarchical references"'
+  asserted_by: []
+  hlc_reports: 'r23: $display(af.b) on the automatic function af gets only [WRN:DV4830] 14:17: Cannot resolve "b".
+    (BUG-3, interpretation)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 13.4.2
+  requirement: Local variables can be automatic in a static function or static in an automatic function
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 13.4.3
+  requirement: Constant functions shall not have output, inout or ref arguments, hierarchical references, non-constant
+    function calls, disallowed system functions, fork constructs or identifiers other than parameters and locals
+  asserted_by: []
+  hlc_reports: 'r08: no message in the default flow for localparam values computed by functions that read a module
+    variable, use a hierarchical reference, call $random or hold a fork (lines 8-11); the check belongs to the evaluation
+    at elaboration'
+  status: UNVERIFIED
+- clause: 13.4.3
+  requirement: '"A constant function call is a function call of a constant function that is evaluated at elaboration
+    time"'
+  asserted_by:
+  - 13.4.3--const-function
+  asserted_note: 13.4.3--const-function (ParamAExprIsPresentAndDescribesTheConstantFunctionCall)
+  hlc_reports: localparam a = fun(3) keeps a FuncCall bound to fun; its value needs the elaborated model
+  status: UNVERIFIED
+- clause: 13.4.4
+  requirement: '"Functions shall execute with no delay"; "nonblocking assignments, event triggers, clocking drives,
+    and fork-join_none constructs shall be allowed inside a function"'
+  asserted_by:
+  - 13.4.4--fork-valid
+  asserted_note: 13.4.4--fork-valid (CompilerAcceptsForkJoinNoneInsideFunctionWithNoErrors)
+  hlc_reports: 0 errors for fork ... join_none in a function; r02 line 9 also compiles
+  status: Supported
+- clause: 13.4.4
+  requirement: A function that schedules an event for after its return may be called only from an initial, always
+    or fork thread; "Implementations shall issue an error either at compile time or run time" otherwise
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 13.4.4
+  requirement: '"Within a function, a fork-join_none construct may contain any statements that are legal within
+    a task"'
+  asserted_by: []
+  hlc_reports: 'r03: fork t; join_none (line 6) compiles without a message'
+  status: Not tested
+- clause: '13.5'
+  requirement: Tasks and void functions are called as statements; a nonvoid function call may be an operand
+  asserted_by:
+  - 13.3--task
+  - 13.4.2--function-recursive
+  hlc_reports: TaskCall and FuncCall bound to their subroutine
+  status: Supported
+- clause: '13.5'
+  requirement: '"It shall be illegal to omit the parentheses in a tf_call unless the subroutine is a task, void
+    function, or class method" (Annex A, footnote 42)'
+  asserted_by:
+  - 13.3--task
+  asserted_note: 13.3--task (mytask; without parentheses)
+  hlc_reports: 'r17: v; compiles, and so does x = f; for the nonvoid f (line 7), modeled as a FuncCall (BUG-9)'
+  status: Partially supported
+  findings:
+  - BUG-9
+- clause: '13.5'
+  requirement: An output or inout actual "shall be restricted to an expression that is valid on the left-hand side
+    of a procedural assignment"
+  asserted_by: []
+  hlc_reports: 'r18: [ERR:CP3340] 6:7: The left-hand side cannot be assigned (see "o"). for t(a + b) and the same at 7:7
+    for t(5)'
+  status: Not tested
+- clause: '13.5'
+  requirement: Input values pass at the call and output values at the return; the order of argument evaluation is
+    undefined
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 13.5.1
+  requirement: Pass by value copies the arguments; changes stay inside the subroutine
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 13.5.2
+  requirement: '"Arguments passed by reference shall be matched with equivalent data types (see 6.22.2). No casting
+    shall be permitted."'
+  asserted_by: []
+  hlc_reports: 'r10: no message for t(i) with int i or t(b) with byte b on a ref logic [7:0] (lines 7-8) (BUG-10)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: 13.5.2
+  requirement: '"It shall be illegal to use argument passing by reference for subroutines with a lifetime of static"'
+  asserted_by: []
+  hlc_reports: 'r09: no message for task t1(ref logic a) or function int f1(ref logic a) (lines 3-4) (BUG-11)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: 13.5.2
+  requirement: Changes through a reference are seen by caller and subroutine immediately
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 13.5.2
+  requirement: '"Only the following shall be legal to pass by reference": a variable, a class property, a member
+    of an unpacked structure, an element of an unpacked array; "Nets and selects into nets shall not be passed by
+    reference"'
+  asserted_by:
+  - illegal_ref_argument
+  asserted_note: illegal_ref_argument (ReportsNet, ReportsSelectIntoNet; its header calls a select into a variable
+    legal, TEST-2)
+  hlc_reports: '[ERR:CP3387] 30:7: "n" cannot be passed by reference. and [ERR:CP3387] 31:8: "n[0]" cannot be
+    passed by reference.; no message for tb(v[1]) (fixture line 33), nor for r13 tb(v[1]) and tp(v[3:0]) (lines
+    10-11) (BUG-12, interpretation)'
+  status: Partially supported
+  findings:
+  - BUG-12
+  - TEST-2
+- clause: 13.5.2
+  requirement: A ref argument is not used where automatic variables are forbidden, unless ref static; a ref static
+    argument takes only static actuals
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 13.5.2
+  requirement: References to removed elements of variable-size arrays become outdated references
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 13.5.2
+  requirement: '"Combining ref with any other directional qualifier shall be illegal"'
+  asserted_by: []
+  hlc_reports: 'r11: [SNT:PA1510] 3:26: Syntax error: extraneous input ''input'' expecting {''virtual'', ''type'',
+    ''enum'', ... (expected-token list shortened) for ref input int a'
+  status: Not tested
+- clause: 13.5.2
+  requirement: For a const ref argument, "the subroutine cannot alter the variable, and an attempt to do so shall
+    generate a compiler error"
+  asserted_by: []
+  hlc_reports: 'r12: no message for a = 1; on a const ref int a (line 3) (BUG-13)'
+  status: Not supported
+  findings:
+  - BUG-13
+- clause: 13.5.3
+  requirement: Arguments with defaults can be omitted, and "Unspecified (or empty) arguments can be used as placeholders
+    for arguments with default values"
+  asserted_by: []
+  hlc_reports: 'r20: rd(0, 5) and rd(1, 5, 2) compile, but rd( , 5) and rd( , 5, ) get [ERR:CP3380] 5:5: Missing
+    value for argument "k", which has no default. and the same at 6:5, though k is given (BUG-14)'
+  status: Partially supported
+  findings:
+  - BUG-14
+- clause: 13.5.3
+  requirement: '"If an unspecified argument is used for an argument that does not have a default, a compiler error
+    shall be issued"'
+  asserted_by: []
+  hlc_reports: 'r14: [ERR:CP3380] 5:5: Missing value for argument "k", which has no default. for rd() and the same at 6:5 for rd(1, , 7)'
+  status: Not tested
+- clause: 13.5.3
+  requirement: '"The use of defaults shall only be allowed with the ANSI style declarations"'
+  asserted_by: []
+  hlc_reports: 'r14: no message for input int x = 1; in a task that declares its arguments in the body (line 10)
+    (BUG-15)'
+  status: Not supported
+  findings:
+  - BUG-15
+- clause: 13.5.3
+  requirement: The default expression is evaluated in the scope that contains the subroutine; a default that cannot
+    be resolved is illegal
+  asserted_by: []
+  hlc_reports: 'r14: [ERR:CP3030] 8:22: "b" is not declared. (with [WRN:DV4830] 8:22: Cannot resolve "b".) for
+    task t2(output o = b)'
+  status: Not tested
+- clause: 13.5.4
+  requirement: Arguments can be bound by name; one without a default "shall be given, or the compiler shall issue
+    an error"
+  asserted_by: []
+  hlc_reports: 'r15: fun(2, .s("yes")) and fun(.s(), .j()) compile; [ERR:CP3380] 7:9: Missing value for argument "b", which has no default. for g(.a(1)) (OBS-5)'
+  status: Not tested
+  findings:
+  - OBS-5
+- clause: 13.5.4
+  requirement: '"all the positional arguments shall come before the named arguments"'
+  asserted_by: []
+  hlc_reports: 'r16: [SNT:PA1510] 6:23: Syntax error: no viable alternative at input ''fun(.s("yes"), 2'', for fun(.s("yes"),
+    2) (OBS-4)'
+  status: Not tested
+  findings:
+  - OBS-4
+- clause: 13.5.5
+  requirement: The empty parentheses are optional for a task or void function with no arguments, or when all arguments
+    have defaults
+  asserted_by:
+  - 13.3--task
+  asserted_note: 13.3--task (InitialBodyIsTaskCallResolvingToMytask)
+  hlc_reports: mytask; is a TaskCall bound to mytask; r17 v; compiles
+  status: Supported
+- clause: 13.5.5
+  requirement: '"It shall be illegal to omit the parentheses in a directly recursive nonvoid class function method
+    call that is not hierarchically qualified"'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '13.6'
+  requirement: DPI import and export, described in Clause 35
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '13.7'
+  requirement: A forward reference to a task or function defined later in the same or an enclosing scope resolves
+  asserted_by:
+  - 13.4.3--const-function
+  asserted_note: 13.4.3--const-function (localparam a = fun(3) before fun)
+  hlc_reports: The FuncCall binds to the later fun
+  status: Supported
+- clause: '13.8'
+  requirement: Parameterized subroutines through static methods of parameterized classes
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '13.3'
+  requirement: dynamic_override_specifiers only on methods of a non-interface class; a tf_port_item may omit its
+    identifier only in a prototype
+  asserted_by: []
+  hlc_reports: 'r19: [SNT:PA1510] 2:12: Syntax error: missing {''this'', ''randomize'', ''sample'', ESCAPED_IDENTIFIER,
+    SIMPLE_IDENTIFIER} at '')'', for task t(int);'
+  status: Not tested
+- clause: '3.13'
+  requirement: Tasks and functions share the name space of their scope, so a name is declared only once in it
+  asserted_by:
+  - multiply_defined_subroutine
+  asserted_note: multiply_defined_subroutine (ReportsPackageTask, ReportsClassTask, ReportsInterfaceTask, ReportsModuleTask)
+  hlc_reports: '[ERR:CP3090] 21:3: Task or function "pt" is defined more than once, 20:3: previous definition. and the same
+    at 27:3, 34:3 and 38:3'
+  status: Supported
+  outside_clause: true
+- clause: '6.21'
+  requirement: '"an explicit static keyword shall be required when an initialization value is specified as part
+    of a static variable''s declaration"'
+  asserted_by:
+  - 13.3.1--task-static
+  - 13.4.2--function-static
+  asserted_note: 13.4.2--function-static (StaticInitializerNeedsExplicitLifetime)
+  hlc_reports: '[ERR:CP3103] 19:6: "a" is initialized in a static scope and must be declared static or automatic. and [ERR:CP3103] 18:6: "a" is initialized in a static scope and must be declared
+    static or automatic. (TEST-1)'
+  status: Supported
+  findings:
+  - TEST-1
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: A value returned from a void function or a task is accepted
+  clause: '13.2'
+  repro: 'r01: function void f1(int a); return a; endfunction (line 2) and task t1; return 1; endtask (line 3).
+    Control: function int f2(); return; endfunction (line 4) is rejected'
+  expected: '"A nonvoid function shall return a single value; a task or void function shall not return a value."'
+  actual: 'Only [ERR:CP3383] 4:22: "f2" must return a value.; nothing for lines 2 and 3'
+  component: Semantic checks
+  covered_by: 'Yes: 13.4.1--function-void-return, CompilerShouldRejectVoidFunctionReturningAValueButDoesNot (skipped)'
+- id: BUG-2
+  title: An inout argument declared in the subroutine body gets no direction
+  clause: '13.3'
+  repro: 'r22: task t8; inout int r; endtask (lines 3-5). Control: task t7(inout int q); (line 2). Also r21 inout
+    c; (line 6)'
+  expected: '"Each formal argument has one of the following directions": input, output, inout, ref'
+  actual: 'The IODecl r has no vpiDirection, while q has vpiDirection: inout (3) (dump below); the body declarations
+    input and output keep their directions'
+  component: Definition model
+  covered_by: 'No'
+- id: BUG-3
+  title: A hierarchical reference to an item of an automatic task or function is accepted
+  clause: 13.3.1
+  repro: 'r23: $display(at.a) for task automatic at; int a; endtask (line 13) and $display(af.b) for an automatic
+    function (line 14). Control: $display(st.c) into the static task st (line 15)'
+  expected: '"Automatic task items cannot be accessed by hierarchical references." (13.3.1); "Automatic function
+    items cannot be accessed by hierarchical references." (13.4.2)'
+  actual: 'Nothing for line 13; line 14 gets only the warning [WRN:DV4830] 14:17: Cannot resolve "b"., so the compile
+    succeeds'
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-4
+  title: Automatic task variables are accepted in constructs that outlive the call
+  clause: 13.3.2
+  repro: 'r07, in task automatic t with logic a;: assign g = a; (line 6), force g = a; (line 7), g <= @(a) 1; (line
+    8), $monitor(a); (line 9), assign a = 1; (line 10). Control: a <= 1; (line 5) is rejected'
+  expected: '"They shall not be assigned values using nonblocking assignments or procedural continuous assignments.
+    They shall not be referenced by assign or force procedural continuous assignments. They shall not be referenced
+    in intra-assignment event controls of nonblocking assignments. They shall not be traced with system tasks such
+    as $monitor and $dumpvars."'
+  actual: 'Only [ERR:CP3341] 5:5: "a" cannot be the target of this kind of assignment.; nothing for lines 6-10'
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-5
+  title: A function that enables a task is accepted
+  clause: '13.4'
+  repro: 'r03: function void k(); int i; i = 0; t; endfunction (line 7) and function void m(); begin t; end endfunction
+    (line 8). Controls: task t2; t; endtask (line 5) and fork t; join_none in a function (line 6) are legal'
+  expected: '"A function shall not enable tasks regardless of whether those tasks contain time-controlling statements."'
+  actual: 'Nothing for lines 7 and 8. When the task call is the function''s only statement (lines 3-4), HLC prints
+    only [ERR:DV4813] 3:22: Design model property "Function/vpiStmt " has a value of invalid type "TaskCall". and the
+    same at 4:22, a model-consistency error rather than a check of this rule (OBS-1)'
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-6
+  title: A function call with a const ref argument is rejected in a continuous assignment
+  clause: '13.4'
+  repro: 'r04: assign w = fc(a); with function automatic logic fc(const ref logic r) (line 8). Controls: fo with
+    an output argument is rejected in assign, @() and assign inside initial (lines 5-7) and accepted in initial
+    v = fo(a); (line 9)'
+  expected: '"However, a const ref function argument shall be legal in this context (see 13.5.2)."'
+  actual: '[ERR:CP3320] 8:14: This expression is not allowed here (see "top")., the same error as for the illegal lines
+    5-7'
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-7
+  title: A call to a void function is accepted as an expression
+  clause: 13.4.1
+  repro: 'r01: initial x = f1(2); (line 6) and initial $display("%d", f1(3)); (line 7) with the void f1'
+  expected: '"Function calls may be used as expressions unless of type void, which are statements"'
+  actual: No message for lines 6 and 7
+  component: Semantic checks
+  covered_by: 'Yes: 13.4.1--function-void-return, CompilerShouldRejectVoidFunctionReturningAValueButDoesNot (skipped)'
+- id: BUG-8
+  title: A variable with the same name as a function in the same scope is accepted
+  clause: 13.4.1
+  repro: 'r05: int f; after function int f(); in the module (line 3). Control: int g; inside function int g(); (line
+    5) is rejected'
+  expected: '"It shall be illegal to declare another object with the same name as the function in the scope where
+    the function is declared or explicitly imported."'
+  actual: 'No message for line 3; line 5 gets [ERR:CP3088] 4:12: Variable "g" is defined more than once, 5:9: previous definition.'
+  component: Semantic checks
+  covered_by: 'No: multiply_defined_subroutine covers only a task or function of the same name'
+- id: BUG-9
+  title: A nonvoid function called without parentheses is accepted
+  clause: '13.5'
+  repro: 'r17: x = f; with function int f(); (line 7). Control: v; for the void function v (line 6)'
+  expected: 'Annex A footnote 42: "It shall be illegal to omit the parentheses in a tf_call unless the subroutine
+    is a task, void function, or class method."'
+  actual: No message; the dump models the right side as FuncCall name:f bound to Function name:f (dump lines 124-128)
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-10
+  title: A reference argument of a non-equivalent type is accepted
+  clause: 13.5.2
+  repro: 'r10: t(i) with int i (line 7) and t(b) with byte b (line 8) on task automatic t(ref logic [7:0] a). Control:
+    t(v) with logic [7:0] v (line 9)'
+  expected: '"Arguments passed by reference shall be matched with equivalent data types (see 6.22.2). No casting
+    shall be permitted."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-11
+  title: A ref argument in a static task or function is accepted
+  clause: 13.5.2
+  repro: 'r09: task t1(ref logic a); endtask (line 3) and function int f1(ref logic a); return 0; endfunction (line
+    4). Control: task automatic t2(ref logic a) (line 5)'
+  expected: '"It shall be illegal to use argument passing by reference for subroutines with a lifetime of static."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-12
+  title: A bit-select or part-select of a packed variable is accepted as a reference argument
+  clause: 13.5.2
+  repro: 'r13: tb(v[1]) (line 10) and tp(v[3:0]) (line 11) with logic [7:0] v. Controls: ti(arr[2]), an element
+    of an unpacked array (line 12), and ti(s.m), a member of an unpacked struct (line 13). Also the illegal_ref_argument fixture, line 33'
+  expected: '"Only the following shall be legal to pass by reference: A variable, A class property, A member of
+    an unpacked structure, or An element of an unpacked array."'
+  actual: 0 errors, 0 warnings; in the illegal_ref_argument run only the net lines 30 and 31 get CP3387
+  component: Semantic checks
+  covered_by: 'No: illegal_ref_argument has no case for line 33 (TEST-2)'
+- id: BUG-13
+  title: A write to a const ref argument is accepted
+  clause: 13.5.2
+  repro: 'r12: a = 1; in task automatic t(const ref int a) (line 3). Control: b = 1; on a plain ref int b (line
+    6)'
+  expected: '"When the formal argument is declared as a const ref, the subroutine cannot alter the variable, and
+    an attempt to do so shall generate a compiler error."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-14
+  title: An empty placeholder for a defaulted argument makes HLC report the next argument as missing
+  clause: 13.5.3
+  repro: 'r20: rd( , 5); (line 5) and rd( , 5, ); (line 6) with task automatic rd(int j = 0, int k, int data = 1).
+    Controls: rd(0, 5); (line 4) and rd(1, 5, 2); (line 7)'
+  expected: '"Unspecified (or empty) arguments can be used as placeholders for arguments with default values." The
+    clause''s own example: read( , 5 ); // is equivalent to read( 0, 5, 1 );'
+  actual: "[ERR:CP3380] 5:5: Missing value for argument \"k\", which has no default. \u2022 [ERR:CP3380] 6:5: Missing value for argument \"k\", which has no default., though k is given as 5"
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-15
+  title: A default value in an argument declared in the subroutine body is accepted
+  clause: 13.5.3
+  repro: 'r14: task t4; input int x = 1; endtask (lines 9-11)'
+  expected: '"The use of defaults shall only be allowed with the ANSI style declarations."'
+  actual: No message for line 10
+  component: Semantic checks
+  covered_by: 'No'
+- id: TEST-1
+  program_case: 13.3.1--task-static and 13.4.2--function-static / StaticInitializerNeedsExplicitLifetime
+  program:
+  - 13.3.1--task-static
+  - 13.4.2--function-static
+  defect: int a = 0; in a static task or function is illegal under 6.21 ("an explicit static keyword shall be required
+    when an initialization value is specified as part of a static variable's declaration"), so the subroutines are
+    compiled from code with an error, and the programs assert that error
+  fix: 'Declare static int a = 0; in both fixtures (the static value is what their :assert: lines count on) and
+    drop StaticInitializerNeedsExplicitLifetime, or move that check to a separate should-fail fixture'
+- id: TEST-2
+  program_case: illegal_ref_argument / test header
+  program:
+  - illegal_ref_argument
+  defect: The header says "A variable, a select into a variable and an element of an unpacked array are legal",
+    but 13.5.2 allows only a variable, a class property, a member of an unpacked structure and an element of an
+    unpacked array; tb(v[1]) (fixture line 33) is illegal, and no case checks it, so BUG-12 goes unseen
+  fix: Correct the header and add a case that expects CP3387 for v[1] on line 33 (it fails today because of BUG-12,
+    so skip it with that reason)
+- id: TEST-3
+  program_case: The chapter 13 suite (four programs check errors)
+  program: []
+  defect: No test checks the clause 13 errors that HLC misses (BUG-1, BUG-3 to BUG-5, BUG-7 to BUG-13, BUG-15),
+    the legal calls that it rejects (BUG-6, BUG-14), the inout direction that it loses (BUG-2), or the errors it
+    reports today (timing controls other than fork-join_any, a bare return in a nonvoid function, an unused return
+    value, an output actual that is not an lvalue, ref with input, a missing argument, an unresolved default, a
+    named argument before a positional one)
+  fix: Add should-fail fixtures for the errors and should-pass fixtures for BUG-2, BUG-6 and BUG-14; repros r01
+    to r23 are starting points
+- id: OBS-1
+  program: r02 and r03 (repros)
+  observation: 'A delay, an event control, a wait or a wait fork as the only statement of a function gets both [ERR:CP3388]
+    3:23: Function "f1" cannot contain timing controls. and a model-consistency error such as [ERR:DV4813] 3:23: Design model
+    property "Function/vpiStmt" has a value of invalid type "DelayControl". ; a task call there gets only the DV4813
+    error (BUG-5). DV4813 names model internals'
+- id: OBS-2
+  program: r04 (repro)
+  observation: 'The CP3320 errors for function calls with output arguments read Illegal expression in this context:
+    top. : they name the module, not the call or the argument'
+- id: OBS-3
+  program: r05 (repro)
+  observation: 'int g; inside function int g() gets [ERR:CP3088] 4:12: Variable "g" is defined more than once, 5:9: previous
+    definition. : the error is right, but it reports the function at 4:12 as the duplicate and the later local variable
+    at 5:9 as the previous definition'
+- id: OBS-4
+  program: r16 (repro)
+  observation: 'After the syntax error for x = fun(.s("yes"), 2); , HLC also warns [WRN:CP3385] 6:9: The value
+    returned by function "fun" is not used. , though the call''s value is assigned to x'
+- id: OBS-5
+  program: r15 (repro)
+  observation: 'x = g(.a(1), .c(2)); gets only [ERR:CP3380] 8:9: Missing value for argument "b", which has no default. : no message says
+    that g has no argument c . Clause 13 states no rule for a named argument that matches no formal, so this is
+    not filed as a bug (interpretation)'

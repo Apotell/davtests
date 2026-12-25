@@ -1,0 +1,70 @@
+name: 'Coverage pages'
+run-name: "Coverage pages | run ${{ inputs.run_id }}${{ inputs.push && ' | publish' || ' | check' }}"
+
+# Builds the IEEE 1800-2023 coverage pages from docs/coverage and one regression run of the hlc
+# workflow and, when asked, publishes them to the gh-pages branch. Only ever started by hand:
+# nothing here runs tests or changes a report, it only renders what is committed and the given run.
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run id of the hlc workflow run (davtests) whose results to show: the number in its URL'
+        type: string
+        required: true
+      push:
+        description: 'Publish: commit the built site to gh-pages and push it (off: validate and build only)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.repository }}-coverage-pages
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+  issues: read
+
+jobs:
+  pages:
+    name: "Build${{ inputs.push && ' and publish' || '' }}"
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install -r docs/coverage/requirements.txt
+
+      # The HLC and HLDB versions and dates need read access to those repositories, which this
+      # token does not have; the pages then show only what the run's env.json records.
+      - name: Fetch the regression run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python docs/coverage/tools/covsite.py fetch --run-id ${{ inputs.run_id }}
+
+      - name: Build
+        if: ${{ !inputs.push }}
+        run: python docs/coverage/tools/covsite.py build
+
+      - name: Publish
+        if: ${{ inputs.push }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python docs/coverage/tools/covsite.py publish --push
+
+      - name: Upload the site
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-site
+          path: docs/coverage/build/site
+          if-no-files-found: ignore

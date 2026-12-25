@@ -1,0 +1,31 @@
+# Patterns (Python regular expressions, one per line) that must never be published.
+# davtests is public; HLC and HLDB are private. `covsite.py validate` fails when report.yaml,
+# run/ or repro/ of a chapter matches one of them. Describe what HLC does, not how it does it.
+
+# Internal classes, passes and stages of HLC
+\bPhase[123]ModelBuilder\b
+\bModelBuilder\b
+\bObjectBinder\b
+\bReachability\b
+\bSourcePreprocessor\b
+\bAstPreprocessor\b
+\bMacroProcessor\b
+\bParserListenerHelper\b
+\bSourceParserListener\b
+\bUDTTypespecsPruner\b
+\bGarbageCollector\b
+\bCompileHelper\b
+# Private source, grammar and model files
+\bsrc/(DesignCompile|SourceCompile|Cache|Common)/
+\bSV3_1a\w*\.g4\b
+\bthird_party/hldb\b
+\bmodel/\w+\.yaml\b
+\.claude/instructions\b
+# Private repositories and their issues
+github\.com/Apotell/(hlc|hldb)\b
+\bApotell/(hlc|hldb)#\d+
+# Local paths and working copies
+\b[A-Za-z]:[\\/]
+(^|\s)/(home|Users)/\w
+\bhlc_0\d\b
+\bdavtests_0\d\b

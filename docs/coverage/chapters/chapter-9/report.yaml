@@ -1,0 +1,864 @@
+# Chapter 9 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 9
+title: Processes
+lrm_pages: 220-246
+suite_commit: '7af5ded75f'
+reported: '2026-12-16'
+reported_hlc: '1.84'
+subclauses:
+- clause: '9.1'
+  title: General
+  status: Not applicable
+- clause: '9.2'
+  title: Structured procedures
+  status: Not tested
+- clause: 9.2.1
+  title: Initial procedures
+  status: Supported
+- clause: 9.2.2
+  title: Always procedures
+  status: Not applicable
+- clause: 9.2.2.1
+  title: General purpose always procedure
+  status: Supported
+- clause: 9.2.2.2
+  title: always_comb procedure
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: 9.2.2.2.1
+  title: Implicit always_comb sensitivities
+  status: Not tested
+- clause: 9.2.2.3
+  title: always_latch procedure
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: 9.2.2.4
+  title: always_ff procedure
+  status: Partially supported
+  bugs:
+  - BUG-1
+  - BUG-2
+- clause: 9.2.3
+  title: Final procedures
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: '9.3'
+  title: Block statements
+  status: Supported
+- clause: 9.3.1
+  title: Sequential blocks
+  status: Supported
+- clause: 9.3.2
+  title: Parallel blocks
+  status: Partially supported
+  bugs:
+  - BUG-4
+  - BUG-5
+- clause: 9.3.3
+  title: Statement block start and finish times
+  status: Supported
+  bugs:
+  - BUG-4
+- clause: 9.3.4
+  title: Block names
+  status: Supported
+- clause: 9.3.5
+  title: Statement labels
+  status: Partially supported
+  bugs:
+  - BUG-6
+- clause: '9.4'
+  title: Procedural timing controls
+  status: Not applicable
+- clause: 9.4.1
+  title: Delay control
+  status: Supported
+- clause: 9.4.2
+  title: Event control
+  status: Supported
+- clause: 9.4.2.1
+  title: Event OR operator Implicit event_expression list
+  status: Supported
+- clause: 9.4.2.3
+  title: Conditional event controls
+  status: Supported
+- clause: 9.4.2.4
+  title: Sequence events
+  status: Partially supported
+  bugs:
+  - BUG-7
+- clause: 9.4.3
+  title: Level-sensitive event control
+  status: Supported
+- clause: 9.4.4
+  title: Level-sensitive sequence controls
+  status: Not tested
+- clause: 9.4.5
+  title: Intra-assignment timing controls
+  status: Supported
+- clause: '9.5'
+  title: Process execution threads
+  status: Not applicable
+- clause: '9.6'
+  title: Process control
+  status: Not applicable
+- clause: 9.6.1
+  title: Wait fork statement
+  status: Supported
+- clause: 9.6.2
+  title: Disable statement
+  status: Supported
+- clause: 9.6.3
+  title: Disable fork statement
+  status: Supported
+- clause: '9.7'
+  title: Fine-grain process control
+  status: Partially supported
+  bugs:
+  - BUG-8
+requirements:
+- clause: '9.1'
+  requirement: General
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '9.2'
+  requirement: '"There shall be no limit to the number of initial and always procedures that can be defined in a
+    module."'
+  asserted_by: []
+  hlc_reports: No program tests a limit; programs with two initial procedures pass (9.4.3--event_sequence_controls,
+    ExactlyTwoInitialProcesses)
+  status: Not tested
+- clause: '9.2'
+  requirement: '"an always procedure shall execute repeatedly, and its activity shall cease only when the simulation
+    is terminated." "There shall be no implied order of execution between initial and always procedures."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.2.1
+  requirement: An initial procedure is initial statement_or_null (Syntax 9-1)
+  asserted_by:
+  - 9.2.1--initial
+  hlc_reports: TheOneProcessIsInitial and InitialStmtIsDirectlyAnAssignment pass for initial a = 1;; 14/14 cases
+    pass, no messages
+  status: Supported
+- clause: 9.2.1
+  requirement: '"An initial procedure shall execute only once, and its activity shall cease when the statement has
+    finished."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.2.2
+  requirement: Always procedures (introduction)
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 9.2.2.1
+  requirement: A general purpose always procedure is always statement, used with a timing control
+  asserted_by:
+  - 9.2.2.1--always
+  hlc_reports: 'AlwaysTypeIsNotARefinedForm and AlwaysStmtIsDirectlyADelayControl pass for always #5 a = ~a;;
+    19/19 cases pass'
+  status: Supported
+- clause: 9.2.2.2
+  requirement: always_comb is its own procedure kind (always_keyword, Syntax 9-1)
+  asserted_by:
+  - 9.2.2.2--always_comb
+  hlc_reports: AlwaysTypeIsAlwaysComb passes for always_comb b = ~a;; 26/26 cases pass
+  status: Supported
+- clause: 9.2.2.2
+  requirement: '"The variables assigned on the left-hand side of assignments shall not be assigned by any other
+    process." "However, multiple assignments made to independent elements of a variable are allowed as long as their
+    longest static prefixes do not overlap"'
+  asserted_by: []
+  hlc_reports: 'Repro r03: always_comb a = b; (line 5) with initial a = 1; (line 6) gives 0 errors, 0 warnings.
+    The control, e[0] and e[1] assigned by two always_comb procedures (lines 11-12), is legal and accepted (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: 9.2.2.2
+  requirement: '"The procedure is automatically triggered once at time zero, after all initial and always procedures
+    have been started"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.2.2.2
+  requirement: '"Software tools should perform additional checks to warn if the behavior within an always_comb procedure
+    does not represent combinational logic, such as if latched behavior can be inferred." (a recommendation)'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 9.2.2.2.1
+  requirement: '"There is an inferred sensitivity list that includes the expressions defined in 9.2.2.2.1." (the
+    longest static prefix of each expression read, with the exceptions a) to c))'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 9.2.2.3
+  requirement: always_latch is its own procedure kind
+  asserted_by:
+  - 9.2.2.3--always_latch
+  hlc_reports: AlwaysTypeIsAlwaysLatch and AlwaysStmtIsDirectlyAnIfStmt pass for always_latch if(a) q <= b;; 32/32
+    cases pass
+  status: Supported
+- clause: 9.2.2.3
+  requirement: '"All statements in 9.2.2.2 shall apply to always_latch." (no other process may assign its variables)'
+  asserted_by: []
+  hlc_reports: 'Repro r03: always_latch if (en) c <= b; (line 7) with always @(b) c = b; (line 8) gives 0 errors,
+    0 warnings (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: 9.2.2.4
+  requirement: always_ff is its own procedure kind, with an event control
+  asserted_by:
+  - 9.2.2.4--always_ff
+  hlc_reports: AlwaysTypeIsAlwaysFF and AlwaysStmtIsDirectlyAnEventControl pass for always_ff @(posedge a) q <=
+    b;; 34/34 cases pass
+  status: Supported
+- clause: 9.2.2.4
+  requirement: '"The always_ff procedure imposes the restriction that it contains one and only one event control
+    and no blocking timing controls."'
+  asserted_by: []
+  hlc_reports: 'Repro r04: a second event control @(negedge clk) (line 5) and a delay #1 (line 8) in always_ff give
+    0 errors, 0 warnings. The control, one event control with iff and or (lines 10-11), is legal and accepted (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: 9.2.2.4
+  requirement: '"Variables on the left-hand side of assignments within an always_ff procedure, including variables
+    assigned within functions called by the procedure, have the same restrictions on assignments by other processes
+    as they have in always_comb (see 9.2.2.2)."'
+  asserted_by: []
+  hlc_reports: 'Repro r03: always_ff @(posedge clk) d <= b; (line 9) with initial d = 0; (line 10) gives 0 errors,
+    0 warnings (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: 9.2.3
+  requirement: A final procedure is final function_statement (Syntax 9-1)
+  asserted_by:
+  - 9.2.3--final
+  hlc_reports: TheOneProcessIsFinalStmt and FinalStmtIsDirectlyAnAssignment pass for final a = 1;; 14/14 cases
+    pass
+  status: Supported
+- clause: 9.2.3
+  requirement: '"The only statements allowed inside a final procedure are those permitted inside a function declaration,
+    so that they execute within a single simulation cycle."'
+  asserted_by: []
+  hlc_reports: 'Repro r05: final #5 a = 1; (line 3) gives only [ERR:DV4813] 3:9: Design model property "FinalStmt/vpiStmt"
+    has a value of invalid type "DelayControl". (OBS-2); the event control @(b) in a final procedure (line 5) gives
+    no message (BUG-3)'
+  status: Partially supported
+  findings:
+  - OBS-2
+  - BUG-3
+- clause: 9.2.3
+  requirement: '"All final procedures shall execute in an arbitrary order." "No remaining scheduled events shall
+    execute after all final procedures have executed." A final procedure triggers once; $finish in it ends simulation
+    at once'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '9.3'
+  requirement: '"The sequential block shall be delimited by the keywords begin and end." "The parallel block shall
+    be delimited by the keywords fork and join, join_any, or join_none."'
+  asserted_by:
+  - 9.3.1--sequential_block
+  - 9.3.2--parallel_block_join
+  - 9.3.2--parallel_block_join_any
+  - 9.3.2--parallel_block_join_none
+  hlc_reports: InitialStmtIsABegin, ForkJoinTypeIsJoin, ForkJoinTypeIsJoinAny and ForkJoinTypeIsJoinNone pass; no
+    messages
+  status: Supported
+- clause: '9.3'
+  requirement: '"The procedural statements in a sequential block shall be executed sequentially in the given order."
+    "The procedural statements in a parallel block shall be executed concurrently."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope. The model keeps the statement order (FirstStmtIsBlockingAssignment, SecondStmtIsBlockingAssignment, ThirdStmtIsBlockingAssignment in 9.3.1--sequential_block)
+  status: Not tested
+- clause: 9.3.1
+  requirement: 'Declarations come before statements: seq_block ::= begin [ : block_identifier ] { block_item_declaration
+    } { statement_or_null } end [ : block_identifier ] (Syntax 9-2)'
+  asserted_by:
+  - misplaced_declaration
+  hlc_reports: '[ERR:CP3100] 23:9: Declarations must come before the statements of a block (see "begin"). for int b; after a = 1; (ReportsDeclarationAfterStatementInBegin passes)'
+  status: Supported
+- clause: 9.3.1
+  requirement: Statements execute in sequence; each delay is relative to the previous statement; control leaves
+    after the last statement
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.3.2
+  requirement: 'Declarations come before statements: par_block ::= fork [ : block_identifier ] { block_item_declaration
+    } { statement_or_null } join_keyword [ : block_identifier ] (Syntax 9-3)'
+  asserted_by:
+  - misplaced_declaration
+  hlc_reports: '[ERR:CP3100] 28:9: Declarations must come before the statements of a block (see "f"). for int z; after a = 1; in fork : f
+    (ReportsDeclarationAfterStatementInFork passes)'
+  status: Supported
+- clause: 9.3.2
+  requirement: Statements execute concurrently; delays are relative to entering the block; join, join_any and join_none
+    decide when the parent resumes (Table 9-1); spawned processes start only when the parent blocks or ends
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.3.2
+  requirement: '"A return statement within the context of a fork-join block is illegal and shall result in a compilation
+    error."'
+  asserted_by: []
+  asserted_note: 'No diagnostic check: 9.3.3--fork_return compiles the LRM example but checks only the model (TEST-5)'
+  hlc_reports: 0 errors, 0 warnings for return; in fork ... join_none (fixture line 21) and for repro r01 lines
+    5 and 10 (BUG-4)
+  status: Not supported
+  findings:
+  - BUG-4
+  - TEST-5
+- clause: 9.3.2
+  requirement: '"Variables declared in the block_item_declaration of a fork-join block shall be initialized to their
+    initialization value expression whenever execution enters their scope and before any processes are spawned."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope. 9.7--process_cls_await checks only the initializer of automatic int k = i;
+    in a fork (KInitializerIsRefObjResolvingToForeachVariableI)
+  status: Not tested
+- clause: 9.3.2
+  requirement: '"Within a fork-join_any or fork-join_none block, it shall be illegal to refer to formal arguments
+    passed by reference other than in the initialization value expressions of variables declared in a block_item_declaration
+    of the fork, unless the argument is declared ref static."'
+  asserted_by: []
+  hlc_reports: 'Repro r09: x = 1; (line 4) gets [ERR:CP3369] 4:7: Argument "x" passed by reference cannot be used in a fork. (correct), and the legal initializer automatic int y = x; (line 7) gets the same error at 7:25 (BUG-5)'
+  status: Partially supported
+  findings:
+  - BUG-5
+- clause: 9.3.3
+  requirement: '"Sequential and parallel blocks can be embedded within each other"'
+  asserted_by:
+  - 9.3.3--block_start_finish
+  - 9.3.3--event
+  hlc_reports: InitialBeginWrapsTwoForkJoinBlocks and InitialForkBindsDirectlyWithPlainJoinAndTwoBeginBlocks pass;
+    no messages
+  status: Supported
+- clause: 9.3.3
+  requirement: '"Execution shall not continue to the statement following a block until the finish time for the block
+    has been reached"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.3.4
+  requirement: '"Both sequential and parallel blocks can be named by adding : name_of_block after the keywords begin
+    or fork." "A matching block name may be specified after the block end, join, join_any, or join_none keyword,
+    preceded by a colon."'
+  asserted_by:
+  - 9.3.4--block_names_seq
+  - 9.3.4--block_names_par
+  - 9.6.2--disable
+  hlc_reports: 'begin: name ... end: name and fork: name ... join: name give no messages; InitialBindsNamedBeginDirectlyWithThreeAssignments and InitialForkBindsDirectlyWithNamedForkJoin pass'
+  status: Supported
+- clause: 9.3.4
+  requirement: '"It shall be an error if the name at the end is different from the block name at the beginning."'
+  asserted_by: []
+  hlc_reports: 'Repro r02: begin : a ... end : b and fork : f ... join : g give [ERR:CP3109] 2:19: Label "a" does not match the label
+    at the end, 3:9: closing label "b". and [ERR:CP3109] 4:18: Label "f" does not match the label at the end, 5:10: closing label "g".; the control
+    begin : ok ... end : ok gives no message'
+  status: Not tested
+- clause: 9.3.4
+  requirement: '"An unnamed block creates a new hierarchy scope only if it directly contains a block item declaration,
+    such as a variable declaration or a type declaration."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 9.3.4
+  requirement: '"All variables shall be static; that is, a unique location exists for all variables, and leaving
+    or entering blocks shall not affect the values stored in them."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 9.3.4
+  requirement: A matching name may follow endchecker, endclass, endclocking, endconfig, endfunction, endgroup, endinterface,
+    endmodule, endpackage, endprimitive, endprogram, endproperty, endsequence and endtask; "It shall be an error
+    if the name at the end is different from the block name at the beginning."
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 9.3.5
+  requirement: '"A label can be specified before any procedural statement (any non-declaration statement that can
+    appear inside a begin-end block), as in C."'
+  asserted_by: []
+  asserted_note: none (the 9.3.5 programs label blocks only)
+  hlc_reports: '-'
+  status: Not tested
+- clause: 9.3.5
+  requirement: '"Specifying a statement label before a begin or fork keyword is equivalent to specifying a block
+    name after the keyword"'
+  asserted_by:
+  - 9.3.5--statement_labels_seq
+  - 9.3.5--statement_labels_par
+  hlc_reports: 'LeadingStatementLabelProducesSameBeginNameAsBlockNamingForm and LeadingStatementLabelProducesSameForkStmtNameAsBlockNamingForm pass; name: begin ... end: name gives no message'
+  status: Supported
+- clause: 9.3.5
+  requirement: '"a matching block name may be specified after the block end, join, join_any, or join_none keyword";
+    with the label as the block name, a different end name is an error (9.3.4)'
+  asserted_by: []
+  hlc_reports: 'Repro r02: lbl: begin ... end : other (lines 6-7) gives 0 errors, 0 warnings, while the same mismatch
+    after begin : a is reported (BUG-6)'
+  status: Not supported
+  findings:
+  - BUG-6
+- clause: 9.3.5
+  requirement: '"It shall be illegal to have both a label before a begin or fork and a block name after the begin
+    or fork."'
+  asserted_by:
+  - illegal_block_label
+  hlc_reports: '[ERR:CP3110] 20:24: Block "lbl" cannot have both a statement label and a block name., [ERR:CP3110] 22:25: Block "other" cannot have both a statement label and a block
+    name. and [ERR:CP3110] 28:24: Block "fk" cannot have both a statement label and a block name. for the
+    same name, a different name and a fork; all 3 cases pass'
+  status: Supported
+- clause: 9.3.5
+  requirement: '"A label cannot appear before the end, join, join_any, or join_none, as these keywords do not form
+    a statement."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: 9.3.5
+  requirement: '"A statement with a label can be disabled using a disable statement."'
+  asserted_by: []
+  asserted_note: none (the 9.6.2 programs disable named blocks)
+  hlc_reports: '-'
+  status: Not tested
+- clause: '9.4'
+  requirement: Procedural timing controls (introduction)
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 9.4.1
+  requirement: 'Delay control # delay_value statement'
+  asserted_by:
+  - 9.4.1--delay_control
+  - 9.4.1--delay_control-sim
+  - 9.4.1--delay_control-two-blocks-sim
+  - 9.2.2.1--always
+  hlc_reports: InitialBeginWrapsFourTenUnitDelayedAssignments and DelayControlDelayIsConstantFive pass; no messages
+  status: Supported
+- clause: 9.4.1
+  requirement: The statement is delayed by the given delay; "If the delay expression evaluates to an unknown or
+    high-impedance value, it shall be interpreted as zero delay." A negative delay is read as an unsigned time value
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.4.2
+  requirement: Event control on a value change, posedge, negedge, edge and a named event
+  asserted_by:
+  - 9.4.2--event_control_edge
+  - 9.4.2--event_control_negedge
+  - 9.4.2--event_control_posedge
+  - 9.4.2--event_control_sim
+  hlc_reports: EdgeEventControlConditionReferencesClk (@(edge clk)), NegedgeEventControlConditionReferencesClk, PosedgeEventControlConditionReferencesClk and AlwaysBlockIsSensitiveToE (event e;) pass
+  status: Supported
+- clause: 9.4.2
+  requirement: 'Edge detection (Table 9-2): "an edge event shall be detected only on the LSB of the expression";
+    no event without a change of the result'
+  asserted_by: []
+  asserted_note: none (5 cases skip because HLC has no simulator, section 3)
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.4.2
+  requirement: '"Event expressions shall return singular values."'
+  asserted_by: []
+  hlc_reports: 'Repro r11: @(arr) on int arr[4] (line 3) gives [ERR:CP3363] 3:13: "arr" cannot be used in an event control.;
+    the control @(arr[0]) (line 4) gives no message'
+  status: Not tested
+- clause: 9.4.2
+  requirement: '"Changing the value of object data members, aggregate elements, or the size of a dynamically sized
+    array referenced by a method or function shall cause the event expression to be reevaluated."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.4.2.1
+  requirement: '"Comma-separated sensitivity lists shall be synonymous to or-separated sensitivity lists."'
+  asserted_by:
+  - 9.4.2.1--event_comma_op
+  - 9.4.2.1--event_or_op
+  hlc_reports: '@(a, b, c, d) and @(a or b or c or d) both give an event-or of four operands (CommaSeparatedEventListIsEventOrOfFourOperands, OrSeparatedEventListIsEventOrOfFourOperands)'
+  status: Supported
+- clause: 9.4.2.2
+  requirement: '@* is the implicit event_expression'
+  asserted_by:
+  - 9.4.2.2--event_implicit
+  hlc_reports: always @(*) is marked as an implicit event control; StarExpandsToEventOrOfExactlyTheReadSignals
+    checks this without conditions and passes
+  status: Supported
+- clause: 9.4.2.2
+  requirement: '@* adds "all nets and variables that are read by the statement", except identifiers only in timing
+    controls or only as a hierarchical_variable_identifier on the left-hand side'
+  asserted_by:
+  - 9.4.2.2--event_implicit
+  asserted_note: 9.4.2.2--event_implicit (elaborated model only)
+  hlc_reports: The check that @(*) expands to a, b, c and d runs only when m_design- >getElaborated() is true; no
+    run produced an elaborated model
+  status: UNVERIFIED
+- clause: 9.4.2.3
+  requirement: '"The @ event control can have an iff qualifier."'
+  asserted_by:
+  - 9.4.2.3--event_conditional
+  hlc_reports: IffGatesPosedgeClkWithEnEqualsOne passes for @(posedge clk iff en == 1)
+  status: Supported
+- clause: 9.4.2.3
+  requirement: '"The event expression only triggers if the expression after the iff is true"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.4.2.4
+  requirement: '"A sequence instance can be used directly in an event expression"'
+  asserted_by:
+  - 9.4.2.4--event_sequence
+  hlc_reports: 'AtSeqEventControlResolvesToTheSequenceDecl passes for @seq (no arguments); repro r10 binds @(s0)
+    and @s0 too, but @(s(w)) with an argument gives [WRN:DV4830] 11:13: Cannot resolve "s". (BUG-7)'
+  status: Partially supported
+  findings:
+  - BUG-7
+- clause: 9.4.2.4
+  requirement: '"Arguments to these sequences shall be static; automatic variables used as sequence arguments shall
+    result in an error."'
+  asserted_by: []
+  hlc_reports: 'Repro r10: @(s(v)) with the automatic variable v (line 8) gives only [WRN:DV4830] 8:7: Cannot resolve "s"., no error (BUG-7)'
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: 9.4.2.4
+  requirement: '"the process executing the event control shall block until the specified sequence reaches its end
+    point."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.4.3
+  requirement: Level-sensitive event control wait ( expression ) statement_or_null
+  asserted_by:
+  - 9.4.3--event_sequence_controls
+  hlc_reports: 'SecondInitialWaitsOnEnableThenDelaysThenAssignsA passes for wait (enable) #10 a = b;'
+  status: Supported
+- clause: 9.4.3
+  requirement: '"The wait statement shall evaluate a condition; and, if it is not true (as defined in 12.4), the
+    procedural statements following the wait statement shall remain blocked until that condition becomes true before
+    continuing."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.4.4
+  requirement: 'Level-sensitive sequence control: wait on the triggered method of a named sequence'
+  asserted_by: []
+  asserted_note: none (9.4.3--event_sequence_controls waits on a variable, not a sequence)
+  hlc_reports: '-'
+  status: Not tested
+- clause: 9.4.5
+  requirement: Intra-assignment delay and event controls on blocking and nonblocking assignments, and the repeat
+    event control
+  asserted_by:
+  - 9.4.5--event_*
+  hlc_reports: 'a = #10 b;, a <= #10 b;, a = @(posedge clk) b; and a = repeat(...) @(posedge clk) b; with counts
+    3, -3, i = 3 and i = -3 each keep their control (AssignmentCarriesInlineDelayControl, AssignmentCarriesRepeatControlWithVariableCountI); all 21 cases pass'
+  status: Supported
+- clause: 9.4.5
+  requirement: '"the right-hand expression shall be evaluated before the delay, instead of after the delay." "The
+    repeat event control shall specify an intra-assignment delay of a specified number of occurrences of an event."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '9.5'
+  requirement: Process execution threads
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '9.6'
+  requirement: Process control (introduction)
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 9.6.1
+  requirement: wait fork ;
+  asserted_by:
+  - 9.6.1--wait_fork
+  hlc_reports: SecondStmtIsWaitFork and WaitForkHasVpiWaitForkType pass
+  status: Supported
+- clause: 9.6.1
+  requirement: wait fork blocks until all immediate child subprocesses of the current process end
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.6.2
+  requirement: disable of a named block, from inside or from a sibling process
+  asserted_by:
+  - 9.6.2--disable
+  - 9.6.2--disable_other
+  hlc_reports: 'DisableTargetsTheEnclosingNamedBlock and DisableTargetsTheSiblingNamedBlock pass: the target binds
+    to the named block'
+  status: Supported
+- clause: 9.6.2
+  requirement: '"The disable statement shall terminate the activity of a task or a named block." Nested and repeated
+    task enables are all disabled'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 9.6.2
+  requirement: '"The disable statement can be used to disable named blocks within a function, but cannot be used
+    to disable functions."'
+  asserted_by: []
+  hlc_reports: 'Repro r12: disable f; inside function f (line 3) gives only [ERR:DV4813] 3:13: Design model property "Disable/vpiExpr"
+    has a value of invalid type "RefObj". (OBS-2); the control disable blk; inside function g (line 8) gives no
+    message'
+  status: Not tested
+  findings:
+  - OBS-2
+- clause: 9.6.3
+  requirement: disable fork ;
+  asserted_by:
+  - 9.6.3--disable_fork
+  hlc_reports: SecondStmtIsDisableFork and DisableForkHasVpiDisableForkType pass
+  status: Supported
+- clause: 9.6.3
+  requirement: '"disable fork shall end only the processes that were spawned by the calling thread" (all descendants)'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '9.7'
+  requirement: '"Users can declare variables of type process"; the built-in class process has self, status, kill,
+    await, suspend and resume'
+  asserted_by:
+  - 9.7--process_cls_await
+  hlc_reports: ProcessClassExists, JobTypespecIsDynamicArrayOfProcess, SelfAssignmentRhsIsProcessSelfMethodCall
+    and FourthStmtIsAwaitMethodCallOnJobOne pass. Repros r07 and r08 bind self, await, kill, suspend and resume
+    (TEST-7)
+  status: Supported
+  findings:
+  - TEST-7
+- clause: '9.7'
+  requirement: '"Users cannot create objects of type process; attempts to call new shall not create a new process
+    and shall instead result in an error."'
+  asserted_by: []
+  hlc_reports: 'Repro r06: p = new; for process p; (line 6) gives 0 errors, 0 warnings (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '9.7'
+  requirement: '"The process class cannot be extended. Attempts to extend it shall result in a compilation error."'
+  asserted_by: []
+  hlc_reports: 'Repro r06: class myproc extends process; (line 1) gives 0 errors, 0 warnings (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '9.7'
+  requirement: '"It shall be an error to call this task on the current process" (await) and "It shall be an error
+    for a function to call suspend() on the current process"'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope (interpretation: the current process is known only at run time)'
+  status: Not tested
+- clause: '9.7'
+  requirement: kill, await, suspend and resume semantics; the methods are restricted to processes created by an
+    initial procedure, an always procedure or a fork block
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '6.5'
+  requirement: '"A net cannot be procedurally assigned."'
+  asserted_by:
+  - 9.4.2.4--event_sequence
+  hlc_reports: '[ERR:CP3342] 30:10: Net "y" cannot be assigned in a procedural block. and the same for wires a, clk, b and c at 34:5,
+    35:9, 36:9, 37:5, 38:9, 39:9, 40:5, 41:9 and 42:9, each followed by a DV4813 message (OBS-1); ProceduralAssignmentToWiresAYAndClkIsIllegal passes'
+  status: Supported
+  findings:
+  - OBS-1
+  outside_clause: true
+- clause: '6.21'
+  requirement: '"an explicit static keyword shall be required when an initialization value is specified as part
+    of a static variable''s declaration"'
+  asserted_by:
+  - misplaced_declaration
+  hlc_reports: '[ERR:CP3103] 31:9: "x" is initialized in a static scope and must be declared static or automatic. for int x = 1; in an unnamed begin
+    of an initial procedure; StaticInitializerNeedsExplicitLifetime passes'
+  status: Supported
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: A variable written by always_comb, always_latch or always_ff can also be written by another process
+  clause: 9.2.2.2 (also 9.2.2.3, 9.2.2.4)
+  repro: 'r03: always_comb a = b; (line 5) and initial a = 1; (line 6); always_latch if (en) c <= b; (line 7) and
+    always @(b) c = b; (line 8); always_ff @(posedge clk) d <= b; (line 9) and initial d = 0; (line 10). Legal:
+    always_comb e[0] = b; and always_comb e[1] = b; (lines 11-12)'
+  expected: '9.2.2.2: "The variables assigned on the left-hand side of assignments shall not be assigned by any
+    other process." 9.2.2.3: "All statements in 9.2.2.2 shall apply to always_latch." 9.2.2.4: "Variables on the
+    left-hand side of assignments within an always_ff procedure, including variables assigned within functions called
+    by the procedure, have the same restrictions on assignments by other processes as they have in always_comb (see
+    9.2.2.2)."'
+  actual: '0 errors, 0 warnings: nothing for lines 6, 8 and 10'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-2
+  title: always_ff with a second event control or a blocking delay is accepted
+  clause: 9.2.2.4
+  repro: 'r04: @(negedge clk) a <= 0; inside always_ff @(posedge clk) begin ... end (line 5); #1 b <= d; inside
+    another always_ff (line 8). Legal: always_ff @(posedge clk iff d == 0 or posedge d) c <= d; (lines 10-11)'
+  expected: '"The always_ff procedure imposes the restriction that it contains one and only one event control and
+    no blocking timing controls."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-3
+  title: An event control in a final procedure is accepted
+  clause: 9.2.3
+  repro: 'r05: final begin @(b) $display("b changed"); end (event control on line 5). Also final #5 a = 1; (line
+    3). Legal: final $display("done"); (line 7)'
+  expected: '9.2.3: "The only statements allowed inside a final procedure are those permitted inside a function
+    declaration, so that they execute within a single simulation cycle." 13.4: "A function shall not contain any
+    time-controlling statements. That is, any statements containing #, ##, @, fork-join, fork-join_any, wait, wait
+    fork, wait_order, or expect."'
+  actual: 'Nothing for line 5. Line 3 gets only [ERR:DV4813] 3:9: Design model property "FinalStmt/vpiStmt" has a
+    value of invalid type "DelayControl"., a model check that does not name the rule (OBS-2)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-4
+  title: A return statement inside a fork-join block is accepted
+  clause: 9.3.2
+  repro: 'r01: fork #20; return; join_none in task t1 (line 5) and fork begin return; end join in task t2 (line
+    10). The fixture of 9.3.3--fork_return, the LRM''s own example, has the same return at line 21'
+  expected: '"A return statement within the context of a fork-join block is illegal and shall result in a compilation
+    error."'
+  actual: 0 errors, 0 warnings for r01, and none in the run log of 9.3.3--fork_return
+  component: Semantic checks
+  covered_by: Compiled by 9.3.3--fork_return, which does not check for the error (TEST-5)
+- id: BUG-5
+  title: A by-reference argument in the initializer of a fork's own variable is rejected
+  clause: 9.3.2
+  repro: 'r09: in task automatic t(ref int x);, fork automatic int y = x; begin $display(y); end join_none (line
+    7). Control: fork x = 1; join_none (line 4)'
+  expected: '"Within a fork-join_any or fork-join_none block, it shall be illegal to refer to formal arguments passed
+    by reference other than in the initialization value expressions of variables declared in a block_item_declaration
+    of the fork, unless the argument is declared ref static."'
+  actual: '[ERR:CP3369] 7:25: Argument "x" passed by reference cannot be used in a fork. for the legal line 7, besides
+    the correct [ERR:CP3369] 4:7: Argument "x" passed by reference cannot be used in a fork.'
+  component: Semantic checks
+  covered_by: 'No. New test needed: legal code, 0 errors expected'
+- id: BUG-6
+  title: A labeled block whose end name differs from the label is accepted
+  clause: 9.3.5
+  repro: 'r02: initial lbl: begin and end : other (lines 6-7). Control: begin : a with end : b (lines 2-3) and fork
+    : f with join : g (lines 4-5)'
+  expected: '9.3.5: "Specifying a statement label before a begin or fork keyword is equivalent to specifying a block
+    name after the keyword, and a matching block name may be specified after the block end, join, join_any, or join_none
+    keyword." 9.3.4: "It shall be an error if the name at the end is different from the block name at the beginning."'
+  actual: 'Nothing for line 7. The controls get [ERR:CP3109] 2:19: Label "a" does not match the label at the end, 3:9: closing label "b".
+    and [ERR:CP3109] 4:18: Label "f" does not match the label at the end, 5:10: closing label "g".'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-7
+  title: A sequence instance with arguments in an event control is not bound, and an automatic argument is not reported
+  clause: 9.4.2.4
+  repro: 'r10: sequence s(x); @(posedge clk) x ##1 a; endsequence (lines 3-5); @(s(v)); in task automatic t with
+    logic v; (line 8); initial @(s(w)) $display("ok"); with the module variable w (line 11). Control: @(s0) and
+    @s0 for a sequence without arguments (lines 15-16)'
+  expected: '"A sequence instance can be used directly in an event expression" "Arguments to these sequences shall
+    be static; automatic variables used as sequence arguments shall result in an error."'
+  actual: '[WRN:DV4830] 8:7: Cannot resolve "s". and [WRN:DV4830] 11:13: Cannot resolve "s".; no error for the automatic
+    v. In the dump both event conditions stay unbound calls named s, while @(s0) and @s0 bind to the sequence declaration
+    (evidence below)'
+  component: Definition model (binding); semantic checks
+  covered_by: No. 9.4.2.4--event_sequence uses a sequence without arguments. New test needed
+- id: BUG-8
+  title: The built-in process class can be extended and constructed with new
+  clause: '9.7'
+  repro: 'r06: class myproc extends process; (line 1) and p = new; for process p; (line 6). Legal: p = process::self();
+    (line 7)'
+  expected: '"Users cannot create objects of type process; attempts to call new shall not create a new process and
+    shall instead result in an error. The process class cannot be extended. Attempts to extend it shall result in
+    a compilation error."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: TEST-1
+  program_case: "9.2.2.2--always_comb \u2022 9.2.2.3--always_latch \u2022 9.2.2.4--always_ff: header comments"
+  program:
+  - 9.2.2.2--always_comb
+  - 9.2.2.3--always_latch
+  - 9.2.2.4--always_ff
+  defect: The headers say the net declaration-assignment flag "SHOULD be true per 6.7.1 but is a confirmed compiler
+    bug (never set) -- asserted anyway and intentionally left failing" (9.2.2.2--always_comb, lines 58-60; 9.2.2.3--always_latch,
+    lines 35-36, and 9.2.2.4--always_ff, line 40, say the same). The cases that check it, NetAIsMarkedAsNetDeclAssign
+    and NetsAreMarkedAsNetDeclAssign, pass in this run, so the comments are out of date
+  fix: Remove the bug notes from the three headers
+- id: TEST-2
+  program_case: "9.2.2.2--always_comb (line 48) \u2022 9.2.3--final (line 36) \u2022 9.4.2--event_control_edge (line\
+    \ 41) \u2022 9.4.2--event_control_sim (lines 80, 87) \u2022 9.4.2--event_control_sim_minimal (line 75) \u2022\
+    \ 9.4.5--event_nonblocking_assignment_event (line 36): header comments"
+  program:
+  - 9.2.2.2--always_comb
+  - 9.2.3--final
+  - 9.4.2--event_control_edge
+  - 9.4.2--event_control_sim
+  - 9.4.5--event_nonblocking_assignment_event
+  defect: 'The comments justify expectations by notes a reader of the public suite cannot see: "see project memory",
+    "the project memory", "documented in this project''s memory", "per this project''s not-checked-skip-test pattern"
+    and "this project''s rule"'
+  fix: Replace each reference with the LRM text or a SystemVerilog example that supports the expectation
+- id: TEST-3
+  program_case: 'misplaced_declaration: header comment'
+  program:
+  - misplaced_declaration
+  defect: Line 18 says "int x = 1; int y; ahead of the statements is legal.", but StaticInitializerNeedsExplicitLifetime
+    expects [ERR:CP3103] at int x = 1; (31:9), because 6.21 requires an explicit static there. The placement is
+    legal; the declaration is not
+  fix: Say that the placement is legal and that x still needs an explicit static (6.21)
+- id: TEST-4
+  program_case: '9.3.3--event: ModuleScopeEventDeclarationShouldBeNamedEvent, FirstBranchAssignsDelaysThenTriggersEvNonBlocking'
+  program:
+  - 9.3.3--event
+  defect: The first case passes, but its failure message says "HLC currently models named events as a plain Variable
+    typed with EventTypespec instead, so Scope::getNamedEvents() does not find it", which is out of date. The second
+    checks that ->ev; is a blocking trigger (getBlocking() true), while its name says NonBlocking
+  fix: Drop the stale sentence from the message; rename the second case to FirstBranchAssignsDelaysThenTrigger sEvBlocking
+- id: TEST-5
+  program_case: 9.3.3--fork_return
+  program:
+  - 9.3.3--fork_return
+  defect: 'The fixture should fail ("illegal return from fork") and the LRM requires a compilation error, but no
+    case checks HLC''s errors: the three cases check only the model, so BUG-4 goes unnoticed. The fixture is tagged
+    9.3.3, while the rule is in 9.3.2'
+  fix: Add a case that expects an error at the return of line 21 (it fails today, BUG-4); tag the fixture 9.3.2
+- id: TEST-6
+  program_case: "9.4.2--event_control_edge \u2022 9.4.2--event_control_negedge \u2022 9.4.2--event_control_posedge\
+    \ \u2022 9.4.2--event_control_sim \u2022 9.4.2--event_control_sim_minimal: skip messages"
+  program:
+  - 9.4.2--event_control_edge
+  - 9.4.2--event_control_negedge
+  - 9.4.2--event_control_posedge
+  - 9.4.2--event_control_sim
+  - 9.4.2--event_control_sim_minimal
+  defect: Each message begins "HLC has no simulator (see .claude/hlc_overview.md);", pointing to the repository's
+    assistant notes, against the repository's rule "Don't reference docs or git branches in code." The same file
+    is cited in comments of 21 chapter 9 programs
+  fix: State the reason in the message alone, such as "HLC has no simulator; ..."
+- id: TEST-7
+  program_case: "9.7--process_cls_kill \u2022 9.7--process_cls_self \u2022 9.7--process_cls_suspend_resume"
+  program:
+  - 9.7--process_cls_kill
+  - 9.7--process_cls_self
+  - 9.7--process_cls_suspend_resume
+  defect: The .hlc files pass -nobuiltin, so the built-in process class and its methods fail to bind ([WRN:DV4830], [ERR:DV4831], section 2). Two cases skip without a condition and name no HLC bug; 9.7--process_cls_self checks
+    no process::self() call; JobIsAProcessClassVariable checks only that job is a variable. Without -nobuiltin,
+    repros r07 and r08 (the kill and suspend_resume fixtures) print no message and bind every method, as 9.7--process_cls_await
+    (no -nobuiltin) already shows
+  fix: Drop -nobuiltin from the three .hlc files, remove the two skips, check that job's type binds to the process
+    class, and add a process::self() check to 9.7--process_cls_self
+- id: OBS-1
+  program: 9.4.2.4--event_sequence
+  observation: 'Each [ERR:CP3342] ... Illegal lhs of type wire is followed, at the same position, by [ERR:DV4813]
+    ...: Model property "Assignment/vpiLhs" has an invalid value of type "RefObj". : a second error for the same
+    mistake, worded in model terms (10 pairs)'
+- id: OBS-2
+  program: Repros r05 and r12 (no program)
+  observation: 'Two illegal constructs are rejected only by a model-property check whose message names model internals,
+    not the rule: final #5 a = 1; gives [ERR:DV4813] 3:9: Design model property "FinalStmt/vpiStmt" has a value
+    of invalid type "DelayControl". (9.2.3), and disable f; inside function f gives [ERR:DV4813] 3:13: Design model property "Disable/vpiExpr"
+    has a value of invalid type "RefObj". (9.6.2)'

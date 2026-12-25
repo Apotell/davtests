@@ -1,0 +1,415 @@
+# Chapter 33 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 33
+title: Configuring the contents of a design
+lrm_pages: 934-948
+suite_commit: '7af5ded75f'
+reported: '2026-12-19'
+reported_hlc: '1.84'
+subclauses:
+- clause: '33.1'
+  title: General
+  status: Not applicable
+- clause: '33.2'
+  title: Overview
+  status: Not applicable
+- clause: 33.2.1
+  title: Library notation
+  status: Not tested
+- clause: 33.2.2
+  title: Basic configuration elements
+  status: Not applicable
+- clause: '33.3'
+  title: Libraries
+  status: Not applicable
+- clause: 33.3.1
+  title: 'Specifying libraries: the library map file'
+  status: Supported
+- clause: 33.3.1.1
+  title: File path resolution
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: 33.3.2
+  title: Using multiple library map files
+  status: Not tested
+- clause: 33.3.3
+  title: Mapping source files to libraries
+  status: Not tested
+- clause: '33.4'
+  title: Configurations
+  status: Not tested
+- clause: 33.4.1
+  title: Basic configuration syntax
+  status: Supported
+- clause: 33.4.1.1
+  title: Design statement
+  status: Partially supported
+  bugs:
+  - BUG-2
+- clause: 33.4.1.2
+  title: The default clause
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 33.4.1.3
+  title: The instance clause
+  status: Supported
+- clause: 33.4.1.4
+  title: The cell clause
+  status: Supported
+- clause: 33.4.1.5
+  title: The liblist clause
+  status: Not tested
+- clause: 33.4.1.6
+  title: The use clause
+  status: Not tested
+- clause: 33.4.2
+  title: Hierarchical configurations
+  status: Not tested
+- clause: 33.4.3
+  title: Setting parameters in configurations
+  status: Not supported
+  bugs:
+  - BUG-4
+  - BUG-5
+  - BUG-6
+- clause: '33.5'
+  title: Using libraries and configs
+  status: Not applicable
+- clause: 33.5.1
+  title: Precompiling in a single-pass use model
+  status: Not applicable
+- clause: 33.5.2
+  title: Elaboration-time compiling in a single-pass use model
+  status: Not applicable
+- clause: 33.5.3
+  title: Precompiling using a separate compilation tool
+  status: Not applicable
+- clause: 33.5.4
+  title: Command line considerations
+  status: Not tested
+- clause: '33.6'
+  title: Configuration examples
+  status: Not applicable
+- clause: 33.6.1
+  title: Default configuration from library map file
+  status: Not applicable
+- clause: 33.6.2
+  title: Using default clause
+  status: Not applicable
+- clause: 33.6.3
+  title: Using cell clause
+  status: Not applicable
+- clause: 33.6.4
+  title: Using instance clause
+  status: Not applicable
+- clause: 33.6.5
+  title: Using hierarchical config
+  status: Not applicable
+- clause: '33.7'
+  title: Displaying library binding information
+  status: Not tested
+- clause: '33.8'
+  title: Library mapping examples
+  status: Not applicable
+- clause: 33.8.1
+  title: Using the command line to control library searching
+  status: Not tested
+- clause: 33.8.2
+  title: File path specification examples
+  status: Not applicable
+- clause: 33.8.3
+  title: Resolving multiple path specifications
+  status: Not applicable
+requirements:
+- clause: '33.1'
+  requirement: Informative list of the clause's topics
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 33.2.1
+  requirement: '"The optional :config extension shall be used explicitly to refer to a config in the case where
+    a config has the same name as a module/primitive."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: 33.3.1
+  requirement: '"all compliant tools shall provide a mechanism to specify one or more library map files to be used
+    for a particular invocation of the tool."'
+  asserted_by: []
+  asserted_note: No dedicated program; file_in_two_libraries and illegal_config pass -map <file>.map
+  hlc_reports: 'HLC reads the map: each library is a Library object of the model, for example Library name:lib1
+    file:$Source00/lib.map (r09)'
+  status: Supported
+- clause: 33.3.1
+  requirement: '"If multiple map files are specified, then they shall be read in the order in which they are specified."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: 33.3.1
+  requirement: '"Paths that end in / shall include all files in the specified directory."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: 33.3.1
+  requirement: '"Any file encountered by the compiler that does not match any library''s file_path_spec shall by
+    default be compiled into a library named work."'
+  asserted_by: []
+  hlc_reports: 'r09: module sub of the unmapped file r09b.sv has a vpiLibrary bound to Library name:work, and top
+    one bound to lib1; no message'
+  status: Not tested
+- clause: 33.3.1.1
+  requirement: '"If a file name potentially matches multiple file path specifications, the path specifications shall
+    be resolved in the following order" (a) to c))'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: 33.3.1.1
+  requirement: '"If a file name matches path specifications in multiple library definitions (after the above resolution
+    rules have been applied), it shall be an error."'
+  asserted_by:
+  - file_in_two_libraries
+  asserted_note: file_in_two_libraries (ReportsFileMappedToTwoLibraries)
+  hlc_reports: '[ERR:LB1710] File "$Source01/lib_top.sv" belongs to more than one library: "lib1, lib2".'
+  status: Supported
+- clause: 33.3.1.1
+  requirement: "\"If multiple cells with the same name map to the same library, then the last cell encountered shall\
+    \ be written to the library.\" \u2022 \"In the case where multiple modules with the same name are mapped to\
+    \ the same library in a single invocation of the compiler, then a warning shall be issued.\""
+  asserted_by: []
+  hlc_reports: 'r08: two module m in files mapped to lib1 get [ERR:CP3081] 1:1: "m" is defined more than once,, an error instead of a warning (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: 33.3.2
+  requirement: "\"a lib.map file can also include references to other lib.map files.\" \u2022 \"If the file path\
+    \ specification, whether in an include or library statement, describes a relative path, it shall be relative\
+    \ to the location of the file that contains the file path.\""
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: '33.4'
+  requirement: '"A configuration may change the binding of a module, primitive, interface, or program instance,
+    but shall not change the binding of a package."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: 33.4.1.1
+  requirement: '"There shall be one and only one design statement"'
+  asserted_by: []
+  hlc_reports: 'r01: a second design (line 5) gets [SNT:PA1510] 5:2: Syntax error: mismatched input ''design'' expecting
+    {''default'', ''instance'', ''cell'', ''endconfig''},'
+  status: Not tested
+- clause: 33.4.1.1
+  requirement: '"The cell or cells identified cannot be configurations themselves."'
+  asserted_by: []
+  hlc_reports: 'r07: design lib1.cfg2; naming the config cfg2 (line 7) gets only [WRN:DV4830] 7:15: Cannot resolve
+    "cfg2". (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: 33.4.1.1
+  requirement: '"The design statement shall appear before any config rule statements in the config."'
+  asserted_by: []
+  hlc_reports: 'r02: default liblist lib1; before the design statement (line 4) gets [SNT:PA1510] 4:2: Syntax error:
+    mismatched input ''default'' expecting {''design'', ''localparam''},'
+  status: Not tested
+- clause: 33.4.1.2
+  requirement: "\"The use expansion clause (see 33.4.1.6) cannot be used with a default selection clause.\" \u2022\
+    \ 33.4.1.6: \"A use clause can only be used in conjunction with an instance or cell selection clause.\""
+  asserted_by: []
+  hlc_reports: 'r03: default use lib1.m; (line 5) gets [SNT:PA1510] 5:10: Syntax error: mismatched input ''use''
+    expecting ''liblist'','
+  status: Not tested
+- clause: 33.4.1.2
+  requirement: '"For other expansion clauses, there cannot be more than one default clause that specifies the expansion
+    clause."'
+  asserted_by: []
+  hlc_reports: 'r04: a second default liblist lib1; (line 6) gets no message, and the model holds both as ConfigRules
+    (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 33.4.1.3
+  requirement: '"The instance name associated with the instance clause is a SystemVerilog hierarchical name, starting
+    at the top-level module of the config (i.e., the name of the cell in the design statement)."'
+  asserted_by:
+  - illegal_config
+  asserted_note: illegal_config (ReportsInstanceNotUnderTopCell)
+  hlc_reports: '[ERR:LB1720] 24:3: Instance path in configuration "other" must start at one of its top-level cells.u1.; none for instance top.u2 use lib2.m; (line
+    25)'
+  status: Supported
+- clause: 33.4.1.4
+  requirement: '"It is an error if a library name is included in a cell selection clause and the corresponding expansion
+    clause is a library list expansion clause."'
+  asserted_by:
+  - illegal_config
+  asserted_note: illegal_config (ReportsLibraryQualifiedCellWithLiblist)
+  hlc_reports: '[ERR:LB1721] 22:3: Cell "lib2" cannot have a library name when the clause also has a liblist.m.; none for cell m liblist lib2; (line 23)'
+  status: Supported
+- clause: 33.4.1.6
+  requirement: '"If the library name is omitted, the library shall be inherited from the parent cell."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: 33.4.2
+  requirement: '"It shall be an error for an instance clause to specify a hierarchical path to an instance that
+    occurs within a hierarchy specified by another config."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: 33.4.3
+  requirement: '"A localparam declared in a configuration shall be assigned a value and shall only be set to a literal
+    value."'
+  asserted_by: []
+  hlc_reports: 'r05: localparam Q = P + 1; (line 5) gets no message for the rule, only [ERR:DV4811] 1:1: Design model has 1
+    orphan object(s). and [ERR:DV4812] Design model has 3 weakly referenced object(s)., which a legal override also gives (BUG-6); control:
+    localparam P = 4; (line 4) (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-6
+  - BUG-5
+- clause: 33.4.3
+  requirement: '"Configurations may not use positional parameter notation to override parameters."'
+  asserted_by: []
+  hlc_reports: 'r06: instance top.u1 use # (4); (line 6) gets no message for the rule; control: instance top.u2
+    use #(.W(4)); (line 5) (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: 33.4.3
+  requirement: '"Configurations can be used to override parameters declared within a design, or to apply or override
+    parameter values for specific instantiations of a design."'
+  asserted_by: []
+  hlc_reports: 'r11: the legal instance top.u1 use #(.W(4)); (line 5) gets [ERR:DV4811] 1:1: Design model has 1 orphan object(s).
+    and [ERR:DV4812] Design model has 4 weakly referenced object(s). (BUG-6)'
+  status: Not supported
+  findings:
+  - BUG-6
+- clause: 33.4.3
+  requirement: 'The other override rules: index expressions only on literals or config localparams, a hierarchical
+    identifier as the only term, no constant functions other than built-in ones, precedence over a defparam'
+  asserted_by: []
+  hlc_reports: Not tried; the precedence over a defparam needs the elaborated model
+  status: Not tested
+- clause: '33.5'
+  requirement: 'Use models: "The exact format and location for holding these compiled forms shall be tool-specific."
+    (33.5.1 to 33.5.3)'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 33.5.4
+  requirement: '"In the case where the config includes a design statement, then the specified cell shall be the
+    top-level module, regardless of the presence of any uninstantiated cells in the rest of the source files."'
+  asserted_by: []
+  hlc_reports: Not tried with an uninstantiated cell; r11's config binds lib1.top (its vpiTopCell is bound to Module
+    top)
+  status: Not tested
+- clause: '33.6'
+  requirement: Configuration examples
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '33.7'
+  requirement: '"The format specifier %l or %L shall print out the library.cell binding information for the module
+    instance containing the display"'
+  asserted_by: []
+  hlc_reports: 'r10: $display("%l %L"); (line 3) gets no message; what it prints is run time'
+  status: Not tested
+- clause: '33.7'
+  requirement: '"The following VPI properties shall exist for objects of type vpiModule": vpiLibrary, vpiCell and
+    vpiConfig'
+  asserted_by: []
+  hlc_reports: 'r09 and r11: each module of the definition model has vpiLibrary (a reference to its Library) and
+    vpiCell; the config that bound an instance is an instance property, which needs the elaborated model'
+  status: UNVERIFIED
+- clause: 33.8.1
+  requirement: '"it shall be necessary for all compliant tools to provide a mechanism of specifying a library search
+    order on the command line that overrides the default order from the library map file."'
+  asserted_by: []
+  hlc_reports: Not tried; the HLC option for it is not known (section 7)
+  status: Not tested
+findings:
+- id: BUG-1
+  title: Two modules of one name in one library are an error, not a warning
+  clause: 33.3.1.1
+  repro: 'r08: module m; in r08_dup_module_same_lib.sv (line 1) and in r08b.sv (line 1), both mapped by library
+    lib1 r08_dup_module_same_lib.sv, r08b.sv;'
+  expected: "\"If multiple cells with the same name map to the same library, then the last cell encountered shall\
+    \ be written to the library.\" \u2022 \"In the case where multiple modules with the same name are mapped to\
+    \ the same library in a single invocation of the compiler, then a warning shall be issued.\""
+  actual: "[ERR:CP3081] $Source00/r08b.sv:1:1: \"m\" is defined more than once, \u2022 the model keeps both\
+    \ Modules m in lib1, and HLC notes [NTE:EL4020] $Source00/r08b.sv:1:1: Top-level module \"m\"., so the last\
+    \ m is left uninstantiated"
+  component: Compiler (library mapping)
+  covered_by: No. New test needed
+- id: BUG-2
+  title: A design statement that names a config gets only a bind warning
+  clause: 33.4.1.1
+  repro: 'r07: design lib1.cfg2; (line 7), where cfg2 is the config of lines 3-5'
+  expected: '"The cell or cells identified cannot be configurations themselves." Interpretation: "cannot" is read
+    as a rule that needs an error'
+  actual: '[WRN:DV4830] 7:15: Cannot resolve "cfg2". and nothing else'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-3
+  title: Two default liblist clauses in one config are accepted
+  clause: 33.4.1.2
+  repro: 'r04: default liblist lib1; at lines 5 and 6'
+  expected: '"For other expansion clauses, there cannot be more than one default clause that specifies the expansion
+    clause."'
+  actual: No message; the ConfigDecl holds two ConfigRules (5:3-5:24 and 6:3-6:24)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-4
+  title: A positional parameter override in a config is accepted
+  clause: 33.4.3
+  repro: 'r06: instance top.u1 use # (4); (line 6). Control: the named override instance top.u2 use #(.W(4)); (line
+    5)'
+  expected: '"Configurations may not use positional parameter notation to override parameters."'
+  actual: 'No message for the rule; only [ERR:DV4811] 1:1: Design model has 2 orphan object(s). and [ERR:DV4812] Design model has 7 weakly referenced object(s)., the kind of messages the legal override of r11 also gives (BUG-6)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-5
+  title: A config localparam set to a non-literal expression is accepted
+  clause: 33.4.3
+  repro: 'r05: localparam Q = P + 1; (line 5). Control: localparam P = 4; (line 4)'
+  expected: '"A localparam declared in a configuration shall be assigned a value and shall only be set to a literal
+    value."'
+  actual: 'No message for the rule; only [ERR:DV4811] 1:1: Design model has 1 orphan object(s). and [ERR:DV4812] Design model has 3 weakly referenced object(s)., the kind of messages the legal override of r11 also gives (BUG-6)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-6
+  title: A legal named parameter override in a config is lost from the model, and HLC reports orphan nodes
+  clause: 33.4.3
+  repro: 'r11: instance top.u1 use # (.W(4)); (line 5), the only rule'
+  expected: '"Configurations can be used to override parameters declared within a design, or to apply or override
+    parameter values for specific instantiations of a design."'
+  actual: "[ERR:DV4811] 1:1: Design model has 1 orphan object(s). \u2022 [ERR:DV4812] Design model has 4 weakly referenced object(s). \u2022 the use Clause\
+    \ (5:19-5:31) holds only vpiClauseType: use (5), with no parameter assignment for .W(4)"
+  component: Definition model
+  covered_by: No. New test needed
+- id: TEST-1
+  program_case: illegal_config
+  program:
+  - illegal_config
+  defect: Its header says "cell m liblist lib2 and instance top.u2 are legal", but no case checks that lines 23
+    and 25 get no error, so a regression that rejects every cell or instance clause would still pass
+  fix: Add a case that expects no IllegalCellName or IllegalConfig event at lines 23 and 25
+- id: OBS-1
+  program: file_in_two_libraries, illegal_config
+  observation: The clause numbers come from the fixture folder names only; illegal_config's folder 33.4.1--illegal-config
+    / names 33.4.1, although its cases test 33.4.1.3 and 33.4.1.4. This report counts it under 33.4.1.4 through
+    clause_map.json
+- id: OBS-2
+  program: illegal_config
+  observation: Its header quotes 33.4.1.4 as "It shall be an error if a library name is included in a cell selection
+    clause", where the standard reads "It is an error if a library name is included in a cell selection clause and
+    the corresponding expansion clause is a library list expansion clause."; the meaning is the same
+- id: OBS-3
+  program: Repros r01, r02, r03
+  observation: 'HLC rejects a second design statement, a design statement after a rule and a default use clause
+    with generic [SNT:PA1510] syntax errors that do not name the rule broken, each followed by a second syntax error
+    on the next line, for example [SNT:PA1510] 6:2: Syntax error: mismatched input ''default'' expecting <EOF>,
+    (r01)'

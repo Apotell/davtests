@@ -1,0 +1,1386 @@
+# Chapter 19 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 19
+title: Functional coverage
+lrm_pages: 575-618
+suite_commit: '7af5ded75f'
+reported: '2026-12-18'
+reported_hlc: '1.84'
+subclauses:
+- clause: '19.1'
+  title: General
+  status: Not applicable
+- clause: '19.2'
+  title: Overview
+  status: Not applicable
+- clause: '19.3'
+  title: 'Defining the coverage model: covergroup'
+  status: Partially supported
+  bugs:
+  - BUG-1
+  - BUG-2
+- clause: '19.4'
+  title: Using covergroups in classes
+  status: Partially supported
+  bugs:
+  - BUG-3
+  - BUG-4
+- clause: 19.4.1
+  title: Embedded covergroup inheritance
+  status: Not supported
+  bugs:
+  - BUG-5
+- clause: '19.5'
+  title: Defining coverage points
+  status: Partially supported
+  bugs:
+  - BUG-6
+  - BUG-10
+  - BUG-31
+- clause: 19.5.1
+  title: Specifying bins for values
+  status: Partially supported
+  bugs:
+  - BUG-11
+  - BUG-12
+- clause: 19.5.1.1
+  title: Coverpoint bin with covergroup expressions
+  status: Not supported
+  bugs:
+  - BUG-13
+  - BUG-14
+- clause: 19.5.1.2
+  title: Coverpoint bin set covergroup expressions
+  status: Partially supported
+  bugs:
+  - BUG-15
+- clause: 19.5.2
+  title: Specifying bins for transitions
+  status: Partially supported
+  bugs:
+  - BUG-16
+  - BUG-17
+- clause: 19.5.3
+  title: Automatic bin creation for coverage points of integral expressions
+  status: Not tested
+- clause: 19.5.4
+  title: Wildcard specification of coverage point bins
+  status: Partially supported
+  bugs:
+  - BUG-18
+- clause: 19.5.5
+  title: Excluding coverage point values or transitions
+  status: Partially supported
+  bugs:
+  - BUG-19
+- clause: 19.5.6
+  title: Specifying Illegal coverage point values or transitions
+  status: Partially supported
+  bugs:
+  - BUG-19
+- clause: 19.5.7
+  title: Value resolution
+  status: Not tested
+- clause: '19.6'
+  title: Defining cross coverage
+  status: Partially supported
+  bugs:
+  - BUG-20
+  - BUG-24
+  - BUG-28
+- clause: 19.6.1
+  title: Defining cross coverage bins
+  status: Partially supported
+  bugs:
+  - BUG-21
+- clause: 19.6.1.1
+  title: Example of user-defined cross coverage and select expressions
+  status: Not applicable
+- clause: 19.6.1.2
+  title: Cross bin with covergroup expressions
+  status: Not supported
+  bugs:
+  - BUG-22
+  - BUG-23
+- clause: 19.6.1.3
+  title: Cross bin automatically defined types
+  status: Not supported
+  bugs:
+  - BUG-24
+- clause: 19.6.1.4
+  title: Cross bin set expression
+  status: Partially supported
+  bugs:
+  - BUG-24
+- clause: 19.6.2
+  title: Excluding cross products
+  status: Partially supported
+  bugs:
+  - BUG-21
+- clause: 19.6.3
+  title: Specifying illegal cross products
+  status: Partially supported
+  bugs:
+  - BUG-21
+- clause: '19.7'
+  title: Specifying coverage options
+  status: Partially supported
+  bugs:
+  - BUG-25
+  - BUG-26
+- clause: 19.7.1
+  title: Covergroup type options
+  status: Partially supported
+  bugs:
+  - BUG-26
+  - BUG-27
+- clause: '19.8'
+  title: Predefined coverage methods
+  status: Partially supported
+  bugs:
+  - BUG-28
+  - BUG-29
+- clause: 19.8.1
+  title: Overriding the built-in sample method
+  status: Partially supported
+  bugs:
+  - BUG-30
+- clause: '19.9'
+  title: Predefined coverage system tasks and system functions
+  status: Not tested
+- clause: '19.10'
+  title: Organization of option and type_option members
+  status: Not supported
+  bugs:
+  - BUG-26
+- clause: '19.11'
+  title: Coverage computation
+  status: Not tested
+- clause: 19.11.1
+  title: Coverpoint coverage computation
+  status: Not tested
+- clause: 19.11.2
+  title: Cross coverage computation
+  status: Not tested
+- clause: 19.11.3
+  title: Type coverage computation
+  status: Not tested
+requirements:
+- clause: '19.1'
+  requirement: 'General: the list of what clause 19 describes'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '19.2'
+  requirement: 'Overview: why functional coverage is used and how it differs from code coverage, for example "Broadly
+    speaking, there are two types of coverage metrics: those that can be automatically extracted from the design
+    code, such as code coverage, and those that are user-specified"'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '19.3'
+  requirement: '"A covergroup can be defined in a package, module, program, interface, checker, or class (see Syntax
+    19-1)."'
+  asserted_by: []
+  asserted_note: No dedicated program; covergroup_output_argument and duplicate_covergroup declare their covergroups
+    in a module
+  hlc_reports: 'r01 declares a covergroup in each of the six places and creates an instance of each. The only message
+    is [WRN:CP3242] 13:9: Program "prg" is used, programs are discouraged in favor of UVM. class,'
+  status: Not tested
+- clause: '19.3'
+  requirement: '"The extends variation of covergroup declaration is allowed only for a covergroup defined within
+    a class (see 19.4.1)."'
+  asserted_by: []
+  hlc_reports: 'r02 line 36, covergroup extends cg; in a module: [SNT:PA1511] 36:13: "extends" is a reserved keyword
+    and cannot be used as a name. and [ERR:CP3092] 36:3: Covergroup "cg" is defined more than once, 33:3: previous definition. The legal covergroup extends
+    g1; in a derived class (line 12) gets the same [SNT:PA1511] 12:13: "extends" is a reserved keyword and cannot be used as a name. (BUG-5), so the
+    rule is not checked'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: '19.3'
+  requirement: '"When the covergroup specifies a list of formal arguments, its instances shall provide to the new
+    operator all the actual arguments that are not defaulted."'
+  asserted_by: []
+  hlc_reports: 'r03 line 17, cg1 c2 = new(); where lo has no default: [ERR:CP3380] 17:12: Missing value for argument "lo", which has no default. No message for cg1 c1 = new(1); (line 16), where hi has a default'
+  status: Not tested
+- clause: '19.3'
+  requirement: '"An output or inout shall be illegal as a formal argument."'
+  asserted_by:
+  - covergroup_output_argument
+  asserted_note: covergroup_output_argument (ReportsOutputCovergroupArgument)
+  hlc_reports: '[ERR:CP3411] 20:28: The qualifier or direction of "x" is not allowed. cg(output int x);'
+  status: Supported
+- clause: '19.3'
+  requirement: '"Since a covergroup cannot modify any argument to the new operator, a ref argument will be treated
+    the same as a read-only const ref argument."'
+  asserted_by: []
+  hlc_reports: 'r03 line 10, covergroup cg3(ref int y);: no message; the dump keeps y as vpiDirection: ref (6) (dump
+    lines 126-129). Treating it as read-only is not observable at compile time'
+  status: Not tested
+- clause: '19.3'
+  requirement: '"The formal arguments of a covergroup cannot be accessed using a hierarchical name (the formals
+    cannot be accessed outside the covergroup declaration)."'
+  asserted_by: []
+  hlc_reports: 'r03 line 21, initial r = c1.lo;: no message, and the dump binds c1.lo to the covergroup''s IODecl
+    lo (dump lines 349-364) (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: '19.3'
+  requirement: '"This coverage_event may be a clocking event, a block event expression, or a sample() method with
+    customized arguments (see 19.8.1)."'
+  asserted_by: []
+  hlc_reports: 'r04: the clocking event @(posedge clk) (line 14) and with function sample(int s) (line 18) draw
+    no message. The block events @@(begin t) (line 8) and @@(end f or begin t) (line 11) are syntax errors: [SNT:PA1510]
+    8:27: Syntax error: no viable alternative at input ''t)'', and [SNT:PA1510] 11:26: Syntax error: no viable alternative
+    at input ''f or'', (BUG-1)'
+  status: Partially supported
+  findings:
+  - BUG-1
+- clause: '19.3'
+  requirement: '"A clocking event may refer to arguments of the covergroup."'
+  asserted_by: []
+  hlc_reports: 'r03 line 13, covergroup cg4(ref logic ck) @(posedge ck);: no message; the dump binds ck in the event
+    to the IODecl ck (dump lines 162-166)'
+  status: Not tested
+- clause: '19.3'
+  requirement: '"The strobe option can be used to specify that coverage points are sampled in the Postponed region,
+    thereby filtering multiple clocking events so that only one sample per time slot is taken." and "It shall have
+    no effect on sampling due to a block event expression or procedural calls to the sample() method."'
+  asserted_by: []
+  hlc_reports: r04 line 15 and r22 line 5 accept type_option.strobe = 1; with no message. Sampling is run-time behaviour
+  status: Not tested
+- clause: '19.3'
+  requirement: '"Block event expressions that specify the begin keyword followed by a hierarchical identifier denoting
+    a named block, task, function, or class method shall be triggered immediately before the corresponding block,
+    task, function, or method begins executing its first statement." The end form triggers after the last statement
+    and "shall not be triggered if the block, task, function, or method is disabled."'
+  asserted_by: []
+  hlc_reports: 'r04 lines 8 and 11: every block event expression is a syntax error, for example [SNT:PA1510] 8:27:
+    Syntax error: no viable alternative at input ''t)'', (BUG-1), so HLC builds no model for them'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: '19.3'
+  requirement: '"A covergroup can contain one or more coverage points. A coverage point can cover a variable or
+    an expression."'
+  asserted_by: []
+  hlc_reports: 'r07 line 9, bit [7:0] d : coverpoint y[31:24];, and every repro''s coverpoints of variables draw
+    no message; the dump has a CoverPoint for each (for example r01 dump lines 57-63)'
+  status: Not tested
+- clause: '3.13'
+  requirement: '"Within a name space, it shall be illegal to redeclare a name already declared by a prior declaration."
+    (applied to two covergroups named cg in one module)'
+  asserted_by:
+  - duplicate_covergroup
+  asserted_note: duplicate_covergroup (ReportsMultiplyDefinedCovergroup)
+  hlc_reports: '[ERR:CP3092] 23:3: Covergroup "cg" is defined more than once, 20:3: previous definition.'
+  status: Supported
+  outside_clause: true
+- clause: '19.4'
+  requirement: '"An embedded covergroup can define a coverage model for protected and local class properties without
+    any changes to the class data encapsulation."'
+  asserted_by: []
+  hlc_reports: 'r05 lines 21-22, coverpoint secret; (a local property) and coverpoint prot; (a protected one) in
+    class B: no message'
+  status: Not tested
+- clause: '19.4'
+  requirement: '"An embedded covergroup declaration declares an anonymous covergroup type and an instance variable
+    of the anonymous type. The covergroup_identifier defines the name of the instance variable." and "An embedded
+    coverage group may be instantiated in the new() method of the covergroup''s parent class by assigning the result
+    of the new() operator to the covergroup variable."'
+  asserted_by: []
+  hlc_reports: 'r01 line 32, cg_k = new; in the constructor: [WRN:DV4830] 32:5: Cannot resolve "cg_k". The class
+    holds one variable, a (dump lines 65-66), and the RefObj cg_k has no vpiActual (lines 130-133). r05 shows the
+    same for the second covergroup cg2 (line 11) and for cov1 = new(p1); (line 44), and r10 for each of its four
+    classes (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: '19.4'
+  requirement: '"A class can have more than one covergroup."'
+  asserted_by: []
+  hlc_reports: 'r05 lines 3-8 declare cg and cg2 in class C: the dump has both CoverGroups, but cg = new; and cg2
+    = new; (lines 10-11) get [WRN:DV4830] 10:5: Cannot resolve "cg". and [WRN:DV4830] 11:5: Cannot resolve "cg2".
+    (BUG-3)'
+  status: Partially supported
+  findings:
+  - BUG-3
+- clause: '19.4'
+  requirement: '"The covergroup variable shall not be assigned outside the new() method of the parent class."'
+  asserted_by: []
+  hlc_reports: 'r05 line 14 (cg = new; in the method reset) and line 50 (c.cg = null; in a module): only [WRN:DV4830]
+    14:5: Cannot resolve "cg". and [WRN:DV4830] 50:13: Cannot resolve "cg"., the warning that the legal line 10
+    also gets (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: '19.4'
+  requirement: '"A derived covergroup (see 19.4.1) in a derived class may inherit a coverage model for local class
+    properties from the base covergroup, but it shall not define a new coverage model for class properties that
+    are local to the base class."'
+  asserted_by: []
+  hlc_reports: 'r05 line 29, covergroup extends g;: [SNT:PA1511] 29:13: "extends" is a reserved keyword and cannot be used as a name. (BUG-5), so the
+    coverpoint of the local property secret on line 30 is never checked'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 19.4.1
+  requirement: '"It shall be an error to use the extends declaration if the covergroup_identifier has not previously
+    been defined in a base class of the enclosing class."'
+  asserted_by: []
+  hlc_reports: 'r02 lines 21 and 27: [SNT:PA1511] 21:13: "extends" is a reserved keyword and cannot be used as a name. and [SNT:PA1511] 27:13: "extends" is a reserved keyword and cannot be used as a name., the same message as for the legal line 12 (BUG-5), so the rule is not checked'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 19.4.1
+  requirement: '"A derived covergroup in one class may act as the base covergroup for covergroup inheritance in
+    another class. A derived covergroup may refer to any of the components in its base covergroup (see 19.3)." and
+    "If the base covergroup has a coverage event specified, the derived covergroup shall use that coverage event."'
+  asserted_by: []
+  hlc_reports: 'r02 line 12, covergroup extends g1; in class derived, whose base declares g1: [SNT:PA1511] 12:13:
+    "extends" is a reserved keyword and cannot be used as a name. (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: '19.5'
+  requirement: '"A data type for the coverpoint may be specified explicitly or implicitly in data_type_or_implicit."
+    and "The data type shall be an integral or real type."'
+  asserted_by: []
+  hlc_reports: 'r06: no message for string cp5 : coverpoint s; (line 10) or cp6 : coverpoint s; (line 11), whose
+    inferred type is string (BUG-6). The integral and real coverpoints of lines 6-9 are accepted'
+  status: Not supported
+- clause: '19.5'
+  requirement: '"If a data type is specified, then a cover_point_identifier shall also be specified."'
+  asserted_by: []
+  hlc_reports: 'r08 line 8, bit [3:0] coverpoint v;: [SNT:PA1511] 8:14: "coverpoint" is a reserved keyword and cannot be used as a name. and [SNT:PA1510]
+    8:26: Syntax error: mismatched input '';'' expecting '':'','
+  status: Not tested
+- clause: '19.5'
+  requirement: '"If a data type is specified, then the coverpoint expression shall be assignment compatible with
+    the data type."'
+  asserted_by: []
+  hlc_reports: 'r06 line 14, int cp9 : coverpoint s; with string s: no message (BUG-6)'
+  status: Not supported
+- clause: '19.5'
+  requirement: '"Values for the coverpoint shall be of the specified data type and shall be determined as though
+    the coverpoint expression were assigned to a variable of the specified data type." and "If no data type is specified,
+    then the inferred data type for the coverpoint shall be the self-determined type of the coverpoint expression."'
+  asserted_by: []
+  hlc_reports: 'Run-time values; r06 line 7 (bit [3:0] cp2 : coverpoint a; with an 8-bit a) draws no message'
+  status: Not tested
+- clause: '19.5'
+  requirement: 'A coverpoint label names a scope: the LRM example marks x: coverpoint y; after coverpoint x; with
+    "// INVALID: coverpoint label "x" already exists" and b: cross y, x; after b: coverpoint y; with "// INVALID:
+    coverpoint label "b" already exists"'
+  asserted_by: []
+  hlc_reports: 'r07 lines 5 and 16, the LRM example: no message (BUG-7)'
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: '19.5'
+  requirement: '"An identifier can only refer to a coverpoint in the following contexts:" the LRM example marks
+    e.option.weight = 2; inside the covergroup as "INVALID use of "e", also syntax error"'
+  asserted_by: []
+  hlc_reports: 'r08 line 5: [SNT:PA1510] 5:5: Syntax error: no viable alternative at input ''e.'','
+  status: Not tested
+- clause: '19.5'
+  requirement: '"The expression shall be evaluated in a procedural context, and therefore it shall be legal for
+    the expression to make access through a virtual interface (see 25.9)."'
+  asserted_by: []
+  hlc_reports: 'r30 line 30, cpi : coverpoint vi.s; with virtual ifc vi;: no message'
+  status: Not tested
+- clause: '19.5'
+  requirement: '"Only constant expressions (see 11.2.1), global and instance constants (for an embedded covergroup,
+    see 19.4 and 8.19), or non-ref arguments to the covergroup are allowed to be used as variables in a covergroup_expression."'
+  asserted_by: []
+  hlc_reports: 'r09: no message for bins b5 = {[0:g]}; (line 23, a module variable) or bins b6 = {[0:rv]}; (line
+    24, a ref formal of the covergroup) (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: '19.5'
+  requirement: '"Global and instance constants referenced from a covergroup_expression shall be members of the enclosing
+    class."'
+  asserted_by: []
+  hlc_reports: 'r10 line 42, bins b = {[0:G::glim]}; in class N, where glim is a static const of class G: no message
+    (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: '19.5'
+  requirement: '"The initializers for such instance constants shall appear before the referring covergroup constructor
+    call in the class constructor. These initializers shall not appear with the covergroup constructor call in the
+    body of any looping statement (see 12.7) or fork-join_none, either before or after."'
+  asserted_by: []
+  hlc_reports: 'r10: [ERR:CP3343] 34:7: Constant "lim" cannot be assigned. for the assignment in a for loop with
+    the call (class M); no message for class L, which assigns lim after cg = new; (line 23) (BUG-31); the legal
+    class K (line 11) gets no message'
+  status: Partially supported
+  findings: [BUG-31]
+- clause: '19.5'
+  requirement: '"Functions shall not contain output, inout, or ref arguments (const ref is allowed)."'
+  asserted_by: []
+  hlc_reports: 'r09: [ERR:CP3320] 21:21: This expression is not allowed here (see "f_ref"). and [ERR:CP3320] 22:21: This
+    expression is not allowed here (see "f_out"). are right, but the allowed const ref function also gets [ERR:CP3320] 20:21:
+    This expression is not allowed here (see "f_cref"). (BUG-8)'
+  status: Partially supported
+  findings:
+  - BUG-8
+- clause: '19.5'
+  requirement: '"Functions shall be automatic (or preserve no state information) and have no side effects." "Functions
+    shall not reference non-constant variables outside the local scope of the function." "System function calls
+    are restricted to constant system function calls (see 11.2.1)."'
+  asserted_by: []
+  hlc_reports: 'r30: no message for the static function with a counter (line 25), the function that reads the module
+    variable g (line 26) or $urandom (line 27) (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: '19.5'
+  requirement: '"A coverage point can sample the values that correspond to a particular scheduling region (see Clause
+    4) by specifying a clocking block signal."'
+  asserted_by: []
+  hlc_reports: 'r30 line 31, cpc : coverpoint cb.v;: no message. Which values are sampled is run-time behaviour'
+  status: Not tested
+- clause: '19.5'
+  requirement: '"The expression within the iff construct specifies an optional condition that disables coverage
+    for that coverpoint."'
+  asserted_by: []
+  hlc_reports: 'r24 line 10, coverpoint y iff (s);: no message; the dump binds s to the sample formal s (dump lines
+    220-224). Disabling is run-time behaviour'
+  status: Not tested
+- clause: '19.5'
+  requirement: '"Bins shall not be automatically created for coverpoints of real expressions; therefore, coverpoints
+    of real expressions shall specify at least one explicit bins construct."'
+  asserted_by: []
+  hlc_reports: 'r06: [ERR:CP3470] 12:10: Invalid bins: "cp7". for real cp7 : coverpoint r; and [ERR:CP3470]
+    13:5: Invalid bins: "cp8". for cp8 : coverpoint r;. No message for the real coverpoints with bins
+    (lines 8-9)'
+  status: Not tested
+- clause: '19.5'
+  requirement: '"The coverage calculation for a coverage point shall not take into account the coverage captured
+    by default bins."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; r11 line 11 (bins others[] = default;) draws no message
+  status: Not tested
+- clause: '19.5'
+  requirement: '"A default bin cannot be explicitly ignored (see 19.5.5)."'
+  asserted_by: []
+  hlc_reports: 'r15 line 11, ignore_bins i4 = default;: no message (BUG-10)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: '19.5'
+  requirement: '"The default sequence form can be used to catch all transitions (or sequences) that do not lie within
+    any of the defined transition bins (see 19.5.2)."'
+  asserted_by: []
+  hlc_reports: 'r28 line 14, bins sq = default sequence;: on its own (variant v3) it draws no message'
+  status: Not tested
+- clause: 19.5.1
+  requirement: '"To create a separate bin for each value (an open array of bins), empty square brackets, [], shall
+    follow the bin name." "It shall be legal to use the $ primary in a covergroup_value_range" and "Duplicate values
+    are retained; thus the same value can be assigned to multiple bins."'
+  asserted_by: []
+  hlc_reports: 'r11 lines 6-11, the LRM example with a fixed array e[4] added: no message'
+  status: Not tested
+- clause: 19.5.1
+  requirement: '"A coverpoint bin may partition a range of real values into intervals" and the naming rule "For
+    real open bin arrays declared as "binname[]", the bin names of intervals shall use "[" and "]" to denote inclusivity
+    and ")" to denote exclusivity of the end points"'
+  asserted_by: []
+  hlc_reports: 'r11 lines 14-18 (a single real bin, an open array, a range with $, a fixed array of 3 and a default
+    bin): no message. Bin partitions and names are built at run time'
+  status: Not tested
+- clause: 19.5.1
+  requirement: '"A default bin for real expressions shall not have an array of bins (i.e., the [] or [N] notation
+    is not allowed)."'
+  asserted_by: []
+  hlc_reports: 'r11 line 22, bins d2[] = default; on a real coverpoint: no message (BUG-11)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: 19.5.1
+  requirement: '"The +/- and +%- tokens (see 11.4.13) may be specified to designate a tolerance around explicit
+    single real values to designate an implicit range."'
+  asserted_by: []
+  hlc_reports: 'r27 lines 6, 7 and 10, [8.5+/-0.1], [9.0+%-5.0] and [100+/-5]: [SNT:PA1510] 6:41: Syntax error:
+    extraneous'
+  status: Not supported
+- clause: 19.5.1.1
+  requirement: '"In the expression, the name item shall be used to represent the candidate value."'
+  asserted_by: []
+  hlc_reports: 'r12: [WRN:DV4830] 9:37: Cannot resolve "item". mod3[] = {[0:255]} with (item % 3 == 0); 10:31: Failed
+    to bind "item". f with (item % 2 == 0);'
+  status: Not supported
+- clause: 19.5.1.1
+  requirement: '"The name of the coverpoint itself may be used in place of the covergroup_range_list to denote all
+    values of the coverpoint. Only the name of the coverpoint containing the bin being defined shall be allowed;
+    no other coverpoint names shall be permitted."'
+  asserted_by: []
+  hlc_reports: 'r12 line 11, bins bad[] = cpb with (item > 1); in coverpoint cpa: only [WRN:DV4830] 11:30: Cannot resolve "item"., the warning that the legal line 10 also gets (BUG-14)'
+  status: Not supported
+  findings:
+  - BUG-14
+- clause: 19.5.1.1
+  requirement: '"with expressions are not allowed for bins of a real type."'
+  asserted_by: []
+  hlc_reports: 'r12 line 18, bins rb = {[0.0:10.0]} with (item > 1.0); on a real coverpoint: only [WRN:DV4830] 18:36:
+    Cannot resolve "item". (BUG-14)'
+  status: Not supported
+  findings:
+  - BUG-14
+- clause: 19.5.1.1
+  requirement: '"If the distribution of values is desired before with_covergroup_expression application, the distribute_first
+    covergroup option (see 19.7.1) can be used to achieve this ordering." and "The result of applying a with_covergroup_expression
+    shall preserve multiple, equivalent bin items as well as bin order."'
+  asserted_by: []
+  hlc_reports: Bin construction is run-time behaviour
+  status: Not tested
+- clause: 19.5.1.2
+  requirement: '"Any array whose element type is assignment compatible with the coverpoint type is permitted, with
+    the exception that associative arrays are not permitted."'
+  asserted_by: []
+  hlc_reports: 'r12: no message for a queue formal (bins s1[] = sq;, line 12) or a fixed-size array formal (bins
+    s2 = sf;, line 13), and none for the associative array formal (bins s3 = sa;, line 14) (BUG-15)'
+  status: Not supported
+  findings:
+  - BUG-15
+- clause: 19.5.2
+  requirement: 'Transition bins use "a subset of the sequence syntax described in 16.9": trans_list ::= ( trans_set
+    ) { , ( trans_set ) }, trans_set ::= trans_range_list { => trans_range_list }, with the [*, [-> and [= repetitions'
+  asserted_by: []
+  hlc_reports: 'r28 (only legal transition bins): [ERR:DV4811] 1:1: Design model has 4 orphan object(s). and [ERR:DV4812] Design model has
+    7 weakly referenced object(s). Run alone (folder variants/), every repetition, a list of transition sets and any [] transition
+    bin each leave one orphan node. For (1 => 2 => 3) the dump has an Operation with no vpiOpType around three list
+    operations (r28 dump lines 67-111), so => is not recorded (BUG-16)'
+  status: Not supported
+  findings:
+  - BUG-16
+- clause: 19.5.2
+  requirement: '"Transition bins of real values are not allowed."'
+  asserted_by: []
+  hlc_reports: 'r13 line 18, bins rt = (1.0 => 2.0); on a real coverpoint: no message (BUG-17)'
+  status: Not supported
+  findings:
+  - BUG-17
+- clause: 19.5.2
+  requirement: '"Transitions that specify sequences of unbounded or undetermined varying length cannot be used with
+    the multiple bins construct (the [] notation)." and "An attempt to specify multiple bins with such sequences
+    shall result in an error."'
+  asserted_by: []
+  hlc_reports: 'r13 lines 12-13, bins e1[] = (3 [=2]); and bins e2[] = (3 [-> 2]);: no message (BUG-17). Line 13
+    uses a goto repetition, which this report counts as a sequence of varying length (interpretation)'
+  status: Not supported
+  findings:
+  - BUG-17
+- clause: 19.5.2
+  requirement: '"A default sequence specification shall not accept multiple transition bins (i.e., the [] notation
+    is not allowed)."'
+  asserted_by: []
+  hlc_reports: 'r08 line 12, bins s[] = default sequence;: [SNT:PA1510] 12:25: Syntax error: extraneous input ''sequence''
+    expecting '';'','
+  status: Not tested
+- clause: 19.5.2
+  requirement: '"Transition bin specifications of length 0 shall be illegal."'
+  asserted_by: []
+  hlc_reports: 'r13 line 14, bins e3 = (3 [*0]);: no message (BUG-17)'
+  status: Not supported
+  findings:
+  - BUG-17
+- clause: 19.5.2
+  requirement: Repetition semantics, for example "The transition following the goto repetition shall immediately
+    follow the last occurrence of the repetition."
+  asserted_by: []
+  hlc_reports: Bin counting is run-time behaviour
+  status: Not tested
+- clause: 19.5.3
+  requirement: '"If a coverage point of an integral expression does not define any bins except ignored or illegal
+    bins (see 19.5.5 and 19.5.6), SystemVerilog automatically creates state bins." "Automatically created bins only
+    consider 2-state values; sampled values containing x or z are excluded."'
+  asserted_by: []
+  hlc_reports: Automatic bins are created at run time; the coverpoints without bins in every repro draw no message
+  status: Not tested
+- clause: 19.5.3
+  requirement: '"Bins shall not be automatically created for a coverpoint of real expressions."'
+  asserted_by: []
+  hlc_reports: 'r06: [ERR:CP3470] 12:10: Invalid bins: "cp7". and [ERR:CP3470] 13:5: Invalid bins: "cp8". for real coverpoints without bins'
+  status: Not tested
+- clause: 19.5.4
+  requirement: '"By default, an integral value or transition bin definition can specify 4-state values." and the
+    wildcard forms, for which "A wildcard bin definition only considers 2-state values"'
+  asserted_by: []
+  hlc_reports: 'r14 lines 6-8: no error. bins xz = { 4''b10xz }; (line 8) gets [WRN:CP3471] 8:19: Values of bin "xz" can
+    never occur in its coverpoint., the 19.5.7 warning, because the coverpoint is a 2-state bit [3:0]'
+  status: Not tested
+- clause: 19.5.4
+  requirement: '"Wildcard specification of coverpoint bins of real types is not allowed."'
+  asserted_by: []
+  hlc_reports: 'r14 line 12, wildcard bins w = { [2.0:3.0] }; on a real coverpoint: no message (BUG-18)'
+  status: Not supported
+  findings:
+  - BUG-18
+- clause: 19.5.5
+  requirement: '"A set of values or transitions associated with a coverage point can be explicitly excluded from
+    coverage by specifying them as ignore_bins." and "The removal of ignored values shall occur after the distribution
+    of values to the specified bins."'
+  asserted_by: []
+  hlc_reports: 'r15 lines 5-6: no message. Removal is run-time behaviour'
+  status: Not tested
+- clause: 19.5.5
+  requirement: '"Ignored transition bins cannot specify a sequence of unbounded or undetermined varying length."'
+  asserted_by: []
+  hlc_reports: 'r15 line 9, ignore_bins i3 = (3 [=2]);: no message besides the model-consistency errors that legal
+    transitions also draw (BUG-19)'
+  status: Not supported
+  findings:
+  - BUG-19
+- clause: 19.5.6
+  requirement: '"If an illegal value or transition occurs, a run-time error is issued." and "Illegal bins take precedence
+    over any other bins"'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; r15 lines 7-8 (illegal_bins l1 = {9, 10}; and illegal_bins l2 = (4 => 5);) draw
+    no message
+  status: Not tested
+- clause: 19.5.6
+  requirement: '"Illegal transition bins cannot specify a sequence of unbounded or undetermined varying length."'
+  asserted_by: []
+  hlc_reports: 'r15 line 10, illegal_bins l3 = (3 [-> 2]);: no message besides the model-consistency errors that
+    legal transitions also draw (BUG-19). The goto repetition is counted as a sequence of varying length (interpretation)'
+  status: Not supported
+  findings:
+  - BUG-19
+- clause: 19.5.7
+  requirement: '"An implementation shall issue a warning under the following conditions: 1) If the effective type
+    of e is unsigned and b is signed with a negative value. 2) If assigning b to a variable of the effective type
+    of e would yield a value that is not equal to b under normal comparison rules for ==. 3) If b yields a value
+    with any x or z bits."'
+  asserted_by: []
+  hlc_reports: 'r16, the LRM example: CP3471 for each element the LRM names, such as [WRN:CP3471] 6:32: Values of bin "b1"
+    can never occur in its coverpoint. (the 10 of [6:10]) and [WRN:CP3471] 7:18: Values of bin "b2" can never occur in its coverpoint. (the -1), and nothing for bins b5 = { 1, 2, 3 }; (line 12). r14 line 8 shows
+    the x/z case (OBS-2)'
+  status: Not tested
+  findings:
+  - OBS-2
+- clause: 19.5.7
+  requirement: '"If a warning is issued for a bins element, the following rules shall apply:" the element is dropped,
+    or a range is cut to the values the coverpoint type can hold'
+  asserted_by: []
+  hlc_reports: The value sets of bins are built at run time
+  status: Not tested
+- clause: '19.6'
+  requirement: '"Expressions cannot be used directly in a cross; a coverage point shall be explicitly defined first."'
+  asserted_by: []
+  hlc_reports: 'r08 line 17, cross cpv, v + w;: [SNT:PA1510] 17:17: Syntax error: mismatched input ''+'' expecting
+    {'';'', ''{'', ''iff''},'
+  status: Not tested
+- clause: '19.6'
+  requirement: '"A cross shall not directly include a real variable but may include coverpoints of real expressions."'
+  asserted_by: []
+  hlc_reports: 'r17 line 11, x4 : cross cpa, r; with real r: no message (BUG-20). The legal x3 : cross cpa, rp;
+    (line 10) draws none either'
+  status: Not supported
+  findings:
+  - BUG-20
+- clause: '19.6'
+  requirement: '"Cross coverage is allowed only between coverage points defined within the same coverage group."
+    and "Attempts to cross items from different coverage groups shall result in a compiler error."'
+  asserted_by: []
+  hlc_reports: 'r17 line 15, x5 : cross cpc, cpa; in cg2, where cpa is a coverpoint of cg1: only the warning [WRN:DV4830]
+    15:21: Cannot resolve "cpa"., not an error (BUG-20)'
+  status: Partially supported
+  findings:
+  - BUG-20
+- clause: '19.6'
+  requirement: '"An identifier can only refer to a cross in the following contexts: -- In a hierarchical name where
+    the prefix specifies the name of a covergroup variable."'
+  asserted_by: []
+  hlc_reports: 'r17 line 20, cov = c1.x1.get_coverage();: [WRN:DV4830] 20:20: Cannot resolve "x1"., [WRN:DV4830]
+    20:23: Cannot resolve "get_coverage". and [ERR:DV4831] 20:23: Design model reference "id:153" is not bound, type:MethodFuncCall, name:get_coverage,
+    relation:vpiPathElem. (BUG-28)'
+  status: Not supported
+  findings:
+  - BUG-28
+- clause: '19.6'
+  requirement: '"Functions declared within the cross shall not be visible outside that scope."'
+  asserted_by: []
+  hlc_reports: 'r20 line 18, cg_inst.aXb.myFunc1(1): [WRN:DV4830] 18:25: Cannot resolve "aXb". and [WRN:DV4830]
+    18:29: Cannot resolve "myFunc1"., but the bins inside the cross cannot see the function either: [WRN:DV4830]
+    11:18: Cannot resolve "myFunc1". (BUG-24)'
+  status: Not supported
+  findings:
+  - BUG-24
+- clause: '19.6'
+  requirement: '"No cross coverage bins shall be created for coverpoint bins that are specified as default, ignored,
+    or illegal bins."'
+  asserted_by: []
+  hlc_reports: Cross bins are built at run time
+  status: Not tested
+- clause: 19.6.1
+  requirement: '"The binsof construct yields the bins of its expression, which can be either a coverage point (explicitly
+    defined or implicitly defined for a single variable) or a coverage point bin." Selected bins can be combined
+    with the logical operators'
+  asserted_by: []
+  hlc_reports: 'r18: binsof(cpa) (line 18) binds, but every coverpoint bin draws a warning, such as [WRN:DV4830]
+    19:28: Cannot resolve "a2". and [WRN:DV4830] 20:28: Cannot resolve "a1"., the same warning as for the bin a9
+    that does not exist ([WRN:DV4830] 23:29: Cannot resolve "a9"., line 23) (BUG-21)'
+  status: Partially supported
+  findings:
+  - BUG-21
+- clause: 19.6.1
+  requirement: '"User-defined cross bins and automatically generated bins may coexist in the same cross." "This
+    may be controlled using the cross_retain_auto_bins option."'
+  asserted_by: []
+  hlc_reports: r21 line 22 accepts option.cross_retain_auto_bins = 1; in a cross with no message; which bins exist
+    is run-time behaviour
+  status: Not tested
+- clause: 19.6.1.1
+  requirement: Example of user-defined cross coverage and select expressions, with the bins it creates
+  asserted_by: []
+  hlc_reports: r18 uses the example; its bin names are not bound (BUG-21, row 19.6.1)
+  status: Not applicable
+  findings:
+  - BUG-21
+- clause: 19.6.1.2
+  requirement: '"The with clause in a select_expression specifies that only those bin tuples in the subordinate
+    select_expression for which sufficiently many value tuples satisfy the given with_covergroup_expression ...
+    are selected." and "When used with a with clause, the cross bin can be completely described using a with_covergroup_expression."'
+  asserted_by: []
+  hlc_reports: 'r29 (only legal with clauses): [ERR:DV4811] 1:1: Design model has 3 orphan object(s). and [ERR:DV4812] Design model has
+    7 weakly referenced object(s). Run alone (folder variants/), binsof(cpa) with (cpa == cpb) and x1 with (cpa == cpb) matches
+    2 each leave one orphan node; binsof(cpa) without with leaves none (BUG-22)'
+  status: Not supported
+  findings:
+  - BUG-22
+- clause: 19.6.1.2
+  requirement: '"Only the cross_identifier of the enclosing cross may be used; other cross_identifiers shall be
+    disallowed."'
+  asserted_by: []
+  hlc_reports: 'r19 line 10, bins bad1 = x2 with (cpa == cpb); in cross x1: no message besides the model-consistency
+    errors that legal with clauses also draw (BUG-23)'
+  status: Not supported
+  findings:
+  - BUG-23
+- clause: 19.6.1.2
+  requirement: '"The integer_covergroup_expression shall evaluate to a positive integer or $, representing the minimum
+    number of satisfying value tuples required to select the candidate bin tuple."'
+  asserted_by: []
+  hlc_reports: 'r19 line 11, matches 0: no message besides the model-consistency errors (BUG-23); matches 2 and
+    matches $ are legal (lines 8-9)'
+  status: Not supported
+  findings:
+  - BUG-23
+- clause: 19.6.1.3
+  requirement: '"The types are named CrossValType and CrossQueueType. The scope of the type names is the cross itself
+    and the types are not accessible outside this scope." and "The cross types shall be considered as implicit typedefs
+    in the body of the cross"'
+  asserted_by: []
+  hlc_reports: 'r20 line 7, function CrossQueueType myFunc1(int f_lim); in the cross body: [ERR:CP3032] 7:16: Type "CrossQueueType" is not defined. (BUG-24). The use outside the cross (line 17) gets [ERR:CP3032] 17:3: Type "CrossValType" is not defined., as it should, but only because HLC defines the types nowhere'
+  status: Not supported
+  findings:
+  - BUG-24
+- clause: 19.6.1.4
+  requirement: '"for cross bins the type of the queue shall be the cross''s CrossQueueType, whose elements are of
+    type CrossValType (see 19.6.1.3)." "In general, literal arrays are not required; any expression may be used
+    as long as it evaluates to the cross''s CrossQueueType."'
+  asserted_by: []
+  hlc_reports: 'r20: the array literal bins two = ''{ ''{1,2}, ''{3,4} }; (line 12) draws no message; the function-built
+    bins of lines 11 and 13 get [WRN:DV4830] 11:18: Cannot resolve "myFunc1". and [WRN:DV4830] 13:20: Cannot resolve "myFunc1"., and push_back in the function body is not bound: [ERR:DV4831] 9:11: Design model reference "id:102" is not bound, type:MethodFuncCall,
+    name:push_back, relation:vpiStmt. (BUG-24)'
+  status: Partially supported
+  findings:
+  - BUG-24
+- clause: 19.6.2
+  requirement: '"A group of bins can be excluded from coverage by specifying a select expression using ignore_bins."'
+  asserted_by: []
+  hlc_reports: 'r18 line 21, ignore_bins ig = binsof(cpa.a3) && binsof(cpb.b1);: [WRN:DV4830] 21:35: Cannot resolve
+    "a3". and [WRN:DV4830] 21:53: Cannot resolve "b1". (BUG-21)'
+  status: Partially supported
+  findings:
+  - BUG-21
+- clause: 19.6.3
+  requirement: '"A group of bins can be marked as illegal by specifying a select expression using illegal_bins."
+    and "Illegal cross products take precedence over any other cross products"'
+  asserted_by: []
+  hlc_reports: 'r18 line 22, illegal_bins il = binsof(cpa.a4) && binsof(cpb.b3);: [WRN:DV4830] 22:36: Cannot resolve "a4". and [WRN:DV4830] 22:54: Cannot resolve "b3". (BUG-21). The run-time error and precedence are not
+    checked'
+  status: Partially supported
+  findings:
+  - BUG-21
+- clause: '19.7'
+  requirement: '"Specifying a value for the same option more than once within the same covergroup definition shall
+    be an error."'
+  asserted_by: []
+  hlc_reports: 'r21 line 7, a second option.goal = 95; after option.goal = 90;: no message (BUG-25)'
+  status: Not supported
+  findings:
+  - BUG-25
+- clause: '19.7'
+  requirement: '"The specified weight shall be a non-negative integral value." (Table 19-1, and Table 19-3 for type_option.weight)'
+  asserted_by: []
+  hlc_reports: 'r21 line 19, option.weight = -1;: no message (BUG-25)'
+  status: Not supported
+  findings:
+  - BUG-25
+- clause: '19.7'
+  requirement: '"Table 19-2 summarizes the syntactical level (covergroup, coverpoint, or cross) at which instance
+    options can be specified." name, per_instance and get_inst_coverage are covergroup-only, auto_bin_max and detect_overlap
+    are not allowed in a cross, cross_num_print_missing is not allowed in a coverpoint'
+  asserted_by: []
+  hlc_reports: 'r21: [ERR:CP3473] 10:7: Coverage option "per_instance" is not allowed here. and [ERR:CP3473] 12:7: Coverage option "name" is not allowed here. in a coverpoint, but no message for get_inst_coverage (line 16) or cross_num_print_missing (line
+    11) in a coverpoint, or for auto_bin_max (line 23) and detect_overlap (line 24) in a cross (BUG-25)'
+  status: Partially supported
+  findings:
+  - BUG-25
+- clause: '19.7'
+  requirement: '"The per_instance and get_inst_coverage options can only be set in the covergroup definition. The
+    auto_bin_max, detect_overlap, and cross_retain_auto_bins options can only be set in the covergroup or coverpoint
+    definition. Other instance-specific options can be assigned procedurally after a covergroup has been instantiated."'
+  asserted_by: []
+  hlc_reports: 'r26: the legal c.option.comment = "A comment"; (line 11) and c.cp.option.weight = 3; (line 12) are
+    syntax errors: [SNT:PA1510] 11:6: Syntax error: no viable alternative at input ''c.option.'', and [SNT:PA1510]
+    12:9: Syntax error: no viable alternative at input ''c.cp.option.'',. The illegal lines 18-19 get the same messages
+    (BUG-26)'
+  status: Not supported
+  findings:
+  - BUG-26
+- clause: '19.7'
+  requirement: Instance options such as goal, at_least and auto_bin_max set how coverage is computed (Table 19-1)
+  asserted_by: []
+  hlc_reports: Their effect is run-time behaviour; r21 lines 4-9 accept them
+  status: Not tested
+- clause: 19.7.1
+  requirement: '"Different instances of a covergroup cannot assign different values to type options. This is syntactically
+    disallowed because these options can only be initialized via constant expressions (see 11.2.1)."'
+  asserted_by: []
+  hlc_reports: 'r22 line 13, type_option.weight = w; with the covergroup formal w: no message (BUG-27)'
+  status: Not supported
+  findings:
+  - BUG-27
+- clause: 19.7.1
+  requirement: '"Table 19-4 summarizes the syntactical level (covergroup, coverpoint, or cross) in which type options
+    can be specified." strobe, merge_instances and distribute_first are covergroup-only; real_interval is not allowed
+    in a cross'
+  asserted_by: []
+  hlc_reports: 'r22: [ERR:CP3473] 17:7: Coverage option "real_interval" is not allowed here. in a cross, but no message for strobe
+    in a coverpoint (line 10) or merge_instances in a cross (line 16) (BUG-27)'
+  status: Partially supported
+  findings:
+  - BUG-27
+- clause: 19.7.1
+  requirement: '"The strobe and real_interval type options can only be set in the covergroup definition. Other type
+    options can be assigned procedurally at any time during simulation."'
+  asserted_by: []
+  hlc_reports: 'r26: the legal cg::type_option.comment = "All cg"; (line 13) is a syntax error, [SNT:PA1510] 13:8:
+    Syntax error: no viable alternative at input ''cg::type_option.'',, and so is cg::type_option.strobe = 0; (line
+    20) (BUG-26)'
+  status: Not supported
+  findings:
+  - BUG-26
+- clause: '19.8'
+  requirement: '"The coverage methods in Table 19-5 are provided for the covergroup. These methods can be invoked
+    procedurally at any time." sample(), get_coverage(), get_inst_coverage(), set_inst_name(), start() and stop(),
+    most of them also on coverpoints and crosses'
+  asserted_by: []
+  hlc_reports: 'r23: on the covergroup instance (lines 10-12, 15 and 16) no message. On a coverpoint or cross they
+    are not bound: [WRN:DV4830] 13:16: Cannot resolve "get_inst_coverage"., [WRN:DV4830] 14:17: Cannot resolve "get_coverage".,
+    [WRN:DV4830] 17:12: Cannot resolve "start". and [WRN:DV4830] 18:9: Cannot resolve "cxx"., each with a DV4831
+    or DV4813 error (BUG-28)'
+  status: Partially supported
+  findings:
+  - BUG-28
+- clause: '19.8'
+  requirement: '"the get_inst_coverage() method returns the coverage of the specific instance on which it is invoked;
+    thus, it can only be invoked via the . operator."'
+  asserted_by: []
+  hlc_reports: 'r23 line 19, r = cg::get_inst_coverage();: no message (BUG-29)'
+  status: Not supported
+  findings:
+  - BUG-29
+- clause: '19.8'
+  requirement: 'Table 19-5: sample() and set_inst_name() can be called on a covergroup only, not on a coverpoint
+    or cross'
+  asserted_by: []
+  hlc_reports: 'r23 lines 20-21, cv1.cx.sample(); and cv1.cx.set_inst_name("x");: only [WRN:DV4830] 20:12: Cannot resolve "sample". and [WRN:DV4830] 21:12: Cannot resolve "set_inst_name"., the warning that the legal cv1.cx.start();
+    also gets (BUG-29)'
+  status: Not supported
+  findings:
+  - BUG-29
+- clause: '19.8'
+  requirement: '"When the optional arguments are specified, the get_coverage() and get_inst_coverage() methods assign
+    to the first argument the number of covered bins and to the second argument the number of coverage bins defined
+    for the given coverage item."'
+  asserted_by: []
+  hlc_reports: Run-time values; r23 line 12 (cv1.get_inst_coverage(covered, total)) draws no message
+  status: Not tested
+- clause: 19.8.1
+  requirement: '"The formal arguments of an overridden sample method shall be searched before the enclosing scope"'
+  asserted_by: []
+  hlc_reports: 'r24: p_cg''s coverpoint x; and cross x, a; bind to the sample formals x and a, not to the module
+    variable a (dump lines 162-183); cg1.sample(a, x) in property p1 and cg1.sample(d, j) in function F draw no
+    message'
+  status: Not tested
+- clause: 19.8.1
+  requirement: '"each such argument may only designate a coverpoint or conditional guard expression. It shall be
+    an error to use a sample formal argument in any context other than a coverpoint or conditional guard expression."'
+  asserted_by: []
+  hlc_reports: 'r24: no message for option.weight = y; (line 11) or option.per_instance = b; (line 15), where y
+    and b are sample formals (BUG-30)'
+  status: Not supported
+  findings:
+  - BUG-30
+- clause: 19.8.1
+  requirement: '"Formal sample arguments shall not designate an output direction."'
+  asserted_by: []
+  hlc_reports: 'r24 line 18, covergroup g3 with function sample(output int o);: no message (BUG-30)'
+  status: Not supported
+  findings:
+  - BUG-30
+- clause: 19.8.1
+  requirement: '"The formal arguments of an overridden sample method belong to the same lexical scope as the formal
+    arguments to the covergroup (consumed by the covergroup new operator). Hence, it shall be an error for the same
+    argument name to be specified in both argument lists."'
+  asserted_by: []
+  hlc_reports: 'r24 line 13, the LRM example covergroup C1 (int v) with function sample (int v, bit b);: no message,
+    and none for option.weight = v; (line 16), which the LRM marks "error: v is ambiguous"; the dump holds two IODecls
+    named v (BUG-30)'
+  status: Not supported
+  findings:
+  - BUG-30
+- clause: '19.9'
+  requirement: '"$set_coverage_db_name(filename)'
+  asserted_by: []
+  hlc_reports: 'r25: no message; the dump has SysTaskCall $set_coverage_db_name (dump line 68), SysTaskCall $load_coverage_db
+    (line 85) and SysFuncCall $get_coverage (line 111). What they do is run-time behaviour'
+  status: Not tested
+- clause: '19.10'
+  requirement: '"The option and type_option members of a covergroup, coverpoint, and cross are implicitly declared
+    structures with the following composition:" a covergroup option has name, weight, goal, comment, at_least, auto_bin_max,
+    cross_num_print_missing, cross_retain_auto_bins, detect_overlap, per_instance and get_inst_coverage; a coverpoint
+    option has no cross_num_print_missing and a cross option no auto_bin_max'
+  asserted_by: []
+  hlc_reports: 'r26: reading c.option.name (line 15), c.cp.option.auto_bin_max (line 16) or c.x.option.cross_num_print_missing (line 17) is a syntax error, for example [SNT:PA1510] 15:6: Syntax error: no viable alternative at input
+    ''s ='',; the wrong-level reads of lines 21-22 get the same messages (BUG-26)'
+  status: Not supported
+  findings:
+  - BUG-26
+- clause: '19.11'
+  requirement: '"There are two different ways in which type coverage can be computed, selected with type_option.merge_instances."
+    and "The rules for computation of the coverage Ci of an item may indicate that the item is to be excluded from
+    the coverage computation."'
+  asserted_by: []
+  hlc_reports: Coverage numbers are run-time behaviour
+  status: Not tested
+- clause: 19.11.1
+  requirement: '"Coverage of a coverpoint item is computed differently depending on whether the bins of the coverage
+    point are explicitly defined by the user (see 19.5.1, 19.5.2) or automatically created by the tool (see 19.5.3)."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour
+  status: Not tested
+- clause: 19.11.2
+  requirement: '"The coverage of a cross item is computed according to the following equation:" covered bins over
+    the sum of the bins Bc and Bu'
+  asserted_by: []
+  hlc_reports: Run-time behaviour
+  status: Not tested
+- clause: 19.11.3
+  requirement: '"Cumulative (or type) coverage is computed in two ways. When type_option.merge_instances is false,
+    type coverage is computed as the weighted average of all instances."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour
+  status: Not tested
+findings:
+- id: BUG-1
+  title: Block event expressions @@(begin ...) and @@(end ...) are syntax errors
+  clause: '19.3'
+  repro: 'r04: covergroup cg1 @@(begin t); (line 8) and covergroup cg2 @@(end f or begin t); (line 11), with task
+    t and function f in the module. Control: the clocking event of cg3 (line 14) and with function sample(int s)
+    (line 18)'
+  expected: 'Annex A: one form of coverage_event is @@ ( block_event_expression ), and a block_event_expression
+    is begin hierarchical_btf_identifier, end hierarchical_btf_identifier or two of them joined by or. 19.3: "This
+    coverage_event may be a clocking event, a block event expression, or a sample() method with customized arguments"'
+  actual: '[SNT:PA1510] 8:27: Syntax error: no viable alternative at input ''t)'', and [SNT:PA1510] 11:26: Syntax
+    error: no viable alternative at input ''f or'',, followed by four more syntax errors on lines 11-13 as the parser
+    recovers'
+  component: Parser
+  covered_by: No. New test needed
+- id: BUG-2
+  title: A covergroup formal can be read through a hierarchical name
+  clause: '19.3'
+  repro: 'r03: initial r = c1.lo; (line 21), where c1 is an instance of covergroup cg1(int lo, int hi = 10);'
+  expected: '"The formal arguments of a covergroup cannot be accessed using a hierarchical name (the formals cannot
+    be accessed outside the covergroup declaration)."'
+  actual: No message; the dump binds c1.lo to the covergroup's IODecl lo (dump lines 349-364)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-3
+  title: The instance variable of an embedded covergroup is not declared, so cg = new; in the constructor is not
+    bound
+  clause: '19.4'
+  repro: 'r01: cg_k = new; (line 32) in the constructor of class C, which embeds covergroup cg_k;. r05 (lines 10,
+    11 and 44) and r10 (lines 12, 22, 35 and 45) show the same'
+  expected: '"An embedded covergroup declaration declares an anonymous covergroup type and an instance variable
+    of the anonymous type. The covergroup_identifier defines the name of the instance variable."'
+  actual: '[WRN:DV4830] 32:5: Cannot resolve "cg_k". The class has one variable, a (dump lines 65-66), next to the
+    CoverGroup cg_k (lines 51-63), and the RefObj cg_k on the left of the assignment has no vpiActual (lines 130-133). See the evidence below'
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-4
+  title: An embedded covergroup variable can be assigned outside the class constructor
+  clause: '19.4'
+  repro: 'r05: cg = new; in the method reset of class C (line 14) and c.cg = null; in module top (line 50). Control:
+    cg = new; in the constructor (line 10) is legal'
+  expected: '"The covergroup variable shall not be assigned outside the new() method of the parent class."'
+  actual: 'Only [WRN:DV4830] 14:5: Cannot resolve "cg". and [WRN:DV4830] 50:13: Cannot resolve "cg"., the warning
+    that the legal line 10 also gets (BUG-3)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-5
+  title: covergroup extends (embedded covergroup inheritance) is a syntax error A coverpoint of type string, or
+    with an expression that is not assignment compatible with its type, is accepted
+  clause: 19.4.1 19.5
+  repro: 'r02: covergroup extends g1; (line 12) in class derived, whose base class declares g1. The illegal forms:
+    no base class (line 21), a base without g3 (line 27) and a module (line 36) r06: string cp5 : coverpoint s;
+    (line 10), cp6 : coverpoint s; (line 11) and int cp9 : coverpoint s; (line 14), with string s. Control: real
+    cp7 : coverpoint r; without bins (line 12) gets CP3470'
+  expected: 'Annex A: the second form of covergroup_declaration is covergroup extends covergroup_identifier ;
+    { coverage_spec_or_option } endgroup [ : covergroup_identifier ]. 19.4.1: "When this extends declaration is
+    used, a derived covergroup with name covergroup_identifier is defined that may provide additions and/or overrides
+    to the base covergroup" "The data type shall be an integral or real type." "If a data type is specified, then
+    the coverpoint expression shall be assignment compatible with the data type."'
+  actual: '[SNT:PA1511] 12:13: "extends" is a reserved keyword and cannot be used as a name., and the same message at 21:13, 27:13 and 36:13, so the
+    legal and illegal forms are not told apart. Line 36 also gets [ERR:CP3092] 36:3: Covergroup "cg" is defined more than once, 33:3: previous definition. r05 line 29 shows the same [SNT:PA1511] 29:13: "extends" is a reserved keyword and cannot be used as a name. No
+    message for lines 10, 11 and 14; the control gets [ERR:CP3470] 12:10: Invalid bins: "cp7".'
+  component: Parser Semantic checks
+  covered_by: No. New test needed
+- id: BUG-7
+  title: A coverpoint or cross label that repeats an existing coverpoint name is accepted
+  clause: '19.5'
+  repro: 'r07, the LRM example: x : coverpoint y; (line 5) after coverpoint x; (line 4), and b : cross y, x; (line
+    16) after b : coverpoint y; (line 6)'
+  expected: 'The 19.5 example: x: coverpoint y; // INVALID: coverpoint label "x" already exists and b: cross y,
+    x; // INVALID: coverpoint label "b" already exists'
+  actual: 0 errors, 0 warnings. Two covergroups with one name do get CP3092 (duplicate_covergroup)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-8
+  title: A function with a const ref argument is rejected in a covergroup expression
+  clause: '19.5'
+  repro: 'r09: bins b2 = {[0:f_cref(lim)]} ; (line 20), with function automatic int f_cref(const ref int x);. Controls:
+    the ref function (line 21) and the output function (line 22) are illegal and reported'
+  expected: '"Functions shall not contain output, inout, or ref arguments (const ref is allowed)."'
+  actual: '[ERR:CP3320] 20:21: This expression is not allowed here (see "f_cref").; the controls get [ERR:CP3320] 21:21:
+    This expression is not allowed here (see "f_ref"). and [ERR:CP3320] 22:21: This expression is not allowed here (see "f_out").'
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-9
+  title: A covergroup expression accepts non-constant variables, a ref formal, a constant of another class, a function
+    with state, a function that reads a module variable and a non-constant system function
+  clause: '19.5'
+  repro: 'r09: bins b5 = {[0:g]}; (line 23, module variable g) and bins b6 = {[0:rv]}; (line 24, ref formal rv).
+    r10: bins b = {[0:G::glim]}; (line 42) in class N. r30: the static function with a counter (line 25), the function
+    that reads g (line 26) and $urandom (line 27). Control: r30 line 28, $clog2(16), is legal'
+  expected: '"Only constant expressions (see 11.2.1), global and instance constants (for an embedded covergroup,
+    see 19.4 and 8.19), or non-ref arguments to the covergroup are allowed to be used as variables in a covergroup_expression." "Global and instance constants referenced from a covergroup_expression shall be members of the enclosing
+    class." "Functions shall be automatic (or preserve no state information) and have no side effects." "Functions
+    shall not reference non-constant variables outside the local scope of the function." "System function calls
+    are restricted to constant system function calls (see 11.2.1)."'
+  actual: No message for any of these lines; r30 prints 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-10
+  title: A default bin can be declared as ignore_bins
+  clause: '19.5'
+  repro: 'r15: ignore_bins i4 = default; (line 11)'
+  expected: '"A default bin cannot be explicitly ignored (see 19.5.5)."'
+  actual: No message for line 11
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-11
+  title: A real coverpoint accepts an array of default bins
+  clause: 19.5.1
+  repro: 'r11: bins d2[] = default; (line 22) in a coverpoint of real r. Control: bins others[] = default; (line
+    11) on an integral coverpoint is legal'
+  expected: '"A default bin for real expressions shall not have an array of bins (i.e., the [] or [N] notation is
+    not allowed)."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-12
+  title: Tolerance ranges [v +/- t] and [v +%-p] in bins are syntax errors
+  clause: 19.5.1
+  repro: 'r27: bins a2[] = { [1.0:3.0], 7.5, [8.5+/-0.1] }; (line 6, the LRM''s own example), bins a3 = { [9.0+%-5.0]
+    }; (line 7) and bins t = { [100+/-5] }; (line 10, integral)'
+  expected: 'Annex A: the forms of covergroup_value_range include [ covergroup_expression +/-covergroup_expression ] and [ covergroup_expression +%-covergroup_expression ]. 19.5.1: "The +/- and +%- tokens (see 11.4.13)
+    may be specified to designate a tolerance around explicit single real values to designate an implicit range."'
+  actual: '[SNT:PA1510] 6:41: Syntax error: extraneous input ''/'' expecting {''''b0'', ''''b1'', ...} (list shortened),
+    [SNT:PA1510] 7:23: Syntax error: extraneous input ''%'' expecting {''''b0'', ''''b1'', ...} (list shortened)
+    and [SNT:PA1510] 10:22: Syntax error: extraneous input ''/'' expecting {''''b0'', ''''b1'', ...} (list shortened),
+    each followed by a no viable alternative error'
+  component: Parser
+  covered_by: No. New test needed
+- id: BUG-13
+  title: item is not bound in the with clause of a coverpoint bin
+  clause: 19.5.1.1
+  repro: 'r12: bins mod3[] = {[0:255]} with (item % 3 == 0); (line 9) and bins even[] = cpa with (item % 2 == 0);
+    (line 10)'
+  expected: '"In the expression, the name item shall be used to represent the candidate value."'
+  actual: '[WRN:DV4830] 9:37: Cannot resolve "item". and [WRN:DV4830] 10:31: Cannot resolve "item".'
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-14
+  title: The with clause of a bin accepts another coverpoint's name and real bins
+  clause: 19.5.1.1
+  repro: 'r12: bins bad[] = cpb with (item > 1); in coverpoint cpa (line 11), and bins rb = {[0.0:10.0]} with (item
+    > 1.0); in a real coverpoint (line 18)'
+  expected: '"Only the name of the coverpoint containing the bin being defined shall be allowed; no other coverpoint
+    names shall be permitted." "with expressions are not allowed for bins of a real type."'
+  actual: 'Only [WRN:DV4830] 11:30: Cannot resolve "item". and [WRN:DV4830] 18:36: Cannot resolve "item"., the warning
+    that the legal lines 9 and 10 also get (BUG-13)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-15
+  title: A bin set expression accepts an associative array
+  clause: 19.5.1.2
+  repro: 'r12: bins s3 = sa; (line 14), where sa is the covergroup formal int sa[int]. Controls: the queue sq (line
+    12) and the fixed array sf (line 13) are legal'
+  expected: '"Any array whose element type is assignment compatible with the coverpoint type is permitted, with
+    the exception that associative arrays are not permitted."'
+  actual: No message for line 14
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-16
+  title: Legal transition bins leave orphan and weak nodes, and the model does not record the => operator
+  clause: 19.5.2
+  repro: 'r28: bins t1 = (1 => 2 => 3); (line 5) in one covergroup, and in a second one bins t2[] = (1,5 => 6,7);,
+    bins t3 = (3 [*3]);, bins t4 = (3 [-> 2] => 1);, bins t5 = (1 => 3 [=2] => 4); and bins sq = default sequence;
+    (lines 10-14)'
+  expected: 'Annex A: trans_list ::= ( trans_set ) { , ( trans_set ) }, trans_set ::= trans_range_list { => trans_range_list
+    }, and trans_range_list with [* repeat_range ], [- > repeat_range ] and [= repeat_range ]'
+  actual: '[ERR:DV4811] 1:1: Design model has 4 orphan object(s). and [ERR:DV4812] Design model has 7 weakly referenced object(s). Run alone in variants/,
+    3 [*3], 3 [-> 2] => 1, 1 => 3 [=2] => 4, (1 => 2), (3 => 4), t2[] = (1,5 => 6,7) and t8[] = (1 => 2 => 3) each
+    draw [ERR:DV4811] 1:1: Design model has 1 orphan object(s).; 1 => 2 => 3, 1 => [2:3] and default sequence draw nothing. The
+    dump of t1 has no operator for => (see the evidence below)'
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-17
+  title: 'Transition bin rules are not checked: [] with an unbounded sequence, length 0, real values'
+  clause: 19.5.2
+  repro: 'r13: bins e1[] = (3 [=2]); (line 12), bins e2[] = (3 [- > 2]); (line 13), bins e3 = (3 [*0]); (line 14)
+    and bins rt = (1.0 => 2.0); in a real coverpoint (line 18). Line 13 is counted as a sequence of varying length
+    because of its goto repetition (interpretation)'
+  expected: '"An attempt to specify multiple bins with such sequences shall result in an error." "Transition bin
+    specifications of length 0 shall be illegal." "Transition bins of real values are not allowed."'
+  actual: 'Only [ERR:DV4811] 1:1: Design model has 9 orphan object(s). and [ERR:DV4812] Design model has 15 weakly referenced object(s)., which legal transitions
+    also draw (BUG-16); nothing names the illegal lines'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-18
+  title: Wildcard bins are accepted on a real coverpoint
+  clause: 19.5.4
+  repro: 'r14: wildcard bins w = { [2.0:3.0] }; (line 12) in a coverpoint of real r. Control: wildcard bins g12_15
+    = { 4''b11?? }; (line 6) on an integral coverpoint is legal'
+  expected: '"Wildcard specification of coverpoint bins of real types is not allowed."'
+  actual: 'No message for line 12; the only message is [WRN:CP3471] 8:19: Values of bin "xz" can never occur in its coverpoint. for line 8'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-19
+  title: ignore_bins and illegal_bins accept transitions of unbounded length
+  clause: 19.5.5, 19.5.6
+  repro: 'r15: ignore_bins i3 = (3 [=2]); (line 9) and illegal_bins l3 = (3 [-> 2]); (line 10). Controls: ignore_bins
+    i2 = (1 => 2 => 3); (line 6) and illegal_bins l2 = (4 => 5); (line 8) are legal. Line 10 is counted as a sequence
+    of varying length because of its goto repetition (interpretation)'
+  expected: '"Ignored transition bins cannot specify a sequence of unbounded or undetermined varying length." "Illegal
+    transition bins cannot specify a sequence of unbounded or undetermined varying length."'
+  actual: 'Only [ERR:DV4811] 1:1: Design model has 2 orphan object(s). and [ERR:DV4812] Design model has 4 weakly referenced object(s)., which legal transitions
+    also draw (BUG-16)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-20
+  title: A cross accepts a real variable, and an item of another covergroup gets only a warning
+  clause: '19.6'
+  repro: 'r17: x4 : cross cpa, r; with real r (line 11), and x5 : cross cpc, cpa; in cg2 (line 15), where cpa is
+    a coverpoint of cg1. Control: x3 : cross cpa, rp; with a coverpoint of a real (line 10) is legal'
+  expected: '"A cross shall not directly include a real variable but may include coverpoints of real expressions."
+    "Attempts to cross items from different coverage groups shall result in a compiler error."'
+  actual: 'No message for line 11; line 15 gets only the warning [WRN:DV4830] 15:21: Cannot resolve "cpa".'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-21
+  title: binsof of a coverpoint bin (binsof(cp.bin)) is not bound
+  clause: 19.6.1
+  repro: 'r18, the LRM example of 19.6.1.1 with an ignore_bins and an illegal_bins added: binsof(cpa.a2), binsof(cpb.b2)
+    and the other bin selections of lines 19-22. Control: binsof(cpa) (line 18) binds'
+  expected: '"The binsof construct yields the bins of its expression, which can be either a coverage point (explicitly
+    defined or implicitly defined for a single variable) or a coverage point bin."'
+  actual: 'One warning per bin, from [WRN:DV4830] 19:28: Cannot resolve "a2". to [WRN:DV4830] 22:54: Cannot resolve
+    "b3"., and the same [WRN:DV4830] 23:29: Cannot resolve "a9". for the bin a9, which does not exist (line 23),
+    so a wrong bin name is not reported either'
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-22
+  title: A legal with clause in a cross bin leaves orphan and weak nodes
+  clause: 19.6.1.2
+  repro: 'r29: bins eq = binsof(cpa) with (cpa == cpb); (line 7), and in a second covergroup bins eq2 = x1 with
+    (cpa == cpb) matches 2; and bins any = x1 with (cpa > cpb) matches $; (lines 14-15)'
+  expected: 'Annex A: the forms of select_expression include select_expression with ( with_covergroup_expression
+    ) [ matches integer_covergroup_expression ]. 19.6.1.2: "When used with a with clause, the cross bin can be
+    completely described using a with_covergroup_expression."'
+  actual: '[ERR:DV4811] 1:1: Design model has 3 orphan object(s). and [ERR:DV4812] Design model has 7 weakly referenced object(s). Run alone in variants/,
+    line 7 draws [ERR:DV4811] 1:1: Design model has 1 orphan object(s). and [ERR:DV4812] Design model has 3 weakly referenced object(s).; bins one = binsof(cpa);
+    draws nothing'
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-23
+  title: A cross bin with clause accepts another cross's name and matches 0
+  clause: 19.6.1.2
+  repro: 'r19: bins bad1 = x2 with (cpa == cpb); in cross x1 (line 10) and bins bad2 = x1 with (cpa < cpb) matches
+    0; (line 11). Controls: matches 2 and matches $ (lines 8-9) are legal'
+  expected: '"Only the cross_identifier of the enclosing cross may be used; other cross_identifiers shall be disallowed."
+    "The integer_covergroup_expression shall evaluate to a positive integer or $"'
+  actual: 'Only [ERR:DV4811] 1:1: Design model has 4 orphan object(s). and [ERR:DV4812] Design model has 9 weakly referenced object(s)., which legal with
+    clauses also draw (BUG-22)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-24
+  title: CrossQueueType and CrossValType are not defined in a cross body, and a function declared in the cross is
+    not visible to its bins
+  clause: 19.6.1.3, 19.6.1.4
+  repro: 'r20, the LRM example of 19.6.1.4: function CrossQueueType myFunc1(int f_lim); (line 7) in cross aXb, and
+    bins one = myFunc1(cg_lim); (line 11) and bins three = myFunc1(cg_lim) matches 2; (line 13). Control: bins two
+    = ''{ ''{1,2}, ''{3,4} }; (line 12) is accepted'
+  expected: '"The cross types shall be considered as implicit typedefs in the body of the cross" and "for cross
+    bins the type of the queue shall be the cross''s CrossQueueType, whose elements are of type CrossValType (see
+    19.6.1.3)."'
+  actual: '[ERR:CP3032] 7:16: Type "CrossQueueType" is not defined., [WRN:DV4830] 9:19: Cannot resolve "push_back".
+    with [ERR:DV4831] 9:11: Design model reference "id:102" is not bound, type:MethodFuncCall, name:push_back, relation:vpiStmt., [WRN:DV4830]
+    11:18: Cannot resolve "myFunc1"., [WRN:DV4830] 13:20: Cannot resolve "myFunc1"., and [ERR:DV4811] 1:1: Design model has
+    1 orphan object(s). with [ERR:DV4812] Design model has 2 weakly referenced object(s).'
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-25
+  title: 'Instance option rules are not checked: an option set twice, a negative weight, and four options at a level
+    where Table 19-2 does not allow them'
+  clause: '19.7'
+  repro: 'r21: option.goal = 95; after option.goal = 90; (line 7); option.cross_num_print_missing = 2; (line 11)
+    and option.get_inst_coverage = 1; (line 16) in a coverpoint; option.weight = -1; (line 19); option.auto_bin_max = 4; (line 23) and option.detect_overlap = 1; (line 24) in a cross. Controls: per_instance (line 10) and
+    name (line 12) in a coverpoint are reported'
+  expected: '"Specifying a value for the same option more than once within the same covergroup definition shall
+    be an error." "The specified weight shall be a non-negative integral value." Table 19-2: get_inst_coverage is
+    covergroup-only, cross_num_print_missing is not a coverpoint option, auto_bin_max and detect_overlap are not
+    cross options'
+  actual: 'No message for lines 7, 11, 16, 19, 23 and 24; the controls get [ERR:CP3473] 10:7: Coverage option "per_instance" is not allowed here. and [ERR:CP3473] 12:7: Coverage option "name" is not allowed here.'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-26
+  title: option and type_option members cannot be read or assigned outside the covergroup definition
+  clause: 19.7, 19.7.1, 19.10
+  repro: 'r26: c.option.comment = "A comment"; (line 11), c.cp.option.weight = 3; (line 12), cg::type_option.comment = "All cg"; (line 13), cg::cp::type_option.weight = 3; (line 14) and the reads s = c.option.name;, w
+    = c.cp.option.auto_bin_max; and w = c.x.option.cross_num_print_missing; (lines 15-17), all legal'
+  expected: '19.7: "Other instance-specific options can be assigned procedurally after a covergroup has been instantiated."
+    with the example g1.option.comment = "Here is a comment set for the instance g1"; 19.7.1: "Other type options
+    can be assigned procedurally at any time during simulation." with the example gc::type_option.comment = "Here
+    is a comment for all covergroups of type gc";'
+  actual: 'A syntax error on each line, such as [SNT:PA1510] 11:6: Syntax error: no viable alternative at input
+    ''c.option.'', and [SNT:PA1510] 13:8: Syntax error: no viable alternative at input ''cg::type_option.'' ,, then
+    [WRN:DV4830] 11:14: Cannot resolve "comment"., [ERR:CP3030] 11:14: "comment" is not declared. and [ERR:DV4811]
+    1:1: Design model has 1 orphan object(s). The illegal lines 18-22 get the same syntax errors, so the definition-only and
+    wrong-level rules cannot be checked'
+  component: Parser
+  covered_by: No. New test needed
+- id: BUG-27
+  title: 'Type option rules are not checked: a non-constant value and two options at a level where Table 19-4 does
+    not allow them'
+  clause: 19.7.1
+  repro: 'r22: type_option.weight = w; with the formal w (line 13), type_option.strobe = 1; in a coverpoint (line
+    10) and type_option.merge_instances = 1; in a cross (line 16). Control: type_option.real_interval = 2.0; in
+    a cross (line 17) is reported'
+  expected: '"these options can only be initialized via constant expressions (see 11.2.1)" (the 19.7.1 example notes
+    "type_option.weight = w would cause syntax error"). Table 19-4: strobe and merge_instances are covergroup-only'
+  actual: 'No message for lines 10, 13 and 16; the control gets [ERR:CP3473] 17:7: Coverage option "real_interval" is not allowed here.'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-28
+  title: Methods and members of a coverpoint or cross of a covergroup instance are not bound
+  clause: '19.8'
+  repro: 'r23: cv1.cx.get_inst_coverage(covered, total) (line 13), cg::cx::get_coverage(covered, total) (line
+    14), cv1.cx.start(); (line 17) and cv1.cxx.stop(); (line 18); r17: c1.x1.get_coverage() (line 20). Control:
+    the same methods on the covergroup (r23 lines 10-12, 15 and 16) are bound'
+  expected: 'Table 19-5: get_coverage(), get_inst_coverage(), start() and stop() can be called on a covergroup,
+    a coverpoint and a cross. 19.6: a cross can be named "In a hierarchical name where the prefix specifies the
+    name of a covergroup variable."'
+  actual: 'r23: [WRN:DV4830] 13:16: Cannot resolve "get_inst_coverage "., [WRN:DV4830] 14:17: Cannot resolve "get_coverage".,
+    [WRN:DV4830] 17:12: Cannot resolve "start"., [WRN:DV4830] 18:9: Cannot resolve "cxx". and [WRN:DV4830] 18:13:
+    Cannot resolve "stop"., with [ERR:DV4831] 13:9: Design model reference "id:136" is not bound, type:MethodFuncCall, name:get_inst_coverage, relation:vpiRhs. and four more DV4831 and one DV4813 error. r17 gets [WRN:DV4830] 20:20: Cannot resolve
+    "x1".'
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-29
+  title: 'The method rules of Table 19-5 are not checked: get_inst_coverage() through ::, sample() and set_inst_name()
+    on a coverpoint'
+  clause: '19.8'
+  repro: 'r23: r = cg::get_inst_coverage(); (line 19), cv1.cx.sample(); (line 20) and cv1.cx.set_inst_name("x");
+    (line 21)'
+  expected: '"the get_inst_coverage() method returns the coverage of the specific instance on which it is invoked;
+    thus, it can only be invoked via the . operator." Table 19-5: sample() and set_inst_name() can be called on
+    a covergroup, not on a coverpoint or cross'
+  actual: 'No message for line 19. Lines 20 and 21 get only [WRN:DV4830] 20:12: Cannot resolve "sample". and [WRN:DV4830]
+    21:12: Cannot resolve "set_inst_name". with a DV4831 error each, as the legal coverpoint methods do (BUG-28)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-30
+  title: The rules for the formals of an overridden sample method are not checked
+  clause: 19.8.1
+  repro: 'r24: option.weight = y; with the sample formal y (line 11); the LRM example covergroup C1 (int v) with
+    function sample (int v, bit b); (line 13) with option.per_instance = b; (line 15) and option.weight = v; (line
+    16); covergroup g3 with function sample(output int o); (line 18). Control: coverpoint y iff (s); (line 10) is
+    legal'
+  expected: '"It shall be an error to use a sample formal argument in any context other than a coverpoint or conditional
+    guard expression. Formal sample arguments shall not designate an output direction." "Hence, it shall be an error
+    for the same argument name to be specified in both argument lists." The LRM example marks lines 13, 15 and 16
+    "error"'
+  actual: 0 errors, 0 warnings. The dump holds two IODecls named v for C1 and binds option.per_instance = b to
+    the sample formal b
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-31
+  title: An instance constant assigned after the covergroup constructor call is accepted
+  clause: '19.5'
+  repro: 'r10: class L assigns lim = 5; (line 23) after cg = new; (line 22), where cg uses lim in a bins range (line
+    19). Control: class M, which assigns lim in a for loop with the call (line 34), is reported'
+  expected: '"The initializers for such instance constants shall appear before the referring covergroup constructor
+    call in the class constructor."'
+  actual: 'No message for line 23; [ERR:CP3343] 34:7: Constant "lim" cannot be assigned. for class M'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: TEST-1
+  program_case: covergroup_output_argument (test header; ReportsOutputCovergroupArgument)
+  program:
+  - covergroup_output_argument
+  defect: 'The header puts in quotes "An output or inout formal argument shall be illegal in a covergroup argument
+    list.", which is not the text of IEEE 1800-2023; 19.3 says "An output or inout shall be illegal as a formal
+    argument." The program checks only output , so the inout half of the rule has no test (r03 line 7 shows that
+    HLC reports it: [ERR:CP3411] 7:28: The qualifier or direction of "x" is not allowed. )'
+  fix: Quote the 19.3 sentence as written, and add a covergroup with an inout formal and a case that expects IllegalQualifier
+    there
+- id: OBS-1
+  program: Repro r01
+  observation: 'The legal program in r01 draws [WRN:CP3242] 13:9: Program "prg" is used, programs
+    are discouraged in favor of UVM. This is a style warning, not an LRM rule'
+- id: OBS-2
+  program: Repros r14 and r16
+  observation: 'The 19.5.7 warning Bin value can never be sampled by the coverpoint: <bin>. (CP3471) names the bin,
+    not the value, and is given once per value or range end that the coverpoint type cannot hold: the range [6:10]
+    of the 3-bit signed p2 gets two warnings (10:30 and 10:32), the same range of the unsigned p1 one (6:32). Every
+    element that the LRM example names gets at least one warning. For r14 line 8, bins xz = { 4''b10xz }; on a 2-state
+    coverpoint, the warning matches condition 3 (x or z bits)'
+- id: OBS-3
+  program: Repro r10
+  observation: 'HLC rejects every assignment to an instance constant in a class constructor: [ERR:CP3343] 11:5:
+    Constant "lim" cannot be assigned. for class K, which assigns lim once, before cg = new; . This breaks 8.19
+    ("the assignment can only be done once in the corresponding class constructor"), is reported in the chapter
+    8 report, and keeps HLC from telling the legal order in K from the illegal ones in L (line 23) and M (line 34),
+    which get the same error'
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r10 line 11 (class K, which assigns lim before cg = new;)
+    gets no message'

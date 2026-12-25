@@ -1,0 +1,265 @@
+# Chapter 36 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 36
+title: Programming language interface (PLI/VPI) overview
+lrm_pages: ''
+suite_commit: '7af5ded75f'
+reported: '2026-12-19'
+reported_hlc: ''
+subclauses:
+- clause: '36.1'
+  title: General
+  status: Not applicable
+- clause: '36.2'
+  title: PLI purpose and history
+  status: Not applicable
+- clause: '36.3'
+  title: User-defined system task and system function names
+  status: Not tested
+- clause: 36.3.1
+  title: Defining system task and system function names
+  status: Not tested
+- clause: 36.3.2
+  title: Overriding built-in system task and system function names
+  status: Not tested
+- clause: '36.4'
+  title: User-defined system task and system function arguments
+  status: Not tested
+- clause: '36.5'
+  title: User-defined system task and system function types
+  status: Not tested
+- clause: '36.6'
+  title: User-supplied PLI applications
+  status: Not applicable
+- clause: '36.7'
+  title: PLI include files
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: '36.8'
+  title: VPI sizetf, compiletf, and calltf routines
+  status: Not applicable
+- clause: 36.8.1
+  title: sizetf VPI application routine
+  status: Not tested
+- clause: 36.8.2
+  title: compiletf VPI application routine
+  status: Not tested
+- clause: 36.8.3
+  title: calltf VPI application routine
+  status: Not tested
+- clause: 36.8.4
+  title: Arguments to sizetf, compiletf, and calltf application routines
+  status: Not tested
+- clause: '36.9'
+  title: PLI mechanism
+  status: Not applicable
+- clause: 36.9.1
+  title: Registering user-defined system tasks and system functions
+  status: Not tested
+- clause: 36.9.2
+  title: Registering simulation callbacks
+  status: Not tested
+- clause: '36.10'
+  title: VPI access to SystemVerilog objects and simulation objects
+  status: Not tested
+- clause: 36.10.1
+  title: Error handling
+  status: Not supported
+  bugs:
+  - BUG-2
+- clause: 36.10.2
+  title: Function availability
+  status: Not tested
+- clause: 36.10.3
+  title: Traversing expressions
+  status: Not tested
+- clause: '36.11'
+  title: List of VPI routines by functional category
+  status: Not applicable
+- clause: '36.12'
+  title: VPI backwards compatibility features and limitations
+  status: Not applicable
+- clause: 36.12.1
+  title: VPI Incompatibilities with other standard versions
+  status: Not applicable
+- clause: 36.12.2
+  title: VPI Mechanisms to deal with incompatibilities
+  status: Not supported
+  bugs:
+  - BUG-3
+- clause: 36.12.2.1
+  title: 'Mechanism 1: Compile-based binding to a compatibility mode'
+  status: Not supported
+  bugs:
+  - BUG-3
+- clause: 36.12.2.2
+  title: 'Mechanism 2: Selection of default VPI compatibility mode run by host simulator'
+  status: Not tested
+- clause: 36.12.3
+  title: Limitations of VPI compatibility mechanisms
+  status: Not applicable
+requirements:
+- clause: '36.1'
+  requirement: Informative description of the clause
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '36.2'
+  requirement: Informative history of the PLI
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '36.3'
+  requirement: '"The first character of the name shall be the dollar sign ($)." and the remaining characters "shall
+    be letters, digits, the underscore character (_), or the dollar sign ($)"'
+  asserted_by: []
+  hlc_reports: 'r01: $my_task, $my_func and $My_Task (lines 4-6) are parsed as SysTaskCall and SysFuncCall objects
+    with those names'
+  status: Not tested
+- clause: 36.3.1
+  requirement: A user-defined system task or system function is defined by a PLI application registered with the
+    tool
+  asserted_by: []
+  hlc_reports: 'r01: each call gets [ERR:CP3039] 4:5: System task or function "$my_task" is not defined. (and the same at
+    5:9 and 6:5); HLC''s -help lists no option to load a PLI application (OBS-1)'
+  status: Not tested
+  findings:
+  - OBS-1
+- clause: 36.3.2
+  requirement: '"If a user-provided PLI application is associated with the same name as a built-in system task or
+    system function (using the PLI mechanism), the user-provided C application shall override the built-in system
+    task"'
+  asserted_by: []
+  hlc_reports: 'Not tried: HLC loads no PLI application'
+  status: Not tested
+- clause: '36.5'
+  requirement: '"The bit width of a vector shall be determined by a user-supplied sizetf application (see 36.8.1)."'
+  asserted_by: []
+  hlc_reports: 'Not tried: HLC loads no PLI application'
+  status: Not tested
+- clause: '36.7'
+  requirement: '"PLI applications that use the VPI routines shall include these files." These files "are vpi_user.h
+    (listed in Annex K) and sv_vpi_user.h (listed in Annex M)"'
+  asserted_by: []
+  hlc_reports: Both files are installed, but they lack vpiVariables (spelled vpiVariable), VPI_TIME and 15 Annex
+    M constants, and give vpiLogicVar, vpiArrayVar and vpiVarBit their own values (BUG-1)
+  status: Partially supported
+  findings:
+  - BUG-1
+- clause: 36.8.1
+  requirement: "\"Each sizetf routine shall be called at most once.\" \u2022 \"If no sizetf routine is specified,\
+    \ a user-defined system function shall return 32 bits.\""
+  asserted_by: []
+  hlc_reports: 'Not tried: HLC loads no PLI application'
+  status: Not tested
+- clause: 36.8.2
+  requirement: '"A compiletf VPI application routine shall be called when the user-defined system task or system
+    function name is encountered during parsing or compiling the SystemVerilog source code."'
+  asserted_by: []
+  hlc_reports: 'Not tried: HLC loads no PLI application, and r01 reports the names as undefined'
+  status: Not tested
+- clause: 36.8.3
+  requirement: '"A calltf VPI application routine shall be called each time the associated user-defined system task
+    or system function is executed within the SystemVerilog source code."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 36.9.1
+  requirement: '"The registration of system tasks shall occur prior to elaboration or the resolution of references."'
+  asserted_by: []
+  hlc_reports: 'Not tried: HLC loads no PLI application'
+  status: Not tested
+- clause: 36.9.2
+  requirement: '"VPI simulation callbacks shall be registered by the application with the function vpi_register_cb()
+    (see 38.36)."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope; the probe: vpi_register_cb(cbEndOfCompile)=NULL'
+  status: Not tested
+- clause: 36.10.1
+  requirement: "\"To determine whether an error occurred, the routine vpi_chk_error() (see 38.2) shall be provided.\"\
+    \ \u2022 \"The vpi_chk_ error() routine shall return a nonzero value if an error occurred in the previously\
+    \ called VPI routine.\""
+  asserted_by: []
+  hlc_reports: 'The probe: vpi_get(vpiType, NULL) prints VPI ERROR: Bad usage of vpi_get and returns 0, then vpi_chk_error
+    after n3: level=0 message=(null) (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: 36.10.2
+  requirement: '"In order to allow this process to occur in an orderly manner, some functionality shall be restricted
+    in these early stages."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 36.12.2
+  requirement: '"In order to ease the transition to the latest VPI standard for older applications, capability shall
+    be provided to emulate the incompatible VPI behaviors where they conflict with the current standard."'
+  asserted_by: []
+  hlc_reports: No vpi_compatibility.h (Annex L) is installed, and the installed vpi_user.h never tests a VPI_COMPATIBILITY_VERSION_
+    symbol (BUG-3)
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 36.12.2.1
+  requirement: '"A compilation error will occur during the processing of vpi_user.h if more than one of the preceding
+    symbols is defined."'
+  asserted_by: []
+  hlc_reports: The installed vpi_user.h ignores the symbols, so defining two gives no error (BUG-3)
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 36.12.2.2
+  requirement: '"A means to set the default VPI compatibility mode shall be made available by the simulation provider."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+findings:
+- id: BUG-1
+  title: The installed VPI include files differ from Annexes K and M
+  clause: '36.7'
+  repro: 'Header check; the probe needed #define vpiVariables_ID vpiVariable to compile, because vpi_iterate(vpiVariables, top) does not compile against the install'
+  expected: '"These files are vpi_user.h (listed in Annex K) and sv_vpi_user.h (listed in Annex M)"; Annex K: #define
+    vpiVariables 100 /* variables in module */'
+  actual: "Missing: vpiVariables (the install defines vpiVariable 100), VPI_TIME, and from Annex M vpiUnionNet,\
+    \ vpiShortRealNet, vpiRealNet, vpiByteNet, vpiShortIntNet, vpiIntNet, vpiLongIntNet, vpiBitNet, vpiInterconnectNet\
+    \ , vpiInterconnectArr ay, vpiNettypeDecl, vpiNetTypedefAlias , vpiConcurrentAsser tion, vpiColumn and vpiCoveredMax\
+    \ \u2022 hldb_vpi_user.h defines vpiVarBit 3101, vpiLogicVar 3102 and vpiArrayVar 3103, while its own comments\
+    \ /* see hldb.h #define vpiLogicVar vpiReg */ (and the same for vpiVarBit vpiRegBit and vpiArrayVar vpiRegArray)\
+    \ name the standard aliases"
+  component: VPI include files
+  covered_by: No. New test needed
+- id: BUG-2
+  title: vpi_chk_error() returns 0 after a failed VPI call
+  clause: 36.10.1
+  repro: 'Probe runs n3 and n4: vpi_get(vpiType, NULL) and vpi_get_str(vpiName, NULL), each followed by vpi_chk_error(&e);
+    also after vpi_get(vpiDirection, top) and vpi_put_value(x) in the main run'
+  expected: '"The vpi_chk_ error() routine shall return a nonzero value if an error occurred in the previously called
+    VPI routine."'
+  actual: "n3: VPI ERROR: Bad usage of vpi_get, n3 vpi_get(vpiType, NULL)=0, vpi_chk_error after n3: level=0 message=(null)\
+    \ \u2022 n4: VPI ERROR: Bad usage of vpi_get_str, vpi_chk_error after n4: level=0 message=(null)"
+  component: VPI layer
+  covered_by: No. New test needed
+- id: BUG-3
+  title: The VPI compatibility mechanism is not provided
+  clause: 36.12.2. 1
+  repro: 'Header check: no vpi_compatibility. h in include/hldb, and no VPI_COMPATIBILITY_VERSION_ symbol in any
+    installed header'
+  expected: "\"capability shall be provided to emulate the incompatible VPI behaviors where they conflict with the\
+    \ current standard\" \u2022 \"A compilation error will occur during the processing of vpi_user.h if more than\
+    \ one of the preceding symbols is defined.\" \u2022 Annex L lists vpi_compatibility. h"
+  actual: 'The 15 defines of Annex L (VPI_COMPATIBILITY_VERSION_1800v2012 and the 14 routine mappings such as #define
+    vpi_handle vpi_handle_1800v200 9) are missing, so an application cannot select an older VPI behaviour'
+  component: VPI include files
+  covered_by: No. New test needed
+- id: TEST-1
+  program_case: '(none: no chapter 36 program)'
+  program: []
+  defect: 'The suite has no test of the VPI layer: no program includes the VPI include files or calls a VPI routine'
+  fix: Add a program that compiles against vpi_user.h and sv_vpi_user.h with the Annex K and M names, and checks
+    vpi_chk_error() after a failing call
+- id: OBS-1
+  program: Repro r01
+  observation: 'HLC has no option to load a PLI application, so every user-defined system task or function is an
+    error, [ERR:CP3039] 4:5: System task or function "$my_task" is not defined. ; a design that relies on a PLI application
+    cannot compile without errors'

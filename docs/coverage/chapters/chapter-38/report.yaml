@@ -1,0 +1,620 @@
+# Chapter 38 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 38
+title: VPI routine definitions
+lrm_pages: ''
+suite_commit: '7af5ded75f'
+reported: '2026-12-19'
+reported_hlc: ''
+subclauses:
+- clause: '38.1'
+  title: General
+  status: Not applicable
+- clause: '38.2'
+  title: vpi_chk_error()
+  status: Not supported
+  bugs:
+  - BUG-1
+- clause: '38.3'
+  title: vpi_compare_objects()
+  status: Not tested
+- clause: '38.4'
+  title: vpi_control()
+  status: Not tested
+- clause: '38.5'
+  title: vpi_flush()
+  status: Not tested
+- clause: '38.6'
+  title: vpi_get()
+  status: Partially supported
+  bugs:
+  - BUG-2
+- clause: '38.7'
+  title: vpi_get64()
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: '38.8'
+  title: vpi_get_cb_info()
+  status: Not tested
+- clause: '38.9'
+  title: vpi_get_data()
+  status: Not tested
+- clause: '38.10'
+  title: vpi_get_delays()
+  status: Not tested
+- clause: '38.11'
+  title: vpi_get_str()
+  status: Partially supported
+  bugs:
+  - BUG-4
+  - BUG-5
+- clause: '38.12'
+  title: vpi_get_systf_info()
+  status: Not tested
+- clause: '38.13'
+  title: vpi_get_time()
+  status: Not tested
+- clause: '38.14'
+  title: vpi_get_userdata()
+  status: Not tested
+- clause: '38.15'
+  title: vpi_get_value()
+  status: Partially supported
+  bugs:
+  - BUG-6
+- clause: '38.16'
+  title: vpi_get_value_array()
+  status: Not tested
+- clause: '38.17'
+  title: vpi_get_vlog_info()
+  status: Not tested
+- clause: '38.18'
+  title: vpi_handle()
+  status: Not tested
+- clause: '38.19'
+  title: vpi_handle_by_index()
+  status: Not tested
+- clause: '38.20'
+  title: vpi_handle_by_multi_index()
+  status: Not tested
+- clause: '38.21'
+  title: vpi_handle_by_name()
+  status: Partially supported
+  bugs:
+  - BUG-7
+- clause: '38.22'
+  title: vpi_handle_multi()
+  status: Not tested
+- clause: '38.23'
+  title: vpi_iterate()
+  status: Partially supported
+  bugs:
+  - BUG-8
+- clause: '38.24'
+  title: vpi_mcd_close()
+  status: Not tested
+- clause: '38.25'
+  title: vpi_mcd_flush()
+  status: Not tested
+- clause: '38.26'
+  title: vpi_mcd_name()
+  status: Not tested
+- clause: '38.27'
+  title: vpi_mcd_open()
+  status: Not supported
+  bugs:
+  - BUG-9
+- clause: '38.28'
+  title: vpi_mcd_printf()
+  status: Not supported
+  bugs:
+  - BUG-10
+- clause: '38.29'
+  title: vpi_mcd_vprintf()
+  status: Not supported
+  bugs:
+  - BUG-11
+- clause: '38.30'
+  title: vpi_printf()
+  status: Not supported
+  bugs:
+  - BUG-12
+- clause: '38.31'
+  title: vpi_put_data()
+  status: Not tested
+- clause: '38.32'
+  title: vpi_put_delays()
+  status: Not tested
+- clause: '38.33'
+  title: vpi_put_userdata()
+  status: Not tested
+- clause: '38.34'
+  title: vpi_put_value()
+  status: Not tested
+- clause: '38.35'
+  title: vpi_put_value_array()
+  status: Not tested
+- clause: '38.36'
+  title: vpi_register_cb()
+  status: Not tested
+- clause: 38.36.1
+  title: Simulation event callbacks
+  status: Not tested
+- clause: 38.36.1.1
+  title: Callbacks on individual statements
+  status: Not tested
+- clause: 38.36.1.2
+  title: Behavior by statement type
+  status: Not tested
+- clause: 38.36.1.3
+  title: Registering callbacks on module-wide basis
+  status: Not tested
+- clause: 38.36.2
+  title: Simulation time callbacks
+  status: Not tested
+- clause: 38.36.3
+  title: Simulator action or feature callbacks
+  status: Not tested
+- clause: '38.37'
+  title: vpi_register_systf()
+  status: Not tested
+- clause: 38.37.1
+  title: System task and system function callbacks
+  status: Not tested
+- clause: 38.37.2
+  title: Initializing VPI system task or system function callbacks
+  status: Not tested
+- clause: 38.37.3
+  title: Registering multiple system tasks and system functions
+  status: Not tested
+- clause: '38.38'
+  title: vpi_release_handle()
+  status: Not tested
+- clause: '38.39'
+  title: vpi_remove_cb()
+  status: Not tested
+- clause: '38.40'
+  title: vpi_scan()
+  status: Not tested
+- clause: '38.41'
+  title: vpi_vprintf()
+  status: Not supported
+  bugs:
+  - BUG-13
+requirements:
+- clause: '38.1'
+  requirement: Informative description of the clause
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '38.2'
+  requirement: '"The VPI routine vpi_chk_error() shall return an integer constant representing an error severity
+    level if the previous call to a VPI routine resulted in an error."'
+  asserted_by: []
+  hlc_reports: 'The probe, runs n3, n4 and n7: after vpi_get(vpiType, NULL) prints VPI ERROR: Bad usage of vpi_get,
+    vpi_chk_error() returns level=0 message=(null); the same after vpi_get_str and vpi_get64 (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: '38.3'
+  requirement: '"The VPI routine vpi_compare_objects() shall return 1 (TRUE) if the two handles refer to the same
+    underlying simulation object at the time the function is called, provided that the simulation object exists."'
+  asserted_by: []
+  hlc_reports: 'The probe: 1 for two handles to top, 0 for top and sub'
+  status: Not tested
+- clause: '38.4'
+  requirement: '"The VPI routine vpi_control() shall pass information from a user PLI application to a SystemVerilog
+    software tool, such as a simulator."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '38.5'
+  requirement: '"The routine vpi_flush() shall flush the output buffers for the simulator''s output channel and
+    current log file."'
+  asserted_by: []
+  hlc_reports: 'The probe, run x: vpi_flush() returns 0 (success); nothing was printed to flush (38.30)'
+  status: Not tested
+- clause: '38.6'
+  requirement: '"The VPI routine vpi_get() shall return the value of integer and Boolean object properties."'
+  asserted_by: []
+  hlc_reports: 'The probe: vpiType, vpiLineNo and vpiDirection are returned for modules, nets, ports and parameters;
+    the type of variables is wrong in the model (chapter 37, BUG-4)'
+  status: Not tested
+  findings:
+  - BUG-4
+- clause: '38.6'
+  requirement: '"Should an error occur, vpi_get() shall return vpiUndefined."'
+  asserted_by: []
+  hlc_reports: 'The probe, run n3: vpi_get(vpiType, NULL) prints VPI ERROR: Bad usage of vpi_get and returns 0,
+    not vpiUndefined (-1) (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: '38.7'
+  requirement: '"Should an error occur, vpi_get64() shall return vpiUndefined."'
+  asserted_by: []
+  hlc_reports: 'The probe, run n7: vpi_get64(vpiType, NULL) prints VPI ERROR: Bad usage of vpi_get64 and returns
+    0 (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: '38.8'
+  requirement: '"The VPI routine vpi_get_cb_info() shall return information about a simulation-related callback
+    in an s_cb_data structure."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '38.9'
+  requirement: '"The routine shall place numOfBytes of data into the memory location pointed to by dataLoc from
+    a simulation''s save/restart location."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '38.10'
+  requirement: '"The VPI routine vpi_get_delays() shall retrieve the delays or pulse limits of an object and place
+    them in an s_vpi_delay structure that has been allocated by the application."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: '38.11'
+  requirement: '"The VPI routine vpi_get_str() shall return string property values."'
+  asserted_by: []
+  hlc_reports: 'The probe: vpiName and vpiDefName are returned, and vpiFullName for nets and parameters; vpiFullName
+    of a module is (null) (BUG-4) and vpi_get_str(vpiType, top) is (null) (BUG-5)'
+  status: Partially supported
+  findings:
+  - BUG-4
+  - BUG-5
+- clause: '38.12'
+  requirement: '"The VPI routine vpi_get_systf_info() shall return information about a user-defined system task
+    or system function callback in an s_vpi_systf_data structure."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope; the probe's vpi_register_systf() returned NULL, so there was nothing to query
+  status: Not tested
+- clause: '38.13'
+  requirement: '"The VPI routine vpi_get_time() shall retrieve the current simulation time, using the timescale
+    of the object."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope; the probe: the time structure is left unchanged'
+  status: Not tested
+- clause: '38.14'
+  requirement: '"This routine shall return the value of the user data associated with a previous call to vpi_put_userdata()
+    for a user-defined system task or system function call handle."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '38.15'
+  requirement: '"The format of the value shall be set by the format field of the structure."'
+  asserted_by: []
+  hlc_reports: 'The probe, run x: on the default expression of parameter P, format vpiIntVal gives 3; on P itself
+    it gives 0 and sets the format field to 0 (BUG-6)'
+  status: Partially supported
+  findings:
+  - BUG-6
+- clause: '38.16'
+  requirement: '"The VPI routine vpi_get_value_array() shall retrieve simulation values of contiguous elements in
+    static unpacked variable or net arrays"'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: '38.17'
+  requirement: '"The routine shall return 1 (true) on success and 0 (false) on failure." (vpi_get_vlog_info())'
+  asserted_by: []
+  hlc_reports: 'The probe: returns 0 with product and version (null) (OBS-1)'
+  status: Not tested
+  findings:
+  - OBS-1
+- clause: '38.18'
+  requirement: '"The VPI routine vpi_handle() shall return the object of type type associated with object ref."'
+  asserted_by: []
+  hlc_reports: 'The probe, run x: vpi_handle(vpiExpr, P) returns the default expression of P'
+  status: Not tested
+- clause: '38.19'
+  requirement: '"The VPI routine vpi_handle_by_index() shall return a handle to an object based on the index number
+    of the object within the reference object obj."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: '38.20'
+  requirement: '"The VPI routine vpi_handle_by_multi_index() shall provide access to an index-selected subobject
+    of the reference handle."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: '38.21'
+  requirement: '"If scope is NULL, then name shall be searched for from the top level of hierarchy."'
+  asserted_by: []
+  hlc_reports: 'The probe, run n2: vpi_handle_by_name("top", NULL) ends the program with Segmentation fault (BUG-7)'
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: '38.21'
+  requirement: '"The name can be hierarchical or simple."'
+  asserted_by: []
+  hlc_reports: 'The probe, run x: vpi_handle_by_name("w", top) returns top.w; from HLDB''s design handle, "top"
+    is found and "top.w" is not (OBS-3)'
+  status: Not tested
+  findings:
+  - OBS-3
+- clause: '38.22'
+  requirement: 'vpi_handle_multi(): "The ports shall be of the same size and can be at different levels of the hierarchy."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: '38.23'
+  requirement: '"If there are no objects of type type associated with the reference handle ref, then the vpi_iterate()
+    routine shall return NULL."'
+  asserted_by: []
+  hlc_reports: 'The probe: vpi_iterate(vpiNamedEvent, top) returns NULL for a module with no named event'
+  status: Not tested
+- clause: '38.23'
+  requirement: '"Top-level modules shall be accessed using vpi_iterate() with a NULL reference object." (37.5)'
+  asserted_by: []
+  hlc_reports: 'The probe, run n1: vpi_iterate(vpiModule, NULL) ends the program with Segmentation fault (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '38.24'
+  requirement: '"The VPI routine vpi_mcd_close() shall close the file(s) specified by a multichannel descriptor
+    mcd."'
+  asserted_by: []
+  hlc_reports: 'Not tried on an open file: vpi_mcd_open() opened none (38.27)'
+  status: Not tested
+- clause: '38.25'
+  requirement: '"The routine vpi_mcd_flush() shall flush the output buffers for the file(s) specified by the multichannel
+    descriptor mcd."'
+  asserted_by: []
+  hlc_reports: 'The probe, run x: vpi_mcd_flush(1) returns 0 (success)'
+  status: Not tested
+- clause: '38.26'
+  requirement: '"The VPI routine vpi_mcd_name() shall return the name of a file represented by a single-channel
+    descriptor cd."'
+  asserted_by: []
+  hlc_reports: 'The probe, run x: vpi_mcd_name(1) is (null); channel 1 is the tool''s output channel, and no file
+    could be opened (38.27)'
+  status: Not tested
+- clause: '38.27'
+  requirement: '"The VPI routine vpi_mcd_open() shall open a file for writing and shall return a corresponding multichannel
+    description number (mcd)."'
+  asserted_by: []
+  hlc_reports: 'The probe: vpi_mcd_open("probe_mcd.txt") returns 0, the error value, and creates no file (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: '38.28'
+  requirement: "\"The VPI routine vpi_mcd_printf() shall write to one or more channels (up to 31) determined by\
+    \ the mcd.\" \u2022 \"The routine shall return the number of characters printed or return EOF if an error occurred.\""
+  asserted_by: []
+  hlc_reports: 'The probe, run x: vpi_mcd_printf(1, "mcd1 line\n") returns 0 and nothing reaches stdout or stderr
+    (BUG-10)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: '38.29'
+  requirement: vpi_mcd_vprintf() returns "The number of characters written."
+  asserted_by: []
+  hlc_reports: 'The link test: lld-link: error: undefined symbol: vpi_mcd_vprintf (BUG-11)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: '38.30'
+  requirement: "\"The VPI routine vpi_printf() shall write to both the output channel of the tool that invoked the\
+    \ PLI application and the current tool log file.\" \u2022 \"The routine shall return the number of characters\
+    \ printed or return EOF if an error occurred.\""
+  asserted_by: []
+  hlc_reports: 'The probe: vpi_printf("probe line\n") and, in run x, vpi_printf("probe line %d\n", 5) return 0 and
+    nothing reaches stdout or stderr (BUG-12)'
+  status: Not supported
+  findings:
+  - BUG-12
+- clause: '38.31'
+  requirement: '"This routine shall place numOfBytes, which shall be greater than zero, of data located at dataLoc
+    into an implementation''s save/restart location."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '38.32'
+  requirement: '"The VPI routine vpi_put_delays() shall set the delays or timing limits of an object as indicated
+    in the delay_p structure."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: '38.33'
+  requirement: vpi_put_userdata() returns "1 on success; 0 if an error occurs."
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '38.34'
+  requirement: '"The VPI routine vpi_put_value() shall set simulation logic values on an object."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope; the probe: vpi_put_value(x) with vpiNoDelay returns NULL'
+  status: Not tested
+- clause: '38.35'
+  requirement: '"The VPI routine vpi_put_value_array() shall modify simulation values of contiguous elements in
+    static unpacked variable or net arrays"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '38.36'
+  requirement: vpi_register_cb() returns a "Handle to the callback object."
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope; the probe: vpi_register_cb(cbEndOfCompile) returns NULL (OBS-2)'
+  status: Not tested
+  findings:
+  - OBS-2
+- clause: '38.37'
+  requirement: '"The VPI routine vpi_register_systf() shall register callbacks for user-defined system tasks or
+    functions."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope; the probe, run x: vpi_register_systf() for $probe_task returns NULL (OBS-2)'
+  status: Not tested
+  findings:
+  - OBS-2
+- clause: '38.38'
+  requirement: '"The routine shall return 1 (true) on success and 0 (false) on failure." (vpi_release_handle())'
+  asserted_by: []
+  hlc_reports: 'The probe: vpi_release_handle() returns 1 for a module handle and for the design handle'
+  status: Not tested
+- clause: '38.39'
+  requirement: '"The routine shall return a 1 (true) if successful and a 0 (false) on a failure." (vpi_remove_cb())'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '38.40'
+  requirement: '"Once vpi_scan() returns NULL, the iterator handle is no longer valid and cannot be used again."'
+  asserted_by: []
+  hlc_reports: 'The probe: every iteration ends with NULL; run n6: vpi_scan(NULL) returns NULL'
+  status: Not tested
+- clause: '38.41'
+  requirement: vpi_vprintf() returns "The number of characters written."
+  asserted_by: []
+  hlc_reports: 'The link test: lld-link: error: undefined symbol: vpi_vprintf (BUG-13)'
+  status: Not supported
+  findings:
+  - BUG-13
+findings:
+- id: BUG-1
+  title: vpi_chk_error() reports no error after a failed call
+  clause: '38.2'
+  repro: 'Probe runs n3, n4 and n7: vpi_get(vpiType, NULL), vpi_get_str(vpiName , NULL) and vpi_get64(vpiType, NULL),
+    each followed by vpi_chk_error(&info )'
+  expected: '"The VPI routine vpi_chk_error() shall return an integer constant representing an error severity level
+    if the previous call to a VPI routine resulted in an error."'
+  actual: 'Each call prints an error such as VPI ERROR: Bad usage of vpi_get, then vpi_chk_error after n3: level=0
+    message=(null)'
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-2
+  title: vpi_get() returns 0 instead of vpiUndefined on an error
+  clause: '38.6'
+  repro: 'Probe run n3: vpi_get(vpiType, NULL)'
+  expected: '"Should an error occur, vpi_get() shall return vpiUndefined." (#define vpiUndefined -1 in the install''s
+    vpi_user.h)'
+  actual: 'VPI ERROR: Bad usage of vpi_get and n3 vpi_get(vpiType, NULL)=0. The main run''s vpi_get(vpiDirection, top) for a module, which has no direction, also returns 0 (interpretation: an inapplicable property is an
+    error)'
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-3
+  title: vpi_get64() returns 0 instead of vpiUndefined on an error
+  clause: '38.7'
+  repro: 'Probe run n7: vpi_get64(vpiType, NULL)'
+  expected: '"Should an error occur, vpi_get64() shall return vpiUndefined."'
+  actual: 'VPI ERROR: Bad usage of vpi_get64 and n7 vpi_get64(vpiType, NULL)=0'
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-4
+  title: vpi_get_str(vpiFullName) of a module returns NULL
+  clause: '38.11'
+  repro: 'Probe main run: vpi_get_str(vpiFullName, h) for each module of vpi_iterate(vpiAllModules, design)'
+  expected: '"The VPI routine vpi_get_str() shall return string property values." The Instance diagram (37.10) gives
+    modules "str: vpiFullName"'
+  actual: 'type=32 name=sub # (.P(3)) defName=sub fullName=(null) line=1, and the same for top and sub # (.P(5));
+    the model dump has vpiFullName: sub # (.P(3)) (line 35), and nets return one (top.w)'
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-5
+  title: vpi_get_str(vpiType ) returns NULL
+  clause: '38.11'
+  repro: 'Probe run x: vpi_get_str(vpiType , top)'
+  expected: '"Using vpi_get_str(vpiType , <object_handle>) returns a pointer to a string containing the name of
+    the type constant." (37.3.2) Here that is vpiModule'
+  actual: x vpi_get_str(vpiType , top)=(null), while x vpi_get64(vpiType, top)=32
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-6
+  title: vpi_get_value() on a parameter returns 0 and clears the format field (interpretation)
+  clause: '38.15'
+  repro: 'Probe run x: vpi_get_value(P, &v) with v.format = vpiIntVal on parameter P of sub (default 3), then the
+    same on vpi_handle(vpiExpr, P)'
+  expected: '"The format of the value shall be set by the format field of the structure." Only vpiObjTypeVal lets
+    the routine change the format field; 37.28 note 1 gives a value parameter a value through vpi_get_value()'
+  actual: 'x vpi_get_value(P, vpiIntVal)=0 format=0, while x vpi_handle(vpiExpr, P)=handle value=3. Interpretation:
+    a cleared format field means the call failed without an error'
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-7
+  title: vpi_handle_by_name( ) with a NULL scope crashes
+  clause: '38.21'
+  repro: 'Probe run n2: vpi_handle_by_name( "top", NULL)'
+  expected: '"If scope is NULL, then name shall be searched for from the top level of hierarchy."'
+  actual: 'The process ends with Segmentation fault (exit code 139) before its next printf: probe_n2.txt stops after
+    its first two lines'
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-8
+  title: vpi_iterate(vpiModule, NULL) crashes
+  clause: '38.23'
+  repro: 'Probe run n1: vpi_iterate(vpiModule, NULL)'
+  expected: '"Top-level modules shall be accessed using vpi_iterate() with a NULL reference object." (37.5)'
+  actual: 'The process ends with Segmentation fault (exit code 139) before its next printf: probe_n1.txt stops after
+    its first two lines'
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-9
+  title: vpi_mcd_open() opens no file
+  clause: '38.27'
+  repro: 'Probe main run: vpi_mcd_open("probe _mcd.txt") from the writable folder vpi-probe'
+  expected: '"The VPI routine vpi_mcd_open() shall open a file for writing and shall return a corresponding multichannel
+    description number (mcd)." "The vpi_mcd_open() routine shall return a 0 on error."'
+  actual: vpi_mcd_open=0 name=(null), and probe_mcd.txt does not exist afterwards
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-10
+  title: vpi_mcd_printf() writes nothing to channel 1
+  clause: '38.28'
+  repro: 'Probe run x: vpi_mcd_printf(1, "mcd1 line\n"); stdout and stderr captured to separate files'
+  expected: '"The VPI routine vpi_mcd_printf() shall write to one or more channels (up to 31) determined by the
+    mcd." Channel 1 "is reserved for the output channel of the tool". "The routine shall return the number of characters
+    printed or return EOF if an error occurred."'
+  actual: x vpi_mcd_printf(1)=0 ; mcd1 line is in neither probe_x.txt nor probe_x_stderr.txt
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-11
+  title: vpi_mcd_vprintf() is declared but not defined
+  clause: '38.29'
+  repro: 'Link test: linkvprintf.cpp calls vpi_mcd_vprintf(1, fmt, ap)'
+  expected: vpi_mcd_vprintf() returns "The number of characters written."; vpi_user.h declares it
+  actual: 'lld-link: error: undefined symbol: vpi_mcd_vprintf; the routine is not among the symbols of hldb.lib
+    (vpi_defined.txt)'
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-12
+  title: vpi_printf() writes nothing
+  clause: '38.30'
+  repro: 'Probe main run: vpi_printf("probe line\n"); run x: vpi_printf("probe line %d\n", 5), with stdout and stderr
+    captured to separate files'
+  expected: '"The VPI routine vpi_printf() shall write to both the output channel of the tool that invoked the PLI
+    application and the current tool log file." "The routine shall return the number of characters printed or return
+    EOF if an error occurred."'
+  actual: vpi_printf returned 0 and x vpi_printf=0; probe line is in no output file, while HLDB's own VPI ERROR
+    messages do reach stdout
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-13
+  title: vpi_vprintf() is declared but not defined
+  clause: '38.41'
+  repro: 'Link test: linkvprintf.cpp calls vpi_vprintf(fmt, ap)'
+  expected: vpi_vprintf() returns "The number of characters written."; vpi_user.h declares it
+  actual: 'lld-link: error: undefined symbol: vpi_vprintf; the routine is not among the symbols of hldb.lib (vpi_defined.txt)'
+  component: ''
+  covered_by: No. New test needed
+- id: TEST-1
+  program_case: '(none: no chapter 38 program)'
+  program: []
+  defect: No test calls a VPI routine, so no rule of clause 38 is checked
+  fix: Add a VPI program that calls each routine that needs no simulator on a small design and checks its result
+    and its errors, including the NULL scope and reference and the output routines
+- id: OBS-1
+  program: VPI probe
+  observation: vpi_get_vlog_info() returns 0 (failure) with product and version (null) , so a VPI application cannot
+    tell which tool it runs in
+- id: OBS-2
+  program: VPI probe
+  observation: 'vpi_register_cb(cbEndOfCompile) and vpi_register_systf() return NULL, and vpi_chk_error() reports
+    nothing: HLDB loads no PLI application and has no simulation to call back from'
+- id: OBS-3
+  program: VPI probe
+  observation: From HLDB's design handle (type 3000, an HLDB addition), vpi_handle_by_name("top", design) finds
+    top but vpi_handle_by_name("top.w", design) returns NULL, while vpi_handle_by_name("w", top) returns top.w .
+    With the standard NULL scope the call crashes (BUG-7)

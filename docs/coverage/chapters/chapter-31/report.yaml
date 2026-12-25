@@ -1,0 +1,592 @@
+# Chapter 31 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 31
+title: Timing checks
+lrm_pages: 895-923
+suite_commit: '7af5ded75f'
+reported: '2026-12-19'
+reported_hlc: '1.84'
+subclauses:
+- clause: '31.1'
+  title: General
+  status: Not applicable
+- clause: '31.2'
+  title: Overview
+  status: Partially supported
+  bugs:
+  - BUG-1
+  - BUG-2
+- clause: '31.3'
+  title: Timing checks using a stability window
+  status: Not applicable
+- clause: 31.3.1
+  title: $setup
+  status: Not tested
+- clause: 31.3.2
+  title: $hold
+  status: Not tested
+- clause: 31.3.3
+  title: $setuphold
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 31.3.4
+  title: $removal
+  status: Not tested
+- clause: 31.3.5
+  title: $recovery
+  status: Not tested
+- clause: 31.3.6
+  title: $recrem
+  status: Not tested
+- clause: '31.4'
+  title: Timing checks for clock and control signals
+  status: Not tested
+- clause: 31.4.1
+  title: $skew
+  status: Not tested
+- clause: 31.4.2
+  title: $timeskew
+  status: Not tested
+- clause: 31.4.3
+  title: $fullskew
+  status: Not tested
+- clause: 31.4.4
+  title: $width
+  status: Partially supported
+  bugs:
+  - BUG-4
+  - BUG-5
+- clause: 31.4.5
+  title: $period
+  status: Not tested
+- clause: 31.4.6
+  title: $nochange
+  status: Partially supported
+  bugs:
+  - BUG-6
+- clause: '31.5'
+  title: Edge-control specifiers
+  status: Partially supported
+  bugs:
+  - BUG-7
+  - BUG-8
+  - BUG-9
+- clause: '31.6'
+  title: 'Notifiers: user-defined responses to timing violations'
+  status: Partially supported
+  bugs:
+  - BUG-10
+- clause: '31.7'
+  title: Enabling timing checks with conditioned events
+  status: Partially supported
+  bugs:
+  - BUG-11
+- clause: '31.8'
+  title: Vector signals in timing checks
+  status: Not tested
+- clause: '31.9'
+  title: Negative timing checks
+  status: Supported
+- clause: 31.9.1
+  title: Requirements for accurate simulation
+  status: Partially supported
+  bugs:
+  - BUG-12
+- clause: 31.9.2
+  title: Conditions in negative timing checks
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 31.9.3
+  title: Notifiers in negative timing checks
+  status: Not tested
+- clause: 31.9.4
+  title: Option behavior
+  status: Not tested
+requirements:
+- clause: '31.1'
+  requirement: Informative list of the clause's topics
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '31.2'
+  requirement: '"no system task can appear in a specify block"'
+  asserted_by: []
+  hlc_reports: 'r13: $display("x"); in a specify block (line 4) gets [SNT:PA1510] 4:4: Syntax error: extraneous
+    input ''$'' expecting {''('', ''if'', ''specparam'', DOLLAR_SETUP, ... (token list cut); the $setup on line
+    3 gets no message'
+  status: Not tested
+- clause: '31.2'
+  requirement: '"no timing check can appear in procedural code"'
+  asserted_by: []
+  hlc_reports: 'r01: initial $setup(d, posedge clk, 1); (line 5) gets [SNT:PA1510] 5:10: Syntax error: mismatched
+    input ''$setup'' expecting {POUND_POUND_DELAY, ... (token list cut); control: the same check in a specify block
+    (line 3) gets no message'
+  status: Not tested
+- clause: '31.2'
+  requirement: '"Reference events and data events shall only be detected by timing checks when their associated
+    conditions are true."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '31.2'
+  requirement: '"Like expressions for module path delays, timing check limit values are constant expressions that
+    can include specparams."'
+  asserted_by: []
+  hlc_reports: 'r08: the specparam limit tSU (line 4) gets [WRN:DV4830] 4:28: Cannot resolve "tSU". (BUG-1); the
+    input net w as a limit (line 5) gets no message (BUG-2, interpretation)'
+  status: Not supported
+  findings:
+  - BUG-1
+  - BUG-2
+- clause: 31.3.1
+  requirement: 'Syntax 31-3: $setup ( data_event , reference_event , timing_check_limit [ , [ notifier ] ] ) ;'
+  asserted_by: []
+  hlc_reports: 'r11 line 4 $setup(d, posedge clk &&& en, 1, n);: a Tchk of vpiTchkType setup with 4 TchkTerms; no
+    message'
+  status: Not tested
+- clause: 31.3.1
+  requirement: 'Table 31-1: the $setup limit is a "Non-negative constant expression"'
+  asserted_by: []
+  hlc_reports: 'r09: $setup(d, posedge clk, -1); (line 4) gets [ERR:CP3329] 4:28: Value is out of range: $setup limit
+    must be non-negative.; control: limit 1 (line 3) gets no message'
+  status: Not tested
+- clause: 31.3.1
+  requirement: '"When the limit is zero, the $setup check shall never issue a violation."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.3.2
+  requirement: 'Syntax 31-4: $hold ( reference_event , data_event , timing_check_limit [ , [ notifier ] ] ) ;'
+  asserted_by: []
+  hlc_reports: 'r11 line 5 $hold(posedge clk, d &&& (en == 1''b1), 1, n);: a Tchk of vpiTchkType hold with 4 TchkTerms;
+    no message'
+  status: Not tested
+- clause: 31.3.2
+  requirement: '"When the limit is zero, the $hold check shall never issue a violation."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.3.3
+  requirement: 'Syntax 31-5: $setuphold takes a reference event, a data event and two limits, then optional notifier,
+    timestamp_condition, timecheck_condition, delayed_reference and delayed_data'
+  asserted_by: []
+  hlc_reports: 'r11 line 6 $setuphold(posedge clk, d, 1, 1, n, en, en, dclk, dd);: no message, but the Tchk has
+    6 TchkTerms for 9 arguments; the timecheck_condition en, dclk and dd are missing (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 31.3.3
+  requirement: "\"The $setuphold check shall report a timing violation when the reference and data events occur\
+    \ simultaneously.\" \u2022 \"When both limits are zero, the $setuphold check shall never issue a violation.\""
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.3.4
+  requirement: 'Syntax 31-6: $removal ( reference_event , data_event , timing_check_limit [ , [ notifier ] ] ) ;'
+  asserted_by: []
+  hlc_reports: 'r11 line 7 $removal(posedge clr, posedge clk, 1, n);: a Tchk of vpiTchkType removal with 4 TchkTerms;
+    no message'
+  status: Not tested
+- clause: 31.3.4
+  requirement: '"When the limit is zero, the $removal check shall never issue a violation."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.3.5
+  requirement: 'Syntax 31-7: $recovery ( reference_event , data_event , timing_check_limit [ , [ notifier ] ] )
+    ;'
+  asserted_by: []
+  hlc_reports: 'r11 line 8 $recovery(posedge clr, posedge clk, 1, n);: a Tchk of vpiTchkType recovery with 4 TchkTerms;
+    no message'
+  status: Not tested
+- clause: 31.3.5
+  requirement: '"When the limit is zero, the $recovery check shall never issue a violation."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.3.6
+  requirement: 'Syntax 31-8: $recrem takes a reference event, a data event and two limits, then the same optional
+    arguments as $setuphold'
+  asserted_by: []
+  hlc_reports: 'r11 line 9 $recrem(posedge clr, posedge clk, 1, 1, n);: a Tchk of vpiTchkType recrem with 5 TchkTerms;
+    no message. The optional condition and delayed-signal arguments were tried only on $setuphold'
+  status: Not tested
+- clause: 31.3.6
+  requirement: "\"The $recrem check shall report a timing violation when the reference and data events occur simultaneously.\"\
+    \ \u2022 \"When both limits are zero, the $recrem check shall never issue a violation.\""
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '31.4'
+  requirement: '"For checks specifying only one signal, the reference event and data event are derived from that
+    one signal."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.4.1
+  requirement: 'Syntax 31-9: $skew ( reference_event , data_event , timing_check_limit [ , [ notifier ] ] ) ;'
+  asserted_by: []
+  hlc_reports: 'r11 line 10 $skew(posedge clk, d, 1, n);: a Tchk of vpiTchkType skew with 4 TchkTerms; no message'
+  status: Not tested
+- clause: 31.4.1
+  requirement: "\"Simultaneous transitions on the reference and data signals shall not cause $skew to report a timing\
+    \ violation, even when the skew limit value is zero.\" \u2022 $skew waits for the data event and reports every\
+    \ late one"
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.4.2
+  requirement: $timeskew takes a reference event, a data event, a limit, then optional notifier, event_based_flag
+    and remain_active_flag
+  asserted_by: []
+  hlc_reports: 'r11 line 11 $timeskew(posedge clk, d, 1, n, 1, 1);: a Tchk of vpiTchkType timeskew with 6 TchkTerms;
+    no message'
+  status: Not tested
+- clause: 31.4.2
+  requirement: '"A violation shall be reported immediately upon an elapse of time after the reference event equal
+    to the limit, and the check shall become dormant ..."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.4.3
+  requirement: $fullskew takes a reference event, a data event, two limits, then optional notifier, event_based_flag
+    and remain_active_flag
+  asserted_by: []
+  hlc_reports: 'r11 line 12 $fullskew(posedge clk, d, 1, 2, n, 1, 1);: a Tchk of vpiTchkType fullskew with 7 TchkTerms;
+    no message'
+  status: Not tested
+- clause: 31.4.3
+  requirement: '"A violation shall be reported immediately upon elapse of the time limit after the timestamp event
+    if a timecheck event does not occur in this time, turning the timing check dormant."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.4.4
+  requirement: '"A compilation error shall occur if the reference event is not an edge specification." ($width)'
+  asserted_by: []
+  hlc_reports: 'r02: $width(clk, 5, 0); (line 4) gets [SNT:PA1510] 4:11: Syntax error: mismatched input ''clk''
+    expecting {''posedge'', ''negedge'', ''edge''},; control: $width(posedge clk, 5, 0); (line 3) gets no message'
+  status: Not tested
+- clause: 31.4.4
+  requirement: '"It is permissible to not specify both the threshold and notifier arguments, making the default
+    value for the threshold zero." The LRM lists $width ( negedge clr, lim ); under "Legal Calls"'
+  asserted_by: []
+  hlc_reports: 'r15: $width(negedge clr, 5); (line 4) gets [SNT:PA1510] 4:25: Syntax error: no viable alternative
+    at input ''5)'',; control: $width(negedge clr, 5, 0); (line 3) gets no message (BUG-4, interpretation)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: 31.4.4
+  requirement: '"If the notifier is present, a non-null value for the threshold shall also be present." The LRM
+    lists $width ( negedge clr, lim, , notif ); and $width ( negedge clr, lim, notif ); under "Illegal Calls"'
+  asserted_by: []
+  hlc_reports: "r04: $width(negedge clr, 5, , n); (line 5) gets [SNT:PA1510] 5:27: Syntax error: extraneous input\
+    \ ',' expecting {''b0', ''b1', ... (token list cut) \u2022 r16: $width(negedge clr, 5, n); (line 5) gets no\
+    \ message (BUG-5)"
+  status: Partially supported
+  findings:
+  - BUG-5
+- clause: 31.4.5
+  requirement: '"A compilation error shall occur if the reference event is not an edge specification." ($period)'
+  asserted_by: []
+  hlc_reports: 'r03: $period(clk, 10); (line 4) gets [SNT:PA1510] 4:12: Syntax error: mismatched input ''clk'' expecting
+    {''posedge'', ''negedge'', ''edge''},; control: $period(posedge clk, 10); (line 3) gets no message. r11 line
+    13: a Tchk of vpiTchkType period with 3 TchkTerms'
+  status: Not tested
+- clause: 31.4.6
+  requirement: '"The reference event can be specified with the posedge or the negedge keyword, but the edge-control
+    specifiers (see 31.5) cannot be used."'
+  asserted_by: []
+  hlc_reports: 'r05: $nochange(edge [01] clk, d, 0, 0); (line 4) gets no message for the rule, only [ERR:DV4811]
+    1:1: Design model has 1 orphan object(s). and [ERR:DV4812] Design model has 2 weakly referenced object(s)., which a legal edge-control specifier also
+    gives (BUG-9); control: $nochange(posedge clk, d, 0, 0); (line 3) (BUG-6)'
+  status: Not supported
+  findings:
+  - BUG-9
+  - BUG-6
+- clause: 31.4.6
+  requirement: "\"If both the offsets are zero, the size of the region shall not change.\" \u2022 \"It shall not\
+    \ be a violation if posedge clk and a transition on data occur simultaneously.\""
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '31.5'
+  requirement: 'Syntax 31-2: an edge_descriptor is 01, 10, z_or_x zero_or_one or zero_or_one z_or_x, so x0, x1,
+    z0, z1, 0x, 1x, 0z and 1z are legal and 00 is not'
+  asserted_by: []
+  hlc_reports: "r18 edge [x1] and r19 edge [z0] (line 4) get [SNT:PA1510] 4:22: Syntax error: missing INTEGRAL_NUMBER\
+    \ at ']', (BUG-7); their controls edge [10, 1x] and edge [10, 1z] (line 3) get no syntax message \u2022 r06\
+    \ edge [00] (line 4) gets no syntax message (BUG-8)"
+  status: Not supported
+  findings:
+  - BUG-7
+  - BUG-8
+- clause: '31.5'
+  requirement: 'Footnote 38: "Embedded spaces are illegal."'
+  asserted_by: []
+  hlc_reports: 'r07: edge [0 1] (line 4) gets [SNT:PA1510] 4:22: Syntax error: extraneous input ''1'' expecting
+    {'','', '']''},'
+  status: Not tested
+- clause: '31.5'
+  requirement: '"The edge-control specifiers can be used to control events in timing checks based on specific edge
+    transitions between 0, 1, and x."'
+  asserted_by: []
+  hlc_reports: 'r17: the legal $setup(d, edge [01, 0x] clk, 1); gets [ERR:DV4811] 1:1: Design model has 1 orphan object(s). and
+    [ERR:DV4812] Design model has 3 weakly referenced object(s).; its reference TchkTerm holds only clk, with no vpiEdge and no descriptors
+    (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: '31.6'
+  requirement: notifier ::= variable_identifier (Syntax 31-1)
+  asserted_by: []
+  hlc_reports: 'r10: the net w as a notifier (line 6) gets no message (BUG-10); control: the variable n (line 5)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: '31.6'
+  requirement: '"The notifier is an optional argument to all system timing checks and can be omitted from the timing
+    check call without adversely affecting its operation."'
+  asserted_by: []
+  hlc_reports: 'r11: line 16 has no notifier and the other 12 checks have one; no message'
+  status: Not tested
+- clause: '31.6'
+  requirement: '"Every timing check can include an optional notifier that toggles whenever the timing check detects
+    a violation." (31.2)'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '31.7'
+  requirement: 'Syntax 31-2: a scalar_timing_check_condition compares with a scalar_constant, which is one of 1''b0,
+    1''b1, 1''B0, 1''B1, ''b0, ''b1, ''B0, ''B1, 1 and 0'
+  asserted_by: []
+  hlc_reports: 'r14: &&& (en == 2''b10) (line 4) gets no message (BUG-11); control: &&& (en == 1''b1) (line 3).
+    r11 lines 4 and 5 keep each condition as an Operation of vpiOpType timing and cond (97)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: '31.7'
+  requirement: "\"When comparisons are deterministic, an x value on the conditioning signal shall not enable the\
+    \ timing check.\" \u2022 \"For nondeterministic comparisons, an x on the conditioning signal shall enable the\
+    \ timing check.\""
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '31.7'
+  requirement: '"The conditioning signal shall be a scalar net; if a vector net or an expression resulting in a
+    multibit value is used, then the LSB of the vector net or the expression value is used."'
+  asserted_by: []
+  hlc_reports: 'r14: the 2-bit en is accepted with no message; which bit decides is run time'
+  status: Not tested
+- clause: '31.8'
+  requirement: "\"Either or both signals in a timing check can be a vector.\" \u2022 \"This shall be interpreted\
+    \ as a single timing check where the transition of one or more bits of a vector is considered a single transition\
+    \ of that vector.\""
+  asserted_by: []
+  hlc_reports: 'r11 line 16 $setup(v, edge [01, 10, 0x] clk, 1); with input [3:0] v: one Tchk; the single-transition
+    rule is run time'
+  status: Not tested
+- clause: '31.9'
+  requirement: '"Both the $setuphold and $recrem timing checks can accept negative values when the negative timing
+    check option is enabled."'
+  asserted_by: []
+  asserted_note: No dedicated program; inconsistent_timing_check compiles $setuphold and $recrem with negative limits
+    (fixture lines 22-26)
+  hlc_reports: Only the two [WRN:CP3484] warnings of section 2; no error for a negative limit
+  status: Supported
+- clause: 31.9.1
+  requirement: '"A timing violation shall be triggered if the signal changes in the violation window, exclusive
+    of the end points." and the other simulation requirements a) and b)'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.9.1
+  requirement: '"Delayed data and reference signals can be declared within the timing check so they can be used
+    in the model''s functional implementation for more accurate simulation."'
+  asserted_by: []
+  hlc_reports: 'r12: after $setuphold(posedge clk, d, -3, 8, n, , , dclk, dd); (line 4), always @(posedge dclk)
+    q <= dd; (line 6) gets [ERR:CP3030] 6:20: "dclk" is not declared. and [ERR:CP3030] 6:31: "dd" is not declared. (BUG-12)'
+  status: Not supported
+  findings:
+  - BUG-12
+- clause: 31.9.1
+  requirement: 'Mutually inconsistent negative limits: "In these situations, the simulator shall issue a warning."'
+  asserted_by:
+  - inconsistent_timing_check
+  asserted_note: inconsistent_timing_check (ReportsSingleCheckWithoutSolution, ReportsMutuallyInconsistentChecks)
+  hlc_reports: "[WRN:CP3484] 23:5: The negative limits of timing check \"$setuphold(CP\" are not consistent, TI). \u2022 [WRN:CP3484]\
+    \ 25:5: The negative limits of timing check \"$recrem(CP\" are not consistent, A).; none for the consistent checks on D and\
+    \ B"
+  status: Supported
+- clause: 31.9.1
+  requirement: "\"If the adjusted limit becomes less than or equal to 0, the limit shall be set to 0, and the simulator\
+    \ shall issue a warning.\" \u2022 \"The inconsistency shall be resolved by changing the smallest negative limit\
+    \ value to 0 ...\""
+  asserted_by: []
+  hlc_reports: Run time, out of scope (delay calculation)
+  status: Not tested
+- clause: 31.9.2
+  requirement: 'Conditions in negative timing checks: "additional arguments are provided to make this possible"
+    (timestamp_condition and timecheck_condition)'
+  asserted_by: []
+  hlc_reports: 'r11 line 6: the timestamp_condition en is kept and the timecheck_condition en is missing (BUG-3)'
+  status: Partially supported
+  findings:
+  - BUG-3
+- clause: 31.9.2
+  requirement: '"Delayed signals are only created for the reference and data signals and not for any condition signals
+    associated with them."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.9.3
+  requirement: '"Notifier variables in negative timing checks shall be toggled when the timing check detects a timing
+    violation, which occurs when the delayed signals ... are in violation"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 31.9.4
+  requirement: '"the ability of simulators to handle negative values in $setuphold and $recrem timing checks shall
+    be enabled with an invocation option"'
+  asserted_by: []
+  hlc_reports: A simulator option, out of scope (interpretation); HLC accepts negative limits without any option
+  status: Not tested
+findings:
+- id: BUG-1
+  title: A specparam used as a timing check limit is not bound
+  clause: '31.2'
+  repro: 'r08: specparam tSU = 2; (line 3), then $setup(d, posedge clk, tSU); (line 4)'
+  expected: '"Like expressions for module path delays, timing check limit values are constant expressions that can
+    include specparams."'
+  actual: '[WRN:DV4830] 4:28: Cannot resolve "tSU".'
+  component: Definition model (binding)
+  covered_by: No. New test needed
+- id: BUG-2
+  title: A non-constant timing check limit is accepted
+  clause: '31.2'
+  repro: 'r08: $setup(d, posedge clk, w); with input w (line 5). Control: the specparam limit of line 4 is at least
+    parsed as a limit'
+  expected: '"timing check limit values are constant expressions". Interpretation: the sentence is read as a rule,
+    although Syntax 31-1 gives timing_check_limit ::= expression'
+  actual: No message for line 5
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-3
+  title: $setuphold drops its timecheck_condition, delayed_reference and delayed_data arguments from the model
+  clause: 31.3.3
+  repro: 'r11: $setuphold(posedge clk, d, 1, 1, n, en, en, dclk, dd); (line 6)'
+  expected: 'Syntax 31-5 lists notifier, timestamp_condition, timecheck_condition, delayed_reference and delayed_data
+    as optional arguments after the two limits; 31.9.2: "additional arguments are provided to make this possible"'
+  actual: 'No message; the Tchk (6:5) has 6 TchkTerms: clk, d, 1, 1, n and the first en. The second en, dclk and
+    dd are missing'
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-4
+  title: The two-argument $width check is a syntax error
+  clause: 31.4.4
+  repro: 'r15: $width(negedge clr, 5); (line 4). Control: $width(negedge clr, 5, 0); (line 3)'
+  expected: '"It is permissible to not specify both the threshold and notifier arguments, making the default value
+    for the threshold zero."; the LRM lists $width ( negedge clr, lim ); under "Legal Calls". Interpretation: Syntax
+    31-1 shows the threshold as required; the text and its example are taken as the rule'
+  actual: '[SNT:PA1510] 4:25: Syntax error: no viable alternative at input ''5)'','
+  component: Parser
+  covered_by: No. New test needed
+- id: BUG-5
+  title: $width accepts a notifier in the threshold position
+  clause: 31.4.4
+  repro: 'r16: $width(negedge clr, 5, n); with reg n (line 5). Control: $width(negedge clr, 5, 0, n); (line 4)'
+  expected: '"If the notifier is present, a non-null value for the threshold shall also be present."; the LRM lists
+    $width ( negedge clr, lim, notif ); under "Illegal Calls", and threshold ::= constant_expression'
+  actual: No message
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-6
+  title: $nochange accepts an edge-control specifier as its reference event
+  clause: 31.4.6
+  repro: 'r05: $nochange(edge [01] clk, d, 0, 0); (line 4). Control: $nochange(posedge clk, d, 0, 0); (line 3)'
+  expected: '"The reference event can be specified with the posedge or the negedge keyword, but the edge-control
+    specifiers (see 31.5) cannot be used."'
+  actual: 'No message for the rule; only [ERR:DV4811] 1:1: Design model has 1 orphan object(s). and [ERR:DV4812] Design model has 2 weakly referenced object(s)., which the legal specifier of r17 also gives (BUG-9)'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-7
+  title: Edge descriptors that start with x or z are syntax errors
+  clause: '31.5'
+  repro: 'r18: $setup(d, edge [x1] clk, 1); (line 4); r19: $setup(d, edge [z0] clk, 1); (line 4). Controls: edge
+    [10, 1x] and edge [10, 1z] (line 3)'
+  expected: 'Syntax 31-2: an edge_descriptor is 01, 10, z_or_x zero_or_one or zero_or_one z_or_x, where z_or_x is
+    x, X, z or Z'
+  actual: 'r18 and r19: [SNT:PA1510] 4:22: Syntax error: missing INTEGRAL_NUMBER at '']'','
+  component: Parser
+  covered_by: No. New test needed
+- id: BUG-8
+  title: The edge descriptor 00 is accepted
+  clause: '31.5'
+  repro: 'r06: $setup(d, edge [00] clk, 1); (line 4). Control: edge [01, 0x] (line 3)'
+  expected: 'Syntax 31-2: an edge_descriptor is 01, 10, z_or_x zero_or_one or zero_or_one z_or_x; 00 is none of
+    them'
+  actual: 'No syntax message; only [ERR:DV4811] 1:1: Design model has 2 orphan object(s). and [ERR:DV4812] Design model has 5 weakly referenced object(s).'
+  component: Parser
+  covered_by: No. New should-fail test needed
+- id: BUG-9
+  title: A legal edge-control specifier is lost from the model, and HLC reports orphan nodes
+  clause: '31.5'
+  repro: 'r17: $setup(d, edge [01, 0x] clk, 1); (line 3), the only timing check'
+  expected: '"The edge-control specifiers can be used to control events in timing checks based on specific edge
+    transitions between 0, 1, and x."'
+  actual: "[ERR:DV4811] 1:1: Design model has 1 orphan object(s). \u2022 [ERR:DV4812] Design model has 3 weakly referenced object(s). \u2022 the reference\
+    \ TchkTerm (3:15-3:32) holds only the RefObj clk, with no vpiEdge and no descriptors, where a posedge term\
+    \ has vpiEdge: posedge (13) (r11)"
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-10
+  title: A net is accepted as a timing check notifier
+  clause: '31.6'
+  repro: 'r10: $setup(d, posedge clk, 1, w); with wire w (line 6). Control: reg n as the notifier (line 5)'
+  expected: notifier ::= variable_identifier (Syntax 31-1)
+  actual: No message
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-11
+  title: A multi-bit constant is accepted in a timing check condition
+  clause: '31.7'
+  repro: 'r14: $setup(d, posedge clk &&& (en == 2''b10), 1); (line 4). Control: &&& (en == 1''b1) (line 3)'
+  expected: 'Syntax 31-2: a scalar_constant is one of 1''b0, 1''b1, 1''B0, 1''B1, ''b0, ''b1, ''B0, ''B1, 1 and
+    0'
+  actual: No message
+  component: Parser
+  covered_by: No. New should-fail test needed
+- id: BUG-12
+  title: The explicit delayed signals of $setuphold are not declared
+  clause: 31.9.1
+  repro: 'r12: $setuphold(posedge clk, d, -3, 8, n, , , dclk, dd); (line 4), then always @(posedge dclk) q <= dd;
+    (line 6)'
+  expected: '"Delayed data and reference signals can be declared within the timing check so they can be used in
+    the model''s functional implementation for more accurate simulation."'
+  actual: "[WRN:DV4830] 6:20: Cannot resolve \"dclk\". \u2022 [WRN:DV4830] 6:31: Cannot resolve \"dd\". \u2022 [ERR:CP3030]\
+    \ 6:20: \"dclk\" is not declared. \u2022 [ERR:CP3030] 6:31: \"dd\" is not declared."
+  component: Definition model (binding)
+  covered_by: No. New test needed
+- id: TEST-1
+  program_case: inconsistent_timing_check
+  program:
+  - inconsistent_timing_check
+  defect: Its header says "The checks on D and B are consistent", but no case checks that they get no warning, so
+    a regression that warns on every negative limit would still pass
+  fix: Add a case that expects exactly 2 InconsistentTimingCheck events, or none at lines 22, 26 and 27
+- id: OBS-1
+  program: Repros r01, r02, r03, r04, r07
+  observation: HLC rejects a timing check in procedural code, a non-edge reference event of $width and $period ,
+    a null threshold before a notifier and an edge descriptor with a space with generic [SNT:PA1510] syntax errors;
+    their expected-token lists do not name the rule broken
+- id: OBS-2
+  program: Repro r09
+  observation: 'A negative $setup limit is an error, [ERR:CP3329] 4:28: Value is out of range: $setup limit must be
+    non-negative. ; Table 31-1 calls the limit a "Non-negative constant expression" but no sentence requires an
+    error, so either outcome is acceptable'
+- id: OBS-3
+  program: inconsistent_timing_check
+  observation: 'The CP3484 message names the check without its edges: $setuphold(CP, TI) for $setuphold(posedge
+    CP, TI, -30, -20, notifier) at line 23'

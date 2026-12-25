@@ -1,0 +1,261 @@
+# Chapter 39 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 39
+title: Assertion API
+lrm_pages: ''
+suite_commit: '7af5ded75f'
+reported: '2026-12-19'
+reported_hlc: ''
+subclauses:
+- clause: '39.1'
+  title: General
+  status: Not applicable
+- clause: '39.2'
+  title: Overview
+  status: Not applicable
+- clause: '39.3'
+  title: Static information
+  status: Not applicable
+- clause: 39.3.1
+  title: Obtaining assertion handles
+  status: Not supported
+  bugs:
+  - BUG-1
+  - BUG-2
+  - BUG-3
+- clause: 39.3.2
+  title: Obtaining static assertion information
+  status: Partially supported
+  bugs:
+  - BUG-4
+  - BUG-5
+- clause: '39.4'
+  title: Dynamic information
+  status: Not applicable
+- clause: 39.4.1
+  title: Placing assertion system callbacks
+  status: Not tested
+- clause: 39.4.2
+  title: Placing assertions callbacks
+  status: Not tested
+- clause: 39.4.2.1
+  title: Placing callbacks for assertions with global clocking future sampled value functions
+  status: Not tested
+- clause: '39.5'
+  title: Control functions
+  status: Not applicable
+- clause: 39.5.1
+  title: Assertion system control
+  status: Not tested
+- clause: 39.5.2
+  title: Assertion control
+  status: Not tested
+- clause: 39.5.3
+  title: VPI functions on deferred assertions and procedural concurrent assertions
+  status: Not tested
+requirements:
+- clause: '39.1'
+  requirement: Informative description of the clause
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '39.2'
+  requirement: Informative overview of what the assertion API is for
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 39.3.1
+  requirement: '"Iterate all assertions in the design: use a NULL reference handle (ref) to vpi_iterate()."'
+  asserted_by: []
+  hlc_reports: 'The probe, run an: vpi_iterate(vpiAssertion, NULL) ends the program with Segmentation fault (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: 39.3.1
+  requirement: '"Iterate all assertions in an instance: pass the appropriate instance handle as a reference handle
+    to vpi_iterate()."'
+  asserted_by: []
+  hlc_reports: 'The probe, run a: vpi_iterate(vpiAssertion, m)=NULL for module m, which holds five concurrent assertions
+    in the model dump (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: 39.3.1
+  requirement: '"Obtain the assertion by name: extend vpi_handle_by_name() to also search for assertion names in
+    the appropriate scope(s)."'
+  asserted_by: []
+  hlc_reports: 'The probe, run a: vpi_handle_by_name("a1", m)=NULL and vpi_handle_by_name("c1", m)=NULL (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 39.3.1
+  requirement: '"Unnamed assertions cannot be found by name."'
+  asserted_by: []
+  hlc_reports: 'Not tried apart: no assertion is found by name (BUG-3)'
+  status: Not tested
+  findings:
+  - BUG-3
+- clause: 39.3.1
+  requirement: To get an assertion of one type, compare vpi_get(vpiType, assertion) with a constant such as vpiCover
+  asserted_by: []
+  hlc_reports: 'The probe, run a, through HLDB''s vpiConcurrentAssertions relation: types 686 (vpiAssert), 688 (vpiCover),
+    687 (vpiAssume), 901 (vpiRestrict) and 686 for lines 2 to 6, as in design_a.sv'
+  status: Not tested
+- clause: 39.3.2
+  requirement: 'Static information: "Assertion name"'
+  asserted_by: []
+  hlc_reports: 'The probe, run a: name=(null) for a1, c1, m1 and r1; the model dump keeps each label as vpiLabel
+    Identifier name:a1 (line 39) (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: 39.3.2
+  requirement: 'Static information: "Assertion type"'
+  asserted_by: []
+  hlc_reports: 'The probe, run a: vpiType is right for all five concurrent assertions'
+  status: Not tested
+- clause: 39.3.2
+  requirement: 'Static information: "Assertion source information: the file, line, and column where the assertion
+    is defined"'
+  asserted_by: []
+  hlc_reports: 'The probe, run a: vpiLineNo is 2 to 6, as in design_a.sv; file and column not read (vpiColumn is
+    missing from the include files, chapter 36, BUG-1)'
+  status: Not tested
+  findings:
+  - BUG-1
+- clause: 39.3.2
+  requirement: 'Static information: "Assertion clocking block/expression"'
+  asserted_by: []
+  hlc_reports: 'The probe, run a: vpi_handle(vpiClockingEvent, a1)=NULL; the model dump holds @(posedge clk) under
+    the assertion''s property spec (vpiClockingEvent Operation start:2:26, line 44) (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 39.3.2
+  requirement: 'Static information: "Instance in which the assertion occurs" and "Module definition containing the
+    assertion"'
+  asserted_by: []
+  hlc_reports: 'Not tried; the model dump gives each assertion vpiParent: Module name:m'
+  status: Not tested
+- clause: 39.4.1
+  requirement: '"No assertion-specific actions can be performed until this callback completes." (cbAssertionSysInitialized)'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 39.4.1
+  requirement: '"Once this callback occurs, no more assertion-related callbacks shall occur, and assertion-related
+    actions shall have no further effect." (cbAssertionSysEnd)'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 39.4.2
+  requirement: '"Once the callback is placed, the user-supplied function shall be called each time the specified
+    event occurs on the given assertion."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope; the probe: vpi_register_assertion_cb(cbAssertionStart) returns NULL (OBS-2)'
+  status: Not tested
+  findings:
+  - OBS-2
+- clause: 39.4.2
+  requirement: '"The callback shall continue to be called whenever the event occurs until the callback is removed."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 39.4.2.1
+  requirement: '"The callback is executed at the nearest tick of the global clock strictly following the callback
+    event."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 39.5.1
+  requirement: '"Once started, attempts shall resume on all assertions."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 39.5.1
+  requirement: '"Once this control is issued, no further assertion-related actions shall be permitted."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 39.5.2
+  requirement: '"For the following operators, the second argument shall be a valid assertion handle"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 39.5.2
+  requirement: '"This step callback shall occur at every clocking event, when stepping is enabled, as the assertion
+    "advances" in evaluation."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 39.5.3
+  requirement: '"vpiAssertionDisable disables the starting of any new attempts without affecting existing attempts"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+findings:
+- id: BUG-1
+  title: vpi_iterate(vpiAsse rtion, NULL) crashes
+  clause: 39.3.1
+  repro: 'Probe run an: vpi_iterate(vpiAsse rtion, NULL)'
+  expected: '"Iterate all assertions in the design: use a NULL reference handle (ref) to vpi_iterate()."'
+  actual: 'The process ends with Segmentation fault (exit code 139) before its next printf: probe_an.txt stops after
+    its first two lines'
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-2
+  title: vpi_iterate(vpiAsse rtion, instance) returns NULL
+  clause: 39.3.1
+  repro: 'Probe run a: vpi_iterate(vpiAsse rtion, m)'
+  expected: '"Iterate all assertions in an instance: pass the appropriate instance handle as a reference handle
+    to vpi_iterate()."'
+  actual: a vpi_iterate(vpiAsse rtion, m)=NULL, while vpi_iterate(vpiConc urrentAssertions, m) returns the five
+    concurrent assertions and the model dump lists them as vpiConcurrentAssertions (5 items) (line 36)
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-3
+  title: vpi_handle_by_name( ) does not find a named assertion
+  clause: 39.3.1
+  repro: 'Probe run a: vpi_handle_by_name( "a1", m) and vpi_handle_by_name( "c1", m)'
+  expected: '"Obtain the assertion by name: extend vpi_handle_by_name( ) to also search for assertion names in the
+    appropriate scope(s)."'
+  actual: a vpi_handle_by_name( "a1", m)=NULL and a vpi_handle_by_name( "c1", m)=NULL
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-4
+  title: Named assertions have no vpiName
+  clause: 39.3.2
+  repro: 'Probe run a: vpi_get_str(vpiName , h) for each assertion of vpi_iterate(vpiConc urrentAssertions, m)'
+  expected: 'Static information includes the "Assertion name"; the Assertion and Concurrent assertion diagrams (37.49,
+    37.50) give it as "str: vpiName"'
+  actual: type=686 name= (null) ... line=2 for a1, and (null) for c1, m1 and r1 too; the model dump keeps the label
+    apart, as vpiLabel Identifier name:a1 start:2:3 end:2:5 (line 39)
+  component: ''
+  covered_by: No. New test needed
+- id: BUG-5
+  title: A concurrent assertion has no vpiClockingEvent
+  clause: 39.3.2
+  repro: 'Probe run a: vpi_handle(vpiClockingEvent, a1)'
+  expected: Static information includes the "Assertion clocking block/expression"; in 37.50, "Clocking event is
+    always the actual clocking event on which the assertion is being evaluated, regardless of whether this is explicit
+    or implicit (inferred)."
+  actual: 'a first concurrent assertion: typeName=(null) vpiClockingEvent=NULL; the model dump holds @(posedge
+    clk) one level down, under the assertion''s property spec (vpiClockingEvent Operation start:2:26 end:2:37, line
+    44)'
+  component: ''
+  covered_by: No. New test needed
+- id: TEST-1
+  program_case: '(none: no chapter 39 program)'
+  program: []
+  defect: No test reads assertions through VPI, so no rule of clause 39 is checked
+  fix: Add a VPI program on a design such as design_a.sv that gets the assertions in the three ways of 39.3.1 and
+    checks the static information of 39.3.2
+- id: OBS-1
+  program: VPI probe
+  observation: The only way to reach the assertions is HLDB's vpiConcurrentAssertions relation (740). Annex M names
+    740 vpiConcurrentAssertion and keeps vpiConcurrentAssertions as an alias; HLDB's include files have only the
+    alias (chapter 36, BUG-1). The immediate assertion i1 is reachable only through its always_comb process
+- id: OBS-2
+  program: VPI probe
+  observation: 'vpi_register_assertion_cb(a1, cbAssertionStart, ...) returns NULL and vpi_chk_error() reports nothing:
+    HLDB has no simulation to call back from'

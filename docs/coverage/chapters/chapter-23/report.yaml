@@ -1,0 +1,1561 @@
+# Chapter 23 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 23
+title: Modules and hierarchy
+lrm_pages: 728-773
+suite_commit: '7af5ded75f'
+reported: '2026-12-18'
+reported_hlc: '1.84'
+subclauses:
+- clause: '23.1'
+  title: General
+  status: Not applicable
+- clause: '23.2'
+  title: Module definitions
+  status: Supported
+- clause: 23.2.1
+  title: Module header definition
+  status: Partially supported
+  bugs:
+  - BUG-12
+- clause: 23.2.2
+  title: Port declarations
+  status: Supported
+- clause: 23.2.2.1
+  title: Non-ANSI style port declarations
+  status: Partially supported
+  bugs:
+  - BUG-2
+- clause: 23.2.2.2
+  title: ANSI style list of port declarations
+  status: Supported
+- clause: 23.2.2.3
+  title: Rules for determining port kind, data type, and direction
+  status: Supported
+- clause: 23.2.2.4
+  title: Default port values
+  status: Partially supported
+  bugs:
+  - BUG-3
+- clause: 23.2.3
+  title: Parameterized modules
+  status: Supported
+- clause: 23.2.4
+  title: Module contents
+  status: Supported
+  bugs:
+  - BUG-23
+- clause: '23.3'
+  title: Module instances (hierarchy)
+  status: Not applicable
+- clause: 23.3.1
+  title: Top-level modules and $root
+  status: Partially supported
+  bugs:
+  - BUG-4
+- clause: 23.3.2
+  title: Module instantiation syntax
+  status: Partially supported
+  bugs:
+  - BUG-5
+  - BUG-6
+  - BUG-7
+- clause: 23.3.2.1
+  title: Connecting module instance ports by ordered list
+  status: Supported
+- clause: 23.3.2.2
+  title: Connecting module instance ports by name
+  status: Partially supported
+  bugs:
+  - BUG-7
+- clause: 23.3.2.3
+  title: Connecting module instance using implicit named port connections (.name)
+  status: Partially supported
+  bugs:
+  - BUG-8
+- clause: 23.3.2.4
+  title: Connecting module instances using wildcard named port connections (.*)
+  status: Partially supported
+  bugs:
+  - BUG-8
+- clause: 23.3.3
+  title: Port connection rules
+  status: Not tested
+- clause: 23.3.3.1
+  title: Port coercion
+  status: Not tested
+- clause: 23.3.3.2
+  title: Port connection rules for variables
+  status: Partially supported
+  bugs:
+  - BUG-9
+  - BUG-10
+- clause: 23.3.3.3
+  title: Port connection rules for nets with built-in net types
+  status: Supported
+- clause: 23.3.3.4
+  title: Port connection rules for interfaces
+  status: Supported
+- clause: 23.3.3.5
+  title: Unpacked array ports and arrays of instances
+  status: Not supported
+  bugs:
+  - BUG-11
+- clause: 23.3.3.6
+  title: Single source nets (uwire)
+  status: Not tested
+- clause: 23.3.3.7
+  title: Port connections with dissimilar net types (net and port collapsing)
+  status: UNVERIFIED
+- clause: 23.3.3.7.1
+  title: Port connections with interconnect net types
+  status: Supported
+- clause: 23.3.3.7.2
+  title: Terminal connections with interconnect net types
+  status: Supported
+- clause: 23.3.3.8
+  title: Connecting signed values via ports
+  status: Not tested
+- clause: '23.4'
+  title: Nested modules
+  status: Not tested
+- clause: '23.5'
+  title: Extern modules
+  status: Not supported
+  bugs:
+  - BUG-12
+  - BUG-13
+- clause: '23.6'
+  title: Hierarchical names
+  status: Partially supported
+  bugs:
+  - BUG-14
+  - BUG-15
+- clause: '23.7'
+  title: Member selects and hierarchical names
+  status: Not tested
+- clause: 23.7.1
+  title: Names with package or class scope resolution operator prefixes
+  status: Not tested
+- clause: '23.8'
+  title: Upwards name referencing
+  status: Partially supported
+  bugs:
+  - BUG-16
+- clause: 23.8.1
+  title: Task and function name resolution
+  status: Not tested
+- clause: '23.9'
+  title: Scope rules
+  status: Partially supported
+  bugs:
+  - BUG-17
+- clause: '23.10'
+  title: Overriding module parameters
+  status: Not tested
+- clause: 23.10.1
+  title: defparam statement
+  status: Partially supported
+  bugs:
+  - BUG-18
+- clause: 23.10.2
+  title: Module instance parameter value assignment
+  status: Not tested
+- clause: 23.10.2.1
+  title: Parameter value assignment by ordered list
+  status: Supported
+- clause: 23.10.2.2
+  title: Parameter value assignment by name
+  status: Supported
+- clause: 23.10.3
+  title: Parameter dependence
+  status: Supported
+- clause: 23.10.4
+  title: Elaboration considerations
+  status: Not applicable
+- clause: 23.10.4.1
+  title: Order of elaboration
+  status: UNVERIFIED
+- clause: 23.10.4.2
+  title: Early resolution of hierarchical names
+  status: UNVERIFIED
+- clause: '23.11'
+  title: Binding auxiliary code to scopes or instances
+  status: Partially supported
+  bugs:
+  - BUG-22
+requirements:
+- clause: '23.1'
+  requirement: 'General: the introduction to modules and the hierarchy'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '23.2'
+  requirement: '"A module definition shall be enclosed between the keywords module and endmodule" and "The identifier
+    following the keyword module shall be the name of the module being defined."'
+  asserted_by:
+  - 23.2--module-definition
+  asserted_note: 23.2--module-definition, module_keyword_basic
+  hlc_reports: No message; the module is in the model with its name and its start and end lines
+  status: Supported
+- clause: '23.2'
+  requirement: '"The keyword macromodule can be used interchangeably with the keyword module to define a module."'
+  asserted_by:
+  - 23.2--macromodule-definition
+  asserted_note: 23.2--macromodule-definition, macromodule_keyword_basic
+  hlc_reports: No message; the module is built as a module
+  status: Supported
+- clause: '23.2'
+  requirement: '"An implementation may choose to treat module definitions beginning with the macromodule keyword
+    differently."'
+  asserted_by: []
+  hlc_reports: HLC treats macromodule as module (the two macromodule programs); the standard allows either
+  status: Not applicable
+- clause: 23.2.1
+  requirement: 'Syntax 23-1: the ANSI style and the non-ANSI style module header'
+  asserted_by:
+  - header_ansi_basic
+  asserted_note: header_ansi_basic, header_non_ansi_basic
+  hlc_reports: One [NTE:CP3180] 20:26 note for the ANSI port b (OBS-1); no other message; both ports are bound with
+    their directions
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 23.2.1
+  requirement: 'Syntax 23-1: the header carries an optional lifetime'
+  asserted_by:
+  - header_lifetime_automatic
+  hlc_reports: No message; the automatic lifetime is held on the one module that declares it
+  status: Supported
+- clause: 23.2.1
+  requirement: 'Syntax 23-1: package imports in the header and the optional timeunit and timeprecision declarations
+    after it'
+  asserted_by:
+  - header_package_import
+  asserted_note: header_package_import, header_timeunits_declaration
+  hlc_reports: No message; the import is held in the header and localparam W2 binds through it; the time unit and
+    precision are bound
+  status: Supported
+- clause: 23.2.1
+  requirement: 'Footnote 1: "A package_import_declaration in a module_ansi_header ... shall be followed by a parameter_port_list
+    or list_of_port_declarations, or both."'
+  asserted_by: []
+  hlc_reports: 'r01: module ok1 import p::*; (input a); (line 4) and module ok2 import p::*; #(parameter int W =
+    1) (); (line 6) give no message; module bad import p::*; (line 8) gives [SNT:PA1510] 9: Syntax error: no viable
+    alternative at input ''module bad import p::*;\nendmodule'','
+  status: Not tested
+- clause: 23.2.1
+  requirement: 'Syntax 23-1: the third form module m(.*); takes the ports of the extern declaration of m (23.5)'
+  asserted_by:
+  - header_wildcard_ports
+  asserted_note: header_wildcard_ports (3 of 6 casesskipped)
+  hlc_reports: No message, but module m(.*) has no ports and the extern declaration is built as a second module
+    (BUG-12)
+  status: Not supported
+  findings:
+  - BUG-12
+- clause: 23.2.2
+  requirement: '"A port can be a declaration of an interface, an event, or a variable or net of any allowed data
+    type, including an array, a structure, or a union." for variables, nets, arrays, structures, unions and interfaces'
+  asserted_by:
+  - port_data_types
+  asserted_note: port_data_types, port_unpacked_array, non_ansi_interface_port, ansi_generic_interface
+  hlc_reports: No message; int, shortreal and tagged structure ports, an unpacked array port and interface ports
+    are bound
+  status: Supported
+- clause: 23.2.2
+  requirement: 'The same sentence for an event port: input event e'
+  asserted_by:
+  - port_event
+  hlc_reports: No message; e is an event input port (run 1118; BUG-1 fixed). Both cases of port_event pass
+  status: Supported
+- clause: 23.2.2
+  requirement: '"Implementations may limit the maximum number of ports in a module definition, but the limit shall
+    be at least 256."'
+  asserted_by:
+  - port_count_256
+  hlc_reports: No message; a module with 256 ports is built with all ports in declaration order
+  status: Supported
+- clause: 23.2.2
+  requirement: Port names can differ from the names of the internal nets and variables; a module is instantiated
+    with connections suited to the instantiating module
+  asserted_by: []
+  hlc_reports: Informative text; the explicit port forms are rows of 23.2.2.1 and 23.2.2.2
+  status: Not applicable
+- clause: 23.2.2.1
+  requirement: A port reference is a simple or escaped identifier, a bit-select, a part-select or a concatenation
+    of these; the first kind of port, with only a port expression, is an implicit port
+  asserted_by:
+  - non_ansi_escaped_identifier
+  asserted_note: non_ansi_escaped_identifier, non_ansi_split_ports, non_ansi_complex_ports, non_ansi_explicit_named,
+    non_ansi_same_port
+  hlc_reports: No message; select and concatenation port expressions are bound to the declared nets; an escaped
+    name drops its backslash
+  status: Supported
+- clause: 23.2.2.1
+  requirement: '"The port expression is optional because ports can be defined that do not connect to anything internal
+    to the module."'
+  asserted_by:
+  - non_ansi_empty_port
+  hlc_reports: No message; the empty port is a null port with size 0 and the explicit port with no expression connects
+    to nothing
+  status: Supported
+- clause: 23.2.2.1
+  requirement: '"Named port connections shall not be used for implicit ports unless the port_expression is a simple
+    identifier or escaped identifier"'
+  asserted_by: []
+  hlc_reports: 'r02: m u2(.b(y), .a(x)); (line 9), where port a of module m(a[3:0], b) is implicit, gives [ERR:CP3200]
+    9:16: "m" has no port "a".; the ordered connection m u1(x, y); (line 8) is accepted'
+  status: Not tested
+- clause: 23.2.2.1
+  requirement: '"Once a port has been defined, there shall not be another port definition with this same name."'
+  asserted_by:
+  - non_ansi_duplicate_port_name
+  hlc_reports: '[ERR:CP3184] 19:18: Port "p" is more than once in the port list, 19:11: previous port. and [ERR:CP3080]
+    19:18: Duplicate declaration or default item: "p", 19:11: previous declaration.'
+  status: Supported
+- clause: 23.2.2.1
+  requirement: '"Each port_identifier in a port_expression ... shall also be declared in the body of the module
+    as one of the following port declarations: input, output, inout (bidirectional), ref, or as an interface port"'
+  asserted_by:
+  - non_ansi_undeclared_port
+  asserted_note: non_ansi_undeclared_port, non_ansi_undeclared_port_expression
+  hlc_reports: '[ERR:CP3182] 21:13: Port "b" is in the port list but is not declared. for each undeclared port, also for select, concatenation and explicit port expressions'
+  status: Supported
+- clause: 23.2.2.1
+  requirement: '"If a port declaration includes a net or variable type, then the port is considered completely declared,
+    and it is an error for the port to be declared again in a variable or net data type declaration."'
+  asserted_by:
+  - non_ansi_complete_port_redeclared
+  hlc_reports: '[ERR:CP3187] 22:8: Port "a" cannot be declared again, its port declaration already gives its type, 21:3: port declared here.'
+  status: Supported
+- clause: 23.2.2.1
+  requirement: '"If the net or variable is declared as a vector, the range specification between the two declarations
+    of a port shall be identical."'
+  asserted_by:
+  - non_ansi_range_mismatch
+  asserted_note: non_ansi_range_mismatch (1 of 3 casesskipped)
+  hlc_reports: 'No message for input [7:0] a; with wire [3:0] a; (r03 lines 6-7), with logic [0:7] a; (lines 10-11)
+    or with scalar reg a; (lines 14-15). Control: wire [7:0] a; (line 3) (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: 23.2.2.1
+  requirement: '"Once a name is used in a port declaration, it shall not be declared again in another port declaration
+    or in a data type declaration."'
+  asserted_by:
+  - non_ansi_duplicate_port_decl
+  asserted_note: non_ansi_duplicate_port_decl, non_ansi_duplicate_port_direction
+  hlc_reports: '[ERR:CP3185] 22:9: Port "aport" is declared more than once.
+    and [ERR:CP3185] 23:10 for the second direction'
+  status: Supported
+- clause: 23.2.2.1
+  requirement: '"If either the port or the net/variable is declared as signed, then the other shall also be considered
+    signed"; nets connected to ports without an explicit net declaration are unsigned unless the port is signed'
+  asserted_by:
+  - non_ansi_signedness
+  asserted_note: non_ansi_signedness, non_ansi_signedness_output
+  hlc_reports: No message; the signedness of each port and net follows the rule
+  status: Supported
+- clause: 23.2.2.1
+  requirement: '"It shall be illegal to specify signed for a port declared as an interconnect port."'
+  asserted_by:
+  - non_ansi_interconnect_signed
+  asserted_note: non_ansi_interconnect_signed, 23.2.2--ic_err_port_declarations
+  hlc_reports: '[ERR:CP3190] 20:29: Interconnect port "a" cannot be signed.'
+  status: Supported
+- clause: 23.2.2.1
+  requirement: 'Syntax 23-3: input, output, inout and ref port declarations and the interface port declaration;
+    one explicit port made of an input and an output part (Example 7)'
+  asserted_by:
+  - non_ansi_port_directions
+  asserted_note: non_ansi_port_directions, non_ansi_mixed_direction, non_ansi_interface_port, 23.2.2--ic_non_ansi_ports
+  hlc_reports: No message; directions, the ref variable and the mixed-direction port are bound
+  status: Supported
+- clause: 23.2.2.2
+  requirement: '"Each module shall be declared either entirely with the list_of_ports syntax ... or entirely with
+    the list_of_port_declarations syntax"'
+  asserted_by:
+  - ansi_mixed_styles
+  hlc_reports: '[SNT:PA1510] 21:2: Syntax error: extraneous input ''input'' expecting (the token list is long; section
+    2 shows it cut)'
+  status: Supported
+- clause: 23.2.2.2
+  requirement: 'Footnote 1: the package import must be followed by a parameter port list or a list of port declarations'
+  asserted_by: []
+  hlc_reports: 'See the 23.2.1 row of footnote 1 (r01): the illegal form is a syntax error'
+  status: Not tested
+- clause: 23.2.2.2
+  requirement: 'Footnote 2: "a ref port shall be of a variable type and an inout port shall not be"'
+  asserted_by:
+  - ansi_ref_net
+  asserted_note: ansi_ref_net, ansi_inout_variable
+  hlc_reports: '[ERR:CP3189] 19:25: Reference port "x" must be a variable, not a net. and [ERR:CP3204]
+    19:26: Inout port "x" must be connected to a net, not a variable.'
+  status: Supported
+- clause: 23.2.2.2
+  requirement: '"It shall be illegal to initialize a port that is not a variable output port or to specify a default
+    value for a port that is not an input port."'
+  asserted_by:
+  - ansi_output_net_initialized
+  asserted_note: ansi_output_net_initialized, ansi_output_variable_initialized, default_value_inout_illegal, default_value_ref_illegal
+  hlc_reports: '[ERR:CP3188] 19:26: A default value is not allowed on output net port "x".; the same error for an inout port and a ref
+    port; none for the legal output var logic x = 1''b1'
+  status: Supported
+- clause: 23.2.2.2
+  requirement: '"The port identifier shall not be redeclared, in part or in full, inside the module body."'
+  asserted_by:
+  - ansi_port_redeclared
+  hlc_reports: '[ERR:CP3186] 20:14: Port "a" is already declared in the module header, 19:22: port declared here.
+    and [ERR:CP3080] 20:14: Duplicate declaration or default item: "a", 19:22: previous declaration.'
+  status: Supported
+- clause: 23.2.2.2
+  requirement: '"Generic interface ports ... cannot be declared using the non-ANSI style list_of_ports syntax" and
+    can only be declared in the ANSI style'
+  asserted_by:
+  - ansi_generic_interface
+  asserted_note: ansi_generic_interface, generic_interface_non_ansi
+  hlc_reports: 'No message for module cpuMod(interface d, interface j); module m(d); interface d; gives two [SNT:PA1510]
+    21: syntax errors'
+  status: Supported
+- clause: 23.2.2.2
+  requirement: ANSI style ports can be explicitly named; "Once a port identifier has been defined, there shall not
+    be another port definition with this same name."
+  asserted_by:
+  - ansi_explicit_named
+  hlc_reports: 'No message; the four ports, their directions and the sizes taken from their expressions are bound.
+    r04: the duplicate .p (line 4) gives [ERR:CP3080] 4:32: Duplicate declaration or default item: "p", 4:19: previous declaration.; .p and .q
+    (line 1) give no message'
+  status: Supported
+- clause: 23.2.2.2
+  requirement: '"The port expression shall not be considered an assignment-like context." and "shall resolve to
+    a legal expression for type of module port"'
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: 23.2.2.2
+  requirement: Ports that share all attributes can be declared together
+  asserted_by:
+  - ansi_shared_attributes
+  hlc_reports: Four [NTE:CP3180] notes (OBS-1); the eight ports, shared directions and signedness are bound
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 23.2.2.3
+  requirement: 'Port kind, data type and direction of the first port: direction defaults to inout, data type to
+    logic, port kind to a net of the default net type for input and inout ports and to a net or variable for output
+    ports as the data type says, and ref is a variable'
+  asserted_by:
+  - port_rules_mh*
+  asserted_note: port_rules_mh*, port_rules_default_nettype, inherited_direction
+  hlc_reports: '[NTE:CP3180] notes in seven of these programs (OBS-1); no other message; every example port has
+    the stated kind, data type, direction and signedness'
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 23.2.2.3
+  requirement: '"module mh4 (var x); // ERROR: direction defaults to inout, which cannot be var"'
+  asserted_by:
+  - port_rules_mh4
+  hlc_reports: '[ERR:CP3204] 19:16: Inout port "x" must be connected to a net, not a variable.'
+  status: Supported
+- clause: 23.2.2.3
+  requirement: '"If the direction, port kind and data type are all omitted, then they shall be inherited from the
+    previous port"; an interconnect port is followed by an interconnect port; a port without a direction inherits
+    it'
+  asserted_by:
+  - port_rules_interconnect_inherited
+  - 23.2.2.3--interface-inherited
+  asserted_note: (since run 1118 also interface ports, whose kind and modport are inherited, 23.2.2.3--interface-inherited)
+  hlc_reports: No message; the inherited direction, kind and type are bound
+  status: Supported
+- clause: 23.2.2.3
+  requirement: '"Unpacked dimensions shall not be inherited from the previous port declaration and shall be repeated
+    for each port with the same dimensions."'
+  asserted_by:
+  - port_rules_mh21
+  hlc_reports: No message; y is a scalar variable although the port before it has an unpacked dimension
+  status: Supported
+- clause: 23.2.2.3
+  requirement: '"If the direction, port kind, and data type are all omitted for the first port in the port list,
+    then all ports shall be assumed to be non-ANSI style"'
+  asserted_by:
+  - port_rules_mh_nonansi
+  hlc_reports: No message; x is a wire input and y a tri0 output, as declared after the list
+  status: Supported
+- clause: 23.2.2.3
+  requirement: '"Explicit port declarations shall inherit only the port direction from the preceding port ... but
+    not other properties." (mh22)'
+  asserted_by:
+  - port_rules_mh22
+  hlc_reports: No message; p_b takes the type of s_b and p_c is a logic net with direction input
+  status: Supported
+- clause: 23.2.2.4
+  requirement: '"A module declaration may specify a default value for each singular input port." Read as: a default
+    on an unpacked array input port is illegal (interpretation)'
+  asserted_by:
+  - default_value_input_variable
+  asserted_note: default_value_input_variable, default_value_unpacked_illegal (1 of 2 cases skipped)
+  hlc_reports: No message for input logic a [1:0] = '{1'b0, 1'b0} (r06 line 4); the singular default (line 1) gives
+    none either (BUG-3)
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 23.2.2.4
+  requirement: '"These default values shall be constant expressions evaluated in the scope of the module where they
+    are defined, not in the scope of the instantiating module."'
+  asserted_by:
+  - default_value_not_constant_illegal
+  asserted_note: default_value_not_constant_illegal, default_value_scope
+  hlc_reports: '[ERR:CP3321] 21:32: A constant expression is required (see "g"). for a compilation-unit variable as default;
+    the default My_DataIn is bound to the compilation-unit parameter'
+  status: Supported
+- clause: 23.2.2.4
+  requirement: '"Defaults can be specified only for input ports and only in ANSI style declarations."'
+  asserted_by:
+  - default_value_inout_illegal
+  asserted_note: default_value_inout_illegal, default_value_ref_illegal, default_value_non_ansi_illegal
+  hlc_reports: '[ERR:CP3188] 19:32: for inout and [ERR:CP3188] 19:30: for ref; [SNT:PA1510] 20:16: Syntax error:
+    mismatched input ''='' expecting '';'', for a non-ANSI port'
+  status: Supported
+- clause: 23.2.2.4
+  requirement: '"A default shall not be specified for a port declared as interconnect (an interconnect port)."'
+  asserted_by:
+  - default_value_interconnect_illegal
+  asserted_note: default_value_interconnect_illegal, 23.2.2--ic_err_port_declarations
+  hlc_reports: '[ERR:CP3191] 19:33: Interconnect port "a" cannot have a default value.'
+  status: Supported
+- clause: 23.2.2.4
+  requirement: '"input ports with default values can be omitted from the instantiation, and the compiler shall insert
+    the corresponding default values."'
+  asserted_by:
+  - default_value_input_variable
+  asserted_note: default_value_input_variable, default_value_scope (2 cases skipped)
+  hlc_reports: 'The port and its default are held in the model; the instance that receives the default needs the
+    elaborated model: UNVERIFIED'
+  status: UNVERIFIED
+- clause: 23.2.2.4
+  requirement: A port without a default that is omitted is left unconnected or is an error, depending on the connection
+    style
+  asserted_by: []
+  hlc_reports: 'r07: .a for a name that does not exist in the instantiating module (line 7) gives [ERR:CP3202] 7:9:
+    Port "a" is connected by name but nothing of that name is declared before the instance. and [WRN:DV4830] 7:9: Cannot resolve "a".'
+  status: Not tested
+- clause: 23.2.3
+  requirement: '"Port declarations can be based on parameter declarations": parameter and localparam in the parameter
+    port list, typed parameters, type parameters, an empty list #()'
+  asserted_by:
+  - parameter_port_list_empty
+  asserted_note: parameter_port_list_empty, parameter_port_type_parameter, parameter_port_typed, parameterized_ansi,
+    parameterized_localparam
+  hlc_reports: One [NTE:CP3180] 24:23 note (OBS-1); the parameters, their types and the port declarations that depend
+    on them are bound
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 23.2.3
+  requirement: The three examples of a parameterized module (ANSI header, local parameters, non-ANSI header)
+  asserted_by:
+  - parameterized_ansi
+  asserted_note: parameterized_ansi, parameterized_localparam, parameterized_non_ansi
+  hlc_reports: The declarations are bound; the case that evaluates the port widths with the default parameters is
+    skipped (needs the elaborated model)
+  status: Supported
+- clause: 23.2.3
+  requirement: '"Parameter types can be redefined for each instance of a module"; the port widths of an instance'
+  asserted_by:
+  - parameter_port_typed
+  asserted_note: parameter_port_typed, parameter_port_type_parameter, parameterized_ansi, parameterized_localparam,
+    parameterized_non_ansi (5 cases skipped)
+  hlc_reports: 'The per-instance values need the elaborated model: UNVERIFIED'
+  status: UNVERIFIED
+- clause: 23.2.4
+  requirement: 'Syntax 23-5: a module holds zero or more module items (declarations, continuous assignments, aliases,
+    processes, generate constructs, gate, UDP, module, interface and program instances, clocking declarations, assertions)'
+  asserted_by:
+  - items_behavior
+  asserted_note: items_behavior, items_declarations, items_generate, items_instances, items_clocking_assertions
+  hlc_reports: '[WRN:CP3242] 30:9: Program "prg" is used, programs are discouraged in favor of UVM. for the program
+    instance in items_instances (OBS-3); the items are held in the model; 3 cases skipped: the assertion through
+    the module''s assertion relation (OBS-2), and two on instances and generate blocks that need the elaborated
+    model'
+  status: Supported
+  findings:
+  - OBS-3
+  - OBS-2
+- clause: 23.2.4
+  requirement: 'Syntax 23-5: specparam declarations and the specify block'
+  asserted_by:
+  - items_specify
+  asserted_note: items_specify (2 of 4 cases skipped)
+  hlc_reports: '[WRN:DV4830] 23:17: Cannot resolve "tRise". and [WRN:DV4830] 23:24: Cannot resolve "tFall". for
+    the path delay (BUG-23 breaks 30.5); the specparam and the one module path are held'
+  status: Supported
+  findings:
+  - BUG-23
+- clause: 23.2.4
+  requirement: 'Footnote 3: a timeunits declaration in the body is legal "only if it repeats and matches a previous
+    timeunits_declaration within the same time scope"'
+  asserted_by:
+  - timeunits_repeated
+  asserted_note: timeunits_repeated, timeunits_mismatch_illegal, header_timeunits_declaration
+  hlc_reports: '[ERR:CP3140] 23:3: Invalid time unit or time precision in "m". for the mismatching timeunit 1ps; none for the repeats'
+  status: Supported
+- clause: 23.2.4
+  requirement: 'An ANSI module body holds only non-port module items: "module_ansi_header ... { non_port_module_item
+    }"'
+  asserted_by:
+  - ansi_body_port_declaration_illegal
+  hlc_reports: '[SNT:PA1510] 21:2: Syntax error: extraneous input ''input'' expecting (long token list, cut in section
+    2)'
+  status: Supported
+- clause: '23.3'
+  requirement: A module is instantiated hierarchically or at top level; hierarchical modules are instantiated explicitly
+    or as nested modules
+  asserted_by: []
+  hlc_reports: Introduction; the rules are rows of 23.3.1 to 23.4
+  status: Not applicable
+- clause: 23.3.1
+  requirement: A module that is not instantiated anywhere is a top-level module, "even if the module instantiation
+    appears in a generate block that is not itself instantiated"
+  asserted_by:
+  - top_level_single
+  asserted_note: top_level_single, top_level_multiple, top_level_ungenerated_instance, root_path
+  hlc_reports: No message; the modules that no instantiation names are found in the model
+  status: Supported
+- clause: 23.3.1
+  requirement: '"A top-level module is implicitly instantiated once, and its instance name is the same as the module
+    name."; instance paths'
+  asserted_by:
+  - top_level_single
+  asserted_note: top_level_single, top_level_multiple, top_level_ungenerated_instance, root_path (15 cases skipped)
+  hlc_reports: 'The cases on the top-level instances and their paths need the elaborated model: UNVERIFIED'
+  status: UNVERIFIED
+- clause: 23.3.1
+  requirement: '"A design shall contain at least one top-level module." Read as: a design that holds no module is
+    illegal (interpretation)'
+  asserted_by:
+  - top_level_none_illegal
+  asserted_note: top_level_none_illegal (1 of 2 casesskipped)
+  hlc_reports: 'Two modules that instantiate each other give [WRN:EL4022] The design has no top-level module. and [ERR:EL4040]
+    25:5: Module "a" instantiates itself, directly or through other modules, 21:5: previous instantiation. (OBS-4). r32: a file with only a package gives
+    no message at all (BUG-4)'
+  status: Partially supported
+  findings:
+  - OBS-4
+  - BUG-4
+- clause: 23.3.1
+  requirement: A local path takes precedence over a top-level path of the same names; $root gives explicit access
+    to the top (A.B.C)
+  asserted_by:
+  - root_path
+  hlc_reports: 'No message; A.B.C.x binds through the local instance A and $root.A.B.C.x through the top-level A.
+    r19: $root.top.m.l.x (line 20) binds'
+  status: Supported
+- clause: 23.3.2
+  requirement: 'Syntax 23-6: instantiation with parameter value assignment, instance names and port connections
+    by order, by name, by .name and by .*'
+  asserted_by:
+  - forward_reference
+  asserted_note: forward_reference, multiple_instances, parameter_assignments, portless_parentheses, 23.3.3.7.1--ic_port_connection_styles
+  hlc_reports: '[NTE:CP3180] notes on two programs (OBS-1); the instances and their connections are bound to the
+    module and its ports'
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 23.3.2
+  requirement: '"The module name can be a module previously declared or one declared later."'
+  asserted_by:
+  - forward_reference
+  asserted_note: forward_reference (3 of 6 casesskipped)
+  hlc_reports: No message; the instance u1 of the later module is bound
+  status: Supported
+- clause: 23.3.2
+  requirement: '"Parameter assignments can be named or ordered." including an empty named assignment .W() that keeps
+    the default (23.10.2.2)'
+  asserted_by:
+  - parameter_assignments
+  asserted_note: parameter_assignments (4 of 10 casesskipped)
+  hlc_reports: 'No message; each assignment is held by position or by name; the values that each instance receives
+    need the elaborated model: UNVERIFIED'
+  status: Supported
+- clause: 23.3.2
+  requirement: '"The instantiations of modules can contain a range specification." (arrays of instances)'
+  asserted_by:
+  - instance_array
+  asserted_note: instance_array (4 of 7 cases skipped)
+  hlc_reports: '[NTE:CP3180] 19:32 note (OBS-1); the instance array and its named connections are bound; the array
+    object and its elements need the elaborated model: UNVERIFIED'
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 23.3.2
+  requirement: '"The list of port connections shall be provided only for modules defined with ports."'
+  asserted_by:
+  - ports_on_portless_illegal
+  hlc_reports: '[ERR:CP3201] 24:15: Too many port connections on instance "u1" of "empty_m". and [ERR:DV4840] Design model object has an invalid name: "id:52", type:RefObj, name:, relation:vpiLowConn. (OBS-5). r13: three connections to a module with
+    two ports (line 6) give the same pair'
+  status: Supported
+  findings:
+  - OBS-5
+- clause: 23.3.2
+  requirement: '"The parentheses shall be required on all module instantiations, even when the instantiated module
+    does not have ports."'
+  asserted_by:
+  - portless_parentheses
+  asserted_note: portless_parentheses, no_parentheses_illegal (1 of 3 cases skipped)
+  hlc_reports: No message for empty_m u2; (r10 line 5) or for empty_m u1; (the skipped fixture line 23); empty_m
+    u1(); (r10 line 4) is accepted (BUG-5)
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 23.3.2
+  requirement: '"One or more module instances ... can be specified in a single module instantiation statement."
+    (ffnand)'
+  asserted_by:
+  - multiple_instances
+  asserted_note: multiple_instances (3 of 6 casesskipped)
+  hlc_reports: Two [NTE:CP3180] notes (OBS-1); the three instances and their named connections are bound; the instances
+    in the tree are UNVERIFIED
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 23.3.2
+  requirement: '"Positional and named module port connections shall not be mixed in the same module instantiation"'
+  asserted_by:
+  - mixed_connections_illegal
+  hlc_reports: '[SNT:PA1510] 24:11: Syntax error: no viable alternative at input ''m u1 (x, .'','
+  status: Supported
+- clause: 23.3.2
+  requirement: '"The three forms of named port connections can be mixed."'
+  asserted_by: []
+  hlc_reports: 'r11: m u2(.*, .a(b)); (line 6) and r07: m u1(.a(), .b); (line 5) give no message'
+  status: Not tested
+- clause: 23.3.2
+  requirement: '"The .* token pair shall appear at most once in a list of port connections."'
+  asserted_by:
+  - wildcard_twice_illegal
+  asserted_note: wildcard_twice_illegal (1 of 3 casesskipped)
+  hlc_reports: No message for m u3(.*, .*); (r11 line 7) or for the skipped fixture's line 24; m u1(.*); (line 5)
+    is accepted (BUG-6)
+  status: Not supported
+  findings:
+  - BUG-6
+- clause: 23.3.2.1
+  requirement: 'Connection by ordered list: the port expressions "shall be in the same order as the ports listed
+    in the module declaration"'
+  asserted_by:
+  - forward_reference
+  asserted_note: forward_reference, default_value_scope
+  hlc_reports: No message; the ordered arguments are bound to the ports in order
+  status: Supported
+- clause: 23.3.2.1
+  requirement: '"A blank port connection shall represent the situation where the port is not to be connected.";
+    an omitted connection to an input with a default uses the default'
+  asserted_by: []
+  hlc_reports: 'r13: m u3(, y); (line 7) gives no message; the use of the default needs the elaborated model: UNVERIFIED'
+  status: Not tested
+- clause: 23.3.2.2
+  requirement: 'Connection by name: "The port_name shall be the name specified in the module declaration."'
+  asserted_by: []
+  hlc_reports: 'r12: .zz(b) (line 6) gives [ERR:CP3200] 6:16: "m" has no port "zz".'
+  status: Not tested
+- clause: 23.3.2.2
+  requirement: Named connections to ports and the optional empty .port_name() connection
+  asserted_by:
+  - multiple_instances
+  asserted_note: multiple_instances, instance_array, 23.3.3.7.1--ic_port_connection_styles
+  hlc_reports: 'No message; .q() and .qbar() are held as empty connections; the rule "the default value shall not
+    be used" for .port_name() needs the elaborated model (r07 line 5: no message)'
+  status: Supported
+- clause: 23.3.2.2
+  requirement: '"Multiple module instance port connections are not allowed." (the same port connected twice)'
+  asserted_by: []
+  hlc_reports: 'r12: .a(a), .a(b) (line 7) and .o(c), .o(d) (line 8) give no message; line 5 is the control (BUG-7)'
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: 23.3.2.3
+  requirement: '.name connection: "if the instance port name matches the connecting port name"'
+  asserted_by:
+  - 23.3.3.7.1--ic_port_connection_styles
+  hlc_reports: No message; leaf u3(.p); binds port p to the net p
+  status: Supported
+- clause: 23.3.2.3
+  requirement: A .name connection with no signal of that name "shall not create an implicit net declaration and
+    an error shall be issued, even if the port has a specified default value"
+  asserted_by: []
+  hlc_reports: 'r07: m u3(.a, .b); (line 7) with no a in the instantiating module gives [ERR:CP3202] 7:9: Port "a" is connected by name but nothing of that name is declared before the instance. and [WRN:DV4830] 7:9: Cannot resolve "a".;
+    lines 5, 6 and 8 give none'
+  status: Not tested
+- clause: 23.3.2.3
+  requirement: '"The declarations on each side of the port connection shall have equivalent data types." for .name
+    and for .* (an implicit .* is equivalent to .name for every port)'
+  asserted_by: []
+  hlc_reports: 'r08: m u2(.a); (line 7) and m u3(.*); (line 8) connect a 4-bit logic [3:0] a to an 8-bit port: no
+    message; .a(a8) (line 6) is the control (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: 23.3.2.3
+  requirement: An implicit .port_identifier connection between nets of two dissimilar net types shall issue an error
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: 23.3.2.4
+  requirement: .* connects every port whose name and equivalent type match; ports that do not match are unconnected
+    or take their default
+  asserted_by:
+  - 23.3.3.7.1--ic_port_connection_styles
+  hlc_reports: 'No message; mid u4(.*); binds the port p. r07: m u2(.*); (line 6) gives no message'
+  status: Supported
+- clause: 23.3.3
+  requirement: '"Each port connection shall be a continuous assignment of source to sink"; values of all data types
+    pass through ports; matching user-defined nettypes merge'
+  asserted_by: []
+  hlc_reports: Run-time and elaboration behaviour; no program and no repro
+  status: Not tested
+- clause: 23.3.3.1
+  requirement: '"A port that is declared as input (output) but used as an output (input) or inout may be coerced
+    to inout. If not coerced to inout, a warning shall be issued."'
+  asserted_by: []
+  hlc_reports: 'r17: assign a = 1''b1; to an input wire (line 2) and wire w = o; reading an output (line 5) give
+    no message (OBS-7)'
+  status: Not tested
+  findings:
+  - OBS-7
+- clause: 23.3.3.2
+  requirement: '"Assignments to variables declared as input ports shall be illegal."'
+  asserted_by:
+  - non_ansi_mixed_direction_write
+  hlc_reports: '[ERR:CP3203] 28:5: Input port "a" cannot be assigned.'
+  status: Supported
+- clause: 23.3.3.2
+  requirement: '"Procedural or continuous assignments to a variable connected to the output port of an instance
+    shall be illegal."'
+  asserted_by: []
+  hlc_reports: 'r14: initial v1 = 1''b1; (line 12) and assign v2 = 1''b1; (line 14) to variables connected to output
+    logic o give no message (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: 23.3.3.2
+  requirement: '"A variable data type is not permitted on either side of an inout port." and an output port can
+    be connected to a net with multiple drivers'
+  asserted_by:
+  - 23.3.3--ic_err_variable_connections
+  asserted_note: 23.3.3--ic_err_variable_connections, ansi_inout_variable
+  hlc_reports: '[ERR:CP3204] 55:12: Inout port "p" must be connected to a net, not a variable.; r14: sub_io u3(.w(v3)); (line 15)
+    gives [ERR:CP3204] 15:16: Inout port "w" must be connected to a net, not a variable.; two outputs on one net (lines 19-20)
+    give no message'
+  status: Supported
+- clause: 23.3.3.2
+  requirement: '"A ref port shall be connected to an equivalent variable data type."'
+  asserted_by: []
+  hlc_reports: 'r14: sub_ref u5(.r(iv)); (line 17) connects an int to ref logic r: no message. Control: .r(v4) (line
+    18) (BUG-10)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: 23.3.3.2
+  requirement: A ref port "cannot be left unconnected"
+  asserted_by: []
+  hlc_reports: 'r14: sub_ref u4(); (line 16) gives [ERR:CP3380] 16:11: Missing value for argument "r", which has no default.'
+  status: Not tested
+- clause: 23.3.3.2
+  requirement: '"It shall be illegal to connect a port variable to an interconnect port or interconnect net."'
+  asserted_by:
+  - 23.3.3--ic_err_variable_connections
+  hlc_reports: '[ERR:CP3207] 53:12: Variable "v" cannot be connected to interconnect net "p". and three more
+    CP3207 errors at their lines'
+  status: Supported
+- clause: 23.3.3.2
+  requirement: An input port that is left unconnected has the initial value of its data type; an input port accepts
+    any expression of a compatible type
+  asserted_by: []
+  hlc_reports: Run-time value; no program
+  status: Not tested
+- clause: 23.3.3.3
+  requirement: '"An inout can be connected to a net (or a concatenation of nets) of a compatible data type or left
+    unconnected, but cannot be connected to a variable."'
+  asserted_by:
+  - 23.3.3--ic_err_variable_connections
+  hlc_reports: '[ERR:CP3204] 55:12: Inout port "p" must be connected to a net, not a variable.'
+  status: Supported
+- clause: 23.3.3.3
+  requirement: An input net port left unconnected has the value z; an input accepts any expression; an initial value
+    change can occur
+  asserted_by: []
+  hlc_reports: Run-time value; no program
+  status: Not tested
+- clause: 23.3.3.4
+  requirement: '"An interface port instance shall always be connected to an interface instance or a higher level
+    interface port. An interface port cannot be left unconnected."'
+  asserted_by:
+  - 23.3.3.4--if_err_module_port_connections
+  hlc_reports: '[ERR:CP3380] 45:7: Missing value for argument "b", which has no default. for sub u1(); and sub u2(.b());'
+  status: Supported
+- clause: 23.3.3.4
+  requirement: A named interface port "shall be connected to an interface instance of the identical type"; a generic
+    interface port accepts an interface instance of any type
+  asserted_by: []
+  asserted_note: 23.3.3.4--if_err_module_port_connections, ansi_generic_interface
+  hlc_reports: '[ERR:CP3205] 49:13: "ib" cannot be connected to interface port "b". and [ERR:CP3205] 51:13: "not_an_if" cannot be connected to interface port "b".; none for the generic ports'
+  status: Supported
+- clause: 23.3.3.5
+  requirement: 'Unpacked array ports: the port and the connected array "shall have the same number of unpacked dimensions,
+    and each dimension of the port shall have the same size"; an array of instances: a mismatch "shall be considered
+    an error"; a packed connection that has too many or too few bits is an error'
+  asserted_by: []
+  hlc_reports: 'r15: sub u2(b, s); (3 elements for 2, line 13), sub u3(c, s); (two unpacked dimensions for one,
+    line 14) and leafc ar2 [1:0] (p3); (3 bits for 2 instances, line 16) give no message; sub u1(a, s); (line 12)
+    and leafc ar1 [1:0] (p2); (line 15) are the controls (BUG-11)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: 23.3.3.6
+  requirement: '"If the net on either side of a port has the net type uwire, a warning shall be issued if the nets
+    are not merged into a single net"'
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: 23.3.3.7
+  requirement: 'Dissimilar net types: the nets merge as Table 23-1 gives (external, internal, or a warning); delay
+    and trireg strength'
+  asserted_by: []
+  hlc_reports: 'r16: a wor net connected to a wand port (line 10) gives no message. The text of Table 23-1 is shifted
+    in the extracted PDF, so which cells say warn is UNVERIFIED (OBS-8)'
+  status: UNVERIFIED
+  findings:
+  - OBS-8
+- clause: 23.3.3.7.1
+  requirement: '"Any port connection with an interconnect net shall merge the dominating and dominated nets into
+    a single net."; both interconnect gives an interconnect net; otherwise the type of the other net'
+  asserted_by:
+  - 23.3.3.7.1--ic_merge_net_types
+  asserted_note: 23.3.3.7.1--ic_merge_net_types, 23.3.3.7.1--ic_port_connection_styles, 23.2.2--ic_ansi_ports
+  hlc_reports: Four [NTE:CP3180] notes in 23.3.3.7.1--ic_merge_net_types (OBS-1); the internal port nets and the
+    resolved net types (wand, tri, wor, wire) are as the rule says
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 23.3.3.7.1
+  requirement: '"It shall be illegal for the type of a simulated net at the end of elaboration to be an interconnect
+    net."'
+  asserted_by:
+  - 23.3.3.7.1--ic_err_unresolved
+  asserted_note: 23.3.3.7.1--ic_err_unresolved (1 of 2cases skipped)
+  hlc_reports: No message for an interconnect net that meets only interconnect ports (r33 lines 4 and 6, and the
+    fixture); a rule of the end of elaboration, so UNVERIFIED
+  status: UNVERIFIED
+- clause: 23.3.3.7.2
+  requirement: '"When connected to a primitive or user-defined primitive (UDP) terminal, an interconnect net shall
+    be treated as though connecting to a scalar wire."'
+  asserted_by:
+  - 23.3.3.7.2--ic_primitive_terminals
+  hlc_reports: No message; the interconnect nets on gate and UDP terminals resolve to wire
+  status: Supported
+- clause: 23.3.3.8
+  requirement: '"The sign attribute shall not cross hierarchy."; port expressions are typed, sized and evaluated
+    as in an assignment'
+  asserted_by: []
+  hlc_reports: 'Run-time value rules; the 23.2.2--ic_err_port_declarations program checks HLC''s [WRN:CP3209] 58:9:
+    Port "w4" connects a signed and an unsigned signal., which is not a rule of this subclause'
+  status: Not tested
+- clause: '23.4'
+  requirement: '"The outer name space is visible to the inner module so that any name declared there can be used,
+    unless hidden by a local name" for nested modules'
+  asserted_by: []
+  hlc_reports: 'r18: assign o = i & w; in inner, nested in outer that declares w, gives no message and binds w'
+  status: Not tested
+- clause: '23.4'
+  requirement: '"Nested modules with no ports that are not explicitly instantiated shall be implicitly instantiated
+    once with an instance name identical to the module name."'
+  asserted_by: []
+  hlc_reports: 'r18: module np nested in outer2 gives no message; the instance needs the elaborated model: UNVERIFIED'
+  status: UNVERIFIED
+- clause: '23.5'
+  requirement: An extern declaration declares the ports of a module "without defining the module itself"
+  asserted_by:
+  - header_wildcard_ports
+  asserted_note: header_wildcard_ports (1 of 6 casesskipped)
+  hlc_reports: 'extern module m(a, b); is built as a second module definition. r09: two module definitions named
+    a (dump lines 53 and 147) and two named b (lines 255 and 349) (BUG-12)'
+  status: Not supported
+  findings:
+  - BUG-12
+- clause: '23.5'
+  requirement: '"If an extern declaration exists for a module, it is possible to use .* as the ports of the module.
+    This usage shall be equivalent to placing the ports (and possibly parameters) of the extern declaration on the
+    module."'
+  asserted_by:
+  - header_wildcard_ports
+  asserted_note: header_wildcard_ports (2 of 6 casesskipped)
+  hlc_reports: 'module m(.*) has no ports (the two port cases skipped); r09 line 9: module c(.*); keeps no ports
+    and no parameter W (BUG-12)'
+  status: Not supported
+  findings:
+  - BUG-12
+- clause: '23.5'
+  requirement: '"An extern module declaration shall match the actual module declaration''s port and parameter lists
+    in correspondence of names, positions, and their equivalent types."'
+  asserted_by: []
+  hlc_reports: 'r09: extern module b(input x, output y); (line 5) with module b(input x); (line 6) gives no message
+    (BUG-13)'
+  status: Not supported
+  findings:
+  - BUG-13
+- clause: '23.5'
+  requirement: Extern declarations "can appear at any level of the instantiation hierarchy, but are visible only
+    within the level of hierarchy in which they are declared"
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: '23.6'
+  requirement: 'Hierarchical names: downward names, absolute names from a top-level module, $root, and an instance
+    array element arr[1].x; names of tasks and functions'
+  asserted_by: []
+  hlc_reports: 'r19: m.l.x, top.m.l.x, $root.top.m.l.x, arr[1].x, m.l.tk;, m.l.fn() and m.y (lines 18-24) give no
+    message and bind'
+  status: Not tested
+- clause: '23.6'
+  requirement: '"Named blocks within named blocks and within tasks and functions shall create new branches", and
+    an object declared in them is referenced by its full hierarchical name'
+  asserted_by: []
+  hlc_reports: 'r20: blk.sv (line 12), top.blk.sv (line 13) and blk.inner.iv (line 14) give [WRN:DV4830] "Failed
+    to bind" for the block and member names; the local references sv, iv and sv inside the blocks (lines 5, 8, 9)
+    bind. r21: fs.b of a static function variable gives [WRN:DV4830] 12:12: Cannot resolve "b". (BUG-14)'
+  status: Not supported
+  findings:
+  - BUG-14
+- clause: '23.6'
+  requirement: '"Objects declared in automatic tasks and functions are exceptions and cannot be accessed by hierarchical
+    name references."'
+  asserted_by: []
+  hlc_reports: 'r21: fa.a (line 13) gives the same [WRN:DV4830] 13:12: Cannot resolve "a". as the legal fs.b of
+    line 12, so no check is visible'
+  status: Not tested
+- clause: '23.6'
+  requirement: '"Hierarchical references into checkers (see Clause 17) shall not be permitted."'
+  asserted_by: []
+  hlc_reports: 'r22: r = c1.v; (line 8) into an instance of a checker gives no message (BUG-15)'
+  status: Not supported
+  findings:
+  - BUG-15
+- clause: '23.6'
+  requirement: Every identifier has a unique hierarchical path name; each scope declares an identifier at most once
+  asserted_by: []
+  hlc_reports: See the 23.9 row on duplicate names (BUG-17)
+  status: Not tested
+  findings:
+  - BUG-17
+- clause: '23.6'
+  requirement: '"The expression shall evaluate to one of the legal index values of the array." for an instance array
+    or loop generate block name followed by a constant expression'
+  asserted_by: []
+  hlc_reports: 'r19: arr[1].x (line 21) is legal and binds; no repro with an index out of range'
+  status: Not tested
+- clause: '23.6'
+  requirement: Named assertion labels and named action blocks create branches that are referenced by hierarchical
+    names (Example 3)
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: '23.7'
+  requirement: A dotted name is a select of a data object or interface port, or a hierarchical name, as the prefix
+    says
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: 23.7.1
+  requirement: '"A name with a package or class scope resolution prefix (::) shall always resolve in a downwards
+    manner"'
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: '23.8'
+  requirement: '"For tasks, functions, named blocks, and generate blocks, SystemVerilog shall look in the enclosing
+    module for the name until it is found or until the root of the hierarchy is reached."'
+  asserted_by: []
+  hlc_reports: 'r24: tk; (a task of the enclosing module, line 4) gives [WRN:DV4830] 4:5: Cannot resolve "tk".,
+    [ERR:DV4813] 4:5: Design model property "Begin/vpiStmt" has a value of invalid type "RefObj". and [ERR:CP3030] 4:5:
+    "tk" is not declared.; fn() (line 6) gives [WRN:DV4830] 6:9: Cannot resolve "fn".. Control: top.v (line 5)
+    binds (BUG-16)'
+  status: Not supported
+  findings:
+  - BUG-16
+- clause: '23.8'
+  requirement: Variables can be referenced from a lower module if the name of the higher module or its instance
+    is known
+  asserted_by: []
+  hlc_reports: 'r24: r = top.v; (line 5) gives no message and binds'
+  status: Not tested
+- clause: 23.8.1
+  requirement: Task and function names resolve in the compilation unit of the reference first
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: '23.9'
+  requirement: '"An identifier shall be used to declare only one item within a scope": two variables of one name,
+    a task named as a variable, a gate instance named as the net on its output'
+  asserted_by: []
+  hlc_reports: 'r23: [ERR:CP3088] 3:7: Variable "v" is defined more than once. for int v; twice (line 3) and [ERR:CP3080]
+    9:7: Duplicate declaration or default item: "n", 7:8: previous one. for not n(n, a); with wire n; (line 9);
+    int t; after task t (line 6) gets no message (BUG-17)'
+  status: Partially supported
+  findings:
+  - BUG-17
+- clause: '23.9'
+  requirement: A directly referenced variable is searched upward to the module boundary only; an identifier used
+    in a task, function or block is found locally first
+  asserted_by: []
+  hlc_reports: 'r30: r = v; (line 4), r = nosuch; (line 5) and return v; in a function (line 8), where v is declared
+    only in the parent module, give [ERR:CP3030] "Undefined variable" errors'
+  status: Not tested
+- clause: '23.9'
+  requirement: Hierarchical paths start at a module, instance, task, function, named block or generate block name;
+    "precedence is given to instance names" over module names
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: '23.10'
+  requirement: Value and type parameters can be overridden; "These constants are local, and cannot be overridden."
+    for localparam
+  asserted_by: []
+  hlc_reports: 'r25: [ERR:CP3154] 8:7: Local parameter "L" cannot be overridden, 1:69: declared here. for .L(1)
+    and [ERR:CP3160] 5:13: Too many parameter overrides, "m" has 2 overridable parameter(s). for #(4, 8, 9); r26:
+    [ERR:CP3154] 12:12 for defparam u3.L = 9;'
+  status: Not tested
+- clause: '23.10'
+  requirement: The rules for the type and range of a value parameter after an override (no type or range, range
+    only, type only, signed with range)
+  asserted_by: []
+  hlc_reports: 'A rule on the final override value; needs the elaborated model: UNVERIFIED'
+  status: UNVERIFIED
+- clause: 23.10.1
+  requirement: '"The expression on the right-hand side of defparam assignments shall be a constant expression involving
+    only numbers and references to parameters."'
+  asserted_by: []
+  hlc_reports: 'r26: defparam u2.P = v; with the variable int v (line 9) gives no message; defparam u1.P = 5; (line
+    8) is the control (BUG-18)'
+  status: Not supported
+  findings:
+  - BUG-18
+- clause: 23.10.1
+  requirement: A defparam right-hand side refers only to parameters "declared in the same module as the defparam
+    statement"
+  asserted_by: []
+  hlc_reports: 'r26: defparam u3.P = u2.P; (line 13) gives [ERR:CP3320] 13:12: This expression is not allowed here (see "top").'
+  status: Not tested
+- clause: 23.10.1
+  requirement: A defparam in a generate block or in an instance array "shall not change a parameter value outside
+    that hierarchy"
+  asserted_by: []
+  hlc_reports: 'r27: defparam somename[i+1].my_flop.xyz = i; gives no message; the rule depends on the unrolled
+    generate block: UNVERIFIED'
+  status: UNVERIFIED
+- clause: 23.10.2
+  requirement: '"The two types of module instance parameter value assignment shall not be mixed" (ordered and named)'
+  asserted_by: []
+  hlc_reports: 'r31: m #(4, .D(8)) u1(); gives [SNT:PA1510] 4:9: Syntax error: no viable alternative at input ''m
+    # (4, .'','
+  status: Not tested
+- clause: 23.10.2.1
+  requirement: 'Ordered list: "The order of the assignments ... shall follow the order of declaration of the parameters
+    within the module"'
+  asserted_by:
+  - parameter_assignments
+  - too_many_parameter_overrides
+  asserted_note: '(since run 1118: more ordered overrides than parameters gets [ERR:CP3160], too_many_parameter_overrides)'
+  hlc_reports: 'No message; m #(4, 8) u_ordered () is held as two ordered assignments; r25: m #(4, 8) u1(); (line
+    4) gives none'
+  status: Supported
+- clause: 23.10.2.2
+  requirement: 'By name: "The name of the parameter shall be the name specified in the instantiated module."'
+  asserted_by: []
+  hlc_reports: 'r25: [ERR:CP3158] 7:8: Overridden parameter "Z" does not exist. for m #(.Z(1)) u4(); (the same error
+    for an interface instance is asserted in chapter 25, 25.8--if_err_subroutines_params)'
+  status: Not tested
+- clause: 23.10.2.2
+  requirement: '"Once a parameter is assigned a value, there shall not be another assignment to this parameter name."'
+  asserted_by:
+  - 23.10.2--parameter-overridden-twice
+  hlc_reports: '[ERR:CP3159] Parameter ... is overridden more than once, for modules, interfaces and classes (23.10.2--parameter-overridden-twice,
+    run 1118; BUG-21 fixed)'
+  status: Supported
+- clause: 23.10.2.2
+  requirement: 'The parameter expression is optional: .W() keeps the default'
+  asserted_by:
+  - parameter_assignments
+  asserted_note: parameter_assignments (4 of 10 casesskipped)
+  hlc_reports: No message; the empty named assignment is held
+  status: Supported
+- clause: 23.10.3
+  requirement: A parameter can be defined with an expression of another parameter, and parameters can have type
+    dependencies
+  asserted_by:
+  - parameterized_localparam
+  asserted_note: parameterized_localparam, parameter_port_type_parameter, parameter_port_typed
+  hlc_reports: 'No message; num_out_bits = 1 << num_code_bits, and ports that depend on N and on type T, are bound;
+    an override that makes an assignment illegal needs the elaborated model: UNVERIFIED'
+  status: Supported
+- clause: 23.10.4.1
+  requirement: 'Order of elaboration: any defparam whose target can be resolved in the hierarchy elaborated so far
+    has its value applied, the others are deferred'
+  asserted_by: []
+  hlc_reports: Elaboration rule; no program, no repro
+  status: UNVERIFIED
+- clause: 23.10.4.2
+  requirement: 'Early resolution of hierarchical names in defparam: "It shall be an error if a hierarchical name
+    in a defparam is resolved before the hierarchy is completely elaborated and that name would resolve differently"'
+  asserted_by: []
+  hlc_reports: Elaboration rules; no program, no repro
+  status: UNVERIFIED
+- clause: '23.11'
+  requirement: '"A bind target scope shall be a module or an interface."'
+  asserted_by:
+  - illegal_bind
+  hlc_reports: '[ERR:CP3241] 40:6: Invalid bind target or instance name: "prg". for a program as target; bind into a module and
+    into an interface are accepted'
+  status: Supported
+- clause: '23.11'
+  requirement: '"it shall be an error for a bind_instantiation to introduce an instance name that clashes with another
+    name in the module name space of the target scope"'
+  asserted_by:
+  - illegal_bind
+  hlc_reports: '[ERR:CP3241] 41:21: Invalid bind target or instance name: "u_clash". and [ERR:CP3241] 42:21: Invalid bind target or instance name: "sig".'
+  status: Supported
+- clause: '23.11'
+  requirement: 'Footnote 4: "If the bind_target_scope or the bind_target_instance is an interface, then the bind_instantiation
+    shall be an interface_instantiation or a checker_instantiation."'
+  asserted_by: []
+  hlc_reports: 'r28: bind tgt_i chk c1(); (line 15), where chk is a module, gives no message; bind tgt_i ifc c3();
+    (line 14) and bind tgt_m chk c2(); (line 13) are the controls (BUG-22)'
+  status: Not supported
+  findings:
+  - BUG-22
+- clause: '23.11'
+  requirement: Instance lists, the second form with one instance, a name that is both an instance and a module,
+    parameter and port association in the bind instantiation, wildcard imports, configurations, defparam and hierarchical
+    references in a bind instantiation, and an error for a bind under another bind
+  asserted_by: []
+  hlc_reports: No program and no repro
+  status: Not tested
+- clause: 6.6.8
+  requirement: 'Rules for using an interconnect net: no continuous assignment to it, no procedural read, no $display
+    of it'
+  asserted_by:
+  - 23.2.2--ic_err_port_declarations
+  hlc_reports: '[ERR:CP3256] 41:10: Interconnect net "y" cannot be used here., 47:19 and 52:26, one for each of the three
+    uses'
+  status: Supported
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: An event port, input event e, is a syntax error
+  clause: 23.2.2
+  repro: 'r05: module m(input event e); (line 3). Control: input logic e0 (line 1)'
+  expected: '"A port can be a declaration of an interface, an event, or a variable or net of any allowed data type,
+    including an array, a structure, or a union." Annex A: data_type has the alternative event.'
+  actual: '[SNT:PA1510] 3:15: Syntax error: no viable alternative at input ''input event'', and [SNT:PA1510] 3:22:
+    Syntax error: extraneous input '')'' expecting '';'','
+  component: Parser
+  covered_by: 'Yes: port_event, both cases skipped (TEST-1)'
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): both cases of port_event pass'
+- id: BUG-2
+  title: Different ranges in a non-ANSI port declaration and its net or variable declaration are accepted
+  clause: 23.2.2.1
+  repro: 'r03: input [7:0] a; with wire [3:0] a; (lines 6-7), with logic [0:7] a; (lines 10-11) and with reg a;
+    for output [7:0] a; (lines 14-15). Control: wire [7:0] a; (line 3)'
+  expected: '"If the net or variable is declared as a vector, the range specification between the two declarations
+    of a port shall be identical."'
+  actual: No message for lines 6-15 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Yes: non_ansi_range_mismatch, IllegalCodeIsAnError skipped (TEST-1)'
+- id: BUG-3
+  title: A default value on an unpacked array input port is accepted
+  clause: 23.2.2.4
+  repro: 'r06: module bad(input logic a [1:0] = ''{1''b0, 1''b0}); (line 4). Control: input logic [1:0] a = 2''b00
+    (line 1)'
+  expected: '"A module declaration may specify a default value for each singular input port." (interpretation) An
+    unpacked array port is not singular, so a default on it is illegal.'
+  actual: No message for line 4
+  component: Semantic checks
+  covered_by: 'Yes: default_value_unpacked_illegal, IllegalCodeIsAnError skipped (TEST-1)'
+- id: BUG-4
+  title: A design with no top-level module gets no diagnostic
+  clause: 23.3.1
+  repro: 'r32: a file holding only package p; int x; endpackage. Control: top_level_none_illegal, two modules that
+    instantiate each other'
+  expected: '"A design shall contain at least one top-level module." (interpretation) A design that holds no module
+    breaks this rule.'
+  actual: 'r32: 0 errors, 0 warnings. The loop design of top_level_none_illegal gets [WRN:EL4022] The design has no top-level module. (a warning) and [ERR:EL4040] 25:5: Module "a" instantiates itself, directly or through other modules, 21:5: previous instantiation.'
+  component: Semantic checks
+  covered_by: 'Yes: top_level_none_illegal, DesignWithoutTopLevelModuleIsAnError skipped (TEST-1)'
+- id: BUG-5
+  title: A module instantiation without parentheses is accepted
+  clause: 23.3.2
+  repro: 'r10: empty_m u2; (line 5). Control: empty_m u1(); (line 4)'
+  expected: '"The parentheses shall be required on all module instantiations, even when the instantiated module
+    does not have ports." Syntax 23-6 has ( [ list_of_port_connections ] ) in every instance.'
+  actual: No message for line 5
+  component: Parser
+  covered_by: 'Yes: no_parentheses_illegal, IllegalCodeIsAnError skipped (TEST-1)'
+- id: BUG-6
+  title: .* twice in one list of port connections is accepted
+  clause: 23.3.2
+  repro: 'r11: m u3(.*, .*); (line 7). Controls: m u1(.*); (line 5), m u2(.*, .a(b)); (line 6)'
+  expected: '"The .* token pair shall appear at most once in a list of port connections." (Syntax 23-6, footnote
+    34)'
+  actual: No message for line 7
+  component: Semantic checks
+  covered_by: 'Yes: wildcard_twice_illegal, IllegalCodeIsAnError skipped (TEST-1)'
+- id: BUG-7
+  title: The same port connected twice by name is accepted
+  clause: 23.3.2.2
+  repro: 'r12: m u3(.a(a), .a(b), .o(c), .e(e)); (line 7) and m u4(.o(c), .o(d), .a(a), .e(e)); (line 8). Controls:
+    line 5, and line 6 for an unknown port'
+  expected: '"Multiple module instance port connections are not allowed."'
+  actual: 'No message for lines 7 and 8. Line 6 gets [ERR:CP3200] 6:16: "m" has no port "zz".'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-8
+  title: .name and .* connections between declarations of different widths are accepted
+  clause: 23.3.2.3
+  repro: 'r08: m u2(.a); (line 7) and m u3(.*); (line 8) with logic [3:0] a and the port input logic [7:0] a. Control:
+    .a(a8) (line 6)'
+  expected: '"The declarations on each side of the port connection shall have equivalent data types." and "An implicit
+    .* port connection is semantically equivalent to an implicit .name port connection for every port declared in
+    the instantiated module" (with two exceptions that do not cover types)'
+  actual: No message for lines 7 and 8
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-9
+  title: Procedural and continuous assignments to a variable connected to an output port are accepted
+  clause: 23.3.3.2
+  repro: 'r14: initial v1 = 1''b1; (line 12) after sub_o u1(.o(v1)); and assign v2 = 1''b1; (line 14) after sub_o
+    u2(.o(v2));. Control: the input port variant, non_ansi_mixed_direction_write'
+  expected: '"Procedural or continuous assignments to a variable connected to the output port of an instance shall
+    be illegal."'
+  actual: No message for lines 12 and 14
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-10
+  title: A ref port connected to a variable of another type is accepted
+  clause: 23.3.3.2
+  repro: 'r14: sub_ref u5(.r(iv)); (line 17) with int iv; and ref logic r. Control: .r(v4) (line 18)'
+  expected: '"A ref port shall be connected to an equivalent variable data type."'
+  actual: No message for line 17
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-11
+  title: Unpacked array ports and arrays of instances accept connections of the wrong size
+  clause: 23.3.3.5
+  repro: 'r15: sub u2(b, s); (line 13), sub u3(c, s); (line 14) and leafc ar2 [1:0] (p3); (line 16). Controls: lines
+    12 and 15'
+  expected: '"the port and the array connected to the port shall have the same number of unpacked dimensions, and
+    each dimension of the port shall have the same size as the corresponding dimension of the array being connected",
+    "If they do not match it shall be considered an error." and "Too many or too few bits to connect all the instances
+    shall be considered an error."'
+  actual: No message for lines 13, 14 and 16
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-12
+  title: An extern module declaration is built as a second module, and module m(.*) takes no ports
+  clause: '23.5'
+  repro: 'r09: extern module a(input x, output y); with module a(input x, output y); (lines 1-2) and extern module
+    c # (parameter int W = 1) (input [W-1:0] x); with module c(.*); (lines 8-9). The fixture of header_wildcard_ports shows the same'
+  expected: '"To support separate compilation, extern declarations of a module can be used to declare the ports
+    on a module without defining the module itself." and "If an extern declaration exists for a module, it is possible
+    to use .* as the ports of the module. This usage shall be equivalent to placing the ports (and possibly parameters)
+    of the extern declaration on the module."'
+  actual: No message. The dump holds two modules named a (vpiDefName at dump lines 53 and 147), two named b (255
+    and 349) and two named c (459 and 515); the module c(.*) (dump lines 511-515) has no port and no parameter
+  component: Definition model
+  covered_by: 'Yes: header_wildcard_ports, three cases skipped (TEST-1)'
+- id: BUG-13
+  title: An extern declaration that does not match its module is accepted
+  clause: '23.5'
+  repro: 'r09: extern module b(input x, output y); (line 5) with module b(input x); (line 6)'
+  expected: '"An extern module declaration shall match the actual module declaration''s port and parameter lists
+    in correspondence of names, positions, and their equivalent types."'
+  actual: No message for lines 5-6
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-14
+  title: A hierarchical name into a named block, or to a variable of a function, does not bind
+  clause: '23.6'
+  repro: 'r20: r = blk.sv; (line 12), r = top.blk.sv; (line 13) and r = blk.inner.iv; (line 14), for initial begin
+    : blk holding static int sv and the block inner. Controls: sv and iv inside the blocks (lines 5, 8, 9). r21:
+    r = fs.b; (line 12) for a static variable of a function. First found as BUG-15 of the chapter 14 report (clocking
+    blocks)'
+  expected: '"Named blocks within named blocks and within tasks and functions shall create new branches." and "Any
+    named SystemVerilog object or hierarchical name reference can be referenced uniquely in its full form by concatenating
+    the names of the modules, module instance names, generate blocks, tasks, functions, assertion labels, named
+    assertion action blocks, or named blocks that contain it."'
+  actual: 'r20: [WRN:DV4830] 12:15: Cannot resolve "blk"., 12:19: ... "sv"., 13:19: ... "blk"., 13:23: ... "sv".,
+    14:15: ... "blk"., 14:19: ... "inner". and 14:25: ... "iv". r21: [WRN:DV4830] 12:12: Cannot resolve "b".'
+  component: Definition model (name binding)
+  covered_by: No. New test needed
+- id: BUG-15
+  title: A hierarchical reference into a checker is accepted
+  clause: '23.6'
+  repro: 'r22: r = c1.v; (line 8) for chk c1(clk); and checker chk(logic c); int v; endchecker'
+  expected: '"Hierarchical references into checkers (see Clause 17) shall not be permitted."'
+  actual: No message for line 8 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-16
+  title: A task or function of the enclosing module, called from a lower module, does not bind
+  clause: '23.8'
+  repro: 'r24: tk; (line 4) and r = fn(); (line 6) in module low, instantiated in top which declares the task and
+    the function. Control: r = top.v; (line 5)'
+  expected: '"For tasks, functions, named blocks, and generate blocks, SystemVerilog shall look in the enclosing
+    module for the name until it is found or until the root of the hierarchy is reached."'
+  actual: '[WRN:DV4830] 4:5: Cannot resolve "tk"., [WRN:DV4830] 6:9: Cannot resolve "fn"., [ERR:DV4813] 4:5: Design model
+    property "Begin/vpiStmt" has a value of invalid type "RefObj". and [ERR:CP3030] 4:5: "tk" is not declared.
+    (the legal task call is an error)'
+  component: Definition model (name binding)
+  covered_by: No. New test needed
+- id: BUG-17
+  title: A task named as a variable is accepted
+  clause: '23.9'
+  repro: 'r23: task t; then int t; (line 6) and wire n; then not n(n, a); (line 9). Control: int v; twice (line
+    3) is reported'
+  expected: '"This rule means it is illegal to declare two or more variables that have the same name, or to name
+    a task the same as a variable within the same module, or to give a gate instance the same name as the name of
+    the net connected to its output."'
+  actual: 'r23: [ERR:CP3088] 3:7: Variable "v" is defined more than once. and [ERR:CP3080] 9:7: Duplicate declaration
+    or default item: "n", 7:8: previous one. Nothing for line 6'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-18
+  title: A defparam whose right-hand side is a variable is accepted
+  clause: 23.10.1
+  repro: 'r26: defparam u2.P = v; (line 9) with int v = 3;. Controls: defparam u1.P = 5; (line 8); line 13 (a parameter
+    of another module) is reported'
+  expected: '"The expression on the right-hand side of defparam assignments shall be a constant expression involving
+    only numbers and references to parameters."'
+  actual: No message for line 9
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-19
+  title: A local parameter can be overridden by name, by defparam and by a third ordered value
+  clause: '23.10'
+  repro: 'r25: m #(.L(1)) u5(); (line 8) and m #(4, 8, 9) u2(); (line 5, interpretation) for localparam int L =
+    3. r26: defparam u3.L = 9; (line 12)'
+  expected: '"These constants are local, and cannot be overridden." and 23.10.2.1 "Local parameters cannot be overridden;
+    therefore, they are not considered part of the ordered list". (interpretation) A third ordered value would assign
+    the local parameter.'
+  actual: No message for r25 lines 5 and 8 or r26 line 12
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r25 now gives [ERR:CP3160] 5:13: Too many parameter overrides,
+    "m" has 2 overridable parameter(s). and [ERR:CP3154] 8:7: Local parameter "L" cannot be overridden, 1:69: declared
+    here.; r26 gives [ERR:CP3154] 12:12 for defparam u3.L = 9;'
+- id: BUG-20
+  title: A named parameter assignment to a parameter that the module does not have gives only a warning
+  clause: 23.10.2. 2
+  repro: 'r25: m #(.Z(1)) u4(); (line 7)'
+  expected: '"The name of the parameter shall be the name specified in the instantiated module."'
+  actual: '[WRN:DV4830] 7:8: Cannot resolve "Z". and exit code 0; an unknown port name in r12 gets the error [ERR:CP3200]
+    6:16: "m" has no port "zz".'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r25 now gives [ERR:CP3158] 7:8: Overridden parameter
+    "Z" does not exist.'
+- id: BUG-21
+  title: A parameter assigned twice by name is accepted
+  clause: 23.10.2. 2
+  repro: 'r25: m #(.W(1), .W(2)) u3(); (line 6). Control: .W(1), .D(2) (line 9)'
+  expected: '"Once a parameter is assigned a value, there shall not be another assignment to this parameter name."'
+  actual: No message for line 6
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 23.10.2--parameter-overridden-twice (added since the report) passes;
+    the second override is reported'
+- id: BUG-22
+  title: A module is bound into an interface without an error
+  clause: '23.11'
+  repro: 'r28: bind tgt_i chk c1(); (line 15) where chk is a module and tgt_i an interface. Controls: bind tgt_i
+    ifc c3(); (line 14), bind tgt_m chk c2(); (line 13)'
+  expected: '"If the bind_target_scope or the bind_target_instance is an interface, then the bind_instantiation
+    shall be an interface_instantiation or a checker_instantiation." (Syntax 23-9, footnote 4)'
+  actual: No message for line 15
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-23
+  title: Specparam names in a module path delay do not bind
+  clause: '30.5'
+  repro: 'r29: (a => b) = (tRise, tFall); (line 5) with specparam tRise = 5; in the module and specparam tFall =
+    6; in the specify block. Found by a chapter 23 test (items_specify)'
+  expected: '"The delay values shall be constant expressions containing literals or specparams" (30.5)'
+  actual: '[WRN:DV4830] 5:17: Cannot resolve "tRise". and [WRN:DV4830] 5:24: Cannot resolve "tFall".'
+  component: Definition model (name binding)
+  covered_by: 'Yes: items_specify, PathDelayUsesTheSpecparams skipped (TEST-1)'
+- id: TEST-1
+  program_case: '14 cases in 10 programs: header_wildcard_ports (OneDefinitionOfModuleM, PortAIsInput, PortBIsOutput),
+    port_event (CompilesWithoutErrors, PortEIsAnEventInput), non_ansi_range_mismatch (IllegalCodeIsAnError), default_value_unpacked_illegal
+    (IllegalCodeIsAnError), items_clocking_assertions (OneAssertion), items_specify (SpecparamsTRiseAndTFall, PathDelayUsesTheSpecparams),
+    top_level_none_illegal (DesignWithoutTopLevelModuleIsAnError), no_parentheses_illegal (IllegalCodeIsAnError),
+    wildcard_twice_illegal (IllegalCodeIsAnError), 23.3.3.7.1--ic_err_unresolved (UnresolvedInterconnectIsRejected)'
+  program:
+  - header_wildcard_ports
+  - port_event
+  - non_ansi_range_mismatch
+  - default_value_unpacked_illegal
+  - items_clocking_assertions
+  - items_specify
+  - top_level_none_illegal
+  - no_parentheses_illegal
+  - wildcard_twice_illegal
+  - 23.3.3.7.1--ic_err_unresolved
+  defect: 'Each case calls GTEST_SKIP() unconditionally, so a rule that HLC breaks (BUG-1 to BUG-6, BUG-12, BUG-23)
+    shows as a skip and no run can show a fix. Two of them are not HLC gaps of the kind stated: items_clocking_assertions
+    expects the assertion through a relation that HLC fills in another way (OBS-2), and the skip of ic_err_unresolved
+    has no reason and a rule that only the elaborated model can check'
+  fix: Remove the skip from the 12 cases that wait on a bug, so that they fail while the bug is open (only a BUG
+    may make a test red); gate ic_err_unresolved on m_design->getElaborated(); for items_clocking_assertions assert
+    the assertion through the relation that holds it
+- id: TEST-2
+  program_case: top_level_none_illegal, DesignWithoutTopLevelModuleIsAnError
+  program:
+  - top_level_none_illegal
+  defect: The case expects the missing top-level module to be an error. HLC prints a warning for it (EL4022) and
+    an error for the instantiation loop (EL4040), and its passing case NoTopLevelModuleIsReported accepts the warning
+  fix: Name the expected severity in the case, or assert the loop error and a separate no-module design (r32)
+- id: OBS-1
+  program: header_ansi_basic and 19 more programs (the CP3180 rows of section 2)
+  observation: '[NTE:CP3180] 20:26: Port "b" has no type and is an implicit wire. is printed for ports whose net kind is implied
+    by the rules of 23.2.2.3, legal declarations. It is a note, not a warning, and no test asserts it'
+- id: OBS-2
+  program: items_clocking_assertions
+  observation: HLC gives the assertion a_req_gnt through the module's concurrent assertions only; the module's general
+    assertion relation is empty. Not a rule of clause 23; section 6
+- id: OBS-3
+  program: items_instances, illegal_bind
+  observation: '[WRN:CP3242] 30:9: Program "prg" is used, programs are discouraged in favor of UVM. is HLC''s
+    own opinion, not a rule of IEEE 1800-2023, and two cases assert it'
+- id: OBS-4
+  program: top_level_none_illegal
+  observation: The missing top-level module is a warning (EL4022); the error that HLC prints for the two modules
+    is the instantiation loop (EL4040). The standard says "shall contain at least one top-level module" and names
+    no severity
+- id: OBS-5
+  program: ports_on_portless_illegal
+  observation: 'The error [ERR:CP3201] 24:15 is followed by [ERR:DV4840] Design model object has an invalid name: "id:52", type:RefObj, name:,
+    relation:vpiLowConn. , a message of the model''s own consistency check; r13 line 6 gives the same pair'
+- id: OBS-6
+  program: Repros r19, r25, r26
+  observation: 'A hierarchical name that does not resolve ( m.l.nosuch , r19 line 25; defparam nosuch.P = 1; , r26
+    line 11) gets only [WRN:DV4830] ... Failed to bind and exit code 0, the warning that a legal name gets when
+    HLC fails to bind it (BUG-14, BUG-16). The unresolved name is an elaboration error in the standard: UNVERIFIED'
+- id: OBS-7
+  program: Repro r17
+  observation: No warning when an input port is assigned or an output port is read. 23.3.3.1 says such a port "may
+    be coerced to inout. If not coerced to inout, a warning shall be issued", so silence is allowed when HLC coerces;
+    whether it does is not visible
+- id: OBS-8
+  program: Repro r16
+  observation: 'No message for a wor net on a wand port. The text of Table 23-1 is shifted by the PDF extraction,
+    so which cell says warn could not be read: UNVERIFIED'

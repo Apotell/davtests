@@ -1,0 +1,536 @@
+# Chapter 35 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 35
+title: Direct programming interface
+lrm_pages: 970-984
+suite_commit: '7af5ded75f'
+reported: '2026-12-19'
+reported_hlc: '1.84'
+subclauses:
+- clause: '35.1'
+  title: General
+  status: Not applicable
+- clause: '35.2'
+  title: Overview
+  status: Not applicable
+- clause: 35.2.1
+  title: Tasks and functions
+  status: Not tested
+- clause: 35.2.2
+  title: Data types
+  status: Not applicable
+- clause: 35.2.2.1
+  title: Data representation
+  status: Not applicable
+- clause: '35.3'
+  title: Two layers of DPI
+  status: Not tested
+- clause: 35.3.1
+  title: DPI SystemVerilog layer
+  status: Not tested
+- clause: 35.3.2
+  title: DPI foreign language layer
+  status: Not tested
+- clause: '35.4'
+  title: Global name space of imported and exported functions
+  status: Partially supported
+  bugs:
+  - BUG-4
+  - BUG-5
+- clause: '35.5'
+  title: Imported tasks and functions
+  status: Not applicable
+- clause: 35.5.1
+  title: 'Required properties of imported tasks and functions: semantic constraints'
+  status: Not applicable
+- clause: 35.5.1.1
+  title: Instant completion of imported functions
+  status: Not tested
+- clause: 35.5.1.2
+  title: input, output, and inout arguments
+  status: Not tested
+- clause: 35.5.1.3
+  title: Special properties pure and context
+  status: Not tested
+- clause: 35.5.1.4
+  title: Memory management
+  status: Not tested
+- clause: 35.5.1.5
+  title: Reentrancy of imported tasks
+  status: Not tested
+- clause: 35.5.1.6
+  title: C++ exceptions
+  status: Not tested
+- clause: 35.5.2
+  title: Pure functions
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: 35.5.3
+  title: Context tasks and functions
+  status: Not tested
+- clause: 35.5.4
+  title: Import declarations
+  status: Partially supported
+  bugs:
+  - BUG-2
+  - BUG-3
+  - BUG-4
+  - BUG-5
+  - BUG-6
+- clause: 35.5.5
+  title: Function result
+  status: Partially supported
+  bugs:
+  - BUG-7
+  - BUG-8
+- clause: 35.5.6
+  title: Types of formal arguments
+  status: Partially supported
+  bugs:
+  - BUG-9
+- clause: 35.5.6.1
+  title: Open arrays
+  status: Partially supported
+  bugs:
+  - BUG-10
+  - BUG-11
+- clause: '35.6'
+  title: Calling imported functions
+  status: Not tested
+- clause: 35.6.1
+  title: Argument passing
+  status: Not tested
+- clause: 35.6.1.1
+  title: WYSIWYG principle
+  status: Not tested
+- clause: 35.6.2
+  title: Value changes for output and inout arguments
+  status: Not tested
+- clause: '35.7'
+  title: Exported functions
+  status: Partially supported
+  bugs:
+  - BUG-12
+  - BUG-13
+- clause: '35.8'
+  title: Exported tasks
+  status: Not tested
+- clause: '35.9'
+  title: Disabling DPI tasks and functions
+  status: Not tested
+requirements:
+- clause: '35.1'
+  requirement: Informative description of the clause
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '35.2'
+  requirement: '"For now, however, SystemVerilog defines a foreign language layer only for the C programming language."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 35.2.1
+  requirement: '"SystemVerilog functions that are to be called from a foreign code shall be specified in export
+    declarations"'
+  asserted_by: []
+  hlc_reports: 'r14: export "DPI-C" function ef; (line 9) gets no message and is a FunctionDecl with vpiAccessType:
+    DPIExport (3) and vpiTaskFunc: Function name:ef'
+  status: Not tested
+- clause: 35.2.1
+  requirement: '"Imported tasks always return a void value and thus can only be used in statement context."'
+  asserted_by: []
+  hlc_reports: 'r12: x = t(x); (line 4) gets [ERR:DV4813] 4:15: Design model property "Assignment/vpiRhs" has a
+    value of invalid type "TaskCall". (OBS-1)'
+  status: Not tested
+  findings:
+  - OBS-1
+- clause: '35.3'
+  requirement: '"SystemVerilog requires only that its implementation shall support C protocols and linkage."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope: HLC does not link foreign code'
+  status: Not tested
+- clause: 35.3.2
+  requirement: '"The SystemVerilog compiler or simulator shall generate and/or use the function call protocol and
+    argument passing mechanisms required for the intended foreign language layer."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '35.4'
+  requirement: '"Every subroutine imported to SystemVerilog shall eventually resolve to a global symbol."'
+  asserted_by: []
+  hlc_reports: Link time, out of scope
+  status: Not tested
+- clause: '35.4'
+  requirement: '"Global names of imported and exported tasks and functions shall be unique (no overloading is allowed)
+    and shall follow C conventions for naming"'
+  asserted_by: []
+  hlc_reports: 'r04: \foo.bar (line 3) gets no message and its linkage name is vpiDPICIdentifier: foo.bar (BUG-4);
+    r05: two imports of f1 with different signatures get none (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-4
+  - BUG-5
+- clause: '35.4'
+  requirement: '"The leading backslash ( \ ) character and the trailing white space shall be stripped off by the
+    SystemVerilog tool to create the linkage identifier."'
+  asserted_by: []
+  hlc_reports: 'r04: \begin (line 2) has vpiDPICIdentifier: begin'
+  status: Not tested
+- clause: '35.4'
+  requirement: '"If a global name is not explicitly given, it shall be the same as the SystemVerilog subroutine
+    name."'
+  asserted_by: []
+  hlc_reports: 'r14: sin (line 2) has vpiDPICIdentifier: sin'
+  status: Not tested
+- clause: '35.4'
+  requirement: '"Multiple export declarations with the same c_identifier in the same scope are forbidden."'
+  asserted_by: []
+  hlc_reports: 'r11: the second export "DPI-C" function f; (line 6) gets [ERR:CP3090] 6:3: Task
+    or function "f" is defined more than once,'
+  status: Not tested
+- clause: '35.4'
+  requirement: '"all declarations using the same c_identifier shall be declared with the same DPI version string
+    syntax."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: 35.5.1.1
+  requirement: '"Imported functions shall complete their execution instantly and consume zero simulation time, similarly
+    to native functions."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 35.5.1.2
+  requirement: "\"The formal input arguments shall not be modified.\" \u2022 \"Changes that the imported function\
+    \ makes to a formal inout argument shall be visible outside the function.\""
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope: binds the foreign code'
+  status: Not tested
+- clause: 35.5.1.3
+  requirement: '"An imported subroutine that is intended to call exported subroutines or to access SystemVerilog
+    data objects other than its actual arguments (e.g., via VPI calls) shall be specified as context."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope; r14: context task ct (line 3) has vpiDPIContext: true'
+  status: Not tested
+- clause: 35.5.1.4
+  requirement: '"an imported function shall not free the memory allocated by SystemVerilog code (or the SystemVerilog
+    compiler) nor expect SystemVerilog code to free the memory allocated by the foreign code"'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope: binds the foreign code'
+  status: Not tested
+- clause: 35.5.1.6
+  requirement: '"If C++ is used, exceptions shall not propagate out of any imported subroutine."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope: binds the foreign code'
+  status: Not tested
+- clause: 35.5.2
+  requirement: '"Only nonvoid functions with no output or inout arguments can be specified as pure."'
+  asserted_by: []
+  hlc_reports: 'r01: pure function void f (line 3) and r02: pure function int g(output int a) (line 3) get no message;
+    controls: pure function int ok_pure(input int a) (line 2) (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: 35.5.2
+  requirement: '"Functions specified as pure shall have no side effects whatsoever; their results need to depend
+    solely on the values of their input arguments."'
+  asserted_by: []
+  hlc_reports: 'Run time, out of scope; r14: pure function real sin (line 2) has vpiDPIPure: true'
+  status: Not tested
+- clause: 35.5.3
+  requirement: '"Since a noncontext imported DPI subroutine cannot make a call to a SystemVerilog export subroutine,
+    the behavior of making any such calls in the DPI import call chain is an error."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 35.5.4
+  requirement: '"Use of the string "DPI" shall generate a compile-time warning or error. The tool-generated message
+    shall contain the following information": that "DPI" is deprecated and should be replaced with "DPI- C", and
+    that "DPI-C" may require changes in the C code'
+  asserted_by: []
+  hlc_reports: 'r07: import "DPI" function int d(); (line 2) gets [ERR:CP3392] 2:3: Invalid DPI import or export of "d".
+    , an error without the required information (BUG-2)'
+  status: Partially supported
+  findings:
+  - BUG-2
+- clause: 35.5.4
+  requirement: '"The c_identifier provides the linkage name for this subroutine in the foreign language."'
+  asserted_by: []
+  hlc_reports: 'r14: import "DPI-C" my_name = function int named(input byte b); (line 5) has vpiDPICIdentifier:
+    named ; my_name is nowhere in the model (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 35.5.4
+  requirement: '"An error shall occur if the c_identifier, either directly or indirectly, does not conform to these
+    rules."'
+  asserted_by: []
+  hlc_reports: 'r04: import "DPI-C" function int \foo.bar (); (line 3) gets no message; control: \begin (line 2)
+    (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: 35.5.4
+  requirement: '"For any given c_identifier (whether explicitly defined with c_identifier= or automatically determined
+    from the subroutine name), all declarations, regardless of scope, shall have exactly the same type signature."'
+  asserted_by: []
+  hlc_reports: 'r05: function int f1(input int x) in module a (line 2) and function int f1(input real x) in top
+    (line 5), both vpiDPICIdentifier: f1 , get no message (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: 35.5.4
+  requirement: '"The qualifier ref cannot be used in import declarations."'
+  asserted_by: []
+  hlc_reports: 'r06: function void r(ref int a) (line 3) gets no message; control: inout int a (line 2) (BUG-6)'
+  status: Not supported
+  findings:
+  - BUG-6
+- clause: 35.5.5
+  requirement: '"An imported function declaration shall explicitly specify a data type or void for the type of the
+    function''s return result."'
+  asserted_by: []
+  hlc_reports: 'r17: import "DPI-C" function nores(); (line 3) gets no message, and its vpiReturn RefTypespec is
+    empty (3:27-3:27); control: function int ok_res() (line 2) (BUG-7)'
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: 35.5.5
+  requirement: '"Function result types are restricted to small values." Allowed: "void, byte, shortint, int, longint,
+    real, shortreal, chandle, and string" and "Scalar values of type bit and logic"'
+  asserted_by: []
+  hlc_reports: 'r03: function logic [7:0] h() (line 3) gets no message; control: function logic h_ok() (line 2)
+    (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: 35.5.6
+  requirement: "\"The following SystemVerilog types are the only permitted types for formal arguments of import\
+    \ and export subroutines\" \u2022 Syntax 35-1 footnote: \"class types cannot be passed at all\""
+  asserted_by: []
+  hlc_reports: 'r13: function void c(input C obj) with class C (line 4) gets no message (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: 35.5.6.1
+  requirement: '"Exported SystemVerilog functions cannot have formal arguments specified as open arrays."'
+  asserted_by: []
+  hlc_reports: 'r08: function void e(input int a[]) (line 2) exported by export "DPI- C" function e; (line 4) gets
+    no message (BUG-10)'
+  status: Not supported
+  findings:
+  - BUG-10
+- clause: 35.5.6.1
+  requirement: '"Although the packed part of an array can have an arbitrary number of sized dimensions, an unsized
+    dimension shall be the sole packed dimension of a formal argument."'
+  asserted_by: []
+  hlc_reports: 'r16: input bit [] [3:0] a (line 3) gets no message; control: input bit [] a (line 2) (BUG-11)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: 35.5.6.1
+  requirement: '"An actual argument shall match the formal one regardless of the range(s) for its corresponding
+    dimension(s)"'
+  asserted_by: []
+  hlc_reports: 'Not tried; r14: the open-array formal input int a[] (line 4) is modelled with an ArrayTypespec'
+  status: Not tested
+- clause: 35.6.1
+  requirement: '"Imported functions shall not modify the values of their input arguments."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 35.6.1.1
+  requirement: '"Formal arguments, other than open arrays, are fully defined by import declaration; they shall have
+    ranges of packed or unpacked arrays exactly as specified in the import declaration."'
+  asserted_by: []
+  hlc_reports: Not tried
+  status: Not tested
+- clause: 35.6.2
+  requirement: '"Such changes shall be detected and handled after control returns from imported functions to SystemVerilog
+    code."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '35.7'
+  requirement: '"However, such functions shall adhere to the same restrictions on argument types and results as
+    imposed on imported functions. It is an error to export a function that does not satisfy such constraints."'
+  asserted_by: []
+  hlc_reports: 'r15: exporting function logic [7:0] er() (lines 2-5) gets no message (BUG-12); r08 (BUG-10)'
+  status: Not supported
+  findings:
+  - BUG-12
+  - BUG-10
+- clause: '35.7'
+  requirement: '"Export declarations are allowed to occur only in the scope in which the function being exported
+    is defined."'
+  asserted_by: []
+  hlc_reports: 'r10: export "DPI-C" function pf; (line 8) for a function of package p gets only [WRN:DV4830] 8:3:
+    Cannot resolve "pf". (BUG-13)'
+  status: Not supported
+  findings:
+  - BUG-13
+- clause: '35.7'
+  requirement: '"Only one export declaration per function is allowed in a given scope."'
+  asserted_by: []
+  hlc_reports: 'r11: [ERR:CP3090] 6:3: Task or function "f" is defined more than once,'
+  status: Not tested
+- clause: '35.7'
+  requirement: '"Class member functions cannot be exported, but all other SystemVerilog functions can be exported."'
+  asserted_by: []
+  hlc_reports: 'r09: an export inside a class (line 5) gets a [SNT:PA1510] 5:2: Syntax error: extraneous input ''export''
+    message (expected-token list cut here) (OBS-2)'
+  status: Not tested
+  findings:
+  - OBS-2
+- clause: '35.8'
+  requirement: '"It is legal for an imported task to call an exported task only if the imported task is declared
+    with the context property."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '35.9'
+  requirement: '"simulators shall implement checks to verify that item b), item c), and item d) are correctly followed
+    by imported tasks and functions."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+findings:
+- id: BUG-1
+  title: pure is accepted on a void import and on an import with an output argument
+  clause: 35.5.2
+  repro: 'r01: import "DPI-C" pure function void f(input int a); (line 3); r02: import "DPI-C" pure function int
+    g(output int a); (line 3). Control: import "DPI- C" pure function int ok_pure(input int a); (line 2)'
+  expected: '"Only nonvoid functions with no output or inout arguments can be specified as pure."'
+  actual: No message
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-2
+  title: The "DPI" error does not say that "DPI" is deprecated
+  clause: 35.5.4
+  repro: 'r07: import "DPI" function int d(); (line 2)'
+  expected: '"Use of the string "DPI" shall generate a compile-time warning or error. The tool-generated message
+    shall contain the following information": ""DPI" is deprecated and should be replaced with "DPI-C"." and "Use
+    of the "DPI- C" string may require changes in the DPI application''s C code."'
+  actual: '[ERR:CP3392] 2:3: Invalid DPI import or export of "d".'
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-3
+  title: An explicit c_identifier is lost from the model
+  clause: 35.5.4
+  repro: 'r14: import "DPI-C" my_name = function int named(input byte b); (line 5)'
+  expected: '"The c_identifier provides the linkage name for this subroutine in the foreign language."'
+  actual: 'No message; the FunctionDecl named (5:3-5:61) has vpiDPICIdentifier: named, and my_name is nowhere in
+    the model dump'
+  component: Definition model
+  covered_by: No. New test needed
+- id: BUG-4
+  title: A linkage name that is not a C identifier is accepted
+  clause: 35.5.4
+  repro: 'r04: import "DPI-C" function int \foo.bar (); (line 3). Control: import "DPI- C" function int \begin ();
+    (line 2), whose linkage name begin is a C identifier'
+  expected: '"In either case, this linkage name shall conform to C identifier syntax. An error shall occur if the
+    c_identifier, either directly or indirectly, does not conform to these rules."'
+  actual: 'No message; the FunctionDecl has vpiDPICIdentifier: foo.bar'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-5
+  title: Two imports with one linkage name and different signatures are accepted
+  clause: 35.5.4
+  repro: 'r05: import "DPI-C" function int f1(input int x); in module a (line 2) and import "DPI- C" function int
+    f1(input real x); in module top (line 5)'
+  expected: '"For any given c_identifier (whether explicitly defined with c_identifier= or automatically determined
+    from the subroutine name), all declarations, regardless of scope, shall have exactly the same type signature."'
+  actual: 'No message; both FunctionDecls have vpiDPICIdentifier: f1'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-6
+  title: A ref formal argument is accepted in an import
+  clause: 35.5.4
+  repro: 'r06: import "DPI-C" function void r(ref int a); (line 3). Control: inout int a (line 2)'
+  expected: '"The qualifier ref cannot be used in import declarations."'
+  actual: No message
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-7
+  title: An import with no result type is accepted
+  clause: 35.5.5
+  repro: 'r17: import "DPI-C" function nores(); (line 3). Control: import "DPI- C" function int ok_res(); (line
+    2)'
+  expected: '"An imported function declaration shall explicitly specify a data type or void for the type of the
+    function''s return result." Syntax: function_prototype ::= function data_type_or_void function_identifier [
+    ( [ tf_port_list ] ) ]'
+  actual: No message; the vpiReturn RefTypespec of nores is empty (3:27-3:27)
+  component: Parser
+  covered_by: No. New should-fail test needed
+- id: BUG-8
+  title: An import with a packed-vector result is accepted
+  clause: 35.5.5
+  repro: 'r03: import "DPI-C" function logic [7:0] h(); (line 3). Control: import "DPI- C" function logic h_ok();
+    (line 2)'
+  expected: '"Function result types are restricted to small values." The allowed types are "void, byte, shortint,
+    int, longint, real, shortreal, chandle, and string" and "Scalar values of type bit and logic"'
+  actual: No message
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-9
+  title: A class-type formal argument is accepted in an import
+  clause: 35.5.6
+  repro: 'r13: import "DPI-C" function void c(input C obj); (line 4), where C is the class of lines 1-2'
+  expected: 'Syntax 35-1, footnote 27: "Formals of dpi_function_proto and dpi_task_proto cannot use pass by reference
+    mode and class types cannot be passed at all"'
+  actual: No message
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-10
+  title: An exported function with an open-array formal is accepted
+  clause: 35.5.6.1
+  repro: 'r08: function void e(input int a[]); (line 2) and export "DPI- C" function e; (line 4)'
+  expected: '"(Exported SystemVerilog functions cannot have formal arguments specified as open arrays.)"'
+  actual: No message
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-11
+  title: An unsized packed dimension next to a sized one is accepted
+  clause: 35.5.6.1
+  repro: 'r16: import "DPI-C" function void pa(input bit [] [3:0] a); (line 3). Control: input bit [] a (line 2)'
+  expected: '"Although the packed part of an array can have an arbitrary number of sized dimensions, an unsized
+    dimension shall be the sole packed dimension of a formal argument."'
+  actual: No message
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-12
+  title: An exported function with a packed-vector result is accepted
+  clause: '35.7'
+  repro: 'r15: function logic [7:0] er(); (lines 2-4) and export "DPI-C" function er; (line 5)'
+  expected: "35.5.5: \"The same restrictions apply for the result types of exported functions.\" \u2022 35.7: \"\
+    It is an error to export a function that does not satisfy such constraints.\""
+  actual: No message
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: BUG-13
+  title: An export of a function defined in another scope gets only a bind warning
+  clause: '35.7'
+  repro: 'r10: export "DPI-C" function pf; (line 8) in module top, for the function pf of package p (lines 2-4)
+    imported by import p::*; (line 7)'
+  expected: '"Export declarations are allowed to occur only in the scope in which the function being exported is
+    defined." Interpretation: "allowed to occur only" is read as a rule that needs an error'
+  actual: '[WRN:DV4830] 8:3: Cannot resolve "pf". and nothing else'
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+- id: TEST-1
+  program_case: '(none: no chapter 35 program)'
+  program: []
+  defect: 'The suite has no DPI test in any chapter: no import or export declaration is compiled, modelled or checked'
+  fix: Add a should-pass program with the legal declarations of r14 that checks vpiAccessType, vpiDPIPure, vpiDPIContext,
+    vpiDPICStr and vpiDPICIdentifier, and should-fail programs with the illegal lines of r01 to r08, r10, r13 and
+    r15 to r17
+- id: OBS-1
+  program: Repro r12
+  observation: 'An imported task used as an expression, x = t(x); (line 4), is an error, but only as a model check:
+    [ERR:DV4813] 4:15: Design model property "Assignment/vpiRhs" has a value of invalid type "TaskCall". , which does
+    not name the rule'
+- id: OBS-2
+  program: Repro r09
+  observation: 'An export declaration inside a class (line 5) is rejected with a generic [SNT:PA1510] syntax error,
+    then [WRN:DV4830] 5:3: Cannot resolve "m". ; neither message says that class member functions cannot be exported'

@@ -1,0 +1,1266 @@
+# Chapter 20 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 20
+title: Utility system tasks and system functions
+lrm_pages: 619-653
+suite_commit: '7af5ded75f'
+reported: '2026-12-18'
+reported_hlc: '1.84'
+subclauses:
+- clause: '20.1'
+  title: General
+  status: Not applicable
+- clause: '20.2'
+  title: Simulation control system tasks
+  status: Partially supported
+  bugs:
+  - BUG-1
+- clause: '20.3'
+  title: Simulation time system functions
+  status: Partially supported
+  bugs:
+  - BUG-2
+- clause: 20.3.1
+  title: $time
+  status: Not tested
+- clause: 20.3.2
+  title: $stime
+  status: Not tested
+- clause: 20.3.3
+  title: $realtime
+  status: Not tested
+- clause: '20.4'
+  title: Timescale system tasks and system functions
+  status: Not applicable
+- clause: 20.4.1
+  title: Timescale retrieval system functions
+  status: Not supported
+  bugs:
+  - BUG-3
+- clause: 20.4.2
+  title: $printtimescale
+  status: Partially supported
+  bugs:
+  - BUG-4
+  - BUG-5
+- clause: 20.4.3
+  title: $timeformat
+  status: Partially supported
+  bugs:
+  - BUG-6
+- clause: '20.5'
+  title: Conversion functions
+  status: Partially supported
+  bugs:
+  - BUG-7
+- clause: '20.6'
+  title: Data query functions
+  status: Not applicable
+- clause: 20.6.1
+  title: Type name function
+  status: Partially supported
+  bugs:
+  - BUG-8
+- clause: 20.6.2
+  title: Expression size system function
+  status: Partially supported
+  bugs:
+  - BUG-9
+- clause: 20.6.3
+  title: Range system function
+  status: Partially supported
+  bugs:
+  - BUG-10
+- clause: '20.7'
+  title: Array query functions
+  status: Partially supported
+  bugs:
+  - BUG-11
+- clause: 20.7.1
+  title: Queries over multiple variable dimensions
+  status: Not supported
+  bugs:
+  - BUG-11
+- clause: '20.8'
+  title: Math functions
+  status: Not tested
+- clause: 20.8.1
+  title: Integer math functions
+  status: Partially supported
+  bugs:
+  - BUG-12
+- clause: 20.8.2
+  title: Real math functions
+  status: Partially supported
+  bugs:
+  - BUG-12
+- clause: '20.9'
+  title: Bit vector system functions
+  status: Partially supported
+  bugs:
+  - BUG-13
+- clause: '20.10'
+  title: Severity system tasks
+  status: Partially supported
+  bugs:
+  - BUG-14
+- clause: 20.10.1
+  title: Elaboration severity system tasks
+  status: Partially supported
+  bugs:
+  - BUG-15
+- clause: '20.11'
+  title: Assertion control system tasks
+  status: Partially supported
+  bugs:
+  - BUG-17
+- clause: '20.12'
+  title: Sampled value system functions
+  status: Not applicable
+- clause: '20.13'
+  title: Coverage system functions
+  status: Not applicable
+- clause: '20.14'
+  title: Probabilistic distribution functions
+  status: Not tested
+- clause: 20.14.1
+  title: $random function
+  status: Partially supported
+  bugs:
+  - BUG-18
+- clause: 20.14.2
+  title: Distribution functions
+  status: Partially supported
+  bugs:
+  - BUG-19
+- clause: '20.15'
+  title: Stochastic analysis tasks and functions
+  status: Partially supported
+  bugs:
+  - BUG-20
+- clause: 20.15.1
+  title: $q_initialize
+  status: Not tested
+- clause: 20.15.2
+  title: $q_add
+  status: Not tested
+- clause: 20.15.3
+  title: $q_remove
+  status: Not tested
+- clause: 20.15.4
+  title: $q_full
+  status: Not tested
+- clause: 20.15.5
+  title: $q_exam
+  status: Not tested
+- clause: 20.15.6
+  title: Status codes
+  status: Not tested
+- clause: '20.16'
+  title: Programmable logic array modeling system tasks
+  status: Partially supported
+  bugs:
+  - BUG-21
+- clause: 20.16.1
+  title: Array types
+  status: Not tested
+- clause: 20.16.2
+  title: Array logic types
+  status: Not tested
+- clause: 20.16.3
+  title: Logic array personality declaration and loading
+  status: Not supported
+  bugs:
+  - BUG-21
+- clause: 20.16.4
+  title: Logic array personality formats
+  status: Not tested
+- clause: '20.17'
+  title: Miscellaneous tasks and functions
+  status: Not applicable
+- clause: 20.17.1
+  title: $system
+  status: Not tested
+- clause: 20.17.2
+  title: $stacktrace
+  status: Not tested
+requirements:
+- clause: '20.1'
+  requirement: 'General: the list of the system tasks and system functions of clause 20, grouped by subclause'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '20.2'
+  requirement: 'Syntax 20-1: $stop [ ( n ) ] ;, $finish [ ( n ) ] ; and $exit [ ( ) ] ;'
+  asserted_by:
+  - 20.2--stop
+  - 20.2--finish
+  - 20.2--exit
+  asserted_note: 20.2--stop (InitialStmtIsStopSysTaskCall, StopCallHasNoArguments, CompilesWithNoErrors); 20.2--finish
+    (InitialStmtIsFinishSysTaskCall, FinishCallHasNoArguments, CompilesWithNoErrors); 20.2--exit (InitialStmtIsExitSysTaskCall, ExitCallHasNoArguments, CompilesWithNoErrors)
+  hlc_reports: 'No message for $stop;, $finish; or $exit;; each is a SysTaskCall without arguments. r01: no message
+    for $stop(0);, $finish(n); or $exit(); (lines 5, 6, 8)'
+  status: Supported
+- clause: '20.2'
+  requirement: '"The $stop and $finish system tasks take an optional expression argument (0, 1, or 2) that determines
+    what type of diagnostic message is printed"; Syntax 20-1 gives $exit no argument'
+  asserted_by: []
+  hlc_reports: 'r01: no message for $stop(1, 2); (line 9), $exit(1); (line 10) or $finish(3); (line 11, interpretation)
+    (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: '20.2'
+  requirement: 'What the tasks do: $stop suspends the simulation, $finish ends it, $exit waits for all program blocks
+    and then calls $finish; the diagnostics of Table 20-1, with 1 as the default argument'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '20.3'
+  requirement: 'Syntax 20-2: $time, $stime and $realtime, called without arguments'
+  asserted_by:
+  - 20.3--time
+  - 20.3--stime
+  - 20.3--realtime
+  asserted_note: 20.3--time (TimeCallIsNamedCorrectly, TimeCallHasNoArguments, CompilesWithNoErrors); 20.3--stime
+    (StimeCallIsNamedCorrectly, StimeCallHasNoArguments, CompilesWithNoErrors); 20.3--realtime (RealtimeCallIsNamedCorrectly,
+    RealtimeCallHasNoArguments, CompilesWithNoErrors)
+  hlc_reports: No message; each call is a SysFuncCall without arguments
+  status: Supported
+- clause: '20.3'
+  requirement: Syntax 20-2 gives the time functions no argument
+  asserted_by: []
+  hlc_reports: 'r02: no message for t = $time(1); (line 10) or r = $realtime(t); (line 11). Control: the three calls
+    without arguments (lines 7-9) (BUG-2)'
+  status: Not supported
+  findings:
+  - BUG-2
+- clause: 20.3.1
+  requirement: '"The $time system function returns an integer that is a 64-bit time, scaled to the time unit of
+    the module that invoked it."'
+  asserted_by: []
+  hlc_reports: Run-time value; HLC does not simulate
+  status: Not tested
+- clause: 20.3.2
+  requirement: '"The $stime system function returns an unsigned integer that is a 32-bit time, scaled to the time
+    unit of the module that invoked it.", with the low 32 bits when the time does not fit'
+  asserted_by: []
+  hlc_reports: Run-time value; HLC does not simulate
+  status: Not tested
+- clause: 20.3.3
+  requirement: '"The $realtime system function returns a real number time that, like $time, is scaled to the time
+    unit of the module that invoked it."'
+  asserted_by: []
+  hlc_reports: Run-time value; HLC does not simulate
+  status: Not tested
+- clause: '20.4'
+  requirement: 'Overview: the four timescale tasks and functions, and a pointer to 22.7'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 20.4.1
+  requirement: 'Syntax 20-3: $timeunit [ ( hierarchical_identifier ) ] and $timeprecision [ ( hierarchical_identifier
+    ) ], called with no argument, a design element, $unit or $root'
+  asserted_by: []
+  hlc_reports: 'r03: every call is a syntax error, from [SNT:PA1510] 6:9: Syntax error: extraneous input ''timeunit''
+    expecting '';'', for u = $timeunit; (line 6) and [SNT:PA1510] 7:9: Syntax error: extraneous input ''timeprecision''
+    expecting '';'', for p = $timeprecision; (line 7); 8 syntax errors in all for lines 6-12. variants v1 and v5:
+    u = $timeunit; and u = $timeunit(); alone are syntax errors too (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: 20.4.1
+  requirement: '"The return value shall be an integer in the range from 2 to -15.", by Table 20-2: the unit or precision
+    of the current scope, of the design element passed, of the compilation unit for $unit, and the simulation time
+    unit for $root'
+  asserted_by: []
+  hlc_reports: An elaboration value; HLC rejects the calls (BUG-3)
+  status: Not tested
+  findings:
+  - BUG-3
+- clause: 20.4.2
+  requirement: 'Syntax 20-4: $printtimescale [ ( hierarchical_identifier ) ] ;, with no argument or a design element'
+  asserted_by:
+  - 20.4--printtimescale
+  - 20.4--printtimescale-hier
+  asserted_note: 20.4--printtimescale (InitialStmtIsPrintTimescaleSysTaskCall, PrintTimescaleCallHasNoArguments,
+    CompilesWithNoErrors); 20.4--printtimescale-hier (PrintTimescaleCallHasOneHierPathArgument, HierPathArgHasPathElemsModZeroThenM, HierPathArgBindsToMod0InstanceM, CompilesWithNoErrors)
+  hlc_reports: 'No message; $printtimescale(mod0.m) is bound to the instance m in mod0. r05: no message for $printtimescale;,
+    $printtimescale(m1); or $printtimescale(top.m1); (lines 7-9), and m1 and top.m1 bind to the RefInstance m1 (dump
+    lines 104-108 and 116-131); r04: no message for $printtimescale(); (line 6)'
+  status: Supported
+- clause: 20.4.2
+  requirement: '"When the argument specified is $unit, $printtimescale displays the time unit and precision of the
+    compilation unit." and "When the argument specified is $root, $printtimescale displays the simulation time unit"'
+  asserted_by: []
+  hlc_reports: 'r04: $printtimescale($root); (line 4) is a syntax error: [SNT:PA1510] 4:25: Syntax error: no viable
+    alternative at input ''$printtimescale($root)'',, [SNT:PA1510] 4:25: Syntax error: no viable alternative at
+    input ''$root)'', and [WRN:DV4830] 4:6: Cannot resolve "printtimescale".. $printtimescale($unit); (line 5) gives
+    no message, but its argument is a RefTypespec named $unit with no actual (dump lines 75-78) (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: 20.4.2
+  requirement: 'The argument is the hierarchical_identifier of a design element: "When an argument is specified,
+    $printtimescale displays the time unit and precision of the design element passed to it."'
+  asserted_by: []
+  hlc_reports: 'r05: $printtimescale(nosuch); (line 10) gives [WRN:DV4830] 10:21: Cannot resolve "nosuch". and [ERR:CP3030]
+    10:21: "nosuch" is not declared.; no message for the constant in $printtimescale(1); (line 12) or the variable
+    in $printtimescale(x); (line 11, interpretation) (BUG-5)'
+  status: Partially supported
+  findings:
+  - BUG-5
+- clause: 20.4.2
+  requirement: The printed line Time scale of (<design_element_name>) is <unit> / <precision>, with $unit or $root
+    as the name for those arguments
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.4.3
+  requirement: 'Syntax 20-5: $timeformat [ ( units_number , precision_number , suffix_string , minimum_field_width
+    ) ] ;'
+  asserted_by:
+  - 20.4--timeformat
+  asserted_note: 20.4--timeformat (FirstStmtIsTimeformatSysTaskCall, TimeformatCallHasFourArgumentsInOrder, CompilesWithNoErrors)
+  hlc_reports: 'No message for $timeformat(-9, 5, " ns", 10);. r06: no message for $timeformat; (line 3) or $timeformat(2,
+    -15, "", 20); (line 5)'
+  status: Supported
+- clause: 20.4.3
+  requirement: '"The units number and precision number argument shall be integers in the range from 2 to -15.";
+    Syntax 20-5 takes all four arguments or none'
+  asserted_by: []
+  hlc_reports: 'r06: no message for $timeformat(3, 0, "", 20); (line 6), $timeformat(-9, -16, "", 20); (line 7)
+    or $timeformat(-9, 5, " ns"); (line 8) (BUG-6)'
+  status: Not supported
+  findings:
+  - BUG-6
+- clause: 20.4.3
+  requirement: How %t shows time after $timeformat, and the defaults of Table 20-3
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '20.5'
+  requirement: The conversion functions integer $rtoi ( real_val ), real $itor ( int_val ), [63:0] $realtobits (
+    real_val ), real $bitstoreal ( bit_val ), [31:0] $shortrealtobits ( shortreal_val ) and shortreal $bitstoshortreal
+    ( bit_val )
+  asserted_by:
+  - 20.5--rtoi
+  - 20.5--itor
+  - 20.5--real-bits-conv
+  - 20.5--shortreal-bits-conv
+  asserted_note: 20.5--rtoi (RtoiCallIsNamedCorrectly, RtoiCallHasOneRealArgument); 20.5--itor (ItorCallIsNamedCorrectly,
+    ItorCallHasOneIntegerArgument ); 20.5--real-bits-conv (RealToBitsCallHasOneRealArgument, BitsToRealCallHasRealToBitsArgument); 20.5--shortreal-bits-conv (ShortRealToBitsCallHasOneRealArgument, BitsToShortRealCallHasShortRealToBitsArgument)
+  hlc_reports: No message; each call is a SysFuncCall with its one argument
+  status: Supported
+- clause: '20.5'
+  requirement: Each conversion function takes one argument
+  asserted_by: []
+  hlc_reports: 'r07: no message for $rtoi(1.5, 2.5) (line 13) or $itor() (line 14) (BUG-7)'
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: '20.5'
+  requirement: '"These conversion system functions may be used in constant expressions, as specified in 11.2.1."'
+  asserted_by: []
+  hlc_reports: 'r07: no message for the six functions in localparam values (lines 2-7) or for the localparam I in
+    a range (line 10)'
+  status: Not tested
+- clause: '20.5'
+  requirement: '$rtoi truncates and $itor converts; NOTE 1: "The real numbers accepted or generated by these functions
+    shall conform to the IEEE Std 754 representation of the single precision and double precision floating-point
+    numbers. The conversion shall round the result to the nearest valid representation."'
+  asserted_by: []
+  hlc_reports: Values; HLC does not evaluate them in its default flow
+  status: Not tested
+- clause: '20.5'
+  requirement: $signed and $unsigned "shall evaluate the input expression and return a value with the same size
+    and value of the input expression and the type defined by the function"
+  asserted_by: []
+  hlc_reports: 'r07: no message for $signed(8''hF0) or $unsigned(-8''sd16) in localparam values (lines 8, 9); the
+    value is an evaluation'
+  status: Not tested
+- clause: '20.6'
+  requirement: 'Overview: the data query functions $typename, $bits and $isunbounded'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 20.6.1
+  requirement: 'Syntax 20-6: $typename ( expression ) and $typename ( data_type )'
+  asserted_by:
+  - 20.6--typename
+  - 20.6--typename_type
+  asserted_note: 20.6--typename (TypenameCallIsNamedCorrectly , TypenameCallHasValArgument); 20.6--typename_type
+    (TypenameCallIsNamedCorrectly , TypenameCallHasOneArgument, TypenameCallTypespecIsScalarLogic)
+  hlc_reports: 'No message. r08: no message for $typename(X) or $typename(logic [3:0]) (lines 6, 7); the data type
+    is a RefTypespec bound to a LogicTypespec (dump lines 117-121)'
+  status: Supported
+- clause: 20.6.1
+  requirement: 'The string returned, by rules a) to h): typedefs resolved, default signing removed, generated names
+    for anonymous types, a $ for an anonymous unpacked array, encoded enum values, scope prefixes, decimal ranges,
+    white space'
+  asserted_by: []
+  hlc_reports: An elaboration value; HLC does not evaluate it in its default flow
+  status: Not tested
+- clause: 20.6.1
+  requirement: '"When used as an elaboration-time constant, the expression shall not contain any hierarchical references
+    or references to elements of dynamic objects."'
+  asserted_by: []
+  hlc_reports: 'r08: no message for $typename(top.Y) (line 8) or $typename(d[0]) with the dynamic array d (line
+    9) in localparam values. Control: s = $typename(top.Y); in an initial block (line 11) (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: 20.6.2
+  requirement: 'Syntax 20-7: $bits ( expression ) and $bits ( data_type )'
+  asserted_by:
+  - 20.6--bits
+  - 20.6--bits_type
+  asserted_note: 20.6--bits (BitsCallIsNamedCorrectly, BitsCallHasValArgument); 20.6--bits_type (BitsCallHasMystructArgument,
+    BitsArgumentResolvesToTypedefTypespec)
+  hlc_reports: No message
+  status: Supported
+- clause: 20.6.2
+  requirement: 'Values: for logic [31:0] v;, "then $bits(v) shall return 32", "the expression $bits(MyType) shall
+    return 9", "The value returned by $bits shall be determined without actual evaluation of the expression it encloses.",
+    and 0 for an empty dynamically sized expression'
+  asserted_by: []
+  hlc_reports: Elaboration and run-time values
+  status: Not tested
+- clause: 20.6.2
+  requirement: '"The $bits function can be used as an elaboration-time constant when used on fixed-size data types;
+    hence, it can be used in the declaration of other data types, variables, or nets."'
+  asserted_by: []
+  hlc_reports: 'r09: no message for typedef bit [$bits(MyType):1] MyBits; (line 8); the left bound is a SysFuncCall
+    whose argument is a RefTypespec bound to the TypedefTypespec MyType (dump lines 254-260)'
+  status: Not tested
+- clause: 20.6.2
+  requirement: '"It shall be an error to enclose a function that returns a dynamically sized data type." and "The
+    $bits return value shall be valid at elaboration only if the expression contains fixed-size data types."'
+  asserted_by: []
+  hlc_reports: 'r09: no message for $bits(fq()), where fq returns a queue (line 21), or for localparam int PB =
+    $bits(q); with the queue q (line 15). Control: n = $bits(q); in an initial block (line 19) (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: 20.6.2
+  requirement: '"It shall be an error to:" "Use the $bits system function directly with a dynamically sized data
+    type identifier." and "Use the $bits system function on an object of an interface class type (see 8.26)."'
+  asserted_by: []
+  hlc_reports: 'r09: no message for $bits(dq_t) with the queue type dq_t (line 20) or $bits(ic) with ic of the interface
+    class IC (line 22) (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: 20.6.3
+  requirement: 'Syntax 20-8: the argument is a ps_parameter_identifier or a hierarchical_parameter_identifier ;
+    "The argument shall be a parameter name."'
+  asserted_by:
+  - 20.6--isunbounded
+  against:
+  - program: 20.6--isunbounded
+    note: SecondIsUnboundedArgumentIsParameterI). 20.6--isunbounded (FirstIsUnboundedArgumentIsLiteral1 holds
+      $isunbounded(1) as a legal call
+  hlc_reports: 'No message for the fixture''s $isunbounded(1) (line 21). r10: $isunbounded(v) (line 11) gives [ERR:CP3320]
+    11:27: This expression is not allowed here (see "v").; no message for $isunbounded(3) (line 12); p::PP and top.i (lines
+    8, 10) bind to their parameters (dump lines 179-194 and 235-250) (BUG-10, TEST-2)'
+  status: Partially supported
+  findings:
+  - BUG-10
+  - TEST-2
+- clause: 20.6.3
+  requirement: '"The $isunbounded system function returns true (1''b1) if the argument is $. Otherwise, it returns
+    false (1''b0)."'
+  asserted_by: []
+  hlc_reports: An elaboration value
+  status: Not tested
+- clause: '20.7'
+  requirement: The forms array_dimension_function ( array_expression [ , dimension_expression ] ) and array_dimension_function
+    ( data_type [ , dimension_expression ] ) for $left, $right, $low, $high, $increment and $size, and array_dimensions_function
+    ( array_expression ) or ( data_type ) for $dimensions and $unpacked_dimensions
+  asserted_by:
+  - 20.7--array-queries
+  - 20.7--array-queries-multi-dim
+  asserted_note: 20.7--array-queries (UnpackedDimensionsCall, DimensionsCall, IncrementCall, RightCall, LeftCall,
+    LowCall, HighCall, SizeCall); 20.7--array-queries-multi-dim (DimensionsCall, IncrementDim2Call, RightDim2Call,
+    LeftDim2Call, RightDim1Call, LeftDim1Call, LowDim2Call, HighDim2Call, SizeDim2Call)
+  hlc_reports: 'No message; each call is a SysFuncCall whose first argument binds to the variable arr. r11: no message
+    for $size(Word) (line 8); its data type argument is a RefObj bound to the Typedef Word (dump lines 105-110,
+    OBS-2)'
+  status: Supported
+  findings:
+  - OBS-2
+- clause: '20.7'
+  requirement: 'Values: what each function returns for fixed-size, dynamic, queue and associative dimensions, the
+    numbering of dimensions ("the slowest varying dimension (packed or unpacked) is dimension 1"), and ''x when
+    $dimensions would return 0 or the dimension is out of range'
+  asserted_by: []
+  hlc_reports: Elaboration and run-time values
+  status: Not tested
+- clause: '20.7'
+  requirement: '"It is an error to use these functions directly on a dynamically sized type identifier."'
+  asserted_by: []
+  hlc_reports: 'r11: no message for $size(dq_t) with the queue type dq_t (line 14) (BUG-11)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: '20.7'
+  requirement: '"Use on associative array dimensions is restricted to index types with integral values."'
+  asserted_by: []
+  hlc_reports: No test or repro checks it
+  status: Not tested
+- clause: '20.7'
+  requirement: '"It shall be legal to call any of these query functions within a constant expression if all three
+    of the following conditions are true: (1) the call would be legal in an expression, (2) the type operator (see
+    6.23) applied to the first argument would be legal and return some fixed-size type, and (3) any optional dimension
+    expression is a constant expression."'
+  asserted_by: []
+  hlc_reports: 'r11: no message for the legal $size(Word), $size(Ram, 2) and $left(Ram, 1) (lines 8-10), nor for
+    $size(q) of the queue q (line 11) or $size(Ram, n) with the variable n (line 12) in localparam values (BUG-11)'
+  status: Partially supported
+  findings:
+  - BUG-11
+- clause: 20.7.1
+  requirement: '"If any of the functions described in 20.7 are called with arguments (v, n) where v denotes some
+    array variable and n is greater than 1, then it shall be an error if the dimension indicated by n is a variable-sized
+    dimension."'
+  asserted_by: []
+  hlc_reports: 'r11: no message for $size(a, 2) on int a[3][][5]; (line 15). Control: $size(a, 1), $size(a, 3),
+    $size(a[2], 1) and $unpacked_dimensions(a) (lines 16-19) (BUG-11)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: '20.8'
+  requirement: '"The math system functions may be used in constant expressions, as specified in 11.2.1."'
+  asserted_by: []
+  hlc_reports: 'r12: no message for $clog2, $sqrt, $pow and $tanh in localparam values (lines 2-6) or for the localparam
+    W in a range (line 7)'
+  status: Not tested
+- clause: 20.8.1
+  requirement: '$clog2 takes one argument: "The argument can be an integer or an arbitrary sized vector value."'
+  asserted_by:
+  - 20.8--clog2
+  asserted_note: 20.8--clog2 (Clog2CallIsNamedCorrectly, Clog2CallHasOneIntArgument)
+  hlc_reports: 'No message for $clog2(32). r12: no message for $clog2() (line 16) (BUG-12)'
+  status: Partially supported
+  findings:
+  - BUG-12
+- clause: 20.8.1
+  requirement: '"The system function $clog2 shall return the ceiling of the log base 2 of the argument (the log
+    rounded up to an integer value)." and "The argument shall be treated as an unsigned value, and an argument value
+    of 0 shall produce a result of 0."'
+  asserted_by: []
+  hlc_reports: An elaboration value
+  status: Not tested
+- clause: 20.8.2
+  requirement: 'Table 20-4: $ln(x), $log10(x), $exp(x), $sqrt(x) and $pow(x,y)'
+  asserted_by:
+  - 20.8--ln
+  - 20.8--log10
+  - 20.8--exp
+  - 20.8--sqrt
+  - 20.8--pow
+  asserted_note: 20.8--ln (LnCallIsNamedCorrectly, LnCallHasOneIntArgument); 20.8--log10 (Log10CallIsNamedCorrectly,
+    Log10CallHasOneIntArgument); 20.8--exp (FirstExpCallHasOneIntArgument, SecondExpCallHasOneIntArgument); 20.8--sqrt
+    (SqrtCallIsNamedCorrectly, SqrtCallHasOneIntArgument); 20.8--pow (PowCallIsNamedCorrectly, PowCallHasTwoArguments,
+    PowFirstArgumentIsRealX, PowSecondArgumentIsIntY)
+  hlc_reports: No message; each call is a SysFuncCall with its arguments
+  status: Supported
+- clause: 20.8.2
+  requirement: 'Table 20-4: $floor(x), $ceil(x), $atan2(y,x) and $hypot(x,y)'
+  asserted_by:
+  - 20.8--floor
+  - 20.8--ceil
+  - 20.8--atan2
+  - 20.8--hypot
+  asserted_note: 20.8--floor (FloorCallIsNamedCorrectly, FloorCallHasOneRealArgument); 20.8--ceil (CeilCallIsNamedCorrectly,
+    CeilCallHasOneRealArgument); 20.8--atan2 (Atan2CallHasTwoRealArguments, Atan2FirstArgumentIsRealY, Atan2SecondArgumentIsRealX);
+    20.8--hypot (HypotCallHasTwoRealArguments, HypotFirstArgumentIsRealX, HypotSecondArgumentIsRealY)
+  hlc_reports: No message; each call is a SysFuncCall with its arguments
+  status: Supported
+- clause: 20.8.2
+  requirement: 'Table 20-4: the 12 functions no test calls, $sin, $cos, $tan, $asin, $acos, $atan, $sinh, $cosh,
+    $tanh, $asinh, $acosh and $atanh'
+  asserted_by: []
+  hlc_reports: 'r12: no message for any of them (lines 6 and 10-13); each call is bound to a Function of the same
+    name'
+  status: Not tested
+- clause: 20.8.2
+  requirement: Each function of Table 20-4 takes one argument, or two for $pow(x,y), $atan2(y,x) and $hypot(x,y)
+  asserted_by: []
+  hlc_reports: 'r12: no message for $sqrt(1.0, 2.0) (line 14) or $pow(2.0) (line 15) (BUG-12)'
+  status: Not supported
+  findings:
+  - BUG-12
+- clause: 20.8.2
+  requirement: '"The system functions in Table 20-4 shall accept real value arguments and return a real result type.
+    Their behavior shall match the equivalent C language standard math library function indicated."'
+  asserted_by: []
+  hlc_reports: Values; no case checks the result type of a call
+  status: Not tested
+- clause: '20.9'
+  requirement: 'Syntax 20-10: $countbits ( expression , list_of_control_bits ), $countones ( expression ), $onehot
+    ( expression ), $onehot0 ( expression ) and $isunknown ( expression )'
+  asserted_by:
+  - 20.9--countbits
+  - 20.9--isunknown
+  - 20.9--onehot
+  - 20.9--onehot0
+  asserted_note: 20.9--countbits (CountbitsOfOnes, CountonesOfVal, CountbitsOfZeros, CountbitsOfZerosAndOnes, CountbitsOfXAndZ);
+    20.9--isunknown (DisplayIsunknownOfVal0, DisplayIsunknownOfVal1, DisplayIsunknownOfVal2, DisplayIsunknownOfVal3);
+    20.9--onehot (DisplayOnehotOfVal0, DisplayOnehotOfVal1, DisplayOnehotOfVal2); 20.9--onehot0 (DisplayOnehot0OfVal0, DisplayOnehot0OfVal1, DisplayOnehot0OfVal2)
+  hlc_reports: No message for the calls (the 6.21 errors three of these fixtures get are on their variable declarations,
+    OBS-1)
+  status: Supported
+  findings:
+  - OBS-1
+- clause: '20.9'
+  requirement: '"The expression argument to $countbits shall be of a bit-stream type.", and "The expression argument
+    to each of the preceding functions follows the same rules as the expression argument to $countbits."'
+  asserted_by: []
+  hlc_reports: 'r13: no message for $countbits(r, ''1) (line 11) or $countones(r) (line 12) with the real r (BUG-13)'
+  status: Not supported
+  findings:
+  - BUG-13
+- clause: '20.9'
+  requirement: 'list_of_control_bits ::= control_bit { , control_bit }: $countbits takes one control bit or more,
+    and the other four functions one expression'
+  asserted_by: []
+  hlc_reports: 'r13: no message for $countbits(v) (line 13) or $onehot(v, ''1) (line 14). Control: variable control
+    bits (line 9) and a repeated control bit (line 10) (BUG-13)'
+  status: Not supported
+  findings:
+  - BUG-13
+- clause: '20.9'
+  requirement: 'Values: "If a value with a width greater than 1 is passed in, only the LSB is used.", a repeated
+    control bit counts once, the return types (int for $countbits and $countones, bit for the others) and the definitions
+    of $onehot, $onehot0 and $isunknown'
+  asserted_by: []
+  hlc_reports: Run-time values
+  status: Not tested
+- clause: '20.9'
+  requirement: '"These functions may be used as constant expressions as specified in 11.2.1 as long as all their
+    arguments are also constant expressions."'
+  asserted_by: []
+  hlc_reports: 'r13: no message for $countones(8''hF0) and $onehot(8''h10) in localparam values (lines 5, 6)'
+  status: Not tested
+- clause: '20.10'
+  requirement: 'Syntax 20-11: $fatal [ ( finish_number [, list_of_arguments ] ) ] ;, and $error, $warning and $info
+    with an optional list of arguments; "The user-defined message shall use the same syntax as the $display system
+    task (see 21.2.1)"'
+  asserted_by:
+  - 20.10--fatal
+  - 20.10--error
+  - 20.10--warning
+  - 20.10--info
+  asserted_note: 20.10--fatal (StmtIsFatalSysTaskCall, FatalCallHasFinishNumberAndStringArgument); 20.10--error
+    (StmtIsErrorSysTaskCall, ErrorCallHasOneStringArgument ); 20.10--warning (StmtIsWarningSysTaskCall, WarningCallHasOneStringArgument); 20.10--info (StmtIsInfoSysTaskCall, InfoCallHasOneStringArgument)
+  hlc_reports: 'No message. r14: no message for the forms without arguments, with an empty list, and with a format
+    and an argument (lines 4-9)'
+  status: Supported
+- clause: '20.10'
+  requirement: The finish_number of $fatal is 0, 1 or 2 (Syntax 20-11), and "The first argument passed to $fatal
+    shall be consistent with the corresponding argument to the $finish system task (see 20.2)"
+  asserted_by: []
+  hlc_reports: 'r14: no message for $fatal("no finish number"); (line 10) or $fatal(3, "bad"); (line 11) (BUG-14)'
+  status: Not supported
+  findings:
+  - BUG-14
+- clause: '20.10'
+  requirement: 'Run-time effects: "$fatal shall generate a run-time fatal error, which terminates the simulation
+    with an error code.", $error a run-time error, $warning a warning and $info a message; the printed message holds
+    the file name and line, the scope, the simulation time and the user message; the default fail action of an assertion
+    is a call to $error'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.10.1
+  requirement: '"the elaboration severity system tasks shall be called outside procedural code and their activation
+    can be controlled by conditional generate constructs"'
+  asserted_by: []
+  hlc_reports: 'r15: no message for $info and $warning as module items (lines 4, 5) or for $error in an if generate
+    (line 3); the model keeps the module items as SysTaskCalls of module test (dump lines 238-291) and the $error
+    in its GenIf (lines 321-370)'
+  status: Not tested
+- clause: 20.10.1
+  requirement: '"In elaboration severity system tasks, the list_of_arguments may only contain a formatting string
+    and constant expressions, including constant function calls."; the finish_number of $fatal is 0, 1 or 2'
+  asserted_by: []
+  hlc_reports: 'r15: no message for $info("v is %0d", v); with the variable v (line 7) or $fatal(3, "bad finish
+    number"); (line 8) (BUG-15)'
+  status: Not supported
+  findings:
+  - BUG-15
+- clause: 20.10.1
+  requirement: 'Execution during elaboration: "If $fatal is executed, then after outputting the message, the elaboration
+    may be aborted, and simulation shall not be started.", $error lets elaboration go on but simulation shall not
+    start, $warning and $info only print; the message holds the file name, line and scope'
+  asserted_by: []
+  hlc_reports: r15 instantiates test with N = 9, which makes the if generate of line 2 true; HLC's default flow
+    prints nothing for the $error of line 3. Running the task needs the elaborated model (UNVERIFIED)
+  status: UNVERIFIED
+- clause: '20.11'
+  requirement: 'Syntax 20-12: $asserton, $assertoff, $assertkill, the six action tasks from $assertpasson to $assertvacuousoff,
+    each with optional levels and scopes, and $assertcontrol ( control_type [ , [ assertion_type ] [ , [ directive_type
+    ] [ , [ levels ] [ , list_of_scopes_or_assertions ] ] ] ] )'
+  asserted_by: []
+  hlc_reports: 'r16: no message for the 13 task forms (lines 4-15) apart from the assertion names of the next row;
+    the empty arguments of $assertcontrol(1, , , 0, a1); (line 6) are Operations with vpiOpType: null (36) (dump
+    lines 313-322)'
+  status: Not tested
+- clause: '20.11'
+  requirement: 'The list_of_scopes_or_assertions: "These arguments can specify any scopes or individual assertions."'
+  asserted_by: []
+  hlc_reports: 'r16: the scope top and the assertion a1, named hierarchically and by its simple name, give no message'
+  status: Not tested
+- clause: '20.11'
+  requirement: control_type is required, and "This argument shall be an integer expression."
+  asserted_by: []
+  hlc_reports: 'r16: no message for $assertcontrol; (line 16) or $assertcontrol("off"); (line 17) (BUG-17)'
+  status: Not supported
+  findings:
+  - BUG-17
+- clause: '20.11'
+  requirement: The effect of each control_type value 1 to 11 (Table 20-5), the assertion_type and directive_type
+    masks (Tables 20-6 and 20-7) with 255 as the default, and the control of unique, unique0 and priority violation
+    reports
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '20.12'
+  requirement: 'Pointer: the sampled value functions are described in 16.9.3 and the global clocking functions in
+    16.9.4'
+  asserted_by: []
+  hlc_reports: Reported with clause 16
+  status: Not applicable
+- clause: '20.13'
+  requirement: 'Pointer: the coverage functions are described in 40.3.2, and the coverage database tasks and functions
+    in 19.9'
+  asserted_by: []
+  hlc_reports: Reported with clauses 40 and 19
+  status: Not applicable
+- clause: '20.14'
+  requirement: '"The value generation algorithm for these system functions is part of this standard, ensuring repeatable
+    random value sets across different implementations."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.14.1
+  requirement: 'Syntax 20-14: $random [ ( seed ) ]'
+  asserted_by:
+  - 20.15--random
+  asserted_note: 20.15--random (RandomCallIsNamedCorrectly, RandomCallHasNoSeedArgument, CompilesWithNoErrors)
+  hlc_reports: 'No message. r17: no message for $random(seed) or $random(lseed) (lines 8, 9); each argument binds
+    to its variable (dump lines 150-174)'
+  status: Supported
+- clause: 20.14.1
+  requirement: '"The seed argument shall be an integral variable."'
+  asserted_by: []
+  hlc_reports: 'r17: $random(5) (line 10) gives [ERR:CP3340] 10:9: The left-hand side cannot be assigned (see "top"). and
+    $random(seed + 1) (line 12) gives [ERR:CP3340] 12:9: The left-hand side cannot be assigned (see "top"). (OBS-3); no
+    message for the real variable in $random(rseed) (line 11) (BUG-18)'
+  status: Partially supported
+  findings:
+  - OBS-3
+  - BUG-18
+- clause: 20.14.1
+  requirement: '"The function returns a new 32-bit random number each time it is called. The random number is a
+    signed integer; it can be positive or negative."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.14.2
+  requirement: 'Syntax 20-15: $dist_uniform ( seed , start , end ), $dist_normal ( seed , mean , standard_deviation
+    ), $dist_exponential ( seed , mean ) and $dist_poisson ( seed , mean )'
+  asserted_by:
+  - 20.15--dist_uniform
+  - 20.15--dist_normal
+  - 20.15--dist_exponential
+  - 20.15--dist_poisson
+  asserted_note: 20.15--dist_uniform (DistUniformCallIsNamedCorrectly, DistUniformCallHasSeedStartAndEndArguments);
+    20.15--dist_normal (DistNormalCallIsNamedCorrectly, DistNormalCallHasSeedMeanAndStdDevArguments); 20.15--dist_exponential
+    (DistExponentialCallIsNamedCorrectly, DistExponentialCallHasSeedAndMeanArguments); 20.15--dist_poisson (DistPoissonCallIsNamedCorrectly, DistPoissonCallHasSeedAndMeanArguments)
+  hlc_reports: No message for the calls (each fixture gets the 6.21 error on its seed declaration, OBS-1)
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 20.14.2
+  requirement: 'Syntax 20-15: $dist_chi_square ( seed , degree_of_freedom ), $dist_t ( seed , degree_of_freedom
+    ) and $dist_erlang ( seed , k_stage , mean )'
+  asserted_by:
+  - 20.15--dist_chi_square
+  - 20.15--dist_t
+  - 20.15--dist_erlang
+  asserted_note: 20.15--dist_chi_square (DistChiSquareCallIsNamedCorrectly, DistChiSquareCallHasSeedAndDfArguments);
+    20.15--dist_t (DistTCallIsNamedCorrectly, DistTCallHasSeedAndDfArguments); 20.15--dist_erlang (DistErlangCallIsNamedCorrectly
+    , DistErlangCallHasSeedKAndMeanArguments)
+  hlc_reports: No message for the calls (each fixture gets the 6.21 error on its seed declaration, OBS-1)
+  status: Supported
+  findings:
+  - OBS-1
+- clause: 20.14.2
+  requirement: The arguments of Syntax 20-15, and "For each system function, the seed argument is an inout argument"
+  asserted_by: []
+  hlc_reports: 'r18: no message for $dist_uniform(seed, 0) (line 11), $dist_normal(seed, 0, 1, 2) (line 12) or the
+    constant seed of $dist_exponential(5, 10) (line 13). Control: $dist_uniform(seed, 0, 100) (line 5) (BUG-19)'
+  status: Not supported
+  findings:
+  - BUG-19
+- clause: 20.14.2
+  requirement: '"For the exponential, poisson, chi-square, t, and erlang functions, the arguments mean, degree_of_freedom,
+    and k_stage shall be greater than 0."'
+  asserted_by: []
+  hlc_reports: 'r18: no message for the constant 0 or -1 on lines 6-10 (BUG-19, interpretation)'
+  status: Not supported
+  findings:
+  - BUG-19
+- clause: 20.14.2
+  requirement: '"The system functions shall always return the same value given the same seed.", and the distribution
+    each function draws from'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '20.15'
+  requirement: The five forms $q_initialize ( q_id , q_type , max_length , status ) ;, $q_add ( q_id , job_id ,
+    inform_id , status ) ;, $q_remove ( q_id , job_id , inform_id , status ) ;, $q_full (q_id , status ) and $q_exam
+    (q_id , q_stat_code , q_stat_value , status ) ;
+  asserted_by: []
+  hlc_reports: 'r19: no message for lines 4-8; $q_full is a SysFuncCall bound to a Function (dump lines 251-254),
+    the four others are SysTaskCalls bound to Tasks'
+  status: Not tested
+- clause: '20.15'
+  requirement: Each of the five takes the arguments of its form
+  asserted_by: []
+  hlc_reports: 'r19: no message for $q_initialize(1, 1, 10); (line 9) or $q_exam(1, 2); (line 10) (BUG-20)'
+  status: Not supported
+  findings:
+  - BUG-20
+- clause: 20.15.1
+  requirement: '$q_initialize: "The q_id argument is an integer input that shall uniquely identify the new queue.",
+    the queue types of Table 20-9 and the status returned'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.15.2
+  requirement: $q_add places an entry on a queue and returns a status
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.15.3
+  requirement: $q_remove takes an entry from a queue and returns a status
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.15.4
+  requirement: $q_full tells whether there is room for another entry on the queue
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.15.5
+  requirement: $q_exam gives the statistics of Table 20-10
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.15.6
+  requirement: The status codes of Table 20-11
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '20.16'
+  requirement: 'Syntax 20-16 and Table 20-12: the 16 tasks $array_type$logic$format ( memory_identifier , input_terms
+    , output_terms ) ;, for example $async$and$array and $sync$nor$plane'
+  asserted_by: []
+  hlc_reports: 'r20: no message for $async$and$array, $async$nand$plane, $sync$or$array and $sync$nor$plane (lines
+    10-13); each is a SysTaskCall bound to a Task, with its three arguments bound (dump lines 337-385)'
+  status: Not tested
+- clause: '20.16'
+  requirement: '"The input terms can be nets or variables whereas the output terms shall only be variables."'
+  asserted_by: []
+  hlc_reports: 'r20: no message for the nets w1 and w2 as output terms (line 14). Control: nets as input terms (line
+    10) (BUG-21)'
+  status: Not supported
+  findings:
+  - BUG-21
+- clause: 20.16.1
+  requirement: '"The synchronous forms control the time at which the logic array shall be evaluated and the outputs
+    shall be updated."; the asynchronous forms evaluate on every change'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.16.2
+  requirement: The and, or, nand and nor logic planes
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.16.3
+  requirement: '"As shown in the examples in 20.16, PLA input terms, output terms, and memory shall be specified
+    in ascending order."'
+  asserted_by: []
+  hlc_reports: 'r20: no message for the memory logic [3:1] dmem [2:1]; (line 15) (BUG-21)'
+  status: Not supported
+  findings:
+  - BUG-21
+- clause: 20.16.3
+  requirement: Loading the personality from a file or by assignments; "The new personality shall be reflected on
+    the outputs of the logic array at the next evaluation."
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 20.16.4
+  requirement: The array and plane personality formats
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '20.17'
+  requirement: 'Overview: $system and $stacktrace'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: 20.17.1
+  requirement: '$system ( [ " terminal_command_line " ] ): "$system can be called as either a task or a function."'
+  asserted_by: []
+  hlc_reports: 'r21: no message for lines 5-7; each call is bound to the Function $system (dump lines 78-124)'
+  status: Not tested
+- clause: 20.17.2
+  requirement: '"$stacktrace can be called as either a task or a function."'
+  asserted_by: []
+  hlc_reports: 'r21: no message for lines 8, 9; both calls are bound to the Function $stacktrace (dump lines 125-143)'
+  status: Not tested
+- clause: '6.21'
+  requirement: '"However, an explicit static keyword shall be required when an initialization value is specified
+    as part of a static variable''s declaration to indicate the user''s intent of executing that initialization
+    only once at the beginning of simulation."'
+  asserted_by:
+  - 20.9--countbits
+  - 20.9--onehot
+  - 20.9--onehot0
+  - 20.15--dist_chi_square
+  - 20.15--dist_erlang
+  asserted_note: 20.9--countbits (StaticInitializerNeedsExplicitLifetime); 20.9--onehot (StaticInitializerNeedsExplicitLifetime); 20.9--onehot0 (StaticInitializerNeedsExplicitLifetime); 20.15--dist_chi_square (StaticInitializerNeedsExplicitLifetime); 20.15--dist_erlang (StaticInitializerNeedsExplicitLifetime)
+  hlc_reports: '[ERR:CP3103] 20:15: "val" is initialized in a static scope and must be declared static or automatic. in 20.9--countbits; the same
+    error for val0, val1 and val2 (lines 20-22) in 20.9--onehot and 20.9--onehot0, and for seed (20:10) in the two
+    20.15 programs'
+  status: Supported
+  outside_clause: true
+- clause: '6.21'
+  requirement: The same 6.21 rule, for the seed of the other distribution fixtures
+  asserted_by:
+  - 20.15--dist_exponential
+  - 20.15--dist_normal
+  - 20.15--dist_poisson
+  - 20.15--dist_t
+  - 20.15--dist_uniform
+  asserted_note: 20.15--dist_exponential (StaticInitializerNeedsExplicitLifetime); 20.15--dist_normal (LocalSeedInitializerWithoutLifetimeIsReported); 20.15--dist_poisson (LocalSeedInitializerWithoutLifetimeIsReported); 20.15--dist_t (LocalSeedInitializerWithoutLifetimeIsReported); 20.15--dist_uniform (LocalSeedInitializerWithoutLifetimeIsReported)
+  hlc_reports: '[ERR:CP3103] 20:10: "seed" is initialized in a static scope and must be declared static or automatic. in each of the five'
+  status: Supported
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: $stop with two arguments, $exit with an argument and $finish(3) are accepted
+  clause: '20.2'
+  repro: 'r01: $stop(1, 2); (line 9), $exit(1); (line 10) and $finish(3); (line 11, interpretation). Control: $stop(0);,
+    $finish(n); and $exit(); (lines 5, 6, 8)'
+  expected: 'Syntax 20-1: $stop [ ( n ) ] ;, $finish [ ( n ) ] ; and $exit [ ( ) ] ;. 20.2: "The $stop and $finish
+    system tasks take an optional expression argument (0, 1, or 2) that determines what type of diagnostic message
+    is printed."'
+  actual: No message for lines 9-11 (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-2
+  title: $time and $realtime with an argument are accepted
+  clause: '20.3'
+  repro: 'r02: t = $time(1); (line 10) and r = $realtime(t); (line 11). Control: $time, $stime and $realtime without
+    arguments (lines 7-9)'
+  expected: 'Syntax 20-2: the time functions are $time, $stime and $realtime, with no argument list'
+  actual: No message for lines 10 and 11
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-3
+  title: $timeunit and $timeprecision are syntax errors
+  clause: 20.4.1
+  repro: 'r03: u = $timeunit; (line 6), p = $timeprecision; (line 7), u = $timeunit(b_dat.c 1); (line 8), p = $timeprecision(b_dat.c1);
+    (line 9), u = $timeunit($root) ; (line 10) and p = $timeprecision($unit); (line 11). variants v1 and v5: u
+    = $timeunit; and u = $timeunit(); alone'
+  expected: 'Syntax 20-3: timeunit_function ::= $timeunit [ ( hierarchical_identifier ) ] ; and timeprecision_function ::= $timeprecision [ ( hierarchical_identifier ) ] ;. 20.4.1: "These system functions can be specified
+    with or without an argument."'
+  actual: '[SNT:PA1510] 6:9: Syntax error: extraneous input ''timeunit'' expecting '';'',, [SNT:PA1510] 7:9: Syntax
+    error: extraneous input ''timeprecision'' expecting '';'', and [SNT:PA1510] 8:9: Syntax error: mismatched input
+    ''timeunit'' expecting '';'',, then five more syntax errors on lines 9-12 as the parser recovers. v1: [SNT:PA1510]
+    4:9: Syntax error: extraneous input ''timeunit'' expecting '';'','
+  component: Parser
+  covered_by: No. New test needed
+- id: BUG-4
+  title: $printtimescale( $root) is a syntax error, and the argument $unit is not bound
+  clause: 20.4.2
+  repro: 'r04: $printtimescale( $root); (line 4) and $printtimescale( $unit); (line 5); variants v2 and v3 run each
+    alone. Control: $printtimescale( ); (line 6)'
+  expected: '20.4.2: "When the argument specified is $unit, $printtimescale displays the time unit and precision
+    of the compilation unit." and "When the argument specified is $root, $printtimescale displays the simulation
+    time unit (see 3.14.3)."'
+  actual: '[SNT:PA1510] 4:25: Syntax error: no viable alternative at input ''$printtimescale( $root)'',, [SNT:PA1510]
+    4:25: Syntax error: no viable alternative at input ''$root)'', and [WRN:DV4830] 4:6: Cannot resolve "printtimescale"
+    .. Line 5 gives no message, but its argument is a RefTypespec named $unit with no vpiActual (dump lines 75-78)'
+  component: Parser; binding
+  covered_by: No. New test needed
+- id: BUG-5
+  title: $printtimescale accepts an argument that is not a design element
+  clause: 20.4.2
+  repro: 'r05: $printtimescale( 1); (line 12) and $printtimescale( x); with the variable int x; (line 11, interpretation).
+    Control: $printtimescale( nosuch); (line 10) is reported, and m1 and top.m1 (lines 8, 9) bind to the instance'
+  expected: 'Syntax 20-4: printtimescale_task ::= $printtimescale [ ( hierarchical_identifier ) ] ;. 20.4.2: "When
+    an argument is specified, $printtimescale displays the time unit and precision of the design element passed
+    to it."'
+  actual: 'No message for lines 11 and 12; the argument of line 11 is a RefObj bound to Variable x and that of line
+    12 a Constant (dump lines 143-171). Line 10 gives [WRN:DV4830] 10:21: Cannot resolve "nosuch". and [ERR:CP3030]
+    10:21: "nosuch" is not declared.'
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-6
+  title: $timeformat accepts units and precision outside 2 to -15, and three arguments
+  clause: 20.4.3
+  repro: 'r06: $timeformat(3, 0, "", 20); (line 6), $timeformat(-9, -16, "", 20); (line 7) and $timeformat(-9, 5,
+    " ns"); (line 8). Control: $timeformat(2, -15, "", 20); (line 5)'
+  expected: '20.4.3: "The units number and precision number argument shall be integers in the range from 2 to -15."
+    Syntax 20-5: $timeformat [ ( units_number , precision_number , suffix_string , minimum_field_width ) ] ;'
+  actual: No message for lines 6-8
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-7
+  title: Conversion functions accept two arguments or none
+  clause: '20.5'
+  repro: 'r07: k = $rtoi(1.5, 2.5); (line 13) and k = $itor(); (line 14). Control: the six functions with one argument
+    (lines 2-7)'
+  expected: 20.5 declares integer $rtoi ( real_val ) and real $itor ( int_val ), each with one argument
+  actual: No message for lines 13 and 14
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-8
+  title: $typename in an elaboration-time constant accepts hierarchical references and elements of dynamic objects
+  clause: 20.6.1
+  repro: 'r08: localparam string T3 = $typename(top.Y) ; (line 8) and localparam string T4 = $typename(d[0]); with
+    int d[]; (line 9). Control: initial s = $typename(top.Y) ; (line 11)'
+  expected: '20.6.1: "When used as an elaboration-time constant, the expression shall not contain any hierarchical
+    references or references to elements of dynamic objects."'
+  actual: No message for lines 8 and 9
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-9
+  title: None of the $bits errors is reported
+  clause: 20.6.2
+  repro: 'r09: localparam int PB = $bits(q); with int q[$]; (line 15), n = $bits(dq_t); with typedef int dq_t[$];
+    (line 20), n = $bits(fq()); where fq returns a dq_t (line 21), and n = $bits(ic); with ic of the interface class
+    IC (line 22). Control: $bits(MyType) (lines 8, 18) and n = $bits(q); in an initial block (line 19)'
+  expected: '20.6.2: "It shall be an error to enclose a function that returns a dynamically sized data type. The
+    $bits return value shall be valid at elaboration only if the expression contains fixed-size data types." and
+    "It shall be an error to:" "Use the $bits system function directly with a dynamically sized data type identifier."
+    "Use the $bits system function on an object of an interface class type (see 8.26)."'
+  actual: No message for lines 15, 20, 21 and 22
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-10
+  title: $isunbounded accepts a constant argument
+  clause: 20.6.3
+  repro: 'r10: $display($isunbounded(3)); (line 12); also the fixture of 20.6--isunbounded, line 21 $isunbounded(1).
+    Control: $isunbounded(v) with the variable v (line 11) is rejected, and the parameters i, j, p::PP and top.i
+    (lines 6-10) are accepted'
+  expected: 'Syntax 20-8: the argument is a ps_parameter_identifier or a hierarchical_parameter_identifier. 20.6.3:
+    "The argument shall be a parameter name."'
+  actual: 'No message for r10 line 12, nor in the run log of 20.6--isunbounded for its line 21; r10 line 11 gives
+    [ERR:CP3320] 11:27: This expression is not allowed here (see "v").'
+  component: Semantic checks
+  covered_by: 'Yes, in the wrong direction: 20.6--isunbounded (FirstIsUnboundedArgumentIsLiteral1) holds the call
+    as legal (TEST-2)'
+- id: BUG-11
+  title: 'Array query functions: no error for a dynamically sized type identifier, a variable-sized dimension greater
+    than 1, or arguments that are not constant in a constant expression'
+  clause: 20.7, 20.7.1
+  repro: 'r11: localparam int S4 = $size(q); with int q[$]; (line 11), localparam int S5 = $size(Ram, n); with the
+    variable n (line 12), n = $size(dq_t); with typedef int dq_t[$]; (line 14) and n = $size(a, 2); with int a[3]
+    [][5]; (line 15). Control: $size(Word), $size(Ram, 2) and $left(Ram, 1) as constants (lines 8-10), and $size(a,
+    1), $size(a, 3), $size(a[2], 1), $unpacked_dimensions(a) and $size(q) in an initial block (lines 16-20)'
+  expected: '20.7: "It is an error to use these functions directly on a dynamically sized type identifier.", and
+    a call is legal in a constant expression only if "the type operator (see 6.23) applied to the first argument
+    would be legal and return some fixed-size type, and (3) any optional dimension expression is a constant expression."
+    20.7.1: "If any of the functions described in 20.7 are called with arguments (v, n) where v denotes some array
+    variable and n is greater than 1, then it shall be an error if the dimension indicated by n is a variable-sized
+    dimension."'
+  actual: No message for lines 11, 12, 14 and 15
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-12
+  title: Math functions accept the wrong number of arguments
+  clause: 20.8.1, 20.8.2
+  repro: 'r12: r = $sqrt(1.0, 2.0); (line 14), r = $pow(2.0); (line 15) and r = $clog2(); (line 16). Control: the
+    calls of lines 2-13'
+  expected: 'Table 20-4 lists $sqrt(x) and $pow(x,y); 20.8.1: "The system function $clog2 shall return the ceiling
+    of the log base 2 of the argument"'
+  actual: No message for lines 14-16
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-13
+  title: The bit vector functions accept a real argument and the wrong number of arguments
+  clause: '20.9'
+  repro: 'r13: $countbits(r, ''1) (line 11) and $countones(r) (line 12) with real r;, $countbits(v) (line 13) and
+    $onehot(v, ''1) (line 14). Control: lines 5-10'
+  expected: '20.9: "The expression argument to $countbits shall be of a bit-stream type." and "The expression argument
+    to each of the preceding functions follows the same rules as the expression argument to $countbits." 6.24.3:
+    a bit-stream type is "Any integral, packed, or string type", or an unpacked or dynamically sized collection
+    of them. Syntax 20-10: $countbits ( expression , list_of_control_bits ) with list_of_control_bits ::= control_bit
+    { , control_bit }, and $onehot ( expression )'
+  actual: No message for lines 11-14
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-14
+  title: $fatal accepts a first argument that is not a finish number
+  clause: '20.10'
+  repro: 'r14: $fatal("no finish number"); (line 10) and $fatal(3, "bad"); (line 11). Control: $fatal;, $fatal(0);
+    and $fatal(1, "x=%0d", x); (lines 4-6)'
+  expected: 'Syntax 20-11: $fatal [ ( finish_number [, list_of_arguments ] ) ] ;, where finish_number is 0, 1 or
+    2. 20.10: "The first argument passed to $fatal shall be consistent with the corresponding argument to the $finish
+    system task (see 20.2)"'
+  actual: No message for lines 10 and 11
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-15
+  title: Elaboration severity tasks accept arguments that are not constant, and the finish number 3
+  clause: 20.10.1
+  repro: 'r15: $info("v is %0d", v); with logic v; (line 7) and $fatal(3, "bad finish number"); (line 8), both module
+    items. Control: $info("N is %0d", N); (line 4)'
+  expected: '20.10.1: "In elaboration severity system tasks, the list_of_arguments may only contain a formatting
+    string and constant expressions, including constant function calls." A.1.4: elaboration_severity_system_task
+    ::= severity_system_task, where finish_number is 0, 1 or 2'
+  actual: 'Only the note [NTE:CP3180] 1:56: Port "out" has no type and is an implicit wire.; no message for lines 7 and 8'
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-16
+  title: An assertion named in the scope list of an assertion control task is not bound, and is reported as an undefined
+    variable
+  clause: '20.11'
+  repro: 'r16: $assertcontrol(3 , 15, 7, 0, top.a1); (line 5), $assertcontrol(1 , , , 0, a1); (line 6), $assertkill(0,
+    top.a1); (line 9), $assertfailoff(0 , a1); (line 13) and $assertvacuousoff(0, a1); (line 15), with a1: assert
+    property on line 2. Control: $assertoff(0, top); (line 8)'
+  expected: 'Syntax 20-12: scope_or_assertion ::= hierarchical_identifier. 20.11: "These arguments can specify
+    any scopes or individual assertions."'
+  actual: '[WRN:DV4830] 5:37: Cannot resolve "a1"., [WRN:DV4830] 6:30: Cannot resolve "a1"., [WRN:DV4830] 9:24:
+    Cannot resolve "a1"., [WRN:DV4830] 13:23: Cannot resolve "a1"., [WRN:DV4830] 15:26: Cannot resolve "a1"., [ERR:CP3030]
+    6:30: "a1" is not declared., [ERR:CP3030] 13:23: "a1" is not declared. and [ERR:CP3030] 15:26: "a1" is not declared.'
+  component: Binding
+  covered_by: No. New test needed
+  fixed: 'Repros recorded 2026-12-24 (HLC 0.1, e8b94d329): r16 compiles with no message; a1 resolves both as top.a1
+    and as a1'
+- id: BUG-17
+  title: $assertcontrol without arguments, or with a string control_type, is accepted
+  clause: '20.11'
+  repro: 'r16: $assertcontrol; (line 16) and $assertcontrol(" off"); (line 17). Control: $assertcontrol(4 ); (line
+    4)'
+  expected: 'Syntax 20-12: control_type is the one argument of $assertcontrol that is not optional. 20.11: "control_type:
+    This argument controls the effect of the $assertcontrol system task. This argument shall be an integer expression."'
+  actual: No message for lines 16 and 17
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-18
+  title: $random accepts a real variable as its seed
+  clause: 20.14.1
+  repro: 'r17: r = $random(rseed); with real rseed; (line 11). Control: $random(5) (line 10) and $random(seed +
+    1) (line 12) are rejected, and $random(seed) and $random(lseed) (lines 8, 9) are accepted'
+  expected: '20.14.1: "The seed argument shall be an integral variable."'
+  actual: 'No message for line 11; lines 10 and 12 give [ERR:CP3340] 10:9: The left-hand side cannot be assigned (see "top"). and [ERR:CP3340] 12:9: The left-hand side cannot be assigned (see "top"). (OBS-3)'
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-19
+  title: Distribution functions accept the wrong number of arguments, a constant seed, and arguments that are not
+    greater than 0
+  clause: 20.14.2
+  repro: 'r18: $dist_exponential(seed, 0) (line 6), $dist_poisson(seed, -1) (line 7), $dist_chi_square (seed,
+    0) (line 8), $dist_t(seed, 0) (line 9), $dist_erlang(see d, 0, 10) (line 10), $dist_uniform(seed, 0) (line
+    11), $dist_normal(see d, 0, 1, 2) (line 12) and $dist_exponential(5, 10) (line 13). Control: $dist_uniform(seed, 0, 100) (line 5)'
+  expected: 'Syntax 20-15, for example $dist_uniform ( seed , start , end ). 20.14.2: "For each system function,
+    the seed argument is an inout argument" and "For the exponential, poisson, chi-square, t, and erlang functions,
+    the arguments mean, degree_of_freedom , and k_stage shall be greater than 0." (lines 6-10 by interpretation,
+    section 7)'
+  actual: No message for lines 6-13; the constant seed of line 13 is accepted, unlike the constant seed of $random(5)
+    (BUG-18)
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-20
+  title: Stochastic analysis tasks accept missing arguments
+  clause: '20.15'
+  repro: 'r19: $q_initialize(1, 1, 10); (line 9) and $q_exam(1, 2); (line 10). Control: the five calls of lines
+    4-8'
+  expected: '20.15: $q_initialize ( q_id , q_type , max_length , status ) ; and $q_exam (q_id , q_stat_code , q_stat_value
+    , status ) ;'
+  actual: No message for lines 9 and 10
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-21
+  title: PLA tasks accept nets as output terms and a memory in descending order
+  clause: 20.16, 20.16.3
+  repro: 'r20: $async$and$array (mem, awire, {w1, w2}); with wire w1, w2; (line 14), and $async$or$array( dmem,
+    awire, breg); with logic [3:1] dmem [2:1]; (line 15). Control: the calls of lines 10-13, with nets as input
+    terms'
+  expected: '20.16: "The input terms can be nets or variables whereas the output terms shall only be variables."
+    20.16.3: "As shown in the examples in 20.16, PLA input terms, output terms, and memory shall be specified in
+    ascending order."'
+  actual: No message for lines 14 and 15
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: TEST-1
+  program_case: 20.4--printtimescale, 20.4--printtimescale-hier, 20.4--timeformat (test headers)
+  program:
+  - 20.4--printtimescale
+  - 20.4--printtimescale-hier
+  - 20.4--timeformat
+  defect: The headers cite Sec 20.4.1, "$printtimescale" and Sec 20.4.2, "$timeformat". In IEEE 1800-2023, $printtimescale
+    is 20.4.2 and $timeformat is 20.4.3, and 20.4.1 holds $timeunit and $timeprecision, which no program calls (BUG-3)
+  fix: Renumber the headers, and add a program for 20.4.1 whose cases expect the calls of the 20.4.1 example to
+    compile
+- id: TEST-2
+  program_case: 20.6--isunbounded (test header; FirstIsUnboundedArgumentIsLiteral1)
+  program:
+  - 20.6--isunbounded
+  defect: The header quotes the syntax as $isunbounded ( constant_expression ), which is not the IEEE 1800-2023
+    text, and the fixture calls $isunbounded(1) (line 21). 20.6.3 takes a ps_parameter_identifier or a hierarchical_parameter_identifier
+    and says "The argument shall be a parameter name." FirstIsUnboundedArgumentIsLiteral1 holds the illegal call
+    as legal, and no case expects the error that HLC does not give (BUG-10)
+  fix: Quote Syntax 20-8; call $isunbounded on a second, bounded parameter instead of 1; put $isunbounded(1) in
+    a fixture of its own with a case that expects an error
+- id: TEST-3
+  program_case: 20.7--array-queries, 20.7--array-queries-multi-dim (test headers)
+  program:
+  - 20.7--array-queries
+  - 20.7--array-queries-multi-dim
+  defect: The headers quote array_query_function ::= array_dimension_function ( array_identifier [ , dimension_expression
+    ] ); the IEEE 1800-2023 text has array_expression in that place, and a second form with a data_type that no
+    program calls (repro r11 line 8 shows how HLC holds $size(Word), OBS-2)
+  fix: Quote the 2023 productions, and add cases with a data type argument
+- id: TEST-4
+  program_case: '20.15--random and 20.15--dist_* (7 programs) (names, :tags: and test headers)'
+  program:
+  - 20.15--random
+  defect: Named and tagged 20.15. The 20.15--random header cites Sec 20.15.2, "$random function"; the distribution
+    headers cite "Sec 20.15, "Probabilistic distribution functions"" and quote declarations such as function integer
+    $dist_normal (inout integer seed, input integer mean, input integer standard_deviation); that are not in the
+    IEEE 1800-2023 text. In IEEE 1800-2023, $random is 20.14.1, the distribution functions are 20.14.2 (Syntax 20-15),
+    and 20.15 is the stochastic analysis tasks, which no program covers
+  fix: Renumber the programs and headers to 20.14.1 and 20.14.2 and quote Syntax 20-15; until then the clause map
+    of section 7 counts them there
+- id: OBS-1
+  program: 20.9--countbits, 20.9--onehot, 20.9--onehot0 and 20.15--dist_* (7 programs)
+  observation: 'Each fixture declares a variable with an initializer inside initial begin , for example logic [31:0]
+    val = 32''h70008421; (20.9--countbits line 20) and integer seed = 1234; (line 20 of each distribution fixture).
+    6.21 requires an explicit static there, so HLC''s [ERR:CP3103] 20:10: "seed" is initialized in a static scope and must be declared static or automatic. is right, and one case in each program expects it. These ten fixtures therefore never compile cleanly,
+    so a new error in them would not be noticed unless a case checks the error count'
+- id: OBS-2
+  program: Repro r11
+  observation: $size(Word) keeps its data type argument as a RefObj bound to the Typedef Word (r11 dump lines 105-110),
+    while $bits(MyType) keeps its data type as a RefTypespec bound to the TypedefTypespec MyType (r09 dump lines
+    254-260). Both are bound; the model holds a data type argument in two ways
+- id: OBS-3
+  program: Repro r17
+  observation: 'For $random(5) and $random(seed + 1) , HLC reports Illegal left-hand side of assignment: top. .
+    The error is right, because the seed is written back, but it names the module top instead of the argument'
+- id: OBS-4
+  program: All 46 programs; variants nb_r10_isunbounded, nb_r16_assertion_control, nb_r17_random_seed
+  observation: 'Every chapter 20 .hlc file passes -nobuiltin . With that option, no system task or function call
+    in the model is bound to a declaration (no vpiTaskFunc in the three nb dumps); without it, as in the repros,
+    each call is bound to a Task or Function of its name, for example vpiTaskFunc: Task name:$async$and$array (r20
+    dump line 340). The messages are the same either way, so no chapter 20 test sees how system calls are bound'

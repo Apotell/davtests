@@ -1,0 +1,585 @@
+# Chapter 24 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 24
+title: Programs
+lrm_pages: 774-779
+suite_commit: '7af5ded75f'
+reported: '2026-12-18'
+reported_hlc: '1.84'
+subclauses:
+- clause: '24.1'
+  title: General
+  status: Not applicable
+- clause: '24.2'
+  title: Overview
+  status: Not applicable
+- clause: '24.3'
+  title: The program construct
+  status: Partially supported
+  bugs:
+  - BUG-1
+  - BUG-4
+  - BUG-5
+  - BUG-10
+  - BUG-11
+  - BUG-12
+  - BUG-13
+  - BUG-14
+- clause: 24.3.1
+  title: Scheduling semantics of code in program constructs
+  status: Supported
+- clause: 24.3.2
+  title: Operation of program port connections in the absence of clocking blocks
+  status: Supported
+- clause: '24.4'
+  title: Eliminating testbench races
+  status: Not applicable
+- clause: '24.5'
+  title: Blocking tasks in cycle/event mode
+  status: Partially supported
+  bugs:
+  - BUG-6
+- clause: '24.6'
+  title: Program-wide space and anonymous programs
+  status: Partially supported
+  bugs:
+  - BUG-7
+  - BUG-8
+  - BUG-9
+- clause: '24.7'
+  title: Program control tasks
+  status: Supported
+requirements:
+- clause: '24.1'
+  requirement: 'General: the list of topics of the clause (program declarations, scheduling, clocking blocks, anonymous
+    programs)'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '24.2'
+  requirement: 'Overview: the program block provides an entry point for testbenches, a scope for program-wide data,
+    tasks and functions, and a syntactic context for scheduling in the reactive region set'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '24.3'
+  requirement: 'Syntax 24-1: the forms of program_nonansi_header, program_ansi_header and program_declaration (lifetime,
+    attributes, package imports, parameter_port_list, .* ports, extern program, initial and final items)'
+  asserted_by:
+  - 24.3--program_ansi_ports
+  - 24.3--program_nonansi_ports
+  - 24.3--program_lifetime_*
+  - 24.3--program_extern_*
+  - 24.3--program_end_label
+  asserted_note: (since run 1118, 24.3--program_* cover ANSI and non-ANSI ports, lifetime, attributes, package imports,
+    parameter port lists, extern programs, final and end labels)
+  hlc_reports: 'No error for the legal forms, run 1118. Skipped cases: an empty port list () gives one port with
+    no name (BUG-10), the end label is not recorded and a wrong one is not reported (BUG-11), program test (.*)
+    after an extern declaration gets no ports (BUG-12)'
+  status: Partially supported
+  findings:
+  - BUG-10
+  - BUG-11
+  - BUG-12
+- clause: '24.3'
+  requirement: 'Syntax 24-1 rule 1: "A package_import_declaration in a module_ansi_header, interface_ansi_header,
+    or program_ansi_header shall be followed by a parameter_port_list or list_of_port_declarations, or both."'
+  asserted_by:
+  - 24.3--program_err_import_without_ports
+  hlc_reports: 'r13-r15: [SNT:PA1510] Syntax error: ... for program bad import pkg::*; followed by the body. Run
+    1118: program test import pkg::*;; (the header closed by a second ;) gives no error (24.3--program_err_import_without_ports,
+    skipped, BUG-13)'
+  status: Partially supported
+  findings:
+  - BUG-13
+- clause: '24.3'
+  requirement: 'Syntax 24-1 rule 3: "A timeunits_declaration shall be legal as a non_port_module_item, non_port_interface_item,
+    non_port_program_item, or package_item only if it repeats and matches a previous timeunits_declaration within
+    the same time scope."'
+  asserted_by:
+  - 24.3--program_timeunits
+  - 24.3--program_timeunits_repeated
+  - 24.3--program_err_timeunit_mismatch
+  hlc_reports: '[ERR:CP3140] Invalid time unit or time precision in "..." for a repeat that does not match; none
+    for a matching repeat (24.3--program_err_timeunit_mismatch, 24.3--program_timeunits_repeated, run 1118)'
+  status: Supported
+- clause: '24.3'
+  requirement: 'Syntax 24-1: a program_generate_item is a loop generate, a conditional generate, a generate region
+    or an elaboration severity task'
+  asserted_by:
+  - 24.3--program_generate_if
+  - 24.3--program_generate_loop
+  - 24.3--program_generate_region
+  - 24.3--program_elab_severity_task
+  asserted_note: '(the message of $info in a generate block is not printed, a skipped case of 24.3--program_elab_severity_task:
+    HLC does not elaborate)'
+  hlc_reports: No error for conditional and loop generates, a generate region and an elaboration severity task in
+    a program (run 1118; BUG-2 and BUG-3 fixed)
+  status: Supported
+- clause: '24.3'
+  requirement: 'Syntax 24-1 rule 5: "It shall be illegal for a program_generate_item to include any item that would
+    be illegal in a program_declaration outside a program_generate_item."'
+  asserted_by:
+  - 24.3--program_err_generate_always
+  - 24.3--program_err_generate_module_instance
+  hlc_reports: No message for an always procedure or a module instance inside a generate block of a program (24.3--program_err_generate_always,
+    24.3--program_err_generate_module_instance, both skipped, run 1118) (BUG-1)
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: '24.3'
+  requirement: '"The program construct can be considered a leaf module with special execution semantics."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '24.3'
+  requirement: '"Once declared, a program block can be instantiated in the required hierarchical location (typically
+    at the top level), and its ports can be connected in the same manner as any other module."'
+  asserted_by:
+  - 24.3--program_instance_ordered
+  - 24.3--program_two_instances
+  - 24.3--program_ansi_ports
+  - 24.3--program_instance_wildcard
+  hlc_reports: Ordered and named connections are bound to the program ports (run 1118). p t (.*); connects no port
+    (24.3--program_instance_wildcard, skipped, BUG-14)
+  status: Partially supported
+  findings:
+  - BUG-14
+- clause: '24.3'
+  requirement: '"Program blocks can be nested within modules or interfaces."'
+  asserted_by:
+  - 24.3--program_nested_in_module
+  - 24.3--program_nested_in_interface
+  hlc_reports: No message; the programs are held by the module and the interface (24.3--program_nested_in_module,
+    24.3--program_nested_in_interface, run 1118)
+  status: Supported
+- clause: '24.3'
+  requirement: '"Nested programs with no ports or top-level programs that are not explicitly instantiated are implicitly
+    instantiated once. Implicitly instantiated programs have the same instance and declaration name."'
+  asserted_by: []
+  hlc_reports: The implicit instance exists only after elaboration, and no run produced an elaborated model
+  status: UNVERIFIED
+- clause: '24.3'
+  requirement: '"A program block may contain data declarations, class definitions, subroutine definitions, object
+    instances, and one or more initial or final procedures."'
+  asserted_by:
+  - 24.3--program_data_declarations
+  - 24.3--program_class_declaration
+  - 24.3--program_task_function
+  - 24.3--program_final
+  - 24.3--program_multiple_initial
+  asserted_note: (the skipped cases of 24.3--program_data_declarations and 24.3--program_task_function are about
+    enum values (6.19) and automatic arguments (13.4.2), not programs)
+  hlc_reports: No error; each item is held by the program (run 1118)
+  status: Supported
+- clause: '24.3'
+  requirement: A program shall not contain always procedures
+  asserted_by:
+  - 24.3--program_err_always
+  - 24.3--program_err_always_comb
+  - 24.3--program_err_always_ff
+  - 24.3--program_err_always_latch
+  hlc_reports: '[SNT:PA1510] Syntax error: ... for always, always_comb, always_ff and always_latch (run 1118); follow-on
+    messages in r02 (OBS-2)'
+  status: Supported
+  findings:
+  - OBS-2
+- clause: '24.3'
+  requirement: A program shall not contain primitives or UDPs
+  asserted_by:
+  - 24.3--program_err_gate_primitive
+  - 24.3--program_err_udp_instance
+  hlc_reports: '[SNT:PA1510] Syntax error: ... for a gate instance and a UDP instance (run 1118)'
+  status: Supported
+- clause: '24.3'
+  requirement: A program shall not contain declarations or instances of modules, interfaces, or other programs
+  asserted_by:
+  - 24.3--program_err_*_instance
+  - 24.3--program_err_*_declaration
+  hlc_reports: '[SNT:PA1510] Syntax error: ... for module, interface and program instances and declarations (run
+    1118)'
+  status: Supported
+- clause: '24.3'
+  requirement: '"When all initial procedures within a program have reached their end, that program shall immediately
+    terminate all descendant threads of initial procedures within that program."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '24.3'
+  requirement: '"If there is at least one initial procedure within at least one program block, the entire simulation
+    shall terminate by means of an implicit call to the $finish system task immediately after all the threads and
+    all their descendant threads originating from all initial procedures within all programs have ended."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '24.3'
+  requirement: '"Type and data declarations within the program are local to the program scope and have static lifetime."'
+  asserted_by: []
+  hlc_reports: Run-time behaviour; no repro written
+  status: Not tested
+- clause: '24.3'
+  requirement: '"References to program signals from outside any program block shall be an error."'
+  asserted_by:
+  - 24.3--program_err_port_ref_from_module
+  - 24.3--program_err_signal_ref_from_module
+  hlc_reports: 'r18: no message for y = p.x;, p.x = 3; or assign w = p.x; in module top. Run 1118: still none for
+    t.done and p.value read from a module (both tests skipped) (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: '24.3'
+  requirement: '"It shall be legal for hierarchical references to extend from one program scope to another program
+    scope."'
+  asserted_by:
+  - 24.3--program_hier_ref_program_to_program
+  hlc_reports: No message; p2 reads p1.value (24.3--program_hier_ref_program_to_program, run 1118)
+  status: Supported
+- clause: '24.3'
+  requirement: '"However, anonymous programs shall not contain hierarchical references to other program scopes."'
+  asserted_by:
+  - 24.6--anonymous_program_err_hier_ref
+  hlc_reports: 'Run 1118: [ERR:CP3061] Hierarchical reference "..." is not allowed here for references and calls
+    into another program from an anonymous program in a package, through $root too (24.6--anonymous_program_err_hier_ref).
+    r19 (anonymous program in the compilation unit, return top.p.x;) gave no message and was not checked again (BUG-5)'
+  status: Partially supported
+  findings:
+  - BUG-5
+- clause: 24.3.1
+  requirement: Statements, assignments, delays and initial procedures of a program that are sensitive to design
+    signals are scheduled in the Reactive region; nonblocking assignments update in the Re-NBA region
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 24.3.1
+  requirement: '"Concurrent assertions are allowed in program blocks."'
+  asserted_by:
+  - 24.3--program_concurrent_assertion
+  hlc_reports: No message; the property and the assertion are built (24.3--program_concurrent_assertion, run 1118)
+  status: Supported
+- clause: 24.3.1
+  requirement: Blocking statements of a thread, including subroutine code declared in a module, package or interface,
+    are scheduled in the Reactive region; program code always executes in the reactive region set, module code in
+    either
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: 24.3.2
+  requirement: '"Program ports are program-scope objects. They are always connected to design objects (nets and
+    variables), since programs can only be instantiated in design scopes."'
+  asserted_by:
+  - 24.3.2--program_continuous_assign
+  - 24.3--program_ansi_ports
+  hlc_reports: No message; the ports are connected to nets of the instantiating module (run 1118)
+  status: Supported
+- clause: 24.3.2
+  requirement: Variables and nets on the other side of a program port connection are updated, driven and resolved
+    in the reactive region set; the assign of program p in the example does not execute until the Reactive region
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '24.4'
+  requirement: 'Eliminating testbench races: the program schedules its execution in the Reactive region and clocking
+    blocks sample steady-state values'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '24.5'
+  requirement: '"Calling program subroutines from within design modules is illegal and shall result in an error."'
+  asserted_by:
+  - 24.5--program_err_module_calls_program_function
+  - 24.5--program_err_module_calls_program_task
+  asserted_note: (since run 1118 the named-program form is tested; both cases skipped, BUG-6)
+  hlc_reports: 'r20: no message for p.tp(); (line 25) or v = p.fp(); (line 26), calls of the task and function of
+    the named program p from module top (BUG-6). r21: for the anonymous program, [ERR:CP3067] 18:5: "pt" is declared
+    in an anonymous program and can be used only in a program. and [ERR:CP3067] 19:9: "pf" is declared in an anonymous
+    program and can be used only in a program.'
+  status: Partially supported
+  findings:
+  - BUG-6
+- clause: '24.5'
+  requirement: '"Programs are allowed to call subroutines in other programs or within design modules. Functions
+    within design modules can be called from a program and require no special handling."'
+  asserted_by:
+  - 24.5--program_calls_module_function
+  - 24.5--program_calls_module_task
+  - 24.5--program_calls_other_program
+  hlc_reports: No message; the calls bind to the module and program subroutines (run 1118)
+  status: Supported
+- clause: '24.5'
+  requirement: A task of a design module called from a program uses the reactive region set; statements S1 and S2
+    of task T execute in the Reactive region and the update of b in the Re-NBA region
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '24.6'
+  requirement: '"The set of program definitions and instances define a space of program-wide data, tasks, and functions
+    that is accessible only to programs."'
+  asserted_by: []
+  hlc_reports: 'Data: BUG-4 (row of 24.3 on program signals). Tasks and functions of an anonymous program: r21 reports
+    CP3067 for the module''s calls (row of 24.5); for a named program BUG-6'
+  status: Not tested
+  findings:
+  - BUG-4
+  - BUG-6
+- clause: '24.6'
+  requirement: '"Anonymous programs can be used inside packages (see Clause 26) or compilation-unit scopes (see
+    3.12.1) to declare items that are part of the program-wide space without declaring a new scope."'
+  asserted_by:
+  - 24.6--anonymous_program_in_package
+  - 24.6--anonymous_program_in_unit
+  - 24.6--anonymous_program_empty_items
+  - 24.6--anonymous_program_covergroup
+  - 24.6--anonymous_program_err_in_module
+  asserted_note: (since run 1118 also an anonymous program in a module, a syntax error, 24.6--anonymous_program_err_in_module)
+  hlc_reports: No message in the four runs except the CP3242 warning for the named program test in 24.6--anonymous_program_in_unit.
+    Function add, class item, function one and covergroup cg have the package as parent, and task pause has the
+    compilation unit as parent; each is marked as declared in an anonymous program
+  status: Supported
+- clause: '24.6'
+  requirement: 'Items of an anonymous program are accessible from programs: a call pause(2) in program test binds
+    to the task of the anonymous program'
+  asserted_by:
+  - 24.6--anonymous_program_in_unit
+  asserted_note: 24.6--anonymous_program_in_unit (CallFromProgramBindsToTask)
+  hlc_reports: The call binds to the task declared on line 24
+  status: Supported
+- clause: '24.6'
+  requirement: 'Syntax 24-2: an anonymous_program_item is a task, function, class, covergroup or ; declaration'
+  asserted_by:
+  - 24.6--anonymous_program_in_package
+  - 24.6--anonymous_program_in_unit
+  - 24.6--anonymous_program_covergroup
+  - 24.6--anonymous_program_empty_items
+  asserted_note: 24.6--anonymous_program_in_package (FunctionBelongsToPackage, ClassBelongsToPackage); 24.6--anonymous_program_in_unit
+    (TaskBelongsToCompilationUnit); 24.6--anonymous_program_covergroup (CovergroupBelongsToPackage); 24.6--anonymous_program_empty_items
+    (FunctionBelongsToPackage)
+  hlc_reports: No error for a function, a class, a task, a covergroup with with function sample, and the empty items
+    around function one
+  status: Supported
+- clause: '24.6'
+  requirement: 'Syntax 24-2: an anonymous_program_item can be an interface_class_declaration'
+  asserted_by: []
+  hlc_reports: 'r26: [SNT:PA1510] 8:4: Syntax error: extraneous input ''interface'' expecting {'';'', ''endprogram'',
+    ''virtual'', ''class'', ''function'', ''covergroup'', ''task'', HLC_MACRO_NOT_DEFINED}, for interface class
+    ic; inside the anonymous program. Controls: class c; in the same program (line 6) and interface class ic0; in
+    the package (line 2) give no message (BUG-8)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '24.6'
+  requirement: 'Syntax 24-2: an anonymous_program_item can be a class_constructor_declaration'
+  asserted_by: []
+  hlc_reports: 'r29: [ERR:CP3416] 13:5: The body of "new" must follow its class in the same scope. for
+    function c::new(); after class c; in the same anonymous program. Control: the same pair in package pkg1 (lines
+    2-6) gives no message (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: '24.6'
+  requirement: 'Syntax 24-2 lists no other item: a variable or an initial procedure in an anonymous program is illegal
+    (interpretation)'
+  asserted_by:
+  - 24.6--anonymous_program_err_variable
+  - 24.6--anonymous_program_err_initial
+  hlc_reports: '[SNT:PA1510] Syntax error: ... for a variable and an initial procedure (run 1118)'
+  status: Supported
+- clause: '24.6'
+  requirement: 'NOTE: "attempting to declare another identifier with the same name outside the anonymous program
+    block will generate an error" (interpretation: the NOTE is read as a requirement)'
+  asserted_by:
+  - 24.6--anonymous_program_err_name_clash
+  hlc_reports: 'Run 1118: [ERR:CP3090] Task or function "value" is defined more than once for a second function
+    value in the package (24.6--anonymous_program_err_name_clash). r22, r23: int f; after the function f gave no
+    message and were not checked again (BUG-7)'
+  status: Partially supported
+  findings:
+  - BUG-7
+- clause: '24.7'
+  requirement: 'Syntax: a program can call the $exit control task, $exit();, besides $stop and $finish'
+  asserted_by:
+  - 24.7--program_exit
+  - 24.7--program_exit_from_task
+  hlc_reports: No message for $exit(); in an initial procedure and in a task of a program (run 1118)
+  status: Supported
+- clause: '24.7'
+  requirement: Calling $exit from a thread of an initial procedure of a program terminates all initial procedures
+    and their descendant threads of that program
+  asserted_by: []
+  hlc_reports: Run-time behaviour; HLC does not simulate
+  status: Not tested
+- clause: '24.7'
+  requirement: '"Calling $exit from a thread or its descendant thread that does not originate in an initial procedure
+    in a program shall be ignored, and a warning may be issued to indicate that the call to $exit has been ignored."'
+  asserted_by: []
+  hlc_reports: 'Run-time behaviour. r28: no warning for $exit(); in the module''s initial block (line 6) or in task
+    tm (line 3); the LRM makes the warning optional, so either outcome is acceptable (OBS-4)'
+  status: Not tested
+  findings:
+  - OBS-4
+findings:
+- id: BUG-1
+  title: An illegal item inside a program generate construct is accepted
+  clause: '24.3'
+  repro: 'r11: always @(x) x = 0; inside if (1) begin : g_bad (line 8); r12: the instance leaf l1 (); inside a for
+    generate (line 9). Controls: the legal initial blocks of the same programs (r11 line 5, r12 line 6)'
+  expected: 'Syntax 24-1 rule 5: "It shall be illegal for a program_generate_item to include any item that would
+    be illegal in a program_declaration outside a program_generate_item." A program shall not contain always procedures
+    or instances of modules (24.3)'
+  actual: 'No message for lines 8 and 9. Run 1118: still accepted (24.3--program_err_generate_always and 24.3--program_err_generate_module_instance
+    are skipped); the model error these files also got is gone (BUG-2 fixed)'
+  component: Semantic checks
+  covered_by: 'Yes: 24.3--program_err_generate_always and 24.3--program_err_generate_module_instance (skipped)'
+- id: BUG-2
+  title: A legal conditional, loop or generate-region item in a program gets a model-consistency error
+  clause: '24.3'
+  repro: 'r30: if (1) begin : g_if initial x = 1; end (lines 4-6); r31: for (genvar i = 0; i < 2; i++) begin :
+    g_loop initial ; end (lines 3-5); r32: generate initial x = 1; endgenerate (lines 4-6). Control: r34, the same
+    three constructs in a module'
+  expected: 'Syntax 24-1: program_generate_item ::= loop_generate_construct, conditional_generate_construct, generate_region,
+    elaboration_severity_system_task; each is legal in a program'
+  actual: 'r30: [ERR:DV4812] Design model has 10 weakly referenced object(s)., r31: [ERR:DV4812] Design model has
+    15 weakly referenced object(s)., r32: [ERR:DV4812] Design model has 6 weakly referenced object(s).; r34: 0 errors,
+    0 warnings. The model is built, but the run reports an error for legal code'
+  component: Definition model
+  covered_by: No. New test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 24.3--program_generate_if, 24.3--program_generate_loop and 24.3--program_generate_region
+    (added since the report) compile without errors'
+- id: BUG-3
+  title: The elaboration severity task $info in a program gets a model-consistency error
+  clause: '24.3'
+  repro: 'r33: $info("program level"); (line 4). Control: $info("module level"); in module top (line 2) and r34
+    line 12'
+  expected: 'Syntax 24-1: program_generate_item ::= ... elaboration_severity_system_task'
+  actual: '[ERR:DV4812] Design model has 1 weakly referenced object(s). for the program; the module''s $info gives
+    no message'
+  component: Definition model
+  covered_by: No. New test needed
+  fixed: 'Run 1118 (HLC 0.1.0, 78e128d6fad): 24.3--program_elab_severity_task (added since the report) compiles
+    without errors'
+- id: BUG-4
+  title: A reference to a program signal from module code is accepted
+  clause: '24.3'
+  repro: 'r18: y = p.x; (line 16), p.x = 3; (line 17) and assign w = p.x; (line 19) in module top. Controls: p.x
+    = 2; in program q (line 10) and z = top.y; (line 11)'
+  expected: '"References to program signals from outside any program block shall be an error."'
+  actual: No message for lines 16, 17 and 19 (only the CP3242 warnings for programs p and q)
+  component: Semantic checks
+  covered_by: 'Yes: 24.3--program_err_port_ref_from_module and 24.3--program_err_signal_ref_from_module (skipped)'
+- id: BUG-5
+  title: An anonymous program may contain a hierarchical reference to another program scope
+  clause: '24.3'
+  repro: 'r19: return top.p.x; in function g2 of the anonymous program (line 16), where p is a program. Controls:
+    return top.y; (line 13) and initial p.x = 2; in the named program q (line 8)'
+  expected: '"However, anonymous programs shall not contain hierarchical references to other program scopes."'
+  actual: No message for line 16
+  component: Semantic checks
+  covered_by: 'Partly: 24.6--anonymous_program_err_hier_ref covers anonymous programs in packages (passes since
+    run 1118); the compilation-unit form of r19 needs a test'
+- id: BUG-6
+  title: A call of a task or function of a named program from module code is accepted
+  clause: '24.5'
+  repro: 'r20: p.tp(); (line 25) and v = p.fp(); (line 26) in the initial block of module top. Controls: program
+    q calls tm();, a = fm();, p.tp(); and a = p.fp(); (lines 18-21); r21 shows the check exists for an anonymous
+    program'
+  expected: '"Calling program subroutines from within design modules is illegal and shall result in an error."'
+  actual: 'No message for lines 25 and 26. For an anonymous program r21 reports [ERR:CP3067] 18:5: "pt" is declared
+    in an anonymous program and can be used only in a program.'
+  component: Semantic checks
+  covered_by: 'Yes: 24.5--program_err_module_calls_program_function and 24.5--program_err_module_calls_program_task
+    (skipped)'
+- id: BUG-7
+  title: A name declared outside an anonymous program may repeat a name declared inside it
+  clause: '24.6'
+  repro: 'r22: int f; (line 7) after the anonymous program''s function int f(); in package pkg; r23: int f; (line
+    6) in the compilation unit. Interpretation: the NOTE is read as a requirement'
+  expected: '24.6 NOTE: "attempting to declare another identifier with the same name outside the anonymous program
+    block will generate an error. This occurs because the identifier shares the same name space within the scope
+    of the surrounding package or compilation unit."'
+  actual: No message for either file (0 errors, 0 warnings)
+  component: Semantic checks
+  covered_by: 'Partly: 24.6--anonymous_program_err_name_clash covers a function declared twice (passes since run
+    1118); a variable with the name of a function needs a test'
+- id: BUG-8
+  title: An interface class in an anonymous program is a syntax error
+  clause: '24.6'
+  repro: 'r26: interface class ic; inside program; (lines 8-10). Controls: class c; in the same program (line 6)
+    and interface class ic0; in the package (line 2)'
+  expected: 'Syntax 24-2: anonymous_program_item includes interface_class_declaration'
+  actual: '[SNT:PA1510] 8:4: Syntax error: extraneous input ''interface'' expecting {'';'', ''endprogram'', ''virtual'',
+    ''class'', ''function'', ''covergroup'', ''task'', HLC_MACRO_NOT_DEFINED}, then a second syntax error for endprogram
+    at 11:2'
+  component: Parser
+  covered_by: No. New test needed
+- id: BUG-9
+  title: An out-of-block class constructor in an anonymous program is an error
+  clause: '24.6'
+  repro: 'r29: class c; extern function new(); endclass and function c::new(); endfunction inside program; (lines
+    9-15). Control: the same pair in package pkg1 (lines 1-7)'
+  expected: 'Syntax 24-2: anonymous_program_item includes class_constructor_declaration; the constructor follows
+    its class in the same scope'
+  actual: '[ERR:CP3416] 13:5: The body of "new" must follow its class in the same scope.'
+  component: Semantic checks
+  covered_by: No. New test needed
+- id: BUG-10
+  title: An empty port list gives one port with no name
+  clause: '24.3'
+  repro: '24.3--program_empty_port_list: program test(); case HasNoPorts; 24.3--program: module top(); case TopHasNoPorts'
+  expected: 'Syntax 24-1 and 23.2.2: an empty list_of_port_declarations declares no ports'
+  actual: The program (and the module) holds one port with no name and no direction (both cases skipped, run 1118)
+  component: Definition model
+  covered_by: 'Yes: the two skipped cases'
+- id: BUG-11
+  title: The end label of a program is not recorded or checked
+  clause: '24.3'
+  repro: '24.3--program_end_label: endprogram : test; 24.3--program_err_end_label_mismatch: a label that is not
+    the program name'
+  expected: 'Syntax 24-1: the label after endprogram is the program name; a different name is an error (as for modules,
+    [ERR:CP3109])'
+  actual: The program has no end label, and the wrong label gives no error (three cases skipped, run 1118)
+  component: Semantic checks
+  covered_by: 'Yes: 24.3--program_end_label and 24.3--program_err_end_label_mismatch (skipped)'
+- id: BUG-12
+  title: program test (.*) does not take the ports of its extern declaration
+  clause: '24.3'
+  repro: '24.3--program_extern_ansi: extern program test (input a, output b); then program test (.*);'
+  expected: '23.2.1 (and 24.3): .* stands for the ports of the extern declaration'
+  actual: The definition has no ports, and a and b are reported as undefined in it (three cases skipped, run 1118).
+    The same gap exists for modules (chapter 23) and interfaces (chapter 25)
+  component: Definition model
+  covered_by: 'Yes: 24.3--program_extern_ansi (skipped)'
+- id: BUG-13
+  title: A package import in a program header followed by an empty item is accepted
+  clause: '24.3'
+  repro: '24.3--program_err_import_without_ports: program test import pkg::*;;'
+  expected: 'Syntax 24-1 footnote 1: a package_import_declaration in a program_ansi_header shall be followed by
+    a parameter_port_list or list_of_port_declarations, or both'
+  actual: No error (case skipped, run 1118). Without the second ; the header is a syntax error (r13-r15)
+  component: Parser
+  covered_by: 'Yes: 24.3--program_err_import_without_ports (skipped)'
+- id: BUG-14
+  title: .* on a program instance connects no port
+  clause: '24.3'
+  repro: '24.3--program_instance_wildcard: p t (.*); with nets a and b in the instantiating module'
+  expected: '24.3 and 23.3.2.4: program ports are connected as module ports; .* connects each port to the object
+    of the same name'
+  actual: The .* is kept as written and no port is connected (case skipped, run 1118); module instances with .*
+    are connected (chapter 23)
+  component: Definition model
+  covered_by: 'Yes: 24.3--program_instance_wildcard (skipped)'
+- id: OBS-1
+  program: 24.6--anonymous_program_in_unit
+  observation: 'HLC warns [WRN:CP3242] 29:9: Program "test" is used, programs are discouraged in favor of UVM.
+    for every named program (all repros with a named program print it). The LRM has no such rule; the case ProgramUsageWarning
+    asserts it. The anonymous programs get no warning'
+- id: OBS-2
+  program: Repros r02, r08, r09
+  observation: 'A syntax error inside a program leaves follow-on messages: r02 also reports [ERR:CP3030] 4:14: "x" is not declared. and two more undefined-variable errors for x (lines 4 and 5), and a second syntax error at endprogram
+    . The illegal construct is reported; the extra messages only add noise'
+- id: OBS-3
+  program: Repros r02 to r05, r13 to r15, r24 to r26
+  observation: 'PA1510 syntax messages count columns from 0 (r02: always in column 5 of line 4 is reported as 4:4);
+    all other messages count from 1'
+- id: OBS-4
+  program: r28
+  observation: HLC gives no warning for $exit(); called from a module's initial block (line 6) or task (line 3).
+    The LRM says such a call "shall be ignored, and a warning may be issued", so either outcome is acceptable

@@ -1,0 +1,794 @@
+# Chapter 14 report, migrated from the old report (PDF) without changing its judgments.
+# Program names that no longer match a test program are kept in asserted_note.
+chapter: 14
+title: Clocking blocks
+lrm_pages: 354-371
+suite_commit: '7af5ded75f'
+reported: '2026-12-17'
+reported_hlc: '1.84'
+subclauses:
+- clause: '14.1'
+  title: General
+  status: Not applicable
+- clause: '14.2'
+  title: Overview
+  status: Not applicable
+- clause: '14.3'
+  title: Clocking block declaration
+  status: Partially supported
+  bugs:
+  - BUG-1
+  - BUG-2
+  - BUG-3
+  - BUG-4
+- clause: '14.4'
+  title: Input and output skews
+  status: Partially supported
+  bugs:
+  - BUG-1
+  - BUG-5
+- clause: '14.5'
+  title: Hierarchical expressions
+  status: Partially supported
+  bugs:
+  - BUG-6
+  - BUG-15
+- clause: '14.6'
+  title: Signals in multiple clocking blocks
+  status: Not tested
+- clause: '14.7'
+  title: Clocking block scope and lifetime
+  status: Supported
+- clause: '14.8'
+  title: Multiple clocking blocks example
+  status: Not applicable
+- clause: '14.9'
+  title: Interfaces and clocking blocks
+  status: Supported
+- clause: '14.10'
+  title: Clocking block events
+  status: Not tested
+- clause: '14.11'
+  title: 'Cycle delay: ##'
+  status: Partially supported
+  bugs:
+  - BUG-7
+- clause: '14.12'
+  title: Default clocking
+  status: Partially supported
+  bugs:
+  - BUG-8
+- clause: '14.13'
+  title: Input sampling
+  status: Not tested
+- clause: '14.14'
+  title: Global clocking
+  status: Partially supported
+  bugs:
+  - BUG-9
+  - BUG-10
+- clause: '14.15'
+  title: Synchronous events
+  status: Not tested
+- clause: '14.16'
+  title: Synchronous drives
+  status: Partially supported
+  bugs:
+  - BUG-11
+  - BUG-12
+  - BUG-13
+- clause: 14.16.1
+  title: Drives and nonblocking assignments
+  status: Partially supported
+  bugs:
+  - BUG-12
+- clause: 14.16.2
+  title: Driving clocking output signals
+  status: Partially supported
+  bugs:
+  - BUG-14
+requirements:
+- clause: '14.1'
+  requirement: Lists what the clause describes
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '14.2'
+  requirement: 'Overview: a clocking block gathers the signals that share a clock and states their timing, so a
+    test can be written in cycles and transactions'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '14.3'
+  requirement: A clocking block has an optional name, a clocking event, clocking items and endclocking (Syntax 14-1)
+  asserted_by:
+  - 14.3--clocking-block
+  - 14.3--clocking-block-signals
+  - undefined_clocking_block
+  hlc_reports: ClockingBlock ck1 with its event posedge clk bound to the net clk
+  status: Supported
+- clause: '14.3'
+  requirement: '"The delay_control shall be either a time literal or a constant expression that evaluates to a non-negative
+    integer value."'
+  asserted_by:
+  - 14.3--clocking-block
+  - 14.3--clocking-block-signals
+  - 14.3--default-clocking-block
+  asserted_note: '14.3--default-clocking-block (timeliterals #10ns, #5ns, #3ns)'
+  hlc_reports: 'The time literals are kept as written; r01: input #P c; with a parameter compiles, but no message
+    for input # (n) a; with the variable n (line 5) or input #(-2) b; (line 6) (BUG-1)'
+  status: Partially supported
+  findings:
+  - BUG-1
+- clause: '14.3'
+  requirement: '"Only default clocking blocks may be unnamed. Declarations in unnamed clocking blocks may not be
+    referenced."'
+  asserted_by:
+  - 14.3--default-clocking-block
+  asserted_note: 14.3--default-clocking-block (DefaultClockingBlockHasEmptyName)
+  hlc_reports: 'The unnamed default clocking block is kept with an empty name; r02: no message for the unnamed clocking
+    @(posedge clk); that is not a default clocking (line 2) (BUG-2)'
+  status: Partially supported
+  findings:
+  - BUG-2
+- clause: '14.3'
+  requirement: '"The signal_identifier specifies a signal (a net or variable) in the scope enclosing the clocking
+    block declaration, and defines a clockvar in the clocking block."; "Unless a hierarchical expression is used
+    (see 14.5), both the clocking signal and the clockvar names shall be the same."'
+  asserted_by:
+  - 14.3--clocking-block-signals
+  asserted_note: 14.3--clocking-block-signals (Ck1HasThreeClockingIODeclsInSourceOrder)
+  hlc_reports: 'The clockvars a, b and c are ClockingIODecls of ck1; r03: no message for input nosuch;, which names
+    no signal (line 7) (BUG-3)'
+  status: Partially supported
+  findings:
+  - BUG-3
+- clause: '14.3'
+  requirement: '"It shall be illegal for a clocking signal to designate a variable restricted to a procedural block
+    (see 6.21)." 6.21: "References to automatic variables and elements or members of dynamic variables shall be
+    limited to procedural blocks."'
+  asserted_by: []
+  hlc_reports: 'r03: input x = blk.av; for an automatic variable of the block blk gets only [WRN:DV4830] 8:15: Cannot resolve "blk". and [WRN:DV4830] 8:19: Cannot resolve "av"., so the compile succeeds (BUG-3)'
+  status: Not supported
+  findings:
+  - BUG-3
+- clause: '14.3'
+  requirement: Each clocking item declares clockvars with a direction (input, output, inout) and an optional skew
+    of its own
+  asserted_by:
+  - 14.3--clocking-block-signals
+  asserted_note: 14.3--clocking-block-signals (ClockvarAIsInputWithNoOwnSkew, ClockvarBIsOutputWithNoOwnSkew, ClockvarCIsOutputWithOwnSkewOfThree)
+  hlc_reports: a is vpiInput with no skew, b vpiOutput with no skew, c vpiOutput with the skew 3ns
+  status: Supported
+- clause: '14.3'
+  requirement: '"It shall be illegal to write to any clockvar whose clocking_direction is input."'
+  asserted_by: []
+  hlc_reports: 'r04: no message for cb.a <= 1; on the input clockvar a (line 9) (BUG-4)'
+  status: Not supported
+  findings:
+  - BUG-4
+- clause: '14.3'
+  requirement: '"It shall be illegal to read the value of any clockvar whose clocking_direction is output."'
+  asserted_by: []
+  hlc_reports: 'r04: [ERR:CP3441] 10:9: "b" is an output of a clocking block and cannot be read. for x = cb.b; and [ERR:CP3441] 11:7: "b" is an output of
+    a clocking block and cannot be read. for @(cb.b);'
+  status: Not tested
+- clause: '14.3'
+  requirement: '"A clockvar whose clocking_direction is inout shall behave as if it were two clockvars, one input
+    and one output, having the same name and the same clocking_signal."'
+  asserted_by: []
+  hlc_reports: 'r04: cb.c <= 1; and x = cb.c; on the inout clockvar c (lines 12-13) compile'
+  status: Not tested
+- clause: '14.3'
+  requirement: '"When the clocking event specifies a simple edge, instead of a number, the skew can be specified
+    as the specific edge of the signal."'
+  asserted_by: []
+  asserted_note: none; 14.3--clocking-block checks only that numeric skews leave the edge vpiNoEdge
+  hlc_reports: 'r17: default input negedge output posedge; gives the block vpiInputEdge: negedge (50) and vpiOutputEdge:
+    posedge (13); input posedge a; and output negedge #1 c; keep their edges'
+  status: Not tested
+- clause: '14.3'
+  requirement: '"A single skew can be specified for the entire block by using a default clocking item."'
+  asserted_by:
+  - 14.3--clocking-block
+  - 14.3--default-clocking-block
+  asserted_note: 14.3--clocking-block (Ck1DefaultInputSkewIsTenAndOutputSkewIsFive); 14.3--default-clocking-block
+    (DefaultClockingInputSkewIsTenAndOutputSkewIsFive)
+  hlc_reports: 'default input #10ns output #5ns; gives the block the skews 10ns and 5ns'
+  status: Supported
+- clause: '14.4'
+  requirement: '"A skew shall be a constant expression and can be specified as a parameter."'
+  asserted_by: []
+  hlc_reports: 'r01: input #P c; binds to the parameter P (dump line 331); no message for input #(n) a; with a variable
+    (line 5) (BUG-1)'
+  status: Not supported
+  findings:
+  - BUG-1
+- clause: '14.4'
+  requirement: '"Unless otherwise specified, the default input skew is 1step and the default output skew is 0.";
+    "An input skew of 1step indicates that the signal is to be sampled at the end of the previous time step."'
+  asserted_by: []
+  hlc_reports: 'r19: the legal input #1step d; gets [ERR:DV4811] 1:1: Design model has 1 orphan object(s). and [ERR:DV4812] Design model has
+    2 weakly referenced object(s)., and its DelayControl holds no delay (BUG-5)'
+  status: Not supported
+  findings:
+  - BUG-5
+- clause: '14.4'
+  requirement: 'Inputs with an explicit #0 skew are sampled in the Observed region; outputs with no skew or #0 are
+    driven in the Re-NBA region'
+  asserted_by: []
+  hlc_reports: 'r17: input #0 b; is kept with the delay 0; the sampling and driving are run time, out of scope'
+  status: Not tested
+- clause: '14.5'
+  requirement: '"Any signal in a clocking block can be associated with an arbitrary hierarchical expression."'
+  asserted_by: []
+  hlc_reports: 'r20: input h1 = top.a; binds to the net a; input h2 = blk.sv; gets [WRN:DV4830] 7:16: Cannot resolve "blk". and stays unbound, as $display(blk.sv) does (BUG-15, a 23.6 bug)'
+  status: Not tested
+  findings:
+  - BUG-15
+- clause: '14.5'
+  requirement: '"They can be used to declare slices and concatenations (or combinations thereof) of signals in other
+    scopes or in the current scope."'
+  asserted_by: []
+  hlc_reports: 'r07: input i1 = {a, b}; compiles, but the legal output o1 = v[3:0]; gets [ERR:DV4813] 6:17: Design model
+    property "ClockingIODecl/vpiExpr" has a value of invalid type "PartSelect". (BUG-6)'
+  status: Partially supported
+  findings:
+  - BUG-6
+- clause: '14.5'
+  requirement: '"Any expression assigned to a signal in a clocking input or inout declaration shall be an expression
+    that would be legal for connection to a module''s input port."'
+  asserted_by: []
+  hlc_reports: 'r07: input i1 = {a, b}; and input i2 = a & b; (lines 4-5) compile'
+  status: Not tested
+- clause: '14.5'
+  requirement: '"Any expression assigned to a signal in a clocking output or inout declaration shall be an expression
+    that would be legal for connection to a module''s output port."'
+  asserted_by: []
+  hlc_reports: 'r07: [ERR:CP3340] 7:12: The left-hand side cannot be assigned (see "o2"). for output o2 = a & b; and [ERR:CP3340]
+    8:12: The left-hand side cannot be assigned (see "o3"). for output o3 = 1''b1;; but the legal slice v[3:0] is rejected
+    too (BUG-6)'
+  status: Partially supported
+  findings:
+  - BUG-6
+- clause: '14.6'
+  requirement: '"The same signals--clock, inputs, inouts, or outputs--can appear in more than one clocking block."'
+  asserted_by: []
+  hlc_reports: 'r17: input a; in both cb and cb2 compiles'
+  status: Not tested
+- clause: '14.6'
+  requirement: '"When clocking blocks use the same clock (or clocking expression), they shall share the same synchronization
+    event"'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '14.7'
+  requirement: '"Multiple clocking blocks cannot be nested."'
+  asserted_by: []
+  hlc_reports: 'r11: [SNT:PA1510] 3:4: Syntax error: mismatched input ''clocking'' expecting {''default'', ''input'',
+    ''output'', ''inout'', ''(*'', ''property'', ''sequence'', ''endclocking''},'
+  status: Not tested
+- clause: '14.7'
+  requirement: '"They cannot be declared inside functions, tasks, or packages or outside all declarations in a compilation
+    unit."'
+  asserted_by: []
+  hlc_reports: 'Syntax errors for a clocking block in a package (r08: [SNT:PA1510] 3:2: Syntax error: extraneous
+    input ''clocking'' expecting {'';'', ''interface'', ''program'', ..., list shortened), in the compilation unit
+    (r09: [SNT:PA1510] 2: Syntax error: mismatched input ''clocking'' expecting <EOF>,, OBS-3) and in a task (r10:
+    [SNT:PA1510] 3:4: Syntax error: no viable alternative at input ''t;\n clocking'',)'
+  status: Not tested
+  findings:
+  - OBS-3
+- clause: '14.7'
+  requirement: '"A clocking block can only be declared inside a module, interface, checker, or program (see Clause
+    24)."'
+  asserted_by:
+  - illegal_clocking_declaration
+  - undefined_clocking_block
+  asserted_note: undefined_clocking_block (blocks in modules, interfaces, a program and checkers)
+  hlc_reports: The blocks are kept in each scope, and each scope's default and global clocking is set
+  status: Supported
+- clause: '14.8'
+  requirement: An example of a program with two clocking blocks connected to a design
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '14.9'
+  requirement: A clocking block can be declared in an interface, and "a modport declaration (see 25.5) can appropriately
+    describe either direction"
+  asserted_by:
+  - illegal_clocking_declaration
+  - undefined_clocking_block
+  asserted_note: illegal_clocking_declaration (SecondDefaultClockingInInterface); undefined_clocking_block (InterfaceReferenceBecomesDefaultClocking)
+  hlc_reports: 'Interface blocks ia and icb are kept; r18: modport tb(clocking cb); gives an IODecl bound to the
+    ClockingBlock cb'
+  status: Supported
+- clause: '14.10'
+  requirement: '"Upon processing its specified clocking event, a clocking block shall trigger the event associated
+    with the clocking block name."'
+  asserted_by: []
+  hlc_reports: 'r04: @(cb); binds to the ClockingBlock cb (dump lines 344-350); the trigger in the Observed region
+    is run time'
+  status: Not tested
+- clause: '14.11'
+  requirement: '"The ## operator can be used to delay execution by a specified number of clocking block events or
+    clock cycles."'
+  asserted_by:
+  - illegal_delay
+  asserted_note: illegal_delay (CycleAndTimeDelaysAreTold)
+  hlc_reports: '##2; is a DelayControl with getCycleDelay() true'
+  status: Supported
+- clause: '14.11'
+  requirement: '"The cycle_delay can be any SystemVerilog expression that evaluates to a non-negative integer value."'
+  asserted_by:
+  - illegal_delay
+  asserted_note: illegal_delay (CycleDelayByNameOrExpressionModel)
+  hlc_reports: '##n keeps the name n and ##(n + 1) the addition'
+  status: Supported
+- clause: '14.11'
+  requirement: '"If no default clocking has been specified for the current module, interface, checker, or program,
+    then the compiler shall issue an error."'
+  asserted_by:
+  - illegal_delay
+  asserted_note: illegal_delay (CycleDelayWithoutDefaultClocking, CycleDelayByNameOrExpressionWithoutDefaultClocking)
+  hlc_reports: '[ERR:CP3365] 20:5: This delay is not allowed here (see "no_def")., [ERR:CP3365] 40:5: This delay is not allowed here (see "no_def_expr"). and
+    [ERR:CP3365] 41:5: This delay is not allowed here (see "no_def_expr").'
+  status: Supported
+- clause: '14.11'
+  requirement: 'A cycle delay waits for the given number of clocking block events; ##0 waits only when the event
+    has not yet occurred in the time step'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '14.11'
+  requirement: '"Cycle delay timing controls shall not be legal for use in intra-assignment delays in either blocking
+    or nonblocking assignment statements."'
+  asserted_by: []
+  hlc_reports: 'No message for x <= ##1 y; (r14 line 5) or x = ##1 y; (r15 line 4); both are kept as assignments
+    with a cycle delay (BUG-7)'
+  status: Not supported
+  findings:
+  - BUG-7
+- clause: '14.12'
+  requirement: '"One clocking block can be specified as the default for all cycle delay operations within a given
+    module, interface, program, or checker."'
+  asserted_by:
+  - 14.3--default-clocking-block
+  - illegal_clocking_declaration
+  - undefined_clocking_block
+  asserted_note: illegal_clocking_declaration (OneDefaultAndOneGlobalClocking); undefined_clocking_block (ForwardReferenceBecomesDefaultClocking)
+  hlc_reports: getDefaultClocking() returns the block, for the inline form and the default clocking <name>; form
+  status: Supported
+- clause: '14.12'
+  requirement: '"The clocking_identifier shall be the name of a clocking block."'
+  asserted_by:
+  - undefined_clocking_block
+  asserted_note: undefined_clocking_block (ReportsUndefinedNameInModule, ReportsBlockOfAnotherModule, ReportsUndefinedNameInInterface, ReportsUndefinedNameInChecker)
+  hlc_reports: '[ERR:CP3040] 19:20: Clocking block "nocb" is not defined. and the same for other (31:20), inone (37:20)
+    and cnone (43:20)'
+  status: Supported
+- clause: '14.12'
+  requirement: '"Only one default clocking can be specified in a module, interface, program, or checker. Specifying
+    a default clocking more than once in the same module, interface, program, or checker shall result in a compiler
+    error."'
+  asserted_by:
+  - illegal_clocking_declaration
+  asserted_note: illegal_clocking_declaration (SecondDefaultClockingInModule, DefaultClockingReferenceAfterDeclaration, DefaultClockingDeclarationAfterReference, SecondDefaultClockingInInterface, SecondDefaultClockingInProgram)
+  hlc_reports: '[ERR:CP3440] 20:3: Clocking block "cb2" is not allowed, or the scope already has a default or global clocking. and the same for other (31:20), late
+    (37:3), ib (47:3), pb (52:3) and kb (57:3); the fixture of undefined_clocking_block holds two specifications
+    in three scopes (TEST-2)'
+  status: Supported
+  findings:
+  - TEST-2
+- clause: '14.12'
+  requirement: '"A default clocking is valid only within the scope containing the default clocking specification
+    statement."'
+  asserted_by: []
+  hlc_reports: 'r16: no message for ##1 in the module (line 6), though the only default clocking is in the generate
+    block g (line 3) (BUG-8, interpretation)'
+  status: Not supported
+  findings:
+  - BUG-8
+- clause: '14.13'
+  requirement: Clocking inputs are sampled at the clocking event and the values are available at the end of the
+    Observed region; "a clocking block shall update its sampled values before triggering the clocking block event"
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '14.14'
+  requirement: '"Global clocking may be declared in a module, an interface, a checker, or a program."'
+  asserted_by:
+  - 14.3--global-clocking-block
+  - illegal_clocking_declaration
+  asserted_note: illegal_clocking_declaration (OneDefaultAndOneGlobalClocking, SecondDefaultAndGlobalClockingInChecker)
+  hlc_reports: 'getGlobalClocking() returns the block in a module and a checker; r12: interface ig and program pg1
+    compile'
+  status: Supported
+- clause: '14.14'
+  requirement: '"A given module, interface, checker, or program shall contain at most one global clocking declaration."'
+  asserted_by:
+  - illegal_clocking_declaration
+  asserted_note: illegal_clocking_declaration (SecondGlobalClockingInModule, SecondDefaultAndGlobalClockingInChecker)
+  hlc_reports: '[ERR:CP3440] 25:3: Clocking block "g2" is not allowed, or the scope already has a default or global clocking. and [ERR:CP3440] 59:3: Clocking
+    block "kg2" is not allowed, or the scope already has a default or global clocking.; r12: the same for the interface ([ERR:CP3440] 18:3: Clocking block "ig2" is not allowed, or the scope already has a default or global clocking.), but no message for a second global clocking in a program (line 11) (BUG-10)'
+  status: Partially supported
+  findings:
+  - BUG-10
+- clause: '14.14'
+  requirement: '"Global clocking shall not be declared in a generate block."'
+  asserted_by: []
+  hlc_reports: 'r12: no message for global clocking gc in the generate block g (line 3) (BUG-9)'
+  status: Not supported
+  findings:
+  - BUG-9
+- clause: '14.14'
+  requirement: '"The $global_clock system function shall be used to explicitly refer to the event expression in
+    the effective global clocking declaration."; when no global clocking is found up to a top-level hierarchy block,
+    the lookup "shall result in an error"'
+  asserted_by: []
+  hlc_reports: 'r13: @($global_clock) is a SysFuncCall with no binding, and no message in a top module without a
+    global clocking (line 2); the lookup runs on the elaborated hierarchy'
+  status: UNVERIFIED
+- clause: '14.14'
+  requirement: A reference to the global clocking in a sequence, property or checker is looked up from the point
+    of the assertion or checker instance, after the rewriting of F.4
+  asserted_by: []
+  hlc_reports: Needs the elaborated model
+  status: UNVERIFIED
+- clause: '14.14'
+  requirement: '"Specification of the name sys in the global clocking declaration is optional since the global clocking
+    event may be referenced by $global_clock."'
+  asserted_by: []
+  hlc_reports: 'r12: the unnamed global clocking @(posedge clk); endclocking (line 14) compiles'
+  status: Not tested
+- clause: '14.14'
+  requirement: A design that relies on the 2009 rule of one global clocking for the whole design "shall not conform
+    to this standard"
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not applicable
+- clause: '14.15'
+  requirement: '"The expression used with the event control can denote clocking block input (input or inout) or
+    a slice thereof."'
+  asserted_by: []
+  hlc_reports: 'r04: @(cb.a); compiles; @(cb.b); on an output clockvar gets [ERR:CP3441] 11:7: "b" is an output of a clocking block and cannot be read.'
+  status: Not tested
+- clause: '14.15'
+  requirement: '"Slices can include dynamic indices, which are evaluated once when the @ expression executes."'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '14.16'
+  requirement: A synchronous drive is clockvar_expression <= [ cycle_delay ] expression
+  asserted_by:
+  - illegal_delay
+  asserted_note: illegal_delay (CycleAndTimeDelaysAreTold)
+  hlc_reports: 'cb.data <= ##2 r; is kept with a cycle delay'
+  status: Supported
+- clause: '14.16'
+  requirement: Drives are scheduled in the Re-NBA region; a net target gets a driver of (strong1, strong0) strength,
+    initialized to 'z
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '14.16'
+  requirement: '"The clockvar_expression is a bit-select, slice, or the entire clocking block output whose corresponding
+    signal is to be driven (concatenation is not allowed)"'
+  asserted_by: []
+  hlc_reports: 'r05: cb.d[0] <= 1''b1; and cb.d[3:0] <= 4''h1; compile, but so does {cb.d[1], cb.d[0]} <= 2''b11;
+    (line 12) (BUG-13)'
+  status: Partially supported
+  findings:
+  - BUG-13
+- clause: '14.16'
+  requirement: '"The expression (in the clocking_drive production) can be any valid expression that is assignment
+    compatible with the type of the corresponding signal."'
+  asserted_by: []
+  hlc_reports: '-'
+  status: Not tested
+- clause: '14.16'
+  requirement: '"The right-hand side expression shall be evaluated immediately even when a cycle_delay is present.";
+    the drive does not block'
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: '14.16'
+  requirement: '"No other form of intra-assignment delay syntax shall be legal in a synchronous drive to a clockvar."'
+  asserted_by:
+  - illegal_delay
+  asserted_note: illegal_delay (TimeDelayInSynchronousDrive)
+  hlc_reports: '[ERR:CP3365] 32:16: This delay is not allowed here (see "cb").data. for cb.data <= #4 r;; r05: no message for the event
+    control in cb.d <= @(posedge clk) r; (line 11) (BUG-12)'
+  status: Partially supported
+  findings:
+  - BUG-12
+- clause: '14.16'
+  requirement: '"A procedural cycle delay, as described in 14.11, can be used as a prefix to any procedural statement."'
+  asserted_by: []
+  hlc_reports: 'r05: ##1 cb.d <= r; (line 15) and r14: ##1 z = y; (line 6) compile'
+  status: Not tested
+- clause: '14.16'
+  requirement: '"It shall be an error to write to a clockvar except by using the synchronous drive syntax described
+    in this subclause."'
+  asserted_by: []
+  hlc_reports: 'r05: no message for the blocking assignment cb.d = r; (line 8) (BUG-11)'
+  status: Not supported
+  findings:
+  - BUG-11
+- clause: '14.16'
+  requirement: '"Thus, it is illegal to use a continuous assignment or procedural continuous assignment (assign
+    or force) to write to a clockvar."'
+  asserted_by: []
+  hlc_reports: 'r05: [ERR:DV4813] 6:10: Design model property "ContAssign/vpiLhs" has a value of invalid type "RefObj".,
+    [ERR:DV4813] 9:12: Design model property "AssignStmt/vpiLhs" has a value of invalid type "RefObj". and [ERR:DV4813]
+    10:11: Design model property "Force/vpiLhs" has a value of invalid type "RefObj".: rejected, but only by model-consistency
+    errors (OBS-1)'
+  status: Not tested
+  findings:
+  - OBS-1
+- clause: 14.16.1
+  requirement: '"One difference is that synchronous drives do not support intra-assignment delay syntax."; "a drive
+    does not change the clocking block input"'
+  asserted_by:
+  - illegal_delay
+  asserted_note: illegal_delay (TimeDelayInSynchronousDrive)
+  hlc_reports: '[ERR:CP3365] 32:16: This delay is not allowed here (see "cb").data. for the time delay; r05: no message for the event
+    control in cb.d <= @(posedge clk) r; (line 11) (BUG-12); that a drive leaves the sampled input unchanged is
+    run time'
+  status: Partially supported
+  findings:
+  - BUG-12
+- clause: 14.16.2
+  requirement: Drives that mature in the same Re-NBA region keep the last value; drives with cycle delays mature
+    in their own cycles; the drivers of a net are resolved by its type
+  asserted_by: []
+  hlc_reports: Run time, out of scope
+  status: Not tested
+- clause: 14.16.2
+  requirement: '"If a synchronous drive and a procedural nonblocking assignment write to the same variable in the
+    same time step, the writes shall take place in an arbitrary order."'
+  asserted_by:
+  - 14.3--clocking-block-signals
+  asserted_note: 14.3--clocking-block-signals (AlwaysFFBodyHasTwoNonBlockingAssignments, CompilerReportsZeroErrors)
+  hlc_reports: b <= a; on the variable b of the output clockvar b compiles with 0 errors; the order is run time
+  status: Supported
+- clause: 14.16.2
+  requirement: '"It shall be illegal to write to a variable with a continuous assignment, a procedural continuous
+    assignment, or a primitive when that variable is associated with an output clockvar."'
+  asserted_by: []
+  hlc_reports: 'r06: no message for assign d1 = r;, buf (d2, r);, initial assign d3 = r; or initial force d4 = r;
+    (lines 6-9) (BUG-14)'
+  status: Not supported
+  findings:
+  - BUG-14
+- clause: '10.2'
+  requirement: '"The left-hand side can take one of the forms given in Table 10-1": a procedural assignment writes
+    a variable, not a net'
+  asserted_by:
+  - 14.3--clocking-block-signals-error
+  asserted_note: 14.3--clocking-block-signals-error (CompilerRejectsProceduralAssignmentToNets)
+  hlc_reports: '[ERR:CP3342] 27:2: Net "b" cannot be assigned in a procedural block. and [ERR:CP3342] 28:2: Net "c" cannot be assigned in a procedural block., each followed by a DV4813 (OBS-1)'
+  status: Supported
+  findings:
+  - OBS-1
+  outside_clause: true
+- clause: 23.2.2.3
+  requirement: '"For input and inout ports, the port shall default to a net of default net type."; an output port
+    with an explicit data type defaults to a variable'
+  asserted_by:
+  - 14.3--clocking-block-signals
+  - 14.3--clocking-block-signals-error
+  asserted_note: 14.3--clocking-block-signals (ClkAndAAreNetsBAndCAreVariables); 14.3--clocking-block-signals-error
+    (AllFourPortsAreNetsNoVariables)
+  hlc_reports: 'clk and a are Nets and output logic b, c are Variables; with output b, b and c are Nets ([NTE:CP3180]
+    17:39: Port "b" has no type and is an implicit wire.)'
+  status: Supported
+  outside_clause: true
+findings:
+- id: BUG-1
+  title: A clocking skew that is not constant or is negative is accepted
+  clause: '14.3'
+  repro: 'r01: input #(n) a; with int n = 1; (line 5) and input #(-2) b; (line 6). Control: input #P c; with parameter
+    int P = 2; (line 7)'
+  expected: '"The delay_control shall be either a time literal or a constant expression that evaluates to a non-negative
+    integer value." (14.3); "A skew shall be a constant expression and can be specified as a parameter." (14.4)'
+  actual: No message for lines 5 and 6; the dump binds n to the variable (dump line 295) and keeps -2 as a minus
+    operation. The file's DV4811 and DV4812 errors come from its line 8 (BUG-5)
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-2
+  title: An unnamed clocking block that is not a default clocking is accepted
+  clause: '14.3'
+  repro: 'r02: clocking @(posedge clk); input a; endclocking in module top (lines 2-4). Control: the unnamed default
+    clocking @(posedge clk); in module m2 (line 7) is legal'
+  expected: '"Only default clocking blocks may be unnamed."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'No: 14.3--default-clocking-block checks only the legal unnamed default clocking'
+  locked_in_by:
+  - 14.3--default-clocking-block
+- id: BUG-3
+  title: A clocking signal that names no signal, or an automatic variable, is accepted
+  clause: '14.3'
+  repro: 'r03: input nosuch; (line 7) and input x = blk.av; for automatic logic av in the block blk (line 8). Control:
+    input a; (line 6)'
+  expected: '"The signal_identifier specifies a signal (a net or variable) in the scope enclosing the clocking block
+    declaration"; "It shall be illegal for a clocking signal to designate a variable restricted to a procedural
+    block (see 6.21)."'
+  actual: 'No message for line 7; line 8 gets only [WRN:DV4830] 8:15: Cannot resolve "blk". and [WRN:DV4830] 8:19:
+    Cannot resolve "av"., the warnings HLC gives for any name in blk (BUG-15), so the compile succeeds'
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-4
+  title: A write to an input clockvar is accepted
+  clause: '14.3'
+  repro: 'r04: cb.a <= 1; with input a; (line 9). Controls: the reads x = cb.b; and @(cb.b); of the output clockvar
+    b are rejected (lines 10-11); cb.c <= 1; on an inout and cb.b <= 1; on an output (lines 12, 15) are legal'
+  expected: '"It shall be illegal to write to any clockvar whose clocking_direction is input."'
+  actual: 'No message for line 9; [ERR:CP3441] 10:9: "b" is an output of a clocking block and cannot be read. and [ERR:CP3441] 11:7: "b" is an output of a clocking block and cannot be read.
+    for the reads'
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-5
+  title: A 1step skew makes HLC report orphan and weak nodes and lose the skew
+  clause: '14.4'
+  repro: 'r19: input #1step d; (line 3), the block''s only clockvar. Control: r17 input #0 b; (line 6) keeps its
+    delay'
+  expected: '"Unless otherwise specified, the default input skew is 1step and the default output skew is 0."; "An
+    input skew of 1step indicates that the signal is to be sampled at the end of the previous time step."; Annex
+    A: delay_value ::= ... | 1step'
+  actual: "[ERR:DV4811] 1:1: Design model has 1 orphan object(s). \u2022 [ERR:DV4812] Design model has 2 weakly referenced object(s).; the DelayControl\
+    \ of d holds no delay (dump below)"
+  component: Definition model
+  covered_by: 'No'
+- id: BUG-6
+  title: A slice in a clocking output declaration is rejected
+  clause: '14.5'
+  repro: 'r07: output o1 = v[3:0]; with logic [7:0] v (line 6). Controls: input i1 = {a, b}; and input i2 = a &
+    b; (lines 4-5) compile; output o2 = a & b; and output o3 = 1''b1; (lines 7-8) are rightly rejected'
+  expected: '"They can be used to declare slices and concatenations (or combinations thereof) of signals in other
+    scopes or in the current scope."; a part-select of a variable is legal for a connection to an output port'
+  actual: '[ERR:DV4813] 6:17: Design model property "ClockingIODecl/vpiExpr" has a value of invalid type "PartSelect".'
+  component: Definition model
+  covered_by: 'No'
+- id: BUG-7
+  title: A cycle delay is accepted as an intra-assignment delay
+  clause: '14.11'
+  repro: 'r14: x <= ##1 y; where x is not a clockvar (line 5); r15: x = ##1 y; (line 4). Control: the procedural
+    cycle delay ##1 z = y; (r14 line 6)'
+  expected: '"Cycle delay timing controls shall not be legal for use in intra-assignment delays in either blocking
+    or nonblocking assignment statements."'
+  actual: '0 errors, 0 warnings in both files; each is modeled as an Assignment whose DelayControl has vpiCycleDelay:
+    true (r14 dump lines 152-168, r15 dump lines 138-155)'
+  component: Parser (the blocking form, which Annex A does not allow) and semantic checks (the nonblocking form)
+  covered_by: 'No'
+- id: BUG-8
+  title: A default clocking declared in a generate block also serves cycle delays outside it
+  clause: '14.12'
+  repro: 'r16: initial ##1; in the module body (line 6), with the only default clocking in the generate block g
+    (line 3). Control: initial ##1; inside g (line 4)'
+  expected: '"A default clocking is valid only within the scope containing the default clocking specification statement."
+    (14.12, interpretation: the generate block is that scope); "If no default clocking has been specified for the
+    current module, interface, checker, or program, then the compiler shall issue an error." (14.11)'
+  actual: '0 errors, 0 warnings; with no default clocking at all, a cycle delay gets [ERR:CP3365] 20:5: This
+    delay is not allowed here (see "no_def"). (illegal_delay)'
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-9
+  title: A global clocking declared in a generate block is accepted
+  clause: '14.14'
+  repro: 'r12: global clocking gc @(posedge clk); endclocking in the generate block g (line 3). Controls: global
+    clockings in an interface (line 7) and a program (line 10), and an unnamed one in a module (line 14)'
+  expected: '"Global clocking shall not be declared in a generate block."'
+  actual: No message for line 3
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-10
+  title: A second global clocking in a program is accepted
+  clause: '14.14'
+  repro: 'r12: global clocking pg2 @(negedge clk); endclocking after pg1 in the program pr (line 11). Control: the
+    second global clocking ig2 in an interface (line 18) is rejected'
+  expected: '"A given module, interface, checker, or program shall contain at most one global clocking declaration."'
+  actual: 'No message for line 11; [ERR:CP3440] 18:3: Clocking block "ig2" is not allowed, or the scope already has a default or global clocking. for the interface'
+  component: Semantic checks
+  covered_by: 'No: illegal_clocking_declaration checks only a module and a checker (TEST-1)'
+- id: BUG-11
+  title: A blocking assignment to a clockvar is accepted
+  clause: '14.16'
+  repro: 'r05: cb.d = r; with output d; (line 8). Controls: the synchronous drives cb.d[0] <= 1''b1;, cb.d[3:0]
+    <= 4''h1; and ##1 cb.d <= r; (lines 13-15)'
+  expected: '"It shall be an error to write to a clockvar except by using the synchronous drive syntax described
+    in this subclause."'
+  actual: No message for line 8
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-12
+  title: An event control in a synchronous drive is accepted
+  clause: '14.16'
+  repro: 'r05: cb.d <= @(posedge clk) r; (line 11). Control: the time delay in cb.data <= #4 r; is rejected (illegal_delay
+    fixture, line 32)'
+  expected: '"No other form of intra-assignment delay syntax shall be legal in a synchronous drive to a clockvar."'
+  actual: 'No message for line 11; [ERR:CP3365] 32:16: This delay is not allowed here (see "cb").data. for the time delay'
+  component: Semantic checks
+  covered_by: 'No: illegal_delay checks only #4'
+- id: BUG-13
+  title: A concatenation of clockvars is accepted as the target of a synchronous drive
+  clause: '14.16'
+  repro: 'r05: {cb.d[1], cb.d[0]} <= 2''b11; (line 12). Controls: the bit-select and slice drives cb.d[0] <= 1''b1;
+    and cb.d[3:0] <= 4''h1; (lines 13-14)'
+  expected: '"The clockvar_expression is a bit-select, slice, or the entire clocking block output whose corresponding
+    signal is to be driven (concatenation is not allowed)"'
+  actual: No message for line 12
+  component: Semantic checks
+  covered_by: 'No'
+- id: BUG-14
+  title: A variable behind an output clockvar also accepts a continuous assignment, a primitive, assign or force
+  clause: 14.16.2
+  repro: 'r06, with output d1, d2, d3, d4, d5; in cb: assign d1 = r; (line 6), buf (d2, r); (line 7), initial assign
+    d3 = r; (line 8), initial force d4 = r; (line 9). Control: always @(posedge clk) d5 <= r; (line 10)'
+  expected: '"It shall be illegal to write to a variable with a continuous assignment, a procedural continuous assignment,
+    or a primitive when that variable is associated with an output clockvar."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'No: 14.3--clocking-block-signals checks only the legal nonblocking assignment'
+  locked_in_by:
+  - 14.3--clocking-block-signals
+- id: BUG-15
+  title: A hierarchical name into a named procedural block is not bound
+  clause: '23.6'
+  repro: 'r20: input h2 = blk.sv; (line 7) and initial $display(blk.sv) ; (line 9) for static logic sv in the block
+    blk of an initial procedure. Control: input h1 = top.a; (line 6) binds to the net a'
+  expected: '"Any named SystemVerilog object or hierarchical name reference can be referenced uniquely in its full
+    form by concatenating the names of the modules, module instance names, generate blocks, tasks, functions, assertion
+    labels, named assertion action blocks, or named blocks that contain it."'
+  actual: "[WRN:DV4830] 7:16: Cannot resolve \"blk\". \u2022 [WRN:DV4830] 7:20: Cannot resolve \"sv\". \u2022 [WRN:DV4830]\
+    \ 9:20: Cannot resolve \"blk\". \u2022 [WRN:DV4830] 9:24: Cannot resolve \"sv\".; the RefObj blk.sv has no actual\
+    \ (dump below)"
+  component: Definition model
+  covered_by: 'No'
+- id: TEST-1
+  program_case: illegal_clocking_declaration / test header
+  program:
+  - illegal_clocking_declaration
+  defect: 'The header says "Sec 14.14: at most one global clocking per module, interface or checker", but 14.14
+    reads "A given module, interface, checker, or program shall contain at most one global clocking declaration."
+    The fixture has no program with two global clockings, so BUG-10 goes unseen'
+  fix: Name program in the header; add two global clockings to p_two_default and a case that expects CP3440 for
+    the second (it fails today because of BUG-10, so skip it with that reason)
+- id: TEST-2
+  program_case: undefined_clocking_block / ForwardReferenceBecomesDefaultClocking, InterfaceReferenceBecomesDefaultClocking
+  program:
+  - undefined_clocking_block
+  defect: 'm1 holds default clocking nocb; and default clocking later; (lines 19-20), i1 lines 36-37 and ck lines
+    42-43 hold two such statements too. 14.12: "Specifying a default clocking more than once in the same module,
+    interface, program, or checker shall result in a compiler error." Read with an unresolved default clocking nocb;
+    counting as a specification (interpretation), m1 is illegal for a second reason, and the case that later becomes
+    the default checks the model of illegal code; HLC reports nothing for line 20'
+  fix: Give each default clocking <undefined name>; line a module, interface or checker of its own, so each scope
+    holds one default clocking statement
+- id: TEST-3
+  program_case: The chapter 14 suite (four programs check errors)
+  program: []
+  defect: No test checks the clause 14 errors that HLC misses (BUG-1 to BUG-4, BUG-7 to BUG-14), the legal code
+    it rejects or damages (BUG-5, BUG-6), or the binding it misses (BUG-15); nor the errors it reports today (a
+    read of an output clockvar, a clocking output that is not an lvalue, clocking blocks in a package, the compilation
+    unit, a task or another clocking block, a second global clocking in an interface)
+  fix: Add should-fail fixtures for the errors and should-pass fixtures for BUG-5, BUG-6 and BUG-15; repros r01
+    to r20 are starting points
+- id: OBS-1
+  program: 14.3--clocking-block-signals-error; r05 (repro)
+  observation: 'Each procedural assignment to a net gets [ERR:CP3342] 27:2: Net "b" cannot be assigned in a procedural block. and also
+    [ERR:DV4813] 27:2: Design model property "Assignment/vpiLhs" has a value of invalid type "RefObj". , a follow-on that
+    names model internals. In r05 a continuous assignment, a procedural assign and a force to a clockvar get only
+    such DV4813 errors ( ContAssign/vpiLhs , AssignStmt/vpiLhs , Force/vpiLhs ): the code is rejected, but no message
+    names the rule'
+- id: OBS-2
+  program: illegal_clocking_declaration; r12 (repro)
+  observation: 'Every program gets [WRN:CP3242] 50:9: Program "p_two_default" is used, programs are
+    discouraged in favor of UVM. . IEEE 1800-2023 does not deprecate program blocks; the warning states a methodology preference,
+    and ProgramReportsObsoleteUsage asserts it'
+- id: OBS-3
+  program: r09 (repro)
+  observation: 'A clocking block in the compilation unit gets [SNT:PA1510] 2: Syntax error: mismatched input ''clocking''
+    expecting <EOF>, : the right rejection, but the message has no column and names end of file as the expected
+    input'
