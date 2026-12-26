@@ -1,0 +1,166 @@
+id 152 | test LongHex/LongHex | case ImplicitNetXIsCreated
+  reason: HLC doesn't model implicit nets yet.
+id 153 | test LongHex/LongHex | case ContAssignLhsBindsToImplicitNet
+  reason: HLC doesn't model implicit nets yet.
+id 154 | test LoopBits/LoopBits | case BlkInnerXRangeUsesBitsOfOuterX
+  reason: HLC doesn't model implicit nets yet.
+id 155 | test LoopParam/LoopParam | case ForwardReferenceToP2IsDiagnosed
+  reason: HLC doesn't report this diagnosis yet.
+id 156 | test LoopParam/LoopParam | case CircularParameterDependencyIsDiagnosed
+  reason: HLC doesn't report this diagnosis yet.
+id 157 | test LoopParamOver/LoopParamOver | case ForwardReferenceToP1IsDiagnosed
+  reason: HLC doesn't report this diagnosis yet.
+id 158 | test LoopParamOver/LoopParamOver | case FooSelfDependencyIsDiagnosed
+  reason: HLC doesn't report this diagnosis yet.
+id 159 | test LoopParamOver/LoopParamOver | case TopCircularDependencyIsDiagnosed
+  reason: HLC doesn't report this diagnosis yet.
+id 160 | test LoopVar/LoopVar | case LoopVariableTypeIsInt
+  reason: HLC doesn't set a typespec for iterator variables, especially the implicit ones
+id 161 | test MathFunc01/MathFunc01 | case CallsReturnReal
+  reason: HLC doesn't populate func-type property for functions yet.
+id 162 | test MathFunc02/MathFunc02 | case ReturnTypes
+  reason: HLC doesn't populate func-type property for functions yet.
+id 163 | test ModPortTest/ModPortTest | case Dff0PortN1IsOutputWithInitAttribute
+  reason: HLC Gap. Attributes aren't associated correctly.
+id 164 | test MultiIndexBind/MultiIndexBind | case OIsImplicitScalarWire
+  reason: HLC doesn't implement implicit nets yet
+id 165 | test MultiIndexBind/MultiIndexBind | case LhsBindsToImplicitNet
+  reason: HLC doesn't implement implicit nets yet
+id 166 | test MultiPort/MultiPort | case PortBInheritsInputVariableType
+  reason: HLC compilation gap. Need to confirm
+id 167 | test MultiPort/MultiPort | case NetBIsWireOfVariableType
+  reason: HLC compilation gap. Need to confirm
+id 168 | test NameCollisionBind/NameCollisionBind | case MshrIDIsImplicitScalarWire
+  reason: Sec 6.10: HLC builds no implicit net for the undeclared lhs of a continuous assignment (mshrID)
+id 169 | test NegParam/NegParam | case DramBaseAddrTypeIsLogic39To0
+  reason: HLC doesn't implement implicit sizing based on RHS.
+id 170 | test NetsAndVariables/Ansi/Checker | case CheckerHasRandVariables
+  reason: Rand is allowed only in unpacked structures; As per the standard, It shall belegal to declare a random_qualifier (rand|randc) only within unpacked structures.
+id 171 | test NetsAndVariables/Ansi/Checker | case CkWireIsIllegalInsideChecker
+  reason: IEEE 1800 checker_or_generate_item_declaration only permits data_declaration (variables, typedefs, package imports, nettype declarations) as a checker item -- there is no net_declaration alternative in a checker body, so 'wire ck_wire;' is not a legal construct. No assertion is made about the resulting graph shape for this illegal declaration.
+id 172 | test NetsAndVariables/Ansi/Package | case ContAssignIsIllegalInsidePackage
+  reason: IEEE 1800 package_or_generate_item_declaration has no continuous_assign alternative -- a continuous assignment is not a legal package item, and hldb::Package has no getContAssigns() accessor at all. No assertion is made about the resulting graph shape for this illegal declaration.
+id 173 | test NetsAndVariables/Ansi/Var | case VarNetTypeCombinationsAreIllegalNotCompiled
+  reason: Combining 'var' with a net type keyword (var wire, var tri, var supply0, wire var), and redeclaring a var-declared identifier with a net type, are all illegal per the LRM ('var' requires a data type, not a net type). These are documented as comments in Var.sv rather than compiled, so there is no graph state to assert here.
+id 174 | test NetsAndVariables/DefaultNettype/Nettype | case ImplicitNetUnderNoneIsIllegalNotCompiled
+  reason: 'assign implicit_net_none = a & b;' under `default_nettype none is illegal (no default net type in effect) and is documented as a comment in DefaultNettype.sv rather than compiled.
+id 175 | test NetsAndVariables/DefaultNettype/Nettype | case NonAnsiUntypedPortsUnderNoneIsIllegalNotCompiled
+  reason: A non-ANSI module with untyped ports under `default_nettype none is illegal and is documented as a comment in DefaultNettype.sv rather than compiled (it would need its own file to demonstrate in isolation, since it would prevent that file from compiling).
+id 176 | test NetsAndVariables/NonAnsi/Checker | case CkWireIsIllegalInsideChecker
+  reason: IEEE 1800 checker_or_generate_item_declaration only permits data_declaration (variables, typedefs, package imports, nettype declarations) as a checker item -- there is no net_declaration alternative in a checker body, so 'wire ck_wire;' is not a legal construct. No assertion is made about the resulting graph shape for this illegal declaration.
+id 177 | test NetsAndVariables/NonAnsi/Package | case ContAssignIsIllegalInsidePackage
+  reason: IEEE 1800 package_or_generate_item_declaration has no continuous_assign alternative -- a continuous assignment is not a legal package item, and hldb::Package has no getContAssigns() accessor at all. No assertion is made about the resulting graph shape for this illegal declaration.
+id 178 | test NetType/NetType | case MyFunctionHasNoArgumentsSoIsIllegalResolutionFunction
+  reason: HLC doesn't report this diagnosis
+id 179 | test NetType/NetType | case MyRealInDutBindsWithoutError
+  reason: HLC doesn't report this diagnosis
+id 180 | test NoReducTypespec/NoReducTypespec | case DebugIsLogicVector31To0
+  reason: HLC doesn't implement implicit sizing of parameters
+id 181 | test PackageDpi/PackageDpi | case UndeclaredTypeUvmObjectWrapperIsReported
+  reason: Undeclared variables aren't resported as such.
+id 182 | test PackageFuncCall/PackageFuncCall | case DataStateSboxIsTheOnlyImplicitScalarWire
+  reason: Implicit nets aren't explicitly materialized by the compiler.
+id 183 | test PackageFuncCall/PackageFuncCall | case TopHasOneContAssignDrivingImplicitNet
+  reason: Implicit nets aren't explicitly materialized by the compiler.
+id 184 | test PackageHierRef/PackageHierRef | case DottedName3IsHierarchicalNamePFX
+  reason: Known HLC gap: Sec 23.7 rule c) makes f.x equivalent to p::f.x, but HLC looks x up in f's return typespec instead of f's scope, so x stays unbound.
+id 185 | test PackageHierRef/PackageHierRef | case ImportFromUndeclaredPackageBugIsReportedAsError
+  reason: Known HLC gap: Sec 26.3 "The compilation of a package shall precede the compilation of scopes in which the package is imported"; UndefinedPackage exists but is never raised for an import of an undeclared package.
+id 186 | test PackageMemberTypespec/PackageMemberTypespec | case AtypeTElementTypeScopeIsPackageFooFlags
+  reason: Test needs rewriting: per Sec 26.3 the prefix of foo_flags::common_flags_t names a package, and HLC models it as path element 0 = RefObj bound to Package foo_flags (RefTypespec cannot refer to a package). This test expects a nested RefTypespec instead.
+id 187 | test PackageParam/PackageParam | case UndeclaredLcStateWidthIsReportedAsError
+  reason: Known HLC gap: Sec 26.3 "it shall be illegal if no identifier can be found that matches the reference"; HLC treats every plain unresolved name as a possible implicit net, so no error is raised.
+id 188 | test PackageParam/PackageParam | case ImportFromUndeclaredPrimUtilPkgIsReportedAsError
+  reason: Known HLC gap: Sec 26.3 "The compilation of a package shall precede the compilation of scopes in which the package is imported"; UndefinedPackage exists but is never raised for an import of an undeclared package.
+id 189 | test PackageValue/PackageValue | case UndeclaredNamesAreReportedAsErrors
+  reason: HLC Gap: Required diagnosis not generated
+id 190 | test PackageVar/PackageVar | case UndeclaredDataReferencesAreReportedAsErrors
+  reason: HLC Gap: Required diagnosis not generated
+id 191 | test PackedArrayHierPath/PackedArrayHierPath | case UndeclaredTypeFpFormatEIsReportedAsError
+  reason: HLC Gap: Compiler doesn't report these as errors
+id 192 | test PackEnumVal/PackEnumVal | case UncastLogicArgumentToEnumFormalIsAnError
+  reason: HLC Gap: Compiler doesn't report his diagnostic error
+id 193 | test ParamNoDefault/ParamNoDefault | case UnknownMemberKeyBIsAnError
+  reason: HLC Gap: Unreported diagnostics
+id 194 | test PartSelectParent/PartSelectParent | case MixedWritesOfOAreAnError
+  reason: HLC Gap: This check required evaluation which isn't part of compiler yet!
+id 195 | test PortInitVal/PortInitVal | case CIsAnImplicitWire
+  reason: HLC creates no net for the undeclared c in 'assign c = a;' and leaves the reference unbound; c should be an implicit scalar wire (IEEE 1800-2023 Sec 6.10). Fix pending.
+id 196 | test PortWildcard/PortWildcard | case RstLIsConnectedByTheWildcard
+  reason: HLC rejects 'input logic rst_l;' (line 16) as a port declaration of no port of dut, builds no signal for it and reports that the .* connection of rst_l names no declaration; .* should bind rst_l to the rst_l dut declares (IEEE 1800-2023 Sec 23.3.2.4). Fix pending.
+id 197 | test PortWildcard/PortWildcard | case UndeclaredConnectionsAreImplicitNets
+  reason: HLC creates no net for undeclared identifiers in port connections, e.g. free_clk in '.clk(free_clk)', and leaves them unbound; each should be an implicit scalar wire (IEEE 1800-2023 Sec 6.10). Fix pending.
+id 198 | test PPComment/PPComment | case AAndCAreImplicitWires
+  reason: HLC creates no net for the undeclared a in 'assign a= b;' (or c in 'assign c= d;'); each should be an implicit scalar wire (IEEE 1800-2023 Sec 6.10). Fix pending.
+id 199 | test PreProcMacro/PreProcMacro | case DirectiveGeneratedFromMacroArgumentCompilesCleanly
+  reason: HLC's preprocessor looks up '`check1'/'`check2' as macro names directly (reporting UnknownMacro "check1"/"check2") instead of first substituting the formal argument's actual/default text and then reinterpreting the result as a compiler directive, per IEEE 1800-2023 Sec 22.5.1 ('A formal argument can be used in the macro text in the same manner as an identifier' and 'compiler directives appearing within the macro text shall be ignored until the macro is used'). This currently cascades into 10 parser syntax errors across the 8 `MACRO_A(...) call sites in module top.
+id 200 | test ProcForLoop/ProcForLoop | case UndefinedF2IsReported
+  reason: HLC only warns that it failed to bind f2 in 'f2(i,0);'; a call to a subroutine declared nowhere should be reported as an error (IEEE 1800-2023 Sec 23.8.1). Fix pending.
+id 201 | test Reachability/Reachability | case ModuleInstantiatedOnlyInAnUninstantiatedGenerateBlockIsNotReachable
+  reason: IEEE 1800-2023 Sec 27.3: the block of `if (0)` is not instantiated, so gen_only is not part of the design. Generate constructs are not evaluated (no generate-branch selection), so every branch's instantiations count as reachable.
+id 202 | test Sequence/sequence14 | case Seq14_MatchItems_OnlyModifyLocalVars
+  reason: HLC does not enforce the IEEE 1800-2023 Sec 16.10 restriction that only a local sequence variable ('var'-declared inside the sequence) may appear on the LHS of an assignment or inc/dec expression in a sequence match item; 'x=0' and 'x++' against the module-level 'x' are silently accepted. Fix pending.
+id 203 | test Sequence/sequence15 | case Seq15_Expr_IsInsideOp
+  reason: Elaboration not yet implemented; dist->inside conversion (ss.16.7) is an elaboration-stage transform.
+id 204 | test Sequence/sequence15 | case Seq15_Expr_IsNotDistribution
+  reason: Elaboration not yet implemented; at compile stage Distribution is the correct raw node; conversion to InsideOp happens during elaboration.
+id 205 | test Sequence/sequence15 | case Seq15_InsideOp_HasOperands
+  reason: Elaboration not yet implemented; InsideOp structure checks require dist->inside conversion.
+id 206 | test Sequence/sequence15 | case Seq15_InsideOp_FirstOperandIsRefToA
+  reason: Elaboration not yet implemented; InsideOp structure checks require dist->inside conversion.
+id 207 | test Sequence/sequence15 | case Seq15_InsideOp_ValueSetContainsOne
+  reason: Elaboration not yet implemented; InsideOp structure checks require dist->inside conversion.
+id 208 | test Sequence/sequence15 | case Seq15_InsideOp_ValueSetContainsTwo
+  reason: Elaboration not yet implemented; InsideOp structure checks require dist->inside conversion.
+id 209 | test Sequence/sequence21 | case Compiler_NoSyntaxErrors
+  reason: ParseError: the parser rejects the 'input' direction keyword in a sequence formal parameter list ('extraneous input 'input''), even though IEEE 1800-2023 Annex A.2.10 (sequence_formal_type / data_type_or_implicit) and ss.16.8 permit 'input', 'output', and 'inout' directions on sequence formal arguments. Grammar fix pending.
+id 210 | test Sequence/sequence22 | case Compiler_NoSyntaxErrors
+  reason: ParseError: the parser rejects the 'input' direction keyword in a sequence formal parameter list ('extraneous input 'input''), even though IEEE 1800-2023 Annex A.2.10 (sequence_formal_type / data_type_or_implicit) and ss.16.8 permit 'input', 'output', and 'inout' directions on sequence formal arguments. Grammar fix pending.
+id 211 | test Sequence/sequence5 | case Seq5_MatchItems_OnlyModifyLocalVars
+  reason: HLC does not enforce the IEEE 1800-2023 Sec 16.10 restriction that only a local sequence variable ('var'-declared inside the sequence) may appear on the LHS of an assignment or inc/dec expression in a sequence match item; 'x=0' against the module-level 'x' is silently accepted. Fix pending.
+id 212 | test Timescale/Timescale | case OneSecondIsDistinguishableFromUnset
+  reason: Known HLC gap: 1s encodes as 10^0 = 0, the same value used for "not set", so u_unit_1s and u_prec_1s are reported as having no time unit / precision although they declare one (Sec 3.14 Table 3-1 lists s as a legal unit).
+id 213 | test Timescale/Timescale | case TimeunitMagnitudeMustBe1Or10Or100
+  reason: Known HLC gap: timeunit 3ns; and timeunit 1.5ns; are accepted (and stored as 1ns). Sec 3.14: time values are "s, ms, us, ns, ps, and fs with an order of magnitude of 1, 10, or 100".
+id 214 | test Timescale/Timescale | case WhitespaceInsideTimeLiteralIsAnError
+  reason: Known HLC gap: timeunit 10 ns; and timeprecision 1 ps; are accepted. Annex A footnote 49: "The unsigned number or fixed-point number in time_literal shall not be followed by white_space." (`timescale 1 ns / 1 ps is fine: it is not a time_literal.)
+id 215 | test Timescale/Timescale | case PrecisionLongerThanInheritedUnitIsAnError
+  reason: Known HLC gap: a nested module with timeprecision 1us; inside a parent with a 1ns unit is accepted. Sec 3.14: "The time precision of a design element shall be at least as precise as the time unit", and its unit is the inherited 1ns (Sec 3.14.2.3 a).
+id 216 | test Timescale/Timescale | case CompilationUnitTimeunitAfterAnItemIsAnError
+  reason: Known HLC gap: a compilation-unit timeunit after a module is accepted. Sec 3.14.2.2: "There shall be at most one time unit and one time precision for any ... compilation-unit scope ... the timeunit and timeprecision declarations shall precede any other items in the current time scope."
+id 217 | test Timescale/Timescale | case ElementWithoutTimeInfoIsAnError
+  reason: Known HLC gap: Sec 3.14.2.3 "It shall be an error if some design elements have a time unit and precision specified and others do not", but NotimescaleInfo is a WARNING.
+id 218 | test Yosys/hana/test_parse2synthtrans.v | case CompilesWithoutErrors
+  reason: Known HLC defect, false positive: HLC reports MultipleContAssign on the net out of f3_test (line 59) and of f5_test (lines 74-77), although a net may be driven by several continuous assignments (Sec 6.5); only a variable may not (also Sec 6.5). Fix pending.
+id 219 | test Yosys/lut/map_cmp.v | case ReportsIllegalPortInitializer
+  reason: Known HLC defect: HLC does not report an initializer on an output port declared without a data type (a net port); only a variable output port may be initialized (IEEE 1800-2023 Sec 23.2.2.1, A.2.1.2). Fix pending.
+id 220 | test Yosys/opt/opt_expr_cmp.v | case ReportsIllegalPortInitializer
+  reason: Known HLC defect: HLC does not report an initializer on an output port declared without a data type (a net port); only a variable output port may be initialized (IEEE 1800-2023 Sec 23.2.2.1, A.2.1.2). Fix pending.
+id 221 | test Yosys/sat/initval.v | case ReportsNoInferredClock
+  reason: Known HLC defect: HLC does not report the concurrent assertion at line 14, which has no clocking event and no default clocking (IEEE 1800-2023 Sec 16.14.6); it does report the same case in a module without the port redeclaration. Fix pending.
+id 222 | test Yosys/simple/specify.v | case SpecParamsOfTheSpecifyBlocks
+  reason: Known HLC defect: the specparams declared in a specify block (b, asasa, c) are not in the module, which holds every specparam it declares, in a specify block or not (IEEE 1800-2023 Sec 6.20.5, Sec 37.10). Fix pending.
+id 223 | test Yosys/various/pmux2shiftx.v | case ReportsDuplicatePortName
+  reason: Known HLC gap: the port D is declared twice in the ANSI list of ports of pmux2shiftx_test (input [9:0] A, B, C, D, D, ...), which is illegal (Sec 23.2.2.2, Sec 3.13), but HLC reports nothing. Fix pending.
+id 224 | test Yosys/various/reg_wire_error.sv | case ReportsIllegalWireLhsOnNetArrayElements
+  reason: Known HLC gap: a procedural assignment to an element of a net array (mw2[0] = 1'b0; at line 62, mw3[0] <= 1'b0; at line 69) is not reported, although its lhs is a net (Sec 10.4). Fix pending.
+id 225 | test YosysIce40/YosysIce40 | case Mmc5ChrDoutBindsToTheNet
+  reason: Known HLC defect, false positive: in module MultiMapper of design03.v, wire [7:0] mmc5_chr_dout is declared at line 7198 and used at line 7314 (chr_dout = mmc5_chr_dout; in an always @* block), but HLC reports it as an undefined variable: the net is missing from the model of MultiMapper, so the reference stays unbound (Sec 6.6, Sec 23.9). Fix pending.
+id 226 | test YosysTests/architecture/synth_greenpak4_wide_ffs/synth_greenpak4_wide_ffs | case EnIsAnImplicitNet
+  reason: 6.10: HLC does not declare the implicit net en for '.en (en)' in the port connections of u_dffse, and reports that en fails to bind. Fix pending.
+id 227 | test YosysTestSuite/hana/test_parse2synthtrans | case CompilesWithoutErrors
+  reason: Known HLC defect, false positive: HLC reports MultipleContAssign on the net out of f3_test (line 59) and of f5_test (lines 74-77), although a net may be driven by several continuous assignments (Sec 6.5); only a variable may not (also Sec 6.5). Fix pending.
+id 228 | test YosysTestSuite/sat/initval | case ReportsNoInferredClock
+  reason: 16.14.6: HLC does not report the concurrent assertion at line 20, which has no clocking event and no default clocking; it does report the same case in a module without the port redeclaration. Fix pending.
+id 229 | test YosysTestSuite/simple/specify | case SpecParamsOfTheSpecifyBlocks
+  reason: Known HLC defect: the specparams declared in a specify block (b, asasa, c) are not in the module, which holds every specparam it declares, in a specify block or not (IEEE 1800-2023 Sec 6.20.5, Sec 37.10). Fix pending.
+id 230 | test YosysTestSuite/various/pmux2shiftx | case ReportsDuplicatePortName
+  reason: Known HLC gap: the port D is declared twice in the ANSI list of ports of pmux2shiftx_test (input [9:0] A, B, C, D, D, ...), which is illegal (Sec 23.2.2.2, Sec 3.13), but HLC reports nothing. Fix pending.
+id 231 | test YosysTestSuite/various/reg_wire_error | case ReportsIllegalWireLhsOnNetArrayElements
+  reason: Known HLC gap: a procedural assignment to an element of a net array (mw2[0] = 1'b0; at line 62, mw3[0] <= 1'b0; at line 69) is not reported, although its lhs is a net (Sec 10.4). Fix pending.
+id 232 | test Zachjs/basic/flatten_tb_v | case InstancesOfTheMacro
+  reason: HLC binds instance Aone to module A1 but leaves Atwo unbound, although module A2 is defined by the same CASE macro in flatten.sv; every instance shall resolve to the module it names (Sec 23.3.2)
+id 233 | test Zachjs/relong/cache_request_sv | case CompilesWithoutErrors
+  reason: Known HLC defect, false positive: HLC reports the error UnsupportedTypespec for BadTypeLayout (line 42), instantiated in the generate block whose condition is false; only the selected generate block is instantiated into the model (Sec 27.2, Sec 27.5). HLC also warns FailedToBind for the member keys of the assignment pattern at lines 48-55, which name struct members (Sec 10.9.2)
+id 234 | test Zachjs/relong/cache_request_sv | case WidthsUseClog2
+  reason: Known HLC gap: the range of CacheSetNumber_t, [$clog2(8)-1:0], is not evaluated, although $clog2 of a constant is a constant expression (Sec 20.8.1, Sec 11.2.1)

@@ -29,6 +29,8 @@ docs/coverage/
     run/                      the run the report was judged against (chapters written with the skill)
     repro/rNN_name/           a minimal repro: its .sv and .hlc files, and baseline.txt, the exit code and
                               messages HLC gave when the findings were last judged
+  annexes-and-other-tests/    two reports next to the chapters, with their data: the annexes A to Q, and the
+                              tests no chapter report covers. Not part of the site; see its README.md
   input/                      one regression run, fetched; not committed
   build/                      generated, not committed
 ```

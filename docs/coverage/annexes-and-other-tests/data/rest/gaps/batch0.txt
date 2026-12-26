@@ -1,0 +1,48 @@
+id 9 | test ErrorCatalog/chapter-10/10--error_rules | case Row290_NonConstantSelectOnContinuousAssignLhsIsRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 10.2 Table 10-1 allows only a constant bit-select or part-select on the left-hand side of a continuous assignment
+id 10 | test ErrorCatalog/chapter-10/10--error_rules | case Row306_KeyedNotationOnAssignmentPatternLhsIsRejected
+  reason: HLC's grammar rejects this construct with a syntax error instead of the semantic diagnostic IEEE 1800-2023 10.9 requires for keyed notation on an assignment pattern LHS
+id 11 | test ErrorCatalog/chapter-10/10--error_rules | case Row309_AssignmentPatternInPortExpressionIsRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 10.9 forbids an assignment pattern expression in a port expression of a module, interface or program declaration
+id 12 | test ErrorCatalog/chapter-10/10--error_rules | case Row316_UnpackedArrayConcatOutsideAssignmentLikeContextIsRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 10.10 forbids an unpacked array concatenation from appearing outside an assignment-like context
+id 13 | test ErrorCatalog/chapter-10/10--error_rules | case Row322_ReplicationInsideUnpackedArrayConcatIsRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 10.10.1 forbids replication syntax inside an unpacked array concatenation
+id 14 | test ErrorCatalog/chapter-10/10--error_rules | case Row323_NestedUnpackedArrayConcatIsRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 10.10.3 forbids an unpacked array concatenation from appearing nested inside another one
+id 15 | test ErrorCatalog/chapter-11/11--error_rules | case Row338_SelectOfConcatenationCannotBeAssignmentLhs
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 11.4.12)
+id 16 | test ErrorCatalog/chapter-11/11--error_rules | case Row340_ReplicationCannotBeAssignmentLhs
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 11.4.12.1)
+id 17 | test ErrorCatalog/chapter-11/11--error_rules | case Row341_ReplicationCannotConnectToOutputPort
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 11.4.12.1)
+id 18 | test ErrorCatalog/chapter-11/11--error_rules | case Row346_StreamingConcatenationCannotBeBareOperand
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 11.4.14)
+id 19 | test ErrorCatalog/chapter-11/11--error_rules | case Row369_EventTypedLetFormalReferencedOutsideEventExpressionContext
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 11.12)
+id 20 | test ErrorCatalog/chapter-13/13--error_rules | case Row420_PostReturnEventSchedulingOutsideInitialAlwaysForkThread
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 13.4.4)
+id 21 | test ErrorCatalog/chapter-14/14--error_rules | case Row450_GlobalClockWithNoEffectiveGlobalClockingIsRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 14.14 requires an error when $global_clock has no effective global clocking declaration in its instance's ancestry
+id 22 | test ErrorCatalog/chapter-14/14--error_rules | case Row453_ClockvarExpressionCannotBeAConcatenation
+  reason: no diagnostic implemented; IEEE 1800-2023 14.16 forbids a concatenation as a clockvar_expression on the left-hand side of a synchronous drive
+id 23 | test ErrorCatalog/chapter-16/16--error_rules | case Row476_SideEffectInAssertionExpressionIsRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 16.6 forbids side effects in a concurrent assertion expression, exempting only sequence match items whose lvalue is a local variable
+id 24 | test ErrorCatalog/chapter-16/16--error_rules | case Row478_FunctionWithStateOrSideEffectsInAssertionIsRejected
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 16.6)
+id 25 | test ErrorCatalog/chapter-16/16--error_rules | case Row484_DollarActualBoundToFormalUsedAsOrdinaryOperandIsRejected
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 16.8)
+id 26 | test ErrorCatalog/chapter-16/16--error_rules | case Row489_SequenceTypedFormalUsedAsGotoRepetitionOperandIsRejected
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 16.8.1)
+id 27 | test ErrorCatalog/chapter-16/16--error_rules | case Row490_EventTypedFormalActualNotAnEventExpressionIsRejected
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 16.8.1)
+id 28 | test ErrorCatalog/chapter-16/16--error_rules | case Row514_FutureSampledValueFunctionWithMatchItemsIsRejected
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 16.9.4)
+id 29 | test ErrorCatalog/chapter-17/17--error_rules | case Row580_DollarActualRequiresUntypedFormalUsedAsDelayBound
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 17.3)
+id 30 | test ErrorCatalog/chapter-17/17--error_rules | case Row582_CheckerOutputArgumentMustBeLvalue
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 17.3)
+id 31 | test ErrorCatalog/chapter-17/17--error_rules | case Row597_FunctionInCheckerAssignmentMustBeSideEffectFree
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 17.8)
+id 62 | test ErrorCatalog/chapter-3/3--error_rules | case Row12_MixedTimescaleAndNoTimescaleElementsAreRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 3.14.2.3 makes it an error for some design elements to have a time unit and precision while others do not. Two defects stack here: no such whole-design check exists, and r12_b -- declared after a `resetall -- still inherits its timescale from the preceding `timescale, contrary to IEEE 1800-2023 22.3, so the mixed condition is not even represented in the model. There is no dedicated event code for this rule yet, so the assertion below names the nearest existing one
