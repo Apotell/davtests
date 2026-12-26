@@ -1,0 +1,170 @@
+{
+ "9": {
+  "clause": "10.2",
+  "gap": "accepts a variable index as a bit-select on the left side of a continuous assignment, where only constant selects are allowed",
+  "theme": "Rule violation not reported",
+  "report": "none",
+  "evidence": ""
+ },
+ "10": {
+  "clause": "10.9",
+  "gap": "reports a syntax error for keyed notation on the left side of an assignment pattern, instead of a message naming the rule",
+  "theme": "Not a gap",
+  "report": "chapter-10 row: Not tested",
+  "evidence": "assignment-like context requires positional notation, and each member has the same number of bits"
+ },
+ "11": {
+  "clause": "10.9",
+  "gap": "accepts an assignment pattern as a port expression in a module header and gives the port an implicit wire type",
+  "theme": "Rule violation not reported",
+  "report": "chapter-10 row: Not tested",
+  "evidence": "An assignment pattern expression shall not be used in a port expression in a module"
+ },
+ "12": {
+  "clause": "10.10",
+  "gap": "accepts an unpacked array concatenation used as an operand of a comparison instead of as the source of an assignment-like context",
+  "theme": "Rule violation not reported",
+  "report": "chapter-10 row: Not tested",
+  "evidence": "shall not appear in any other context"
+ },
+ "13": {
+  "clause": "10.10.1",
+  "gap": "accepts replication syntax inside an unpacked array concatenation assigned to a fixed-size array",
+  "theme": "Rule violation not reported",
+  "report": "chapter-10 BUG-8",
+  "evidence": "Illegal unpacked array concatenations, and the examples that 10.10.1 marks illegal, are accepted"
+ },
+ "14": {
+  "clause": "10.10.3",
+  "gap": "accepts an unpacked array concatenation nested as an item of another unpacked array concatenation",
+  "theme": "Rule violation not reported",
+  "report": "chapter-10 BUG-8",
+  "evidence": "Illegal unpacked array concatenations, and the examples that 10.10.1 marks illegal, are accepted"
+ },
+ "15": {
+  "clause": "11.4.12",
+  "gap": "reports a syntax error for a part-select of a concatenation on the left side of an assignment, which is a valid rejection",
+  "theme": "Not a gap",
+  "report": "none",
+  "evidence": ""
+ },
+ "16": {
+  "clause": "11.4.12.1",
+  "gap": "reports a syntax error for a replication on the left side of an assignment, which is a valid rejection",
+  "theme": "Not a gap",
+  "report": "chapter-11 row: Not supported",
+  "evidence": "Syntax error: no viable alternative at input '{2', for the left-hand side"
+ },
+ "17": {
+  "clause": "11.4.12.1",
+  "gap": "accepts a replication connected to an output port of an instance",
+  "theme": "Rule violation not reported",
+  "report": "chapter-11 BUG-7",
+  "evidence": "A replication connected to an output port is accepted"
+ },
+ "18": {
+  "clause": "11.4.14",
+  "gap": "accepts a streaming concatenation used as an operand of an addition without a cast to a bit-stream type",
+  "theme": "Rule violation not reported",
+  "report": "chapter-11 BUG-9",
+  "evidence": "A streaming concatenation used as an operand without a cast is accepted"
+ },
+ "19": {
+  "clause": "11.12",
+  "gap": "accepts a call of a let with an event-typed formal in an ordinary assignment instead of an event expression",
+  "theme": "Rule violation not reported",
+  "report": "chapter-11 row: Not tested",
+  "evidence": "Typed formals are event or a type allowed in 16.6"
+ },
+ "20": {
+  "clause": "13.4.4",
+  "gap": "accepts a call from a variable initializer to a function that schedules an event for after its return",
+  "theme": "Rule violation not reported",
+  "report": "chapter-13 row: Not tested",
+  "evidence": "may be called only from an initial, always or fork thread"
+ },
+ "21": {
+  "clause": "14.14",
+  "gap": "reports no error for $global_clock when no enclosing instance has an effective global clocking declaration",
+  "theme": "Needs elaboration or evaluation",
+  "report": "chapter-14 row: UNVERIFIED",
+  "evidence": "@($global_clock) is a SysFuncCall with no binding, and no message in a top module"
+ },
+ "22": {
+  "clause": "14.16",
+  "gap": "accepts a concatenation of clockvars as the target of a synchronous drive",
+  "theme": "Rule violation not reported",
+  "report": "chapter-14 BUG-13",
+  "evidence": "A concatenation of clockvars is accepted as the target of a synchronous drive"
+ },
+ "23": {
+  "clause": "16.6",
+  "gap": "accepts an increment operator on a module variable in a concurrent assertion expression",
+  "theme": "Rule violation not reported",
+  "report": "chapter-16 BUG-5",
+  "evidence": "An increment in a concurrent assertion expression is accepted"
+ },
+ "24": {
+  "clause": "16.6",
+  "gap": "accepts a call from a concurrent assertion to a static function that keeps state between calls",
+  "theme": "Rule violation not reported",
+  "report": "none",
+  "evidence": ""
+ },
+ "25": {
+  "clause": "16.8",
+  "gap": "accepts $ as the actual of a sequence formal that is used as an ordinary operand instead of a delay bound",
+  "theme": "Rule violation not reported",
+  "report": "none",
+  "evidence": ""
+ },
+ "26": {
+  "clause": "16.8.1",
+  "gap": "accepts a sequence-typed formal used as the operand of a goto repetition",
+  "theme": "Rule violation not reported",
+  "report": "none",
+  "evidence": ""
+ },
+ "27": {
+  "clause": "16.8.1",
+  "gap": "accepts a plain signal as the actual of an event-typed sequence formal instead of an event expression",
+  "theme": "Rule violation not reported",
+  "report": "chapter-16 row: Not tested",
+  "evidence": "the actual argument shall be an event_expression"
+ },
+ "28": {
+  "clause": "16.9.4",
+  "gap": "accepts a future global clocking sampled value function in an assertion whose sequence has a match item",
+  "theme": "Rule violation not reported",
+  "report": "chapter-16 BUG-14",
+  "evidence": "$future_gclk is accepted in an assertion that contains a sequence match item"
+ },
+ "29": {
+  "clause": "17.3",
+  "gap": "accepts $ as the actual of a typed checker formal that is not used as a delay bound",
+  "theme": "Rule violation not reported",
+  "report": "chapter-17 BUG-12",
+  "evidence": "$ is accepted as the actual of a typed checker formal"
+ },
+ "30": {
+  "clause": "17.3",
+  "gap": "accepts an expression that is not an lvalue as the actual of a checker output argument",
+  "theme": "Rule violation not reported",
+  "report": "chapter-17 BUG-14",
+  "evidence": "A constant is accepted as the actual of an output checker argument"
+ },
+ "31": {
+  "clause": "17.8",
+  "gap": "accepts a call, in a checker variable assignment, to a function that keeps state or has side effects",
+  "theme": "Rule violation not reported",
+  "report": "chapter-17 BUG-22",
+  "evidence": "A static function with a side effect can be called in a checker"
+ },
+ "62": {
+  "clause": "3.14.2.3",
+  "gap": "accepts a design where some elements have a timescale and others none; after `resetall a module still inherits the earlier timescale",
+  "theme": "Preprocessor and time units",
+  "report": "none",
+  "evidence": ""
+ }
+}

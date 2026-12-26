@@ -1,0 +1,164 @@
+id 0 | test ArianeElab2/ArianeElab2 | case UnresolvedReferenceCascadesToEveryEnclosingGenerateConstruct
+  reason: HLC isn't reporting these diagnostic errors
+id 1 | test BlackConst/BlackConst | case GenerateIf_ElaboratesGoodInstance
+  reason: HLC did not elaborate the 'if (easy == 35'b111...1) begin GOOD good(); end' generate construct under module 'top' (no GenScopeArray found). Per IEEE 1800-2023 ss.27.5 the condition must be evaluated at elaboration time using the constant-folded value of 'easy' (a macro-expanded replication that folds to 35'b111...1, equal to the literal on the RHS), so the taken branch must be elaborated and its content (instance 'good' of module 'GOOD') must appear in the design. Fix pending.
+id 2 | test DataAttrib/DataAttrib | case ModuleHasNoAttributes
+  reason: HLC hoists the '(* preserve *)' attribute onto the Module instead of attaching it to the 'my_reg1, my_reg2' declaration; should have zero module-level attributes per IEEE 1800-2023 Sec 5.12. Fix pending.
+id 3 | test DataAttrib/DataAttrib | case MyReg1HasPreserveFlagAttribute
+  reason: HLC hoists the '(* preserve *)' attribute onto the Module instead of attaching it to 'my_reg1'; per IEEE 1800-2023 Sec 5.12 the attribute must be on the declaration itself (a flag attribute: getValue() == nullptr). Fix pending.
+id 4 | test DataAttrib/DataAttrib | case MyReg2HasPreserveFlagAttribute
+  reason: HLC hoists the '(* preserve *)' attribute onto the Module instead of attaching it to 'my_reg2'; per IEEE 1800-2023 Sec 5.12 the attribute must be on the declaration itself (a flag attribute: getValue() == nullptr). Fix pending.
+id 5 | test DefaultAssign/DefaultAssign | case DuplicateDataDeclarationShouldBeRejected
+  reason: Linting errors aren't reported yet!
+id 6 | test DollarBitsUnary/DollarBitsUnary | case BitsArgumentOfSelectRangeIsBitNegOfDrQ
+  reason: HLC did not represent 'dr_x[$bits(~dr_q)-1:0]' as an Operation directly on ContAssign::getRhs() -- the exact part-select shape over an unresolved base identifier is not confirmed. Per IEEE 1800-2023 Sec 11.5.1 (indexed part-select) the select bounds must still constant-fold through '$bits(~dr_q)-1:0' regardless of whether 'dr_x' itself resolves. Fix/confirmation pending.
+id 7 | test DollarRoot/DollarRoot | case UnresolvableRootTbReferenceFailsToBindInTestProgram1
+  reason: FailedToBind for 'tb' was not found at dut.sv:802 col 15 specifically (test_program1's own '$root.tb.dut.master_0[2]...' reference); the narrower line/column-qualified overload may not match HLC's exact reported location for this second occurrence. The unqualified 'tb' unbound-name check above already covers the systemic gap. Fix/confirmation pending.
+id 8 | test DoWhile/DoWhile | case UndeclaredArgumentOfUnresolvedCallIsReported
+  reason: the arguments of a call on an undeclared receiver are not checked (6.3)
+id 66 | test Escape/Escape | case EscapedInstanceNameHasBackslashStripped
+  reason: No submodule instance named 'g_datapath:0:g_io' was found in the design; HLC may not be creating an instance object for a reference to an undefined module type ('ddr' is never declared). Per IEEE 1800-2023 Sec 5.6.1 the escaped instance name '\g_datapath:0:g_io' must still be recorded, with the leading backslash stripped, as 'g_datapath:0:g_io', independent of whether the referenced module type binds. Fix pending.
+id 67 | test Escape/Escape | case EscapedInstanceNameDoesNotContainBackslash
+  reason: No submodule instance named 'g_datapath:0:g_io' was found; see EscapedInstanceNameHasBackslashStripped for the same limitation. Fix pending.
+id 68 | test ExpectStmt/ExpectStmt | case PropertyExprIsNonNullCycleDelayOfAAndB
+  reason: the exact cycle-delay opcode (vpiUnaryCycleDelayOp vs vpiCycleDelayOp) for 'a ##1 b' is an open question already tracked in test_16.7--sequence-and-uvm.cpp and test_16.17--expect.cpp; not re-litigated here per IEEE 1800-2023 Sec 16.9.3.
+id 69 | test ExtendClassMember/ExtendClassMember | case OutOfBlockNewMemberAccessResolution
+  reason: IEEE 1800-2023 Sec 8.24: 'function uvm_sequencer_param_base::new ()' has no matching 'extern function new();' prototype inside the class body, so this out-of-block declaration is malformed; HLC does not diagnose this case (see hlc/ErrorCatalog/chapter-8/8--error_rules/test_8_error_rules.cpp), and no other test in this suite establishes what shape its resulting object model should take. Fix pending upstream before the 'sqr_rsp_analysis_fifo.print_enabled' member-access chain through the extends relationship can be verified here.
+id 70 | test FilePackUnion/FilePackUnion | case UndeclaredCBecomesImplicitNet
+  reason: HLC doesn't model undeclared implicit nets yet
+id 71 | test ForeachClass/ForeachClass | case RangeMinMaxAreReported
+  reason: a method call on a resolved receiver without a callee is only reported as NullActual: HLC does not resolve every method of a receiver's type yet
+id 72 | test ForeachFunction/ForeachFunction | case ForeachIndexCountExceedsArrayRank
+  reason: HLC silently accepts a foreach loop_variable_list ('[slave_id,i]', 2 loop variables) that exceeds the iterated array's rank ('write_command_queue_slave' is a single-dimension 'int [10]' array), building both as iterator Variables with no diagnostic at all; per IEEE 1800-2023 Sec 12.7.3, 'the number of loop variables shall be less than or equal to the number of dimensions of the array', so this should be reported as an error. Fix pending.
+id 73 | test ForElab/ForElab | case UReqArbInstanceElaborated
+  reason: HLC did not elaborate instance 'u_reqarb' under the 'else if (tlul_pkg::ArbiterImpl == "BINTREE")' branch of module 'tlul_socket_m1'. Per IEEE 1800-2023 Sec 27.5 this branch's condition is a compile-time-constant string comparison that evaluates true, so 'u_reqarb' must be present. Fix pending.
+id 74 | test ForElab/ForElab | case GenNormalCaseElaborated
+  reason: 'u_reqarb' itself was not elaborated (see UReqArbInstanceElaborated); cannot check its 'gen_normal_case' branch.
+id 75 | test ForElab/ForElab | case GenTreeHasThreeIterations
+  reason: 'gen_normal_case' itself was not elaborated (see GenNormalCaseElaborated); cannot check the nested 'gen_tree' loop.
+id 76 | test ForElab/ForElab | case EachGenTreeIterationHasOrGateNamedGate
+  reason: 'gen_tree' itself was not elaborated (see GenTreeHasThreeIterations); cannot check its per-iteration primitive instantiation.
+id 77 | test FuncRetArray/FuncRetArray | case FuncBodyIsForLoopAssigningEachElementOfTheReturnArray
+  reason: HLC doesn't model VarSelect yet
+id 78 | test FuncSideEffect/FuncSideEffect | case PowFlipBBodyAssignsToModuleScopeOut2AsASideEffect
+  reason: HLC doesn't model VarSelects yet
+id 79 | test FuncStruct/FuncStruct | case CompressBodyAssignsSigmaZeroThenElementZeroOfItsOwnReturnName
+  reason: HLC doesn't model VarSelects yet
+id 80 | test Gates/Gates | case GateArrayElaboratesToEightGateInstances
+  reason: GateArray 'n_gate' has no elaborated per-index instances; per IEEE 1800-2023 Sec 23.3.1 a gate_instantiation with an instance range must elaborate to 8 individual gate instances (one per '[7:0]' index), each bit-slice-connected to 'out'/'in1'/'in2'. Fix pending.
+id 81 | test GenBlock/GenBlock | case ElseBranchElaboratesGoodInstance
+  reason: HLC did not elaborate instance 'good' of module 'GOOD' under the 'else' branch of 'axi'. Per IEEE 1800-2023 Sec 27.5, since 'N_MASTER != TOTAL_N_MASTER' evaluates false (8 == 8), the 'else' branch is the one that must be elaborated. Fix pending.
+id 82 | test GenerateAssigns/GenerateAssigns | case U2BranchElaborated
+  reason: HLC did not elaborate the 'else begin : u2 ... end' branch of 'if (p == 1)' in module 'dut'. Per IEEE 1800-2023 Sec 27.5, the default p == 2 makes 'p == 1' false, so 'u2' must be the branch elaborated. Fix pending.
+id 83 | test GenerateAssigns/GenerateAssigns | case U1BranchElaboratedUnderU2
+  reason: 'u2' itself was not elaborated (see U2BranchElaborated); cannot check the nested case's 'default' item.
+id 84 | test GenerateAssigns/GenerateAssigns | case U1HasXnorContAssign
+  reason: 'u1' itself was not elaborated (see U1BranchElaboratedUnderU2); cannot check its continuous assignment.
+id 85 | test GenerateUnnamed/GenerateUnnamed | case Pp2BranchElaborated
+  reason: HLC did not elaborate the 'else if (p == 2) begin : pp2 ... end' branch under module 'test2'. Per IEEE 1800-2023 Sec 27.5, with p == 2 (default) and (p == 1) false, this branch must be the one elaborated. Fix pending.
+id 86 | test GenerateUnnamed/GenerateUnnamed | case CaseDefaultArmKeepsExplicitLabelU1
+  reason: 'pp2' itself was not elaborated (see Pp2BranchElaborated).
+id 87 | test GenerateUnnamed/GenerateUnnamed | case UnlabeledIfBlockGetsDefaultGenblkName
+  reason: 'pp2' itself was not elaborated (see Pp2BranchElaborated).
+id 88 | test GenerateUnnamed/GenerateUnnamed | case LabeledIfBlockKeepsExplicitLabelN5
+  reason: 'pp2' itself was not elaborated (see Pp2BranchElaborated).
+id 89 | test GenerateUnnamed/GenerateUnnamed | case PrimitiveG4IsXnorGate
+  reason: 'pp2' itself was not elaborated (see Pp2BranchElaborated).
+id 90 | test GenScopeFullName/GenScopeFullName | case GenForFullNameIsHierarchicalPath
+  reason: HLC's Scope::getFullName() / vpiFullName is a known-broken computed property (per this repo's .claude/test_writing_guide.md: 'Never call getFullName() / assert on vpiFullName... currently wrong in HLC'). Per IEEE 1800-2023's VPI object model for hierarchically-scoped objects (vpiFullName) and Sec 23.6 'Hierarchical names', the full name of the 'gen_modules' generate scope should be the dot-separated path from the top instance down to it (e.g. 'dut.gen_modules'). Fix pending; getName() should be used instead until fixed.
+id 104 | test Google/generic/class/class_test_30 | case TaskPrintCallsWrite
+  reason: HLC Gap: vpiArgument of a call returns an HLDB NamedArgument, not the argument expr
+id 105 | test Google/generic/class/class_test_35 | case ReportsMissingImplementationOfSetPort
+  reason: Elaboration pending: 8.24 states no compile-time error for a missing body; HLC keeps the check but does not report MissingImplementation until elaboration exists
+id 106 | test Google/generic/class/class_test_49 | case ParameterMDefaultDecompiles
+  reason: HLC Gap: vpiDecompile is modeled only on constants, not on an operation (Sec 37.59)
+id 107 | test Google/generic/class/class_test_51 | case MaxIntHasTypeOfValue
+  reason: HLC types 'localparam Max_int = {$bits(int) - 1{1'b1}};' as a 1-bit scalar logic; a value parameter declared without a type shall have the type of its final value, here an unsigned 31-bit vector, per IEEE 1800-2023 Sec 6.20.2 and 11.8.1. Fix pending.
+id 108 | test Google/generic/class/class_test_8 | case LocalparamsHaveTypeOfValue
+  reason: HLC types 'localparam x=3, y=4, z=5;' as a 1-bit scalar logic; a value parameter declared without a type shall have the type of its final value, here a signed 32-bit integer, per IEEE 1800-2023 Sec 6.20.2. Fix pending.
+id 109 | test Google/generic/class/class_test_8 | case BaseIsBarSpecialization
+  reason: HLC binds 'class Foo extends Bar #(x,y,z)' to the Bar definition itself (X = 0, Y = 1, Z = 2); with 'localparam x=3, y=4, z=5;' the base of Foo should be the specialization of Bar with X = 3, Y = 4, Z = 5, per IEEE 1800-2023 Sec 8.25. Fix pending.
+id 110 | test Google/generic/iface/iface_class_test_5 | case ReportsUndefinedPackageAndBaseClass
+  reason: HLC Gap: No diagnosis for missing types
+id 111 | test Google/generic/iface/iface_class_test_8 | case PackageBhgIsReportedUndefined
+  reason: HLC Gap: No diagnosis for missing types
+id 112 | test Google/generic/iface/iface_class_test_8 | case FunctionFIsReportedUndefined
+  reason: Needs elaboration: HLC reports an undefined task or function only once the design is elaborated (IEEE 1800-2023 23.8: a subroutine name can be found upward through the instance hierarchy), and does not elaborate yet.
+id 113 | test Google/generic/member/class_member_test_1 | case UndefinedInterfaceIntfIsReported
+  reason: HLC Gap: Unreported diagnostic event
+id 114 | test Google/generic/member/class_member_test_23 | case UndefinedPackageMypkgIsReported
+  reason: HLC reports the undeclared package reference 'mypkg::foo' (7:27 / 7:34) only as warnings (FailedToBind); per IEEE 1800-2023 Sec 26.3 it must be an error. Fix pending.
+id 115 | test Google/generic/member/class_member_test_5 | case PureVirtualInNonVirtualClassIsReported
+  reason: HLC Gap: Unreported event
+id 116 | test Google/generic/member/class_member_test_51 | case ReportsUndefinedUserFunction
+  reason: HLC does not report the call of the undeclared function apply_this; a called function shall be declared (IEEE 1800-2023 Sec 13.4). Fix pending.
+id 117 | test Google/generic/member/class_member_test_52 | case ReportsSuperInClassWithoutBase
+  reason: HLC does not report super.bar in myclass, which extends no class; super refers to the base class (IEEE 1800-2023 Sec 8.15), so the reference names nothing. Fix pending.
+id 118 | test Google/testbenches/uvm_agent_active | case CompilesWithoutErrors
+  reason: HLC reports errors inside the UVM library compiled with this source, none in the testbench itself: calls written without empty parentheses ("Empty parentheses required", see IEEE 1800-2023 Sec 13.5.5), accesses to the non-static member m_sequencer, and references it leaves unbound. Fix pending.
+id 119 | test Google/testbenches/uvm_driver_sequencer_env | case CompilesWithoutErrors
+  reason: HLC reports errors inside the UVM library compiled with this source, none in the testbench itself: calls written without empty parentheses ("Empty parentheses required", see IEEE 1800-2023 Sec 13.5.5), accesses to the non-static member m_sequencer, and references it leaves unbound. Fix pending.
+id 120 | test HierPathTfArg/HierPathTfArg | case UnqualifiedCallIsReportedUndefined
+  reason: Needs elaboration: HLC reports an undefined task or function only once the design is elaborated (IEEE 1800-2023 23.8: a subroutine name can be found upward through the instance hierarchy), and does not elaborate yet.
+id 121 | test Icarus/ivltests/drive_strength | case CompilesWithoutErrors
+  reason: Known HLC defect, false positive: HLC reports MultipleContAssign on st1st0 (line 54) although a net may be driven by several continuous assignments (Sec 6.5, Sec 28.12)
+id 122 | test Icarus/ivltests/test_mos_strength_reduction | case CompilesWithoutErrors
+  reason: Known HLC defect, false positive: HLC reports the error MultipleContAssign on st1st0 (line 131), although a net may be driven by several continuous assignments (Sec 6.5). Its warnings FailedToBind on o (lines 163, 171, 179) are the gap checked by ImplicitNetO
+id 123 | test Icarus/ivltests/test_mos_strength_reduction | case ImplicitNetsOfRweak
+  reason: Known HLC gap: an undeclared identifier used in a terminal of a switch instance shall become an implicit scalar wire (Sec 6.10); HLC creates no net for it
+id 124 | test Icarus/ivltests/test_mos_strength_reduction | case ImplicitNetO
+  reason: Known HLC gap: an undeclared identifier used in a terminal of a switch instance shall become an implicit scalar wire (Sec 6.10); HLC creates no net for it
+id 125 | test IfElseGen/IfElseGen | case CompilesWithoutErrors
+  reason: HLC reports the undefined modules BAD1 and BAD2 although they are only in generate blocks that are not selected (IEEE 1800-2023 27.5). Fix pending.
+id 126 | test IfGenenerate/test1/IfGen1 | case GenerateBlocks
+  reason: HLC does not give an unnamed generate block its external name genblk<n> (IEEE 1800-2023 27.6). Fix pending.
+id 127 | test IfGenenerate/test3/IfGen3 | case GenerateBlocks
+  reason: HLC does not give an unnamed generate block its external name genblk<n> (IEEE 1800-2023 27.6). Fix pending.
+id 128 | test IfGenTypeBinding/IfGenTypeBinding | case ModuleLevelArray
+  reason: HLC does not model the unpacked dimension [PMPNumRegions] as [0:PMPNumRegions-1] (IEEE 1800-2023 7.4.2). Fix pending.
+id 129 | test Implicit/Implicit | case ImplicitNets
+  reason: HLC does not create implicit nets for the undeclared gate terminals X and X_BAR (IEEE 1800-2023 6.10). Fix pending.
+id 130 | test Implicit/Implicit | case ImplicitNetsReportLineZero
+  reason: HLC does not create implicit nets for the undeclared gate terminals X and X_BAR (IEEE 1800-2023 6.10, 37.17). Fix pending.
+id 131 | test Implicit/Implicit | case Gates
+  reason: HLC does not create implicit nets for the undeclared gate terminals X and X_BAR, so they cannot be checked as gate terminals (IEEE 1800-2023 6.10). Fix pending.
+id 132 | test ImplicitGenBlock/ImplicitGenBlock | case ReferenceIntoUnnamedBlockIsRejected
+  reason: HLC does not report hierarchical references into an unnamed generate block through genblk1 (IEEE 1800-2023 27.5, 27.6). Fix pending.
+id 133 | test ImplicitGenBlock/ImplicitGenBlock | case UnnamedBlockIsGenblk1
+  reason: HLC does not give an unnamed generate block its external name genblk1 (IEEE 1800-2023 27.6). Fix pending.
+id 134 | test Interconnect/Interconnect | case RedeclarationIsError
+  reason: HLC does not report a net declared twice in the same scope (IEEE 1800-2023 3.13). Fix pending.
+id 135 | test InterfBinding/InterfBinding | case ImplicitNetFromAssign
+  reason: HLC does not create the implicit net o for the continuous assignment LHS (IEEE 1800-2023 6.10). Fix pending.
+id 136 | test LargeConst/LargeConst | case LhsIdentifiersAreImplicitWireNets
+  reason: HLC Gap. Need support for implicit nets
+id 137 | test LargeConst/LargeConst | case LhsReferencesBindToImplicitNets
+  reason: HLC Gap. Need support for implicit nets
+id 138 | test LargeConst/LargeConst | case ATwoPow67
+  reason: HLC Gap. Need support for implicit nets
+id 139 | test LargeConst/LargeConst | case BSignedBasedTwoPow67
+  reason: HLC Gap. Need support for implicit nets
+id 140 | test LargeConst/LargeConst | case CTwoPow64Minus1
+  reason: HLC Gap. Need support for implicit nets
+id 141 | test LargeConst/LargeConst | case DTwoPow64
+  reason: HLC Gap. Need support for implicit nets
+id 142 | test LargeConst/LargeConst | case EUnaryMinusTwoPow64
+  reason: HLC Gap. Need support for implicit nets
+id 143 | test LateBindingFuncArg/LateBindingFuncArg | case DoFooFuncTypeIsIntFunc
+  reason: HLC doesn't populate func-type property yet.
+id 144 | test LetExpr/LetExpr | case A1NoInferredClockIsDiagnosed
+  reason: HLC doesn't report these in diagnosis
+id 145 | test LetInlined/LetInlined | case A1NoInferredClockIsDiagnosed
+  reason: HLC doesn't report these in diagnosis
+id 146 | test LibraryIntercon/LibraryIntercon | case WorkFileSpec
+  reason: HLC Gap. Need developer attention.
+id 147 | test LibraryIntercon/LibraryIntercon | case LibrariesHoldTheirCells
+  reason: HLC Gap. Need developer attention.
+id 148 | test LibraryIntercon/LibraryIntercon | case CfgRealShape
+  reason: HLC Gap. Need developer attention.
+id 149 | test LibraryIntercon/LibraryIntercon | case CfgLogicShape
+  reason: HLC Gap. Need developer attention.
+id 150 | test LibraryIntercon/LibraryIntercon | case DriverArrayBindsToRealLibDriver
+  reason: HLC Gap. Need developer attention.
+id 151 | test LibraryIntercon/LibraryIntercon | case CmpArrayBindsToRealLibCmp
+  reason: HLC Gap. Need developer attention.

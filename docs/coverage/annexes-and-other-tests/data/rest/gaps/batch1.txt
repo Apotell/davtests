@@ -1,0 +1,66 @@
+id 32 | test ErrorCatalog/chapter-18/18--error_rules | case Row608_ConstrainingAssociativeArraySizeIsRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 18.4 makes the size and index values of an associative array non-randomizable, so constraining aa.size is illegal
+id 33 | test ErrorCatalog/chapter-18/18--error_rules | case Row613_ParenthesesOnConstraintPrimaryRequireArrayMethod
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 18.5)
+id 34 | test ErrorCatalog/chapter-18/18--error_rules | case Row629_RealDistRangeRequiresColonSlashWithWeight
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 18.5.3)
+id 35 | test ErrorCatalog/chapter-18/18--error_rules | case Row633_DistExpressionRequiresARandVariable
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 18.5.3)
+id 36 | test ErrorCatalog/chapter-18/18--error_rules | case Row634_UniqueRangeListItemsMustBeSingularVariables
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 18.5.4)
+id 37 | test ErrorCatalog/chapter-18/18--error_rules | case Row646_ConstraintFunctionMustBeSideEffectFree
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 18.5.11)
+id 38 | test ErrorCatalog/chapter-18/18--error_rules | case Row647_ConstraintFunctionCannotModifyConstraints
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 18.5.11)
+id 39 | test ErrorCatalog/chapter-18/18--error_rules | case Row652_ScopeRandomizeCannotUseWithIdentifierListOrNull
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 18.7)
+id 40 | test ErrorCatalog/chapter-18/18--error_rules | case Row663_NegativeProductionWeightIsRejected
+  reason: randsequence is not modelled (NotYetImplemented 'Feature not yet implemented'); IEEE 1800-2023 18.17.1 requires an rs_weight_specification to evaluate to an integral non-negative value
+id 41 | test ErrorCatalog/chapter-18/18--error_rules | case Row665_RandsequenceRepeatCountMustBeNonNegative
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 18.17.4)
+id 42 | test ErrorCatalog/chapter-18/18--error_rules | case Row666_RandJoinWeightMustBeInZeroToOneRange
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 18.17.5)
+id 43 | test ErrorCatalog/chapter-19/19--covergroup_methods | case CoverageQueriesBindOnACoverpointReceiver
+  reason: known gap: Table 19-5 allows get_coverage, get_inst_coverage, start and stop on a coverpoint or a cross as well as on the covergroup, but 'inst.cp_a.get_coverage()' does not resolve -- the receiver 'cp_a' itself fails to bind first. A CoverGroup is neither a typespec nor a scope in the model, so the instance has no resolvable type through which to reach its coverpoints. Needs a model change, not a name-resolution one.
+id 44 | test ErrorCatalog/chapter-19/19--error_rules | case Row680_CoverpointNameNotUsableForOptionAssignment
+  reason: no diagnostic implemented; IEEE 1800-2023 19.5 restricts a coverpoint name to a cross's coverpoint list, a covergroup-variable-prefixed hierarchical name, or after ::. HLC's grammar also currently rejects this hierarchical-option-assignment shape as a covergroup_item with a syntax error before reaching semantic analysis
+id 45 | test ErrorCatalog/chapter-19/19--error_rules | case Row682_CovergroupExpressionConstantMustBeEnclosingClassMember
+  reason: no diagnostic implemented; IEEE 1800-2023 19.5 requires a covergroup_expression constant to be a member of the enclosing class
+id 46 | test ErrorCatalog/chapter-19/19--error_rules | case Row685_CovergroupExpressionFunctionMustHaveNoSideEffects
+  reason: no diagnostic implemented; IEEE 1800-2023 19.5 requires a covergroup_expression function to have no side effects
+id 47 | test ErrorCatalog/chapter-19/19--error_rules | case Row694_OnlyEnclosingCoverpointNameAllowedAsRangeList
+  reason: no diagnostic implemented; IEEE 1800-2023 19.5.1.1 only permits the enclosing coverpoint's own name to replace a covergroup_range_list
+id 48 | test ErrorCatalog/chapter-19/19--error_rules | case Row696_CoverpointIdentifierNotVisibleInSetExpression
+  reason: no diagnostic implemented; IEEE 1800-2023 19.5.1.2 hides identifiers declared within the covergroup from a set_covergroup_expression
+id 49 | test ErrorCatalog/chapter-19/19--error_rules | case Row711_CrossNameNotUsableForOptionAssignment
+  reason: no diagnostic implemented; IEEE 1800-2023 19.6 restricts a cross name to a covergroup-variable-prefixed hierarchical name or after ::. HLC's grammar also currently rejects this hierarchical-option-assignment shape as a covergroup_item with a syntax error before reaching semantic analysis
+id 50 | test ErrorCatalog/chapter-19/19--error_rules | case Row713_OnlyEnclosingCrossIdentifierAllowedAsSelectExpression
+  reason: no diagnostic implemented; IEEE 1800-2023 19.6.1.2 only permits the enclosing cross's own identifier to be used as a select_expression
+id 51 | test ErrorCatalog/chapter-19/19--error_rules | case Row719_OptionWeightMustBeNonNegative
+  reason: no diagnostic implemented; IEEE 1800-2023 19.7 requires option.weight to be a non-negative integral value
+id 52 | test ErrorCatalog/chapter-19/19--error_rules | case Row720_ProceduralPerInstanceAssignmentIsRejected
+  reason: no diagnostic implemented; IEEE 1800-2023 19.7 allows per_instance and get_inst_coverage to be set only in the covergroup definition. HLC cannot parse any procedural option assignment today -- including the legal ones -- so the syntax errors on this line are a parser gap, not this rule
+id 53 | test ErrorCatalog/chapter-19/19--error_rules | case Row721_AutoBinMaxOnlySettableInDefinition
+  reason: no diagnostic implemented; IEEE 1800-2023 19.7 allows auto_bin_max to be set only in the covergroup/coverpoint definition. HLC's grammar also currently rejects this hierarchical-option-assignment shape as a syntax error before reaching semantic analysis
+id 54 | test ErrorCatalog/chapter-19/19--error_rules | case Row725_StrobeOnlySettableInCovergroupDefinition
+  reason: no diagnostic implemented; IEEE 1800-2023 19.7.1 allows strobe to be set only in the covergroup definition. HLC's grammar also currently rejects this type_option-assignment shape as a syntax error before reaching semantic analysis
+id 55 | test ErrorCatalog/chapter-19/19--error_rules | case Row728_SampleFormalUsableOnlyInCoverpointOrGuard
+  reason: no diagnostic implemented; IEEE 1800-2023 19.8.1 restricts an overridden sample() formal argument to a coverpoint or a conditional guard expression
+id 56 | test ErrorCatalog/chapter-20/20--error_rules | case Row731_FinishDiagnosticArgumentMustBe0Or1Or2
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 20.2)
+id 57 | test ErrorCatalog/chapter-20/20--error_rules | case Row732_TimeformatUnitsNumberMustBeInRange
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 20.4.3)
+id 58 | test ErrorCatalog/chapter-20/20--error_rules | case Row744_AssertcontrolControlTypeMustBeInTable20_5
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 20.11)
+id 59 | test ErrorCatalog/chapter-21/21--error_rules | case Row762_FopenTypeMustBeATable21_6Form
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 21.3.1)
+id 60 | test ErrorCatalog/chapter-21/21--error_rules | case Row782_OmittedDumpportsScopeListRequiresLeadingComma
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 21.7.3.1)
+id 61 | test ErrorCatalog/chapter-21/21--error_rules | case Row786_DumpportslimitFilesizeArgumentIsRequired
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 21.7.3.4)
+id 63 | test ErrorCatalog/chapter-31/31--error_rules | case Row1052_AdjustedDelayedSignalLimitBelowZeroIsClampedWithWarning
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 31.9.1)
+id 64 | test ErrorCatalog/chapter-35/35--error_rules | case Row1108_LinkageNameThatIsNotACIdentifierIsRejected
+  reason: HLC cannot parse an escaped identifier as a DPI linkage name at all -- a legal escaped name is rejected the same way -- so the syntax errors on this line are a grammar gap, not this rule. IEEE 1800-2023 35.4 requires the stripped linkage name to be a valid C identifier
+id 65 | test ErrorCatalog/chapter-35/35--error_rules | case Row1109_SameCIdentifierMustUseSameDpiVersionString
+  reason: not yet implemented in HLC's Linter (IEEE 1800-2023 35.4)
