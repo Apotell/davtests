@@ -36,6 +36,14 @@
 //
 // Notable: uppercase base letter '5'D3' -> constType decimal (1), decompile
 // preserves the original capitalisation "5'D3".
+//
+// IEEE 1800-2023 Sec 5.7.1: a based literal "shall be composed of up to three
+// tokens" (size, base, digits), and "It shall be legal to macro-substitute
+// these three tokens." With `define W 8, `define BASE 'h and `define DIGITS FF:
+//     f = `W'hFF;     -- the size from a macro
+//     g = 8`BASE FF;  -- the base from a macro
+//     h = 8'h`DIGITS; -- the digits from a macro
+// All three are the 8-bit hex literal FF.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -50,6 +58,7 @@
 #include <hldb/process_stmt.h>
 #include <hldb/ref_obj.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 namespace hlc {
 
@@ -83,11 +92,12 @@ static const hldb::Assignment *getAssignment(const hldb::Design *d, std::size_t 
 // ----
 TEST_F(IntegersSized, ModuleExists) { ASSERT_NE(getTop(m_design), nullptr) << "module 'top' not found"; }
 
-TEST_F(IntegersSized, FiveVariablesExist) {
+TEST_F(IntegersSized, EightVariablesExist) {
   const hldb::Module *const m = getTop(m_design);
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->getVariables(), nullptr);
-  EXPECT_EQ(m->getVariables()->size(), 5u) << "expected 5 variables: a [3:0], b [4:0], c [2:0], d [11:0], e [15:0]";
+  EXPECT_EQ(m->getVariables()->size(), 8u)
+      << "expected 8 variables: a [3:0], b [4:0], c [2:0], d [11:0], e [15:0], f [7:0], g [7:0], h [7:0]";
 }
 
 // `logic` has no net-type keyword, so per IEEE 1800-2023 Sec 6.7/6.8 none of
@@ -103,11 +113,11 @@ TEST_F(IntegersSized, ModuleHasNoNets) {
 // ----
 TEST_F(IntegersSized, InitialBlockHasBegin) { ASSERT_NE(getBegin(m_design), nullptr); }
 
-TEST_F(IntegersSized, BeginHasFiveStatements) {
+TEST_F(IntegersSized, BeginHasEightStatements) {
   const hldb::Begin *const begin = getBegin(m_design);
   ASSERT_NE(begin, nullptr);
   ASSERT_NE(begin->getStmts(), nullptr);
-  EXPECT_EQ(begin->getStmts()->size(), 5u);
+  EXPECT_EQ(begin->getStmts()->size(), 8u);
 }
 
 TEST_F(IntegersSized, AllAssignmentsAreBlocking) {
@@ -262,6 +272,48 @@ TEST_F(IntegersSized, AssignmentE_getValue) {
   const auto *c = assign->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getValue(), "z");
+}
+
+// ----
+// Sec 5.7.1: the size of a based literal may come from a macro.
+// f = `W'hFF  -- 8-bit hex FF
+// ----
+TEST_F(IntegersSized, AssignmentF_MacroSizeIsSubstituted) {
+  const hldb::Assignment *const assign = getAssignment(m_design, 5);
+  ASSERT_NE(assign, nullptr);
+  const auto *c = assign->getRhs<hldb::Constant>();
+  ASSERT_NE(c, nullptr);
+  EXPECT_EQ(c->getConstType(), vpiHexConst);
+  EXPECT_EQ(c->getSize(), 8) << "the size 8 comes from macro W";
+  EXPECT_EQ(c->getValue(), std::string_view("FF"));
+}
+
+// ----
+// Sec 5.7.1: the base of a based literal may come from a macro.
+// g = 8`BASE FF  -- 8-bit hex FF
+// ----
+TEST_F(IntegersSized, AssignmentG_MacroBaseIsSubstituted) {
+  const hldb::Assignment *const assign = getAssignment(m_design, 6);
+  ASSERT_NE(assign, nullptr);
+  const auto *c = assign->getRhs<hldb::Constant>();
+  ASSERT_NE(c, nullptr);
+  EXPECT_EQ(c->getConstType(), vpiHexConst) << "the base 'h comes from macro BASE";
+  EXPECT_EQ(c->getSize(), 8);
+  EXPECT_EQ(c->getValue(), std::string_view("FF"));
+}
+
+// ----
+// Sec 5.7.1: the digits of a based literal may come from a macro.
+// h = 8'h`DIGITS  -- 8-bit hex FF
+// ----
+TEST_F(IntegersSized, AssignmentH_MacroDigitsAreSubstituted) {
+  const hldb::Assignment *const assign = getAssignment(m_design, 7);
+  ASSERT_NE(assign, nullptr);
+  const auto *c = assign->getRhs<hldb::Constant>();
+  ASSERT_NE(c, nullptr);
+  EXPECT_EQ(c->getConstType(), vpiHexConst);
+  EXPECT_EQ(c->getSize(), 8);
+  EXPECT_EQ(c->getValue(), std::string_view("FF")) << "the digits FF come from macro DIGITS";
 }
 
 }  // namespace hlc

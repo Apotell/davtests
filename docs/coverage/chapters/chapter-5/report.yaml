@@ -8,9 +8,10 @@ build: CMake + Ninja, LLVM clang, RelWithDebInfo
 verdict: >-
   The pass rate overstates conformance: the logs and model dumps show HLC bugs against IEEE 1800-2023
   (section 4), and most of them are locked in by passing tests. The scaling of time literals in the
-  elaborated model is UNVERIFIED (BUG-5) because no elaborated model could be produced. No test
-  failed; the skips are HLC bugs (BUG-1, BUG-2, BUG-3, BUG-4), elaboration-only checks that skip
-  unconditionally (TEST-4) and a method call that HLC reports with a different event (OBS-4).
+  elaborated model is UNVERIFIED (BUG-7) because no elaborated model could be produced. No test
+  failed; the skips are HLC bugs (BUG-1 to BUG-6, BUG-9, BUG-10, BUG-11, BUG-14), elaboration-only
+  checks that skip unconditionally (TEST-4) and a method call that HLC reports with a different event
+  (OBS-4).
 clause_numbers: >-
   Five programs carry no clause number in their name. They are counted by what they test:
   `max_length_identifier` under 5.6, `keyword_as_identifier` under 5.6.2, `illegal_space_in_number`
@@ -20,13 +21,13 @@ result_legend: >-
   No chapter 5 test gates a check on `getElaborated()`: the elaboration-only checks of
   `5.8-time-literals` skip unconditionally (TEST-4).
 build_and_run_note: >-
-  PASS means a test's assertions held. Passing tests lock in BUG-3, BUG-6, BUG-8 and BUG-9
+  PASS means a test's assertions held. Passing tests lock in BUG-4, BUG-8, BUG-13 and BUG-15
   (TEST-1, TEST-2, TEST-5, TEST-6); section 2 names them per program, with HLC's messages.
 failure_note: >-
-  No test failed. Passing assertions lock in BUG-3, BUG-6, BUG-8 and BUG-9; skipped cases cover BUG-1,
-  BUG-2 and BUG-4, and no test checks BUG-7. Each repro is the program's own fixture in `tests/Google/chapter-5`, compiled with the suite's
+  No test failed. Passing assertions lock in BUG-4, BUG-8, BUG-13 and BUG-15; skipped cases cover BUG-1
+  to BUG-6, BUG-9, BUG-10, BUG-11 and BUG-14, and no test checks BUG-12. Each repro is the program's own fixture in `tests/Google/chapter-5`, compiled with the suite's
   command file (`-timescale=1ns/1ns -d ast -d db`, plus `-nobuiltin` for every program here except
-  `5.13-builtin-methods-arrays`). Every bug was seen in HLC's default flow; whether the still-unnamed
+  `5.13-builtin-methods-arrays`, and `-fileunit` for `5.6.4--compiler-directives-compilation-units`). Every bug was seen in HLC's default flow; whether the still-unnamed
   elaborating option changes any of them is UNVERIFIED.
 
 subclauses:
@@ -38,27 +39,30 @@ subclauses:
   - {clause: "5.6", title: "Identifiers, keywords, and system names", status: Supported, note: "An identifier of 1024 characters is accepted and a longer one reported (OBS-1)"}
   - {clause: "5.6.1", title: Escaped identifiers, status: Partially supported, bugs: [BUG-2], note: An escaped identifier ended by a tab or a newline is a syntax error (BUG-2)}
   - {clause: "5.6.2", title: Keywords, status: Supported, note: An escaped keyword is a user-defined identifier}
-  - {clause: "5.6.3", title: System tasks and system functions, status: Supported, note: "The two \"shall not\" rules are not tested"}
+  - {clause: "5.6.3", title: System tasks and system functions, status: Partially supported, bugs: [BUG-3], note: "`$ display`, with white space after the `$`, is accepted (BUG-3); an escaped system name is an ordinary identifier"}
   - clause: "5.6.4"
     title: Compiler directives
     status: Supported
     note: >-
-      Supported for the directives tested (TEST-1), including an include and command-line defines; the
-      effects of `celldefine`, `line` and `unconnected_drive` are not tested
-  - {clause: "5.7", title: Numbers, status: Partially supported, bugs: [BUG-3], note: See 5.7.1 and 5.7.2}
-  - {clause: "5.7.1", title: Integer literal constants, status: Partially supported, bugs: [BUG-3], note: "`4af` is accepted; padding, truncation and widening are not tested"}
-  - {clause: "5.7.2", title: Real literal constants, status: Supported, note: "The cast to shortreal is not tested (OBS-3)"}
+      Supported for the directives tested (TEST-1), including an include, command-line defines, separate
+      compilation units and the effects of `celldefine`, `line` and `unconnected_drive`; the effect of a
+      `pragma` is not tested
+  - {clause: "5.7", title: Numbers, status: Partially supported, bugs: [BUG-4, BUG-5], note: See 5.7.1 and 5.7.2}
+  - {clause: "5.7.1", title: Integer literal constants, status: Partially supported, bugs: [BUG-4, BUG-5], note: "`4af` (BUG-4) and `16'd1x` (BUG-5) are accepted; padding, truncation and widening wait for an elaborated model"}
+  - {clause: "5.7.2", title: Real literal constants, status: Supported, note: "Real literals and the cast to shortreal are tested"}
   - clause: "5.8"
     title: Time literals
     status: Partially supported
-    bugs: [BUG-4, BUG-5]
-    note: Literals are recognized, but the integer forms are 32-bit int (BUG-4), and scaled values are UNVERIFIED (BUG-5)
-  - {clause: "5.9", title: String literals, status: Partially supported, bugs: [BUG-6], note: Escapes stay undecoded in values; triple-quoted strings and justification are not tested}
-  - {clause: "5.9.1", title: Special characters in strings, status: Partially supported, bugs: [BUG-6], note: Sizes are right; values keep the escapes}
-  - {clause: "5.10", title: Structure literals, status: Supported, note: The typed prefix and member-name keys are not tested}
-  - {clause: "5.11", title: Array literals, status: Supported, note: The typed prefix is not tested}
-  - {clause: "5.12", title: Attributes, status: Partially supported, bugs: [BUG-7, BUG-8], note: "Attributes without a value are typed int, and attributes on operators sit on the next operand"}
-  - {clause: "5.13", title: Built-in methods, status: Supported, note: "Supported for the calls tested, with and without parentheses. BUG-9 is found here but breaks 7.4.2 (OBS-4)"}
+    bugs: [BUG-6, BUG-7]
+    note: >-
+      Literals are recognized and a space before the unit is a syntax error, but the integer forms are
+      32-bit int (BUG-6), and scaled values are UNVERIFIED (BUG-7)
+  - {clause: "5.9", title: String literals, status: Partially supported, bugs: [BUG-8, BUG-9], note: "Escapes stay undecoded in values (BUG-8); a triple-quoted string is a syntax error (BUG-9); width and justification wait for an elaborated model"}
+  - {clause: "5.9.1", title: Special characters in strings, status: Partially supported, bugs: [BUG-8, BUG-10], note: "Sizes are right; values keep the escapes (BUG-8); x and z digits in an octal or hex escape are accepted (BUG-10)"}
+  - {clause: "5.10", title: Structure literals, status: Partially supported, bugs: [BUG-11], note: "A literal typed by a prefix is built as a cast of a concatenation (BUG-11); member-name keys are tested"}
+  - {clause: "5.11", title: Array literals, status: Partially supported, bugs: [BUG-11], note: "A literal typed by a prefix is built as a cast of a concatenation (BUG-11); type keys are tested"}
+  - {clause: "5.12", title: Attributes, status: Partially supported, bugs: [BUG-12, BUG-13, BUG-14], note: "Attributes without a value are typed int (BUG-12), attributes on operators sit on the next operand (BUG-13), and an attribute on an instance is lost (BUG-14)"}
+  - {clause: "5.13", title: Built-in methods, status: Supported, note: "Supported for the calls tested, with and without parentheses. BUG-15 is found here but breaks 7.4.2 (OBS-4)"}
 
 requirements:
   - clause: "5.1"
@@ -189,9 +193,14 @@ requirements:
     status: Supported
   - clause: "5.6.3"
     requirement: "`$` is not followed by white space; a system name shall not be escaped"
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.6.3--system-functions-illegal]
+    asserted_note: 5.6.3--system-functions-illegal (DollarFollowedBySpaceIsSyntaxError, EscapedNameIsNotSystemTask)
+    hlc_reports: >-
+      `$ display` (line 24) is accepted as a call of the system task `$display`, with no diagnostic
+      (BUG-3). The escaped `\$display` (line 28) is a task call named `$display`, with
+      `[WRN:DV4830] 28:11: Cannot resolve "$display".` (OBS-5)
+    status: Partially supported
+    findings: [BUG-3]
   - clause: "5.6.4"
     requirement: A directive takes effect when read and lasts to the end of the compilation unit
     asserted_by:
@@ -199,16 +208,22 @@ requirements:
       - 5.6.4--compiler-directives-resetall
       - 5.6.4--compiler-directives-timescale
       - 5.6.4--compiler-directives-define
+      - 5.6.4--compiler-directives-single-compilation-unit
     hlc_reports: >-
       Both `` `default_nettype `` directives recorded, the module's default is the last one (`none`);
-      after `` `resetall `` it is `wire`; the module's unit and precision are 1 ns and 1 ps; 0 errors
+      after `` `resetall `` it is `wire`; the module's unit and precision are 1 ns and 1 ps; two files
+      compiled as one unit: the second file sees the first file's macro and `none`; 0 errors
     status: Supported
   - clause: "5.6.4"
     requirement: A directive does not affect other compilation units
-    asserted_by: []
-    asserted_note: "None: every program compiles one file"
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.6.4--compiler-directives-compilation-units]
+    asserted_note: >-
+      5.6.4--compiler-directives-compilation-units (MacroDoesNotReachOtherUnit,
+      DefaultNettypeAppliesInItsUnit, DefaultNettypeDoesNotReachOtherUnit)
+    hlc_reports: >-
+      With `-fileunit`, the second file takes its `` `else `` branch, and its module's default net type
+      is `wire` while the first file's module has `none`; 0 errors
+    status: Supported
   - clause: "5.6.4"
     requirement: "`` `define ``, `` `undef ``, `` `undefineall `` and conditional compilation"
     asserted_by: [5.6.4--compiler-directives-define]
@@ -234,12 +249,23 @@ requirements:
     hlc_reports: The empty header next to the fixture is included and recorded by its file name; 0 errors
     status: Supported
   - clause: "5.6.4"
-    requirement: "The effect of `` `celldefine ``, `` `line ``, `` `unconnected_drive `` and `` `pragma ``"
+    requirement: "The effect of `` `celldefine ``, `` `line `` and `` `unconnected_drive ``"
     asserted_by:
       - 5.6.4--compiler-directives-celldefine
       - 5.6.4--compiler-directives-debug-line
       - 5.6.4--compiler-directives-unconnected-drive
-      - 5.6.4--compiler-directives-pragma
+    asserted_note: >-
+      5.6.4--compiler-directives-celldefine (CelldefineModuleIsCell, NoncelldefineModuleIsNotCell);
+      5.6.4--compiler-directives-debug-line (LineNumberIsRemapped, LineNumberAndFileAreRemapped);
+      5.6.4--compiler-directives-unconnected-drive (DriveIsPull1, DriveAfterNounconnectedDriveIsHighZ)
+    hlc_reports: >-
+      `cd` is a cell module and `ncd` is not; after `` `line 100 "remapped.sv" 0 `` the next line is line
+      100 of `remapped.sv`; the module after `` `unconnected_drive pull1 `` has the unconnected drive
+      pull1, the one after `` `nounconnected_drive `` highz; 0 errors
+    status: Supported
+  - clause: "5.6.4"
+    requirement: "The effect of `` `pragma ``"
+    asserted_by: [5.6.4--compiler-directives-pragma]
     asserted_note: Parse only
     hlc_reports: 0 errors; no effect is checked
     status: Not tested
@@ -274,9 +300,9 @@ requirements:
     against:
       - program: 5.7.1--integers-unsized-illegal
         note: 2 cases expect a time constant, TEST-2
-    hlc_reports: No diagnostic; `4af` becomes a time constant of value 4 (BUG-3)
+    hlc_reports: No diagnostic; `4af` becomes a time constant of value 4 (BUG-4)
     status: Not supported
-    findings: [BUG-3, TEST-2]
+    findings: [BUG-4, TEST-2]
   - clause: "5.7.1"
     requirement: "Negative numbers are two's complement (`-8'd 6`, `-4'sd15`)"
     asserted_by: [5.7.1--integers-signed]
@@ -289,14 +315,17 @@ requirements:
     status: Supported
   - clause: "5.7.1"
     requirement: "`x`, `z` or `?` in a decimal literal only as its single digit"
-    asserted_by: []
-    asserted_note: "None: only the legal `16'sd?` appears"
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.7.1--integers-decimal-xz-illegal]
+    asserted_note: 5.7.1--integers-decimal-xz-illegal (DigitThenXIsSyntaxError, XThenDigitIsSyntaxError)
+    hlc_reports: "`16'dx1`: `[SNT:PA1510]` at 25:24. `16'd1x` (line 24) is accepted with no diagnostic (BUG-5)"
+    status: Partially supported
+    findings: [BUG-5]
   - clause: "5.7.1"
     requirement: Left padding with 0, x or z; left truncation
     asserted_by: []
-    asserted_note: "None: `5.7.1--integers-left-padding` reads the digits as written"
+    asserted_note: >-
+      None, pending an elaborated model: the definition model keeps the digits as written (section 6),
+      and `5.7.1--integers-left-padding` reads them as written
     hlc_reports: The model keeps the digits as written (section 6)
     status: Not tested
   - clause: "5.7.1"
@@ -307,6 +336,7 @@ requirements:
   - clause: "5.7.1"
     requirement: An unsized number wider than 32 bits widens; an unsized x or z extends to its context
     asserted_by: []
+    asserted_note: "None, pending an elaborated model: the definition model leaves the width to the context (section 6)"
     hlc_reports: "-"
     status: Not tested
   - clause: "5.7.1"
@@ -322,9 +352,12 @@ requirements:
     status: Supported
   - clause: "5.7.1"
     requirement: The three tokens of a based literal may be macro-substituted
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.7.1--integers-sized]
+    asserted_note: >-
+      5.7.1--integers-sized (AssignmentF_MacroSizeIsSubstituted, AssignmentG_MacroBaseIsSubstituted,
+      AssignmentH_MacroDigitsAreSubstituted)
+    hlc_reports: "`` `W'hFF ``, `` 8`BASE FF `` and `` 8'h`DIGITS ``: hex constants of size 8 with value `FF`; 0 errors"
+    status: Supported
   - clause: "5.7.2"
     requirement: "Decimal and scientific notation; `_` ignored; default type real (IEEE 754 double)"
     asserted_by: [5.7.2-real-constants, 5.7.2-real-token]
@@ -337,9 +370,10 @@ requirements:
     status: Supported
   - clause: "5.7.2"
     requirement: A real literal can be cast to shortreal
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.7.2-real-token]
+    asserted_note: 5.7.2-real-token (ShortrealCastOfRealLiteral)
+    hlc_reports: "`shortreal'(1.2)`: a cast to `shortreal` of the real constant `1.2`; the casting type is operand 0 (section 6)"
+    status: Supported
   - clause: "5.8"
     requirement: "A time literal is a number followed by `fs`, `ps`, `ns`, `us`, `ms` or `s`"
     asserted_by: [5.8-time-literals]
@@ -347,23 +381,23 @@ requirements:
     status: Supported
   - clause: "5.8"
     requirement: No space between the number and the unit
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.8-time-literals-illegal]
+    hlc_reports: "`[SNT:PA1510]` at 23:16 for `2 ns`"
+    status: Supported
   - clause: "5.8"
     requirement: A time literal is a realtime value
     asserted_by: [5.8-time-literals]
     asserted_note: 5.8-time-literals (IntegerTimeLiterals_AreRealtime, RealTimeLiteral_IsRealtime, RealTimeLiteral_SizeIs64)
-    hlc_reports: "Integer forms are 32-bit with an int typespec; `2.1ms` is 64-bit real (BUG-4, interpretation)"
+    hlc_reports: "Integer forms are 32-bit with an int typespec; `2.1ms` is 64-bit real (BUG-6, interpretation)"
     status: Not supported
-    findings: [BUG-4]
+    findings: [BUG-6]
   - clause: "5.8"
     requirement: Scaled to the current time unit
     asserted_by: [5.8-time-literals]
     asserted_note: "`5.8-time-literals`: seven cases, skipped unconditionally (TEST-4)"
-    hlc_reports: The definition model holds the written number (section 6); the elaborated model is UNVERIFIED (BUG-5)
+    hlc_reports: The definition model holds the written number (section 6); the elaborated model is UNVERIFIED (BUG-7)
     status: UNVERIFIED
-    findings: [BUG-5, TEST-4]
+    findings: [BUG-7, TEST-4]
   - clause: "5.9"
     requirement: "A quoted string stays on one line unless the newline is preceded by `\\`"
     asserted_by: [5.9-string-broken-line]
@@ -387,13 +421,18 @@ requirements:
   - clause: "5.9"
     requirement: Width mismatch follows the assignment rules (right-justified in packed, left-justified in unpacked); casts to array types
     asserted_by: []
+    asserted_note: "None, pending an elaborated model: the definition model keeps the string as written (section 6)"
     hlc_reports: "-"
     status: Not tested
   - clause: "5.9"
     requirement: Triple-quoted strings (new in 2023)
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.9-string-triple-quoted]
+    asserted_note: 5.9-string-triple-quoted (CompilesWithoutErrors, ValueKeepsInnerQuotes, ValueKeepsNewline)
+    hlc_reports: >-
+      `[SNT:PA1510]` at 25:15, no viable alternative at input `$display("""hello "`, and two follow-on
+      syntax errors (BUG-9)
+    status: Not supported
+    findings: [BUG-9]
   - clause: "5.9"
     requirement: An escape sequence is one 8-bit value
     asserted_by: [5.9.1-string-special-chars, 5.6.4--compiler-directives-debug]
@@ -401,22 +440,29 @@ requirements:
       - program: 5.6.4--compiler-directives-debug
         note: "`FormatStringValue` expects `\\n` undecoded, TEST-1"
     asserted_note: "`5.9.1-string-special-chars` checks sizes only"
-    hlc_reports: Sizes count each escape once; values keep the backslash (BUG-6, interpretation)
+    hlc_reports: Sizes count each escape once; values keep the backslash (BUG-8, interpretation)
     status: Partially supported
-    findings: [BUG-6, TEST-1]
+    findings: [BUG-8, TEST-1]
   - clause: "5.9.1"
     requirement: 'The Table 5-1 escapes `\n` `\t` `\\` `\"` `\v` `\f` `\a` `\ddd` `\xdd`'
     asserted_by: [5.9.1-string-special-chars]
-    hlc_reports: Sizes right; values undecoded in the dump and not checked by the test (BUG-6)
+    hlc_reports: Sizes right; values undecoded in the dump and not checked by the test (BUG-8)
     status: Partially supported
-    findings: [BUG-6]
+    findings: [BUG-8]
   - clause: "5.9.1"
     requirement: 'A character above `\377`: an error is allowed'
     asserted_by: [escape_out_of_range]
     hlc_reports: '`[WRN:PP1263] 20:16: Escape sequence ''\400'' is larger than \377.`'
     status: Supported
   - clause: "5.9.1"
-    requirement: 'An unlisted escaped character stands for itself; no x or z digits in `\ddd` and `\xdd`; digit-count rules'
+    requirement: 'No x or z digits in `\ddd` and `\xdd`'
+    asserted_by: [5.9.1-string-escape-xz-illegal]
+    asserted_note: 5.9.1-string-escape-xz-illegal (OctalEscapeWithXIsError, HexEscapeWithZIsError)
+    hlc_reports: 'No diagnostic for `"\1x"` (line 27) or `"\x1z"` (line 28) (BUG-10)'
+    status: Not supported
+    findings: [BUG-10]
+  - clause: "5.9.1"
+    requirement: An unlisted escaped character stands for itself; digit-count rules
     asserted_by: []
     hlc_reports: "-"
     status: Not tested
@@ -427,14 +473,17 @@ requirements:
     status: Supported
   - clause: "5.10"
     requirement: "A structure literal typed by a prefix, such as `ms_t'{0, 1}`"
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.10-structures]
+    asserted_note: 5.10-structures (FifthAssignmentIsTypedAssignmentPattern)
+    hlc_reports: "`ms_t'{ 0, 1}` is a cast to `ms_t` whose operand is a concatenation of `0` and `1`, not an assignment pattern (BUG-11)"
+    status: Not supported
+    findings: [BUG-11]
   - clause: "5.10"
     requirement: Member-name keys
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.10-structures]
+    asserted_note: 5.10-structures (FourthAssignmentKeysAreMembers)
+    hlc_reports: "`'{ a:0, b:1}`: the keys are references bound to the members `a` and `b`"
+    status: Supported
   - clause: "5.10"
     requirement: Type and default keys
     asserted_by: [5.10-structures]
@@ -457,9 +506,11 @@ requirements:
     status: Supported
   - clause: "5.11"
     requirement: "An array literal typed by a prefix, such as `triple'{0, 1, 2}`"
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.11-arrays-key-index]
+    asserted_note: 5.11-arrays-key-index (TypedArrayLiteralIsAssignmentPattern)
+    hlc_reports: "`triple'{0, 1, 2}` is a cast to `triple` whose operand is a concatenation, not an assignment pattern (BUG-11)"
+    status: Not supported
+    findings: [BUG-11]
   - clause: "5.11"
     requirement: Index and default keys
     asserted_by: [5.11-arrays-key-index]
@@ -467,9 +518,10 @@ requirements:
     status: Supported
   - clause: "5.11"
     requirement: A type key in an array literal
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.11-arrays-key-index]
+    asserted_note: 5.11-arrays-key-index (TypeKeyIsElementType)
+    hlc_reports: "`'{int:5}`: one tagged pattern whose key is the type `int` and whose value is 5"
+    status: Supported
   - clause: "5.12"
     requirement: An attribute before a declaration
     asserted_by: [5.12-attributes-variable, 5.12-attributes-module]
@@ -482,9 +534,13 @@ requirements:
     status: Supported
   - clause: "5.12"
     requirement: An attribute before other module items (such as an instance) or a port connection
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.12-attributes-instance]
+    asserted_note: 5.12-attributes-instance (PortConnectionHasAttribute, InstanceHasAttribute, CompilesWithoutErrors)
+    hlc_reports: >-
+      `conn_attr` is on the connection `.a(w)`. `keep` on the instance `u` is lost:
+      `[ERR:DV4812] Design model has 3 weakly referenced object(s).` (BUG-14)
+    status: Partially supported
+    findings: [BUG-14]
   - clause: "5.12"
     requirement: An attribute after an operator
     asserted_by: [5.12-attributes-operator, 5.12-attributes-conditional]
@@ -493,21 +549,22 @@ requirements:
         note: 3 cases expect it on the next operand, TEST-5
       - program: 5.12-attributes-conditional
         note: 2 cases expect it on the next operand, TEST-5
-    hlc_reports: Attached to the operand after the operator (BUG-8, interpretation)
+    hlc_reports: Attached to the operand after the operator (BUG-13, interpretation)
     status: Not supported
-    findings: [BUG-8, TEST-5]
+    findings: [BUG-13, TEST-5]
   - clause: "5.12"
     requirement: An attribute after a function name
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.12-attributes-operator]
+    asserted_note: 5.12-attributes-operator (FunctionCallHasModeAttribute)
+    hlc_reports: "`add (* mode = \"cla\" *) (b, c)`: `mode` is on the function call"
+    status: Supported
   - clause: "5.12"
     requirement: An attribute without a value is of type bit with value 1
     asserted_by: [5.12-attributes-case, 5.12-attributes-module, 5.12-attributes-variable, 5.12-attributes-conditional]
     asserted_note: The value 1 only
-    hlc_reports: Value 1 as a 32-bit int constant (BUG-7)
+    hlc_reports: Value 1 as a 32-bit int constant (BUG-12)
     status: Partially supported
-    findings: [BUG-7]
+    findings: [BUG-12]
   - clause: "5.12"
     requirement: "A duplicated attribute: the last value is used; a warning is allowed"
     asserted_by: [duplicate_attribute]
@@ -515,9 +572,9 @@ requirements:
     status: Supported
   - clause: "5.12"
     requirement: A nested attribute instance is illegal
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [5.12-attributes-nested-illegal]
+    hlc_reports: "`[SNT:PA1510]` at 23:9"
+    status: Supported
   - clause: "5.13"
     requirement: "A built-in method call `object.method()`"
     asserted_by: [5.13-builtin-methods-strings, 5.13-builtin-methods-arrays]
@@ -538,9 +595,9 @@ requirements:
     against:
       - program: 5.13-builtin-methods-arrays
         note: 2 cases expect a one-operand subtraction, TEST-6
-    hlc_reports: "`[3]` has no left bound, and its right bound is a subtraction with the single operand 3 (BUG-9)"
+    hlc_reports: "`[3]` has no left bound, and its right bound is a subtraction with the single operand 3 (BUG-15)"
     status: Not supported
-    findings: [BUG-9, TEST-6]
+    findings: [BUG-15, TEST-6]
 
 programs:
   5.3-white-space:
@@ -565,16 +622,24 @@ programs:
     asserts: "Reserved-keyword error for `module` used as a name (20:8)"
   5.6.3--system-functions:
     asserts: "`$display(\"hello world\")` is the initial block's statement, with one string argument holding `hello world`"
+  5.6.3--system-functions-illegal:
+    asserts: "The escaped `\\$display` (line 28) is a task call named `$display`, not a system task call"
+    against: "`DollarFollowedBySpaceIsSyntaxError` is skipped: HLC accepts `$ display` (line 24)"
+    findings: [BUG-3, OBS-5]
   5.6.4--compiler-directives-begin-keywords:
     asserts: "Under `` `begin_keywords \"1364-2001\" ``, `reg logic;` declares a variable named `logic`"
   5.6.4--compiler-directives-celldefine:
-    asserts: "Modules `cd` (inside `` `celldefine ``) and `ncd` (outside) exist with no nets or processes. No cell marking is checked"
+    asserts: "Modules `cd` (inside `` `celldefine ``) and `ncd` (outside) exist with no nets or processes; `cd` is a cell module and `ncd` is not"
+  5.6.4--compiler-directives-compilation-units:
+    asserts: "Two files compiled as separate compilation units (`-fileunit`): the first file's `` `define `` does not reach the second, which takes its `` `else `` branch; `` `default_nettype none `` applies to the first file's module only"
+  5.6.4--compiler-directives-single-compilation-unit:
+    asserts: "The same two files compiled as one compilation unit: the first file's `` `define `` reaches the second, which takes its `` `ifdef `` branch, and `` `default_nettype none `` applies to the modules of both files"
   5.6.4--compiler-directives-debug:
     asserts: "`` `__FILE__ `` becomes a string containing the file name and `` `__LINE__ `` the int 17"
     against: '`FormatStringValue` expects `"At %s @ %d\\n"`: a backslash and `n` where 5.9 gives one newline character'
-    findings: [BUG-6, TEST-1]
+    findings: [BUG-8, TEST-1]
   5.6.4--compiler-directives-debug-line:
-    asserts: "A module containing a `` `line `` directive exists with no nets or processes. The directive's effect is not checked"
+    asserts: "A module containing `` `line `` directives exists with no nets or processes; after `` `line 1 `` the next line is line 1, and after `` `line 100 \"remapped.sv\" 0 `` it is line 100 of `remapped.sv`"
   5.6.4--compiler-directives-default-nettype:
     asserts: "Both `` `default_nettype `` directives are recorded (`wire`, then `none`); the module's default net type is `none`"
     against: "`SourceFileeDirectives0IsNetTypeNone` reads the second directive, not directive 0"
@@ -596,7 +661,7 @@ programs:
   5.6.4--compiler-directives-timescale:
     asserts: "The module's time unit is -9 (1 ns) and its precision -12 (1 ps); the source file's values stay 0"
   5.6.4--compiler-directives-unconnected-drive:
-    asserts: "A module between `` `unconnected_drive pull1 `` and `` `nounconnected_drive `` exists, empty and without attributes. The module has no ports, so the pull cannot show"
+    asserts: "A module between `` `unconnected_drive pull1 `` and `` `nounconnected_drive `` exists, empty and without attributes, with the unconnected drive pull1; a module after `` `nounconnected_drive `` has highz"
   5.7.1--integers-left-padding:
     asserts: "Seven unsized hex literals such as `'h x`, `'h 3x` and `'h 0z3`: hex type, size -1, digits and source text as written"
     against: Named after left padding, but no case checks a padded value
@@ -609,7 +674,11 @@ programs:
     asserts: "Syntax error on line 20 for `8'd-6`"
     findings: [OBS-2]
   5.7.1--integers-sized:
-    asserts: "`4'b1001`, `5'D3`, `3'b01x`, `12'hx` and `16'hz`: constant type, size, source text and value"
+    asserts: "`4'b1001`, `5'D3`, `3'b01x`, `12'hx` and `16'hz`: constant type, size, source text and value; `` `W'hFF `` and `` 8`BASE FF `` with macro-substituted size and base give `8'hFF`, and so does `` 8'h`DIGITS ``"
+  5.7.1--integers-decimal-xz-illegal:
+    asserts: "Syntax error for `16'dx1` (line 25)"
+    against: "`DigitThenXIsSyntaxError` is skipped: HLC accepts `16'd1x` (line 24)"
+    findings: [BUG-5]
   5.7.1--integers-token:
     asserts: "`integer a` gives a variable with a signed integer type"
   5.7.1--integers-underscores:
@@ -624,7 +693,7 @@ programs:
     asserts: "None in line with the standard: see the next column"
     against: "`RhsIsConstant` and `RhsConstTypeIsTime` expect the illegal `4af` to be a time constant; `RhsDecompileShowsOnlyNumericPart` asserts the full text `4af`; the syntax-error case is skipped"
     messages_note: (no message, although the fixture should fail)
-    findings: [BUG-3, TEST-2, TEST-7]
+    findings: [BUG-4, TEST-2, TEST-7]
   illegal_space_in_number:
     asserts: "Illegal-white-space errors for `8' hFF`, `8 ' h FF` and `8's hFF`"
     messages_note: (the CP3032 errors are follow-on messages)
@@ -635,11 +704,13 @@ programs:
     asserts: "Syntax errors on lines 20-23 for `.12`, `9.`, `4.E3` and `.2e-7`"
     findings: [OBS-3]
   5.7.2-real-token:
-    asserts: "`real a` has a real typespec"
+    asserts: "`real a` has a real typespec; `shortreal'(1.2)` is a cast to shortreal of the real constant `1.2`"
   5.8-time-literals:
     asserts: "Seven time literals under `` `timescale 100ps/10ps `` are time constants; `2.1ms` has size 64 and a real typespec"
-    against: "`IntegerTimeLiterals_AreRealtime` (64 bits, real typespec) is skipped for BUG-4; `RealTimeLiteral_ConstTypeIsReal` is named for a real constant but asserts a time constant; the seven `ScaledPerSpec` cases skip unconditionally and expect IEEE 1800-2017 values"
-    findings: [BUG-4, BUG-5, TEST-3, TEST-4, TEST-7]
+    against: "`IntegerTimeLiterals_AreRealtime` (64 bits, real typespec) is skipped for BUG-6; `RealTimeLiteral_ConstTypeIsReal` is named for a real constant but asserts a time constant; the seven `ScaledPerSpec` cases skip unconditionally and expect IEEE 1800-2017 values"
+    findings: [BUG-6, BUG-7, TEST-3, TEST-4, TEST-7]
+  5.8-time-literals-illegal:
+    asserts: "Syntax error for `2 ns` (line 23)"
   5.9-string-assignment:
     asserts: "`\"a\"`, `\"b\"` and `\"c\"` assigned to `byte`, `bit [7:0]` and `logic [7:0]`: string constants of size 8 with those values"
   5.9-string-basics:
@@ -647,15 +718,25 @@ programs:
   5.9-string-broken-line:
     asserts: "A string continued with backslash-newline: size 200, backslash and newline removed from the value"
     findings: [TEST-7]
+  5.9-string-triple-quoted:
+    asserts: "Nothing yet: every case is skipped"
+    against: "`CompilesWithoutErrors`, `ValueKeepsInnerQuotes` and `ValueKeepsNewline` are skipped: HLC reports a syntax error for the triple-quoted strings on lines 25-27"
+    findings: [BUG-9]
   5.9-string-word-assignment:
     asserts: "`\"hi0\"` into `bit [8 * 3 - 1 : 0]` and `\"hi2\"` into `byte b[3 : 0]`: range expressions, sizes 24, values"
   5.9.1-string-special-chars:
     asserts: "Nine `$display` strings with Table 5-1 escapes: each escape counts as one character in the size. No case checks the values"
-    findings: [BUG-6, TEST-7]
+    findings: [BUG-8, TEST-7]
+  5.9.1-string-escape-xz-illegal:
+    asserts: "Nothing yet: every case is skipped"
+    against: "`OctalEscapeWithXIsError` and `HexEscapeWithZIsError` are skipped: HLC reports nothing for lines 27 and 28"
+    findings: [BUG-10]
   escape_out_of_range:
     asserts: 'Out-of-range warning for `\400` at 20:16; the LRM allows, but does not require, an error'
   5.10-structures:
-    asserts: "`'{ 0, 1}`, `'{ default:1, int:1}` and `'{ int:0, int:1}` assigned to a struct: pattern shapes and key kinds"
+    asserts: "`'{ 0, 1}`, `'{ default:1, int:1}`, `'{ int:0, int:1}` and `'{ a:0, b:1}` assigned to a struct: pattern shapes and key kinds; member-name keys bind to the members"
+    against: "`FifthAssignmentIsTypedAssignmentPattern` is skipped: `ms_t'{ 0, 1}` is built as a cast of a concatenation"
+    findings: [BUG-11]
   5.10-structure-arrays:
     asserts: "`ms_t ms[1:0] = '{'{0, 0}, '{1, 1}}`: nested pattern shape for an array of structs"
   5.10-structure-arrays-illegal:
@@ -665,32 +746,40 @@ programs:
   5.11-arrays:
     asserts: "`int n[1:2][1:3] = '{'{0,1,2},'{3{4}}}`: ranges, element types and pattern shape"
   5.11-arrays-key-index:
-    asserts: "`triple b = '{1:1, default:0}` with `typedef int triple [1:3]`: index and default keys and their values"
+    asserts: "`triple b = '{1:1, default:0}` with `typedef int triple [1:3]`: index and default keys and their values; `'{int:5}` has a type key"
+    against: "`TypedArrayLiteralIsAssignmentPattern` is skipped: `triple'{0, 1, 2}` is built as a cast of a concatenation"
+    findings: [BUG-11]
   5.11-arrays-replication:
     asserts: "`int n[1:2][1:6] = '{2{'{3{4, 5}}}}`: ranges, replication counts and values at both levels"
   5.12-attributes-case:
     asserts: "Three case statements: `full_case` without a value reads 1 on cases 1 and 3; case 2 has `full_case = 1` and `parallel_case = 1`; case items and conditions. No case checks the type of a value-less attribute"
-    findings: [BUG-7, TEST-7]
+    findings: [BUG-12, TEST-7]
   5.12-attributes-conditional:
     asserts: "`b ? (* no_glitch *) c : d`: the operation's shape; `no_glitch` reads 1"
     against: "`TrueBranchHasNoGlitchAttribute` and `NoGlitchIsFlagAttribute` read the attribute from the operand `c`, not from the operation"
-    findings: [BUG-7, BUG-8, TEST-5]
+    findings: [BUG-12, BUG-13, TEST-5]
   5.12-attributes-module:
     asserts: "`optimize_power` on three modules: without a value (reads 1), `= 0` and `= 1`. The type is not checked"
-    findings: [BUG-7]
+    findings: [BUG-12]
   5.12-attributes-operator:
-    asserts: "`b + (* mode = \"cla\" *) c`: the add operation's shape"
+    asserts: "`b + (* mode = \"cla\" *) c`: the add operation's shape; `add (* mode = \"cla\" *) (b, c)` has the attribute on the function call"
     against: "`RightOperandHasModeAttribute`, `ModeAttributeIsStringValued` and `ModeAttributeValueIsCla` read the attribute from the operand `c`, not from the operation"
-    findings: [BUG-8, TEST-5]
+    findings: [BUG-13, TEST-5]
   5.12-attributes-variable:
     asserts: "`fsm_state` on three variables: without a value (reads 1), `= 1` and `= 0`; module `top` has no attributes. The type is not checked"
-    findings: [BUG-7, TEST-7]
+    findings: [BUG-12, TEST-7]
+  5.12-attributes-instance:
+    asserts: "`conn_attr` is on the named port connection `.a(w)`"
+    against: "`InstanceHasAttribute` and `CompilesWithoutErrors` are skipped: `keep` on the instance `u` is lost, and HLC reports objects left without a parent"
+    findings: [BUG-14]
+  5.12-attributes-nested-illegal:
+    asserts: "Syntax error for the nested attribute instance on line 23"
   duplicate_attribute:
     asserts: "Duplicate-attribute warning for `keep` at 20:16. Which value takes effect is not checked"
   5.13-builtin-methods-arrays:
     asserts: "`array.size()` on `reg [7:0] array [3]`: call shape and receiver, no callee"
     against: "`ArrayDimensionRightRangeIsSubtractOp` and `ArrayDimensionOperandIsConstantThree` expect `[3]` as a one-operand subtraction, against 7.4.2; `SizeCallOnFixedArrayIsReported` is skipped"
-    findings: [BUG-9, TEST-6, OBS-4]
+    findings: [BUG-15, TEST-6, OBS-4]
   5.13-builtin-methods-strings:
     asserts: "`string a = \"test\"; a.len()`: call shape, receiver, and binding to the string type's built-in `len`; `a.len` without parentheses (line 20) is the same call"
 
@@ -698,10 +787,16 @@ skipped:
   - case: 5.3-white-space::WhiteSpace.CompilesWithoutErrors
     kind: hlc-bug
     explanation: HLC reports a syntax error for the formfeed on line 23 (BUG-1) and for the escaped identifiers ended by a tab or a newline on lines 24 and 25 (BUG-2).
+  - case: 5.6.3--system-functions-illegal::SystemFunctionsIllegal.DollarFollowedBySpaceIsSyntaxError
+    kind: hlc-bug
+    explanation: HLC accepts `$ display` on line 24 as a call of the system task `$display` (BUG-3).
+  - case: 5.7.1--integers-decimal-xz-illegal::IntegersDecimalXzIllegal.DigitThenXIsSyntaxError
+    kind: hlc-bug
+    explanation: HLC accepts `16'd1x` on line 24 with no diagnostic (BUG-5).
   - case: 5.7.1--integers-unsized-illegal::IntegersUnsizedIllegal.Compiler_ShouldReportSyntaxErrorForIllegalToken
     kind: hlc-bug
     explanation: >-
-      The missing syntax error is BUG-3. The rest of the reason is out of date: the log has no warning,
+      The missing syntax error is BUG-4. The rest of the reason is out of date: the log has no warning,
       and the model holds a time constant, not a string (TEST-2).
   - &scaled
     case: 5.8-time-literals::TimeLiterals.Assignment0_1fs_ScaledPerSpec
@@ -709,7 +804,7 @@ skipped:
     explanation: >-
       The skip is unconditional: it does not test `getElaborated()`, so it would skip on an elaborated
       model too. Unscaled values are the definition model's intended form; scaling in the elaborated
-      model is UNVERIFIED (BUG-5, TEST-4).
+      model is UNVERIFIED (BUG-7, TEST-4).
   - {<<: *scaled, case: 5.8-time-literals::TimeLiterals.Assignment1_1ps_ScaledPerSpec}
   - {<<: *scaled, case: 5.8-time-literals::TimeLiterals.Assignment2_1ns_ScaledPerSpec}
   - {<<: *scaled, case: 5.8-time-literals::TimeLiterals.Assignment3_1us_ScaledPerSpec}
@@ -718,7 +813,34 @@ skipped:
   - {<<: *scaled, case: 5.8-time-literals::TimeLiterals.Assignment6_2p1ms_ScaledPerSpec}
   - case: 5.8-time-literals::TimeLiterals.IntegerTimeLiterals_AreRealtime
     kind: hlc-bug
-    explanation: The six integer time literals are 32-bit with an int typespec instead of 64-bit realtime (BUG-4).
+    explanation: The six integer time literals are 32-bit with an int typespec instead of 64-bit realtime (BUG-6).
+  - case: 5.9-string-triple-quoted::StringTripleQuoted.CompilesWithoutErrors
+    kind: hlc-bug
+    explanation: HLC reports a syntax error for the triple-quoted string on line 25 (BUG-9).
+  - case: 5.9-string-triple-quoted::StringTripleQuoted.ValueKeepsInnerQuotes
+    kind: hlc-bug
+    explanation: HLC reports a syntax error for the triple-quoted string on line 25 and builds no string constant for it (BUG-9).
+  - case: 5.9-string-triple-quoted::StringTripleQuoted.ValueKeepsNewline
+    kind: hlc-bug
+    explanation: HLC reports a syntax error for the triple-quoted string on lines 26-27, which holds a newline, and builds no string constant for it (BUG-9).
+  - case: 5.9.1-string-escape-xz-illegal::StringEscapeXzIllegal.OctalEscapeWithXIsError
+    kind: hlc-bug
+    explanation: 'HLC accepts the escape `\1x` on line 27 with no diagnostic (BUG-10).'
+  - case: 5.9.1-string-escape-xz-illegal::StringEscapeXzIllegal.HexEscapeWithZIsError
+    kind: hlc-bug
+    explanation: 'HLC accepts the escape `\x1z` on line 28 with no diagnostic (BUG-10).'
+  - case: 5.10-structures::Structure.FifthAssignmentIsTypedAssignmentPattern
+    kind: hlc-bug
+    explanation: "`ms_t'{ 0, 1}` is a cast to `ms_t` whose operand is a concatenation, not an assignment pattern operation with the typespec `ms_t` (BUG-11)."
+  - case: 5.11-arrays-key-index::ArraysKeyIndex.TypedArrayLiteralIsAssignmentPattern
+    kind: hlc-bug
+    explanation: "`triple'{0, 1, 2}` is a cast to `triple` whose operand is a concatenation, not an assignment pattern operation with the typespec `triple` (BUG-11)."
+  - case: 5.12-attributes-instance::AttributesInstance.CompilesWithoutErrors
+    kind: hlc-bug
+    explanation: The attribute `keep` on the instance `u` is not attached to anything, and HLC reports objects left without a parent (BUG-14).
+  - case: 5.12-attributes-instance::AttributesInstance.InstanceHasAttribute
+    kind: hlc-bug
+    explanation: The HLDB instance has no attribute relation, so `keep` cannot be checked (BUG-14).
   - case: 5.13-builtin-methods-arrays::BuiltinMethodsArrays.SizeCallOnFixedArrayIsReported
     kind: other
     explanation: >-
@@ -758,6 +880,22 @@ findings:
       - **Root cause:** only a space ends an escaped identifier; a tab or a newline does not.
       - **Coverage:** `CompilesWithoutErrors` covers it once un-skipped.
   - id: BUG-3
+    title: A system task name with white space after the `$` is accepted
+    clause: "5.6.3"
+    repro: '`5.6.3--system-functions-illegal.sv` line 24: `initial $ display("x");`'
+    expected: >-
+      5.6.3, Syntax 5-2, footnote 55: "The $ character in a system_tf_identifier shall not be followed by
+      white_space."
+    actual: No diagnostic; the statement is a call of the system task `$display`
+    component: Parser
+    covered_by: "`DollarFollowedBySpaceIsSyntaxError` (skipped)"
+    evidence: |
+      - **Test:** `5.6.3--system-functions-illegal`: `DollarFollowedBySpaceIsSyntaxError` is skipped for this bug.
+      - **Evidence:** compiling the fixture reports nothing for line 24; the model holds a system task call named `$display` there. The escaped `\$display` on line 28 is correctly an ordinary task call (`EscapedNameIsNotSystemTask` passes).
+      - **LRM:** 5.6.3, footnote 55 of Syntax 5-2: "The $ character in a system_tf_identifier shall not be followed by white_space. A system_tf_identifier shall not be escaped."
+      - **Root cause:** a lone `$` followed by an identifier is read as one system name.
+      - **Coverage:** `DollarFollowedBySpaceIsSyntaxError` covers it once un-skipped.
+  - id: BUG-4
     title: The illegal literal `4af` is accepted as a time literal, with no error
     clause: "5.7.1"
     repro: "`5.7.1--integers-unsized-illegal.sv` line 20: `a = 4af;`"
@@ -789,7 +927,23 @@ findings:
           vpiFullName: top
           vpiActual: IntTypespec
       ```
-  - id: BUG-4
+  - id: BUG-5
+    title: A decimal number with a digit before an x digit is accepted
+    clause: "5.7.1"
+    repro: "`5.7.1--integers-decimal-xz-illegal.sv` line 24: `logic [15:0] a = 16'd1x;`"
+    expected: >-
+      5.7.1, Syntax 5-3: decimal_number ::= ... | [ size ] decimal_base x_digit { _ } | [ size ]
+      decimal_base z_digit { _ }. An x or z digit is the only digit of a decimal number
+    actual: "No diagnostic for `16'd1x`. `16'dx1` on line 25 gets `[SNT:PA1510]` at 25:24"
+    component: Parser
+    covered_by: "`DigitThenXIsSyntaxError` (skipped)"
+    evidence: |
+      - **Test:** `5.7.1--integers-decimal-xz-illegal`: `DigitThenXIsSyntaxError` is skipped for this bug; `XThenDigitIsSyntaxError` passes.
+      - **Evidence:** compiling the fixture reports a syntax error for `16'dx1` (line 25) only; `16'd1x` (line 24) is accepted.
+      - **LRM:** 5.7.1, Syntax 5-3: `decimal_number ::= unsigned_number | [ size ] decimal_base unsigned_number | [ size ] decimal_base x_digit { _ } | [ size ] decimal_base z_digit { _ }`.
+      - **Root cause:** a decimal number is read with x and z digits allowed after decimal digits.
+      - **Coverage:** `DigitThenXIsSyntaxError` covers it once un-skipped.
+  - id: BUG-6
     title: Integer-form time literals such as `1ns` are 32-bit int instead of realtime
     clause: "5.8"
     repro: "`5.8-time-literals.sv` lines 22-27: `a = 1fs;` to `a = 1s;` under `` `timescale 100ps/10ps ``. Control: `a = 2.1ms;` (line 30)"
@@ -815,7 +969,7 @@ findings:
       | `1ms` (26) | time (8) | 32 | 1 | IntTypespec | 346-355 | 10000000 |
       | `1s` (27) | time (8) | 32 | 1 | IntTypespec | 365-374 | 10000000000 |
       | `2.1ms` (30) | time (8) | 64 | 2.1 | RealTypespec | 384-393 | 21000000 |
-  - id: BUG-5
+  - id: BUG-7
     title: Time literals may not be scaled in the elaborated model
     clause: "5.8"
     unverified: true
@@ -828,11 +982,11 @@ findings:
     covered_by: The seven `ScaledPerSpec` cases, skipped unconditionally (TEST-4)
     evidence: |
       - **Test:** `5.8-time-literals`, the seven `ScaledPerSpec` tests, all skipped unconditionally.
-      - **Evidence:** the definition model holds the written number. In the table under BUG-4 every integer literal holds 1 and `2.1ms` holds 2.1, while the source text keeps the unit, for example `vpiDecompile: "1ns"` (dump line 312). Scaling belongs only to the elaborated model, and no run produced one: with `-d inst`, `-parse` or `-top top` the dump is identical to the run without them, and HLC ignores `-elab` and `-elabuhdm` with `[WRN:CM1001] Command-line argument "-elab" is not recognized and is ignored.`
-      - **LRM:** 5.8: "The time literal is interpreted as a realtime value scaled to the current time unit." With the 100 ps unit the values are those in the last column of the table under BUG-4. Interpretation: 1800-2023 drops the 1800-2017 words "and rounded to the current time precision", so no rounding applies.
+      - **Evidence:** the definition model holds the written number. In the table under BUG-6 every integer literal holds 1 and `2.1ms` holds 2.1, while the source text keeps the unit, for example `vpiDecompile: "1ns"` (dump line 312). Scaling belongs only to the elaborated model, and no run produced one: with `-d inst`, `-parse` or `-top top` the dump is identical to the run without them, and HLC ignores `-elab` and `-elabuhdm` with `[WRN:CM1001] Command-line argument "-elab" is not recognized and is ignored.`
+      - **LRM:** 5.8: "The time literal is interpreted as a realtime value scaled to the current time unit." With the 100 ps unit the values are those in the last column of the table under BUG-6. Interpretation: 1800-2023 drops the 1800-2017 words "and rounded to the current time precision", so no rounding applies.
       - **Root cause:** UNVERIFIED. Unscaled values are the definition model's intended form (section 6). Whether the elaborated model scales them needs the HLC option that produces it (section 7).
       - **Coverage:** the seven `ScaledPerSpec` tests cover it once the 5.8 command file adds the elaborating HLC option and the tests gate on `getElaborated()` instead of always skipping, with expected values updated to 1800-2023 (TEST-4).
-  - id: BUG-6
+  - id: BUG-8
     title: Escape sequences stay undecoded in string constant values
     clause: "5.9"
     repro: '`5.9.1-string-special-chars.sv` lines 18-26, such as `$display("newline \n");` (line 18)'
@@ -862,7 +1016,65 @@ findings:
       | 24 | `"bell \a"` | 48 | `bell \a` (327) | ends in a bell character |
       | 25 | `"octal \123"` | 56 | `octal \123` (343) | octal S |
       | 26 | `"hex \x12"` | 40 | `hex \x12` (359) | ends in the character 0x12 |
-  - id: BUG-7
+  - id: BUG-9
+    title: A triple-quoted string is a syntax error
+    clause: "5.9"
+    repro: '`5.9-string-triple-quoted.sv` line 25: `$display("""hello "x" world""");`'
+    expected: >-
+      5.9: "A string literal is a sequence of characters enclosed by a single pair of double quotes (""),
+      called a quoted string, or a triple pair of double quotes ("""..."""), called a triple-quoted string."
+    actual: >-
+      `[SNT:PA1510]` at 25:15, no viable alternative at input `$display("""hello "`, then two follow-on
+      syntax errors; no string constant is built
+    component: Parser
+    covered_by: "`CompilesWithoutErrors` and `ValueKeepsInnerQuotes` (skipped)"
+    evidence: |
+      - **Test:** `5.9-string-triple-quoted`: both tests are skipped for this bug.
+      - **Evidence:** compiling the fixture reports a syntax error at 25:15 and two more at 25:15 and 26:2.
+      - **LRM:** 5.9 defines the triple-quoted string, new in IEEE 1800-2023; an unescaped `"` may appear inside it.
+      - **Root cause:** only the single-quote form of a string literal is recognized.
+      - **Coverage:** `CompilesWithoutErrors` and `ValueKeepsInnerQuotes` cover it once un-skipped.
+  - id: BUG-10
+    title: An x or z digit in an octal or hex escape sequence is accepted
+    clause: "5.9.1"
+    repro: '`5.9.1-string-escape-xz-illegal.sv` lines 27-28: `$display("\1x");` and `$display("\x1z");`'
+    expected: >-
+      5.9.1, Table 5-1: for `\ddd`, "It shall be illegal for an octal_digit in an escape sequence to be an
+      x_digit or a z_digit"; for `\xdd`, "It shall be illegal for a hex_digit in an escape sequence to be an
+      x_digit or a z_digit"
+    actual: No diagnostic for either string
+    component: Preprocessor and Parser
+    covered_by: "`OctalEscapeWithXIsError` and `HexEscapeWithZIsError` (skipped)"
+    evidence: |
+      - **Test:** `5.9.1-string-escape-xz-illegal`: both tests are skipped for this bug.
+      - **Evidence:** compiling the fixture reports nothing. An unknown escape such as `\q` does get a warning (`[WRN:PP1262] Unknown escape sequence`), so escapes are inspected, but not for x or z digits.
+      - **LRM:** 5.9.1, Table 5-1, the rows for `\ddd` and `\xdd` (quoted above).
+      - **Root cause:** likely, the escape ends at the first character that is not a digit of its base, so `\1x` reads as `\1` followed by `x` (the size, 16 bits, counts two characters); an x or z right after the escape's digits is not reported.
+      - **Coverage:** the two tests cover it once un-skipped.
+  - id: BUG-11
+    title: A literal typed by a prefix, such as `ms_t'{0, 1}`, is built as a cast of a concatenation
+    clause: "5.10"
+    repro: >-
+      `5.10-structures.sv`: `ms = ms_t'{ 0, 1};`. Also `5.11-arrays-key-index.sv`:
+      `triple c = triple'{0, 1, 2};`
+    expected: >-
+      5.10: "A structure literal shall have a type, which may be either explicitly indicated with a prefix
+      or implicitly indicated by an assignment-like context (see 10.8)." 37.59, detail 5: the typespec
+      relation "shall always be available ... for vpiAssignmentPatternOp and vpiMultiAssignmentPatternOp
+      expressions when the curly braces of the assignment pattern are prefixed by a data type name to form
+      an assignment pattern expression"
+    actual: >-
+      An operation of type cast (81) whose operands are the type `ms_t` and a concatenation (33) of `0`
+      and `1`; there is no assignment pattern operation (87)
+    component: Definition model
+    covered_by: "`FifthAssignmentIsTypedAssignmentPattern` (5.10) and `TypedArrayLiteralIsAssignmentPattern` (5.11), skipped"
+    evidence: |
+      - **Test:** `5.10-structures`, `FifthAssignmentIsTypedAssignmentPattern`, and `5.11-arrays-key-index`, `TypedArrayLiteralIsAssignmentPattern`, are skipped for this bug. Without a prefix, `'{0, 1}` is an assignment pattern, as the other tests of both programs check.
+      - **Evidence:** the model dump holds `ms_t'{0, 1}` as a cast whose expression operand is a concatenation, the model of `ms_t'({0, 1})`, which is a different expression: a cast of a packed concatenation, not a structure literal.
+      - **LRM:** 5.10 and 5.11 (quoted above); 10.9 describes the assignment pattern expression `type'{...}`; 37.59 detail 5.
+      - **Root cause:** the `'` after a type name is read as a cast, and the braces after it as a concatenation.
+      - **Coverage:** the two skipped tests cover it once un-skipped: an assignment pattern operation whose typespec is the prefix type.
+  - id: BUG-12
     title: An attribute without a value is a 32-bit int instead of a bit
     clause: "5.12"
     repro: "`5.12-attributes-case.sv` line 23: `(* full_case, parallel_case *)`"
@@ -894,7 +1106,7 @@ findings:
             vpiFullName: top.full_case
             vpiActual: IntTypespec
       ```
-  - id: BUG-8
+  - id: BUG-13
     title: An attribute written after an operator is attached to the next operand, not the operation
     clause: "5.12"
     repro: >-
@@ -929,7 +1141,26 @@ findings:
               Attribute name:mode start:22:16 end:22:28:
                 vpiParent: RefObj name:c
       ```
-  - id: BUG-9
+  - id: BUG-14
+    title: An attribute on a module instantiation is lost
+    clause: "5.12"
+    repro: "`5.12-attributes-instance.sv` line 28: `(* keep *) sub u ( (* conn_attr *) .a(w) );`"
+    expected: >-
+      5.12: "An attribute_instance can appear in the SystemVerilog description as a prefix attached to a
+      declaration, a module item, a statement, or a port connection."
+    actual: >-
+      `keep` is attached to nothing: the HLDB instance (`RefInstance`) has no attribute relation, and the
+      run reports `[ERR:DV4812] Design model has 3 weakly referenced object(s).` The port-connection
+      attribute `conn_attr` is kept on the connection
+    component: Definition model
+    covered_by: "`InstanceHasAttribute` and `CompilesWithoutErrors` (skipped)"
+    evidence: |
+      - **Test:** `5.12-attributes-instance`: `InstanceHasAttribute` and `CompilesWithoutErrors` are skipped for this bug; `PortConnectionHasAttribute` passes.
+      - **Evidence:** compiling the fixture reports `[ERR:DV4812] Design model has 3 weakly referenced object(s).`; the model dump shows `conn_attr` under the connection `.a(w)` of instance `u`, and `keep` nowhere.
+      - **LRM:** 5.12 (quoted above). A module instantiation is a module item (Annex A.1.4).
+      - **Root cause:** the model has no place for an attribute on an instance, so the attribute built from the source is left without a parent.
+      - **Coverage:** `InstanceHasAttribute` needs the model relation before it can assert; `CompilesWithoutErrors` covers the error.
+  - id: BUG-15
     title: An unpacked dimension `[3]` has no left bound and a one-operand subtraction as its right bound
     clause: "7.4.2"
     repro: "`5.13-builtin-methods-arrays.sv` line 7: `reg [7:0] array [3];`"
@@ -966,13 +1197,13 @@ findings:
   - id: TEST-1
     program: 5.6.4--compiler-directives-debug
     case: FormatStringValue
-    defect: 'Asserts `"At %s @ %d\\n"`, a literal backslash and `n`, which locks in BUG-6'
+    defect: 'Asserts `"At %s @ %d\\n"`, a literal backslash and `n`, which locks in BUG-8'
     fix: Expect the decoded newline
   - id: TEST-2
     program: 5.7.1--integers-unsized-illegal
     case: RhsIsConstant, RhsConstTypeIsTime, RhsDecompileShowsOnlyNumericPart, Compiler_ShouldReportSyntaxErrorForIllegalToken
     defect: >-
-      Two passing tests lock in BUG-3. The skip reason says "string constant with only a warning" and
+      Two passing tests lock in BUG-4. The skip reason says "string constant with only a warning" and
       the header says "unsigned-int constant", but the log has no warning and the dump shows a time
       constant. `RhsDecompileShowsOnlyNumericPart` asserts the full text `4af`
     fix: Un-skip the syntax-error test and remove the recovery assertions
@@ -997,12 +1228,12 @@ findings:
   - id: TEST-5
     program: [5.12-attributes-operator, 5.12-attributes-conditional]
     case: RightOperandHasModeAttribute, ModeAttributeIsStringValued, ModeAttributeValueIsCla; TrueBranchHasNoGlitchAttribute, NoGlitchIsFlagAttribute
-    defect: They read the attribute from the operand, which locks in BUG-8
+    defect: They read the attribute from the operand, which locks in BUG-13
     fix: Read it from the operation
   - id: TEST-6
     program: 5.13-builtin-methods-arrays
     case: ArrayDimensionRightRangeIsSubtractOp, ArrayDimensionOperandIsConstantThree
-    defect: They lock in BUG-9
+    defect: They lock in BUG-15
     fix: Expect left bound 0 and right bound 2
   - id: TEST-7
     program:
@@ -1060,6 +1291,12 @@ findings:
       (7.5.2), associative arrays (7.9.1) and queues (7.10.2.1), so the call on `array [3]` is an
       error. The fixture's own description, "Check if built-in methods can be called", assumes the
       call is legal
+  - id: OBS-5
+    program: 5.6.3--system-functions-illegal
+    observation: >-
+      The escaped `\$display` names a task that is not declared. HLC reports only
+      `[WRN:DV4830] 28:11: Cannot resolve "$display".`, a warning in the category for problems inside
+      HLC. Interpretation: a call of a task that is not declared is an error in the source
 
 not_checked:
   - behavior: Unsized based literals have `vpiSize` -1
@@ -1076,16 +1313,22 @@ not_checked:
     why: No chapter 5 test reads a reduced value; padding, truncation and extension are listed as Not tested in section 1
   - behavior: Time literals hold the written number in the definition model
     where: "`5.8-time-literals`: `1ns` holds 1 under a 100 ps unit, and the source text keeps the unit"
-    why: Scaling belongs only to the elaborated model; the result there is UNVERIFIED (BUG-5)
+    why: Scaling belongs only to the elaborated model; the result there is UNVERIFIED (BUG-7)
   - behavior: Pattern keys and replications have a fixed model form
     where: "A `default:` key is a reference named `default`, a type key is a type reference, and `'{3{1}}` is a replication operation with a count and a value"
     why: The LRM does not prescribe the model's form (HLDB convention)
+  - behavior: A cast keeps its casting type as operand 0
+    where: "`5.7.2-real-token`: `shortreal'(1.2)` is an operation with the operands `shortreal` and `1.2`"
+    why: >-
+      37.59 detail 3 makes a cast a unary operation whose typespec is the type cast to, and detail 5 says
+      that typespec "shall always be available for vpiCastOp operations"; the model keeps the casting type
+      as operand 0 instead, and the cast's own typespec is empty (HLDB convention)
   - behavior: Simulation results
     where: "`$display` output; the `:assert:` lines in the macro_1 fixture"
     why: Simulation-dependent checks are out of scope
   - behavior: Elaborated model
     where: "Every check reads the definition model. No run produced an elaborated model: `-d inst`, `-parse` and `-top top` leave the dump unchanged, and `-elab` and `-elabuhdm` are ignored (CM1001)"
-    why: Elaboration-only results, such as scaled time values, are UNVERIFIED (BUG-5)
+    why: Elaboration-only results, such as scaled time values, are UNVERIFIED (BUG-7)
 
 decisions:
   - topic: Command-line defines
@@ -1096,13 +1339,14 @@ inputs_needed:
   - >-
     The name of the elaborating HLC option. No option tried in HLC 1.84 produced an elaborated model:
     `-d inst`, `-parse` and `-top top` leave the 5.8 dump unchanged; `-elab` and `-elabuhdm` are ignored
-    with `[WRN:CM1001]`. With the option's name, BUG-5 can be checked and TEST-4 fixed.
+    with `[WRN:CM1001]`. With the option's name, BUG-7 can be checked and TEST-4 fixed.
 
 interpretations:
-  - {reading: Every time literal is a 64-bit realtime value, used_in: BUG-4}
-  - {reading: 1800-2023 applies no rounding to time literals, used_in: BUG-5}
-  - {reading: "A string constant's value holds the decoded characters", used_in: BUG-6}
-  - {reading: An attribute after an operator belongs to the operation, used_in: BUG-8}
-  - {reading: "The model must show both bounds of `[0:size-1]`", used_in: BUG-9}
+  - {reading: Every time literal is a 64-bit realtime value, used_in: BUG-6}
+  - {reading: 1800-2023 applies no rounding to time literals, used_in: BUG-7}
+  - {reading: "A string constant's value holds the decoded characters", used_in: BUG-8}
+  - {reading: An attribute after an operator belongs to the operation, used_in: BUG-13}
+  - {reading: "The model must show both bounds of `[0:size-1]`", used_in: BUG-15}
   - {reading: "`size()` on a fixed-size array is an error, although the 5.13 fixture assumes it is legal", used_in: OBS-4}
   - {reading: Keeping both copies of a duplicated attribute meets 5.12, used_in: Section 6}
+  - {reading: A call of a task that is not declared is an error in the source, used_in: OBS-5}

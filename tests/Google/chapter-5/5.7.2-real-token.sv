@@ -14,4 +14,5 @@
 */
 module top();
   real a;
+  shortreal s = shortreal'(1.2);
 endmodule

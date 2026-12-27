@@ -21,3 +21,6 @@ module ts();
 endmodule
 
 `nounconnected_drive
+
+module after_ts();
+endmodule

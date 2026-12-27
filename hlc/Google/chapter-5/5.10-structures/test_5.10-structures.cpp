@@ -14,11 +14,22 @@
  limitations under the License.
 */
 
-// Validates three forms of struct assignment pattern in HLDB:
+// Validates five forms of struct assignment pattern in HLDB:
 //   ms = '{0, 1}                  -> positional: 2 Constants
 //   ms = '{default:1, int:1}      -> keyed: TaggedPattern(RefObj "default"), TaggedPattern(RefTypespec int)
 //   ms = '{int:0, int:1}          -> keyed: 2 TaggedPatterns with RefTypespec int tags
+//   ms = '{a:0, b:1}              -> keyed: 2 TaggedPatterns whose tags bind to members a and b
+//   ms = ms_t'{0, 1}              -> typed: an assignment pattern with typespec ms_t
 // Grammar: assignment_pattern -> positional | structure_pattern_key:expression
+//
+// IEEE 1800-2023 Sec 5.10: "A structure literal shall have a type, which may
+// be either explicitly indicated with a prefix or implicitly indicated by an
+// assignment-like context (see 10.8)." and "Structure literals can also use
+// member name and value or use data type and default value (see 10.9.2)".
+// Sec 37.59 detail 5: the typespec relation "shall always be available ... for
+// vpiAssignmentPatternOp and vpiMultiAssignmentPatternOp expressions when the
+// curly braces of the assignment pattern are prefixed by a data type name to
+// form an assignment pattern expression."
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -39,6 +50,7 @@
 #include <hldb/typedef_typespec.h>
 #include <hldb/typespec_member.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 namespace hlc {
 
@@ -133,9 +145,9 @@ TEST_F(Structure, VariableMsIsNotDuplicatedAsNet) {
 }
 
 // ----
-// Initial block -- three assignments
+// Initial block -- five assignments
 // ----
-TEST_F(Structure, InitialBlockHasThreeAssignments) {
+TEST_F(Structure, InitialBlockHasFiveAssignments) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
 
@@ -146,7 +158,7 @@ TEST_F(Structure, InitialBlockHasThreeAssignments) {
   size_t count = 0;
   for (const hldb::Any *const s : *blk->getStmts())
     if (any_cast<hldb::Assignment>(s)) ++count;
-  EXPECT_EQ(count, 3u) << "expected 3 assignments in initial block";
+  EXPECT_EQ(count, 5u) << "expected 5 assignments in initial block";
 }
 
 // ----
@@ -283,6 +295,65 @@ TEST_F(Structure, ThirdAssignmentBothTagsAreTypeRefs) {
     EXPECT_NE(tp->getTag<hldb::RefTypespec>(), nullptr)
         << "operand [" << i << "] tag should be a RefTypespec (for 'int:')";
   }
+}
+
+// ----
+// Assignment 4: ms = '{a:0, b:1} -- keyed by member name
+// Sec 5.10: a structure literal can use member name and value.
+// ----
+TEST_F(Structure, FourthAssignmentKeysAreMembers) {
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+
+  const hldb::Begin *const blk = getInitialBegin(top);
+  const hldb::Assignment *const a = getNthAssignment(blk, 3);
+  ASSERT_NE(a, nullptr) << "fourth assignment not found";
+
+  const hldb::Operation *const rhs = a->getRhs<hldb::Operation>();
+  ASSERT_NE(rhs, nullptr);
+  EXPECT_EQ(rhs->getOpType(), vpiAssignmentPatternOp);
+  ASSERT_NE(rhs->getOperands(), nullptr);
+  ASSERT_EQ(rhs->getOperands()->size(), 2u);
+
+  const char *const members[] = {"a", "b"};
+  for (size_t i = 0; i < 2u; ++i) {
+    const hldb::TaggedPattern *const tp = any_cast<hldb::TaggedPattern>((*rhs->getOperands())[i]);
+    ASSERT_NE(tp, nullptr) << "operand [" << i << "] is not a TaggedPattern";
+    const hldb::RefObj *const tag = tp->getTag<hldb::RefObj>();
+    ASSERT_NE(tag, nullptr) << "operand [" << i << "] tag is not a member reference";
+    EXPECT_EQ(tag->getName(), std::string_view(members[i]));
+    ASSERT_NE(tag->getActual(), nullptr) << "tag '" << members[i] << "' is unbound";
+    EXPECT_EQ(tag->getActual()->getAnyType(), hldb::AnyType::TypespecMember)
+        << "tag '" << members[i] << "' names a member of ms_t";
+  }
+}
+
+// ----
+// Assignment 5: ms = ms_t'{0, 1} -- an assignment pattern expression
+// Sec 5.10: the type may be indicated with a prefix; Sec 37.59 detail 5: it is
+// a vpiAssignmentPatternOp operation whose typespec is ms_t.
+// ----
+TEST_F(Structure, FifthAssignmentIsTypedAssignmentPattern) {
+  GTEST_SKIP() << "Sec 5.10/37.59: HLC builds ms_t'{0, 1} as a cast whose operand is a concatenation, "
+                  "instead of an assignment pattern operation with typespec ms_t";
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+
+  const hldb::Begin *const blk = getInitialBegin(top);
+  const hldb::Assignment *const a = getNthAssignment(blk, 4);
+  ASSERT_NE(a, nullptr) << "fifth assignment not found";
+
+  const hldb::Operation *const rhs = a->getRhs<hldb::Operation>();
+  ASSERT_NE(rhs, nullptr);
+  EXPECT_EQ(rhs->getOpType(), vpiAssignmentPatternOp);
+  ASSERT_NE(rhs->getTypespec(), nullptr) << "a typed assignment pattern has a typespec";
+  const hldb::TypedefTypespec *const ts = rhs->getTypespec()->getActual<hldb::TypedefTypespec>();
+  ASSERT_NE(ts, nullptr) << "the typespec is not the typedef ms_t";
+  EXPECT_EQ(ts->getName(), std::string_view("ms_t"));
+  ASSERT_NE(rhs->getOperands(), nullptr);
+  ASSERT_EQ(rhs->getOperands()->size(), 2u);
+  EXPECT_NE(any_cast<hldb::Constant>((*rhs->getOperands())[0]), nullptr);
+  EXPECT_NE(any_cast<hldb::Constant>((*rhs->getOperands())[1]), nullptr);
 }
 
 }  // namespace hlc

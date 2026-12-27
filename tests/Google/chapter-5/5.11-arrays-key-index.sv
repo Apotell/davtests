@@ -15,4 +15,6 @@
 module top();
   typedef int triple [1:3];
   triple b = '{1:1, default:0};
+  triple c = triple'{0, 1, 2};
+  triple d = '{int:5};
 endmodule

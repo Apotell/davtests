@@ -14,8 +14,12 @@
  limitations under the License.
 */
 
-// Validates that `celldefine / `endcelldefine compiler directives are accepted
-// and that both the wrapped and unwrapped modules compile cleanly.
+// Validates that `celldefine / `endcelldefine compiler directives are accepted,
+// that both the wrapped and unwrapped modules compile cleanly, and that only
+// the wrapped module is tagged as a cell.
+//
+// IEEE 1800-2023 Sec 22.10: "The directives `celldefine and `endcelldefine
+// tag modules as cell modules."
 //
 // SV source:
 //   `celldefine
@@ -31,9 +35,8 @@
 //     Module name:cd   -- the celldefine-wrapped module
 //     Module name:ncd  -- the plain module
 //
-// Note: `celldefine is a compiler hint for SDF timing tools; HLC accepts
-// it without error but the cell-flag distinction is not surfaced in HLDB.
-// Both modules appear as structurally identical empty Module nodes.
+// The tag is the module's vpiCellInstance flag (getCellInstance()): true for
+// cd, false for ncd.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -93,6 +96,21 @@ TEST_F(CompilerDirectivesCelldefine, NoncelldefineModuleHasNoProcesses) {
   const hldb::Module *const m = hldb::findByDefName<hldb::Module>("ncd", m_design->getAllModules());
   ASSERT_NE(m, nullptr);
   EXPECT_TRUE(!m->getProcesses() || m->getProcesses()->empty());
+}
+
+// ----
+// Sec 22.10: only the module between `celldefine and `endcelldefine is a cell.
+// ----
+TEST_F(CompilerDirectivesCelldefine, CelldefineModuleIsCell) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("cd", m_design->getAllModules());
+  ASSERT_NE(m, nullptr);
+  EXPECT_TRUE(m->getCellInstance()) << "module 'cd' follows `celldefine and is a cell module";
+}
+
+TEST_F(CompilerDirectivesCelldefine, NoncelldefineModuleIsNotCell) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("ncd", m_design->getAllModules());
+  ASSERT_NE(m, nullptr);
+  EXPECT_FALSE(m->getCellInstance()) << "module 'ncd' follows `endcelldefine and is not a cell module";
 }
 
 }  // namespace hlc

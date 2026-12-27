@@ -26,6 +26,10 @@ module top();
     ms = '{ default:1, int:1};
 
     ms = '{ int:0, int:1};
+
+    ms = '{ a:0, b:1};
+
+    ms = ms_t'{ 0, 1};
   end
 
 endmodule

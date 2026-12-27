@@ -26,6 +26,12 @@
 //              vpiAttribute[0]: Attribute "mode"
 //                vpiValue: Constant, vpiConstType=string(6), getValue()="cla"
 //
+// A second assignment puts the attribute after a function name:
+//   a = add (* mode = "cla" *) (b, c);
+// IEEE 1800-2023 Sec 5.12: an attribute_instance "can appear as a suffix to an
+// operator or a function name in an expression." It belongs to the function
+// call.
+//
 // Key facts:
 //   - The (* ... *) attribute attaches to the Expr operand node (RefObj "c"),
 //     not to the Operation itself -- same rule as for the ternary operator.
@@ -41,6 +47,8 @@
 #include <hldb/begin.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
+#include <hldb/function.h>
 #include <hldb/initial.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
@@ -218,6 +226,39 @@ TEST_F(AttributesOperator, LeftOperandHasNoAttributes) {
   const hldb::RefObj *const left = any_cast<hldb::RefObj>((*op->getOperands())[0]);
   ASSERT_NE(left, nullptr);
   EXPECT_TRUE(!left->getAttributes() || left->getAttributes()->empty()) << "left operand 'b' should have no attributes";
+}
+
+// ----
+// Sec 5.12: a = add (* mode = "cla" *) (b, c) -- the attribute after the
+// function name is on the function call.
+// ----
+TEST_F(AttributesOperator, FunctionCallHasModeAttribute) {
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+  ASSERT_NE(top->getProcesses(), nullptr);
+  const hldb::FuncCall *call = nullptr;
+  for (const hldb::Process *const p : *top->getProcesses()) {
+    const hldb::Initial *const i = any_cast<hldb::Initial>(p);
+    if (i == nullptr) continue;
+    const hldb::Begin *const blk = i->getStmt<hldb::Begin>();
+    if ((blk == nullptr) || (blk->getStmts() == nullptr)) continue;
+    for (const hldb::Any *const s : *blk->getStmts()) {
+      const hldb::Assignment *const a = any_cast<hldb::Assignment>(s);
+      if ((a != nullptr) && (call == nullptr)) call = a->getRhs<hldb::FuncCall>();
+    }
+  }
+  ASSERT_NE(call, nullptr) << "no assignment calls 'add'";
+  EXPECT_EQ(call->getName(), std::string_view("add"));
+  ASSERT_NE(call->getTaskFunc(), nullptr) << "the call to 'add' is unbound";
+  EXPECT_EQ(call->getTaskFunc()->getAnyType(), hldb::AnyType::Function);
+
+  ASSERT_NE(call->getAttributes(), nullptr) << "the call has no attributes";
+  ASSERT_EQ(call->getAttributes()->size(), 1u);
+  const hldb::Attribute *const attr = (*call->getAttributes())[0];
+  EXPECT_EQ(attr->getName(), std::string_view("mode"));
+  const hldb::Constant *const v = attr->getValue<hldb::Constant>();
+  ASSERT_NE(v, nullptr) << "attribute 'mode' has no constant value";
+  EXPECT_EQ(v->getValue(), std::string_view("cla"));
 }
 
 }  // namespace hlc

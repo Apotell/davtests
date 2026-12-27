@@ -14,19 +14,26 @@
  limitations under the License.
 */
 
-// Validates that `unconnected_drive and `nounconnected_drive compiler
-// directives are accepted without error and produce no HLDB nodes.
+// Validates the `unconnected_drive and `nounconnected_drive compiler
+// directives.
+//
+// IEEE 1800-2023 Sec 22.9: "All unconnected input ports of a module, program
+// or interface appearing between the directives `unconnected_drive and
+// `nounconnected_drive are pulled up or pulled down instead of the normal
+// default." and "When pull1 is specified, all unconnected input ports are
+// automatically pulled up."
 //
 // SV source:
-//   `unconnected_drive pull1   // set pull-up on unconnected input ports
-//   module ts();
-//   endmodule
-//   `nounconnected_drive       // cancel the pull
+//   18: `unconnected_drive pull1   // set pull-up on unconnected input ports
+//   20: module ts();
+//   21: endmodule
+//   23: `nounconnected_drive       // cancel the pull
+//   25: module after_ts();
+//   26: endmodule
 //
-// `unconnected_drive specifies the pull strength applied to unconnected
-// input port nets.  `nounconnected_drive cancels it.  Both are compiler
-// hints with no structural HLDB representation -- they produce no nodes
-// beyond the clean empty module.
+// The drive applies to a module as a whole: it is the module's vpiUnconnDrive
+// (getUnconnDrive()), vpiPull1 for ts and vpiHighZ (no default drive) for
+// after_ts. The directives produce no other nodes.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -34,6 +41,7 @@
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/vpi_user.h>
 
 namespace hlc {
 
@@ -69,6 +77,23 @@ TEST_F(CompilerDirectivesUnconnectedDrive, ModuleHasNoAttributes) {
   ASSERT_NE(m, nullptr);
   EXPECT_TRUE(!m->getAttributes() || m->getAttributes()->empty())
       << "`unconnected_drive should not produce attribute nodes";
+}
+
+// ----
+// Sec 22.9: the module between `unconnected_drive pull1 and
+// `nounconnected_drive pulls its unconnected inputs up; the module after
+// `nounconnected_drive has no default drive.
+// ----
+TEST_F(CompilerDirectivesUnconnectedDrive, DriveIsPull1) {
+  const hldb::Module *const m = getTop(m_design);
+  ASSERT_NE(m, nullptr);
+  EXPECT_EQ(m->getUnconnDrive(), vpiPull1) << "module 'ts' follows `unconnected_drive pull1";
+}
+
+TEST_F(CompilerDirectivesUnconnectedDrive, DriveAfterNounconnectedDriveIsHighZ) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("after_ts", m_design->getAllModules());
+  ASSERT_NE(m, nullptr) << "module 'after_ts' not found";
+  EXPECT_EQ(m->getUnconnDrive(), vpiHighZ) << "module 'after_ts' follows `nounconnected_drive";
 }
 
 }  // namespace hlc

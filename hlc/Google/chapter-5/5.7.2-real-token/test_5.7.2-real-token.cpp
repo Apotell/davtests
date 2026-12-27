@@ -14,11 +14,13 @@
  limitations under the License.
 */
 
-// Spec-based validation of the 'real' keyword per IEEE 1800-2017 Sec 5.7.2.
+// Spec-based validation of the 'real' keyword per IEEE 1800-2023 Sec 5.7.2.
 //
-// Sec 5.7.2 rule under test:
-//   "The default type for fixed-point format (e.g., 1.2) and exponent format
+// Sec 5.7.2 rules under test:
+//   "The default type for fixed-point format (e.g., 1.2), and exponent format
 //    (e.g., 2.0e10) shall be real."
+//   "A cast can be used to convert real literal values to the shortreal type
+//    (e.g., shortreal'(1.2))."
 //
 // The 'real' keyword declares an IEEE 754 double-precision scalar variable.
 // In HLDB, variable 'a' must carry a RealTypespec -- not a LogicTypespec (used for
@@ -27,23 +29,34 @@
 // SV source:
 //   module top();
 //     real a;
+//     shortreal s = shortreal'(1.2);
 //   endmodule
 //
 // HLDB:
 //   Module top
 //     Variable a -> RefTypespec -> RealTypespec
+//     Variable s -> RefTypespec -> ShortRealTypespec
+//       initializer: Operation vpiCastOp
+//         operand 0: RefTypespec -> ShortRealTypespec (the casting type)
+//         operand 1: Constant 1.2 (vpiRealConst)
+//   In the HLDB model a cast keeps its casting type as operand 0 and the
+//   expression as operand 1.
 //   RealTypespec has no packed dimension ranges (real is a scalar type).
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
+#include <hldb/operation.h>
 #include <hldb/real_typespec.h>
 #include <hldb/ref_typespec.h>
+#include <hldb/short_real_typespec.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 namespace hlc {
 
@@ -68,11 +81,11 @@ static const hldb::Variable *getVariableA(const hldb::Design *d) {
 // ----
 TEST_F(RealToken, ModuleExists) { ASSERT_NE(getTop(m_design), nullptr) << "module 'top' not found"; }
 
-TEST_F(RealToken, OneVariableExists) {
+TEST_F(RealToken, TwoVariablesExist) {
   const hldb::Module *const m = getTop(m_design);
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->getVariables(), nullptr);
-  EXPECT_EQ(m->getVariables()->size(), 1u) << "expected 1 variable: a";
+  EXPECT_EQ(m->getVariables()->size(), 2u) << "expected 2 variables: a, s";
 }
 
 // `real` is a variable keyword, not one of the net-type keywords in IEEE
@@ -116,6 +129,32 @@ TEST_F(RealToken, NoProcesses) {
   const hldb::Module *const m = getTop(m_design);
   ASSERT_NE(m, nullptr);
   EXPECT_TRUE(!m->getProcesses() || m->getProcesses()->empty()) << "module has no initial or always blocks";
+}
+
+// ----
+// Sec 5.7.2: shortreal'(1.2) casts the real literal 1.2 to shortreal.
+// ----
+TEST_F(RealToken, ShortrealCastOfRealLiteral) {
+  const hldb::Module *const m = getTop(m_design);
+  ASSERT_NE(m, nullptr);
+  const hldb::Variable *const s = hldb::findByName<hldb::Variable>("s", m->getVariables());
+  ASSERT_NE(s, nullptr) << "variable 's' not found";
+  ASSERT_NE(s->getTypespec(), nullptr);
+  EXPECT_NE(s->getTypespec()->getActual<hldb::ShortRealTypespec>(), nullptr) << "'s' is declared shortreal";
+
+  const hldb::Operation *const cast = s->getExpr<hldb::Operation>();
+  ASSERT_NE(cast, nullptr) << "the initializer of 's' is not an operation";
+  EXPECT_EQ(cast->getOpType(), vpiCastOp);
+  ASSERT_NE(cast->getOperands(), nullptr);
+  ASSERT_EQ(cast->getOperands()->size(), 2u) << "a cast has its casting type and its expression as operands";
+  const hldb::RefTypespec *const type = any_cast<hldb::RefTypespec>(cast->getOperands()->at(0));
+  ASSERT_NE(type, nullptr) << "operand 0 of the cast is not its casting type";
+  ASSERT_NE(type->getActual(), nullptr);
+  EXPECT_EQ(type->getActual()->getAnyType(), hldb::AnyType::ShortRealTypespec) << "the cast is to shortreal";
+  const hldb::Constant *const c = any_cast<hldb::Constant>(cast->getOperands()->at(1));
+  ASSERT_NE(c, nullptr) << "the cast operand is not a constant";
+  EXPECT_EQ(c->getConstType(), vpiRealConst) << "1.2 is a real literal";
+  EXPECT_EQ(c->getDecompile(), std::string_view("1.2"));
 }
 
 }  // namespace hlc

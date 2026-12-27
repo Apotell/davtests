@@ -20,6 +20,11 @@ module top();
 
   initial begin;
     a = b + (* mode = "cla" *) c;
+    a = add (* mode = "cla" *) (b, c);
   end
+
+  function logic [7:0] add(logic [7:0] x, logic [7:0] y);
+    return x + y;
+  endfunction
 
 endmodule

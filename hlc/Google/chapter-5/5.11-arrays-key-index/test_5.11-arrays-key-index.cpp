@@ -17,9 +17,21 @@
 // Validates array assignment-pattern with mixed key types in HLDB:
 //   typedef int triple [1:3];
 //   triple b = '{1:1, default:0};
+//   triple c = triple'{0, 1, 2};
+//   triple d = '{int:5};
 // Key type mapping:
 //   integer index key  (1:1)       -> TaggedPattern.getTag<Constant>()
 //   default key        (default:0) -> TaggedPattern.getTag<RefObj>("default")
+//   type key           (int:5)     -> TaggedPattern.getTag<RefTypespec>() bound to int
+//
+// IEEE 1800-2023 Sec 5.11: "An array literal shall have a type, which may be
+// either explicitly indicated with a prefix or implicitly indicated by an
+// assignment-like context (see 10.8)." and "Array literals can also use their
+// index or type as a key and use a default key value (see 10.9.1)."
+// Sec 37.59 detail 5: the typespec relation "shall always be available ... for
+// vpiAssignmentPatternOp and vpiMultiAssignmentPatternOp expressions when the
+// curly braces of the assignment pattern are prefixed by a data type name to
+// form an assignment pattern expression."
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -28,6 +40,7 @@
 #include <hldb/array_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/int_typespec.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/operation.h>
@@ -36,6 +49,7 @@
 #include <hldb/tagged_pattern.h>
 #include <hldb/typedef_typespec.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 namespace hlc {
 
@@ -254,6 +268,52 @@ TEST_F(ArraysKeyIndex, SecondPatternValueIsZero) {
   const hldb::Constant *const pattern = tp1->getPattern<hldb::Constant>();
   ASSERT_NE(pattern, nullptr) << "second pattern value should be a Constant";
   EXPECT_EQ(pattern->getDecompile(), std::string_view("0")) << "default pattern value should be 0";
+}
+
+// ----
+// Sec 5.11: triple'{0, 1, 2} is an array literal typed by a prefix; Sec 37.59
+// detail 5: an assignment pattern operation whose typespec is triple.
+// ----
+TEST_F(ArraysKeyIndex, TypedArrayLiteralIsAssignmentPattern) {
+  GTEST_SKIP() << "Sec 5.11/37.59: HLC builds triple'{0, 1, 2} as a cast whose operand is a concatenation, "
+                  "instead of an assignment pattern operation with typespec triple";
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+  const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", top->getVariables());
+  ASSERT_NE(c, nullptr) << "variable 'c' not found";
+  const hldb::Operation *const val = c->getExpr<hldb::Operation>();
+  ASSERT_NE(val, nullptr) << "the initializer of 'c' is not an operation";
+  EXPECT_EQ(val->getOpType(), vpiAssignmentPatternOp);
+  ASSERT_NE(val->getTypespec(), nullptr) << "a typed assignment pattern has a typespec";
+  const hldb::TypedefTypespec *const ts = val->getTypespec()->getActual<hldb::TypedefTypespec>();
+  ASSERT_NE(ts, nullptr) << "the typespec is not the typedef triple";
+  EXPECT_EQ(ts->getName(), std::string_view("triple"));
+  ASSERT_NE(val->getOperands(), nullptr);
+  EXPECT_EQ(val->getOperands()->size(), 3u);
+}
+
+// ----
+// Sec 5.11: '{int:5} uses the element type int as a key.
+// ----
+TEST_F(ArraysKeyIndex, TypeKeyIsElementType) {
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+  const hldb::Variable *const d = hldb::findByName<hldb::Variable>("d", top->getVariables());
+  ASSERT_NE(d, nullptr) << "variable 'd' not found";
+  const hldb::Operation *const val = d->getExpr<hldb::Operation>();
+  ASSERT_NE(val, nullptr) << "the initializer of 'd' is not an operation";
+  EXPECT_EQ(val->getOpType(), vpiAssignmentPatternOp);
+  ASSERT_NE(val->getOperands(), nullptr);
+  ASSERT_EQ(val->getOperands()->size(), 1u);
+  const hldb::TaggedPattern *const tp = any_cast<hldb::TaggedPattern>((*val->getOperands())[0]);
+  ASSERT_NE(tp, nullptr) << "the operand is not a TaggedPattern";
+  const hldb::RefTypespec *const tag = tp->getTag<hldb::RefTypespec>();
+  ASSERT_NE(tag, nullptr) << "the key is not a type";
+  ASSERT_NE(tag->getActual(), nullptr) << "the key type is unbound";
+  EXPECT_EQ(tag->getActual()->getAnyType(), hldb::AnyType::IntTypespec) << "the key is the type int";
+  const hldb::Constant *const v = tp->getPattern<hldb::Constant>();
+  ASSERT_NE(v, nullptr) << "the value is not a constant";
+  EXPECT_EQ(v->getValue(), std::string_view("5"));
 }
 
 }  // namespace hlc

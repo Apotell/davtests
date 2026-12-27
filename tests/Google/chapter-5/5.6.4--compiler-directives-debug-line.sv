@@ -15,4 +15,7 @@
 
 module directives();
   `line 1 "5.6.4--compiler-directives-debug-line.sv" 1
+  logic after_line;
+`line 100 "remapped.sv" 0
+  logic after_remap;
 endmodule
