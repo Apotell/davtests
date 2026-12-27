@@ -17,5 +17,6 @@ module top();
 
   initial begin;
     $display("length check: %d\n", a.len());
+    $display("length check: %d\n", a.len);
   end
 endmodule

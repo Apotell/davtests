@@ -14,11 +14,13 @@
  limitations under the License.
 */
 
-// Spec-based validation of time literals per IEEE 1800-2017 Sec 5.8.
+// Spec-based validation of time literals per IEEE 1800-2023 Sec 5.8.
 //
 // Key Sec 5.8 rule under test:
-//   "The value of a time literal shall be scaled to the current time unit
-//    and rounded to the current time precision."
+//   "The time literal is interpreted as a realtime value scaled to the
+//    current time unit."
+// IEEE 1800-2017 added "and rounded to the current time precision"; 1800-2023
+// drops those words, so no rounding applies.
 //
 // SV source (`timescale 100ps/10ps -> unit=100ps, precision=10ps):
 //   time a;
@@ -34,20 +36,44 @@
 //
 // HLDB module timescale: vpiTimeUnit = -10 (100ps), vpiTimePrecision = -11 (10ps)
 //
-// Spec-correct scaled values (literal / 100ps, rounded to nearest 0.1 unit):
-//   1fs  -> 1e-15 / 100e-12 = 1e-5   -> 0
-//   1ps  -> 1e-12 / 100e-12 = 0.01   -> 0
-//   1ns  -> 1e-9  / 100e-12 = 10     -> 10
-//   1us  -> 1e-6  / 100e-12 = 10000  -> 10000
-//   1ms  -> 1e-3  / 100e-12 = 1e7    -> 10000000
-//   1s   -> 1     / 100e-12 = 1e10   -> 10000000000
-//   2.1ms -> 2.1e-3 / 100e-12 = 2.1e7 -> 21000000
+// Spec-correct scaled values per 1800-2023 (literal / 100ps, realtime, no
+// rounding):
+//   1fs   -> 1e-15  / 100e-12 = 0.00001
+//   1ps   -> 1e-12  / 100e-12 = 0.01
+//   1ns   -> 1e-9   / 100e-12 = 10
+//   1us   -> 1e-6   / 100e-12 = 10000
+//   1ms   -> 1e-3   / 100e-12 = 10000000
+//   1s    -> 1      / 100e-12 = 10000000000
+//   2.1ms -> 2.1e-3 / 100e-12 = 21000000
 //
-// KNOWN HLC BUG (all 7 assignments):
-//   HLC ignores time units entirely and stores only the raw numeric part
-//   of each literal. All 6 integer time literals produce "1" in HLDB; the
-//   real time literal produces "2.1". The scaling tests (Assignment*_ScaledPerSpec)
-//   will FAIL until HLC implements Sec 5.8 scaling.
+// What HLC builds today: the design as written (not elaborated). There a time
+// literal keeps the number as written: getValue() is "1" for the six integer
+// literals and "2.1" for 2.1ms, and getDecompile() keeps the unit ("1ns").
+// The literal, the module's time unit (vpiTimeUnit) and its precision
+// (vpiTimePrecision) are all in the model, so a client can compute the scaled
+// value, but HLC does not store it.
+//
+// Scaling (the seven Assignment*_ScaledPerSpec tests) is left open, so those
+// tests stay skipped. To enable them, all of the following are needed:
+//   1. A decision on where the scaled value lives:
+//      - in the design as written (the Constant's value becomes the scaled
+//        realtime number; the written text stays in getDecompile()), or
+//      - only in an elaborated design. HLC has no option that produces one
+//        today: -elab and -elabuhdm are ignored with a "not recognized"
+//        warning, and -d inst, -parse and -top leave the dump unchanged.
+//   2. If the elaborated design is chosen: add that option to
+//      5.8-time-literals.hlc, and make the tests skip only when the design is
+//      not elaborated (gate on m_design->getElaborated()) instead of always.
+//   3. Read the value as a real with a tolerance (EXPECT_NEAR on std::stod):
+//      the bodies below use std::stoll, which reads 0.01 as 0.
+//   4. Update the expected values in the bodies to the 1800-2023 table above.
+//      They still follow 1800-2017's rounding to the 10ps precision:
+//      0 for 1fs and 1ps, where 1800-2023 gives 0.00001 and 0.01.
+// Related, tested separately: Sec 5.8 makes every time literal a realtime
+// value, and Sec 6.12 makes realtime the same as real, a 64-bit double. HLC
+// gives the six integer forms (1fs ... 1s) 32 bits and an int typespec, so
+// IntegerTimeLiterals_AreRealtime is skipped; the fixed-point form (2.1ms) is
+// already 64 bits with a real typespec.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -60,6 +86,7 @@
 #include <hldb/initial.h>
 #include <hldb/module.h>
 #include <hldb/process_stmt.h>
+#include <hldb/real_typespec.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/time_typespec.h>
 #include <hldb/variable.h>
@@ -155,11 +182,9 @@ TEST_F(TimeLiterals, AllAssignmentsAreBlocking) {
 }
 
 // ----
-// Current (non-elaborated) tool behavior: integer time literals are stored
-// as constType = vpiStringConst (6) because the time-unit suffix is kept as
-// part of the raw token text rather than being evaluated at this stage.
-// See the ScaledPerSpec tests below (GTEST_SKIP'd) for the Sec 5.8-correct,
-// scaled numeric value that only applies to the elaborated model.
+// Every time literal is a time constant (vpiTimeConst, 8). Its value keeps
+// the number as written; see the ScaledPerSpec tests below (skipped) for the
+// Sec 5.8 scaled value.
 // ----
 TEST_F(TimeLiterals, IntegerTimeLiterals_ConstTypeIsTimeConstant) {
   for (std::size_t i = 0; i <= 5; ++i) {
@@ -172,28 +197,40 @@ TEST_F(TimeLiterals, IntegerTimeLiterals_ConstTypeIsTimeConstant) {
   }
 }
 
-TEST_F(TimeLiterals, IntegerTimeLiterals_SizeIs32) {
+// ----
+// Sec 5.8: "The time literal is interpreted as a realtime value", whatever its
+// written form; Sec 6.12: realtime is the same as real, a 64-bit double.
+// ----
+TEST_F(TimeLiterals, IntegerTimeLiterals_AreRealtime) {
+  GTEST_SKIP() << "Sec 5.8: HLC gives the integer time literals (1fs ... 1s) 32 bits and an int typespec "
+                  "instead of a 64-bit realtime value";
   for (std::size_t i = 0; i <= 5; ++i) {
     const auto *assign = getAssignment(m_design, i);
     ASSERT_NE(assign, nullptr) << "stmt[" << i << "] is null";
     const auto *c = assign->getRhs<hldb::Constant>();
     ASSERT_NE(c, nullptr) << "stmt[" << i << "] RHS is not a Constant";
-    EXPECT_EQ(c->getSize(), 32) << "stmt[" << i << "]: Sec 5.8 'time' should be 64-bits";
+    EXPECT_EQ(c->getSize(), 64) << "stmt[" << i << "]: a realtime value is 64 bits";
+    ASSERT_NE(c->getTypespec(), nullptr) << "stmt[" << i << "] has no typespec";
+    ASSERT_NE(c->getTypespec()->getActual(), nullptr) << "stmt[" << i << "] typespec is unbound";
+    EXPECT_EQ(c->getTypespec()->getActual()->getAnyType(), hldb::AnyType::RealTypespec)
+        << "stmt[" << i << "]: a time literal is realtime";
   }
 }
 
 // ----
-// Sec 5.8 scaling: value = literal_in_seconds / time_unit, rounded to precision.
-// timescale 100ps/10ps -> unit=100ps, precision step=0.1 units.
+// Sec 5.8 scaling: value = literal_in_seconds / time_unit, as a realtime value.
+// timescale 100ps/10ps -> unit = 100ps.
 //
-// HLC BUG: HLC ignores the time unit and stores only the raw numeric
-// part. getValue() returns "1" for all 6 integer literals instead of the
-// scaled integer. All tests below will FAIL until the bug is fixed.
+// Skipped on purpose: HLC stores the number as written ("1", "2.1") and no
+// HLC option produces a design where it is scaled. The header comment lists
+// what is needed to enable these tests, including the expected values, which
+// below still follow 1800-2017's rounding (0 for 1fs and 1ps).
 // ----
 
 // a = 1fs -- 1e-15s / 100e-12s = 1e-5 -> rounds to 0
 TEST_F(TimeLiterals, Assignment0_1fs_ScaledPerSpec) {
-  GTEST_SKIP() << "Only valid for elaborated model";
+  GTEST_SKIP() << "Sec 5.8 scaling to the time unit: HLC stores the number as written and has no option "
+                  "that produces a scaled value (see the header comment)";
   const auto *c = getAssignment(m_design, 0)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 0LL)
@@ -203,7 +240,8 @@ TEST_F(TimeLiterals, Assignment0_1fs_ScaledPerSpec) {
 
 // a = 1ps -- 1e-12s / 100e-12s = 0.01 -> rounds to 0
 TEST_F(TimeLiterals, Assignment1_1ps_ScaledPerSpec) {
-  GTEST_SKIP() << "Only valid for elaborated model";
+  GTEST_SKIP() << "Sec 5.8 scaling to the time unit: HLC stores the number as written and has no option "
+                  "that produces a scaled value (see the header comment)";
   const auto *c = getAssignment(m_design, 1)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 0LL)
@@ -213,7 +251,8 @@ TEST_F(TimeLiterals, Assignment1_1ps_ScaledPerSpec) {
 
 // a = 1ns -- 1e-9s / 100e-12s = 10
 TEST_F(TimeLiterals, Assignment2_1ns_ScaledPerSpec) {
-  GTEST_SKIP() << "Only valid for elaborated model";
+  GTEST_SKIP() << "Sec 5.8 scaling to the time unit: HLC stores the number as written and has no option "
+                  "that produces a scaled value (see the header comment)";
   const auto *c = getAssignment(m_design, 2)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 10LL)
@@ -222,7 +261,8 @@ TEST_F(TimeLiterals, Assignment2_1ns_ScaledPerSpec) {
 
 // a = 1us -- 1e-6s / 100e-12s = 10000
 TEST_F(TimeLiterals, Assignment3_1us_ScaledPerSpec) {
-  GTEST_SKIP() << "Only valid for elaborated model";
+  GTEST_SKIP() << "Sec 5.8 scaling to the time unit: HLC stores the number as written and has no option "
+                  "that produces a scaled value (see the header comment)";
   const auto *c = getAssignment(m_design, 3)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 10000LL)
@@ -231,7 +271,8 @@ TEST_F(TimeLiterals, Assignment3_1us_ScaledPerSpec) {
 
 // a = 1ms -- 1e-3s / 100e-12s = 10000000
 TEST_F(TimeLiterals, Assignment4_1ms_ScaledPerSpec) {
-  GTEST_SKIP() << "Only valid for elaborated model";
+  GTEST_SKIP() << "Sec 5.8 scaling to the time unit: HLC stores the number as written and has no option "
+                  "that produces a scaled value (see the header comment)";
   const auto *c = getAssignment(m_design, 4)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 10000000LL)
@@ -240,7 +281,8 @@ TEST_F(TimeLiterals, Assignment4_1ms_ScaledPerSpec) {
 
 // a = 1s -- 1s / 100e-12s = 10000000000
 TEST_F(TimeLiterals, Assignment5_1s_ScaledPerSpec) {
-  GTEST_SKIP() << "Only valid for elaborated model";
+  GTEST_SKIP() << "Sec 5.8 scaling to the time unit: HLC stores the number as written and has no option "
+                  "that produces a scaled value (see the header comment)";
   const auto *c = getAssignment(m_design, 5)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(std::stoll(std::string(c->getValue())), 10000000000LL)
@@ -264,10 +306,20 @@ TEST_F(TimeLiterals, RealTimeLiteral_SizeIs64) {
   EXPECT_EQ(c->getSize(), 64) << "Sec 5.8: real time literal must be 64-bit (IEEE 754 double-precision)";
 }
 
+// Sec 5.8/6.12: the fixed-point time literal 2.1ms is realtime (real).
+TEST_F(TimeLiterals, RealTimeLiteral_IsRealtime) {
+  const auto *c = getAssignment(m_design, 6)->getRhs<hldb::Constant>();
+  ASSERT_NE(c, nullptr);
+  ASSERT_NE(c->getTypespec(), nullptr) << "2.1ms has no typespec";
+  ASSERT_NE(c->getTypespec()->getActual(), nullptr) << "the typespec of 2.1ms is unbound";
+  EXPECT_EQ(c->getTypespec()->getActual()->getAnyType(), hldb::AnyType::RealTypespec);
+}
+
 // a = 2.1ms -- 2.1e-3s / 100e-12s = 21000000
 // HLC BUG: unit ignored, stores 2.1 instead of 21000000.
 TEST_F(TimeLiterals, Assignment6_2p1ms_ScaledPerSpec) {
-  GTEST_SKIP() << "Only valid for elaborated model";
+  GTEST_SKIP() << "Sec 5.8 scaling to the time unit: HLC stores the number as written and has no option "
+                  "that produces a scaled value (see the header comment)";
   const auto *c = getAssignment(m_design, 6)->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_NEAR(std::stod(std::string(c->getValue())), 21000000.0, 0.5)

@@ -15,8 +15,13 @@
 */
 
 // Validates HLDB representation of a built-in string method call:
-//   string a = "test";
-//   $display("length check: %d\n", a.len());
+//   16: string a = "test";
+//   19: $display("length check: %d\n", a.len());
+//   20: $display("length check: %d\n", a.len);
+//
+// IEEE 1800-2023 Sec 5.13: "When a subroutine built-in method call specifies
+// no arguments, the empty parentheses, (), following the subroutine name are
+// optional." -- a.len on line 20 is the same call as a.len().
 //
 // HLDB structure:
 //   Variable "a" -> StringTypespec
@@ -27,6 +32,8 @@
 //       Arguments[1]: FuncCall "len" (IEEE 1800-2023 37.42 detail 2)
 //         vpiPrefix: RefObj "a" -> Variable a (the object the method is applied to)
 //         vpiTaskFunc: Function "len" of the builtin string class (6.16.1)
+//     SysTaskCall "$display" (line 20): the same, its FuncCall "len" written
+//       without parentheses (vpiIsProperty true)
 //
 // Contrast with builtin-methods-arrays: same method-call pattern but the
 // receiver is a StringTypespec variable instead of an ArrayTypespec.
@@ -204,6 +211,50 @@ TEST_F(BuiltinMethodsStrings, LenCallBindsToStringMethod) {
   const hldb::ClassDefn *const owner = any_cast<hldb::ClassDefn>(tf->getParent());
   ASSERT_NE(owner, nullptr);
   EXPECT_EQ(owner->getName(), std::string_view("StringTypespec"));
+}
+
+// ----
+// Sec 5.13: the empty parentheses of a method call without arguments are
+// optional. a.len (line 20) calls the same method as a.len().
+// ----
+static const hldb::FuncCall *getLenCallWithoutParentheses(const hldb::Design *d) {
+  const hldb::Module *const top = getTop(d);
+  if ((top == nullptr) || (top->getProcesses() == nullptr)) return nullptr;
+  for (const hldb::Process *const p : *top->getProcesses()) {
+    const hldb::Initial *const i = any_cast<hldb::Initial>(p);
+    if (i == nullptr) continue;
+    const hldb::Begin *const blk = i->getStmt<hldb::Begin>();
+    if ((blk == nullptr) || (blk->getStmts() == nullptr)) return nullptr;
+    for (const hldb::Any *const s : *blk->getStmts()) {
+      const hldb::SysTaskCall *const c = any_cast<hldb::SysTaskCall>(s);
+      if ((c == nullptr) || (c->getStartLine() != 20) || (c->getArguments() == nullptr)) continue;
+      if (c->getArguments()->size() != 2) return nullptr;
+      return c->getArguments()->at(1)->getHighConn<hldb::FuncCall>();
+    }
+  }
+  return nullptr;
+}
+
+TEST_F(BuiltinMethodsStrings, MethodCallWithoutParenthesesIsACall) {
+  const hldb::FuncCall *const fn = getLenCallWithoutParentheses(m_design);
+  ASSERT_NE(fn, nullptr) << "the second argument of the $display on line 20 should be the method call a.len";
+  EXPECT_EQ(fn->getName(), std::string_view("len"));
+  EXPECT_TRUE(fn->getIsProperty()) << "a.len is written without parentheses";
+  EXPECT_TRUE((fn->getArguments() == nullptr) || fn->getArguments()->empty()) << "len takes no arguments";
+}
+
+TEST_F(BuiltinMethodsStrings, MethodCallWithoutParenthesesBindsToStringMethod) {
+  const hldb::FuncCall *const fn = getLenCallWithoutParentheses(m_design);
+  ASSERT_NE(fn, nullptr);
+  const hldb::RefObj *const ref = fn->getPrefix<hldb::RefObj>();
+  ASSERT_NE(ref, nullptr) << "vpiPrefix should be the receiver 'a'";
+  EXPECT_EQ(ref->getActual(), getVariableA(m_design)) << "receiver 'a' binds to the string variable a";
+  const hldb::TaskFunc *const tf = fn->getTaskFunc();
+  ASSERT_NE(tf, nullptr) << "a.len must bind";
+  EXPECT_EQ(tf->getName(), std::string_view("len"));
+  const hldb::FuncCall *const withParentheses = getLenCall(m_design);
+  ASSERT_NE(withParentheses, nullptr);
+  EXPECT_EQ(tf, withParentheses->getTaskFunc()) << "a.len and a.len() call the same method";
 }
 
 }  // namespace hlc

@@ -23,17 +23,29 @@
 //   3. String literals used in expressions are treated as unsigned integer
 //      constants of type vpiStringConst (6).
 //
+// Sec 5.3 rules under test (the fixture is also tagged 5.3):
+//   4. "White space shall contain the characters for spaces, tabs, newlines,
+//      form feeds, and end of file. These characters shall be ignored except
+//      when they serve to separate other lexical tokens" -- a tab separates
+//      tokens.
+//   5. "However, blanks and tabs shall be considered significant characters
+//      in string literals" -- a tab in a string is one of its characters.
+//
 // SV source (module top):
-//   initial begin
-//     $display("one line");
-//   end
+//   16:   logic<TAB>separated_by_tab;
+//   17:   initial begin
+//   18:     $display("one line");
+//   19:     $display("tab<TAB>here");
+//   20:   end
 //
 // HLDB representation:
-//   One $display SysTaskCall with one Constant argument:
+//   Variable separated_by_tab.
+//   Two $display SysTaskCalls; the first has one Constant argument:
 //     constType = vpiStringConst (6)
 //     size      = 64   -- "one line" = 8 characters x 8 bits = 64 bits (correct)
 //     value     = "one line"
 //     typespec  = StringTypespec
+//   The second's argument holds the tab: value "tab<TAB>here", size 64.
 //
 // Note on size correctness:
 //   Unlike Sec 5.9.1 escape-sequence strings (which HLC stores verbatim and
@@ -54,6 +66,7 @@
 #include <hldb/ref_typespec.h>
 #include <hldb/string_typespec.h>
 #include <hldb/sys_func_call.h>
+#include <hldb/variable.h>
 
 namespace hlc {
 
@@ -96,8 +109,8 @@ TEST_F(StringBasics, ModuleExists) { ASSERT_NE(getTop(m_design), nullptr) << "mo
 TEST_F(StringBasics, ModuleHasNoNets) {
   const hldb::Module *const m = getTop(m_design);
   ASSERT_NE(m, nullptr);
-  // Sec 5.9: the module only contains an initial block -- no variable declarations.
-  EXPECT_TRUE(!m->getNets() || m->getNets()->empty()) << "module top has no net/variable declarations";
+  // The module declares one variable (separated_by_tab) and no net.
+  EXPECT_TRUE(!m->getNets() || m->getNets()->empty()) << "module top has no net declarations";
 }
 
 // ----
@@ -105,11 +118,11 @@ TEST_F(StringBasics, ModuleHasNoNets) {
 // ----
 TEST_F(StringBasics, InitialBlockHasBegin) { ASSERT_NE(getBegin(m_design), nullptr) << "initial begin not found"; }
 
-TEST_F(StringBasics, BeginHasOneStatement) {
+TEST_F(StringBasics, BeginHasTwoStatements) {
   const hldb::Begin *const begin = getBegin(m_design);
   ASSERT_NE(begin, nullptr);
   ASSERT_NE(begin->getStmts(), nullptr);
-  EXPECT_EQ(begin->getStmts()->size(), 1u) << "expected exactly 1 statement: $display(\"one line\")";
+  EXPECT_EQ(begin->getStmts()->size(), 2u) << "expected 2 statements: $display(\"one line\") and $display(\"tab\\there\")";
 }
 
 // ----
@@ -169,6 +182,37 @@ TEST_F(StringBasics, Argument_HasStringTypespec) {
   ASSERT_NE(c->getTypespec(), nullptr) << "string constant has no typespec";
   EXPECT_NE(c->getTypespec()->getActual<hldb::StringTypespec>(), nullptr)
       << "Sec 5.9: string literal must have a StringTypespec in HLDB";
+}
+
+// ----
+// Sec 5.3: a tab is white space and separates tokens: "logic<TAB>separated_by_tab"
+// declares a variable.
+// ----
+TEST_F(StringBasics, TabSeparatesTokens) {
+  const hldb::Module *const m = getTop(m_design);
+  ASSERT_NE(m, nullptr);
+  const hldb::Variable *const v = hldb::findByName<hldb::Variable>("separated_by_tab", m->getVariables());
+  ASSERT_NE(v, nullptr) << "variable 'separated_by_tab' not found";
+  EXPECT_EQ(v->getStartLine(), 16u);
+}
+
+// ----
+// Sec 5.3: a tab in a string literal is a significant character. "tab<TAB>here"
+// holds 8 characters, the tab among them: 64 bits (Sec 5.9).
+// ----
+TEST_F(StringBasics, TabIsSignificantInStringLiteral) {
+  const hldb::Begin *const begin = getBegin(m_design);
+  ASSERT_NE(begin, nullptr);
+  ASSERT_NE(begin->getStmts(), nullptr);
+  ASSERT_EQ(begin->getStmts()->size(), 2u);
+  const hldb::SysTaskCall *const call = any_cast<const hldb::SysTaskCall *>((*begin->getStmts())[1]);
+  ASSERT_NE(call, nullptr) << "stmt[1] is not a SysTaskCall";
+  ASSERT_NE(call->getArguments(), nullptr);
+  ASSERT_EQ(call->getArguments()->size(), 1u);
+  const hldb::Constant *const c = call->getArguments()->at(0)->getHighConn<hldb::Constant>();
+  ASSERT_NE(c, nullptr) << "argument is not a Constant";
+  EXPECT_EQ(c->getValue(), std::string_view("tab\there"));
+  EXPECT_EQ(c->getSize(), 64) << "Sec 5.9: 8 characters, the tab included, x 8 bits";
 }
 
 }  // namespace hlc

@@ -14,24 +14,30 @@
  limitations under the License.
 */
 
-// Validates that the `include compiler directive is recorded in HLDB and that
-// including an empty file does not affect the compiled module.
+// Validates that the `include compiler directive (IEEE 1800-2023 Sec 22.4) is
+// recorded in HLDB and that including an empty file does not affect the
+// compiled module.
 //
 // SV source:
-//   `include "/dev/null"   // include an empty file (Unix null device)
-//   module empty();
-//   endmodule
+//   16: `include "5.6.4--compiler-directives-include.svh"   // an empty file
+//   18: module empty();
+//   19: endmodule
+//
+// The included file sits next to the fixture and is empty. (The original
+// fixture included "/dev/null", which is not a regular file on any platform:
+// the include could not be resolved, so it tested nothing.)
 //
 // HLDB structure:
 //   SourceFile
-//     vpiIncludes (1 item): SourceFile name:"/dev/null"
+//     vpiIncludes (1 item): SourceFile name:"5.6.4--compiler-directives-include.svh"
 //   Module name:empty  -- one empty module, no nets, no processes
 //
 // The `include directive is recorded as a child SourceFile in the parent
-// SourceFile's vpiIncludes list.  The included file contributes no nodes
-// to the design since /dev/null is empty.
+// SourceFile's vpiIncludes list. The included file contributes no nodes to
+// the design since it is empty.
 
 #include <hlc/Common/ISession.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -77,22 +83,26 @@ TEST_F(CompilerDirectivesInclude, OneIncludeRecorded) {
   EXPECT_EQ(sf->getIncludes()->size(), 1u) << "exactly one `include directive should be recorded";
 }
 
-TEST_F(CompilerDirectivesInclude, IncludedFileNameContainsNull) {
-  // The SV uses `include "/dev/null".  The exact name stored by HLC is
-  // platform-dependent ("/dev/null" on Unix), but it will always contain
-  // "null" as part of the path.
+// Sec 22.4: the included file is found and its (empty) contents compiled
+// in place of the directive.
+TEST_F(CompilerDirectivesInclude, CompilesWithoutErrors) {
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_syntaxes, 0);
+  EXPECT_EQ(stats.m_errors, 0) << "the included file must be found";
+}
+
+TEST_F(CompilerDirectivesInclude, IncludedFileIsTheHeader) {
   const hldb::SourceFile *const sf = getSourceFile(m_design);
   ASSERT_NE(sf, nullptr);
   ASSERT_NE(sf->getIncludes(), nullptr);
   ASSERT_EQ(sf->getIncludes()->size(), 1u);
   const hldb::SourceFile *const inc = (*sf->getIncludes())[0];
   ASSERT_NE(inc, nullptr);
-  const std::string_view name = inc->getName();
-  EXPECT_NE(name.find("null"), std::string_view::npos) << "included file name should contain 'null'; got: " << name;
+  EXPECT_EQ(inc->getName(), std::string_view("5.6.4--compiler-directives-include.svh"));
 }
 
 TEST_F(CompilerDirectivesInclude, IncludedFileHasNoNets) {
-  // The included file (/dev/null) is empty, so its SourceFile node should
+  // The included file is empty, so its SourceFile node should
   // carry no nets or other content.
   const hldb::SourceFile *const sf = getSourceFile(m_design);
   ASSERT_NE(sf, nullptr);

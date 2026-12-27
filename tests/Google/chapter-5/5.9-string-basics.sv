@@ -13,9 +13,10 @@
 :tags: 5.9 5.3
 */
 module top();
-
+  logic	separated_by_tab;
   initial begin
     $display("one line");
+    $display("tab	here");
   end
 
 endmodule

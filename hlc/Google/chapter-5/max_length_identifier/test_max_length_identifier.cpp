@@ -23,6 +23,11 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
+#include <hldb/design.h>
+#include <hldb/module.h>
+#include <hldb/variable.h>
+
 #include <gtest/gtest.h>
 
 #include <string>
@@ -41,6 +46,16 @@ TEST_F(MaxLengthIdentifierTest, ReportsIdentifierOverMaximum) {
   ASSERT_NE(event, nullptr) << "the 1025-character identifier on line 20 must be reported";
   ASSERT_FALSE(event->getArguments().empty());
   EXPECT_EQ(event->getArguments().front().m_value, std::string(1025, 'a'));
+}
+
+TEST_F(MaxLengthIdentifierTest, AcceptsIdentifierOfMaximumLength) {
+  // Sec 5.6: the maximum length "shall be at least 1024 characters", so the
+  // 1024-character identifier on line 21 declares a variable.
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr) << "module 'top' not found";
+  const hldb::Variable *const v = hldb::findByName<hldb::Variable>(std::string(1024, 'b'), top->getVariables());
+  ASSERT_NE(v, nullptr) << "the 1024-character variable on line 21 must be declared";
+  EXPECT_EQ(v->getStartLine(), 21u);
 }
 
 }  // namespace hlc

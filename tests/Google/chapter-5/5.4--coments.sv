@@ -20,4 +20,8 @@ module empty (
    */
 
   // single line comment
+  /* outer /* inner */ logic after_nested;
+  /* a // inside a block comment */ logic after_block;
+  // a /* inside a line comment
+  logic after_line;
 endmodule

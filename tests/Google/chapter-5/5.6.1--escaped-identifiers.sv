@@ -20,5 +20,5 @@ module identifiers();
   reg \net1/\net2 ;
   reg \{a,b} ;
   reg \a*(b+c) ;
-
+  reg \module ;
 endmodule

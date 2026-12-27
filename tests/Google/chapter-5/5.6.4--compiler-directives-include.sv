@@ -13,7 +13,7 @@
 :tags: 5.6.4
 */
 
-`include "/dev/null"
+`include "5.6.4--compiler-directives-include.svh"
 
 module empty();
 endmodule

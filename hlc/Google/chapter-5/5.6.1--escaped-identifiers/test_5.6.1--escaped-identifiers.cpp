@@ -25,8 +25,14 @@
 //   \net1/\net2         -> "net1/\net2"
 //   \{a,b}              -> "{a,b}"
 //   \a*(b+c)            -> "a*(b+c)"
+//   \module             -> "module"   (line 23, an escaped keyword)
 //
-// HLDB: Module name:identifiers with 6 Variable nodes, all LogicTypespec.
+// IEEE 1800-2023 Sec 5.6.1: "An escaped keyword is treated as a user-defined
+// identifier." Sec 5.6.2: "A SystemVerilog keyword preceded by an escape
+// character is not interpreted as a keyword." So \module declares a variable
+// named module.
+//
+// HLDB: Module name:identifiers with 7 Variable nodes, all LogicTypespec.
 // No syntax errors -- escaped identifiers may contain any printable character.
 
 #include <hlc/Common/ISession.h>
@@ -58,14 +64,14 @@ static bool hasVariable(const hldb::Module *m, std::string_view name) {
 // ----
 TEST_F(EscapedIdentifiers, ModuleExists) { ASSERT_NE(getTop(m_design), nullptr) << "module 'identifiers' not found"; }
 
-TEST_F(EscapedIdentifiers, SixVariablesExist) {
+TEST_F(EscapedIdentifiers, SevenVariablesExist) {
   const hldb::Module *const m = getTop(m_design);
   ASSERT_NE(m, nullptr);
   ASSERT_NE(m->getVariables(), nullptr);
-  EXPECT_EQ(m->getVariables()->size(), 6u);
+  EXPECT_EQ(m->getVariables()->size(), 7u);
 }
 
-// None of the 6 declarations use a net-type keyword (all bare `logic`), so
+// None of the 7 declarations use a net-type keyword (all bare `logic`), so
 // per IEEE 1800-2023 Sec 6.7/6.8 the module must have no nets.
 TEST_F(EscapedIdentifiers, ModuleHasNoNets) {
   const hldb::Module *const m = getTop(m_design);
@@ -104,6 +110,18 @@ TEST_F(EscapedIdentifiers, VariableCurlyAB) {
 TEST_F(EscapedIdentifiers, VariableAStarBPlusC) {
   // \a*(b+c)  ->  "a*(b+c)"
   EXPECT_TRUE(hasVariable(getTop(m_design), "a*(b+c)")) << "Variable 'a*(b+c)' not found";
+}
+
+// ----
+// Sec 5.6.2: an escaped keyword is an identifier, not a keyword.
+// ----
+TEST_F(EscapedIdentifiers, EscapedKeywordIsAnIdentifier) {
+  // \module  ->  "module"
+  const hldb::Module *const m = getTop(m_design);
+  ASSERT_NE(m, nullptr);
+  const hldb::Variable *const v = hldb::findByName<hldb::Variable>("module", m->getVariables());
+  ASSERT_NE(v, nullptr) << "Variable 'module' not found: \\module must not be read as the keyword";
+  EXPECT_EQ(v->getStartLine(), 23u);
 }
 
 }  // namespace hlc
