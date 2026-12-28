@@ -30,3 +30,13 @@ package p;
     return top.s;
   endfunction
 endpackage
+
+// A call through the name of a module is a hierarchical reference too.
+module top2;
+  function int hf(); return 1; endfunction
+  task ht(); endtask
+endmodule
+package p2;
+  function int g(); return top2.hf(); endfunction
+  task k(); top2.ht(); endtask
+endpackage
