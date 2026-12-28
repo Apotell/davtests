@@ -40,8 +40,6 @@ class IntegersDecimalXzIllegal : public Test {
 };
 
 TEST_F(IntegersDecimalXzIllegal, DigitThenXIsSyntaxError) {
-  GTEST_SKIP() << "Sec 5.7.1: HLC accepts the decimal number 16'd1x, which mixes a decimal digit with an x "
-                  "digit, instead of reporting a syntax error";
   EXPECT_NE(findEvent(EventType::ParseError, 24), nullptr)
       << "Sec 5.7.1: 16'd1x is not a decimal_number and must be a syntax error";
 }

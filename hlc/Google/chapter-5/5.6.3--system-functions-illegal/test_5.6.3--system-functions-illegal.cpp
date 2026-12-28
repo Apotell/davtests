@@ -49,8 +49,6 @@ class SystemFunctionsIllegal : public Test {
 // Footnote 55: no white space between the $ and the name.
 // ----
 TEST_F(SystemFunctionsIllegal, DollarFollowedBySpaceIsSyntaxError) {
-  GTEST_SKIP() << "Sec 5.6.3 footnote 55: HLC accepts '$ display' as a call of the system task $display "
-                  "instead of reporting a syntax error";
   EXPECT_NE(findEvent(EventType::ParseError, 24), nullptr)
       << "Sec 5.6.3: '$ display' (white space after the $) must be a syntax error";
 }

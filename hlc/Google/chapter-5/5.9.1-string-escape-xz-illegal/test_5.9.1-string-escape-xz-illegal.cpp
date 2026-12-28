@@ -52,14 +52,10 @@ class StringEscapeXzIllegal : public Test {
 };
 
 TEST_F(StringEscapeXzIllegal, OctalEscapeWithXIsError) {
-  GTEST_SKIP() << "Sec 5.9.1: HLC accepts the escape sequence \\1x (an x digit in an octal escape) without "
-                  "an error";
   EXPECT_TRUE(errorReportedAt(27)) << "Sec 5.9.1: an x digit in an octal escape sequence is illegal";
 }
 
 TEST_F(StringEscapeXzIllegal, HexEscapeWithZIsError) {
-  GTEST_SKIP() << "Sec 5.9.1: HLC accepts the escape sequence \\x1z (a z digit in a hex escape) without "
-                  "an error";
   EXPECT_TRUE(errorReportedAt(28)) << "Sec 5.9.1: a z digit in a hex escape sequence is illegal";
 }
 

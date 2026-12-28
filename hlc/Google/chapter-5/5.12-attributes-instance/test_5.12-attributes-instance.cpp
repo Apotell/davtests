@@ -53,8 +53,6 @@ static const hldb::RefInstance *getInstance(const hldb::Design *design) {
 }
 
 TEST_F(AttributesInstance, CompilesWithoutErrors) {
-  GTEST_SKIP() << "Sec 5.12: HLC drops the attribute on the instance u and reports objects left without a "
-                  "parent";
   EXPECT_EQ(m_session->getEventListener()->getStats().m_errors, 0)
       << "Sec 5.12: attributes on an instance and on a port connection are legal";
 }
@@ -70,11 +68,12 @@ TEST_F(AttributesInstance, PortConnectionHasAttribute) {
   EXPECT_EQ(arg->getAttributes()->at(0)->getName(), std::string_view("conn_attr"));
 }
 
-// The HLDB model has no attribute relation on an instance, so where keep
-// belongs cannot be checked yet.
 TEST_F(AttributesInstance, InstanceHasAttribute) {
-  GTEST_SKIP() << "Sec 5.12: the attribute keep on the module instantiation u is not in the model; the "
-                  "HLDB instance has no attribute relation";
+  const hldb::RefInstance *const u = getInstance(m_design);
+  ASSERT_NE(u, nullptr) << "instance 'u' not found";
+  ASSERT_NE(u->getAttributes(), nullptr) << "Sec 5.12: the module instantiation u carries an attribute";
+  ASSERT_EQ(u->getAttributes()->size(), 1u);
+  EXPECT_EQ(u->getAttributes()->at(0)->getName(), std::string_view("keep"));
 }
 
 }  // namespace hlc

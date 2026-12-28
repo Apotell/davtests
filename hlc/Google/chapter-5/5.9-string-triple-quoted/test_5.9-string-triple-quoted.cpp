@@ -70,14 +70,11 @@ static const hldb::Constant *getStringArg(const hldb::Design *design, size_t ind
 }
 
 TEST_F(StringTripleQuoted, CompilesWithoutErrors) {
-  GTEST_SKIP() << "Sec 5.9: HLC reports a syntax error for a triple-quoted string literal";
   EXPECT_EQ(m_session->getEventListener()->getStats().m_errors, 0)
       << "Sec 5.9: a triple-quoted string is a legal string literal";
 }
 
 TEST_F(StringTripleQuoted, ValueKeepsInnerQuotes) {
-  GTEST_SKIP() << "Sec 5.9: HLC reports a syntax error for a triple-quoted string literal and builds no "
-                  "string constant for it";
   const hldb::Constant *const c = getStringArg(m_design, 0);
   ASSERT_NE(c, nullptr) << "string argument of the first $display not found";
   EXPECT_EQ(c->getConstType(), vpiStringConst);
@@ -85,8 +82,6 @@ TEST_F(StringTripleQuoted, ValueKeepsInnerQuotes) {
 }
 
 TEST_F(StringTripleQuoted, ValueKeepsNewline) {
-  GTEST_SKIP() << "Sec 5.9: HLC reports a syntax error for a triple-quoted string literal and builds no "
-                  "string constant for it";
   const hldb::Constant *const c = getStringArg(m_design, 1);
   ASSERT_NE(c, nullptr) << "string argument of the second $display not found";
   EXPECT_EQ(c->getConstType(), vpiStringConst);

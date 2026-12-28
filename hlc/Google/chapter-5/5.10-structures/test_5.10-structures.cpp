@@ -334,8 +334,6 @@ TEST_F(Structure, FourthAssignmentKeysAreMembers) {
 // a vpiAssignmentPatternOp operation whose typespec is ms_t.
 // ----
 TEST_F(Structure, FifthAssignmentIsTypedAssignmentPattern) {
-  GTEST_SKIP() << "Sec 5.10/37.59: HLC builds ms_t'{0, 1} as a cast whose operand is a concatenation, "
-                  "instead of an assignment pattern operation with typespec ms_t";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
 

@@ -275,8 +275,6 @@ TEST_F(ArraysKeyIndex, SecondPatternValueIsZero) {
 // detail 5: an assignment pattern operation whose typespec is triple.
 // ----
 TEST_F(ArraysKeyIndex, TypedArrayLiteralIsAssignmentPattern) {
-  GTEST_SKIP() << "Sec 5.11/37.59: HLC builds triple'{0, 1, 2} as a cast whose operand is a concatenation, "
-                  "instead of an assignment pattern operation with typespec triple";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", top->getVariables());
