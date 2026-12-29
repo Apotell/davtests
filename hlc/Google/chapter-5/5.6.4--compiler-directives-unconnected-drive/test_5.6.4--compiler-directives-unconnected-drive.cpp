@@ -34,6 +34,7 @@
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/vpi_user.h>
 
 namespace hlc {
 
@@ -69,6 +70,16 @@ TEST_F(CompilerDirectivesUnconnectedDrive, ModuleHasNoAttributes) {
   ASSERT_NE(m, nullptr);
   EXPECT_TRUE(!m->getAttributes() || m->getAttributes()->empty())
       << "`unconnected_drive should not produce attribute nodes";
+}
+
+// ----
+// 22.9: "When pull1 is specified, all unconnected input ports are automatically pulled up" -- ts
+// lies between `unconnected_drive pull1 and `nounconnected_drive.
+// ----
+TEST_F(CompilerDirectivesUnconnectedDrive, ModuleUnconnectedDriveIsPull1) {
+  const hldb::Module *const m = getTop(m_design);
+  ASSERT_NE(m, nullptr);
+  EXPECT_EQ(m->getUnconnDrive(), vpiPull1);
 }
 
 }  // namespace hlc

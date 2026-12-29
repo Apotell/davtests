@@ -31,9 +31,7 @@
 //     Module name:cd   -- the celldefine-wrapped module
 //     Module name:ncd  -- the plain module
 //
-// Note: `celldefine is a compiler hint for SDF timing tools; HLC accepts
-// it without error but the cell-flag distinction is not surfaced in HLDB.
-// Both modules appear as structurally identical empty Module nodes.
+// IEEE 1800-2023 22.10: cd is tagged as a cell module (vpiCellInstance), ncd is not.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -93,6 +91,22 @@ TEST_F(CompilerDirectivesCelldefine, NoncelldefineModuleHasNoProcesses) {
   const hldb::Module *const m = hldb::findByDefName<hldb::Module>("ncd", m_design->getAllModules());
   ASSERT_NE(m, nullptr);
   EXPECT_TRUE(!m->getProcesses() || m->getProcesses()->empty());
+}
+
+// ----
+// 22.10: "The directives `celldefine and `endcelldefine tag modules as cell modules." -- cd is
+// tagged, ncd (after `endcelldefine) is not.
+// ----
+TEST_F(CompilerDirectivesCelldefine, CelldefineModuleIsACell) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("cd", m_design->getAllModules());
+  ASSERT_NE(m, nullptr);
+  EXPECT_TRUE(m->getCellInstance());
+}
+
+TEST_F(CompilerDirectivesCelldefine, NoncelldefineModuleIsNotACell) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("ncd", m_design->getAllModules());
+  ASSERT_NE(m, nullptr);
+  EXPECT_FALSE(m->getCellInstance());
 }
 
 }  // namespace hlc

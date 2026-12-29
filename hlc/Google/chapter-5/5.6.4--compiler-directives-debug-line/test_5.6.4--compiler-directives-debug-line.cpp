@@ -66,6 +66,17 @@ TEST_F(CompilerDirectivesDebugLine, NoProcesses) {
   EXPECT_TRUE(!m->getProcesses() || m->getProcesses()->empty()) << "`line directive should produce no processes";
 }
 
+// ----
+// 22.12: "The `line directive shall set the line number and file name of the following line to
+// those specified in the directive." -- `line 1 sits on the line before endmodule, so the module
+// ends on line 1.
+// ----
+TEST_F(CompilerDirectivesDebugLine, LineDirectiveRenumbersTheFollowingLine) {
+  const hldb::Module *const m = getTop(m_design);
+  ASSERT_NE(m, nullptr);
+  EXPECT_EQ(m->getEndLine(), 1u);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {
