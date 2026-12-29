@@ -32,7 +32,7 @@
 // Checked:
 //   - design has module top with 1 variable ('val')
 //   - variable 'val' RefTypespec name is "e"
-//   - variable 'val' RefTypespec vpiActual resolves to LogicTypespec (enum base type in HLDB)
+//   - variable 'val' RefTypespec vpiActual resolves to the TypedefTypespec 'e' (Sec 6.18)
 //   - module owns a TypedefTypespec named "e"
 //   - TypedefTypespec 'e' alias RefTypespec vpiActual resolves to EnumTypespec
 //   - EnumTypespec has 3 consts: a, b, c
@@ -49,7 +49,6 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
-#include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/scope.h>
@@ -76,7 +75,7 @@ TEST_F(EnumTypedefTest, OneVariableExists) {
 }
 
 // ---------------------------------------------------------------------------
-// Variable 'val' -- typespec RefTypespec named "e" resolves to LogicTypespec
+// Variable 'val' -- typespec RefTypespec named "e" resolves to the typedef "e"
 // ---------------------------------------------------------------------------
 TEST_F(EnumTypedefTest, ValVariableTypespecNameIsE) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
@@ -88,12 +87,16 @@ TEST_F(EnumTypedefTest, ValVariableTypespecNameIsE) {
   EXPECT_EQ(rts->getName(), std::string_view("e"));
 }
 
-TEST_F(EnumTypedefTest, ValVariableTypespecActualIsLogic) {
+TEST_F(EnumTypedefTest, ValVariableTypespecActualIsTypedefE) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const val = hldb::findByName<hldb::Variable>("val", top->getVariables());
   ASSERT_NE(val, nullptr);
-  EXPECT_NE(val->getTypespec()->getActual<hldb::TypedefTypespec>(), nullptr) << "enum 'e' resolves to TypedefTypespec";
+  ASSERT_NE(val->getTypespec(), nullptr);
+  const hldb::Any *const actual = val->getTypespec()->getActual();
+  ASSERT_NE(actual, nullptr);
+  ASSERT_EQ(actual->getAnyType(), hldb::AnyType::TypedefTypespec);
+  EXPECT_EQ(static_cast<const hldb::TypedefTypespec *>(actual)->getName(), std::string_view("e"));
 }
 
 // ---------------------------------------------------------------------------

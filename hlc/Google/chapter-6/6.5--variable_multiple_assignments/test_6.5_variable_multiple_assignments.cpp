@@ -24,22 +24,12 @@
 //     assign v = 13;
 //   endmodule
 //
-// What to check and why (IEEE 1800-2023 10.3.2 "Continuous assignment",
-// p.248-249, checked before any test code was written):
-//   "Variables can only be driven by one continuous assignment ..." "int
-//   v" is not a net-type keyword (IEEE 1800-2023 6.7 does not list it),
-//   so "v" must be a Variable per 6.8, and this file drives that Variable
-//   with TWO separate continuous assignments -- exactly the construct
-//   the quoted sentence forbids.
-//
-//   A prior version of this test used hldb::Net/getNets() for "v"
-//   throughout, and ended with a test asserting m_errors == 0 as
-//   "Compiler_NoErrorsReported" -- treating this spec violation as
-//   correct, passing behavior. This version fixes "v" to Variable (real
-//   bug if it's still a Net) and replaces the old "no errors" test with
-//   one that documents the actual bug: the compiler currently reports NO
-//   error for a construct the spec says is limited to "one" continuous
-//   assignment.
+// What to check and why (IEEE 1800-2023 6.5 "Nets and variables", p.90):
+//   "variables can be written by one continuous assignment or one port"
+//   and "it shall be an error to have multiple continuous assignments ...
+//   writing to any term in the expansion of the longest static prefix of
+//   a variable". "int v" has no net type, so "v" is a Variable (6.8), and
+//   this file writes it with TWO continuous assignments.
 //
 // What is checked:
 //   - module top exists, has zero Nets and exactly 1 Variable "v" (no
@@ -48,16 +38,8 @@
 //     getActual<hldb::Variable>() (NOT Net); first RHS Constant "12",
 //     second RHS Constant "13"; both RHS constants are vpiIntConst
 //   - top has no processes
-//   - THE POINT OF THIS FILE: the compiler currently reports zero errors
-//     for driving "v" with two continuous assignments, which IEEE
-//     1800-2023 10.3.2 limits to "one" -- a real, non-skipped,
-//     currently-failing assertion documenting this bug (not yet
-//     personally verified by re-running with the check removed, so no
-//     GTEST_SKIP() is added per the established gating rule)
-//
-// What is NOT checked and why:
-//   - none: every corner above is fully structural and checkable without
-//     simulation.
+//   - the two continuous assignments to "v" are reported at the first
+//     one (line 20)
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>

@@ -43,9 +43,8 @@
 //   hldb::Net/getNets() for "myenum" -- the same net/variable
 //   misclassification bug found and fixed elsewhere this session. This
 //   version targets hldb::Variable for "myenum" instead, and replaces
-//   the old Compiler_NoErrorsReported test (documented as "HLC does not
-//   reject a 4-bit literal...") with a real failing bug test matching
-//   the tag.
+//   the old Compiler_NoErrorsReported test with a test of the error the
+//   tag requires.
 //
 // What is checked:
 //   - module top has no Nets and exactly 1 Variable "myenum"
@@ -55,9 +54,8 @@
 //   - "myenum" has typespec resolving to EnumTypespec, no initial value
 //   - top has no processes
 //   - THE POINT OF THIS FILE: the compiler should report at least one
-//     error for the 4-bit-literal/3-bit-base size mismatch, per IEEE
-//     1800-2023 6.19 quoted above -- a real, non-skipped,
-//     currently-failing assertion
+//     error for the 4-bit-literal/3-bit-base size mismatch of each
+//     constant (24:4, 25:4), per IEEE 1800-2023 6.19 quoted above
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without

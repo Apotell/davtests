@@ -28,54 +28,32 @@
 //   is exactly the circumstance the spec describes, and it is legal,
 //   not an error. This file has no :should_fail_because: tag.
 //
-//   IMPORTANT -- this is a non-elaborated compiler, not an elaborator:
-//   per the project's explicit design decision (HLC records only what
-//   the source states; it never materializes a Net/Variable for an
-//   implicitly-declared identifier -- see the nonelaborated-model
-//   design notes), the *correct*, non-buggy shape for "c" in "top" is a
-//   plain RefObj named "c" with a null vpiActual, and NO Net object in
-//   top's vpiNet collection. A later elaboration pass is what would
-//   eventually materialize the real net. A prior version of this file
-//   asserted the opposite (expected a real Net / a resolved vpiActual
-//   for "c") and treated that absence as a bug -- it was not; those
-//   assertions have been corrected to match the deliberate
-//   non-elaborated model.
-//
-//   Separately, a prior version of this file's comment claimed "HLC
-//   reports IllegalImplicitNet twice" for this
-//   construct. That was a real bug (an elaboration-only error being
-//   reported by a non-elaborating compiler) but it predates this
-//   revision: HLC now reports the correctly-scoped FailedToBind
-//   instead, and does not report a plain (non-hierarchical,
-//   non-package-scoped) unresolved RefObj like "c" is here (a possible
-//   implicit net) -- so no error or warning should be reported for it at all.
-//   This file asserts that directly instead of repeating the old,
-//   now-stale IllegalImplicitNet claim.
+//   HLC builds the definition model: it records what the source declares
+//   and does not create a net object for an implicitly declared net. So
+//   "c" in "top" is a plain RefObj named "c" with a null vpiActual, and
+//   top's vpiNet collection holds no Net "c".
 //
 // What is checked:
 //   - design has exactly 2 modules (top, test)
-//   - top has explicit nets a (=1), b (=0), d only; "c" is implicit and
-//     correctly absent from vpiNet in this non-elaborated model
-//   - top has 1 ContAssign: lhs=d, rhs=c (RefObj "c" stays unresolved --
-//     vpiActual is null, matching the non-elaborated model)
+//   - top has explicit nets a, b (each with a net declaration assignment,
+//     "1" and "0", 6.7.1/10.3.1) and d only; the definition model holds no
+//     Net "c"
+//   - top has 1 ContAssign: lhs=d, rhs=c (RefObj "c" is unbound)
 //   - top has 1 RefInstance named "mod" with 3 port connections; the
-//     "c" connection's RefObj likewise stays unresolved (vpiActual null)
-//   - RefInstance "mod" typespec is a ModuleTypespec pointing to test
-//     (via getName()); ModuleTypespec::getModule() is null for this
-//     pattern (pinned known limitation -- getName() is the reliable way
-//     to identify the submodule)
+//     "c" connection's RefObj is likewise unbound
+//   - RefInstance "mod" typespec is a ModuleTypespec named "test" whose
+//     getModule() is the definition of module test
 //   - test (the submodule, where c is a real explicit "output c" port)
 //     has 3 nets (a, b, c) and 3 ports (a:input, b:input, c:output);
 //     ContAssign RHS is vpiBitOrOp(a, b)
-//   - THE POINT OF THIS FILE: per IEEE 1800-2023 6.10, "c" used only in
-//     the port connection list of "test mod(a, b, c);" is a legal
-//     implicit-net circumstance, and HLC must report zero errors or
-//     warnings for it while leaving it correctly unresolved in the
-//     non-elaborated graph.
 //
 // What is NOT checked and why:
-//   - none: every corner above is fully structural and checkable without
-//     simulation.
+//   - the implicit net "c" itself (scalar, default net type wire): not
+//     created in the definition model
+//   - diagnostics for the two references to "c" (20:17, 22:13): 6.10
+//     makes them legal, so none should be reported, but a check that a
+//     diagnostic is absent proves nothing about the construct. HLC
+//     currently warns that it cannot resolve "c" at both places.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -125,24 +103,28 @@ TEST_F(ImplicitPortConnectionTest, TopHasThreeNets) {
   EXPECT_EQ(top->getNets()->size(), 3u) << "expected nets a, b, d -- 'c' is implicit and absent from vpiNet";
 }
 
-TEST_F(ImplicitPortConnectionTest, TopANetHasInitialValueOne) {
+// IEEE 1800-2023 6.7.1, 10.3.1: "wire a = 1" is a net declaration assignment.
+TEST_F(ImplicitPortConnectionTest, TopANetHasDeclarationAssignmentOne) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Net *const a = hldb::findByName<hldb::Net>("a", top->getNets());
   ASSERT_NE(a, nullptr) << "net 'a' not found in top";
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
-  ASSERT_NE(init, nullptr) << "net 'a' has no initial value";
-  EXPECT_EQ(init->getDecompile(), "1");
+  EXPECT_TRUE(a->getNetDeclAssign()) << "net 'a' has a net declaration assignment";
+  const hldb::Constant *const value = a->getValue<hldb::Constant>();
+  ASSERT_NE(value, nullptr) << "net 'a' has no declaration assignment value";
+  EXPECT_EQ(value->getDecompile(), std::string_view("1"));
 }
 
-TEST_F(ImplicitPortConnectionTest, TopBNetHasInitialValueZero) {
+// IEEE 1800-2023 6.7.1, 10.3.1: "wire b = 0" is a net declaration assignment.
+TEST_F(ImplicitPortConnectionTest, TopBNetHasDeclarationAssignmentZero) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Net *const b = hldb::findByName<hldb::Net>("b", top->getNets());
   ASSERT_NE(b, nullptr) << "net 'b' not found in top";
-  const hldb::Constant *const init = b->getValue<hldb::Constant>();
-  ASSERT_NE(init, nullptr) << "net 'b' has no initial value";
-  EXPECT_EQ(init->getDecompile(), "0");
+  EXPECT_TRUE(b->getNetDeclAssign()) << "net 'b' has a net declaration assignment";
+  const hldb::Constant *const value = b->getValue<hldb::Constant>();
+  ASSERT_NE(value, nullptr) << "net 'b' has no declaration assignment value";
+  EXPECT_EQ(value->getDecompile(), std::string_view("0"));
 }
 
 TEST_F(ImplicitPortConnectionTest, TopDNetExists) {
@@ -156,15 +138,13 @@ TEST_F(ImplicitPortConnectionTest, CIsNotMaterializedAsNetInTop) {
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getNets(), nullptr);
   EXPECT_EQ(hldb::findByName<hldb::Net>("c", top->getNets()), nullptr)
-      << "IEEE 1800-2023 6.10 mandates 'c' (used only in the port connection list of "
-         "'test mod(a, b, c)', never declared in top) be treated as an implicit scalar net -- "
-         "but HLC is a non-elaborated compiler and never materializes a Net object for an "
-         "implicitly-declared identifier; that is deferred to a later elaboration pass. No Net "
-         "named 'c' should exist here.";
+      << "IEEE 1800-2023 6.10 makes 'c' (used only in the port connection list of "
+         "'test mod(a, b, c)', never declared in top) an implicit scalar net; the definition "
+         "model creates no net object for it.";
 }
 
 // ---------------------------------------------------------------------------
-// top -- assign d = c (RHS 'c' stays an unresolved RefObj -- non-elaborated model)
+// top -- assign d = c (RHS 'c' stays an unbound RefObj in the definition model)
 // ---------------------------------------------------------------------------
 TEST_F(ImplicitPortConnectionTest, TopContAssignLhsIsD) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
@@ -186,9 +166,8 @@ TEST_F(ImplicitPortConnectionTest, TopContAssignRhsCStaysUnresolvedRefObj) {
   ASSERT_NE(rhs, nullptr) << "ContAssign RHS is not a RefObj";
   EXPECT_EQ(rhs->getName(), "c");
   EXPECT_EQ(rhs->getActual<hldb::Net>(), nullptr)
-      << "'c' is the legal IEEE 1800-2023 6.10 implicit-net circumstance, but HLC's "
-         "non-elaborated model never resolves it to a materialized Net -- vpiActual should "
-         "stay null here; resolution is elaboration's job.";
+      << "'c' is an implicit net (IEEE 1800-2023 6.10); the definition model holds no net "
+         "object for it, so the reference stays unbound.";
 }
 
 // ---------------------------------------------------------------------------
@@ -239,9 +218,8 @@ TEST_F(ImplicitPortConnectionTest, TopPortCConnectionHasNoActual) {
   ASSERT_NE(hc, nullptr) << "arg c highConn is not a RefObj";
   EXPECT_EQ(hc->getName(), "c");
   EXPECT_EQ(hc->getActual<hldb::Net>(), nullptr)
-      << "'c' is the legal IEEE 1800-2023 6.10 implicit-net circumstance in the port connection "
-         "list, but HLC's non-elaborated model never resolves it to a materialized Net -- "
-         "vpiActual should stay null here; resolution is elaboration's job.";
+      << "'c' is an implicit net (IEEE 1800-2023 6.10); the definition model holds no net "
+         "object for it, so the port connection stays unbound.";
 }
 
 TEST_F(ImplicitPortConnectionTest, TopRefInstanceModPointsToWorkAtTest) {
@@ -259,7 +237,7 @@ TEST_F(ImplicitPortConnectionTest, TopRefInstanceModPointsToWorkAtTest) {
   EXPECT_EQ(ts->getName(), "test") << "RefInstance 'mod' in top should point to test";
 }
 
-TEST_F(ImplicitPortConnectionTest, TopRefInstanceModTypespecGetModuleIsNull) {
+TEST_F(ImplicitPortConnectionTest, TopRefInstanceModTypespecModuleIsTest) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getRefInstances(), nullptr);

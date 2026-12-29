@@ -16,9 +16,11 @@
 
 // IEEE 1800-2023 Sec 6.7.1, net_declaration footnotes:
 //   "A charge strength shall only be used with the trireg keyword."           (w_charge, line 22)
-//   A drive strength shall only be used with a net declaration assignment.   (w_drive, line 24)
 //   "When the vectored or scalared keyword is used, there shall be at least
 //   one packed dimension."                                       (v_scalar, s_scalar, lines 26-27)
+// IEEE 1800-2023 Sec 6.3.2:
+//   "Drive strength shall only be used when placing a continuous assignment
+//   on a net in the same statement that declares the net."       (w_drive, line 24)
 // Arguments: illegal_net_declarations.hlc
 
 #include <hlc/Events/EventType.h>

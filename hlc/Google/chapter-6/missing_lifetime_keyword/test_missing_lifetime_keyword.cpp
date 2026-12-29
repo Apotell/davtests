@@ -13,13 +13,12 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-// IEEE 1800-2023 Sec 23.2.2.3: a later ANSI port written with a data type but no direction inherits
 // IEEE 1800-2023 Sec 6.21: "an explicit static keyword shall be required when an initialization value
 // is specified as part of a static variable's declaration" in a static task, function or procedural
 // block. top_illegal (the section's own example): svar2 (line 38) and loop3 (40) in an initial block,
 // and y (45) in the static function fs. top_legal: svar1 is outside procedural code, loop3 and loop2
-// carry a lifetime keyword, and x is in an automatic function, so none of them is reported; their
-// lifetimes are checked in the model instead.
+// carry a lifetime keyword, and x is in an automatic function, so none of them is an error. The model
+// check covers svar1 only: a module-level variable is static.
 // Arguments: missing_lifetime_keyword.hlc
 
 #include <hlc/Events/EventType.h>

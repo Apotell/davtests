@@ -26,7 +26,10 @@
 // What to check and why (IEEE 1800-2023 6.19.5.1 "First()", p.122):
 // "function enum first(); The first() method returns the value of the
 // first member of the enumeration." "val = val.first();" is exactly
-// this legal method call. No :should_fail_because: tag.
+// this legal method call.
+// The fixture is not error-free, though: "e val = a;" declares a variable with
+// an initializer in a static procedural block without "static" or "automatic",
+// which IEEE 1800-2023 Sec 6.21 requires to be explicit; HLC reports it.
 //
 // Checked:
 //   - design has module top
@@ -36,8 +39,8 @@
 //   - assignment rhs is FuncCall "first" (prefix "val", IEEE 1800-2023 37.42)
 //   - the call's vpiPrefix is RefObj "val"; the call "first" has no args
 //   - the call's receiver RefObj "val" resolves to the local Variable
-//   - first() FuncCall carries no static return typespec (enum type is only
-//     resolved at simulation runtime)
+//
+// Not checked: the call's return type (the enumeration type, Sec 6.19.5.1).
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -210,8 +213,8 @@ TEST_F(EnumFirstTest, CompilerReportsZeroErrors) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
-  // FailedToBind does not fire for an unresolved enumerated-type method; the Linter
-  // reports NullActual instead, so check that (see Sec 6.19.5.1).
+  // The error count is not checked: the fixture declares initialized variables without a
+  // lifetime keyword, which is an error (see StaticInitializerNeedsExplicitLifetime).
 }
 
 // IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or

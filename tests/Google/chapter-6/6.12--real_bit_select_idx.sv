@@ -21,3 +21,14 @@ module top();
 
 	assign c = b[a];
 endmodule
+
+module top_idx();
+	shortreal s = 0.5;
+	real a = 0.5;
+	wire [3:0] v;
+	wire c;
+	wire [1:0] d;
+
+	assign c = v[s];
+	assign d = v[a+:2];
+endmodule

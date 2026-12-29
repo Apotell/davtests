@@ -16,7 +16,7 @@
 
 // Tests for tests/Google/chapter-6/6.6.8--ic_decl_dimensions.sv
 // Expected results follow IEEE 1800-2023 (6.6.8 generic interconnect, 6.7.1, 23.3.3.7.1,
-// 37.17, 37.24); they are not taken from any HLC log. HLC builds the definition model
+// 37.16, 37.24); they are not taken from any HLC log. HLC builds the definition model
 // (getAllModules(), RefInstance for instances), so the tests navigate module definitions.
 //
 // What to check: see the CHK/ERR list in the source below.
@@ -28,13 +28,16 @@
 //     element select to csz / two
 //   - CHK5: e0/e1 come from two declarations (lines 49, 50); l0/l1 from one (line 51); all their
 //     element connections bind to the right net
-//   - Resolution to vpiWire for every net (23.3.3.7.1, 37.17 detail 12)
+//   - Resolution to vpiWire for every net (23.3.3.7.1, 37.16 detail 12)
 //   - No errors: the whole file is legal
 // Checked only in an elaborated design (m_design->getElaborated()):
-//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.17 detail 12)
+//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.16 detail 12)
+//   - CHK4: two keeps both unpacked dimensions [0:3][0:1], outermost first, reached through the
+//     net's typespec (an array typespec whose element is an array typespec)
+//   - CHK3/CHK5: csz [4], l0 [2], l1 [2] are unpacked arrays (array typespec with one range)
+// Checked only in an elaborated design (m_design->getElaborated()):
+//   - CHK3/CHK5: a C-style size [N] is the range [0:N-1] (7.4.2): csz [0:3], l0/l1 [0:1]
 // Not checked:
-//   - Unpacked dimension sizes [4], [0:3][0:1], [2]: no interconnect-array object / range accessor
-//     in HLDB (37.24) -- model gap
 //   - Number of generate iterations (4): the definition model holds the loop once, not per iteration
 //
 // Source under test (line numbers match the .sv file):
@@ -95,6 +98,7 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/array_typespec.h>
 #include <hldb/begin.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
@@ -292,6 +296,39 @@ TEST_F(IcDeclDimensionsTest, MultiplePackedDimensions) {
   expectRange(ts->getRanges()->at(1), "3", "0");
 }
 
+// CHK4: interconnect two [0:3][0:1] -- two unpacked dimensions, outermost first (6.6.8 allows
+// unpacked dimensions on an interconnect, 6.7.1).
+TEST_F(IcDeclDimensionsTest, MultipleUnpackedDimensions) {
+  const hldb::Module *const top = getTop();
+  ASSERT_NE(top, nullptr);
+  const hldb::Net *const two = getNet(top, "two");
+  ASSERT_NE(two, nullptr);
+  const hldb::ArrayTypespec *const outer = hldb::getTypespec<hldb::ArrayTypespec>(two);
+  ASSERT_NE(outer, nullptr) << "two is an unpacked array";
+  expectRange(outer->getRange(), "0", "3");
+  ASSERT_NE(outer->getElemTypespec(), nullptr);
+  const hldb::ArrayTypespec *const inner = outer->getElemTypespec()->getActual<hldb::ArrayTypespec>();
+  ASSERT_NE(inner, nullptr) << "the element of [0:3] is the [0:1] array";
+  expectRange(inner->getRange(), "0", "1");
+}
+
+// CHK3/CHK5: interconnect csz [4]; interconnect l0 [2], l1 [2]; -- one C-style unpacked dimension
+// each. 7.4.2: [N] is the same as [0:N-1]; the definition model may hold the size as written, so the
+// bounds are checked only in an elaborated design.
+TEST_F(IcDeclDimensionsTest, CStyleUnpackedDimensions) {
+  const hldb::Module *const top = getTop();
+  ASSERT_NE(top, nullptr);
+  const std::pair<const char *, const char *> nets[] = {{"csz", "3"}, {"l0", "1"}, {"l1", "1"}};
+  for (const std::pair<const char *, const char *> &n : nets) {
+    const hldb::Net *const net = getNet(top, n.first);
+    ASSERT_NE(net, nullptr) << n.first;
+    const hldb::ArrayTypespec *const ts = hldb::getTypespec<hldb::ArrayTypespec>(net);
+    ASSERT_NE(ts, nullptr) << n.first << " is an unpacked array";
+    ASSERT_NE(ts->getRange(), nullptr) << n.first;
+    if (m_design->getElaborated()) expectRange(ts->getRange(), "0", n.second);
+  }
+}
+
 // CHK3/CHK4: the loop body connects one element of csz and two elements of two.
 TEST_F(IcDeclDimensionsTest, GenerateElementConnections) {
   const hldb::Module *const top = getTop();
@@ -337,7 +374,7 @@ TEST_F(IcDeclDimensionsTest, SeparateAndListDeclarations) {
 }
 
 // Each net is connected to 'input wire p' of its sinks.
-// 23.3.3.7.1: an interconnect merged with a typed net takes that net's type; 37.17 detail 12 exposes
+// 23.3.3.7.1: an interconnect merged with a typed net takes that net's type; 37.16 detail 12 exposes
 // the result as vpiResolvedNetType. The resolved type exists only after elaboration (simulated net,
 // 23.3.3.7), so it is checked only in an elaborated design.
 TEST_F(IcDeclDimensionsTest, ResolvedNetTypeIsWire) {

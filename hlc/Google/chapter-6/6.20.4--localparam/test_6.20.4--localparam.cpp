@@ -119,12 +119,6 @@ TEST_F(LocalparamTest, P_IsLocalParam) {
                                      "(not overridable at instantiation)";
 }
 
-// ss.6.20.4: the value '123' is a constant_expression (ss.11.2.1).
-// It is stored in the Parameter Expr, not in Parameter::getExpr().
-TEST_F(LocalparamTest, P_ParameterExists) {
-  EXPECT_NE(getParameter(m_design, "p"), nullptr) << "Parameter for 'p' not found";
-}
-
 // ss.11.2.1: the default value must be a constant_expression; here it is
 // the integer literal 123, represented as a Constant node.
 TEST_F(LocalparamTest, P_RhsIsConstant) {

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Spec-based validation of IEEE 1800-2017 Sec 6.20.2 module parameter.
+// Spec-based validation of IEEE 1800-2023 Sec 6.20.2 module parameter.
 // SV: tests/Google/chapter-6/6.20.2--parameter.sv
 //
 //   module top();
@@ -24,10 +24,10 @@
 // -- Sec 6.20.2 constructs under test ----
 //
 // A parameter declared without an explicit type and initialised with an
-// unsized decimal integer literal (IEEE 1800-2017 Sec 6.20.2, Sec 5.7.1):
+// unsized decimal integer literal (IEEE 1800-2023 Sec 6.20.2, Sec 5.7.1):
 //   - Has an inferred LogicTypespec (HLC default for untyped parameters).
 //   - Its default value "123" is an unsigned integer constant
-//     (vpiConstType = vpiIntConst = 7) with size 64.
+//     (vpiConstType = vpiIntConst = 7) with size 32.
 //   - The default value is held by the Parameter itself (vpiExpr); a
 //     declaration creates no ParamAssign (those are for overrides only).
 //
@@ -41,8 +41,8 @@
 //                   |-- vpiTypespec  RefTypespec -> actual: LogicTypespec
 //                   `-- vpiExpr  Constant
 //                       |-- vpiTypespec  RefTypespec -> actual: IntTypespec
-//                       |-- vpiConstType: unsigned int (9)
-//                       |-- vpiSize: 64
+//                       |-- vpiConstType: int (7)
+//                       |-- vpiSize: 32
 //                       `-- vpiDecompile: "123"
 //
 // -- VPI constants ----
@@ -118,12 +118,6 @@ TEST_F(ParameterTest, Parameter_p_HasLogicTypespec) {
 // Parameter
 // ===========================================================================
 
-TEST_F(ParameterTest, Parameter_Lhs_NameIsP) {
-  const hldb::Parameter *pa = getParameter(m_design);
-  ASSERT_NE(pa, nullptr);
-  EXPECT_EQ(pa->getName(), "p");
-}
-
 TEST_F(ParameterTest, Parameter_Rhs_IsConstant) {
   const hldb::Parameter *pa = getParameter(m_design);
   ASSERT_NE(pa, nullptr);
@@ -149,15 +143,15 @@ TEST_F(ParameterTest, Parameter_Rhs_ValueIs_123) {
   EXPECT_EQ(std::string(rhs->getValue()), "123");
 }
 
-// IEEE 1800-2017 Sec 6.20.2: an untyped parameter takes its size from the
-// constant expression. An unsized decimal literal uses the host integer
-// width; HLC represents this as 64 bits.
-TEST_F(ParameterTest, Parameter_Rhs_SizeIs64) {
+// IEEE 1800-2023 Sec 6.20.2: an untyped parameter takes its size from the
+// constant expression. Sec 5.7.1: an unsized decimal literal is at least 32
+// bits wide; HLC uses 32.
+TEST_F(ParameterTest, Parameter_Rhs_SizeIs32) {
   const hldb::Parameter *pa = getParameter(m_design);
   ASSERT_NE(pa, nullptr);
   const hldb::Constant *rhs = pa->getExpr<hldb::Constant>();
   ASSERT_NE(rhs, nullptr);
-  EXPECT_EQ(rhs->getSize(), 32) << "unsized decimal literal in untyped parameter must have host-int size (32)";
+  EXPECT_EQ(rhs->getSize(), 32) << "unsized decimal literal in untyped parameter is 32 bits (Sec 5.7.1)";
 }
 }  // namespace hlc
 

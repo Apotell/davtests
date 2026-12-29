@@ -38,8 +38,8 @@
 //   hldb::Net/getNets() for "val" -- the same net/variable
 //   misclassification bug found and fixed elsewhere this session. This
 //   version targets hldb::Variable for "val" instead, and replaces the
-//   old Compiler_NoErrorsReported test with a real failing bug test
-//   matching the tag.
+//   old Compiler_NoErrorsReported test with a test of the error the tag
+//   requires.
 //
 // What is checked:
 //   - module top has no Nets and exactly 1 Variable "val"
@@ -51,9 +51,9 @@
 //   - "val" has typespec resolving to EnumTypespec, no initial value
 //   - top has no processes
 //   - THE POINT OF THIS FILE: the compiler should report at least one
-//     error for the x-value on a 2-state enum base, per IEEE 1800-2023
-//     6.19 quoted above -- a real, non-skipped, currently-failing
-//     assertion
+//     error for the x-value of "b" on the 2-state base (18:23), per IEEE
+//     1800-2023 6.19 quoted above. The standard calls it a syntax error;
+//     HLC reports it as an error, which still rejects the design.
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -203,9 +203,9 @@ TEST_F(EnumXxInvTest, NoProcesses) {
 // ---------------------------------------------------------------------------
 // The actual point of the file: x-value on a 2-state enum base is illegal
 // ---------------------------------------------------------------------------
-TEST_F(EnumXxInvTest, CompilerShouldRejectXValueOn2StateEnumButDoesNot) {
+TEST_F(EnumXxInvTest, CompilerRejectsXValueOn2StateEnum) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::IllegalEnumValue), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalEnumValue, "b", 18, 23), nullptr)
       << "IEEE 1800-2023 6.19: enumerator 'b' is given an x value while the enum has an "
          "explicit 2-state base type.";
 }

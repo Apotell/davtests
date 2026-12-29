@@ -35,19 +35,14 @@
 //
 // What is checked:
 //   - module top exists, has exactly 1 Variable (not Net) named "a"
-//   - "a" has a RefTypespec node whose vpiActual is null (realtime has
-//     no dedicated typespec class populated by HLC -- contrast: real ->
-//     RealTypespec)
+//   - "a" has a RefTypespec whose actual is a RealTypespec: realtime is
+//     synonymous with real (6.12)
 //   - "a" initial value: Constant vpiRealConst, decompile "0.5"
 //   - top has no continuous assignments, no processes
 //   - compiler reports zero errors (this file is fully legal per 6.8)
 //
 // What is NOT checked and why:
-//   - whether the RefTypespec should resolve to a TimeTypespec: kept as
-//     a GTEST_SKIP with real, currently-failing assertion code beneath
-//     it (removing the skip fails today) -- HLC does not yet populate
-//     this typespec at all, so there is nothing to compare against the
-//     spec beyond "it should eventually be non-null and a TimeTypespec".
+//   - nothing: every point above is checkable in the definition model.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -58,7 +53,7 @@
 #include <hldb/design.h>
 #include <hldb/module.h>
 #include <hldb/ref_typespec.h>
-#include <hldb/time_typespec.h>
+#include <hldb/real_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -99,7 +94,7 @@ TEST_F(RealtimeTest, AHasTypespec) {
   EXPECT_NE(a->getTypespec(), nullptr) << "'a' should have a RefTypespec node";
 }
 
-TEST_F(RealtimeTest, ATypespecActualIsNull) {
+TEST_F(RealtimeTest, ATypespecResolvesToRealTypespec) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
@@ -108,17 +103,6 @@ TEST_F(RealtimeTest, ATypespecActualIsNull) {
   ASSERT_NE(rts, nullptr);
   ASSERT_NE(rts->getActual(), nullptr) << "realtime variable typespec vpiActual is unset";
   EXPECT_EQ(rts->getActual()->getAnyType(), hldb::AnyType::RealTypespec);
-}
-
-TEST_F(RealtimeTest, ATypespecNameIsRealtime) {
-  const hldb::Module *const top = getTop();
-  ASSERT_NE(top, nullptr);
-  const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
-  ASSERT_NE(a, nullptr);
-  const hldb::RefTypespec *const rts = a->getTypespec();
-  ASSERT_NE(rts, nullptr);
-  EXPECT_NE(rts->getActual(), nullptr) << "RefTypespec actual is nullptr";
-  EXPECT_NE(rts->getActual<hldb::RealTypespec>(), nullptr);
 }
 
 // ---------------------------------------------------------------------------

@@ -20,6 +20,10 @@
 //     real a = 0.5;
 //     always @(posedge a) $display("posedge");
 //   endmodule
+//   module top_shortreal();
+//     shortreal s = 0.5;
+//     always @(posedge s) $display("posedge");   // line 25
+//   endmodule
 //
 // What to check and why (IEEE 1800-2023 6.12 "Real, shortreal, and
 // realtime data types", p.110, checked before any test code was
@@ -42,7 +46,8 @@
 //   "HLC does not reject 'posedge a' on a real net at compile time" --
 //   treating a confirmed spec violation as expected, passing behavior.
 //   This version targets hldb::Variable for "a", and asserts an error IS
-//   reported (real bug, currently failing).
+//   reported. 6.12 calls shortreal variables "real variables" too, so
+//   "posedge s" in module top_shortreal is prohibited as well.
 //
 // What is checked:
 //   - module top has zero Nets and exactly 1 Variable "a" (real, initial
@@ -60,10 +65,12 @@
 //     'a' at line 19, col 11. Asserted via findEvent() with the code,
 //     symbol and location, not an m_fatals+m_syntaxes+m_errors sum: a bare
 //     count would also go green on any unrelated diagnostic here.
+//   - the same error for "posedge s" on the shortreal 's' (25:11); HLC
+//     does not report it, so that case is skipped.
 //
 // What is NOT checked and why:
-//   - none: every corner above is fully structural and checkable without
-//     simulation.
+//   - negedge and edge: the rule is the same for all three edges, and
+//     posedge is enough to show that it is enforced.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -246,6 +253,13 @@ TEST_F(RealEdgeTest, CompilerRejectsPosedgeOnRealVariable) {
       << "IEEE 1800-2023 6.12: 'edge event controls (posedge, negedge, edge) applied to real "
          "variables' are prohibited -- 'posedge a' on line 19 does exactly this, matching this "
          "file's own :should_fail_because: tag";
+}
+
+TEST_F(RealEdgeTest, CompilerRejectsPosedgeOnShortrealVariable) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits edge event controls on real variables, a "
+                  "shortreal included; HLC accepts 'posedge s' with no diagnostic";
+  EXPECT_NE(findEvent(EventType::IllegalEdgeOnReal, "s", 25, 11), nullptr)
+      << "an edge cannot be detected on the shortreal variable 's' (IEEE 1800-2023 6.12)";
 }
 
 }  // namespace hlc

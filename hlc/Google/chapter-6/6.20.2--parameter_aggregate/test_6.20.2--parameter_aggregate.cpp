@@ -28,7 +28,7 @@
 //     32-bit logic vector. HLC models this as ArrayTypespec whose
 //     element typespec is LogicTypespec with packed range [31:0].
 //   - `'{1, 2, 3, 4}` -- assignment pattern literal (IEEE 1800-2017 Sec 10.9.1).
-//     HLC models this as an Operation with vpiOpType = vpiAssignmentPatternOp (75)
+//     HLC models this as an Operation with vpiOpType = vpiAssignmentPatternOp (87)
 //     and four Constant operands, one per element.
 //   - Each element literal is an unsized unsigned integer (vpiIntConst = 7).
 //
@@ -43,7 +43,7 @@
 //           |   `-- vpiElemTypespec  RefTypespec -> actual: LogicTypespec
 //           |       `-- vpiRange (1 item)  Range [31:0]  (packed dimension)
 //           `-- vpiExpr  Operation  (the default value)
-//               |-- vpiOpType: assign pattern (75)
+//               |-- vpiOpType: assign pattern (87)
 //               `-- vpiOperand (4 items)
 //                   |-- Constant  vpiIntConst(9)  value:"1"
 //                   |-- Constant  vpiIntConst(9)  value:"2"
@@ -51,7 +51,7 @@
 //                   `-- Constant  vpiIntConst(9)  value:"4"
 //
 // -- VPI constants ----
-//   vpiAssignmentPatternOp = 75
+//   vpiAssignmentPatternOp = 87
 //   vpiStaticArray         =  1
 //   vpiIntConst            =  7
 
@@ -227,14 +227,8 @@ TEST_F(ParameterAggregateTest, Parameter_p_ElemTypespec_Range_RightIs0) {
 // Parameter
 // ===========================================================================
 
-TEST_F(ParameterAggregateTest, Parameter_NameIsP) {
-  const hldb::Parameter *pa = getParameter(m_design);
-  ASSERT_NE(pa, nullptr);
-  EXPECT_EQ(pa->getName(), std::string_view("p"));
-}
-
 // IEEE 1800-2017 Sec 10.9.1: '{...}' is an assignment pattern expression.
-// HLC models this as an Operation with vpiAssignmentPatternOp (75).
+// HLC models this as an Operation with vpiAssignmentPatternOp (87).
 TEST_F(ParameterAggregateTest, Parameter_Expr_IsOperation) {
   const hldb::Parameter *pa = getParameter(m_design);
   ASSERT_NE(pa, nullptr);
@@ -244,7 +238,7 @@ TEST_F(ParameterAggregateTest, Parameter_Expr_IsOperation) {
 TEST_F(ParameterAggregateTest, Parameter_Expr_OpType_IsAssignmentPattern) {
   const hldb::Operation *op = getRhsOp(m_design);
   ASSERT_NE(op, nullptr);
-  EXPECT_EQ(op->getOpType(), vpiAssignmentPatternOp) << "'{...}' must have vpiOpType = vpiAssignmentPatternOp (75)";
+  EXPECT_EQ(op->getOpType(), vpiAssignmentPatternOp) << "'{...}' must have vpiOpType = vpiAssignmentPatternOp (87)";
 }
 
 // '{1, 2, 3, 4}' has 4 operands, one per array element.
@@ -267,15 +261,15 @@ TEST_F(ParameterAggregateTest, Parameter_Expr_AllOperands_AreIntConst) {
   }
 }
 
-// Sec 6.20.2: unsized decimal literals use the host integer width (64 bits).
-TEST_F(ParameterAggregateTest, Parameter_Expr_AllOperands_SizeIs64) {
+// Sec 5.7.1: an unsized decimal literal is at least 32 bits wide; HLC uses 32.
+TEST_F(ParameterAggregateTest, Parameter_Expr_AllOperands_SizeIs32) {
   const hldb::Operation *op = getRhsOp(m_design);
   ASSERT_NE(op, nullptr);
   ASSERT_NE(op->getOperands(), nullptr);
   for (const hldb::Any *elem : *op->getOperands()) {
     const auto *c = any_cast<const hldb::Constant *>(elem);
     ASSERT_NE(c, nullptr);
-    EXPECT_EQ(c->getSize(), 32) << "each unsized element literal must have host-int size (32)";
+    EXPECT_EQ(c->getSize(), 32) << "each unsized element literal is 32 bits (Sec 5.7.1)";
   }
 }
 

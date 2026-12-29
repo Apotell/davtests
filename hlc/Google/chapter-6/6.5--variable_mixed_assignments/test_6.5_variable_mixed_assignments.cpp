@@ -23,33 +23,20 @@
 //     always @(posedge clk) v <= ~v;
 //   endmodule
 //
-// What to check and why (IEEE 1800-2023 10.3.2 "Continuous assignment",
-// p.248-249, checked before any test code was written):
-//   "Variables can only be driven by one continuous assignment or by one
-//   or more procedural drivers; they cannot be driven by both a
-//   continuous assignment and a procedural driver at the same time."
+// What to check and why (IEEE 1800-2023 6.5 "Nets and variables", p.90):
+//   "it shall be an error to have multiple continuous assignments or a
+//   mixture of procedural and continuous assignments writing to any term
+//   in the expansion of the longest static prefix of a variable".
 //   This file gives "v" BOTH a continuous assignment ("assign v = 12;")
 //   AND a procedural assignment ("v <= ~v;" inside an always block) --
-//   exactly the construct this sentence forbids. "clk" is declared
-//   "wire", which IS a net-type keyword (IEEE 1800-2023 6.7), so "clk"
-//   correctly stays a Net -- "clk" itself and its use as an unrelated
-//   posedge sensitivity trigger are not part of the bug. "int v" is not
-//   a net-type keyword, so "v" must be a Variable per 6.8, and it's
-//   specifically that double-driven Variable that is illegal.
-//
-//   A prior version of this test used hldb::Net/getNets() for BOTH "clk"
-//   and "v" (asserting "2 nets"), and ended with a test asserting
-//   m_errors == 0 as "Compiler_NoErrorsReported" -- treating this spec
-//   violation as correct, passing behavior. This version fixes "v" to
-//   Variable (real bug if it's still a Net) and replaces the old
-//   "no errors" test with one that documents the actual bug: the
-//   compiler currently reports NO error for a construct the spec says
-//   "cannot" happen.
+//   exactly the mixture this sentence forbids. "clk" is declared "wire",
+//   a net type (IEEE 1800-2023 6.7.1), so "clk" is a Net; "int v" has no
+//   net type, so "v" is a Variable (6.8).
 //
 // What is checked:
-//   - module top exists, has exactly 1 Net "clk" (vpiWire, initial value
-//     Constant "0") and exactly 1 Variable "v" (no declaration-time
-//     initializer)
+//   - module top exists, has exactly 1 Net "clk" (vpiWire, net declaration
+//     assignment Constant "0", 6.7.1/10.3.1) and exactly 1 Variable "v"
+//     (no declaration-time initializer)
 //   - exactly 1 ContAssign: LHS RefObj "v" resolves via
 //     getActual<hldb::Variable>() (NOT Net) to that same Variable, RHS is
 //     Constant "12"
@@ -58,17 +45,8 @@
 //     to the clk Net) -> Assignment "v <= ~v" (non-blocking; LHS RefObj
 //     "v" resolves via getActual<hldb::Variable>(), NOT Net; RHS is a
 //     bitwise-negation Operation whose single operand is RefObj "v")
-//   - THE POINT OF THIS FILE: the compiler currently reports zero errors
-//     for double-driving "v" via both a continuous and a procedural
-//     assignment, which IEEE 1800-2023 10.3.2 says "cannot" be done --
-//     a real, non-skipped, currently-failing assertion documenting this
-//     bug (not yet personally verified by re-running with the check
-//     removed, so no GTEST_SKIP() is added per the established gating
-//     rule)
-//
-// What is NOT checked and why:
-//   - none: every corner above is fully structural and checkable without
-//     simulation.
+//   - the mixed continuous and procedural assignment to "v" is reported
+//     at the procedural assignment (line 22)
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -127,14 +105,17 @@ TEST_F(VariableMixedAssignmentsTest, ClkNetIsWireType) {
   EXPECT_EQ(clk->getNetType(), vpiWire);
 }
 
-TEST_F(VariableMixedAssignmentsTest, ClkNetInitialValueIsZero) {
+// IEEE 1800-2023 6.7.1, 10.3.1: "wire clk = 0" is a net declaration assignment (an implicit
+// continuous assignment), not an initial value.
+TEST_F(VariableMixedAssignmentsTest, ClkNetDeclarationAssignmentIsZero) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Net *const clk = hldb::findByName<hldb::Net>("clk", top->getNets());
   ASSERT_NE(clk, nullptr);
-  const hldb::Constant *const init = clk->getValue<hldb::Constant>();
-  ASSERT_NE(init, nullptr) << "net 'clk' has no initial value Constant";
-  EXPECT_EQ(init->getDecompile(), "0");
+  EXPECT_TRUE(clk->getNetDeclAssign()) << "'wire clk = 0' has a net declaration assignment";
+  const hldb::Constant *const value = clk->getValue<hldb::Constant>();
+  ASSERT_NE(value, nullptr) << "net 'clk' has no declaration assignment Constant";
+  EXPECT_EQ(value->getDecompile(), std::string_view("0"));
 }
 
 TEST_F(VariableMixedAssignmentsTest, ModuleHasOneVariableV) {
@@ -332,13 +313,13 @@ TEST_F(VariableMixedAssignmentsTest, BitwiseNegOperandIsV) {
 // ---------------------------------------------------------------------------
 // The actual point of this file: v is driven by BOTH assign and always
 // ---------------------------------------------------------------------------
-// IEEE 1800-2023 10.3.2: "Variables can only be driven by one continuous assignment or by one or
-// more procedural drivers; they cannot be driven by both a continuous assignment and a procedural
-// driver at the same time." Reported at the procedural assignment to v (line 22).
+// IEEE 1800-2023 6.5: "it shall be an error to have multiple continuous assignments or a mixture of
+// procedural and continuous assignments writing to any term in the expansion of the longest static
+// prefix of a variable". Reported at the procedural assignment to v (line 22).
 TEST_F(VariableMixedAssignmentsTest, CompilerRejectsMixedContinuousAndProceduralAssignment) {
   EXPECT_NE(findEvent(EventType::MultipleAssigningProcesses, "v", 22, 24), nullptr)
-      << "IEEE 1800-2023 10.3.2: 'v' is driven by a continuous assignment and by an always "
-         "block at the same time, which the standard forbids.";
+      << "IEEE 1800-2023 6.5: 'v' is written by a continuous assignment and by a procedural "
+         "assignment, which the standard forbids.";
 }
 
 }  // namespace hlc

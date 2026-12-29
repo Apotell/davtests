@@ -32,8 +32,8 @@
 //     vpiExplicitVectored (Net::getExplicitVectored()) -- whether the
 //       literal "vectored" keyword was used in the declaration
 //
-//   The Annex A grammar diagram (p.1019) maps the "vectored declaration"
-//   branch directly to "bool: vpiExplicitVectored", and vpi_user.h
+//   The net object model diagram (IEEE 1800-2023 37.16, p.1019) maps the
+//   "vectored declaration" property to "bool: vpiExplicitVectored", and vpi_user.h
 //   defines vpiExplicitVectored = 24 ("explicitly vectored (Boolean)").
 //   Since this declaration explicitly uses "vectored", that property
 //   reads true (as vpiExplicitScalared does in 6.9.2--vector_scalared.sv).
@@ -42,9 +42,11 @@
 //   - design has module top, exactly 1 net "a": vpiNetType=vpiTri1
 //   - RefTypespec -> LogicTypespec: vpiVector=true, 1 Range [15:0]
 //     (left=15, right=0), both range constants vpiIntConst
-//   - net has no initial value (no "= value" initializer)
-//   - Net boolean flags all false: implicitDecl, netDeclAssign,
-//     arrayMember, constantSelect, expanded, structUnionMember
+//   - net has no net declaration assignment (no "= value", 6.7.1)
+//   - Net boolean flags false: implicitDecl, netDeclAssign, arrayMember,
+//     expanded, structUnionMember
+//   - getConstantSelect() == true: the net is referenced whole, with no
+//     select (37.16 detail 23)
 //   - getExplicitScalared() == false -- correct, no "scalared" keyword
 //     anywhere in this declaration
 //   - Net numeric fields all zero: strength0, strength1, chargeStrength --
@@ -54,14 +56,14 @@
 //     connected to no port, so its declared type is its resolved type
 //   - Net collections all nullptr: portInsts, primTerms, contAssigns
 //     (per-net), pathTerms, tchkTerms, bits, indexes, simNet
-//   - LogicTypespec: getSigned()==false, getScalar()==false,
-//     getElemTypespec()==nullptr, getIndexTypespec()==nullptr
+//   - LogicTypespec: getSigned()==false, getScalar()==false
 //   - design has 2 typespecs: ModuleTypespec "top" and IntTypespec
-//   - module top() has no ports; no processes, no continuous assignments
+//   - module top() has one null port (empty port list, no connections);
+//     no processes, no continuous assignments
 //   - compiler reports zero errors (this file is fully legal)
 //   - THE POINT OF THIS FILE: the "vectored" keyword is explicitly
-//     present in source, so vpiExplicitVectored is true per the spec's own
-//     Annex A grammar-to-property mapping
+//     present in source, so vpiExplicitVectored is true per the 37.16
+//     net diagram
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -195,13 +197,13 @@ TEST_F(VectorVectoredTest, RangeRightIs0) {
   EXPECT_EQ(right->getDecompile(), "0");
 }
 
-TEST_F(VectorVectoredTest, NetHasNoInitialValue) {
+TEST_F(VectorVectoredTest, NetHasNoDeclarationAssignmentValue) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getNets(), nullptr);
   const hldb::Net *const net = top->getNets()->at(0);
   ASSERT_NE(net, nullptr);
-  // tri1 vectored [15:0] a; has no `= 0` initializer
+  // tri1 vectored [15:0] a; has no `= value` net declaration assignment (6.7.1)
   EXPECT_EQ(net->getValue(), nullptr);
 }
 
@@ -227,7 +229,9 @@ TEST_F(VectorVectoredTest, NetIsNotArrayMember) {
   EXPECT_FALSE(net->getArrayMember());
 }
 
-TEST_F(VectorVectoredTest, NetHasNoConstantSelect) {
+// IEEE 1800-2023 37.16 detail 23: vpiConstantSelect is TRUE when every index expression of the
+// select part is an elaboration-time constant; the whole net 'a' has no select part at all.
+TEST_F(VectorVectoredTest, NetIsConstantSelect) {
   const hldb::Net *const net = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules())->getNets()->at(0);
   ASSERT_NE(net, nullptr);
   EXPECT_TRUE(net->getConstantSelect());
@@ -248,7 +252,7 @@ TEST_F(VectorVectoredTest, NetIsNotStructUnionMember) {
 // --- net resolution ----------------------------------------------------------
 
 // vpiResolvedNetType is a net's type after port connections are merged (IEEE 1800-2023 Sec 23.3.3.7,
-// 37.17), so it exists only in an elaborated design. 'a' is connected to no port, so nothing changes
+// 37.16), so it exists only in an elaborated design. 'a' is connected to no port, so nothing changes
 // its declared type: it resolves to tri1.
 TEST_F(VectorVectoredTest, NetResolvedNetTypeIsTri1) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
@@ -264,7 +268,7 @@ TEST_F(VectorVectoredTest, NetResolvedNetTypeIsTri1) {
 
 TEST_F(VectorVectoredTest, NetStrength0IsZero) {
   // vpiStrength0/vpiStrength1 are the drive strength written on the net declaration (IEEE 1800-2023
-  // Sec 6.3.2, 37.17); none is written here. tri1's pull-up (Sec 6.6.5) is a property of the net type,
+  // Sec 6.3.2, 37.16); none is written here. tri1's pull-up (Sec 6.6.5) is a property of the net type,
   // not a declared drive strength.
   const hldb::Net *const net = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules())->getNets()->at(0);
   ASSERT_NE(net, nullptr);
@@ -359,28 +363,9 @@ TEST_F(VectorVectoredTest, LogicTypespecIsNotScalar) {
   EXPECT_FALSE(ls->getScalar());
 }
 
-TEST_F(VectorVectoredTest, LogicTypespecHasNoElemTypespec) {
-  // ElemTypespec is used for array element types; absent for a plain vector
-  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
-  ASSERT_NE(top, nullptr);
-  const hldb::LogicTypespec *const ls =
-      top->getNets()->at(0)->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>();
-  ASSERT_NE(ls, nullptr);
-}
-
-TEST_F(VectorVectoredTest, LogicTypespecHasNoIndexTypespec) {
-  // IndexTypespec is for associative arrays; absent here
-  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
-  ASSERT_NE(top, nullptr);
-  const hldb::LogicTypespec *const ls =
-      top->getNets()->at(0)->getTypespec<hldb::RefTypespec>()->getActual<hldb::LogicTypespec>();
-  ASSERT_NE(ls, nullptr);
-}
-
 // --- range constant details --------------------------------------------------
 
 TEST_F(VectorVectoredTest, RangeLeftConstTypeIsInt) {
-  // log line: vpiConstType: unsigned int (9)
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::LogicTypespec *const ls =
@@ -488,8 +473,8 @@ TEST_F(VectorVectoredTest, NetIsExplicitlyVectored) {
   const hldb::Net *const net = hldb::findByName<hldb::Net>("a", top->getNets());
   ASSERT_NE(net, nullptr) << "net 'a' not found";
   EXPECT_TRUE(net->getExplicitVectored())
-      << "IEEE 1800-2023 Annex A grammar diagram (p.1019) maps the 'vectored declaration' branch "
-         "directly to vpiExplicitVectored -- 'a' is declared with the literal 'vectored' keyword. "
+      << "IEEE 1800-2023 37.16 net diagram (p.1019) maps the 'vectored declaration' property "
+         "to vpiExplicitVectored -- 'a' is declared with the literal 'vectored' keyword. "
          "vpiVector (LogicTypespec::getVector()) is a separate concept: the type is multi-bit";
 }
 }  // namespace hlc

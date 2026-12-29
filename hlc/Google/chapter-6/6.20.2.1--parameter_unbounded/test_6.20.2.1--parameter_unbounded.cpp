@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Spec-based validation of IEEE 1800-2017 Sec 6.20.2.1 unbounded parameter '$'.
+// Spec-based validation of IEEE 1800-2023 Sec 6.20.2.1 unbounded parameter '$'.
 // SV: tests/Google/chapter-6/6.20.2.1--parameter_unbounded.sv
 //
 //   parameter p = $;
@@ -24,11 +24,18 @@
 //
 // -- Sec 6.20.2.1 construct under test ----
 //
-// The '$' token used as a parameter value represents an unbounded integer.
-// It is commonly used as an upper bound in parameterised width expressions
-// (e.g. queue sizes, part-select ranges). HLC represents the unbounded
-// value as a Constant with vpiConstType = vpiUnbounded (11) and
+// The '$' token used as a parameter value represents an unbounded value.
+// It is represented as a Constant with vpiConstType = vpiUnbounded (11) and
 // vpiDecompile = "$".
+//
+// The fixture is illegal twice over (it should fail to compile):
+//   * Sec 6.20.7: "A parameter to which $ is assigned may be used only where
+//     $ may be specified as a literal constant"; a vector part-select bound is
+//     not such a context, so 'a[0:p]' is illegal.
+//   * Sec 6.5: "A net cannot be procedurally assigned"; 'a[0:p] = 23' in an
+//     always block assigns part of the net 'a'.
+// Both errors are expected (skipped: HLC reports neither). The model checks
+// below describe how the source is represented, which holds either way.
 //
 // -- HLDB tree (from log) ----
 //
@@ -66,6 +73,7 @@
 //   vpiAlways     =  1   (always type)
 
 #include <hlc/Common/ISession.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -454,6 +462,25 @@ TEST_F(ParameterUnboundedTest, Assignment_Rhs_IsInt) {
   const auto *c = asgn->getRhs<hldb::Constant>();
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getConstType(), vpiIntConst) << "literal '23' must be vpiIntConst";
+}
+
+// ===========================================================================
+// Errors the fixture should produce
+// ===========================================================================
+
+// Sec 6.20.7: a $-valued parameter may be used only where $ may be written as
+// a literal; a part-select bound is not one of those contexts.
+TEST_F(ParameterUnboundedTest, DollarParameterAsSelectBoundIsRejected) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.20.7: HLC accepts a $-valued parameter as a vector select bound";
+  EXPECT_NE(findEvent(EventType::IllegalUnboundedLiteral, "p", 11, 28), nullptr);
+}
+
+// Sec 6.5: "A net cannot be procedurally assigned", which includes a part of
+// a net.
+TEST_F(ParameterUnboundedTest, ProceduralAssignmentToNetPartSelectIsRejected) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.5: HLC accepts a procedural assignment to a part-select of a net "
+                  "(it reports only an assignment to the whole net)";
+  EXPECT_NE(findEvent(EventType::IllegalWireLhs, "a", 11, 24), nullptr);
 }
 
 }  // namespace hlc

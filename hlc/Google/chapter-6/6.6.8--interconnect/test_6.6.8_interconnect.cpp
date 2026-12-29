@@ -39,25 +39,13 @@
 //   1800-2023 23.2.2.3/6.10) connected to "interconnect bus". This
 //   file has no :should_fail_because: tag -- it is legal per spec.
 //
-//   HLC's grammar recognizes the "interconnect" keyword (AstNodeTypes.h:
-//   INTERCONNECT, IAstListener::visit_INTERCONNECT), but there is no
-//   dedicated hldb net-type constant for it (only vpiNet=36, the plain
-//   scalar/vector net enum) -- elaboration appears to fall through to
-//   implicit-net error recovery instead, reporting IllegalImplicitNet "Illegal
-//   implicit net" for m1(bus) and m2(bus). Since the spec's own example
-//   proves this exact port-to-interconnect-net connection is legal, this
-//   is a real HLC bug, not expected behavior. The structural facts below
-//   about the net's degraded representation (no stored name, generic
-//   vpiNet type instead of a real interconnect classification,
-//   LogicTypespec fallback, truncated vpiFullName) are kept only because
-//   they describe hldb's CURRENT (buggy, error-recovery-path) output --
-//   not because that representation is correct.
-//
 // What is checked:
 //   - design has 3 modules: top, mod_i, mod_o
-//   - top: 1 Net (currently unnamed -- error-recovery artifact),
-//     currently typed vpiNet, RefTypespec -> LogicTypespec (all
-//     documenting current, not correct, behavior)
+//   - top: 1 Net "bus" whose net type is vpiInterconnect (6.6.8,
+//     37.16)
+//   - top: an elaborated design gives "bus" the logic typespec of the
+//     nets it connects to (37.24 detail 1); checked only when the design
+//     is elaborated
 //   - top: 2 RefInstances (m1, m2, in declaration order), each with 1
 //     Port whose HighConn is RefObj "bus"
 //   - top: no processes, no continuous assignments (matches spec:
@@ -65,11 +53,9 @@
 //     assignments anyway)
 //   - mod_i: 1 Net "in" (vpiWire, default nettype), 1 input Port "in"
 //   - mod_o: 1 Net "out" (vpiWire, default nettype), 1 output Port "out"
-//   - THE POINT OF THIS FILE: per IEEE 1800-2023 6.6.8's own canonical
-//     example, connecting plain wire ports to an interconnect net is
-//     legal -- the compiler should report zero errors here, but
-//     currently reports 2 (IllegalImplicitNet) -- a real, non-skipped,
-//     currently-failing assertion
+//   - connecting plain wire ports to an interconnect net is legal per
+//     IEEE 1800-2023 6.6.8's own example, so the file compiles with zero
+//     errors
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -115,29 +101,24 @@ TEST_F(InterconnectTest, TopHasOneNet) {
   EXPECT_EQ(top->getNets()->size(), 1u);
 }
 
-TEST_F(InterconnectTest, TopNetHasNoStoredName) {
+TEST_F(InterconnectTest, TopNetIsNamedBus) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  ASSERT_NE(top->getNets(), nullptr);
-  EXPECT_EQ(top->getNets()->at(0)->getName(), "bus");
+  EXPECT_NE(hldb::findByName<hldb::Net>("bus", top->getNets()), nullptr) << "net 'bus' not found";
 }
 
-TEST_F(InterconnectTest, TopNetCurrentlyTypedAsPlainNetNotInterconnect) {
-  // hldb has no dedicated interconnect net-type constant (only vpiNet=36,
-  // the plain scalar/vector net type) -- this documents the current, generic
-  // fallback classification, not a spec-endorsed "interconnect" type.
+// IEEE 1800-2023 6.6.8 / 37.16: "interconnect bus" is a net whose net type is interconnect.
+TEST_F(InterconnectTest, TopNetTypeIsInterconnect) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  ASSERT_NE(top->getNets(), nullptr);
-  const hldb::Net *const net = top->getNets()->at(0);
+  const hldb::Net *const net = hldb::findByName<hldb::Net>("bus", top->getNets());
   ASSERT_NE(net, nullptr);
   EXPECT_EQ(net->getNetType(), vpiInterconnect);
 }
 
 TEST_F(InterconnectTest, TopNetHasLogicTypespec) {
-  GTEST_SKIP() << "Sec 37.24 detail 1 requires an interconnect net's typespec to be that of the "
-                  "net(s) it connects to; resolving that needs elaboration, which this "
-                  "non-elaborated model does not perform, so the typespec is currently unset.";
+  // The typespec is taken from the connections, which only an elaborated design resolves.
+  if (!m_design->getElaborated()) return;
   // Sec 6.6.8 declares "bus" typeless at its point of declaration, but Sec 37.24
   // detail 1 fixes what the object model must ultimately report: "The typespec for
   // an interconnect net shall be the typespec of the net or nets it is connected
@@ -146,8 +127,7 @@ TEST_F(InterconnectTest, TopNetHasLogicTypespec) {
   // 37 detail 13 applies to an interconnect *array*, which this is not.)
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
-  ASSERT_NE(top->getNets(), nullptr);
-  const hldb::Net *const net = top->getNets()->at(0);
+  const hldb::Net *const net = hldb::findByName<hldb::Net>("bus", top->getNets());
   ASSERT_NE(net, nullptr);
   const hldb::RefTypespec *const rt = net->getTypespec<hldb::RefTypespec>();
   ASSERT_NE(rt, nullptr);
@@ -212,14 +192,13 @@ TEST_F(InterconnectTest, TopHasNoContAssigns) {
 // The actual point of the file: connecting plain wire ports to an
 // interconnect net is legal per IEEE 1800-2023 6.6.8's own canonical example
 // ---------------------------------------------------------------------------
-TEST_F(InterconnectTest, CompilerShouldAcceptInterconnectPortConnectionsButReportsSpuriousErrors) {
+TEST_F(InterconnectTest, InterconnectPortConnectionsCompileWithoutErrors) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const hlc::EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0)
       << "IEEE 1800-2023 6.6.8's own worked example connects a plain 'output wire logic' port "
          "directly to an interconnect net -- exactly what mod_i(bus)/mod_o(bus) do here -- so this "
-         "file should compile with zero errors. HLC currently reports 2 spurious IllegalImplicitNet 'Illegal "
-         "implicit net' errors instead, one per instance connection";
+         "file should compile with zero errors";
 }
 
 TEST_F(InterconnectTest, ModIExists) {

@@ -20,3 +20,15 @@ module top();
 
 	assign b = a[2];
 endmodule
+
+module top_sel();
+	real a = 0.5;
+	shortreal s = 0.5;
+	realtime t = 0.5;
+	wire [1:0] c;
+	wire d, e;
+
+	assign c = a[1:0];
+	assign d = s[0];
+	assign e = t[0];
+endmodule

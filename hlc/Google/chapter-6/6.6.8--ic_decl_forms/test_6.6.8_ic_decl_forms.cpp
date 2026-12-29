@@ -16,12 +16,12 @@
 
 // Tests for tests/Google/chapter-6/6.6.8--ic_decl_forms.sv
 // Expected results follow IEEE 1800-2023 (6.6.8 generic interconnect, 6.7.1, 23.3.3.7.1,
-// 37.17, 37.24); they are not taken from any HLC log. HLC builds the definition model
+// 37.16, 37.24); they are not taken from any HLC log. HLC builds the definition model
 // (getAllModules(), RefInstance for instances), so the tests navigate module definitions.
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
-//   - CHK1-5: w1, w2, w3, a, b, c, d are nets of top with vpiNetType == vpiInterconnect (37.17 detail 12),
+//   - CHK1-5: w1, w2, w3, a, b, c, d are nets of top with vpiNetType == vpiInterconnect (37.16 detail 12),
 //     explicitly declared (not implicit) and without a declaration assignment (6.7.1)
 //   - CHK4: 'interconnect a, b;' declares both a and b on line 44; c comes from its own declaration
 //   - CHK5: d carries exactly the one delay value #5 (6.7.1: at most one delay); w1 has none
@@ -29,13 +29,14 @@
 //   - Connections: each sink instance's port p is connected to the right interconnect net;
 //     w3[0] / w3[1] are element (bit) selects of the unpacked array w3
 //   - Resolution: every interconnect merges with the sink's 'input wire p' -> vpiResolvedNetType
-//     vpiWire (23.3.3.7.1, 37.17 detail 12)
+//     vpiWire (23.3.3.7.1, 37.16 detail 12)
 //   - No errors: the whole file is legal
 // Checked only in an elaborated design (m_design->getElaborated()):
-//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.17 detail 12)
+//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.16 detail 12)
+//   - CHK3: w3 keeps its unpacked range [1:0] and its packed range [3:0], reached through the
+//     net's typespec (an array typespec whose element is the [3:0] vector)
 // Not checked:
-//   - Size/range of the unpacked dimension of w3 ([1:0]): HLDB has no interconnect-array object
-//     (37.24 vpiSize/vpiLeftRange/vpiElement) and Net has no range accessor -- model gap
+//   - Interconnect-array element objects (37.24 vpiElement): not part of the definition model
 //
 // Source under test (line numbers match the .sv file):
 //  17  /*
@@ -86,6 +87,7 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/array_typespec.h>
 #include <hldb/begin.h>
 #include <hldb/bit_select.h>
 #include <hldb/constant.h>
@@ -299,6 +301,37 @@ TEST_F(IcDeclFormsTest, PackedVectorRange) {
 }
 
 // Every sink instance is connected to the interconnect net named in the source.
+// CHK3: interconnect [3:0] w3 [1:0] -- unpacked range [1:0] of elements with packed range [3:0]
+// (6.6.8 allows packed and unpacked dimensions on an interconnect, 6.7.1).
+TEST_F(IcDeclFormsTest, PackedAndUnpackedRanges) {
+  const hldb::Module *const top = getTop();
+  ASSERT_NE(top, nullptr);
+  const hldb::Net *const w3 = getNet(top, "w3");
+  ASSERT_NE(w3, nullptr);
+  const hldb::ArrayTypespec *const arr = hldb::getTypespec<hldb::ArrayTypespec>(w3);
+  ASSERT_NE(arr, nullptr) << "w3 is an unpacked array";
+  const hldb::Range *const ur = arr->getRange();
+  ASSERT_NE(ur, nullptr);
+  const hldb::Constant *const uleft = any_cast<hldb::Constant>(ur->getLeftExpr());
+  const hldb::Constant *const uright = any_cast<hldb::Constant>(ur->getRightExpr());
+  ASSERT_NE(uleft, nullptr);
+  ASSERT_NE(uright, nullptr);
+  EXPECT_EQ(uleft->getDecompile(), std::string_view("1"));
+  EXPECT_EQ(uright->getDecompile(), std::string_view("0"));
+  ASSERT_NE(arr->getElemTypespec(), nullptr);
+  const hldb::LogicTypespec *const elem = arr->getElemTypespec()->getActual<hldb::LogicTypespec>();
+  ASSERT_NE(elem, nullptr) << "the element of w3 is a 4-state [3:0] vector";
+  ASSERT_NE(elem->getRanges(), nullptr);
+  ASSERT_EQ(elem->getRanges()->size(), 1u);
+  const hldb::Range *const pr = elem->getRanges()->at(0);
+  const hldb::Constant *const pleft = any_cast<hldb::Constant>(pr->getLeftExpr());
+  const hldb::Constant *const pright = any_cast<hldb::Constant>(pr->getRightExpr());
+  ASSERT_NE(pleft, nullptr);
+  ASSERT_NE(pright, nullptr);
+  EXPECT_EQ(pleft->getDecompile(), std::string_view("3"));
+  EXPECT_EQ(pright->getDecompile(), std::string_view("0"));
+}
+
 TEST_F(IcDeclFormsTest, PortConnectionsBindToInterconnectNets) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
@@ -331,7 +364,7 @@ TEST_F(IcDeclFormsTest, UnpackedElementsAreSelected) {
 }
 
 // Each net is connected to 'input wire p' of a sink module.
-// 23.3.3.7.1: an interconnect merged with a typed net takes that net's type; 37.17 detail 12 exposes
+// 23.3.3.7.1: an interconnect merged with a typed net takes that net's type; 37.16 detail 12 exposes
 // the result as vpiResolvedNetType. The resolved type exists only after elaboration (simulated net,
 // 23.3.3.7), so it is checked only in an elaborated design.
 TEST_F(IcDeclFormsTest, ResolvedNetTypeIsWire) {

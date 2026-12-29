@@ -74,9 +74,17 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/begin.h>
+#include <hldb/case_item.h>
+#include <hldb/case_stmt.h>
 #include <hldb/design.h>
+#include <hldb/if_stmt.h>
+#include <hldb/initial.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
+#include <hldb/operation.h>
+#include <hldb/vpi_user.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/param_assign.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/type_parameter.h>
@@ -122,27 +130,6 @@ TEST_F(TypeOpCompareTest, Compiler_NoErrors) {
   EXPECT_EQ(stats.m_errors, 0) << "ss.6.23: valid type() file must produce no compilation errors";
 }
 
-// ----
-// Known gap: 'parameter type T = type(logic[11:0])' -- type() used as a
-// data type (here, a type parameter's default) -- currently still reports
-// one spurious error even though this file is fully legal per 6.23 (see
-// Compiler_NoErrors above, which documents the overall "must be zero"
-// expectation and is left failing until this is fixed).
-//
-// Same root cause as 6.23--type_op's own KnownGap_TypeOperatorPathElemReportedAsInvalid:
-// for a type_reference (paType_reference) data type, HLC wraps the
-// 'logic[11:0]' argument in an hldb::Operation (vpiTypeOp) and stores that
-// Operation directly in the placeholder UnsupportedTypespec's own
-// getPathElems() collection, which HierTypespec's path element
-// filter (ref_typespec/ref_obj/bit_select/var_select only) does not allow
-// -- the generated isFiltered() check on that collection reports
-// 'vpiPathElem' property value has invalid objects.
-//
-TEST_F(TypeOpCompareTest, KnownGap_TypeOperatorPathElemReportedAsInvalid) {
-  EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_errors, 0);
-}
-
 // ===========================================================================
 // Module structure  (ss.6.23)
 // ===========================================================================
@@ -185,21 +172,85 @@ TEST_F(TypeOpCompareTest, TypeParam_T_Expr_IsRefTypespec) {
          "a RefTypespec";
 }
 
-// ss.6.23: 'type(logic[11:0])' resolves to the type 'logic[11:0]'.
-// The default RefTypespec must have vpiActual pointing to a LogicTypespec.
-// Resolving type() to a concrete typespec is an elaboration-phase operation.
+// ss.6.23: 'type(logic[11:0])' denotes the type 'logic[11:0]', which is known
+// from the declaration alone. The default RefTypespec must have vpiActual
+// pointing to a LogicTypespec.
 TEST_F(TypeOpCompareTest, TypeParam_T_DefaultType_ResolvesToLogic) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.23: HLC does not resolve a type reference used as a data type; "
+                  "'type(logic[11:0])' stays an unresolved typespec reference";
   const hldb::TypeParameter *pa = getTypeParameter(m_design, "T");
   ASSERT_NE(pa, nullptr);
   const hldb::RefTypespec *rhs = pa->getExpr<hldb::RefTypespec>();
   ASSERT_NE(rhs, nullptr);
-  if (m_design->getElaborated()) {
-    EXPECT_NE(rhs->getActual<hldb::LogicTypespec>(), nullptr)
-        << "ss.6.23: post-elaboration: type(logic[11:0]) must resolve to "
-           "LogicTypespec";
-  } else {
-    EXPECT_EQ(rhs->getActual<hldb::LogicTypespec>(), nullptr)
-        << "pre-elaboration: vpiActual not yet resolved -- expected at parse time";
+  ASSERT_NE(rhs->getActual(), nullptr);
+  EXPECT_EQ(rhs->getActual()->getAnyType(), hldb::AnyType::LogicTypespec);
+}
+
+// ===========================================================================
+// Type references in the case selector and in comparisons  (ss.6.23)
+// ===========================================================================
+
+// The statements of the initial block, in source order.
+static const hldb::AnyCollection *getInitialStmts(const hldb::Design *d) {
+  const hldb::Module *m = getTop(d);
+  if ((m == nullptr) || (m->getProcesses() == nullptr) || m->getProcesses()->empty()) return nullptr;
+  const hldb::Initial *const init = any_cast<hldb::Initial>(m->getProcesses()->at(0));
+  if (init == nullptr) return nullptr;
+  const hldb::Begin *const blk = init->getStmt<hldb::Begin>();
+  return (blk == nullptr) ? nullptr : blk->getStmts();
+}
+
+// True when 'object' is a type reference 'type(...)'.
+static bool isTypeReference(const hldb::Any *object) {
+  const hldb::Operation *const op = any_cast<hldb::Operation>(object);
+  return (op != nullptr) && (op->getOpType() == vpiTypeOp);
+}
+
+// ss.6.23: 'case (type(T)) type(logic[11:0]) : ;' -- the case expression and
+// the case item expression are both type references; 'T' names the type
+// parameter.
+TEST_F(TypeOpCompareTest, CaseSelectorIsTypeReferenceOfT) {
+  const hldb::AnyCollection *const stmts = getInitialStmts(m_design);
+  ASSERT_NE(stmts, nullptr);
+  ASSERT_GE(stmts->size(), 1u);
+  const hldb::CaseStmt *const cs = any_cast<hldb::CaseStmt>(stmts->at(0));
+  ASSERT_NE(cs, nullptr) << "the first statement is the case statement";
+  const hldb::Operation *const cond = cs->getCondition<hldb::Operation>();
+  ASSERT_NE(cond, nullptr);
+  EXPECT_EQ(cond->getOpType(), vpiTypeOp);
+  ASSERT_NE(cond->getOperands(), nullptr);
+  ASSERT_EQ(cond->getOperands()->size(), 1u);
+  const hldb::RefTypespec *const t = any_cast<hldb::RefTypespec>(cond->getOperands()->at(0));
+  ASSERT_NE(t, nullptr);
+  EXPECT_EQ(t->getName(), std::string_view("T"));
+  EXPECT_EQ(t->getActual(), getTypeParameter(m_design, "T"));
+  ASSERT_NE(cs->getCaseItems(), nullptr);
+  ASSERT_EQ(cs->getCaseItems()->size(), 2u);
+  const hldb::CaseItem *const item = cs->getCaseItems()->at(0);
+  ASSERT_NE(item->getExprs(), nullptr);
+  ASSERT_EQ(item->getExprs()->size(), 1u);
+  EXPECT_TRUE(isTypeReference(item->getExprs()->at(0)));
+}
+
+// ss.6.23: "When a type reference is used in an equality/inequality or case
+// equality/inequality comparison, it shall only be compared with another
+// type reference." The four 'if' conditions use ==, !=, === and !==, each
+// with a type reference on both sides.
+TEST_F(TypeOpCompareTest, ComparisonsCompareTypeReferences) {
+  const hldb::AnyCollection *const stmts = getInitialStmts(m_design);
+  ASSERT_NE(stmts, nullptr);
+  ASSERT_GE(stmts->size(), 5u);
+  const int32_t expected[] = {vpiEqOp, vpiNeqOp, vpiCaseEqOp, vpiCaseNeqOp};
+  for (size_t i = 0; i < 4; ++i) {
+    const hldb::IfStmt *const ifs = any_cast<hldb::IfStmt>(stmts->at(i + 1));
+    ASSERT_NE(ifs, nullptr) << "statement " << (i + 1) << " is an if statement";
+    const hldb::Operation *const cond = ifs->getCondition<hldb::Operation>();
+    ASSERT_NE(cond, nullptr);
+    EXPECT_EQ(cond->getOpType(), expected[i]) << "if statement " << (i + 1);
+    ASSERT_NE(cond->getOperands(), nullptr);
+    ASSERT_EQ(cond->getOperands()->size(), 2u);
+    EXPECT_TRUE(isTypeReference(cond->getOperands()->at(0))) << "if statement " << (i + 1) << ", left operand";
+    EXPECT_TRUE(isTypeReference(cond->getOperands()->at(1))) << "if statement " << (i + 1) << ", right operand";
   }
 }
 

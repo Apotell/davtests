@@ -16,7 +16,7 @@
 
 // Tests for tests/Google/chapter-6/6.6.8--ic_selects_in_connections.sv
 // Expected results follow IEEE 1800-2023 (6.6.8 generic interconnect, 6.7.1, 23.3.3.7.1,
-// 37.17, 37.24); they are not taken from any HLC log. HLC builds the definition model
+// 37.16, 37.24); they are not taken from any HLC log. HLC builds the definition model
 // (getAllModules(), RefInstance for instances), so the tests navigate module definitions.
 //
 // What to check: see the CHK/ERR list in the source below.
@@ -30,7 +30,7 @@
 //   - Resolution: all interconnects merge with 'inout wire p' -> vpiWire
 //   - No errors: the whole file is legal
 // Checked only in an elaborated design (m_design->getElaborated()):
-//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.17 detail 12)
+//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.16 detail 12)
 // Not checked:
 //   - Which element m[i][j] each loop iteration receives: the definition model holds the loop once
 //
@@ -320,7 +320,7 @@ TEST_F(IcSelectsInConnectionsTest, TwoDimensionalElements) {
 }
 
 // Every net is connected to 'inout wire p' of a leaf.
-// 23.3.3.7.1: an interconnect merged with a typed net takes that net's type; 37.17 detail 12 exposes
+// 23.3.3.7.1: an interconnect merged with a typed net takes that net's type; 37.16 detail 12 exposes
 // the result as vpiResolvedNetType. The resolved type exists only after elaboration (simulated net,
 // 23.3.3.7), so it is checked only in an elaborated design.
 TEST_F(IcSelectsInConnectionsTest, ResolvedNetTypeIsWire) {

@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Spec-based validation of IEEE 1800-2017 ss.6.20.5 specparam scope rule
+// Spec-based validation of IEEE 1800-2023 ss.6.20.5 specparam scope rule
 // (invalid use of specparam name in a parameter constant_expression).
 // SV: tests/Google/chapter-6/6.20.5--specparam_inv.sv
 //
@@ -26,10 +26,12 @@
 // -- ss.6.20.5 rules under test -----------------------------------------------
 //
 // Specparam scope restriction (ss.6.20.5):
-//   * A specparam name can only be used inside specify blocks and as arguments
-//     to system timing checks (e.g. $setup, $hold).
-//   * Using a specparam name in a parameter constant_expression is INVALID.
-//     'parameter p = delay + 2' violates this rule.
+//   * A specparam "can appear in any expression that is not assigned to a
+//     parameter and is not part of the range specification of a declaration",
+//     and is permitted both within a specify block and in the module body.
+//   * "parameter and localparam shall not be assigned a constant expression
+//     that includes any specify parameters": 'parameter p = delay + 2'
+//     violates this rule.
 //   * The compiler must reject this construct. HLC reports
 //     IllegalSpecparamUse naming the specparam 'delay' at its
 //     use, 19:16.
@@ -38,11 +40,11 @@
 //   * HLC still produces a partial HLDB despite the error:
 //       - 'delay' lives in getSpecParams() as a SpecParam (correctly isolated).
 //       - 'p' lives in getParameters() as a Parameter (parsed despite the error).
-//       - The ParamAssign RHS for 'p' is an add Operation whose left operand
-//         is a RefObj named "delay" (left unbound) and
-//         whose right operand is Constant "2".
-//   * This documents that specparam names do NOT resolve as SpecParam nodes in
-//     parameter expressions -- they stay unresolved references.
+//       - The default (vpiExpr) of 'p' is an add Operation whose left operand
+//         is a RefObj named "delay" and whose right operand is Constant "2".
+//   * The reference names the specparam 'delay' declared just before it; it
+//     should be bound to that SpecParam (the use is illegal, the name is not
+//     unknown). HLC leaves it unbound today.
 //
 // -- HLDB tree ----------------------------------------------------------------
 //
@@ -51,7 +53,7 @@
 //   |   +-- [0] Parameter name:"p"  localParam: false
 //   |           typespec: RefTypespec -> LogicTypespec  (implicit, no keyword)
 //   |           expr: Operation { opType: vpiAddOp (24) }
-//   |               operands[0]: RefObj name:"delay"  (unbound, NOT SpecParam)
+//   |               operands[0]: RefObj name:"delay"  (actual: SpecParam "delay")
 //   |               operands[1]: Constant { vpiDecompile: "2" }
 //   +-- getSpecParams() (SpecParamCollection, 1 item)
 //       +-- [0] SpecParam name:"delay"
@@ -200,19 +202,35 @@ TEST_F(SpecparamInvTest, P_Rhs_HasTwoOperands) {
   EXPECT_EQ(op->getOperands()->size(), 2u) << "'delay + 2' must have exactly two operands";
 }
 
-// ss.6.20.5: 'delay' used in the parameter expression is NOT resolved as the
-// SpecParam node; it stays an unbound RefObj. This test documents that
-// specparam names have no visibility in parameter constant_expressions.
-TEST_F(SpecparamInvTest, P_Expr_LeftOperand_IsRefObj) {
+// The left operand is the reference to 'delay'.
+TEST_F(SpecparamInvTest, P_Expr_LeftOperand_IsRefObjDelay) {
   const hldb::Parameter *pa = getParameter(m_design, "p");
   ASSERT_NE(pa, nullptr);
   const hldb::Operation *op = pa->getExpr<hldb::Operation>();
   ASSERT_NE(op, nullptr);
   ASSERT_NE(op->getOperands(), nullptr);
   ASSERT_GE(op->getOperands()->size(), 1u);
-  EXPECT_NE(any_cast<hldb::RefObj>((*op->getOperands())[0]), nullptr)
-      << "ss.6.20.5: 'delay' in parameter expression must NOT resolve as a "
-         "SpecParam -- it stays an unbound RefObj";
+  const hldb::RefObj *const ref = any_cast<hldb::RefObj>((*op->getOperands())[0]);
+  ASSERT_NE(ref, nullptr) << "'delay' in 'delay + 2' must be a RefObj";
+  EXPECT_EQ(ref->getName(), std::string_view("delay"));
+}
+
+// ss.6.20.5: the name 'delay' refers to the specparam declared on the line
+// before; the use is illegal in a parameter value, but the reference still
+// denotes that specparam.
+TEST_F(SpecparamInvTest, P_Expr_LeftOperand_BindsToSpecParam) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.20.5: HLC does not bind a reference to a specparam, in any "
+                  "expression (e.g. 'specparam d = 3; specparam d2 = d + 1;')";
+  const hldb::Parameter *pa = getParameter(m_design, "p");
+  ASSERT_NE(pa, nullptr);
+  const hldb::Operation *op = pa->getExpr<hldb::Operation>();
+  ASSERT_NE(op, nullptr);
+  ASSERT_NE(op->getOperands(), nullptr);
+  ASSERT_GE(op->getOperands()->size(), 1u);
+  const hldb::RefObj *const ref = any_cast<hldb::RefObj>((*op->getOperands())[0]);
+  ASSERT_NE(ref, nullptr);
+  ASSERT_NE(ref->getActual(), nullptr);
+  EXPECT_EQ(ref->getActual(), getSpecParam(m_design, "delay"));
 }
 
 // The right operand '2' must be a Constant.

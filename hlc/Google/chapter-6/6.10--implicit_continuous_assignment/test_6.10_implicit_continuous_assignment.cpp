@@ -30,45 +30,25 @@
 //   ...;" with no prior declaration is exactly this circumstance. This
 //   file has no :should_fail_because: tag -- it is legal per spec.
 //
-//   A prior version of this test documented "HLC reports IllegalImplicitNet ('Illegal
-//   implicit net c')" as expected, passing behavior (Compiler_ReportsOneError
-//   asserting m_errors == 1), and treated 'c' having no Net node and no
-//   vpiActual back-pointer as correct. Per 6.10's mandatory-implicit-net
-//   text quoted above, this is backwards: HLC should create a real
-//   implicit Net for 'c'. This version asserts the spec-correct outcome
-//   instead of the old, backwards-passing one.
-//
-//   CONFIRMED BY RUNNING THIS FILE WITH THE TWO SKIPS BELOW REMOVED: the
-//   real current behavior is not "reports 1 IllegalImplicitNet error" as originally
-//   assumed -- HLC actually creates no Net for 'c' at all, leaves the
-//   ContAssign's LHS RefObj "c" permanently unresolved (no vpiActual),
-//   AND reports ZERO compiler errors for it. In other words HLC silently
-//   drops the mandatory implicit net instead of either creating it (per
-//   spec) or flagging it as an error -- a silent gap, not a spurious
-//   diagnostic. CompilerShouldAcceptLegalImplicitNetButReportsSpuriousError
-//   below happens to already pass (m_errors == 0 is what the spec wants
-//   too), but for the wrong reason: not because HLC implements 6.10
-//   correctly, but because it silently ignores the undeclared identifier
-//   entirely.
+//   HLC builds the definition model: it records what the source declares
+//   and does not create a net object for an implicitly declared net. So
+//   the model holds no Net "c" and the ContAssign LHS RefObj "c" stays
+//   unbound; the two cases at the end assert exactly that.
 //
 // What is checked:
-//   - module top exists, has explicit nets 'a' (wire [3:0], init "8")
-//     and 'b' (wire [3:0], init "5"), both vpiWire, both vpiIntConst
-//     initializers
-//   - exactly 1 ContAssign: RHS = vpiUnaryOrOp(vpiBitOrOp(RefObj"a",
-//     RefObj"b"))
+//   - module top exists, has explicit nets 'a' (wire [3:0], net
+//     declaration assignment "8") and 'b' (wire [3:0], net declaration
+//     assignment "5"), both vpiWire, vpiNetDeclAssign true, both values
+//     vpiIntConst (6.7.1, 10.3.1)
+//   - exactly 1 ContAssign: LHS RefObj "c", RHS = vpiUnaryOrOp(
+//     vpiBitOrOp(RefObj"a", RefObj"b"))
 //   - top has no processes
-//   - THE POINT OF THIS FILE: per IEEE 1800-2023 6.10, "c" on the LHS of
-//     this continuous assignment should be implicitly declared as a
-//     real net. Confirmed by personally running with the skips removed:
-//     HLC never creates a Net for "c" and never resolves the ContAssign
-//     LHS to one -- kept as GTEST_SKIP() with the real assertions
-//     underneath, per the established gating rule (skips only added
-//     after personal verification)
+//   - the definition model holds no Net "c" and the LHS RefObj "c" is
+//     unbound (no net is created for an implicit net)
 //
 // What is NOT checked and why:
-//   - none: every corner above is fully structural and checkable without
-//     simulation.
+//   - the implicit net "c" itself (scalar, default net type wire): not
+//     created in the definition model
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -98,7 +78,7 @@ class ImplicitContinuousAssignmentTest : public Test {
 TEST_F(ImplicitContinuousAssignmentTest, ModuleExists) { EXPECT_NE(getTop(), nullptr); }
 
 // ---------------------------------------------------------------------------
-// Net declarations -- 'a' and 'b' are explicit; 'c' should be implicit
+// Net declarations -- 'a' and 'b' are explicit; 'c' is implicit (6.10)
 // ---------------------------------------------------------------------------
 TEST_F(ImplicitContinuousAssignmentTest, TwoExplicitNetsExist) {
   const hldb::Module *const top = getTop();
@@ -121,27 +101,31 @@ TEST_F(ImplicitContinuousAssignmentTest, BNetExists) {
   ASSERT_NE(hldb::findByName<hldb::Net>("b", top->getNets()), nullptr) << "net 'b' not found";
 }
 
-TEST_F(ImplicitContinuousAssignmentTest, ANetInitialValueIsEight) {
+// IEEE 1800-2023 6.7.1, 10.3.1: "wire [3:0] a = 8" is a net declaration assignment.
+TEST_F(ImplicitContinuousAssignmentTest, ANetDeclarationAssignmentIsEight) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Net *const a = hldb::findByName<hldb::Net>("a", top->getNets());
   ASSERT_NE(a, nullptr);
-  const hldb::Constant *const init = a->getValue<hldb::Constant>();
-  ASSERT_NE(init, nullptr) << "net 'a' has no initial value";
-  EXPECT_EQ(init->getDecompile(), "8");
+  EXPECT_TRUE(a->getNetDeclAssign()) << "net 'a' has a net declaration assignment";
+  const hldb::Constant *const value = a->getValue<hldb::Constant>();
+  ASSERT_NE(value, nullptr) << "net 'a' has no declaration assignment value";
+  EXPECT_EQ(value->getDecompile(), std::string_view("8"));
 }
 
-TEST_F(ImplicitContinuousAssignmentTest, BNetInitialValueIsFive) {
+// IEEE 1800-2023 6.7.1, 10.3.1: "wire [3:0] b = 5" is a net declaration assignment.
+TEST_F(ImplicitContinuousAssignmentTest, BNetDeclarationAssignmentIsFive) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Net *const b = hldb::findByName<hldb::Net>("b", top->getNets());
   ASSERT_NE(b, nullptr);
-  const hldb::Constant *const init = b->getValue<hldb::Constant>();
-  ASSERT_NE(init, nullptr) << "net 'b' has no initial value";
-  EXPECT_EQ(init->getDecompile(), "5");
+  EXPECT_TRUE(b->getNetDeclAssign()) << "net 'b' has a net declaration assignment";
+  const hldb::Constant *const value = b->getValue<hldb::Constant>();
+  ASSERT_NE(value, nullptr) << "net 'b' has no declaration assignment value";
+  EXPECT_EQ(value->getDecompile(), std::string_view("5"));
 }
 
-TEST_F(ImplicitContinuousAssignmentTest, ANetInitialValueConstType) {
+TEST_F(ImplicitContinuousAssignmentTest, ANetDeclarationAssignmentConstType) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Net *const a = hldb::findByName<hldb::Net>("a", top->getNets());
@@ -151,7 +135,7 @@ TEST_F(ImplicitContinuousAssignmentTest, ANetInitialValueConstType) {
   EXPECT_EQ(init->getConstType(), vpiIntConst);
 }
 
-TEST_F(ImplicitContinuousAssignmentTest, BNetInitialValueConstType) {
+TEST_F(ImplicitContinuousAssignmentTest, BNetDeclarationAssignmentConstType) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Net *const b = hldb::findByName<hldb::Net>("b", top->getNets());
@@ -270,27 +254,21 @@ TEST_F(ImplicitContinuousAssignmentTest, NoProcesses) {
 }
 
 // ---------------------------------------------------------------------------
-// The actual point of the file: implicit net creation on a cont-assign LHS
-// is mandatory, legal SystemVerilog per IEEE 1800-2023 6.10
+// The implicit net 'c' in the definition model
 // ---------------------------------------------------------------------------
-TEST_F(ImplicitContinuousAssignmentTest, CShouldBeAnImplicitNetButIsNotCreated) {
-  // IEEE 1800-2023 6.10: 'if an identifier appears on the left-hand side of a continuous
-  // assignment statement' and is undeclared, 'an implicit scalar net of default net type
-  // shall be assumed' -- this is, however, not how a compiler should behave. Compiler
-  // ONLY parses and build a graph to sematically represent what the source has and in
-  // this case 'c' doesn't really expect as a reference as part of continuous assignment.
-
+// IEEE 1800-2023 6.10: 'if an identifier appears on the left-hand side of a continuous assignment
+// statement' and is undeclared, 'an implicit scalar net of default net type shall be assumed'.
+// The definition model records only what the source declares, so it holds no net object for 'c'.
+TEST_F(ImplicitContinuousAssignmentTest, DefinitionModelHasNoNetForImplicitC) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getNets(), nullptr);
   EXPECT_EQ(hldb::findByName<hldb::Net>("c", top->getNets()), nullptr)
-      << "IEEE 1800-2023 6.10: 'if an identifier appears on the left-hand side of a continuous "
-         "assignment statement' and is undeclared, 'an implicit scalar net of default net type "
-         "shall be assumed' -- HLC shouldn't create a net for something that doesn't exist "
-         "in code.";
+      << "the definition model creates no net object for the implicit net 'c'";
 }
 
-TEST_F(ImplicitContinuousAssignmentTest, ContAssignLhsShouldResolveToImplicitNetCButDoesNot) {
+// With no net object for the implicit net 'c', the LHS reference to it stays unbound.
+TEST_F(ImplicitContinuousAssignmentTest, ContAssignLhsCIsUnbound) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getContAssigns(), nullptr);
@@ -298,7 +276,7 @@ TEST_F(ImplicitContinuousAssignmentTest, ContAssignLhsShouldResolveToImplicitNet
   const hldb::RefObj *const lhs = top->getContAssigns()->at(0)->getLhs<hldb::RefObj>();
   ASSERT_NE(lhs, nullptr);
   EXPECT_EQ(lhs->getActual(), nullptr)
-      << "'c' shouldn't resolve to anything legal since nothing exist in code";
+      << "the definition model holds no object for the implicit net 'c' to bind to";
 }
 
 }  // namespace hlc

@@ -37,8 +37,8 @@
 //   hldb::Net/getNets() for "val" -- the same net/variable
 //   misclassification bug found and fixed elsewhere this session. This
 //   version targets hldb::Variable for "val" instead, and replaces the
-//   old Compiler_NoErrorsReported test with a real failing bug test
-//   matching the tag.
+//   old Compiler_NoErrorsReported test with a test of the error the tag
+//   requires.
 //
 // What is checked:
 //   - module top has no Nets and exactly 1 Variable "val"
@@ -48,9 +48,9 @@
 //   - "val" has typespec resolving to EnumTypespec, no initial value
 //   - top has no processes
 //   - THE POINT OF THIS FILE: the compiler should report at least one
-//     error for the unassigned "c" following the x-valued "b", per IEEE
-//     1800-2023 6.19 quoted above -- a real, non-skipped,
-//     currently-failing assertion
+//     error for the unassigned "c" following the x-valued "b" (18:35),
+//     per IEEE 1800-2023 6.19 quoted above. The standard calls it a syntax
+//     error; HLC reports it as an error, which still rejects the design.
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -198,9 +198,9 @@ TEST_F(EnumXxInvOrderTest, NoProcesses) {
 // ---------------------------------------------------------------------------
 // The actual point of the file: unassigned name after an x-valued one is illegal
 // ---------------------------------------------------------------------------
-TEST_F(EnumXxInvOrderTest, CompilerShouldRejectUnassignedNameAfterXValueButDoesNot) {
+TEST_F(EnumXxInvOrderTest, CompilerRejectsUnassignedNameAfterXValue) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::IllegalEnumValue), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalEnumValue, "c", 18, 35), nullptr)
       << "IEEE 1800-2023 6.19: 'c' is an unassigned enumerated name following an enumerator "
          "that carries an x value.";
 }

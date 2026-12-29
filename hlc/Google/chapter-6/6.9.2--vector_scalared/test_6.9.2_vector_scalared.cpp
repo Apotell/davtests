@@ -29,8 +29,8 @@
 //   6.9.1 files, this is not a net/variable misclassification). This file
 //   has no :should_fail_because: tag -- it is legal per spec.
 //
-//   The Annex A grammar diagram (p.1019) maps the "scalared declaration"
-//   branch directly to "bool: vpiExplicitScalared", and vpi_user.h defines
+//   The net object model diagram (IEEE 1800-2023 37.16, p.1019) maps the
+//   "scalared declaration" property to "bool: vpiExplicitScalared", and vpi_user.h defines
 //   vpiExplicitScalared = 23 ("explicitly scalared (Boolean)"). Since this
 //   file's declaration explicitly uses the "scalared" keyword, that
 //   property reads true.
@@ -39,13 +39,15 @@
 //   - module top exists, has exactly 1 Net named "a", vpiNetType=vpiTri1
 //   - Net has a LogicTypespec (via RefTypespec), vpiVector=true, exactly
 //     1 Range: left=15, right=0
-//   - Net's initial value is Constant "0" (vpiIntConst)
+//   - "= 0" is a net declaration assignment (6.7.1, 10.3.1: an implicit
+//     continuous assignment, not an initial value): getNetDeclAssign() is
+//     true and the assigned value is Constant "0" (vpiIntConst)
 //   - top has no processes, no continuous assignments
 //   - compiler reports zero errors (this file is fully legal, matching
 //     the spec's own worked example almost verbatim)
 //   - THE POINT OF THIS FILE: the "scalared" keyword is explicitly
-//     present in source, so vpiExplicitScalared is true per the spec's own
-//     Annex A grammar-to-property mapping
+//     present in source, so vpiExplicitScalared is true per the 37.16
+//     net diagram
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -177,16 +179,19 @@ TEST_F(VectorScalaredTest, RangeRightIs0) {
   EXPECT_EQ(right->getDecompile(), "0");
 }
 
-TEST_F(VectorScalaredTest, NetHasInitialValue) {
+// IEEE 1800-2023 6.7.1, 10.3.1: "tri1 scalared [15:0] a = 0" places a continuous assignment on the
+// net in its declaration (a net declaration assignment), so vpiNetDeclAssign is TRUE.
+TEST_F(VectorScalaredTest, NetHasDeclarationAssignment) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getNets(), nullptr);
   const hldb::Net *const net = top->getNets()->at(0);
   ASSERT_NE(net, nullptr);
+  EXPECT_TRUE(net->getNetDeclAssign());
   EXPECT_NE(net->getValue(), nullptr);
 }
 
-TEST_F(VectorScalaredTest, NetInitialValueIsZero) {
+TEST_F(VectorScalaredTest, NetDeclarationAssignmentIsZero) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getNets(), nullptr);
@@ -197,7 +202,7 @@ TEST_F(VectorScalaredTest, NetInitialValueIsZero) {
   EXPECT_EQ(val->getDecompile(), "0");
 }
 
-TEST_F(VectorScalaredTest, NetInitialValueConstTypeIsInt) {
+TEST_F(VectorScalaredTest, NetDeclarationAssignmentConstTypeIsInt) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getNets(), nullptr);
@@ -237,8 +242,8 @@ TEST_F(VectorScalaredTest, NetIsExplicitlyScalared) {
   const hldb::Net *const net = hldb::findByName<hldb::Net>("a", top->getNets());
   ASSERT_NE(net, nullptr) << "net 'a' not found";
   EXPECT_TRUE(net->getExplicitScalared())
-      << "IEEE 1800-2023 Annex A grammar diagram (p.1019) maps the 'scalared declaration' branch "
-         "directly to vpiExplicitScalared -- 'a' is declared with the literal 'scalared' keyword";
+      << "IEEE 1800-2023 37.16 net diagram (p.1019) maps the 'scalared declaration' property "
+         "to vpiExplicitScalared -- 'a' is declared with the literal 'scalared' keyword";
 }
 
 }  // namespace hlc

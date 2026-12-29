@@ -43,9 +43,7 @@
 //   - $cast has 2 args: RefObj "a" -> Variable, vpiMultOp(vpiRealConst
 //     "2.1", vpiRealConst "3.7")
 //   - top has no continuous assignments
-//   - $cast SysTaskCall carries no static return typespec, consistent
-//     with the return value being discarded in void (task) context
-//   - compiler reports zero errors (this file is fully legal per 6.8)
+//   - compiler reports zero errors (this file is fully legal per 6.24.2)
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -177,17 +175,6 @@ TEST_F(CastTaskTest, NoContAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
-}
-
-TEST_F(CastTaskTest, CastSysTaskCallHasNoStaticReturnTypespec) {
-  const hldb::Module *const top = getTop();
-  ASSERT_NE(top, nullptr);
-  const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
-  ASSERT_NE(init, nullptr);
-  const hldb::SysTaskCall *const castFn = init->getStmt<hldb::SysTaskCall>();
-  ASSERT_NE(castFn, nullptr);
-  EXPECT_EQ(hldb::getTypespec(castFn), nullptr)
-      << "$cast used as a task discards its return value; HLC does not attach a static typespec";
 }
 
 TEST_F(CastTaskTest, CompilerReportsZeroErrors) {

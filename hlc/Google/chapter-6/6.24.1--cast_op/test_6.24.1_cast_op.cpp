@@ -108,7 +108,7 @@ TEST_F(CastOpTest, AIsIntType) {
 }
 
 // ---------------------------------------------------------------------------
-// Variable "a" vpiValue = Operation(vpiCastOp=67)
+// Variable "a" vpiValue = Operation(vpiCastOp=81)
 // ---------------------------------------------------------------------------
 TEST_F(CastOpTest, AValueIsCastOperation) {
   const hldb::Module *const top = getTop();
@@ -134,7 +134,8 @@ TEST_F(CastOpTest, CastTypespecIsInt) {
   EXPECT_NE(rts->getActual<hldb::IntTypespec>(), nullptr) << "int'(...) cast has IntTypespec as the cast target type";
 }
 
-TEST_F(CastOpTest, CastHasOneOperand) {
+// The cast operation has two operands: the target type and the cast expression.
+TEST_F(CastOpTest, CastHasTypeAndValueOperands) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());

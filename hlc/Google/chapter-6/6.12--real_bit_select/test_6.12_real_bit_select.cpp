@@ -21,6 +21,13 @@
 //     wire b;
 //     assign b = a[2];
 //   endmodule
+//   module top_sel();
+//     real a = 0.5; shortreal s = 0.5; realtime t = 0.5;
+//     ...
+//     assign c = a[1:0];   // line 31: part-select of a real variable
+//     assign d = s[0];     // line 32: bit-select of a shortreal variable
+//     assign e = t[0];     // line 33: bit-select of a realtime variable
+//   endmodule
 //
 // What to check and why (IEEE 1800-2023 6.12 "Real, shortreal, and
 // realtime data types", p.110, checked before any test code was
@@ -31,7 +38,10 @@
 //   this prohibited construct, matching the file's own
 //   :should_fail_because: tag precisely. This is a flat "prohibited"
 //   rule in the LRM, not a runtime-numerics statement, so a compliant
-//   tool should reject it as a semantic error.
+//   tool should reject it as a semantic error. 6.12 calls variables of
+//   all three types (real, shortreal, realtime) "real variables", so the
+//   rule covers the part-select and the shortreal and realtime selects of
+//   module top_sel too.
 //
 //   Also (IEEE 1800-2023 6.8): "real" is a non_integer_type keyword
 //   (6.8's non_integer_type ::= shortreal | real | realtime), never a
@@ -43,8 +53,7 @@
 //   asserting m_errors == 0, documented as "HLC does not reject 'a[2]'
 //   bit-select on a real net at compile time" -- treating a confirmed
 //   spec violation as expected, passing behavior. This version targets
-//   hldb::Variable for "a", and asserts an error IS reported (real bug,
-//   currently failing).
+//   hldb::Variable for "a", and asserts an error IS reported.
 //
 // What is checked:
 //   - module top has zero Nets named "a" (none should exist) and
@@ -55,12 +64,12 @@
 //     getActual<hldb::Variable>() (not Net) to the real Variable, and
 //     whose index is Constant "2"
 //   - top has no processes
-//   - THE POINT OF THIS FILE: the compiler should report at least one
-//     error for the illegal bit-select "a[2]" on a real variable, per
-//     IEEE 1800-2023 6.12 quoted above. Confirmed by personally running
-//     with the skip removed (fails as expected) -- kept as GTEST_SKIP()
-//     with the real assertion underneath, per the established gating
-//     rule (skips only added after personal verification)
+//   - THE POINT OF THIS FILE: the compiler reports an error at each
+//     illegal select of a real variable ("a[2]" at 21:13, and in top_sel
+//     "a[1:0]" at 31:13, "s[0]" at 32:13, "t[0]" at 33:13), per IEEE
+//     1800-2023 6.12 quoted above. HLC accepts all four with no
+//     diagnostic, so these cases are skipped with the real assertions
+//     underneath.
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -221,18 +230,37 @@ TEST_F(RealBitSelectTest, NoProcesses) {
 // ---------------------------------------------------------------------------
 // The actual point of the file: bit-select on a real variable is illegal
 // ---------------------------------------------------------------------------
-TEST_F(RealBitSelectTest, CompilerShouldRejectBitSelectOnRealVariableButDoesNot) {
-  GTEST_SKIP() << "Confirmed HLC bug -- verified by running this test with the skip removed "
-                  "(fails as expected): IEEE 1800-2023 6.12 prohibits bit-select or part-select "
-                  "references of real variables ('a[2]'), but HLC accepts it with zero "
-                  "diagnostics. Tracked, not yet fixed by the compiler.";
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::IllegalOperandType), nullptr)
-      << "IEEE 1800-2023 6.12: a bit-select may not be applied TO a real variable, as in "
-         "'a[2]' where 'a' is real. This is a different rule from the sibling "
-         "6.12--real_bit_select_idx, which covers a real used AS the index and has its own "
-         "code, IllegalRealSelectIndex. No dedicated code exists for a real select "
-         "OPERAND, so the generic operand-type code is the closest fit.";
+// A select applied TO a real variable is a different rule from the sibling
+// 6.12--real_bit_select_idx, which covers a real used AS the index and has its
+// own code, IllegalRealSelectIndex. No dedicated code exists yet for a real
+// select operand, so the generic operand-type code is used, narrowed to the
+// variable and the position of the select.
+TEST_F(RealBitSelectTest, BitSelectOfRealVariableIsRejected) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits bit-select references of real variables; HLC "
+                  "accepts 'a[2]' with no diagnostic";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, "a", 21, 13), nullptr)
+      << "a bit-select of the real variable 'a' is illegal (IEEE 1800-2023 6.12)";
+}
+
+TEST_F(RealBitSelectTest, PartSelectOfRealVariableIsRejected) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits part-select references of real variables; HLC "
+                  "accepts 'a[1:0]' with no diagnostic";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, "a", 31, 13), nullptr)
+      << "a part-select of the real variable 'a' is illegal (IEEE 1800-2023 6.12)";
+}
+
+TEST_F(RealBitSelectTest, BitSelectOfShortrealVariableIsRejected) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits bit-select references of real variables, "
+                  "shortreal included; HLC accepts 's[0]' with no diagnostic";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, "s", 32, 13), nullptr)
+      << "a bit-select of the shortreal variable 's' is illegal (IEEE 1800-2023 6.12)";
+}
+
+TEST_F(RealBitSelectTest, BitSelectOfRealtimeVariableIsRejected) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits bit-select references of real variables, "
+                  "realtime included; HLC accepts 't[0]' with no diagnostic";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, "t", 33, 13), nullptr)
+      << "a bit-select of the realtime variable 't' is illegal (IEEE 1800-2023 6.12)";
 }
 
 }  // namespace hlc

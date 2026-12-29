@@ -16,7 +16,7 @@
 
 // Tests for tests/Google/chapter-6/6.6.8--ic_scopes.sv
 // Expected results follow IEEE 1800-2023 (6.6.8 generic interconnect, 6.7.1, 23.3.3.7.1,
-// 37.17, 37.24); they are not taken from any HLC log. HLC builds the definition model
+// 37.16, 37.24); they are not taken from any HLC log. HLC builds the definition model
 // (getAllModules(), RefInstance for instances), so the tests navigate module definitions.
 //
 // What to check: see the CHK/ERR list in the source below.
@@ -29,7 +29,7 @@
 //   - Resolution: the interconnects merge with 'inout wire p' / wire w -> vpiWire (23.3.3.7.1)
 //   - No errors: the whole file is legal
 // Checked only in an elaborated design (m_design->getElaborated()):
-//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.17 detail 12)
+//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.16 detail 12)
 // Not checked:
 //   - Number of loop iterations (2): the definition model holds the loop body once
 //

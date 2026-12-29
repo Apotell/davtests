@@ -37,11 +37,10 @@
 //   - "a" has an initial value: Constant vpiRealConst, decompile "0.5"
 //     (shortreal stores its constant using the same vpiRealConst kind
 //     as real)
-//   - the 32-bit vs 64-bit precision difference between shortreal and
-//     real is not observable statically: the initial value Constant
-//     reports vpiSize=64 regardless of the shortreal typespec (storage
-//     width is a simulation-time property, not present in the object
-//     model)
+//   - the initial value 0.5 is a real literal, which has the real type
+//     (5.7.2), so its Constant is 64 bits wide whatever the type of the
+//     variable it initializes; the conversion to shortreal happens on
+//     assignment
 //   - top has no continuous assignments, no processes
 //   - compiler reports zero errors (this file is fully legal per 6.8)
 //
@@ -150,11 +149,10 @@ TEST_F(ShortrealTest, NoProcesses) {
 }
 
 // ---------------------------------------------------------------------------
-// Precision -- shortreal is a distinct 32-bit type vs real's 64-bit, but the
-// object model has no field for storage width; this can only be observed by
-// simulating an assignment that overflows shortreal precision.
+// Literal type -- a real literal has the real type (IEEE 1800-2023 5.7.2),
+// whatever the type of the variable it initializes.
 // ---------------------------------------------------------------------------
-TEST_F(ShortrealTest, StorageWidthNotObservableStatically) {
+TEST_F(ShortrealTest, RealLiteralInitializerIs64Bits) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());
@@ -162,8 +160,7 @@ TEST_F(ShortrealTest, StorageWidthNotObservableStatically) {
   const hldb::Constant *const init = a->getExpr<hldb::Constant>();
   ASSERT_NE(init, nullptr);
   EXPECT_EQ(init->getSize(), 64)
-      << "shortreal's 32-bit storage width is not reflected in the Constant's vpiSize (always 64, "
-         "same as real)";
+      << "the real literal 0.5 has the 64-bit real type (IEEE 1800-2023 5.7.2)";
 }
 
 TEST_F(ShortrealTest, CompilerReportsZeroErrors) {

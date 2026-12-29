@@ -16,7 +16,7 @@
 
 // Tests for tests/Google/chapter-6/6.6.8--ic_user_nettype.sv
 // Expected results follow IEEE 1800-2023 (6.6.8 generic interconnect, 6.7.1, 23.3.3.7.1,
-// 37.17, 37.24); they are not taken from any HLC log. HLC builds the definition model
+// 37.16, 37.24); they are not taken from any HLC log. HLC builds the definition model
 // (getAllModules(), RefInstance for instances), so the tests navigate module definitions.
 //
 // What to check: see the CHK/ERR list in the source below.
@@ -24,16 +24,18 @@
 //   - NetsPkg declares realNet and sumNet as nettypes; sumNet's resolution function is rsum,
 //     realNet has none (6.6.7)
 //   - n1..n4, n5r, n5w in top are vpiInterconnect nets
+//   - the port nets of rdrv, rrcv (realNet) and sdrv (sumNet) are vpiNettypeNet nets, the port net
+//     of wdrv (wire) a vpiWire net (6.6.7, 37.16 detail 11)
 //   - CHK1-5: each instance in top is of the right module and is connected to the right interconnect
 //   - CHK4: pass and generic_pass have an inout port p whose net is an interconnect (interconnect
 //     port), and pass forwards p to rrcv u_r
 //   - CHK5: n5w merges with wdrv's 'output wire o' -> vpiResolvedNetType == vpiWire
 //   - No errors: the whole file is legal
 // Checked only in an elaborated design (m_design->getElaborated()):
-//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.17 detail 12)
+//   - ResolvedNetTypeIsWire: vpiResolvedNetType is the simulated net's type (23.3.3.7.1, 37.16 detail 12)
 // Not checked:
 //   - Resolved type of n1..n5r (a user nettype, vpiNettypeNet): like n5w's, it is the type of the
-//     simulated net, known only after elaboration (23.3.3.7.1, 37.17 detail 12)
+//     simulated net, known only after elaboration (23.3.3.7.1, 37.16 detail 12)
 //
 // Source under test (line numbers match the .sv file):
 //  17  /*
@@ -284,6 +286,25 @@ TEST_F(IcUserNettypeTest, TopNetsAreInterconnect) {
   }
 }
 
+// IEEE 1800-2023 37.16 detail 11: "The vpiNetType for a net declared with a nettype shall be
+// vpiNettypeNet." The ports of rdrv, rrcv and sdrv are declared with realNet / sumNet (6.6.7).
+TEST_F(IcUserNettypeTest, NettypePortNetsAreNettypeNets) {
+  struct PortNet {
+    const char *m_module;
+    const char *m_net;
+    int32_t m_netType;
+  };
+  const PortNet portNets[] = {
+      {"rdrv", "o", vpiNettypeNet}, {"rrcv", "i", vpiNettypeNet}, {"sdrv", "o", vpiNettypeNet}, {"wdrv", "o", vpiWire}};
+  for (const PortNet &pn : portNets) {
+    const hldb::Module *const mod = hldb::findByDefName<hldb::Module>(pn.m_module, m_design->getAllModules());
+    ASSERT_NE(mod, nullptr) << pn.m_module;
+    const hldb::Net *const net = getNet(mod, pn.m_net);
+    ASSERT_NE(net, nullptr) << pn.m_module << "." << pn.m_net;
+    EXPECT_EQ(net->getNetType(), pn.m_netType) << pn.m_module << "." << pn.m_net;
+  }
+}
+
 TEST_F(IcUserNettypeTest, PortConnections) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
@@ -328,7 +349,7 @@ TEST_F(IcUserNettypeTest, InterconnectPorts) {
 }
 
 // CHK5: n5w is shared with wdrv's 'output wire o', so the merged net is a wire.
-// 23.3.3.7.1: an interconnect merged with a typed net takes that net's type; 37.17 detail 12 exposes
+// 23.3.3.7.1: an interconnect merged with a typed net takes that net's type; 37.16 detail 12 exposes
 // the result as vpiResolvedNetType.
 // The resolved type exists only after elaboration (simulated net, 23.3.3.7), so it is checked only
 // in an elaborated design.

@@ -19,3 +19,9 @@ module top();
 	always @(posedge a)
 		$display("posedge");
 endmodule
+
+module top_shortreal();
+	shortreal s = 0.5;
+	always @(posedge s)
+		$display("posedge");
+endmodule

@@ -44,8 +44,7 @@
 //     literal, not a cast enum value)
 //   - THE POINT OF THIS FILE: the compiler should report at least one
 //     error for "val = 1;" assigning a bare integer to an enum variable
-//     without a cast, per IEEE 1800-2023 6.19.3 quoted above -- a real,
-//     non-skipped, currently-failing assertion
+//     without a cast (22:3), per IEEE 1800-2023 6.19.3 quoted above
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without

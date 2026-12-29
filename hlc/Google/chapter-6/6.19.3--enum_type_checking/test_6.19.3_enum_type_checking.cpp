@@ -24,18 +24,17 @@
 //   endmodule
 //
 // What to check and why (IEEE 1800-2023 6.19.3 "Type checking", p.122):
-// "Colors c; c = green; // OK. c is auto-cast to integer" -- "val = a;"
-// here is exactly this legal pattern: assigning an enum-typed named
-// constant to a variable of the same enum type. No :should_fail_because:
-// tag. Contrast with the sibling 6.19.3--enum_type_checking_inv.sv
-// ("val = 1;", illegal, fixed elsewhere this session).
+// "Colors c; c = green;" -- "the value green is assigned to the variable c
+// of type Colors". "val = a;" here is exactly this legal pattern: assigning
+// an enum-typed named constant to a variable of the same enum type.
+// Contrast with the sibling 6.19.3--enum_type_checking_inv.sv ("val = 1;",
+// the standard's "c = 1; // Invalid assignment").
 //
 // Checked:
 //   - design has module top
 //   - module has TypedefTypespec "e" -> EnumTypespec with 4 consts (a, b, c, d)
 //   - Initial -> Begin block has 1 Variable "val"
 //   - "val" RefTypespec name is "e", vpiActual resolves to TypedefTypespec
-//     (NOT LogicTypespec -- local vars resolve differently than module-level nets)
 //   - Begin has 1 blocking assignment val=a; lhs is RefObj "val"
 //   - assignment rhs is RefObj "a" -> EnumConst
 //   - Variable "val" has no compile-time initial value
@@ -143,7 +142,7 @@ TEST_F(EnumTypeCheckingTest, ValTypespecIsTypedef) {
   ASSERT_NE(rts, nullptr);
   EXPECT_EQ(rts->getName(), std::string_view("e"));
   EXPECT_NE(rts->getActual<hldb::TypedefTypespec>(), nullptr)
-      << "local variable 'val' typespec resolves to TypedefTypespec (not LogicTypespec)";
+      << "local variable 'val' typespec resolves to the typedef 'e'";
 }
 
 // ---------------------------------------------------------------------------

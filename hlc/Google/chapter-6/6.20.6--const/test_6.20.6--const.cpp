@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Spec-based validation of IEEE 1800-2017 ss.6.20.6 const variable.
+// Spec-based validation of IEEE 1800-2023 ss.6.20.6 const constants.
 // SV: tests/Google/chapter-6/6.20.6--const.sv
 //
 //   module top();
@@ -32,7 +32,8 @@
 // -- ss.6.20.6 rules under test -----------------------------------------------
 //
 // Const variable (ss.6.20.6):
-//   * The 'const' qualifier declares an elaboration-time constant.
+//   * The 'const' qualifier declares a constant that, unlike a localparam, is
+//     set after elaboration (it can be set during simulation).
 //   * For a class-type variable, 'const' applies to the HANDLE, not the object:
 //     the handle 'test_obj' cannot be reassigned after initialization, but the
 //     object's members (e.g. 'a') can still be modified.
@@ -71,9 +72,7 @@
 // not a Net node. The object initialization '= new' is stored as a
 // FuncCall in Variable::getValue(), not via a ParamAssign.
 //
-// NOTE on const qualification: the HLDB Variable type exposes no isConst() or
-// equivalent method. The const qualifier is not directly testable through
-// the public HLDB API in this respect.
+// The const qualifier is Variable::getConstantVariable().
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Tests/Test.h>
@@ -288,6 +287,23 @@ TEST_F(ConstTest, TestObj_InitValue_Named_New) {
   const hldb::FuncCall *mfc = v->getExpr<hldb::FuncCall>();
   ASSERT_NE(mfc, nullptr);
   EXPECT_EQ(mfc->getName(), "new") << "ss.6.20.6: the constructor call must be named 'new'";
+}
+
+// ss.6.20.6: "An instance of a class (an object handle) can also be declared
+// with the const keyword"; 'test_obj' carries the const qualifier.
+TEST_F(ConstTest, TestObj_IsConst) {
+  const hldb::Variable *v = getVar(m_design, "test_obj");
+  ASSERT_NE(v, nullptr);
+  EXPECT_TRUE(v->getConstantVariable()) << "ss.6.20.6: 'test_obj' is declared const";
+}
+
+// ss.8: the class member 'a' is not declared const.
+TEST_F(ConstTest, TestCls_Variable_A_IsNotConst) {
+  const hldb::ClassDefn *cd = getClassDefn(m_design, "test_cls");
+  ASSERT_NE(cd, nullptr);
+  const hldb::Variable *a = hldb::findByName<hldb::Variable>("a", cd->getVariables());
+  ASSERT_NE(a, nullptr);
+  EXPECT_FALSE(a->getConstantVariable());
 }
 
 }  // namespace hlc

@@ -31,12 +31,15 @@
 // Checked:
 //   - design has module top with 1 variable ('e')
 //   - variable 'e' RefTypespec vpiActual resolves to EnumTypespec
-//   - EnumTypespec has 2 consts: "start" and "stop"
+//   - the enum has 4 constants, in order: "start", then the three generated
+//     by stop[11:13], named stop11, stop12, stop13 (6.19.2, Table 6-10)
 //   - "start" value is stored as vpiIntConst = "10"
-//   - second const name is "stop" (not "step" -- distinguishes from enum_sequence)
 //   - top has no processes
-//   - "stop" const has no explicit value stored (HLC normalizes stop[11:13] to
-//     a single "stop" EnumConst with no explicit value for the range base)
+//   HLC keeps stop[11:13] as one constant named "stop", so the cases on the
+//   generated constants are skipped.
+//
+//   - the generated constants stop11 .. stop13 have the values 11 .. 13
+//     (previous value + 1, 6.19); skipped as well
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -47,10 +50,14 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
+#include <hldb/ExprEval.h>
 #include <hldb/module.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
+
+#include <cstdint>
+#include <optional>
 
 namespace hlc {
 
@@ -59,6 +66,16 @@ class EnumSequenceRangeTest : public Test {
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "6.19.2--enum_sequence_range.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
 };
+
+// The value of an enum constant as an integer, or nullopt when the model holds
+// no value that can be evaluated.
+static std::optional<int64_t> getConstValue(const hldb::EnumConst *ec) {
+  if ((ec == nullptr) || (ec->getValue() == nullptr)) return std::nullopt;
+  const hldb::ExprEval evaluator(nullptr, true);
+  int64_t value = 0;
+  if (!evaluator.getInt64(ec->getValue(), &value)) return std::nullopt;
+  return value;
+}
 
 TEST_F(EnumSequenceRangeTest, ModuleExists) {
   ASSERT_NE(hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()), nullptr);
@@ -84,9 +101,11 @@ TEST_F(EnumSequenceRangeTest, EVariableTypespecIsEnum) {
 }
 
 // ---------------------------------------------------------------------------
-// EnumTypespec -- 2 consts: "start" (value=10) and "stop" (range base)
+// EnumTypespec -- "start" (value=10), then stop11 .. stop13 from stop[11:13]
 // ---------------------------------------------------------------------------
-TEST_F(EnumSequenceRangeTest, EnumHasTwoConsts) {
+TEST_F(EnumSequenceRangeTest, EnumHasFourConsts) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: stop[11:13] generates three named constants; HLC keeps "
+                  "it as one constant named 'stop'";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
@@ -96,7 +115,7 @@ TEST_F(EnumSequenceRangeTest, EnumHasTwoConsts) {
   const hldb::Enum *const e = enumTs->getEnum();
   ASSERT_NE(e, nullptr);
   ASSERT_NE(e->getEnumConsts(), nullptr);
-  EXPECT_EQ(e->getEnumConsts()->size(), 2u);
+  EXPECT_EQ(e->getEnumConsts()->size(), 4u) << "start, then stop11, stop12, stop13";
 }
 
 TEST_F(EnumSequenceRangeTest, FirstConstIsStart) {
@@ -130,7 +149,9 @@ TEST_F(EnumSequenceRangeTest, StartConstValueIs10) {
   EXPECT_EQ(val->getDecompile(), std::string_view("10"));
 }
 
-TEST_F(EnumSequenceRangeTest, SecondConstIsStop) {
+TEST_F(EnumSequenceRangeTest, StopGeneratesStop11ToStop13InOrder) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: stop[11:13] generates stop11, stop12, stop13; HLC keeps "
+                  "it as one constant named 'stop'";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
@@ -139,30 +160,39 @@ TEST_F(EnumSequenceRangeTest, SecondConstIsStop) {
   ASSERT_NE(enumTs, nullptr);
   const hldb::Enum *const e = enumTs->getEnum();
   ASSERT_NE(e, nullptr);
-  const hldb::EnumConst *const ec = e->getEnumConsts()->at(1);
-  ASSERT_NE(ec, nullptr);
-  EXPECT_EQ(ec->getName(), std::string_view("stop")) << "stop[11:13] range sequence base EnumConst is named 'stop'";
+  ASSERT_NE(e->getEnumConsts(), nullptr);
+  ASSERT_EQ(e->getEnumConsts()->size(), 4u);
+  EXPECT_EQ(e->getEnumConsts()->at(1)->getName(), std::string_view("stop11"));
+  EXPECT_EQ(e->getEnumConsts()->at(2)->getName(), std::string_view("stop12"));
+  EXPECT_EQ(e->getEnumConsts()->at(3)->getName(), std::string_view("stop13"));
+}
+
+// IEEE 1800-2023 6.19 / 6.19.2: a generated constant with no value of its own
+// takes the previous constant's value plus one, so after start=10 the three generated constants stop11 .. stop13
+// have the values 11 .. 13.
+TEST_F(EnumSequenceRangeTest, GeneratedConstsHaveValues11To13) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: stop[11:13] generates stop11 .. stop13 with the values 11 .. 13; HLC keeps it as one constant named 'stop' with no value";
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+  const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
+  ASSERT_NE(v, nullptr);
+  const hldb::EnumTypespec *const enumTs = v->getTypespec()->getActual<hldb::EnumTypespec>();
+  ASSERT_NE(enumTs, nullptr);
+  const hldb::Enum *const e = enumTs->getEnum();
+  ASSERT_NE(e, nullptr);
+  ASSERT_NE(e->getEnumConsts(), nullptr);
+  ASSERT_EQ(e->getEnumConsts()->size(), 4u);
+  for (uint32_t i = 1; i < 4u; ++i) {
+    const std::optional<int64_t> value = getConstValue(e->getEnumConsts()->at(i));
+    ASSERT_TRUE(value.has_value()) << "constant " << i << " has no value";
+    EXPECT_EQ(*value, static_cast<int64_t>(10 + i)) << "constant " << i << " of the enum";
+  }
 }
 
 TEST_F(EnumSequenceRangeTest, NoProcesses) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getProcesses() == nullptr || top->getProcesses()->empty());
-}
-
-TEST_F(EnumSequenceRangeTest, StopConstHasNoExplicitValue) {
-  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
-  ASSERT_NE(top, nullptr);
-  const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
-  ASSERT_NE(v, nullptr);
-  const hldb::EnumTypespec *const enumTs = v->getTypespec()->getActual<hldb::EnumTypespec>();
-  ASSERT_NE(enumTs, nullptr);
-  const hldb::Enum *const e = enumTs->getEnum();
-  ASSERT_NE(e, nullptr);
-  const hldb::EnumConst *const ec = e->getEnumConsts()->at(1);
-  ASSERT_NE(ec, nullptr);
-  EXPECT_EQ(ec->getValue<hldb::Constant>(), nullptr)
-      << "stop[11:13] range base has no explicit value stored on the EnumConst";
 }
 
 TEST_F(EnumSequenceRangeTest, CompilerReportsZeroErrors) {

@@ -43,15 +43,15 @@
 //   - module top has TypedefTypespec "e" -> EnumTypespec with 4 consts
 //     (a, b, c, d)
 //   - Begin block has 1 variable "val"
-//   - 2 statements; 2nd stmt rhs is Operation(vpiAddOp) -- NO vpiCastOp
-//     wrapper (confirmed key difference from the _cast variant)
-//   - add operands are RefObj "val" and Constant "1"
+//   - 2 statements; the 2nd ("val += 1") is an assignment with operator
+//     vpiAddOp whose rhs is the bare Constant "1" -- no cast (the key
+//     difference from the _cast variant)
+//   - its lhs is RefObj "val" and its rhs Constant "1"
 //   - 1st assignment (val=a) rhs is RefObj "a" -> EnumConst
 //   - add constant 1 is stored as vpiIntConst
 //   - THE POINT OF THIS FILE: the compiler should report at least one
 //     error for "val += 1;" on an enum variable without a cast, per IEEE
-//     1800-2023 6.19.4 quoted above -- a real, non-skipped,
-//     currently-failing assertion
+//     1800-2023 6.19.4 quoted above (23:3)
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -136,10 +136,10 @@ TEST_F(EnumNumericalExprNoCastTest, BeginHasVariableVal) {
 }
 
 // ---------------------------------------------------------------------------
-// 2nd assignment: val += 1 encoded as val = val + 1 -- rhs is Operation(add)
-// NO cast wrapper -- this is the key difference from enum_numerical_expr_cast
+// 2nd assignment: val += 1 is an assignment with operator vpiAddOp and rhs 1,
+// with no cast -- the key difference from enum_numerical_expr_cast
 // ---------------------------------------------------------------------------
-TEST_F(EnumNumericalExprNoCastTest, SecondAssignmentRhsIsAddOpNoCast) {
+TEST_F(EnumNumericalExprNoCastTest, SecondAssignmentIsCompoundAdd) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
@@ -150,10 +150,10 @@ TEST_F(EnumNumericalExprNoCastTest, SecondAssignmentRhsIsAddOpNoCast) {
   ASSERT_EQ(blk->getStmts()->size(), 2u);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(blk->getStmts()->at(1));
   ASSERT_NE(assign, nullptr);
-  EXPECT_EQ(assign->getOpType(), vpiAddOp) << "without a cast, the top-level operation is add (not cast)";
+  EXPECT_EQ(assign->getOpType(), vpiAddOp) << "'val += 1' is a compound assignment with the add operator";
 }
 
-TEST_F(EnumNumericalExprNoCastTest, NoCastWrapperPresent) {
+TEST_F(EnumNumericalExprNoCastTest, SecondAssignmentRhsHasNoCast) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));
@@ -162,10 +162,12 @@ TEST_F(EnumNumericalExprNoCastTest, NoCastWrapperPresent) {
   ASSERT_NE(blk, nullptr);
   const hldb::Assignment *const assign = any_cast<hldb::Assignment>(blk->getStmts()->at(1));
   ASSERT_NE(assign, nullptr);
-  EXPECT_NE(assign->getOpType(), vpiCastOp) << "no cast present -- val+=1 without e'() cast has no vpiCastOp wrapper";
+  ASSERT_NE(assign->getRhs(), nullptr);
+  EXPECT_EQ(assign->getRhs()->getAnyType(), hldb::AnyType::Constant)
+      << "the rhs of 'val += 1' is the bare literal 1, not a cast to the enum type";
 }
 
-TEST_F(EnumNumericalExprNoCastTest, AddOperandsAreValAnd1) {
+TEST_F(EnumNumericalExprNoCastTest, CompoundAssignmentOperandsAreValAnd1) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = dynamic_cast<const hldb::Initial *>(top->getProcesses()->at(0));

@@ -19,31 +19,23 @@
 //     event a;
 //   endmodule
 //
-// What to check and why (IEEE 1800-2023 6.8 "Variable declarations",
-// p.105, checked before any test code was written):
-//   6.8's data_type grammar lists "event" as its own top-level
-//   alternative ("data_type ::= ... | event | ..."), used only within
-//   data_declaration (variable declarations) -- it never appears in
-//   IEEE 1800-2023 6.7's net_type list. "event a;" declared directly in
-//   a module body must therefore be a Variable, not a Net, regardless of
-//   module-level scope. This file has no :should_fail_because: tag --
-//   it is legal per spec.
-//
-//   A prior version of this test used hldb::Net/getNets() for "a" --
-//   the same net/variable misclassification bug found and fixed across
-//   6.5, 6.9.1, 6.12, 6.13, 6.14, and 6.16 this session. This version
-//   targets hldb::Variable for "a" instead.
+// What to check and why (IEEE 1800-2023 6.17 "Event data type"):
+//   "An identifier declared as an event data type is called a named
+//   event." "event" is a data_type, never a net_type (6.7), so "event a;"
+//   declares no net. The object model holds a named event as its own
+//   object (NamedEvent, IEEE 1800-2023 37.27), not in the module's nets or
+//   variables. This file has no :should_fail_because: tag -- it is legal.
 //
 // What is checked:
-//   - module top exists, has no Nets and exactly 1 Variable named "a"
-//   - "a" RefTypespec resolves to EventTypespec
-//   - "a" has no initial value
+//   - module top exists and has no nets or variables
+//   - "a" is a NamedEvent of top whose type resolves to an EventTypespec
+//   - "a" has no initializer (the source gives none)
 //   - top has no processes, no continuous assignments
-//   - compiler reports zero errors (this file is fully legal per 6.8)
+//   - compiler reports zero errors
 //
 // What is NOT checked and why:
-//   - none: every corner above is fully structural and checkable without
-//     simulation.
+//   - event assignment, comparison and null (6.17): this fixture has none.
+//   - triggering and waiting: simulation, out of scope.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -53,6 +45,7 @@
 #include <hldb/design.h>
 #include <hldb/event_typespec.h>
 #include <hldb/module.h>
+#include <hldb/named_event.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/variable.h>
 
@@ -73,16 +66,37 @@ TEST_F(EventTypeTest, ModuleHasNoNetsAndNoVariables) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getNets() == nullptr || top->getNets()->empty())
-      << "'event a' declares no net-type keyword (IEEE 1800-2023 6.7) anywhere in this file";
+      << "'event a' declares a named event, not a net (IEEE 1800-2023 6.17)";
   EXPECT_TRUE(top->getVariables() == nullptr || top->getVariables()->empty())
-      << "'event a' declares no variable (IEEE 1800-2023 6.7) anywhere in this file";
+      << "a named event is held as a NamedEvent, not among the variables (IEEE 1800-2023 37.27)";
 }
+
 TEST_F(EventTypeTest, AIsNamedEvent) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::NamedEvent *const ne = hldb::findByName<hldb::NamedEvent>("a", top->getNamedEvents());
   ASSERT_NE(ne, nullptr)
-      << "'event a' should be a NamedEvent; if this is null, hldb likely misclassified it as a Net/Variable";
+      << "'event a' should be a NamedEvent (IEEE 1800-2023 6.17)";
+}
+
+TEST_F(EventTypeTest, ATypespecIsEventTypespec) {
+  const hldb::Module *const top = getTop();
+  ASSERT_NE(top, nullptr);
+  const hldb::NamedEvent *const ne = hldb::findByName<hldb::NamedEvent>("a", top->getNamedEvents());
+  ASSERT_NE(ne, nullptr);
+  const hldb::RefTypespec *const rts = ne->getTypespec();
+  ASSERT_NE(rts, nullptr) << "named event 'a' has no typespec";
+  ASSERT_NE(rts->getActual(), nullptr);
+  EXPECT_EQ(rts->getActual()->getAnyType(), hldb::AnyType::EventTypespec)
+      << "'a' is declared with the event data type (IEEE 1800-2023 6.17)";
+}
+
+TEST_F(EventTypeTest, AHasNoInitializer) {
+  const hldb::Module *const top = getTop();
+  ASSERT_NE(top, nullptr);
+  const hldb::NamedEvent *const ne = hldb::findByName<hldb::NamedEvent>("a", top->getNamedEvents());
+  ASSERT_NE(ne, nullptr);
+  EXPECT_EQ(ne->getExpr(), nullptr) << "'event a;' has no initializer";
 }
 
 TEST_F(EventTypeTest, NoProcesses) {

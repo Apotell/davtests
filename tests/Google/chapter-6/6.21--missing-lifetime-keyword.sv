@@ -13,7 +13,7 @@
  See the License for the specific language governing permissions and
  limitations under the License.
 */
-// IEEE 1800-2023 Sec 23.2.2.3: a later ANSI port written with a data type but no direction inherits
+// Variables declared with an initializer, with and without a lifetime keyword.
 // IEEE 1800-2023 Sec 6.21: top_legal and top_illegal from that section, plus subroutines.
 module top_legal;
   int svar1 = 1;

@@ -26,19 +26,23 @@
 // What to check and why (IEEE 1800-2023 6.19.5.5 "Num()", p.123):
 // "function int num(); The num() method returns the number of elements
 // in the given enumeration." "int n = val.num();" is exactly this legal
-// method call. No :should_fail_because: tag.
+// method call.
+// The fixture is not error-free, though: "e val = a;" and "int n = val.num();" declare
+// variables with an initializer in a static procedural block without "static"
+// or "automatic", which IEEE 1800-2023 Sec 6.21 requires to be explicit; HLC
+// reports both.
 //
 // Checked:
 //   - design has module top
 //   - module has TypedefTypespec "e" -> EnumTypespec with 4 consts (a, b, c, d)
 //   - Initial -> Begin has 2 Variables (val, n) and NO assignment statements
-//     (inline initializers are stored as vpiValue, not as stmt assignments)
+//     (the initializers are the variables' vpiExpr, not assignment statements)
 //   - val: TypedefTypespec, inline init RefObj "a" -> EnumConst
 //   - n: IntTypespec ("int" keyword), inline init FuncCall "num" (prefix "val", IEEE 1800-2023 37.42)
 //   - the call's vpiPrefix is RefObj "val"; the call "num" has no args
 //   - the call's receiver RefObj "val" resolves to the local Variable
-//   - num() FuncCall carries no static return typespec (the count is only
-//     computed at simulation runtime)
+//
+// Not checked: the call's return type (int, Sec 6.19.5.5).
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -236,8 +240,8 @@ TEST_F(EnumNumTest, CompilerReportsZeroErrors) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
-  // FailedToBind does not fire for an unresolved enumerated-type method; the Linter
-  // reports NullActual instead, so check that (see Sec 6.19.5.5).
+  // The error count is not checked: the fixture declares initialized variables without a
+  // lifetime keyword, which is an error (see StaticInitializerNeedsExplicitLifetime).
 }
 
 // IEEE 1800-2023 Sec 6.21: a variable declared with an initializer in a static task, function or

@@ -16,7 +16,7 @@
 
 // Tests for tests/Google/chapter-6/6.6.8--ic_err_expressions.sv
 // Expected results follow IEEE 1800-2023 (6.6.8 generic interconnect, 6.7.1, 23.3.3.7.1,
-// 37.17, 37.24); they are not taken from any HLC log. HLC builds the definition model
+// 37.16, 37.24); they are not taken from any HLC log. HLC builds the definition model
 // (getAllModules(), RefInstance for instances), so the tests navigate module definitions.
 //
 // What to check: see the CHK/ERR list in the source below.
@@ -25,11 +25,12 @@
 //   - ERR2 line 45: .p(w2 + 1) -> reported for w2
 //   - ERR3 line 47: .p({w3, wr}) mixes an interconnect and a wire -> reported for w3
 //   - ERR4 line 49: .p(s ? w4 : a) -> reported for w4
-//   - ERR5 line 51: alias w5 = b (interconnect with a wire) -> reported at line 51, either as an
-//     illegal interconnect use (6.6.8) or an illegal alias (10.11: aliased nets need the same net type)
+//   - ERR5 line 51: alias w5 = b (interconnect with a wire) -> reported as an illegal alias at the
+//     wire b (51:14); 6.6.8 allows an alias only among interconnect nets, and 10.11 requires aliased
+//     nets to have the same net type
 //   - w1..w5 are still modeled as vpiInterconnect nets
 // Not checked:
-//   - The diagnostic code is HLC's choice; ERR5 accepts both codes that match a violated rule
+//   - The diagnostic code is HLC's choice; ERR5 checks the illegal-alias code
 //
 // Source under test (line numbers match the .sv file):
 //  17  /*
@@ -222,7 +223,7 @@ TEST_F(IcErrExpressionsTest, ConditionalWithInterconnectIsRejected) {
 }
 
 // ERR5: alias w5 = b; -- 6.6.8 allows an alias only when every net_lvalue is interconnect, and
-// 10.11 requires aliased nets to have the same net type, so either diagnostic names a real violation.
+// 10.11 requires aliased nets to have the same net type.
 TEST_F(IcErrExpressionsTest, AliasWithWireIsRejected) {
   // The alias is reported at the wire it joins to the interconnect.
   EXPECT_NE(findEvent(EventType::IllegalAlias, "b", 51, 14), nullptr) << "alias w5 = b at line 51 must be reported";

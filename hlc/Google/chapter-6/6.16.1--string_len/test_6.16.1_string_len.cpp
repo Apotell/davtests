@@ -190,27 +190,12 @@ TEST_F(StringLenTest, LenCallHasNoArguments) {
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "len() takes no arguments";
 }
 
-// ---------------------------------------------------------------------------
-// a.len() runtime result -- kept as a real assertion for when HLC adds
-// compile-time evaluation of string methods
-// ---------------------------------------------------------------------------
-TEST_F(StringLenTest, LenResultIsPreEvaluated) {
-  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
-  ASSERT_NE(top, nullptr);
-  const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", top->getVariables());
-  ASSERT_NE(b, nullptr);
-  const hldb::Constant *const value = b->getExpr<hldb::Constant>();
-  if (m_design->getElaborated()) {
-    ASSERT_NE(value, nullptr) << "variable 'b' should hold a pre-evaluated Constant";
-    EXPECT_EQ(value->getDecompile(), "4") << "a.len() should evaluate to 4";
-  }
-}
-
 TEST_F(StringLenTest, CompilerReportsZeroErrors) {
   ASSERT_NE(m_session->getEventListener(), nullptr);
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
+  EXPECT_EQ(stats.m_errors, 0);
 }
 
 }  // namespace hlc

@@ -22,6 +22,11 @@
 //     wire c;
 //     assign c = b[a];
 //   endmodule
+//   module top_idx();
+//     shortreal s = 0.5; real a = 0.5; wire [3:0] v; ...
+//     assign c = v[s];      // line 32: shortreal index of a bit-select
+//     assign d = v[a+:2];   // line 33: real index of an indexed part-select
+//   endmodule
 //
 // What to check and why (IEEE 1800-2023 6.12 "Real, shortreal, and
 // realtime data types", p.110, checked before any test code was
@@ -46,7 +51,12 @@
 //   asserting m_errors == 0, documented as "HLC does not reject 'b[a]' ...
 //   at compile time" -- treating a confirmed spec violation as expected,
 //   passing behavior. This version targets hldb::Variable for "a", and
-//   asserts an error IS reported (real bug, currently failing).
+//   asserts an error IS reported.
+//
+//   6.12 calls variables of all three types (real, shortreal, realtime)
+//   "real variables", and the rule names part-selects too, so the
+//   shortreal index "v[s]" and the indexed part-select "v[a+:2]" of
+//   module top_idx are prohibited as well.
 //
 // What is checked:
 //   - module top has zero Nets named "a" (none should exist) and
@@ -65,6 +75,8 @@
 //     Asserted via findEvent() with the code, symbol and location, not
 //     an m_fatals+m_syntaxes+m_errors sum: a bare count would also go green
 //     on any unrelated diagnostic in this fixture.
+//   - the same error for "v[s]" (32:13) and "v[a+:2]" (33:13) in top_idx;
+//     HLC reports neither, so those cases are skipped.
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -256,7 +268,21 @@ TEST_F(RealBitSelectIdxTest, CompilerRejectsRealTypedBitSelectIndex) {
 
 TEST_F(RealBitSelectIdxTest, RealIndexIsRejected) {
   EXPECT_NE(findEvent(EventType::RealTypeAsSelect, "a", 22, 15), nullptr)
-      << "IEEE 1800-2023 6.12.1: a real shall not be used as a bit-select index";
+      << "IEEE 1800-2023 6.12: a real shall not be used as a bit-select index";
+}
+
+TEST_F(RealBitSelectIdxTest, ShortrealIndexIsRejected) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits real index expressions of bit-selects, a "
+                  "shortreal included; HLC accepts 'v[s]' with no diagnostic";
+  EXPECT_NE(findEvent(EventType::IllegalRealSelectIndex, "s", 32, 13), nullptr)
+      << "the shortreal 's' cannot index a bit-select (IEEE 1800-2023 6.12)";
+}
+
+TEST_F(RealBitSelectIdxTest, RealIndexOfIndexedPartSelectIsRejected) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits real index expressions of part-selects; HLC "
+                  "accepts 'v[a+:2]' with no diagnostic";
+  EXPECT_NE(findEvent(EventType::IllegalRealSelectIndex, "a", 33, 13), nullptr)
+      << "the real 'a' cannot be the index of an indexed part-select (IEEE 1800-2023 6.12)";
 }
 
 }  // namespace hlc

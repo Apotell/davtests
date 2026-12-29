@@ -21,45 +21,35 @@
 //   endmodule
 //
 // What to check and why (IEEE 1800-2023 6.10 "Implicit declarations",
-// p.108, checked before any test code was written):
-//   "If an identifier is used in a port expression declaration, then an
-//   implicit net of default net type shall be assumed, with the vector
-//   width of the port expression declaration." "a" and "b" appear only
-//   in the ANSI port header ("input [3:0] a", "input [3:0] b") with no
-//   separate explicit net declaration in the module body -- this is
-//   exactly the circumstance the spec describes, and it is legal, not
-//   an error. "c" is a normal, explicitly declared internal wire. This
-//   file has no :should_fail_because: tag -- it is legal per spec.
-//
-//   Unlike 6.10--implicit_continuous_assignment.sv and
-//   6.10--implicit_port_connection.sv (where HLC's IllegalImplicitNet "Illegal
-//   implicit net" false-positive is already confirmed), this file's
-//   implicit nets come from port expression declarations (6.10's FIRST
-//   bullet) rather than a continuous-assignment LHS or a port
-//   connection list (the second and third bullets) -- a prior version
-//   of this test never checked the compiler's error count at all, so it
-//   is unknown whether this circumstance triggers the same bug. Adding
-//   a zero-errors check here closes that gap.
+// p.108, and 23.2.2.3):
+//   6.10: "If an identifier is used in a port expression declaration,
+//   then an implicit net of default net type shall be assumed, with the
+//   vector width of the port expression declaration." The port
+//   expression declarations of 6.10 are the non-ANSI ones (23.2.2.1);
+//   this file uses ANSI ports ("input [3:0] a", "input [3:0] b"), which
+//   23.2.2.3 makes nets of the default net type (wire) when no net or
+//   variable type is given. "c" is a normal, explicitly declared
+//   internal wire. This file has no :should_fail_because: tag -- it is
+//   legal per spec.
 //
 // What is checked:
-//   - module top exists, has exactly 3 nets: 'a', 'b' (implicit, from
-//     port declarations) and 'c' (explicit internal wire)
+//   - module top exists, has exactly 3 nets: 'a', 'b' (the nets of the
+//     ANSI port declarations) and 'c' (explicit internal wire)
 //   - module has exactly 2 ports: 'a' and 'b', both vpiInput direction
 //   - 'c' is NOT a port (internal wire only)
 //   - port 'a' and 'b' lowConn RefObj each resolve to the corresponding
 //     Net
 //   - 1 ContAssign: LHS RefObj "c" has vpiActual (formally declared),
 //     RHS = vpiBitOrOp(a, b)
-//   - net 'c' has no initial value; 'a' and 'b' have no initial values
+//   - none of 'a', 'b', 'c' has a net declaration assignment (6.7.1)
 //   - top has no processes
 //   - net type of 'a', 'b', 'c' is vpiWire (implicit wire from
 //     port/internal declarations)
-//   - compiler reports zero errors (this file is fully legal per 6.10's
-//     first bullet -- previously never checked)
+//   - compiler reports zero errors (this file is fully legal)
 //
 // What is NOT checked and why:
-//   - none: every corner above is fully structural and checkable without
-//     simulation.
+//   - implicit nets from non-ANSI port expression declarations (6.10):
+//     this file has none
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -140,20 +130,22 @@ TEST_F(ImplicitPortTest, CNetTypeIsWire) {
   EXPECT_EQ(c->getNetType(), vpiWire) << "expected vpiNetType wire (1) for 'wire [3:0] c'";
 }
 
-TEST_F(ImplicitPortTest, ANetHasNoInitialValue) {
+TEST_F(ImplicitPortTest, ANetHasNoDeclarationAssignment) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Net *const a = hldb::findByName<hldb::Net>("a", top->getNets());
   ASSERT_NE(a, nullptr);
-  EXPECT_EQ(a->getValue(), nullptr) << "port 'a' has no initializer";
+  EXPECT_FALSE(a->getNetDeclAssign()) << "port 'a' has no net declaration assignment";
+  EXPECT_EQ(a->getValue(), nullptr) << "port 'a' has no net declaration assignment";
 }
 
-TEST_F(ImplicitPortTest, BNetHasNoInitialValue) {
+TEST_F(ImplicitPortTest, BNetHasNoDeclarationAssignment) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Net *const b = hldb::findByName<hldb::Net>("b", top->getNets());
   ASSERT_NE(b, nullptr);
-  EXPECT_EQ(b->getValue(), nullptr) << "port 'b' has no initializer";
+  EXPECT_FALSE(b->getNetDeclAssign()) << "port 'b' has no net declaration assignment";
+  EXPECT_EQ(b->getValue(), nullptr) << "port 'b' has no net declaration assignment";
 }
 
 // ---------------------------------------------------------------------------
@@ -263,13 +255,14 @@ TEST_F(ImplicitPortTest, BitOrOperandsAreAAndB) {
   EXPECT_EQ(op1->getName(), "b");
 }
 
-TEST_F(ImplicitPortTest, CNetHasNoInitialValue) {
+TEST_F(ImplicitPortTest, CNetHasNoDeclarationAssignment) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Net *const c = hldb::findByName<hldb::Net>("c", top->getNets());
   ASSERT_NE(c, nullptr);
+  EXPECT_FALSE(c->getNetDeclAssign()) << "'wire [3:0] c;' has no net declaration assignment";
   EXPECT_EQ(c->getValue(), nullptr)
-      << "internal wire 'c' has no initializer -- only gets a value from the assign";
+      << "internal wire 'c' has no net declaration assignment -- it is driven by the separate assign";
 }
 
 TEST_F(ImplicitPortTest, NoProcesses) {

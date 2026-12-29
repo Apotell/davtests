@@ -32,17 +32,6 @@
 //   grammar text, regardless of the fact that it is declared at module
 //   scope.
 //
-//   A prior version of this test used hldb::Net/getNets() for "a"
-//   throughout, and additionally asserted getNetType() == 0 and
-//   getExplicitScalared() == false as if those were meaningful facts --
-//   both are Net-only VPI properties (scalared/vectored per IEEE
-//   1800-2023 6.9.2 only applies to nets) that only appeared not-set
-//   because "a" should never have been a Net in the first place. This
-//   matches this session's confirmed hldb bug: classifying a declared
-//   signal as Net vs Variable by declaration SCOPE (module level -> Net)
-//   rather than by the actual keyword. This version targets
-//   hldb::Variable for "a" (real bug if it still resolves to Net).
-//
 // What is checked:
 //   - module top exists, has exactly 1 Variable (not Net) named "a"
 //   - "a" has no declaration-time value (plain declaration, no

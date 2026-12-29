@@ -29,15 +29,12 @@
 //   IEEE 1800-2023 6.7's net_type list. "struct packed {...} s;" and
 //   "integer a = integer'(s);" declared directly in a module body must
 //   therefore both be Variables, not Nets, regardless of module-level
-//   scope. This file has no :should_fail_because: tag -- it is legal
-//   per spec (bit-stream casting a packed struct to an integral type is
-//   exactly what 6.24.3 describes).
+//   scope. The file is legal.
 //
-//   A prior version of this test used hldb::Net/getNets() for both "s"
-//   and "a" -- the same net/variable misclassification bug found and
-//   fixed across 6.5, 6.9.1, 6.12, 6.13, 6.14, 6.16, 6.17, 6.18, 6.19,
-//   6.23, and 6.24.1/6.24.2 this session. This version targets
-//   hldb::Variable for both "s" and "a" instead.
+//   'integer'(s)' casts one integral type to another (a packed struct is
+//   integral, 6.11.1), which 6.24.1 already covers. What 6.24.3 adds --
+//   "Type casting can also be applied to unpacked arrays and structs" --
+//   is not exercised by this file.
 //
 // What is checked:
 //   - module top has no Nets and exactly 2 Variables: "s" (packed
@@ -48,7 +45,7 @@
 //   - "a" vpiValue = Operation(vpiCastOp); cast typespec -> IntegerTypespec
 //   - cast operand = RefObj "s" -> Variable
 //   - top has no continuous assignments, no processes
-//   - compiler reports zero errors (this file is fully legal per 6.24.3)
+//   - compiler reports zero errors (this file is legal)
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -168,7 +165,7 @@ TEST_F(BitstreamCastTest, AIsIntegerType) {
 }
 
 // ---------------------------------------------------------------------------
-// Variable "a" vpiValue = Operation(vpiCastOp=67) -- integer'(s)
+// Variable "a" vpiValue = Operation(vpiCastOp=81) -- integer'(s)
 // ---------------------------------------------------------------------------
 TEST_F(BitstreamCastTest, AValueIsCastOperation) {
   const hldb::Module *const top = getTop();

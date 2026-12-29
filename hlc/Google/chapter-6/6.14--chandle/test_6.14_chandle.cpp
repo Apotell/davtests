@@ -38,9 +38,7 @@
 //
 // What is checked:
 //   - module top exists, has no Nets and exactly 1 Variable named "a"
-//   - "a" has a RefTypespec node (typespec is present) whose vpiActual
-//     is null -- HLC does not resolve chandle to a ChandleTypespec in
-//     the global type pool
+//   - "a" has a RefTypespec whose actual is a ChandleTypespec
 //   - "a" has no initial value (6.14: "chandles shall always be
 //     initialized to the value null", but that is a simulation-time
 //     fact -- no declaration-time initializer appears in the object
@@ -49,10 +47,8 @@
 //   - compiler reports zero errors (this file is fully legal per 6.14)
 //
 // What is NOT checked and why:
-//   - whether the RefTypespec should resolve to a ChandleTypespec: kept
-//     as a GTEST_SKIP with real, currently-failing assertion code
-//     beneath it (removing the skip fails today) -- HLC does not yet
-//     populate this typespec at all.
+//   - the operators allowed on chandles and their illegal uses (ports,
+//     continuous assignments, sensitivity lists): this fixture has none.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -113,7 +109,7 @@ TEST_F(ChandleTest, ATypespecActualIsNotNull) {
   ASSERT_NE(rts->getActual(), nullptr) << "chandle variable typespec vpiActual is unresolved";
 }
 
-TEST_F(ChandleTest, ATypespecNameIsChandle) {
+TEST_F(ChandleTest, ATypespecResolvesToChandleTypespec) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", top->getVariables());

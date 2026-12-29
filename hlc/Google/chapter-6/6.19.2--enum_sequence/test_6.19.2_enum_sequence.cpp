@@ -29,11 +29,15 @@
 // Checked:
 //   - design has module top with 1 variable ('e')
 //   - variable 'e' RefTypespec vpiActual resolves to EnumTypespec
-//   - EnumTypespec has 2 consts: "start" and "step"
+//   - the enum has 11 constants, in order: "start", then the ten generated
+//     by step[10], named step0 .. step9 (6.19.2, Table 6-10)
 //   - "start" value is stored as vpiIntConst = "10"
 //   - top has no processes
-//   - "step" const has no explicit value stored (HLC normalizes step[10] to a
-//     single "step" EnumConst with no explicit value for the sequence base)
+//   HLC keeps step[10] as one constant named "step", so the cases on the
+//   generated constants are skipped.
+//
+//   - the generated constants step0 .. step9 have the values 11 .. 20
+//     (previous value + 1, 6.19); skipped as well
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -44,10 +48,14 @@
 #include <hldb/design.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
+#include <hldb/ExprEval.h>
 #include <hldb/module.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
+
+#include <cstdint>
+#include <optional>
 
 namespace hlc {
 
@@ -56,6 +64,16 @@ class EnumSequenceTest : public Test {
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "6.19.2--enum_sequence.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
 };
+
+// The value of an enum constant as an integer, or nullopt when the model holds
+// no value that can be evaluated.
+static std::optional<int64_t> getConstValue(const hldb::EnumConst *ec) {
+  if ((ec == nullptr) || (ec->getValue() == nullptr)) return std::nullopt;
+  const hldb::ExprEval evaluator(nullptr, true);
+  int64_t value = 0;
+  if (!evaluator.getInt64(ec->getValue(), &value)) return std::nullopt;
+  return value;
+}
 
 TEST_F(EnumSequenceTest, ModuleExists) {
   ASSERT_NE(hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()), nullptr);
@@ -81,9 +99,11 @@ TEST_F(EnumSequenceTest, EVariableTypespecIsEnum) {
 }
 
 // ---------------------------------------------------------------------------
-// EnumTypespec -- 2 consts: "start" (value=10) and "step" (sequence base)
+// EnumTypespec -- "start" (value=10), then step0 .. step9 from step[10]
 // ---------------------------------------------------------------------------
-TEST_F(EnumSequenceTest, EnumHasTwoConsts) {
+TEST_F(EnumSequenceTest, EnumHasElevenConsts) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: step[10] generates ten named constants; HLC keeps it as "
+                  "one constant named 'step'";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
@@ -93,7 +113,7 @@ TEST_F(EnumSequenceTest, EnumHasTwoConsts) {
   const hldb::Enum *const e = enumTs->getEnum();
   ASSERT_NE(e, nullptr);
   ASSERT_NE(e->getEnumConsts(), nullptr);
-  EXPECT_EQ(e->getEnumConsts()->size(), 2u);
+  EXPECT_EQ(e->getEnumConsts()->size(), 11u) << "start, then step0 .. step9";
 }
 
 TEST_F(EnumSequenceTest, FirstConstIsStart) {
@@ -127,7 +147,9 @@ TEST_F(EnumSequenceTest, StartConstValueIs10) {
   EXPECT_EQ(val->getDecompile(), std::string_view("10"));
 }
 
-TEST_F(EnumSequenceTest, SecondConstIsStep) {
+TEST_F(EnumSequenceTest, StepGeneratesStep0ToStep9InOrder) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: step[10] generates step0 .. step9; HLC keeps it as one "
+                  "constant named 'step'";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
@@ -136,30 +158,41 @@ TEST_F(EnumSequenceTest, SecondConstIsStep) {
   ASSERT_NE(enumTs, nullptr);
   const hldb::Enum *const e = enumTs->getEnum();
   ASSERT_NE(e, nullptr);
-  const hldb::EnumConst *const ec = e->getEnumConsts()->at(1);
-  ASSERT_NE(ec, nullptr);
-  EXPECT_EQ(ec->getName(), std::string_view("step")) << "step[10] sequence base EnumConst is named 'step'";
+  ASSERT_NE(e->getEnumConsts(), nullptr);
+  ASSERT_EQ(e->getEnumConsts()->size(), 11u);
+  for (uint32_t i = 0; i < 10; ++i) {
+    const std::string expected = "step" + std::to_string(i);
+    EXPECT_EQ(e->getEnumConsts()->at(i + 1)->getName(), std::string_view(expected))
+        << "constant " << (i + 1) << " of the enum (IEEE 1800-2023 6.19.2, Table 6-10)";
+  }
+}
+
+// IEEE 1800-2023 6.19 / 6.19.2: a generated constant with no value of its own
+// takes the previous constant's value plus one, so after start=10 the ten generated constants step0 .. step9
+// have the values 11 .. 20.
+TEST_F(EnumSequenceTest, GeneratedConstsHaveValues11To20) {
+  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: step[10] generates step0 .. step9 with the values 11 .. 20; HLC keeps it as one constant named 'step' with no value";
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+  const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
+  ASSERT_NE(v, nullptr);
+  const hldb::EnumTypespec *const enumTs = v->getTypespec()->getActual<hldb::EnumTypespec>();
+  ASSERT_NE(enumTs, nullptr);
+  const hldb::Enum *const e = enumTs->getEnum();
+  ASSERT_NE(e, nullptr);
+  ASSERT_NE(e->getEnumConsts(), nullptr);
+  ASSERT_EQ(e->getEnumConsts()->size(), 11u);
+  for (uint32_t i = 1; i < 11u; ++i) {
+    const std::optional<int64_t> value = getConstValue(e->getEnumConsts()->at(i));
+    ASSERT_TRUE(value.has_value()) << "constant " << i << " has no value";
+    EXPECT_EQ(*value, static_cast<int64_t>(10 + i)) << "constant " << i << " of the enum";
+  }
 }
 
 TEST_F(EnumSequenceTest, NoProcesses) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getProcesses() == nullptr || top->getProcesses()->empty());
-}
-
-TEST_F(EnumSequenceTest, StepConstHasNoExplicitValue) {
-  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
-  ASSERT_NE(top, nullptr);
-  const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
-  ASSERT_NE(v, nullptr);
-  const hldb::EnumTypespec *const enumTs = v->getTypespec()->getActual<hldb::EnumTypespec>();
-  ASSERT_NE(enumTs, nullptr);
-  const hldb::Enum *const e = enumTs->getEnum();
-  ASSERT_NE(e, nullptr);
-  const hldb::EnumConst *const ec = e->getEnumConsts()->at(1);
-  ASSERT_NE(ec, nullptr);
-  EXPECT_EQ(ec->getValue<hldb::Constant>(), nullptr)
-      << "step[10] sequence base has no explicit value stored on the EnumConst";
 }
 
 TEST_F(EnumSequenceTest, CompilerReportsZeroErrors) {

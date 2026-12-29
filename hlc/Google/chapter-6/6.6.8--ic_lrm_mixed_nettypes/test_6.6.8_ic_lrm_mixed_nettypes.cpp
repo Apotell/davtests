@@ -16,13 +16,15 @@
 
 // Tests for tests/Google/chapter-6/6.6.8--ic_lrm_mixed_nettypes.sv
 // Expected results follow IEEE 1800-2023 (6.6.8 generic interconnect, 6.7.1, 23.3.3.7.1,
-// 37.17, 37.24); they are not taken from any HLC log. HLC builds the definition model
+// 37.16, 37.24); they are not taken from any HLC log. HLC builds the definition model
 // (getAllModules(), RefInstance for instances), so the tests navigate module definitions.
 //
 // What to check: see the CHK/ERR list in the source below.
 // Checked:
 //   - CHK1: package NetsPkg declares realNet as a nettype (Typedef with vpiIsNettype)
 //   - iBus in top is a vpiInterconnect net
+//   - the realNet port nets of rDriver and rMod are vpiNettypeNet nets, the "wire logic" port nets
+//     of lDriver and lMod vpiWire nets (6.6.7, 37.16 detail 11)
 //   - CHK2/CHK3: l1 (lDriver).out is connected to iBus[0], r1 (rDriver).out to iBus[1]
 //   - CHK4: m1 (rlMod) receives the whole array iBus; rlMod's port iBus is an input whose net
 //     inside rlMod is itself an interconnect (interconnect port)
@@ -254,6 +256,27 @@ TEST_F(IcLrmMixedNettypesTest, IBusIsInterconnect) {
   const hldb::Net *const ibus = getNet(top, "iBus");
   ASSERT_NE(ibus, nullptr);
   EXPECT_EQ(ibus->getNetType(), vpiInterconnect);
+}
+
+// IEEE 1800-2023 37.16 detail 11: "The vpiNetType for a net declared with a nettype shall be
+// vpiNettypeNet." rDriver.out and rMod.in are declared realNet (6.6.7); lDriver.out and lMod.in wire.
+TEST_F(IcLrmMixedNettypesTest, PortNetTypes) {
+  struct PortNet {
+    const char *m_module;
+    const char *m_net;
+    int32_t m_netType;
+  };
+  const PortNet portNets[] = {{"lDriver", "out", vpiWire},
+                              {"rDriver", "out", vpiNettypeNet},
+                              {"lMod", "in", vpiWire},
+                              {"rMod", "in", vpiNettypeNet}};
+  for (const PortNet &pn : portNets) {
+    const hldb::Module *const mod = hldb::findByDefName<hldb::Module>(pn.m_module, m_design->getAllModules());
+    ASSERT_NE(mod, nullptr) << pn.m_module;
+    const hldb::Net *const net = getNet(mod, pn.m_net);
+    ASSERT_NE(net, nullptr) << pn.m_module << "." << pn.m_net;
+    EXPECT_EQ(net->getNetType(), pn.m_netType) << pn.m_module << "." << pn.m_net;
+  }
 }
 
 static void expectElement(const hldb::Any *hc, const hldb::Net *array, std::string_view index) {
