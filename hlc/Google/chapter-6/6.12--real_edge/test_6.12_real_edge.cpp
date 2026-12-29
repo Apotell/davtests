@@ -256,8 +256,6 @@ TEST_F(RealEdgeTest, CompilerRejectsPosedgeOnRealVariable) {
 }
 
 TEST_F(RealEdgeTest, CompilerRejectsPosedgeOnShortrealVariable) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits edge event controls on real variables, a "
-                  "shortreal included; HLC accepts 'posedge s' with no diagnostic";
   EXPECT_NE(findEvent(EventType::IllegalEdgeOnReal, "s", 25, 11), nullptr)
       << "an edge cannot be detected on the shortreal variable 's' (IEEE 1800-2023 6.12)";
 }

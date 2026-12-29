@@ -471,15 +471,12 @@ TEST_F(ParameterUnboundedTest, Assignment_Rhs_IsInt) {
 // Sec 6.20.7: a $-valued parameter may be used only where $ may be written as
 // a literal; a part-select bound is not one of those contexts.
 TEST_F(ParameterUnboundedTest, DollarParameterAsSelectBoundIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.20.7: HLC accepts a $-valued parameter as a vector select bound";
   EXPECT_NE(findEvent(EventType::IllegalUnboundedLiteral, "p", 11, 28), nullptr);
 }
 
 // Sec 6.5: "A net cannot be procedurally assigned", which includes a part of
 // a net.
 TEST_F(ParameterUnboundedTest, ProceduralAssignmentToNetPartSelectIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.5: HLC accepts a procedural assignment to a part-select of a net "
-                  "(it reports only an assignment to the whole net)";
   EXPECT_NE(findEvent(EventType::IllegalWireLhs, "a", 11, 24), nullptr);
 }
 

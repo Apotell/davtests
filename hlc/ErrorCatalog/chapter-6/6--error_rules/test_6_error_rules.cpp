@@ -419,6 +419,17 @@ TEST_F(Chapter6ErrorRulesTest, Row28_ContinuousOrNonblockingWriteToAutomaticTarg
          "6.21)";
 }
 
+TEST_F(Chapter6ErrorRulesTest, Row28_NonblockingWriteToForLoopVariableIsRejected) {
+  // catalog row 28 | 6.21 | COMP
+  // IEEE 1800-2023 6.21: "declared for loop variables ... are by default
+  // automatic", and automatic variables "shall not be written with
+  // nonblocking ... assignments". Scenario r28b_m:
+  //   416: for (int r28b_i = 0; ...) r28b_i <= 1;
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentTarget, "r28b_i", 416, 48), nullptr)
+      << "a for loop variable is automatic and cannot be written with a nonblocking assignment "
+         "(IEEE 1800-2023 6.21)";
+}
+
 // --- row 29: dynamic variable referenced outside a procedural block (6.21) -
 
 TEST_F(Chapter6ErrorRulesTest, Row29_DynamicVariableReferencedOutsideProceduralBlockIsRejected) {
@@ -446,6 +457,16 @@ TEST_F(Chapter6ErrorRulesTest, Row30_NonIntegralOperandInSizeCastIsRejected) {
       << "a size cast requires an integral operand (IEEE 1800-2023 6.24.1)";
 }
 
+TEST_F(Chapter6ErrorRulesTest, Row30_ZeroSizeInSizeCastIsRejected) {
+  // catalog row 30 | 6.24.1 | COMP
+  // IEEE 1800-2023 6.24.1: "It shall be an error if the size specified is zero
+  // or negative." Scenario r30b_m:
+  //   425: assign r30b_y = 0'(r30b_x);
+  // The event names the size and points at the cast.
+  EXPECT_NE(findEvent(EventType::IllegalCastSize, "0", 425, 19), nullptr)
+      << "the size of a size cast must be positive (IEEE 1800-2023 6.24.1)";
+}
+
 // --- rows 31-32: bit-stream cast restrictions (6.24.3) ----------------------
 
 TEST_F(Chapter6ErrorRulesTest, Row31_AssociativeArrayAsBitstreamCastDestinationIsRejected) {
@@ -470,6 +491,19 @@ TEST_F(Chapter6ErrorRulesTest, Row32_BitstreamCastSizeMismatchIsRejected) {
   // catches 'int r32_b = int'(r32_s)' (24-bit unpacked struct source vs.
   // 32-bit int destination).
   EXPECT_NE(findEvent(EventType::BitstreamSizeMismatch, "r32_b"), nullptr)
+      << "a fixed-size bit-stream cast cannot change size when either side is unpacked "
+         "(IEEE 1800-2023 6.24.3)";
+}
+
+TEST_F(Chapter6ErrorRulesTest, Row32_BitstreamCastSizeMismatchInAssignmentIsRejected) {
+  // catalog row 32 | 6.24.3 | COMP
+  // IEEE 1800-2023 6.24.3: "If both source_t and dest_t are fixed-size types of
+  // different sizes and either type is unpacked, then a cast generates a
+  // compile-time error." Scenario r32b_m casts in a procedural assignment, not
+  // in a declaration:
+  //   436: r32b_u = r32b_u_t'(r32b_s);  16-bit unpacked struct, 24-bit unpacked array
+  // The event names the cast as written and points at it.
+  EXPECT_NE(findEvent(EventType::BitstreamSizeMismatch, "r32b_u_t'(r32b_s)", 436, 20), nullptr)
       << "a fixed-size bit-stream cast cannot change size when either side is unpacked "
          "(IEEE 1800-2023 6.24.3)";
 }

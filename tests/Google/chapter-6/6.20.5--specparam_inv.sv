@@ -18,3 +18,8 @@ module top();
 	specparam delay = 50;
 	parameter p = delay + 2;
 endmodule
+
+module top_range();
+	specparam w = 4;
+	logic [w:0] v;
+endmodule

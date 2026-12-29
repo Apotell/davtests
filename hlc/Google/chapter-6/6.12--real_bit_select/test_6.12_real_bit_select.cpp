@@ -232,34 +232,25 @@ TEST_F(RealBitSelectTest, NoProcesses) {
 // ---------------------------------------------------------------------------
 // A select applied TO a real variable is a different rule from the sibling
 // 6.12--real_bit_select_idx, which covers a real used AS the index and has its
-// own code, IllegalRealSelectIndex. No dedicated code exists yet for a real
-// select operand, so the generic operand-type code is used, narrowed to the
-// variable and the position of the select.
+// own code, IllegalRealSelectIndex. Each check is narrowed to the variable and
+// the position of the select.
 TEST_F(RealBitSelectTest, BitSelectOfRealVariableIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits bit-select references of real variables; HLC "
-                  "accepts 'a[2]' with no diagnostic";
-  EXPECT_NE(findEvent(EventType::IllegalOperandType, "a", 21, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalRealSelect, "a", 21, 13), nullptr)
       << "a bit-select of the real variable 'a' is illegal (IEEE 1800-2023 6.12)";
 }
 
 TEST_F(RealBitSelectTest, PartSelectOfRealVariableIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits part-select references of real variables; HLC "
-                  "accepts 'a[1:0]' with no diagnostic";
-  EXPECT_NE(findEvent(EventType::IllegalOperandType, "a", 31, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalRealSelect, "a", 31, 13), nullptr)
       << "a part-select of the real variable 'a' is illegal (IEEE 1800-2023 6.12)";
 }
 
 TEST_F(RealBitSelectTest, BitSelectOfShortrealVariableIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits bit-select references of real variables, "
-                  "shortreal included; HLC accepts 's[0]' with no diagnostic";
-  EXPECT_NE(findEvent(EventType::IllegalOperandType, "s", 32, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalRealSelect, "s", 32, 13), nullptr)
       << "a bit-select of the shortreal variable 's' is illegal (IEEE 1800-2023 6.12)";
 }
 
 TEST_F(RealBitSelectTest, BitSelectOfRealtimeVariableIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits bit-select references of real variables, "
-                  "realtime included; HLC accepts 't[0]' with no diagnostic";
-  EXPECT_NE(findEvent(EventType::IllegalOperandType, "t", 33, 13), nullptr)
+  EXPECT_NE(findEvent(EventType::IllegalRealSelect, "t", 33, 13), nullptr)
       << "a bit-select of the realtime variable 't' is illegal (IEEE 1800-2023 6.12)";
 }
 

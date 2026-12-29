@@ -272,15 +272,11 @@ TEST_F(RealBitSelectIdxTest, RealIndexIsRejected) {
 }
 
 TEST_F(RealBitSelectIdxTest, ShortrealIndexIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits real index expressions of bit-selects, a "
-                  "shortreal included; HLC accepts 'v[s]' with no diagnostic";
   EXPECT_NE(findEvent(EventType::IllegalRealSelectIndex, "s", 32, 13), nullptr)
       << "the shortreal 's' cannot index a bit-select (IEEE 1800-2023 6.12)";
 }
 
 TEST_F(RealBitSelectIdxTest, RealIndexOfIndexedPartSelectIsRejected) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.12 prohibits real index expressions of part-selects; HLC "
-                  "accepts 'v[a+:2]' with no diagnostic";
   EXPECT_NE(findEvent(EventType::IllegalRealSelectIndex, "a", 33, 13), nullptr)
       << "the real 'a' cannot be the index of an indexed part-select (IEEE 1800-2023 6.12)";
 }

@@ -406,3 +406,32 @@ module pdef_m;
     localparam int PDEF_G = pdef_g;                    // legal - a genvar
   end
 endmodule
+
+// catalog row 28 | 6.21, 12.7.1 | COMP (a for loop variable)
+// A variable declared in a for loop header is automatic, so it shall not be
+// written with a nonblocking assignment.
+module r28b_m;
+  logic r28b_clk;
+  always @(posedge r28b_clk)
+    for (int r28b_i = 0; r28b_i < 2; r28b_i++) r28b_i <= 1; // illegal - nonblocking write to a loop variable
+endmodule
+
+// catalog row 30 | 6.24.1 | COMP (the size of a size cast)
+// It shall be an error if the size specified in a size cast is zero or
+// negative.
+module r30b_m;
+  logic [7:0] r30b_x;
+  logic [7:0] r30b_y;
+  assign r30b_y = 0'(r30b_x); // illegal - a cast size of zero
+endmodule
+
+// catalog row 32 | 6.24.3 | COMP (a cast in an assignment)
+// The size rule of row 32 holds wherever the cast is written, not only in a
+// declaration's initializer.
+module r32b_m;
+  typedef struct {logic [7:0] a; logic [7:0] b;} r32b_s_t;
+  typedef logic [7:0] r32b_u_t [3];
+  r32b_s_t r32b_s;
+  r32b_u_t r32b_u;
+  initial r32b_u = r32b_u_t'(r32b_s); // illegal - 16-bit unpacked struct to 24-bit unpacked array
+endmodule

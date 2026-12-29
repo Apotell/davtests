@@ -23,6 +23,11 @@
 //       parameter p = delay + 2;   // INVALID -- see below
 //   endmodule
 //
+//   module top_range();
+//       specparam w = 4;
+//       logic [w:0] v;             // INVALID -- a specparam in a declaration range
+//   endmodule
+//
 // -- ss.6.20.5 rules under test -----------------------------------------------
 //
 // Specparam scope restriction (ss.6.20.5):
@@ -35,6 +40,9 @@
 //   * The compiler must reject this construct. HLC reports
 //     IllegalSpecparamUse naming the specparam 'delay' at its
 //     use, 19:16.
+//   * 'logic [w:0] v' uses the specparam 'w' in the range specification of a
+//     declaration, which the same sentence excludes: IllegalSpecparamUse
+//     naming 'w' at 24:9.
 //
 // Error-recovery representation (structural reference, not spec-mandated):
 //   * HLC still produces a partial HLDB despite the error:
@@ -42,9 +50,9 @@
 //       - 'p' lives in getParameters() as a Parameter (parsed despite the error).
 //       - The default (vpiExpr) of 'p' is an add Operation whose left operand
 //         is a RefObj named "delay" and whose right operand is Constant "2".
-//   * The reference names the specparam 'delay' declared just before it; it
-//     should be bound to that SpecParam (the use is illegal, the name is not
-//     unknown). HLC leaves it unbound today.
+//   * The reference names the specparam 'delay' declared just before it and
+//     is bound to that SpecParam (the use is illegal, the name is not
+//     unknown).
 //
 // -- HLDB tree ----------------------------------------------------------------
 //
@@ -150,6 +158,14 @@ TEST_F(SpecparamInvTest, SpecparamInParameterExpressionIsReported) {
       << "6.20.5: specparam 'delay' must not appear in the value of parameter 'p'";
 }
 
+// IEEE 1800-2023 6.20.5: a specparam "can appear in any expression that is not
+// assigned to a parameter and is not part of the range specification of a
+// declaration". Line 24 uses 'w' in the range of 'logic [w:0] v'.
+TEST_F(SpecparamInvTest, SpecparamInDeclarationRangeIsReported) {
+  ASSERT_NE(findEvent(EventType::IllegalSpecparamUse, "w", 24, 9), nullptr)
+      << "6.20.5: specparam 'w' must not appear in the range of the declaration of 'v'";
+}
+
 // The parameter 'p' is syntactically parsed and appears in getParameters()
 // despite the error on its RHS expression.
 TEST_F(SpecparamInvTest, ParameterCollectionExists) {
@@ -219,8 +235,6 @@ TEST_F(SpecparamInvTest, P_Expr_LeftOperand_IsRefObjDelay) {
 // before; the use is illegal in a parameter value, but the reference still
 // denotes that specparam.
 TEST_F(SpecparamInvTest, P_Expr_LeftOperand_BindsToSpecParam) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.20.5: HLC does not bind a reference to a specparam, in any "
-                  "expression (e.g. 'specparam d = 3; specparam d2 = d + 1;')";
   const hldb::Parameter *pa = getParameter(m_design, "p");
   ASSERT_NE(pa, nullptr);
   const hldb::Operation *op = pa->getExpr<hldb::Operation>();

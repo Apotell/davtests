@@ -6,10 +6,11 @@ lrm_pages: 88-145
 suite_commit: '7af5ded75f'
 build: CMake + Ninja, LLVM clang, RelWithDebInfo
 verdict: >-
-  In run 1118 no case fails: the case the report counted as a test defect (TEST-21) passes, because HLC now gives an enum without a written base type the int base. One skip hides a real HLC bug (BUG-3); the other is a test
+  In run 1118 no case fails: the case the report counted as a test defect (TEST-21) passes, because HLC now gives an enum without a written base type the int base. One skip hid a real HLC bug (BUG-3); the other is a test
   defect (TEST-3). The pass rate overstates conformance: minimal repros confirm the HLC bugs of
-  section 4, only BUG-3 is caught by a test, and several programs pass only because their cases
-  assert the buggy behaviour.
+  section 4, only BUG-3 was caught by a test, and several programs passed only because their cases
+  asserted the buggy behaviour. BUG-1, BUG-3, BUG-4, BUG-5, BUG-12, BUG-13, BUG-14, BUG-15, BUG-18
+  and BUG-19 are fixed since, and the tests now assert the standard for them.
 clause_numbers: >-
   Eight programs carry no clause number in their name. Each is counted under the clause its fixture
   file is named after: `uwire_on_pass_switch` under 6.6.2, `illegal_net_declarations` and
@@ -22,8 +23,8 @@ result_legend: >-
   Several programs gate their elaboration-only checks on `getElaborated()`; HLC 1.84 produces
   a definition model only, so those checks do not run.
 build_and_run_note: >-
-  PASS means a test's assertions held. Passing tests lock in BUG-1, BUG-8, BUG-12 and BUG-14
-  (TEST-24, TEST-29, TEST-31); section 2 names them per program, with HLC's messages.
+  PASS means a test's assertions held. Passing tests lock in BUG-8 (TEST-24); section 2 names
+  them per program, with HLC's messages.
 failure_note: >-
   Every bug below was seen in HLC's default flow, run with the options the suite uses
   (`-timescale=1ns/1ns -d db`). Whether the still-unnamed elaborating option reports any of them is
@@ -39,7 +40,7 @@ subclauses:
   - {clause: "6.3.2.1", title: Charge strength, status: Not tested}
   - {clause: "6.3.2.2", title: Drive strength, status: Not tested}
   - {clause: "6.4", title: Singular and aggregate types, status: Not applicable, note: Informative}
-  - {clause: "6.5", title: Nets and variables, status: Partially supported, bugs: [BUG-1]}
+  - {clause: "6.5", title: Nets and variables, status: Supported}
   - {clause: "6.6", title: Net types, status: Not tested, note: Resolution values are simulation (out of scope)}
   - {clause: "6.6.1", title: Wire and tri nets, status: Not tested, note: Resolution values are simulation (out of scope)}
   - {clause: "6.6.2", title: Unresolved nets, status: Supported}
@@ -64,7 +65,7 @@ subclauses:
   - {clause: "6.11.1", title: Integral types, status: Not tested}
   - {clause: "6.11.2", title: 2-state (two-value) and 4-state (four-value) data types, status: Not tested}
   - {clause: "6.11.3", title: Signed and unsigned integer types, status: Not tested}
-  - {clause: "6.12", title: "Real, shortreal, and realtime data types", status: Partially supported, bugs: [BUG-3, BUG-4, BUG-5]}
+  - {clause: "6.12", title: "Real, shortreal, and realtime data types", status: Supported}
   - {clause: "6.12.1", title: Conversion, status: Not tested, note: No constant reduction in the model (OBS-20)}
   - {clause: "6.13", title: Void data type, status: Supported}
   - {clause: "6.14", title: Chandle data type, status: Supported}
@@ -105,10 +106,10 @@ subclauses:
   - {clause: "6.20.2", title: Value parameters, status: Partially supported, bugs: [BUG-10]}
   - {clause: "6.20.3", title: Type parameters, status: Partially supported, bugs: [BUG-11]}
   - {clause: "6.20.4", title: Local parameters (localparam), status: Supported}
-  - {clause: "6.20.5", title: Specify parameters, status: Partially supported, bugs: [BUG-12, BUG-13]}
+  - {clause: "6.20.5", title: Specify parameters, status: Supported}
   - {clause: "6.20.6", title: Const constants, status: Not tested, note: No case checks const (TEST-30)}
-  - {clause: "6.20.7", title: "$ as a constant", status: Partially supported, bugs: [BUG-14], note: "Held as an unbounded constant; accepted in a vector select (BUG-14)"}
-  - {clause: "6.21", title: Scope and lifetime, status: Partially supported, bugs: [BUG-15]}
+  - {clause: "6.20.7", title: "$ as a constant", status: Supported, note: "Held as an unbounded constant; rejected as a select index or bound"}
+  - {clause: "6.21", title: Scope and lifetime, status: Supported}
   - {clause: "6.22", title: Type compatibility, status: Not tested}
   - {clause: "6.22.1", title: Matching types, status: Not tested}
   - {clause: "6.22.2", title: Equivalent types, status: Not tested}
@@ -118,9 +119,9 @@ subclauses:
   - {clause: "6.22.6", title: Matching nettypes, status: Not tested}
   - {clause: "6.23", title: Type operator, status: Partially supported, bugs: [BUG-17]}
   - {clause: "6.24", title: Casting, status: Not applicable, note: Introduction; see 6.24.1 to 6.24.3}
-  - {clause: "6.24.1", title: Cast operator, status: Partially supported, bugs: [BUG-18]}
+  - {clause: "6.24.1", title: Cast operator, status: Supported}
   - {clause: "6.24.2", title: "$cast dynamic casting", status: Supported}
-  - {clause: "6.24.3", title: Bit-stream casting, status: Partially supported, bugs: [BUG-19]}
+  - {clause: "6.24.3", title: Bit-stream casting, status: Supported}
   - {clause: "6.25", title: Parameterized data types, status: Not tested}
 
 requirements:
@@ -158,13 +159,10 @@ requirements:
     status: Not applicable
   - clause: "6.5"
     requirement: A net cannot be procedurally assigned
-    asserted_by: []
-    against:
-      - program: 6.20.2.1--parameter_unbounded
-        note: "treats `a[0:p] = 23` on a wire as legal (TEST-31)"
-    hlc_reports: Whole net rejected (CP3342); a select of a net accepted (BUG-1)
-    status: Partially supported
-    findings: [BUG-1]
+    asserted_by: [6.20.2.1--parameter_unbounded]
+    asserted_note: 6.20.2.1--parameter_unbounded (ProceduralAssignmentToNetPartSelectIsRejected)
+    hlc_reports: "`[ERR:CP3342]` for a whole net and for a bit-select or part-select of a net"
+    status: Supported
   - clause: "6.5"
     requirement: A variable may have one continuous assignment
     asserted_by: [6.5--variable_assignment]
@@ -345,22 +343,23 @@ requirements:
   - clause: "6.12"
     requirement: Edge event controls on real variables are illegal
     asserted_by: [6.12--real_edge]
-    hlc_reports: "`[ERR:CP3364]` for real/realtime; shortreal accepted (BUG-4)"
-    status: Partially supported
-    findings: [BUG-4]
+    asserted_note: 6.12--real_edge (CompilerRejectsPosedgeOnShortrealVariable)
+    hlc_reports: "`[ERR:CP3364]` for real, shortreal and realtime"
+    status: Supported
   - clause: "6.12"
     requirement: Real index expressions of selects are illegal
     asserted_by: [6.12--real_bit_select_idx]
-    hlc_reports: "`[ERR:CP3304]` + `[ERR:CP3303]`; shortreal and part-select index accepted (BUG-4, BUG-5)"
-    status: Partially supported
-    findings: [BUG-4, BUG-5]
+    asserted_note: 6.12--real_bit_select_idx (ShortrealIndexIsRejected, RealIndexOfIndexedPartSelectIsRejected)
+    hlc_reports: >-
+      `[ERR:CP3304]` + `[ERR:CP3303]` for a real, shortreal or realtime bit-select index;
+      `[ERR:CP3303]` for the real base of an indexed part-select and real part-select bounds
+    status: Supported
   - clause: "6.12"
     requirement: Bit- and part-selects of real variables are illegal
     asserted_by: [6.12--real_bit_select]
-    asserted_note: (case skipped)
-    hlc_reports: Accepted, 0 errors (BUG-3)
-    status: Not supported
-    findings: [BUG-3]
+    asserted_note: 6.12--real_bit_select (BitSelectOfRealVariableIsRejected, PartSelectOfRealVariableIsRejected, BitSelectOfShortrealVariableIsRejected, BitSelectOfRealtimeVariableIsRejected)
+    hlc_reports: "`[ERR:CP3307]` for real, shortreal and realtime variables"
+    status: Supported
   - clause: "6.12.1"
     requirement: Real-to-integer rounding; implicit and explicit conversion
     asserted_by: []
@@ -596,19 +595,16 @@ requirements:
     status: Supported
   - clause: "6.20.5"
     requirement: A specparam is not allowed in a declaration range
-    asserted_by: []
-    hlc_reports: Warning only (BUG-13)
-    status: Not supported
-    findings: [BUG-13]
+    asserted_by: [6.20.5--specparam_inv]
+    asserted_note: 6.20.5--specparam_inv (SpecparamInDeclarationRangeIsReported)
+    hlc_reports: "`[ERR:CP3165]` at the use in the range"
+    status: Supported
   - clause: "6.20.5"
     requirement: Specparam uses bind (later specparams, expressions, path delays)
     asserted_by: [6.20.5--specparam_inv]
-    against:
-      - program: 6.20.5--specparam_inv
-        note: asserts the reference stays unbound (TEST-29)
-    hlc_reports: '"Failed to bind" (BUG-12)'
-    status: Not supported
-    findings: [BUG-12, TEST-29]
+    asserted_note: 6.20.5--specparam_inv (P_Expr_LeftOperand_BindsToSpecParam)
+    hlc_reports: References bind to the specparam, with no message (repro r11)
+    status: Supported
   - clause: "6.20.6"
     requirement: const variables
     asserted_by: []
@@ -624,12 +620,9 @@ requirements:
   - clause: "6.20.7"
     requirement: "A `$` parameter only where a literal `$` is allowed"
     asserted_by: [6.20.2.1--parameter_unbounded]
-    against:
-      - program: 6.20.2.1--parameter_unbounded
-        note: treats a `$` parameter as a select bound as legal (TEST-31)
-    hlc_reports: Accepted in a vector select (BUG-14)
-    status: Not supported
-    findings: [BUG-14, TEST-31]
+    asserted_note: 6.20.2.1--parameter_unbounded (DollarParameterAsSelectBoundIsRejected)
+    hlc_reports: "`[ERR:CP3280]` for a `$` parameter as a select index or bound"
+    status: Supported
   - clause: "6.20.7"
     requirement: "`$` in queues, value ranges, cycle-delay ranges; `$isunbounded`"
     asserted_by: []
@@ -643,10 +636,10 @@ requirements:
     status: Supported
   - clause: "6.21"
     requirement: Automatic variables cannot be written with nonblocking assignments
-    asserted_by: []
-    hlc_reports: Rejected for an automatic block variable; accepted for a for-loop variable (BUG-15)
-    status: Partially supported
-    findings: [BUG-15]
+    asserted_by: [missing_lifetime_keyword]
+    asserted_note: missing_lifetime_keyword (ForLoopVariableIsAutomatic); the error is checked outside this chapter's programs, by the ErrorCatalog chapter-6 rules test
+    hlc_reports: "`[ERR:CP3341]` for an automatic block variable and for a for-loop variable"
+    status: Supported
   - clause: "6.21"
     requirement: Non-static class properties may take nonblocking assignments
     asserted_by: []
@@ -703,9 +696,9 @@ requirements:
   - clause: "6.24.1"
     requirement: Error for a zero or negative size cast
     asserted_by: []
-    hlc_reports: Accepted (BUG-18)
-    status: Not supported
-    findings: [BUG-18]
+    asserted_note: Checked outside this chapter's programs, by the ErrorCatalog chapter-6 rules test
+    hlc_reports: "`[ERR:CP3284]` for `0'(x)` (repro r16)"
+    status: Supported
   - clause: "6.24.1"
     requirement: Size, signed, unsigned and const casts
     asserted_by: []
@@ -724,9 +717,9 @@ requirements:
   - clause: "6.24.3"
     requirement: Compile-time error for fixed-size types of different sizes when either is unpacked
     asserted_by: []
-    hlc_reports: Struct to int rejected (CP3283, repro r21); struct to unpacked array accepted (BUG-19)
-    status: Partially supported
-    findings: [BUG-19]
+    asserted_note: Checked outside this chapter's programs, by the ErrorCatalog chapter-6 rules test
+    hlc_reports: "`[ERR:CP3283]` for struct to int and for struct to unpacked array (repro r21)"
+    status: Supported
   - clause: "6.24.3"
     requirement: Dynamic-type casts; illegal destinations (associative array, class)
     asserted_by: []
@@ -839,16 +832,13 @@ programs:
   6.12--real:
     asserts: "`real a = 0.5` is a variable of real type with a real constant"
   6.12--real_bit_select:
-    asserts: "Model of `assign b = a[2]` on `real a`"
-    against: The rejection check is skipped unconditionally
-    messages_note: (HLC accepts the illegal select)
-    findings: [BUG-3, TEST-11]
+    asserts: "Model of `assign b = a[2]` on `real a`; bit-selects and part-selects of real, shortreal and realtime variables are rejected"
   6.12--real_bit_select_idx:
-    asserts: "A real index `b[a]` is rejected. Not tested: a shortreal index (BUG-4) and the real index of a part-select (BUG-5)"
+    asserts: "A real index `b[a]`, a shortreal index and the real base of an indexed part-select are rejected"
     against: The message cites 6.12.1; the rule is in 6.12
     findings: [TEST-13, TEST-14, OBS-10]
   6.12--real_edge:
-    asserts: "`@(posedge a)` on `real a` is rejected. Not tested: negedge/edge (repro r06: rejected) and shortreal (BUG-4)"
+    asserts: "`@(posedge a)` on `real a` and `@(posedge s)` on `shortreal s` are rejected. Not tested: negedge/edge (repro r06: rejected)"
     findings: [TEST-14]
   6.12--realtime:
     asserts: realtime resolves to the real type (synonym)
@@ -1052,24 +1042,20 @@ programs:
     asserts: A localparam without a value is rejected, in the port list and in the body (6.20.1, 6.20.4). Not tested, the non-local case (BUG-9)
     findings: [BUG-9, TEST-20, OBS-21]
   6.20.5--specparam:
-    asserts: "Module-body `specparam delay = 50`. Not tested: specparam uses (BUG-12) and a specparam in a range (BUG-13)"
+    asserts: "Module-body `specparam delay = 50`. Specparam uses are tested by `6.20.5--specparam_inv`"
   6.20.5--specparam_inv:
-    asserts: A specparam in a parameter value is rejected
-    against: Asserts that the delay reference stays unbound, citing a rule the standard does not have
-    findings: [BUG-12, TEST-29]
+    asserts: A specparam in a parameter value and in a declaration range is rejected; the reference in the parameter value binds to the specparam
   6.20.6--const:
     asserts: "Class members and methods; `test_obj` class type and `new`"
     against: The const qualifier is never checked
     findings: [TEST-30]
   6.20.2.1--parameter_unbounded:
-    asserts: "`parameter p = $` is stored as an unbounded constant (6.20.7)"
-    against: "Treats an illegal fixture as legal: `a[0:p] = 23` writes a net procedurally and uses a `$` parameter as a select bound"
+    asserts: "`parameter p = $` is stored as an unbounded constant (6.20.7); `a[0:p] = 23` on a wire is rejected for the `$` bound and for the procedural write to a net"
     messages_note: (two errors are required)
-    findings: [BUG-1, BUG-14, TEST-31]
   illegal_declaration_location:
     asserts: Automatic variables in package, interface and module scope are rejected
   missing_lifetime_keyword:
-    asserts: "Missing static/automatic on initialized block variables is rejected; `svar1` is static"
+    asserts: "Missing static/automatic on initialized block variables is rejected; `svar1` is static; a for-loop variable is automatic"
     against: The header has a stray 23.2.2.3 line and claims checks that do not exist
     findings: [TEST-32, TEST-20]
   6.23--type_op:
@@ -1083,7 +1069,7 @@ programs:
   missing_var_keyword:
     asserts: "`type(a) b` without var is rejected (module and block)"
   6.24.1--cast_op:
-    asserts: "`int'(2.1 * 3.7)` kept as a cast over a multiply. Not tested: a zero-size cast (BUG-18)"
+    asserts: "`int'(2.1 * 3.7)` kept as a cast over a multiply. Not tested: a zero-size cast"
     against: Asserts 2 operands under a name that says 1
     findings: [TEST-28, OBS-23]
   6.24.2--cast_fn:
@@ -1093,16 +1079,11 @@ programs:
   6.24.2--cast_task:
     asserts: "`$cast` as a task: structure, arguments"
   6.24.3--bitstream_cast:
-    asserts: "Packed struct to integer cast. Not tested: a size mismatch with unpacked types (BUG-19)"
+    asserts: "Packed struct to integer cast. Not tested: a size mismatch with unpacked types"
     against: Claims to cover bit-stream casting; it is an ordinary packed cast
     findings: [TEST-28]
 
 skipped:
-  - case: 6.12--real_bit_select::RealBitSelectTest.CompilerShouldRejectBitSelectOnRealVariableButDoesNot
-    kind: hlc-bug
-    explanation: >-
-      Still true: for `real a = 0.5; wire b; assign b = a[2];` HLC reports 0 errors and 0 warnings
-      (BUG-3). The skip is unconditional (TEST-11).
   - case: 6.6.8--interconnect::InterconnectTest.TopNetHasLogicTypespec
     kind: other
     explanation: >-
@@ -1121,10 +1102,8 @@ findings:
       Line 3 only: `[ERR:CP3342] 3:25 Net "a" cannot be assigned in a procedural block.` (plus `[ERR:DV4813] 3:25 Design model
       property "Assignment/vpiLhs" has a value of invalid type "RefObj".`). Nothing for lines 4-5
     component: Semantic checks
-    covered_by: >-
-      No. `6.20.2.1--parameter_unbounded` contains `a[0:p] = 23` on a wire and treats it as legal
-      (TEST-31). A new should-fail test is needed
-    locked_in_by: [6.20.2.1--parameter_unbounded]
+    covered_by: "`ProceduralAssignmentToNetPartSelectIsRejected` (6.20.2.1--parameter_unbounded)"
+    fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3342] 4:25` and `5:25 Net \"a\" cannot be assigned in a procedural block.`, and the test passes"
   - id: BUG-2
     title: '"Failed to bind" warnings on references to legal implicit nets'
     clause: "6.10"
@@ -1149,7 +1128,8 @@ findings:
     expected: 'Prohibited: "Bit-select or part-select references of real variables"; real, shortreal and realtime variables are all "real variables"'
     actual: "No diagnostic, 0 errors. The suite fixture `6.12--real_bit_select` (`a[2]`) also gives 0 errors"
     component: Semantic checks
-    covered_by: "Yes, but SKIPPED: `RealBitSelectTest.CompilerShouldRejectBitSelectOnRealVariableButDoesNot` (TEST-11)"
+    covered_by: "`BitSelectOfRealVariableIsRejected`, `PartSelectOfRealVariableIsRejected`, `BitSelectOfShortrealVariableIsRejected` and `BitSelectOfRealtimeVariableIsRejected`"
+    fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3307] 7:14 A bit-select or part-select cannot be applied to real variable \"a\".` for each of lines 7-10, and the tests pass"
   - id: BUG-4
     title: shortreal variables escape the real-index and edge-control prohibitions
     clause: "6.12"
@@ -1161,7 +1141,8 @@ findings:
       `[ERR:CP3304] 7:17 / 9:17 Can't use a real type as bit select`, `[ERR:CP3303] 7:15 / 9:15
       Illegal real index in select expression.` Nothing for lines 8 and 12
     component: Semantic checks
-    covered_by: "No: every 6.12 should-fail fixture uses real. New tests are needed"
+    covered_by: "`ShortrealIndexIsRejected` (6.12--real_bit_select_idx) and `CompilerRejectsPosedgeOnShortrealVariable` (6.12--real_edge)"
+    fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3304] 8:17` + `[ERR:CP3303] 8:15` and `[ERR:CP3364] 12:12`, and the tests pass"
   - id: BUG-5
     title: Real index of an indexed part-select is accepted
     clause: "6.12"
@@ -1170,7 +1151,8 @@ findings:
     expected: 'Prohibited: "Real index expressions of bit-selects or part-selects of vectors"'
     actual: Nothing for line 10
     component: Semantic checks
-    covered_by: "No"
+    covered_by: "`RealIndexOfIndexedPartSelectIsRejected`"
+    fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3303] 10:15 Real value \"a\" cannot be used as an index.`, and the test passes"
   - id: BUG-6
     title: Enum sized-literal width is not checked when the base type is the default int
     clause: "6.19"
@@ -1269,8 +1251,8 @@ findings:
       `[WRN:DV4830] 3:18 Cannot resolve "d".`, 5:15 `"d"`, 7:16 `"d2"`. The references have no
       binding in the model
     component: Definition model
-    covered_by: "No: `6.20.5--specparam_inv` asserts the unbound reference (TEST-29)"
-    locked_in_by: [6.20.5--specparam_inv]
+    covered_by: "`P_Expr_LeftOperand_BindsToSpecParam` (6.20.5--specparam_inv)"
+    fixed: "Local build of HLC 0.1, 2026-12-29: the repro gives no message and the references bind to the specparams; the test passes"
   - id: BUG-13
     title: A specparam in a declaration range gets only a warning
     clause: "6.20.5"
@@ -1282,7 +1264,8 @@ findings:
       the parameter exclusion, which HLC enforces with CP3165
     actual: '`[WRN:DV4830] 3:10 Cannot resolve "w".` 0 errors'
     component: Semantic checks
-    covered_by: "No"
+    covered_by: "`SpecparamInDeclarationRangeIsReported` (6.20.5--specparam_inv)"
+    fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3165] 3:10 Specparam \"w\" cannot be used here.`, and the test passes"
   - id: BUG-14
     title: A $-valued parameter is accepted as a vector select bound
     clause: "6.20.7"
@@ -1294,8 +1277,8 @@ findings:
       because nothing overrides it
     actual: 0 errors, 0 warnings
     component: Semantic checks
-    covered_by: "No: `6.20.2.1--parameter_unbounded` treats `a[0:p]` as legal (TEST-31)"
-    locked_in_by: [6.20.2.1--parameter_unbounded]
+    covered_by: "`DollarParameterAsSelectBoundIsRejected` (6.20.2.1--parameter_unbounded)"
+    fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3280] 5:7` and `6:7 The unbounded value $ cannot be used here (see \"p\").`, and the test passes"
   - id: BUG-15
     title: Nonblocking write to an automatic for-loop variable is not reported
     clause: "6.21"
@@ -1306,7 +1289,8 @@ findings:
       be written with nonblocking, continuous, or procedural continuous assignments."
     actual: "`[ERR:CP3341] 7:5 \"k\" cannot be the target of this kind of assignment.` only"
     component: Semantic checks
-    covered_by: "No"
+    covered_by: "`ForLoopVariableIsAutomatic` (missing_lifetime_keyword) checks that the loop variable is automatic; the error is checked by the ErrorCatalog chapter-6 rules test"
+    fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3341] 4:33 \"i\" cannot be the target of this kind of assignment.` as well as 7:5"
   - id: BUG-16
     title: Nonblocking write to a non-static class property is rejected
     clause: "6.21"
@@ -1336,7 +1320,8 @@ findings:
     expected: '"It shall be an error if the size specified is zero or negative."'
     actual: 0 errors, 0 warnings
     component: Semantic checks
-    covered_by: "No"
+    covered_by: The ErrorCatalog chapter-6 rules test
+    fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3284] 4:14 The size in a cast must be positive, not 0.`"
   - id: BUG-19
     title: A bit-stream cast between unpacked types of different sizes is accepted
     clause: "6.24.3"
@@ -1347,7 +1332,8 @@ findings:
       unpacked, then a cast generates a compile-time error."
     actual: "`[ERR:CP3283] 3:11 The sizes in a bit-stream cast or streaming do not match: \"b\".` only"
     component: Semantic checks
-    covered_by: "No: `6.24.3--bitstream_cast` uses a packed cast (TEST-28)"
+    covered_by: "The ErrorCatalog chapter-6 rules test; `6.24.3--bitstream_cast` uses a packed cast (TEST-28)"
+    fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3283] 8:15 The sizes in a bit-stream cast or streaming do not match: \"u_t'(s)\".` as well as 3:11"
 
   - id: TEST-1
     program: [6.5--variable_mixed_assignments, 6.5--variable_multiple_assignments]
@@ -1412,6 +1398,7 @@ findings:
     case: CompilerShouldRejectBitSelectOnRealVariableButDoesNot
     defect: Unconditional skip, so it cannot see a fix; expects a guessed event code although HLC has a select-specific one (CP3304)
     fix: Keep the bug open (BUG-3); check CP3304 or any error at 21:13
+    fixed: "Local build of HLC 0.1, 2026-12-29: the skip is gone; `BitSelectOfRealVariableIsRejected` checks `[ERR:CP3307]` at 21:13"
   - id: TEST-12
     program: [6.12--realtime, 6.14--chandle]
     case: ATypespecActualIsNull, ATypespecNameIsRealtime (6.12--realtime); the header (6.14--chandle)
@@ -1509,6 +1496,7 @@ findings:
     case: P_Expr_LeftOperand_IsRefObj and the header
     defect: Asserts the reference stays unbound and says specparams are usable only in specify blocks; the standard allows any expression except parameter values and ranges
     fix: Expect a bound reference (BUG-12)
+    fixed: "Local build of HLC 0.1, 2026-12-29: `P_Expr_LeftOperand_BindsToSpecParam` expects the bound reference and the header cites the rule of 6.20.5"
   - id: TEST-30
     program: 6.20.6--const
     defect: Never checks const; claims the model has no accessor (it has one); says const is elaboration-time
@@ -1519,6 +1507,7 @@ findings:
       The fixture is illegal (BUG-1, BUG-14) but tested as legal; the header says `$` parameters are
       common in part-selects and queue sizes, which the standard forbids; stale comments
     fix: Make it a should-fail fixture, or rewrite it with a legal use of `$`
+    fixed: "Local build of HLC 0.1, 2026-12-29: the program now checks both errors (`DollarParameterAsSelectBoundIsRejected`, `ProceduralAssignmentToNetPartSelectIsRejected`)"
   - id: TEST-32
     program: missing_lifetime_keyword
     case: (header)
