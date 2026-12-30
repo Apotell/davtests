@@ -20,8 +20,8 @@
 // keywords module...endmodule, program...endprogram, interface...endinterface, or
 // package...endpackage." Syntax 29-1: udp_body is a combinational_body or a sequential_body, which
 // hold only an optional udp_initial_statement and a table; neither can hold another
-// udp_declaration. Checked: a syntax error on the outer UDP, which is written on one line with the
-// inner one (how the rest of a UDP is modeled after a syntax error depends on error recovery, so
+// udp_declaration. Checked: a syntax error at the inner primitive keyword; both UDPs are written on
+// one line (how the rest of a UDP is modeled after a syntax error depends on error recovery, so
 // nothing else is checked).
 // Source: tests/Google/chapter-29/29.3--udp_nested_in_udp_err.sv
 

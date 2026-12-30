@@ -24,7 +24,8 @@
 // Checks in this file:
 //   CHK: the first definition
 //   ERR: a second definition with the same name
+//   FIRST: the first definition (the other place the error may be reported)
 
 // CHK
-primitive u_dup (y, a); output y; input a; table 0 : 0 ; endtable endprimitive
+primitive u_dup (y, a); output y; input a; table 0 : 0 ; endtable endprimitive // FIRST
 primitive u_dup (y, a); output y; input a; table 1 : 1 ; endtable endprimitive // ERR

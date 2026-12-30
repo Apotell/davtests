@@ -18,9 +18,10 @@
 // primitive, program, and interface identifiers defined outside all other declarations. Once a name
 // is used to define a module, primitive, program, or interface within one compilation unit, the
 // name shall not be used again (in any compilation unit) to declare another non-nested module,
-// primitive, program, or interface outside all other declarations." Checked: an error on the second
-// of two definitions of the UDP u_dup; the first definition is modeled (what a tool keeps of the
-// second one is not defined).
+// primitive, program, or interface outside all other declarations." Checked: an error for the
+// second of two definitions of the UDP u_dup, reported on either definition; both definitions
+// follow the formal syntax, so no syntax error is reported; the first definition is modeled (what a
+// tool keeps of the second one is not defined).
 // Source: tests/Google/chapter-29/29.3--udp_duplicate_name_err.sv
 
 #include <hlc/Common/ISession.h>
@@ -87,18 +88,28 @@ class UdpDuplicateNameErrTest : public Test {
     }
     return false;
   }
+
+  // No fatal or syntax event is reported (the source follows the formal syntax).
+  static void expectNoSyntaxErrors() {
+    const EventListener::Stats stats = m_session->getEventListener()->getStats();
+    EXPECT_EQ(stats.m_fatals, 0);
+    EXPECT_EQ(stats.m_syntaxes, 0);
+  }
 };
 
 // CHK: the first definition of u_dup is modeled with its row.
 TEST_F(UdpDuplicateNameErrTest, FirstDefinition) {
   const std::vector<const hldb::UdpDefn *> d = getUdps("u_dup");
   ASSERT_FALSE(d.empty());
-  EXPECT_EQ(d[0]->getStartLine(), 29u);
+  EXPECT_EQ(d[0]->getStartLine(), 30u);
   EXPECT_EQ(rows(d[0]), std::vector<std::string>({"0 : 0"}));
 }
 
-// ERR: the name u_dup is already defined.
-TEST_F(UdpDuplicateNameErrTest, ErrorOnSecondDefinition) { EXPECT_TRUE(errorOnLine(30)); }
+// Both definitions follow the formal syntax (the rule is semantic), so no fatal or syntax event is reported.
+TEST_F(UdpDuplicateNameErrTest, Parses) { expectNoSyntaxErrors(); }
+
+// ERR: the name u_dup is already defined (reported on either definition).
+TEST_F(UdpDuplicateNameErrTest, SecondDefinition) { EXPECT_TRUE(errorOnLine(31) || errorOnLine(30)); }
 
 }  // namespace hlc
 

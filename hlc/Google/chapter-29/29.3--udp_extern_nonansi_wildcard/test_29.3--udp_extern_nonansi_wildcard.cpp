@@ -24,9 +24,10 @@
 // equivalent to placing the ports (and possibly parameters) of the extern declaration on the
 // module." Checked: "extern primitive u_ext (y, a);" then "primitive u_ext (.*);" with the port
 // declarations "input a;" and "output y;" in that order: the definition has the ports in the order
-// of the extern port list (y, a), as with the port list written out (Sec 29.3.4: the order of the
-// inputs "is not related to the order of the input port declarations"), and an instance binds to
-// it; the file compiles without errors.
+// of the extern port list (y, a), as with the port list written out (by analogy with Sec 29.3.4:
+// "The order of the input state fields of each row of the state table is taken directly from the
+// port list in the UDP definition header. It is not related to the order of the input port
+// declarations."), and an instance binds to it; the file compiles without errors.
 // Source: tests/Google/chapter-29/29.3--udp_extern_nonansi_wildcard.sv
 
 #include <hlc/Common/ISession.h>

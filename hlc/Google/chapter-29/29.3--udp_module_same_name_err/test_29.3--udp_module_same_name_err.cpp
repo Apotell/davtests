@@ -19,7 +19,8 @@
 // is used to define a module, primitive, program, or interface within one compilation unit, the
 // name shall not be used again (in any compilation unit) to declare another non-nested module,
 // primitive, program, or interface outside all other declarations." Checked: an error for a module
-// named like a UDP defined before it, reported on either definition.
+// named like a UDP defined before it, reported on either definition; both follow the formal syntax,
+// so no syntax error is reported.
 // Source: tests/Google/chapter-29/29.3--udp_module_same_name_err.sv
 
 #include <hlc/Common/ISession.h>
@@ -68,10 +69,20 @@ class UdpModuleSameNameErrTest : public Test {
     }
     return false;
   }
+
+  // No fatal or syntax event is reported (the source follows the formal syntax).
+  static void expectNoSyntaxErrors() {
+    const EventListener::Stats stats = m_session->getEventListener()->getStats();
+    EXPECT_EQ(stats.m_fatals, 0);
+    EXPECT_EQ(stats.m_syntaxes, 0);
+  }
 };
 
 // ERR: u_same is already a primitive, so it cannot name a module.
 TEST_F(UdpModuleSameNameErrTest, SameName) { EXPECT_TRUE(errorOnLine(29) || errorOnLine(28)); }
+
+// Both definitions follow the formal syntax (the rule is semantic), so no fatal or syntax event is reported.
+TEST_F(UdpModuleSameNameErrTest, Parses) { expectNoSyntaxErrors(); }
 
 // The UDP u_same is modeled.
 TEST_F(UdpModuleSameNameErrTest, Udp) {
