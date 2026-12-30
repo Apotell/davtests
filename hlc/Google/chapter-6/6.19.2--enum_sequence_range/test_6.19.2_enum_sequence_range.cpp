@@ -104,8 +104,6 @@ TEST_F(EnumSequenceRangeTest, EVariableTypespecIsEnum) {
 // EnumTypespec -- "start" (value=10), then stop11 .. stop13 from stop[11:13]
 // ---------------------------------------------------------------------------
 TEST_F(EnumSequenceRangeTest, EnumHasFourConsts) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: stop[11:13] generates three named constants; HLC keeps "
-                  "it as one constant named 'stop'";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
@@ -150,8 +148,6 @@ TEST_F(EnumSequenceRangeTest, StartConstValueIs10) {
 }
 
 TEST_F(EnumSequenceRangeTest, StopGeneratesStop11ToStop13InOrder) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: stop[11:13] generates stop11, stop12, stop13; HLC keeps "
-                  "it as one constant named 'stop'";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
@@ -171,7 +167,8 @@ TEST_F(EnumSequenceRangeTest, StopGeneratesStop11ToStop13InOrder) {
 // takes the previous constant's value plus one, so after start=10 the three generated constants stop11 .. stop13
 // have the values 11 .. 13.
 TEST_F(EnumSequenceRangeTest, GeneratedConstsHaveValues11To13) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: stop[11:13] generates stop11 .. stop13 with the values 11 .. 13; HLC keeps it as one constant named 'stop' with no value";
+  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: stop11 .. stop13 have the values 11 .. 13; HLC stores no value for "
+                  "a name written without one";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());

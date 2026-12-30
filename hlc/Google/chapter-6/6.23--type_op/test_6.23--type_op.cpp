@@ -51,9 +51,14 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/assignment.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/initial.h>
 #include <hldb/module.h>
+#include <hldb/operation.h>
+#include <hldb/part_select.h>
+#include <hldb/process_stmt.h>
 #include <hldb/real_typespec.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/variable.h>
@@ -286,6 +291,35 @@ TEST_F(TypeOpTest, C_NoSelfReference_SingleEntry) {
   }
   EXPECT_EQ(count, 1) << "'c' must appear exactly once in the variable collection -- no "
                          "self-referential duplication";
+}
+
+// IEEE 1800-2023 6.23 and A.2.2.1: casting_type includes constant_primary, which includes type_reference,
+// so "type(i+3)'(v[15:0])" (line 26 of module type_cast) is a cast whose type is given by the type operator.
+TEST_F(TypeOpTest, TypeOperatorAsCastType) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("type_cast", m_design->getAllModules());
+  ASSERT_NE(m, nullptr) << "module 'type_cast' not found";
+  ASSERT_NE(m->getProcesses(), nullptr);
+  ASSERT_EQ(m->getProcesses()->size(), 1u);
+  const hldb::Initial *const initial = any_cast<hldb::Initial>(m->getProcesses()->at(0));
+  ASSERT_NE(initial, nullptr);
+  const hldb::Assignment *const assign = any_cast<hldb::Assignment>(initial->getStmt());
+  ASSERT_NE(assign, nullptr);
+  const hldb::Operation *const cast = any_cast<hldb::Operation>(assign->getRhs());
+  ASSERT_NE(cast, nullptr) << "the right-hand side is a cast";
+  EXPECT_EQ(cast->getOpType(), vpiCastOp);
+  ASSERT_NE(cast->getOperands(), nullptr);
+  ASSERT_EQ(cast->getOperands()->size(), 2u) << "the casting type, then the expression";
+  const hldb::Operation *const typeOp = any_cast<hldb::Operation>(cast->getOperands()->at(0));
+  ASSERT_NE(typeOp, nullptr) << "the casting type is the type operator";
+  EXPECT_EQ(typeOp->getOpType(), vpiTypeOp);
+  ASSERT_NE(typeOp->getOperands(), nullptr);
+  ASSERT_EQ(typeOp->getOperands()->size(), 1u);
+  const hldb::Operation *const add = any_cast<hldb::Operation>(typeOp->getOperands()->at(0));
+  ASSERT_NE(add, nullptr) << "the type operator's operand is i+3";
+  EXPECT_EQ(add->getOpType(), vpiAddOp);
+  const hldb::PartSelect *const select = any_cast<hldb::PartSelect>(cast->getOperands()->at(1));
+  ASSERT_NE(select, nullptr) << "the expression cast is v[15:0]";
+  EXPECT_EQ(select->getName(), std::string_view("v"));
 }
 
 TEST_F(TypeOpTest, CompilerReportsZeroErrors) {

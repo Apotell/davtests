@@ -17,3 +17,11 @@ module top();
 	real b = 0.74;
 	var type(a+b) c;
 endmodule
+
+// 6.23: the type operator can give the type of a cast.
+module type_cast();
+	int i;
+	logic [15:0] v;
+	int c;
+	initial c = type(i+3)'(v[15:0]);
+endmodule

@@ -127,6 +127,17 @@ TEST_F(MissingParameterOverrideTest, SubParametersHaveNoDefault) {
   EXPECT_EQ(t->getExpr(), nullptr);
 }
 
+// 6.20.4: a local parameter cannot be overridden by a parameter value assignment or a defparam.
+TEST_F(MissingParameterOverrideTest, LocalParameterOverrideIsReported) {
+  EXPECT_NE(findEvent(EventType::CannotOverrideLocalParameter, "L", 72, 13), nullptr) << "#(.L(5))";
+  EXPECT_NE(findEvent(EventType::CannotOverrideLocalParameter, "L", 75, 12), nullptr) << "defparam u3.L";
+}
+
+// 6.20.3: a type parameter cannot be the target of a defparam.
+TEST_F(MissingParameterOverrideTest, TypeParameterDefparamIsReported) {
+  EXPECT_NE(findEvent(EventType::CannotDefparamTypeParameter, "T", 74, 12), nullptr) << "defparam u1.T";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

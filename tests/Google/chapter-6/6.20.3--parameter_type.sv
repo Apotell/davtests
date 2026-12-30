@@ -16,3 +16,8 @@ module top #(type T = real);
 
 T num = 0.0;
 endmodule
+
+// 6.20.3: a type parameter may be restricted to an enum, struct, union or class type.
+typedef enum {AB_A, AB_B} ab_t;
+module restricted #(parameter type enum E = ab_t);
+endmodule

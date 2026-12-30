@@ -14,3 +14,13 @@
 */
 module top #(p = 12);
 endmodule
+
+// With a parameter port list, a parameter declared in the module body is local (6.20.1).
+module body_local #(parameter int A = 1);
+  parameter int B = 2;
+endmodule
+
+// Without a parameter port list, a body parameter can be overridden.
+module no_port_list;
+  parameter int D = 4;
+endmodule

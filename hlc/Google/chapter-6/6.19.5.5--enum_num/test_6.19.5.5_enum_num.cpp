@@ -51,6 +51,7 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/Visitor.h>
 #include <hldb/begin.h>
 #include <hldb/class_defn.h>
 #include <hldb/design.h>
@@ -66,6 +67,10 @@
 #include <hldb/task_func.h>
 #include <hldb/typedef_typespec.h>
 #include <hldb/variable.h>
+
+#include <algorithm>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -250,6 +255,49 @@ TEST_F(EnumNumTest, CompilerReportsZeroErrors) {
 TEST_F(EnumNumTest, StaticInitializerNeedsExplicitLifetime) {
   EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "val", 19, 5), nullptr);
   EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "n", 20, 7), nullptr);
+}
+
+// Collects every function call under an object.
+class FuncCallCollector final : public hldb::Visitor {
+ public:
+  const std::vector<const hldb::FuncCall *> &getCalls() const { return m_calls; }
+
+ protected:
+  void visitFuncCall(const hldb::FuncCall *object) override { m_calls.emplace_back(object); }
+
+ private:
+  std::vector<const hldb::FuncCall *> m_calls;
+};
+
+// True when `call` is a call on the variable `receiver` that binds to the built-in enum method `method`.
+static bool isEnumMethodCall(const hldb::FuncCall *call, std::string_view receiver, std::string_view method) {
+  if ((call == nullptr) || (call->getName() != method)) return false;
+  const hldb::RefObj *const prefix = call->getPrefix<hldb::RefObj>();
+  if ((prefix == nullptr) || (prefix->getName() != receiver) || (prefix->getActual<hldb::Variable>() == nullptr)) {
+    return false;
+  }
+  const hldb::TaskFunc *const tf = call->getTaskFunc();
+  if ((tf == nullptr) || (tf->getName() != method)) return false;
+  const hldb::ClassDefn *const owner = any_cast<hldb::ClassDefn>(tf->getParent());
+  return (owner != nullptr) && (owner->getName() == std::string_view("EnumTypespec"));
+}
+
+// 6.19.5.7: the standard's example iterates over an enumeration with first, name, last and next,
+// written without parentheses; each binds to the built-in enum method on the variable c.
+TEST_F(EnumNumTest, IterationExampleBindsTheEnumMethods) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("iterate", m_design->getAllModules());
+  ASSERT_NE(m, nullptr);
+  const hldb::Variable *const c = hldb::findByName<hldb::Variable>("c", m->getVariables());
+  ASSERT_NE(c, nullptr);
+  EXPECT_TRUE(isEnumMethodCall(c->getExpr<hldb::FuncCall>(), "c", "first")) << "Colors c = c.first;";
+
+  FuncCallCollector collector;
+  collector.visit(m);
+  for (const char *const method : {"name", "last", "next"}) {
+    const bool found = std::any_of(collector.getCalls().cbegin(), collector.getCalls().cend(),
+                                   [method](const hldb::FuncCall *call) { return isEnumMethodCall(call, "c", method); });
+    EXPECT_TRUE(found) << "c." << method;
+  }
 }
 
 }  // namespace hlc

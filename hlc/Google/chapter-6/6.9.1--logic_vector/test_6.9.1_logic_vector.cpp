@@ -49,15 +49,21 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
+#include <hldb/typespec.h>
 #include <hldb/range.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
+
+#include <cstdint>
+#include <optional>
+#include <string_view>
 
 namespace hlc {
 
@@ -181,6 +187,89 @@ TEST_F(LogicVectorTest, CompilerReportsZeroErrors) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+// The variable `name` of module `module` and its resolved typespec.
+static const hldb::Typespec *typespecOf(const hldb::Design *d, std::string_view module, std::string_view name) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>(module, d->getAllModules());
+  if (m == nullptr) return nullptr;
+  const hldb::Variable *const v = hldb::findByName<hldb::Variable>(name, m->getVariables());
+  if ((v == nullptr) || (v->getTypespec() == nullptr)) return nullptr;
+  return v->getTypespec()->getActual();
+}
+
+static uint64_t widthOf(const hldb::Design *d, std::string_view module, std::string_view name) {
+  const std::optional<uint64_t> width = hldb::getBitWidth(typespecOf(d, module, name));
+  return width.has_value() ? *width : 0;
+}
+
+// 6.9: reg, logic and bit without a range specification are 1 bit wide.
+TEST_F(LogicVectorTest, ObjectWithoutRangeIsOneBit) {
+  for (const char *const name : {"a", "b", "r"}) {
+    ASSERT_NE(typespecOf(m_design, "vector_forms", name), nullptr) << name;
+    EXPECT_EQ(widthOf(m_design, "vector_forms", name), 1u) << name;
+  }
+}
+
+// 6.9.1: the bounds may be negative or ascending ("logic [-1:4] b; // a 6-bit vector").
+TEST_F(LogicVectorTest, NegativeAscendingBoundsGiveSixBits) {
+  ASSERT_NE(typespecOf(m_design, "vector_forms", "neg"), nullptr);
+  EXPECT_EQ(widthOf(m_design, "vector_forms", "neg"), 6u);
+}
+
+// 6.9.1: a vector declared signed is signed; a vector is unsigned otherwise.
+TEST_F(LogicVectorTest, SignedVectorIsSigned) {
+  const hldb::Typespec *const sr = typespecOf(m_design, "vector_forms", "sr");
+  ASSERT_NE(sr, nullptr);
+  EXPECT_TRUE(hldb::getSigned(sr));
+  EXPECT_EQ(widthOf(m_design, "vector_forms", "sr"), 4u);
+  const hldb::Typespec *const neg = typespecOf(m_design, "vector_forms", "neg");
+  ASSERT_NE(neg, nullptr);
+  EXPECT_FALSE(hldb::getSigned(neg));
+}
+
+// 6.9.1: an implementation supports vectors of at least 65536 bits.
+TEST_F(LogicVectorTest, VectorOf65536Bits) {
+  ASSERT_NE(typespecOf(m_design, "vector_forms", "big"), nullptr);
+  EXPECT_EQ(widthOf(m_design, "vector_forms", "big"), 65536u);
+}
+
+// 6.11.2, Table 6-8: the width and the 2-state or 4-state kind of each integer type.
+TEST_F(LogicVectorTest, IntegerTypesHaveTheirWidthAndKind) {
+  struct Expected {
+    const char *m_name;
+    hldb::AnyType m_type;
+    uint64_t m_width;
+  };
+  for (const Expected &e : {Expected{"si", hldb::AnyType::ShortIntTypespec, 16},
+                            Expected{"i", hldb::AnyType::IntTypespec, 32},
+                            Expected{"li", hldb::AnyType::LongIntTypespec, 64},
+                            Expected{"by", hldb::AnyType::ByteTypespec, 8},
+                            Expected{"ig", hldb::AnyType::IntegerTypespec, 32},
+                            Expected{"t", hldb::AnyType::TimeTypespec, 64},
+                            Expected{"bv", hldb::AnyType::BitTypespec, 4},
+                            Expected{"lv", hldb::AnyType::LogicTypespec, 4},
+                            Expected{"rv", hldb::AnyType::LogicTypespec, 4}}) {
+    const hldb::Typespec *const ts = typespecOf(m_design, "integer_types", e.m_name);
+    ASSERT_NE(ts, nullptr) << e.m_name;
+    EXPECT_EQ(ts->getAnyType(), e.m_type) << e.m_name;
+    EXPECT_EQ(widthOf(m_design, "integer_types", e.m_name), e.m_width) << e.m_name;
+  }
+}
+
+// 6.11.3: byte, shortint, int, integer and longint default to signed; time, bit, reg and logic to
+// unsigned; signed and unsigned override the default.
+TEST_F(LogicVectorTest, IntegerTypesHaveTheirSignedness) {
+  for (const char *const name : {"si", "i", "li", "by", "ig", "ss"}) {
+    const hldb::Typespec *const ts = typespecOf(m_design, "integer_types", name);
+    ASSERT_NE(ts, nullptr) << name;
+    EXPECT_TRUE(hldb::getSigned(ts)) << name;
+  }
+  for (const char *const name : {"t", "bv", "lv", "rv", "ui"}) {
+    const hldb::Typespec *const ts = typespecOf(m_design, "integer_types", name);
+    ASSERT_NE(ts, nullptr) << name;
+    EXPECT_FALSE(hldb::getSigned(ts)) << name;
+  }
 }
 
 }  // namespace hlc

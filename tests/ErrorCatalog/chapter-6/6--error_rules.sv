@@ -435,3 +435,20 @@ module r32b_m;
   r32b_u_t r32b_u;
   initial r32b_u = r32b_u_t'(r32b_s); // illegal - 16-bit unpacked struct to 24-bit unpacked array
 endmodule
+
+// 6.20.2 | COMP (not a catalog row)
+// Hierarchical names are not allowed in a parameter's value.
+module phier_sub;
+  logic phier_v;
+endmodule
+module phier_m;
+  phier_sub phier_u();
+  parameter int phier_p1 = phier_u.phier_v;     // illegal - a hierarchical name
+  parameter int phier_p2 = phier_u.phier_v + 1; // illegal - a hierarchical name in an operation
+endmodule
+
+// 6.9.1: the bounds of a vector shall not contain x or z bits
+module xzb_m;
+  logic [1'bx:0] xzb_a;  // illegal
+  logic [3:1'bz] xzb_b;  // illegal
+endmodule

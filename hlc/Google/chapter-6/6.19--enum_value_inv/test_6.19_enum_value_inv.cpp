@@ -56,6 +56,9 @@
 //   - THE POINT OF THIS FILE: the compiler should report at least one
 //     error for the 4-bit-literal/3-bit-base size mismatch of each
 //     constant (24:4, 25:4), per IEEE 1800-2023 6.19 quoted above
+//   - module values_inv: a repeated value, explicit or reached by the
+//     implicit +1, and a value outside the base type's range, explicit or
+//     reached by the implicit +1, are each reported at the offending name
 //
 // What is NOT checked and why:
 //   - none: every corner above is fully structural and checkable without
@@ -210,6 +213,40 @@ TEST_F(EnumValueInvTest, SizedLiteralSizeDiffersFromBaseType) {
       << "6.19: Global = 4'h2 is a 4-bit sized literal on a 3-bit base";
   EXPECT_NE(findEvent(EventType::EnumConstSizeMismatch, "Local", 25, 4), nullptr)
       << "6.19: Local = 4'h3 is a 4-bit sized literal on a 3-bit base";
+}
+
+// IEEE 1800-2023 6.19 (p.120): "Both the enumeration names and their integer values shall be unique",
+// "It shall be an error to set two values to the same name or to set the same value to more than one
+// name", and "It shall be an error if any value is outside the range of the enum base type". An
+// unassigned name takes the value of the previous name plus one.
+TEST_F(EnumValueInvTest, RepeatedValueIsReported) {
+  // Line 32: enum {a = 0, b = 7, c, d = 8} -- c is 8 (7 + 1), so d repeats it.
+  EXPECT_NE(findEvent(EventType::DuplicateEnumValue, "d", 32, 25), nullptr)
+      << "6.19: d = 8 repeats the implicit value of c";
+  // Line 33: enum {p = 1, q = 1}
+  EXPECT_NE(findEvent(EventType::DuplicateEnumValue, "q", 33, 15), nullptr) << "6.19: q = 1 repeats p = 1";
+}
+
+TEST_F(EnumValueInvTest, ValueOutsideBaseTypeIsReported) {
+  // Line 34: enum bit [0:0] {r, s, t} -- t is 2, outside 0..1.
+  EXPECT_NE(findEvent(EventType::EnumValueOutOfRange, "t", 34, 24), nullptr)
+      << "6.19: the implicit value 2 of t does not fit in bit [0:0]";
+  // Line 35: enum bit [1:0] {u = 5} -- outside 0..3.
+  EXPECT_NE(findEvent(EventType::EnumValueOutOfRange, "u", 35, 18), nullptr)
+      << "6.19: 5 does not fit in bit [1:0]";
+  // Line 36: enum bit [1:0] {v = 3, w} -- w is 4, past the maximum 3.
+  EXPECT_NE(findEvent(EventType::EnumValueOutOfRange, "w", 36, 25), nullptr)
+      << "6.19: the implicit value 4 of w does not fit in bit [1:0]";
+}
+
+// 6.19, footnote 19: a type name denoting an integer atom type cannot take a packed dimension.
+TEST_F(EnumValueInvTest, PackedDimensionOnAtomTypeNameIsReported) {
+  EXPECT_NE(findEvent(EventType::IllegalEnumBaseType, "ti_t", 44, 7), nullptr);
+}
+
+// 6.19: "Hierarchical names and const variables are not allowed" in an enum value.
+TEST_F(EnumValueInvTest, HierarchicalNameInValueIsReported) {
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "bases_inv.K", 45, 13), nullptr);
 }
 
 }  // namespace hlc

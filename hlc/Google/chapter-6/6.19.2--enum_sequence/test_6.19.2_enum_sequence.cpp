@@ -102,8 +102,6 @@ TEST_F(EnumSequenceTest, EVariableTypespecIsEnum) {
 // EnumTypespec -- "start" (value=10), then step0 .. step9 from step[10]
 // ---------------------------------------------------------------------------
 TEST_F(EnumSequenceTest, EnumHasElevenConsts) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: step[10] generates ten named constants; HLC keeps it as "
-                  "one constant named 'step'";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
@@ -148,8 +146,6 @@ TEST_F(EnumSequenceTest, StartConstValueIs10) {
 }
 
 TEST_F(EnumSequenceTest, StepGeneratesStep0ToStep9InOrder) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: step[10] generates step0 .. step9; HLC keeps it as one "
-                  "constant named 'step'";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());
@@ -171,7 +167,8 @@ TEST_F(EnumSequenceTest, StepGeneratesStep0ToStep9InOrder) {
 // takes the previous constant's value plus one, so after start=10 the ten generated constants step0 .. step9
 // have the values 11 .. 20.
 TEST_F(EnumSequenceTest, GeneratedConstsHaveValues11To20) {
-  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: step[10] generates step0 .. step9 with the values 11 .. 20; HLC keeps it as one constant named 'step' with no value";
+  GTEST_SKIP() << "IEEE 1800-2023 6.19.2: step0 .. step9 have the values 11 .. 20; HLC stores no value for a "
+                  "name written without one";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e", top->getVariables());

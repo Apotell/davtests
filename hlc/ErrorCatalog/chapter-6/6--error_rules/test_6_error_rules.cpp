@@ -610,6 +610,24 @@ TEST_F(Chapter6ErrorRulesTest, ParameterDefaultFunctionArgumentNamingANetIsRejec
       << "a constant function's argument cannot be a net (IEEE 1800-2023 11.2.1, 13.4.3)";
 }
 
+// IEEE 1800-2023 Sec 6.20.2: "Hierarchical names are not allowed" in a parameter's value.
+TEST_F(Chapter6ErrorRulesTest, VectorBoundWithXOrZIsRejected) {
+  // Lines 452-453: "logic [1'bx:0] xzb_a;" and "logic [3:1'bz] xzb_b;"
+  EXPECT_NE(findEvent(EventType::IllegalXZValue, "1'bx", 452, 10), nullptr)
+      << "a vector bound cannot contain x bits (IEEE 1800-2023 6.9.1)";
+  EXPECT_NE(findEvent(EventType::IllegalXZValue, "1'bz", 453, 12), nullptr)
+      << "a vector bound cannot contain z bits (IEEE 1800-2023 6.9.1)";
+}
+
+TEST_F(Chapter6ErrorRulesTest, ParameterValueWithHierarchicalNameIsRejected) {
+  // Line 446: "parameter int phier_p1 = phier_u.phier_v;" with "phier_sub phier_u();"
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "phier_u.phier_v", 446, 28), nullptr)
+      << "a parameter's value cannot be a hierarchical name (IEEE 1800-2023 6.20.2)";
+  // Line 447: "parameter int phier_p2 = phier_u.phier_v + 1;"
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, "phier_u.phier_v", 447, 28), nullptr)
+      << "an operand of a parameter's value cannot be a hierarchical name (IEEE 1800-2023 6.20.2)";
+}
+
 // IEEE 1800-2023 Sec 6.20.3 (p.128): "A parameter constant can also specify a data type, allowing modules,
 // interfaces, or programs to have ports and data objects whose type is set for each instance." The value of a
 // type parameter is a data type; a net, a variable or a value parameter is not one.

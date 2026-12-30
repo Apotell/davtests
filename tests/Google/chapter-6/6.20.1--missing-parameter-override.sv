@@ -60,3 +60,17 @@ endmodule
 module sub_abstract();
   if (0) sub not_used();
 endmodule
+
+// Illegal: a local parameter cannot be overridden by a parameter value assignment or a defparam
+// (6.20.4), and a type parameter cannot be the target of a defparam (6.20.3).
+typedef logic [3:0] ovr_t;
+module ovr_sub #(type T = int, int P = 1);
+  localparam int L = 2;
+endmodule
+module ovr_top();
+  ovr_sub u1();
+  ovr_sub #(.L(5)) u2();
+  ovr_sub u3();
+  defparam u1.T = ovr_t;
+  defparam u3.L = 7;
+endmodule

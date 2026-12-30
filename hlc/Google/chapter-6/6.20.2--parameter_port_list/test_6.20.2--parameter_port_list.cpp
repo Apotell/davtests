@@ -136,6 +136,25 @@ TEST_F(ParameterPortListTest, P_RhsDecompile) {
   EXPECT_EQ(std::string(c->getDecompile()), "12") << "'p = 12': decompile must be \"12\"";
 }
 
+// 6.20.1: when a module has a parameter port list, a parameter declared in its body is local;
+// without one, a body parameter can be overridden.
+TEST_F(ParameterPortListTest, BodyParameterIsLocalOnlyWithAPortList) {
+  const hldb::Module *const withList = hldb::findByDefName<hldb::Module>("body_local", m_design->getAllModules());
+  ASSERT_NE(withList, nullptr);
+  const hldb::Parameter *const a = hldb::findByName<hldb::Parameter>("A", withList->getParameters());
+  ASSERT_NE(a, nullptr);
+  EXPECT_FALSE(a->getLocalParam()) << "A is declared in the parameter port list";
+  const hldb::Parameter *const b = hldb::findByName<hldb::Parameter>("B", withList->getParameters());
+  ASSERT_NE(b, nullptr);
+  EXPECT_TRUE(b->getLocalParam()) << "B is declared in the body of a module with a parameter port list";
+
+  const hldb::Module *const noList = hldb::findByDefName<hldb::Module>("no_port_list", m_design->getAllModules());
+  ASSERT_NE(noList, nullptr);
+  const hldb::Parameter *const d = hldb::findByName<hldb::Parameter>("D", noList->getParameters());
+  ASSERT_NE(d, nullptr);
+  EXPECT_FALSE(d->getLocalParam()) << "D is declared in a module without a parameter port list";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

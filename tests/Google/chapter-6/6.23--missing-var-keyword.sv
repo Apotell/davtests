@@ -26,3 +26,22 @@ module top;
     var type(a) f;
   end
 endmodule
+
+// The operand of a type operator shall not contain a hierarchical reference or a reference to an
+// element of a dynamic object (6.23). Its expression is not evaluated.
+module tref_sub;
+  int v;
+endmodule
+module tref_top;
+  class K;
+    int f;
+  endclass
+  tref_sub u();
+  int i;
+  int dyn[];
+  K obj;
+  var type(u.v) h;
+  var type(dyn[0]) e;
+  var type(obj.f) m;
+  var type(i++) f;
+endmodule

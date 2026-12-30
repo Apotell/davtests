@@ -48,14 +48,21 @@
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/ExprEval.h>
 #include <hldb/Utils.h>
+#include <hldb/array_typespec.h>
 #include <hldb/design.h>
+#include <hldb/enum.h>
 #include <hldb/enum_const.h>
 #include <hldb/enum_typespec.h>
 #include <hldb/int_typespec.h>
 #include <hldb/module.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/variable.h>
+
+#include <cstdint>
+#include <optional>
+#include <string_view>
 
 namespace hlc {
 
@@ -180,6 +187,68 @@ TEST_F(EnumAnonTest, CompilerReportsZeroErrors) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+// The base typespec of the enum type of variable `name` in module enum_bases, typedefs followed.
+static const hldb::Enum *enumOf(const hldb::Design *d, std::string_view name) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("enum_bases", d->getAllModules());
+  if (m == nullptr) return nullptr;
+  const hldb::Variable *const v = hldb::findByName<hldb::Variable>(name, m->getVariables());
+  if (v == nullptr) return nullptr;
+  const hldb::EnumTypespec *const et = hldb::getTypespec<hldb::EnumTypespec>(v);
+  return (et != nullptr) ? et->getEnum() : nullptr;
+}
+
+static const hldb::Typespec *baseOf(const hldb::Design *d, std::string_view name) {
+  const hldb::Enum *const e = enumOf(d, name);
+  return (e != nullptr) ? hldb::getTypedefTarget(e->getBaseTypespec()) : nullptr;
+}
+
+// 6.19: an integer vector type with a packed dimension, or a signed integer atom type, as the base.
+TEST_F(EnumAnonTest, IntegerTypesAsBaseType) {
+  const hldb::Typespec *const logicBase = baseOf(m_design, "e_logic");
+  ASSERT_NE(logicBase, nullptr);
+  EXPECT_EQ(logicBase->getAnyType(), hldb::AnyType::LogicTypespec);
+  EXPECT_EQ(hldb::getBitWidth(logicBase), std::optional<uint64_t>(2));
+
+  const hldb::Typespec *const byteBase = baseOf(m_design, "e_byte");
+  ASSERT_NE(byteBase, nullptr);
+  EXPECT_EQ(byteBase->getAnyType(), hldb::AnyType::ByteTypespec);
+  EXPECT_TRUE(hldb::getSigned(byteBase));
+}
+
+// 6.19, footnote 19: a type name denoting an integer vector or an integer atom type as the base.
+TEST_F(EnumAnonTest, TypeNamesAsBaseType) {
+  const hldb::Typespec *const t3Base = baseOf(m_design, "e_t3");
+  ASSERT_NE(t3Base, nullptr);
+  EXPECT_EQ(t3Base->getAnyType(), hldb::AnyType::BitTypespec);
+  EXPECT_EQ(hldb::getBitWidth(t3Base), std::optional<uint64_t>(3));
+
+  const hldb::Typespec *const tiBase = baseOf(m_design, "e_ti");
+  ASSERT_NE(tiBase, nullptr);
+  EXPECT_EQ(tiBase->getAnyType(), hldb::AnyType::IntTypespec);
+
+  // An integer vector type name may take a packed dimension: two 3-bit elements.
+  const hldb::Enum *const dimEnum = enumOf(m_design, "e_t3_dim");
+  ASSERT_NE(dimEnum, nullptr);
+  ASSERT_NE(dimEnum->getBaseTypespec(), nullptr);
+  EXPECT_EQ(hldb::getBitWidth(dimEnum->getBaseTypespec()->getActual()), std::optional<uint64_t>(6));
+}
+
+// 6.19, Syntax 6-5: a packed dimension after the braces makes a packed array of the enum type.
+TEST_F(EnumAnonTest, PackedDimensionAfterTheBraces) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("enum_bases", m_design->getAllModules());
+  ASSERT_NE(m, nullptr);
+  const hldb::Variable *const v = hldb::findByName<hldb::Variable>("e_packed", m->getVariables());
+  ASSERT_NE(v, nullptr);
+  const hldb::ArrayTypespec *const array = hldb::getTypespec<hldb::ArrayTypespec>(v);
+  ASSERT_NE(array, nullptr) << "e_packed is a packed array of the enum type";
+  EXPECT_TRUE(array->getPacked());
+  ASSERT_NE(array->getElemTypespec(), nullptr);
+  const hldb::EnumTypespec *const et = array->getElemTypespec()->getActual<hldb::EnumTypespec>();
+  ASSERT_NE(et, nullptr);
+  ASSERT_NE(et->getEnum(), nullptr);
+  EXPECT_NE(hldb::findByName<hldb::EnumConst>("P1", et->getEnum()->getEnumConsts()), nullptr);
 }
 
 }  // namespace hlc

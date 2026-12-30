@@ -113,6 +113,21 @@ static const hldb::Variable *getVar(const hldb::Design *d, std::string_view name
 // Module
 // ===========================================================================
 
+// IEEE 1800-2023 6.20.3 and A.2.1.1: "type_parameter_declaration ::= type [ forward_type ]
+// list_of_type_assignments" -- a type parameter can be restricted to an enum type, and its default
+// ab_t is one.
+TEST_F(ParameterTypeTest, RestrictedTypeParameterDefaultIsBound) {
+  const hldb::Module *const m = hldb::findByDefName<hldb::Module>("restricted", m_design->getAllModules());
+  ASSERT_NE(m, nullptr) << "module 'restricted' not found";
+  const hldb::TypeParameter *const e = hldb::findByName<hldb::TypeParameter>("E", m->getParameters());
+  ASSERT_NE(e, nullptr) << "type parameter 'E' not found";
+  EXPECT_FALSE(e->getLocalParam());
+  const hldb::RefTypespec *const def = e->getExpr();
+  ASSERT_NE(def, nullptr) << "'E' has the default ab_t";
+  EXPECT_EQ(def->getName(), std::string_view("ab_t"));
+  EXPECT_NE(def->getActual(), nullptr) << "the default is bound to the typedef ab_t";
+}
+
 TEST_F(ParameterTypeTest, ModuleExists) { ASSERT_NE(getTop(m_design), nullptr) << "module 'top' not found"; }
 
 // ===========================================================================

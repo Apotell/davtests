@@ -9,8 +9,10 @@ verdict: >-
   In run 1118 no case fails: the case the report counted as a test defect (TEST-21) passes, because HLC now gives an enum without a written base type the int base. One skip hid a real HLC bug (BUG-3); the other is a test
   defect (TEST-3). The pass rate overstates conformance: minimal repros confirm the HLC bugs of
   section 4, only BUG-3 was caught by a test, and several programs passed only because their cases
-  asserted the buggy behaviour. BUG-1, BUG-3, BUG-4, BUG-5, BUG-12, BUG-13, BUG-14, BUG-15, BUG-18
-  and BUG-19 are fixed since, and the tests now assert the standard for them.
+  asserted the buggy behaviour. BUG-1, BUG-3, BUG-4, BUG-5, BUG-7, BUG-8, BUG-10, BUG-12, BUG-13,
+  BUG-14, BUG-15, BUG-17, BUG-18 and BUG-19 are fixed since, and the tests now assert the standard
+  for them. BUG-11 is fixed in part. Writing tests for the untested rows found BUG-20 to BUG-24, also
+  fixed.
 clause_numbers: >-
   Eight programs carry no clause number in their name. Each is counted under the clause its fixture
   file is named after: `uwire_on_pass_switch` under 6.6.2, `illegal_net_declarations` and
@@ -23,8 +25,7 @@ result_legend: >-
   Several programs gate their elaboration-only checks on `getElaborated()`; HLC 1.84 produces
   a definition model only, so those checks do not run.
 build_and_run_note: >-
-  PASS means a test's assertions held. Passing tests lock in BUG-8 (TEST-24); section 2 names
-  them per program, with HLC's messages.
+  PASS means a test's assertions held; section 2 names them per program, with HLC's messages.
 failure_note: >-
   Every bug below was seen in HLC's default flow, run with the options the suite uses
   (`-timescale=1ns/1ns -d db`). Whether the still-unnamed elaborating option reports any of them is
@@ -57,14 +58,14 @@ subclauses:
   - {clause: "6.7.2", title: Net declarations with user-defined nettypes, status: Supported, note: "Asserted incidentally by `6.6.8--ic_user_nettype` and `6.6.8--ic_lrm_mixed_nettypes` (counted under 6.6.8): 0 errors"}
   - {clause: "6.7.3", title: Initialization of nets with user-defined nettypes, status: Not tested, note: Simulation (out of scope)}
   - {clause: "6.8", title: Variable declarations, status: Supported, note: "`illegal_declaration_location` (counted under 6.21) gets `[ERR:CP3104]` at each automatic declaration"}
-  - {clause: "6.9", title: Vector declarations, status: Not tested}
+  - {clause: "6.9", title: Vector declarations, status: Supported}
   - {clause: "6.9.1", title: Specifying vectors, status: Supported}
   - {clause: "6.9.2", title: Vector net accessibility, status: Supported}
   - {clause: "6.10", title: Implicit declarations, status: Partially supported, bugs: [BUG-2]}
-  - {clause: "6.11", title: Integer data types, status: Not tested}
-  - {clause: "6.11.1", title: Integral types, status: Not tested}
-  - {clause: "6.11.2", title: 2-state (two-value) and 4-state (four-value) data types, status: Not tested}
-  - {clause: "6.11.3", title: Signed and unsigned integer types, status: Not tested}
+  - {clause: "6.11", title: Integer data types, status: Supported}
+  - {clause: "6.11.1", title: Integral types, status: Not applicable, note: Definitions of terms used by other rules}
+  - {clause: "6.11.2", title: 2-state (two-value) and 4-state (four-value) data types, status: Supported, note: "Conversions are run-time (out of scope)"}
+  - {clause: "6.11.3", title: Signed and unsigned integer types, status: Supported}
   - {clause: "6.12", title: "Real, shortreal, and realtime data types", status: Supported}
   - {clause: "6.12.1", title: Conversion, status: Not tested, note: No constant reduction in the model (OBS-20)}
   - {clause: "6.13", title: Void data type, status: Supported}
@@ -88,9 +89,9 @@ subclauses:
   - {clause: "6.16.15", title: Realtoa(), status: Supported}
   - {clause: "6.17", title: Event data type, status: Supported}
   - {clause: "6.18", title: User-defined types, status: Supported}
-  - {clause: "6.19", title: Enumerations, status: Partially supported, bugs: [BUG-7]}
+  - {clause: "6.19", title: Enumerations, status: Supported}
   - {clause: "6.19.1", title: Defining new data types as enumerated types, status: Supported}
-  - {clause: "6.19.2", title: Enumerated type ranges, status: Not supported, bugs: [BUG-8]}
+  - {clause: "6.19.2", title: Enumerated type ranges, status: Supported}
   - {clause: "6.19.3", title: Type checking, status: Supported}
   - {clause: "6.19.4", title: Enumerated types in numerical expressions, status: Supported}
   - {clause: "6.19.5", title: Enumerated type methods, status: Not applicable, note: Introduction; see 6.19.5.1 to 6.19.5.7}
@@ -100,14 +101,14 @@ subclauses:
   - {clause: "6.19.5.4", title: Prev(), status: Supported}
   - {clause: "6.19.5.5", title: Num(), status: Supported}
   - {clause: "6.19.5.6", title: Name(), status: Supported}
-  - {clause: "6.19.5.7", title: Using enumerated type methods, status: Not tested}
+  - {clause: "6.19.5.7", title: Using enumerated type methods, status: Supported}
   - {clause: "6.20", title: Constants, status: UNVERIFIED, note: Per-instance parameter overrides need elaboration}
   - {clause: "6.20.1", title: Parameter declaration syntax, status: Supported, note: "`localparam_no_value` is counted under 6.20.4"}
-  - {clause: "6.20.2", title: Value parameters, status: Partially supported, bugs: [BUG-10]}
-  - {clause: "6.20.3", title: Type parameters, status: Partially supported, bugs: [BUG-11]}
+  - {clause: "6.20.2", title: Value parameters, status: Supported}
+  - {clause: "6.20.3", title: Type parameters, status: Partially supported, bugs: [BUG-11], note: "`type enum T` is accepted; the restriction to an enum type is not checked"}
   - {clause: "6.20.4", title: Local parameters (localparam), status: Supported}
   - {clause: "6.20.5", title: Specify parameters, status: Supported}
-  - {clause: "6.20.6", title: Const constants, status: Not tested, note: No case checks const (TEST-30)}
+  - {clause: "6.20.6", title: Const constants, status: Supported}
   - {clause: "6.20.7", title: "$ as a constant", status: Supported, note: "Held as an unbounded constant; rejected as a select index or bound"}
   - {clause: "6.21", title: Scope and lifetime, status: Supported}
   - {clause: "6.22", title: Type compatibility, status: Not tested}
@@ -117,7 +118,7 @@ subclauses:
   - {clause: "6.22.4", title: Cast compatible, status: Not tested}
   - {clause: "6.22.5", title: Type incompatible, status: Not tested}
   - {clause: "6.22.6", title: Matching nettypes, status: Not tested}
-  - {clause: "6.23", title: Type operator, status: Partially supported, bugs: [BUG-17]}
+  - {clause: "6.23", title: Type operator, status: Supported}
   - {clause: "6.24", title: Casting, status: Not applicable, note: Introduction; see 6.24.1 to 6.24.3}
   - {clause: "6.24.1", title: Cast operator, status: Supported}
   - {clause: "6.24.2", title: "$cast dynamic casting", status: Supported}
@@ -290,9 +291,10 @@ requirements:
     status: Not tested
   - clause: "6.9"
     requirement: An object without a range is 1 bit
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [6.9.1--logic_vector]
+    asserted_note: 6.9.1--logic_vector (ObjectWithoutRangeIsOneBit)
+    hlc_reports: logic, bit and reg without a range are 1 bit wide
+    status: Supported
   - clause: "6.9.1"
     requirement: "Vector range `[msb:lsb]`"
     asserted_by: [6.9.1--logic_vector]
@@ -300,9 +302,11 @@ requirements:
     status: Supported
   - clause: "6.9.1"
     requirement: Negative or ascending bounds; x/z in bounds illegal; signed; 65536-bit vectors
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [6.9.1--logic_vector]
+    asserted_note: "6.9.1--logic_vector (NegativeAscendingBoundsGiveSixBits, SignedVectorIsSigned, VectorOf65536Bits); x/z bounds are checked outside this chapter's programs, by the ErrorCatalog chapter-6 rules test"
+    hlc_reports: "`[-1:4]` is 6 bits, a signed vector is signed, `[65535:0]` is 65536 bits; `[ERR:CP3291]` for an x or z bit in a literal bound"
+    status: Supported
+    findings: [BUG-24]
   - clause: "6.9.2"
     requirement: vectored / scalared recorded on vector nets
     asserted_by: [6.9.2--vector_vectored, 6.9.2--vector_scalared]
@@ -332,9 +336,10 @@ requirements:
     status: Not tested
   - clause: "6.11"
     requirement: "Integer types: widths, 2-state vs 4-state, signedness, conversions (6.11 to 6.11.3)"
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [6.9.1--logic_vector]
+    asserted_note: 6.9.1--logic_vector (IntegerTypesHaveTheirWidthAndKind, IntegerTypesHaveTheirSignedness); the conversions are run-time (out of scope)
+    hlc_reports: Each type of Table 6-8 has its width and its own 2-state or 4-state typespec; the default signedness and `signed`/`unsigned` are kept
+    status: Supported
   - clause: "6.12"
     requirement: real, shortreal, realtime declarations; realtime same as real
     asserted_by: [6.12--real, 6.12--shortreal, 6.12--realtime]
@@ -458,16 +463,26 @@ requirements:
       r02)'
     status: Supported
   - clause: "6.19"
+    requirement: Hierarchical names and const variables are not allowed in an enum value
+    asserted_by: [6.19--enum_value_inv]
+    asserted_note: 6.19--enum_value_inv (HierarchicalNameInValueIsReported); the const variable is checked outside this chapter's programs, by the ErrorCatalog chapter-6 rules test
+    hlc_reports: "`[ERR:CP3061]` for a hierarchical name; `[ERR:CP3321]` for a const variable"
+    status: Supported
+    findings: [BUG-23]
+  - clause: "6.19"
     requirement: Duplicate values, out-of-range values, increment past the maximum are errors
-    asserted_by: []
-    hlc_reports: Accepted (BUG-7)
-    status: Not supported
+    asserted_by: [6.19--enum_value_inv]
+    asserted_note: 6.19--enum_value_inv (RepeatedValueIsReported, ValueOutsideBaseTypeIsReported)
+    hlc_reports: "`[ERR:CP3294]` for a value given to two names, explicit or implicit; `[ERR:CP3292]` for a value outside the base type, explicit or reached by incrementing"
+    status: Supported
     findings: [BUG-7]
   - clause: "6.19"
     requirement: Allowed base types; packed dimension after the braces; implicit values 0, +1
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [6.19--enum_anon, 6.19--enum_value_inv]
+    asserted_note: 6.19--enum_anon (IntegerTypesAsBaseType, TypeNamesAsBaseType, PackedDimensionAfterTheBraces), 6.19--enum_value_inv (PackedDimensionOnAtomTypeNameIsReported)
+    hlc_reports: "Integer atom, integer vector and type-name bases are held; a packed dimension after the braces gives a packed array of the enum; `[ERR:CP3295]` for a packed dimension on a type name denoting an integer atom type. Implicit values are not stored (constant reduction, section 6)"
+    status: Supported
+    findings: [BUG-21, BUG-22]
   - clause: "6.19.1"
     requirement: typedef enum
     asserted_by: [6.19.1--enum_typedef]
@@ -476,13 +491,8 @@ requirements:
   - clause: "6.19.2"
     requirement: "`name[N]` and `name[N:M]` generate named constants"
     asserted_by: [6.19.2--enum_sequence, 6.19.2--enum_sequence_range]
-    against:
-      - program: 6.19.2--enum_sequence
-        note: asserts the collapsed model (TEST-24)
-      - program: 6.19.2--enum_sequence_range
-        note: asserts the collapsed model (TEST-24)
-    hlc_reports: One constant named name; generated names fail to bind (BUG-8)
-    status: Not supported
+    hlc_reports: "One constant per generated name (`step0`..`step9`, `stop11`..`stop13`); the generated names bind. Their implicit values are not stored (constant reduction, section 6)"
+    status: Supported
     findings: [BUG-8, TEST-24]
   - clause: "6.19.3"
     requirement: Assigning an integer to an enum needs a cast
@@ -514,9 +524,10 @@ requirements:
     findings: [TEST-26]
   - clause: "6.19.5.7"
     requirement: Example of iterating with the methods
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [6.19.5.5--enum_num]
+    asserted_note: 6.19.5.5--enum_num (IterationExampleBindsTheEnumMethods)
+    hlc_reports: 0 errors; `c.first`, `c.name`, `c.last` and `c.next` bind to the built-in enum methods
+    status: Supported
   - clause: "6.20"
     requirement: Per-instance parameter overrides (ordered, named, defparam)
     asserted_by: []
@@ -536,9 +547,10 @@ requirements:
     status: Supported
   - clause: "6.20.1"
     requirement: A body parameter is local when a parameter port list exists
-    asserted_by: []
-    hlc_reports: "Repro r18: flagged local"
-    status: Not tested
+    asserted_by: [6.20.2--parameter_port_list]
+    asserted_note: 6.20.2--parameter_port_list (BodyParameterIsLocalOnlyWithAPortList)
+    hlc_reports: The body parameter is flagged local; a port-list parameter, and a body parameter of a module without a port list, are not
+    status: Supported
   - clause: "6.20.2"
     requirement: Value parameters with literal, dependent, typed and aggregate defaults
     asserted_by: [6.20.2--parameter, 6.20.2--parameter_dep, 6.20.2--parameter_aggregate, 6.20.2--parameter_port_list, 6.20.4--localparam_int]
@@ -554,8 +566,9 @@ requirements:
   - clause: "6.20.2"
     requirement: Hierarchical names are not allowed in a parameter value
     asserted_by: []
-    hlc_reports: No error for the hierarchical name; a design model error only (BUG-10)
-    status: Not supported
+    asserted_note: Checked outside this chapter's programs, by the ErrorCatalog chapter-6 rules test
+    hlc_reports: "`[ERR:CP3061] Hierarchical reference \"u.v\" is not allowed here.`"
+    status: Supported
     findings: [BUG-10]
   - clause: "6.20.3"
     requirement: Type parameter with a default
@@ -564,15 +577,17 @@ requirements:
     status: Supported
   - clause: "6.20.3"
     requirement: "Restricted type parameter `type enum T`"
-    asserted_by: []
-    hlc_reports: Syntax errors (BUG-11)
-    status: Not supported
+    asserted_by: [6.20.3--parameter_type]
+    asserted_note: 6.20.3--parameter_type (RestrictedTypeParameterDefaultIsBound)
+    hlc_reports: 0 errors; the default binds to the enum typedef. A default or override that is not an enum type is not reported (BUG-11)
+    status: Partially supported
     findings: [BUG-11]
   - clause: "6.20.3"
     requirement: defparam on a type parameter is illegal
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [missing_parameter_override]
+    asserted_note: missing_parameter_override (TypeParameterDefparamIsReported)
+    hlc_reports: "`[ERR:CP3155]` at the defparam"
+    status: Supported
   - clause: "6.20.4"
     requirement: localparam declarations
     asserted_by: [6.20.4--localparam, 6.20.4--localparam_int, 6.20.4--localparam_logic, 6.20.4--localparam_string, 6.20.4--localparam_unsigned_int]
@@ -580,9 +595,10 @@ requirements:
     status: Supported
   - clause: "6.20.4"
     requirement: A localparam cannot be overridden
-    asserted_by: []
-    hlc_reports: Needs elaboration
-    status: Not tested
+    asserted_by: [missing_parameter_override]
+    asserted_note: missing_parameter_override (LocalParameterOverrideIsReported)
+    hlc_reports: "`[ERR:CP3154]` for a named parameter value assignment and for a defparam"
+    status: Supported
   - clause: "6.20.5"
     requirement: specparam declaration
     asserted_by: [6.20.5--specparam]
@@ -607,10 +623,10 @@ requirements:
     status: Supported
   - clause: "6.20.6"
     requirement: const variables
-    asserted_by: []
-    asserted_note: "`6.20.6--const` never asserts const (TEST-30)"
-    hlc_reports: 0 errors
-    status: Not tested
+    asserted_by: [6.20.6--const]
+    asserted_note: 6.20.6--const (TestObj_IsConst, TestCls_Variable_A_IsNotConst)
+    hlc_reports: 0 errors; the variable is flagged const
+    status: Supported
     findings: [TEST-30]
   - clause: "6.20.7"
     requirement: "`$` as a parameter value"
@@ -625,9 +641,10 @@ requirements:
     status: Supported
   - clause: "6.20.7"
     requirement: "`$` in queues, value ranges, cycle-delay ranges; `$isunbounded`"
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [6.20.2.1--parameter_unbounded]
+    asserted_note: 6.20.2.1--parameter_unbounded (QueueWithUnboundedSizeIsAQueue, CycleDelayUpperBoundIsUnbounded, OpenRangesAndQueueIndexUseUnbounded, IsUnboundedTakesTheParameter)
+    hlc_reports: "Held as unbounded constants; `$isunbounded` takes the parameter. `[ERR:CP3280]` for a `$` parameter in a queue dimension, where it is not permitted"
+    status: Supported
   - clause: "6.21"
     requirement: An initialized variable in a static block needs explicit static/automatic
     asserted_by: [missing_lifetime_keyword, 6.19.5.1--enum_first]
@@ -669,21 +686,24 @@ requirements:
     status: Supported
   - clause: "6.23"
     requirement: "Type comparisons `==`, `!=`, `===`, `!==`, case"
-    asserted_by: []
-    asserted_note: "`6.23--type_op_compare` compiles them but never asserts them"
-    hlc_reports: 0 errors
-    status: Not tested
+    asserted_by: [6.23--type_op_compare]
+    asserted_note: 6.23--type_op_compare (CaseSelectorIsTypeReferenceOfT, ComparisonsCompareTypeReferences)
+    hlc_reports: 0 errors; the operands are type operators
+    status: Supported
   - clause: "6.23"
     requirement: "`type(expr)` as a cast type"
-    asserted_by: []
-    hlc_reports: Syntax errors (BUG-17)
-    status: Not supported
+    asserted_by: [6.23--type_op]
+    asserted_note: 6.23--type_op (TypeOperatorAsCastType)
+    hlc_reports: 0 errors; a cast whose casting type is the type operator
+    status: Supported
     findings: [BUG-17]
   - clause: "6.23"
     requirement: The operand is not evaluated; no hierarchical references
-    asserted_by: []
-    hlc_reports: "-"
-    status: Not tested
+    asserted_by: [missing_var_keyword]
+    asserted_note: missing_var_keyword (HierarchicalReferenceInTypeOperatorIsReported, DynamicElementInTypeOperatorIsReported, TypeOperatorOperandIsNotEvaluated)
+    hlc_reports: "`type(i++)` is kept unevaluated; `[ERR:CP3061]` for a hierarchical reference and `[ERR:CP3069]` for an element of a dynamic object"
+    status: Supported
+    findings: [BUG-20]
   - clause: "6.24"
     requirement: Overview
     hlc_reports: "-"
@@ -804,7 +824,7 @@ programs:
   illegal_reg_after_net_type:
     asserts: "`wire reg r` and `tri reg [3:0] t` are rejected"
   6.9.1--logic_vector:
-    asserts: "`logic [15:0] a` is a variable with range `[15:0]`. Not tested: negative/ascending bounds, x/z in bounds, signed vectors"
+    asserts: "`logic [15:0] a` is a variable with range `[15:0]`; scalars are 1 bit, `[-1:4]` is 6 bits, signed vectors, a 65536-bit vector; the width, kind and signedness of each integer type (6.11). x/z bounds are tested by the ErrorCatalog chapter-6 rules test"
   6.9.2--vector_scalared:
     asserts: "`tri1 scalared [15:0] a = 0`: net type, range, declaration assignment, explicit-scalared flag"
     against: Names call the net declaration assignment an "initial value"
@@ -931,11 +951,11 @@ programs:
     against: "The legal `typedef p.T` is not checked to stay silent"
     findings: [TEST-20]
   6.19--enum_anon:
-    asserts: Enum constants, variable binding
+    asserts: Enum constants, variable binding; integer atom, integer vector and type-name base types; a packed dimension after the braces
     against: "`EnumBaseTypespecDefaultsToInt` requires an int base type in the definition model (failed at the report; passes in run 1118)"
     findings: [TEST-21, OBS-16, OBS-18]
   6.19--enum_value_inv:
-    asserts: "A sized literal of the wrong width on an explicit base is rejected for both constants. Not tested: the default int base (BUG-6)"
+    asserts: "A sized literal of the wrong width on an explicit base is rejected for both constants; a repeated value and a value outside the base type, explicit or implicit, are rejected; a packed dimension on a type name denoting an integer atom type and a hierarchical name in a value are rejected. Not tested: the default int base (BUG-6)"
     findings: [TEST-22]
   6.19--enum_xx:
     asserts: An x value on a 4-state integer base is accepted and stored
@@ -952,12 +972,10 @@ programs:
     against: "Case `ValVariableTypespecActualIsLogic` asserts the typedef type (name and comments wrong)"
     findings: [TEST-23, OBS-15]
   6.19.2--enum_sequence:
-    asserts: Variable binding; `start = 10`
-    against: "Asserts 2 constants, the second named `step`; the standard requires `step0`..`step9`"
+    asserts: "Variable binding; `start = 10`; the constants `step0`..`step9`"
     findings: [BUG-8, TEST-24]
   6.19.2--enum_sequence_range:
-    asserts: Variable binding; `start = 10`
-    against: "Asserts a constant named `stop`; the standard requires `stop11`..`stop13`"
+    asserts: "Variable binding; `start = 10`; the constants `stop11`..`stop13`"
     findings: [BUG-8, TEST-24]
   6.19.3--enum_type_checking:
     asserts: "`val = a` is legal and binds to the enum constant"
@@ -993,7 +1011,7 @@ programs:
     against: "Treats the fixture as legal; `e val = a;` in an initial block violates 6.21"
     findings: [TEST-26]
   6.19.5.5--enum_num:
-    asserts: "`int n = val.num()`: call shape, binding"
+    asserts: "`int n = val.num()`: call shape, binding; the 6.19.5.7 iteration example binds `first`, `name`, `last`, `next`"
     against: "Treats the fixture as legal; `e val = a;` in an initial block violates 6.21"
     findings: [TEST-26]
   6.19.5.6--enum_name:
@@ -1012,7 +1030,7 @@ programs:
     asserts: "`p2 = p1 * 3` kept as an expression; typed parameters"
     findings: [TEST-28, OBS-20]
   6.20.2--parameter_port_list:
-    asserts: Port-list parameter with default 12
+    asserts: Port-list parameter with default 12; a body parameter is local only when a parameter port list exists
   6.20.2--parameter_range:
     asserts: The default is a 16-bit constant
     against: "The implied range `[15:0]` the fixture is named for is never checked"
@@ -1022,7 +1040,7 @@ programs:
     against: The parameter's real type is never checked
     findings: [TEST-27, OBS-19]
   6.20.3--parameter_type:
-    asserts: "`type T = real`; a variable typed by `T`. Not tested: a restricted `type enum T` (BUG-11), defparam on a type parameter"
+    asserts: "`type T = real`; a variable typed by `T`; `type enum E = ab_t` binds its default. Not tested: a default that is not an enum type (BUG-11). defparam on a type parameter is tested by `missing_parameter_override`"
   6.20.4--localparam:
     asserts: Localparam flag, default 123
     findings: [OBS-19]
@@ -1046,11 +1064,10 @@ programs:
   6.20.5--specparam_inv:
     asserts: A specparam in a parameter value and in a declaration range is rejected; the reference in the parameter value binds to the specparam
   6.20.6--const:
-    asserts: "Class members and methods; `test_obj` class type and `new`"
-    against: The const qualifier is never checked
+    asserts: "Class members and methods; `test_obj` class type and `new`; `test_obj` is const, the member `a` is not"
     findings: [TEST-30]
   6.20.2.1--parameter_unbounded:
-    asserts: "`parameter p = $` is stored as an unbounded constant (6.20.7); `a[0:p] = 23` on a wire is rejected for the `$` bound and for the procedural write to a net"
+    asserts: "`parameter p = $` is stored as an unbounded constant (6.20.7); `a[0:p] = 23` on a wire is rejected for the `$` bound and for the procedural write to a net; `$` in a queue, an open value range, a cycle-delay range and `$isunbounded`; a `$` parameter in a queue dimension is rejected"
     messages_note: (two errors are required)
   illegal_declaration_location:
     asserts: Automatic variables in package, interface and module scope are rejected
@@ -1059,15 +1076,13 @@ programs:
     against: The header has a stray 23.2.2.3 line and claims checks that do not exist
     findings: [TEST-32, TEST-20]
   6.23--type_op:
-    asserts: "`var type(a+b) c` with `real a, b`: variables and types"
-    against: Asserts that the type of `c` stays unresolved; a stale KnownGap case
+    asserts: "`var type(a+b) c` with `real a, b`: variables and types; `type(i+3)'(v[15:0])` is a cast to a type operator"
     findings: [TEST-33, TEST-34, OBS-22]
   6.23--type_op_compare:
-    asserts: "Type parameter default `type(logic[11:0])`"
-    against: Asserts it stays unresolved; the type comparisons are never checked
+    asserts: "Type parameter default `type(logic[11:0])`; the case selector and the `==`, `!=`, `===`, `!==` operands are type operators"
     findings: [TEST-33, TEST-34]
   missing_var_keyword:
-    asserts: "`type(a) b` without var is rejected (module and block)"
+    asserts: "`type(a) b` without var is rejected (module and block); a hierarchical reference or an element of a dynamic object in `type()` is rejected; `type(i++)` is not evaluated"
   6.24.1--cast_op:
     asserts: "`int'(2.1 * 3.7)` kept as a cast over a multiply. Not tested: a zero-size cast"
     against: Asserts 2 operands under a name that says 1
@@ -1182,7 +1197,8 @@ findings:
       representable value of the enum."
     actual: 'r03: 0 errors. r04: line 5 only, `[ERR:CP3293] 5:19 ... "bronze".`, `[ERR:CP3293] 5:41 ... "gold".`'
     component: Semantic checks
-    covered_by: No. All values are literals, so no parameter needs resolving
+    covered_by: "`RepeatedValueIsReported` and `ValueOutsideBaseTypeIsReported` (6.19--enum_value_inv)"
+    fixed: "Local build of HLC 0.1, 2026-12-30: r03: `[ERR:CP3294] 2:22 Enumeration name or value \"d\" is used more than once` and 3:14 for \"q\"; r04: `[ERR:CP3292] 2:25 Enumeration value \"c\" does not fit in the base type.`, 3:19 for \"p\", 4:25 for \"s1\", and the medal4 control keeps its two size errors; `RepeatedValueIsReported` and `ValueOutsideBaseTypeIsReported` (6.19--enum_value_inv) pass"
   - id: BUG-8
     title: Enum ranges name[N] and name[N:M] collapse into one constant named name
     clause: "6.19.2"
@@ -1197,10 +1213,8 @@ findings:
       `[WRN:DV4830] 5:9 Cannot resolve "step0".` (also `step2` 6:9, `stop5` 7:9, `stop4` 8:9). The
       undeclared `step` and `stop` bind silently. 0 errors
     component: Definition model
-    covered_by: >-
-      No: `6.19.2--enum_sequence` and `6.19.2--enum_sequence_range` pass because they assert the
-      collapsed model (TEST-24)
-    locked_in_by: [6.19.2--enum_sequence, 6.19.2--enum_sequence_range]
+    covered_by: "`6.19.2--enum_sequence` and `6.19.2--enum_sequence_range`"
+    fixed: "Local build of HLC 0.1, 2026-12-30: the model has `start`, `step0`..`step2`, `stop5`, `stop4`; the legal names bind, and the undeclared `step` and `stop` give `[ERR:CP3030] 9:9 \"step\" is not declared.` and 10:9 for \"stop\"; the 6.19.2 tests assert the generated names and pass"
   - id: BUG-9
     title: A parameter without a value outside a parameter port list is accepted
     clause: "6.20.1"
@@ -1223,7 +1237,8 @@ findings:
     actual: 'r17: `[ERR:DV4813] 6:18: Design model property "Parameter/vpiExpr" has a value of invalid type "RefObj".`,
       a model error, not the error the rule asks for'
     component: Semantic checks
-    covered_by: "No"
+    covered_by: The ErrorCatalog chapter-6 rules test
+    fixed: "Local build of HLC 0.1, 2026-12-30: r17: `[ERR:CP3061] 6:18 Hierarchical reference \"u.v\" is not allowed here.` (the model error stays); `ParameterValueWithHierarchicalNameIsRejected` in the ErrorCatalog chapter-6 rules test passes"
   - id: BUG-11
     title: Restricted type parameter type enum T gives syntax errors
     clause: "6.20.3"
@@ -1237,7 +1252,8 @@ findings:
       `[SNT:PA1510] 2:31 Syntax error: no viable alternative at input 'module m_enum #(parameter type
       enum'`, 4 more syntax errors and `[ERR:CP3102] 2:27`
     component: Parser
-    covered_by: "No"
+    covered_by: "`RestrictedTypeParameterDefaultIsBound` (6.20.3--parameter_type)"
+    fixed: "Local build of HLC 0.1, 2026-12-30: partly. r15 gives 0 errors and the default binds to `ab_t` (`RestrictedTypeParameterDefaultIsBound`, 6.20.3--parameter_type). Still open: a default or override that is not an enum type is not reported, since the design model keeps no record of the restriction"
   - id: BUG-12
     title: Specparam references are never bound; legal uses warn "Failed to bind"
     clause: "6.20.5"
@@ -1311,7 +1327,8 @@ findings:
     expected: "`casting_type ::= ... | constant_primary | ...` and `constant_primary ::= ... | type_reference`"
     actual: "`[SNT:PA1510] 5:23 Syntax error: mismatched input ''' expecting ';'` and `[SNT:PA1510] 5:32 ...`"
     component: Parser
-    covered_by: "No"
+    covered_by: "`TypeOperatorAsCastType` (6.23--type_op)"
+    fixed: "Local build of HLC 0.1, 2026-12-30: r20 gives 0 errors; the cast's type is the type operator over `i + 3` (`TypeOperatorAsCastType`, 6.23--type_op)"
   - id: BUG-18
     title: A zero-size cast 0'(x) is accepted
     clause: "6.24.1"
@@ -1334,6 +1351,61 @@ findings:
     component: Semantic checks
     covered_by: "The ErrorCatalog chapter-6 rules test; `6.24.3--bitstream_cast` uses a packed cast (TEST-28)"
     fixed: "Local build of HLC 0.1, 2026-12-29: `[ERR:CP3283] 8:15 The sizes in a bit-stream cast or streaming do not match: \"u_t'(s)\".` as well as 3:11"
+  - id: BUG-20
+    title: A hierarchical reference or an element of a dynamic object in a type operator is accepted
+    clause: "6.23"
+    repro_id: r23_type_op_operand
+    repro: "`var type(u.v) h;`, `var type(dyn[0]) e;`, `var type(q[1:2]) g;`, `var type(obj.f) m;` with an instance `u`, `int dyn[]`, `int q[$]` and a class handle `obj`. Controls: `type(i++)`, `type(fixed[1])` with `int fixed[4]`, `type(dyn)`"
+    expected: >-
+      "The expression shall not contain any hierarchical references or references to elements of
+      dynamic objects."
+    actual: 0 errors
+    component: Semantic checks
+    covered_by: "`HierarchicalReferenceInTypeOperatorIsReported` and `DynamicElementInTypeOperatorIsReported` (missing_var_keyword)"
+    fixed: "Local build of HLC 0.1, 2026-12-30: `[ERR:CP3061] 10:12 Hierarchical reference \"u.v\" is not allowed here.`, `[ERR:CP3069] 11:12 \"dyn[0]\" refers to an element of a dynamic object, which is not allowed here.` (also `q[1:2]` 12:12, `obj.f` 13:12), nothing for the controls; the tests pass"
+  - id: BUG-21
+    title: A packed dimension after the braces of an enum gives syntax errors
+    clause: "6.19"
+    repro_id: r24_enum_packed_after_braces
+    repro: "`enum {P0, P1} [1:0] e_packed;`"
+    expected: "`data_type ::= ... | enum [ enum_base_type ] { enum_name_declaration { , enum_name_declaration } } { packed_dimension }`"
+    actual: "`[SNT:PA1510] 2:16 Syntax error: missing {...} at '['` and `[SNT:PA1510] 2:22 Syntax error: extraneous input 'e_packed' expecting ';'`"
+    component: Parser
+    covered_by: "`PackedDimensionAfterTheBraces` (6.19--enum_anon)"
+    fixed: "Local build of HLC 0.1, 2026-12-30: 0 errors; `e_packed` is a packed array whose element is the enum type, and the test passes"
+  - id: BUG-22
+    title: A packed dimension on a type name denoting an integer atom type is accepted as an enum base type
+    clause: "6.19"
+    repro_id: r25_enum_atom_base_dim
+    repro: "`typedef int ti_t; enum ti_t [3:0] {X0, X1} e_bad;`. Control: `typedef bit [2:0] t3_t; enum t3_t [1:0] {V0, V1} e_ok;` (legal)"
+    expected: >-
+      Footnote 19 of Syntax 6-5: "A type_identifier shall be legal as an enum_base_type if it denotes an
+      integer_atom_type, with which an additional packed dimension is not permitted, or an
+      integer_vector_type."
+    actual: 0 errors
+    component: Semantic checks
+    covered_by: "`PackedDimensionOnAtomTypeNameIsReported` (6.19--enum_value_inv)"
+    fixed: "Local build of HLC 0.1, 2026-12-30: `[ERR:CP3295] 4:8 \"ti_t\" is an integer atom type, so the enumeration base type cannot add a packed dimension.`; nothing for the control; the test passes"
+  - id: BUG-23
+    title: A hierarchical name in an enum value is accepted
+    clause: "6.19"
+    repro_id: r26_enum_hier_value
+    repro: "`parameter int K = 4; enum {H0 = top.K} e_hier;` inside module `top`. Control: `const int ci = 2; enum {W0 = ci} e_const;`"
+    expected: '"Hierarchical names and const variables are not allowed."'
+    actual: "`[ERR:CP3321] 5:3 A constant expression is required (see \"e_const\").` for the control only"
+    component: Semantic checks
+    covered_by: "`HierarchicalNameInValueIsReported` (6.19--enum_value_inv)"
+    fixed: "Local build of HLC 0.1, 2026-12-30: `[ERR:CP3061] 4:14 Hierarchical reference \"top.K\" is not allowed here.` as well as the control; the test passes"
+  - id: BUG-24
+    title: x or z bits in a vector bound are accepted
+    clause: "6.9.1"
+    repro_id: r27_vector_bound_xz
+    repro: "`logic [1'bx:0] a;`, `logic [3:1'bz] b;`. Control: `logic [3:0] c;`"
+    expected: '"It shall be illegal for them to contain any unknown (x) or high-impedance (z) bits."'
+    actual: 0 errors
+    component: Semantic checks
+    covered_by: "`VectorBoundWithXOrZIsRejected` in the ErrorCatalog chapter-6 rules test. Not checked: a bound that is a parameter holding x or z (needs elaboration)"
+    fixed: "Local build of HLC 0.1, 2026-12-30: `[ERR:CP3291] 2:10 Value \"1'bx\" cannot contain x or z.` and `3:12 \"1'bz\"`; the test passes"
 
   - id: TEST-1
     program: [6.5--variable_mixed_assignments, 6.5--variable_multiple_assignments]
@@ -1468,6 +1540,7 @@ findings:
     case: EnumHasTwoConsts, SecondConstIs..., ...HasNoExplicitValue
     defect: Assert the collapsed model of BUG-8
     fix: "Assert the generated names (`step0`..`step9`; `stop11`..`stop13`)"
+    fixed: "Local build of HLC 0.1, 2026-12-30: the cases assert the generated names; the cases on their implicit values are skipped, since the definition model keeps no computed value (section 6)"
   - id: TEST-25
     program: 6.19.4--enum_numerical_expr_no_cast
     case: NoCastWrapperPresent, SecondAssignmentRhsIsAddOpNoCast
@@ -1501,6 +1574,7 @@ findings:
     program: 6.20.6--const
     defect: Never checks const; claims the model has no accessor (it has one); says const is elaboration-time
     fix: Assert the const flag
+    fixed: "Test update 73b13610d9: `TestObj_IsConst` and `TestCls_Variable_A_IsNotConst` assert the flag"
   - id: TEST-31
     program: 6.20.2.1--parameter_unbounded
     defect: >-
@@ -1518,11 +1592,13 @@ findings:
     case: KnownGap_TypeOperatorPathElemReportedAsInvalid
     defect: Say HLC reports a spurious error; it reports none. Comments describe HLC's internal implementation
     fix: Remove the cases
+    fixed: "Test update 73b13610d9: the cases are gone"
   - id: TEST-34
     program: [6.23--type_op, 6.23--type_op_compare]
     case: C_Typespec_ResolvesToReal (6.23--type_op)
     defect: Assert that `type()` stays unresolved, although nothing here depends on elaboration; the fixture's type comparisons are never checked
     fix: Assert the comparisons
+    fixed: "Test update 73b13610d9: `CaseSelectorIsTypeReferenceOfT` and `ComparisonsCompareTypeReferences` assert them; `C_Typespec_ResolvesToReal` asserts the resolved type and is skipped as a known gap (OBS-22)"
 
   - id: OBS-1
     program: 6.5--variable_redeclare
@@ -1616,7 +1692,7 @@ not_checked:
   - behavior: Elaboration (UNVERIFIED)
     where: >-
       Final parameter values and types after overrides (6.20, 6.20.2, OBS-19); an interconnect net's
-      type taken from its connections (6.6.8); localparams not overridable (6.20.4); creating
+      type taken from its connections (6.6.8); creating
       implicit nets (OBS-8, by project decision). The `getElaborated()`-gated checks in 18 programs
       did not run
     why: Not checked until the elaborating option is known (section 7)

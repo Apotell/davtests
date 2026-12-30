@@ -78,20 +78,31 @@
 
 #include <hldb/Utils.h>
 #include <hldb/always.h>
+#include <hldb/array_typespec.h>
+#include <hldb/assert_stmt.h>
+#include <hldb/begin.h>
+#include <hldb/bit_select.h>
 #include <hldb/assignment.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/event_control.h>
+#include <hldb/if_stmt.h>
+#include <hldb/initial.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
+#include <hldb/named_argument.h>
 #include <hldb/net.h>
 #include <hldb/operation.h>
 #include <hldb/param_assign.h>
+#include <hldb/process_stmt.h>
+#include <hldb/property_spec.h>
 #include <hldb/parameter.h>
 #include <hldb/part_select.h>
 #include <hldb/range.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
+#include <hldb/sv_vpi_user.h>
+#include <hldb/sys_func_call.h>
 #include <hldb/variable.h>
 
 #include <string>
@@ -478,6 +489,101 @@ TEST_F(ParameterUnboundedTest, DollarParameterAsSelectBoundIsRejected) {
 // a net.
 TEST_F(ParameterUnboundedTest, ProceduralAssignmentToNetPartSelectIsRejected) {
   EXPECT_NE(findEvent(EventType::IllegalWireLhs, "a", 11, 24), nullptr);
+}
+
+// 6.20.2.1: $ as a queue bound, an open range bound, a cycle delay bound and an argument of
+// $isunbounded.
+static const hldb::Module *getUses(const hldb::Design *d) {
+  return hldb::findByDefName<hldb::Module>("unbounded_uses", d->getAllModules());
+}
+
+static const hldb::Any *stmtAt(const hldb::Module *m, size_t index) {
+  if ((m == nullptr) || (m->getProcesses() == nullptr)) return nullptr;
+  for (const hldb::Process *const p : *m->getProcesses()) {
+    if (p->getAnyType() != hldb::AnyType::Initial) continue;
+    const hldb::Begin *const b = any_cast<hldb::Begin>(any_cast<hldb::Initial>(p)->getStmt());
+    if ((b == nullptr) || (b->getStmts() == nullptr) || (b->getStmts()->size() <= index)) return nullptr;
+    return b->getStmts()->at(index);
+  }
+  return nullptr;
+}
+
+static bool isUnbounded(const hldb::Any *object) {
+  const hldb::Constant *const c = any_cast<hldb::Constant>(object);
+  return (c != nullptr) && (c->getConstType() == vpiUnboundedConst);
+}
+
+TEST_F(ParameterUnboundedTest, QueueWithUnboundedSizeIsAQueue) {
+  const hldb::Module *const m = getUses(m_design);
+  ASSERT_NE(m, nullptr);
+  const hldb::Variable *const q1 = hldb::findByName<hldb::Variable>("q1", m->getVariables());
+  ASSERT_NE(q1, nullptr);
+  const hldb::ArrayTypespec *const ts = hldb::getTypespec<hldb::ArrayTypespec>(q1);
+  ASSERT_NE(ts, nullptr);
+  EXPECT_EQ(ts->getArrayType(), vpiQueueArray);
+}
+
+TEST_F(ParameterUnboundedTest, CycleDelayUpperBoundIsUnbounded) {
+  const hldb::Module *const m = getUses(m_design);
+  ASSERT_NE(m, nullptr);
+  ASSERT_NE(m->getConcurrentAssertions(), nullptr);
+  ASSERT_EQ(m->getConcurrentAssertions()->size(), 1u);
+  const hldb::Assert *const a = any_cast<hldb::Assert>(m->getConcurrentAssertions()->at(0));
+  ASSERT_NE(a, nullptr);
+  const hldb::PropertySpec *const ps = a->getProperty<hldb::PropertySpec>();
+  ASSERT_NE(ps, nullptr);
+  const hldb::Operation *const delay = ps->getPropertyExpr<hldb::Operation>();
+  ASSERT_NE(delay, nullptr);
+  ASSERT_NE(delay->getOperands(), nullptr);
+  ASSERT_EQ(delay->getOperands()->size(), 4u) << "b1, b2, and the two bounds of ##[1:$]";
+  EXPECT_TRUE(isUnbounded(delay->getOperands()->at(3)));
+}
+
+TEST_F(ParameterUnboundedTest, OpenRangesAndQueueIndexUseUnbounded) {
+  const hldb::IfStmt *const s = any_cast<hldb::IfStmt>(stmtAt(getUses(m_design), 0));
+  ASSERT_NE(s, nullptr);
+  const hldb::Operation *const in = s->getCondition<hldb::Operation>();
+  ASSERT_NE(in, nullptr);
+  EXPECT_EQ(in->getOpType(), vpiInsideOp);
+  ASSERT_NE(in->getOperands(), nullptr);
+  ASSERT_EQ(in->getOperands()->size(), 2u);
+  const hldb::Operation *const list = any_cast<hldb::Operation>(in->getOperands()->at(1));
+  ASSERT_NE(list, nullptr);
+  ASSERT_NE(list->getOperands(), nullptr);
+  ASSERT_EQ(list->getOperands()->size(), 2u);
+  const hldb::Range *const low = any_cast<hldb::Range>(list->getOperands()->at(0));
+  ASSERT_NE(low, nullptr);
+  EXPECT_TRUE(isUnbounded(low->getLeftExpr())) << "[$:5]";
+  const hldb::Range *const high = any_cast<hldb::Range>(list->getOperands()->at(1));
+  ASSERT_NE(high, nullptr);
+  EXPECT_TRUE(isUnbounded(high->getRightExpr())) << "[10:$]";
+
+  const hldb::Assignment *const asg = s->getStmt<hldb::Assignment>();
+  ASSERT_NE(asg, nullptr);
+  const hldb::BitSelect *const last = asg->getRhs<hldb::BitSelect>();
+  ASSERT_NE(last, nullptr);
+  EXPECT_EQ(last->getName(), std::string_view("q1"));
+  EXPECT_TRUE(isUnbounded(last->getIndex())) << "q1[$]";
+}
+
+TEST_F(ParameterUnboundedTest, IsUnboundedTakesTheParameter) {
+  const hldb::IfStmt *const s = any_cast<hldb::IfStmt>(stmtAt(getUses(m_design), 1));
+  ASSERT_NE(s, nullptr);
+  const hldb::SysFuncCall *const call = s->getCondition<hldb::SysFuncCall>();
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->getName(), std::string_view("$isunbounded"));
+  ASSERT_NE(call->getArguments(), nullptr);
+  ASSERT_EQ(call->getArguments()->size(), 1u);
+  const hldb::Any *const actual = hldb::getActual(call->getArguments()->at(0)->getHighConn());
+  ASSERT_NE(actual, nullptr);
+  EXPECT_EQ(actual->getAnyType(), hldb::AnyType::Parameter);
+  EXPECT_EQ(actual->getName(), std::string_view("r2"));
+}
+
+// 6.20.7: a $ parameter "may be used only where $ may be specified as a literal constant, with the
+// exception of queue contexts, where $ parameters are not permitted".
+TEST_F(ParameterUnboundedTest, DollarParameterInQueueDimensionIsReported) {
+  EXPECT_NE(findEvent(EventType::IllegalUnboundedLiteral, "bad_q", 26, 14), nullptr);
 }
 
 }  // namespace hlc

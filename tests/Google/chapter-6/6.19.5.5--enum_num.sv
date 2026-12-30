@@ -20,3 +20,14 @@ module top();
 		int n = val.num();
 	end
 endmodule
+
+// 6.19.5.7: the standard's example of iterating over an enumeration with its methods.
+module iterate();
+	typedef enum { red, green, blue, yellow } Colors;
+	Colors c = c.first;
+	initial forever begin
+		$display( "%s : %d\n", c.name, c );
+		if( c == c.last ) break;
+		c = c.next;
+	end
+endmodule
