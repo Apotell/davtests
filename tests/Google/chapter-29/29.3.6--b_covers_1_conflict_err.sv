@@ -1,0 +1,35 @@
+/*
+ Copyright 2020 Apotell
+
+ Licensed under the Apache License, Version 2.0 (the "License");
+ you may not use this file except in compliance with the License.
+ You may obtain a copy of the License at
+
+ http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing, software
+ distributed under the License is distributed on an "AS IS" BASIS,
+ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ See the License for the specific language governing permissions and
+ limitations under the License.
+*/
+
+/*
+:name: b_covers_1_conflict_err
+:description: b covers 1, so the rows b 0 : 1 and 1 0 : 0 specify different outputs for the same inputs
+:should_fail_because: the same combination of inputs shall not specify different output values
+:tags: 29.3.4 29.3.6 29.4
+*/
+
+// Checks in this file:
+//   CHK: the header and the first row
+//   ERR: the row 1 0 : 0 ;
+//   OTHER: the row it conflicts with (the other place the error may be reported)
+
+// CHK
+primitive p (output y, input a, c);
+  table
+    b 0 : 1 ; // OTHER
+    1 0 : 0 ; // ERR
+  endtable
+endprimitive
