@@ -25,3 +25,23 @@ module top;
   assign d = {4{2'b01}};
   assign e = {P{4'h3}};
 endmodule
+
+// Other rules for concatenations and replications (IEEE 1800-2023 Sec 11.4.12, 11.4.12.1, 11.4.12.2).
+module concatenations;
+  int n;
+  logic [3:0] a;
+  logic [7:0] b;
+  logic c;
+  string s;
+  initial begin
+    c = {a, b}[3];
+    a = {a + b}[3:0];
+    s = {n{"boo "}};
+    b = {n{a}};
+    b = {1, a};
+    b = {a, 'd1};
+    b = {0{a}};
+    b = {{{0{a}}}, b};
+    b = {{0{a}}, b};
+  end
+endmodule

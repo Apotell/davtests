@@ -26,3 +26,32 @@ initial begin
 end
 
 endmodule
+
+// The scopes that can declare a let, and typed formals (IEEE 1800-2023 Sec 11.12).
+let in_unit(x) = x + 1;
+
+package let_package;
+  let in_package(x) = x + 1;
+endpackage
+
+interface let_interface;
+  let in_interface(x) = x + 1;
+endinterface
+
+checker let_checker;
+  let in_checker(x) = x + 1;
+endchecker
+
+module let_scopes;
+  let typed(logic [3:0] x, event ev, untyped z = 1'b1) = x + z;
+  if (1) begin : g
+    let in_generate(x) = x + 1;
+  end
+  function automatic int f(int y);
+    let in_function(x) = x + 1;
+    return in_function(y);
+  endfunction
+  initial begin : blk
+    let in_block(x) = x + 1;
+  end
+endmodule
