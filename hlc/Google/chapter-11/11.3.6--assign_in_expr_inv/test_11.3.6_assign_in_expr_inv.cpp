@@ -65,6 +65,16 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
+#include <hldb/assignment.h>
+#include <hldb/clocking_block.h>
+#include <hldb/design.h>
+#include <hldb/let_decl.h>
+#include <hldb/module.h>
+#include <hldb/operation.h>
+#include <hldb/process_stmt.h>
+#include <hldb/sv_vpi_user.h>
+
 namespace hlc {
 
 class AssignInExprInvTest : public Test {
@@ -82,6 +92,98 @@ TEST_F(AssignInExprInvTest, CompilerCorrectlyRejectsUnparenthesizedChainedAssign
          ":should_fail_because: tag";
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_warnings, 0);
+}
+
+TEST_F(AssignInExprInvTest, ReportsAssignmentUnderAnEdge) {
+  GTEST_SKIP()
+      << "HLC reports 'always @((a = 2))' but accepts 'always @(posedge (a = 3))'; both should be an error per "
+         "IEEE 1800-2023 Sec 11.3.6. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 31), nullptr);
+}
+
+// IEEE 1800-2023 Sec 11.3.1, Table 11-1: these operators take integral operands only.
+TEST_F(AssignInExprInvTest, ReportsRealOperandOfIntegralOperator) {
+  GTEST_SKIP()
+      << "HLC accepts a real operand of %, ~, &, |, ^, the shifts, ===, !==, ==? and !=?, e.g. 'real r; ... i = "
+         "r % 2;'; each should be an error per IEEE 1800-2023 Sec 11.3.1. Fix pending.";
+  for (uint32_t line = 46; line <= 62; ++line) {
+    EXPECT_NE(findEvent(EventType::IllegalOperandType, line), nullptr) << "line " << line;
+  }
+}
+
+// IEEE 1800-2023 Sec 11.2.2: compared aggregates "shall be of equivalent type".
+TEST_F(AssignInExprInvTest, ReportsComparisonOfDifferentAggregates) {
+  GTEST_SKIP()
+      << "HLC accepts 'int a1[4]; shortint a2[4]; ... a1 == a2'; the types are not equivalent, so it should be an "
+         "error per IEEE 1800-2023 Sec 11.2.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, 63), nullptr) << "int[4] and shortint[4]";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, 64), nullptr) << "two different structures";
+}
+
+// IEEE 1800-2023 Sec 11.4.11: "the type of the first expression and second expression shall be equivalent".
+TEST_F(AssignInExprInvTest, ReportsConditionalWithDifferentAggregates) {
+  GTEST_SKIP() << "HLC accepts 'int a1[4]; shortint a2[4]; ... a1 = i ? a1 : a2;'; the types are not equivalent, so it "
+                  "should be an error per IEEE 1800-2023 Sec 11.4.11. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, 65), nullptr) << "int[4] and shortint[4]";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, 66), nullptr) << "two different structures";
+}
+
+// IEEE 1800-2023 Sec 11.9: "the member expression shall have the corresponding member type".
+TEST_F(AssignInExprInvTest, ReportsTaggedMemberOfWrongType) {
+  GTEST_SKIP()
+      << "HLC accepts 'union tagged { void Invalid; int Valid; } u; int a1[4]; ... u = tagged Valid a1;'; an array "
+         "is not an int, so it should be an error per IEEE 1800-2023 Sec 11.9. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, 67), nullptr) << "array for an int member";
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, 68), nullptr) << "structure for an int member";
+}
+
+TEST_F(AssignInExprInvTest, ReportsLetActualThatCannotBeCast) {
+  GTEST_SKIP() << "HLC accepts 'let typed(logic [3:0] x) = x; struct { int x; } s; ... i = typed(s);'; s is not cast "
+                  "compatible with logic [3:0], so it should be an error per IEEE 1800-2023 Sec 11.12. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IncompatibleTypes, 82), nullptr);
+}
+
+// IEEE 1800-2023 Sec 11.12: "a let body shall be defined before it is used".
+TEST_F(AssignInExprInvTest, ReportsLetUsedBeforeItsDeclaration) {
+  GTEST_SKIP()
+      << "HLC accepts 'initial i = late(1); let late(x) = x + 1;'; it should be an error per IEEE 1800-2023 Sec "
+         "11.12. Fix pending.";
+  EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, 80), nullptr);
+}
+
+// IEEE 1800-2023 Sec 11.12: "No hierarchical references to let declarations are allowed."
+TEST_F(AssignInExprInvTest, ReportsHierarchicalReferenceToLet) {
+  GTEST_SKIP() << "HLC does not report 'let_scope u(); ... i = u.inner(1);', where inner is a let of let_scope, as an "
+                  "illegal reference; it should per IEEE 1800-2023 Sec 11.12. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, 81), nullptr);
+}
+
+// IEEE 1800-2023 Sec 11.12: a let can be declared in a clocking block.
+TEST_F(AssignInExprInvTest, ClockingBlockDeclaresLet) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for 'clocking cb @(posedge clk); let in_clocking(x) = x + 1; endclocking'; "
+         "it is legal per IEEE 1800-2023 Sec 11.12. Fix pending.";
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("let_clocking", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  const hldb::ClockingBlock *const cb = hldb::findByName<hldb::ClockingBlock>("cb", module->getClockingBlocks());
+  ASSERT_NE(cb, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::LetDecl>("in_clocking", cb->getLetDecls()), nullptr);
+}
+
+// IEEE 1800-2023 Sec 11.4.13: [A +/- B] is an absolute and [A +%- B] a relative tolerance range.
+TEST_F(AssignInExprInvTest, InsideTakesToleranceRange) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for '7 inside {[7 +/- 1]}'; it is legal per IEEE 1800-2023 Sec 11.4.13. Fix "
+         "pending.";
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("tolerance", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  ASSERT_NE(module->getProcesses(), nullptr);
+  const hldb::Assignment *const assignment = module->getProcesses()->front()->getStmt<hldb::Assignment>();
+  ASSERT_NE(assignment, nullptr);
+  const hldb::Operation *const inside = assignment->getRhs<hldb::Operation>();
+  ASSERT_NE(inside, nullptr);
+  EXPECT_EQ(inside->getOpType(), vpiInsideOp);
+  EXPECT_EQ(inside->getDecompile(), "7 inside {[7 +/- 1]}");
 }
 
 }  // namespace hlc

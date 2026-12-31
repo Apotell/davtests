@@ -179,7 +179,7 @@ TEST_F(UnpackStreamInvTest, CompilerShouldRejectOversizedStreamUnpackButDoesNot)
                   "exceeds a fixed-size destination's width (32 bits, 'int d'), matching this "
                   "file's own :should_fail_because: tag. Not implemented yet.";
   ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::BitstreamSizeMismatch), nullptr)
+  EXPECT_NE(findEvent(EventType::BitstreamSizeMismatch, 24), nullptr)
       << "IEEE 1800-2023 11.4.14.3: the stream is 96 bits wide and the target 'd' is a 32-bit "
          "int, and unpacking shall be an error when the source is wider than the target.";
 }
@@ -189,6 +189,31 @@ TEST_F(UnpackStreamInvTest, CompilerShouldRejectOversizedStreamUnpackButDoesNot)
 // initialization runs once or on every entry.
 TEST_F(UnpackStreamInvTest, StaticInitializerNeedsExplicitLifetime) {
   EXPECT_NE(findEvent(EventType::MissingLifetimeKeyword, "d", 24, 6), nullptr);
+}
+
+// IEEE 1800-2023 Sec 11.4.14.2: a slice size of zero or less is an error.
+TEST_F(UnpackStreamInvTest, ReportsSliceSizeOfZeroOrLess) {
+  GTEST_SKIP() << "HLC accepts 'a = {<<0{b}};' and 'a = {<<-1{b}};'; both should be an error per IEEE 1800-2023 Sec "
+                  "11.4.14.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::ValueOutOfRange, 30), nullptr) << "slice size 0";
+  EXPECT_NE(findEvent(EventType::ValueOutOfRange, 31), nullptr) << "slice size -1";
+}
+
+// IEEE 1800-2023 Sec 11.4.14.3: "if more bits are needed than are provided by the source expression, an
+// error shall be generated".
+TEST_F(UnpackStreamInvTest, ReportsSourceNarrowerThanTargets) {
+  GTEST_SKIP()
+      << "HLC accepts 'int a, b, c; ... {>>{a, b, c}} = 1;'; 96 bits are needed and 1 has 32, so it should be an "
+         "error per IEEE 1800-2023 Sec 11.4.14.3. Fix pending.";
+  EXPECT_NE(findEvent(EventType::BitstreamSizeMismatch, 32), nullptr);
+}
+
+// IEEE 1800-2023 Sec 11.4.14.4: unpacking a fixed-size array "outside the extent of the array" is an error.
+TEST_F(UnpackStreamInvTest, ReportsWithRangeOutsideTheArray) {
+  GTEST_SKIP()
+      << "HLC accepts 'int arr[4]; ... {>>{arr with [0:9]}} = a;'; the range is outside arr, so it should be an "
+         "error per IEEE 1800-2023 Sec 11.4.14.4. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IndexOutOfRange, 33), nullptr);
 }
 
 }  // namespace hlc

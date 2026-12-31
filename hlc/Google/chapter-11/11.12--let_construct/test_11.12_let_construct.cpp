@@ -104,17 +104,27 @@
 #include <hldb/Utils.h>
 #include <hldb/assignment.h>
 #include <hldb/begin.h>
+#include <hldb/checker_decl.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/event_typespec.h>
+#include <hldb/function.h>
+#include <hldb/gen_block.h>
+#include <hldb/gen_if.h>
 #include <hldb/initial.h>
+#include <hldb/interface.h>
 #include <hldb/let_decl.h>
 #include <hldb/let_expr.h>
 #include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
+#include <hldb/package.h>
+#include <hldb/process_stmt.h>
+#include <hldb/range.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/seq_formal_decl.h>
+#include <hldb/unit.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -315,6 +325,75 @@ TEST_F(LetConstructTest, DEndsUpEqualToLetBodyResult) {
   const hldb::Constant *const finalValue = d->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "d's post-assignment runtime value is not captured anywhere";
   EXPECT_EQ(finalValue->getDecompile(), "1");
+}
+
+// --- the scopes that can declare a let ----------------------------------------
+
+// IEEE 1800-2023 Sec 11.12 lists where a let may be declared.
+TEST_F(LetConstructTest, LetIsDeclaredInEachScope) {
+  ASSERT_NE(m_unit, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::LetDecl>("in_unit", m_unit->getLetDecls()), nullptr);
+
+  const hldb::Package *const package = hldb::findByName<hldb::Package>("let_package", m_design->getAllPackages());
+  ASSERT_NE(package, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::LetDecl>("in_package", package->getLetDecls()), nullptr);
+
+  const hldb::Interface *const interface =
+      hldb::findByDefName<hldb::Interface>("let_interface", m_design->getAllInterfaces());
+  ASSERT_NE(interface, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::LetDecl>("in_interface", interface->getLetDecls()), nullptr);
+
+  const hldb::CheckerDecl *const checker =
+      hldb::findByName<hldb::CheckerDecl>("let_checker", m_unit->getCheckerDecls());
+  ASSERT_NE(checker, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::LetDecl>("in_checker", checker->getLetDecls()), nullptr);
+
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("let_scopes", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  const hldb::Function *const function = hldb::findByName<hldb::Function>("f", module->getTaskFuncs());
+  ASSERT_NE(function, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::LetDecl>("in_function", function->getLetDecls()), nullptr);
+
+  ASSERT_NE(module->getProcesses(), nullptr);
+  const hldb::Begin *const block = module->getProcesses()->front()->getStmt<hldb::Begin>();
+  ASSERT_NE(block, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::LetDecl>("in_block", block->getLetDecls()), nullptr);
+
+  ASSERT_NE(module->getGenStmts(), nullptr);
+  const hldb::GenIf *const generate = any_cast<hldb::GenIf>(module->getGenStmts()->front());
+  ASSERT_NE(generate, nullptr);
+  const hldb::GenBlock *const generateBlock = generate->getStmt<hldb::GenBlock>();
+  ASSERT_NE(generateBlock, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::LetDecl>("in_generate", generateBlock->getLetDecls()), nullptr);
+}
+
+// IEEE 1800-2023 Sec 11.12: "The formal arguments may optionally be typed and also may have optional
+// default values."
+TEST_F(LetConstructTest, LetFormalsKeepTheirTypeAndDefault) {
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("let_scopes", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  const hldb::LetDecl *const typed = hldb::findByName<hldb::LetDecl>("typed", module->getLetDecls());
+  ASSERT_NE(typed, nullptr);
+  ASSERT_NE(typed->getSeqFormalDecls(), nullptr);
+  ASSERT_EQ(typed->getSeqFormalDecls()->size(), 3u);
+
+  const hldb::SeqFormalDecl *const x = typed->getSeqFormalDecls()->at(0);
+  ASSERT_NE(x->getTypespec(), nullptr) << "logic [3:0] x";
+  const hldb::LogicTypespec *const logic = x->getTypespec()->getActual<hldb::LogicTypespec>();
+  ASSERT_NE(logic, nullptr);
+  ASSERT_NE(logic->getRanges(), nullptr);
+  EXPECT_EQ(logic->getRanges()->front()->getLeftExpr()->getDecompile(), "3");
+  EXPECT_EQ(x->getExpr(), nullptr) << "x has no default value";
+
+  const hldb::SeqFormalDecl *const ev = typed->getSeqFormalDecls()->at(1);
+  ASSERT_NE(ev->getTypespec(), nullptr) << "event ev";
+  EXPECT_NE(ev->getTypespec()->getActual<hldb::EventTypespec>(), nullptr);
+
+  const hldb::SeqFormalDecl *const z = typed->getSeqFormalDecls()->at(2);
+  EXPECT_EQ(z->getTypespec(), nullptr) << "z is untyped";
+  const hldb::Constant *const value = z->getExpr<hldb::Constant>();
+  ASSERT_NE(value, nullptr);
+  EXPECT_EQ(value->getDecompile(), "1'b1");
 }
 
 }  // namespace hlc
