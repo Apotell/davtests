@@ -51,14 +51,12 @@
 //     "q" resolving Variable "q")
 //   - design-level typespecs (3): ModuleTypespec, IntTypespec (signed),
 //     StringTypespec
+//   - "item.index" is the iterator index querying method (7.12.4): a
+//     FuncCall "index" with no arguments, vpiIsProperty set (written without
+//     parentheses), bound to a function named "index", whose vpiPrefix is
+//     "item" (37.42 detail 2) resolving to find's iterator
 //   - compiler emits zero errors/warnings of any kind
 //   - no continuous assignments
-// Skipped (GTEST_SKIP; the real assertions stay below the skip):
-//   - WithClauseSecondOperandIsIndexMethodOfItem: "item.index" is the iterator
-//     index querying method (7.12.4), a method call "index" whose vpiPrefix is
-//     "item" (37.42 detail 2); HLC models it as a path reference whose "index"
-//     resolves to nothing
-//
 // Not checked:
 //   - actual runtime contents of q after arr.find(...) -- simulation-only
 //     (see the skipped canary RuntimeFindResultsRequireSimulation below)
@@ -232,9 +230,6 @@ TEST_F(UnpackedIndexTest, WithClauseFirstOperandIsItemRefObj) {
 // call (37.42 detail 2), it is a method func call named "index" whose vpiPrefix is the object it is
 // applied to: a reference to the iterator item, i.e. find's own loop variable.
 TEST_F(UnpackedIndexTest, WithClauseSecondOperandIsIndexMethodOfItem) {
-  GTEST_SKIP() << "HLC models item.index as a path reference (item, index) whose 'index' resolves to "
-                  "nothing, instead of the iterator index querying method of IEEE 1800-2023 7.12.4: a "
-                  "method call 'index' with vpiPrefix 'item'";
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Begin *const begin = any_cast<hldb::Initial>(top->getProcesses()->at(0))->getStmt<hldb::Begin>();
@@ -249,6 +244,10 @@ TEST_F(UnpackedIndexTest, WithClauseSecondOperandIsIndexMethodOfItem) {
   ASSERT_NE(index, nullptr) << "item.index should be a method call";
   EXPECT_EQ(index->getName(), std::string_view("index"));
   EXPECT_TRUE((index->getArguments() == nullptr) || index->getArguments()->empty());
+  EXPECT_TRUE(index->getIsProperty()) << "written without parentheses";
+  ASSERT_NE(index->getTaskFunc(), nullptr);
+  EXPECT_EQ(index->getTaskFunc()->getAnyType(), hldb::AnyType::Function);
+  EXPECT_EQ(index->getTaskFunc()->getName(), std::string_view("index"));
   const hldb::RefObj *const prefix = index->getPrefix<hldb::RefObj>();
   ASSERT_NE(prefix, nullptr) << "the method is applied to item";
   EXPECT_EQ(prefix->getName(), std::string_view("item"));

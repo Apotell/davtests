@@ -44,15 +44,9 @@
 //   - compiler emits zero errors
 //   - no continuous assignments
 //
+//   - the struct is unsigned (Struct::getSigned), IEEE 1800-2023 7.2.1
+//
 // Not checked:
-//   - whether the compiled StructTypespec captures the 'unsigned' keyword at
-//     all: as with chapter-7/structures/packed/signed, StructTypespec
-//     (struct_typespec.h) only exposes getPacked()/getMembers(), with
-//     nothing for signedness; this compiled AST is structurally
-//     indistinguishable from plain "struct packed" (packed/basic) and
-//     "struct packed signed" (packed/signed). No existing field exists to
-//     assert against, so no compiling "expected to fail" test can be
-//     written for this apparent capture gap.
 //   - actual runtime %h/%d-formatted value of p1 -- that requires running a
 //     simulator, which this harness does not do. unsigned.sv's own $display
 //     format strings document the expected values (see the skipped canary
@@ -118,6 +112,14 @@ TEST_F(PackedStructUnsignedTest, ModuleHasOneNet) {
   ASSERT_NE(top, nullptr);
   ASSERT_NE(top->getVariables(), nullptr);
   EXPECT_EQ(top->getVariables()->size(), 1u);
+}
+
+TEST_F(PackedStructUnsignedTest, P1StructIsUnsigned) {
+  // IEEE 1800-2023 7.2.1: a packed structure declared unsigned is an unsigned vector.
+  const hldb::StructTypespec *const st = getP1StructTypespec();
+  ASSERT_NE(st, nullptr);
+  ASSERT_NE(st->getStruct(), nullptr);
+  EXPECT_FALSE(st->getStruct()->getSigned());
 }
 
 TEST_F(PackedStructUnsignedTest, P1IsPackedStructWithTwoMembers) {

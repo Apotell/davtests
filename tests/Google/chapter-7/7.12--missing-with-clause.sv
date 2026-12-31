@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Array manipulation methods that need a with clause (IEEE 1800-2023 Sec 7.12, 7.12.1, 7.12.5).
+// With clause rules of the array manipulation methods (IEEE 1800-2023 Sec 7.12-7.12.5).
 
 module top;
   int IA[int], qi[$], A[];
@@ -30,5 +30,8 @@ module top;
     s = A.sum;
     s = A.sum(w) with (w * 2);
     qi = IA.unique;
+    A.reverse with (item);
+    A.shuffle with (item);
+    IA.sort;
   end
 endmodule

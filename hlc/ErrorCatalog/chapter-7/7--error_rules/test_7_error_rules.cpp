@@ -21,29 +21,11 @@
 // this file asserts ONLY that the diagnostic each catalog row requires is
 // emitted. It makes no assertion about the shape of the compiled model.
 //
-// Fixtures (all four compiled in one run by 7--error_rules.hlc):
-//   7--error_rules.sv       rows 33, 35, 37, 38, 39
-//   7--error_rules_inv2.sv  row 34 -- packed array of real
-//   7--error_rules_inv3.sv  row 36 -- new[] on a non-dynamic array
-//   7--error_rules_inv4.sv  row 40 -- a with clause on reverse()
-//
-// Rows 34 and 36 are kept apart because HLC's grammar rejects the catalog's
-// own constructs outright (a PARSE-level result, with a malformed-typespec
-// follow-on report for row 34); row 40 is kept apart because it triggers an
-// internal "Null Actual" linter report rather than a graceful diagnostic.
-// Row 39's fixture is rewritten with a non-empty foreach body -- the
-// catalog's bare ';' body is rejected by the grammar for a reason unrelated
-// to this row's rule. Files are parsed independently, so none of the three
-// isolated fixtures can affect the shared one.
-//
-// Policy: no GTEST_SKIP() anywhere in this file -- every TEST_F runs
-// unconditionally. Rows 34 and 36 pass because HLC's grammar already rejects
-// those constructs (as a syntax error rather than the named semantic
-// diagnostic). As of 2026-08-29, rows 33, 35, 37, 38, and 39 are additionally
-// implemented in HLC and pass -- see each row's own "FIXED" comment.
-// Row 40 remains EXPECTED TO FAIL: HLC does not model a 'with' clause on
-// reverse() at all (see its own comment for the "Null Actual" linter report
-// this produces instead).
+// Fixture: 7--error_rules.sv holds every row. Rows 34 and 36 are rejected by
+// the grammar (the standard's syntax has no packed dimension on real, and
+// new[] initializes only a dynamic array identifier), so they are checked as
+// syntax errors. Row 39's foreach has a begin/end body: a bare ';' is not a
+// statement the foreach syntax allows, which is unrelated to this row's rule.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
@@ -75,7 +57,7 @@ TEST_F(Chapter7ErrorRulesTest, Row33_HardPackedUnionMemberSizeMismatchIsRejected
 
 TEST_F(Chapter7ErrorRulesTest, Row34_PackedArrayOfRealIsRejected) {
   // catalog row 34 | 7.4.1 | PARSE
-  // See 7--error_rules_inv2.sv: 'real' has no bit-vector form for a trailing
+  // In 7--error_rules.sv: 'real' has no bit-vector form for a trailing
   // dimension, so the grammar rejects "real [3:0] v" outright, and the
   // parser's recovery leaves a malformed typespec behind (a follow-on
   // "invalid name" report on the orphaned RefTypespec node).
@@ -100,7 +82,7 @@ TEST_F(Chapter7ErrorRulesTest, Row35_MultiDimensionalArraySliceIsRejected) {
 
 TEST_F(Chapter7ErrorRulesTest, Row36_NewOnNonDynamicArrayIsRejected) {
   // catalog row 36 | 7.5 | PARSE
-  // See 7--error_rules_inv3.sv: HLC's grammar does not accept 'new [4]' as
+  // In 7--error_rules.sv: HLC's grammar does not accept 'new [4]' as
   // an initializer in this multi-dimensional declaration shape at all, so
   // this reflects a parser limitation rather than a deliberate
   // implementation of the 7.5 rule.
@@ -165,7 +147,7 @@ TEST_F(Chapter7ErrorRulesTest, Row39_ForeachOverWildcardIndexArrayIsRejected) {
 
 TEST_F(Chapter7ErrorRulesTest, Row40_WithClauseOnReverseIsRejected) {
   // catalog row 40 | 7.12.2 | COMP
-  // See 7--error_rules_inv4.sv: reverse() called with a with clause.
+  // In 7--error_rules.sv: reverse() called with a with clause.
   EXPECT_NE(findEvent(EventType::IllegalWithClause, "reverse"), nullptr)
       << "reverse() cannot take a with clause (IEEE 1800-2023 7.12.2)";
 }

@@ -44,20 +44,9 @@
 //   - compiler emits zero errors
 //   - no continuous assignments
 //
+//   - the struct is signed (Struct::getSigned), IEEE 1800-2023 7.2.1
+//
 // Not checked:
-//   - whether the compiled StructTypespec captures the 'signed' keyword at
-//     all: StructTypespec (struct_typespec.h) only exposes getPacked() and
-//     getMembers(); its base HierTypespec (hier_typespec.h) adds nothing
-//     else; and the member BitTypespecs (bit_typespec.h) do have a
-//     getSigned(), but it is false/default here just like in plain
-//     "struct packed" (chapter-7/structures/packed/basic) and
-//     "struct packed unsigned" (chapter-7/structures/packed/unsigned) --
-//     i.e. this compiled AST is structurally indistinguishable from those
-//     two. This looks like a genuine capture gap (the 'signed' qualifier
-//     has nowhere to live in the object model), but there is no existing
-//     field to assert against, so no compiling "expected to fail" test can
-//     be written for it the way FuncCallResolvesToDeclaredTask could for a
-//     genuinely unpopulated-but-existing field.
 //   - actual runtime %h/%d-formatted value of p1 (in particular, the signed
 //     reinterpretation of 8'd200 as -56) -- that requires running a
 //     simulator, which this harness does not do. signed.sv's own $display
@@ -134,6 +123,14 @@ TEST_F(PackedStructSignedTest, P1IsPackedStructWithTwoMembers) {
   EXPECT_TRUE(s->getPacked());
   ASSERT_NE(s->getMembers(), nullptr);
   EXPECT_EQ(s->getMembers()->size(), 2u);
+}
+
+TEST_F(PackedStructSignedTest, P1StructIsSigned) {
+  // IEEE 1800-2023 7.2.1: a packed structure declared signed is a signed vector.
+  const hldb::StructTypespec *const st = getP1StructTypespec();
+  ASSERT_NE(st, nullptr);
+  ASSERT_NE(st->getStruct(), nullptr);
+  EXPECT_TRUE(st->getStruct()->getSigned());
 }
 
 TEST_F(PackedStructSignedTest, MembersLoAndHiAreFourBitBitTypespecs) {

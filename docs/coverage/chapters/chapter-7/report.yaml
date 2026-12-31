@@ -18,9 +18,7 @@ subclauses:
   status: Supported
 - clause: 7.2.2
   title: Assigning to structures
-  status: Partially supported
-  bugs:
-  - BUG-1
+  status: Supported
 - clause: '7.3'
   title: Unions
   status: Supported
@@ -51,8 +49,6 @@ subclauses:
 - clause: 7.4.6
   title: Operations on arrays
   status: Supported
-  bugs:
-  - BUG-6
 - clause: '7.5'
   title: Dynamic arrays
   status: Supported
@@ -67,9 +63,7 @@ subclauses:
   status: Supported
 - clause: '7.6'
   title: Array assignments
-  status: Partially supported
-  bugs:
-  - BUG-2
+  status: Supported
 - clause: '7.7'
   title: Arrays as arguments to subroutines
   status: Supported
@@ -111,32 +105,25 @@ subclauses:
   status: Supported
 - clause: 7.9.4
   title: First()
-  status: Partially supported
-  bugs:
-  - BUG-3
+  status: Supported
 - clause: 7.9.5
   title: Last()
-  status: Partially supported
-  bugs:
-  - BUG-3
+  status: Supported
 - clause: 7.9.6
   title: Next()
-  status: Partially supported
-  bugs:
-  - BUG-3
+  status: Supported
 - clause: 7.9.7
   title: Prev()
-  status: Partially supported
-  bugs:
-  - BUG-3
+  status: Supported
 - clause: 7.9.8
   title: Arguments to traversal methods
   status: Supported
 - clause: 7.9.9
-  title: Associative array assignment Associative array arguments
-  status: Partially supported
-  bugs:
-  - BUG-4
+  title: Associative array assignment
+  status: Supported
+- clause: 7.9.10
+  title: Associative array arguments
+  status: Supported
 - clause: 7.9.11
   title: Associative array literals
   status: Supported
@@ -196,9 +183,7 @@ subclauses:
   status: Supported
 - clause: 7.12.4
   title: Iterator index querying
-  status: Not supported
-  bugs:
-  - BUG-5
+  status: Supported
 - clause: 7.12.5
   title: Array mapping method
   status: Supported
@@ -228,25 +213,38 @@ requirements:
   status: Supported
 - clause: '7.2'
   requirement: '"When a packed dimension is used with the struct keyword, the packed keyword shall also be used."'
-  asserted_by: []
-  hlc_reports: 'Repro r05: [ERR:CP3275] 3:3: The element type of "bad" is not allowed in a packed array.'
-  status: Not tested
+  asserted_by:
+  - illegal_struct_union_member
+  asserted_note: illegal_struct_union_member (ReportsStructPackedDimensionWithoutPacked)
+  hlc_reports: '[ERR:CP3275] 40:3: The element type of "s6" is not allowed in a packed array. (repro r05: 3:3)'
+  status: Supported
+- clause: '7.2'
+  requirement: '"When a packed dimension is used with the union keyword, the soft and/or packed keyword shall also be
+    used."'
+  asserted_by:
+  - illegal_struct_union_member
+  asserted_note: illegal_struct_union_member (ReportsUnionPackedDimensionWithoutPacked)
+  hlc_reports: '[ERR:CP3275] 41:3: The element type of "u8" is not allowed in a packed array.'
+  status: Supported
 - clause: 7.2.1
   requirement: A packed structure is one vector; signed or unsigned, unsigned by default
   asserted_by:
   - 7.2.1_structures_packed_basic
   - 7.2.1_structures_packed_signed
   - 7.2.1_structures_packed_unsigned
-  hlc_reports: 'Packed struct typespec and members; the dump holds vpiSigned: true for struct packed signed, but
-    no test checks it (TEST-3)'
+  hlc_reports: 'Packed struct typespec and members; the struct is signed for struct packed signed and unsigned for
+    struct packed unsigned (P1StructIsSigned, P1StructIsUnsigned)'
   status: Supported
   findings:
   - TEST-3
 - clause: 7.2.1
   requirement: '"The signing of unpacked structures is not allowed."'
-  asserted_by: []
-  hlc_reports: 'Repro r04: [SNT:PA1510] 3:17: Syntax error: no viable alternative at input ''struct signed'''
-  status: Not tested
+  asserted_by:
+  - illegal_struct_union_member
+  asserted_note: illegal_struct_union_member (RejectsSignedUnpackedStruct)
+  hlc_reports: '[SNT:PA1510] 45:17: Syntax error: no viable alternative at input ''struct signed''. The syntax allows
+    signing only after packed (repro r04)'
+  status: Supported
 - clause: 7.2.1
   requirement: '"Only packed data types and the integer data types ... shall be legal in packed structures."'
   asserted_by:
@@ -269,16 +267,23 @@ requirements:
 - clause: 7.2.2
   requirement: '"Members of unpacked structures containing a union ... shall not be assigned individual default
     member values."'
-  asserted_by: []
-  hlc_reports: 'Repro r12: 0 errors, 0 warnings (BUG-1)'
-  status: Not supported
-  findings:
-  - BUG-1
+  asserted_by:
+  - illegal_struct_union_member
+  asserted_note: illegal_struct_union_member (ReportsDefaultInStructContainingUnion)
+  hlc_reports: '[ERR:CP3274] 38:55: A member of a packed structure, or of a structure that contains a union, cannot
+    have a default value.'
+  status: Supported
 - clause: 7.2.2
-  requirement: The default shall be a constant expression; it is ignored when the variable has an initial value
-    or is a net
+  requirement: '"The assigned expression shall be a constant expression."'
+  asserted_by:
+  - illegal_struct_union_member
+  asserted_note: illegal_struct_union_member (ReportsDefaultThatIsNotConstant)
+  hlc_reports: '[ERR:CP3321] 43:28: A constant expression is required (see "nc").'
+  status: Supported
+- clause: 7.2.2
+  requirement: The default is ignored when the variable has an initial value or is a net
   asserted_by: []
-  hlc_reports: '-'
+  hlc_reports: Run time, out of scope
   status: Not tested
 - clause: '7.3'
   requirement: 'Union: one storage, named members'
@@ -306,12 +311,21 @@ requirements:
   status: Supported
 - clause: 7.3.1
   requirement: Members of a hard packed union "shall all be the same size"
-  asserted_by: []
-  asserted_note: none (7.3.1_unions_packed_basic has equal sizes only)
-  hlc_reports: 'Repro r06: [ERR:CP3273] 3:3: The members of packed union "." must have the same size (OBS-1)'
-  status: Not tested
+  asserted_by:
+  - illegal_struct_union_member
+  asserted_note: illegal_struct_union_member (ReportsHardPackedUnionMembersOfDifferentSizes)
+  hlc_reports: '[ERR:CP3273] 39:11: The members of packed union "u7_t" must have the same size. For an anonymous union
+    the name is empty (repro r06, OBS-1)'
+  status: Supported
   findings:
   - OBS-1
+- clause: 7.3.1
+  requirement: A soft packed union may have members of different sizes
+  asserted_by:
+  - illegal_struct_union_member
+  asserted_note: illegal_struct_union_member (SoftPackedUnionMayMixMemberSizes)
+  hlc_reports: Accepted with no message; the union is soft and packed
+  status: Supported
 - clause: 7.3.2
   requirement: Tagged union, tagged expressions, void members
   asserted_by:
@@ -373,6 +387,14 @@ requirements:
   hlc_reports: Part-select, indexed part-select ([4+:c]) and bit-select modeled; 0 errors
   status: Supported
 - clause: 7.4.5
+  requirement: '"The size of the part-select or slice shall be constant"'
+  asserted_by: []
+  hlc_reports: 'Repro r24: [ERR:CP3321] 7:11: A constant expression is required (see "i"). and 7:13 for j. No test
+    asserts it (BUG-17)'
+  status: Not supported
+  findings:
+  - BUG-17
+- clause: 7.4.5
   requirement: Reads with an invalid index return the Table 7-1 value; writes are ignored
   asserted_by: []
   hlc_reports: Run time, out of scope
@@ -405,6 +427,14 @@ requirements:
   hlc_reports: '[ERR:CP3406] for fixed (28:5), q (29:5), assoc (30:5), scalar (31:5)'
   status: Supported
 - clause: 7.5.1
+  requirement: The initializer of new[] "shall be an array that is assignment compatible with the left-hand-side dynamic
+    array"
+  asserted_by:
+  - illegal_new_target
+  asserted_note: illegal_new_target (ReportsIncompatibleNewInitializer)
+  hlc_reports: '[ERR:CP3270] 47:18: "sa" cannot be assigned to "dyn", their types are not compatible.'
+  status: Supported
+- clause: 7.5.1
   requirement: A negative size is an error; size 0 empties the array
   asserted_by: []
   hlc_reports: Run time, out of scope
@@ -424,16 +454,18 @@ requirements:
   status: Supported
 - clause: '7.6'
   requirement: 'A fixed-size target needs the same number of elements: A = C; // type check error: different sizes'
-  asserted_by: []
-  hlc_reports: 'Repro r08: A = C (10 and 8 elements) gives 0 errors (BUG-2)'
-  status: Not supported
-  findings:
-  - BUG-2
+  asserted_by:
+  - illegal_new_target
+  asserted_note: illegal_new_target (ReportsFixedSizeArraysOfDifferentSizes)
+  hlc_reports: '[ERR:CP3270] 48:9: "C" cannot be assigned to "A", their types are not compatible.'
+  status: Supported
 - clause: '7.6'
   requirement: '"A packed array cannot be directly assigned to an unpacked array without an explicit cast."'
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - illegal_new_target
+  asserted_note: illegal_new_target (ReportsPackedArrayAssignedToUnpackedArray)
+  hlc_reports: '[ERR:CP3270] 49:10: "pk" cannot be assigned to "up", their types are not compatible.'
+  status: Supported
 - clause: '7.7'
   requirement: Arrays as subroutine arguments
   asserted_by:
@@ -442,9 +474,12 @@ requirements:
   status: Supported
 - clause: '7.7'
   requirement: An incompatible array argument is an error (the LRM's four examples)
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - illegal_new_target
+  asserted_note: illegal_new_target (ReportsIncompatibleArrayArguments)
+  hlc_reports: '[ERR:CP3270] 52:9: "b2" cannot be assigned to "a", their types are not compatible.; the same at 53:9
+    (b3), 54:9 (b4) and 55:9 (b5)'
+  status: Supported
 - clause: '7.8'
   requirement: '"It shall be illegal for index_type to declare a type."'
   asserted_by:
@@ -459,11 +494,31 @@ requirements:
   hlc_reports: Associative array type with no index typespec (section 6)
   status: Supported
 - clause: 7.8.1
+  requirement: '"Nonintegral index values are illegal and result in an error."'
+  asserted_by:
+  - illegal_assoc_index_type
+  asserted_note: illegal_assoc_index_type (ReportsRealIndexOfWildcardArray)
+  hlc_reports: '[ERR:CP3305] 42:9: The type of the index does not fit array "a8". and [ERR:CP3304] 42:12: Real variable
+    "r" cannot be used as an index.'
+  status: Supported
+- clause: 7.8.1
   requirement: A wildcard-indexed array "shall not be used in a foreach loop ... or with an array manipulation method
     ... that returns an index value"
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - illegal_assoc_index_type
+  asserted_note: illegal_assoc_index_type (ReportsForeachOverWildcardArray, ReportsLocatorMethodsOnWildcardArray)
+  hlc_reports: 'foreach: [ERR:CP3306] 43:5: Associative array "a8" with a wildcard index cannot be used here.; the same
+    at 44:9 (find_index) and 45:9 (find)'
+  status: Supported
+- clause: 7.8.2, 7.8.3
+  requirement: A string index takes only strings; a class index only objects of that class or a derived class ("Other
+    types are illegal and shall result in a type check error.")
+  asserted_by:
+  - illegal_assoc_index_type
+  asserted_note: illegal_assoc_index_type (ReportsIntegerIndexOfStringIndexedArray,
+    ReportsIndexOfOtherTypeOnClassIndexedArray)
+  hlc_reports: '[ERR:CP3305] 39:5: The type of the index does not fit array "a6".; the same at 40:5 and 41:5 for "a7"'
+  status: Supported
 - clause: 7.8.2-7.8.4
   requirement: String, class and integral index types
   asserted_by:
@@ -511,33 +566,41 @@ requirements:
   status: Supported
 - clause: 7.9.4-7.9.7
   requirement: On a wildcard index type, each traversal method "shall not be allowed"
-  asserted_by: []
-  hlc_reports: 'Repro r10: w.first(i) and w.next(i), repro r13: w.last(i) and w.prev(i); all give 0 errors (BUG-3)'
-  status: Not supported
-  findings:
-  - BUG-3
+  asserted_by:
+  - illegal_assoc_index_type
+  asserted_note: illegal_assoc_index_type (ReportsTraversalMethodsOnWildcardArray)
+  hlc_reports: '[ERR:CP3306] 47:11: Associative array "a8" with a wildcard index cannot be used here.; the same at 48:11
+    (last), 49:11 (next) and 50:11 (prev)'
+  status: Supported
 - clause: 7.9.8
   requirement: The traversal argument shall be assignment compatible with the index type
   asserted_by:
   - 7.9.8_arrays_associative_methods_traversal
-  asserted_note: 7.9.8_arrays_associative_methods_traversal (legal case only)
-  hlc_reports: map.first(ix) with a byte index binds
+  - illegal_assoc_index_type
+  asserted_note: 7.9.8_arrays_associative_methods_traversal (legal case); illegal_assoc_index_type
+    (ReportsTraversalArgumentOfOtherType)
+  hlc_reports: 'map.first(ix) with a byte index binds; [ERR:CP3270] 51:20: "string" cannot be assigned to "i", their
+    types are not compatible.'
   status: Supported
 - clause: 7.9.9
   requirement: Associative arrays assign only to associative arrays with the same index type
   asserted_by:
   - 7.9.9_array_associative_assignment
-  asserted_note: 7.9.9_array_associative_assignment (legalcase only)
-  hlc_reports: 'w = words accepted; repro r09: f = a and a = d give 0 errors (BUG-4)'
-  status: Not supported
-  findings:
-  - BUG-4
+  - illegal_new_target
+  asserted_note: 7.9.9_array_associative_assignment (legal case); illegal_new_target
+    (ReportsAssociativeArrayAssignedToOrFromOtherArrays)
+  hlc_reports: 'w = words accepted; [ERR:CP3270] 50:9: "aa" cannot be assigned to "f", their types are not compatible.;
+    the same at 51:10 for "dyn" to "aa"'
+  status: Supported
 - clause: 7.9.10
   requirement: Associative array arguments only to associative formals with the same index type
   asserted_by:
   - 7.9.10_array_associative_arguments
-  asserted_note: 7.9.10_array_associative_arguments (legalcase only)
-  hlc_reports: fun(arraya) binds to the formal string arrayb[int]
+  - illegal_new_target
+  asserted_note: 7.9.10_array_associative_arguments (legal case); illegal_new_target
+    (ReportsAssociativeArgumentWithOtherIndexType)
+  hlc_reports: 'fun(arraya) binds to the formal string arrayb[int]; [ERR:CP3270] 56:9: "assoc" cannot be assigned to "s",
+    their types are not compatible.'
   status: Supported
 - clause: 7.9.11
   requirement: Associative array literal with a default
@@ -599,7 +662,8 @@ requirements:
   requirement: '"Specifying an iterator_argument without also specifying a with clause shall be illegal."'
   asserted_by:
   - missing_with_clause
-  hlc_reports: '[ERR:CP3327] 23:10: "find" requires a with clause. and 26:9 for sum'
+  hlc_reports: '[ERR:CP3327] 23:10: "find" requires a with clause. and 26:9 for sum; the legal calls on lines 27-32 bind
+    to the built-in methods (LegalCallsBindToTheBuiltinMethods)'
   status: Supported
 - clause: 7.12.1
   requirement: Locator methods; "the with clause is mandatory" for find*
@@ -617,11 +681,14 @@ requirements:
   - 7.12_arrays_associative_locator-methods_unique-index
   hlc_reports: Calls modeled without a with clause
   status: Supported
-- clause: 7.12.1
-  requirement: Wildcard-indexed arrays not allowed with locator methods that return an index
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+- clause: 7.12.1, 7.12.4
+  requirement: Wildcard-indexed associative arrays "shall not be allowed" with the locator methods or the index method
+  asserted_by:
+  - illegal_assoc_index_type
+  asserted_note: illegal_assoc_index_type (ReportsLocatorMethodsOnWildcardArray, ReportsIndexMethodOnWildcardArray)
+  hlc_reports: '[ERR:CP3306] 44:9: Associative array "a8" with a wildcard index cannot be used here.; the same at 45:9
+    (find) and 46:9 (item.index)'
+  status: Supported
 - clause: 7.12.2
   requirement: sort, rsort, reverse, shuffle
   asserted_by:
@@ -633,9 +700,19 @@ requirements:
   status: Supported
 - clause: 7.12.2
   requirement: A with clause on reverse or shuffle "shall be a compiler error"
-  asserted_by: []
-  hlc_reports: 'Repro r11: [ERR:CP3326] 5:5: A with clause is not allowed on "reverse". and 6:5 for shuffle'
-  status: Not tested
+  asserted_by:
+  - missing_with_clause
+  asserted_note: missing_with_clause (ReportsWithClauseOnReverseAndShuffle)
+  hlc_reports: '[ERR:CP3326] 33:5: A with clause is not allowed on "reverse". and 34:5 for shuffle (repro r11)'
+  status: Supported
+- clause: 7.12.2
+  requirement: The ordering methods reorder any unpacked array "except for associative arrays"
+  asserted_by:
+  - missing_with_clause
+  asserted_note: missing_with_clause (ReportsOrderingMethodOnAssociativeArray)
+  hlc_reports: '[ERR:CP3048] 35:5: Function "sort" is not defined for variable "IA", with the declaration of IA as the
+    type of the variable; [WRN:DV4830] 35:8: Cannot resolve "sort". is still printed'
+  status: Supported
 - clause: 7.12.3
   requirement: sum, product, and, or, xor
   asserted_by:
@@ -646,12 +723,10 @@ requirements:
   requirement: item.index returns the iterator's index
   asserted_by:
   - 7.12.4_arrays_unpacked_index
-  asserted_note: 7.12.4_arrays_unpacked_index (1 case skipped)
-  hlc_reports: '[WRN:DV4830] 22:35: Cannot resolve "index".; the dump holds a path reference whose index is unbound
-    (BUG-5)'
-  status: Not supported
-  findings:
-  - BUG-5
+  asserted_note: 7.12.4_arrays_unpacked_index (WithClauseSecondOperandIsIndexMethodOfItem)
+  hlc_reports: item.index is a call of the method index with no arguments, written without parentheses, whose prefix
+    item is the iterator; 0 errors, 0 warnings
+  status: Supported
 - clause: 7.12.5
   requirement: map() needs a with clause
   asserted_by:
@@ -667,12 +742,10 @@ requirements:
   requirement: '"the width_expr shall be a positive constant integer expression"'
   asserted_by:
   - 7.4.3_arrays_packed_variable-slice-zero
-  asserted_note: 7.4.3_arrays_packed_variable-slice-zero (1 case skipped)
-  hlc_reports: 'Width 0 through a parameter: no diagnostic; a literal 0: [ERR:CP3301] 8:5: Invalid range: "b[4+:0]".
-    (repro r01, BUG-6)'
-  status: Partially supported
-  findings:
-  - BUG-6
+  asserted_note: 7.4.3_arrays_packed_variable-slice-zero (CompilerShouldRejectZeroWidthIndexedPartSelect)
+  hlc_reports: '[ERR:CP3301] 37:2: Invalid range: "arr_b[4+:c]". and 37:16 for "arr_a[1+:c]", with c a parameter equal
+    to 0; a literal width 0 is rejected too (repro r01)'
+  status: Supported
   outside_clause: true
 findings:
 - id: BUG-1
@@ -685,7 +758,8 @@ findings:
   actual: '0 errors, 0 warnings. The packed half of the same sentence is enforced: [ERR:CP3274] 26:17: A member of a packed structure cannot have a default
     value. (7.2.2_structures_packed_default-value)'
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: illegal_struct_union_member, ReportsDefaultInStructContainingUnion'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r12 gives [ERR:CP3274] 3:55: A member of a packed structure, or of a structure that contains a union, cannot have a default value. Line 2 gives no message; the case passes'
 - id: BUG-2
   title: Assignment between fixed-size unpacked arrays with different element counts is accepted
   clause: '7.6'
@@ -694,7 +768,8 @@ findings:
     as the target." LRM example: "A = C; // type check error: different sizes"'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: illegal_new_target, ReportsFixedSizeArraysOfDifferentSizes'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r08 gives [ERR:CP3270] 7:9: "C" cannot be assigned to "A", their types are not compatible. Line 6 gives no message; the case passes'
 - id: BUG-3
   title: Traversal methods first(), last(), next() and prev() are accepted on a wildcard-indexed associative array
   clause: 7.9.4-7.9.7
@@ -705,7 +780,8 @@ findings:
     is in 7.9.5, 7.9.6 and 7.9.7'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: illegal_assoc_index_type, ReportsTraversalMethodsOnWildcardArray'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r10 and r13 give [ERR:CP3306] 8:11 and 9:11: Associative array "w" with a wildcard index cannot be used here. Their control lines give no message; the case passes'
 - id: BUG-4
   title: Assignments between an associative array and a fixed-size or dynamic array are accepted
   clause: 7.9.9
@@ -715,19 +791,21 @@ findings:
     to other types of arrays, whether fixed-size or dynamic."'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: illegal_new_target, ReportsAssociativeArrayAssignedToOrFromOtherArrays'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r09 gives [ERR:CP3270] 8:9: "a" cannot be assigned to "f", their types are not compatible. and 9:9 for "d" to "a". Line 7 gives no message; the case passes'
 - id: BUG-5
   title: The iterator index querying method item.index does not bind
   clause: 7.12.4
   repro: 'r02: q = arr.find with (item == item.index); (line 6). Control: q = arr.find with (item == 1); (line 5,
     binds)'
   expected: '"The index method of an iterator returns the index value of the specified dimension." "By default,
-    the index_method_na me shall be index."'
+    the index_method_name shall be index."'
   actual: '[WRN:DV4830] 6:37: Cannot resolve "index". Dump (hlc.log lines 226-239): RefObj name:item.index with
     path elements item (bound to the iterator variable) and index with no vpiActual, instead of a method call on
     item'
   component: Definition model (binding)
-  covered_by: 'Yes: 7.12.4_arrays_unpa cked_index, WithClauseSecondOperandIsIndexMethodOfItem (skipped)'
+  covered_by: 'Yes: 7.12.4_arrays_unpacked_index, WithClauseSecondOperandIsIndexMethodOfItem'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r02 compiles with no message. item.index is a call of the method index whose prefix item is the iterator; the case passes. A struct member named index is still found as the member'
 - id: BUG-6
   title: A zero-width indexed part-select is accepted when the width comes from a parameter
   clause: 11.5.1 (asserted by a 7.4.6 test)
@@ -736,7 +814,8 @@ findings:
   actual: "Line 8 only: [ERR:CP3301] 8:5: Invalid range: \"b[4+:0]\". \u2022 [ERR:CP3301] 8:15: Invalid range: \"a[1+:0]\".\
     \ Nothing for line 7. The fixture variable-slice-zero.sv also gives 0 errors"
   component: Semantic checks
-  covered_by: 'Yes: 7.4.3_arrays_pack ed_variable-slice-zero, CompilerShouldRejectZeroWidthIndexedPartSelect (skipped)'
+  covered_by: 'Yes: 7.4.3_arrays_packed_variable-slice-zero, CompilerShouldRejectZeroWidthIndexedPartSelect'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r01 also gives [ERR:CP3301] 7:5: Invalid range: "b[4+:c]". and 7:15 for "a[1+:c]"; the case passes'
 - id: TEST-1
   program_case: '26 programs: 7.2_structures_unpacked_basic, 7.2.1_structures_packed_signed, 7.2.1_structures_packed_unsigned,
     both 7.2.2, 7.3_unions_unpacked_basic, 7.3.1_unions_packed_basic, both 7.3.2, 7.4.2_arrays_unpacked_basic and
@@ -760,6 +839,7 @@ findings:
   defect: The header quotes "Members of a packed structure shall not have a rand or randc modifier.", which is not
     in IEEE 1800-2023
   fix: 'Quote 7.2, footnote 20: "It shall be legal to declare a random_qualifier only within unpacked structures."'
+  fixed: 'Test update, 2026-12-30: the header quotes footnote 20'
 - id: TEST-3
   program_case: 7.2.1_structures_packed_signed, 7.2.1_structures_packed_unsigned
   program:
@@ -768,6 +848,7 @@ findings:
   defect: 'No case checks the signing the programs are named for. The header says the struct typespec exposes only
     its packed flag and members, but the dump holds vpiSigned: true under vpiStruct (hlc.log line 175 for signed.sv)'
   fix: 'Add a case on the struct''s signing: true for signed.sv, false for unsigned.sv'
+  fixed: 'Test update, 2026-12-30: P1StructIsSigned and P1StructIsUnsigned check the struct''s signing, and both pass'
 - id: TEST-4
   program_case: 7.3.2_unions_tagged_basic, 7.3.2_unions_tagged_packed
   program:
@@ -775,7 +856,7 @@ findings:
   - 7.3.2_unions_tagged_packed
   defect: 'Names contradict the checks: AssignmentRhsShouldCaptureTaggedMemberButDoesNot, FirstStmtRhsShouldCaptureTaggedMemberButDoesNot and SecondStmtRhsShouldCaptureTaggedMemberButDoesNot pass; UnIsTaggedUntaggedPackedUnionWithTwoMembers checks a tagged, unpacked union; MemberInvalidIsVoidWithNoActualTypespec, and its message "correctly
     has no backing Typespec instance", require an actual void typespec'
-  fix: Rename to what is checked, for example AssignmentRhsIsTaggedValidTen, UnIsTaggedUnpackedUnionWithTwoM embers,
+  fix: Rename to what is checked, for example AssignmentRhsIsTaggedValidTen, UnIsTaggedUnpackedUnionWithTwoMembers,
     MemberInvalidIsVoid
 - id: TEST-5
   program_case: '20 programs: 7.4.3_arrays_* (14), 7.4.4_memories_* (2), 7.4.5_array_multidimensional_* (4); 22
@@ -803,6 +884,7 @@ findings:
     is IEEE 1800-2023 11.5.1, and HLC does reject a literal width 0 (repro r01)
   fix: 'Cite 11.5.1 and state the gap with an example: b[4+:0] is rejected, b[4+:c] with parameter integer c = 0
     is not (BUG-6)'
+  fixed: 'Test update, 2026-12-30: the skip cites 11.5.1 with that example and expects the invalid range error at 37:2'
 - id: TEST-8
   program_case: missing_with_clause
   program:
@@ -812,9 +894,11 @@ findings:
     arguments the call declares (7.12, interpretation); the LRM error, the missing with clause, is already checked
   fix: Drop -nobuiltin; add a case that lines 27-32 have no diagnostic; drop UndeclaredArgumentsAreReported or reword
     it as a follow-on check
+  fixed: 'Test update, 2026-12-30: -nobuiltin dropped; LegalCallsBindToTheBuiltinMethods checks that the calls on lines 27-32 bind to the
+    built-in methods; UndeclaredArgumentsAreReported dropped'
 - id: OBS-1
   program: 7.3.1 (repro r06)
-  observation: 'For an anonymous packed union the message has no name: [ERR:CP3273] 3:3: The members of packed union "." must
+  observation: 'For an anonymous packed union the message has no name: [ERR:CP3273] 3:3: The members of packed union "" must
     have the same size'
 - id: OBS-2
   program: 7.8.5_array_associative_other
@@ -828,5 +912,134 @@ findings:
 - id: OBS-4
   program: 10 programs 7.12_arrays_associative_locator-methods_*
   observation: Named "associative" and kept under arrays/associative, but every fixture uses a dynamic array ( string
-    s[] , int s[] ). Locator methods on associative arrays, and the 7.12.1 rule for wildcard-indexed arrays, have
-    no test
+    s[] , int s[] ). Locator methods on associative arrays have no test; the 7.12.1 rule for wildcard-indexed arrays
+    is now asserted by illegal_assoc_index_type (BUG-13, fixed)
+- id: BUG-7
+  title: The soft qualifier of a packed union is a syntax error
+  clause: 7.3.1
+  repro: 'r14: typedef union soft packed { bit [7:0] a; bit [3:0] b; } soft_t; (line 3). Control: typedef union packed
+    { bit [7:0] a; bit [7:0] b; } ok_t; (line 2, legal)'
+  expected: 'struct_union ::= struct | union [ soft | tagged ]. 7.3.1: "When the packed qualifier is used without the soft
+    qualifier on an untagged union, the union is hard packed"; a soft packed union may have members of different sizes'
+  actual: '[SNT:PA1510] 3:16: Syntax error: no viable alternative at input ''union soft''. and a follow-on [ERR:CP3273]
+    3:11: The members of packed union "" must have the same size. The HLDB union object has no flag for soft'
+  component: Parser
+  covered_by: 'Yes: illegal_struct_union_member, SoftPackedUnionMayMixMemberSizes'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r14 compiles with no message. The HLDB union has a soft property, true for this union; the case passes and checks it'
+- id: BUG-8
+  title: A struct member default that is not a constant expression is accepted
+  clause: 7.2.2
+  repro: 'r15: int v; typedef struct { int a = v; } bad_t; (line 5). Control: typedef struct { int a = P; } ok_t; with
+    parameter int P (line 4, legal)'
+  expected: '"The assigned expression shall be a constant expression."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: illegal_struct_union_member, ReportsDefaultThatIsNotConstant'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r15 gives [ERR:CP3321] 5:28: A constant expression is required (see "v"). Line 4 gives no message; the case passes'
+- id: BUG-9
+  title: A packed array assigned to an unpacked array without a cast is accepted
+  clause: '7.6'
+  repro: 'r16: bit [7:0] pk; bit up[8]; then up = pk; (line 7). Control: up = up2; with bit up2[8] (line 6, legal)'
+  expected: '"A packed array cannot be directly assigned to an unpacked array without an explicit cast."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: illegal_new_target, ReportsPackedArrayAssignedToUnpackedArray'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r16 gives [ERR:CP3270] 7:10: "pk" cannot be assigned to "up", their types are not compatible. Line 6 gives no message; the case passes'
+- id: BUG-10
+  title: Array arguments that do not match the formal array are accepted
+  clause: '7.7'
+  repro: 'r17: task fun(int a[3:1][3:1]); then fun(b2), fun(b3), fun(b4), fun(b5) with logic b2[3:1][3:1], event
+    b3[3:1][3:1], int b4[3:1], int b5[3:1][4:1] (lines 10-13). Control: fun(b1) with int b1[1:3][0:2] (line 9, legal)'
+  expected: 'The four "error: incompatible ..." examples of 7.7'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: illegal_new_target, ReportsIncompatibleArrayArguments'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r17 gives [ERR:CP3270] 10:9: "b2" cannot be assigned to "a", their types are not compatible. and the same at 11:9, 12:9 and 13:9 for b3, b4 and b5. Line 9 gives no message; the case passes'
+- id: BUG-11
+  title: A new[] initializer that is not assignment compatible is accepted
+  clause: 7.5.1
+  repro: 'r18: int d[]; string s[3]; then d = new[4](s); (line 7). Control: d = new[4](src); with int src[4] (line 6,
+    legal)'
+  expected: 'The initializer "shall be an array that is assignment compatible with the left-hand-side dynamic array."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: illegal_new_target, ReportsIncompatibleNewInitializer'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r18 gives [ERR:CP3270] 7:16: "s" cannot be assigned to "d", their types are not compatible. Line 6 gives no message; the case passes'
+- id: BUG-12
+  title: An index of the wrong type is accepted on a string- or class-indexed associative array
+  clause: 7.8.2, 7.8.3
+  repro: 'r19: s[5] = 1; on int s[string] (line 11), c[di] = 1; with D di and c[3] = 1; on int c[C] (lines 12-13).
+    Control: s["a"] and c[ci] with C ci (lines 9-10, legal)'
+  expected: '7.8.2: "Other types are illegal and shall result in a type check error." 7.8.3: "Any other type is illegal
+    and shall result in a type check error."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: illegal_assoc_index_type, ReportsIntegerIndexOfStringIndexedArray and
+    ReportsIndexOfOtherTypeOnClassIndexedArray'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r19 gives [ERR:CP3305] 11:5: The type of the index does not fit array "s". and 12:5 and 13:5 for "c". Lines 9-10 give no message; both cases pass'
+- id: BUG-13
+  title: The locator methods and the index method are accepted on a wildcard-indexed associative array
+  clause: 7.8.1, 7.12.1, 7.12.4
+  repro: 'r20: q = w.find_index with (item > 0); (line 7), q = w.find with (item > 0); (line 8) and q = w.find with
+    (item.index > 0); (line 9) on int w[*]. Control: a.find_index on int a[int] (line 6, legal)'
+  expected: '7.12.1 and 7.12.4: "Associative arrays that specify a wildcard index type shall not be allowed." 7.8.1:
+    not "with an array manipulation method ... that returns an index value or array of values"'
+  actual: 'No error; line 9 gives [WRN:DV4830] 9:27: Cannot resolve "index". (BUG-5). foreach over a wildcard array is
+    rejected: [ERR:CP3306]'
+  component: Semantic checks
+  covered_by: 'Yes: illegal_assoc_index_type, ReportsLocatorMethodsOnWildcardArray and
+    ReportsIndexMethodOnWildcardArray'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r20 gives [ERR:CP3306] 7:9, 8:9 and 9:9: Associative array "w" with a wildcard index cannot be used here. Line 6 gives no message; both cases pass'
+- id: BUG-14
+  title: An associative array argument with a different index type is accepted
+  clause: 7.9.10
+  repro: 'r21: task t(int f[string]); int a[int]; then t(a); (line 7). Control: t(s) with int s[string] (line 6, legal)'
+  expected: '"Associative arrays can be passed as arguments only to associative arrays of a compatible type and with the
+    same index type."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: illegal_new_target, ReportsAssociativeArgumentWithOtherIndexType'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r21 gives [ERR:CP3270] 7:7: "a" cannot be assigned to "f", their types are not compatible. Line 6 gives no message; the case passes'
+- id: BUG-15
+  title: A traversal method argument that is not assignment compatible with the index type is accepted
+  clause: 7.9.8
+  repro: 'r22: void''(m.first(i)); with int i on int m[string] (line 7). Control: m.first(k) with string k (line 6,
+    legal)'
+  expected: 'The argument to first(), last(), next() and prev() "shall be assignment compatible with the index type of
+    the array"'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: 'Yes: illegal_assoc_index_type, ReportsTraversalArgumentOfOtherType'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r22 gives [ERR:CP3270] 7:19: "string" cannot be assigned to "i", their types are not compatible. Line 6 gives no message; the case passes'
+- id: BUG-16
+  title: An ordering method on an associative array is reported only as an unresolved name
+  clause: 7.12.2
+  repro: 'r23: aa.sort; on int aa[int] (line 6). Control: d.sort; on int d[] (line 5, legal)'
+  expected: '"Array ordering methods reorder the elements of any unpacked array (fixed or dynamically sized) except for
+    associative arrays."'
+  actual: '[WRN:DV4830] 6:8: Cannot resolve "sort". and [ERR:DV4831] 6:5: Design model reference "id:63,
+    type:SubroutineCall, name:sort, relation:vpiStmt" is not bound. Internal messages, not an error that names the rule'
+  component: Semantic checks
+  covered_by: 'Yes: missing_with_clause, ReportsOrderingMethodOnAssociativeArray'
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r23 gives [ERR:CP3048] 6:5: Function "sort" is not defined for variable "aa", 3:7: type of the variable. The internal [ERR:DV4831] is gone; [WRN:DV4830] 6:8: Cannot resolve "sort". is still printed. The case passes'
+- id: BUG-17
+  title: A slice whose size is not constant is accepted
+  clause: 7.4.5
+  repro: 'r24: B = A[i:j]; with int variables i and j (line 7). Control: B = A[2:3]; (line 6, legal)'
+  expected: '"The size of the part-select or slice shall be constant, but the position can be variable."'
+  actual: 0 errors, 0 warnings
+  component: Semantic checks
+  covered_by: No. New should-fail test needed
+  fixed: 'Local build of HLC 0.1, 2026-12-31: r24 gives [ERR:CP3321] 7:11: A constant expression is required (see "i"). and 7:13 for "j". Line 6 gives no message'
+- id: TEST-9
+  program_case: 7.4.3_arrays_packed_variable-slice-zero, CompilerReportsZeroErrorsAtParseElaborateStage
+  program:
+  - 7.4.3_arrays_packed_variable-slice-zero
+  defect: The case asserts zero errors and zero warnings for a fixture whose zero-width part-select the standard makes an
+    error (11.5.1, BUG-6), so it would fail once BUG-6 is fixed
+  fix: Drop the case; the skipped CompilerShouldRejectZeroWidthIndexedPartSelect states the rule
+  fixed: 'Test update, 2026-12-30: the case is dropped'
+- id: OBS-5
+  program: 7.2.1_structures_packed_signed
+  observation: 'hldb::getSigned() returns false for the StructTypespec of a struct packed signed; the signing is on the
+    Struct object (Struct::getSigned() is true), which the tests read'

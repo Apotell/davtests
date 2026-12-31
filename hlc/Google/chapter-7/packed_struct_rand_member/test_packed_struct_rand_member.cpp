@@ -14,7 +14,8 @@
  limitations under the License.
 */
 
-// IEEE 1800-2023 Sec 7.2: "Members of a packed structure shall not have a rand or randc modifier."
+// IEEE 1800-2023 Sec 7.2, footnote 20: "It shall be legal to declare a random_qualifier only within
+// unpacked structures."
 // Arguments: packed_struct_rand_member.hlc
 
 #include <hlc/Events/EventType.h>

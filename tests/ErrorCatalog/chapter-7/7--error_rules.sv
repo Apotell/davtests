@@ -8,10 +8,10 @@
 // (filtered set). The "catalog row N" comment is the link back to that row;
 // the matching gtest is named RowN_...
 //
-// This file holds only the scenarios that parse without a syntax error, so a
-// single compilation observes all of them at once. Rows 34, 36 and 40 raise
-// syntax/internal errors and live in the sibling _inv*.sv fixtures instead --
-// see those files for why each is kept separate.
+// One compilation observes every row at once. Rows 34 and 36 are rejected by
+// the grammar, so they are syntax errors rather than the semantic rule the
+// catalog row names; the comment on each row says why. Their modules have no
+// names in common with the other rows.
 
 // catalog row 33 | 7.3.1 | COMP
 // When the packed qualifier is used without the soft qualifier on an
@@ -24,7 +24,7 @@ typedef union packed { bit [7:0] a; bit [3:0] b; } r33_u_t; // illegal - members
 // reg), enumerated types, and recursively other packed arrays and packed
 // structures.
 //
-// Kept in its own fixture: HLC's grammar does not accept a dimension
+// Rejected by the grammar: HLC's grammar does not accept a dimension
 // directly after 'real' at all ("missing {...} at '['" then "extraneous
 // input 'v'") -- 'real' has no bit-vector form for a trailing dimension to
 // attach to, so this is a PARSE-level rejection, and the parser's recovery
@@ -48,7 +48,7 @@ endmodule
 // new[] constructor on an array that is not itself a dynamic array is an
 // error.
 //
-// Kept in its own fixture: HLC's grammar does not accept 'new [4]' as an
+// Rejected by the grammar: HLC's grammar does not accept 'new [4]' as an
 // initializer in this multi-dimensional declaration shape at all
 // ("mismatched input 'new' expecting <expression>") -- a PARSE-level
 // rejection rather than the semantic one this row names. See Row36.
@@ -94,10 +94,10 @@ endmodule
 // Specifying a with clause on the reverse() array ordering method shall be a
 // compiler error.
 //
-// Kept in its own fixture: HLC does not model 'with' on reverse() at all --
-// the call resolves to a FuncCall with no actual, which the linter
-// separately reports as "Null Actual" (NullActual). Isolated so that internal
-// diagnostic does not appear alongside unrelated rows.
+// HLC reports this row with its diagnostic for a with clause the method
+// does not allow. Of the ordering methods, sort() and rsort() take an
+// optional with clause; reverse() and shuffle() take none (7.12.2).
+//
 module r40_m;
   int r40_q[$] = {1, 2, 3};
   initial r40_q.reverse with (item); // illegal - with clause on reverse()

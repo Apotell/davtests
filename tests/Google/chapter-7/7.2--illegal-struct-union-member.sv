@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// Illegal member types of structures and unions (IEEE 1800-2023 Sec 7.2, 7.2.1, 7.3, 7.3.1, 7.3.2).
+// Structure and union rules (IEEE 1800-2023 Sec 7.2-7.3.2); ok6_t is legal (soft packed, Sec 7.3.1).
 
 typedef struct packed { logic [3:0] n; } pk_t;
 typedef struct { int a; } up_t;
@@ -35,4 +35,12 @@ module top;
   typedef struct { real r; int q[$]; string s; } ok3_t;
   typedef struct packed { pk_t p; logic [2:0] x; byte b; enum logic {A, B} e; } ok4_t;
   typedef struct packed { pk_t [1:0] pa; pk_t [1:0][2:0] pb; } ok5_t;
+  typedef struct { union { int x; int y; } u; int c = 2; } s5_t;
+  typedef union packed { bit [7:0] a; bit [3:0] b; } u7_t;
+  struct { bit a; } [3:0] s6;
+  union { bit a; } [3:0] u8;
+  int nc;
+  typedef struct { int a = nc; } s7_t;
+  typedef union soft packed { bit [7:0] a; bit [3:0] b; } ok6_t;
+  typedef struct signed { int f1; } s8_t;
 endmodule

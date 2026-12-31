@@ -14,7 +14,7 @@
  limitations under the License.
 */
 
-// new[] applied to a variable that is not a dynamic array (IEEE 1800-2023 Sec 7.5.1).
+// new[] targets and array assignment compatibility (IEEE 1800-2023 Sec 7.5.1, 7.6, 7.7, 7.9.9, 7.9.10).
 
 module top;
   int dyn[];
@@ -29,5 +29,30 @@ module top;
     q = new[2];
     assoc = new[3];
     scalar = new[1];
+  end
+  string sa[3];
+  int A[10:1];
+  int C[8];
+  bit [7:0] pk;
+  bit up[8];
+  int aa[int];
+  int f[4];
+  task fun(int a[3:1][3:1]); endtask
+  task gun(int s[int]); endtask
+  logic b2[3:1][3:1];
+  event b3[3:1][3:1];
+  int b4[3:1];
+  int b5[3:1][4:1];
+  initial begin
+    dyn = new[4](sa);
+    A = C;
+    up = pk;
+    f = aa;
+    aa = dyn;
+    fun(b2);
+    fun(b3);
+    fun(b4);
+    fun(b5);
+    gun(assoc);
   end
 endmodule

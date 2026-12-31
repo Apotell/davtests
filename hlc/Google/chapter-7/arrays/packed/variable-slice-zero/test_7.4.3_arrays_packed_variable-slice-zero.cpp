@@ -40,40 +40,19 @@
 //     widthExpr RefObj "c" resolving to a Parameter whose value is 0
 //   - design-level typespecs (4): ModuleTypespec, IntTypespec (signed),
 //     IntTypespec (unsigned/default), StringTypespec
-//   - HLC's compile/elaborate-only pass (-d ast -d db, no simulation) emits
-//     zero errors for this file
 //   - no continuous assignments
+//   - CompilerShouldRejectZeroWidthIndexedPartSelect: IEEE 1800-2023 11.5.1
+//     requires the width of an indexed part-select to be a positive constant;
+//     a width parameter whose value is 0 (arr_b[4+:c] with c == 0) is rejected
 //
-// Not checked (see Skipped below for canary coverage):
-//   - the actual `:should_fail_because:` condition this file is designed to
-//     test (IEEE 1800-2017 7.4.3: an indexed part-select width must be
-//     constant and greater than zero) -- see the "Compiler limitation"
-//     section below; this is a simulation/elaboration-time semantic check
-//     this compile-only harness does not perform
+// Not checked:
 //   - actual runtime bit pattern of arr_b -- simulation-only in general
 //
-// Skipped (documents a fix, not a gap):
-//   - CompilerShouldRejectZeroWidthIndexedPartSelect: GTEST_SKIP canary
-//     asserting the compiler SHOULD report an error for arr_b[4+:c] with
-//     c==0, per the file's should_fail_because tag; re-enable once that
-//     width check is implemented (at parse/elaborate time or via a
-//     simulation-capable harness)
+// Skipped:
 //   - RuntimeValueRequiresSimulation: GTEST_SKIP canary documenting the
 //     runtime bit pattern of arr_b, which requires a simulator this harness
 //     does not run
 //
-// Compiler limitation (NOT a defect in this test):
-//   variable-slice-zero.sv is annotated ":should_fail_because: slicing array
-//   with zero part width" -- a SystemVerilog simulator (e.g. Icarus, per the
-//   TODO comments in the .sv source) is expected to reject `arr_b[4+:c]`
-//   with `c == 0` at elaboration/simulation time ("Indexed part widths must
-//   be constant and greater than zero"). This HLC build only parses and
-//   builds the static AST/HLDB graph (-d ast -d db) without elaborating or
-//   simulating the design, so it does not perform that width check and
-//   compiles the file with zero errors. The tests below therefore document
-//   the parse-time structure (which is valid) rather than the semantic
-//   failure the .sv file's tag describes -- verifying that failure would
-//   require a simulator, which is out of scope for this harness.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -245,39 +224,17 @@ TEST_F(PackedVariableSliceZeroTest, SecondDisplayAssertsAllZeroBitPattern) {
 
 // --- design-level typespecs / compiler diagnostics ----
 
-TEST_F(PackedVariableSliceZeroTest, CompilerReportsZeroErrorsAtParseElaborateStage) {
-  // Documents the compiler-limitation note above: this compile/elaborate-only
-  // pass does not perform the "part width must be > 0" semantic check, so it
-  // reports zero errors even though the file is annotated should_fail_because.
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_EQ(stats.m_fatals, 0);
-  EXPECT_EQ(stats.m_syntaxes, 0);
-  EXPECT_EQ(stats.m_errors, 0);
-  EXPECT_EQ(stats.m_warnings, 0);
-}
-
 TEST_F(PackedVariableSliceZeroTest, NoContAssigns) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   EXPECT_EQ(top->getContAssigns(), nullptr);
 }
 
-// --- known compiler limitation: skipped canary for a future fix ----
+// --- zero width ----
 
 TEST_F(PackedVariableSliceZeroTest, CompilerShouldRejectZeroWidthIndexedPartSelect) {
-  GTEST_SKIP() << "IEEE 1800-2017 7.4.3 requires indexed part-select widths to be constant and "
-                  "greater than zero (per this file's should_fail_because tag and the TODO "
-                  "comments in variable-slice-zero.sv referencing Icarus's rejection: 'Indexed "
-                  "part widths must be constant and greater than zero'). This HLC build's "
-                  "compile/elaborate-only pass (-d ast -d db) does not perform that width check, "
-                  "so it currently reports zero errors for arr_b[4+:c] with c==0. Re-enable this "
-                  "test once the compiler enforces the >0 width rule.";
-
-  ASSERT_NE(m_session->getEventListener(), nullptr);
-  EXPECT_NE(findEvent(EventType::InvalidSelectWidthExpr), nullptr)
-      << "IEEE 1800-2023 7.4.3 with 11.5.1: the indexed part-select uses a width parameter of "
-         "zero, and the width of an indexed part-select shall be a positive constant.";
+  EXPECT_NE(findEvent(EventType::IllegalRange, 37, 2), nullptr)
+      << "IEEE 1800-2023 11.5.1: the width of an indexed part-select shall be a positive constant";
 }
 
 // --- known gap: the should_fail_because semantic check is simulation-only --
