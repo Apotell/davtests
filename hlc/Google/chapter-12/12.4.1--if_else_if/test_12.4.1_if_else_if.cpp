@@ -75,6 +75,8 @@
 #include <hldb/design.h>
 #include <hldb/event_control.h>
 #include <hldb/if_else.h>
+#include <hldb/if_stmt.h>
+#include <hldb/initial.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/ref_obj.h>
@@ -101,6 +103,16 @@ class IfElseIfTest : public Test {
     const hldb::Begin *const body = ec->getStmt<hldb::Begin>();
     if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->empty()) return nullptr;
     return any_cast<hldb::IfElse>(body->getStmts()->at(0));
+  }
+
+  static const hldb::Any *getStmt(std::string_view module, size_t index) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getProcesses() == nullptr || object->getProcesses()->empty()) return nullptr;
+    const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+    if (initial == nullptr) return nullptr;
+    const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() <= index) return nullptr;
+    return body->getStmts()->at(index);
   }
 };
 
@@ -215,6 +227,25 @@ TEST_F(IfElseIfTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 12.4: the else goes with the closest previous if that lacks one.
+TEST_F(IfElseIfTest, ElseGoesWithTheClosestIf) {
+  const hldb::IfStmt *const outer = any_cast<hldb::IfStmt>(getStmt("nested_if", 0));
+  ASSERT_NE(outer, nullptr) << "the outer if has no else";
+  EXPECT_NE(outer->getStmt<hldb::IfElse>(), nullptr) << "the else belongs to the inner if";
+}
+
+// Sec 12.4: a begin-end block forces the other association.
+TEST_F(IfElseIfTest, BeginEndGivesTheElseToTheOuterIf) {
+  const hldb::IfElse *const outer = any_cast<hldb::IfElse>(getStmt("nested_if", 1));
+  ASSERT_NE(outer, nullptr) << "the else belongs to the outer if";
+  EXPECT_NE(outer->getElseStmt<hldb::Assignment>(), nullptr);
+  const hldb::Begin *const block = outer->getStmt<hldb::Begin>();
+  ASSERT_NE(block, nullptr);
+  ASSERT_NE(block->getStmts(), nullptr);
+  ASSERT_EQ(block->getStmts()->size(), 1u);
+  EXPECT_NE(any_cast<hldb::IfStmt>(block->getStmts()->at(0)), nullptr) << "the inner if has no else";
 }
 
 }  // namespace hlc

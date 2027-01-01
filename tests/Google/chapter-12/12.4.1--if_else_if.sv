@@ -10,7 +10,7 @@
 /*
 :name: if_else_if
 :description: A module testing if-else-if statement
-:tags: 12.4.1
+:tags: 12.4 12.4.1
 */
 module if_tb ();
 	wire a = 0;
@@ -21,5 +21,19 @@ module if_tb ();
 		if(a) b = 1;
 		else if(c) d = 1;
 		else b = 0;
+	end
+endmodule
+
+// An else goes with the closest if that lacks one; a begin-end block changes that (IEEE 1800-2023 Sec 12.4).
+module nested_if;
+	int index, rega, regb, result;
+	initial begin
+		if (index > 0)
+			if (rega > regb) result = rega;
+			else result = regb;
+		if (index > 0) begin
+			if (rega > regb) result = rega;
+		end
+		else result = regb;
 	end
 endmodule

@@ -123,6 +123,8 @@
 
 #include <hldb/Utils.h>
 #include <hldb/any_pattern.h>
+#include <hldb/assignment.h>
+#include <hldb/begin.h>
 #include <hldb/case_item.h>
 #include <hldb/case_stmt.h>
 #include <hldb/constant.h>
@@ -133,6 +135,7 @@
 #include <hldb/struct_pattern.h>
 #include <hldb/sys_task_call.h>
 #include <hldb/tagged_pattern.h>
+#include <hldb/typespec_member.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -189,6 +192,16 @@ class CasePatternTest : public Test {
     ASSERT_EQ(structPattern->getPatterns()->size(), 2u);
     checkSubPattern(structPattern->getPatterns()->at(0), kind0, text0);
     checkSubPattern(structPattern->getPatterns()->at(1), kind1, text1);
+  }
+
+  static const hldb::Any *getStmt(std::string_view module, size_t index) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getProcesses() == nullptr || object->getProcesses()->empty()) return nullptr;
+    const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+    if (initial == nullptr) return nullptr;
+    const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() <= index) return nullptr;
+    return body->getStmts()->at(index);
   }
 };
 
@@ -315,6 +328,71 @@ TEST_F(CasePatternTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 12.6.1: a pattern-matching case, casez or casex can be qualified by priority or unique.
+TEST_F(CasePatternTest, PatternCaseTakesPriorityAndUnique) {
+  const int32_t types[] = {vpiCaseExact, vpiCaseExact, vpiCaseZ, vpiCaseX};
+  const int32_t qualifiers[] = {vpiUniqueQualifier, vpiPriorityQualifier, vpiUniqueQualifier, vpiPriorityQualifier};
+  for (size_t i = 0; i < 4; ++i) {
+    const hldb::CaseStmt *const cs = any_cast<hldb::CaseStmt>(getStmt("declared_patterns", i));
+    ASSERT_NE(cs, nullptr) << "statement " << i;
+    EXPECT_EQ(cs->getCaseType(), types[i]) << "statement " << i;
+    EXPECT_EQ(cs->getQualifier(), qualifiers[i] | vpiMatchesQualifier) << "statement " << i;
+  }
+}
+
+TEST_F(CasePatternTest, TagOfACaseItemIsTheUnionMember) {
+  GTEST_SKIP() << "HLC does not bind the tag of a case item, e.g. 'VInt v; ... case (v) matches tagged Valid .n: ...'; "
+                  "the tag is a member of the type of v per IEEE 1800-2023 Sec 12.6. Fix pending.";
+  const hldb::CaseStmt *const cs = any_cast<hldb::CaseStmt>(getStmt("declared_patterns", 4));
+  ASSERT_NE(cs, nullptr);
+  ASSERT_NE(cs->getCaseItems(), nullptr);
+  ASSERT_EQ(cs->getCaseItems()->size(), 1u);
+  ASSERT_NE(cs->getCaseItems()->at(0)->getExprs(), nullptr);
+  const hldb::TaggedPattern *const pattern =
+      any_cast<hldb::TaggedPattern>(cs->getCaseItems()->at(0)->getExprs()->at(0));
+  ASSERT_NE(pattern, nullptr);
+  const hldb::RefObj *const tag = pattern->getTag<hldb::RefObj>();
+  ASSERT_NE(tag, nullptr);
+  EXPECT_NE(tag->getActual<hldb::TypespecMember>(), nullptr);
+}
+
+// The scope of a pattern extends to the filter expression and the statement of the same case item.
+TEST_F(CasePatternTest, StatementSeesThePatternIdentifier) {
+  GTEST_SKIP() << "HLC does not bind n in 'tagged Valid .n &&& (n > 0): w = n;'; it is the variable that the pattern "
+                  "declares per IEEE 1800-2023 Sec 12.6.1. Fix pending.";
+  const hldb::CaseStmt *const cs = any_cast<hldb::CaseStmt>(getStmt("declared_patterns", 4));
+  ASSERT_NE(cs, nullptr);
+  ASSERT_NE(cs->getCaseItems(), nullptr);
+  const hldb::Assignment *const assignment = cs->getCaseItems()->at(0)->getStmt<hldb::Assignment>();
+  ASSERT_NE(assignment, nullptr);
+  const hldb::RefObj *const n = assignment->getRhs<hldb::RefObj>();
+  ASSERT_NE(n, nullptr);
+  EXPECT_NE(n->getActual(), nullptr);
+}
+
+// Members can be named in any order and omitted, so the model has to tell which member each pattern is for.
+TEST_F(CasePatternTest, NamedMembersKeepTheirNames) {
+  GTEST_SKIP() << "HLDB holds '{reg2: .r2, reg1: .r1} like '{.r2, .r1}, without the member names; the order of named "
+                  "members does not matter per IEEE 1800-2023 Sec 12.6, so the names are needed. Fix pending.";
+  const hldb::CaseStmt *const cs = any_cast<hldb::CaseStmt>(getStmt("declared_patterns", 5));
+  ASSERT_NE(cs, nullptr);
+  ASSERT_NE(cs->getCaseItems(), nullptr);
+  ASSERT_NE(cs->getCaseItems()->at(0)->getExprs(), nullptr);
+  const hldb::StructPattern *const pattern =
+      any_cast<hldb::StructPattern>(cs->getCaseItems()->at(0)->getExprs()->at(0));
+  ASSERT_NE(pattern, nullptr);
+  ASSERT_NE(pattern->getPatterns(), nullptr);
+  ASSERT_EQ(pattern->getPatterns()->size(), 2u);
+  const std::string_view names[] = {"reg2", "reg1"};
+  for (size_t i = 0; i < 2; ++i) {
+    const hldb::TaggedPattern *const member = any_cast<hldb::TaggedPattern>(pattern->getPatterns()->at(i));
+    ASSERT_NE(member, nullptr) << "pattern " << i << " has no member name";
+    const hldb::RefObj *const name = member->getTag<hldb::RefObj>();
+    ASSERT_NE(name, nullptr);
+    EXPECT_EQ(name->getName(), names[i]);
+  }
 }
 
 }  // namespace hlc

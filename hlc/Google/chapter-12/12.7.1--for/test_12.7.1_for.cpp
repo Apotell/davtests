@@ -71,9 +71,11 @@
 #include <hldb/Utils.h>
 #include <hldb/assignment.h>
 #include <hldb/begin.h>
+#include <hldb/break_stmt.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/for_stmt.h>
+#include <hldb/func_call.h>
 #include <hldb/initial.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
@@ -100,6 +102,16 @@ class ForTest : public Test {
     const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
     if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->empty()) return nullptr;
     return any_cast<hldb::ForStmt>(body->getStmts()->at(0));
+  }
+
+  static const hldb::Any *getStmt(std::string_view module, size_t index) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getProcesses() == nullptr || object->getProcesses()->empty()) return nullptr;
+    const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+    if (initial == nullptr) return nullptr;
+    const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() <= index) return nullptr;
+    return body->getStmts()->at(index);
   }
 };
 
@@ -214,6 +226,80 @@ TEST_F(ForTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 12.7.1: the initialization and the step can each be a comma-separated list.
+TEST_F(ForTest, InitializationAndStepCanBeLists) {
+  const hldb::ForStmt *const local = any_cast<hldb::ForStmt>(getStmt("for_lists", 0));
+  ASSERT_NE(local, nullptr);
+  ASSERT_NE(local->getVariables(), nullptr);
+  EXPECT_EQ(local->getVariables()->size(), 3u) << "i, j and b are local to the loop";
+  ASSERT_NE(local->getForInitStmts(), nullptr);
+  EXPECT_EQ(local->getForInitStmts()->size(), 3u);
+  ASSERT_NE(local->getForIncStmts(), nullptr);
+  ASSERT_EQ(local->getForIncStmts()->size(), 3u);
+  const hldb::Operation *const increment = any_cast<hldb::Operation>(local->getForIncStmts()->at(0));
+  ASSERT_NE(increment, nullptr);
+  EXPECT_EQ(increment->getOpType(), vpiPostIncOp);
+  const hldb::Operation *const decrement = any_cast<hldb::Operation>(local->getForIncStmts()->at(1));
+  ASSERT_NE(decrement, nullptr);
+  EXPECT_EQ(decrement->getOpType(), vpiPostDecOp);
+  EXPECT_NE(any_cast<hldb::Assignment>(local->getForIncStmts()->at(2)), nullptr) << "b += 2";
+
+  const hldb::ForStmt *const outer = any_cast<hldb::ForStmt>(getStmt("for_lists", 1));
+  ASSERT_NE(outer, nullptr);
+  EXPECT_TRUE(outer->getVariables() == nullptr || outer->getVariables()->empty()) << "x and y belong to the module";
+  ASSERT_NE(outer->getForInitStmts(), nullptr);
+  EXPECT_EQ(outer->getForInitStmts()->size(), 2u);
+  ASSERT_NE(outer->getForIncStmts(), nullptr);
+  EXPECT_EQ(outer->getForIncStmts()->size(), 2u);
+}
+
+// Sec 12.7.1: a step can be a function call.
+TEST_F(ForTest, StepCanBeAFunctionCall) {
+  const hldb::ForStmt *const forStmt = any_cast<hldb::ForStmt>(getStmt("for_lists", 2));
+  ASSERT_NE(forStmt, nullptr);
+  ASSERT_NE(forStmt->getForIncStmts(), nullptr);
+  ASSERT_EQ(forStmt->getForIncStmts()->size(), 2u);
+  const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(forStmt->getForIncStmts()->at(0));
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->getName(), std::string_view("visit"));
+}
+
+// Sec 12.7.1: the initialization of a local variable can use the earlier ones.
+TEST_F(ForTest, InitializationCanUseAnEarlierVariable) {
+  const hldb::ForStmt *const forStmt = any_cast<hldb::ForStmt>(getStmt("for_lists", 0));
+  ASSERT_NE(forStmt, nullptr);
+  ASSERT_NE(forStmt->getForInitStmts(), nullptr);
+  ASSERT_GE(forStmt->getForInitStmts()->size(), 2u);
+  const hldb::Assignment *const init = any_cast<hldb::Assignment>(forStmt->getForInitStmts()->at(1));
+  ASSERT_NE(init, nullptr);
+  const hldb::Operation *const sum = init->getRhs<hldb::Operation>();
+  ASSERT_NE(sum, nullptr);
+  ASSERT_NE(sum->getOperands(), nullptr);
+  const hldb::RefObj *const i = any_cast<hldb::RefObj>(sum->getOperands()->at(0));
+  ASSERT_NE(i, nullptr);
+  const hldb::Variable *const variable = hldb::findByName<hldb::Variable>("i", forStmt->getVariables());
+  ASSERT_NE(variable, nullptr);
+  EXPECT_EQ(i->getActual<hldb::Variable>(), variable) << "the i of the same loop";
+}
+
+// Sec 12.7.1: the initialization, the expression and the step are each optional.
+TEST_F(ForTest, EveryPartCanBeOmitted) {
+  const hldb::ForStmt *const forStmt = any_cast<hldb::ForStmt>(getStmt("for_lists", 3));
+  ASSERT_NE(forStmt, nullptr);
+  EXPECT_TRUE(forStmt->getForInitStmts() == nullptr || forStmt->getForInitStmts()->empty());
+  EXPECT_EQ(forStmt->getCondition(), nullptr);
+  EXPECT_TRUE(forStmt->getForIncStmts() == nullptr || forStmt->getForIncStmts()->empty());
+  EXPECT_NE(forStmt->getStmt<hldb::BreakStmt>(), nullptr);
+}
+
+TEST_F(ForTest, LabelNamesTheLoop) {
+  GTEST_SKIP() << "HLDB drops the label of 'named: for (int i = 0; ...)'; the label names the block around the "
+                  "loop per IEEE 1800-2023 Sec 12.7.1. Fix pending.";
+  const hldb::ForStmt *const object = any_cast<hldb::ForStmt>(getStmt("for_lists", 4));
+  ASSERT_NE(object, nullptr);
+  EXPECT_EQ(object->getName(), std::string_view("named"));
 }
 
 }  // namespace hlc

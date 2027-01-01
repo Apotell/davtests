@@ -33,3 +33,18 @@ module case_tb ();
 		
 		
 endmodule
+
+// Qualifiers and a second clause in the predicate (IEEE 1800-2023 Sec 12.6.2).
+module declared_if_patterns;
+	typedef union tagged {
+		void Invalid;
+		int Valid;
+	} VInt;
+	VInt v;
+	int w;
+	initial begin
+		unique if (v matches tagged Invalid) w = 0; else if (v matches tagged Valid .n) w = 1;
+		priority if (v matches tagged Invalid) w = 0; else if (v matches tagged Valid .n) w = 1;
+		if (v matches tagged Valid .n &&& (n > 0)) w = n;
+	end
+endmodule

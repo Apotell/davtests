@@ -77,6 +77,7 @@
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/event_control.h>
+#include <hldb/initial.h>
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/ref_obj.h>
@@ -124,6 +125,16 @@ class CaseTest : public Test {
     const hldb::Constant *const rhs = assign->getRhs<hldb::Constant>();
     ASSERT_NE(rhs, nullptr);
     EXPECT_EQ(rhs->getDecompile(), rhsValue);
+  }
+
+  static const hldb::Any *getStmt(std::string_view module, size_t index) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getProcesses() == nullptr || object->getProcesses()->empty()) return nullptr;
+    const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+    if (initial == nullptr) return nullptr;
+    const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() <= index) return nullptr;
+    return body->getStmts()->at(index);
   }
 };
 
@@ -206,6 +217,18 @@ TEST_F(CaseTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 12.5.3: case, casez and casex can each be qualified by unique, unique0 or priority.
+TEST_F(CaseTest, EveryCaseKeywordTakesEveryQualifier) {
+  const int32_t types[] = {vpiCaseExact, vpiCaseZ, vpiCaseX};
+  const int32_t qualifiers[] = {vpiUniqueQualifier, vpiUnique0Qualifier, vpiPriorityQualifier};
+  for (size_t i = 0; i < 9; ++i) {
+    const hldb::CaseStmt *const cs = any_cast<hldb::CaseStmt>(getStmt("qualified_case", i));
+    ASSERT_NE(cs, nullptr) << "statement " << i;
+    EXPECT_EQ(cs->getCaseType(), types[i / 3]) << "statement " << i;
+    EXPECT_EQ(cs->getQualifier(), qualifiers[i % 3]) << "statement " << i;
+  }
 }
 
 }  // namespace hlc

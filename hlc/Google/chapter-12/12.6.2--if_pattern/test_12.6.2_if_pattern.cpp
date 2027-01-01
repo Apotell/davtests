@@ -92,8 +92,11 @@
 
 #include <hldb/Utils.h>
 #include <hldb/any_pattern.h>
+#include <hldb/assignment.h>
+#include <hldb/begin.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/if_else.h>
 #include <hldb/if_stmt.h>
 #include <hldb/initial.h>
 #include <hldb/module.h>
@@ -123,6 +126,16 @@ class IfPatternTest : public Test {
     const hldb::Initial *const initial = any_cast<hldb::Initial>(top->getProcesses()->at(0));
     if (initial == nullptr) return nullptr;
     return initial->getStmt<hldb::IfStmt>();
+  }
+
+  static const hldb::Any *getStmt(std::string_view module, size_t index) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getProcesses() == nullptr || object->getProcesses()->empty()) return nullptr;
+    const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+    if (initial == nullptr) return nullptr;
+    const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() <= index) return nullptr;
+    return body->getStmts()->at(index);
   }
 };
 
@@ -224,6 +237,36 @@ TEST_F(IfPatternTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 12.6.2: priority and unique can be used with pattern matching.
+TEST_F(IfPatternTest, PatternIfTakesPriorityAndUnique) {
+  const int32_t qualifiers[] = {vpiUniqueQualifier, vpiPriorityQualifier};
+  for (size_t i = 0; i < 2; ++i) {
+    const hldb::IfElse *const object = any_cast<hldb::IfElse>(getStmt("declared_if_patterns", i));
+    ASSERT_NE(object, nullptr) << "statement " << i;
+    EXPECT_EQ(object->getQualifier(), qualifiers[i]) << "statement " << i;
+    const hldb::Operation *const condition = object->getCondition<hldb::Operation>();
+    ASSERT_NE(condition, nullptr) << "statement " << i;
+    EXPECT_EQ(condition->getOpType(), vpiMatchesOp) << "statement " << i;
+  }
+}
+
+TEST_F(IfPatternTest, NextClauseSeesThePatternIdentifier) {
+  GTEST_SKIP() << "HLC does not bind n in the filter of 'if (v matches tagged Valid .n &&& (n > 0)) w = n;'; the scope "
+                  "of the pattern includes the remaining clauses per IEEE 1800-2023 Sec 12.6.2. Fix pending.";
+  const hldb::IfStmt *const object = any_cast<hldb::IfStmt>(getStmt("declared_if_patterns", 2));
+  ASSERT_NE(object, nullptr);
+  const hldb::Operation *const predicate = object->getCondition<hldb::Operation>();
+  ASSERT_NE(predicate, nullptr);
+  ASSERT_NE(predicate->getOperands(), nullptr);
+  ASSERT_EQ(predicate->getOperands()->size(), 2u);
+  const hldb::Operation *const filter = any_cast<hldb::Operation>(predicate->getOperands()->at(1));
+  ASSERT_NE(filter, nullptr);
+  ASSERT_NE(filter->getOperands(), nullptr);
+  const hldb::RefObj *const n = any_cast<hldb::RefObj>(filter->getOperands()->at(0));
+  ASSERT_NE(n, nullptr);
+  EXPECT_NE(n->getActual(), nullptr);
 }
 
 }  // namespace hlc
