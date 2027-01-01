@@ -38,6 +38,12 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
+#include <hldb/class_defn.h>
+#include <hldb/design.h>
+#include <hldb/function.h>
+#include <hldb/unit.h>
+
 namespace hlc {
 
 class Chapter13ErrorRulesTest : public Test {
@@ -131,6 +137,162 @@ TEST_F(Chapter13ErrorRulesTest, Row432_OmittedArgumentWithoutDefaultIsRejected) 
   EXPECT_NE(findEvent(EventType::MissingArgument, "k", 84, 5), nullptr)
       << "an empty argument position for k, which has no default value, is illegal "
          "(IEEE 1800-2023 13.5.3)";
+}
+
+// --- rules without a catalog row --------------------------------------------
+
+TEST_F(Chapter13ErrorRulesTest, ValueReturnedFromVoidSubroutineIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'function void f1(int a); return a; endfunction' and 'task t1(); return 1; endtask'; "
+                  "neither returns a value per IEEE 1800-2023 Sec 13.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::ReturnValueVoidFunction, "f1", 92), nullptr) << "function";
+  EXPECT_NE(findEvent(EventType::ReturnValueVoidFunction, "t1", 93), nullptr) << "task";
+}
+
+TEST_F(Chapter13ErrorRulesTest, VoidFunctionAsExpressionIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'x = f2();' with the void function f2; the call of a void function is a statement per "
+                  "IEEE 1800-2023 Sec 13.4.1. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 96), nullptr) << "assignment";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 97), nullptr) << "operand";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 98), nullptr) << "argument";
+}
+
+TEST_F(Chapter13ErrorRulesTest, HierarchicalReferenceIntoAutomaticSubroutineIsRejected) {
+  GTEST_SKIP() << "HLC accepts '$display(t.a);' for 'task automatic t(); int a; ...'; items of an automatic subroutine "
+                  "cannot be accessed hierarchically per IEEE 1800-2023 Sec 13.3.1 and 13.4.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, 107), nullptr) << "variable of a task";
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, 108), nullptr) << "variable of a function";
+  EXPECT_NE(findEvent(EventType::IllegalHierReference, 109), nullptr) << "argument of a function";
+}
+
+TEST_F(Chapter13ErrorRulesTest, NonblockingAssignmentToAutomaticVariableIsRejected) {
+  // Sec 13.3.2: automatic variables "shall not be assigned values using
+  // nonblocking assignments".
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentTarget, "a", 119), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, AutomaticVariableUsedAfterTheCallIsRejected) {
+  GTEST_SKIP() << "HLC reports 'a <= 1;' for an automatic variable a, but accepts 'assign a = 1;', 'assign g = a;', "
+                  "'force g = a;', 'g <= @(a) 1;' and '$monitor(a);'; none is legal per IEEE 1800-2023 Sec 13.3.2. Fix "
+                  "pending.";
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentTarget, "a", 120), nullptr) << "target of assign";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 121), nullptr) << "assign";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 122), nullptr) << "force";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 123), nullptr) << "event control";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 124), nullptr) << "$monitor";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 125), nullptr) << "$dumpvars";
+}
+
+TEST_F(Chapter13ErrorRulesTest, FunctionThatEnablesATaskIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'function void f1(); i = 0; t(); endfunction' with a task t; a function cannot enable a "
+                  "task per IEEE 1800-2023 Sec 13.4. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalStatementInProcedure, 133), nullptr) << "statement";
+  EXPECT_NE(findEvent(EventType::IllegalStatementInProcedure, 134), nullptr) << "block";
+  EXPECT_NE(findEvent(EventType::IllegalStatementInProcedure, 135), nullptr) << "if";
+}
+
+TEST_F(Chapter13ErrorRulesTest, ConstantFunctionWithInoutOrRefArgumentIsRejected) {
+  // Sec 13.4.3: a constant function "shall not have output, inout, or ref
+  // arguments". Row 408 has the output argument.
+  EXPECT_NE(findEvent(EventType::IllegalConstantFunction, "by_reference", 153), nullptr) << "ref";
+  EXPECT_NE(findEvent(EventType::IllegalConstantFunction, "both_ways", 154), nullptr) << "inout";
+}
+
+TEST_F(Chapter13ErrorRulesTest, ConstantFunctionWithIllegalContentIsRejected) {
+  GTEST_SKIP()
+      << "HLC checks only the arguments of a constant function, e.g. 'int v; function int reads(int a); return "
+         "v; endfunction localparam P0 = reads(1);' is accepted; it is illegal per IEEE 1800-2023 Sec 13.4.3. "
+         "Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalConstantFunction, "reads", 148), nullptr) << "module variable";
+  EXPECT_NE(findEvent(EventType::IllegalConstantFunction, "hierarchical", 149), nullptr) << "hierarchical name";
+  EXPECT_NE(findEvent(EventType::IllegalConstantFunction, "random", 150), nullptr) << "$random";
+  EXPECT_NE(findEvent(EventType::IllegalConstantFunction, "forks", 151), nullptr) << "fork";
+  EXPECT_NE(findEvent(EventType::IllegalConstantFunction, "schedules", 152), nullptr) << "nonblocking";
+  EXPECT_NE(findEvent(EventType::IllegalConstantFunction, "generated", 157), nullptr) << "generate block";
+}
+
+TEST_F(Chapter13ErrorRulesTest, RecursiveMethodCallWithoutParenthesesIsRejected) {
+  // Sec 13.5.5: "It shall be illegal to omit the parentheses in a directly
+  // recursive nonvoid class function method call".
+  EXPECT_NE(findEvent(EventType::MissingCallParentheses, "recursive", 169), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, NonvoidFunctionCallWithoutParenthesesIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'function int f(); ... x = f;'; the parentheses can be omitted only for a task, a void "
+                  "function or a class method per IEEE 1800-2023 Sec 13.5. Fix pending.";
+  EXPECT_NE(findEvent(EventType::MissingCallParentheses, "f", 166), nullptr) << "no arguments";
+  EXPECT_NE(findEvent(EventType::MissingCallParentheses, "d", 167), nullptr) << "only defaults";
+}
+
+TEST_F(Chapter13ErrorRulesTest, ConstantForInoutArgumentIsRejected) {
+  // Sec 13.5: an output or inout takes "an expression that is valid on the
+  // left-hand side of a procedural assignment". Row 421 has the output.
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, 183), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, NetOrParameterForOutputArgumentIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'wire n; ... o(n);' for 'task o(output logic a)'; a net is not valid on the left-hand "
+                  "side of a procedural assignment, so it is illegal per IEEE 1800-2023 Sec 13.5. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, 184), nullptr) << "net for an output";
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, 185), nullptr) << "parameter for an output";
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, 186), nullptr) << "net for an inout";
+}
+
+TEST_F(Chapter13ErrorRulesTest, TooManyArgumentsAreRejected) {
+  GTEST_SKIP() << "HLC accepts 'x = one(1, 2);' for 'function int one(int a)'; every argument of a call corresponds to "
+                  "one of the subroutine per IEEE 1800-2023 Sec 13.3 and 13.5. Fix pending.";
+  EXPECT_NE(findEvent(EventType::TooManyArguments, "one", 187), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, DefaultInBodyDeclarationIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'task t4; input int y = 1; endtask'; defaults are allowed only in an ANSI style "
+                  "declaration per IEEE 1800-2023 Sec 13.5.3. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalDefaultValue, 195), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, DefaultThatCannotBeResolvedIsRejected) {
+  // Sec 13.5.3: "task t2 (output o = b) ; // illegal, b cannot be resolved".
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "nowhere", 196), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, NamedCallWithoutARequiredArgumentIsRejected) {
+  // Sec 13.5.4: arguments without a default "shall be given, or the compiler
+  // shall issue an error".
+  EXPECT_NE(findEvent(EventType::MissingArgument, "b", 198), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, PositionalArgumentAfterNamedOneIsRejected) {
+  // Sec 13.5.4: "all the positional arguments shall come before the named
+  // arguments".
+  EXPECT_NE(findEvent(EventType::ParseError, 205), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, RefWithAnotherDirectionIsRejected) {
+  // Sec 13.5.2: "Combining ref with any other directional qualifier shall be
+  // illegal."
+  EXPECT_NE(findEvent(EventType::ParseError, 210), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, NonblockingAssignmentToRefArgumentIsRejected) {
+  GTEST_SKIP()
+      << "HLC accepts 'task automatic by_ref(ref int a); a <= 1; endtask'; a ref argument cannot be used where "
+         "an automatic variable cannot, unless it is ref static, per IEEE 1800-2023 Sec 13.5.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalAssignmentTarget, "a", 216), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, AutomaticVariableForRefStaticArgumentIsRejected) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for the legal argument 'ref static int a', and not the automatic variable "
+         "that is passed to it, which is illegal per IEEE 1800-2023 Sec 13.5.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalRefArgument, "local_variable", 218), nullptr);
+}
+
+TEST_F(Chapter13ErrorRulesTest, OverrideSpecifierOnClassMethodIsLegal) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for the legal 'virtual function :extends void f();' in a derived class; a "
+         "method can have these specifiers per IEEE 1800-2023 Sec 13.3 and 13.4. Fix pending.";
+  const hldb::ClassDefn *const object = hldb::findByDefName<hldb::ClassDefn>("specifiers_m", m_unit->getClassDefns());
+  ASSERT_NE(object, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::Function>("f", object->getMethods()), nullptr);
 }
 
 }  // namespace hlc

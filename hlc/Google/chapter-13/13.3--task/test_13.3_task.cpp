@@ -57,17 +57,30 @@
 //     structural compile-time property
 
 #include <hlc/Common/ISession.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/array_typespec.h>
+#include <hldb/assignment.h>
+#include <hldb/begin.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
+#include <hldb/function.h>
+#include <hldb/if_stmt.h>
 #include <hldb/initial.h>
+#include <hldb/int_typespec.h>
+#include <hldb/io_decl.h>
+#include <hldb/logic_typespec.h>
 #include <hldb/module.h>
+#include <hldb/named_argument.h>
 #include <hldb/ref_obj.h>
+#include <hldb/return_stmt.h>
 #include <hldb/sys_task_call.h>
 #include <hldb/task.h>
 #include <hldb/task_call.h>
+#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 namespace hlc {
@@ -84,6 +97,23 @@ class TaskTest : public Test {
     const hldb::Module *const top = getTop();
     if (top == nullptr || top->getTaskFuncs() == nullptr || top->getTaskFuncs()->empty()) return nullptr;
     return any_cast<hldb::Task>(top->getTaskFuncs()->at(0));
+  }
+
+  template <typename T>
+  static const T *getSubroutine(std::string_view module, std::string_view name) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getTaskFuncs() == nullptr) return nullptr;
+    return hldb::findByName<T>(name, object->getTaskFuncs());
+  }
+
+  static const hldb::Any *getStmt(std::string_view module, size_t index) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getProcesses() == nullptr || object->getProcesses()->empty()) return nullptr;
+    const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+    if (initial == nullptr) return nullptr;
+    const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() <= index) return nullptr;
+    return body->getStmts()->at(index);
   }
 };
 
@@ -145,6 +175,130 @@ TEST_F(TaskTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 13.3: input is the default direction, and a formal argument takes the direction of the previous one.
+TEST_F(TaskTest, FormalArgumentsTakeThePreviousDirection) {
+  const hldb::Task *const task = getSubroutine<hldb::Task>("task_arguments", "types");
+  ASSERT_NE(task, nullptr);
+  ASSERT_NE(task->getIODecls(), nullptr);
+  const int32_t directions[] = {vpiInput, vpiInput, vpiInput, vpiOutput, vpiOutput, vpiOutput, vpiRef};
+  ASSERT_EQ(task->getIODecls()->size(), 7u);
+  for (size_t i = 0; i < 7; ++i) {
+    EXPECT_EQ(task->getIODecls()->at(i)->getDirection(), directions[i]) << "argument " << i;
+  }
+}
+
+// Sec 13.3: without a type, the first argument and one with a direction are logic; any other takes the previous type.
+TEST_F(TaskTest, FormalArgumentsTakeThePreviousType) {
+  const hldb::Task *const task = getSubroutine<hldb::Task>("task_arguments", "types");
+  ASSERT_NE(task, nullptr);
+  ASSERT_NE(task->getIODecls(), nullptr);
+  ASSERT_EQ(task->getIODecls()->size(), 7u);
+  const hldb::IODeclCollection &arguments = *task->getIODecls();
+  const size_t scalars[] = {0, 3, 6};
+  for (const size_t i : scalars) {
+    const hldb::LogicTypespec *const type = hldb::getTypespec<hldb::LogicTypespec>(arguments.at(i));
+    ASSERT_NE(type, nullptr) << "argument " << i;
+    EXPECT_TRUE(type->getRanges() == nullptr || type->getRanges()->empty()) << "argument " << i;
+  }
+  EXPECT_NE(hldb::getTypespec<hldb::IntTypespec>(arguments.at(1)), nullptr) << "int b";
+  EXPECT_NE(hldb::getTypespec<hldb::IntTypespec>(arguments.at(2)), nullptr) << "c takes the type of b";
+  for (size_t i = 4; i < 6; ++i) {
+    const hldb::LogicTypespec *const type = hldb::getTypespec<hldb::LogicTypespec>(arguments.at(i));
+    ASSERT_NE(type, nullptr) << "argument " << i;
+    ASSERT_NE(type->getRanges(), nullptr) << "argument " << i;
+    EXPECT_EQ(type->getRanges()->size(), 1u) << "argument " << i;
+  }
+}
+
+// Sec 13.3: the resultant declaration of b is input [3:0][7:0] b[3:0].
+TEST_F(TaskTest, ArrayCanBeAFormalArgument) {
+  const hldb::Task *const task = getSubroutine<hldb::Task>("task_arguments", "arrays");
+  ASSERT_NE(task, nullptr);
+  ASSERT_NE(task->getIODecls(), nullptr);
+  ASSERT_EQ(task->getIODecls()->size(), 3u);
+  EXPECT_NE(hldb::getTypespec<hldb::LogicTypespec>(task->getIODecls()->at(0)), nullptr) << "a is packed";
+  for (size_t i = 1; i < 3; ++i) {
+    const hldb::ArrayTypespec *const type = hldb::getTypespec<hldb::ArrayTypespec>(task->getIODecls()->at(i));
+    ASSERT_NE(type, nullptr) << "argument " << i;
+    const hldb::LogicTypespec *const element = hldb::getTypespec<hldb::LogicTypespec>(type->getElemTypespec());
+    ASSERT_NE(element, nullptr) << "argument " << i;
+    ASSERT_NE(element->getRanges(), nullptr) << "argument " << i;
+    EXPECT_EQ(element->getRanges()->size(), 2u) << "argument " << i;
+  }
+}
+
+TEST_F(TaskTest, InoutDeclaredInTheBodyKeepsItsDirection) {
+  GTEST_SKIP() << "HLDB gives c no direction in 'task body; ... inout c; ... endtask'; it is inout per IEEE 1800-2023 "
+                  "Sec 13.3. Fix pending.";
+  const hldb::Task *const task = getSubroutine<hldb::Task>("task_arguments", "body");
+  ASSERT_NE(task, nullptr);
+  const hldb::IODecl *const c = hldb::findByName<hldb::IODecl>("c", task->getIODecls());
+  ASSERT_NE(c, nullptr);
+  EXPECT_EQ(c->getDirection(), vpiInout);
+}
+
+// Sec 13.3: a return can exit a task before its end.
+TEST_F(TaskTest, TaskCanReturnEarly) {
+  const hldb::Task *const task = getSubroutine<hldb::Task>("task_arguments", "early");
+  ASSERT_NE(task, nullptr);
+  const hldb::Begin *const body = task->getStmt<hldb::Begin>();
+  ASSERT_NE(body, nullptr);
+  ASSERT_NE(body->getStmts(), nullptr);
+  ASSERT_EQ(body->getStmts()->size(), 2u);
+  const hldb::IfStmt *const condition = any_cast<hldb::IfStmt>(body->getStmts()->at(0));
+  ASSERT_NE(condition, nullptr);
+  const hldb::ReturnStmt *const exit = condition->getStmt<hldb::ReturnStmt>();
+  ASSERT_NE(exit, nullptr);
+  EXPECT_EQ(exit->getCondition(), nullptr) << "a task returns no value";
+}
+
+// Sec 13.5.4: an argument can be bound by name, in any order, and after the positional ones.
+TEST_F(TaskTest, ArgumentsAreBoundByName) {
+  const std::string_view names[3][2] = {{"j", "s"}, {"s", "j"}, {"", "s"}};
+  for (size_t i = 0; i < 3; ++i) {
+    const hldb::Assignment *const assignment = any_cast<hldb::Assignment>(getStmt("call_arguments", i));
+    ASSERT_NE(assignment, nullptr) << "call " << i;
+    const hldb::FuncCall *const call = assignment->getRhs<hldb::FuncCall>();
+    ASSERT_NE(call, nullptr) << "call " << i;
+    EXPECT_NE(call->getTaskFunc(), nullptr) << "call " << i;
+    ASSERT_NE(call->getArguments(), nullptr) << "call " << i;
+    ASSERT_EQ(call->getArguments()->size(), 2u) << "call " << i;
+    for (size_t j = 0; j < 2; ++j) {
+      const hldb::NamedArgument *const argument = call->getArguments()->at(j);
+      EXPECT_NE(argument->getHighConn(), nullptr) << "call " << i << " argument " << j;
+      if (names[i][j].empty()) continue;
+      const hldb::RefObj *const formal = argument->getLowConn<hldb::RefObj>();
+      ASSERT_NE(formal, nullptr) << "call " << i << " argument " << j;
+      EXPECT_EQ(formal->getName(), names[i][j]) << "call " << i << " argument " << j;
+      EXPECT_NE(formal->getActual<hldb::IODecl>(), nullptr) << "call " << i << " argument " << j;
+    }
+  }
+}
+
+TEST_F(TaskTest, EmptyArgumentTakesItsDefault) {
+  GTEST_SKIP()
+      << "HLC reports k as missing in the legal call 'read(, 5)' of 'task automatic read(int j = 0, int k, int "
+         "data = 1)'; the empty place is j, which has a default, per IEEE 1800-2023 Sec 13.5.3. Fix pending.";
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_fatals, 0);
+  EXPECT_EQ(stats.m_syntaxes, 0);
+  EXPECT_EQ(stats.m_errors, 0) << "every call in the file is legal";
+}
+
+// Sec 13.5.3: the default of t1 binds to the variable of the module that declares t1, not to one of the caller.
+TEST_F(TaskTest, DefaultIsEvaluatedWhereTheTaskIsDeclared) {
+  const hldb::Task *const task = getSubroutine<hldb::Task>("default_scope", "t1");
+  ASSERT_NE(task, nullptr);
+  ASSERT_NE(task->getIODecls(), nullptr);
+  ASSERT_EQ(task->getIODecls()->size(), 1u);
+  const hldb::RefObj *const value = task->getIODecls()->at(0)->getExpr<hldb::RefObj>();
+  ASSERT_NE(value, nullptr);
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("default_scope", m_design->getAllModules());
+  const hldb::Variable *const a = hldb::findByName<hldb::Variable>("a", module->getVariables());
+  ASSERT_NE(a, nullptr);
+  EXPECT_EQ(value->getActual<hldb::Variable>(), a);
 }
 
 }  // namespace hlc

@@ -59,3 +59,13 @@ module m;
   function void mf(); endfunction
   task mf; endtask
 endmodule
+
+// No other object in the scope of a function has its name (Sec 13.4.1).
+module same_name;
+  function int f(); return 1; endfunction
+  int f;
+  function int g(); return 1; endfunction
+  wire g;
+  function int h(); int h; return 1; endfunction
+  function int k(int k); return 1; endfunction
+endmodule

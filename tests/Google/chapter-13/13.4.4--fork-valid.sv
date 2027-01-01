@@ -27,3 +27,20 @@ initial
 	$display("$d", fun(2));
 
 endmodule
+
+// A fork-join_none in a function can hold every statement of a task (IEEE 1800-2023 Sec 13.4.4).
+module background;
+	event e;
+	int a;
+	task t();
+		#1;
+	endtask
+	function void spawn();
+		fork
+			#1 a = 1;
+			@(e);
+			wait (a == 1);
+			t();
+		join_none
+	endfunction
+endmodule

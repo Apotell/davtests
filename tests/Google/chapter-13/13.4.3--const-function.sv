@@ -10,7 +10,7 @@
 /*
 :name: const_function
 :description: const function test
-:tags: 13.4.3
+:tags: 13.4.3 13.8
 :type: simulation parsing
 */
 module top();
@@ -24,4 +24,18 @@ endfunction
 initial
 	$display(":assert: (%d == 4)", a);
 
+endmodule
+
+// Parameterized subroutines are static methods of a parameterized class (IEEE 1800-2023 Sec 13.8).
+virtual class coder #(parameter W = 2);
+	static function logic [W-1:0] invert(input logic [W-1:0] in);
+		return ~in;
+	endfunction
+	static task show(input logic [W-1:0] in);
+	endtask
+endclass
+module parameterized_calls;
+	logic [7:0] a, b;
+	assign a = coder#(8)::invert(b);
+	initial coder#(8)::show(a);
 endmodule

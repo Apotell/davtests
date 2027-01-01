@@ -10,7 +10,7 @@
 /*
 :name: task_automatic
 :description: automatic task test
-:tags: 13.3.1
+:tags: 13.3.1 13.4.2
 :type: simulation parsing
 */
 module top();
@@ -29,3 +29,53 @@ initial begin
 end
 
 endmodule
+
+// Lifetimes that come from the enclosing scope, and local variables that differ (IEEE 1800-2023 Sec 13.3.1, 13.4.2).
+module static_module;
+	task t();
+		int a;
+		automatic int b = 1;
+	endtask
+	function void f();
+		int a;
+		automatic int b = 1;
+	endfunction
+endmodule
+interface static_interface;
+	task t(); endtask
+	function void f(); endfunction
+endinterface
+package static_package;
+	task t(); endtask
+	function void f(); endfunction
+endpackage
+program static_program;
+	task t(); endtask
+	function void f(); endfunction
+endprogram
+module automatic automatic_module;
+	task t();
+		int a;
+		static int b = 1;
+	endtask
+	function void f();
+		int a;
+		static int b = 1;
+	endfunction
+endmodule
+interface automatic automatic_interface;
+	task t(); endtask
+	function void f(); endfunction
+endinterface
+package automatic automatic_package;
+	task t(); endtask
+	function void f(); endfunction
+endpackage
+program automatic automatic_program;
+	task t(); endtask
+	function void f(); endfunction
+endprogram
+class automatic_class;
+	task t(); endtask
+	function void f(); endfunction
+endclass
