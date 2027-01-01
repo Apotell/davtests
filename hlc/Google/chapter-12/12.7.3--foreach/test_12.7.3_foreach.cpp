@@ -74,10 +74,13 @@
 #include <hldb/begin.h>
 #include <hldb/bit_select.h>
 #include <hldb/design.h>
+#include <hldb/enum_typespec.h>
 #include <hldb/foreach_stmt.h>
 #include <hldb/initial.h>
+#include <hldb/int_typespec.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
+#include <hldb/string_typespec.h>
 #include <hldb/sys_task_call.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
@@ -102,6 +105,16 @@ class ForeachTest : public Test {
     const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
     if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->empty()) return nullptr;
     return any_cast<hldb::ForeachStmt>(body->getStmts()->at(0));
+  }
+
+  static const hldb::Any *getStmt(std::string_view module, size_t index) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getProcesses() == nullptr || object->getProcesses()->empty()) return nullptr;
+    const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+    if (initial == nullptr) return nullptr;
+    const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() <= index) return nullptr;
+    return body->getStmts()->at(index);
   }
 };
 
@@ -202,6 +215,39 @@ TEST_F(ForeachTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+TEST_F(ForeachTest, LoopVariableHasTheTypeOfTheIndex) {
+  GTEST_SKIP() << "HLDB gives a loop variable no type, e.g. i in 'int a [string]; ... foreach (a[i])'; it has the type "
+                  "of the index, here string, per IEEE 1800-2023 Sec 12.7.3. Fix pending.";
+  const hldb::Variable *variables[4] = {};
+  for (size_t i = 0; i < 4; ++i) {
+    const hldb::ForeachStmt *const object = any_cast<hldb::ForeachStmt>(getStmt("loop_variables", i));
+    ASSERT_NE(object, nullptr) << "statement " << i;
+    variables[i] = hldb::findByName<hldb::Variable>("i", object->getVariables());
+    ASSERT_NE(variables[i], nullptr) << "statement " << i;
+  }
+  EXPECT_NE(hldb::getTypespec<hldb::IntTypespec>(variables[0]), nullptr) << "fixed-size array";
+  EXPECT_NE(hldb::getTypespec<hldb::IntTypespec>(variables[1]), nullptr) << "dynamic array";
+  EXPECT_NE(hldb::getTypespec<hldb::StringTypespec>(variables[2]), nullptr) << "indexed by string";
+  EXPECT_NE(hldb::getResolvedTypespec<hldb::EnumTypespec>(variables[3]), nullptr) << "indexed by an enumeration";
+}
+
+TEST_F(ForeachTest, SkippedDimensionKeepsItsPlace) {
+  GTEST_SKIP() << "HLDB gives q, r and s for 'foreach (a[q, r, , s])', so s looks like the third dimension; a skipped "
+                  "variable is still represented in its place per IEEE 1800-2023 Sec 37.75. Fix pending.";
+  const hldb::ForeachStmt *const object = any_cast<hldb::ForeachStmt>(getStmt("loop_variables", 4));
+  ASSERT_NE(object, nullptr);
+  ASSERT_NE(object->getLoopVars(), nullptr);
+  EXPECT_EQ(object->getLoopVars()->size(), 4u);
+}
+
+TEST_F(ForeachTest, LabelNamesTheLoop) {
+  GTEST_SKIP() << "HLDB drops the label of 'named: foreach (fixed[i]) ...'; the label names the block around the "
+                  "loop per IEEE 1800-2023 Sec 12.7.3. Fix pending.";
+  const hldb::ForeachStmt *const object = any_cast<hldb::ForeachStmt>(getStmt("loop_variables", 5));
+  ASSERT_NE(object, nullptr);
+  EXPECT_EQ(object->getName(), std::string_view("named"));
 }
 
 }  // namespace hlc

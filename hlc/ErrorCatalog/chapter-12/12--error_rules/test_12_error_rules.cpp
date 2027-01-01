@@ -32,6 +32,16 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
+#include <hldb/begin.h>
+#include <hldb/case_item.h>
+#include <hldb/case_stmt.h>
+#include <hldb/design.h>
+#include <hldb/initial.h>
+#include <hldb/module.h>
+#include <hldb/ref_obj.h>
+#include <hldb/tagged_pattern.h>
+
 namespace hlc {
 
 class Chapter12ErrorRulesTest : public Test {
@@ -103,6 +113,84 @@ TEST_F(Chapter12ErrorRulesTest, Row392_NonvoidFunctionReturnWithoutExpressionIsR
   // bare. f is declared to return int, and line 58 returns nothing.
   EXPECT_NE(findEvent(EventType::IllegalReturnValue, "f", 58, 5), nullptr)
       << "a nonvoid function cannot return without an expression (IEEE 1800-2023 12.8)";
+}
+
+// --- rules without a catalog row --------------------------------------------
+
+TEST_F(Chapter12ErrorRulesTest, QualifierAfterElseIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'unique if (a == 0) ... else unique if (a == 1) ...'; the keyword applies to the entire "
+                  "series, so it is illegal after an else per IEEE 1800-2023 Sec 12.4.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, 69), nullptr) << "unique";
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, 71), nullptr) << "unique0";
+  EXPECT_NE(findEvent(EventType::IllegalQualifier, 74), nullptr) << "priority";
+}
+
+TEST_F(Chapter12ErrorRulesTest, InsideAfterCasezOrCasexIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'casez (a) inside ... endcase'; the syntax has inside after case only per IEEE "
+                  "1800-2023 Sec 12.5. Fix pending.";
+  EXPECT_NE(findEvent(EventType::ParseError, 83), nullptr) << "casez";
+  EXPECT_NE(findEvent(EventType::ParseError, 84), nullptr) << "casex";
+}
+
+TEST_F(Chapter12ErrorRulesTest, PatternIdentifierUsedTwiceIsRejected) {
+  GTEST_SKIP() << "HLC accepts the pattern '{.v, .v}; the same identifier cannot be used in two positions of a pattern "
+                  "per IEEE 1800-2023 Sec 12.6. Fix pending.";
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "v", 102), nullptr) << "case";
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "v", 103), nullptr) << "if";
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "v", 104), nullptr) << "conditional";
+}
+
+TEST_F(Chapter12ErrorRulesTest, PatternOfAnotherTypeIsRejected) {
+  GTEST_SKIP()
+      << "HLC does not compare the type of a pattern with the expression, e.g. 'int i; ... if (i matches '{.x, "
+         ".y})'; they have the same type per IEEE 1800-2023 Sec 12.6.1 and 12.6.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 105), nullptr) << "tagged for an int";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 106), nullptr) << "structure for an int";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 107), nullptr) << "3 patterns, 2 members";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 108), nullptr) << "constant for a structure";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 109), nullptr) << "structure for a union";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 110), nullptr) << "b is an int";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 111), nullptr) << "n is void";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 112), nullptr) << "case of an int";
+}
+
+TEST_F(Chapter12ErrorRulesTest, UnknownMemberInPatternIsRejected) {
+  GTEST_SKIP() << "HLC gives at most a warning for a tag that the union lacks, e.g. 'if (t matches tagged c .x)', and "
+                  "nothing for '{zz: .x}; both name a member per IEEE 1800-2023 Sec 12.6. Fix pending.";
+  EXPECT_NE(findEvent(EventType::UndefinedMember, "c", 113), nullptr) << "if";
+  EXPECT_NE(findEvent(EventType::UndefinedMember, "c", 114), nullptr) << "case";
+  EXPECT_NE(findEvent(EventType::UndefinedPatternKey, "zz", 115), nullptr) << "structure";
+}
+
+TEST_F(Chapter12ErrorRulesTest, NonIntegralConstantPatternIsRejectedEverywhere) {
+  GTEST_SKIP() << "HLC reports 'tagged R 1.5' but accepts 'real r; ... if (r matches 1.5)'; a constant pattern is of "
+                  "integral type per IEEE 1800-2023 Sec 12.6. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 116), nullptr) << "if";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 117), nullptr) << "in a structure";
+  EXPECT_NE(findEvent(EventType::IllegalPattern, 118), nullptr) << "case";
+}
+
+TEST_F(Chapter12ErrorRulesTest, PatternCanBeParenthesized) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for the legal patterns '(tagged n)' and 'tagged b (.x)'; a pattern can be "
+         "written in parentheses per IEEE 1800-2023 Sec 12.6. Fix pending.";
+  const hldb::Module *const object = hldb::findByDefName<hldb::Module>("parenthesized_m", m_design->getAllModules());
+  ASSERT_NE(object, nullptr);
+  ASSERT_NE(object->getProcesses(), nullptr);
+  const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+  ASSERT_NE(initial, nullptr);
+  const hldb::CaseStmt *const cs = initial->getStmt<hldb::CaseStmt>();
+  ASSERT_NE(cs, nullptr);
+  ASSERT_NE(cs->getCaseItems(), nullptr);
+  ASSERT_EQ(cs->getCaseItems()->size(), 2u);
+  const std::string_view tags[] = {"n", "b"};
+  for (size_t i = 0; i < 2; ++i) {
+    const hldb::CaseItem *const item = cs->getCaseItems()->at(i);
+    ASSERT_NE(item->getExprs(), nullptr) << "item " << i;
+    const hldb::TaggedPattern *const pattern = any_cast<hldb::TaggedPattern>(item->getExprs()->at(0));
+    ASSERT_NE(pattern, nullptr) << "item " << i;
+    EXPECT_EQ(pattern->getName(), tags[i]) << "item " << i;
+  }
 }
 
 }  // namespace hlc

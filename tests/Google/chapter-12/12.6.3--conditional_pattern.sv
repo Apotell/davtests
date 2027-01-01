@@ -34,3 +34,16 @@ module case_tb ();
           val = tmp matches tagged a '{4'b01zx, .v} ? 1 : 2;
 	end
 endmodule
+
+// A second clause in the predicate (IEEE 1800-2023 Sec 12.6.3).
+module declared_conditional_pattern;
+	typedef union tagged {
+		void Invalid;
+		int Valid;
+	} VInt;
+	VInt v;
+	int w;
+	initial begin
+		w = v matches tagged Valid .n &&& (n > 0) ? n : 0;
+	end
+endmodule

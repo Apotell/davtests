@@ -119,6 +119,16 @@ class ConditionalPatternTest : public Test {
     if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->empty()) return nullptr;
     return any_cast<hldb::Assignment>(body->getStmts()->at(0));
   }
+
+  static const hldb::Any *getStmt(std::string_view module, size_t index) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getProcesses() == nullptr || object->getProcesses()->empty()) return nullptr;
+    const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+    if (initial == nullptr) return nullptr;
+    const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() <= index) return nullptr;
+    return body->getStmts()->at(index);
+  }
 };
 
 TEST_F(ConditionalPatternTest, ModuleExists) { EXPECT_NE(getTop(), nullptr); }
@@ -229,6 +239,42 @@ TEST_F(ConditionalPatternTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 12.6.3: the predicate is a sequence of clauses separated with &&&.
+TEST_F(ConditionalPatternTest, PredicateTakesASecondClause) {
+  const hldb::Assignment *const assignment = any_cast<hldb::Assignment>(getStmt("declared_conditional_pattern", 0));
+  ASSERT_NE(assignment, nullptr);
+  const hldb::Operation *const conditional = assignment->getRhs<hldb::Operation>();
+  ASSERT_NE(conditional, nullptr);
+  EXPECT_EQ(conditional->getOpType(), vpiConditionOp);
+  ASSERT_NE(conditional->getOperands(), nullptr);
+  ASSERT_EQ(conditional->getOperands()->size(), 3u);
+  const hldb::Operation *const predicate = any_cast<hldb::Operation>(conditional->getOperands()->at(0));
+  ASSERT_NE(predicate, nullptr);
+  ASSERT_NE(predicate->getOperands(), nullptr);
+  ASSERT_EQ(predicate->getOperands()->size(), 2u);
+  const hldb::Operation *const match = any_cast<hldb::Operation>(predicate->getOperands()->at(0));
+  ASSERT_NE(match, nullptr);
+  EXPECT_EQ(match->getOpType(), vpiMatchesOp);
+  const hldb::Operation *const filter = any_cast<hldb::Operation>(predicate->getOperands()->at(1));
+  ASSERT_NE(filter, nullptr);
+  EXPECT_EQ(filter->getOpType(), vpiGtOp);
+}
+
+TEST_F(ConditionalPatternTest, ConsequentSeesThePatternIdentifier) {
+  GTEST_SKIP() << "HLC reports n as not declared in 'w = v matches tagged Valid .n &&& (n > 0) ? n : 0;'; the scope of "
+                  "the pattern includes the remaining clauses and the consequent expression per IEEE 1800-2023 Sec "
+                  "12.6.3. Fix pending.";
+  const hldb::Assignment *const assignment = any_cast<hldb::Assignment>(getStmt("declared_conditional_pattern", 0));
+  ASSERT_NE(assignment, nullptr);
+  const hldb::Operation *const conditional = assignment->getRhs<hldb::Operation>();
+  ASSERT_NE(conditional, nullptr);
+  ASSERT_NE(conditional->getOperands(), nullptr);
+  ASSERT_EQ(conditional->getOperands()->size(), 3u);
+  const hldb::RefObj *const n = any_cast<hldb::RefObj>(conditional->getOperands()->at(1));
+  ASSERT_NE(n, nullptr);
+  EXPECT_NE(n->getActual(), nullptr);
 }
 
 }  // namespace hlc
