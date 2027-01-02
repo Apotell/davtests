@@ -599,3 +599,57 @@ module cross_types_m;
   CrossValType outside_tuple;
   CrossQueueType outside_queue;
 endmodule
+
+// 19.7: instance options at levels that Table 19-2 does not allow.
+module option_levels_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_option_levels @(posedge clk);
+    cp_levels : coverpoint v {
+      option.per_instance = 1;
+      option.get_inst_coverage = 1;
+      option.cross_num_print_missing = 2;
+      option.cross_retain_auto_bins = 0;
+    }
+    cx_levels : cross cp_levels, w {
+      option.name = "x";
+      option.per_instance = 0;
+      option.get_inst_coverage = 0;
+      option.auto_bin_max = 4;
+      option.detect_overlap = 1;
+    }
+  endgroup
+endmodule
+
+// 19.7.1: type options at levels that Table 19-4 does not allow.
+module type_option_levels_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_type_option_levels @(posedge clk);
+    cp_type_levels : coverpoint v {
+      type_option.strobe = 1;
+      type_option.merge_instances = 1;
+      type_option.distribute_first = 1;
+    }
+    cx_type_levels : cross cp_type_levels, w {
+      type_option.strobe = 0;
+      type_option.merge_instances = 0;
+      type_option.distribute_first = 0;
+    }
+  endgroup
+endmodule
+
+// 19.7, 19.7.1: values of options.
+module option_values_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_option_twice(int formal) @(posedge clk);
+    option.goal = 90;
+    option.goal = 95;
+    type_option.comment = "first";
+    type_option.comment = "second";
+    type_option.goal = formal;
+    type_option.weight = -2;
+    coverpoint v;
+  endgroup
+endmodule

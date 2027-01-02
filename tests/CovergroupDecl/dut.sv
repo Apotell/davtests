@@ -460,3 +460,71 @@ module cross_bins_mod(input logic clk);
     }
   endgroup
 endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.7, 19.7.1: every coverage option at the levels that
+// Table 19-2 and Table 19-4 allow.
+// -----------------------------------------------------------------
+module options_mod(input logic clk);
+  parameter int SCALE = 4;
+  bit [3:0] v_a, v_b;
+
+  covergroup cg_instance_options @(posedge clk);
+    option.name = "all";
+    option.weight = 2;
+    option.goal = 90;
+    option.comment = "group";
+    option.at_least = 3;
+    option.auto_bin_max = 32;
+    option.cross_num_print_missing = 5;
+    option.cross_retain_auto_bins = 0;
+    option.detect_overlap = 1;
+    option.per_instance = 1;
+    option.get_inst_coverage = 1;
+    cp_options : coverpoint v_a {
+      option.weight = 4;
+      option.goal = 91;
+      option.comment = "point";
+      option.at_least = 6;
+      option.auto_bin_max = 16;
+      option.detect_overlap = 0;
+    }
+    cx_options : cross cp_options, v_b {
+      option.weight = 7;
+      option.goal = 92;
+      option.comment = "cross";
+      option.at_least = 8;
+      option.cross_num_print_missing = 9;
+      option.cross_retain_auto_bins = 1;
+    }
+  endgroup
+
+  covergroup cg_type_options @(posedge clk);
+    type_option.weight = 2;
+    type_option.goal = 90;
+    type_option.comment = "group";
+    type_option.strobe = 1;
+    type_option.merge_instances = 1;
+    type_option.distribute_first = 1;
+    type_option.real_interval = 0.5;
+    cp_options : coverpoint v_a {
+      type_option.weight = 3;
+      type_option.goal = 91;
+      type_option.comment = "point";
+      type_option.real_interval = 0.25;
+    }
+    cx_options : cross cp_options, v_b {
+      type_option.weight = 4;
+      type_option.goal = 92;
+      type_option.comment = "cross";
+    }
+  endgroup
+
+  covergroup cg_option_values(int w, string inst_comment) @(posedge clk);
+    option.comment = inst_comment;
+    type_option.weight = SCALE;
+    cp_values : coverpoint v_a {
+      option.weight = w;
+    }
+  endgroup
+endmodule

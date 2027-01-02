@@ -119,6 +119,12 @@ class Chapter19ErrorRulesTest : public Test {
                              EventType::IllegalReferenceContext, EventType::IllegalWithClause});
   }
 
+  bool hasOptionErrorAt(uint32_t line) {
+    return hasErrorAt(line,
+                      {EventType::IllegalOption, EventType::ValueOutOfRange, EventType::NotAConstantExpression,
+                       EventType::IllegalExpressionContext, EventType::DuplicateDeclaration, EventType::ParseError});
+  }
+
   bool hasCovergroupAssignmentErrorAt(uint32_t line) {
     for (const uint32_t type :
          {EventType::IllegalAssignmentLhs, EventType::IllegalAssignmentTarget, EventType::AssignmentToConst,
@@ -1030,6 +1036,117 @@ TEST_F(Chapter19ErrorRulesTest, CrossTypesOutsideTheCrossAreRejected) {
       << "CrossValType is local to a cross (IEEE 1800-2023 19.6.1.3)";
   EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "CrossQueueType", 600, 3), nullptr)
       << "CrossQueueType is local to a cross (IEEE 1800-2023 19.6.1.3)";
+}
+
+// --- 19.7: levels of the instance options ------------------------------------
+
+// "Table 19-2 summarizes the syntactical level (covergroup, coverpoint, or cross)
+// at which instance options can be specified." The options name and per_instance
+// are for the covergroup only; Row722 covers the name of a coverpoint.
+TEST_F(Chapter19ErrorRulesTest, CovergroupOnlyInstanceOptionsAreRejected) {
+  EXPECT_NE(findEvent(EventType::IllegalOption, "per_instance", 609, 7), nullptr)
+      << "a coverpoint cannot set per_instance (IEEE 1800-2023 19.7, Table 19-2)";
+  EXPECT_NE(findEvent(EventType::IllegalOption, "name", 615, 7), nullptr)
+      << "a cross cannot set name (IEEE 1800-2023 19.7, Table 19-2)";
+  EXPECT_NE(findEvent(EventType::IllegalOption, "per_instance", 616, 7), nullptr)
+      << "a cross cannot set per_instance (IEEE 1800-2023 19.7, Table 19-2)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, GetInstCoverageOutsideCovergroupLevelIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'option.get_inst_coverage' in a coverpoint or a cross is accepted (IEEE "
+                  "1800-2023 19.7, Table 19-2)";
+  EXPECT_TRUE(hasOptionErrorAt(610))
+      << "get_inst_coverage is for the covergroup only (IEEE 1800-2023 19.7, Table 19-2)";
+  EXPECT_TRUE(hasOptionErrorAt(617))
+      << "get_inst_coverage is for the covergroup only (IEEE 1800-2023 19.7, Table 19-2)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, CrossNumPrintMissingInCoverpointIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'option.cross_num_print_missing' in a coverpoint is accepted (IEEE "
+                  "1800-2023 19.7, Table 19-2)";
+  EXPECT_TRUE(hasOptionErrorAt(611))
+      << "a coverpoint cannot set cross_num_print_missing (IEEE 1800-2023 19.7, Table 19-2)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, CrossRetainAutoBinsInCoverpointIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'option.cross_retain_auto_bins' in a coverpoint is accepted (IEEE "
+                  "1800-2023 19.7, Table 19-2)";
+  EXPECT_TRUE(hasOptionErrorAt(612))
+      << "a coverpoint cannot set cross_retain_auto_bins (IEEE 1800-2023 19.7, Table 19-2)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, AutoBinMaxInCrossIsRejected) {
+  GTEST_SKIP()
+      << "no diagnostic implemented; 'option.auto_bin_max' in a cross is accepted (IEEE 1800-2023 19.7, Table 19-2)";
+  EXPECT_TRUE(hasOptionErrorAt(618)) << "a cross cannot set auto_bin_max (IEEE 1800-2023 19.7, Table 19-2)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, DetectOverlapInCrossIsRejected) {
+  GTEST_SKIP()
+      << "no diagnostic implemented; 'option.detect_overlap' in a cross is accepted (IEEE 1800-2023 19.7, Table 19-2)";
+  EXPECT_TRUE(hasOptionErrorAt(619)) << "a cross cannot set detect_overlap (IEEE 1800-2023 19.7, Table 19-2)";
+}
+
+// --- 19.7.1: levels of the type options --------------------------------------
+
+// "Table 19-4 summarizes the syntactical level (covergroup, coverpoint, or cross)
+// in which type options can be specified."
+TEST_F(Chapter19ErrorRulesTest, StrobeOutsideCovergroupLevelIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'type_option.strobe' in a coverpoint or a cross is accepted (IEEE "
+                  "1800-2023 19.7.1, Table 19-4)";
+  EXPECT_TRUE(hasOptionErrorAt(630)) << "strobe is for the covergroup only (IEEE 1800-2023 19.7.1, Table 19-4)";
+  EXPECT_TRUE(hasOptionErrorAt(635)) << "strobe is for the covergroup only (IEEE 1800-2023 19.7.1, Table 19-4)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, MergeInstancesOutsideCovergroupLevelIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'type_option.merge_instances' in a coverpoint or a cross is accepted "
+                  "(IEEE 1800-2023 19.7.1, Table 19-4)";
+  EXPECT_TRUE(hasOptionErrorAt(631))
+      << "merge_instances is for the covergroup only (IEEE 1800-2023 19.7.1, Table 19-4)";
+  EXPECT_TRUE(hasOptionErrorAt(636))
+      << "merge_instances is for the covergroup only (IEEE 1800-2023 19.7.1, Table 19-4)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, DistributeFirstOutsideCovergroupLevelIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'type_option.distribute_first' in a coverpoint or a cross is accepted "
+                  "(IEEE 1800-2023 19.7.1, Table 19-4)";
+  EXPECT_TRUE(hasOptionErrorAt(632))
+      << "distribute_first is for the covergroup only (IEEE 1800-2023 19.7.1, Table 19-4)";
+  EXPECT_TRUE(hasOptionErrorAt(637))
+      << "distribute_first is for the covergroup only (IEEE 1800-2023 19.7.1, Table 19-4)";
+}
+
+// --- 19.7, 19.7.1: values of options -----------------------------------------
+
+// "Specifying a value for the same option more than once within the same
+// covergroup definition shall be an error."
+TEST_F(Chapter19ErrorRulesTest, InstanceOptionSetTwiceIsRejected) {
+  GTEST_SKIP()
+      << "no diagnostic implemented; 'option.goal = 95;' after 'option.goal = 90;' is accepted (IEEE 1800-2023 19.7)";
+  EXPECT_TRUE(hasOptionErrorAt(648)) << "an option can be set only once (IEEE 1800-2023 19.7)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, TypeOptionSetTwiceIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; a second 'type_option.comment' in the same covergroup is accepted (IEEE "
+                  "1800-2023 19.7)";
+  EXPECT_TRUE(hasOptionErrorAt(650)) << "a type option can be set only once (IEEE 1800-2023 19.7)";
+}
+
+// "Different instances of a covergroup cannot assign different values to type
+// options. This is syntactically disallowed because these options can only be
+// initialized via constant expressions (see 11.2.1)."
+TEST_F(Chapter19ErrorRulesTest, TypeOptionWithFormalIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'type_option.goal = formal;' with a formal argument of the covergroup is "
+                  "accepted (IEEE 1800-2023 19.7.1)";
+  EXPECT_TRUE(hasOptionErrorAt(651)) << "a type option needs a constant expression (IEEE 1800-2023 19.7.1)";
+}
+
+// Table 19-3, weight: "The specified weight shall be a non-negative integral
+// value." Row719 covers option.weight.
+TEST_F(Chapter19ErrorRulesTest, NegativeTypeWeightIsRejected) {
+  GTEST_SKIP()
+      << "no diagnostic implemented; 'type_option.weight = -2;' is accepted (IEEE 1800-2023 19.7.1, Table 19-3)";
+  EXPECT_TRUE(hasOptionErrorAt(652)) << "a weight cannot be negative (IEEE 1800-2023 19.7.1, Table 19-3)";
 }
 
 }  // namespace hlc
