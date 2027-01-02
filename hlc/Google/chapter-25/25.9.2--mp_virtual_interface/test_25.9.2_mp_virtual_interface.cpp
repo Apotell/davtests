@@ -135,6 +135,8 @@
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
+#include <hldb/vpi_hldb.h>
+#include <cstdint>
 #include <initializer_list>
 #include <string_view>
 #include <vector>
@@ -320,6 +322,96 @@ TEST_F(MpVirtualInterfaceTest, ClassMember) {
 TEST_F(MpVirtualInterfaceTest, CompilesWithoutErrors) {
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+// --- VPI view (IEEE 1800-2023 37.29, 37.30) ----
+
+// 37.29/37.30: "virtual A_Bus vplain;" is a virtual interface var of top whose vpiTypespec is an
+// interface typespec for the interface: vpiDefName A_Bus (detail 1), vpiIsModPort FALSE and no
+// vpiParent (detail 2).
+TEST_F(MpVirtualInterfaceTest, VpiInterfaceTypespecOfInterface) {
+  GTEST_SKIP()
+      << "HLC gives top no vpiVirtualInterfaceVar objects, and the vpiTypespec of a virtual interface variable is not "
+         "an interface typespec with the interface name; IEEE 1800-2023 37.29, 37.30 details 1, 2";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle vplain = vpiFind(handles, vpiVirtualInterfaceVar, top, vpiName, "vplain");
+  ASSERT_NE(vplain, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, vplain), vpiVirtualInterfaceVar);
+  vpiHandle typespec = handles.keep(vpi_handle(vpiTypespec, vplain));
+  ASSERT_NE(typespec, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, typespec), vpiInterfaceTypespec);
+  EXPECT_EQ(vpiText(vpiDefName, typespec), std::string_view("A_Bus"));
+  EXPECT_EQ(vpi_get(vpiIsModPort, typespec), 0);
+  EXPECT_EQ(handles.keep(vpi_handle(vpiParent, typespec)), nullptr);
+}
+
+// 37.30: "virtual A_Bus.TB vtb;" has an interface typespec for the modport: vpiDefName TB (detail 1),
+// vpiIsModPort TRUE, and (detail 2) vpiParent the interface typespec of A_Bus.
+TEST_F(MpVirtualInterfaceTest, VpiInterfaceTypespecOfModport) {
+  GTEST_SKIP()
+      << "HLC gives top no vpiVirtualInterfaceVar objects, and the interface typespec of a modport has neither the "
+         "modport name, vpiIsModPort nor the interface typespec as parent; IEEE 1800-2023 37.29, 37.30 details 1, 2";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle vtb = vpiFind(handles, vpiVirtualInterfaceVar, top, vpiName, "vtb");
+  ASSERT_NE(vtb, nullptr);
+  vpiHandle typespec = handles.keep(vpi_handle(vpiTypespec, vtb));
+  ASSERT_NE(typespec, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, typespec), vpiInterfaceTypespec);
+  EXPECT_EQ(vpiText(vpiDefName, typespec), std::string_view("TB"));
+  EXPECT_EQ(vpi_get(vpiIsModPort, typespec), 1);
+  vpiHandle parent = handles.keep(vpi_handle(vpiParent, typespec));
+  ASSERT_NE(parent, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, parent), vpiInterfaceTypespec);
+  EXPECT_EQ(vpiText(vpiDefName, parent), std::string_view("A_Bus"));
 }
 
 }  // namespace hlc
