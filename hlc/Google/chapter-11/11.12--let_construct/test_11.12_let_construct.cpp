@@ -115,8 +115,13 @@
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/seq_formal_decl.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_hldb.h>
 #include <hldb/vpi_user.h>
+#include <cstdint>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -315,6 +320,92 @@ TEST_F(LetConstructTest, DEndsUpEqualToLetBodyResult) {
   const hldb::Constant *const finalValue = d->getExpr<hldb::Constant>();
   ASSERT_NE(finalValue, nullptr) << "d's post-assignment runtime value is not captured anywhere";
   EXPECT_EQ(finalValue->getDecompile(), "1");
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+
+namespace {
+// The right-hand side of the only statement of the begin-end block of the only initial block of top.
+vpiHandle initialAssignmentRhs(VpiHandles &handles, const hldb::Design *design) {
+  vpiHandle top = vpiDefinition(handles, design, vpiAllModules, "top");
+  if (top == nullptr) return nullptr;
+  const std::vector<vpiHandle> processes = vpiObjects(handles, vpiProcess, top);
+  if (processes.size() != 1u) return nullptr;
+  vpiHandle block = handles.keep(vpi_handle(vpiStmt, processes[0]));
+  if (block == nullptr) return nullptr;
+  const std::vector<vpiHandle> statements = vpiObjects(handles, vpiStmt, block);
+  if (statements.size() != 1u) return nullptr;
+  return handles.keep(vpi_handle(vpiRhs, statements[0]));
+}
+}  // namespace
+// --- VPI view (IEEE 1800-2023 37.57) ----
+
+// 37.57: top declares the let decl op; "op(.x(a), .y(b), .z(c))" is a let expr whose vpiLetDecl is
+// that declaration and (detail 1) whose arguments are a, b and c in the order of the formals x, y, z.
+TEST_F(LetConstructTest, VpiLetExpr) {
+  GTEST_SKIP() << "HLC returns argument wrapper objects, not the argument expressions, for vpiArgument of a let expr; "
+                  "IEEE 1800-2023 37.57";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle decl = vpiFind(handles, vpiLetDecl, top, vpiName, "op");
+  ASSERT_NE(decl, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, decl), vpiLetDecl);
+  vpiHandle rhs = initialAssignmentRhs(handles, m_design);
+  ASSERT_NE(rhs, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, rhs), vpiLetExpr);
+  vpiHandle letDecl = handles.keep(vpi_handle(vpiLetDecl, rhs));
+  ASSERT_NE(letDecl, nullptr);
+  EXPECT_EQ(vpiText(vpiName, letDecl), std::string_view("op"));
+  const std::vector<vpiHandle> arguments = vpiObjects(handles, vpiArgument, rhs);
+  ASSERT_EQ(arguments.size(), 3u);
+  EXPECT_EQ(vpiText(vpiName, arguments[0]), std::string_view("a"));
+  EXPECT_EQ(vpiText(vpiName, arguments[1]), std::string_view("b"));
+  EXPECT_EQ(vpiText(vpiName, arguments[2]), std::string_view("c"));
 }
 
 }  // namespace hlc

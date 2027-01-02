@@ -93,8 +93,13 @@
 #include <hldb/module.h>
 #include <hldb/net.h>
 #include <hldb/ref_obj.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_hldb.h>
 #include <hldb/vpi_user.h>
+#include <cstdint>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -233,6 +238,104 @@ TEST_F(ClockingBlockSignalsTest, CompilerReportsZeroErrors) {
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
   EXPECT_EQ(stats.m_warnings, 0);
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+// --- VPI view (IEEE 1800-2023 37.48) ----
+
+// 37.48: top has the clocking block ck1. Its vpiClockingEvent is the event control @(posedge clk).
+// Detail 1: vpiInputSkew and vpiOutputSkew of the block are the delay controls of the default
+// skews, #10ns and #5ns.
+TEST_F(ClockingBlockSignalsTest, VpiClockingBlock) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle ck1 = vpiFind(handles, vpiClockingBlock, top, vpiName, "ck1");
+  ASSERT_NE(ck1, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, ck1), vpiClockingBlock);
+  vpiHandle event = handles.keep(vpi_handle(vpiClockingEvent, ck1));
+  ASSERT_NE(event, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, event), vpiEventControl);
+  vpiHandle inputSkew = handles.keep(vpi_handle(vpiInputSkew, ck1));
+  ASSERT_NE(inputSkew, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, inputSkew), vpiDelayControl);
+  vpiHandle outputSkew = handles.keep(vpi_handle(vpiOutputSkew, ck1));
+  ASSERT_NE(outputSkew, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, outputSkew), vpiDelayControl);
+}
+
+// 37.48: the clocking io decls of ck1 are a (input), b and c (outputs). Detail 4: vpiExpr is the
+// signal each one references. Detail 1: "output #3ns c" has its own vpiOutputSkew, a delay control.
+TEST_F(ClockingBlockSignalsTest, VpiClockingIODecls) {
+  GTEST_SKIP() << "HLC returns NULL for vpiExpr of a clocking io decl; the signal it references is required, IEEE "
+                  "1800-2023 37.48 detail 4";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle ck1 = vpiFind(handles, vpiClockingBlock, top, vpiName, "ck1");
+  ASSERT_NE(ck1, nullptr);
+  struct Expected final {
+    std::string_view m_name;
+    int32_t m_direction;
+  };
+  for (const Expected &e : {Expected{"a", vpiInput}, Expected{"b", vpiOutput}, Expected{"c", vpiOutput}}) {
+    vpiHandle ioDecl = vpiFind(handles, vpiClockingIODecl, ck1, vpiName, e.m_name);
+    ASSERT_NE(ioDecl, nullptr) << e.m_name;
+    EXPECT_EQ(vpi_get(vpiType, ioDecl), vpiClockingIODecl) << e.m_name;
+    EXPECT_EQ(vpi_get(vpiDirection, ioDecl), e.m_direction) << e.m_name;
+    vpiHandle expr = handles.keep(vpi_handle(vpiExpr, ioDecl));
+    ASSERT_NE(expr, nullptr) << e.m_name;
+    EXPECT_EQ(vpiText(vpiName, expr), e.m_name);
+  }
+  vpiHandle c = vpiFind(handles, vpiClockingIODecl, ck1, vpiName, "c");
+  ASSERT_NE(c, nullptr);
+  vpiHandle skew = handles.keep(vpi_handle(vpiOutputSkew, c));
+  ASSERT_NE(skew, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, skew), vpiDelayControl);
 }
 
 }  // namespace hlc
