@@ -85,6 +85,11 @@
 //     22.3 `resetall fixtures assert the same default values.
 //   - Runtime behavior: the fixture has none. 'top' is empty, so nothing
 //     happens while simulation time advances.
+//
+// Second suite, IncludeNestingTest (fixture 22.4--include-nesting.hlc, source
+// 22.4--include-nesting.sv with include_nesting/nest-01.svh ... nest-15.svh): 15 levels of include
+// nesting (22.4), the minimum an implementation shall support. It has its own compile because the
+// checks above count the files and macros of their own fixture.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -93,6 +98,7 @@
 #include <hldb/Utils.h>
 #include <hldb/design.h>
 #include <hldb/module.h>
+#include <hldb/parameter.h>
 #include <hldb/port.h>
 #include <hldb/source_file.h>
 #include <hldb/vpi_user.h>
@@ -289,6 +295,31 @@ TEST_F(IncludeBasicTest, TopIsTheOnlyTopLevelInstance) {
     // are no top-level instances.
     EXPECT_EQ(countOf(m_design->getTopModules()), 0u);
   }
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 22.4--include-nesting.sv: the file includes include_nesting/nest-01.svh, which includes
+// nest-02.svh, and so on down to nest-15.svh -- 15 levels of include nesting. The innermost file
+// defines NEST_DEPTH, which module top uses.
+//
+// 22.4: "Implementations may limit the maximum number of levels to which include files can be
+// nested, but the limit shall be at least 15."
+//
+// Checked: the innermost macro reaches module top (DEPTH is 15).
+
+class IncludeNestingTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "22.4--include-nesting.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(IncludeNestingTest, FifteenLevelsOfIncludeNesting) {
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+  const hldb::Parameter *const depth = hldb::findByName<hldb::Parameter>("DEPTH", top->getParameters());
+  ASSERT_NE(depth, nullptr);
+  ASSERT_NE(depth->getExpr(), nullptr) << "NEST_DEPTH, defined 15 include levels down, is not expanded";
+  EXPECT_EQ(depth->getExpr()->getDecompile(), std::string_view("15"));
 }
 
 }  // namespace hlc

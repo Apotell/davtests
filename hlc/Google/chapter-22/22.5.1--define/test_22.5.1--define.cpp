@@ -97,15 +97,22 @@
 //     SomestringDefinition, which ignore white space.
 //   - No check is gated on Design::getElaborated(). The 23.3.1 error an
 //     elaborating run may report is excluded, not asserted.
+//
+// Second suite, TripleQuotesInMacrosTest (fixture 22.5.1--triple-quotes-in-macros.hlc, source
+// 22.5.1--triple-quotes-in-macros.sv): a macro built with `""" and a triple-quoted string literal
+// spanning lines in macro text (22.5.1). It has its own compile so that what HLC does not handle
+// there cannot reach the checks above.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
 #include <hldb/checker_decl.h>
 #include <hldb/class_defn.h>
 #include <hldb/config_decl.h>
+#include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/directive.h>
 #include <hldb/hldb_vpi_user.h>
@@ -114,6 +121,7 @@
 #include <hldb/module.h>
 #include <hldb/package.h>
 #include <hldb/param_assign.h>
+#include <hldb/parameter.h>
 #include <hldb/preproc_macro_definition.h>
 #include <hldb/preproc_macro_instance.h>
 #include <hldb/program.h>
@@ -122,6 +130,7 @@
 #include <hldb/udp_defn.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 #include <algorithm>
 #include <cstddef>
@@ -385,6 +394,52 @@ TEST_F(DefineTest, NoDesignObjectsDeclared) {
   EXPECT_EQ(countFromSourceFile(m_unit->getParameters()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getVariables()), 0u);
   EXPECT_EQ(countFromSourceFile(m_unit->getTypedefs()), 0u);
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 22.5.1--triple-quotes-in-macros.sv: a macro built with `""" (22.5.1), and a
+// triple-quoted string literal spanning lines in macro text (22.5.1).
+//
+// Checked: the string values of TQS and TL.
+//
+// HLC handles neither form yet: each test is skipped with the reason.
+
+class TripleQuotesInMacrosTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "22.5.1--triple-quotes-in-macros.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
+
+  // The value of string local parameter 'name' of module top.
+  static std::string getStringValue(std::string_view name) {
+    const hldb::Module *const top = getTop();
+    if (top == nullptr) return "<no top>";
+    const hldb::Parameter *const p = hldb::findByName<hldb::Parameter>(name, top->getParameters());
+    const hldb::Constant *const c = (p == nullptr) ? nullptr : p->getExpr<hldb::Constant>();
+    if (c == nullptr) return "<no constant>";
+    EXPECT_EQ(c->getConstType(), vpiStringConst);
+    return std::string(c->getValue());
+  }
+};
+
+TEST_F(TripleQuotesInMacrosTest, BacktickTripleQuoteBuildsATripleQuotedString) {
+  GTEST_SKIP() << "HLC does not expand `\"\"\" in macro text to a triple-quoted string (IEEE 1800-2023 22.5.1)";
+  // 22.5.1: "a `\"\"\" overrides the usual meaning of \"\"\", indicating that the expansion shall
+  // include the triple quotation mark, substitution of actual arguments, and expansions of embedded
+  // macros." -- `TQ(x) expands to """a x""".
+  EXPECT_NE(getStringValue("TQS").find("a x"), std::string::npos) << getStringValue("TQS");
+}
+
+TEST_F(TripleQuotesInMacrosTest, TripleQuotedStringSpansLinesInMacroText) {
+  GTEST_SKIP() << "HLC ends the macro text at a newline inside a triple-quoted string (IEEE 1800-2023 22.5.1)";
+  // 22.5.1: "A newline character that is not contained in a triple-quoted string literal or in a
+  // block comment and is not preceded by a backslash shall end the macro text." -- TEST is the whole
+  // three-line string.
+  const std::string value = getStringValue("TL");
+  EXPECT_NE(value.find("two"), std::string::npos) << value;
+  EXPECT_NE(value.find("lines"), std::string::npos) << value;
 }
 }  // namespace hlc
 
