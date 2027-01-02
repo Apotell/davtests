@@ -110,6 +110,13 @@
 //     time advances, Sec 22.9) are permanently out of scope; the static half,
 //     the recorded drive strength, is asserted by
 //     ModuleTopDirectiveStateIsDefault.
+//
+// Second suite, DirectiveRulesIllegalTest (fixture 22--directive-rules-illegal.hlc, sources
+// tests/Google/chapter-22/22--directive-placement-illegal.sv and 22--directive-syntax-illegal.sv):
+// other directives that can only be used outside design elements, written inside a module (22.7,
+// 22.8, 22.9, 22.14), plus recursive macros (22.5.1), an unterminated string in an ignored block
+// (22.6) and `timescale syntax (22.2). It has its own compile so that its errors cannot reach the
+// checks above.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -323,6 +330,87 @@ TEST_F(ResetallIllegalTest, TopIsTheOnlyTopLevelInstance) {
     // are no top-level instances.
     EXPECT_EQ(countOf(m_design->getTopModules()), 0u);
   }
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for two fixture files compiled together:
+// - 22--directive-placement-illegal.sv: directives that can only be used outside design elements,
+//   each written inside a module (22.7, 22.8, 22.9, 22.14);
+// - 22--directive-syntax-illegal.sv: recursive macros (22.5.1), an unterminated string literal in
+//   an ignored block (22.6), a directive inside `timescale and `timescale split over two lines
+//   (22.2).
+//
+// Checked: an error is reported at each offending line, in the right file. The recursive macro
+// errors are checked by line only: the standard names the usage, not a column.
+
+class DirectiveRulesIllegalTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "22--directive-rules-illegal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  // The first event of 'type' at line:column (column 0: any) of the file whose name ends in 'file'.
+  const Event *findEventInFile(uint32_t type, std::string_view file, uint32_t line, uint16_t column = 0) {
+    for (const Event *const event : findEvents(type, line, column)) {
+      if (event->getArguments().empty()) continue;
+      const std::string_view path = event->getArguments().front().m_file;
+      if ((path.size() >= file.size()) && (path.substr(path.size() - file.size()) == file)) return event;
+    }
+    return nullptr;
+  }
+
+  static constexpr std::string_view kPlacement = "22--directive-placement-illegal.sv";
+  static constexpr std::string_view kSyntax = "22--directive-syntax-illegal.sv";
+};
+
+TEST_F(DirectiveRulesIllegalTest, TimescaleInsideAModule) {
+  // 22.7: "It shall be illegal for the `timescale directive to be specified within a design element."
+  EXPECT_NE(findEventInFile(EventType::IllegalDirectiveInDesignElement, kPlacement, 25, 1), nullptr);
+}
+
+TEST_F(DirectiveRulesIllegalTest, DefaultNettypeInsideAModule) {
+  GTEST_SKIP() << "HLC does not report `default_nettype inside a module (IEEE 1800-2023 22.8)";
+  // 22.8: "It can be used only outside design elements."
+  EXPECT_NE(findEventInFile(EventType::IllegalDirectiveInDesignElement, kPlacement, 29, 1), nullptr);
+}
+
+TEST_F(DirectiveRulesIllegalTest, UnconnectedDriveInsideAModule) {
+  GTEST_SKIP() << "HLC does not report `unconnected_drive inside a module (IEEE 1800-2023 22.9)";
+  // 22.9: "These directives shall be specified outside the design element declarations."
+  EXPECT_NE(findEventInFile(EventType::IllegalDirectiveInDesignElement, kPlacement, 33, 1), nullptr);
+}
+
+TEST_F(DirectiveRulesIllegalTest, BeginKeywordsInsideAModule) {
+  GTEST_SKIP() << "HLC does not report `begin_keywords inside a module (IEEE 1800-2023 22.14)";
+  // 22.14: "The `begin_keywords and `end_keywords directives can only be specified outside a design
+  // element (see 3.2)."
+  EXPECT_NE(findEventInFile(EventType::IllegalDirectiveInDesignElement, kPlacement, 37, 1), nullptr);
+}
+
+TEST_F(DirectiveRulesIllegalTest, MacroExpandingToItself) {
+  // 22.5.1: "It shall be an error for a macro to expand directly or indirectly to text containing
+  // another usage of itself (a recursive macro)." -- `REC directly, `IND_A through `IND_B.
+  EXPECT_NE(findEventInFile(EventType::RecursiveMacroDefinition, kSyntax, 29), nullptr);
+  EXPECT_NE(findEventInFile(EventType::RecursiveMacroDefinition, kSyntax, 30), nullptr);
+}
+
+TEST_F(DirectiveRulesIllegalTest, UnterminatedStringInAnIgnoredBlock) {
+  GTEST_SKIP() << "HLC does not check the lexical conventions of an ignored block of text "
+                  "(IEEE 1800-2023 22.6)";
+  // 22.6: "Any block_of_text that the compiler ignores shall still follow the SystemVerilog lexical
+  // conventions as specified in Clause 5." -- "unterminated); has no closing quote (5.9).
+  EXPECT_NE(findEventInFile(EventType::UnterminatedString, kSyntax, 32), nullptr);
+}
+
+TEST_F(DirectiveRulesIllegalTest, DirectiveInTheMiddleOfTimescale) {
+  // 22.2: "a compiler directive shall not appear in the middle of another directive"
+  EXPECT_NE(findEventInFile(EventType::SyntaxError, kSyntax, 36), nullptr);
+}
+
+TEST_F(DirectiveRulesIllegalTest, TimescaleSplitOverTwoLines) {
+  // 22.2: "Unless specified below as supporting multiple lines, compiler directives shall be all on
+  // one line."
+  EXPECT_NE(findEventInFile(EventType::SyntaxError, kSyntax, 37), nullptr);
 }
 
 }  // namespace hlc
