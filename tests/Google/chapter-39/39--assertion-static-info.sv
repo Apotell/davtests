@@ -12,7 +12,7 @@
  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  See the License for the specific language governing permissions and
  limitations under the License.
-
+*/
 /*
 :name: assertion_static_info
 :description: Assertion handles and static assertion information read through VPI
@@ -31,5 +31,26 @@ module top(input logic clk, input logic a, input logic b);
     ia1: assert (a);
     im1: assume (b);
     ic1: cover (a && b);
+  end
+endmodule
+
+// Instances of declared properties and sequences. clocked and steps have a clock of their own.
+module declared(input logic clk, input logic clk2, input logic a, input logic b);
+  default clocking cb @(posedge clk); endclocking
+  property clocked;
+    @(negedge clk2) a |-> b;
+  endproperty
+  property plain;
+    a |-> b;
+  endproperty
+  sequence steps;
+    @(negedge clk2) a ##1 b;
+  endsequence
+  p1: assert property (clocked);
+  p2: assert property (plain);
+  s1: cover property (steps);
+  u1: assert #0 (a || b);
+  always @(posedge clk) begin : named
+    n1: assert property (a |-> b);
   end
 endmodule
