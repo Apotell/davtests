@@ -551,10 +551,14 @@ requirements:
 - clause: '27.5'
   requirement: 'Example 4, the memory module dimm: a case-generate on a concatenation, a loop block word16 and a
     task in the block, called as word16[3].p.read_mem'
-  asserted_by: []
-  hlc_reports: 'r22: no message for a reduced version of the example (a case on {MEM_SIZE, MEM_WIDTH}, the loop,
-    the task and the hierarchical call)'
-  status: Not tested
+  asserted_by:
+  - 27.5--gen_case_adder
+  asserted_note: 27.5--gen_case_adder (CaseOnConcatenationOfParameters, ItemIsAConcatenationOfConstants, BlockMemoryHoldsLoopAndTask,
+    LoopBlockWord16HoldsInstanceP, CallsReachTaskOfInstanceThroughBlockArray, CompilesWithoutErrors)
+  hlc_reports: 'No message. Tests: Full LRM Example 4: case on {MEM_SIZE, MEM_WIDTH}, loop block word16 with instance p,
+    task in block memory, word16[k].p.read_mem binds to sms_08b216t0''s task; no errors. r22: no message for a reduced version
+    of the example (a case on {MEM_SIZE, MEM_WIDTH}, the loop, the task and the hierarchical call)'
+  status: Supported
 - clause: '27.6'
   requirement: '"All unnamed generate blocks will be given the name "genblk<n>" where <n> is the number assigned
     to its enclosing generate construct."'
