@@ -25,7 +25,10 @@
 //   declaration"; a function has no time-controlling statements (13.4).
 // - 9.3.2: "A return statement within the context of a fork-join block is illegal", also inside a
 //   begin-end block nested in the fork.
+// - 9.4.2: "Event expressions shall return singular values": @(arr) on an unpacked array.
 // - 9.4.2.4: "automatic variables used as sequence arguments shall result in an error."
+// - 9.6.2: "The disable statement can be used to disable named blocks within a function, but cannot be
+//   used to disable functions."
 // - 9.7: "attempts to call new shall not create a new process and shall instead result in an error. The
 //   process class cannot be extended." process::self() is legal.
 // Arguments: illegal_process_rules.hlc
@@ -87,6 +90,14 @@ TEST_F(IllegalProcessRulesTest, ReportsNewOfProcess) {
 
 TEST_F(IllegalProcessRulesTest, ReportsOtherWriterOfVariableWrittenByFunctionCalledFromAlwaysFf) {
   EXPECT_NE(findEvent(EventType::MultipleAssigningProcesses, "f", 77, 11), nullptr) << "initial f = 0";
+}
+
+TEST_F(IllegalProcessRulesTest, ReportsEventExpressionThatIsNotSingular) {
+  EXPECT_NE(findEvent(EventType::IllegalEventExpression, "arr", 92, 13), nullptr) << "@(arr) on int arr[4]";
+}
+
+TEST_F(IllegalProcessRulesTest, ReportsDisableOfFunction) {
+  EXPECT_NE(findEvent(EventType::IllegalDisableTarget, "f2", 97, 13), nullptr) << "disable f2; inside function f2";
 }
 
 TEST_F(IllegalProcessRulesTest, ReportsReturnInBlockNestedInFork) {

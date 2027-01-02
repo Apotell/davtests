@@ -86,3 +86,14 @@ module fork_nested_return;
     join
   endtask
 endmodule
+
+module event_not_singular;
+  int arr[4];
+  initial @(arr) $display("x");     // illegal: an event expression shall be singular (9.4.2)
+endmodule
+
+module disable_function;
+  function void f2;
+    disable f2;                     // illegal: a function cannot be disabled (9.6.2)
+  endfunction
+endmodule
