@@ -15,7 +15,7 @@ subclauses:
   status: Not applicable
 - clause: 33.2.1
   title: Library notation
-  status: Not tested
+  status: Partially supported
 - clause: 33.2.2
   title: Basic configuration elements
   status: Not applicable
@@ -32,7 +32,7 @@ subclauses:
   - BUG-1
 - clause: 33.3.2
   title: Using multiple library map files
-  status: Not tested
+  status: Supported
 - clause: 33.3.3
   title: Mapping source files to libraries
   status: Not tested
@@ -109,7 +109,7 @@ subclauses:
   status: Not applicable
 - clause: '33.7'
   title: Displaying library binding information
-  status: Not tested
+  status: Partially supported
 - clause: '33.8'
   title: Library mapping examples
   status: Not applicable
@@ -131,9 +131,12 @@ requirements:
 - clause: 33.2.1
   requirement: '"The optional :config extension shall be used explicitly to refer to a config in the case where
     a config has the same name as a module/primitive."'
-  asserted_by: []
-  hlc_reports: Not tried
-  status: Not tested
+  asserted_by:
+  - illegal_config
+  asserted_note: illegal_config (UseClauseNamingAConfig)
+  hlc_reports: 'Tests: use lib1.csub:config modeled (getUseConfig); config/module same-name disambiguation is binding, not
+    tested.'
+  status: Partially supported
 - clause: 33.3.1
   requirement: '"all compliant tools shall provide a mechanism to specify one or more library map files to be used
     for a particular invocation of the tool."'
@@ -144,21 +147,27 @@ requirements:
   status: Supported
 - clause: 33.3.1
   requirement: '"If multiple map files are specified, then they shall be read in the order in which they are specified."'
-  asserted_by: []
-  hlc_reports: Not tried
-  status: Not tested
+  asserted_by:
+  - file_in_two_libraries
+  asserted_note: file_in_two_libraries (EveryMapFileIsRead)
+  hlc_reports: 'Tests: both map files read; reading order not asserted.'
+  status: Partially supported
 - clause: 33.3.1
   requirement: '"Paths that end in / shall include all files in the specified directory."'
-  asserted_by: []
-  hlc_reports: Not tried
-  status: Not tested
+  asserted_by:
+  - file_in_two_libraries
+  asserted_note: file_in_two_libraries (DirectoryPathIncludesAllItsFiles)
+  hlc_reports: 'Tests: the model is as the tests expect.'
+  status: Supported
 - clause: 33.3.1
   requirement: '"Any file encountered by the compiler that does not match any library''s file_path_spec shall by
     default be compiled into a library named work."'
-  asserted_by: []
-  hlc_reports: 'r09: module sub of the unmapped file r09b.sv has a vpiLibrary bound to Library name:work, and top
-    one bound to lib1; no message'
-  status: Not tested
+  asserted_by:
+  - file_in_two_libraries
+  asserted_note: file_in_two_libraries (UnmappedFileGoesToWork)
+  hlc_reports: 'Tests: the model is as the tests expect. r09: module sub of the unmapped file r09b.sv has a vpiLibrary bound
+    to Library name:work, and top one bound to lib1; no message'
+  status: Supported
 - clause: 33.3.1.1
   requirement: '"If a file name potentially matches multiple file path specifications, the path specifications shall
     be resolved in the following order" (a) to c))'
@@ -186,9 +195,11 @@ requirements:
   requirement: "\"a lib.map file can also include references to other lib.map files.\" \u2022 \"If the file path\
     \ specification, whether in an include or library statement, describes a relative path, it shall be relative\
     \ to the location of the file that contains the file path.\""
-  asserted_by: []
-  hlc_reports: Not tried
-  status: Not tested
+  asserted_by:
+  - file_in_two_libraries
+  asserted_note: file_in_two_libraries (IncludedMapPathIsRelativeToThatMap)
+  hlc_reports: 'Tests: include of another map, relative path resolved from the included map.'
+  status: Supported
 - clause: '33.4'
   requirement: '"A configuration may change the binding of a module, primitive, interface, or program instance,
     but shall not change the binding of a package."'
@@ -197,10 +208,13 @@ requirements:
   status: Not tested
 - clause: 33.4.1.1
   requirement: '"There shall be one and only one design statement"'
-  asserted_by: []
-  hlc_reports: 'r01: a second design (line 5) gets [SNT:PA1510] 5:2: Syntax error: mismatched input ''design'' expecting
-    {''default'', ''instance'', ''cell'', ''endconfig''},'
-  status: Not tested
+  asserted_by:
+  - illegal_config
+  asserted_note: illegal_config (SecondDesignStatement)
+  hlc_reports: 'Tests expect: [SNT:PA1510] 47:2: Syntax error. Tests: second design statement is a syntax error; config
+    with no design statement not tested. r01: a second design (line 5) gets [SNT:PA1510] 5:2: Syntax error: mismatched input
+    ''design'' expecting {''default'', ''instance'', ''cell'', ''endconfig''},'
+  status: Partially supported
 - clause: 33.4.1.1
   requirement: '"The cell or cells identified cannot be configurations themselves."'
   asserted_by: []
@@ -211,17 +225,21 @@ requirements:
   - BUG-2
 - clause: 33.4.1.1
   requirement: '"The design statement shall appear before any config rule statements in the config."'
-  asserted_by: []
-  hlc_reports: 'r02: default liblist lib1; before the design statement (line 4) gets [SNT:PA1510] 4:2: Syntax error:
-    mismatched input ''default'' expecting {''design'', ''localparam''},'
-  status: Not tested
+  asserted_by:
+  - illegal_config
+  asserted_note: illegal_config (RuleBeforeDesignStatement)
+  hlc_reports: 'Tests expect: [SNT:PA1510] 48:2: Syntax error. r02: default liblist lib1; before the design statement (line
+    4) gets [SNT:PA1510] 4:2: Syntax error: mismatched input ''default'' expecting {''design'', ''localparam''},'
+  status: Supported
 - clause: 33.4.1.2
   requirement: "\"The use expansion clause (see 33.4.1.6) cannot be used with a default selection clause.\" \u2022\
     \ 33.4.1.6: \"A use clause can only be used in conjunction with an instance or cell selection clause.\""
-  asserted_by: []
-  hlc_reports: 'r03: default use lib1.m; (line 5) gets [SNT:PA1510] 5:10: Syntax error: mismatched input ''use''
-    expecting ''liblist'','
-  status: Not tested
+  asserted_by:
+  - illegal_config
+  asserted_note: illegal_config (DefaultWithUseClause)
+  hlc_reports: 'Tests expect: [SNT:PA1510] 52:10: Syntax error. r03: default use lib1.m; (line 5) gets [SNT:PA1510] 5:10:
+    Syntax error: mismatched input ''use'' expecting ''liblist'','
+  status: Supported
 - clause: 33.4.1.2
   requirement: '"For other expansion clauses, there cannot be more than one default clause that specifies the expansion
     clause."'
@@ -320,10 +338,14 @@ requirements:
 - clause: '33.7'
   requirement: '"The following VPI properties shall exist for objects of type vpiModule": vpiLibrary, vpiCell and
     vpiConfig'
-  asserted_by: []
-  hlc_reports: 'r09 and r11: each module of the definition model has vpiLibrary (a reference to its Library) and
-    vpiCell; the config that bound an instance is an instance property, which needs the elaborated model'
-  status: UNVERIFIED
+  asserted_by:
+  - file_in_two_libraries
+  asserted_note: file_in_two_libraries (ExplicitFileNameMapsTheFile, DirectoryPathIncludesAllItsFiles, UnmappedFileGoesToWork,
+    EveryMapFileIsRead, IncludedMapPathIsRelativeToThatMap)
+  hlc_reports: 'Tests: library and cell of module definitions asserted; instance-level vpiLibrary/vpiCell and vpiConfig
+    need elaboration. r09 and r11: each module of the definition model has vpiLibrary (a reference to its Library) and vpiCell;
+    the config that bound an instance is an instance property, which needs the elaborated model'
+  status: Partially supported
 - clause: 33.8.1
   requirement: '"it shall be necessary for all compliant tools to provide a mechanism of specifying a library search
     order on the command line that overrides the default order from the library map file."'
