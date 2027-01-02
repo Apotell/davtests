@@ -76,15 +76,21 @@
 
 #include <hldb/Utils.h>
 #include <hldb/begin.h>
+#include <hldb/class_defn.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/function.h>
 #include <hldb/initial.h>
+#include <hldb/interface.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
+#include <hldb/package.h>
+#include <hldb/program.h>
 #include <hldb/ref_obj.h>
 #include <hldb/sys_task_call.h>
 #include <hldb/task.h>
 #include <hldb/task_call.h>
+#include <hldb/unit.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -102,6 +108,27 @@ class TaskAutomaticTest : public Test {
     const hldb::Module *const top = getTop();
     if (top == nullptr || top->getTaskFuncs() == nullptr || top->getTaskFuncs()->empty()) return nullptr;
     return any_cast<hldb::Task>(top->getTaskFuncs()->at(0));
+  }
+
+  static void checkLifetime(const hldb::TaskFuncCollection *subroutines, bool automatic) {
+    ASSERT_NE(subroutines, nullptr);
+    const hldb::Task *const task = hldb::findByName<hldb::Task>("t", subroutines);
+    ASSERT_NE(task, nullptr);
+    EXPECT_EQ(task->getAutomatic(), automatic) << "task";
+    const hldb::Function *const function = hldb::findByName<hldb::Function>("f", subroutines);
+    ASSERT_NE(function, nullptr);
+    EXPECT_EQ(function->getAutomatic(), automatic) << "function";
+  }
+
+  static void checkVariable(std::string_view module, std::string_view name, bool automatic) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    ASSERT_NE(object, nullptr);
+    ASSERT_NE(object->getTaskFuncs(), nullptr);
+    for (const hldb::TaskFunc *const subroutine : *object->getTaskFuncs()) {
+      const hldb::Variable *const variable = hldb::findByName<hldb::Variable>(name, subroutine->getVariables());
+      ASSERT_NE(variable, nullptr) << subroutine->getName();
+      EXPECT_EQ(variable->getAutomatic(), automatic) << subroutine->getName();
+    }
   }
 };
 
@@ -205,6 +232,62 @@ TEST_F(TaskAutomaticTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 13.3.1, 13.4.2: in a module, interface, package or program, tasks and functions default to static.
+TEST_F(TaskAutomaticTest, SubroutinesAreStaticByDefault) {
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("static_module", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  checkLifetime(module->getTaskFuncs(), false);
+  const hldb::Interface *const bus =
+      hldb::findByDefName<hldb::Interface>("static_interface", m_design->getAllInterfaces());
+  ASSERT_NE(bus, nullptr);
+  checkLifetime(bus->getTaskFuncs(), false);
+  const hldb::Package *const package = hldb::findByDefName<hldb::Package>("static_package", m_design->getAllPackages());
+  ASSERT_NE(package, nullptr);
+  checkLifetime(package->getTaskFuncs(), false);
+  const hldb::Program *const program = hldb::findByDefName<hldb::Program>("static_program", m_design->getAllPrograms());
+  ASSERT_NE(program, nullptr);
+  checkLifetime(program->getTaskFuncs(), false);
+}
+
+// Sec 13.3.1, 13.4.2: in an automatic module, interface, package or program, they are automatic.
+TEST_F(TaskAutomaticTest, SubroutinesTakeTheLifetimeOfAnAutomaticScope) {
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("automatic_module", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  checkLifetime(module->getTaskFuncs(), true);
+  const hldb::Interface *const bus =
+      hldb::findByDefName<hldb::Interface>("automatic_interface", m_design->getAllInterfaces());
+  ASSERT_NE(bus, nullptr);
+  checkLifetime(bus->getTaskFuncs(), true);
+  const hldb::Package *const package =
+      hldb::findByDefName<hldb::Package>("automatic_package", m_design->getAllPackages());
+  ASSERT_NE(package, nullptr);
+  checkLifetime(package->getTaskFuncs(), true);
+  const hldb::Program *const program =
+      hldb::findByDefName<hldb::Program>("automatic_program", m_design->getAllPrograms());
+  ASSERT_NE(program, nullptr);
+  checkLifetime(program->getTaskFuncs(), true);
+}
+
+// Sec 13.3.1, 13.4.2: tasks and functions of a class are always automatic.
+TEST_F(TaskAutomaticTest, ClassMethodsAreAutomatic) {
+  const hldb::ClassDefn *const object =
+      hldb::findByDefName<hldb::ClassDefn>("automatic_class", m_unit->getClassDefns());
+  ASSERT_NE(object, nullptr);
+  checkLifetime(object->getMethods(), true);
+}
+
+// Sec 13.3.1, 13.4.2: a static subroutine can have automatic variables.
+TEST_F(TaskAutomaticTest, StaticSubroutineCanHaveAnAutomaticVariable) {
+  checkVariable("static_module", "a", false);
+  checkVariable("static_module", "b", true);
+}
+
+// Sec 13.3.1, 13.4.2: an automatic subroutine can have static variables.
+TEST_F(TaskAutomaticTest, AutomaticSubroutineCanHaveAStaticVariable) {
+  checkVariable("automatic_module", "a", true);
+  checkVariable("automatic_module", "b", false);
 }
 
 }  // namespace hlc

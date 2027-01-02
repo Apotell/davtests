@@ -66,6 +66,7 @@
 //     compile-time property
 
 #include <hlc/Common/ISession.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -76,6 +77,7 @@
 #include <hldb/initial.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
+#include <hldb/logic_typespec.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -99,6 +101,13 @@ class FunctionTest : public Test {
     const hldb::Module *const top = getTop();
     if (top == nullptr || top->getTaskFuncs() == nullptr || top->getTaskFuncs()->empty()) return nullptr;
     return any_cast<hldb::Function>(top->getTaskFuncs()->at(0));
+  }
+
+  template <typename T>
+  static const T *getSubroutine(std::string_view module, std::string_view name) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getTaskFuncs() == nullptr) return nullptr;
+    return hldb::findByName<T>(name, object->getTaskFuncs());
   }
 };
 
@@ -196,6 +205,67 @@ TEST_F(FunctionTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 13.4: with the implicit syntax, the return type is as if logic had been written before the dimensions.
+TEST_F(FunctionTest, ImplicitReturnTypeIsLogic) {
+  const std::string_view names[] = {"ranged", "signed_range", "scalar"};
+  for (size_t i = 0; i < 3; ++i) {
+    const hldb::Function *const function = getSubroutine<hldb::Function>("function_types", names[i]);
+    ASSERT_NE(function, nullptr) << names[i];
+    const hldb::LogicTypespec *const type = hldb::getTypespec<hldb::LogicTypespec>(function->getReturn());
+    ASSERT_NE(type, nullptr) << names[i];
+    const size_t ranges = (type->getRanges() == nullptr) ? 0u : type->getRanges()->size();
+    EXPECT_EQ(ranges, (i == 2) ? 0u : 1u) << names[i];
+  }
+}
+
+TEST_F(FunctionTest, ImplicitReturnTypeCanBeSigned) {
+  GTEST_SKIP()
+      << "HLDB drops signed from the return type of 'function signed [3:0] signed_range();'; it is the same as "
+         "logic signed [3:0] per IEEE 1800-2023 Sec 13.4. Fix pending.";
+  const hldb::Function *const function = getSubroutine<hldb::Function>("function_types", "signed_range");
+  ASSERT_NE(function, nullptr);
+  const hldb::LogicTypespec *const type = hldb::getTypespec<hldb::LogicTypespec>(function->getReturn());
+  ASSERT_NE(type, nullptr);
+  EXPECT_TRUE(type->getSigned());
+}
+
+// Sec 13.4: a function without statements is legal; it returns the variable that has its name.
+TEST_F(FunctionTest, FunctionCanHaveNoStatements) {
+  const hldb::Function *const function = getSubroutine<hldb::Function>("function_types", "empty");
+  ASSERT_NE(function, nullptr);
+  EXPECT_EQ(function->getStmt(), nullptr);
+  const hldb::Variable *const result = hldb::findByName<hldb::Variable>("empty", function->getVariables());
+  ASSERT_NE(result, nullptr) << "the implicit variable";
+  EXPECT_NE(hldb::getTypespec<hldb::IntTypespec>(result), nullptr) << "it has the return type";
+}
+
+TEST_F(FunctionTest, ConstRefArgumentIsConstant) {
+  GTEST_SKIP() << "HLDB holds 'const ref logic r' like 'ref logic r'; the argument is a read-only variable per IEEE "
+                  "1800-2023 Sec 13.5.2. Fix pending.";
+  const hldb::Function *const same = getSubroutine<hldb::Function>("const_ref_call", "same");
+  ASSERT_NE(same, nullptr);
+  const hldb::Variable *const r = hldb::findByName<hldb::Variable>("r", same->getVariables());
+  ASSERT_NE(r, nullptr);
+  EXPECT_TRUE(r->getConstantVariable());
+}
+
+TEST_F(FunctionTest, ConstRefArgumentIsLegalInContinuousAssignment) {
+  GTEST_SKIP() << "HLC reports the legal 'assign w = same(a);', where same has a const ref argument, as an expression "
+                  "that is not allowed; it is legal per IEEE 1800-2023 Sec 13.4. Fix pending.";
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_fatals, 0);
+  EXPECT_EQ(stats.m_errors, 0) << "the file is legal";
+}
+
+TEST_F(FunctionTest, PrototypeArgumentCanOmitItsName) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for the legal prototype 'pure virtual function void f(int);'; the name of an "
+         "argument can be omitted in a prototype per IEEE 1800-2023 Sec 13.3. Fix pending.";
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_fatals, 0);
+  EXPECT_EQ(stats.m_syntaxes, 0) << "the file is legal";
 }
 
 }  // namespace hlc

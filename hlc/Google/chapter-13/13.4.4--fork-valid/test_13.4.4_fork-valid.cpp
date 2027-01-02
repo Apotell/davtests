@@ -75,7 +75,9 @@
 #include <hldb/Utils.h>
 #include <hldb/begin.h>
 #include <hldb/constant.h>
+#include <hldb/delay_control.h>
 #include <hldb/design.h>
+#include <hldb/event_control.h>
 #include <hldb/fork_stmt.h>
 #include <hldb/func_call.h>
 #include <hldb/function.h>
@@ -88,7 +90,9 @@
 #include <hldb/ref_typespec.h>
 #include <hldb/return_stmt.h>
 #include <hldb/sys_task_call.h>
+#include <hldb/task_call.h>
 #include <hldb/vpi_user.h>
+#include <hldb/wait_stmt.h>
 
 namespace hlc {
 
@@ -217,6 +221,23 @@ TEST_F(ForkValidTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 13.4.4: a fork-join_none in a function can hold any statement that is legal in a task.
+TEST_F(ForkValidTest, ForkJoinNoneCanHoldTaskStatements) {
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("background", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  const hldb::Function *const spawn = hldb::findByName<hldb::Function>("spawn", module->getTaskFuncs());
+  ASSERT_NE(spawn, nullptr);
+  const hldb::ForkStmt *const fork = spawn->getStmt<hldb::ForkStmt>();
+  ASSERT_NE(fork, nullptr);
+  EXPECT_EQ(fork->getJoinType(), vpiJoinNone);
+  ASSERT_NE(fork->getStmts(), nullptr);
+  ASSERT_EQ(fork->getStmts()->size(), 4u);
+  EXPECT_NE(any_cast<hldb::DelayControl>(fork->getStmts()->at(0)), nullptr);
+  EXPECT_NE(any_cast<hldb::EventControl>(fork->getStmts()->at(1)), nullptr);
+  EXPECT_NE(any_cast<hldb::WaitStmt>(fork->getStmts()->at(2)), nullptr);
+  EXPECT_NE(any_cast<hldb::TaskCall>(fork->getStmts()->at(3)), nullptr);
 }
 
 }  // namespace hlc

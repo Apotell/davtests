@@ -92,7 +92,9 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/class_typespec.h>
 #include <hldb/constant.h>
+#include <hldb/cont_assign.h>
 #include <hldb/design.h>
 #include <hldb/func_call.h>
 #include <hldb/function.h>
@@ -107,6 +109,8 @@
 #include <hldb/ref_typespec.h>
 #include <hldb/return_stmt.h>
 #include <hldb/sys_task_call.h>
+#include <hldb/task.h>
+#include <hldb/task_call.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -269,6 +273,39 @@ TEST_F(ConstFunctionTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 13.8: a parameterized subroutine is a static method of a parameterized class, called with a parameter value.
+TEST_F(ConstFunctionTest, ParameterizedSubroutinesAreStaticMethods) {
+  const hldb::Module *const module =
+      hldb::findByDefName<hldb::Module>("parameterized_calls", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+
+  ASSERT_NE(module->getContAssigns(), nullptr);
+  ASSERT_EQ(module->getContAssigns()->size(), 1u);
+  const hldb::FuncCall *const invert = module->getContAssigns()->at(0)->getRhs<hldb::FuncCall>();
+  ASSERT_NE(invert, nullptr);
+  ASSERT_NE(invert->getTaskFunc<hldb::Function>(), nullptr);
+  EXPECT_EQ(invert->getTaskFunc()->getName(), std::string_view("invert"));
+  EXPECT_TRUE(invert->getTaskFunc()->getStaticMethod());
+
+  ASSERT_NE(module->getProcesses(), nullptr);
+  const hldb::Initial *const initial = any_cast<hldb::Initial>(module->getProcesses()->at(0));
+  ASSERT_NE(initial, nullptr);
+  const hldb::TaskCall *const show = initial->getStmt<hldb::TaskCall>();
+  ASSERT_NE(show, nullptr);
+  ASSERT_NE(show->getTaskFunc<hldb::Task>(), nullptr);
+  EXPECT_EQ(show->getTaskFunc()->getName(), std::string_view("show"));
+  EXPECT_TRUE(show->getTaskFunc()->getStaticMethod());
+
+  const hldb::Any *const qualifiers[] = {invert->getNameQualifier(), show->getNameQualifier()};
+  for (const hldb::Any *const qualifier : qualifiers) {
+    ASSERT_NE(qualifier, nullptr);
+    const hldb::ClassTypespec *const type = hldb::getTypespec<hldb::ClassTypespec>(qualifier);
+    ASSERT_NE(type, nullptr);
+    ASSERT_NE(type->getParamAssigns(), nullptr) << "coder#(8)";
+    EXPECT_EQ(type->getParamAssigns()->size(), 1u);
+  }
 }
 
 }  // namespace hlc

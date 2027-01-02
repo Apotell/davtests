@@ -61,9 +61,13 @@
 //     compile-time property
 
 #include <hlc/Common/ISession.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/assignment.h>
+#include <hldb/begin.h>
+#include <hldb/class_defn.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/func_call.h>
@@ -77,6 +81,7 @@
 #include <hldb/ref_typespec.h>
 #include <hldb/return_stmt.h>
 #include <hldb/sys_task_call.h>
+#include <hldb/typespec_member.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
@@ -94,6 +99,33 @@ class FunctionReturnTest : public Test {
     const hldb::Module *const top = getTop();
     if (top == nullptr || top->getTaskFuncs() == nullptr || top->getTaskFuncs()->empty()) return nullptr;
     return any_cast<hldb::Function>(top->getTaskFuncs()->at(0));
+  }
+
+  template <typename T>
+  static const T *getSubroutine(std::string_view module, std::string_view name) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getTaskFuncs() == nullptr) return nullptr;
+    return hldb::findByName<T>(name, object->getTaskFuncs());
+  }
+
+  static const hldb::Any *getStmt(std::string_view module, size_t index) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    if (object == nullptr || object->getProcesses() == nullptr || object->getProcesses()->empty()) return nullptr;
+    const hldb::Initial *const initial = any_cast<hldb::Initial>(object->getProcesses()->at(0));
+    if (initial == nullptr) return nullptr;
+    const hldb::Begin *const body = initial->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr || body->getStmts()->size() <= index) return nullptr;
+    return body->getStmts()->at(index);
+  }
+
+  static const hldb::ClassDefnCollection *getModuleClasses(std::string_view module) {
+    const hldb::Module *const object = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    return (object == nullptr) ? nullptr : object->getClassDefns();
+  }
+
+  static const hldb::RefObj *getSource(size_t index) {
+    const hldb::Assignment *const assignment = any_cast<hldb::Assignment>(getStmt("return_members", index));
+    return (assignment == nullptr) ? nullptr : assignment->getRhs<hldb::RefObj>();
   }
 };
 
@@ -203,6 +235,88 @@ TEST_F(FunctionReturnTest, NoContinuousAssigns) {
   const hldb::Module *const top = getTop();
   ASSERT_NE(top, nullptr);
   EXPECT_TRUE(top->getContAssigns() == nullptr || top->getContAssigns()->empty());
+}
+
+// Sec 13.4.1: inside the function, a name that starts with the function name is a member of the return value.
+TEST_F(FunctionReturnTest, FunctionNameSelectsAMemberOfTheReturnValue) {
+  const hldb::Function *const pair = getSubroutine<hldb::Function>("return_members", "pair");
+  ASSERT_NE(pair, nullptr);
+  const hldb::Assignment *const assignment = pair->getStmt<hldb::Assignment>();
+  ASSERT_NE(assignment, nullptr);
+  const hldb::RefObj *const target = assignment->getLhs<hldb::RefObj>();
+  ASSERT_NE(target, nullptr);
+  const hldb::TypespecMember *const member = target->getActual<hldb::TypespecMember>();
+  ASSERT_NE(member, nullptr);
+  EXPECT_EQ(member->getName(), std::string_view("a"));
+  ASSERT_NE(target->getPathElems(), nullptr);
+  ASSERT_EQ(target->getPathElems()->size(), 2u);
+  const hldb::RefObj *const first = any_cast<hldb::RefObj>(target->getPathElems()->at(0));
+  ASSERT_NE(first, nullptr);
+  const hldb::Variable *const result = hldb::findByName<hldb::Variable>("pair", pair->getVariables());
+  ASSERT_NE(result, nullptr);
+  EXPECT_EQ(first->getActual<hldb::Variable>(), result) << "the implicit variable, not the function";
+}
+
+// Sec 13.4.1: a call can be used as a variable of the return type.
+TEST_F(FunctionReturnTest, CallCanBeUsedAsAVariable) {
+  const hldb::RefObj *const structure = getSource(0);
+  ASSERT_NE(structure, nullptr);
+  const hldb::TypespecMember *const b = structure->getActual<hldb::TypespecMember>();
+  ASSERT_NE(b, nullptr) << "pair().b";
+  EXPECT_EQ(b->getName(), std::string_view("b"));
+  const hldb::RefObj *const handle = getSource(1);
+  ASSERT_NE(handle, nullptr);
+  ASSERT_NE(handle->getPathElems(), nullptr);
+  ASSERT_EQ(handle->getPathElems()->size(), 2u);
+  EXPECT_NE(any_cast<hldb::FuncCall>(handle->getPathElems()->at(0)), nullptr) << "F()";
+  const hldb::ClassDefn *const object = hldb::findByDefName<hldb::ClassDefn>("A", getModuleClasses("return_members"));
+  ASSERT_NE(object, nullptr);
+  const hldb::Variable *const member = hldb::findByName<hldb::Variable>("member", object->getVariables());
+  ASSERT_NE(member, nullptr);
+  EXPECT_EQ(handle->getActual<hldb::Variable>(), member) << "F().member is the member of the class";
+}
+
+TEST_F(FunctionReturnTest, NameWithoutParenthesesIsNotACall) {
+  GTEST_SKIP()
+      << "HLC takes 'F.member' like 'F().member', the member of the returned object; without parentheses it is "
+         "the variable member of the function F per IEEE 1800-2023 Sec 13.4.1. Fix pending.";
+  const hldb::Function *const function = getSubroutine<hldb::Function>("return_members", "F");
+  ASSERT_NE(function, nullptr);
+  const hldb::Variable *const local = hldb::findByName<hldb::Variable>("member", function->getVariables());
+  ASSERT_NE(local, nullptr);
+  const hldb::RefObj *const scope = getSource(2);
+  ASSERT_NE(scope, nullptr);
+  EXPECT_EQ(scope->getActual<hldb::Variable>(), local) << "F.member";
+}
+
+TEST_F(FunctionReturnTest, FunctionNameIsAScopeOutsideTheFunction) {
+  GTEST_SKIP() << "HLC does not find count in 'function s_t pair(); int count; ... endfunction ... x = pair.count;', "
+                  "where s_t is a structure; outside the function its name is the scope of the function per IEEE "
+                  "1800-2023 Sec 13.4.1. Fix pending.";
+  const hldb::Function *const pair = getSubroutine<hldb::Function>("return_members", "pair");
+  ASSERT_NE(pair, nullptr);
+  const hldb::Variable *const count = hldb::findByName<hldb::Variable>("count", pair->getVariables());
+  ASSERT_NE(count, nullptr);
+  const hldb::RefObj *const source = getSource(3);
+  ASSERT_NE(source, nullptr);
+  EXPECT_EQ(source->getActual<hldb::Variable>(), count);
+}
+
+TEST_F(FunctionReturnTest, ClassMethodCanUseItsImplicitVariable) {
+  GTEST_SKIP() << "HLC reports 'onehot[i] = 1'b1;' inside the class method onehot as a call without parentheses; it "
+                  "assigns the variable that has the name of the function per IEEE 1800-2023 Sec 13.4.1. Fix pending.";
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_fatals, 0);
+  EXPECT_EQ(stats.m_errors, 0) << "the file is legal";
+}
+
+TEST_F(FunctionReturnTest, CallsCanBeChained) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for the legal 'x = first().next().get();'; the result of a call is a variable "
+         "within an expression per IEEE 1800-2023 Sec 13.4.1. Fix pending.";
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_fatals, 0);
+  EXPECT_EQ(stats.m_syntaxes, 0) << "the file is legal";
 }
 
 }  // namespace hlc

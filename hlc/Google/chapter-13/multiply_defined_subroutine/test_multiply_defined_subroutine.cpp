@@ -94,6 +94,19 @@ TEST_F(MultiplyDefinedSubroutineTest, ReportsModuleTaskAfterFunction) {
   EXPECT_EQ(event->getArguments()[1].m_line, 59u) << "previous definition is function mf";
 }
 
+// Sec 13.4.1: no other object inside the function has the name of the function.
+TEST_F(MultiplyDefinedSubroutineTest, ReportsVariableAndArgumentNamedLikeTheFunction) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedVariable, "h", 69), nullptr) << "variable";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedVariable, "k", 70), nullptr) << "argument";
+}
+
+TEST_F(MultiplyDefinedSubroutineTest, ReportsVariableOrNetBesideTheFunction) {
+  GTEST_SKIP() << "HLC accepts 'function int f(); ... endfunction int f;'; no other object in the scope of a function "
+                  "can have its name per IEEE 1800-2023 Sec 13.4.1. Fix pending.";
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "f", 66), nullptr) << "variable";
+  EXPECT_NE(findEvent(EventType::DuplicateDeclaration, "g", 68), nullptr) << "net";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {
