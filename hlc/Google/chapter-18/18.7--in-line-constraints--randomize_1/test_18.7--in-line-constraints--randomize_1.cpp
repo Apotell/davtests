@@ -106,6 +106,11 @@
 // although the inline constraint is legal (18.7). With this .hlc: 0 syntax
 // errors and 2 errors in total. Neither check is skipped or relaxed.
 //
+// After class a2 the file has the first example of 18.7 and other legal inline
+// constraints: all forms of constraints, inherited and dotted names, lists of
+// identifiers, and calls in expressions. 'randomize with {...}' without
+// parentheses is legal too, but it crashes HLC, so it cannot be in this file.
+//
 // What is NOT checked, and why:
 //   - The value randomize() picks for obj.x and the value stored in
 //     'result' only exist while simulation runs; the task is never called.
@@ -146,19 +151,28 @@
 #include <hldb/class_defn.h>
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
+#include <hldb/constr_foreach.h>
+#include <hldb/constr_if_else.h>
 #include <hldb/constraint.h>
+#include <hldb/constraint_ordering.h>
 #include <hldb/design.h>
+#include <hldb/distribution.h>
 #include <hldb/func_call.h>
+#include <hldb/function.h>
+#include <hldb/implication.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
+#include <hldb/return_stmt.h>
+#include <hldb/soft_disable.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/task.h>
 #include <hldb/task_func.h>
 #include <hldb/typedef.h>
 #include <hldb/typedef_typespec.h>
+#include <hldb/uniqueness.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
@@ -387,6 +401,69 @@ class InLineConstraintsRandomize1Test : public Test {
         << "8.25: 'class " << name << ";' has no parameter port list";
     EXPECT_EQ(cls->getEndLabelObj(), nullptr) << "'endclass' is written without ': " << name << "'";
   }
+
+  // --- the code after the original example ------------------------------------
+
+  static const hldb::ClassDefn *findClass(std::string_view name) {
+    return (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>(name, m_unit->getClassDefns());
+  }
+
+  static const hldb::Variable *findVariable(std::string_view className, std::string_view name) {
+    const hldb::ClassDefn *const cls = findClass(className);
+    return (cls == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, cls->getVariables());
+  }
+
+  // The function 'name' of class 'className', or of the compilation unit if 'className' is empty.
+  static const hldb::Function *findFunction(std::string_view className, std::string_view name) {
+    if (m_unit == nullptr) return nullptr;
+    if (className.empty()) return hldb::findByName<hldb::Function>(name, m_unit->getTaskFuncs());
+    const hldb::ClassDefn *const cls = findClass(className);
+    return (cls == nullptr) ? nullptr : hldb::findByName<hldb::Function>(name, cls->getMethods());
+  }
+
+  static const hldb::Variable *findFormal(const hldb::Function *function, std::string_view name) {
+    return (function == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, function->getVariables());
+  }
+
+  // The call in the only statement 'return <handle>.randomize(...) with {...};' of 'function'.
+  static const hldb::FuncCall *returnedCall(const hldb::Function *function) {
+    const hldb::ReturnStmt *const statement = (function == nullptr) ? nullptr : function->getStmt<hldb::ReturnStmt>();
+    return (statement == nullptr) ? nullptr : any_cast<hldb::FuncCall>(statement->getCondition());
+  }
+
+  // The items of the 'with' block of 'call', stored as an unnamed Constraint or as a single expression.
+  static std::vector<const hldb::Any *> inlineItems(const hldb::FuncCall *call) {
+    if (call == nullptr || call->getWith() == nullptr) return {};
+    const hldb::Constraint *const block = call->getWith<hldb::Constraint>();
+    if (block == nullptr) return {call->getWith()};
+    if (block->getConstraintItems() == nullptr) return {};
+    return {block->getConstraintItems()->begin(), block->getConstraintItems()->end()};
+  }
+
+  // Operand 'index' of 'expr' if it is a binary operation of type 'opType'.
+  static const hldb::Any *operand(const hldb::Any *expr, int32_t opType, size_t index) {
+    const hldb::Operation *const op = any_cast<hldb::Operation>(expr);
+    if (op == nullptr || op->getOpType() != opType || op->getOperands() == nullptr) return nullptr;
+    return (op->getOperands()->size() == 2) ? op->getOperands()->at(index) : nullptr;
+  }
+
+  // Operand 'index' of the only item of the 'with' block in 'function', a '<' comparison.
+  static const hldb::Any *comparedWith(const hldb::Function *function, size_t index) {
+    const std::vector<const hldb::Any *> items = inlineItems(returnedCall(function));
+    return (items.size() == 1) ? operand(items[0], vpiLtOp, index) : nullptr;
+  }
+
+  static bool isReference(const hldb::Any *expr, const hldb::Any *actual) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    return ref != nullptr && actual != nullptr && ref->getActual() == actual;
+  }
+
+  // A dotted or qualified name whose last element is 'member'.
+  static bool endsWith(const hldb::Any *expr, const hldb::Any *member) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    return ref != nullptr && ref->getPathElems() != nullptr && !ref->getPathElems()->empty() &&
+           isReference(ref->getPathElems()->back(), member);
+  }
 };
 
 // ---------------------------------------------------------------------------
@@ -609,6 +686,145 @@ TEST_F(InLineConstraintsRandomize1Test, NoFatalSyntaxOrErrorDiagnostics) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0) << "the source is legal SystemVerilog and should compile without errors";
+}
+
+// ---------------------------------------------------------------------------
+// The code after class a2
+// ---------------------------------------------------------------------------
+
+// The first example of 18.7: 'success = p.randomize() with {x < y;};'.
+TEST_F(InLineConstraintsRandomize1Test, SimpleSumExample) {
+  const hldb::Task *const demo =
+      (m_unit == nullptr) ? nullptr : hldb::findByName<hldb::Task>("InlineConstraintDemo", m_unit->getTaskFuncs());
+  ASSERT_NE(demo, nullptr);
+  const hldb::Assignment *assign = demo->getStmt<hldb::Assignment>();
+  if (const hldb::Begin *const body = demo->getStmt<hldb::Begin>()) {
+    ASSERT_NE(body->getStmts(), nullptr);
+    ASSERT_EQ(body->getStmts()->size(), 1u);
+    assign = any_cast<hldb::Assignment>(body->getStmts()->front());
+  }
+  ASSERT_NE(assign, nullptr);
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->getName(), "randomize");
+  EXPECT_TRUE(isReference(call->getPrefix(), hldb::findByName<hldb::Variable>("p", demo->getVariables())));
+  const std::vector<const hldb::Any *> items = inlineItems(call);
+  ASSERT_EQ(items.size(), 1u);
+  EXPECT_TRUE(isReference(operand(items[0], vpiLtOp, 0), findVariable("SimpleSum", "x")));
+  EXPECT_TRUE(isReference(operand(items[0], vpiLtOp, 1), findVariable("SimpleSum", "y")));
+}
+
+// 18.7: "The constraint block following with can define all of the same constraint types and forms as would otherwise
+// be declared in a class."
+TEST_F(InLineConstraintsRandomize1Test, AllFormsOfConstraints) {
+  const std::vector<const hldb::Any *> items = inlineItems(returnedCall(findFunction("", "inl_forms")));
+  ASSERT_EQ(items.size(), 9u);
+  const hldb::Variable *const x = findVariable("inl_object", "x");
+  const hldb::Variable *const y = findVariable("inl_object", "y");
+  const hldb::Variable *const z = findVariable("inl_object", "z");
+
+  const hldb::Operation *const inside = any_cast<hldb::Operation>(items[0]);
+  ASSERT_NE(inside, nullptr);
+  EXPECT_EQ(inside->getOpType(), vpiInsideOp);
+
+  const hldb::Operation *const soft = any_cast<hldb::Operation>(items[1]);
+  ASSERT_NE(soft, nullptr);
+  EXPECT_TRUE(soft->getSoft());
+  EXPECT_TRUE(isReference(operand(soft, vpiLtOp, 0), y));
+
+  const hldb::Distribution *const dist = any_cast<hldb::Distribution>(items[2]);
+  ASSERT_NE(dist, nullptr);
+  EXPECT_TRUE(isReference(dist->getExpr(), z));
+
+  // An implication constraint or the logical implication operator, as in 18.5.6--implication_0.
+  const hldb::Implication *const implication = any_cast<hldb::Implication>(items[3]);
+  const hldb::Any *const condition =
+      (implication != nullptr) ? implication->getCondition() : operand(items[3], vpiImplyOp, 0);
+  EXPECT_TRUE(isReference(operand(condition, vpiGtOp, 0), x));
+
+  const hldb::ConstrIfElse *const ifElse = any_cast<hldb::ConstrIfElse>(items[4]);
+  ASSERT_NE(ifElse, nullptr);
+  EXPECT_TRUE(isReference(operand(ifElse->getCondition(), vpiGtOp, 0), x));
+
+  const hldb::ConstrForeach *const loop = any_cast<hldb::ConstrForeach>(items[5]);
+  ASSERT_NE(loop, nullptr);
+  ASSERT_NE(loop->getLoopVars(), nullptr);
+  EXPECT_EQ(loop->getLoopVars()->size(), 1u);
+
+  const hldb::ConstraintOrdering *const order = any_cast<hldb::ConstraintOrdering>(items[6]);
+  ASSERT_NE(order, nullptr);
+  ASSERT_NE(order->getSolveBefores(), nullptr);
+  ASSERT_EQ(order->getSolveBefores()->size(), 1u);
+  EXPECT_TRUE(isReference(order->getSolveBefores()->front(), x));
+  ASSERT_NE(order->getSolveAfters(), nullptr);
+  ASSERT_EQ(order->getSolveAfters()->size(), 1u);
+  EXPECT_TRUE(isReference(order->getSolveAfters()->front(), y));
+
+  EXPECT_NE(any_cast<hldb::Uniqueness>(items[7]), nullptr);
+  EXPECT_NE(any_cast<hldb::SoftDisable>(items[8]), nullptr);
+}
+
+// 18.7: "The scope for resolution of variable names referenced in an unrestricted constraint block begins with the
+// randomize() with object class", which includes the inherited b. It hides the formal b.
+TEST_F(InLineConstraintsRandomize1Test, InheritedMemberHidesFormal) {
+  EXPECT_TRUE(isReference(comparedWith(findFunction("", "inl_inherited"), 0), findVariable("inl_base", "b")));
+}
+
+// 18.7: "Dotted names other than those qualified by this or super shall first be resolved in a downwards manner [...]
+// starting in the scope of the randomize() with object class", and then in the scope of the call.
+TEST_F(InLineConstraintsRandomize1Test, DottedNames) {
+  const hldb::Variable *const v = findVariable("inl_point", "v");
+  const hldb::RefObj *const member = any_cast<hldb::RefObj>(comparedWith(findFunction("", "inl_dotted"), 0));
+  ASSERT_NE(member, nullptr) << "point.v";
+  ASSERT_NE(member->getPathElems(), nullptr);
+  ASSERT_EQ(member->getPathElems()->size(), 2u);
+  EXPECT_TRUE(isReference(member->getPathElems()->front(), findVariable("inl_object", "point"))) << "not the formal";
+  EXPECT_TRUE(isReference(member->getPathElems()->back(), v));
+
+  const hldb::Function *const function = findFunction("", "inl_dotted_local");
+  const hldb::RefObj *const local = any_cast<hldb::RefObj>(comparedWith(function, 1));
+  ASSERT_NE(local, nullptr) << "other.v";
+  ASSERT_NE(local->getPathElems(), nullptr);
+  ASSERT_EQ(local->getPathElems()->size(), 2u);
+  EXPECT_TRUE(isReference(local->getPathElems()->front(), findFormal(function, "other")));
+  EXPECT_TRUE(isReference(local->getPathElems()->back(), v));
+}
+
+// 18.7: "only variables whose name resolution begins with identifiers in the identifier_list shall resolve into the
+// randomize() with object class; all other names shall resolve starting in the scope containing the randomize() method
+// call."
+TEST_F(InLineConstraintsRandomize1Test, ListOfSeveralIdentifiers) {
+  const hldb::Function *const function = findFunction("", "inl_list");
+  const std::vector<const hldb::Any *> items = inlineItems(returnedCall(function));
+  ASSERT_EQ(items.size(), 2u);
+  EXPECT_TRUE(isReference(operand(items[0], vpiLtOp, 0), findVariable("inl_object", "x"))) << "in the list";
+  EXPECT_TRUE(isReference(operand(items[0], vpiLtOp, 1), findFormal(function, "z"))) << "not in the list";
+  EXPECT_TRUE(endsWith(operand(items[1], vpiLtOp, 0), findVariable("inl_point", "v"))) << "point is in the list";
+  EXPECT_TRUE(isReference(operand(items[1], vpiLtOp, 1), findFormal(function, "y"))) << "not in the list";
+}
+
+TEST_F(InLineConstraintsRandomize1Test, EmptyConstraintBlock) {
+  const hldb::FuncCall *const call = returnedCall(findFunction("", "inl_empty"));
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->getName(), "randomize");
+  EXPECT_TRUE(inlineItems(call).empty());
+}
+
+// 18.7: "The randomize() with construct can be used anywhere an expression can appear."
+TEST_F(InLineConstraintsRandomize1Test, CallInExpression) {
+  const hldb::Function *const function = findFunction("", "inl_expression");
+  ASSERT_NE(function, nullptr);
+  const hldb::ReturnStmt *const statement = function->getStmt<hldb::ReturnStmt>();
+  ASSERT_NE(statement, nullptr);
+  const hldb::Operation *const negation = any_cast<hldb::Operation>(statement->getCondition());
+  ASSERT_NE(negation, nullptr);
+  EXPECT_EQ(negation->getOpType(), vpiNotOp);
+  ASSERT_NE(negation->getOperands(), nullptr);
+  ASSERT_EQ(negation->getOperands()->size(), 1u);
+  const std::vector<const hldb::Any *> items = inlineItems(any_cast<hldb::FuncCall>(negation->getOperands()->front()));
+  ASSERT_EQ(items.size(), 1u);
+  EXPECT_TRUE(isReference(operand(items[0], vpiLtOp, 0), findVariable("inl_object", "x")));
+  EXPECT_TRUE(isReference(operand(items[0], vpiLtOp, 1), findFormal(function, "lim")));
 }
 
 }  // namespace hlc

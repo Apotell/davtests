@@ -63,6 +63,9 @@
 //     "run_phase" (found via ClassDefn::getMethods(), since it has a
 //     task body).
 //   - Module "top" exists.
+//   - Sec 18.12.1: std::randomize(x) with {x > 0; x < y;} in do_randomize
+//     calls the function of the package std, its argument is the local
+//     variable x, and its constraints are on x and the argument y.
 //
 // Not checked:
 //   - The declaration-time initializer (20) of env::y, and any statement
@@ -77,23 +80,63 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/assignment.h>
+#include <hldb/begin.h>
 #include <hldb/class_defn.h>
+#include <hldb/constant.h>
+#include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/int_typespec.h>
 #include <hldb/io_decl.h>
 #include <hldb/module.h>
+#include <hldb/named_argument.h>
+#include <hldb/operation.h>
+#include <hldb/package.h>
+#include <hldb/ref_obj.h>
 #include <hldb/task.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
+
+#include <string_view>
 
 namespace hlc {
 class AddingConstraintsToScopeVariables1Test : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "18.12.1--adding-constraints-to-scope-variables_1.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  static bool isReference(const hldb::Any *expr, const hldb::Any *actual) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    return ref != nullptr && actual != nullptr && ref->getActual() == actual;
+  }
+
+  static const hldb::Function *findDoRandomize() {
+    const hldb::ClassDefn *const a =
+        (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns());
+    return (a == nullptr) ? nullptr : hldb::findByName<hldb::Function>("do_randomize", a->getMethods());
+  }
+
+  // The variable 'name' of do_randomize: a local variable, or the one of a formal (37.15).
+  static const hldb::Variable *findLocal(std::string_view name) {
+    const hldb::Function *const function = findDoRandomize();
+    return (function == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, function->getVariables());
+  }
+
+  // 'success = std::randomize(x) ...;' in do_randomize.
+  static const hldb::Assignment *findAssignment() {
+    const hldb::Function *const function = findDoRandomize();
+    const hldb::Begin *const body = (function == nullptr) ? nullptr : function->getStmt<hldb::Begin>();
+    if (body == nullptr || body->getStmts() == nullptr) return nullptr;
+    for (const hldb::Any *const statement : *body->getStmts()) {
+      if (const hldb::Assignment *const assign = any_cast<hldb::Assignment>(statement)) return assign;
+    }
+    return nullptr;
+  }
 };
 
 TEST_F(AddingConstraintsToScopeVariables1Test, ClassAStillHasDoRandomizeWithArgY) {
@@ -126,6 +169,45 @@ TEST_F(AddingConstraintsToScopeVariables1Test, ClassEnvExtendsUvmEnvAndHasProper
 TEST_F(AddingConstraintsToScopeVariables1Test, ModuleTopExists) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.12.1: in 'success = std::randomize(x) with {x > 0; x < y;};' the argument x is a random
+// variable and y is a state variable.
+TEST_F(AddingConstraintsToScopeVariables1Test, ScopeRandomizeWithConstraints) {
+  const hldb::Assignment *const assign = findAssignment();
+  ASSERT_NE(assign, nullptr);
+  EXPECT_TRUE(isReference(assign->getLhs(), findLocal("success")));
+  const hldb::FuncCall *const call = assign->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->getName(), "randomize");
+  const hldb::RefObj *const scope = any_cast<hldb::RefObj>(call->getNameQualifier());
+  ASSERT_NE(scope, nullptr) << "std::";
+  EXPECT_EQ(scope->getName(), "std");
+  EXPECT_NE(scope->getActual<hldb::Package>(), nullptr);
+  ASSERT_NE(call->getArguments(), nullptr);
+  ASSERT_EQ(call->getArguments()->size(), 1u);
+  EXPECT_TRUE(isReference(call->getArguments()->front()->getHighConn(), findLocal("x")));
+
+  const hldb::Constraint *const block = call->getWith<hldb::Constraint>();
+  ASSERT_NE(block, nullptr);
+  ASSERT_NE(block->getConstraintItems(), nullptr);
+  ASSERT_EQ(block->getConstraintItems()->size(), 2u);
+  const hldb::Operation *const greater = any_cast<hldb::Operation>(block->getConstraintItems()->at(0));
+  ASSERT_NE(greater, nullptr);
+  EXPECT_EQ(greater->getOpType(), vpiGtOp);
+  ASSERT_NE(greater->getOperands(), nullptr);
+  ASSERT_EQ(greater->getOperands()->size(), 2u);
+  EXPECT_TRUE(isReference(greater->getOperands()->at(0), findLocal("x")));
+  const hldb::Constant *const zero = any_cast<hldb::Constant>(greater->getOperands()->at(1));
+  ASSERT_NE(zero, nullptr);
+  EXPECT_EQ(zero->getDecompile(), "0");
+  const hldb::Operation *const less = any_cast<hldb::Operation>(block->getConstraintItems()->at(1));
+  ASSERT_NE(less, nullptr);
+  EXPECT_EQ(less->getOpType(), vpiLtOp);
+  ASSERT_NE(less->getOperands(), nullptr);
+  ASSERT_EQ(less->getOperands()->size(), 2u);
+  EXPECT_TRUE(isReference(less->getOperands()->at(0), findLocal("x")));
+  EXPECT_TRUE(isReference(less->getOperands()->at(1), findLocal("y"))) << "the argument y";
 }
 
 }  // namespace hlc
