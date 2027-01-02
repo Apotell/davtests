@@ -35,6 +35,10 @@
 // snapshot of this same catalog file. Most are not yet implemented in HLC's
 // Linter and are marked GTEST_SKIP() accordingly -- see each test's own
 // comment.
+//
+// Second suite, IoCallRulesIllegalTest (fixture 21--io-call-rules-illegal.hlc, source
+// tests/Google/chapter-21/21--io-call-rules-illegal.sv): more Clause 21 input and output calls that
+// break a rule of the standard, each checked at the offending argument or call.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
@@ -158,6 +162,122 @@ TEST_F(Chapter21ErrorRulesTest, Row786_DumpportslimitFilesizeArgumentIsRequired)
   // empty first argument.
   EXPECT_NE(findEvent(EventType::MissingArgument, "r786_m"), nullptr)
       << "$dumpportslimit's filesize argument is required and may not be omitted (IEEE 1800-2023 21.7.3.4)";
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 21--io-call-rules-illegal.sv: calls of Clause 21 input and output system tasks and
+// functions that break a rule of the standard. Every rule here is decidable from the source
+// (declared types, literal format strings, the arguments as written); none needs simulation or
+// elaboration.
+//
+// Checked: an error is reported at the offending argument (or, for a wrong number of arguments, at
+// the call) -- line:column in the fixture.
+//
+// HLC reports none of these today: each test is skipped with the reason, and asserts the error
+// the standard requires.
+
+class IoCallRulesIllegalTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "21--io-call-rules-illegal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(IoCallRulesIllegalTest, UnpackedArrayWithoutFormatSpecification) {
+  GTEST_SKIP() << "HLC accepts an unpacked int array with no format specification in $display (IEEE 1800-2023 "
+                  "21.2.1.1)";
+  // 21.2.1.1: "An expression argument of any other unpacked data type that has no corresponding
+  // format specification shall be illegal." -- $display(uarr);
+  EXPECT_NE(findEvent(EventType::FormatArgumentMismatch, 32, 14), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, UnpackedStructWithoutFormatSpecification) {
+  GTEST_SKIP() << "HLC accepts an unpacked structure with no format specification in $display (IEEE 1800-2023 "
+                  "21.2.1.1)";
+  // 21.2.1.1 (same sentence) -- $display(us);
+  EXPECT_NE(findEvent(EventType::FormatArgumentMismatch, 33, 14), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, IntegerSpecifierWithAnUnpackedArray) {
+  GTEST_SKIP() << "HLC accepts %d with an unpacked array argument (IEEE 1800-2023 21.2.1.1)";
+  // 21.2.1.1: the integer format specifiers "shall not be used with any unpacked aggregate type."
+  // -- $display("%d", uarr);
+  EXPECT_NE(findEvent(EventType::FormatArgumentMismatch, 34, 20), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, NegativeFieldWidth) {
+  GTEST_SKIP() << "HLC accepts a field width written with a minus sign (IEEE 1800-2023 21.2.1.2)";
+  // 21.2.1.2: "The field width shall be a non-negative decimal integer constant." -- "%-3d"
+  EXPECT_NE(findEvent(EventType::IllegalFormatSpecifier, 35, 14), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, StrengthFormatWithAVector) {
+  GTEST_SKIP() << "HLC accepts %v with a vector net argument (IEEE 1800-2023 21.2.1.4)";
+  // 21.2.1.4: "For each %v specification that appears in a string literal, a corresponding scalar
+  // reference shall follow the string literal in the argument list." -- wvec is 4 bits wide.
+  EXPECT_NE(findEvent(EventType::FormatArgumentMismatch, 36, 20), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, SwriteToAConstant) {
+  GTEST_SKIP() << "HLC accepts a constant as the first argument of $swrite (IEEE 1800-2023 21.3.3)";
+  // 21.3.3: "The first argument to $swrite shall be a variable of integral, unpacked array of byte,
+  // or string data types" -- $swrite(5, "x");
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 37, 13), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, SwriteToARealVariable) {
+  GTEST_SKIP() << "HLC accepts a real variable as the first argument of $swrite (IEEE 1800-2023 21.3.3)";
+  // 21.3.3 (same sentence) -- $swrite(rv, "x"); rv is real.
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 38, 13), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, ScanIntegerSpecifierIntoAnUnpackedArray) {
+  GTEST_SKIP() << "HLC accepts %d reading into an unpacked array in $sscanf (IEEE 1800-2023 21.3.4.3)";
+  // 21.3.4.3: the integer format specifiers "shall not be used with any unpacked aggregate data
+  // type." -- code = $sscanf(str, "%d", uarr);
+  EXPECT_NE(findEvent(EventType::FormatArgumentMismatch, 39, 31), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, ReadmemIntoAStringIndexedAssociativeArray) {
+  GTEST_SKIP() << "HLC accepts $readmemh into an associative array with a string index (IEEE 1800-2023 21.4.1)";
+  // 21.4.1: "When loading associative arrays, indices shall be of integral types."
+  EXPECT_NE(findEvent(EventType::IllegalAssocIndexType, 40, 24), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, WritememFromAStringIndexedAssociativeArray) {
+  GTEST_SKIP() << "HLC accepts $writememh from an associative array with a string index (IEEE 1800-2023 21.5.3)";
+  // 21.5.3: "associative arrays shall have indices of integral types in order to be legal arguments
+  // to the $writememb and $writememh calls."
+  EXPECT_NE(findEvent(EventType::IllegalAssocIndexType, 41, 25), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, ValuePlusargsWithAnInvalidFormat) {
+  GTEST_SKIP() << "HLC accepts %c in the user string of $value$plusargs (IEEE 1800-2023 21.6)";
+  // 21.6: "The following are the only valid format strings": %d, %o, %h, %x, %b, %e, %f, %g, %s.
+  EXPECT_NE(findEvent(EventType::IllegalFormatSpecifier, 42, 25), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, DumpportsScopeRepeated) {
+  GTEST_SKIP() << "HLC accepts the same scope twice in the scope list of $dumpports (IEEE 1800-2023 21.7.3.1)";
+  // 21.7.3.1: "Each scope specified in the scope_list shall be unique." -- $dumpports(top, top, ...)
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 43, 21), nullptr);
+}
+
+TEST_F(IoCallRulesIllegalTest, WrongNumberOfArguments) {
+  GTEST_SKIP() << "HLC accepts Clause 21 system calls with fewer or more arguments than their syntax gives (IEEE "
+                  "1800-2023 21.2.3, 21.3.1, 21.3.4, 21.3.8, 21.4, 21.7.1.3)";
+  // Syntax 21-4: $fclose ( fd ) ;
+  EXPECT_NE(findEvent(EventType::MissingArgument, 44, 5), nullptr);
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 45, 5), nullptr);
+  // Syntax 21-11: $feof ( fd )
+  EXPECT_NE(findEvent(EventType::MissingArgument, 46, 12), nullptr);
+  // Syntax 21-7: $fgetc ( fd )
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 47, 12), nullptr);
+  // Syntax 21-12: $readmemh ( filename , memory_name [ , start_addr [ , finish_addr ] ] ) ;
+  EXPECT_NE(findEvent(EventType::MissingArgument, 48, 5), nullptr);
+  // Syntax 21-3: $monitoron ;
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 49, 5), nullptr);
+  // Syntax 21-16: $dumpoff ;
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 50, 5), nullptr);
 }
 
 }  // namespace hlc

@@ -181,9 +181,15 @@
 // constructs and no module instantiations. Every value asserted below is
 // established by parsing and name resolution alone.
 // ============================================================================
+//
+// Second suite, ReadmemDimensionRangeIllegalTest (fixture 21.4--readmem-dimension-range-illegal.hlc,
+// source 21.4--readmem-dimension-range-illegal.sv): $readmemh with a range on a higher dimension of
+// a multidimensional memory (21.4). It has its own compile because the call is a syntax error,
+// which must not reach the legal fixture checked above.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
@@ -477,6 +483,27 @@ TEST_F(ReadmemhTest, CompilerReportsZeroErrors) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 21.4--readmem-dimension-range-illegal.sv: $readmemh with a range on a higher dimension
+// of a multidimensional memory and an index on the lower one.
+//
+// Checked: the call is rejected as a syntax error on its line. 21.4: "Higher order dimensions
+// shall be specified with an index, rather than a complete or partial dimension range. The lowest
+// dimension (i.e., the rightmost specified dimension in the identifier) can be specified with
+// slice syntax." 7.4.5: "Slices of an array can only apply to one dimension, but other dimensions
+// can have single index values in an expression."
+
+class ReadmemDimensionRangeIllegalTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "21.4--readmem-dimension-range-illegal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(ReadmemDimensionRangeIllegalTest, RangeOnAHigherDimensionIsRejected) {
+  // $readmemh("f.hex", mem2[0:1][3]);
+  EXPECT_NE(findEvent(EventType::ParseError, 26), nullptr);
 }
 
 }  // namespace hlc
