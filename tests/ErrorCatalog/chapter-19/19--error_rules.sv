@@ -276,3 +276,276 @@ module r728_m;
     option.per_instance = b;
   endgroup
 endmodule
+
+// 19.4: the covergroup variable shall not be assigned outside the new()
+// method of the parent class. Only the assignment in new() is legal.
+class embedded_assign;
+  bit a;
+  covergroup cg_assign;
+    coverpoint a;
+  endgroup
+  function new();
+    cg_assign = new;
+  endfunction
+  function void reset();
+    cg_assign = new;
+  endfunction
+endclass
+module embedded_assign_m;
+  embedded_assign obj = new;
+  initial obj.cg_assign = null;
+endmodule
+
+// 19.4: a derived covergroup shall not define a new coverage model for class
+// properties that are local to the base class.
+class embedded_base;
+  local bit secret;
+  bit shared;
+  covergroup cg_base;
+    coverpoint secret;
+  endgroup
+endclass
+class embedded_derived extends embedded_base;
+  covergroup extends cg_base;
+    coverpoint shared;
+    coverpoint secret;
+  endgroup
+endclass
+
+// 19.5: data types of coverpoints. The type shall be integral or real, the
+// expression shall be assignment compatible with it, and a real coverpoint
+// needs explicit bins.
+module point_types_m;
+  bit clk;
+  int a;
+  real r;
+  string s;
+  covergroup cg_types @(posedge clk);
+    string cp_string : coverpoint s;
+    cp_inferred : coverpoint s;
+    int cp_compat : coverpoint s;
+    real cp_real : coverpoint r;
+  endgroup
+endmodule
+
+// 19.5: a coverpoint label names a scope, so it cannot be declared twice. The
+// name of an unlabeled coverpoint of a variable is that variable's name.
+module point_labels_m;
+  bit clk;
+  int x, y;
+  covergroup cg_labels @(posedge clk);
+    coverpoint x;
+    x : coverpoint y;
+    b : coverpoint y;
+    b : cross x, y;
+  endgroup
+endmodule
+
+// 19.5: a coverpoint name cannot be used as a value.
+module point_name_m;
+  bit clk;
+  int a;
+  covergroup cg_name @(posedge clk);
+    only_point : coverpoint a;
+    cp_bad : coverpoint only_point;
+  endgroup
+endmodule
+
+// 19.5: what a covergroup_expression may use.
+module point_values_m;
+  bit clk;
+  int a, global_var;
+  function automatic int f_const_ref(const ref int x); return x; endfunction
+  function automatic int f_output(int x, output int y); y = x; return x; endfunction
+  function automatic int f_inout(inout int x); return x; endfunction
+  function automatic int f_global(int x); return x + global_var; endfunction
+  covergroup cg_values(ref int by_ref, input int by_value) @(posedge clk);
+    cp_values : coverpoint a {
+      bins b_variable = {[0:global_var]};
+      bins b_ref = {[0:by_ref]};
+      bins b_const_ref = {[0:f_const_ref(by_value)]};
+      bins b_output = {[0:f_output(by_value, global_var)]};
+      bins b_inout = {[0:f_inout(global_var)]};
+      bins b_global = {[0:f_global(by_value)]};
+      bins b_system = {[0:$urandom]};
+      ignore_bins b_default = default;
+    }
+  endgroup
+endmodule
+
+// 19.5: initializers of the instance constants that a covergroup uses.
+class constant_late;
+  const int lim;
+  bit [3:0] a;
+  covergroup cg_late;
+    coverpoint a { bins b = {[0:lim]}; }
+  endgroup
+  function new();
+    cg_late = new;
+    lim = 5;
+  endfunction
+endclass
+class constant_loop;
+  const int lim;
+  bit [3:0] a;
+  covergroup cg_loop;
+    coverpoint a { bins b = {[0:lim]}; }
+  endgroup
+  function new();
+    for (int i = 0; i < 1; i++) begin
+      lim = 6;
+      cg_loop = new;
+    end
+  endfunction
+endclass
+class constant_fork;
+  const int lim;
+  bit [3:0] a;
+  covergroup cg_fork;
+    coverpoint a { bins b = {[0:lim]}; }
+  endgroup
+  function new();
+    fork
+      begin
+        lim = 7;
+        cg_fork = new;
+      end
+    join_none
+  endfunction
+endclass
+
+// 19.5: a coverpoint with a data type needs a label.
+module point_unlabeled_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_unlabeled @(posedge clk);
+    bit [3:0] coverpoint v;
+  endgroup
+endmodule
+
+// 19.5.1 to 19.5.6: bins that a real coverpoint cannot have.
+module bins_real_m;
+  bit clk;
+  real r;
+  covergroup cg_real @(posedge clk);
+    coverpoint r {
+      bins ok = {[0.0:1.0]};
+      bins real_open[] = default;
+      bins real_fixed[3] = default;
+      bins real_with = {[2.0:3.0]} with (item > 2.5);
+      bins real_steps = (1.0 => 2.0);
+      wildcard bins real_wild = {[4.0:5.0]};
+    }
+  endgroup
+endmodule
+
+// 19.5.1.2: the arrays that can define a bin.
+module bins_array_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_array(int by_key[int], string names[$]) @(posedge clk);
+    coverpoint v {
+      bins array_assoc = by_key;
+      bins array_string[] = names;
+    }
+  endgroup
+endmodule
+
+// 19.5.2, 19.5.5, 19.5.6: transitions of unbounded length and of length 0.
+module bins_steps_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_steps @(posedge clk);
+    coverpoint v {
+      bins open_nonconsecutive[] = (3 [= 2]);
+      bins open_goto[] = (3 [-> 2]);
+      bins zero_single = (3);
+      bins zero_repeat = (3 [* 1]);
+      ignore_bins ignore_unbounded = (3 [= 2]);
+      illegal_bins illegal_unbounded = (3 [-> 2]);
+    }
+  endgroup
+endmodule
+
+// 19.5.2: legal transitions.
+module bins_legal_steps_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_legal_steps @(posedge clk);
+    cp_legal : coverpoint v {
+      bins two_sets = (1 => 2), (3 => 4);
+      bins consecutive = (6 [* 5]);
+      bins goto_steps = (7 [-> 2] => 1);
+      bins nonconsecutive = (1 => 8 [= 2] => 4);
+    }
+  endgroup
+endmodule
+
+// 19.5.7: the LRM example with a signed coverpoint, which holds -4 to 3.
+module bins_signed_m;
+  bit clk;
+  bit signed [2:0] p2;
+  covergroup cg_signed @(posedge clk);
+    coverpoint p2 {
+      bins b3 = {1, [2:5], [6:10]};
+      bins b4 = {-1, [1:10], 15};
+    }
+  endgroup
+endmodule
+
+// 19.5.2: a default sequence bin cannot be an array.
+module bins_sequence_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_sequence @(posedge clk);
+    coverpoint v {
+      bins other[] = default sequence;
+    }
+  endgroup
+endmodule
+
+// 19.6: a real variable, and a coverpoint of another covergroup, in a cross.
+module cross_items_m;
+  bit clk;
+  bit [3:0] v;
+  real r;
+  covergroup cg_first @(posedge clk);
+    cp_first : coverpoint v;
+    cx_direct_real : cross cp_first, r;
+  endgroup
+  covergroup cg_second @(posedge clk);
+    cp_second : coverpoint v;
+    cx_other_group : cross cp_second, cp_first;
+  endgroup
+endmodule
+
+// 19.6: a cross name has limited visibility.
+module cross_name_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_names @(posedge clk);
+    cp_v : coverpoint v;
+    cx_named : cross cp_v, w;
+    cp_of_cross : coverpoint cx_named;
+    cx_of_cross : cross cx_named, cp_v;
+  endgroup
+  initial v = cx_named;
+endmodule
+
+// 19.6: a function declared in a cross is local to that cross.
+module cross_function_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_functions @(posedge clk);
+    cp_v : coverpoint v;
+    cx_owner : cross cp_v, w {
+      function int cross_local(int value);
+        return value;
+      endfunction
+    }
+    cp_outside : coverpoint w {
+      bins outside_cross = {cross_local(1)};
+    }
+  endgroup
+  initial v = cross_local(2);
+endmodule

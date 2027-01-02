@@ -206,3 +206,230 @@ module cg_extra (
   cg_bins    cg_bins_inst;
   cg_sampled cg_s_inst;
 endmodule : cg_extra
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.3: a covergroup can be defined in a package, module,
+// program, interface, checker or class.
+// -----------------------------------------------------------------
+package scope_pkg;
+  covergroup cg_in_package(ref int v);
+    cp_package : coverpoint v;
+  endgroup
+endpackage
+
+interface scope_intf(input logic clk);
+  logic [3:0] a_intf;
+  covergroup cg_in_interface @(posedge clk);
+    cp_interface : coverpoint a_intf;
+  endgroup
+  cg_in_interface inst_intf = new;
+endinterface
+
+program scope_prog(input logic clk);
+  logic [3:0] a_prog;
+  covergroup cg_in_program @(posedge clk);
+    cp_program : coverpoint a_prog;
+  endgroup
+  cg_in_program inst_prog = new;
+endprogram
+
+checker scope_chk(logic clk, logic [3:0] a_chk);
+  covergroup cg_in_checker @(posedge clk);
+    cp_checker : coverpoint a_chk;
+  endgroup
+  cg_in_checker inst_chk = new();
+endchecker
+
+class scope_class;
+  bit [3:0] a_class;
+  covergroup cg_in_class;
+    cp_class : coverpoint a_class;
+  endgroup
+endclass
+
+module scope_mod(input logic clk);
+  int v_mod;
+  logic [3:0] a_mod;
+  covergroup cg_in_module @(posedge clk);
+    cp_module : coverpoint a_mod;
+  endgroup
+  cg_in_module inst_mod = new;
+  scope_pkg::cg_in_package inst_pkg = new(v_mod);
+endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.3: formal arguments, and what a coverage point covers.
+// -----------------------------------------------------------------
+module cg_formals;
+  int v_f, w_f;
+  logic ck_f;
+
+  covergroup cg_defaulted(int lo, int hi = 10);
+    cp_range : coverpoint v_f { bins b = {[lo:hi]}; }
+  endgroup
+  cg_defaulted inst_omitted = new(1);      // hi takes its default
+  cg_defaulted inst_all = new(2, 20);
+
+  covergroup cg_event_formal(ref logic ck) @(posedge ck);
+    cp_ev : coverpoint v_f;
+  endgroup
+  cg_event_formal inst_event = new(ck_f);
+
+  covergroup cg_expressions;
+    cp_var : coverpoint v_f;
+    cp_sum : coverpoint v_f + w_f;
+    cp_part : coverpoint w_f[7:4];
+    cp_cat : coverpoint {ck_f, v_f[0]};
+  endgroup
+endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.4: an embedded covergroup covers the protected and local
+// properties of its class, which keep their visibility.
+// -----------------------------------------------------------------
+class hidden_class;
+  local bit [3:0] m_local;
+  protected bit [3:0] m_protected;
+  local bit m_guard;
+  covergroup cg_hidden;
+    cp_local : coverpoint m_local iff (m_guard);
+    cp_protected : coverpoint m_protected;
+    cx_hidden : cross m_local, m_protected;
+  endgroup
+endclass
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.4: a class with two covergroups, each created in new()
+// through the instance variable that its declaration implies.
+// -----------------------------------------------------------------
+class two_class;
+  logic [3:0] m_x;
+  bit m_z;
+  bit m_clk, m_e;
+  covergroup cv1 @(posedge m_clk);
+    cp_x : coverpoint m_x;
+  endgroup
+  covergroup cv2 @(posedge m_e);
+    cp_z : coverpoint m_z;
+  endgroup
+  function new();
+    cv1 = new;
+    cv2 = new;
+  endfunction
+endclass
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.5: coverpoint expressions and data types.
+// -----------------------------------------------------------------
+interface point_intf;
+  logic [3:0] vif_sig;
+endinterface
+
+module point_mod(input logic clk);
+  virtual point_intf vif;
+  bit [7:0] v_cb, v_wide;
+  real r_pt;
+  clocking cb_pt @(posedge clk);
+    input v_cb;
+  endclocking
+
+  covergroup cg_points @(posedge clk);
+    cp_vif : coverpoint vif.vif_sig;
+    cp_cb : coverpoint cb_pt.v_cb;
+    bit [3:0] cp_bit : coverpoint v_wide;
+    signed [3:0] cp_implicit : coverpoint v_wide;
+    real cp_real : coverpoint r_pt { bins z = {[0.0:1.0]}; }
+  endgroup
+endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.5: an instance constant in a bin; its initializer
+// comes before the constructor call of the covergroup.
+// -----------------------------------------------------------------
+class constant_class;
+  const int m_lim;
+  bit [3:0] m_a;
+  covergroup cg_const;
+    cp_const : coverpoint m_a { bins b = {[0:m_lim]}; }
+  endgroup
+  function new();
+    m_lim = 5;
+    cg_const = new;
+  endfunction
+endclass
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.5.1 to 19.5.6: bins for values and transitions.
+// -----------------------------------------------------------------
+module bins_mod(input logic clk);
+  bit [9:0] v_bins;
+  logic [3:0] v_four;
+
+  covergroup cg_values @(posedge clk);
+    cp_values : coverpoint v_bins {
+      bins upper = {[1000:$]};
+      bins lower = {[$:5]};
+      bins repeated[] = {200, 201, 201};
+    }
+    cp_own : coverpoint v_bins {
+      bins own[] = cp_own with (item > 1);
+    }
+  endgroup
+
+  covergroup cg_sets(int q_set[$], int f_set[3]) @(posedge clk);
+    cp_sets : coverpoint v_bins {
+      bins from_queue[] = q_set;
+      bins from_array = f_set;
+    }
+  endgroup
+
+  covergroup cg_transitions @(posedge clk);
+    cp_steps : coverpoint v_four {
+      bins steps = (1 => 2 => 3);
+    }
+  endgroup
+
+  covergroup cg_wildcards @(posedge clk);
+    cp_wild : coverpoint v_four {
+      wildcard bins wild_value = {4'b11??};
+      wildcard bins wild_steps = (4'b000x => 4'b001x);
+      bins exact_value = {4'b10xz};
+      bins exact_steps = (4'b00x0 => 4'b0001);
+    }
+  endgroup
+
+  covergroup cg_excluded @(posedge clk);
+    cp_excluded : coverpoint v_four {
+      ignore_bins ignored_values = {7, 8};
+      ignore_bins ignored_steps = (1 => 3 => 5);
+      illegal_bins illegal_values = {9, 10};
+      illegal_bins illegal_steps = (4 => 6);
+    }
+  endgroup
+endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.6: cross coverage.
+// -----------------------------------------------------------------
+module cross_mod(input logic clk);
+  bit [3:0] v_int;
+  real v_real;
+
+  covergroup cg_real_cross @(posedge clk);
+    cp_int : coverpoint v_int;
+    cp_real : coverpoint v_real {
+      bins low = {[0.0:1.0]};
+    }
+    cx_real : cross cp_int, cp_real;
+  endgroup
+
+  covergroup cg_function_cross(int limit) @(posedge clk);
+    cp_first : coverpoint v_int;
+    cx_function : cross cp_first, v_int {
+      function int next_value(int value);
+        return value + 1;
+      endfunction
+      bins chosen = binsof(cp_first) intersect {next_value(limit)};
+    }
+  endgroup
+endmodule

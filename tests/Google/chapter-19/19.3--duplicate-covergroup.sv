@@ -24,3 +24,37 @@ module top(input logic clk, a);
     coverpoint a;
   endgroup
 endmodule
+
+// Legal construct: bins of a real coverpoint with a tolerance (IEEE 1800-2023 Sec 19.5.1).
+module tolerance(input logic clk);
+  real r;
+  covergroup cg_tolerance @(posedge clk);
+    cp_tolerance : coverpoint r {
+      bins absolute = {[8.5 +/- 0.1]};
+      bins relative = {[9.0 +%- 5.0]};
+    }
+  endgroup
+endmodule
+
+// Legal construct: a cross named through a covergroup variable and through its covergroup
+// (IEEE 1800-2023 Sec 19.6).
+module cross_names(input logic clk);
+  bit [3:0] a, b;
+  real r;
+  covergroup covtype @(posedge clk);
+    crs : cross a, b;
+  endgroup
+  covtype cov1 = new;
+  initial r = cov1.crs.get_coverage();
+  initial r = covtype::crs::get_coverage();
+endmodule
+
+// Illegal construct: an expression in a cross needs a coverpoint first (IEEE 1800-2023 Sec 19.6).
+module cross_expression_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_expression @(posedge clk);
+    cp_v : coverpoint v;
+    cx_sum : cross cp_v, v + w;
+  endgroup
+endmodule
