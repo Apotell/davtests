@@ -175,10 +175,14 @@ requirements:
 - clause: '32.9'
   requirement: 'Syntax 32-1: $sdf_annotate ( sdf_file [ , [ module_instance ] [ , [ "config_file" ] [ , [ "log_file"
     ] [ , [ "mtm_spec" ] [ , [ "scale_factors" ] [ , [ "scale_type" ] ] ] ] ] ] ] ) ;'
-  asserted_by: []
-  hlc_reports: 'r01: calls with 1, 2, 4 (two of them empty) and 7 arguments get no message; each is a SysTaskCall
-    $sdf_annotate with that many vpiArgument items'
-  status: Not tested
+  asserted_by:
+  - 32.9--sdf-annotate
+  asserted_note: 32.9--sdf-annotate (SdfFileOnly, ModuleInstanceAsRegion, IntegralVariableAndEmptyArguments, AllSevenArguments,
+    CompilesWithoutErrors)
+  hlc_reports: 'No message. Tests: 1, 2, 4 (empty args) and 7 argument forms modeled as sys task call. r01: calls with 1,
+    2, 4 (two of them empty) and 7 arguments get no message; each is a SysTaskCall $sdf_annotate with that many vpiArgument
+    items'
+  status: Supported
 - clause: '32.9'
   requirement: Syntax 32-1 allows at most 7 arguments
   asserted_by: []
@@ -190,25 +194,34 @@ requirements:
 - clause: '32.9'
   requirement: '"sdf_file--is an expression that is a string literal, string data type, or an integral data type
     containing a character string that names the file to be opened."'
-  asserted_by: []
-  hlc_reports: 'r01: the string literal, the string variable s and the reg [8*7:1] variable f get no message; s
-    and f bind to their variables'
-  status: Not tested
+  asserted_by:
+  - 32.9--sdf-annotate
+  asserted_note: 32.9--sdf-annotate (SdfFileOnly, StringVariableAndInstanceArrayElement, IntegralVariableAndEmptyArguments)
+  hlc_reports: 'No message. Tests: string literal, string variable and integral variable as sdf_file; opening the file is
+    run time. r01: the string literal, the string variable s and the reg [8*7:1] variable f get no message; s and f bind
+    to their variables'
+  status: Supported
 - clause: '32.9'
   requirement: 'module_instance: "Array indices are permitted."'
-  asserted_by: []
-  hlc_reports: 'r01: ua[1] binds to the instance array ua . r05: the unknown u9 (line 5) gets [WRN:DV4830] 5:36:
-    Cannot resolve "u9". and [ERR:CP3030] 5:36: "u9" is not declared. (OBS-2); control: u1 (line 4)'
-  status: Not tested
+  asserted_by:
+  - 32.9--sdf-annotate
+  asserted_note: 32.9--sdf-annotate (StringVariableAndInstanceArrayElement)
+  hlc_reports: 'No message. Tests: ua[1] bit select binds to instance array. r01: ua[1] binds to the instance array ua .
+    r05: the unknown u9 (line 5) gets [WRN:DV4830] 5:36: Cannot resolve "u9". and [ERR:CP3030] 5:36: "u9" is not declared.
+    (OBS-2); control: u1 (line 4)'
+  status: Supported
   findings:
   - OBS-2
 - clause: '32.9'
   requirement: "mtm_spec: \"The legal values for this string are described in Table 32-5.\" \u2022 scale_type: \"\
     The legal values for this string are shown in Table 32-6.\""
-  asserted_by: []
-  hlc_reports: 'r03 "MEDIUM" and r04 "FROM_NOWHERE" (line 5) get no message (OBS-1); controls: "TYPICAL" and "FROM_TYPICAL"
-    (line 4)'
-  status: Not tested
+  asserted_by:
+  - 32.9--sdf-annotate
+  asserted_note: 32.9--sdf-annotate (AllSevenArguments)
+  hlc_reports: 'No message. Tests: one legal value of each table (MAXIMUM, FROM_MTM) accepted; values outside the tables
+    not decided by the standard. r03 "MEDIUM" and r04 "FROM_NOWHERE" (line 5) get no message (OBS-1); controls: "TYPICAL"
+    and "FROM_TYPICAL" (line 4)'
+  status: Partially supported
   findings:
   - OBS-1
 - clause: '32.9'
