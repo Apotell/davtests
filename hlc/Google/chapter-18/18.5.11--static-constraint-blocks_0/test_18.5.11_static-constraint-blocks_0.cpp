@@ -45,14 +45,16 @@
 //
 // CHECKED (TEST_F below):
 //   - items 1 to 4 above.
+//   - the classes after 'a': static on both the prototype and the external
+//     block or on neither, and a static pure constraint with its override.
 //
 // NOT CHECKED (and why):
 //   - "calls to constraint_mode() shall affect all instances of the
 //     specified constraint in all objects" -- that is run-time behavior and
 //     this file has no object and no constraint_mode() call (see
 //     static-constraint-blocks_1 for the run-time variant).
-//   - The extern/prototype "static on both or neither" rule -- this file has
-//     no constraint prototype.
+//   - static on only one of the two: that is illegal code, see
+//     18.5.1--explicit-external-constraint_1.
 // ---------------------------------------------------------------------------
 
 #include <hlc/Common/ISession.h>
@@ -112,6 +114,23 @@ class StaticConstraintBlocks0Test : public Test {
   const hldb::ClassDefn *getClassA() const {
     return (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns());
   }
+
+  static const hldb::Constraint *findConstraint(std::string_view className, std::string_view name) {
+    if (m_unit == nullptr) return nullptr;
+    const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>(className, m_unit->getClassDefns());
+    return (cls == nullptr) ? nullptr : hldb::findByName<hldb::Constraint>(name, cls->getConstraints());
+  }
+
+  // Checks that the only item of 'constraint' is 'x != <literal>' on the variable x of class 'className'.
+  static void expectXNot(const hldb::Constraint *constraint, std::string_view className, std::string_view literal) {
+    const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>(className, m_unit->getClassDefns());
+    ASSERT_NE(cls, nullptr);
+    const hldb::Variable *const x = hldb::findByName<hldb::Variable>("x", cls->getVariables());
+    ASSERT_NE(x, nullptr);
+    ASSERT_NE(constraint->getConstraintItems(), nullptr);
+    ASSERT_EQ(constraint->getConstraintItems()->size(), 1u);
+    expectRelationOnLiteral(constraint->getConstraintItems()->at(0), vpiNeqOp, x, literal, false);
+  }
 };
 
 // Check 1: legal file.
@@ -162,6 +181,55 @@ TEST_F(StaticConstraintBlocks0Test, C1IsBEqualsFive) {
   ASSERT_NE(c1->getConstraintItems(), nullptr);
   ASSERT_EQ(c1->getConstraintItems()->size(), 1u);
   expectRelationOnLiteral(c1->getConstraintItems()->at(0), vpiEqOp, b, "5", false);
+}
+// IEEE 1800-2023 Sec 18.5.10: "When a constraint is declared using a constraint prototype and an external constraint
+// block, the static keyword shall be applied to both the constraint prototype and the external constraint block, or to
+// neither." Sec 37.34 detail 1: vpiAutomatic is false for a static constraint.
+TEST_F(StaticConstraintBlocks0Test, StaticPrototypeAndExternalBlock) {
+  const hldb::Constraint *const implicitForm = findConstraint("static_forms", "c_implicit");
+  ASSERT_NE(implicitForm, nullptr);
+  EXPECT_TRUE(implicitForm->getPrototype());
+  EXPECT_FALSE(implicitForm->getExtern());
+  EXPECT_FALSE(implicitForm->getAutomatic()) << "static";
+  expectXNot(implicitForm, "static_forms", "1");
+
+  const hldb::Constraint *const explicitForm = findConstraint("static_forms", "c_explicit");
+  ASSERT_NE(explicitForm, nullptr);
+  EXPECT_TRUE(explicitForm->getPrototype());
+  EXPECT_TRUE(explicitForm->getExtern());
+  EXPECT_FALSE(explicitForm->getAutomatic()) << "static";
+  expectXNot(explicitForm, "static_forms", "2");
+
+  const hldb::Constraint *const neither = findConstraint("static_forms", "c_neither");
+  ASSERT_NE(neither, nullptr);
+  EXPECT_TRUE(neither->getPrototype());
+  EXPECT_TRUE(neither->getExtern());
+  EXPECT_TRUE(neither->getAutomatic()) << "not static";
+  expectXNot(neither, "static_forms", "3");
+}
+
+// IEEE 1800-2023 Sec 18.5.10: "a pure constraint may be qualified static but any overriding constraint shall match the
+// pure constraint's qualification or absence thereof."
+TEST_F(StaticConstraintBlocks0Test, StaticPureConstraintAndOverride) {
+  const hldb::Constraint *const pureStatic = findConstraint("static_base", "c_static");
+  ASSERT_NE(pureStatic, nullptr);
+  EXPECT_TRUE(pureStatic->getPure());
+  EXPECT_FALSE(pureStatic->getAutomatic()) << "static";
+  const hldb::Constraint *const purePlain = findConstraint("static_base", "c_plain");
+  ASSERT_NE(purePlain, nullptr);
+  EXPECT_TRUE(purePlain->getPure());
+  EXPECT_TRUE(purePlain->getAutomatic()) << "not static";
+
+  const hldb::Constraint *const overrideStatic = findConstraint("static_derived", "c_static");
+  ASSERT_NE(overrideStatic, nullptr);
+  EXPECT_FALSE(overrideStatic->getPure());
+  EXPECT_FALSE(overrideStatic->getAutomatic()) << "static";
+  expectXNot(overrideStatic, "static_base", "4");
+  const hldb::Constraint *const overridePlain = findConstraint("static_derived", "c_plain");
+  ASSERT_NE(overridePlain, nullptr);
+  EXPECT_FALSE(overridePlain->getPure());
+  EXPECT_TRUE(overridePlain->getAutomatic()) << "not static";
+  expectXNot(overridePlain, "static_base", "5");
 }
 }  // namespace hlc
 
