@@ -17,6 +17,11 @@
 // Tests for the IEEE 1800-2023 Clause 29 (User-defined primitives) error
 // scenarios catalogued in sv_error_catalog_Latest.xlsx (rows 991, 995, 1005).
 //
+// Suites UdpInoutPortTest, UdpVectorInputTest, UdpVectorOutputTest, UdpTwoOutputNamesTest,
+// UdpInitialCombinationalTest, UdpInitialBlockTest and UdpInitialDelayTest (one <case>/<case>.hlc
+// each, fixtures in tests/Google/chapter-29): UDP port declarations and initial statements that the
+// grammar of Syntax 29-1 rejects (29.3.1, 29.3.2, 29.7).
+//
 // Scope, fixture layout and test shapes follow the Clause 3 file in this same
 // suite; see hlc/ErrorCatalog/chapter-3 for the rationale.
 //
@@ -37,6 +42,8 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <gtest/gtest.h>
+
 namespace hlc {
 
 class Chapter29ErrorRulesTest : public Test {
@@ -44,6 +51,114 @@ class Chapter29ErrorRulesTest : public Test {
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "29--error_rules.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
 };
+
+// -------------------------------------------------------------------------------------------------
+// Tests for UDP definitions and instances that the grammar of Syntax 29-1 rejects: UDP port declarations and initial
+// statements that break the rules of 29.3.1, 29.3.2 and 29.7.
+//
+// Each test suite compiles one fixture of tests/Google/chapter-29, through <case>/<case>.hlc, and
+// checks that the construct is rejected where it breaks the rule. A syntax error ends the
+// parse, so each case has a file of its own.
+
+// 29.3.1--udp-inout-port-err.sv
+class UdpInoutPortTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "29.3.1--udp-inout-port-err/29.3.1--udp-inout-port-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpInoutPortTest, InoutPort) {
+  // 29.3.1: "bidirectional inout ports are not permitted on UDPs."
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 2), nullptr) << "at 'inout'";
+}
+
+// 29.3.1--udp-vector-input-err.sv
+class UdpVectorInputTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "29.3.1--udp-vector-input-err/29.3.1--udp-vector-input-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpVectorInputTest, VectorInputPort) {
+  // 29.3.1: "All ports of a UDP shall be scalar; vector ports are not permitted."
+  EXPECT_NE(findEvent(EventType::ParseError, 26, 8), nullptr) << "at '['";
+}
+
+// 29.3.1--udp-vector-output-err.sv
+class UdpVectorOutputTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "29.3.1--udp-vector-output-err/29.3.1--udp-vector-output-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpVectorOutputTest, VectorOutputPort) {
+  // 29.3.1: "All ports of a UDP shall be scalar; vector ports are not permitted."
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 9), nullptr) << "at '['";
+}
+
+// 29.3.2--udp-two-output-names-err.sv
+class UdpTwoOutputNamesTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "29.3.2--udp-two-output-names-err/29.3.2--udp-two-output-names-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpTwoOutputNamesTest, TwoNamesInTheOutputDeclaration) {
+  // 29.3.2: "The output port declaration begins with the keyword output, followed by one output port name."
+  EXPECT_NE(findEvent(EventType::ParseError, 24, 32), nullptr) << "at 'o2'";
+}
+
+// 29.7--udp-initial-combinational-err.sv
+class UdpInitialCombinationalTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "29.7--udp-initial-combinational-err/29.7--udp-initial-combinational-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpInitialCombinationalTest, InitialStatementInACombinationalUdp) {
+  // 29.3.2: "The initial value of the output port can be specified in an initial statement in a sequential UDP"; Syntax
+  // 29-1: only sequential_body has a udp_initial_statement.
+  EXPECT_NE(findEvent(EventType::ParseError, 27, 10), nullptr) << "the rows read as sequential rows";
+}
+
+// 29.7--udp-initial-block-err.sv
+class UdpInitialBlockTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "29.7--udp-initial-block-err/29.7--udp-initial-block-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpInitialBlockTest, BlockInAnInitialStatement) {
+  // 29.7, Table 29-2: "Contents limited to one procedural assignment statement"; Syntax 29-1: udp_initial_statement ::=
+  // initial output_port_identifier = init_val ;
+  EXPECT_NE(findEvent(EventType::ReservedKeyword, 25, 10), nullptr) << "at 'begin'";
+}
+
+// 29.7--udp-initial-delay-err.sv
+class UdpInitialDelayTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "29.7--udp-initial-delay-err/29.7--udp-initial-delay-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpInitialDelayTest, DelayInAnInitialStatement) {
+  // 29.7: "Delays are not permitted in a UDP initial statement."
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 10), nullptr) << "at '#1'";
+}
 
 // --- row 991: the output port comes first (29.3.1) --------------------------
 
