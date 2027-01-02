@@ -66,10 +66,12 @@
 #include <hldb/part_select.h>
 #include <hldb/program.h>
 #include <hldb/range.h>
+#include <hldb/real_typespec.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/scope.h>
 #include <hldb/sv_vpi_user.h>
+#include <hldb/tf_call.h>
 #include <hldb/typespec.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
@@ -1802,6 +1804,63 @@ TEST_F(CovergroupDeclTest, IllegalBinsMarkValuesAndTransitions) {
   EXPECT_EQ(getConstants(values->getValue()), (Texts{"9", "10"}));
   EXPECT_EQ(steps->getBinType(), vpiBinsTypeIllegal);
   EXPECT_EQ(getSteps(steps), (std::vector<Texts>{{"4"}, {"6"}}));
+}
+
+// --- IEEE 1800-2023 19.6: cross coverage ---------------------------------
+
+static const hldb::CoverCross *getCross(const hldb::Design *design, std::string_view cg, std::string_view cross) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("cross_mod", design->getAllModules());
+  const hldb::CoverGroup *const group = findCoverGroup(mod, cg);
+  return (group == nullptr) ? nullptr : hldb::findByName<hldb::CoverCross>(cross, group->getStmts());
+}
+
+// "A cross shall not directly include a real variable but may include coverpoints of real expressions."
+// 'cx_real : cross cp_int, cp_real;' where cp_real covers 'real v_real'.
+TEST_F(CovergroupDeclTest, CrossIncludesCoverpointOfRealExpression) {
+  const hldb::CoverCross *const cross = getCross(m_design, "cg_real_cross", "cx_real");
+  ASSERT_NE(cross, nullptr);
+  ASSERT_NE(cross->getCrossItems(), nullptr);
+  ASSERT_EQ(cross->getCrossItems()->size(), 2u);
+  const hldb::CoverPoint *const first = cross->getCrossItems()->at(0)->getActual<hldb::CoverPoint>();
+  const hldb::CoverPoint *const second = cross->getCrossItems()->at(1)->getActual<hldb::CoverPoint>();
+  ASSERT_NE(first, nullptr);
+  ASSERT_NE(second, nullptr);
+  EXPECT_EQ(std::string_view(first->getName()), "cp_int");
+  EXPECT_EQ(std::string_view(second->getName()), "cp_real");
+  EXPECT_EQ(first->getParent(), cross->getParent());
+  EXPECT_EQ(second->getParent(), cross->getParent());
+
+  const hldb::Variable *const integral = any_cast<hldb::Variable>(getReferenced(first->getExpr()));
+  ASSERT_NE(integral, nullptr);
+  EXPECT_EQ(std::string_view(integral->getName()), "v_int");
+  const hldb::Variable *const real = any_cast<hldb::Variable>(getReferenced(second->getExpr()));
+  ASSERT_NE(real, nullptr);
+  ASSERT_NE(real->getTypespec(), nullptr);
+  EXPECT_NE(real->getTypespec()->getActual<hldb::RealTypespec>(), nullptr);
+}
+
+// "Functions declared within the cross shall not be visible outside that scope."
+// Inside the cross, 'bins chosen = binsof(cp_first) intersect {next_value(limit)};' calls its function.
+TEST_F(CovergroupDeclTest, CrossFunctionIsVisibleInTheCross) {
+  GTEST_SKIP() << "known gap: a function declared in a cross does not resolve in the bins of the same cross, as in "
+                  "'bins chosen = binsof(cp_first) intersect {next_value(limit)};' (IEEE 1800-2023 19.6)";
+  const hldb::CoverCross *const cross = getCross(m_design, "cg_function_cross", "cx_function");
+  ASSERT_NE(cross, nullptr);
+  const hldb::Function *const function = hldb::findByName<hldb::Function>("next_value", cross->getStmts());
+  ASSERT_NE(function, nullptr);
+  const hldb::CoverBin *const bin = hldb::findByName<hldb::CoverBin>("chosen", cross->getStmts());
+  ASSERT_NE(bin, nullptr);
+  const hldb::Operation *const intersect = bin->getValue<hldb::Operation>();
+  ASSERT_NE(intersect, nullptr);
+  ASSERT_NE(intersect->getOperands(), nullptr);
+  ASSERT_EQ(intersect->getOperands()->size(), 2u);
+  const hldb::Operation *const values = any_cast<hldb::Operation>(intersect->getOperands()->at(1));
+  ASSERT_NE(values, nullptr);
+  ASSERT_NE(values->getOperands(), nullptr);
+  ASSERT_EQ(values->getOperands()->size(), 1u);
+  const hldb::TFCall *const call = any_cast<hldb::TFCall>(values->getOperands()->front());
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->getTaskFunc(), function);
 }
 
 }  // namespace hlc

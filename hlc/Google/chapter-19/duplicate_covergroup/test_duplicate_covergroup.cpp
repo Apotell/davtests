@@ -51,6 +51,21 @@ TEST_F(DuplicateCovergroupTest, RelativeToleranceRangeIsAccepted) {
   EXPECT_EQ(findEvent(EventType::ParseError, 34), nullptr) << "a bin range may have a relative tolerance";
 }
 
+// "An identifier can only refer to a cross in the following contexts": after a covergroup variable, as in
+// cov1.crs.option.weight, or after '::', as in covtype::crs::type_option.weight.
+TEST_F(DuplicateCovergroupTest, CrossIsNamedThroughCovergroupVariable) {
+  GTEST_SKIP()
+      << "known gap: the legal statement 'cov1.crs.option.weight = 2;', where crs is a cross, is rejected with "
+         "a syntax error (IEEE 1800-2023 19.6)";
+  EXPECT_EQ(findEvent(EventType::ParseError, 47), nullptr) << "a covergroup variable may prefix a cross name";
+}
+
+TEST_F(DuplicateCovergroupTest, CrossIsNamedThroughCovergroupScope) {
+  GTEST_SKIP() << "known gap: the legal statement 'covtype::crs::type_option.weight = 2;', where crs is a cross, is "
+                  "rejected with a syntax error (IEEE 1800-2023 19.6)";
+  EXPECT_EQ(findEvent(EventType::ParseError, 48), nullptr) << "a covergroup and '::' may prefix a cross name";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -503,3 +503,59 @@ module bins_sequence_m;
     }
   endgroup
 endmodule
+
+// 19.6: a real variable, and a coverpoint of another covergroup, in a cross.
+module cross_items_m;
+  bit clk;
+  bit [3:0] v;
+  real r;
+  covergroup cg_first @(posedge clk);
+    cp_first : coverpoint v;
+    cx_direct_real : cross cp_first, r;
+  endgroup
+  covergroup cg_second @(posedge clk);
+    cp_second : coverpoint v;
+    cx_other_group : cross cp_second, cp_first;
+  endgroup
+endmodule
+
+// 19.6: a cross name has limited visibility.
+module cross_name_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_names @(posedge clk);
+    cp_v : coverpoint v;
+    cx_named : cross cp_v, w;
+    cp_of_cross : coverpoint cx_named;
+    cx_of_cross : cross cx_named, cp_v;
+  endgroup
+  initial v = cx_named;
+endmodule
+
+// 19.6: a function declared in a cross is local to that cross.
+module cross_function_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_functions @(posedge clk);
+    cp_v : coverpoint v;
+    cx_owner : cross cp_v, w {
+      function int cross_local(int value);
+        return value;
+      endfunction
+    }
+    cp_outside : coverpoint w {
+      bins outside_cross = {cross_local(1)};
+    }
+  endgroup
+  initial v = cross_local(2);
+endmodule
+
+// 19.6: an expression needs a coverpoint before it can be crossed.
+module cross_expression_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_expression @(posedge clk);
+    cp_v : coverpoint v;
+    cx_sum : cross cp_v, v + w;
+  endgroup
+endmodule

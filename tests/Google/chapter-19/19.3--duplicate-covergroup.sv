@@ -35,3 +35,15 @@ module tolerance(input logic clk);
     }
   endgroup
 endmodule
+
+// Legal construct: a cross named through a covergroup variable and through its covergroup
+// (IEEE 1800-2023 Sec 19.6).
+module cross_names(input logic clk);
+  bit [3:0] a, b;
+  covergroup covtype @(posedge clk);
+    crs : cross a, b;
+  endgroup
+  covtype cov1 = new;
+  initial cov1.crs.option.weight = 2;
+  initial covtype::crs::type_option.weight = 2;
+endmodule

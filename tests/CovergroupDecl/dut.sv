@@ -407,3 +407,29 @@ module bins_mod(input logic clk);
     }
   endgroup
 endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.6: cross coverage.
+// -----------------------------------------------------------------
+module cross_mod(input logic clk);
+  bit [3:0] v_int;
+  real v_real;
+
+  covergroup cg_real_cross @(posedge clk);
+    cp_int : coverpoint v_int;
+    cp_real : coverpoint v_real {
+      bins low = {[0.0:1.0]};
+    }
+    cx_real : cross cp_int, cp_real;
+  endgroup
+
+  covergroup cg_function_cross(int limit) @(posedge clk);
+    cp_first : coverpoint v_int;
+    cx_function : cross cp_first, v_int {
+      function int next_value(int value);
+        return value + 1;
+      endfunction
+      bins chosen = binsof(cp_first) intersect {next_value(limit)};
+    }
+  endgroup
+endmodule

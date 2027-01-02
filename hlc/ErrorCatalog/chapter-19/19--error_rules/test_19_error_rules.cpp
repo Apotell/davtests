@@ -789,6 +789,65 @@ TEST_F(Chapter19ErrorRulesTest, BinValuesOutsideSignedCoverpointAreWarned) {
   EXPECT_NE(findEvent(EventType::UnmatchableBinValue, "b4", 491, 30), nullptr) << "15";
 }
 
+// --- 19.6: cross coverage ----------------------------------------------------
+
+// "Expressions cannot be used directly in a cross; a coverage point shall be
+// explicitly defined first." A cross_item is an identifier, so the '+' on line
+// 559 is a syntax error.
+TEST_F(Chapter19ErrorRulesTest, ExpressionInCrossIsASyntaxError) {
+  EXPECT_NE(findEvent(EventType::ParseError, 559, 27), nullptr)
+      << "a cross cannot directly include an expression (IEEE 1800-2023 19.6)";
+}
+
+// "A cross shall not directly include a real variable but may include
+// coverpoints of real expressions."
+TEST_F(Chapter19ErrorRulesTest, RealVariableInCrossIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'cx_direct_real : cross cp_first, r;' with 'real r' is accepted "
+                  "(IEEE 1800-2023 19.6)";
+  EXPECT_TRUE(hasCoverpointTypeErrorAt(514)) << "a cross cannot directly include a real variable (IEEE 1800-2023 19.6)";
+}
+
+// "Attempts to cross items from different coverage groups shall result in a
+// compiler error."
+TEST_F(Chapter19ErrorRulesTest, CrossItemOfAnotherCovergroupIsRejected) {
+  GTEST_SKIP() << "no error implemented; in 'cx_other_group : cross cp_second, cp_first;' cp_first belongs to another "
+                  "covergroup, but only a warning is reported (IEEE 1800-2023 19.6)";
+  EXPECT_TRUE(hasReferenceErrorAt(518)) << "a cross item must be in the covergroup of the cross (IEEE 1800-2023 19.6)";
+}
+
+// "A cross name has limited visibility." It can follow only a covergroup
+// variable or 'covergroup::', so a plain cx_named is not a visible name.
+TEST_F(Chapter19ErrorRulesTest, CrossNameOutsideCovergroupIsRejected) {
+  EXPECT_NE(findEvent(EventType::UndefinedVariable, "cx_named", 532, 15), nullptr)
+      << "a cross name needs a covergroup prefix (IEEE 1800-2023 19.6)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, CrossNameAsCoverpointExpressionIsRejected) {
+  GTEST_SKIP() << "no error implemented; 'cp_of_cross : coverpoint cx_named;' uses a cross as an expression, but only "
+                  "a warning is reported (IEEE 1800-2023 19.6)";
+  EXPECT_TRUE(hasReferenceErrorAt(529)) << "a cross name cannot be a coverpoint expression (IEEE 1800-2023 19.6)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, CrossNameAsCrossItemIsRejected) {
+  GTEST_SKIP() << "no error implemented; 'cx_of_cross : cross cx_named, cp_v;' uses a cross as a cross item, but only "
+                  "a warning is reported (IEEE 1800-2023 19.6)";
+  EXPECT_TRUE(hasReferenceErrorAt(530)) << "a cross name cannot be a cross item (IEEE 1800-2023 19.6)";
+}
+
+// "Functions declared within the cross shall not be visible outside that
+// scope."
+TEST_F(Chapter19ErrorRulesTest, CrossFunctionCalledInAnotherCoverpointIsRejected) {
+  GTEST_SKIP() << "no error implemented; 'bins outside_cross = {cross_local(1)};' calls a function declared in a cross "
+                  "from another coverpoint, but only a warning is reported (IEEE 1800-2023 19.6)";
+  EXPECT_TRUE(hasReferenceErrorAt(547)) << "a function declared in a cross is local to it (IEEE 1800-2023 19.6)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, CrossFunctionCalledOutsideCovergroupIsRejected) {
+  GTEST_SKIP() << "no error implemented; 'initial v = cross_local(2);' calls a function declared in a cross from the "
+                  "module, but only a warning is reported (IEEE 1800-2023 19.6)";
+  EXPECT_TRUE(hasReferenceErrorAt(550)) << "a function declared in a cross is local to it (IEEE 1800-2023 19.6)";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {
