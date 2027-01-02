@@ -330,9 +330,13 @@ requirements:
 - clause: 28.3.6
   requirement: For a port whose bit length equals the bit length of the single-instance port, the expression is
     connected to each instance
-  asserted_by: []
-  hlc_reports: r21 line 10 and g5 [3:0] (o1, a1, b1); (scalar nets) gives no message
-  status: Not tested
+  asserted_by:
+  - 28.3.6--gate_array_bits_err
+  asserted_note: 28.3.6--gate_array_bits_err (LegalArraysAreModeled)
+  hlc_reports: 'Tests: l5[3:0] (w2) on a 2-bit port: the connection binds net w2 on the array (definition model); no per-line
+    no-error check and fan-out to each instance is elaborated. Existing 28.3.6--gate_array_connections DffnRow (clk) also
+    covers the equal-width case. r21 line 10 and g5 [3:0] (o1, a1, b1); (scalar nets) gives no message'
+  status: Partially supported
 - clause: 28.3.6
   requirement: '"If the instance-array port expression is an interconnect port or interconnect net expression, the
     bit-length of the port expression shall be the same as the instance array length"'
@@ -372,9 +376,11 @@ requirements:
   - BUG-5
 - clause: 28.3.6
   requirement: An individual instance of an array is referenced like an element of an array of logic types (nand_array[1])
-  asserted_by: []
-  hlc_reports: '-'
-  status: Not tested
+  asserted_by:
+  - 28.3.6--gate_array_bits_err
+  asserted_note: 28.3.6--gate_array_bits_err (InstanceOfArrayReferencedAsElement)
+  hlc_reports: 'Tests: l1[1].p[0]: bit-select on instance array l1 binds to RefInstance l1, port p binds to leaf''s net.'
+  status: Supported
 - clause: 28.3.6
   requirement: 'Examples 2 to 4: driver, busdriver, busdriver_equiv and dffn with MxN_pipeline are legal'
   asserted_by: []
