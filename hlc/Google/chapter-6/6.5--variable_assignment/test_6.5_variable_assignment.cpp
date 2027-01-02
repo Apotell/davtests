@@ -76,8 +76,13 @@
 #include <hldb/net.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_hldb.h>
 #include <hldb/vpi_user.h>
+#include <cstdint>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -183,6 +188,89 @@ TEST_F(VariableAssignmentTest, CompilerReportsZeroErrors) {
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
   EXPECT_EQ(stats.m_warnings, 0);
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.17, 37.21) ----
+
+// 37.17 detail 20: an int var is a vector (vpiVector TRUE, vpiScalar FALSE). int is signed
+// (6.11) and 32 bits wide (detail 9).
+TEST_F(VariableAssignmentTest, VpiIntVarProperties) {
+  GTEST_SKIP() << "HLC answers 0 for vpiVector, vpiSigned and vpiSize of an int variable; TRUE, TRUE and 32 are "
+                  "required, IEEE 1800-2023 37.17 details 9, 20";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle v = vpiFind(handles, vpiVariable, top, vpiName, "v");
+  ASSERT_NE(v, nullptr);
+  EXPECT_EQ(vpi_get(vpiVector, v), 1);
+  EXPECT_EQ(vpi_get(vpiScalar, v), 0);
+  EXPECT_EQ(vpi_get(vpiSigned, v), 1);
+  EXPECT_EQ(vpi_get(vpiSize, v), 32);
+}
+
+// 37.21: a variable's drivers (vpiDriver) include the continuous assignments to it, its loads
+// (vpiLoad) the ones that read it. "assign v = 12;" drives v and is not a load of v.
+TEST_F(VariableAssignmentTest, VpiVariableDrivers) {
+  GTEST_SKIP()
+      << "HLC returns no vpiDriver objects for a variable driven by a continuous assignment, IEEE 1800-2023 37.21";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle v = vpiFind(handles, vpiVariable, top, vpiName, "v");
+  ASSERT_NE(v, nullptr);
+  const std::vector<vpiHandle> drivers = vpiObjects(handles, vpiDriver, v);
+  ASSERT_EQ(drivers.size(), 1u);
+  EXPECT_EQ(vpi_get(vpiType, drivers[0]), vpiContAssign);
+  vpiHandle lhs = handles.keep(vpi_handle(vpiLhs, drivers[0]));
+  ASSERT_NE(lhs, nullptr);
+  EXPECT_EQ(vpiText(vpiName, lhs), std::string_view("v"));
+  for (vpiHandle load : vpiObjects(handles, vpiLoad, v)) EXPECT_NE(vpi_get(vpiType, load), vpiContAssign);
 }
 
 }  // namespace hlc
