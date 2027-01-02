@@ -96,7 +96,12 @@
 #include <hldb/sys_func_call.h>
 #include <hldb/variable.h>
 
+#include <hldb/sv_vpi_user.h>
+#include <hldb/vpi_hldb.h>
+#include <cstdint>
 #include <string>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -408,6 +413,81 @@ TEST_F(ImmediateAssertTest, Assert_FailActionBlock_Arg_ConstType) {
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getConstType(), vpiStringConst)
       << "sec. 5.9: string literal \"fail\" must have constType vpiStringConst";
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.55) ----
+
+// 37.55: "initial assert (a != 0) $display("pass"); else $display("fail");" is a simple immediate
+// assert: vpiExpr is the operation a != 0, vpiStmt and vpiElseStmt the two $display calls, and it is
+// neither deferred nor final.
+TEST_F(ImmediateAssertTest, VpiImmediateAssert) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  const std::vector<vpiHandle> processes = vpiObjects(handles, vpiProcess, top);
+  ASSERT_EQ(processes.size(), 1u);
+  vpiHandle assertion = handles.keep(vpi_handle(vpiStmt, processes[0]));
+  ASSERT_NE(assertion, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, assertion), vpiImmediateAssert);
+  EXPECT_EQ(vpi_get(vpiIsDeferred, assertion), 0);
+  EXPECT_EQ(vpi_get(vpiIsFinal, assertion), 0);
+  vpiHandle expr = handles.keep(vpi_handle(vpiExpr, assertion));
+  ASSERT_NE(expr, nullptr);
+  EXPECT_EQ(vpi_get(vpiOpType, expr), vpiNeqOp);
+  vpiHandle pass = handles.keep(vpi_handle(vpiStmt, assertion));
+  ASSERT_NE(pass, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, pass), vpiSysTaskCall);
+  EXPECT_EQ(vpiText(vpiName, pass), std::string_view("$display"));
+  vpiHandle fail = handles.keep(vpi_handle(vpiElseStmt, assertion));
+  ASSERT_NE(fail, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, fail), vpiSysTaskCall);
+  EXPECT_EQ(vpiText(vpiName, fail), std::string_view("$display"));
 }
 
 }  // namespace hlc

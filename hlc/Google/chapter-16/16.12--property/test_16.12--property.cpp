@@ -89,7 +89,13 @@
 #include <hldb/ref_typespec.h>
 #include <hldb/variable.h>
 
+#include <hldb/Module.h>
+#include <hldb/sv_vpi_user.h>
+#include <hldb/vpi_hldb.h>
+#include <cstdint>
 #include <string>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -467,6 +473,115 @@ TEST_F(PropertyTest, ConcAssert1_ClockedSeq_SequenceExpr_RightIsInt) {
   const auto *c = any_cast<const hldb::Constant *>((*op->getOperands())[1]);
   ASSERT_NE(c, nullptr);
   EXPECT_EQ(c->getConstType(), vpiIntConst) << "literal '1' inside ClockedSeq must be vpiIntConst";
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+namespace {
+// The concurrent assertions of module top, in source order, as VPI handles. They are taken from the
+// model so that these tests do not depend on vpi_iterate(vpiAssertion, ...) (39.3.1), which is
+// tested with Clause 39.
+std::vector<vpiHandle> concurrentAssertions(VpiHandles &handles, const hldb::Design *design) {
+  std::vector<vpiHandle> result;
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", design->getAllModules());
+  if ((top == nullptr) || (top->getConcurrentAssertions() == nullptr)) return result;
+  for (const hldb::ConcurrentAssertions *assertion : *top->getConcurrentAssertions()) {
+    result.emplace_back(handles.keep(NewVpiHandle(assertion)));
+  }
+  return result;
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.49, 37.50, 37.52) ----
+
+// 37.50: "assert property (@(posedge clk) (a == 1));" is an assert whose vpiProperty is a property
+// spec. The spec's vpiClockingEvent is the event posedge clk and its vpiPropertyExpr the operation
+// a == 1. Detail 1: the assertion's own vpiClockingEvent is the actual clocking event, posedge clk,
+// written explicitly, so vpiIsClockInferred is FALSE.
+TEST_F(PropertyTest, VpiClockedAssertProperty) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  const std::vector<vpiHandle> assertions = concurrentAssertions(handles, m_design);
+  ASSERT_EQ(assertions.size(), 2u);
+  vpiHandle assertion = assertions[0];
+  EXPECT_EQ(vpi_get(vpiType, assertion), vpiAssert);
+  EXPECT_EQ(vpi_get(vpiIsClockInferred, assertion), 0);
+  vpiHandle event = handles.keep(vpi_handle(vpiClockingEvent, assertion));
+  ASSERT_NE(event, nullptr);
+  EXPECT_EQ(vpi_get(vpiOpType, event), vpiPosedgeOp);
+  vpiHandle spec = handles.keep(vpi_handle(vpiProperty, assertion));
+  ASSERT_NE(spec, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, spec), vpiPropertySpec);
+  vpiHandle specEvent = handles.keep(vpi_handle(vpiClockingEvent, spec));
+  ASSERT_NE(specEvent, nullptr);
+  EXPECT_EQ(vpi_get(vpiOpType, specEvent), vpiPosedgeOp);
+  EXPECT_EQ(vpiText(vpiDecompile, specEvent), std::string_view("posedge clk"));
+  vpiHandle expr = handles.keep(vpi_handle(vpiPropertyExpr, spec));
+  ASSERT_NE(expr, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, expr), vpiOperation);
+  EXPECT_EQ(vpi_get(vpiOpType, expr), vpiEqOp);
+}
+
+// 37.52 detail 2: in "assert property (not @(posedge clk) (a == 1));" the property expr of the spec
+// is an operation of type vpiNotOp with one operand, the clocked property.
+TEST_F(PropertyTest, VpiNotProperty) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  const std::vector<vpiHandle> assertions = concurrentAssertions(handles, m_design);
+  ASSERT_EQ(assertions.size(), 2u);
+  vpiHandle spec = handles.keep(vpi_handle(vpiProperty, assertions[1]));
+  ASSERT_NE(spec, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, spec), vpiPropertySpec);
+  vpiHandle expr = handles.keep(vpi_handle(vpiPropertyExpr, spec));
+  ASSERT_NE(expr, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, expr), vpiOperation);
+  EXPECT_EQ(vpi_get(vpiOpType, expr), vpiNotOp);
+  EXPECT_EQ(vpiObjects(handles, vpiOperand, expr).size(), 1u);
 }
 
 }  // namespace hlc

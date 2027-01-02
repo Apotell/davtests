@@ -119,7 +119,13 @@
 #include <hldb/sequence_decl.h>
 #include <hldb/variable.h>
 
+#include <hldb/Module.h>
+#include <hldb/sv_vpi_user.h>
+#include <hldb/vpi_hldb.h>
+#include <cstdint>
 #include <string>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -503,6 +509,89 @@ TEST_F(NamedSequenceTest, ConcAssert_PropSpec_PropertyExpr_ResolvesToSeqDecl) {
   ASSERT_NE(sd, nullptr);
   EXPECT_EQ(ref->getSequenceDecl(), sd)
       << "sec. 16.7: SequenceInstance('seq')::getSequenceDecl() must resolve to the SequenceDecl 'seq'";
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+namespace {
+// The concurrent assertions of module top, in source order, as VPI handles. They are taken from the
+// model so that these tests do not depend on vpi_iterate(vpiAssertion, ...) (39.3.1), which is
+// tested with Clause 39.
+std::vector<vpiHandle> concurrentAssertions(VpiHandles &handles, const hldb::Design *design) {
+  std::vector<vpiHandle> result;
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", design->getAllModules());
+  if ((top == nullptr) || (top->getConcurrentAssertions() == nullptr)) return result;
+  for (const hldb::ConcurrentAssertions *assertion : *top->getConcurrentAssertions()) {
+    result.emplace_back(handles.keep(NewVpiHandle(assertion)));
+  }
+  return result;
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.12, 37.52, 37.53, 37.54) ----
+
+// 37.12/37.53: the module declares the sequence decl seq. In "assert property (seq);" the property
+// expr of the property spec is a sequence inst whose vpiSequenceDecl is that declaration.
+TEST_F(NamedSequenceTest, VpiSequenceDeclAndInst) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle decl = vpiFind(handles, vpiSequenceDecl, top, vpiName, "seq");
+  ASSERT_NE(decl, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, decl), vpiSequenceDecl);
+  const std::vector<vpiHandle> assertions = concurrentAssertions(handles, m_design);
+  ASSERT_EQ(assertions.size(), 1u);
+  vpiHandle spec = handles.keep(vpi_handle(vpiProperty, assertions[0]));
+  ASSERT_NE(spec, nullptr);
+  vpiHandle inst = handles.keep(vpi_handle(vpiPropertyExpr, spec));
+  ASSERT_NE(inst, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, inst), vpiSequenceInst);
+  vpiHandle instDecl = handles.keep(vpi_handle(vpiSequenceDecl, inst));
+  ASSERT_NE(instDecl, nullptr);
+  EXPECT_EQ(vpiText(vpiName, instDecl), std::string_view("seq"));
 }
 
 }  // namespace hlc
