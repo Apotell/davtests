@@ -123,6 +123,56 @@ class static_override_C extends static_pure_C;
   static constraint st_pure_plain { x > 5; }
 endclass
 
+// 18.5.11: no output, inout or ref arguments; const ref is legal.
+class fn_args_C;
+  rand int x, y;
+  rand int q[3];
+  int st;
+  function int fo(int a, output int b); b = a; return a; endfunction
+  function int fio(inout int a); return a; endfunction
+  function int fr(ref int a); return a; endfunction
+  function int fcr(const ref int a); return a; endfunction
+  function int id(int a); return a; endfunction
+  constraint fa_output { x == fo(y, st); }
+  constraint fa_inout { x == fio(st); }
+  constraint fa_ref { x == fr(st); }
+  constraint fa_if { if (fr(st) > 1) x > 0; }
+  constraint fa_foreach { foreach (q[i]) q[i] > fr(st); }
+  constraint fa_nested { x > id(fr(st)); }
+  constraint fa_const_ref { x > fcr(y); }
+endclass
+
+// 18.5.11: no side effects, and automatic or without state information.
+int fn_global;
+function int fn_counter(int a); static int n; n = n + a; return n; endfunction
+class fn_effects_C;
+  rand int x, y;
+  int st;
+  function int f_property(int a);
+    st = a;
+    return a;
+  endfunction
+  function int f_global(int a);
+    fn_global = a;
+    return a;
+  endfunction
+  function int f_state(int a); static int n = 0; n++; return n; endfunction
+  constraint fn_property { x == f_property(y); }
+  constraint fn_outside { x == f_global(y); }
+  constraint fn_static { x == fn_counter(y); }
+  constraint fn_local { x == f_state(y); }
+endclass
+
+// 18.5.11: no circular implicit ordering.
+class fn_circle_C;
+  rand int x, y, a, b, c;
+  function int id(int v); return v; endfunction
+  constraint ci_two { x < id(y); y < id(x); }
+  constraint ci_first { a < id(b); }
+  constraint ci_second { b < id(c); }
+  constraint ci_third { c < id(a); }
+endclass
+
 // 18.5.9, Syntax 18-8: an ordering constraint is an item of a constraint block, not of a constraint set, and it orders
 // variables, not expressions.
 class ordering_syntax_C;

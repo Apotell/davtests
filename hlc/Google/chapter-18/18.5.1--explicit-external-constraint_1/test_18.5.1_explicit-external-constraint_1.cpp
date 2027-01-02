@@ -27,8 +27,8 @@
 // error if no corresponding external constraint block is provided." c is reported as an illegal
 // constraint at its prototype; the class keeps c as a prototype (no constraint items).
 // The classes after it have illegal operands and operators in constraints (Sec 18.3, 18.5.5 and 18.5.6), illegal
-// foreach constraints (Sec 18.5.7.1), illegal ordering constraints (Sec 18.5.9) and illegal static constraints (Sec
-// 18.5.10).
+// foreach constraints (Sec 18.5.7.1), illegal ordering constraints (Sec 18.5.9), illegal static constraints (Sec
+// 18.5.10) and illegal functions in constraints (Sec 18.5.11).
 // Arguments: 18.5.1--explicit-external-constraint_1.hlc
 
 #include <hlc/Events/EventType.h>
@@ -63,6 +63,17 @@ class ExplicitExternalConstraint1Test : public Test {
     for (const uint32_t line : lines) {
       for (const uint32_t type : {EventType::IllegalConstraint, EventType::IllegalQualifier,
                                   EventType::ExternPrototypeMismatch, EventType::VirtualOverrideMismatch}) {
+        if (!findEvents(type, line).empty()) return true;
+      }
+    }
+    return false;
+  }
+
+  // An error about the function of a constraint: at the call, or at the statement of the function that is not allowed.
+  bool hasConstraintFunctionErrorAt(std::initializer_list<uint32_t> lines) {
+    for (const uint32_t line : lines) {
+      for (const uint32_t type : {EventType::IllegalExpressionContext, EventType::IllegalSideEffect,
+                                  EventType::IllegalRefArgument, EventType::IllegalConstraint}) {
         if (!findEvents(type, line).empty()) return true;
       }
     }
@@ -239,8 +250,8 @@ TEST_F(ExplicitExternalConstraint1Test, OrderingOfObjectHandle) {
 // IEEE 1800-2023 Sec 18.5.9, Syntax 18-8: 'solve' is a constraint_block_item, and a solve_before_list has
 // constraint_primary items.
 TEST_F(ExplicitExternalConstraint1Test, OrderingSyntax) {
-  EXPECT_FALSE(findEvents(EventType::ParseError, 130).empty()) << "in the constraint set of an if";
-  EXPECT_FALSE(findEvents(EventType::ParseError, 134).empty()) << "solve a + 1 before b";
+  EXPECT_FALSE(findEvents(EventType::ParseError, 180).empty()) << "in the constraint set of an if";
+  EXPECT_FALSE(findEvents(EventType::ParseError, 184).empty()) << "solve a + 1 before b";
 }
 
 // IEEE 1800-2023 Sec 18.5.10: "the static keyword shall be applied to both the constraint prototype and the external
@@ -271,10 +282,54 @@ TEST_F(ExplicitExternalConstraint1Test, StaticWithOverrideSpecifier) {
   GTEST_SKIP()
       << "HLC reports a syntax error for every ':initial', also the legal ones; for 'static constraint :initial c "
          "{ }' it should report the specifier per IEEE 1800-2023 Sec 18.5.10, footnote 11. Fix pending.";
-  EXPECT_TRUE(findEvents(EventType::ParseError, 139).empty()) << "the syntax is legal (A.1.10)";
-  EXPECT_TRUE(hasConstraintErrorAt({139}));
+  EXPECT_TRUE(findEvents(EventType::ParseError, 189).empty()) << "the syntax is legal (A.1.10)";
+  EXPECT_TRUE(hasConstraintErrorAt({189}));
 }
 
+// IEEE 1800-2023 Sec 18.5.11: "Functions that appear in constraint expressions shall not contain output, inout, or ref
+// arguments (const ref is allowed)."
+TEST_F(ExplicitExternalConstraint1Test, FunctionWithOutputInoutOrRefArgument) {
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({136})) << "output";
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({137})) << "inout";
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({138})) << "ref";
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({139})) << "ref, in the condition of an if";
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({140})) << "ref, in a foreach";
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({141})) << "ref, as an argument of another call";
+}
+
+TEST_F(ExplicitExternalConstraint1Test, FunctionWithConstRefArgument) {
+  GTEST_SKIP()
+      << "HLC reports IllegalExpressionContext for a function with a const ref argument in a constraint; const "
+         "ref is allowed per IEEE 1800-2023 Sec 18.5.11. Fix pending.";
+  EXPECT_FALSE(hasConstraintFunctionErrorAt({142}));
+}
+
+// IEEE 1800-2023 Sec 18.5.11: "Functions that appear in constraint expressions shall be automatic (or preserve no state
+// information) and have no side effects."
+TEST_F(ExplicitExternalConstraint1Test, FunctionWithSideEffect) {
+  GTEST_SKIP()
+      << "HLC accepts a function in a constraint that assigns a class property or a variable of the compilation "
+         "unit; it should report the side effect per IEEE 1800-2023 Sec 18.5.11. Fix pending.";
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({160, 152})) << "class property";
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({161, 156})) << "variable of the unit";
+}
+
+TEST_F(ExplicitExternalConstraint1Test, FunctionWithStateInformation) {
+  GTEST_SKIP() << "HLC accepts a function in a constraint that counts in a static variable; it should report that the "
+                  "function preserves state information per IEEE 1800-2023 Sec 18.5.11. Fix pending.";
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({162, 147})) << "static function";
+  EXPECT_TRUE(hasConstraintFunctionErrorAt({163, 159})) << "static variable of a method";
+}
+
+// IEEE 1800-2023 Sec 18.5.11: "Circular dependencies created by the implicit variable ordering shall result in an
+// error." In 'x < id(y)' y is solved before x.
+TEST_F(ExplicitExternalConstraint1Test, CircularImplicitOrdering) {
+  GTEST_SKIP()
+      << "HLC accepts 'x < id(y); y < id(x);', also over three constraint blocks; it should report the circular "
+         "dependency per IEEE 1800-2023 Sec 18.5.11. Fix pending.";
+  EXPECT_TRUE(hasConstraintErrorAt({170})) << "y before x, x before y";
+  EXPECT_TRUE(hasConstraintErrorAt({171, 172, 173})) << "three constraint blocks";
+}
 }  // namespace hlc
 
 int main(int argc, char **argv) {

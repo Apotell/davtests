@@ -84,6 +84,7 @@
 #include <hldb/variable.h>
 
 #include <string_view>
+#include <utility>
 
 namespace hlc {
 class ArrayReductionIterativeConstraints0Test : public Test {
@@ -435,6 +436,21 @@ TEST_F(ArrayReductionIterativeConstraints0Test, ReductionOfArrayElementsWithoutW
   EXPECT_TRUE(hasReductionErrorAt(54));
 }
 
+// IEEE 1800-2023 Sec 18.5.11: "Functions that appear in constraints cannot modify the constraints, for example, calling
+// rand_mode or constraint_mode methods."
+TEST_F(ArrayReductionIterativeConstraints0Test, FunctionThatModifiesConstraints) {
+  GTEST_SKIP()
+      << "HLC accepts a function in a constraint that calls rand_mode or constraint_mode; it should report the "
+         "call per IEEE 1800-2023 Sec 18.5.11. Fix pending.";
+  for (const auto &[call, statement] : {std::pair<uint32_t, uint32_t>{69, 62}, std::pair<uint32_t, uint32_t>{70, 66}}) {
+    bool found = false;
+    for (const uint32_t type :
+         {EventType::IllegalExpressionContext, EventType::IllegalSideEffect, EventType::IllegalConstraint}) {
+      found = found || !findEvents(type, call).empty() || !findEvents(type, statement).empty();
+    }
+    EXPECT_TRUE(found) << "line " << call;
+  }
+}
 }  // namespace hlc
 
 int main(int argc, char **argv) {

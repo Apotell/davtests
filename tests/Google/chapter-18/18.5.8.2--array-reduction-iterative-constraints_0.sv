@@ -53,3 +53,19 @@ class red_types;
     constraint bad_real { r.sum() > 1; }      // ILLEGAL: elements of type real
     constraint bad_array { m.sum() == 2; }    // ILLEGAL: elements are arrays, no with clause
 endclass
+
+// 18.5.11: functions in constraints that modify the constraints (rand_mode and constraint_mode are built-in methods)
+class fn_modes;
+    rand int x, y;
+    constraint c_on { x > 0; }
+    function int f_rand(int a);
+        y.rand_mode(0);
+        return a;
+    endfunction
+    function int f_constraint(int a);
+        c_on.constraint_mode(0);
+        return a;
+    endfunction
+    constraint bad_rand { x == f_rand(y); }              // ILLEGAL
+    constraint bad_constraint { x == f_constraint(y); }  // ILLEGAL
+endclass
