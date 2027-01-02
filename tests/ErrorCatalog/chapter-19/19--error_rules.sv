@@ -276,3 +276,38 @@ module r728_m;
     option.per_instance = b;
   endgroup
 endmodule
+
+// 19.4: the covergroup variable shall not be assigned outside the new()
+// method of the parent class. Only the assignment in new() is legal.
+class embedded_assign;
+  bit a;
+  covergroup cg_assign;
+    coverpoint a;
+  endgroup
+  function new();
+    cg_assign = new;
+  endfunction
+  function void reset();
+    cg_assign = new;
+  endfunction
+endclass
+module embedded_assign_m;
+  embedded_assign obj = new;
+  initial obj.cg_assign = null;
+endmodule
+
+// 19.4: a derived covergroup shall not define a new coverage model for class
+// properties that are local to the base class.
+class embedded_base;
+  local bit secret;
+  bit shared;
+  covergroup cg_base;
+    coverpoint secret;
+  endgroup
+endclass
+class embedded_derived extends embedded_base;
+  covergroup extends cg_base;
+    coverpoint shared;
+    coverpoint secret;
+  endgroup
+endclass

@@ -282,3 +282,38 @@ module cg_formals;
     cp_cat : coverpoint {ck_f, v_f[0]};
   endgroup
 endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.4: an embedded covergroup covers the protected and local
+// properties of its class, which keep their visibility.
+// -----------------------------------------------------------------
+class hidden_class;
+  local bit [3:0] m_local;
+  protected bit [3:0] m_protected;
+  local bit m_guard;
+  covergroup cg_hidden;
+    cp_local : coverpoint m_local iff (m_guard);
+    cp_protected : coverpoint m_protected;
+    cx_hidden : cross m_local, m_protected;
+  endgroup
+endclass
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.4: a class with two covergroups, each created in new()
+// through the instance variable that its declaration implies.
+// -----------------------------------------------------------------
+class two_class;
+  logic [3:0] m_x;
+  bit m_z;
+  bit m_clk, m_e;
+  covergroup cv1 @(posedge m_clk);
+    cp_x : coverpoint m_x;
+  endgroup
+  covergroup cv2 @(posedge m_e);
+    cp_z : coverpoint m_z;
+  endgroup
+  function new();
+    cv1 = new;
+    cv2 = new;
+  endfunction
+endclass

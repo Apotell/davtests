@@ -47,6 +47,17 @@ class Chapter19ErrorRulesTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "19--error_rules.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  // The standard requires an error, not a particular one.
+  bool hasCovergroupAssignmentErrorAt(uint32_t line) {
+    for (const uint32_t type :
+         {EventType::IllegalAssignmentLhs, EventType::IllegalAssignmentTarget, EventType::AssignmentToConst,
+          EventType::IllegalConstruction, EventType::IllegalMemberAccess, EventType::IllegalReferenceContext}) {
+      if (findEvent(type, line) != nullptr) return true;
+    }
+    return false;
+  }
 };
 
 // --- row 672: covergroup new() must supply every non-defaulted actual (19.3) ---
@@ -345,7 +356,8 @@ TEST_F(Chapter19ErrorRulesTest, Row726_RealIntervalNotAllowedInCross) {
   // r726_x sets "type_option.real_interval = 0.5;" on line 266, at the cross
   // level.
   EXPECT_NE(findEvent(EventType::IllegalOption, "real_interval", 266, 38), nullptr)
-      << "real_interval is not a permitted type option at the cross syntactic level (IEEE 1800-2023 19.7.1, Table 19-4)";
+      << "real_interval is not a permitted type option at the cross syntactic level (IEEE 1800-2023 19.7.1, Table "
+         "19-4)";
 }
 
 // --- row 728: an overridden sample() formal is usable only in a coverpoint or guard expression (19.8.1) ---
@@ -360,6 +372,38 @@ TEST_F(Chapter19ErrorRulesTest, Row728_SampleFormalUsableOnlyInCoverpointOrGuard
                   "sample() formal argument to a coverpoint or a conditional guard expression";
   EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "b", 276, 27), nullptr)
       << "an overridden sample() formal is usable only in a coverpoint or guard expression (IEEE 1800-2023 19.8.1)";
+}
+
+// --- 19.4: embedded covergroups ---------------------------------------------
+
+// "The covergroup variable shall not be assigned outside the new() method of
+// the parent class." The method reset() assigns it on line 291.
+TEST_F(Chapter19ErrorRulesTest, EmbeddedCovergroupAssignedInAnotherMethodIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 19.4 allows 'cg_assign = new;' only in the "
+                  "new() method of the class, but the same statement in another method is accepted";
+  EXPECT_TRUE(hasCovergroupAssignmentErrorAt(291))
+      << "a covergroup variable cannot be assigned in a method other than new() (IEEE 1800-2023 19.4)";
+}
+
+// 'initial obj.cg_assign = null;' on line 296 assigns it from a module.
+TEST_F(Chapter19ErrorRulesTest, EmbeddedCovergroupAssignedOutsideTheClassIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 19.4 allows a covergroup variable to be "
+                  "assigned only in the new() method of its class, but 'initial obj.cg_assign = null;' in a "
+                  "module is accepted";
+  EXPECT_TRUE(hasCovergroupAssignmentErrorAt(296))
+      << "a covergroup variable cannot be assigned outside its class (IEEE 1800-2023 19.4)";
+}
+
+// A derived covergroup "shall not define a new coverage model for class
+// properties that are local to the base class". secret, covered on line
+// 311, is local to embedded_base.
+TEST_F(Chapter19ErrorRulesTest, DerivedCovergroupCoveringLocalBasePropertyIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'covergroup extends cg_base;' is a syntax error, so a "
+                  "coverpoint of a local property of the base class is not checked (IEEE 1800-2023 19.4)";
+  EXPECT_TRUE((findEvent(EventType::IllegalMemberAccess, 311) != nullptr) ||
+              (findEvent(EventType::IllegalReferenceContext, 311) != nullptr) ||
+              (findEvent(EventType::IllegalExpressionContext, 311) != nullptr))
+      << "a derived covergroup cannot cover a local property of the base class (IEEE 1800-2023 19.4)";
 }
 
 }  // namespace hlc
