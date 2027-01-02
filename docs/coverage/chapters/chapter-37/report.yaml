@@ -30,7 +30,7 @@ subclauses:
   status: Not applicable
 - clause: 37.3.1
   title: Accessing object relationships and properties
-  status: Not tested
+  status: Supported
 - clause: 37.3.2
   title: Object type properties
   status: Partially supported
@@ -99,13 +99,13 @@ subclauses:
   status: Not tested
 - clause: '37.14'
   title: Ports
-  status: Not tested
+  status: Supported
 - clause: '37.15'
   title: Reference objects
   status: Not tested
 - clause: '37.16'
   title: Nets
-  status: Not tested
+  status: Supported
 - clause: '37.17'
   title: Variables
   status: Partially supported
@@ -140,7 +140,7 @@ subclauses:
   status: Not tested
 - clause: '37.27'
   title: Named events
-  status: Not tested
+  status: Supported
 - clause: '37.28'
   title: Parameter, spec param, def param, param assign
   status: Not tested
@@ -200,7 +200,7 @@ subclauses:
   status: Not tested
 - clause: '37.47'
   title: Continuous assignment
-  status: Not tested
+  status: Supported
 - clause: '37.48'
   title: Clocking block
   status: Not tested
@@ -253,7 +253,7 @@ subclauses:
   status: Not tested
 - clause: '37.63'
   title: Process
-  status: Not tested
+  status: Supported
 - clause: '37.64'
   title: Assignment
   status: Not tested
@@ -345,9 +345,13 @@ requirements:
 - clause: 37.3.1
   requirement: "\"Properties of objects shall be derived with routines in the vpi_get family.\" \u2022 \"For Boolean\
     \ properties, a value of 1 shall represent TRUE and a value of 0 shall represent FALSE.\""
-  asserted_by: []
-  hlc_reports: 'The probe: vpi_get and vpi_get_str return names, types, line numbers and directions'
-  status: Not tested
+  asserted_by:
+  - 37--class-diagrams
+  - 37--statement-diagrams
+  asserted_note: 37--class-diagrams (ClassDefinition, Parameters, SoftConstraint); 37--statement-diagrams (Assignment, For)
+  hlc_reports: 'Tests: Boolean properties read with vpi_get give 1/0 (vpiVirtual, vpiLocalParam, vpiSoft, vpiBlocking, vpiLocalVarDecls).
+    The probe: vpi_get and vpi_get_str return names, types, line numbers and directions'
+  status: Supported
 - clause: 37.3.2
   requirement: '"Using vpi_get_str(vpiType, <object_handle>) returns a pointer to a string containing the name of
     the type constant."'
@@ -405,14 +409,20 @@ requirements:
   status: UNVERIFIED
 - clause: '37.14'
   requirement: The Ports diagram gives a port the properties vpiName and vpiDirection
-  asserted_by: []
-  hlc_reports: 'The probe: ports a and b of sub (type 44, vpiPort), a with vpiDirection=1 (vpiInput)'
-  status: Not tested
+  asserted_by:
+  - 37--hierarchy-diagrams
+  asserted_note: 37--hierarchy-diagrams (Ports)
+  hlc_reports: 'Tests: the model is as the tests expect. The probe: ports a and b of sub (type 44, vpiPort), a with vpiDirection=1
+    (vpiInput)'
+  status: Supported
 - clause: '37.16'
   requirement: The Nets diagram makes nets reachable from a module with vpiNet
-  asserted_by: []
-  hlc_reports: 'The probe: vpi_iterate(vpiNet, top) gives w (type 36, vpiNet, full name top.w, line 6)'
-  status: Not tested
+  asserted_by:
+  - 37--hierarchy-diagrams
+  asserted_note: 37--hierarchy-diagrams (Module, NetType, LineAndFile)
+  hlc_reports: 'Tests: the model is as the tests expect. The probe: vpi_iterate(vpiNet, top) gives w (type 36, vpiNet, full
+    name top.w, line 6)'
+  status: Supported
 - clause: '37.17'
   requirement: The Variables diagram defines one object type per kind of variable (logic var, int var, ...), which
     vpi_get(vpiType) returns
@@ -430,9 +440,12 @@ requirements:
   status: UNVERIFIED
 - clause: '37.27'
   requirement: Named events are reached from a scope with vpiNamedEvent
-  asserted_by: []
-  hlc_reports: 'The probe: vpi_iterate(vpiNamedEvent, top) returns NULL; top has no named event'
-  status: Not tested
+  asserted_by:
+  - 37--hierarchy-diagrams
+  asserted_note: 37--hierarchy-diagrams (NamedEvent, Module, NamedBeginScope)
+  hlc_reports: 'Tests: the model is as the tests expect. The probe: vpi_iterate(vpiNamedEvent, top) returns NULL; top has
+    no named event'
+  status: Supported
 - clause: '37.28'
   requirement: '"The vpiExpr relation of a value parameter shall return the default expr" (note 3), on a parameter
     reached from a module with vpiParameter'
@@ -449,9 +462,11 @@ requirements:
   status: UNVERIFIED
 - clause: '37.47'
   requirement: The Continuous assignment diagram makes assign statements reachable from a module with vpiContAssign
-  asserted_by: []
-  hlc_reports: 'The probe: one object of type 8 (vpiContAssign) at line 2 of sub'
-  status: Not tested
+  asserted_by:
+  - 37--hierarchy-diagrams
+  asserted_note: 37--hierarchy-diagrams (ContinuousAssignment, Module)
+  hlc_reports: 'Tests: the model is as the tests expect. The probe: one object of type 8 (vpiContAssign) at line 2 of sub'
+  status: Supported
 - clause: '37.49'
   requirement: 'The Assertion diagram makes the assertions of an instance reachable with vpiAssertion, as 39.3.1
     uses it: vpi_iterate(vpiAssertion, instanceHandle)'
@@ -480,9 +495,11 @@ requirements:
   - BUG-7
 - clause: '37.63'
   requirement: The Process diagram makes initial and always blocks reachable from a module with vpiProcess
-  asserted_by: []
-  hlc_reports: 'The probe: one object of type 24 (vpiInitial) at line 8 of top'
-  status: Not tested
+  asserted_by:
+  - 37--hierarchy-diagrams
+  asserted_note: 37--hierarchy-diagrams (Processes, Module)
+  hlc_reports: 'Tests: the model is as the tests expect. The probe: one object of type 24 (vpiInitial) at line 8 of top'
+  status: Supported
 - clause: '37.80'
   requirement: Callback objects (vpiCallback) and their properties
   asserted_by: []
