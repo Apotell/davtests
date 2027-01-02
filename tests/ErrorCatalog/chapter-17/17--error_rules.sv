@@ -1,7 +1,7 @@
 /*
 :name: chapter17_error_rules
 :description: IEEE 1800-2023 Clause 17 (Checkers) error scenarios
-:tags: 17.2 17.3 17.8
+:tags: 17.2 17.3 17.7 17.8
 */
 
 // catalog row 573 | 17.2 | COMP
@@ -64,4 +64,49 @@ checker r597_c(bit r597_a, event r597_clk);
   endfunction
   always_ff @r597_clk
     r597_z <= r597_f(r597_a); // ILLEGAL: function retains state / has side effects
+endchecker
+
+// 17.2: interfaces and programs shall not be instantiated inside checkers
+// either (see row 573 for a module).
+interface inst_ifc;
+endinterface
+program inst_prg;
+endprogram
+checker inst_ifc_c;
+  inst_ifc u1(); // ILLEGAL: interface instance
+endchecker
+checker inst_prg_c;
+  inst_prg u2(); // ILLEGAL: program instance
+endchecker
+
+// 17.7: defining nets in the checker body shall be illegal.
+checker net_c(logic net_a);
+  wire net_n; // ILLEGAL: net
+endchecker
+
+// 17.8: the formal arguments and internal variables of functions used in
+// checkers shall not be declared as free variables.
+checker free_var_c(logic free_a);
+  function automatic bit free_var_f(logic i);
+    rand bit t; // ILLEGAL: free variable
+    return i;
+  endfunction
+endchecker
+
+// 17.3, Syntax 17-2: a checker can be named with the package it is in. Legal.
+package scoped_p;
+  checker scoped_c(logic a);
+  endchecker
+endpackage
+module scoped_m;
+  logic b;
+  scoped_p::scoped_c scoped_i(b);
+endmodule
+
+// 17.8, continued.
+checker free_formal_c(logic free_a);
+  function automatic bit free_formal_f(
+      rand logic i); // ILLEGAL: free formal argument
+    return i;
+  endfunction
 endchecker

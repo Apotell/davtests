@@ -22,3 +22,27 @@ endchecker
 
 module top;
 endmodule
+
+// Legal assignments to checker variables (Sec 17.7.1): a free variable on the left of a nonblocking
+// assignment, and the sequence method triggered on the right.
+checker c_assign(logic clk, logic a, logic b);
+  rand bit fr;
+  bit t;
+  sequence s; @(posedge clk) a ##1 b; endsequence
+  always_ff @(posedge clk) fr <= !fr;
+  always_ff @(posedge clk) t <= s.triggered;
+endchecker
+
+// Design elements declared in a checker (Sec 17.2).
+checker c_module(logic clk);
+  module m_in; endmodule
+endchecker
+checker c_interface(logic clk);
+  interface i_in; endinterface
+endchecker
+checker c_program(logic clk);
+  program p_in; endprogram
+endchecker
+checker c_package(logic clk);
+  package k_in; endpackage
+endchecker
