@@ -14,6 +14,11 @@
  limitations under the License.
 */
 
+// Suite TimingCheckArgumentErrTest (31.4.4--timing-check-argument-err.hlc, fixture
+// tests/Google/chapter-31/31.4.4--timing-check-argument-err.sv): timing check arguments that the
+// grammar accepts but the standard rejects -- a variable as the $width threshold (31.4.4), an
+// edge-control specifier on the $nochange reference event (31.4.6), a net as the notifier (31.6).
+//
 // Tests for the IEEE 1800-2023 Clause 31 error scenarios catalogued in
 // docs/error_catalog.xml (rows 1032, 1033, 1034, 1035, 1036, 1037, 1038,
 // 1039, 1040, 1043, 1044, 1046, 1052).
@@ -36,7 +41,42 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <gtest/gtest.h>
+
 namespace hlc {
+
+// -------------------------------------------------------------------------------------------------
+// Tests for tests/Google/chapter-31/31.4.4--timing-check-argument-err.sv: timing check arguments that
+// the grammar accepts but the standard rejects, each decidable from the declarations in the module:
+//   - 31.4.4: a variable as the $width threshold, which is a constant expression
+//   - 31.4.6: an edge-control specifier on the $nochange reference event
+//   - 31.6: a net as the notifier, which is a variable
+
+class TimingCheckArgumentErrTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "31.4.4--timing-check-argument-err.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(TimingCheckArgumentErrTest, WidthVariableThreshold) {
+  GTEST_SKIP() << "HLC accepts a variable as the $width threshold (IEEE 1800-2023 31.4.4)";
+  // 31.4.4: threshold ::= constant_expression; "Illegal Calls ... $width ( negedge clr, lim, notif );"
+  EXPECT_NE(findEvent(EventType::NotAConstantExpression, 25, 29), nullptr) << "at 'ntfr'";
+}
+
+TEST_F(TimingCheckArgumentErrTest, NochangeEdgeControlSpecifier) {
+  GTEST_SKIP() << "HLC accepts an edge-control specifier on the $nochange reference event (IEEE 1800-2023 31.4.6)";
+  // 31.4.6: "The reference event can be specified with the posedge or the negedge keyword, but the
+  // edge-control specifiers (see 31.5) cannot be used."
+  EXPECT_NE(findEvent(EventType::IllegalEventExpression, 33, 15), nullptr) << "at 'edge [01, 10]'";
+}
+
+TEST_F(TimingCheckArgumentErrTest, NetAsNotifier) {
+  GTEST_SKIP() << "HLC accepts a net as a timing check notifier (IEEE 1800-2023 31.6)";
+  // 31.6: notifier ::= variable_identifier; "The notifier is a variable, declared in the module where
+  // timing check tasks are invoked".
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 41, 31), nullptr) << "at 'ntfr_net'";
+}
 
 class Chapter31ErrorRulesTest : public Test {
  public:
@@ -179,7 +219,8 @@ TEST_F(Chapter31ErrorRulesTest, Row1052_AdjustedDelayedSignalLimitBelowZeroIsCla
   // adjusted limit becomes less than or equal to 0, the limit shall be set
   // to 0 and the simulator shall issue a warning.
   EXPECT_NE(findEvent(EventType::ValueOutOfRange, "r1052_m"), nullptr)
-      << "an adjusted delayed-signal timing check limit <= 0 must be clamped to 0 and warned about (IEEE 1800-2023 31.9.1)";
+      << "an adjusted delayed-signal timing check limit <= 0 must be clamped to 0 and warned about (IEEE 1800-2023 "
+         "31.9.1)";
 }
 
 TEST_F(Chapter31ErrorRulesTest, Row1052_NegativeSetupholdPairAlsoBreaksTheLimitSumRule) {
