@@ -52,3 +52,28 @@ function int scope_list(int n); return std::randomize(n) with (n) { n < 10; }; e
 function int scope_list_short(int n); return randomize(n) with (n) { n < 10; }; endfunction
 function int scope_null(); return std::randomize(null); endfunction
 function int scope_null_short(); return randomize(null); endfunction
+
+// 18.8: rand_mode() (here, as it is a built-in method and this file is compiled with the built-in methods)
+typedef struct {
+    rand int m;
+} rm_struct;
+class rm_object extends rw_object;
+    rand int arr[3];
+    rand rm_struct s;
+    int plain;
+    rand rw_object other;
+    function void rm_own(); plain.rand_mode(0); endfunction  // ILLEGAL: not rand or randc
+endclass
+function void rm_element(rm_object o); o.arr[0].rand_mode(0); endfunction
+function void rm_member(rm_object o); o.s.m.rand_mode(0); endfunction
+// ILLEGAL: the variable does not exist
+function void rm_missing(rm_object o); o.nowhere.rand_mode(0); endfunction
+function int rm_missing_state(rm_object o); return o.nowhere.rand_mode(); endfunction
+// ILLEGAL: the variable is not rand or randc
+function void rm_plain(rm_object o); o.plain.rand_mode(0); endfunction
+function void rm_inherited(rm_object o); o.k.rand_mode(0); endfunction
+function void rm_other(rm_object o); o.other.k.rand_mode(0); endfunction
+function int rm_plain_state(rm_object o); return o.plain.rand_mode(); endfunction
+// ILLEGAL: the function that returns the state needs a single variable
+function int rm_object_state(rm_object o); return o.rand_mode(); endfunction
+function int rm_array_state(rm_object o); return o.arr.rand_mode(); endfunction

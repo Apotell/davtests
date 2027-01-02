@@ -106,7 +106,8 @@
 //
 // After function F the file has names qualified by this, super and local::, and
 // illegal code: names that cannot be resolved, and a scope randomize with an
-// identifier list or with null (18.7, footnote 43). So the two diagnostics
+// identifier list or with null (18.7, footnote 43), and the errors of
+// rand_mode() (18.8), which needs the built-in methods. So the two diagnostics
 // tests check errors only up to the end of F.
 //
 // What is NOT checked, and why:
@@ -679,6 +680,45 @@ TEST_F(InLineConstraintsRandomize5Test, ScopeRandomizeWithNull) {
                   "Fix pending.";
   EXPECT_TRUE(hasErrorAt(53)) << "std::randomize";
   EXPECT_TRUE(hasErrorAt(54)) << "randomize";
+}
+
+// 18.8: "A compiler error shall be issued if the specified variable does not exist within the class hierarchy or it
+// exists but is not declared as rand or randc."
+TEST_F(InLineConstraintsRandomize5Test, RandModeOfMissingVariable) {
+  EXPECT_TRUE(hasUnresolvedNameErrorAt(70));
+  EXPECT_TRUE(hasUnresolvedNameErrorAt(71));
+}
+
+TEST_F(InLineConstraintsRandomize5Test, RandModeOfVariableThatIsNotRandom) {
+  GTEST_SKIP()
+      << "HLC accepts 'o.plain.rand_mode(0)' for a variable that is not rand or randc; it should report an error "
+         "per IEEE 1800-2023 Sec 18.8. Fix pending.";
+  EXPECT_TRUE(hasErrorAt(73));
+  EXPECT_TRUE(hasErrorAt(74)) << "inherited variable";
+  EXPECT_TRUE(hasErrorAt(75)) << "variable of another object";
+  EXPECT_TRUE(hasErrorAt(76)) << "the function that returns the state";
+  EXPECT_TRUE(hasErrorAt(65)) << "in a method of the class";
+}
+
+// 18.8: "For unpacked array variables, random_variable can specify individual elements using the corresponding index",
+// and "For unpacked structure variables, random_variable can specify individual members using the corresponding
+// member."
+TEST_F(InLineConstraintsRandomize5Test, RandModeOfElementAndStructMember) {
+  GTEST_SKIP()
+      << "HLC reports an unbound reference for the legal 'o.arr[0].rand_mode(0)' and 'o.s.m.rand_mode(0)' (IEEE "
+         "1800-2023 Sec 18.8). Fix pending.";
+  EXPECT_FALSE(hasErrorAt(67)) << "element of an array";
+  EXPECT_FALSE(hasErrorAt(68)) << "member of a structure";
+}
+
+// 18.8: a call without a variable is "only allowed when called as a void function", and the function that returns the
+// state "only accepts singular variables; thus, if the specified variable is an unpacked array, a single element shall
+// be selected via its index."
+TEST_F(InLineConstraintsRandomize5Test, RandModeStateOfObjectOrArray) {
+  GTEST_SKIP() << "HLC accepts 'return o.rand_mode();' and 'return o.arr.rand_mode();'; the state is that of a single "
+                  "variable per IEEE 1800-2023 Sec 18.8. Fix pending.";
+  EXPECT_TRUE(hasErrorAt(78)) << "object";
+  EXPECT_TRUE(hasErrorAt(79)) << "array";
 }
 
 }  // namespace hlc
