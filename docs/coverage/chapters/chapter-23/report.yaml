@@ -118,7 +118,7 @@ subclauses:
   status: Not tested
 - clause: '23.4'
   title: Nested modules
-  status: Not tested
+  status: Partially supported
 - clause: '23.5'
   title: Extern modules
   status: Not supported
@@ -152,7 +152,7 @@ subclauses:
   - BUG-17
 - clause: '23.10'
   title: Overriding module parameters
-  status: Not tested
+  status: Partially supported
 - clause: 23.10.1
   title: defparam statement
   status: Partially supported
@@ -304,9 +304,11 @@ requirements:
   requirement: '"Named port connections shall not be used for implicit ports unless the port_expression is a simple
     identifier or escaped identifier"'
   asserted_by: []
-  hlc_reports: 'r02: m u2(.b(y), .a(x)); (line 9), where port a of module m(a[3:0], b) is implicit, gives [ERR:CP3200]
-    9:16: "m" has no port "a".; the ordered connection m u1(x, y); (line 8) is accepted'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-23/23--error_rules, suite ModuleRulesIllegalTest: NamedConnectionToAnImplicitPort'
+  hlc_reports: 'Tests expect: [ERR:CP3200] 131:11: "..." has no port "a". r02: m u2(.b(y), .a(x)); (line 9), where port
+    a of module m(a[3:0], b) is implicit, gives [ERR:CP3200] 9:16: "m" has no port "a".; the ordered connection m u1(x,
+    y); (line 8) is accepted'
+  status: Supported
 - clause: 23.2.2.1
   requirement: '"Once a port has been defined, there shall not be another port definition with this same name."'
   asserted_by:
@@ -537,10 +539,14 @@ requirements:
 - clause: 23.2.2.4
   requirement: A port without a default that is omitted is left unconnected or is an error, depending on the connection
     style
-  asserted_by: []
-  hlc_reports: 'r07: .a for a name that does not exist in the instantiating module (line 7) gives [ERR:CP3202] 7:9:
-    Port "a" is connected by name but nothing of that name is declared before the instance. and [WRN:DV4830] 7:9: Cannot resolve "a".'
-  status: Not tested
+  asserted_by:
+  - 23--module-forms-legal
+  asserted_note: 23--module-forms-legal (BlankOrderedConnectionsAreUnconnected)
+  hlc_reports: 'Tests: ordered blank -> unconnected asserted; the error for an omitted port with no default under .* / .name
+    is not asserted. r07: .a for a name that does not exist in the instantiating module (line 7) gives [ERR:CP3202] 7:9:
+    Port "a" is connected by name but nothing of that name is declared before the instance. and [WRN:DV4830] 7:9: Cannot
+    resolve "a".'
+  status: Partially supported
 - clause: 23.2.3
   requirement: '"Port declarations can be based on parameter declarations": parameter and localparam in the parameter
     port list, typed parameters, type parameters, an empty list #()'
@@ -728,9 +734,12 @@ requirements:
   status: Supported
 - clause: 23.3.2
   requirement: '"The three forms of named port connections can be mixed."'
-  asserted_by: []
-  hlc_reports: 'r11: m u2(.*, .a(b)); (line 6) and r07: m u1(.a(), .b); (line 5) give no message'
-  status: Not tested
+  asserted_by:
+  - 23--module-forms-legal
+  asserted_note: 23--module-forms-legal (ThreeNamedFormsMixed)
+  hlc_reports: 'Tests: sub3 u(.a(a), .b, .*) binds all three ports. r11: m u2(.*, .a(b)); (line 6) and r07: m u1(.a(), .b);
+    (line 5) give no message'
+  status: Supported
 - clause: 23.3.2
   requirement: '"The .* token pair shall appear at most once in a list of port connections."'
   asserted_by:
@@ -752,14 +761,19 @@ requirements:
 - clause: 23.3.2.1
   requirement: '"A blank port connection shall represent the situation where the port is not to be connected.";
     an omitted connection to an input with a default uses the default'
-  asserted_by: []
-  hlc_reports: 'r13: m u3(, y); (line 7) gives no message; the use of the default needs the elaborated model: UNVERIFIED'
-  status: Not tested
+  asserted_by:
+  - 23--module-forms-legal
+  asserted_note: 23--module-forms-legal (BlankOrderedConnectionsAreUnconnected)
+  hlc_reports: 'Tests: blank connection -> unconnected asserted; use of the input default needs elaboration (stays UNVERIFIED).
+    r13: m u3(, y); (line 7) gives no message; the use of the default needs the elaborated model: UNVERIFIED'
+  status: Partially supported
 - clause: 23.3.2.2
   requirement: 'Connection by name: "The port_name shall be the name specified in the module declaration."'
   asserted_by: []
-  hlc_reports: 'r12: .zz(b) (line 6) gives [ERR:CP3200] 6:16: "m" has no port "zz".'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-23/23--error_rules, suite ModuleRulesIllegalTest: ConnectionToAPortTheModuleDoesNotHave'
+  hlc_reports: 'Tests expect: [ERR:CP3200] 47:17: "..." has no port "nosuch". r12: .zz(b) (line 6) gives [ERR:CP3200] 6:16:
+    "m" has no port "zz".'
+  status: Supported
 - clause: 23.3.2.2
   requirement: Named connections to ports and the optional empty .port_name() connection
   asserted_by:
@@ -785,9 +799,12 @@ requirements:
   requirement: A .name connection with no signal of that name "shall not create an implicit net declaration and
     an error shall be issued, even if the port has a specified default value"
   asserted_by: []
-  hlc_reports: 'r07: m u3(.a, .b); (line 7) with no a in the instantiating module gives [ERR:CP3202] 7:9: Port "a" is connected by name but nothing of that name is declared before the instance. and [WRN:DV4830] 7:9: Cannot resolve "a".;
+  asserted_note: 'hlc/ErrorCatalog/chapter-23/23--error_rules, suite ModuleRulesIllegalTest: DotNameWithoutASignalEvenWithADefault'
+  hlc_reports: 'Tests expect: [ERR:CP3202] 54:11: Port "d" is connected by name but nothing of that name is declared before
+    the instance. r07: m u3(.a, .b); (line 7) with no a in the instantiating module gives [ERR:CP3202] 7:9: Port "a" is
+    connected by name but nothing of that name is declared before the instance. and [WRN:DV4830] 7:9: Cannot resolve "a".;
     lines 5, 6 and 8 give none'
-  status: Not tested
+  status: Supported
 - clause: 23.3.2.3
   requirement: '"The declarations on each side of the port connection shall have equivalent data types." for .name
     and for .* (an implicit .* is equivalent to .name for every port)'
@@ -965,9 +982,12 @@ requirements:
 - clause: '23.4'
   requirement: '"The outer name space is visible to the inner module so that any name declared there can be used,
     unless hidden by a local name" for nested modules'
-  asserted_by: []
-  hlc_reports: 'r18: assign o = i & w; in inner, nested in outer that declares w, gives no message and binds w'
-  status: Not tested
+  asserted_by:
+  - 23--module-forms-legal
+  asserted_note: 23--module-forms-legal (NestedModuleSeesTheOuterName)
+  hlc_reports: 'Tests: outer name visible asserted; "unless hidden by a local name" not asserted. r18: assign o = i & w;
+    in inner, nested in outer that declares w, gives no message and binds w'
+  status: Partially supported
 - clause: '23.4'
   requirement: '"Nested modules with no ports that are not explicitly instantiated shall be implicitly instantiated
     once with an instance name identical to the module name."'
@@ -1014,10 +1034,12 @@ requirements:
 - clause: '23.6'
   requirement: 'Hierarchical names: downward names, absolute names from a top-level module, $root, and an instance
     array element arr[1].x; names of tasks and functions'
-  asserted_by: []
-  hlc_reports: 'r19: m.l.x, top.m.l.x, $root.top.m.l.x, arr[1].x, m.l.tk;, m.l.fn() and m.y (lines 18-24) give no
-    message and bind'
-  status: Not tested
+  asserted_by:
+  - 23--module-forms-legal
+  asserted_note: 23--module-forms-legal (HierarchicalNameThroughAnInstanceSelect)
+  hlc_reports: 'Tests: only ua[1].y asserted; downward, absolute, $root and task/function names not asserted. r19: m.l.x,
+    top.m.l.x, $root.top.m.l.x, arr[1].x, m.l.tk;, m.l.fn() and m.y (lines 18-24) give no message and bind'
+  status: Partially supported
 - clause: '23.6'
   requirement: '"Named blocks within named blocks and within tasks and functions shall create new branches", and
     an object declared in them is referenced by its full hierarchical name'
@@ -1053,8 +1075,11 @@ requirements:
   requirement: '"The expression shall evaluate to one of the legal index values of the array." for an instance array
     or loop generate block name followed by a constant expression'
   asserted_by: []
-  hlc_reports: 'r19: arr[1].x (line 21) is legal and binds; no repro with an index out of range'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-23/23--error_rules, suite ModuleRulesIllegalTest: InstanceSelectOutsideTheArray'
+  hlc_reports: 'Tests expect: [ERR:CP3300] 106:20: Index or range is outside of the declared bounds: "...". Tests: IndexOutOfRange
+    for an instance array asserted; loop generate block select not asserted. r19: arr[1].x (line 21) is legal and binds;
+    no repro with an index out of range'
+  status: Partially supported
 - clause: '23.6'
   requirement: Named assertion labels and named action blocks create branches that are referenced by hierarchical
     names (Example 3)
@@ -1122,10 +1147,12 @@ requirements:
   requirement: Value and type parameters can be overridden; "These constants are local, and cannot be overridden."
     for localparam
   asserted_by: []
-  hlc_reports: 'r25: [ERR:CP3154] 8:7: Local parameter "L" cannot be overridden, 1:69: declared here. for .L(1)
-    and [ERR:CP3160] 5:13: Too many parameter overrides, "m" has 2 overridable parameter(s). for #(4, 8, 9); r26:
-    [ERR:CP3154] 12:12 for defparam u3.L = 9;'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-23/23--error_rules, suite ModuleRulesIllegalTest: LocalParameterOverridden'
+  hlc_reports: 'Tests expect: [ERR:CP3154] 118:10: Local parameter "LP" cannot be overridden. Tests: localparam override
+    error asserted; value/type parameter overrides not asserted by the new tests. r25: [ERR:CP3154] 8:7: Local parameter
+    "L" cannot be overridden, 1:69: declared here. for .L(1) and [ERR:CP3160] 5:13: Too many parameter overrides, "m" has
+    2 overridable parameter(s). for #(4, 8, 9); r26: [ERR:CP3154] 12:12 for defparam u3.L = 9;'
+  status: Partially supported
 - clause: '23.10'
   requirement: The rules for the type and range of a value parameter after an override (no type or range, range
     only, type only, signed with range)
@@ -1173,9 +1200,11 @@ requirements:
 - clause: 23.10.2.2
   requirement: 'By name: "The name of the parameter shall be the name specified in the instantiated module."'
   asserted_by: []
-  hlc_reports: 'r25: [ERR:CP3158] 7:8: Overridden parameter "Z" does not exist. for m #(.Z(1)) u4(); (the same error
-    for an interface instance is asserted in chapter 25, 25.8--if_err_subroutines_params)'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-23/23--error_rules, suite ModuleRulesIllegalTest: OverrideOfAParameterTheModuleDoesNotHave'
+  hlc_reports: 'Tests expect: [ERR:CP3158] 121:11: Overridden parameter "NOPE" does not exist. r25: [ERR:CP3158] 7:8: Overridden
+    parameter "Z" does not exist. for m #(.Z(1)) u4(); (the same error for an interface instance is asserted in chapter
+    25, 25.8--if_err_subroutines_params)'
+  status: Supported
 - clause: 23.10.2.2
   requirement: '"Once a parameter is assigned a value, there shall not be another assignment to this parameter name."'
   asserted_by:
