@@ -32,9 +32,7 @@
 // Checked (against IEEE 1800-2023, not against whatever HLC happens to
 // output today -- see davtests test writing guide):
 //   - Sec 18.13.1 ("$urandom"): "$urandom()" with no argument is the
-//     zero-argument form of the system function; it is a call-site
-//     construct inside the function body, not a declaration, so its own
-//     object shape is not asserted here (see "Not checked").
+//     zero-argument form of the system function.
 //   - "do_urandom" is a fully-bodied method, so it is modeled as an
 //     hldb::Function found via ClassDefn::getMethods() -- not
 //     ClassDefn::getTaskFuncDecls() (that collection is for
@@ -54,12 +52,12 @@
 //     statements" -- declarations are not statements, so that Begin
 //     holds no variables of its own. "x" resolves to an unsigned
 //     IntTypespec.
+//   - Sec 18.13.1: "The number shall be unsigned." The right-hand side of
+//     "x = $urandom();" is a call of the system function declared as
+//     "function int unsigned $urandom [ (int seed ) ] ;".
 //   - The whole file is legal SV; zero compiler diagnostics are expected.
 //
 // Not checked:
-//   - The "x = $urandom();" assignment statement itself and its
-//     SysFuncCall("$urandom") RHS (only the function's local
-//     declarations were walked, not its individual statements).
 //   - Any actual runtime $urandom()/return-value behavior -- unrunnable
 //     by a compiler/elaborator.
 //   - vpiFullName on any object (never asserted per the test writing
@@ -71,11 +69,14 @@
 #include <hlc/Events/EventListener.h>
 
 #include <hldb/Utils.h>
+#include <hldb/assignment.h>
 #include <hldb/begin.h>
 #include <hldb/class_defn.h>
 #include <hldb/design.h>
 #include <hldb/function.h>
 #include <hldb/int_typespec.h>
+#include <hldb/ref_obj.h>
+#include <hldb/sys_func_call.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
 
@@ -121,6 +122,36 @@ TEST_F(Urandom0Test, LocalVariableXIsUnsignedInt) {
   const hldb::IntTypespec *const xTs = hldb::getResolvedTypespec<hldb::IntTypespec>(x);
   ASSERT_NE(xTs, nullptr);
   EXPECT_FALSE(xTs->getSigned());
+}
+
+// 18.13.1: "The number shall be unsigned.", "function int unsigned $urandom [ (int seed ) ] ;"
+TEST_F(Urandom0Test, UrandomReturnsUnsignedInt) {
+  ASSERT_NE(m_unit, nullptr);
+  const hldb::ClassDefn *const a = hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns());
+  ASSERT_NE(a, nullptr);
+  const hldb::Function *const fn = hldb::findByName<hldb::Function>("do_urandom", a->getMethods());
+  ASSERT_NE(fn, nullptr);
+  const hldb::Begin *const body = fn->getStmt<hldb::Begin>();
+  ASSERT_NE(body, nullptr);
+  ASSERT_NE(body->getStmts(), nullptr);
+  ASSERT_EQ(body->getStmts()->size(), 2u);
+
+  const hldb::Assignment *const assign = any_cast<hldb::Assignment>(body->getStmts()->front());
+  ASSERT_NE(assign, nullptr) << "the first statement is 'x = $urandom();'";
+  const hldb::RefObj *const lhs = assign->getLhs<hldb::RefObj>();
+  ASSERT_NE(lhs, nullptr);
+  EXPECT_EQ(lhs->getName(), "x");
+
+  const hldb::SysFuncCall *const call = assign->getRhs<hldb::SysFuncCall>();
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->getName(), "$urandom");
+  EXPECT_TRUE((call->getArguments() == nullptr) || call->getArguments()->empty()) << "the seed is omitted";
+
+  const hldb::Function *const urandom = call->getTaskFunc<hldb::Function>();
+  ASSERT_NE(urandom, nullptr) << "the call binds to the system function $urandom";
+  const hldb::IntTypespec *const result = hldb::getActual<hldb::IntTypespec>(urandom->getReturn());
+  ASSERT_NE(result, nullptr) << "$urandom returns an int unsigned";
+  EXPECT_FALSE(result->getSigned()) << "18.13.1: the number shall be unsigned";
 }
 
 TEST_F(Urandom0Test, CompilerReportsZeroErrors) {

@@ -30,3 +30,16 @@ function int F();
 
     return x;
 endfunction
+
+// 18.17.3, ILLEGAL: two default items in one case production statement
+function automatic void TwoDefaults(int n);
+    randsequence( main )
+      main : case (n)
+          0 : low;
+          default : high;
+          default : low;
+      endcase;
+      low : { n = 1; };
+      high : { n = 2; };
+    endsequence
+endfunction

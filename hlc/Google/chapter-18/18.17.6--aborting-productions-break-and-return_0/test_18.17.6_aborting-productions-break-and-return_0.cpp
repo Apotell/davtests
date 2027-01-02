@@ -54,19 +54,18 @@
 //   5. 18.17: "All production identifiers are local to the scope" of the
 //      randsequence -- main, first, second, third, fourth are not variables of F and not
 //      compilation-unit subroutines.
+//   6. 18.17.6: break "can appear in any code block". It is the statement of
+//      the if in the code block of 'second', before the item 'fourth'.
 //
 // CHECKED (TEST_F below):
-//   - items 1 to 5.
+//   - items 1 to 6.
 //
 // NOT CHECKED (and why):
-//   - The productions themselves (names, alternatives '|', weights ':=',
-//     code blocks, case/repeat/rand join controls): IEEE 1800-2023 Clause 37 defines
-//     NO VPI object for randsequence. HLDB models it as an HLDB-only
-//     extension (rand_sequence, production, rs_rule, production_call), but
-//     there is no standard to assert that shape against. Only what is
-//     observable around the statement is checked (it is kept as exactly one
-//     statement, its code blocks are not flattened into the enclosing body,
-//     and production names do not leak into the enclosing scope).
+//   - The rest of the productions (weights ':=', alternatives '|', repeat,
+//     rand join): IEEE 1800-2023 Clause 37 defines NO VPI object for
+//     randsequence. HLDB models it as an HLDB-only extension (rand_sequence,
+//     production, rs_rule, production_call); only the parts that item 6 needs are read
+//     through it.
 //   - Run time: first adds 10, then the break in second "forces a jump out of
 //     the randsequence block" (break_on == 1), so fourth and third are never
 //     generated and F returns 10; F is never called here (see _1).
@@ -80,6 +79,7 @@
 #include <hldb/Utils.h>
 #include <hldb/assignment.h>
 #include <hldb/begin.h>
+#include <hldb/break_stmt.h>
 #include <hldb/case_item.h>
 #include <hldb/case_stmt.h>
 #include <hldb/class_defn.h>
@@ -96,9 +96,13 @@
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/production.h>
+#include <hldb/production_call.h>
+#include <hldb/rand_sequence.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/return_stmt.h>
+#include <hldb/rs_rule.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/task.h>
 #include <hldb/tf_call.h>
@@ -137,6 +141,28 @@ void expectRefTo(const hldb::Any *expr, const hldb::Variable *var) {
   EXPECT_EQ(ref->getName(), var->getName());
   EXPECT_EQ(ref->getActual(), static_cast<const hldb::Any *>(var))
       << "reference '" << ref->getName() << "' should bind to the declared variable";
+}
+
+// The production 'name' of the randsequence among the statements of 'body'.
+const hldb::Production *findProduction(const hldb::Any *body, std::string_view name) {
+  if (const hldb::Function *const f = any_cast<hldb::Function>(body)) body = f->getStmt();
+  for (const hldb::Any *const stmt : topStmts(body)) {
+    if (const hldb::RandSequence *const seq = any_cast<hldb::RandSequence>(stmt)) {
+      return hldb::findByName<hldb::Production>(name, seq->getProductions());
+    }
+  }
+  return nullptr;
+}
+
+// The items of the only production list of 'production'.
+std::vector<const hldb::Any *> productionItems(const hldb::Production *production) {
+  std::vector<const hldb::Any *> items;
+  if ((production == nullptr) || (production->getRsRules() == nullptr)) return items;
+  if (production->getRsRules()->size() != 1u) return items;
+  const hldb::RsRule *const rule = production->getRsRules()->front();
+  if (rule->getRsProds() == nullptr) return items;
+  for (const hldb::Any *const item : *rule->getRsProds()) items.emplace_back(item);
+  return items;
 }
 }  // namespace
 
@@ -240,6 +266,27 @@ TEST_F(AbortingProductionsBreakAndReturn0Test, ProductionNamesAreLocalToTheRands
     EXPECT_EQ(findUnitSubroutine(name), nullptr) << "production '" << name << "' must not become a subroutine";
   }
 }
+
+// 18.17.6: "Two procedural statements can be used to terminate a production prematurely: break and return.
+// These two statements can appear in any code block"
+TEST_F(AbortingProductionsBreakAndReturn0Test, BreakInCodeBlockOfProductionSecond) {
+  const std::vector<const hldb::Any *> items = productionItems(findProduction(getF(), "second"));
+  ASSERT_EQ(items.size(), 2u) << "second : { if(break_on == 1) break; } fourth;";
+
+  const std::vector<const hldb::Any *> block = topStmts(any_cast<hldb::Begin>(items[0]));
+  ASSERT_EQ(block.size(), 1u);
+  const hldb::IfStmt *const ifStmt = any_cast<hldb::IfStmt>(block[0]);
+  ASSERT_NE(ifStmt, nullptr);
+  const hldb::Operation *const condition = ifStmt->getCondition<hldb::Operation>();
+  ASSERT_NE(condition, nullptr);
+  EXPECT_EQ(condition->getOpType(), vpiEqOp);
+  EXPECT_NE(ifStmt->getStmt<hldb::BreakStmt>(), nullptr) << "the if statement holds the break";
+
+  const hldb::ProductionCall *const next = any_cast<hldb::ProductionCall>(items[1]);
+  ASSERT_NE(next, nullptr) << "the item that the break skips";
+  EXPECT_EQ(next->getName(), "fourth");
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -51,24 +51,19 @@
 //   5. 18.17: "All production identifiers are local to the scope" of the
 //      randsequence -- main, first, second, third, add, y are not variables of F and not
 //      compilation-unit subroutines.
+//   6. 18.17.7: "Data can be passed down to a production": add(10), add(5) and
+//      add() name the production add with their arguments; add declares the
+//      input int y = 2, which its code block reads.
 //
 // CHECKED (TEST_F below):
-//   - items 1 to 5.
+//   - items 1 to 6.
 //
 // NOT CHECKED (and why):
-//   - The productions themselves (names, alternatives '|', weights ':=',
-//     code blocks, case/repeat/rand join controls): IEEE 1800-2023 Clause 37 defines
-//     NO VPI object for randsequence. HLDB models it as an HLDB-only
-//     extension (rand_sequence, production, rs_rule, production_call), but
-//     there is no standard to assert that shape against. Only what is
-//     observable around the statement is checked (it is kept as exactly one
-//     statement, its code blocks are not flattened into the enclosing body,
-//     and production names do not leak into the enclosing scope).
-//   - The production argument 'y' and its default 2: "A production creates a
-//     scope" (18.17.7), so y belongs to production add -- this is covered by
-//     item 2 (y must not leak into F). HLDB keeps y as an io_decl of the
-//     production, but that is the HLDB-only shape above, with no standard to
-//     assert it against.
+//   - The rest of the productions (weights ':=', alternatives '|', repeat,
+//     rand join): IEEE 1800-2023 Clause 37 defines NO VPI object for
+//     randsequence. HLDB models it as an HLDB-only extension (rand_sequence,
+//     production, rs_rule, production_call); only the parts that item 6 needs are read
+//     through it.
 //   - Run time: add runs with 10, 5 and the default 2, so F returns 17; F is
 //     never called here (see _1).
 // ---------------------------------------------------------------------------
@@ -97,9 +92,13 @@
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/production.h>
+#include <hldb/production_call.h>
+#include <hldb/rand_sequence.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/return_stmt.h>
+#include <hldb/rs_rule.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/task.h>
 #include <hldb/tf_call.h>
@@ -138,6 +137,28 @@ void expectRefTo(const hldb::Any *expr, const hldb::Variable *var) {
   EXPECT_EQ(ref->getName(), var->getName());
   EXPECT_EQ(ref->getActual(), static_cast<const hldb::Any *>(var))
       << "reference '" << ref->getName() << "' should bind to the declared variable";
+}
+
+// The production 'name' of the randsequence among the statements of 'body'.
+const hldb::Production *findProduction(const hldb::Any *body, std::string_view name) {
+  if (const hldb::Function *const f = any_cast<hldb::Function>(body)) body = f->getStmt();
+  for (const hldb::Any *const stmt : topStmts(body)) {
+    if (const hldb::RandSequence *const seq = any_cast<hldb::RandSequence>(stmt)) {
+      return hldb::findByName<hldb::Production>(name, seq->getProductions());
+    }
+  }
+  return nullptr;
+}
+
+// The items of the only production list of 'production'.
+std::vector<const hldb::Any *> productionItems(const hldb::Production *production) {
+  std::vector<const hldb::Any *> items;
+  if ((production == nullptr) || (production->getRsRules() == nullptr)) return items;
+  if (production->getRsRules()->size() != 1u) return items;
+  const hldb::RsRule *const rule = production->getRsRules()->front();
+  if (rule->getRsProds() == nullptr) return items;
+  for (const hldb::Any *const item : *rule->getRsProds()) items.emplace_back(item);
+  return items;
 }
 }  // namespace
 
@@ -231,6 +252,65 @@ TEST_F(ValuePassingBetweenProductions0Test, ProductionNamesAreLocalToTheRandsequ
     EXPECT_EQ(findUnitSubroutine(name), nullptr) << "production '" << name << "' must not become a subroutine";
   }
 }
+
+// 18.17.7: "Data can be passed down to a production about to be generated"; "the syntax for passing data to the
+// production is the same as a task call".
+TEST_F(ValuePassingBetweenProductions0Test, ArgumentsArePassedToProductionAdd) {
+  struct Expected {
+    std::string_view production, argument;
+  };
+  for (const Expected &e : {Expected{"first", "10"}, Expected{"second", "5"}, Expected{"third", ""}}) {
+    const std::vector<const hldb::Any *> items = productionItems(findProduction(getF(), e.production));
+    ASSERT_EQ(items.size(), 1u) << e.production;
+    const hldb::ProductionCall *const call = any_cast<hldb::ProductionCall>(items[0]);
+    ASSERT_NE(call, nullptr) << e.production;
+    EXPECT_EQ(call->getName(), "add") << e.production;
+    if (e.argument.empty()) {
+      EXPECT_TRUE((call->getArguments() == nullptr) || call->getArguments()->empty()) << "add() uses the default";
+      continue;
+    }
+    ASSERT_NE(call->getArguments(), nullptr) << e.production;
+    ASSERT_EQ(call->getArguments()->size(), 1u) << e.production;
+    const hldb::Constant *const value = call->getArguments()->front()->getHighConn<hldb::Constant>();
+    ASSERT_NE(value, nullptr) << e.production;
+    EXPECT_EQ(value->getDecompile(), e.argument) << e.production;
+  }
+}
+
+TEST_F(ValuePassingBetweenProductions0Test, ProductionAddDeclaresFormalYWithDefault) {
+  const hldb::Production *const add = findProduction(getF(), "add");
+  ASSERT_NE(add, nullptr);
+  ASSERT_NE(add->getIODecls(), nullptr);
+  ASSERT_EQ(add->getIODecls()->size(), 1u);
+  const hldb::IODecl *const y = add->getIODecls()->front();
+  EXPECT_EQ(y->getName(), "y");
+  EXPECT_EQ(y->getDirection(), vpiInput) << "a formal without a direction is an input, as in a task prototype";
+  EXPECT_EQ(typespecKind(y->getTypespec()), hldb::AnyType::IntTypespec) << "int y";
+  const hldb::Constant *const value = y->getExpr<hldb::Constant>();
+  ASSERT_NE(value, nullptr);
+  EXPECT_EQ(value->getDecompile(), "2");
+}
+
+// 18.17.7: "arguments passed down to a production are available throughout the production."
+TEST_F(ValuePassingBetweenProductions0Test, CodeBlockOfAddReadsFormalY) {
+  const hldb::Production *const add = findProduction(getF(), "add");
+  ASSERT_NE(add, nullptr);
+  const std::vector<const hldb::Any *> items = productionItems(add);
+  ASSERT_EQ(items.size(), 1u);
+  const std::vector<const hldb::Any *> block = topStmts(any_cast<hldb::Begin>(items[0]));
+  ASSERT_EQ(block.size(), 1u);
+  const hldb::Assignment *const assign = any_cast<hldb::Assignment>(block[0]);
+  ASSERT_NE(assign, nullptr) << "x = x + y";
+  const hldb::Operation *const sum = assign->getRhs<hldb::Operation>();
+  ASSERT_NE(sum, nullptr);
+  EXPECT_EQ(sum->getOpType(), vpiAddOp);
+  ASSERT_NE(sum->getOperands(), nullptr);
+  ASSERT_EQ(sum->getOperands()->size(), 2u);
+  const hldb::Variable *const formal = hldb::findByName<hldb::Variable>("y", add->getVariables());
+  ASSERT_NE(formal, nullptr);
+  expectRefTo(sum->getOperands()->back(), formal);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

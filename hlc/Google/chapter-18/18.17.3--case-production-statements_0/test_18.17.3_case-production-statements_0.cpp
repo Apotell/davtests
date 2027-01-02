@@ -42,10 +42,23 @@
 //       return x;
 //   endfunction
 //
+//   // 18.17.3, ILLEGAL: two default items in one case production statement
+//   function automatic void TwoDefaults(int n);
+//       randsequence( main )
+//         main : case (n)
+//             0 : low;
+//             default : high;
+//             default : low;
+//         endcase;
+//         low : { n = 1; };
+//         high : { n = 2; };
+//       endsequence
+//   endfunction
+//
 // ---------------------------------------------------------------------------
 // WHAT WE HAVE TO CHECK (derived from the SV text + IEEE 1800-2023 only):
 //   1. The file is ILLEGAL (even though it has no :should_fail_because:
-//      tag), for two independent reasons:
+//      tag), for three independent reasons:
 //        a) 'switch' is NOT a SystemVerilog keyword (absent from Table B.1)
 //           and is not declared anywhere -- not in F, not at
 //           compilation-unit scope. IEEE 1800-2023 Sec 23.9: an identifier
@@ -54,6 +67,7 @@
 //        b) The case production selects 'zero', but no production named
 //           'zero' exists (only 'zero2' is defined). An rs_production_item
 //           names a production of the randsequence (Syntax 18-13/18-16).
+//        c) TwoDefaults has two default items in one case production (item 6).
 //      - coarse check: at least one fatal/syntax/error diagnostic exists.
 //      - specific check: an undefined-variable diagnostic
 //        (UndefinedVariable) names 'switch'.
@@ -70,19 +84,19 @@
 //      plain statements of F.
 //   5. 18.17: production identifiers (main, zero2, first, second, third) are
 //      local to the randsequence -- not variables of F, not subroutines.
+//   6. 18.17.3: "Multiple default statements in one case production
+//      statement shall be illegal." The second default of TwoDefaults is an
+//      error; the single default of F is not.
 //
 // CHECKED (TEST_F below):
-//   - items 1 to 5.
+//   - items 1 to 6.
 //
 // NOT CHECKED (and why):
-//   - The productions themselves (names, alternatives '|', weights ':=',
-//     code blocks, case/repeat/rand join controls): IEEE 1800-2023 Clause 37 defines
-//     NO VPI object for randsequence. HLDB models it as an HLDB-only
-//     extension (rand_sequence, production, rs_rule, production_call), but
-//     there is no standard to assert that shape against. Only what is
-//     observable around the statement is checked (it is kept as exactly one
-//     statement, its code blocks are not flattened into the enclosing body,
-//     and production names do not leak into the enclosing scope).
+//   - The rest of the productions (weights ':=', alternatives '|', repeat,
+//     rand join): IEEE 1800-2023 Clause 37 defines NO VPI object for
+//     randsequence. HLDB models it as an HLDB-only extension (rand_sequence,
+//     production, rs_rule, production_call); only the parts that item 6 needs are read
+//     through it.
 //   - The exact error wording/location: not defined by the standard.
 // ---------------------------------------------------------------------------
 
@@ -111,9 +125,13 @@
 #include <hldb/named_argument.h>
 #include <hldb/operation.h>
 #include <hldb/package.h>
+#include <hldb/production.h>
+#include <hldb/production_call.h>
+#include <hldb/rand_sequence.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/return_stmt.h>
+#include <hldb/rs_rule.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/task.h>
 #include <hldb/tf_call.h>
@@ -153,6 +171,28 @@ void expectRefTo(const hldb::Any *expr, const hldb::Variable *var) {
   EXPECT_EQ(ref->getActual(), static_cast<const hldb::Any *>(var))
       << "reference '" << ref->getName() << "' should bind to the declared variable";
 }
+
+// The production 'name' of the randsequence among the statements of 'body'.
+const hldb::Production *findProduction(const hldb::Any *body, std::string_view name) {
+  if (const hldb::Function *const f = any_cast<hldb::Function>(body)) body = f->getStmt();
+  for (const hldb::Any *const stmt : topStmts(body)) {
+    if (const hldb::RandSequence *const seq = any_cast<hldb::RandSequence>(stmt)) {
+      return hldb::findByName<hldb::Production>(name, seq->getProductions());
+    }
+  }
+  return nullptr;
+}
+
+// The items of the only production list of 'production'.
+std::vector<const hldb::Any *> productionItems(const hldb::Production *production) {
+  std::vector<const hldb::Any *> items;
+  if ((production == nullptr) || (production->getRsRules() == nullptr)) return items;
+  if (production->getRsRules()->size() != 1u) return items;
+  const hldb::RsRule *const rule = production->getRsRules()->front();
+  if (rule->getRsProds() == nullptr) return items;
+  for (const hldb::Any *const item : *rule->getRsProds()) items.emplace_back(item);
+  return items;
+}
 }  // namespace
 
 namespace hlc {
@@ -178,7 +218,7 @@ class CaseProductionStatements0Test : public Test {
 
 // Check: undeclared 'switch' and undefined production 'zero' make the file illegal.
 TEST_F(CaseProductionStatements0Test, CompilerRejectsUndeclaredSwitchAndUndefinedProductionZero) {
-  // NOTE: the case production itself is legal (Syntax 18-16); only 'switch' and 'zero' make the file
+  // NOTE: the case production of F itself is legal (Syntax 18-16); only 'switch' and 'zero' make F
   // illegal. The rule-specific check is UnresolvedIdentifierDiagnosticNamesSwitch below.
   const EventListener::Stats stats = m_session->getEventListener()->getStats();
   EXPECT_GT(stats.m_fatals + stats.m_syntaxes + stats.m_errors, 0)
@@ -258,6 +298,58 @@ TEST_F(CaseProductionStatements0Test, CaseItemNamingAnUndefinedProductionIsRepor
   ASSERT_NE(findEvent(EventType::UndefinedProduction, "zero", 20, 15), nullptr)
       << "the case item `0 : zero;` names a production that the randsequence does not define";
 }
+
+// 18.17.3: "Multiple default statements in one case production statement shall be illegal."
+TEST_F(CaseProductionStatements0Test, SecondDefaultIsReported) {
+  EXPECT_FALSE(findEvents(EventType::DuplicateDeclaration, 40).empty()) << "the second default of TwoDefaults";
+}
+
+// The legal form: F has one default item, after three items with an expression.
+TEST_F(CaseProductionStatements0Test, SingleDefaultOfFSelectsThird) {
+  const std::vector<const hldb::Any *> items = productionItems(findProduction(getF(), "main"));
+  ASSERT_EQ(items.size(), 1u);
+  const hldb::CaseStmt *const caseStmt = any_cast<hldb::CaseStmt>(items[0]);
+  ASSERT_NE(caseStmt, nullptr);
+  ASSERT_NE(caseStmt->getCaseItems(), nullptr);
+  ASSERT_EQ(caseStmt->getCaseItems()->size(), 4u);
+  for (size_t i = 0; i < 3u; ++i) {
+    const hldb::CaseItem *const item = caseStmt->getCaseItems()->at(i);
+    ASSERT_NE(item->getExprs(), nullptr) << "item " << i;
+    EXPECT_EQ(item->getExprs()->size(), 1u) << "item " << i;
+  }
+  const hldb::CaseItem *const last = caseStmt->getCaseItems()->at(3);
+  EXPECT_TRUE((last->getExprs() == nullptr) || last->getExprs()->empty()) << "default has no expression";
+  const hldb::ProductionCall *const call = last->getStmt<hldb::ProductionCall>();
+  ASSERT_NE(call, nullptr);
+  EXPECT_EQ(call->getName(), "third");
+  EXPECT_TRUE(findEvents(EventType::DuplicateDeclaration, 23).empty()) << "a single default is legal";
+}
+
+TEST_F(CaseProductionStatements0Test, CaseItemsOfTwoDefaults) {
+  EXPECT_EQ(m_session->getEventListener()->getStats().m_syntaxes, 0) << "the second default is not a syntax error";
+  const hldb::Any *const f = findUnitSubroutine("TwoDefaults");
+  ASSERT_NE(f, nullptr);
+  const std::vector<const hldb::Any *> items = productionItems(findProduction(f, "main"));
+  ASSERT_EQ(items.size(), 1u);
+  const hldb::CaseStmt *const caseStmt = any_cast<hldb::CaseStmt>(items[0]);
+  ASSERT_NE(caseStmt, nullptr);
+  ASSERT_NE(caseStmt->getCaseItems(), nullptr);
+  ASSERT_EQ(caseStmt->getCaseItems()->size(), 3u);
+  const std::vector<std::string_view> names = {"low", "high", "low"};
+  for (size_t i = 0; i < names.size(); ++i) {
+    const hldb::CaseItem *const item = caseStmt->getCaseItems()->at(i);
+    EXPECT_EQ((item->getExprs() == nullptr) || item->getExprs()->empty(), i > 0) << "0, default, default: item " << i;
+    const hldb::ProductionCall *const call = item->getStmt<hldb::ProductionCall>();
+    ASSERT_NE(call, nullptr) << "item " << i;
+    EXPECT_EQ(call->getName(), names[i]) << "item " << i;
+  }
+  for (std::string_view name : {"low", "high"}) {
+    const std::vector<const hldb::Any *> blocks = productionItems(findProduction(f, name));
+    ASSERT_EQ(blocks.size(), 1u) << name;
+    EXPECT_EQ(topStmts(any_cast<hldb::Begin>(blocks[0])).size(), 1u) << name << " is one code block";
+  }
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {
