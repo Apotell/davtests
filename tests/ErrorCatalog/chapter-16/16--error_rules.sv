@@ -179,3 +179,85 @@ module r563_m (input logic clk, logic b);
     endsequence
   endclocking
 endmodule
+
+// IEEE 1800-2023 16.6: expressions shall not reference non-static class
+// properties or methods; r474_c::get is a non-static method.
+module nonstatic_method_m (input logic clk);
+  r474_c obj = new;
+  nonstatic_method_a1: assert property (@(posedge clk) obj.get() == 1);
+endmodule
+
+// IEEE 1800-2023 16.9.2: the goto and nonconsecutive repetition operators
+// cannot be applied to a Boolean expression to which a sequence match item
+// has been attached. In repeat_ok_s they are applied to plain Boolean
+// expressions, which is legal.
+module repeat_match_item_m (input logic clk, logic a, b, c);
+  sequence repeat_nonc_s;
+    int x;
+    (a, x = 1)[=2] ##1 c;
+  endsequence
+  sequence repeat_ok_s;
+    int x;
+    a[->2] ##1 (b, x = 1) ##1 c[=1:2];
+  endsequence
+  repeat_match_item_a1: assert property (@(posedge clk) repeat_ok_s);
+endmodule
+
+// IEEE 1800-2023 16.9.3: number_of_ticks shall be 1 or greater and shall be
+// an elaboration-time constant expression. n is a variable.
+module past_ticks_m (input logic clk, logic a);
+  int n = 2;
+  past_ticks_a1: assert property (@(posedge clk) $past(a, 0));
+  past_ticks_a2: assert property (@(posedge clk) $past(a, n));
+  past_ticks_a3: assert property (@(posedge clk) $past(a, 2));
+endmodule
+
+// IEEE 1800-2023 16.9.4: a global clocking future sampled value function in
+// a property_expr, with no match item in the assertion, is legal.
+module future_gclk_ok_m (input logic clk, logic a, b);
+  global clocking @(posedge clk); endclocking
+  future_gclk_ok_a1: assert property (@(posedge clk) a |=> $future_gclk(b));
+endmodule
+
+// IEEE 1800-2023 16.12: the disable conditions shall not contain any
+// reference to local variables or the sequence method matched.
+module disable_matched_m (input logic clk, logic a, b, rst);
+  sequence disable_matched_s; @(posedge clk) a ##1 b; endsequence
+  disable_matched_a1: assert property (@(posedge clk) disable iff (disable_matched_s.matched) a |=> b);
+  disable_matched_a2: assert property (@(posedge clk) disable iff (rst) a |=> b);
+endmodule
+
+// IEEE 1800-2023 16.12.14: abort conditions shall not contain any reference
+// to local variables and the sequence methods triggered and matched.
+module abort_methods_m (input logic clk, logic a, b, stop);
+  sequence abort_methods_s; @(posedge clk) a ##1 b; endsequence
+  abort_methods_a1: assert property (@(posedge clk) accept_on (abort_methods_s.triggered) a |=> b);
+  abort_methods_a2: assert property (@(posedge clk) reject_on (abort_methods_s.matched) a |=> b);
+  abort_methods_a3: assert property (@(posedge clk) accept_on (stop) a |=> b);
+endmodule
+
+// IEEE 1800-2023 16.13.6: the operand of a sequence method is a named
+// sequence instance, with or without arguments.
+module method_operand_m (input logic clk, logic a, b);
+  sequence method_operand_s; @(posedge clk) a ##1 b; endsequence
+  sequence method_operand_args_s(x); @(posedge clk) a ##1 x; endsequence
+  initial wait (method_operand_s.triggered);
+  initial wait (method_operand_args_s(b).triggered);
+endmodule
+
+// IEEE 1800-2023 16.13.6: it shall be an error to use the sequence method
+// matched in sampled value functions; in a sequence expression it is legal.
+module matched_sampled_m (input logic clk, logic a, b);
+  sequence matched_sampled_s; @(posedge clk) a ##1 b; endsequence
+  matched_sampled_a1: assert property (@(posedge clk) $rose(matched_sampled_s.matched));
+  matched_sampled_a2: assert property (@(posedge clk) a |=> matched_sampled_s.matched);
+endmodule
+
+// IEEE 1800-2023 16.16: multiclocked sequences and properties are not allowed
+// within a clocking block.
+module clocking_multiclock_m (input logic clk, clk2, logic a, b);
+  clocking clocking_multiclock_cb @(posedge clk);
+    property clocking_multiclock_p; a |=> @(posedge clk2) b; endproperty
+    property clocking_multiclock_ok; a |=> b; endproperty
+  endclocking
+endmodule

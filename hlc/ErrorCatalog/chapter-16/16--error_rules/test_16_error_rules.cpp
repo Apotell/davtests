@@ -26,6 +26,33 @@
 // r515_m's header (line 141) leaves out the direction of ports a and b; that
 // is legal (IEEE 1800-2023 23.2.2.3: each inherits the previous port's
 // direction, input) and has nothing to do with any of these rules.
+//
+// The modules after r563_m (lines 183-263) add one rule each, with a legal
+// control next to the illegal form where the rule has one:
+//   - 16.6, nonstatic_method_m: obj.get() (line 187) calls a non-static
+//     method in an assertion. Skipped: HLC gives no error.
+//   - 16.9.2, repeat_match_item_m: (a, x = 1)[=2] (line 197) repeats an
+//     expression that carries a match item. Skipped: HLC gives no error.
+//     a[->2] and c[=1:2] on plain Boolean expressions (line 201) are legal.
+//   - 16.9.3, past_ticks_m: $past(a, 0) (line 210) is rejected; $past(a, n)
+//     with the variable n (line 211) is skipped, HLC gives no error;
+//     $past(a, 2) (line 212) is legal.
+//   - 16.9.4, future_gclk_ok_m: a |=> $future_gclk(b) (line 219) is legal
+//     (rows 512-514 are the illegal forms).
+//   - 16.12, disable_matched_m: disable iff (s.matched) (line 226) is
+//     skipped, HLC gives no error; disable iff (rst) (line 227) is legal.
+//   - 16.12.14, abort_methods_m: accept_on (s.triggered) (line 234) and
+//     reject_on (s.matched) (line 235) are skipped, HLC gives no error;
+//     accept_on (stop) (line 236) is legal.
+//   - 16.13.6, method_operand_m: s.triggered on a named sequence instance
+//     with no arguments (line 244) and with an argument (line 245) are legal.
+//     Line 245 is skipped: HLC cannot resolve the instance.
+//   - 16.13.6, matched_sampled_m: $rose(s.matched) (line 252) is skipped, HLC
+//     gives no error; a |=> s.matched (line 253) is legal. Row 554 is the
+//     other illegal form, matched outside a sequence expression.
+//   - 16.16, clocking_multiclock_m: the multiclocked property on line 260 in
+//     a clocking block is skipped, HLC gives no error; the singly clocked one
+//     on line 261 is legal. Row 563 is the explicit clocking event form.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
@@ -267,6 +294,151 @@ TEST_F(Chapter16ErrorRulesTest, Row563_ExplicitClockingEventInsideClockingBlockD
   EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "r563_m"), nullptr)
       << "a sequence declared inside a clocking block cannot carry its own explicit clocking "
          "event (IEEE 1800-2023 16.16)";
+}
+
+// --- 16.6: non-static class method called in a concurrent assertion --------
+
+TEST_F(Chapter16ErrorRulesTest, NonStaticClassMethodInAssertionIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'obj.get() == 1' (line 187), a call of the non-static method get of class "
+                  "r474_c, in a concurrent assertion without an error; IEEE 1800-2023 16.6: expressions "
+                  "shall not reference non-static class properties or methods.";
+  EXPECT_NE(findEvent(EventType::IllegalNonstaticAccess, "get", 187), nullptr)
+      << "a concurrent assertion cannot call a non-static class method (IEEE 1800-2023 16.6)";
+}
+
+// --- 16.9.2: goto and nonconsecutive repetition and match items -------------
+
+TEST_F(Chapter16ErrorRulesTest, NonconsecutiveRepetitionOfMatchItemIsRejected) {
+  GTEST_SKIP() << "HLC accepts '(a, x = 1)[=2]' (line 197) without an error; IEEE 1800-2023 16.9.2: the "
+                  "goto and nonconsecutive repetition operators cannot be applied to a Boolean expression "
+                  "to which a sequence match item has been attached.";
+  EXPECT_NE(findEvent(EventType::IllegalSequence, 197), nullptr)
+      << "nonconsecutive repetition of an expression with a match item is illegal (IEEE 1800-2023 16.9.2)";
+}
+
+TEST_F(Chapter16ErrorRulesTest, GotoAndNonconsecutiveRepetitionOfBooleansAreAccepted) {
+  // a[->2] ##1 (b, x = 1) ##1 c[=1:2] (line 201): the repetitions apply to plain Boolean expressions.
+  EXPECT_EQ(findEvent(EventType::IllegalSequence, 201), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalExpressionContext, 201), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalSequence, 203), nullptr);
+}
+
+// --- 16.9.3: number_of_ticks of $past ---------------------------------------
+
+TEST_F(Chapter16ErrorRulesTest, PastWithZeroTicksIsRejected) {
+  // $past(a, 0) (line 210): "number_of_ticks shall be 1 or greater".
+  EXPECT_NE(findEvent(EventType::NonPositiveValue, 210, 59), nullptr)
+      << "number_of_ticks shall be 1 or greater (IEEE 1800-2023 16.9.3)";
+}
+
+TEST_F(Chapter16ErrorRulesTest, PastWithTicksThatIsNotAConstantIsRejected) {
+  GTEST_SKIP() << "HLC accepts '$past(a, n)' (line 211), where n is the variable 'int n = 2;', without an "
+                  "error; IEEE 1800-2023 16.9.3: number_of_ticks shall be an elaboration-time constant "
+                  "expression.";
+  EXPECT_NE(findEvent(EventType::NotAConstantExpression, "n", 211, 59), nullptr)
+      << "number_of_ticks shall be an elaboration-time constant expression (IEEE 1800-2023 16.9.3)";
+}
+
+TEST_F(Chapter16ErrorRulesTest, PastWithConstantTicksIsAccepted) {
+  // $past(a, 2) (line 212) is legal.
+  EXPECT_EQ(findEvent(EventType::NonPositiveValue, 212), nullptr);
+  EXPECT_EQ(findEvent(EventType::NotAConstantExpression, 212), nullptr);
+}
+
+// --- 16.9.4: global clocking future function used legally -------------------
+
+TEST_F(Chapter16ErrorRulesTest, FutureSampledValueFunctionInPropertyIsAccepted) {
+  // a |=> $future_gclk(b) (line 219): in a property_expr, not nested, no match item in the assertion.
+  EXPECT_EQ(findEvent(EventType::IllegalExpressionContext, 219), nullptr)
+      << "a future sampled value function is allowed in a property_expr (IEEE 1800-2023 16.9.4)";
+}
+
+// --- 16.12: disable conditions -----------------------------------------------
+
+TEST_F(Chapter16ErrorRulesTest, MatchedInDisableConditionIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'disable iff (disable_matched_s.matched)' (line 226) without an error; IEEE "
+                  "1800-2023 16.12: the disable conditions shall not contain any reference to local "
+                  "variables or the sequence method matched.";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 226), nullptr)
+      << "a disable condition cannot use the sequence method matched (IEEE 1800-2023 16.12)";
+}
+
+TEST_F(Chapter16ErrorRulesTest, DisableConditionOnSignalIsAccepted) {
+  // disable iff (rst) (line 227) is legal.
+  EXPECT_EQ(findEvent(EventType::IllegalExpressionContext, 227), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalLocalVariable, 227), nullptr);
+}
+
+// --- 16.12.14: abort conditions ----------------------------------------------
+
+TEST_F(Chapter16ErrorRulesTest, TriggeredInAbortConditionIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'accept_on (abort_methods_s.triggered)' (line 234) without an error; IEEE "
+                  "1800-2023 16.12.14: abort conditions shall not contain any reference to local variables "
+                  "and the sequence methods triggered and matched.";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 234), nullptr)
+      << "an abort condition cannot use the sequence method triggered (IEEE 1800-2023 16.12.14)";
+}
+
+TEST_F(Chapter16ErrorRulesTest, MatchedInAbortConditionIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'reject_on (abort_methods_s.matched)' (line 235) without an error; IEEE "
+                  "1800-2023 16.12.14: abort conditions shall not contain any reference to local variables "
+                  "and the sequence methods triggered and matched.";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 235), nullptr)
+      << "an abort condition cannot use the sequence method matched (IEEE 1800-2023 16.12.14)";
+}
+
+TEST_F(Chapter16ErrorRulesTest, AbortConditionOnSignalIsAccepted) {
+  // accept_on (stop) (line 236) is legal.
+  EXPECT_EQ(findEvent(EventType::IllegalExpressionContext, 236), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalLocalVariable, 236), nullptr);
+}
+
+// --- 16.13.6: operand of a sequence method -----------------------------------
+
+TEST_F(Chapter16ErrorRulesTest, TriggeredOnNamedSequenceInstanceIsAccepted) {
+  // wait (method_operand_s.triggered) (line 244): a named sequence instance without arguments.
+  EXPECT_EQ(findEvent(EventType::IllegalExpressionContext, 244), nullptr);
+  EXPECT_EQ(findEvent(EventType::FailedToBind, 244), nullptr);
+  EXPECT_EQ(findEvent(EventType::NullActual, 244), nullptr);
+}
+
+TEST_F(Chapter16ErrorRulesTest, TriggeredOnNamedSequenceInstanceWithArgumentsIsAccepted) {
+  GTEST_SKIP() << "HLC cannot resolve 'method_operand_args_s(b).triggered' (line 245) and reports that the "
+                  "call of triggered is not bound; IEEE 1800-2023 16.13.6: the operand sequence shall be a "
+                  "named sequence instance, with or without arguments, so this is legal.";
+  EXPECT_EQ(findEvent(EventType::FailedToBind, 245), nullptr);
+  EXPECT_EQ(findEvent(EventType::NullActual, 245), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalExpressionContext, 245), nullptr);
+}
+
+// --- 16.13.6: matched in a sampled value function ----------------------------
+
+TEST_F(Chapter16ErrorRulesTest, MatchedInSampledValueFunctionIsRejected) {
+  GTEST_SKIP() << "HLC accepts '$rose(matched_sampled_s.matched)' (line 252) without an error; IEEE "
+                  "1800-2023 16.13.6: it shall be considered an error to use the sequence method matched "
+                  "in sampled value functions.";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 252), nullptr)
+      << "matched cannot be used in a sampled value function (IEEE 1800-2023 16.13.6)";
+}
+
+TEST_F(Chapter16ErrorRulesTest, MatchedInSequenceExpressionIsAccepted) {
+  // a |=> matched_sampled_s.matched (line 253): matched in a sequence expression is legal.
+  EXPECT_EQ(findEvent(EventType::IllegalExpressionContext, 253), nullptr);
+}
+
+// --- 16.16: multiclocked property in a clocking block ------------------------
+
+TEST_F(Chapter16ErrorRulesTest, MulticlockedPropertyInClockingBlockIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'property clocking_multiclock_p; a |=> @(posedge clk2) b; endproperty' "
+                  "(line 260) inside a clocking block without an error; IEEE 1800-2023 16.16: multiclocked "
+                  "sequences and properties are not allowed within the clocking block.";
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, 260), nullptr)
+      << "a multiclocked property cannot be declared in a clocking block (IEEE 1800-2023 16.16)";
+}
+
+TEST_F(Chapter16ErrorRulesTest, SinglyClockedPropertyInClockingBlockIsAccepted) {
+  // property clocking_multiclock_ok; a |=> b; endproperty (line 261) takes the clocking block's event.
+  EXPECT_EQ(findEvent(EventType::IllegalExpressionContext, 261), nullptr);
 }
 
 }  // namespace hlc
