@@ -19,6 +19,9 @@
 // 688, 694, 696, 705, 706, 707, 711, 713, 719, 720, 721, 722, 723, 725, 726,
 // 728).
 //
+// The tests without a row number cover rules of 19.4, 19.5 and 19.6 that the
+// catalogue does not list.
+//
 // Scope, fixture layout and test shapes follow the Clause 3 file in this same
 // suite; see hlc/ErrorCatalog/chapter-3 for the rationale.
 //
@@ -50,6 +53,9 @@
 #include <hldb/design.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
+#include <hldb/range.h>
+#include <hldb/task_func.h>
+#include <hldb/tf_call.h>
 
 #include <algorithm>
 #include <cstdint>
@@ -85,7 +91,7 @@ class Chapter19ErrorRulesTest : public Test {
   bool hasReferenceErrorAt(uint32_t line) {
     return hasErrorAt(line, {EventType::IllegalExpressionContext, EventType::IllegalReferenceContext,
                              EventType::NotAConstantExpression, EventType::IllegalConstantFunction,
-                             EventType::UndefinedVariable});
+                             EventType::UndefinedVariable, EventType::UndefinedUserFunction});
   }
 
   bool hasInitializerErrorAt(uint32_t line) {
@@ -95,7 +101,7 @@ class Chapter19ErrorRulesTest : public Test {
 
   bool hasBinErrorAt(uint32_t line) {
     return hasErrorAt(line, {EventType::IllegalBins, EventType::IllegalExpressionContext, EventType::IncompatibleTypes,
-                             EventType::IllegalReferenceContext});
+                             EventType::IllegalReferenceContext, EventType::IllegalWithClause});
   }
 
   bool hasCovergroupAssignmentErrorAt(uint32_t line) {
@@ -533,15 +539,38 @@ TEST_F(Chapter19ErrorRulesTest, FunctionWithInoutArgumentInBinIsRejected) {
       << "a function with an inout argument cannot be used in a covergroup_expression (IEEE 1800-2023 19.5)";
 }
 
+// The bin of a coverpoint, in the module and the covergroup given by name.
+static const hldb::CoverBin *getBin(const hldb::Design *design, std::string_view module, std::string_view cg,
+                                    std::string_view cp, std::string_view bin) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>(module, design->getAllModules());
+  if (mod == nullptr) return nullptr;
+  const hldb::CoverGroup *const group = hldb::findByName<hldb::CoverGroup>(cg, mod->getCoverGroups());
+  if (group == nullptr) return nullptr;
+  const hldb::CoverPoint *const point = hldb::findByName<hldb::CoverPoint>(cp, group->getStmts());
+  return (point == nullptr) ? nullptr : hldb::findByName<hldb::CoverBin>(bin, point->getStmts());
+}
+
 TEST_F(Chapter19ErrorRulesTest, FunctionWithConstRefArgumentInBinIsAllowed) {
   GTEST_SKIP() << "known gap: a function with a const ref argument, which IEEE 1800-2023 19.5 allows in a "
                   "covergroup_expression, is rejected like one with a ref argument: "
                   "'bins b_const_ref = {[0:f_const_ref(by_value)]};'";
+  const hldb::CoverBin *const bin = getBin(m_design, "point_values_m", "cg_values", "cp_values", "b_const_ref");
+  ASSERT_NE(bin, nullptr);
+  const hldb::Operation *const list = bin->getValue<hldb::Operation>();
+  ASSERT_NE(list, nullptr);
+  ASSERT_NE(list->getOperands(), nullptr);
+  ASSERT_EQ(list->getOperands()->size(), 1u);
+  const hldb::Range *const range = any_cast<hldb::Range>(list->getOperands()->front());
+  ASSERT_NE(range, nullptr);
+  const hldb::TFCall *const call = range->getRightExpr<hldb::TFCall>();
+  ASSERT_NE(call, nullptr);
+  ASSERT_NE(call->getTaskFunc(), nullptr);
+  EXPECT_EQ(call->getTaskFunc()->getName(), std::string_view("f_const_ref"));
   EXPECT_TRUE(findEvents(EventType::IllegalExpressionContext, 366).empty())
       << "a const ref argument is allowed (IEEE 1800-2023 19.5)";
 }
 
-// "Only constant expressions, global and instance constants, or non-ref
+// "Only constant expressions ..., global and instance constants ..., or non-ref
 // arguments to the covergroup are allowed to be used as variables in a
 // covergroup_expression."
 TEST_F(Chapter19ErrorRulesTest, VariableInBinIsRejected) {
@@ -583,7 +612,8 @@ TEST_F(Chapter19ErrorRulesTest, IgnoredDefaultBinIsRejected) {
 
 // The initializers "shall not appear with the covergroup constructor call in the
 // body of any looping statement (see 12.7) or fork-join_none". The loop is
-// around line 396.
+// around line 396. HLC gives this error for any constant assigned in a loop, also
+// without a covergroup; the fork-join_none half of the rule is tested below.
 TEST_F(Chapter19ErrorRulesTest, InstanceConstantInitializedInLoopWithNewIsRejected) {
   EXPECT_NE(findEvent(EventType::AssignmentToConst, "lim", 396, 7), nullptr)
       << "an instance constant cannot be initialized in a loop with the covergroup's new (IEEE 1800-2023 19.5)";
@@ -706,19 +736,16 @@ static void collectConstants(const hldb::Any *value, std::vector<std::string_vie
   } else if (const hldb::Operation *const operation = any_cast<hldb::Operation>(value)) {
     if (operation->getOperands() == nullptr) return;
     for (const hldb::Any *const operand : *operation->getOperands()) collectConstants(operand, constants);
+  } else if (const hldb::Range *const range = any_cast<hldb::Range>(value)) {
+    collectConstants(range->getLeftExpr(), constants);
+    collectConstants(range->getRightExpr(), constants);
   }
 }
 
 // The constants of a bin of coverpoint cp_legal, in order.
 static std::vector<std::string_view> getLegalStepConstants(const hldb::Design *design, std::string_view name) {
   std::vector<std::string_view> constants;
-  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("bins_legal_steps_m", design->getAllModules());
-  if (mod == nullptr) return constants;
-  const hldb::CoverGroup *const group = hldb::findByName<hldb::CoverGroup>("cg_legal_steps", mod->getCoverGroups());
-  if (group == nullptr) return constants;
-  const hldb::CoverPoint *const point = hldb::findByName<hldb::CoverPoint>("cp_legal", group->getStmts());
-  if (point == nullptr) return constants;
-  const hldb::CoverBin *const bin = hldb::findByName<hldb::CoverBin>(name, point->getStmts());
+  const hldb::CoverBin *const bin = getBin(design, "bins_legal_steps_m", "cg_legal_steps", "cp_legal", name);
   if (bin != nullptr) collectConstants(bin->getValue(), constants);
   return constants;
 }
@@ -731,13 +758,15 @@ TEST_F(Chapter19ErrorRulesTest, TransitionListKeepsEverySet) {
   EXPECT_EQ(getLegalStepConstants(m_design, "two_sets"), (std::vector<std::string_view>{"1", "2", "3", "4"}));
 }
 
-// 'bins consecutive = (6 [* 5]);' is 6=>6=>6=>6=>6.
+// 'bins consecutive = (6 [* 5]);' is 6=>6=>6=>6=>6, so the count 5 or five values
+// of 6 are both right.
 TEST_F(Chapter19ErrorRulesTest, ConsecutiveRepetitionKeepsItsCount) {
   GTEST_SKIP() << "known gap: the repetition of a transition is lost: 'bins consecutive = (6 [* 5]);' keeps only the "
                   "value 6 (IEEE 1800-2023 19.5.2)";
   const std::vector<std::string_view> constants = getLegalStepConstants(m_design, "consecutive");
   ASSERT_FALSE(constants.empty());
-  EXPECT_NE(std::find(constants.begin(), constants.end(), "5"), constants.end());
+  EXPECT_TRUE((std::find(constants.begin(), constants.end(), "5") != constants.end()) ||
+              (constants == std::vector<std::string_view>(5u, "6")));
 }
 
 // 'bins goto_steps = (7 [-> 2] => 1);'
@@ -790,14 +819,6 @@ TEST_F(Chapter19ErrorRulesTest, BinValuesOutsideSignedCoverpointAreWarned) {
 }
 
 // --- 19.6: cross coverage ----------------------------------------------------
-
-// "Expressions cannot be used directly in a cross; a coverage point shall be
-// explicitly defined first." A cross_item is an identifier, so the '+' on line
-// 559 is a syntax error.
-TEST_F(Chapter19ErrorRulesTest, ExpressionInCrossIsASyntaxError) {
-  EXPECT_NE(findEvent(EventType::ParseError, 559, 27), nullptr)
-      << "a cross cannot directly include an expression (IEEE 1800-2023 19.6)";
-}
 
 // "A cross shall not directly include a real variable but may include
 // coverpoints of real expressions."

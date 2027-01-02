@@ -18,6 +18,9 @@
 // Tests covergroup declarations nested inside a module body so they are
 // reachable via module->getCoverGroups().
 //
+// The tests marked IEEE 1800-2023 also cover where a covergroup can be defined (19.3), covergroups in
+// classes (19.4), coverpoints and their bins (19.5) and crosses (19.6).
+//
 // DUT (dut.sv) declares inside module covergroup_dut:
 //   cg_basic   -- 3 coverpoints, 2 crosses, interleaved coverage_options
 //   cg_clocked -- covergroup with @(posedge clk) sampling event
@@ -1482,24 +1485,19 @@ TEST_F(CovergroupDeclTest, ConstructorAssignsNewToEachCovergroup) {
 // variable of the anonymous type. The covergroup_identifier defines the name of the instance
 // variable."
 TEST_F(CovergroupDeclTest, EmbeddedCovergroupNameIsInstanceVariable) {
-  GTEST_SKIP() << "known gap: an embedded covergroup does not declare its instance variable, so the name "
-                  "cv1 in 'cv1 = new;' in the constructor of the class does not resolve (IEEE 1800-2023 19.4)";
-  const std::vector<const hldb::RefObj *> created = getCreatedCovergroups(findUnitClass(m_design, "two_class"));
-  ASSERT_FALSE(created.empty());
-  ASSERT_NE(created[0], nullptr);
-  EXPECT_NE(created[0]->getActual(), nullptr);
-}
-
-TEST_F(CovergroupDeclTest, TwoEmbeddedCovergroupsAreTwoInstanceVariables) {
-  GTEST_SKIP() << "known gap: with two covergroups in a class, neither name resolves in 'cv1 = new; cv2 = new;' "
-                  "in the constructor of the class (IEEE 1800-2023 19.4)";
-  const std::vector<const hldb::RefObj *> created = getCreatedCovergroups(findUnitClass(m_design, "two_class"));
+  GTEST_SKIP() << "known gap: an embedded covergroup does not declare its instance variable, so neither name in "
+                  "'cv1 = new; cv2 = new;' in the constructor of the class resolves (IEEE 1800-2023 19.4)";
+  const hldb::ClassDefn *const scope = findUnitClass(m_design, "two_class");
+  const std::vector<const hldb::RefObj *> created = getCreatedCovergroups(scope);
   ASSERT_EQ(created.size(), 2u);
-  ASSERT_NE(created[0], nullptr);
-  ASSERT_NE(created[1], nullptr);
-  ASSERT_NE(created[0]->getActual(), nullptr);
-  ASSERT_NE(created[1]->getActual(), nullptr);
-  EXPECT_NE(created[0]->getActual(), created[1]->getActual());
+  for (const hldb::RefObj *const name : created) {
+    ASSERT_NE(name, nullptr);
+    const hldb::Variable *const instance = findVariable(scope, name->getName());
+    ASSERT_NE(instance, nullptr) << name->getName();
+    EXPECT_EQ(name->getActual(), instance);
+    ASSERT_NE(findCoverGroup(scope, name->getName()), nullptr);
+    EXPECT_EQ(getInstanceCoverGroup(scope, name->getName()), findCoverGroup(scope, name->getName()));
+  }
 }
 
 // --- IEEE 1800-2023 19.5: coverpoint expressions and data types ----
@@ -1564,6 +1562,8 @@ TEST_F(CovergroupDeclTest, CoverpointHasExplicitIntegralType) {
   ASSERT_EQ(type->getRanges()->size(), 1u);
   ASSERT_NE(type->getRanges()->front()->getLeftExpr<hldb::Constant>(), nullptr);
   EXPECT_EQ(type->getRanges()->front()->getLeftExpr<hldb::Constant>()->getDecompile(), std::string_view("3"));
+  ASSERT_NE(type->getRanges()->front()->getRightExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(type->getRanges()->front()->getRightExpr<hldb::Constant>()->getDecompile(), std::string_view("0"));
   ASSERT_NE(findVariable(getPointModule(m_design), "v_wide"), nullptr);
   EXPECT_EQ(getReferenced(point->getExpr()), findVariable(getPointModule(m_design), "v_wide"));
 }
@@ -1576,7 +1576,13 @@ TEST_F(CovergroupDeclTest, CoverpointHasImplicitType) {
   ASSERT_NE(type, nullptr);
   EXPECT_TRUE(type->getSigned());
   ASSERT_NE(type->getRanges(), nullptr);
-  EXPECT_EQ(type->getRanges()->size(), 1u);
+  ASSERT_EQ(type->getRanges()->size(), 1u);
+  const hldb::Constant *const left = type->getRanges()->front()->getLeftExpr<hldb::Constant>();
+  const hldb::Constant *const right = type->getRanges()->front()->getRightExpr<hldb::Constant>();
+  ASSERT_NE(left, nullptr);
+  ASSERT_NE(right, nullptr);
+  EXPECT_EQ(left->getDecompile(), std::string_view("3"));
+  EXPECT_EQ(right->getDecompile(), std::string_view("0"));
 }
 
 // 'real cp_real : coverpoint r_pt { bins z = {[0.0:1.0]}; }' -- a real coverpoint with the
@@ -1670,6 +1676,16 @@ static Texts getConstants(const hldb::Any *value) {
   return texts;
 }
 
+// The declaration that a bin takes its values from, in 'bins b = name'.
+static const hldb::Any *getBinSource(const hldb::CoverBin *bin) {
+  const hldb::Any *value = (bin == nullptr) ? nullptr : bin->getValue();
+  const hldb::Operation *const list = any_cast<hldb::Operation>(value);
+  if ((list != nullptr) && (list->getOperands() != nullptr) && (list->getOperands()->size() == 1u)) {
+    value = list->getOperands()->front();
+  }
+  return getReferenced(value);
+}
+
 // The constants of each step of a transition 'a => b => ...', in order.
 static std::vector<Texts> getSteps(const hldb::CoverBin *bin) {
   std::vector<Texts> steps;
@@ -1690,7 +1706,8 @@ TEST_F(CovergroupDeclTest, BinRangeUsesDollar) {
   EXPECT_EQ(getConstants(lower->getValue()), (Texts{"$", "5"}));
 }
 
-// "Duplicate values are retained." 'bins repeated[] = {200, 201, 201};'
+// "Duplicate values are retained; thus the same value can be assigned to multiple bins."
+// 'bins repeated[] = {200, 201, 201};'
 TEST_F(CovergroupDeclTest, BinKeepsDuplicateValues) {
   const hldb::CoverBin *const bin = getBin(m_design, "cg_values", "cp_values", "repeated");
   ASSERT_NE(bin, nullptr);
@@ -1701,7 +1718,7 @@ TEST_F(CovergroupDeclTest, BinKeepsDuplicateValues) {
 // 'bins hi_half = {[4'h0:4'hF]} with (item > 7);' in cg_extra.
 TEST_F(CovergroupDeclTest, WithClauseItemIsCandidateValue) {
   GTEST_SKIP() << "known gap: the name item in the with clause of a bin, as in "
-                  "'bins hi_half = {[0:15]} with (item > 7);', does not resolve (IEEE 1800-2023 19.5.1.1)";
+                  "'bins hi_half = {[4'h0:4'hF]} with (item > 7);', does not resolve (IEEE 1800-2023 19.5.1.1)";
   const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("cg_extra", m_design->getAllModules());
   const hldb::CoverGroup *const group = findCoverGroup(mod, "cg_bins");
   ASSERT_NE(group, nullptr);
@@ -1722,11 +1739,13 @@ TEST_F(CovergroupDeclTest, CoverpointNameReplacesRangeList) {
   const hldb::CoverBin *const bin = getBin(m_design, "cg_values", "cp_own", "own");
   ASSERT_NE(bin, nullptr);
   EXPECT_NE(bin->getWith(), nullptr);
-  EXPECT_NE(bin->getValue(), nullptr);
+  ASSERT_NE(getBinSource(bin), nullptr);
+  EXPECT_EQ(getBinSource(bin), bin->getParent());
 }
 
 // 19.5.1.2: "Any array whose element type is assignment compatible with the coverpoint type is
-// permitted." 'bins from_queue[] = q_set;' and 'bins from_array = f_set;'
+// permitted, with the exception that associative arrays are not permitted." 'bins from_queue[] = q_set;' and 'bins
+// from_array = f_set;'
 TEST_F(CovergroupDeclTest, BinValuesComeFromArray) {
   GTEST_SKIP() << "known gap: the array expression of a bin is lost: with a covergroup argument 'int q_set[$]', "
                   "'bins from_queue[] = q_set;' has no value (IEEE 1800-2023 19.5.1.2)";
@@ -1734,11 +1753,17 @@ TEST_F(CovergroupDeclTest, BinValuesComeFromArray) {
   const hldb::CoverBin *const array = getBin(m_design, "cg_sets", "cp_sets", "from_array");
   ASSERT_NE(queue, nullptr);
   ASSERT_NE(array, nullptr);
-  EXPECT_NE(queue->getValue(), nullptr);
-  EXPECT_NE(array->getValue(), nullptr);
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("bins_mod", m_design->getAllModules());
+  const hldb::CoverGroup *const group = findCoverGroup(mod, "cg_sets");
+  ASSERT_NE(group, nullptr);
+  ASSERT_NE(getBinSource(queue), nullptr);
+  EXPECT_EQ(getBinSource(queue), hldb::findByName<hldb::IODecl>("q_set", group->getIODecls()));
+  ASSERT_NE(getBinSource(array), nullptr);
+  EXPECT_EQ(getBinSource(array), hldb::findByName<hldb::IODecl>("f_set", group->getIODecls()));
 }
 
-// 19.5.2: "value1 => value3 => value4" is a sequence of transitions. 'bins steps = (1 => 2 => 3);'
+// 19.5.2: "A trans_list specifies one or more sets of ordered value transitions of the coverage point."
+// 'bins steps = (1 => 2 => 3);'
 TEST_F(CovergroupDeclTest, TransitionBinKeepsSequence) {
   const hldb::CoverBin *const bin = getBin(m_design, "cg_transitions", "cp_steps", "steps");
   ASSERT_NE(bin, nullptr);
@@ -1764,7 +1789,7 @@ TEST_F(CovergroupDeclTest, WildcardTransitionBin) {
 }
 
 // 19.5.4: "By default, an integral value or transition bin definition can specify 4-state values."
-// 'bins exact_value = {4'b10xz};'
+// 'bins exact_value = {4'b10xz};' -- HLC also gives the warning that 19.5.7 requires for x and z bits.
 TEST_F(CovergroupDeclTest, FourStateValueBinIsNotWildcard) {
   const hldb::CoverBin *const bin = getBin(m_design, "cg_wildcards", "cp_wild", "exact_value");
   ASSERT_NE(bin, nullptr);
@@ -1825,14 +1850,14 @@ TEST_F(CovergroupDeclTest, CrossIncludesCoverpointOfRealExpression) {
   const hldb::CoverPoint *const second = cross->getCrossItems()->at(1)->getActual<hldb::CoverPoint>();
   ASSERT_NE(first, nullptr);
   ASSERT_NE(second, nullptr);
-  EXPECT_EQ(std::string_view(first->getName()), "cp_int");
-  EXPECT_EQ(std::string_view(second->getName()), "cp_real");
+  EXPECT_EQ(first->getName(), std::string_view("cp_int"));
+  EXPECT_EQ(second->getName(), std::string_view("cp_real"));
   EXPECT_EQ(first->getParent(), cross->getParent());
   EXPECT_EQ(second->getParent(), cross->getParent());
 
   const hldb::Variable *const integral = any_cast<hldb::Variable>(getReferenced(first->getExpr()));
   ASSERT_NE(integral, nullptr);
-  EXPECT_EQ(std::string_view(integral->getName()), "v_int");
+  EXPECT_EQ(integral->getName(), std::string_view("v_int"));
   const hldb::Variable *const real = any_cast<hldb::Variable>(getReferenced(second->getExpr()));
   ASSERT_NE(real, nullptr);
   ASSERT_NE(real->getTypespec(), nullptr);

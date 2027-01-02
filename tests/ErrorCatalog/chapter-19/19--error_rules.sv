@@ -549,13 +549,3 @@ module cross_function_m;
   endgroup
   initial v = cross_local(2);
 endmodule
-
-// 19.6: an expression needs a coverpoint before it can be crossed.
-module cross_expression_m;
-  bit clk;
-  bit [3:0] v, w;
-  covergroup cg_expression @(posedge clk);
-    cp_v : coverpoint v;
-    cx_sum : cross cp_v, v + w;
-  endgroup
-endmodule

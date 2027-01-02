@@ -17,12 +17,32 @@
 // IEEE 1800-2023 Sec 3.13: a name may be declared only once in the name space of a scope.
 // Two covergroups named cg in one module (IEEE 1800-2023 Sec 3.13). Reported at the second
 // declaration (line 23), with the first as the previous definition.
+// The file also has covergroup constructs of 19.5.1 and 19.6, each in its own module.
 // Arguments: duplicate_covergroup.hlc
 
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
+#include <hldb/any.h>
+#include <hldb/assignment.h>
+#include <hldb/constant.h>
+#include <hldb/cover_bin.h>
+#include <hldb/cover_cross.h>
+#include <hldb/cover_group.h>
+#include <hldb/cover_point.h>
+#include <hldb/design.h>
+#include <hldb/initial.h>
+#include <hldb/module.h>
+#include <hldb/operation.h>
+#include <hldb/range.h>
+#include <hldb/ref_obj.h>
+
 #include <gtest/gtest.h>
+
+#include <cstddef>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -37,33 +57,88 @@ TEST_F(DuplicateCovergroupTest, ReportsMultiplyDefinedCovergroup) {
       << "covergroup cg is declared twice in module top";
 }
 
-// A covergroup_value_range may be '[ covergroup_expression +/- covergroup_expression ]', an absolute
-// tolerance, or '[ covergroup_expression +%- covergroup_expression ]', a relative tolerance.
-TEST_F(DuplicateCovergroupTest, AbsoluteToleranceRangeIsAccepted) {
-  GTEST_SKIP() << "known gap: the legal bin 'bins absolute = {[8.5 +/- 0.1]};' of a real coverpoint is rejected with a "
-                  "syntax error (IEEE 1800-2023 19.5.1)";
-  EXPECT_EQ(findEvent(EventType::ParseError, 33), nullptr) << "a bin range may have an absolute tolerance";
+// Every constant in an expression, in order.
+static void collectConstants(const hldb::Any *value, std::vector<std::string_view> &constants) {
+  if (const hldb::Constant *const constant = any_cast<hldb::Constant>(value)) {
+    constants.emplace_back(constant->getDecompile());
+  } else if (const hldb::Operation *const operation = any_cast<hldb::Operation>(value)) {
+    if (operation->getOperands() == nullptr) return;
+    for (const hldb::Any *const operand : *operation->getOperands()) collectConstants(operand, constants);
+  } else if (const hldb::Range *const range = any_cast<hldb::Range>(value)) {
+    collectConstants(range->getLeftExpr(), constants);
+    collectConstants(range->getRightExpr(), constants);
+  }
 }
 
-TEST_F(DuplicateCovergroupTest, RelativeToleranceRangeIsAccepted) {
+// The constants of a bin of coverpoint cp_tolerance, in order.
+static std::vector<std::string_view> getToleranceConstants(const hldb::Design *design, std::string_view name) {
+  std::vector<std::string_view> constants;
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("tolerance", design->getAllModules());
+  if (mod == nullptr) return constants;
+  const hldb::CoverGroup *const group = hldb::findByName<hldb::CoverGroup>("cg_tolerance", mod->getCoverGroups());
+  if (group == nullptr) return constants;
+  const hldb::CoverPoint *const point = hldb::findByName<hldb::CoverPoint>("cp_tolerance", group->getStmts());
+  if (point == nullptr) return constants;
+  const hldb::CoverBin *const bin = hldb::findByName<hldb::CoverBin>(name, point->getStmts());
+  if (bin != nullptr) collectConstants(bin->getValue(), constants);
+  return constants;
+}
+
+// A covergroup_value_range may be '[ covergroup_expression +/- covergroup_expression ]', an absolute
+// tolerance, or '[ covergroup_expression +%- covergroup_expression ]', a relative tolerance.
+TEST_F(DuplicateCovergroupTest, AbsoluteToleranceRangeKeepsBothValues) {
+  GTEST_SKIP() << "known gap: the legal bin 'bins absolute = {[8.5 +/- 0.1]};' of a real coverpoint is rejected with a "
+                  "syntax error, and its tolerance 0.1 is lost (IEEE 1800-2023 19.5.1)";
+  EXPECT_EQ(getToleranceConstants(m_design, "absolute"), (std::vector<std::string_view>{"8.5", "0.1"}));
+}
+
+TEST_F(DuplicateCovergroupTest, RelativeToleranceRangeKeepsBothValues) {
   GTEST_SKIP() << "known gap: the legal bin 'bins relative = {[9.0 +%- 5.0]};' of a real coverpoint is rejected with a "
-                  "syntax error (IEEE 1800-2023 19.5.1)";
-  EXPECT_EQ(findEvent(EventType::ParseError, 34), nullptr) << "a bin range may have a relative tolerance";
+                  "syntax error, and its tolerance 5.0 is lost (IEEE 1800-2023 19.5.1)";
+  EXPECT_EQ(getToleranceConstants(m_design, "relative"), (std::vector<std::string_view>{"9.0", "5.0"}));
+}
+
+// The name before '.get_coverage()' or '::get_coverage()' in the initial procedure at the index.
+static const hldb::RefObj *getQueriedName(const hldb::Module *mod, size_t index) {
+  if ((mod == nullptr) || (mod->getProcesses() == nullptr) || (mod->getProcesses()->size() <= index)) return nullptr;
+  const hldb::Initial *const initial = any_cast<hldb::Initial>(mod->getProcesses()->at(index));
+  const hldb::Assignment *const assignment = (initial == nullptr) ? nullptr : initial->getStmt<hldb::Assignment>();
+  const hldb::RefObj *const path = (assignment == nullptr) ? nullptr : assignment->getRhs<hldb::RefObj>();
+  if ((path == nullptr) || (path->getPathElems() == nullptr) || (path->getPathElems()->size() != 3u)) return nullptr;
+  return any_cast<hldb::RefObj>(path->getPathElems()->at(1));
+}
+
+static const hldb::CoverCross *getNamedCross(const hldb::Module *mod) {
+  const hldb::CoverGroup *const group =
+      (mod == nullptr) ? nullptr : hldb::findByName<hldb::CoverGroup>("covtype", mod->getCoverGroups());
+  return (group == nullptr) ? nullptr : hldb::findByName<hldb::CoverCross>("crs", group->getStmts());
 }
 
 // "An identifier can only refer to a cross in the following contexts": after a covergroup variable, as in
-// cov1.crs.option.weight, or after '::', as in covtype::crs::type_option.weight.
+// 'cov1.crs.get_coverage()', or after '::', as in 'covtype::crs::get_coverage()'.
 TEST_F(DuplicateCovergroupTest, CrossIsNamedThroughCovergroupVariable) {
-  GTEST_SKIP()
-      << "known gap: the legal statement 'cov1.crs.option.weight = 2;', where crs is a cross, is rejected with "
-         "a syntax error (IEEE 1800-2023 19.6)";
-  EXPECT_EQ(findEvent(EventType::ParseError, 47), nullptr) << "a covergroup variable may prefix a cross name";
+  GTEST_SKIP() << "known gap: the cross name crs in 'cov1.crs.get_coverage()', after a covergroup variable, does not "
+                  "resolve (IEEE 1800-2023 19.6)";
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("cross_names", m_design->getAllModules());
+  ASSERT_NE(getNamedCross(mod), nullptr);
+  ASSERT_NE(getQueriedName(mod, 0), nullptr);
+  EXPECT_EQ(getQueriedName(mod, 0)->getActual(), getNamedCross(mod));
 }
 
 TEST_F(DuplicateCovergroupTest, CrossIsNamedThroughCovergroupScope) {
-  GTEST_SKIP() << "known gap: the legal statement 'covtype::crs::type_option.weight = 2;', where crs is a cross, is "
-                  "rejected with a syntax error (IEEE 1800-2023 19.6)";
-  EXPECT_EQ(findEvent(EventType::ParseError, 48), nullptr) << "a covergroup and '::' may prefix a cross name";
+  GTEST_SKIP() << "known gap: the cross name crs in 'covtype::crs::get_coverage()', after '::', does not resolve "
+                  "(IEEE 1800-2023 19.6)";
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("cross_names", m_design->getAllModules());
+  ASSERT_NE(getNamedCross(mod), nullptr);
+  ASSERT_NE(getQueriedName(mod, 1), nullptr);
+  EXPECT_EQ(getQueriedName(mod, 1)->getActual(), getNamedCross(mod));
+}
+
+// "Expressions cannot be used directly in a cross; a coverage point shall be explicitly defined first."
+// A cross_item is an identifier, so the '+' in 'cx_sum : cross cp_v, v + w;' is a syntax error.
+TEST_F(DuplicateCovergroupTest, ExpressionInCrossIsASyntaxError) {
+  EXPECT_NE(findEvent(EventType::ParseError, 58, 27), nullptr)
+      << "a cross cannot directly include an expression (IEEE 1800-2023 19.6)";
 }
 
 }  // namespace hlc
