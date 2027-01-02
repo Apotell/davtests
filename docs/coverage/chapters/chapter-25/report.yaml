@@ -147,10 +147,14 @@ requirements:
   requirement: 'Rule 3: "A timeunits_declaration shall be legal as a non_port_module_item, non_port_interface_item,
     non_port_program_item, or package_item only if it repeats and matches a previous timeunits_declaration within
     the same time scope."'
-  asserted_by: []
-  hlc_reports: 'r04: [ERR:CP3140] 10:3: Invalid time unit or time precision in "a_if". for timeunit 1us; after timeunit 1ns; (line 10);
-    no message for the repeated timeunit 1ns; (line 5)'
-  status: Not tested
+  asserted_by:
+  - 25.3--if_err_declarations
+  - 25.3--if_decl_header_extras
+  asserted_note: 25.3--if_err_declarations (TimeunitAfterAnItemDoesNotMatch); 25.3--if_decl_header_extras (RepeatedMatchingTimeunit)
+  hlc_reports: 'Tests expect: [ERR:CP3140] 37:3: Invalid time unit or time precision in "i_tu". r04: [ERR:CP3140] 10:3:
+    Invalid time unit or time precision in "a_if". for timeunit 1us; after timeunit 1ns; (line 10); no message for the repeated
+    timeunit 1ns; (line 5)'
+  status: Supported
 - clause: '25.3'
   requirement: An interface holds nets, variables, typedefs, parameters, functions, tasks, initial and always procedures,
     continuous assignments, assertions, clocking blocks, generate constructs and localparams
@@ -823,12 +827,15 @@ requirements:
 - clause: '25.10'
   requirement: '"However, objects that are not permissible to be listed in a modport shall remain accessible." (a
     typedef and a localparam of the interface through a modport port)'
-  asserted_by: []
-  asserted_note: 25.10--if_typedef_localparam_via_port, 25.5--mp_unused_and_attributes
-  hlc_reports: 'r07: the typedef i.choice yes_no; and True through the generic modport port compile with no message.
-    LocalparamThroughPort and TypedefImportsInterfaceType of 25.10--if_typedef_localparam_via_port are still skipped
-    in run 1118'
-  status: Not tested
+  asserted_by:
+  - 25.10--if_typedef_localparam_via_port
+  asserted_note: 25.10--if_typedef_localparam_via_port, 25.5--mp_unused_and_attributes; 25.10--if_typedef_localparam_via_port
+    (TypedefThroughNamedModportPort, LocalparamThroughNamedModportPort)
+  hlc_reports: 'No message. Tests: named modport port form passes; the generic-port cases of 25.10--if_typedef_localparam_via_port
+    are still skipped. r07: the typedef i.choice yes_no; and True through the generic modport port compile with no message.
+    LocalparamThroughPort and TypedefImportsInterfaceType of 25.10--if_typedef_localparam_via_port are still skipped in
+    run 1118'
+  status: Partially supported
 - clause: '25.10'
   requirement: A hierarchical reference to a name that the interface does not declare is an error (interpretation
     of 23.6)
