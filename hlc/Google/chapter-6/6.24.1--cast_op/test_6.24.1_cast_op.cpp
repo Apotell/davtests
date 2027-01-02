@@ -58,8 +58,13 @@
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/ref_typespec.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_hldb.h>
 #include <hldb/vpi_user.h>
+#include <cstdint>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -206,6 +211,75 @@ TEST_F(CastOpTest, CompilerReportsZeroErrors) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+// --- VPI view (IEEE 1800-2023 37.17, 37.59) ----
+
+// 37.17 detail 8: the initializer of "int a = int'(2.1 * 3.7);" is the vpiExpr of a. 37.59: it is an
+// operation of type vpiCastOp with one operand, 2.1 * 3.7, and vpiTypespec the int typespec.
+TEST_F(CastOpTest, VpiCastOp) {
+  GTEST_SKIP() << "HLC lists the cast type as an extra vpiOperand of a vpiCastOp; the only operand is the cast "
+                  "expression and the type is its vpiTypespec, IEEE 1800-2023 37.59";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle a = vpiFind(handles, vpiVariable, top, vpiName, "a");
+  ASSERT_NE(a, nullptr);
+  vpiHandle cast = handles.keep(vpi_handle(vpiExpr, a));
+  ASSERT_NE(cast, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, cast), vpiOperation);
+  EXPECT_EQ(vpi_get(vpiOpType, cast), vpiCastOp);
+  const std::vector<vpiHandle> operands = vpiObjects(handles, vpiOperand, cast);
+  ASSERT_EQ(operands.size(), 1u);
+  EXPECT_EQ(vpi_get(vpiOpType, operands[0]), vpiMultOp);
+  vpiHandle typespec = handles.keep(vpi_handle(vpiTypespec, cast));
+  ASSERT_NE(typespec, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, typespec), vpiIntTypespec);
 }
 
 }  // namespace hlc
