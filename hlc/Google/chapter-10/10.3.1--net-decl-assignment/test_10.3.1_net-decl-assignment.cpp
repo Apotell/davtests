@@ -50,7 +50,12 @@
 #include <hldb/port.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
+#include <hldb/sv_vpi_user.h>
+#include <hldb/vpi_hldb.h>
 #include <hldb/vpi_user.h>
+#include <cstdint>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -145,6 +150,84 @@ TEST_F(NetDeclAssignmentTest, NoContAssignsAndNoProcesses) {
   ASSERT_NE(top, nullptr);
   EXPECT_EQ(top->getContAssigns(), nullptr);
   EXPECT_EQ(top->getProcesses(), nullptr);
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.16, 37.47) ----
+
+// 37.16: net w has the property vpiNetDeclAssign, TRUE since it is declared with an assignment.
+TEST_F(NetDeclAssignmentTest, VpiNetDeclAssignOnNet) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle w = vpiFind(handles, vpiNet, top, vpiName, "w");
+  ASSERT_NE(w, nullptr);
+  EXPECT_EQ(vpi_get(vpiNetDeclAssign, w), 1);
+}
+
+// 37.47: the net declaration assignment "wire w = a & b;" is a cont assign of the module whose
+// vpiNetDeclAssign is TRUE, with vpiLhs w and the operation a & b as vpiRhs.
+TEST_F(NetDeclAssignmentTest, VpiNetDeclAssignContAssign) {
+  GTEST_SKIP() << "HLC gives the module no cont assign for a net declaration assignment; one with vpiNetDeclAssign "
+                  "TRUE is required, IEEE 1800-2023 37.47, 10.3.1";
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  const std::vector<vpiHandle> assigns = vpiObjects(handles, vpiContAssign, top);
+  ASSERT_EQ(assigns.size(), 1u);
+  EXPECT_EQ(vpi_get(vpiNetDeclAssign, assigns[0]), 1);
+  vpiHandle lhs = handles.keep(vpi_handle(vpiLhs, assigns[0]));
+  vpiHandle rhs = handles.keep(vpi_handle(vpiRhs, assigns[0]));
+  ASSERT_NE(lhs, nullptr);
+  ASSERT_NE(rhs, nullptr);
+  EXPECT_EQ(vpiText(vpiName, lhs), std::string_view("w"));
+  EXPECT_EQ(vpi_get(vpiType, rhs), vpiOperation);
+  EXPECT_EQ(vpi_get(vpiOpType, rhs), vpiBitAndOp);
 }
 
 }  // namespace hlc
