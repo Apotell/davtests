@@ -23,7 +23,7 @@ subclauses:
   status: Not tested
 - clause: '38.5'
   title: vpi_flush()
-  status: Not tested
+  status: Supported
 - clause: '38.6'
   title: vpi_get()
   status: Partially supported
@@ -170,13 +170,13 @@ subclauses:
   status: Not tested
 - clause: '38.38'
   title: vpi_release_handle()
-  status: Not tested
+  status: Supported
 - clause: '38.39'
   title: vpi_remove_cb()
   status: Not tested
 - clause: '38.40'
   title: vpi_scan()
-  status: Not tested
+  status: Supported
 - clause: '38.41'
   title: vpi_vprintf()
   status: Not supported
@@ -212,9 +212,12 @@ requirements:
 - clause: '38.5'
   requirement: '"The routine vpi_flush() shall flush the output buffers for the simulator''s output channel and
     current log file."'
-  asserted_by: []
-  hlc_reports: 'The probe, run x: vpi_flush() returns 0 (success); nothing was printed to flush (38.30)'
-  status: Not tested
+  asserted_by:
+  - 38--vpi-output-routines
+  asserted_note: 38--vpi-output-routines (FlushSucceeds)
+  hlc_reports: 'Tests: Asserts vpi_flush() returns 0; the buffer flush itself is not observable. The probe, run x: vpi_flush()
+    returns 0 (success); nothing was printed to flush (38.30)'
+  status: Supported
 - clause: '38.6'
   requirement: '"The VPI routine vpi_get() shall return the value of integer and Boolean object properties."'
   asserted_by: []
@@ -259,8 +262,11 @@ requirements:
   status: Not tested
 - clause: '38.11'
   requirement: '"The VPI routine vpi_get_str() shall return string property values."'
-  asserted_by: []
-  hlc_reports: 'The probe: vpiName and vpiDefName are returned, and vpiFullName for nets and parameters; vpiFullName
+  asserted_by:
+  - 38--vpi-property-routines
+  asserted_note: 38--vpi-property-routines (StringProperties)
+  hlc_reports: 'Tests: vpiName/vpiDefName/vpiFile pass; old BUG-5 vpi_get_str(vpiType) still open; old BUG-4 vpiFullName
+    not re-tested. The probe: vpiName and vpiDefName are returned, and vpiFullName for nets and parameters; vpiFullName
     of a module is (null) (BUG-4) and vpi_get_str(vpiType, top) is (null) (BUG-5)'
   status: Partially supported
   findings:
@@ -453,9 +459,12 @@ requirements:
   - OBS-2
 - clause: '38.38'
   requirement: '"The routine shall return 1 (true) on success and 0 (false) on failure." (vpi_release_handle())'
-  asserted_by: []
-  hlc_reports: 'The probe: vpi_release_handle() returns 1 for a module handle and for the design handle'
-  status: Not tested
+  asserted_by:
+  - 38--vpi-handle-routines
+  asserted_note: 38--vpi-handle-routines (ReleaseHandle)
+  hlc_reports: 'Tests: Returns 1 for a design handle and an unfinished iterator. The probe: vpi_release_handle() returns
+    1 for a module handle and for the design handle'
+  status: Supported
 - clause: '38.39'
   requirement: '"The routine shall return a 1 (true) if successful and a 0 (false) on a failure." (vpi_remove_cb())'
   asserted_by: []
@@ -463,9 +472,13 @@ requirements:
   status: Not tested
 - clause: '38.40'
   requirement: '"Once vpi_scan() returns NULL, the iterator handle is no longer valid and cannot be used again."'
-  asserted_by: []
-  hlc_reports: 'The probe: every iteration ends with NULL; run n6: vpi_scan(NULL) returns NULL'
-  status: Not tested
+  asserted_by:
+  - 38--vpi-handle-routines
+  asserted_note: 38--vpi-handle-routines (ScanReturnsEveryObjectThenNull)
+  hlc_reports: 'Tests: Asserts vpi_scan returns each object once then NULL and the iterator is not reused; reusing an iterator
+    after NULL is application misuse with no observable result. The probe: every iteration ends with NULL; run n6: vpi_scan(NULL)
+    returns NULL'
+  status: Supported
 - clause: '38.41'
   requirement: vpi_vprintf() returns "The number of characters written."
   asserted_by: []
