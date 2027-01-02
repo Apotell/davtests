@@ -61,7 +61,7 @@ subclauses:
   status: Supported
 - clause: 22.11.1
   title: Standard pragmas
-  status: Not tested
+  status: Partially supported
 - clause: '22.12'
   title: '`line'
   status: Partially supported
@@ -70,7 +70,7 @@ subclauses:
   - BUG-9
 - clause: '22.13'
   title: '`__FILE__ and `__LINE__'
-  status: Not tested
+  status: Supported
 - clause: '22.14'
   title: '`begin_keywords and `end_keywords'
   status: Partially supported
@@ -136,10 +136,12 @@ requirements:
 - clause: '22.2'
   requirement: '"Otherwise, a compiler directive shall not appear in the middle of another directive (a macro usage
     is not considered a directive)."'
-  asserted_by: []
-  hlc_reports: 'r02: `default_nettype `timescale 1ns / 1ns: [SNT:PP1230] 1:17: Syntax error: missing SIMPLE_IDENTIFIER
-    at ''`timescale'','
-  status: Not tested
+  asserted_by:
+  - 22.3--resetall_illegal
+  asserted_note: 22.3--resetall_illegal (DirectiveInTheMiddleOfTimescale)
+  hlc_reports: 'Tests expect: [SNT:PP1230] 36: Syntax error. r02: `default_nettype `timescale 1ns / 1ns: [SNT:PP1230] 1:17:
+    Syntax error: missing SIMPLE_IDENTIFIER at ''`timescale'','
+  status: Supported
 - clause: '22.2'
   requirement: '"Macro expansion shall occur within a compiler directive."'
   asserted_by:
@@ -151,9 +153,12 @@ requirements:
   status: Supported
 - clause: '22.2'
   requirement: '"Unless specified below as supporting multiple lines, compiler directives shall be all on one line."'
-  asserted_by: []
-  hlc_reports: No repro of a directive split over lines other than the multi-line `define of r07
-  status: Not tested
+  asserted_by:
+  - 22.3--resetall_illegal
+  asserted_note: 22.3--resetall_illegal (TimescaleSplitOverTwoLines)
+  hlc_reports: 'Tests expect: [SNT:PP1230] 37: Syntax error. No repro of a directive split over lines other than the multi-line
+    `define of r07'
+  status: Supported
 - clause: '22.3'
   requirement: '"When the `resetall compiler directive is encountered during compilation, all compiler directives
     are set to the default values." Defaults after `resetall: net type wire (22.8), unconnected inputs not driven
@@ -251,10 +256,13 @@ requirements:
 - clause: '22.4'
   requirement: '"Implementations may limit the maximum number of levels to which include files can be nested, but
     the limit shall be at least 15."'
-  asserted_by: []
-  hlc_reports: 'r05: a chain of 16 nested include files f1.svh to f16.svh: 0 errors, 0 warnings; the model holds
-    16 nested includes (dump lines 25-100) and the typedef of the innermost file (dump line 111)'
-  status: Not tested
+  asserted_by:
+  - 22.4--include_basic
+  asserted_note: 22.4--include_basic (FifteenLevelsOfIncludeNesting)
+  hlc_reports: 'Tests: the model is as the tests expect. r05: a chain of 16 nested include files f1.svh to f16.svh: 0 errors,
+    0 warnings; the model holds 16 nested includes (dump lines 25-100) and the typedef of the innermost file (dump line
+    111)'
+  status: Supported
 - clause: '22.4'
   requirement: 'An `include with no file name is illegal (the file name is part of the syntax: `include " filename
     ")'
@@ -278,10 +286,12 @@ requirements:
   status: Supported
 - clause: 22.5.1
   requirement: '"The macro name may be either a simple_identifier or an escaped_identifier (see 5.6)."'
-  asserted_by: []
-  hlc_reports: 'r14: `define \esc_mac 5 used as `\esc_mac (line 4): no message; P is 5 (dump lines 77-78) and the
-    instance is named esc_mac'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (EscapedIdentifierMacroNames)
+  hlc_reports: 'Tests: the model is as the tests expect. r14: `define \esc_mac 5 used as `\esc_mac (line 4): no message;
+    P is 5 (dump lines 77-78) and the instance is named esc_mac'
+  status: Supported
 - clause: 22.5.1
   requirement: '"It shall be illegal to redefine a compiler directive as a macro name."'
   asserted_by:
@@ -296,17 +306,21 @@ requirements:
   requirement: '"If more than one line is necessary to specify the text, the newline character shall be immediately
     preceded by a backslash ( \ )." and "The newline character preceded by a backslash shall be replaced in the
     expanded macro with a newline character (but without the preceding backslash character)."'
-  asserted_by: []
-  hlc_reports: 'r07: a three-line `define ADD(a, b) with two trailing backslashes, used at line 5: no message; P
-    is the sum of 1 and 2 (dump lines 70-101)'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (BackslashNewlineContinuesTheMacroText)
+  hlc_reports: 'Tests: the model is as the tests expect. r07: a three-line `define ADD(a, b) with two trailing backslashes,
+    used at line 5: no message; P is the sum of 1 and 2 (dump lines 70-101)'
+  status: Supported
 - clause: 22.5.1
   requirement: '"If a one-line comment or block comment (see 5.4) is included in the text, then the comment shall
     not become part of the substituted text."'
-  asserted_by: []
-  hlc_reports: 'r08: `define C 7 // trailing comment and `define D 8 /* block comment */: no message; P is 7 and
-    Q is 8 plus 1 (dump lines 79-113)'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (CommentsAreNotPartOfTheMacroText)
+  hlc_reports: 'Tests: the model is as the tests expect. r08: `define C 7 // trailing comment and `define D 8 /* block comment
+    */: no message; P is 7 and Q is 8 plus 1 (dump lines 79-113)'
+  status: Supported
 - clause: 22.5.1
   requirement: '"The macro text can be blank, in which case the text macro is defined to be empty and no text is
     substituted when the macro is used."'
@@ -322,10 +336,12 @@ requirements:
   requirement: '"If formal arguments are used, the list of formal argument names shall be enclosed in parentheses
     immediately following the name of the macro."; with a space before the parenthesis the parenthesis is macro
     text'
-  asserted_by: []
-  hlc_reports: 'r09: `define F (3) used as `F + 1: no message; P is 3 plus 1 (dump lines 70-81), so (3) is macro
-    text'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (SpaceBeforeParenthesisMakesItMacroText)
+  hlc_reports: 'Tests: the model is as the tests expect. r09: `define F (3) used as `F + 1: no message; P is 3 plus 1 (dump
+    lines 70-81), so (3) is macro text'
+  status: Supported
 - clause: 22.5.1
   requirement: A formal argument may have a default, which may be empty (=); a macro with arguments is expanded
     by substituting each formal argument with the actual argument
@@ -384,10 +400,13 @@ requirements:
   requirement: '"Actual arguments and defaults shall not contain comma or right parenthesis characters outside matched
     pairs of left and right parentheses (), square brackets [], braces {}, double quotes " ", triple quotes """
     """, or an escaped identifier."'
-  asserted_by: []
-  hlc_reports: 'r11: `ONE(1 + 2), `ONE(add(1, 2)), `ONE({4''d1, 4''d2}) and `ONE("x,y"): no message; each usage
-    has one argument (dump lines 35-60)'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (CommasInsideBracesAndQuotesStayInOneArgument)
+  hlc_reports: 'Tests: braces and double quotes asserted; parentheses, brackets, triple quotes and escaped identifiers not.
+    r11: `ONE(1 + 2), `ONE(add(1, 2)), `ONE({4''d1, 4''d2}) and `ONE("x,y"): no message; each usage has one argument (dump
+    lines 35-60)'
+  status: Partially supported
 - clause: 22.5.1
   requirement: '"The text specified for macro text shall not be split across the following lexical tokens: Comments,
     Numbers, String literals, Identifiers, Keywords, Operators" (the example splits a string)'
@@ -399,29 +418,38 @@ requirements:
   status: Partially supported
 - clause: 22.5.1
   requirement: '"Text macro names can reuse names being used as ordinary identifiers."'
-  asserted_by: []
-  hlc_reports: 'r15: wire data and `define data 5: no message; data still binds to the wire (dump lines 110-112)
-    and P is 5'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (MacroNameMayBeAnOrdinaryIdentifier)
+  hlc_reports: 'Tests: the model is as the tests expect. r15: wire data and `define data 5: no message; data still binds
+    to the wire (dump lines 110-112) and P is 5'
+  status: Supported
 - clause: 22.5.1
   requirement: '"The macro text and argument defaults may contain usages of other text macros. Such usages shall
     be substituted after the outer macro is substituted, not when it is defined."'
-  asserted_by: []
-  hlc_reports: 'r12: OUTER defined as `INNER, then INNER redefined to 2: P is 2 (dump lines 90-91), and the instance
-    of INNER is nested in that of OUTER'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (NestedUsagesAreExpandedWhereTheMacroIsUsed)
+  hlc_reports: 'Tests: the model is as the tests expect. r12: OUTER defined as `INNER, then INNER redefined to 2: P is 2
+    (dump lines 90-91), and the instance of INNER is nested in that of OUTER'
+  status: Supported
 - clause: 22.5.1
   requirement: '"Any compiler directives appearing within the macro text shall be ignored until the macro is used."'
-  asserted_by: []
-  hlc_reports: 'r13: see the 22.2 row; the `define Z in the macro text takes effect when `SETUP is used'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (DirectiveInMacroTextRunsWhereTheMacroIsUsed)
+  hlc_reports: 'Tests: the model is as the tests expect. r13: see the 22.2 row; the `define Z in the macro text takes effect
+    when `SETUP is used'
+  status: Supported
 - clause: 22.5.1
   requirement: '"It shall be an error for a macro to expand directly or indirectly to text containing another usage
     of itself (a recursive macro)."'
-  asserted_by: []
-  hlc_reports: 'r10: `define A 1 + `A used at line 3: [ERR:PP1254] 3: Macro "A" expands to itself, 1:9: macro
-    used in macro "A",'
-  status: Not tested
+  asserted_by:
+  - 22.3--resetall_illegal
+  asserted_note: 22.3--resetall_illegal (MacroExpandingToItself)
+  hlc_reports: 'Tests expect: [ERR:PP1254] 29: Macro "..." expands to itself, [ERR:PP1254] 30: Macro "..." expands to itself.
+    r10: `define A 1 + `A used at line 3: [ERR:PP1254] 3: Macro "A" expands to itself, 1:9: macro used in macro "A",'
+  status: Supported
 - clause: 22.5.1
   requirement: '"Macro substitution and argument substitution shall not occur within string literals." (macro substitution)'
   asserted_by:
@@ -521,10 +549,12 @@ requirements:
 - clause: '22.6'
   requirement: '"A directive within a comment, string literal, or text macro definition is hidden and shall not
     terminate a block_of_text."'
-  asserted_by: []
-  hlc_reports: 'r22: // `endif and /* `else */ inside an ignored block: no message; only the wire taken of the `else
-    block is in the model (dump lines 66-68)'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (HiddenDirectivesDoNotEndABlock)
+  hlc_reports: 'Tests: the model is as the tests expect. r22: // `endif and /* `else */ inside an ignored block: no message;
+    only the wire taken of the `else block is in the model (dump lines 66-68)'
+  status: Supported
 - clause: '22.6'
   requirement: The ifdef_macro_expression holds "identifiers", "logical operators (see 11.4.7)" and "parentheses";
     ifdef_condition is a text_macro_identifier or a parenthesized ifdef_macro_expression (Syntax 22-5)
@@ -579,9 +609,12 @@ requirements:
   status: Supported
 - clause: '22.7'
   requirement: '"It shall be illegal for the `timescale directive to be specified within a design element."'
-  asserted_by: []
-  hlc_reports: 'r23: `timescale 1ns / 1ps inside a module (2:1): [ERR:PP1270] 2:1: Directive "`timescale" is not allowed inside a design element.'
-  status: Not tested
+  asserted_by:
+  - 22.3--resetall_illegal
+  asserted_note: 22.3--resetall_illegal (TimescaleInsideAModule)
+  hlc_reports: 'Tests expect: [ERR:PP1270] 25:1: Directive "..." is not allowed inside a design element. r23: `timescale
+    1ns / 1ps inside a module (2:1): [ERR:PP1270] 2:1: Directive "`timescale" is not allowed inside a design element.'
+  status: Supported
 - clause: '22.7'
   requirement: The directive sets the time unit and precision of the modules that follow, until the next `timescale
     or a `resetall
@@ -669,11 +702,12 @@ requirements:
   asserted_by:
   - 22.10--celldefine-basic-1
   - 22.10--celldefine-basic-2
+  - 22--macro-forms-legal
   asserted_note: 22.10--celldefine-basic-1 (Line16CelldefineIsAccepted, Line17EndcelldefineIsAccepted); 22.10--celldefine-basic-2
-    (Line16CelldefineIsAccepted )
-  hlc_reports: 'No message. r29: module a between the directives is a cell (dump line 116), module b after `endcelldefine
-    is not'
-  status: Not tested
+    (Line16CelldefineIsAccepted ); 22--macro-forms-legal (CelldefineSharingALineWithAModule)
+  hlc_reports: 'Tests: getCellInstance false before `celldefine, true after. No message. r29: module a between the directives
+    is a cell (dump line 116), module b after `endcelldefine is not'
+  status: Supported
 - clause: '22.10'
   requirement: '"These directives may appear anywhere in the source description"; a stray token after the directive
     is illegal (syntax)'
@@ -714,10 +748,13 @@ requirements:
 - clause: 22.11.1
   requirement: '"The reset and resetall pragmas shall restore the default values and state of pragma_keywords associated
     with the affected pragmas."'
-  asserted_by: []
-  hlc_reports: 'r30: `pragma reset foo, `pragma resetall and an unknown `pragma unknown_name x, y = 3: no message;
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (ResetPragmas)
+  hlc_reports: 'Tests: reset/resetall pragmas modeled with their expressions; their effect on pragma state is implementation-defined
+    and not asserted. r30: `pragma reset foo, `pragma resetall and an unknown `pragma unknown_name x, y = 3: no message;
     the three directives are recorded (dump lines 26, 34, 37). The restored state is not observable'
-  status: Not tested
+  status: Partially supported
 - clause: 22.11.1
   requirement: '"The protect pragma is used to specify protected envelopes, as described in Clause 34."'
   asserted_by: []
@@ -776,31 +813,40 @@ requirements:
 - clause: '22.12'
   requirement: '"The line number shall be reset to 1 at the beginning of each file."; the current line and file
     name are stored and restored around an include file'
-  asserted_by: []
-  hlc_reports: No repro
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (IncludeChangesLineAndFileUntilItEnds)
+  hlc_reports: 'Tests: `__LINE__ is 1 in the included file and restored after it.'
+  status: Supported
 - clause: '22.13'
   requirement: '"`__LINE__ expands to the current input line number, in the form of a simple decimal number."'
-  asserted_by: []
-  hlc_reports: 'r33: localparam int L1 = `__LINE__; at line 2 is 2, and L2 at line 4 after `line 50 "foo.sv" 1 is
-    50 (dump lines 63-64, 82-83)'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (LineAndFileMacros)
+  hlc_reports: 'Tests: the model is as the tests expect. r33: localparam int L1 = `__LINE__; at line 2 is 2, and L2 at line
+    4 after `line 50 "foo.sv" 1 is 50 (dump lines 63-64, 82-83)'
+  status: Supported
 - clause: '22.13'
   requirement: '"`__FILE__ expands to the name of the current input file, in the form of a string literal. This
     is the path by which a tool opened the file"; "The format of this path name may be implementation dependent."'
-  asserted_by: []
-  hlc_reports: 'r33: after `line 50 "foo.sv" 1, localparam string F = `__FILE__; is the string $Source00/foo.sv,
-    not foo.sv (dump line 100; OBS-4). The `__FILE__ of a file opened by path is not tested'
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (LineAndFileMacros)
+  hlc_reports: 'Tests: checked as a string literal containing the file name. r33: after `line 50 "foo.sv" 1, localparam
+    string F = `__FILE__; is the string $Source00/foo.sv, not foo.sv (dump line 100; OBS-4). The `__FILE__ of a file opened
+    by path is not tested'
+  status: Supported
   findings:
   - OBS-4
 - clause: '22.13'
   requirement: '"An `include directive changes the expansions of `__FILE__ and `__LINE__ to correspond to the included
     file."; after the include "the expansions of `__FILE__ and `__LINE__ revert to the values they had before the
     `include"'
-  asserted_by: []
-  hlc_reports: No repro
-  status: Not tested
+  asserted_by:
+  - 22--macro-forms-legal
+  asserted_note: 22--macro-forms-legal (IncludeChangesLineAndFileUntilItEnds)
+  hlc_reports: 'Tests: the model is as the tests expect.'
+  status: Supported
 - clause: '22.14'
   requirement: '"These are two distinct directives, but they shall be used in a pair with `begin_keywords appearing
     first and `end_keywords appearing sometime later."'
@@ -833,8 +879,10 @@ requirements:
   requirement: '"It shall be an error if an implementation does not recognize the version_specifier used with the
     `begin_keywords directive."'
   asserted_by: []
-  hlc_reports: 'r36: `begin_keywords "9999-2099": [ERR:PP1274] 1:1: Unknown keyword version "9999-2099" in `begin_keywords directive.'
-  status: Not tested
+  asserted_note: 'hlc/Google/chapter-5/5.6.4--compiler-directives-begin-keywords, suite KeywordsIllegalTest: UnknownVersionSpecifier'
+  hlc_reports: 'Tests expect: [ERR:PP1274] 41:1: Unknown keyword version "1800-1999" in `begin_keywords directive. r36:
+    `begin_keywords "9999-2099": [ERR:PP1274] 1:1: Unknown keyword version "9999-2099" in `begin_keywords directive.'
+  status: Supported
 - clause: '22.14'
   requirement: '"The `begin_keywords and `end_keywords directives can only be specified outside a design element
     (see 3.2)."'
@@ -852,8 +900,10 @@ requirements:
 - clause: '22.14'
   requirement: '"The results of these directives are not affected by the `resetall directive."'
   asserted_by: []
-  hlc_reports: 'r42: `begin_keywords "1364-2001", `resetall, then reg [3:0] logic; (line 4): 0 errors, 0 warnings'
-  status: Not tested
+  asserted_note: 'hlc/Google/chapter-5/5.6.4--compiler-directives-begin-keywords, suite KeywordsLegalTest: ResetallDoesNotChangeTheKeywords'
+  hlc_reports: 'Tests: the model is as the tests expect. r42: `begin_keywords "1364-2001", `resetall, then reg [3:0] logic;
+    (line 4): 0 errors, 0 warnings'
+  status: Supported
 - clause: '22.14'
   requirement: '"The `begin_keywords directive affects all source code that follows the directive, even across source
     code file boundaries, until the matching `end_keywords directive."'
