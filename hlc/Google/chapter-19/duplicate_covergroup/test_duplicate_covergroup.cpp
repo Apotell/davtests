@@ -37,6 +37,20 @@ TEST_F(DuplicateCovergroupTest, ReportsMultiplyDefinedCovergroup) {
       << "covergroup cg is declared twice in module top";
 }
 
+// A covergroup_value_range may be '[ covergroup_expression +/- covergroup_expression ]', an absolute
+// tolerance, or '[ covergroup_expression +%- covergroup_expression ]', a relative tolerance.
+TEST_F(DuplicateCovergroupTest, AbsoluteToleranceRangeIsAccepted) {
+  GTEST_SKIP() << "known gap: the legal bin 'bins absolute = {[8.5 +/- 0.1]};' of a real coverpoint is rejected with a "
+                  "syntax error (IEEE 1800-2023 19.5.1)";
+  EXPECT_EQ(findEvent(EventType::ParseError, 33), nullptr) << "a bin range may have an absolute tolerance";
+}
+
+TEST_F(DuplicateCovergroupTest, RelativeToleranceRangeIsAccepted) {
+  GTEST_SKIP() << "known gap: the legal bin 'bins relative = {[9.0 +%- 5.0]};' of a real coverpoint is rejected with a "
+                  "syntax error (IEEE 1800-2023 19.5.1)";
+  EXPECT_EQ(findEvent(EventType::ParseError, 34), nullptr) << "a bin range may have a relative tolerance";
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

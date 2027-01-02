@@ -422,3 +422,84 @@ module point_unlabeled_m;
     bit [3:0] coverpoint v;
   endgroup
 endmodule
+
+// 19.5.1 to 19.5.6: bins that a real coverpoint cannot have.
+module bins_real_m;
+  bit clk;
+  real r;
+  covergroup cg_real @(posedge clk);
+    coverpoint r {
+      bins ok = {[0.0:1.0]};
+      bins real_open[] = default;
+      bins real_fixed[3] = default;
+      bins real_with = {[2.0:3.0]} with (item > 2.5);
+      bins real_steps = (1.0 => 2.0);
+      wildcard bins real_wild = {[4.0:5.0]};
+    }
+  endgroup
+endmodule
+
+// 19.5.1.2: the arrays that can define a bin.
+module bins_array_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_array(int by_key[int], string names[$]) @(posedge clk);
+    coverpoint v {
+      bins array_assoc = by_key;
+      bins array_string[] = names;
+    }
+  endgroup
+endmodule
+
+// 19.5.2, 19.5.5, 19.5.6: transitions of unbounded length and of length 0.
+module bins_steps_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_steps @(posedge clk);
+    coverpoint v {
+      bins open_nonconsecutive[] = (3 [= 2]);
+      bins open_goto[] = (3 [-> 2]);
+      bins zero_single = (3);
+      bins zero_repeat = (3 [* 1]);
+      ignore_bins ignore_unbounded = (3 [= 2]);
+      illegal_bins illegal_unbounded = (3 [-> 2]);
+    }
+  endgroup
+endmodule
+
+// 19.5.2: legal transitions.
+module bins_legal_steps_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_legal_steps @(posedge clk);
+    cp_legal : coverpoint v {
+      bins two_sets = (1 => 2), (3 => 4);
+      bins consecutive = (6 [* 5]);
+      bins goto_steps = (7 [-> 2] => 1);
+      bins nonconsecutive = (1 => 8 [= 2] => 4);
+    }
+  endgroup
+endmodule
+
+// 19.5.7: the LRM example with a signed coverpoint, which holds -4 to 3.
+module bins_signed_m;
+  bit clk;
+  bit signed [2:0] p2;
+  covergroup cg_signed @(posedge clk);
+    coverpoint p2 {
+      bins b3 = {1, [2:5], [6:10]};
+      bins b4 = {-1, [1:10], 15};
+    }
+  endgroup
+endmodule
+
+// 19.5.2: a default sequence bin cannot be an array.
+module bins_sequence_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_sequence @(posedge clk);
+    coverpoint v {
+      bins other[] = default sequence;
+    }
+  endgroup
+endmodule

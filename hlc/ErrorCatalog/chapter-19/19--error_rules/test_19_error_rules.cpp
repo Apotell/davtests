@@ -41,9 +41,21 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
+#include <hldb/any.h>
+#include <hldb/constant.h>
+#include <hldb/cover_bin.h>
+#include <hldb/cover_group.h>
+#include <hldb/cover_point.h>
+#include <hldb/design.h>
+#include <hldb/module.h>
+#include <hldb/operation.h>
+
 #include <algorithm>
 #include <cstdint>
 #include <initializer_list>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -79,6 +91,11 @@ class Chapter19ErrorRulesTest : public Test {
   bool hasInitializerErrorAt(uint32_t line) {
     return hasErrorAt(line, {EventType::AssignmentToConst, EventType::IllegalConstruction,
                              EventType::IllegalExpressionContext, EventType::IllegalReferenceContext});
+  }
+
+  bool hasBinErrorAt(uint32_t line) {
+    return hasErrorAt(line, {EventType::IllegalBins, EventType::IllegalExpressionContext, EventType::IncompatibleTypes,
+                             EventType::IllegalReferenceContext});
   }
 
   bool hasCovergroupAssignmentErrorAt(uint32_t line) {
@@ -587,6 +604,189 @@ TEST_F(Chapter19ErrorRulesTest, InstanceConstantInitializedAfterNewIsRejected) {
                   "covergroup that uses it is created, but it is accepted (IEEE 1800-2023 19.5)";
   EXPECT_TRUE(hasInitializerErrorAt(385) || hasInitializerErrorAt(384))
       << "an instance constant must be initialized before the covergroup's new (IEEE 1800-2023 19.5)";
+}
+
+// --- 19.5.1: bins of real coverpoints ----------------------------------------
+
+// "A default bin for real expressions shall not have an array of bins (i.e., the
+// [] or [N] notation is not allowed)."
+TEST_F(Chapter19ErrorRulesTest, RealDefaultOpenBinArrayIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins real_open[] = default;' in a real coverpoint is accepted "
+                  "(IEEE 1800-2023 19.5.1)";
+  EXPECT_TRUE(hasBinErrorAt(433)) << "a real default bin cannot be an array (IEEE 1800-2023 19.5.1)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, RealDefaultFixedBinArrayIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins real_fixed[3] = default;' in a real coverpoint is accepted "
+                  "(IEEE 1800-2023 19.5.1)";
+  EXPECT_TRUE(hasBinErrorAt(434)) << "a real default bin cannot be an array (IEEE 1800-2023 19.5.1)";
+}
+
+// 19.5.1.1: "with expressions are not allowed for bins of a real type."
+TEST_F(Chapter19ErrorRulesTest, WithClauseInRealBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins real_with = {[2.0:3.0]} with (item > 2.5);' in a real coverpoint "
+                  "is accepted (IEEE 1800-2023 19.5.1.1)";
+  EXPECT_TRUE(hasBinErrorAt(435)) << "a real bin cannot have a with clause (IEEE 1800-2023 19.5.1.1)";
+}
+
+// 19.5.2: "Transition bins of real values are not allowed."
+TEST_F(Chapter19ErrorRulesTest, RealTransitionBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins real_steps = (1.0 => 2.0);' in a real coverpoint is accepted "
+                  "(IEEE 1800-2023 19.5.2)";
+  EXPECT_TRUE(hasBinErrorAt(436)) << "a transition bin cannot be real (IEEE 1800-2023 19.5.2)";
+}
+
+// 19.5.4: "Wildcard specification of coverpoint bins of real types is not
+// allowed."
+TEST_F(Chapter19ErrorRulesTest, RealWildcardBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'wildcard bins real_wild = {[4.0:5.0]};' in a real coverpoint is "
+                  "accepted (IEEE 1800-2023 19.5.4)";
+  EXPECT_TRUE(hasBinErrorAt(437)) << "a wildcard bin cannot be real (IEEE 1800-2023 19.5.4)";
+}
+
+// --- 19.5.1.2: bins defined by an array --------------------------------------
+
+// "Any array whose element type is assignment compatible with the coverpoint
+// type is permitted, with the exception that associative arrays are not
+// permitted."
+TEST_F(Chapter19ErrorRulesTest, AssociativeArrayInBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins array_assoc = by_key;' with 'int by_key[int]' is accepted "
+                  "(IEEE 1800-2023 19.5.1.2)";
+  EXPECT_TRUE(hasBinErrorAt(448)) << "an associative array cannot define a bin (IEEE 1800-2023 19.5.1.2)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, IncompatibleArrayInBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins array_string[] = names;' with 'string names[$]' is accepted for "
+                  "an integral coverpoint (IEEE 1800-2023 19.5.1.2)";
+  EXPECT_TRUE(hasBinErrorAt(449))
+      << "string elements are not assignment compatible with the coverpoint (IEEE 1800-2023 19.5.1.2)";
+}
+
+// --- 19.5.2: transition bins -------------------------------------------------
+
+// "Transitions that specify sequences of unbounded or undetermined varying
+// length cannot be used with the multiple bins construct (the [] notation)."
+TEST_F(Chapter19ErrorRulesTest, NonconsecutiveRepetitionInBinArrayIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins open_nonconsecutive[] = (3 [= 2]);' is accepted "
+                  "(IEEE 1800-2023 19.5.2)";
+  EXPECT_TRUE(hasBinErrorAt(460)) << "an unbounded transition cannot define a bin array (IEEE 1800-2023 19.5.2)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, GotoRepetitionInBinArrayIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins open_goto[] = (3 [-> 2]);' is accepted (IEEE 1800-2023 19.5.2)";
+  EXPECT_TRUE(hasBinErrorAt(461)) << "an unbounded transition cannot define a bin array (IEEE 1800-2023 19.5.2)";
+}
+
+// "A default sequence specification shall not accept multiple transition bins
+// (i.e., the [] notation is not allowed)." The formal syntax has no such form,
+// so 'sequence' on line 502 is a syntax error.
+TEST_F(Chapter19ErrorRulesTest, DefaultSequenceBinArrayIsASyntaxError) {
+  EXPECT_NE(findEvent(EventType::ParseError, 502, 29), nullptr)
+      << "a default sequence bin cannot be an array (IEEE 1800-2023 19.5.2)";
+}
+
+// "Transition bin specifications of length 0 shall be illegal ... e.g., (0) ...
+// or ... (0[*1])."
+TEST_F(Chapter19ErrorRulesTest, SingleValueTransitionIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins zero_single = (3);' has no transition, but it is accepted "
+                  "(IEEE 1800-2023 19.5.2)";
+  EXPECT_TRUE(hasBinErrorAt(462)) << "a transition bin of length 0 is illegal (IEEE 1800-2023 19.5.2)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, ValueRepeatedOnceIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins zero_repeat = (3 [* 1]);' has no transition, but it is accepted "
+                  "(IEEE 1800-2023 19.5.2)";
+  EXPECT_TRUE(hasBinErrorAt(463)) << "a transition bin of length 0 is illegal (IEEE 1800-2023 19.5.2)";
+}
+
+// Every constant in a transition, in order.
+static void collectConstants(const hldb::Any *value, std::vector<std::string_view> &constants) {
+  if (const hldb::Constant *const constant = any_cast<hldb::Constant>(value)) {
+    constants.emplace_back(constant->getDecompile());
+  } else if (const hldb::Operation *const operation = any_cast<hldb::Operation>(value)) {
+    if (operation->getOperands() == nullptr) return;
+    for (const hldb::Any *const operand : *operation->getOperands()) collectConstants(operand, constants);
+  }
+}
+
+// The constants of a bin of coverpoint cp_legal, in order.
+static std::vector<std::string_view> getLegalStepConstants(const hldb::Design *design, std::string_view name) {
+  std::vector<std::string_view> constants;
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("bins_legal_steps_m", design->getAllModules());
+  if (mod == nullptr) return constants;
+  const hldb::CoverGroup *const group = hldb::findByName<hldb::CoverGroup>("cg_legal_steps", mod->getCoverGroups());
+  if (group == nullptr) return constants;
+  const hldb::CoverPoint *const point = hldb::findByName<hldb::CoverPoint>("cp_legal", group->getStmts());
+  if (point == nullptr) return constants;
+  const hldb::CoverBin *const bin = hldb::findByName<hldb::CoverBin>(name, point->getStmts());
+  if (bin != nullptr) collectConstants(bin->getValue(), constants);
+  return constants;
+}
+
+// "A trans_list specifies one or more sets of ordered value transitions."
+// 'bins two_sets = (1 => 2), (3 => 4);'
+TEST_F(Chapter19ErrorRulesTest, TransitionListKeepsEverySet) {
+  GTEST_SKIP() << "known gap: only the first set of a transition list is kept: 'bins two_sets = (1 => 2), (3 => 4);' "
+                  "loses '3 => 4' (IEEE 1800-2023 19.5.2)";
+  EXPECT_EQ(getLegalStepConstants(m_design, "two_sets"), (std::vector<std::string_view>{"1", "2", "3", "4"}));
+}
+
+// 'bins consecutive = (6 [* 5]);' is 6=>6=>6=>6=>6.
+TEST_F(Chapter19ErrorRulesTest, ConsecutiveRepetitionKeepsItsCount) {
+  GTEST_SKIP() << "known gap: the repetition of a transition is lost: 'bins consecutive = (6 [* 5]);' keeps only the "
+                  "value 6 (IEEE 1800-2023 19.5.2)";
+  const std::vector<std::string_view> constants = getLegalStepConstants(m_design, "consecutive");
+  ASSERT_FALSE(constants.empty());
+  EXPECT_NE(std::find(constants.begin(), constants.end(), "5"), constants.end());
+}
+
+// 'bins goto_steps = (7 [-> 2] => 1);'
+TEST_F(Chapter19ErrorRulesTest, GotoRepetitionKeepsItsCount) {
+  GTEST_SKIP() << "known gap: the goto repetition of a transition is lost: 'bins goto_steps = (7 [-> 2] => 1);' keeps "
+                  "only the values 7 and 1 (IEEE 1800-2023 19.5.2)";
+  const std::vector<std::string_view> constants = getLegalStepConstants(m_design, "goto_steps");
+  ASSERT_FALSE(constants.empty());
+  EXPECT_NE(std::find(constants.begin(), constants.end(), "2"), constants.end());
+}
+
+// 'bins nonconsecutive = (1 => 8 [= 2] => 4);'
+TEST_F(Chapter19ErrorRulesTest, NonconsecutiveRepetitionKeepsItsCount) {
+  GTEST_SKIP() << "known gap: the nonconsecutive repetition of a transition is lost: "
+                  "'bins nonconsecutive = (1 => 8 [= 2] => 4);' keeps only the values 1, 8 and 4 "
+                  "(IEEE 1800-2023 19.5.2)";
+  const std::vector<std::string_view> constants = getLegalStepConstants(m_design, "nonconsecutive");
+  ASSERT_FALSE(constants.empty());
+  EXPECT_NE(std::find(constants.begin(), constants.end(), "2"), constants.end());
+}
+
+// --- 19.5.5, 19.5.6: excluded transitions ------------------------------------
+
+// "Ignored transition bins cannot specify a sequence of unbounded or
+// undetermined varying length."
+TEST_F(Chapter19ErrorRulesTest, UnboundedIgnoredTransitionIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'ignore_bins ignore_unbounded = (3 [= 2]);' is accepted "
+                  "(IEEE 1800-2023 19.5.5)";
+  EXPECT_TRUE(hasBinErrorAt(464)) << "an ignored transition cannot be unbounded (IEEE 1800-2023 19.5.5)";
+}
+
+// "Illegal transition bins cannot specify a sequence of unbounded or
+// undetermined varying length."
+TEST_F(Chapter19ErrorRulesTest, UnboundedIllegalTransitionIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'illegal_bins illegal_unbounded = (3 [-> 2]);' is accepted "
+                  "(IEEE 1800-2023 19.5.6)";
+  EXPECT_TRUE(hasBinErrorAt(465)) << "an illegal transition cannot be unbounded (IEEE 1800-2023 19.5.6)";
+}
+
+// --- 19.5.7: value resolution ------------------------------------------------
+
+// The LRM example with 'bit signed [2:0] p2', which holds -4 to 3, requires a
+// warning for [2:5] and [6:10] of b3 on line 490, and for [1:10] and 15 of
+// b4 on line 491.
+TEST_F(Chapter19ErrorRulesTest, BinValuesOutsideSignedCoverpointAreWarned) {
+  EXPECT_NE(findEvent(EventType::UnmatchableBinValue, "b3", 490, 24), nullptr) << "5 in [2:5]";
+  EXPECT_NE(findEvent(EventType::UnmatchableBinValue, "b3", 490, 31), nullptr) << "10 in [6:10]";
+  EXPECT_NE(findEvent(EventType::UnmatchableBinValue, "b4", 491, 25), nullptr) << "10 in [1:10]";
+  EXPECT_NE(findEvent(EventType::UnmatchableBinValue, "b4", 491, 30), nullptr) << "15";
 }
 
 }  // namespace hlc

@@ -1633,6 +1633,177 @@ TEST_F(CovergroupDeclTest, BinRefersToInstanceConstantInitializedBeforeNew) {
   EXPECT_EQ(getCreatedCovergroups(scope).size(), 1u);
 }
 
+// --- IEEE 1800-2023 19.5.1 to 19.5.6: bins for values and transitions ----
+
+static const hldb::CoverBin *getBin(const hldb::Design *design, std::string_view cg, std::string_view cp,
+                                    std::string_view bin) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("bins_mod", design->getAllModules());
+  const hldb::CoverGroup *const group = findCoverGroup(mod, cg);
+  if (group == nullptr) return nullptr;
+  const hldb::CoverPoint *const point = hldb::findByName<hldb::CoverPoint>(cp, group->getStmts());
+  if (point == nullptr) return nullptr;
+  EXPECT_NE(getReferenced(point->getExpr()), nullptr) << "the variable of coverpoint " << cp << " does not resolve";
+  return hldb::findByName<hldb::CoverBin>(bin, point->getStmts());
+}
+
+using Texts = std::vector<std::string_view>;
+
+// The constants in a list of values, in order; the two ends of a range count as two constants.
+static Texts getConstants(const hldb::Any *value) {
+  Texts texts;
+  const hldb::Operation *const list = any_cast<hldb::Operation>(value);
+  if ((list == nullptr) || (list->getOperands() == nullptr)) return texts;
+  for (const hldb::Any *const operand : *list->getOperands()) {
+    const hldb::Range *const range = any_cast<hldb::Range>(operand);
+    if (range == nullptr) {
+      const hldb::Constant *const constant = any_cast<hldb::Constant>(operand);
+      texts.emplace_back((constant == nullptr) ? std::string_view("<other>") : constant->getDecompile());
+    } else {
+      for (const hldb::Any *const end : {range->getLeftExpr(), range->getRightExpr()}) {
+        const hldb::Constant *const constant = any_cast<hldb::Constant>(end);
+        texts.emplace_back((constant == nullptr) ? std::string_view("<other>") : constant->getDecompile());
+      }
+    }
+  }
+  return texts;
+}
+
+// The constants of each step of a transition 'a => b => ...', in order.
+static std::vector<Texts> getSteps(const hldb::CoverBin *bin) {
+  std::vector<Texts> steps;
+  const hldb::Operation *const value = (bin == nullptr) ? nullptr : bin->getValue<hldb::Operation>();
+  if ((value == nullptr) || (value->getOperands() == nullptr)) return steps;
+  for (const hldb::Any *const step : *value->getOperands()) steps.emplace_back(getConstants(step));
+  return steps;
+}
+
+// "It shall be legal to use the $ primary in a covergroup_value_range."
+// 'bins upper = {[1000:$]};' and 'bins lower = {[$:5]};'
+TEST_F(CovergroupDeclTest, BinRangeUsesDollar) {
+  const hldb::CoverBin *const upper = getBin(m_design, "cg_values", "cp_values", "upper");
+  const hldb::CoverBin *const lower = getBin(m_design, "cg_values", "cp_values", "lower");
+  ASSERT_NE(upper, nullptr);
+  ASSERT_NE(lower, nullptr);
+  EXPECT_EQ(getConstants(upper->getValue()), (Texts{"1000", "$"}));
+  EXPECT_EQ(getConstants(lower->getValue()), (Texts{"$", "5"}));
+}
+
+// "Duplicate values are retained." 'bins repeated[] = {200, 201, 201};'
+TEST_F(CovergroupDeclTest, BinKeepsDuplicateValues) {
+  const hldb::CoverBin *const bin = getBin(m_design, "cg_values", "cp_values", "repeated");
+  ASSERT_NE(bin, nullptr);
+  EXPECT_EQ(getConstants(bin->getValue()), (Texts{"200", "201", "201"}));
+}
+
+// 19.5.1.1: "In the expression, the name item shall be used to represent the candidate value."
+// 'bins hi_half = {[4'h0:4'hF]} with (item > 7);' in cg_extra.
+TEST_F(CovergroupDeclTest, WithClauseItemIsCandidateValue) {
+  GTEST_SKIP() << "known gap: the name item in the with clause of a bin, as in "
+                  "'bins hi_half = {[0:15]} with (item > 7);', does not resolve (IEEE 1800-2023 19.5.1.1)";
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("cg_extra", m_design->getAllModules());
+  const hldb::CoverGroup *const group = findCoverGroup(mod, "cg_bins");
+  ASSERT_NE(group, nullptr);
+  const hldb::CoverBin *const bin = firstBin(findCP(group->getStmts(), "cp_with"));
+  ASSERT_NE(bin, nullptr);
+  const hldb::Operation *const with = bin->getWith<hldb::Operation>();
+  ASSERT_NE(with, nullptr);
+  ASSERT_NE(with->getOperands(), nullptr);
+  ASSERT_EQ(with->getOperands()->size(), 2u);
+  EXPECT_NE(getReferenced(with->getOperands()->at(0)), nullptr);
+}
+
+// 19.5.1.1: "The name of the coverpoint itself may be used in place of the covergroup_range_list to
+// denote all values of the coverpoint." 'bins own[] = cp_own with (item > 1);'
+TEST_F(CovergroupDeclTest, CoverpointNameReplacesRangeList) {
+  GTEST_SKIP() << "known gap: in 'cp_own : coverpoint v { bins own[] = cp_own with (item > 1); }' the coverpoint "
+                  "name is lost: the bin has a with clause but no value (IEEE 1800-2023 19.5.1.1)";
+  const hldb::CoverBin *const bin = getBin(m_design, "cg_values", "cp_own", "own");
+  ASSERT_NE(bin, nullptr);
+  EXPECT_NE(bin->getWith(), nullptr);
+  EXPECT_NE(bin->getValue(), nullptr);
+}
+
+// 19.5.1.2: "Any array whose element type is assignment compatible with the coverpoint type is
+// permitted." 'bins from_queue[] = q_set;' and 'bins from_array = f_set;'
+TEST_F(CovergroupDeclTest, BinValuesComeFromArray) {
+  GTEST_SKIP() << "known gap: the array expression of a bin is lost: with a covergroup argument 'int q_set[$]', "
+                  "'bins from_queue[] = q_set;' has no value (IEEE 1800-2023 19.5.1.2)";
+  const hldb::CoverBin *const queue = getBin(m_design, "cg_sets", "cp_sets", "from_queue");
+  const hldb::CoverBin *const array = getBin(m_design, "cg_sets", "cp_sets", "from_array");
+  ASSERT_NE(queue, nullptr);
+  ASSERT_NE(array, nullptr);
+  EXPECT_NE(queue->getValue(), nullptr);
+  EXPECT_NE(array->getValue(), nullptr);
+}
+
+// 19.5.2: "value1 => value3 => value4" is a sequence of transitions. 'bins steps = (1 => 2 => 3);'
+TEST_F(CovergroupDeclTest, TransitionBinKeepsSequence) {
+  const hldb::CoverBin *const bin = getBin(m_design, "cg_transitions", "cp_steps", "steps");
+  ASSERT_NE(bin, nullptr);
+  EXPECT_EQ(bin->getBinType(), vpiBinsTypeBins);
+  EXPECT_EQ(getSteps(bin), (std::vector<Texts>{{"1"}, {"2"}, {"3"}}));
+}
+
+// 19.5.4: "A wildcard bin definition causes all x, z, or ? to be treated as wildcards for 0 or 1."
+// 'wildcard bins wild_value = {4'b11??};'
+TEST_F(CovergroupDeclTest, WildcardValueBin) {
+  const hldb::CoverBin *const bin = getBin(m_design, "cg_wildcards", "cp_wild", "wild_value");
+  ASSERT_NE(bin, nullptr);
+  EXPECT_TRUE(bin->getIsWildcard());
+  EXPECT_EQ(getConstants(bin->getValue()), (Texts{"4'b11??"}));
+}
+
+// 'wildcard bins wild_steps = (4'b000x => 4'b001x);'
+TEST_F(CovergroupDeclTest, WildcardTransitionBin) {
+  const hldb::CoverBin *const bin = getBin(m_design, "cg_wildcards", "cp_wild", "wild_steps");
+  ASSERT_NE(bin, nullptr);
+  EXPECT_TRUE(bin->getIsWildcard());
+  EXPECT_EQ(getSteps(bin), (std::vector<Texts>{{"4'b000x"}, {"4'b001x"}}));
+}
+
+// 19.5.4: "By default, an integral value or transition bin definition can specify 4-state values."
+// 'bins exact_value = {4'b10xz};'
+TEST_F(CovergroupDeclTest, FourStateValueBinIsNotWildcard) {
+  const hldb::CoverBin *const bin = getBin(m_design, "cg_wildcards", "cp_wild", "exact_value");
+  ASSERT_NE(bin, nullptr);
+  EXPECT_FALSE(bin->getIsWildcard());
+  EXPECT_EQ(getConstants(bin->getValue()), (Texts{"4'b10xz"}));
+}
+
+// 'bins exact_steps = (4'b00x0 => 4'b0001);'
+TEST_F(CovergroupDeclTest, FourStateTransitionBinIsNotWildcard) {
+  const hldb::CoverBin *const bin = getBin(m_design, "cg_wildcards", "cp_wild", "exact_steps");
+  ASSERT_NE(bin, nullptr);
+  EXPECT_FALSE(bin->getIsWildcard());
+  EXPECT_EQ(getSteps(bin), (std::vector<Texts>{{"4'b00x0"}, {"4'b0001"}}));
+}
+
+// 19.5.5: "A set of values or transitions associated with a coverage point can be explicitly
+// excluded from coverage by specifying them as ignore_bins."
+TEST_F(CovergroupDeclTest, IgnoreBinsExcludeValuesAndTransitions) {
+  const hldb::CoverBin *const values = getBin(m_design, "cg_excluded", "cp_excluded", "ignored_values");
+  const hldb::CoverBin *const steps = getBin(m_design, "cg_excluded", "cp_excluded", "ignored_steps");
+  ASSERT_NE(values, nullptr);
+  ASSERT_NE(steps, nullptr);
+  EXPECT_EQ(values->getBinType(), vpiBinsTypeIgnore);
+  EXPECT_EQ(getConstants(values->getValue()), (Texts{"7", "8"}));
+  EXPECT_EQ(steps->getBinType(), vpiBinsTypeIgnore);
+  EXPECT_EQ(getSteps(steps), (std::vector<Texts>{{"1"}, {"3"}, {"5"}}));
+}
+
+// 19.5.6: "A set of values or transitions associated with a coverage point can be marked as illegal
+// by specifying them as illegal_bins."
+TEST_F(CovergroupDeclTest, IllegalBinsMarkValuesAndTransitions) {
+  const hldb::CoverBin *const values = getBin(m_design, "cg_excluded", "cp_excluded", "illegal_values");
+  const hldb::CoverBin *const steps = getBin(m_design, "cg_excluded", "cp_excluded", "illegal_steps");
+  ASSERT_NE(values, nullptr);
+  ASSERT_NE(steps, nullptr);
+  EXPECT_EQ(values->getBinType(), vpiBinsTypeIllegal);
+  EXPECT_EQ(getConstants(values->getValue()), (Texts{"9", "10"}));
+  EXPECT_EQ(steps->getBinType(), vpiBinsTypeIllegal);
+  EXPECT_EQ(getSteps(steps), (std::vector<Texts>{{"4"}, {"6"}}));
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

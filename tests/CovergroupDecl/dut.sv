@@ -357,3 +357,53 @@ class constant_class;
     cg_const = new;
   endfunction
 endclass
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.5.1 to 19.5.6: bins for values and transitions.
+// -----------------------------------------------------------------
+module bins_mod(input logic clk);
+  bit [9:0] v_bins;
+  logic [3:0] v_four;
+
+  covergroup cg_values @(posedge clk);
+    cp_values : coverpoint v_bins {
+      bins upper = {[1000:$]};
+      bins lower = {[$:5]};
+      bins repeated[] = {200, 201, 201};
+    }
+    cp_own : coverpoint v_bins {
+      bins own[] = cp_own with (item > 1);
+    }
+  endgroup
+
+  covergroup cg_sets(int q_set[$], int f_set[3]) @(posedge clk);
+    cp_sets : coverpoint v_bins {
+      bins from_queue[] = q_set;
+      bins from_array = f_set;
+    }
+  endgroup
+
+  covergroup cg_transitions @(posedge clk);
+    cp_steps : coverpoint v_four {
+      bins steps = (1 => 2 => 3);
+    }
+  endgroup
+
+  covergroup cg_wildcards @(posedge clk);
+    cp_wild : coverpoint v_four {
+      wildcard bins wild_value = {4'b11??};
+      wildcard bins wild_steps = (4'b000x => 4'b001x);
+      bins exact_value = {4'b10xz};
+      bins exact_steps = (4'b00x0 => 4'b0001);
+    }
+  endgroup
+
+  covergroup cg_excluded @(posedge clk);
+    cp_excluded : coverpoint v_four {
+      ignore_bins ignored_values = {7, 8};
+      ignore_bins ignored_steps = (1 => 3 => 5);
+      illegal_bins illegal_values = {9, 10};
+      illegal_bins illegal_steps = (4 => 6);
+    }
+  endgroup
+endmodule

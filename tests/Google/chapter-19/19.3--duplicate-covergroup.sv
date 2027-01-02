@@ -24,3 +24,14 @@ module top(input logic clk, a);
     coverpoint a;
   endgroup
 endmodule
+
+// Legal construct: bins of a real coverpoint with a tolerance (IEEE 1800-2023 Sec 19.5.1).
+module tolerance(input logic clk);
+  real r;
+  covergroup cg_tolerance @(posedge clk);
+    coverpoint r {
+      bins absolute = {[8.5 +/- 0.1]};
+      bins relative = {[9.0 +%- 5.0]};
+    }
+  endgroup
+endmodule
