@@ -19,3 +19,18 @@ endclass
 
 virtual class a2 extends a;
 endclass
+
+// A pure constraint replaces the constraint that the abstract class inherits; a prototype completes it again.
+virtual class p_base;
+    rand int x;
+    constraint cx { x > 0; }
+endclass
+
+virtual class p_pure extends p_base;
+    pure constraint cx;
+endclass
+
+class p_final extends p_pure;
+    extern constraint cx;
+endclass
+constraint p_final::cx { x < 4; }

@@ -59,3 +59,23 @@ module top;
   end
   
 endmodule
+
+// A constraint or constraint prototype of the same name replaces the inherited constraint c of class a.
+class r_block extends a;
+    constraint c { b < 9; }
+    function void off(); c.constraint_mode(0); endfunction
+endclass
+
+class r_prototype extends a;
+    extern constraint c;
+    function void off(); c.constraint_mode(0); endfunction
+endclass
+constraint r_prototype::c { b > 1; }
+
+class r_grandchild extends r_block;
+    function void off(); c.constraint_mode(0); endfunction
+endclass
+
+class r_inherits extends a;
+    function void off(); c.constraint_mode(0); endfunction
+endclass

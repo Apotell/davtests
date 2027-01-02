@@ -24,6 +24,8 @@
 //       constraint c3 { unique {b1, b2}; }
 //   endclass
 //
+// and the classes unique_slice, unique_types and unique_few (see the last tests).
+//
 // IEEE 1800-2023 Sec 18.5.4 (Uniqueness constraints):
 //   - 'unique { range_list }' makes every member of the group take a
 //     different value after randomization.
@@ -61,12 +63,16 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/array_typespec.h>
 #include <hldb/class_defn.h>
 #include <hldb/constant.h>
 #include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/int_typespec.h>
 #include <hldb/operation.h>
+#include <hldb/part_select.h>
+#include <hldb/range.h>
+#include <hldb/real_typespec.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
@@ -158,6 +164,28 @@ class UniquenessConstraints0Test : public Test {
     for (const hldb::Any *const m : *uq->getValueRanges()) members.emplace_back(m);
     return members;
   }
+
+  // Members of the group of constraint 'consName' of class 'className'; empty unless the constraint is exactly one
+  // 'unique { ... }'.
+  static std::vector<const hldb::Any *> groupOf(std::string_view className, std::string_view consName) {
+    if (m_unit == nullptr) return {};
+    const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>(className, m_unit->getClassDefns());
+    if (cls == nullptr) return {};
+    const hldb::Constraint *const cons = hldb::findByName<hldb::Constraint>(consName, cls->getConstraints());
+    if (cons == nullptr || cons->getConstraintItems() == nullptr || cons->getConstraintItems()->size() != 1) return {};
+    const hldb::Uniqueness *const uq = any_cast<hldb::Uniqueness>(cons->getConstraintItems()->front());
+    return (uq == nullptr) ? std::vector<const hldb::Any *>() : uniqueMembers(uq);
+  }
+
+  // The variable 'name' of class 'className' if 'expr' is a reference to it, else nullptr.
+  static const hldb::Variable *referencedVariable(const hldb::Any *expr, std::string_view className,
+                                                  std::string_view name) {
+    const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>(className, m_unit->getClassDefns());
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    if (cls == nullptr || ref == nullptr) return nullptr;
+    const hldb::Variable *const var = hldb::findByName<hldb::Variable>(name, cls->getVariables());
+    return (ref->getActual() == var) ? var : nullptr;
+  }
 };
 
 TEST_F(UniquenessConstraints0Test, RandAppliesToBothDeclarators) {
@@ -233,6 +261,86 @@ TEST_F(UniquenessConstraints0Test, ConstraintsShouldBeEnabledByDefaultButAreNot)
           << className << "::" << cons->getName() << " should be enabled by default (Sec 18.9)";
     }
   }
+}
+
+// IEEE 1800-2023 Sec 18.5.4, the example 'unique {b, a[2:3], excluded}'. An item can be "An unpacked array variable
+// whose leaf element type is integral or real, or a slice of such an unpacked array variable".
+TEST_F(UniquenessConstraints0Test, GroupWithArraySlice) {
+  const std::vector<const hldb::Any *> members = groupOf("unique_slice", "u");
+  ASSERT_EQ(members.size(), 3u);
+  EXPECT_NE(referencedVariable(members[0], "unique_slice", "b"), nullptr);
+  EXPECT_NE(referencedVariable(members[2], "unique_slice", "excluded"), nullptr);
+
+  const hldb::PartSelect *const slice = any_cast<hldb::PartSelect>(members[1]);
+  ASSERT_NE(slice, nullptr) << "a[2:3] is a slice, not the whole array";
+  const hldb::Variable *const a = referencedVariable(slice->getPrefix(), "unique_slice", "a");
+  ASSERT_NE(a, nullptr) << "the slice is of unique_slice::a";
+  ASSERT_NE(a->getTypespec(), nullptr);
+  EXPECT_NE(a->getTypespec()->getActual<hldb::ArrayTypespec>(), nullptr);
+  ASSERT_NE(slice->getRange(), nullptr);
+  const hldb::Constant *const left = slice->getRange()->getLeftExpr<hldb::Constant>();
+  const hldb::Constant *const right = slice->getRange()->getRightExpr<hldb::Constant>();
+  ASSERT_NE(left, nullptr);
+  ASSERT_NE(right, nullptr);
+  EXPECT_EQ(left->getDecompile(), "2");
+  EXPECT_EQ(right->getDecompile(), "3");
+
+  const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>("unique_slice", m_unit->getClassDefns());
+  ASSERT_NE(cls, nullptr);
+  const hldb::Constraint *const exclusion = hldb::findByName<hldb::Constraint>("exclusion", cls->getConstraints());
+  ASSERT_NE(exclusion, nullptr);
+  ASSERT_NE(exclusion->getConstraintItems(), nullptr);
+  ASSERT_EQ(exclusion->getConstraintItems()->size(), 1u);
+  const hldb::Operation *const equal = any_cast<hldb::Operation>(exclusion->getConstraintItems()->front());
+  ASSERT_NE(equal, nullptr) << "excluded == 5";
+  EXPECT_EQ(equal->getOpType(), vpiEqOp);
+  ASSERT_NE(equal->getOperands(), nullptr);
+  ASSERT_EQ(equal->getOperands()->size(), 2u);
+  EXPECT_NE(referencedVariable(equal->getOperands()->at(0), "unique_slice", "excluded"), nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.5.4: "A singular variable of integral or real type".
+TEST_F(UniquenessConstraints0Test, GroupOfRealVariables) {
+  const std::vector<const hldb::Any *> members = groupOf("unique_types", "c_real");
+  ASSERT_EQ(members.size(), 2u);
+  const hldb::Variable *const r1 = referencedVariable(members[0], "unique_types", "r1");
+  const hldb::Variable *const r2 = referencedVariable(members[1], "unique_types", "r2");
+  ASSERT_NE(r1, nullptr);
+  ASSERT_NE(r2, nullptr);
+  for (const hldb::Variable *const r : {r1, r2}) {
+    EXPECT_EQ(r->getRandType(), vpiRand);
+    ASSERT_NE(r->getTypespec(), nullptr);
+    EXPECT_NE(r->getTypespec()->getActual<hldb::RealTypespec>(), nullptr);
+  }
+}
+
+// IEEE 1800-2023 Sec 18.5.4: "A leaf element of an unpacked array is found by descending through the array until an
+// element is reached that is not of unpacked array type." So 'rand int m[2][3]' gives a group of six int members.
+TEST_F(UniquenessConstraints0Test, GroupOfWholeMultidimensionalArray) {
+  const std::vector<const hldb::Any *> members = groupOf("unique_types", "c_array");
+  ASSERT_EQ(members.size(), 1u);
+  const hldb::Variable *const m = referencedVariable(members[0], "unique_types", "m");
+  ASSERT_NE(m, nullptr);
+  ASSERT_NE(m->getTypespec(), nullptr);
+  const hldb::ArrayTypespec *const outer = m->getTypespec()->getActual<hldb::ArrayTypespec>();
+  ASSERT_NE(outer, nullptr);
+  ASSERT_NE(outer->getElemTypespec(), nullptr);
+  const hldb::ArrayTypespec *const inner = outer->getElemTypespec()->getActual<hldb::ArrayTypespec>();
+  ASSERT_NE(inner, nullptr);
+  ASSERT_NE(inner->getElemTypespec(), nullptr);
+  EXPECT_NE(inner->getElemTypespec()->getActual<hldb::IntTypespec>(), nullptr) << "the leaf elements are int";
+}
+
+// IEEE 1800-2023 Sec 18.5.4: "If the group of variables so specified contains fewer than two members, the constraint
+// shall have no effect and shall not cause a constraint contradiction." The code is legal and the constraint stays in
+// the model; that it has no effect can only be seen at run time.
+TEST_F(UniquenessConstraints0Test, GroupWithOneMember) {
+  const std::vector<const hldb::Any *> one = groupOf("unique_few", "c_one");
+  ASSERT_EQ(one.size(), 1u);
+  EXPECT_NE(referencedVariable(one[0], "unique_few", "x"), nullptr);
+  const std::vector<const hldb::Any *> element = groupOf("unique_few", "c_one_element");
+  ASSERT_EQ(element.size(), 1u);
+  EXPECT_NE(referencedVariable(element[0], "unique_few", "one"), nullptr) << "rand int one[1]";
 }
 }  // namespace hlc
 

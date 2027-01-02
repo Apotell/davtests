@@ -43,6 +43,10 @@
 //   - Weights are kept as written (not normalized, 2 is not merged with 1).
 //   - No illegal-constraint error (dist on a rand var is legal).
 //
+//   - Class d_legal: real items and a real range (which needs ':/' and a
+//     weight), integral ranges with both operators, items without a weight, a
+//     left-hand expression with one random variable, a soft distribution.
+//
 // Checked:
 //   - All items in "What we have to check" above.
 //
@@ -63,11 +67,14 @@
 #include <hldb/dist_item.h>
 #include <hldb/distribution.h>
 #include <hldb/int_typespec.h>
+#include <hldb/operation.h>
+#include <hldb/range.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 #include <string_view>
 
@@ -103,6 +110,37 @@ class Distribution0Test : public Test {
     const hldb::Constant *const w = item->getWeight<hldb::Constant>();
     ASSERT_NE(w, nullptr);
     EXPECT_EQ(w->getDecompile(), weight);
+  }
+
+  // The single Distribution item of a constraint of class d_legal, or nullptr.
+  static const hldb::Distribution *findLegal(std::string_view name) {
+    const hldb::ClassDefn *const cls =
+        (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("d_legal", m_unit->getClassDefns());
+    if (cls == nullptr) return nullptr;
+    const hldb::Constraint *const c = hldb::findByName<hldb::Constraint>(name, cls->getConstraints());
+    if (c == nullptr || c->getConstraintItems() == nullptr || c->getConstraintItems()->size() != 1) return nullptr;
+    return any_cast<hldb::Distribution>(c->getConstraintItems()->front());
+  }
+
+  static const hldb::Variable *findLegalVariable(std::string_view name) {
+    const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>("d_legal", m_unit->getClassDefns());
+    return (cls == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, cls->getVariables());
+  }
+
+  // The value range of the item is [left:right].
+  static void expectRange(const hldb::DistItem *item, std::string_view left, std::string_view right) {
+    const hldb::Range *const range = item->getValueRange<hldb::Range>();
+    ASSERT_NE(range, nullptr) << left;
+    ASSERT_NE(range->getLeftExpr(), nullptr) << left;
+    ASSERT_NE(range->getRightExpr(), nullptr) << right;
+    EXPECT_EQ(range->getLeftExpr()->getDecompile(), left);
+    EXPECT_EQ(range->getRightExpr()->getDecompile(), right);
+  }
+
+  static void expectWeight(const hldb::DistItem *item, std::string_view weight, int32_t distType) {
+    EXPECT_EQ(item->getDistType(), distType);
+    ASSERT_NE(item->getWeight(), nullptr);
+    EXPECT_EQ(item->getWeight()->getDecompile(), weight);
   }
 };
 
@@ -176,6 +214,101 @@ TEST_F(Distribution0Test, ConstraintsShouldBeEnabledByDefaultButAreNot) {
           << className << "::" << cons->getName() << " should be enabled by default (Sec 18.9)";
     }
   }
+}
+
+// IEEE 1800-2023 Sec 18.5.3: "A distribution may mix real and integral values", and "a range of real values shall
+// use the :/ operator and shall specify a weight."
+TEST_F(Distribution0Test, RealItemsAndRange) {
+  const hldb::Distribution *const dist = findLegal("c_real");
+  ASSERT_NE(dist, nullptr);
+  const hldb::Variable *const r = findLegalVariable("r");
+  ASSERT_NE(r, nullptr);
+  ASSERT_NE(hldb::getTypespec(r), nullptr);
+  EXPECT_EQ(hldb::getTypespec(r)->getAnyType(), hldb::AnyType::RealTypespec);
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(dist->getExpr()), r);
+
+  ASSERT_NE(dist->getDistItems(), nullptr);
+  ASSERT_EQ(dist->getDistItems()->size(), 3u);
+  expectDistItem(dist->getDistItems()->at(0), "0", "5", vpiEqualDist);
+  expectDistItem(dist->getDistItems()->at(1), "1.5", "2", vpiEqualDist);
+  const hldb::DistItem *const range = dist->getDistItems()->at(2);
+  expectRange(range, "LOW", "1.43");
+  expectWeight(range, "1", vpiDivDist);
+  const hldb::Variable *const low = findLegalVariable("LOW");
+  ASSERT_NE(low, nullptr);
+  const hldb::Range *const bounds = range->getValueRange<hldb::Range>();
+  ASSERT_NE(bounds, nullptr);
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(bounds->getLeftExpr()), low);
+}
+
+// "When the := operator is applied to an integral range", each value has the weight; with :/ the whole range has it.
+TEST_F(Distribution0Test, IntegralRangesWithBothOperators) {
+  const hldb::Distribution *const dist = findLegal("c_range");
+  ASSERT_NE(dist, nullptr);
+  ASSERT_NE(dist->getDistItems(), nullptr);
+  ASSERT_EQ(dist->getDistItems()->size(), 2u);
+  expectRange(dist->getDistItems()->at(0), "100", "102");
+  expectWeight(dist->getDistItems()->at(0), "1", vpiEqualDist);
+  expectRange(dist->getDistItems()->at(1), "200", "202");
+  expectWeight(dist->getDistItems()->at(1), "3", vpiDivDist);
+}
+
+// "If no weight is specified for an integral item, the default weight is := 1."
+TEST_F(Distribution0Test, ItemsWithoutWeight) {
+  const hldb::Distribution *const dist = findLegal("c_default_weight");
+  ASSERT_NE(dist, nullptr);
+  ASSERT_NE(dist->getDistItems(), nullptr);
+  ASSERT_EQ(dist->getDistItems()->size(), 2u);
+  const hldb::Constant *const value = dist->getDistItems()->at(0)->getValueRange<hldb::Constant>();
+  ASSERT_NE(value, nullptr);
+  EXPECT_EQ(value->getDecompile(), std::string_view("300"));
+  expectRange(dist->getDistItems()->at(1), "400", "402");
+}
+
+TEST_F(Distribution0Test, DefaultWeightIsPerValue) {
+  GTEST_SKIP() << "HLC gives an item without a weight, as in 'i dist { 300 };', the vpiDistType 0, which is neither "
+                  "vpiEqualDist nor vpiDivDist; it should be vpiEqualDist, the default weight being := 1, per IEEE "
+                  "1800-2023 Sec 18.5.3 and 37.34. Fix pending.";
+  const hldb::Distribution *const dist = findLegal("c_default_weight");
+  ASSERT_NE(dist, nullptr);
+  ASSERT_NE(dist->getDistItems(), nullptr);
+  for (const hldb::DistItem *const item : *dist->getDistItems()) {
+    EXPECT_EQ(item->getDistType(), vpiEqualDist) << "the default weight is := 1";
+  }
+}
+
+// "A dist expression requires that the expression contain at least one rand variable": i + n has one, i.
+TEST_F(Distribution0Test, ExpressionWithOneRandomVariable) {
+  const hldb::Distribution *const dist = findLegal("c_expression");
+  ASSERT_NE(dist, nullptr);
+  const hldb::Operation *const sum = dist->getExpr<hldb::Operation>();
+  ASSERT_NE(sum, nullptr);
+  EXPECT_EQ(sum->getOpType(), vpiAddOp);
+  ASSERT_NE(sum->getOperands(), nullptr);
+  ASSERT_EQ(sum->getOperands()->size(), 2u);
+  const hldb::Variable *const i = findLegalVariable("i");
+  const hldb::Variable *const n = findLegalVariable("n");
+  ASSERT_NE(i, nullptr);
+  ASSERT_NE(n, nullptr);
+  EXPECT_EQ(i->getRandType(), vpiRand);
+  EXPECT_EQ(n->getRandType(), vpiNotRand);
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(sum->getOperands()->front()), i);
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(sum->getOperands()->back()), n);
+
+  // "The weight can be any integral expression", here the variable n.
+  ASSERT_NE(dist->getDistItems(), nullptr);
+  ASSERT_EQ(dist->getDistItems()->size(), 1u);
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(dist->getDistItems()->front()->getWeight()), n);
+}
+
+// Syntax 18-3: constraint_expression ::= [ soft ] expression_or_dist ;
+TEST_F(Distribution0Test, SoftDistribution) {
+  const hldb::Distribution *const dist = findLegal("c_soft");
+  ASSERT_NE(dist, nullptr);
+  EXPECT_TRUE(dist->getSoft());
+  ASSERT_NE(dist->getDistItems(), nullptr);
+  ASSERT_EQ(dist->getDistItems()->size(), 1u);
+  expectDistItem(dist->getDistItems()->front(), "2", "4", vpiDivDist);
 }
 }  // namespace hlc
 

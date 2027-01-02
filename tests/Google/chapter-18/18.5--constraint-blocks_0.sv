@@ -17,3 +17,11 @@ class a;
     rand int b;
     constraint c { b == 0; }
 endclass
+
+// The name of a constraint block is unique within its class only: c is also in class a.
+class a_names;
+    rand int b;
+    int n;
+    constraint c { b == n + 1; }
+    constraint c_range { b > 0; b < 9; }
+endclass

@@ -23,3 +23,26 @@ class a;
     constraint c2 { solve b1 before b2; }
 endclass
 
+// Parentheses in a constraint_primary (Syntax 18-2, footnote 12): legal after an array built-in method only.
+class p_size;
+    rand int arr[];
+    rand int x;
+    constraint c_size { solve arr.size() before x; }
+endclass
+class p_before;
+    rand int x, y;
+    constraint c_before { solve x() before y; }
+endclass
+class p_after;
+    rand int x, y;
+    constraint c_after { solve y before x(); }
+endclass
+class p_element;
+    rand int arr[2];
+    rand int x;
+    constraint c_element { solve arr[0]() before x; }
+endclass
+class p_disable;
+    rand int x;
+    constraint c_disable { disable soft x(); }
+endclass
