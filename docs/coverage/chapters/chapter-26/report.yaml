@@ -87,10 +87,14 @@ requirements:
 - clause: '26.2'
   requirement: '"Such declarations may be referenced within modules, interfaces, programs, checkers, and other packages
     by either import or fully resolved name": a reference from a checker and from another package'
-  asserted_by: []
-  hlc_reports: 'r24: no message for int a = p::v; in a checker and for import p::*; followed by byte_t w = byte_t''(v);
-    in package q; the binding of those two references is not checked'
-  status: Not tested
+  asserted_by:
+  - 26.3--pkg_scope_resolution
+  asserted_note: 26.3--pkg_scope_resolution (PackageExplicitImportOfParameter, PackageQualifiedTypeBindsToP, PackageQualifiedCallBindsToP,
+    CheckerWildcardImportOfType, CheckerQualifiedCallBindsToP, NoErrors)
+  hlc_reports: 'No message. Tests: Reference from package q (import p::W, p::T, p::f(W)) and from checker uck (import p::*,
+    p::f(W)) bind to p''s declarations; no errors. r24: no message for int a = p::v; in a checker and for import p::*; followed
+    by byte_t w = byte_t''(v); in package q; the binding of those two references is not checked'
+  status: Supported
 - clause: '26.2'
   requirement: '"Such declarations may be referenced within modules, interfaces, programs, checkers, and other packages
     by either import or fully resolved name", for a sequence, a property or a checker: referenced by import or by
