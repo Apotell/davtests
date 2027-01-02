@@ -26,6 +26,9 @@
 //       constraint c { aObj.v < v; }
 //   endclass
 //
+// and the classes A, B and forest for the example and the recursive cases of Sec 18.5.8 in IEEE 1800-2023 (see the
+// last tests).
+//
 // IEEE 1800-2023 Sec 18.5.9, "Global constraints":
 // "When an object member of a class is declared rand, all of its
 // constraints and random variables are randomized simultaneously along with
@@ -84,10 +87,15 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/array_typespec.h>
+#include <hldb/bit_select.h>
 #include <hldb/class_defn.h>
 #include <hldb/class_typespec.h>
+#include <hldb/constant.h>
+#include <hldb/constr_foreach.h>
 #include <hldb/constraint.h>
 #include <hldb/design.h>
+#include <hldb/extends.h>
 #include <hldb/int_typespec.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -96,6 +104,9 @@
 #include <hldb/unit.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
+
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -172,6 +183,49 @@ class GlobalConstraints0Test : public Test {
     EXPECT_EQ(ref->getName(), name);
     ASSERT_NE(var, nullptr);
     EXPECT_EQ(ref->getActual<hldb::Variable>(), var) << "'" << name << "' should bind to its Variable";
+  }
+
+  // The items of constraint 'consName' of class 'className', in source order.
+  static std::vector<const hldb::Any *> getItems(std::string_view className, std::string_view consName) {
+    const hldb::ClassDefn *const cls = getClass(className);
+    if (cls == nullptr) return {};
+    const hldb::Constraint *const cons = hldb::findByName<hldb::Constraint>(consName, cls->getConstraints());
+    if (cons == nullptr || cons->getConstraintItems() == nullptr) return {};
+    return {cons->getConstraintItems()->begin(), cons->getConstraintItems()->end()};
+  }
+
+  // Operand 'index' of 'expr' if it is a binary operation of type 'opType', else nullptr.
+  static const hldb::Any *getBinaryOperand(const hldb::Any *expr, int32_t opType, size_t index) {
+    const hldb::Operation *const op = any_cast<hldb::Operation>(expr);
+    if (op == nullptr || op->getOpType() != opType || op->getOperands() == nullptr || op->getOperands()->size() != 2)
+      return nullptr;
+    return op->getOperands()->at(index);
+  }
+
+  static bool isReference(const hldb::Any *expr, const hldb::Any *actual) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    return ref != nullptr && actual != nullptr && ref->getActual() == actual;
+  }
+
+  static bool isLiteral(const hldb::Any *expr, std::string_view literal) {
+    const hldb::Constant *const value = any_cast<hldb::Constant>(expr);
+    return value != nullptr && value->getDecompile() == literal;
+  }
+
+  // The elements of a hierarchical reference such as 'tree.left.v'.
+  static std::vector<const hldb::Any *> getPath(const hldb::Any *expr) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    if (ref == nullptr || ref->getPathElems() == nullptr) return {};
+    return {ref->getPathElems()->begin(), ref->getPathElems()->end()};
+  }
+
+  // Checks that 'expr' is the hierarchical reference whose elements refer to 'variables'.
+  static void expectPath(const hldb::Any *expr, const std::vector<const hldb::Variable *> &variables) {
+    const std::vector<const hldb::Any *> path = getPath(expr);
+    ASSERT_EQ(path.size(), variables.size());
+    for (size_t i = 0; i < path.size(); ++i) {
+      EXPECT_TRUE(isReference(path[i], variables[i])) << "element " << i;
+    }
   }
 };
 
@@ -278,6 +332,127 @@ TEST_F(GlobalConstraints0Test, CompilerReportsZeroErrors) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0);
   EXPECT_EQ(stats.m_errors, 0);
+}
+
+// IEEE 1800-2023 Sec 18.5.8, the example: "Both subtrees are declared as rand in order to randomize them at the same
+// time".
+TEST_F(GlobalConstraints0Test, HeapNodeHasTwoRandomSubtrees) {
+  const hldb::ClassDefn *const leaf = getClass("A");
+  const hldb::ClassDefn *const node = getClass("B");
+  ASSERT_NE(leaf, nullptr);
+  ASSERT_NE(node, nullptr);
+  ASSERT_NE(node->getExtends(), nullptr) << "class B extends A";
+  ASSERT_NE(node->getExtends()->getClassTypespecs(), nullptr);
+  ASSERT_EQ(node->getExtends()->getClassTypespecs()->size(), 1u);
+  const hldb::ClassTypespec *const base =
+      node->getExtends()->getClassTypespecs()->front()->getActual<hldb::ClassTypespec>();
+  ASSERT_NE(base, nullptr);
+  EXPECT_EQ(base->getClassDefn(), leaf);
+  for (const std::string_view name : {"left", "right"}) {
+    const hldb::Variable *const subtree = getVar("B", name);
+    ASSERT_NE(subtree, nullptr) << name;
+    EXPECT_EQ(subtree->getRandType(), vpiRand) << name;
+    ASSERT_NE(subtree->getTypespec(), nullptr) << name;
+    const hldb::ClassTypespec *const type = subtree->getTypespec()->getActual<hldb::ClassTypespec>();
+    ASSERT_NE(type, nullptr) << name;
+    EXPECT_EQ(type->getClassDefn(), leaf) << name;
+  }
+}
+
+// 'left.v <= v; right.v > v;': v of the subtrees and v of the node itself, all declared in class A.
+TEST_F(GlobalConstraints0Test, HeapExample) {
+  const hldb::Variable *const v = getVar("A", "v");
+  const std::vector<const hldb::Any *> items = getItems("B", "heapcond");
+  ASSERT_EQ(items.size(), 2u);
+  expectPath(getBinaryOperand(items[0], vpiLeOp, 0), {getVar("B", "left"), v});
+  const hldb::Any *const first = getBinaryOperand(items[0], vpiLeOp, 1);
+  EXPECT_TRUE(isReference(first, v));
+  EXPECT_TRUE(getPath(first).size() < 2) << "v of the node, not of a subtree";
+  expectPath(getBinaryOperand(items[1], vpiGtOp, 0), {getVar("B", "right"), v});
+  const hldb::Any *const second = getBinaryOperand(items[1], vpiGtOp, 1);
+  EXPECT_TRUE(isReference(second, v));
+  EXPECT_TRUE(getPath(second).size() < 2) << "v of the node, not of a subtree";
+}
+
+// IEEE 1800-2023 Sec 18.5.8, rule a): "The definition is recursive and includes all of the active random objects that
+// can be reached from the starting object."
+TEST_F(GlobalConstraints0Test, PathThroughSeveralObjects) {
+  const hldb::Variable *const v = getVar("A", "v");
+  const hldb::Variable *const tree = getVar("forest", "tree");
+  const std::vector<const hldb::Any *> left = getItems("forest", "c_path");
+  ASSERT_EQ(left.size(), 1u);
+  expectPath(getBinaryOperand(left[0], vpiLtOp, 0), {tree, getVar("B", "left"), v});
+  EXPECT_TRUE(isLiteral(getBinaryOperand(left[0], vpiLtOp, 1), "5"));
+  const std::vector<const hldb::Any *> next = getItems("forest", "c_next");
+  ASSERT_EQ(next.size(), 1u);
+  expectPath(getBinaryOperand(next[0], vpiNeqOp, 0), {getVar("forest", "next"), tree, getVar("B", "right"), v});
+  EXPECT_TRUE(isLiteral(getBinaryOperand(next[0], vpiNeqOp, 1), "7"));
+}
+
+TEST_F(GlobalConstraints0Test, PathFromThis) {
+  const std::vector<const hldb::Any *> items = getItems("forest", "c_this");
+  ASSERT_EQ(items.size(), 1u);
+  EXPECT_TRUE(isLiteral(getBinaryOperand(items[0], vpiEqOp, 1), "6"));
+  const std::vector<const hldb::Any *> path = getPath(getBinaryOperand(items[0], vpiEqOp, 0));
+  ASSERT_EQ(path.size(), 3u) << "this.tree.v";
+  EXPECT_EQ(path[0]->getName(), "this");
+  EXPECT_TRUE(isReference(path[1], getVar("forest", "tree")));
+  EXPECT_TRUE(isReference(path[2], getVar("A", "v")));
+}
+
+// Random objects in an array: 'leaves[1].v' and 'foreach (leaves[i]) leaves[i].v > 9'.
+TEST_F(GlobalConstraints0Test, ObjectsInArray) {
+  const hldb::Variable *const leaves = getVar("forest", "leaves");
+  const hldb::Variable *const v = getVar("A", "v");
+  ASSERT_NE(leaves, nullptr);
+  EXPECT_EQ(leaves->getRandType(), vpiRand);
+  ASSERT_NE(leaves->getTypespec(), nullptr);
+  EXPECT_NE(leaves->getTypespec()->getActual<hldb::ArrayTypespec>(), nullptr);
+
+  const std::vector<const hldb::Any *> one = getItems("forest", "c_element");
+  ASSERT_EQ(one.size(), 1u);
+  EXPECT_TRUE(isLiteral(getBinaryOperand(one[0], vpiEqOp, 1), "8"));
+  const std::vector<const hldb::Any *> path = getPath(getBinaryOperand(one[0], vpiEqOp, 0));
+  ASSERT_EQ(path.size(), 2u);
+  const hldb::BitSelect *const element = any_cast<hldb::BitSelect>(path[0]);
+  ASSERT_NE(element, nullptr);
+  EXPECT_TRUE(isReference(element->getPrefix(), leaves));
+  EXPECT_TRUE(isLiteral(element->getIndex(), "1"));
+  EXPECT_TRUE(isReference(path[1], v));
+
+  const std::vector<const hldb::Any *> each = getItems("forest", "c_each");
+  ASSERT_EQ(each.size(), 1u);
+  const hldb::ConstrForeach *const fe = any_cast<hldb::ConstrForeach>(each[0]);
+  ASSERT_NE(fe, nullptr);
+  EXPECT_TRUE(isReference(fe->getVariable(), leaves));
+  ASSERT_NE(fe->getLoopVars(), nullptr);
+  ASSERT_EQ(fe->getLoopVars()->size(), 1u);
+  ASSERT_NE(fe->getConstraintExprs(), nullptr);
+  ASSERT_EQ(fe->getConstraintExprs()->size(), 1u);
+  const hldb::Any *const greater = fe->getConstraintExprs()->front();
+  EXPECT_TRUE(isLiteral(getBinaryOperand(greater, vpiGtOp, 1), "9"));
+  const std::vector<const hldb::Any *> current = getPath(getBinaryOperand(greater, vpiGtOp, 0));
+  ASSERT_EQ(current.size(), 2u);
+  const hldb::BitSelect *const indexed = any_cast<hldb::BitSelect>(current[0]);
+  ASSERT_NE(indexed, nullptr);
+  EXPECT_TRUE(isReference(indexed->getPrefix(), leaves));
+  EXPECT_TRUE(isReference(indexed->getIndex(), fe->getLoopVars()->front()));
+  EXPECT_TRUE(isReference(current[1], v));
+}
+
+// IEEE 1800-2023 Sec 18.5.8, rule c): "All other variable references are treated as state variables". 'fixed' is a
+// handle without rand, so fixed.v is one of them although v is declared rand.
+TEST_F(GlobalConstraints0Test, VariableOfStateObject) {
+  const hldb::Variable *const fixed = getVar("forest", "fixed");
+  const hldb::Variable *const v = getVar("A", "v");
+  ASSERT_NE(fixed, nullptr);
+  EXPECT_NE(fixed->getRandType(), vpiRand);
+  EXPECT_NE(fixed->getRandType(), vpiRandC);
+  EXPECT_FALSE(fixed->getIsRandomized());
+  const std::vector<const hldb::Any *> items = getItems("forest", "c_state");
+  ASSERT_EQ(items.size(), 1u);
+  expectPath(getBinaryOperand(items[0], vpiGtOp, 0), {getVar("forest", "tree"), v});
+  expectPath(getBinaryOperand(items[0], vpiGtOp, 1), {fixed, v});
 }
 
 }  // namespace hlc
