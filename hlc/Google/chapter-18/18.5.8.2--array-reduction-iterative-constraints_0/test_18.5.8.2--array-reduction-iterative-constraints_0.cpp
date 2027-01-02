@@ -451,6 +451,43 @@ TEST_F(ArrayReductionIterativeConstraints0Test, FunctionThatModifiesConstraints)
     EXPECT_TRUE(found) << "line " << call;
   }
 }
+// IEEE 1800-2023 Sec 18.5.12: "iterative constraints (see 18.5.7) also consider loop variables and the size of the
+// array being iterated as state variables."
+TEST_F(ArrayReductionIterativeConstraints0Test, SizeAsConstraintGuard) {
+  const hldb::Variable *const a = findVariable("size_guard", "A");
+  const hldb::ConstrForeach *const loop = any_cast<hldb::ConstrForeach>(findItem("size_guard", "c_sorted"));
+  ASSERT_NE(loop, nullptr);
+  ASSERT_NE(loop->getLoopVars(), nullptr);
+  ASSERT_EQ(loop->getLoopVars()->size(), 1u);
+  const hldb::Any *const k = loop->getLoopVars()->front();
+  ASSERT_NE(loop->getConstraintExprs(), nullptr);
+  ASSERT_EQ(loop->getConstraintExprs()->size(), 1u);
+
+  // An implication constraint or the logical implication operator, as in 18.5.6--implication_0.
+  const hldb::Any *const item = loop->getConstraintExprs()->front();
+  const hldb::Any *guard = operand(item, vpiImplyOp, 0);
+  const hldb::Any *guarded = operand(item, vpiImplyOp, 1);
+  if (const hldb::Implication *const implication = any_cast<hldb::Implication>(item)) {
+    guard = implication->getCondition();
+    ASSERT_NE(implication->getConstraintExprs(), nullptr);
+    ASSERT_EQ(implication->getConstraintExprs()->size(), 1u);
+    guarded = implication->getConstraintExprs()->front();
+  }
+  EXPECT_TRUE(isReference(operand(guard, vpiLtOp, 0), k));
+  const hldb::Any *const last = operand(guard, vpiLtOp, 1);
+  EXPECT_NE(methodCall(operand(last, vpiSubOp, 0), "size", a), nullptr) << "A.size";
+  EXPECT_TRUE(isLiteral(operand(last, vpiSubOp, 1), "1"));
+
+  const hldb::BitSelect *const next = any_cast<hldb::BitSelect>(operand(guarded, vpiGtOp, 0));
+  ASSERT_NE(next, nullptr) << "A[k + 1]";
+  EXPECT_TRUE(isReference(next->getPrefix(), a));
+  EXPECT_TRUE(isReference(operand(next->getIndex(), vpiAddOp, 0), k));
+  EXPECT_TRUE(isLiteral(operand(next->getIndex(), vpiAddOp, 1), "1"));
+  const hldb::BitSelect *const element = any_cast<hldb::BitSelect>(operand(guarded, vpiGtOp, 1));
+  ASSERT_NE(element, nullptr) << "A[k]";
+  EXPECT_TRUE(isReference(element->getPrefix(), a));
+  EXPECT_TRUE(isReference(element->getIndex(), k));
+}
 }  // namespace hlc
 
 int main(int argc, char **argv) {

@@ -69,3 +69,9 @@ class fn_modes;
     constraint bad_rand { x == f_rand(y); }              // ILLEGAL
     constraint bad_constraint { x == f_constraint(y); }  // ILLEGAL
 endclass
+
+// 18.5.7.1 and 18.5.12: the size of the array as a guard against an index out of bounds (size is a built-in method)
+class size_guard;
+    rand int A[];
+    constraint c_sorted { foreach ( A[ k ] ) (k < A.size - 1) -> A[k + 1] > A[k]; }
+endclass

@@ -52,6 +52,8 @@
 //
 // CHECKED (TEST_F below):
 //   - items 1 to 5.
+//   - the classes after 'a': the examples of 18.5.12, and guards with two
+//     handles, a negation, and the loop variable of a foreach.
 //
 // NOT CHECKED (and why):
 //   - The guard's 4-state (FALSE/TRUE/ERROR/RANDOM) evaluation and
@@ -65,12 +67,16 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/bit_select.h>
 #include <hldb/class_defn.h>
 #include <hldb/class_typespec.h>
 #include <hldb/constant.h>
+#include <hldb/constr_foreach.h>
 #include <hldb/constr_if.h>
+#include <hldb/constr_if_else.h>
 #include <hldb/constraint.h>
 #include <hldb/design.h>
+#include <hldb/implication.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
@@ -81,6 +87,7 @@
 #include <hldb/vpi_user.h>
 
 #include <string_view>
+#include <vector>
 
 namespace {
 hldb::AnyType typespecKind(const hldb::Variable *var) {
@@ -115,6 +122,97 @@ class ConstraintGuards0Test : public Test {
  protected:
   const hldb::ClassDefn *getClass(std::string_view name) const {
     return (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>(name, m_unit->getClassDefns());
+  }
+
+  const hldb::Variable *findVariable(std::string_view className, std::string_view name) const {
+    const hldb::ClassDefn *const cls = getClass(className);
+    return (cls == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, cls->getVariables());
+  }
+
+  // The only item of constraint 'consName' of class 'className'.
+  const hldb::Any *findItem(std::string_view className, std::string_view consName) const {
+    const hldb::ClassDefn *const cls = getClass(className);
+    if (cls == nullptr) return nullptr;
+    const hldb::Constraint *const cons = hldb::findByName<hldb::Constraint>(consName, cls->getConstraints());
+    if (cons == nullptr || cons->getConstraintItems() == nullptr) return nullptr;
+    return (cons->getConstraintItems()->size() == 1) ? cons->getConstraintItems()->front() : nullptr;
+  }
+
+  // The guard and the only guarded constraint of 'item'. An implication may also be stored as the operator '->'.
+  struct Guard {
+    const hldb::Any *m_predicate = nullptr;
+    const hldb::Any *m_guarded = nullptr;
+  };
+  template <typename T>
+  static Guard guardOf(const T *constraint) {
+    Guard guard;
+    guard.m_predicate = constraint->getCondition();
+    if (constraint->getConstraintExprs() != nullptr && constraint->getConstraintExprs()->size() == 1) {
+      guard.m_guarded = constraint->getConstraintExprs()->front();
+    }
+    return guard;
+  }
+  static Guard split(const hldb::Any *item) {
+    if (const hldb::ConstrIf *const constrIf = any_cast<hldb::ConstrIf>(item)) return guardOf(constrIf);
+    if (const hldb::Implication *const implication = any_cast<hldb::Implication>(item)) return guardOf(implication);
+    return {operand(item, vpiImplyOp, 0), operand(item, vpiImplyOp, 1)};
+  }
+
+  // Operand 'index' of 'expr' if it is a binary operation of type 'opType'.
+  static const hldb::Any *operand(const hldb::Any *expr, int32_t opType, size_t index) {
+    const hldb::Operation *const op = any_cast<hldb::Operation>(expr);
+    if (op == nullptr || op->getOpType() != opType || op->getOperands() == nullptr) return nullptr;
+    return (op->getOperands()->size() == 2) ? op->getOperands()->at(index) : nullptr;
+  }
+
+  static bool isReference(const hldb::Any *expr, const hldb::Any *actual) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    return ref != nullptr && actual != nullptr && ref->getActual() == actual;
+  }
+
+  // 'object.member'
+  static bool isMember(const hldb::Any *expr, const hldb::Variable *object, const hldb::Variable *member) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    return ref != nullptr && ref->getPathElems() != nullptr && ref->getPathElems()->size() == 2 &&
+           isReference(ref->getPathElems()->at(0), object) && isReference(ref->getPathElems()->at(1), member);
+  }
+
+  static bool isLiteral(const hldb::Any *expr, std::string_view text) {
+    const hldb::Constant *const constant = any_cast<hldb::Constant>(expr);
+    return constant != nullptr && constant->getDecompile() == text;
+  }
+
+  static bool isNull(const hldb::Any *expr) {
+    const hldb::Constant *const constant = any_cast<hldb::Constant>(expr);
+    return constant != nullptr && constant->getConstType() == vpiNullConst;
+  }
+
+  // 'n < next.n' of class SList
+  void expectSorted(const hldb::Any *expr) const {
+    const hldb::Variable *const n = findVariable("SList", "n");
+    EXPECT_TRUE(isReference(operand(expr, vpiLtOp, 0), n));
+    EXPECT_TRUE(isMember(operand(expr, vpiLtOp, 1), findVariable("SList", "next"), n));
+  }
+
+  // The predicate subexpressions of examples 1 to 3, and their guarded constraint 'x+y == 10'.
+  void expectRandomPredicate(const hldb::Any *expr) const {
+    EXPECT_TRUE(isReference(operand(expr, vpiLtOp, 0), findVariable("C", "x")));
+    EXPECT_TRUE(isReference(operand(expr, vpiLtOp, 1), findVariable("C", "y")));
+  }
+  void expectComparedMembers(const hldb::Any *expr) const {
+    const hldb::Variable *const x = findVariable("D", "x");
+    EXPECT_TRUE(isMember(operand(expr, vpiGtOp, 0), findVariable("C", "a"), x));
+    EXPECT_TRUE(isMember(operand(expr, vpiGtOp, 1), findVariable("C", "b"), x));
+  }
+  void expectMemberIsFive(const hldb::Any *expr) const {
+    EXPECT_TRUE(isMember(operand(expr, vpiEqOp, 0), findVariable("C", "a"), findVariable("D", "x")));
+    EXPECT_TRUE(isLiteral(operand(expr, vpiEqOp, 1), "5"));
+  }
+  void expectSumIsTen(const hldb::Any *expr) const {
+    const hldb::Any *const sum = operand(expr, vpiEqOp, 0);
+    EXPECT_TRUE(isReference(operand(sum, vpiAddOp, 0), findVariable("C", "x")));
+    EXPECT_TRUE(isReference(operand(sum, vpiAddOp, 1), findVariable("C", "y")));
+    EXPECT_TRUE(isLiteral(operand(expr, vpiEqOp, 1), "10"));
   }
 };
 
@@ -214,6 +312,106 @@ TEST_F(ConstraintGuards0Test, C1IsIfNextIsNullThenB1EqualsFive) {
   const hldb::Constant *const five = any_cast<hldb::Constant>(eq->getOperands()->at(1));
   ASSERT_NE(five, nullptr);
   EXPECT_EQ(five->getDecompile(), "5");
+}
+// The sorted list of IEEE 1800-2023 Sec 18.5.12: 'n < next.n' without a guard, which fails only at run time.
+TEST_F(ConstraintGuards0Test, SortedListWithoutGuard) { expectSorted(findItem("SList", "sort")); }
+
+// "This error condition can be avoided by writing a predicate expression to guard against that condition", and "Both
+// implication ( ->) and if...else can be used as guards."
+TEST_F(ConstraintGuards0Test, SortedListWithGuard) {
+  const hldb::Variable *const next = findVariable("SList", "next");
+  for (std::string_view name : {"sort_if", "sort_implied"}) {
+    SCOPED_TRACE(name);
+    const Guard guard = split(findItem("SList", name));
+    EXPECT_TRUE(isReference(operand(guard.m_predicate, vpiNeqOp, 0), next));
+    EXPECT_TRUE(isNull(operand(guard.m_predicate, vpiNeqOp, 1)));
+    expectSorted(guard.m_guarded);
+  }
+
+  const hldb::ConstrIfElse *const ifElse = any_cast<hldb::ConstrIfElse>(findItem("SList", "sort_else"));
+  ASSERT_NE(ifElse, nullptr);
+  EXPECT_TRUE(isReference(operand(ifElse->getCondition(), vpiEqOp, 0), next));
+  EXPECT_TRUE(isNull(operand(ifElse->getCondition(), vpiEqOp, 1)));
+  ASSERT_NE(ifElse->getIfConstraintExprs(), nullptr);
+  ASSERT_EQ(ifElse->getIfConstraintExprs()->size(), 1u);
+  const hldb::Any *const last = ifElse->getIfConstraintExprs()->front();
+  EXPECT_TRUE(isReference(operand(last, vpiLtOp, 0), findVariable("SList", "n")));
+  EXPECT_TRUE(isLiteral(operand(last, vpiLtOp, 1), "100"));
+  ASSERT_NE(ifElse->getElseConstraintExprs(), nullptr);
+  ASSERT_EQ(ifElse->getElseConstraintExprs()->size(), 1u);
+  expectSorted(ifElse->getElseConstraintExprs()->front());
+}
+
+// Example 1: "connected by disjunction"; '||' is left associative.
+TEST_F(ConstraintGuards0Test, DisjunctionExample) {
+  const Guard guard = split(findItem("C", "c1"));
+  const hldb::Any *const first = operand(guard.m_predicate, vpiLogOrOp, 0);
+  expectRandomPredicate(operand(first, vpiLogOrOp, 0));
+  expectComparedMembers(operand(first, vpiLogOrOp, 1));
+  expectMemberIsFive(operand(guard.m_predicate, vpiLogOrOp, 1));
+  expectSumIsTen(guard.m_guarded);
+}
+
+// Example 2: "connected by conjunction".
+TEST_F(ConstraintGuards0Test, ConjunctionExample) {
+  const Guard guard = split(findItem("C", "c2"));
+  const hldb::Any *const first = operand(guard.m_predicate, vpiLogAndOp, 0);
+  expectRandomPredicate(operand(first, vpiLogAndOp, 0));
+  expectComparedMembers(operand(first, vpiLogAndOp, 1));
+  expectMemberIsFive(operand(guard.m_predicate, vpiLogAndOp, 1));
+  expectSumIsTen(guard.m_guarded);
+}
+
+// Example 3: a disjunction in parentheses in a conjunction.
+TEST_F(ConstraintGuards0Test, MixedExample) {
+  const Guard guard = split(findItem("C", "c3"));
+  expectRandomPredicate(operand(guard.m_predicate, vpiLogAndOp, 0));
+  const hldb::Any *const second = operand(guard.m_predicate, vpiLogAndOp, 1);
+  expectComparedMembers(operand(second, vpiLogOrOp, 0));
+  expectMemberIsFive(operand(second, vpiLogOrOp, 1));
+  expectSumIsTen(guard.m_guarded);
+}
+
+// "comparisons between two handles or a handle and the constant null", and the negation of a predicate.
+TEST_F(ConstraintGuards0Test, HandleComparisonAndNegation) {
+  const hldb::Variable *const v = findVariable("guard_forms", "v");
+  const hldb::Variable *const d1 = findVariable("guard_forms", "d1");
+  const Guard handles = split(findItem("guard_forms", "c_handles"));
+  EXPECT_TRUE(isReference(operand(handles.m_predicate, vpiEqOp, 0), d1));
+  EXPECT_TRUE(isReference(operand(handles.m_predicate, vpiEqOp, 1), findVariable("guard_forms", "d2")));
+  EXPECT_TRUE(isReference(operand(handles.m_guarded, vpiEqOp, 0), v));
+  EXPECT_TRUE(isLiteral(operand(handles.m_guarded, vpiEqOp, 1), "1"));
+
+  const Guard negated = split(findItem("guard_forms", "c_not"));
+  const hldb::Operation *const negation = any_cast<hldb::Operation>(negated.m_predicate);
+  ASSERT_NE(negation, nullptr);
+  EXPECT_EQ(negation->getOpType(), vpiNotOp);
+  ASSERT_NE(negation->getOperands(), nullptr);
+  ASSERT_EQ(negation->getOperands()->size(), 1u);
+  EXPECT_TRUE(isReference(operand(negation->getOperands()->at(0), vpiEqOp, 0), d1));
+  EXPECT_TRUE(isNull(operand(negation->getOperands()->at(0), vpiEqOp, 1)));
+  EXPECT_TRUE(isReference(operand(negated.m_guarded, vpiGtOp, 0), v));
+  EXPECT_TRUE(isMember(operand(negated.m_guarded, vpiGtOp, 1), d1, findVariable("D", "x")));
+}
+
+// "iterative constraints (see 18.5.7) also consider loop variables and the size of the array being iterated as state
+// variables". The size needs the built-in methods, see 18.5.8.2--array-reduction-iterative-constraints_0.
+TEST_F(ConstraintGuards0Test, GuardInForeach) {
+  const hldb::ConstrForeach *const loop = any_cast<hldb::ConstrForeach>(findItem("guard_forms", "c_loop"));
+  ASSERT_NE(loop, nullptr);
+  ASSERT_NE(loop->getLoopVars(), nullptr);
+  ASSERT_EQ(loop->getLoopVars()->size(), 1u);
+  const hldb::Any *const k = loop->getLoopVars()->front();
+  ASSERT_NE(loop->getConstraintExprs(), nullptr);
+  ASSERT_EQ(loop->getConstraintExprs()->size(), 1u);
+  const Guard guard = split(loop->getConstraintExprs()->front());
+  EXPECT_TRUE(isReference(operand(guard.m_predicate, vpiLtOp, 0), k));
+  EXPECT_TRUE(isReference(operand(guard.m_predicate, vpiLtOp, 1), findVariable("guard_forms", "count")));
+  const hldb::BitSelect *const element = any_cast<hldb::BitSelect>(operand(guard.m_guarded, vpiGtOp, 0));
+  ASSERT_NE(element, nullptr) << "list[k]";
+  EXPECT_TRUE(isReference(element->getPrefix(), findVariable("guard_forms", "list")));
+  EXPECT_TRUE(isReference(element->getIndex(), k));
+  EXPECT_TRUE(isLiteral(operand(guard.m_guarded, vpiGtOp, 1), "7"));
 }
 }  // namespace hlc
 
