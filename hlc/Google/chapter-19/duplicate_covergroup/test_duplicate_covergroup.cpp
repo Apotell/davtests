@@ -17,7 +17,7 @@
 // IEEE 1800-2023 Sec 3.13: a name may be declared only once in the name space of a scope.
 // Two covergroups named cg in one module (IEEE 1800-2023 Sec 3.13). Reported at the second
 // declaration (line 23), with the first as the previous definition.
-// The file also has covergroup constructs of 19.5.1 and 19.6, each in its own module.
+// The file also has covergroup constructs of 19.5.1, 19.6 and 19.10, each in its own module.
 // Arguments: duplicate_covergroup.hlc
 
 #include <hlc/Events/EventType.h>
@@ -139,6 +139,48 @@ TEST_F(DuplicateCovergroupTest, CrossIsNamedThroughCovergroupScope) {
 TEST_F(DuplicateCovergroupTest, ExpressionInCrossIsASyntaxError) {
   EXPECT_NE(findEvent(EventType::ParseError, 58, 27), nullptr)
       << "a cross cannot directly include an expression (IEEE 1800-2023 19.6)";
+}
+
+// "The option and type_option members of a covergroup, coverpoint, and cross are implicitly declared
+// structures with the following composition". The initial procedure at the index reads the member.
+static void expectMemberRead(const hldb::Design *design, size_t index, std::string_view member) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("option_members", design->getAllModules());
+  ASSERT_NE(mod, nullptr);
+  ASSERT_NE(mod->getProcesses(), nullptr);
+  ASSERT_GT(mod->getProcesses()->size(), index);
+  const hldb::Initial *const initial = any_cast<hldb::Initial>(mod->getProcesses()->at(index));
+  ASSERT_NE(initial, nullptr);
+  const hldb::Assignment *const assignment = initial->getStmt<hldb::Assignment>();
+  ASSERT_NE(assignment, nullptr);
+  const hldb::RefObj *const read = assignment->getRhs<hldb::RefObj>();
+  ASSERT_NE(read, nullptr);
+  EXPECT_EQ(read->getName(), member);
+  ASSERT_NE(read->getActual(), nullptr);
+  EXPECT_EQ(read->getActual()->getName(), member);
+}
+
+TEST_F(DuplicateCovergroupTest, CovergroupOptionMemberIsRead) {
+  GTEST_SKIP() << "known gap: the legal statement 'text = inst.option.name;' is rejected with a syntax error (IEEE "
+                  "1800-2023 19.10)";
+  expectMemberRead(m_design, 0, "name");
+}
+
+TEST_F(DuplicateCovergroupTest, CoverpointOptionMemberIsRead) {
+  GTEST_SKIP() << "known gap: the legal statement 'number = inst.cp_v.option.auto_bin_max;' is rejected with a syntax "
+                  "error (IEEE 1800-2023 19.10)";
+  expectMemberRead(m_design, 1, "auto_bin_max");
+}
+
+TEST_F(DuplicateCovergroupTest, CrossOptionMemberIsRead) {
+  GTEST_SKIP() << "known gap: the legal statement 'number = inst.cx_vw.option.cross_num_print_missing;' is rejected "
+                  "with a syntax error (IEEE 1800-2023 19.10)";
+  expectMemberRead(m_design, 2, "cross_num_print_missing");
+}
+
+TEST_F(DuplicateCovergroupTest, CovergroupTypeOptionMemberIsRead) {
+  GTEST_SKIP() << "known gap: the legal statement 'number = cg_members::type_option.weight;' is rejected with a syntax "
+                  "error (IEEE 1800-2023 19.10)";
+  expectMemberRead(m_design, 3, "weight");
 }
 
 }  // namespace hlc

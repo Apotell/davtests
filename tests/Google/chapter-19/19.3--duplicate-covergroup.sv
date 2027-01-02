@@ -58,3 +58,19 @@ module cross_expression_m;
     cx_sum : cross cp_v, v + w;
   endgroup
 endmodule
+
+// Legal construct: the members of the structures option and type_option are read (IEEE 1800-2023 Sec 19.10).
+module option_members(input logic clk);
+  bit [3:0] v, w;
+  string text;
+  int number;
+  covergroup cg_members @(posedge clk);
+    cp_v : coverpoint v;
+    cx_vw : cross cp_v, w;
+  endgroup
+  cg_members inst = new;
+  initial text = inst.option.name;
+  initial number = inst.cp_v.option.auto_bin_max;
+  initial number = inst.cx_vw.option.cross_num_print_missing;
+  initial number = cg_members::type_option.weight;
+endmodule
