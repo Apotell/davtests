@@ -175,14 +175,19 @@ requirements:
   requirement: '"The leading backslash ( \ ) character and the trailing white space shall be stripped off by the
     SystemVerilog tool to create the linkage identifier."'
   asserted_by: []
-  hlc_reports: 'r04: \begin (line 2) has vpiDPICIdentifier: begin'
-  status: Not tested
+  asserted_note: 'hlc/DpiFunc/DpiFunc, suite DpiDeclarationsLegalTest: LinkageNameDefaultsToTheSubroutineName'
+  hlc_reports: 'No message. Tests: Backslash stripped from an escaped subroutine name (\begin -> begin, passes); escaped
+    c_identifier gives a syntax error (EscapedKeywordAsCIdentifier skipped). Skipped case EscapedKeywordAsCIdentifier: HLC
+    reports a syntax error for an escaped identifier written as the c_identifier of a DPI import (IEEE 1800-2023 35.4).
+    r04: \begin (line 2) has vpiDPICIdentifier: begin'
+  status: Partially supported
 - clause: '35.4'
   requirement: '"If a global name is not explicitly given, it shall be the same as the SystemVerilog subroutine
     name."'
   asserted_by: []
-  hlc_reports: 'r14: sin (line 2) has vpiDPICIdentifier: sin'
-  status: Not tested
+  asserted_note: 'hlc/DpiFunc/DpiFunc, suite DpiDeclarationsLegalTest: LinkageNameDefaultsToTheSubroutineName'
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r14: sin (line 2) has vpiDPICIdentifier: sin'
+  status: Supported
 - clause: '35.4'
   requirement: '"Multiple export declarations with the same c_identifier in the same scope are forbidden."'
   asserted_by: []
@@ -300,17 +305,25 @@ requirements:
   requirement: '"Function result types are restricted to small values." Allowed: "void, byte, shortint, int, longint,
     real, shortreal, chandle, and string" and "Scalar values of type bit and logic"'
   asserted_by: []
-  hlc_reports: 'r03: function logic [7:0] h() (line 3) gets no message; control: function logic h_ok() (line 2)
-    (BUG-8)'
-  status: Not supported
+  asserted_note: 'hlc/DpiFunc/DpiFunc, suite DpiDeclarationsLegalTest: AllowedResultTypes'
+  hlc_reports: 'No message. Tests: Every allowed result type accepted and modeled (passes); integer import result and logic
+    [7:0] export result not reported (skipped). Skipped case IntegerResultOfImport: HLC accepts an import whose result type
+    is integer (IEEE 1800-2023 35.5.5). Skipped case ExportOfFunctionWithForbiddenTypes: HLC accepts the export of a function
+    with an open-array argument, a packed-vector result or a class-type argument (IEEE 1800-2023 35.5.5, 35.5.6.1, 35.7).
+    r03: function logic [7:0] h() (line 3) gets no message; control: function logic h_ok() (line 2) (BUG-8)'
+  status: Partially supported
   findings:
   - BUG-8
 - clause: 35.5.6
   requirement: "\"The following SystemVerilog types are the only permitted types for formal arguments of import\
     \ and export subroutines\" \u2022 Syntax 35-1 footnote: \"class types cannot be passed at all\""
   asserted_by: []
-  hlc_reports: 'r13: function void c(input C obj) with class C (line 4) gets no message (BUG-9)'
-  status: Not supported
+  asserted_note: 'hlc/DpiFunc/DpiFunc, suite DpiDeclarationsLegalTest: AllowedFormalArgumentTypes, OpenArrayFormals'
+  hlc_reports: 'No message. Tests: Allowed formal types accepted (passes); ref, class, event formals not reported (skipped).
+    Skipped case ForbiddenFormalArguments: HLC accepts a ref, a class-type and an event formal argument and an unsized packed
+    dimension next to a sized one in an import (IEEE 1800-2023 35.5.4, 35.5.6, 35.5.6.1). r13: function void c(input C obj)
+    with class C (line 4) gets no message (BUG-9)'
+  status: Partially supported
   findings:
   - BUG-9
 - clause: 35.5.6.1
@@ -373,14 +386,17 @@ requirements:
 - clause: '35.7'
   requirement: '"Only one export declaration per function is allowed in a given scope."'
   asserted_by: []
-  hlc_reports: 'r11: [ERR:CP3090] 6:3: Task or function "f" is defined more than once,'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-35/35--error_rules, suite DpiDeclarationsIllegalTest: FunctionExportedTwiceInOneScope'
+  hlc_reports: 'Tests expect: [ERR:CP3090] 75: Task or function "et2" is defined more than once. r11: [ERR:CP3090] 6:3:
+    Task or function "f" is defined more than once,'
+  status: Supported
 - clause: '35.7'
   requirement: '"Class member functions cannot be exported, but all other SystemVerilog functions can be exported."'
   asserted_by: []
-  hlc_reports: 'r09: an export inside a class (line 5) gets a [SNT:PA1510] 5:2: Syntax error: extraneous input ''export''
-    message (expected-token list cut here) (OBS-2)'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-35/35--error_rules, suite DpiSyntaxTest: ExportInsideClass'
+  hlc_reports: 'Tests expect: a syntax error at line 25. r09: an export inside a class (line 5) gets a [SNT:PA1510] 5:2:
+    Syntax error: extraneous input ''export'' message (expected-token list cut here) (OBS-2)'
+  status: Supported
   findings:
   - OBS-2
 - clause: '35.8'
