@@ -53,6 +53,11 @@
 //     detail, not something the LRM defines.
 //   - vpiIsProperty on the parenthesis-less "$printtimescale" -- that is an
 //     HLDB encoding, not something Sec 20.4 dictates.
+//
+// Second suite, TimeScaleQueriesTest (fixture 20--time-scale-queries.hlc, source
+// 20--time-scale-queries.sv): the $timeunit/$timeprecision forms of Syntax 20-3 (20.4.1) and
+// $printtimescale($root) (20.4.2). It has its own compile because HLC rejects those forms with a
+// syntax error today, which must not reach the checks above.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -63,8 +68,12 @@
 #include <hldb/initial.h>
 #include <hldb/module.h>
 #include <hldb/sv_vpi_user.h>
+#include <hldb/sys_func_call.h>
 #include <hldb/sys_task_call.h>
 #include <hldb/vpi_user.h>
+
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -141,6 +150,79 @@ TEST_F(PrintTimescaleTaskTest, CompilesWithNoErrors) {
   EXPECT_EQ(stats.m_fatals, 0);
   EXPECT_EQ(stats.m_syntaxes, 0) << "'module top(); ... endmodule' should parse as one complete module";
   EXPECT_EQ(stats.m_errors, 0) << "the source is legal SystemVerilog and should compile without errors";
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 20--time-scale-queries.sv: the forms of $timeunit and $timeprecision of Syntax 20-3
+// and $printtimescale with $root.
+//
+// IEEE 1800-2023 20.4.1: "These system functions can be specified with or without an argument."
+// -- with no argument (the current scope), with a design element, with $unit (the compilation
+// unit) and with $root (the simulation time unit). 20.4.2: "When the argument specified is $root,
+// $printtimescale displays the simulation time unit".
+//
+// Checked: the module compiles without syntax errors, the four calls are system function calls
+// with zero or one argument, and $printtimescale($root) is a system task call with one argument.
+//
+// NOT CHECKED: the values returned and the text printed (simulation).
+//
+// HLC rejects $timeunit/$timeprecision and $printtimescale($root) with a syntax error today; the
+// tests are skipped with that reason.
+
+class TimeScaleQueriesTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "20--time-scale-queries.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  // Every system task and function call of module top named 'name', in source order.
+  static std::vector<const hldb::TFCall *> getCalls(std::string_view name) {
+    std::vector<const hldb::TFCall *> calls;
+    const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+    if ((top == nullptr) || (top->getSysTaskCalls() == nullptr)) return calls;
+    for (const hldb::TFCall *call : *top->getSysTaskCalls()) {
+      if (call->getName() == name) calls.emplace_back(call);
+    }
+    return calls;
+  }
+
+  static size_t getArgumentCount(const hldb::TFCall *call) {
+    return (call->getArguments() == nullptr) ? 0u : call->getArguments()->size();
+  }
+};
+
+TEST_F(TimeScaleQueriesTest, CompilesWithoutSyntaxErrors) {
+  GTEST_SKIP() << "HLC reports a syntax error for $timeunit, $timeprecision and $printtimescale($root) "
+                  "(IEEE 1800-2023 20.4.1, 20.4.2)";
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_syntaxes, 0);
+  EXPECT_EQ(stats.m_errors, 0);
+}
+
+TEST_F(TimeScaleQueriesTest, TimeunitAndTimeprecisionForms) {
+  GTEST_SKIP() << "HLC reports a syntax error for $timeunit and $timeprecision (IEEE 1800-2023 20.4.1)";
+  // r = $timeunit; r = $timeunit(other);
+  const std::vector<const hldb::TFCall *> units = getCalls("$timeunit");
+  ASSERT_EQ(units.size(), 2u);
+  EXPECT_EQ(units[0]->getAnyType(), hldb::AnyType::SysFuncCall);
+  EXPECT_EQ(getArgumentCount(units[0]), 0u) << "no argument: the current scope";
+  EXPECT_EQ(units[1]->getAnyType(), hldb::AnyType::SysFuncCall);
+  EXPECT_EQ(getArgumentCount(units[1]), 1u) << "a design element";
+  // r = $timeprecision($unit); r = $timeprecision($root);
+  const std::vector<const hldb::TFCall *> precisions = getCalls("$timeprecision");
+  ASSERT_EQ(precisions.size(), 2u);
+  for (const hldb::TFCall *call : precisions) {
+    EXPECT_EQ(call->getAnyType(), hldb::AnyType::SysFuncCall);
+    EXPECT_EQ(getArgumentCount(call), 1u);
+  }
+}
+
+TEST_F(TimeScaleQueriesTest, PrinttimescaleOfRoot) {
+  GTEST_SKIP() << "HLC reports a syntax error for $printtimescale($root) (IEEE 1800-2023 20.4.2)";
+  const std::vector<const hldb::TFCall *> calls = getCalls("$printtimescale");
+  ASSERT_EQ(calls.size(), 1u);
+  EXPECT_EQ(calls[0]->getAnyType(), hldb::AnyType::SysTaskCall);
+  EXPECT_EQ(getArgumentCount(calls[0]), 1u);
 }
 
 }  // namespace hlc
