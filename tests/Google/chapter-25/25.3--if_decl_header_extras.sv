@@ -70,3 +70,25 @@ module top;
   c4_if u4();
   c5_if u5(.clk(clk), .q(q));
 endmodule
+
+// CHK6: package import in the header followed by a parameter port list only
+package p;
+  typedef logic [3:0] nib_t;
+endpackage
+
+interface i_par import p::*; #(parameter int W = 4);
+  nib_t n;
+  logic [W-1:0] d;
+endinterface
+
+// CHK7: a timeunits_declaration after an item repeats and matches the first
+interface i_tu;
+  timeunit 1ns;
+  logic a;
+  timeunit 1ns;
+endinterface
+
+module top_forms;
+  i_par u1();
+  i_tu u2();
+endmodule

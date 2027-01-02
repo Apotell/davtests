@@ -28,6 +28,10 @@
 //   - CHK4: c4_if carries the attribute keep = 1
 //   - CHK5: c5_if(.*) takes its ports from the extern header: clk input, q output, in that order
 //   - top instantiates u1..u5 and connects u1(clk), u5(.clk(clk), .q(q))
+//   - CHK6: i_par imports p in its header followed by a parameter port list only (Syntax 25-1
+//     footnote 1): it has the parameter W and its variable n has the imported type nib_t
+//   - CHK7: i_tu repeats 'timeunit 1ns;' after an item with the same value (Syntax 25-1 footnote 3);
+//     its time unit is 1ns
 //   - No errors: the whole file is legal
 // Skipped (GTEST_SKIP; the real assertions stay below the skip):
 //   - ExternHeaderPorts: 'interface c5_if(.*)' has the ports clk, q of its extern declaration (23.5); HLC
@@ -92,6 +96,28 @@
 //  70    c4_if u4();
 //  71    c5_if u5(.clk(clk), .q(q));
 //  72  endmodule
+//  73
+//  74  // CHK6: package import in the header followed by a parameter port list only
+//  75  package p;
+//  76    typedef logic [3:0] nib_t;
+//  77  endpackage
+//  78
+//  79  interface i_par import p::*; #(parameter int W = 4);
+//  80    nib_t n;
+//  81    logic [W-1:0] d;
+//  82  endinterface
+//  83
+//  84  // CHK7: a timeunits_declaration after an item repeats and matches the first
+//  85  interface i_tu;
+//  86    timeunit 1ns;
+//  87    logic a;
+//  88    timeunit 1ns;
+//  89  endinterface
+//  90
+//  91  module top_forms;
+//  92    i_par u1();
+//  93    i_tu u2();
+//  94  endmodule
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -117,6 +143,7 @@
 #include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
+#include <hldb/parameter.h>
 #include <hldb/port.h>
 #include <hldb/range.h>
 #include <hldb/ref_instance.h>
@@ -325,6 +352,27 @@ TEST_F(IfDeclHeaderExtrasTest, Instances) {
   EXPECT_EQ(getRootActual(getHighConn(getInst(top, "u1"), "clk")), getVar(top, "clk"));
   EXPECT_EQ(getRootActual(getHighConn(getInst(top, "u5"), "clk")), getVar(top, "clk"));
   EXPECT_EQ(getRootActual(getHighConn(getInst(top, "u5"), "q")), getVar(top, "q"));
+}
+
+// CHK6, line 79: 'interface i_par import p::*; #(parameter int W = 4);' -- the import is followed by
+// a parameter port list, so the header is legal and nib_t is the imported type.
+TEST_F(IfDeclHeaderExtrasTest, ImportFollowedByParameterPortListOnly) {
+  const hldb::Interface *const ipar = getInterface("i_par");
+  ASSERT_NE(ipar, nullptr);
+  EXPECT_NE(hldb::findByName<hldb::Parameter>("W", ipar->getParameters()), nullptr) << "parameter W";
+  const hldb::Variable *const n = hldb::findByName<hldb::Variable>("n", ipar->getVariables());
+  ASSERT_NE(n, nullptr) << "variable n";
+  ASSERT_NE(n->getTypespec(), nullptr);
+  const hldb::TypedefTypespec *const ts = n->getTypespec()->getActual<hldb::TypedefTypespec>();
+  ASSERT_NE(ts, nullptr) << "n is of the imported typedef";
+  EXPECT_EQ(ts->getName(), std::string_view("nib_t"));
+}
+
+// CHK7, lines 86 and 88: 'timeunit 1ns;' repeated after an item with the same value.
+TEST_F(IfDeclHeaderExtrasTest, RepeatedMatchingTimeunit) {
+  const hldb::Interface *const itu = getInterface("i_tu");
+  ASSERT_NE(itu, nullptr);
+  EXPECT_EQ(itu->getTimeUnit(), -9) << "1ns";
 }
 
 // The file is legal SystemVerilog, so compilation must not report any error.

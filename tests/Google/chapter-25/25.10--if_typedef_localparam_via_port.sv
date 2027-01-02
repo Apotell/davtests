@@ -39,3 +39,24 @@ module Top;
   ebus_i ebus();
   sub s1(ebus.mp);
 endmodule
+
+// The same typedef and localparam reached through a port of a named interface with a modport
+interface ebus_named_i;
+  typedef enum {Y, N} choice;
+  choice Q;
+  localparam True = 1;
+  modport mp(input Q);
+endinterface
+
+module sub_named(ebus_named_i.mp i);
+  typedef i.choice yes_no;
+  yes_no P;
+  int t;
+  assign P = i.Q;
+  initial t = i.True;
+endmodule
+
+module TopNamed;
+  ebus_named_i eb();
+  sub_named s1(eb.mp);
+endmodule
