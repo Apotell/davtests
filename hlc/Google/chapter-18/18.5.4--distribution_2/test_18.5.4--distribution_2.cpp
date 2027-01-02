@@ -37,13 +37,20 @@
 //   - The compiler reports an illegal-constraint error tied to 'b' (the
 //     randc variable under dist) or to 'c' (the offending constraint).
 //
+//   - d_limits: a real range without ':/' or without a weight, and a dist
+//     expression without a random variable, are errors.
+//   - d_default, d_tolerance: the default specification and the tolerance
+//     ranges; the legal forms are here as well because HLC reports syntax
+//     errors for them.
+//
 // Checked:
 //   - All items in "What we have to check" above.
 //
 // Not checked:
 //   - The exact error code. HLC has no error dedicated to "dist on randc";
 //     IllegalConstraint is the closest existing code and is ASSUMED
-//     here. If HLC adds a dedicated code, update the last test.
+//     here. If HLC adds a dedicated code, update
+//     DistOnRandcVariableIsError.
 //   - The exact line/column of the diagnostic (not mandated by IEEE).
 
 #include <hlc/Common/ISession.h>
@@ -59,11 +66,15 @@
 #include <hldb/dist_item.h>
 #include <hldb/distribution.h>
 #include <hldb/int_typespec.h>
+#include <hldb/operation.h>
+#include <hldb/range.h>
 #include <hldb/ref_obj.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/unit.h>
 #include <hldb/variable.h>
+
+#include <string_view>
 
 namespace hlc {
 class Distribution2Test : public Test {
@@ -74,6 +85,57 @@ class Distribution2Test : public Test {
  protected:
   static const hldb::ClassDefn *findClassA() {
     return (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns());
+  }
+
+  // The constraint is a single distribution whose last item has the weight 'weight', given with ':/'.
+  static void expectDivDist(std::string_view className, std::string_view name, size_t itemCount,
+                            std::string_view weight) {
+    const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>(className, m_unit->getClassDefns());
+    ASSERT_NE(cls, nullptr) << className;
+    const hldb::Constraint *const constraint = hldb::findByName<hldb::Constraint>(name, cls->getConstraints());
+    ASSERT_NE(constraint, nullptr) << name;
+    ASSERT_NE(constraint->getConstraintItems(), nullptr) << name;
+    ASSERT_EQ(constraint->getConstraintItems()->size(), 1u) << name;
+    const hldb::Distribution *const dist = any_cast<hldb::Distribution>(constraint->getConstraintItems()->front());
+    ASSERT_NE(dist, nullptr) << name;
+    ASSERT_NE(dist->getDistItems(), nullptr) << name;
+    ASSERT_EQ(dist->getDistItems()->size(), itemCount) << name;
+    const hldb::DistItem *const item = dist->getDistItems()->back();
+    EXPECT_EQ(item->getDistType(), vpiDivDist) << name;
+    ASSERT_NE(item->getWeight(), nullptr) << name;
+    EXPECT_EQ(item->getWeight()->getDecompile(), weight) << name;
+  }
+
+  // The only item of the distribution has the tolerance range of 'center' and 'tolerance'. Clause 37 does not say
+  // whether that is a range or an operation, so both are accepted.
+  static void expectTolerance(std::string_view name, std::string_view center, std::string_view tolerance) {
+    const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>("d_tolerance", m_unit->getClassDefns());
+    ASSERT_NE(cls, nullptr);
+    const hldb::Constraint *const constraint = hldb::findByName<hldb::Constraint>(name, cls->getConstraints());
+    ASSERT_NE(constraint, nullptr) << name;
+    ASSERT_NE(constraint->getConstraintItems(), nullptr) << name;
+    const hldb::Distribution *const dist = any_cast<hldb::Distribution>(constraint->getConstraintItems()->front());
+    ASSERT_NE(dist, nullptr) << name;
+    ASSERT_NE(dist->getDistItems(), nullptr) << name;
+    const hldb::Any *const value = dist->getDistItems()->front()->getValueRange();
+    ASSERT_NE(value, nullptr) << name;
+    const hldb::Any *left = nullptr;
+    const hldb::Any *right = nullptr;
+    if (const hldb::Range *const range = any_cast<hldb::Range>(value)) {
+      left = range->getLeftExpr();
+      right = range->getRightExpr();
+    } else if (const hldb::Operation *const op = any_cast<hldb::Operation>(value)) {
+      ASSERT_NE(op->getOperands(), nullptr) << name;
+      ASSERT_EQ(op->getOperands()->size(), 2u) << name;
+      left = op->getOperands()->front();
+      right = op->getOperands()->back();
+    }
+    const hldb::Constant *const first = any_cast<hldb::Constant>(left);
+    const hldb::Constant *const second = any_cast<hldb::Constant>(right);
+    ASSERT_NE(first, nullptr) << name;
+    ASSERT_NE(second, nullptr) << name;
+    EXPECT_EQ(first->getDecompile(), center) << name;
+    EXPECT_EQ(second->getDecompile(), tolerance) << name;
   }
 };
 
@@ -128,6 +190,64 @@ TEST_F(Distribution2Test, DistOnRandcVariableIsError) {
   const Event *err = findEvent(EventType::IllegalConstraint, "b");
   if (err == nullptr) err = findEvent(EventType::IllegalConstraint, "c");
   EXPECT_NE(err, nullptr) << "dist must not be applied to randc variable 'b' (IEEE 1800-2023 Sec 18.5.3)";
+}
+
+// IEEE 1800-2023 Sec 18.5.3: "a range of real values shall use the :/ operator and shall specify a weight."
+TEST_F(Distribution2Test, RealRangeWithoutDivideOperator) {
+  GTEST_SKIP() << "HLC accepts a range of real values with := or without a weight, as in 'r dist { [1.0:2.0] := 1 };'; "
+                  "it should report both per IEEE 1800-2023 Sec 18.5.3. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "c_real_equal"), nullptr) << ":=";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "c_real_no_weight"), nullptr) << "no weight";
+}
+
+// IEEE 1800-2023 Sec 18.5.3: "A dist expression requires that the expression contain at least one rand variable."
+TEST_F(Distribution2Test, DistWithoutRandomVariable) {
+  GTEST_SKIP() << "HLC accepts a distribution on an expression without a random variable, as in 'int n; constraint c { "
+                  "n dist { 1 := 1 }; }'; it should report it per IEEE 1800-2023 Sec 18.5.3. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "c_state"), nullptr) << "n";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "c_state_expression"), nullptr) << "n + 1";
+}
+
+// IEEE 1800-2023 Sec 18.5.3: x dist {[100:102]:/3, default:/1}; "means that x can be any value."
+TEST_F(Distribution2Test, DefaultSpecification) {
+  GTEST_SKIP() << "HLC reports a syntax error for the legal 'i dist { [1:3] :/ 3, default :/ 1 };'; it should build a "
+                  "distribution with two items per IEEE 1800-2023 Sec 18.5.3. Fix pending.";
+  // The model is already right after the syntax error, so the error itself has to be checked. A check that the whole
+  // file has no errors is not possible here.
+  EXPECT_TRUE(findEvents(EventType::ParseError, 36).empty());
+  expectDivDist("d_default", "c_default", 2, "1");
+}
+
+// "It shall be an error if the :/ operator is omitted or if the := operator is used." Syntax 18-3 has no such
+// dist_item, so the error is at the token after default.
+TEST_F(Distribution2Test, DefaultWithoutDivideOperator) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error at the word default of any default specification; it should "
+         "accept the word and report what follows it, := or nothing, per IEEE 1800-2023 Sec 18.5.3. Fix pending.";
+  const Event *equal = findEvent(EventType::ParseError, 37, 62);
+  if (equal == nullptr) equal = findEvent(EventType::IllegalConstraint, "c_default_equal");
+  EXPECT_NE(equal, nullptr) << "default := 1";
+  const Event *noWeight = findEvent(EventType::ParseError, 38, 66);
+  if (noWeight == nullptr) noWeight = findEvent(EventType::IllegalConstraint, "c_default_no_weight");
+  EXPECT_NE(noWeight, nullptr) << "default";
+}
+
+// "There shall be at most one default specification in a distribution."
+TEST_F(Distribution2Test, TwoDefaultSpecifications) {
+  GTEST_SKIP() << "HLC reports a syntax error at the word default of any default specification; it should "
+                  "report the second default of a distribution per IEEE 1800-2023 Sec 18.5.3. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "c_default_twice"), nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.5.3: "[VALUE_NOM+%-1.0]:/13 statement assigns a weight of 13 to the relative tolerance range";
+// [3.3 +/- 1.0] is the absolute one (Sec 11.4.13).
+TEST_F(Distribution2Test, ToleranceRanges) {
+  GTEST_SKIP() << "HLC reports a syntax error for the legal tolerance ranges '[3.3 +%- 1.0]' and '[3.3 +/- 1.0]' in a "
+                  "distribution; it should build their items per IEEE 1800-2023 Sec 18.5.3 and 11.4.13. Fix pending.";
+  expectDivDist("d_tolerance", "c_relative", 1, "13");
+  expectTolerance("c_relative", "3.3", "1.0");
+  expectDivDist("d_tolerance", "c_absolute", 1, "14");
+  expectTolerance("c_absolute", "3.3", "1.0");
 }
 }  // namespace hlc
 

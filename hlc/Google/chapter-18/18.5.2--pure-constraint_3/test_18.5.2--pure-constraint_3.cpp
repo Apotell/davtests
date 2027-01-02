@@ -39,6 +39,9 @@
 //     is simply passed down to future non-abstract subclasses).
 //   - A pure constraint is not an implicit prototype, so no "implicit empty
 //     constraint" diagnostic for 'c'.
+//   - p_base, p_pure, p_final: an abstract class may redeclare an inherited
+//     constraint as pure, and the constraint that overrides a pure one may
+//     be a prototype with an external block.
 //
 // Checked:
 //   - All items in "What we have to check" above.
@@ -57,8 +60,11 @@
 #include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/operation.h>
 #include <hldb/ref_typespec.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/unit.h>
+#include <hldb/vpi_user.h>
 
 #include <string_view>
 
@@ -108,6 +114,45 @@ TEST_F(PureConstraint3Test, AbstractDerivedClassMayLeavePureUnimplemented) {
   EXPECT_EQ(hldb::findByName<hldb::Constraint>("c", a2->getConstraints()), nullptr)
       << "'a2' does not implement 'c' itself";
   EXPECT_TRUE(a2->getVariables() == nullptr || a2->getVariables()->empty()) << "'a2' body is empty";
+}
+
+// IEEE 1800-2023 Sec 18.5.2: "An abstract class that inherits a constraint from its superclass may have a pure
+// constraint of the same name. In this case, the pure constraint in the derived virtual class shall replace the
+// inherited constraint."
+TEST_F(PureConstraint3Test, PureConstraintReplacesInherited) {
+  const hldb::ClassDefn *const base = findClass("p_base");
+  const hldb::ClassDefn *const derived = findClass("p_pure");
+  ASSERT_NE(base, nullptr);
+  ASSERT_NE(derived, nullptr);
+  EXPECT_TRUE(derived->getVirtual());
+  EXPECT_EQ(baseClassOf(derived), base);
+  const hldb::Constraint *const inherited = hldb::findByName<hldb::Constraint>("cx", base->getConstraints());
+  ASSERT_NE(inherited, nullptr);
+  EXPECT_FALSE(inherited->getPure());
+  const hldb::Constraint *const pure = hldb::findByName<hldb::Constraint>("cx", derived->getConstraints());
+  ASSERT_NE(pure, nullptr);
+  EXPECT_TRUE(pure->getPure());
+  EXPECT_TRUE(pure->getConstraintItems() == nullptr || pure->getConstraintItems()->empty());
+}
+
+// "A constraint that overrides a pure constraint may be declared using a constraint block in the body of the
+// overriding class, or may be declared using a constraint prototype and external constraint".
+TEST_F(PureConstraint3Test, PrototypeOverridesPure) {
+  const hldb::ClassDefn *const cls = findClass("p_final");
+  ASSERT_NE(cls, nullptr);
+  EXPECT_FALSE(cls->getVirtual());
+  EXPECT_EQ(baseClassOf(cls), findClass("p_pure"));
+  const hldb::Constraint *const cx = hldb::findByName<hldb::Constraint>("cx", cls->getConstraints());
+  ASSERT_NE(cx, nullptr);
+  EXPECT_FALSE(cx->getPure());
+  EXPECT_TRUE(cx->getPrototype());
+  EXPECT_TRUE(cx->getExtern());
+  EXPECT_EQ(cx->getAccessType(), vpiExternAcc);
+  ASSERT_NE(cx->getConstraintItems(), nullptr) << "the external block completes the prototype";
+  ASSERT_EQ(cx->getConstraintItems()->size(), 1u);
+  const hldb::Operation *const less = any_cast<hldb::Operation>(cx->getConstraintItems()->front());
+  ASSERT_NE(less, nullptr);
+  EXPECT_EQ(less->getOpType(), vpiLtOp);
 }
 
 }  // namespace hlc

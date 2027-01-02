@@ -39,14 +39,22 @@
 //     class that broke the obligation) or to 'c' (the unimplemented pure
 //     constraint).
 //
+//   - m_leaf: the same error when the pure constraint is inherited through
+//     an abstract class.
+//   - n_plain, d_same: a pure constraint in a non-abstract class, and next to
+//     another constraint of the same name.
+//   - s_base to e_abstract: the initial, extends and final specifiers
+//     (Sec 18.5.2), last in the file because HLC reports syntax errors for
+//     them.
+//
 // Checked:
 //   - All items in "What we have to check" above.
 //
 // Not checked:
 //   - The exact error code. HLC has no error dedicated to "unimplemented
 //     pure constraint"; IllegalConstraint is the closest existing
-//     code and is ASSUMED here. If HLC adds a dedicated code, update the
-//     last test.
+//     code and is ASSUMED here. If HLC adds a dedicated code, update
+//     MissingPureConstraintImplementationIsError.
 //   - The exact line/column of the diagnostic (IEEE does not mandate where
 //     it is reported).
 
@@ -61,8 +69,10 @@
 #include <hldb/constraint.h>
 #include <hldb/design.h>
 #include <hldb/extends.h>
+#include <hldb/operation.h>
 #include <hldb/ref_typespec.h>
 #include <hldb/unit.h>
+#include <hldb/vpi_user.h>
 
 #include <string_view>
 
@@ -84,6 +94,19 @@ class PureConstraint2Test : public Test {
     const hldb::RefTypespec *const rt = ext->getClassTypespecs()->front();
     const hldb::ClassTypespec *const ct = rt->getActual<hldb::ClassTypespec>();
     return (ct == nullptr) ? nullptr : ct->getClassDefn();
+  }
+
+  // The class has the constraint 'name' with the single item 'x <opType> ...'.
+  static void expectConstraint(std::string_view className, std::string_view name, int32_t opType) {
+    const hldb::ClassDefn *const cls = findClass(className);
+    ASSERT_NE(cls, nullptr) << className;
+    const hldb::Constraint *const constraint = hldb::findByName<hldb::Constraint>(name, cls->getConstraints());
+    ASSERT_NE(constraint, nullptr) << name;
+    ASSERT_NE(constraint->getConstraintItems(), nullptr) << name;
+    ASSERT_EQ(constraint->getConstraintItems()->size(), 1u) << name;
+    const hldb::Operation *const op = any_cast<hldb::Operation>(constraint->getConstraintItems()->front());
+    ASSERT_NE(op, nullptr) << name;
+    EXPECT_EQ(op->getOpType(), opType) << name;
   }
 };
 
@@ -119,6 +142,111 @@ TEST_F(PureConstraint2Test, MissingPureConstraintImplementationIsError) {
   if (err == nullptr) err = findEvent(EventType::IllegalConstraint, "c");
   EXPECT_NE(err, nullptr) << "non-abstract class 'a2' must implement inherited pure constraint 'c' "
                              "(IEEE 1800-2023 Sec 18.5.2)";
+}
+
+TEST_F(PureConstraint2Test, MissingImplementationThroughAbstractClassIsError) {
+  GTEST_SKIP()
+      << "HLC never reports that a non-abstract class leaves an inherited pure constraint unimplemented; it "
+         "should, here for one inherited through an abstract class, per IEEE 1800-2023 Sec 18.5.2. Fix pending.";
+  const Event *error = findEvent(EventType::IllegalConstraint, "m_leaf");
+  if (error == nullptr) error = findEvent(EventType::IllegalConstraint, "c_via");
+  EXPECT_NE(error, nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.5.2: "It shall be an error to declare a pure constraint in a non-abstract class."
+TEST_F(PureConstraint2Test, PureConstraintInNonAbstractClass) {
+  GTEST_SKIP() << "HLC accepts 'class C; pure constraint c; endclass'; it should report the pure constraint in a "
+                  "non-abstract class per IEEE 1800-2023 Sec 18.5.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "c_plain"), nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.5.2: "It shall be an error if a class containing a pure constraint also has a constraint
+// block, constraint prototype or external constraint block of the same name."
+TEST_F(PureConstraint2Test, PureConstraintWithBlockOrPrototype) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedConstraint, "d_block"), nullptr) << "constraint block";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedConstraint, "d_implicit"), nullptr) << "implicit prototype";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedConstraint, "d_explicit"), nullptr) << "extern prototype";
+}
+
+TEST_F(PureConstraint2Test, PureConstraintWithExternalBlock) {
+  GTEST_SKIP() << "HLC accepts an external block 'constraint C::c { x > 0; }' for 'pure constraint c;' of class C; it "
+                  "should report it per IEEE 1800-2023 Sec 18.5.2. Fix pending.";
+  const Event *error = findEvent(EventType::MultiplyDefinedConstraint, "d_external");
+  if (error == nullptr) error = findEvent(EventType::ExternPrototypeMismatch, "d_external");
+  if (error == nullptr) error = findEvent(EventType::IllegalConstraint, "d_external");
+  EXPECT_NE(error, nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.5.2, A.1.10: [ : initial | : extends ] [ : final ] before the constraint name.
+TEST_F(PureConstraint2Test, LegalOverrideSpecifiers) {
+  GTEST_SKIP() << "HLC reports a syntax error for the initial, extends and final specifiers, as in 'constraint "
+                  ":initial c { x > 0; }'; it should build the constraints per IEEE 1800-2023 Sec 18.5.2. Fix pending.";
+  expectConstraint("s_base", "s_initial", vpiGtOp);
+  expectConstraint("s_base", "s_final", vpiGtOp);
+  expectConstraint("s_base", "s_initial_final", vpiGtOp);
+  expectConstraint("s_legal", "s_plain", vpiLtOp);
+  expectConstraint("s_legal", "s_plain2", vpiLtOp);
+  expectConstraint("s_legal", "s_external", vpiLtOp);
+}
+
+// "Specifying initial when overriding a constraint within a subclass shall result in an error."
+TEST_F(PureConstraint2Test, InitialOnOverride) {
+  GTEST_SKIP() << "HLC reports a syntax error for the initial, extends and final specifiers, as in 'constraint "
+                  ":initial c { x > 0; }'; it should report initial on a constraint that overrides another per IEEE "
+                  "1800-2023 Sec 18.5.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "e_initial"), nullptr);
+}
+
+// "Specifying extends when not replacing a constraint from a base class shall result in an error."
+TEST_F(PureConstraint2Test, ExtendsWithoutOverride) {
+  GTEST_SKIP() << "HLC reports a syntax error for the initial, extends and final specifiers, as in 'constraint "
+                  ":initial c { x > 0; }'; it should report extends on a constraint that overrides none per IEEE "
+                  "1800-2023 Sec 18.5.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "e_extends"), nullptr);
+}
+
+// "An attempt by a subclass to replace a constraint specified as final in a base class shall result in an error."
+TEST_F(PureConstraint2Test, ReplacesFinalConstraint) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for the initial, extends and final specifiers, as in 'constraint :initial c { x > "
+         "0; }'; it should report the replacement of a final constraint per IEEE 1800-2023 Sec 18.5.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "e_final"), nullptr);
+}
+
+// "initial and extends are mutually exclusive"; the formal syntax has no production for both, so the error
+// is at the second specifier, on its colon or its keyword.
+TEST_F(PureConstraint2Test, InitialWithExtends) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for the initial, extends and final specifiers, as in 'constraint :initial c { x > "
+         "0; }'; it should report initial together with extends per IEEE 1800-2023 Sec 18.5.2. Fix pending.";
+  const Event *error = findEvent(EventType::ParseError, 78, 24);
+  if (error == nullptr) error = findEvent(EventType::ParseError, 78, 25);
+  if (error == nullptr) error = findEvent(EventType::IllegalConstraint, "e_both");
+  EXPECT_NE(error, nullptr);
+}
+
+// The specifiers "shall be applied to both the constraint prototype and the external constraint block, or to neither.
+// It shall be an error if one but not the other uses the specifier."
+TEST_F(PureConstraint2Test, SpecifierOnPrototypeOrBlockOnly) {
+  GTEST_SKIP() << "HLC reports a syntax error for the initial, extends and final specifiers, as in 'constraint "
+                  ":initial c { x > 0; }'; it should report a specifier on only one of a prototype and its block per "
+                  "IEEE 1800-2023 Sec 18.5.2. Fix pending.";
+  const Event *prototypeOnly = findEvent(EventType::ExternPrototypeMismatch, "e_prototype_only");
+  if (prototypeOnly == nullptr) prototypeOnly = findEvent(EventType::IllegalConstraint, "e_prototype_only");
+  EXPECT_NE(prototypeOnly, nullptr) << "on the prototype only";
+  // On the external block: an error at the prototype would only say that it has no block.
+  EXPECT_TRUE((findEvent(EventType::ExternPrototypeMismatch, "e_block_only") != nullptr) ||
+              !findEvents(EventType::IllegalConstraint, 83).empty())
+      << "on the external block only";
+}
+
+// Syntax 18-2, footnote 8: "It shall be illegal to use the final_specifier when declaring a pure virtual method or
+// pure constraint."
+TEST_F(PureConstraint2Test, FinalPureConstraint) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for the initial, extends and final specifiers, as in 'constraint :initial c { x > "
+         "0; }'; it should report final on a pure constraint per IEEE 1800-2023 Sec 18.5.2. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "e_pure"), nullptr);
 }
 }  // namespace hlc
 

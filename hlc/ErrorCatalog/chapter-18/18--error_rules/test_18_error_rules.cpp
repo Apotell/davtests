@@ -65,6 +65,14 @@ class Chapter18ErrorRulesTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "18--error_rules.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  // An error on 'line' about the members of a 'unique' group; the standard does not fix which one it is.
+  bool hasUniqueGroupErrorAt(uint32_t line) {
+    return !findEvents(EventType::IllegalConstraint, line).empty() ||
+           !findEvents(EventType::IncompatibleTypes, line).empty() ||
+           !findEvents(EventType::IllegalOperandType, line).empty();
+  }
 };
 
 // --- row 608: associative array size is not randomizable (18.4) -------------
@@ -376,6 +384,122 @@ TEST_F(Chapter18ErrorRulesTest, StaticInitializerNeedsExplicitLifetime) {
 TEST_F(Chapter18ErrorRulesTest, ReportsUsedBeforeDeclared) {
   EXPECT_NE(findEvent(EventType::UsedBeforeDeclared, std::string_view("r616_C"), 44, 12), nullptr)
       << "r616_C at 18--error_rules.sv:44";
+}
+
+// IEEE 1800-2023 Sec 18.5: "Constraint block names shall be unique within a class."
+TEST_F(Chapter18ErrorRulesTest, ConstraintNameUsedTwice) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedConstraint, "name_twice"), nullptr);
+}
+
+// "Constraint blocks are class members, like tasks, functions, and variables", so the name is not available for
+// another member of the class either.
+TEST_F(Chapter18ErrorRulesTest, ConstraintNamedLikeProperty) {
+  GTEST_SKIP() << "HLC accepts 'rand int x; constraint x { x > 0; }' in a class; it should report that the name is "
+                  "declared twice per IEEE 1800-2023 Sec 18.5. Fix pending.";
+  const Event *error = findEvent(EventType::MultiplyDefinedConstraint, "name_property");
+  if (error == nullptr) error = findEvent(EventType::DuplicateDeclaration, "name_property");
+  EXPECT_NE(error, nullptr);
+}
+
+TEST_F(Chapter18ErrorRulesTest, ConstraintNamedLikeMethod) {
+  GTEST_SKIP() << "HLC accepts a constraint block with the name of a method of the same class; it should report that "
+                  "the name is declared twice per IEEE 1800-2023 Sec 18.5. Fix pending.";
+  const Event *error = findEvent(EventType::MultiplyDefinedConstraint, "name_method");
+  if (error == nullptr) error = findEvent(EventType::DuplicateDeclaration, "name_method");
+  EXPECT_NE(error, nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.5: "Operators with side effects, such as ++ and --, are not allowed." Row 614 above is n++.
+TEST_F(Chapter18ErrorRulesTest, IncrementAndDecrementInConstraint) {
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "se_postdec", 248, 32), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "se_preinc", 249, 31), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "se_predec", 250, 31), nullptr);
+}
+
+// The same rule inside an implication, an if condition, a soft constraint and a distribution.
+TEST_F(Chapter18ErrorRulesTest, SideEffectInsideConstraintForms) {
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "se_implied", 251, 45), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "se_condition", 252, 33), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "se_soft", 253, 34), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "se_dist", 254, 33), nullptr);
+}
+
+// IEEE 1800-2023 Sec 11.3.6: "It shall be illegal to include an assignment operator in [...] an expression that is
+// not within a procedural statement."
+TEST_F(Chapter18ErrorRulesTest, AssignmentInConstraint) {
+  GTEST_SKIP() << "HLC accepts an assignment in a constraint expression, 'constraint c { x == (n = 1); }'; it should "
+                  "report the side effect per IEEE 1800-2023 Sec 18.5 and 11.3.6. Fix pending.";
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "se_assign"), nullptr) << "n = 1";
+  EXPECT_NE(findEvent(EventType::IllegalSideEffect, "se_op_assign"), nullptr) << "n += 1";
+}
+
+// IEEE 1800-2023 Sec 18.5.1: "For either form, it shall be an error if more than one external constraint block is
+// provided for any given prototype".
+TEST_F(Chapter18ErrorRulesTest, SecondExternalConstraintBlock) {
+  GTEST_SKIP() << "HLC accepts two external blocks for one prototype, 'constraint C::c { x > 0; }' and 'constraint "
+                  "C::c { x < 9; }'; it should report the second one per IEEE 1800-2023 Sec 18.5.1. Fix pending.";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedConstraint, "twice_explicit"), nullptr) << "extern prototype";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedConstraint, "twice_implicit"), nullptr) << "implicit prototype";
+}
+
+// IEEE 1800-2023 Sec 18.5.1: "it shall be an error if a constraint block of the same name as a prototype appears in
+// the same class declaration."
+TEST_F(Chapter18ErrorRulesTest, ConstraintBlockNamedLikePrototype) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedConstraint, "block_explicit"), nullptr) << "extern prototype";
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedConstraint, "block_implicit"), nullptr) << "implicit prototype";
+}
+
+// IEEE 1800-2023 Sec 18.5.1: "Constraint blocks can be declared outside their enclosing class declaration if a
+// constraint prototype appears in the enclosing class declaration."
+TEST_F(Chapter18ErrorRulesTest, ExternalConstraintBlockWithoutPrototype) {
+  GTEST_SKIP() << "HLC accepts 'constraint C::c { x > 0; }' for a class C without a prototype of c, and adds c to the "
+                  "class; it should report the block per IEEE 1800-2023 Sec 18.5.1. Fix pending.";
+  const Event *error = findEvent(EventType::ExternPrototypeMismatch, "no_prototype");
+  if (error == nullptr) error = findEvent(EventType::MisplacedExternDeclaration, "no_prototype");
+  EXPECT_NE(error, nullptr);
+}
+
+// IEEE 1800-2023 Sec 18.5.4: "No randc variable shall appear in the group." Row 636 above has it as the first item.
+TEST_F(Chapter18ErrorRulesTest, RandcAnywhereInUniqueGroup) {
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "uq_randc_last", 290, 30), nullptr);
+  EXPECT_NE(findEvent(EventType::IllegalConstraint, "uq_randc_array", 291, 31), nullptr) << "randc array";
+}
+
+// The same rule for a slice of a randc array.
+TEST_F(Chapter18ErrorRulesTest, RandcArraySliceInUniqueGroup) {
+  GTEST_SKIP() << "HLC accepts 'unique { n, ak[0:1] }' with a slice of 'randc bit [3:0] ak[2]', but rejects 'unique { "
+                  "ak }'; it should report the slice as well per IEEE 1800-2023 Sec 18.5.4. Fix pending.";
+  EXPECT_TRUE(hasUniqueGroupErrorAt(292));
+}
+
+// IEEE 1800-2023 Sec 18.5.4: "All members of the group of variables so specified (that is, the singular variables, and
+// the leaf elements of the arrays and slices) shall be of equivalent type." Equivalent integral types have the same
+// size and the same sign (Sec 6.22.2).
+TEST_F(Chapter18ErrorRulesTest, UniqueGroupMembersOfDifferentTypes) {
+  GTEST_SKIP() << "HLC accepts 'unique { i, b }' with an int i and a byte b; it should report that the members are not "
+                  "of equivalent type per IEEE 1800-2023 Sec 18.5.4. Fix pending.";
+  EXPECT_TRUE(hasUniqueGroupErrorAt(302)) << "int and byte";
+  EXPECT_TRUE(hasUniqueGroupErrorAt(303)) << "int and int unsigned";
+  EXPECT_TRUE(hasUniqueGroupErrorAt(304)) << "int and real";
+  EXPECT_TRUE(hasUniqueGroupErrorAt(305)) << "int and the elements of a byte array";
+}
+
+// IEEE 1800-2023 Sec 18.5.4, Syntax 18-4, footnote 13: "The range_list in a uniqueness_constraint shall contain only
+// expressions that denote singular or array variables". Row 634 above has an operation.
+TEST_F(Chapter18ErrorRulesTest, UniqueItemIsNotAVariable) {
+  GTEST_SKIP() << "HLC accepts 'unique { i, 5 }' and 'unique { i, [1:2] }'; it should report the item that is not a "
+                  "variable per IEEE 1800-2023 Sec 18.5.4. Fix pending.";
+  EXPECT_TRUE(hasUniqueGroupErrorAt(313)) << "5";
+  EXPECT_TRUE(hasUniqueGroupErrorAt(314)) << "[1:2]";
+}
+
+// IEEE 1800-2023 Sec 18.5.4: an item is "A singular variable of integral or real type" or "An unpacked array variable
+// whose leaf element type is integral or real". A string is singular, but neither integral nor real.
+TEST_F(Chapter18ErrorRulesTest, UniqueItemOfStringType) {
+  GTEST_SKIP() << "HLC accepts 'unique { s1, s2 }' with string variables; it should report that they are not integral "
+                  "or real per IEEE 1800-2023 Sec 18.5.4. Fix pending.";
+  EXPECT_TRUE(hasUniqueGroupErrorAt(315)) << "string variables";
+  EXPECT_TRUE(hasUniqueGroupErrorAt(316)) << "array of string";
 }
 
 }  // namespace hlc

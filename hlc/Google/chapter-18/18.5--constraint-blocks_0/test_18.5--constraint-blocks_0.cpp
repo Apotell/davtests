@@ -42,6 +42,9 @@
 //   - c holds exactly 1 constraint item, "b == 0": an Operation vpiEqOp
 //     with exactly 2 operands, a RefObj "b" bound to the class Variable b
 //     and a Constant "0"
+//   - class "a_names" reuses the constraint name c (names are unique within a
+//     class only), with an operator that has no side effect, and has a
+//     second constraint with two items, in order
 //   - compiler reports zero fatal, syntax and error diagnostics (the source
 //     is legal SystemVerilog)
 //
@@ -82,6 +85,8 @@
 #include <hldb/unit.h>
 #include <hldb/variable.h>
 #include <hldb/vpi_user.h>
+
+#include <string_view>
 
 namespace hlc {
 
@@ -197,6 +202,58 @@ TEST_F(ConstraintBlocks0Test, CIsBEquals0) {
   const hldb::Constant *const rhs = any_cast<hldb::Constant>(op->getOperands()->at(1));
   ASSERT_NE(rhs, nullptr) << "'0' should be a Constant";
   EXPECT_EQ(rhs->getDecompile(), "0");
+}
+
+// --- class a_names -------------------------------------------------------------
+
+// Sec 18.5: "Constraint block names shall be unique within a class", so class a_names can have its own c.
+TEST_F(ConstraintBlocks0Test, ConstraintNameReusedInAnotherClass) {
+  ASSERT_NE(m_unit, nullptr);
+  const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>("a_names", m_unit->getClassDefns());
+  ASSERT_NE(cls, nullptr);
+  ASSERT_NE(cls->getConstraints(), nullptr);
+  ASSERT_EQ(cls->getConstraints()->size(), 2u);
+  const hldb::Constraint *const c = hldb::findByName<hldb::Constraint>("c", cls->getConstraints());
+  ASSERT_NE(c, nullptr);
+  EXPECT_NE(c, getConstraint()) << "not the constraint c of class a";
+
+  // b == n + 1, both operands of a_names
+  ASSERT_NE(c->getConstraintItems(), nullptr);
+  ASSERT_EQ(c->getConstraintItems()->size(), 1u);
+  const hldb::Operation *const equal = any_cast<hldb::Operation>(c->getConstraintItems()->front());
+  ASSERT_NE(equal, nullptr);
+  EXPECT_EQ(equal->getOpType(), vpiEqOp);
+  ASSERT_NE(equal->getOperands(), nullptr);
+  ASSERT_EQ(equal->getOperands()->size(), 2u);
+  const hldb::Variable *const b = hldb::findByName<hldb::Variable>("b", cls->getVariables());
+  ASSERT_NE(b, nullptr);
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(equal->getOperands()->front()), b);
+  const hldb::Operation *const sum = any_cast<hldb::Operation>(equal->getOperands()->back());
+  ASSERT_NE(sum, nullptr);
+  EXPECT_EQ(sum->getOpType(), vpiAddOp);
+  ASSERT_NE(sum->getOperands(), nullptr);
+  ASSERT_EQ(sum->getOperands()->size(), 2u);
+  const hldb::Variable *const n = hldb::findByName<hldb::Variable>("n", cls->getVariables());
+  ASSERT_NE(n, nullptr);
+  EXPECT_EQ(n->getRandType(), vpiNotRand) << "n is a state variable";
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(sum->getOperands()->front()), n);
+}
+
+// Syntax 18-2: a constraint_block is a list of constraint_block_items.
+TEST_F(ConstraintBlocks0Test, ConstraintItemsInOrder) {
+  ASSERT_NE(m_unit, nullptr);
+  const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>("a_names", m_unit->getClassDefns());
+  ASSERT_NE(cls, nullptr);
+  const hldb::Constraint *const range = hldb::findByName<hldb::Constraint>("c_range", cls->getConstraints());
+  ASSERT_NE(range, nullptr);
+  ASSERT_NE(range->getConstraintItems(), nullptr);
+  ASSERT_EQ(range->getConstraintItems()->size(), 2u);
+  const hldb::Operation *const greater = any_cast<hldb::Operation>(range->getConstraintItems()->front());
+  const hldb::Operation *const less = any_cast<hldb::Operation>(range->getConstraintItems()->back());
+  ASSERT_NE(greater, nullptr);
+  ASSERT_NE(less, nullptr);
+  EXPECT_EQ(greater->getOpType(), vpiGtOp) << "b > 0";
+  EXPECT_EQ(less->getOpType(), vpiLtOp) << "b < 9";
 }
 
 // --- compiler diagnostics -----------------------------------------------------

@@ -224,3 +224,94 @@ module r666_m;
     endsequence
   end
 endmodule
+
+// 18.5: constraint block names shall be unique within a class, among its constraints and its other members.
+class names_block_C;
+  rand int x;
+  constraint name_twice { x > 0; }
+  constraint name_twice { x < 9; } // ILLEGAL: second constraint block name_twice
+endclass
+class names_property_C;
+  rand int name_property;
+  constraint name_property { name_property > 0; } // ILLEGAL: name_property is a property
+endclass
+class names_method_C;
+  rand int x;
+  function int name_method(); return 1; endfunction
+  constraint name_method { x > 0; } // ILLEGAL: name_method is a method
+endclass
+
+// 18.5: operators with side effects are not allowed in constraint expressions, wherever they appear.
+class side_effects_C;
+  rand int x, y;
+  int n;
+  constraint se_postdec { x == n--; }
+  constraint se_preinc { x == ++n; }
+  constraint se_predec { x == --n; }
+  constraint se_implied { (x > 0) -> { y == n++; } }
+  constraint se_condition { if (n++ > 0) y == 1; }
+  constraint se_soft { soft x == n++; }
+  constraint se_dist { x dist { n++ := 1, 2 := 1 }; }
+  constraint se_assign { x == (n = 1); }
+  constraint se_op_assign { x == (n += 1); }
+endclass
+
+// 18.5.1: one external constraint block at most for a prototype, explicit (extern) or implicit.
+class ext_twice_C;
+  rand int x;
+  extern constraint twice_explicit;
+  constraint twice_implicit;
+endclass
+constraint ext_twice_C::twice_explicit { x > 0; }
+constraint ext_twice_C::twice_explicit { x < 9; } // ILLEGAL: second external block
+constraint ext_twice_C::twice_implicit { x > 1; }
+constraint ext_twice_C::twice_implicit { x < 8; } // ILLEGAL: second external block
+
+// 18.5.1: no constraint block with the name of a prototype in the same class declaration.
+class proto_and_block_C;
+  rand int x;
+  extern constraint block_explicit;
+  constraint block_explicit { x > 0; } // ILLEGAL: block_explicit is a prototype
+  constraint block_implicit;
+  constraint block_implicit { x > 0; } // ILLEGAL: block_implicit is a prototype
+endclass
+
+// 18.5.1: a constraint block can be declared outside its class if the class has a prototype for it.
+class no_prototype_C;
+  rand int x;
+endclass
+constraint no_prototype_C::no_prototype { x > 0; } // ILLEGAL: no prototype in the class
+
+// 18.5.4: no randc variable in the group, at any position or as an array.
+class unique_randc_C;
+  rand bit [3:0] n;
+  randc bit [3:0] k;
+  randc bit [3:0] ak[2];
+  constraint uq_randc_last { unique { n, k }; }
+  constraint uq_randc_array { unique { ak }; }
+  constraint uq_randc_slice { unique { n, ak[0:1] }; }
+endclass
+
+// 18.5.4: all members, including the leaf elements of arrays, shall be of equivalent type.
+class unique_types_C;
+  rand int i;
+  rand int unsigned u;
+  rand byte b;
+  rand byte ab[2];
+  rand real r;
+  constraint uq_size { unique { i, b }; }
+  constraint uq_sign { unique { i, u }; }
+  constraint uq_real { unique { i, r }; }
+  constraint uq_array { unique { i, ab }; }
+endclass
+
+// 18.5.4: an item denotes a singular variable of integral or real type or an unpacked array of them.
+class unique_items_C;
+  rand int i;
+  string s1, s2;
+  string as[2];
+  constraint uq_literal { unique { i, 5 }; }
+  constraint uq_range { unique { i, [1:2] }; }
+  constraint uq_string { unique { s1, s2 }; }
+  constraint uq_string_array { unique { as }; }
+endclass

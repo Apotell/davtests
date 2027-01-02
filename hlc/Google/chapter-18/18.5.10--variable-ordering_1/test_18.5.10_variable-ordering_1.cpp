@@ -38,7 +38,7 @@
 //      variable ordering: "randc variables are not allowed. randc variables
 //      are always solved before any other." b2 is 'randc' and appears in
 //      'solve b1 before b2', so the compiler shall report an error.
-//      - coarse check: at least one fatal/syntax/error diagnostic exists.
+//      - coarse check: a fatal/syntax/error diagnostic exists on line 23.
 //      - specific check: an "illegal constraint" diagnostic
 //        (COMP_ILLEGAL_CONSTRAINT) is reported for constraint 'c2' on line
 //        23, the line holding 'solve b1 before b2'.
@@ -67,6 +67,11 @@
 //     with vpiImplyOp, because "b1 -> b2 == 0" parses both as an implication
 //     constraint (18.5.6) and as a logical implication expression (11.4.7);
 //     both mean (!b1 || (b2 == 0)).
+//
+// Classes p_size to p_disable: parentheses in a constraint_primary (Syntax
+// 18-2, footnote 12), legal after an array built-in method only. Whether the
+// illegal ones are a syntax error or a semantic one is not checked: the
+// formal syntax has the parentheses, the footnote rules them out.
 // ---------------------------------------------------------------------------
 
 #include <hlc/Common/ISession.h>
@@ -80,6 +85,7 @@
 #include <hldb/constraint.h>
 #include <hldb/constraint_ordering.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/implication.h>
 #include <hldb/operation.h>
 #include <hldb/ref_obj.h>
@@ -139,6 +145,21 @@ class VariableOrdering1Test : public Test {
   static void TearDownTestSuite() { Shutdown(); }
 
  protected:
+  // Whether HLC reports an error or a syntax error, whichever it is, on a line.
+  static bool hasErrorAt(uint32_t line) {
+    for (const Event &event : m_session->getEventListener()->getEvents()) {
+      if (event.getArguments().empty() || (event.getArguments().front().m_line != line)) continue;
+      const EventDefinition *const definition = hldb::findEventDefinition(getEventTable(), event.getType());
+      if (definition == nullptr) continue;
+      const EventSeverity severity = definition->m_severity;
+      if ((severity == EventSeverity::Fatal) || (severity == EventSeverity::Syntax) ||
+          (severity == EventSeverity::Error)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   const hldb::ClassDefn *getClassA() const {
     return (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns());
   }
@@ -146,10 +167,8 @@ class VariableOrdering1Test : public Test {
 
 // Check 1 (coarse): the illegal randc-in-solve-before must produce a diagnostic.
 TEST_F(VariableOrdering1Test, CompilerRejectsRandcVariableInSolveBefore) {
-  const EventListener::Stats stats = m_session->getEventListener()->getStats();
-  EXPECT_GT(stats.m_fatals + stats.m_syntaxes + stats.m_errors, 0)
-      << "'solve b1 before b2' with b2 declared randc is illegal: IEEE 1800-2023 Sec 18.5.9 "
-         "says randc variables are not allowed in variable ordering";
+  EXPECT_TRUE(hasErrorAt(23)) << "'solve b1 before b2' with b2 declared randc is illegal: IEEE 1800-2023 Sec 18.5.9 "
+                                 "says randc variables are not allowed in variable ordering";
 }
 
 // Check 1 (specific): the illegal-constraint diagnostic is on c2's solve...before item (line 23).
@@ -248,6 +267,46 @@ TEST_F(VariableOrdering1Test, ConstraintsC1AndC2InDeclarationOrder) {
     EXPECT_EQ(c->getAccessType(), 0) << c->getName() << ": declared in-body, not extern";
   }
 }
+// IEEE 1800-2023 Syntax 18-2, footnote 12: "Parentheses are allowed only when the constraint_primary is an array
+// built-in method, such as size()."
+// HLC rejects the parentheses everywhere, the legal arr.size() below included; these errors have to stay when it
+// accepts that one.
+TEST_F(VariableOrdering1Test, ReportsParenthesesAfterVariable) {
+  EXPECT_TRUE(hasErrorAt(34)) << "solve x() before y";
+  EXPECT_TRUE(hasErrorAt(38)) << "solve y before x()";
+  EXPECT_TRUE(hasErrorAt(43)) << "solve arr[0]() before x";
+  EXPECT_TRUE(hasErrorAt(47)) << "disable soft x()";
+}
+
+TEST_F(VariableOrdering1Test, ParenthesesAfterArrayMethod) {
+  GTEST_SKIP() << "HLC reports a syntax error for the legal 'solve arr.size() before x;' (without the parentheses it "
+                  "is accepted); it should order the call of size() before x per IEEE 1800-2023 Sec 18.5, footnote "
+                  "12. Fix pending.";
+  const hldb::ClassDefn *const cls = hldb::findByDefName<hldb::ClassDefn>("p_size", m_unit->getClassDefns());
+  ASSERT_NE(cls, nullptr);
+  const hldb::Variable *const arr = hldb::findByName<hldb::Variable>("arr", cls->getVariables());
+  const hldb::Variable *const x = hldb::findByName<hldb::Variable>("x", cls->getVariables());
+  ASSERT_NE(arr, nullptr);
+  ASSERT_NE(x, nullptr);
+  const hldb::Constraint *const constraint = hldb::findByName<hldb::Constraint>("c_size", cls->getConstraints());
+  ASSERT_NE(constraint, nullptr);
+  ASSERT_NE(constraint->getConstraintItems(), nullptr);
+  ASSERT_EQ(constraint->getConstraintItems()->size(), 1u);
+  const hldb::ConstraintOrdering *const order =
+      any_cast<hldb::ConstraintOrdering>(constraint->getConstraintItems()->front());
+  ASSERT_NE(order, nullptr);
+
+  ASSERT_NE(order->getSolveBefores(), nullptr);
+  ASSERT_EQ(order->getSolveBefores()->size(), 1u);
+  const hldb::FuncCall *const size = any_cast<hldb::FuncCall>(order->getSolveBefores()->front());
+  ASSERT_NE(size, nullptr);
+  EXPECT_EQ(size->getName(), std::string_view("size"));
+  EXPECT_EQ(hldb::getActual<hldb::Variable>(size->getPrefix()), arr);
+  ASSERT_NE(order->getSolveAfters(), nullptr);
+  ASSERT_EQ(order->getSolveAfters()->size(), 1u);
+  expectRefTo(order->getSolveAfters()->front(), x);
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

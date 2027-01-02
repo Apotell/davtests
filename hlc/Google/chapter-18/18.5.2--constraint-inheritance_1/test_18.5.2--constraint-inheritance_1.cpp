@@ -73,6 +73,12 @@
 //   - No bind error for a2 / env / uvm_env / b.
 //   - Runtime result: after randomize(), obj.b2 == 5.
 //
+//   - Classes r_block, r_prototype, r_grandchild and r_inherits: "Any
+//     constraint in a derived class having the same name as a constraint in
+//     its superclass shall replace the inherited constraint of that name",
+//     and so shall a constraint prototype. The name c, used in a method of
+//     each class, shows which constraint the class has.
+//
 // Checked:
 //   - All static items above.
 //
@@ -189,6 +195,41 @@ class ConstraintInheritance1Test : public Test {
     const hldb::FuncCall *const call = any_cast<hldb::FuncCall>(expr);
     if (call == nullptr || call->getPrefix() == nullptr) return nullptr;
     return any_cast<hldb::RefObj>(call->getPrefix());
+  }
+
+  static const hldb::Constraint *findConstraint(std::string_view className, std::string_view name) {
+    const hldb::ClassDefn *const cls = findClass(className);
+    return (cls == nullptr) ? nullptr : hldb::findByName<hldb::Constraint>(name, cls->getConstraints());
+  }
+
+  // The constraint that 'c' names in 'c.constraint_mode(0)', the body of method off() of the class.
+  static const hldb::Any *constraintNamedInOff(std::string_view className) {
+    const hldb::ClassDefn *const cls = findClass(className);
+    if (cls == nullptr) return nullptr;
+    const hldb::TaskFunc *const off = hldb::findByName<hldb::TaskFunc>("off", cls->getMethods());
+    if (off == nullptr) return nullptr;
+    std::vector<const hldb::Any *> stmts;
+    collectStmts(off->getStmt(), &stmts);
+    for (const hldb::Any *const stmt : stmts) {
+      if (findCallNamed(stmt, "constraint_mode") == nullptr) continue;
+      const hldb::RefObj *const receiver = receiverOf(stmt);
+      return (receiver == nullptr) ? nullptr : receiver->getActual();
+    }
+    return nullptr;
+  }
+
+  // The constraint holds the single item 'b <opType> ...', with the inherited a::b.
+  static void expectItemOnB(const hldb::Constraint *constraint, int32_t opType) {
+    ASSERT_NE(constraint->getConstraintItems(), nullptr);
+    ASSERT_EQ(constraint->getConstraintItems()->size(), 1u);
+    const hldb::Operation *const op = any_cast<hldb::Operation>(constraint->getConstraintItems()->front());
+    ASSERT_NE(op, nullptr);
+    EXPECT_EQ(op->getOpType(), opType);
+    ASSERT_NE(op->getOperands(), nullptr);
+    const hldb::RefObj *const b = any_cast<hldb::RefObj>(op->getOperands()->front());
+    ASSERT_NE(b, nullptr);
+    ASSERT_NE(findClass("a"), nullptr);
+    EXPECT_EQ(b->getActual(), findVariable(findClass("a"), "b"));
   }
 };
 
@@ -346,6 +387,40 @@ TEST_F(ConstraintInheritance1Test, RunPhaseRandomizesObjThenChecksResult) {
   EXPECT_EQ(rhs->getDecompile(), "5");
   EXPECT_NE(check->getStmt(), nullptr) << "SUCCESS branch must be kept";
   EXPECT_NE(check->getElseStmt(), nullptr) << "FAILED branch must be kept";
+}
+
+// IEEE 1800-2023 Sec 18.5.2: "Any constraint in a derived class having the same name as a constraint in its
+// superclass shall replace the inherited constraint of that name."
+TEST_F(ConstraintInheritance1Test, ConstraintBlockReplacesInherited) {
+  const hldb::Constraint *const c = findConstraint("r_block", "c");
+  ASSERT_NE(c, nullptr);
+  EXPECT_NE(c, findConstraint("a", "c"));
+  EXPECT_FALSE(c->getPure());
+  expectItemOnB(c, vpiLtOp);
+  EXPECT_EQ(constraintNamedInOff("r_block"), c);
+}
+
+// "If a derived class has a constraint prototype with the same name as a constraint in its superclass, that
+// constraint prototype shall replace the inherited constraint."
+TEST_F(ConstraintInheritance1Test, ConstraintPrototypeReplacesInherited) {
+  const hldb::Constraint *const c = findConstraint("r_prototype", "c");
+  ASSERT_NE(c, nullptr);
+  EXPECT_NE(c, findConstraint("a", "c"));
+  EXPECT_TRUE(c->getPrototype());
+  EXPECT_TRUE(c->getExtern());
+  EXPECT_EQ(c->getAccessType(), vpiExternAcc);
+  expectItemOnB(c, vpiGtOp);
+  EXPECT_EQ(constraintNamedInOff("r_prototype"), c);
+}
+
+// A class that declares no c inherits the one of its superclass, which for r_grandchild is the replacement.
+TEST_F(ConstraintInheritance1Test, InheritsNearestConstraint) {
+  ASSERT_NE(findConstraint("a", "c"), nullptr);
+  ASSERT_NE(findConstraint("r_block", "c"), nullptr);
+  EXPECT_EQ(findConstraint("r_inherits", "c"), nullptr);
+  EXPECT_EQ(findConstraint("r_grandchild", "c"), nullptr);
+  EXPECT_EQ(constraintNamedInOff("r_inherits"), findConstraint("a", "c"));
+  EXPECT_EQ(constraintNamedInOff("r_grandchild"), findConstraint("r_block", "c"));
 }
 }  // namespace hlc
 
