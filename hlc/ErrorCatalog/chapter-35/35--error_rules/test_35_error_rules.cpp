@@ -14,6 +14,9 @@
  limitations under the License.
 */
 
+// DpiSyntaxTest (35--dpi-syntax.hlc) covers the syntax of DPI import and export declarations
+// (Syntax 35-1 and 35-2), one construct per source file.
+//
 // Tests for the IEEE 1800-2023 Clause 35 (DPI) error scenarios catalogued in
 // sv_error_catalog_Latest.xlsx / docs/error_catalog.xml (rows 1108, 1109,
 // 1123).
@@ -30,16 +33,108 @@
 // legal or not, so the syntax errors are asserted nowhere below.
 
 #include <hlc/Common/ISession.h>
+#include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
 #include <hldb/design.h>
+#include <hldb/io_decl.h>
 #include <hldb/module.h>
+#include <hldb/ref_typespec.h>
 #include <hldb/sv_vpi_user.h>
 #include <hldb/task_func_decl.h>
+#include <hldb/vpi_user.h>
+
+#include <string_view>
 
 namespace hlc {
+
+// -------------------------------------------------------------------------------------------------
+// Tests for the syntax of DPI import and export declarations (Syntax 35-1 and 35-2). Each case is
+// in its own source file, so that a syntax error in one cannot hide another:
+//   - 35--dpi-unnamed-formals.sv, 35--dpi-escaped-c-identifier.sv: legal forms
+//   - 35--dpi-pure-task.sv, 35--dpi-no-result-type.sv, 35--dpi-export-property.sv,
+//     35--dpi-export-in-class.sv: forms the grammar does not allow
+
+class DpiSyntaxTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "35--dpi-syntax.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  // True when a syntax error is reported at 'line' of the source file named 'file'.
+  bool hasSyntaxError(std::string_view file, uint32_t line) {
+    for (const Event *event : findEvents(EventType::ParseError, line)) {
+      const EventArg *const where = event->getArgument(0);
+      if (where == nullptr) continue;
+      const std::string_view path = where->m_file;
+      if ((path.size() >= file.size()) && (path.substr(path.size() - file.size()) == file)) return true;
+    }
+    return false;
+  }
+
+  static const hldb::TaskFuncDecl *getDecl(std::string_view module, std::string_view name) {
+    const hldb::Module *const m = hldb::findByDefName<hldb::Module>(module, m_design->getAllModules());
+    return (m == nullptr) ? nullptr : hldb::findByName<hldb::TaskFuncDecl>(name, m->getTaskFuncDecls());
+  }
+
+  // Checks that 'decl' has one unnamed input formal of type 'type'.
+  static void expectOneUnnamedInput(const hldb::TaskFuncDecl *decl, hldb::AnyType type) {
+    ASSERT_NE(decl, nullptr);
+    ASSERT_NE(decl->getIODecls(), nullptr) << decl->getName();
+    ASSERT_EQ(decl->getIODecls()->size(), 1u) << decl->getName();
+    const hldb::IODecl *const io = decl->getIODecls()->at(0);
+    EXPECT_EQ(io->getDirection(), vpiInput) << decl->getName();
+    ASSERT_NE(io->getTypespec(), nullptr) << decl->getName();
+    ASSERT_NE(io->getTypespec()->getActual(), nullptr) << decl->getName();
+    EXPECT_EQ(io->getTypespec()->getActual()->getAnyType(), type) << decl->getName();
+  }
+};
+
+// 35.5.4 (p.977): "Formal argument names are optional unless argument binding by name is needed."
+// Syntax A.2.7 footnote 28 (p.1217): "it shall be illegal to omit the explicit port_identifier except
+// within a function_prototype or task_prototype." Examples of 35.5.4 (p.978).
+TEST_F(DpiSyntaxTest, ImportWithUnnamedFormals) {
+  GTEST_SKIP() << "HLC reports a syntax error for a formal argument without a name in a DPI import "
+                  "(IEEE 1800-2023 35.5.4)";
+  expectOneUnnamedInput(getDecl("m_unnamed", "sin"), hldb::AnyType::RealTypespec);
+  expectOneUnnamedInput(getDecl("m_unnamed", "newElem"), hldb::AnyType::BitTypespec);
+}
+
+// 35.4 (p.972): "Should a global name clash with a SystemVerilog keyword or a reserved name, it shall
+// take the form of an escaped identifier. The leading backslash ( \ ) character and the trailing white
+// space shall be stripped off by the SystemVerilog tool to create the linkage identifier." Example:
+// import "DPI-C" \begin = function void \init[2] (); // "begin" is a linkage name
+TEST_F(DpiSyntaxTest, EscapedKeywordAsCIdentifier) {
+  GTEST_SKIP() << "HLC reports a syntax error for an escaped identifier written as the c_identifier "
+                  "of a DPI import (IEEE 1800-2023 35.4)";
+  const hldb::TaskFuncDecl *const decl = getDecl("m_escaped", "init[2]");
+  ASSERT_NE(decl, nullptr);
+  EXPECT_EQ(decl->getAccessType(), vpiDPIImportAcc);
+  EXPECT_EQ(decl->getDPICIdentifier(), std::string_view("begin"));
+}
+
+// Syntax 35-1 (p.977): dpi_task_import_property ::= context. 35.5.1.3 (p.973): "An imported task can
+// never be declared pure."
+TEST_F(DpiSyntaxTest, PureImportedTask) { EXPECT_TRUE(hasSyntaxError("35--dpi-pure-task.sv", 24)); }
+
+// 35.5.5 (p.979): "An imported function declaration shall explicitly specify a data type or void for
+// the type of the function's return result." Syntax 35-1: function_prototype ::= function
+// data_type_or_void function_identifier [ ( [ tf_port_list ] ) ]
+TEST_F(DpiSyntaxTest, ImportedFunctionWithoutResultType) {
+  GTEST_SKIP() << "HLC accepts an imported function declared without a result type (IEEE 1800-2023 "
+                  "35.5.5)";
+  EXPECT_TRUE(hasSyntaxError("35--dpi-no-result-type.sv", 24));
+}
+
+// Syntax 35-2 (p.982): export dpi_spec_string [ c_identifier = ] function function_identifier ; --
+// an export declaration takes no property ("all export functions are always context functions").
+TEST_F(DpiSyntaxTest, ExportWithProperty) { EXPECT_TRUE(hasSyntaxError("35--dpi-export-property.sv", 24)); }
+
+// 35.7 (p.982): "Class member functions cannot be exported"; A.1.9: a class_item cannot be a
+// dpi_import_export.
+TEST_F(DpiSyntaxTest, ExportInsideClass) { EXPECT_TRUE(hasSyntaxError("35--dpi-export-in-class.sv", 25)); }
 
 class Chapter35ErrorRulesTest : public Test {
  public:
@@ -119,9 +214,7 @@ TEST_F(Chapter35ErrorRulesTest, DeprecatedDpiSpecStringOfRow1109ImportIsDiagnose
 
 // --- the dpi_spec_string is a property of the import, not an expression ------
 
-TEST_F(Chapter35ErrorRulesTest, DpiCSpecStringIsRecordedOnTheImport) {
-  expectDpiImport("r1109_m", "r1109_f", vpiDPIC);
-}
+TEST_F(Chapter35ErrorRulesTest, DpiCSpecStringIsRecordedOnTheImport) { expectDpiImport("r1109_m", "r1109_f", vpiDPIC); }
 
 TEST_F(Chapter35ErrorRulesTest, DeprecatedDpiSpecStringIsRecordedOnTheImport) {
   expectDpiImport("r1109_n", "r1109_f", vpiDPI);
