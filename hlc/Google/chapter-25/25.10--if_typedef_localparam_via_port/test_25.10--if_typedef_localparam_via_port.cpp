@@ -18,6 +18,8 @@
 // accessible". Through the port i (modport mp, line 27), sub uses the interface typedef choice
 // (line 24) in 'typedef i.choice yes_no;' (line 31) and the localparam True (line 26) in
 // 't = i.True;' (line 35).
+// The same items reached through a port of a named interface with a modport, 'ebus_named_i.mp i' of
+// module sub_named: 'typedef i.choice yes_no;' (line 52) and 't = i.True;' (line 56).
 // Source: tests/Google/chapter-25/25.10--if_typedef_localparam_via_port.sv
 
 #include <hlc/Common/ISession.h>
@@ -38,6 +40,8 @@
 
 #include <gtest/gtest.h>
 
+#include <string_view>
+
 namespace hlc {
 
 class IfTypedefLocalparamViaPortTest : public Test {
@@ -50,6 +54,24 @@ class IfTypedefLocalparamViaPortTest : public Test {
     return hldb::findByDefName<hldb::Interface>("ebus_i", m_design->getAllInterfaces());
   }
   static const hldb::Module *getSub() { return hldb::findByDefName<hldb::Module>("sub", m_design->getAllModules()); }
+
+  static const hldb::Interface *getInterface(std::string_view name) {
+    return hldb::findByDefName<hldb::Interface>(name, m_design->getAllInterfaces());
+  }
+  static const hldb::Module *getModule(std::string_view name) {
+    return hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
+  }
+  // The right-hand side of the assignment of the only initial procedure of 'module'.
+  static const hldb::Any *getInitialRhs(const hldb::Module *module) {
+    if ((module == nullptr) || (module->getProcesses() == nullptr)) return nullptr;
+    for (const hldb::Any *process : *module->getProcesses()) {
+      const hldb::Initial *const init = any_cast<hldb::Initial>(process);
+      if (init == nullptr) continue;
+      const hldb::Assignment *const asgn = init->getStmt<hldb::Assignment>();
+      return (asgn == nullptr) ? nullptr : asgn->getRhs();
+    }
+    return nullptr;
+  }
 
   // True if the type 'ref' denotes is the type declared by typedef 'target', looking through typedefs.
   static bool denotesTypedef(const hldb::RefTypespec *ref, const hldb::Typedef *target) {
@@ -100,6 +122,33 @@ TEST_F(IfTypedefLocalparamViaPortTest, LocalparamThroughPort) {
   const hldb::Assignment *const asgn = init->getStmt<hldb::Assignment>();
   ASSERT_NE(asgn, nullptr) << "t = i.True;";
   const hldb::RefObj *const rhs = asgn->getRhs<hldb::RefObj>();
+  ASSERT_NE(rhs, nullptr) << "i.True";
+  EXPECT_EQ(rhs->getActual(), trueParam);
+}
+
+// Line 52: 'typedef i.choice yes_no;' -- yes_no is the interface type choice.
+TEST_F(IfTypedefLocalparamViaPortTest, TypedefThroughNamedModportPort) {
+  const hldb::Interface *const ebus = getInterface("ebus_named_i");
+  ASSERT_NE(ebus, nullptr);
+  const hldb::Typedef *const choice = hldb::findByName<hldb::Typedef>("choice", ebus->getTypedefs());
+  ASSERT_NE(choice, nullptr) << "typedef choice";
+  const hldb::Module *const sub = getModule("sub_named");
+  ASSERT_NE(sub, nullptr);
+  const hldb::Typedef *const yesNo = hldb::findByName<hldb::Typedef>("yes_no", sub->getTypedefs());
+  ASSERT_NE(yesNo, nullptr) << "typedef yes_no";
+  ASSERT_NE(yesNo->getAlias(), nullptr);
+  const hldb::TypedefTypespec *const ts = yesNo->getAlias()->getActual<hldb::TypedefTypespec>();
+  ASSERT_NE(ts, nullptr) << "i.choice names a typedef";
+  EXPECT_EQ(ts->getTypedef(), choice);
+}
+
+// Line 56: 't = i.True;' -- i.True is the interface localparam True.
+TEST_F(IfTypedefLocalparamViaPortTest, LocalparamThroughNamedModportPort) {
+  const hldb::Interface *const ebus = getInterface("ebus_named_i");
+  ASSERT_NE(ebus, nullptr);
+  const hldb::Parameter *const trueParam = hldb::findByName<hldb::Parameter>("True", ebus->getParameters());
+  ASSERT_NE(trueParam, nullptr) << "localparam True";
+  const hldb::RefObj *const rhs = any_cast<hldb::RefObj>(getInitialRhs(getModule("sub_named")));
   ASSERT_NE(rhs, nullptr) << "i.True";
   EXPECT_EQ(rhs->getActual(), trueParam);
 }

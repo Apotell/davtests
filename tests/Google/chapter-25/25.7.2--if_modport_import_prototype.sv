@@ -17,7 +17,7 @@
 /*
 :name: if_modport_import_prototype
 :description: a modport imports an interface task with its full task prototype
-:tags: 25.7.2
+:tags: 25.7.2 25.7
 */
 
 interface simple_bus (input logic clk);
@@ -39,4 +39,22 @@ module top;
   logic clk = 0;
   simple_bus sb_intf(clk);
   cpuMod cpu(sb_intf);
+endmodule
+
+// A modport import prototype gives b a default that differs from the declaration's (25.7)
+interface i_sub;
+  function automatic int add(int a, int b = 2);
+    return a + b;
+  endfunction
+  modport mp(import function int add(int a, int b = 7));
+endinterface
+
+module user(i_sub.mp s);
+  int x;
+  initial x = s.add(1);
+endmodule
+
+module top_default;
+  i_sub u3();
+  user u4(u3.mp);
 endmodule
