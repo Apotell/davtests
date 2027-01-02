@@ -166,6 +166,12 @@
 #include <hldb/variable.h>
 
 #include <hlc/Tests/Test.h>
+#include <hldb/Module.h>
+#include <hldb/sv_vpi_user.h>
+#include <hldb/vpi_hldb.h>
+#include <cstdint>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 namespace {
@@ -302,6 +308,100 @@ TEST_F(PropertyLocalVarTest, AssertPropertyIsReachableAndReferencesProp) {
 
   EXPECT_NE(assertProp->getProperty(), nullptr) << "'prop' is the asserted property and must be present";
   EXPECT_NE(assertProp->getElseStmt(), nullptr) << "'else $error(...)' should produce an else-clause";
+}
+
+namespace {
+// Releases every VPI handle it holds when it goes out of scope (IEEE 1800-2023 38.36).
+class VpiHandles final {
+ public:
+  VpiHandles() = default;
+  VpiHandles(const VpiHandles &) = delete;
+  VpiHandles &operator=(const VpiHandles &) = delete;
+  ~VpiHandles() {
+    for (vpiHandle handle : m_handles) vpi_release_handle(handle);
+  }
+  vpiHandle keep(vpiHandle handle) {
+    if (handle != nullptr) m_handles.emplace_back(handle);
+    return handle;
+  }
+
+ private:
+  std::vector<vpiHandle> m_handles;
+};
+
+std::string_view vpiText(int32_t property, vpiHandle handle) {
+  const char *const text = vpi_get_str(property, handle);
+  return (text == nullptr) ? std::string_view() : std::string_view(text);
+}
+
+std::vector<vpiHandle> vpiObjects(VpiHandles &handles, int32_t type, vpiHandle ref) {
+  std::vector<vpiHandle> result;
+  vpiHandle iterator = vpi_iterate(type, ref);
+  if (iterator == nullptr) return result;
+  while (vpiHandle object = vpi_scan(iterator)) result.emplace_back(handles.keep(object));
+  return result;
+}
+
+// The first object of the iteration 'type' of 'ref' whose string 'property' is 'text', or NULL.
+vpiHandle vpiFind(VpiHandles &handles, int32_t type, vpiHandle ref, int32_t property, std::string_view text) {
+  for (vpiHandle object : vpiObjects(handles, type, ref)) {
+    if (vpiText(property, object) == text) return object;
+  }
+  return nullptr;
+}
+
+// The definition 'defName' reached from the design through 'relation' (vpiAllModules, ...).
+vpiHandle vpiDefinition(VpiHandles &handles, const hldb::Design *design, int32_t relation, std::string_view defName) {
+  return vpiFind(handles, relation, handles.keep(NewVpiHandle(design)), vpiDefName, defName);
+}
+}  // namespace
+namespace {
+// The concurrent assertions of module top, in source order, as VPI handles. They are taken from the
+// model so that these tests do not depend on vpi_iterate(vpiAssertion, ...) (39.3.1), which is
+// tested with Clause 39.
+std::vector<vpiHandle> concurrentAssertions(VpiHandles &handles, const hldb::Design *design) {
+  std::vector<vpiHandle> result;
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", design->getAllModules());
+  if ((top == nullptr) || (top->getConcurrentAssertions() == nullptr)) return result;
+  for (const hldb::ConcurrentAssertions *assertion : *top->getConcurrentAssertions()) {
+    result.emplace_back(handles.keep(NewVpiHandle(assertion)));
+  }
+  return result;
+}
+}  // namespace
+
+// --- VPI view (IEEE 1800-2023 37.12, 37.50, 37.51) ----
+
+// 37.12/37.51: top declares the property decl prop. "assert property (prop) else $error(...);" is an
+// assert whose property is an instance of prop: the 37.50 diagram lets vpiProperty be the property
+// inst itself or a property spec whose property expr (37.52) is that instance. The property inst's
+// vpiPropertyDecl is the declaration. The fail action is the assertion's
+// vpiElseStmt, the system task call $error (37.50).
+TEST_F(PropertyLocalVarTest, VpiPropertyDeclAndInst) {
+  VpiHandles handles;
+  vpiHandle top = vpiDefinition(handles, m_design, vpiAllModules, "top");
+  ASSERT_NE(top, nullptr);
+  vpiHandle decl = vpiFind(handles, vpiPropertyDecl, top, vpiName, "prop");
+  ASSERT_NE(decl, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, decl), vpiPropertyDecl);
+  const std::vector<vpiHandle> assertions = concurrentAssertions(handles, m_design);
+  ASSERT_EQ(assertions.size(), 1u);
+  vpiHandle assertion = assertions[0];
+  EXPECT_EQ(vpi_get(vpiType, assertion), vpiAssert);
+  vpiHandle inst = handles.keep(vpi_handle(vpiProperty, assertion));
+  ASSERT_NE(inst, nullptr);
+  if (vpi_get(vpiType, inst) == vpiPropertySpec) {
+    inst = handles.keep(vpi_handle(vpiPropertyExpr, inst));
+    ASSERT_NE(inst, nullptr);
+  }
+  EXPECT_EQ(vpi_get(vpiType, inst), vpiPropertyInst);
+  vpiHandle instDecl = handles.keep(vpi_handle(vpiPropertyDecl, inst));
+  ASSERT_NE(instDecl, nullptr);
+  EXPECT_EQ(vpiText(vpiName, instDecl), std::string_view("prop"));
+  vpiHandle elseStmt = handles.keep(vpi_handle(vpiElseStmt, assertion));
+  ASSERT_NE(elseStmt, nullptr);
+  EXPECT_EQ(vpi_get(vpiType, elseStmt), vpiSysTaskCall);
+  EXPECT_EQ(vpiText(vpiName, elseStmt), std::string_view("$error"));
 }
 
 }  // namespace hlc
