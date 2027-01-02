@@ -24,10 +24,10 @@ subclauses:
   status: Not applicable
 - clause: 40.3.1
   title: Predefined coverage constants in SystemVerilog
-  status: Not tested
+  status: Supported
 - clause: 40.3.2
   title: Built-in coverage access system functions
-  status: Not tested
+  status: Partially supported
 - clause: 40.3.2.1
   title: $coverage_control
   status: Not tested
@@ -111,15 +111,21 @@ requirements:
   requirement: '"The following predefined `define macros represent basic real-time coverage capabilities accessible
     directly from SystemVerilog"'
   asserted_by: []
-  hlc_reports: 'Repro r01: `SV_COV_START , `SV_COV_OK and `SV_COV_STATEMENT are used with no definition in the file;
-    0 errors, 0 warnings, and the model dump gives the values "0" , "1" and "22"'
-  status: Not tested
+  asserted_note: 'hlc/CovMacro/CovMacro, suite CoverageApiTest: PredefinedCoverageConstants, CompilesWithoutErrors'
+  hlc_reports: 'No message. Tests: All 15 SV_COV_* macros predefined with the 40.3.1 values. Repro r01: `SV_COV_START ,
+    `SV_COV_OK and `SV_COV_STATEMENT are used with no definition in the file; 0 errors, 0 warnings, and the model dump gives
+    the values "0" , "1" and "22"'
+  status: Supported
 - clause: 40.3.2
   requirement: The built-in coverage system functions; "The return value is an integer"
   asserted_by: []
-  hlc_reports: 'Repro r02: $coverage_control , $coverage_get_max , $coverage_get , $coverage_merge and $coverage_save
-    compile with 0 errors, 0 warnings, each as a SysFuncCall bound to a built-in function integer'
-  status: Not tested
+  asserted_note: 'hlc/CovMacro/CovMacro, suite CoverageApiTest: CoverageControl, CoverageGetMaxAndGet, CoverageSaveAndMerge,
+    CompilesWithoutErrors'
+  hlc_reports: 'No message. Tests: Call forms and arguments of all five functions asserted; the integer return value (type)
+    is not asserted. No bug found: Partially only because an aspect is untested. Repro r02: $coverage_control , $coverage_get_max
+    , $coverage_get , $coverage_merge and $coverage_save compile with 0 errors, 0 warnings, each as a SysFuncCall bound
+    to a built-in function integer'
+  status: Partially supported
 - clause: 40.3.2.1
   requirement: '"Starting coverage on an instance that has already had coverage started via a prior call to $coverage_control()
     shall have no effect."'
@@ -187,9 +193,10 @@ requirements:
   requirement: The extensions to the VPI enumerations, among them the coverage status property vpiCoveredMax (defined
     in Annex M)
   asserted_by: []
-  hlc_reports: 'The header check: 22 of the 23 names of 40.5.1 are in the install''s sv_vpi_user.h ; vpiCoveredMax
-    is not (BUG-1)'
-  status: Not supported
+  asserted_note: 'hlc/CovMacro/CovMacro, suite CoverageVpiTest: CoverageEnumerations'
+  hlc_reports: 'Tests: 22 of the 23 names have Annex M values; vpiCoveredMax still missing. The header check: 22 of the
+    23 names of 40.5.1 are in the install''s sv_vpi_user.h ; vpiCoveredMax is not (BUG-1)'
+  status: Partially supported
   findings:
   - BUG-1
 - clause: 40.5.2
