@@ -15,10 +15,12 @@
 */
 
 // IEEE 1800-2023 Sec 14.12: at most one default clocking per module, interface, program or checker.
-// Sec 14.14: at most one global clocking per module, interface or checker. The second one is an
+// Sec 14.14: at most one global clocking per module, interface, checker or program. The second one is an
 // error, reported where it is written: a second declaration (cb2, g2, late, ib, pb, kb, kg2) or a
 // "default clocking <name>;" naming a different block (other). The first one stays the scope's
-// default or global clocking. m_one_each has one of each, which is legal.
+// default or global clocking. m_one_each has one of each, which is legal. Sec 14.14 applies to an
+// interface and a program as well: ig2 (line 64) in i_two_global and pg2 (line 69) in p_two_global
+// are errors. HLC does not yet report pg2, so SecondGlobalClockingInProgram is skipped.
 // Arguments: illegal_clocking_declaration.hlc
 
 #include <hlc/Events/EventType.h>
@@ -103,8 +105,7 @@ TEST_F(IllegalClockingDeclarationTest, OneDefaultAndOneGlobalClocking) {
 
 TEST_F(IllegalClockingDeclarationTest, SecondDefaultClockingInInterface) {
   EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "ib", 47, 3), nullptr);
-  const hldb::Interface *const i =
-      hldb::findByDefName<hldb::Interface>("i_two_default", m_design->getAllInterfaces());
+  const hldb::Interface *const i = hldb::findByDefName<hldb::Interface>("i_two_default", m_design->getAllInterfaces());
   ASSERT_NE(i, nullptr);
   ASSERT_NE(i->getDefaultClocking(), nullptr);
   EXPECT_EQ(i->getDefaultClocking()->getName(), std::string_view("ia"));
@@ -134,6 +135,23 @@ TEST_F(IllegalClockingDeclarationTest, ProgramReportsObsoleteUsage) {
   // not an IEEE 1800-2023 rule: Clause 24 keeps programs as a current construct.
   EXPECT_NE(findEvent(EventType::ProgramObsoleteUsage, "p_two_default", 50, 9), nullptr)
       << "ProgramObsoleteUsage for 'p_two_default' at 50:9 not found";
+}
+
+TEST_F(IllegalClockingDeclarationTest, SecondGlobalClockingInInterface) {
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "ig2", 64, 3), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalClockingDeclaration, "ig1", 63, 3), nullptr);
+  const hldb::Interface *const i = hldb::findByDefName<hldb::Interface>("i_two_global", m_design->getAllInterfaces());
+  ASSERT_NE(i, nullptr);
+  ASSERT_NE(i->getGlobalClocking(), nullptr);
+  EXPECT_EQ(i->getGlobalClocking()->getName(), std::string_view("ig1"));
+}
+
+TEST_F(IllegalClockingDeclarationTest, SecondGlobalClockingInProgram) {
+  GTEST_SKIP() << "HLC accepts the second global clocking pg2 (line 69) in program p_two_global without an "
+                  "error; IEEE 1800-2023 Sec 14.14: a given module, interface, checker, or program shall "
+                  "contain at most one global clocking declaration.";
+  EXPECT_NE(findEvent(EventType::IllegalClockingDeclaration, "pg2", 69, 3), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalClockingDeclaration, "pg1", 68, 3), nullptr);
 }
 
 }  // namespace hlc

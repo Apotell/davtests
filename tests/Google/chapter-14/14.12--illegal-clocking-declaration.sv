@@ -58,3 +58,13 @@ checker k_two(logic clk);
   global clocking kg1 @(posedge clk); endclocking
   global clocking kg2 @(negedge clk); endclocking
 endchecker
+
+interface i_two_global(input logic clk);
+  global clocking ig1 @(posedge clk); endclocking
+  global clocking ig2 @(negedge clk); endclocking
+endinterface
+
+program p_two_global(input logic clk);
+  global clocking pg1 @(posedge clk); endclocking
+  global clocking pg2 @(negedge clk); endclocking
+endprogram

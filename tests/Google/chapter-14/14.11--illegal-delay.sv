@@ -41,3 +41,19 @@ module no_def_expr(input logic clk);
     ##(n + 1);
   end
 endmodule
+
+// IEEE 1800-2023 Sec 14.16: the target of a drive is a bit-select, a slice or the whole clockvar, not a
+// concatenation, and an event control is not a legal intra-assignment delay in a drive.
+module drive_forms(input logic clk, input logic [7:0] r);
+  logic [7:0] d;
+  default clocking cd @(posedge clk);
+    output d;
+  endclocking
+  initial begin
+    cd.d[0] <= 1'b1;
+    cd.d[3:0] <= 4'h1;
+    cd.d <= r;
+    cd.d <= @(posedge clk) r;
+    {cd.d[1], cd.d[0]} <= 2'b11;
+  end
+endmodule

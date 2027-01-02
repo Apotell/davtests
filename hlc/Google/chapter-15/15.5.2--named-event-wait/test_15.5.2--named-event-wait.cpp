@@ -57,12 +57,39 @@
 //   endtask;
 //
 // endclass
+//
+// // Comparing event variables (IEEE 1800-2023 15.5.5.3), in a module of its own so that
+// // the modules and class above keep their line numbers.
+// module event_compare();                       // line 47
+//   event e1, e2;
+//   bit b;
+//   int i;
+//
+// initial begin
+//   b = (e1 == e2);    // legal: equality with another event       line 53
+//   b = (e1 != null);  // legal: inequality with null              line 54
+//   b = (e1 === e2);   // legal: case equality with another event  line 55
+//   b = (e1 !== null); // legal: case inequality with null         line 56
+//   if (e1) b = 1;     // legal: Boolean test                      line 57
+//   b = (e1 < e2);     // illegal                                  line 58
+//   i = e1 + 1;        // illegal (6.17)                           line 59
+// end
+//
+// endmodule
 // ============================================================================
 //
 // IEEE 1800-2023 constructs under test (Sec 15.5.2, "Waiting for an event"):
 //   - `@ event_name;`               event control used as a standalone statement
 //   - `@ hierarchical.event_name;`  event control with a hierarchical event reference
 //   - `@event_name;`                event control inside a class task body
+//
+// IEEE 1800-2023 Sec 15.5.5.3, "Events comparison": "Only the following
+// operators are allowed for comparing event variables": equality (==) and
+// inequality (!=) with another event or with null, case equality (===) and
+// case inequality (!==) with another event or with null, and a Boolean test
+// that is 0 if the event is null and 1 otherwise. Sec 6.17: "An event variable
+// can be assigned or compared to another event variable or assigned the
+// special value null."
 //
 // ----------------------------------------------------------------------------
 // CHECKED (this file):
@@ -80,6 +107,21 @@
 //     statement (module top), while omitting begin/end binds the Initial's
 //     statement directly with no Begin wrapper (module inner) -- confirms the
 //     grammar-to-object mapping documented in the test-writing guide.
+//   - module event_compare declares e1 and e2 as NamedEvents, and its initial
+//     block holds the 7 statements of lines 53-59 in source order.
+//   - lines 53-56: each allowed comparison compiles with no
+//     IllegalOperandType error and is an Operation with the right operator
+//     (vpiEqOp, vpiNeqOp, vpiCaseEqOp, vpiCaseNeqOp) whose first operand
+//     resolves to e1 and whose second resolves to e2 or is a null constant.
+//   - line 57: `if (e1)` compiles with no error and its condition resolves
+//     to e1.
+//
+// SKIPPED (HLC does not yet meet the rule; the assertions after the skip state
+// what IEEE 1800-2023 requires):
+//   - line 58: `e1 < e2` should be rejected with IllegalOperandType; HLC gives
+//     no message.
+//   - line 59: `e1 + 1` should be rejected with IllegalOperandType; HLC gives
+//     no message.
 //
 // NOT CHECKED (out of scope regardless of pass/fail; every assertion below
 // states only what IEEE 1800-2023 requires -- none of it is based on reading
@@ -96,13 +138,17 @@
 
 #include <hldb/Utils.h>
 #include <hldb/any_type.h>
+#include <hldb/assignment.h>
 #include <hldb/begin.h>
 #include <hldb/class_defn.h>
+#include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/event_control.h>
+#include <hldb/if_stmt.h>
 #include <hldb/initial.h>
 #include <hldb/module.h>
 #include <hldb/named_event.h>
+#include <hldb/operation.h>
 #include <hldb/process_stmt.h>
 #include <hldb/ref_obj.h>
 #include <hldb/task.h>
@@ -117,6 +163,62 @@ class NamedEventWaitTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "15.5.2--named-event-wait.hlc"}); }
   static void TearDownTestSuite() { Shutdown(); }
+
+  static const hldb::Module *getEventCompare() {
+    return hldb::findByDefName<hldb::Module>("event_compare", m_design->getAllModules());
+  }
+
+  // The statements of module event_compare's initial block (lines 53-59), in source order.
+  static const hldb::AnyCollection *getEventCompareStmts() {
+    const hldb::Module *const module = getEventCompare();
+    if ((module == nullptr) || (module->getProcesses() == nullptr) || (module->getProcesses()->size() != 1u)) {
+      return nullptr;
+    }
+    const hldb::Initial *const init = any_cast<hldb::Initial>(module->getProcesses()->front());
+    if (init == nullptr) return nullptr;
+    const hldb::Begin *const body = any_cast<hldb::Begin>(init->getStmt());
+    return (body == nullptr) ? nullptr : body->getStmts();
+  }
+
+  static const hldb::NamedEvent *getEventCompareEvent(std::string_view name) {
+    const hldb::Module *const module = getEventCompare();
+    return (module == nullptr) ? nullptr : hldb::findByName<hldb::NamedEvent>(name, module->getNamedEvents());
+  }
+
+  // Checks statement `index` of event_compare's initial block, `b = (e1 <op> <rhs>);` on `line`:
+  // it compiles with no IllegalOperandType error and is an Operation of type `opType` whose first
+  // operand resolves to e1 and whose second resolves to e2, or is the constant null if `rhsIsNull`.
+  void checkAllowedComparison(size_t index, uint32_t line, int32_t opType, bool rhsIsNull) {
+    EXPECT_EQ(findEvent(EventType::IllegalOperandType, line), nullptr)
+        << "line " << line << " uses an operator that Sec 15.5.5.3 allows on events";
+
+    const hldb::AnyCollection *const stmts = getEventCompareStmts();
+    ASSERT_NE(stmts, nullptr);
+    ASSERT_GT(stmts->size(), index);
+    const hldb::Assignment *const assign = any_cast<hldb::Assignment>(stmts->at(index));
+    ASSERT_NE(assign, nullptr) << "line " << line << " should be an Assignment";
+    const hldb::Operation *const op = assign->getRhs<hldb::Operation>();
+    ASSERT_NE(op, nullptr) << "the right side of line " << line << " should be an Operation";
+    EXPECT_EQ(op->getOpType(), opType);
+    ASSERT_NE(op->getOperands(), nullptr);
+    ASSERT_EQ(op->getOperands()->size(), 2u);
+
+    const hldb::RefObj *const lhs = any_cast<hldb::RefObj>(op->getOperands()->at(0));
+    ASSERT_NE(lhs, nullptr) << "the first operand should be a reference to e1";
+    EXPECT_EQ(lhs->getActual(), static_cast<const hldb::Any *>(getEventCompareEvent("e1")));
+
+    const hldb::Any *const rhs = op->getOperands()->at(1);
+    ASSERT_NE(rhs, nullptr);
+    if (rhsIsNull) {
+      const hldb::Constant *const null = any_cast<hldb::Constant>(rhs);
+      ASSERT_NE(null, nullptr) << "the second operand should be the constant null";
+      EXPECT_EQ(null->getConstType(), vpiNullConst);
+    } else {
+      const hldb::RefObj *const ref = any_cast<hldb::RefObj>(rhs);
+      ASSERT_NE(ref, nullptr) << "the second operand should be a reference to e2";
+      EXPECT_EQ(ref->getActual(), static_cast<const hldb::Any *>(getEventCompareEvent("e2")));
+    }
+  }
 };
 // ... All tests belonging to NamedEventWaitTest go here!
 
@@ -214,7 +316,8 @@ TEST_F(NamedEventWaitTest, TopInitialWrapsSingleEventControlInBegin) {
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->front());
   ASSERT_NE(init, nullptr);
 
-  ASSERT_NE(init->getStmt(), nullptr) << "'initial begin ... end' should always produce a Begin, even for one statement";
+  ASSERT_NE(init->getStmt(), nullptr)
+      << "'initial begin ... end' should always produce a Begin, even for one statement";
   const hldb::Begin *const body = any_cast<hldb::Begin>(init->getStmt());
   ASSERT_NE(body, nullptr) << "explicit begin/end should produce a Begin scope node";
 
@@ -268,6 +371,64 @@ TEST_F(NamedEventWaitTest, ClassFooWaitETaskBodyIsEventControlOnOwnEventField) {
   ASSERT_NE(topsEvent, nullptr) << "module top's 'e' should be locatable as a Variable (see gap note above)";
   EXPECT_NE(ref->getActual(), static_cast<const hldb::Any *>(topsEvent))
       << "wait_e()'s 'e' must resolve to class foo's own field, not module top's 'e'";
+}
+
+TEST_F(NamedEventWaitTest, EventCompareHasTwoEventsAndSevenStatements) {
+  ASSERT_NE(getEventCompare(), nullptr) << "module 'event_compare' not found";
+  EXPECT_NE(getEventCompareEvent("e1"), nullptr) << "event 'e1' should be a NamedEvent";
+  EXPECT_NE(getEventCompareEvent("e2"), nullptr) << "event 'e2' should be a NamedEvent";
+
+  const hldb::AnyCollection *const stmts = getEventCompareStmts();
+  ASSERT_NE(stmts, nullptr) << "event_compare should have one initial block with a begin/end body";
+  ASSERT_EQ(stmts->size(), 7u) << "the initial block holds the 7 statements of lines 53-59";
+  EXPECT_EQ(stmts->at(4)->getAnyType(), hldb::AnyType::IfStmt) << "line 57 is 'if (e1) b = 1;'";
+}
+
+TEST_F(NamedEventWaitTest, EqualityWithAnotherEventIsAccepted) {
+  checkAllowedComparison(0, 53, vpiEqOp, false);  // b = (e1 == e2);
+}
+
+TEST_F(NamedEventWaitTest, InequalityWithNullIsAccepted) {
+  checkAllowedComparison(1, 54, vpiNeqOp, true);  // b = (e1 != null);
+}
+
+TEST_F(NamedEventWaitTest, CaseEqualityWithAnotherEventIsAccepted) {
+  checkAllowedComparison(2, 55, vpiCaseEqOp, false);  // b = (e1 === e2);
+}
+
+TEST_F(NamedEventWaitTest, CaseInequalityWithNullIsAccepted) {
+  checkAllowedComparison(3, 56, vpiCaseNeqOp, true);  // b = (e1 !== null);
+}
+
+TEST_F(NamedEventWaitTest, BooleanTestOfEventIsAccepted) {
+  // if (e1) b = 1;  (line 57): Sec 15.5.5.3 allows a Boolean test of an event.
+  EXPECT_EQ(findEvent(EventType::IllegalOperandType, 57), nullptr);
+  EXPECT_EQ(findEvent(EventType::IllegalEventExpression, 57), nullptr);
+
+  const hldb::AnyCollection *const stmts = getEventCompareStmts();
+  ASSERT_NE(stmts, nullptr);
+  ASSERT_EQ(stmts->size(), 7u);
+  const hldb::IfStmt *const ifStmt = any_cast<hldb::IfStmt>(stmts->at(4));
+  ASSERT_NE(ifStmt, nullptr) << "line 57 should be an IfStmt";
+  const hldb::RefObj *const cond = ifStmt->getCondition<hldb::RefObj>();
+  ASSERT_NE(cond, nullptr) << "the condition of line 57 should be a reference to e1";
+  EXPECT_EQ(cond->getActual(), static_cast<const hldb::Any *>(getEventCompareEvent("e1")));
+}
+
+TEST_F(NamedEventWaitTest, RelationalOperatorOnEventsIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'b = (e1 < e2);' (line 58) on two events without an error; IEEE 1800-2023 "
+                  "Sec 15.5.5.3 allows only ==, !=, === and !== with another event or null, and a Boolean "
+                  "test, so '<' on events shall be an error.";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, 58), nullptr)
+      << "'e1 < e2' uses an operator that Sec 15.5.5.3 does not allow on events";
+}
+
+TEST_F(NamedEventWaitTest, ArithmeticOperatorOnEventIsRejected) {
+  GTEST_SKIP() << "HLC accepts 'i = e1 + 1;' (line 59) on an event without an error; IEEE 1800-2023 "
+                  "Sec 15.5.5.3 and Sec 6.17 allow an event only to be assigned, compared with another "
+                  "event or null, or tested as a Boolean, so '+' on an event shall be an error.";
+  EXPECT_NE(findEvent(EventType::IllegalOperandType, 59), nullptr)
+      << "'e1 + 1' uses an operator that Sec 15.5.5.3 does not allow on events";
 }
 
 }  // namespace hlc
