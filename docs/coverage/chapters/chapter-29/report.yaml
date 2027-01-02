@@ -12,7 +12,7 @@ subclauses:
   status: Not applicable
 - clause: '29.2'
   title: Overview
-  status: Not supported
+  status: Partially supported
   bugs:
   - BUG-1
 - clause: '29.3'
@@ -22,7 +22,7 @@ subclauses:
   - BUG-2
 - clause: 29.3.1
   title: UDP header
-  status: Not tested
+  status: Partially supported
 - clause: 29.3.2
   title: UDP port declarations
   status: Partially supported
@@ -52,10 +52,10 @@ subclauses:
   - BUG-9
 - clause: '29.4'
   title: Combinational UDPs
-  status: Not tested
+  status: Supported
 - clause: '29.5'
   title: Level-sensitive sequential UDPs
-  status: Not tested
+  status: Supported
 - clause: '29.6'
   title: Edge-sensitive sequential UDPs
   status: Partially supported
@@ -73,7 +73,7 @@ subclauses:
   - BUG-12
 - clause: '29.9'
   title: Mixing level-sensitive and edge-sensitive descriptions
-  status: Not tested
+  status: Supported
 - clause: '29.10'
   title: Level-sensitive dominance
   status: Not tested
@@ -87,18 +87,24 @@ requirements:
 - clause: '29.2'
   requirement: '"Instances of these new UDPs can be used in exactly the same manner as the gate primitives to represent
     the circuit being modeled."'
-  asserted_by: []
-  hlc_reports: 'r43: a named, an unnamed, a delayed, a strength-driven and a two-instance statement of the UDP ctl2
-    (lines 13-17, 19) and an array of its instances (line 18): no message; the instance of r11 line 3 binds to its
-    UDP definition (dump line 322)'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (NamedInstance, UnnamedInstance, InstanceWithTwoDelays, InstanceWithDriveStrength,
+    TwoInstancesInOneStatement, ArrayOfInstances)
+  hlc_reports: 'No message. Tests: UDP instances used like gate instances: named, unnamed, delays, strength, several per
+    statement, array. r43: a named, an unnamed, a delayed, a strength-driven and a two-instance statement of the UDP ctl2
+    (lines 13-17, 19) and an array of its instances (line 18): no message; the instance of r11 line 3 binds to its UDP definition
+    (dump line 322)'
+  status: Supported
 - clause: '29.2'
   requirement: A combinational UDP and a sequential UDP; a sequential UDP can model level-sensitive and edge-sensitive
     behaviour
-  asserted_by: []
-  hlc_reports: 'r42: a latch, a rising-edge flip-flop, the srff of 29.7 and a mixed jk flip-flop (lines 10-46)
-    and r36: no message'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (CombinationalMultiplexer, LevelSensitiveLatch, EdgeSensitiveFlipFlop, MixedLevelAndEdgeEntries)
+  hlc_reports: 'No message. Tests: vpiCombPrim / vpiSeqPrim on combinational, level- and edge-sensitive UDPs. r42: a latch,
+    a rising-edge flip-flop, the srff of 29.7 and a mixed jk flip-flop (lines 10-46) and r36: no message'
+  status: Supported
 - clause: '29.2'
   requirement: '"Each UDP has exactly one output, which can be in one of three states: 0, 1, or x."'
   asserted_by: []
@@ -123,10 +129,13 @@ requirements:
   requirement: '"They shall not appear between the keywords module...endmodule, program...endprogram, interface...endinterface,
     or package...endpackage."'
   asserted_by: []
-  hlc_reports: 'r07, r08, r09 and r10 (a UDP inside a module, a program, an interface and a package): 5, 6, 6 and
-    6 syntax errors, the first at 10:2, 2:2, 2:2 and 2:2, for example [SNT:PA1510] 10:2: Syntax error: extraneous
-    input ''primitive'' expecting {'';'', ''default'', ''module'', ''endmodule'''
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpInModuleTest: DefinitionInsideAModule; hlc/ErrorCatalog/chapter-29/29--error_rules,
+    suite UdpInProgramTest: DefinitionInsideAProgram; hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpInInterfaceTest:
+    DefinitionInsideAnInterface; hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpInPackageTest: DefinitionInsideAPackage'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 25:2: Syntax error. r07, r08, r09 and r10 (a UDP inside a module, a program,
+    an interface and a package): 5, 6, 6 and 6 syntax errors, the first at 10:2, 2:2, 2:2 and 2:2, for example [SNT:PA1510]
+    10:2: Syntax error: extraneous input ''primitive'' expecting {'';'', ''default'', ''module'', ''endmodule'''
+  status: Supported
 - clause: '29.3'
   requirement: '"Implementations may limit the maximum number of UDP definitions in a model, but they shall allow
     at least 256."'
@@ -136,9 +145,13 @@ requirements:
 - clause: '29.3'
   requirement: 'Syntax 29-1: non-ANSI and ANSI headers, an attribute before primitive, the (.*) header, an end label
     endprimitive : name and an extern ANSI declaration'
-  asserted_by: []
-  hlc_reports: 'r11 (lines 7-25) and r12 (line 9): no message (control)'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (CombinationalMultiplexer, AbbreviatedMultiplexer, AttributeAndEndLabel)
+  hlc_reports: 'No message. Tests: non-ANSI and ANSI headers, attribute and end label pass; (.*) header only in the skipped
+    extern test (ambiguous with extern ANSI); extern ANSI form not tested. r11 (lines 7-25) and r12 (line 9): no message
+    (control)'
+  status: Partially supported
 - clause: '29.3'
   requirement: 'Syntax 29-1: extern udp_nonansi_declaration'
   asserted_by: []
@@ -150,52 +163,68 @@ requirements:
 - clause: 29.3.1
   requirement: 'A UDP definition has one of two forms, each "terminated by the keyword endprimitive": non-ANSI
     (header, port declarations, state table) or ANSI (header with port declarations, state table)'
-  asserted_by: []
-  hlc_reports: 'r14: [SNT:PA1510] 15: Syntax error: missing ''endprimitive'' at ''module'',. Both forms without
-    error: r11 (lines 7 and 14), r12'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpNoEndprimitiveTest: MissingEndprimitive; 29.3--udp-prim-type
+    (CombinationalMultiplexer, AbbreviatedMultiplexer)'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 30: Syntax error. r14: [SNT:PA1510] 15: Syntax error: missing ''endprimitive''
+    at ''module'',. Both forms without error: r11 (lines 7 and 14), r12'
+  status: Supported
 - clause: 29.3.1
   requirement: '"UDPs have multiple input ports": a UDP needs at least one input port'
   asserted_by: []
-  hlc_reports: 'r15: [SNT:PA1510] 9:21: Syntax error: mismatched input '')'' expecting '','', for no_input (o),
-    then 2 more syntax errors (12:4, 13:2). HLC rejects the UDP'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpNoInputTest: NoInputPort'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 24:21: Syntax error. r15: [SNT:PA1510] 9:21: Syntax error: mismatched input '')''
+    expecting '','', for no_input (o), then 2 more syntax errors (12:4, 13:2). HLC rejects the UDP'
+  status: Supported
 - clause: 29.3.1
   requirement: '"bidirectional inout ports are not permitted on UDPs"'
   asserted_by: []
-  hlc_reports: 'r04: [SNT:PA1510] 10:2: Syntax error: mismatched input ''inout'' expecting {''input'', ''output'',
-    ''reg'', ''(*''},, Syntax error: mismatched input ''inout'' expecting {''input'', ''output'', ''reg'', ''(*''},
-    [SNT:PA1510] 11:2: Syntax error: mismatched input ''input'' expecting <EOF>, and Illegal UDP declaration:'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpInoutPortTest: InoutPort'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26:2: Syntax error. r04: [SNT:PA1510] 10:2: Syntax error: mismatched input ''inout''
+    expecting {''input'', ''output'', ''reg'', ''(*''},, Syntax error: mismatched input ''inout'' expecting {''input'',
+    ''output'', ''reg'', ''(*''}, [SNT:PA1510] 11:2: Syntax error: mismatched input ''input'' expecting <EOF>, and Illegal
+    UDP declaration:'
+  status: Supported
 - clause: 29.3.1
   requirement: '"All ports of a UDP shall be scalar; vector ports are not permitted."'
   asserted_by: []
-  hlc_reports: 'r05: [SNT:PA1510] 11:8: Syntax error: mismatched input ''['' expecting {''this'', ''randomize'',
-    ''sample'', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER}, for a vector input and a second error at 12:2. r06: [SNT:PA1510]
-    10:9: Syntax error: no viable alternative at input ''output ['''
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpVectorInputTest: VectorInputPort; hlc/ErrorCatalog/chapter-29/29--error_rules,
+    suite UdpVectorOutputTest: VectorOutputPort'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26:8: Syntax error, [SNT:PA1510] 25:9: Syntax error. r05: [SNT:PA1510] 11:8:
+    Syntax error: mismatched input ''['' expecting {''this'', ''randomize'', ''sample'', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER},
+    for a vector input and a second error at 12:2. r06: [SNT:PA1510] 10:9: Syntax error: no viable alternative at input
+    ''output ['''
+  status: Supported
 - clause: 29.3.1
   requirement: '"The output port shall be the first port in the port list."'
-  asserted_by: []
-  hlc_reports: 'r03: [ERR:CP3480] 9:11: Invalid ports or declarations in primitive "out_last". for out_last (a, b, o). HLC rejects the
-    UDP'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (CombinationalMultiplexer)
+  hlc_reports: 'No message. Tests: only legal UDPs check the output io decl is first; no test that an output placed later
+    is rejected. r03: [ERR:CP3480] 9:11: Invalid ports or declarations in primitive "out_last". for out_last (a, b, o).
+    HLC rejects the UDP'
+  status: Partially supported
 - clause: 29.3.2
   requirement: '"UDPs shall contain input and output port declarations."'
   asserted_by: []
-  hlc_reports: 'r16: [ERR:CP3481] 13:5: Invalid row in the table of primitive "0" 0 : 0. for no_decl, whose port b is not declared
-    (line 9), and [ERR:CP3480] 16:11: Illegal UDP 16:11: Illegal UD declaration: no_out_decl. for a UDP without
-    an output declaration. HLC rejects both, the first with a message about a table entry (OBS-1)'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpRulesErrTest: MissingOutputDeclaration'
+  hlc_reports: 'Tests expect: [ERR:CP3480] 33:11: Invalid ports or declarations in primitive "no_out_decl". Tests: missing
+    output declaration reported; an undeclared input port was judged ambiguous and is not tested. r16: [ERR:CP3481] 13:5:
+    Invalid row in the table of primitive "0" 0 : 0. for no_decl, whose port b is not declared (line 9), and [ERR:CP3480]
+    16:11: Illegal UDP 16:11: Illegal UD declaration: no_out_decl. for a UDP without an output declaration. HLC rejects
+    both, the first with a message about a table entry (OBS-1)'
+  status: Partially supported
   findings:
   - OBS-1
 - clause: 29.3.2
   requirement: The output port declaration is followed by "one output port name"
   asserted_by: []
-  hlc_reports: 'r02: [SNT:PA1510] 9:31: Syntax error: mismatched input ''o2'' expecting {''input'', ''(*''}, and
-    input ''o2'' expecting {''input'', ''(*''}, [SNT:PA1510] 10:2: Syntax error: mismatched input ''table'' expecting
-    <EOF>, for output o1, o2 in an ANSI header. HLC rejects it'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpTwoOutputNamesTest: TwoNamesInTheOutputDeclaration'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 24:32: Syntax error. r02: [SNT:PA1510] 9:31: Syntax error: mismatched input ''o2''
+    expecting {''input'', ''(*''}, and input ''o2'' expecting {''input'', ''(*''}, [SNT:PA1510] 10:2: Syntax error: mismatched
+    input ''table'' expecting <EOF>, for output o1, o2 in an ANSI header. HLC rejects it'
+  status: Supported
 - clause: 29.3.2
   requirement: '"Sequential UDPs shall contain a reg declaration for the output port, either in addition to the
     output declaration ... or as part of the output_declaration."'
@@ -215,10 +244,12 @@ requirements:
 - clause: 29.3.2
   requirement: '"Implementations may limit the maximum number of inputs to a UDP, but they shall allow at least
     9 inputs for sequential UDPs and 10 inputs for combinational UDPs."'
-  asserted_by: []
-  hlc_reports: 'r18: a combinational UDP with 10 inputs (line 1) and a sequential UDP with 9 inputs (line 9), both
-    instantiated: no message'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (MinimumInputCounts)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r18: a combinational UDP with 10 inputs (line 1) and
+    a sequential UDP with 9 inputs (line 9), both instantiated: no message'
+  status: Supported
 - clause: 29.3.2
   requirement: '"Wherever primitive terminals are mentioned, the text shall also apply to UDP terminals."'
   asserted_by: []
@@ -243,10 +274,13 @@ requirements:
   status: Supported
 - clause: 29.3.4
   requirement: Sequential rows have "an additional field" for the current state, delimited by colons
-  asserted_by: []
-  hlc_reports: 'r39: [SNT:PA1510] 14:14: Syntax error: mismatched input '';'' expecting '':'', for the row (01)
-    0 : 0; without a current state. HLC rejects it'
-  status: Not tested
+  asserted_by:
+  - illegal_udp_table
+  - 29.3--udp-prim-type
+  asserted_note: illegal_udp_table (SequentialRowWithoutCurrentState); 29.3--udp-prim-type (LevelSensitiveLatch, EdgeSensitiveFlipFlop)
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26:15: Syntax error. r39: [SNT:PA1510] 14:14: Syntax error: mismatched input
+    '';'' expecting '':'', for the row (01) 0 : 0; without a current state. HLC rejects it'
+  status: Supported
 - clause: 29.3.4
   requirement: '"A row such as the following one is illegal: (01) (10) 0 : 0 : 1 ;"'
   asserted_by: []
@@ -292,36 +326,52 @@ requirements:
 - clause: 29.3.6
   requirement: 'Table 29-1: the symbols 0, 1, x, ?, b, -, (vw), *, r, f, p and n (in either case) are valid in the
     table part, in their permitted fields'
-  asserted_by: []
-  hlc_reports: 'r36: every symbol in a legal field, and the abbreviated multiplexer of 29.4: no message'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (TableSymbols, MixedLevelAndEdgeEntries, EdgeSensitiveFlipFlop)
+  hlc_reports: 'No message. Tests: every symbol in a legal field, compiles without error. r36: every symbol in a legal field,
+    and the abbreviated multiplexer of 29.4: no message'
+  status: Supported
 - clause: 29.3.6
   requirement: 'Output fields take only 0, 1 and x (Annex A: output_symbol), and - only in a sequential UDP; ?,
     b, edge symbols and transitions are not permitted there'
-  asserted_by: []
-  hlc_reports: 'r29 (- in a combinational output), r30 (?) and r33 (a transition) are syntax errors (13:8, 13:9,
-    13:8). No message for 0 : b; (r31 line 13) or 0 : r; (r32 line 13) (BUG-9)'
+  asserted_by:
+  - illegal_udp_table
+  asserted_note: illegal_udp_table (DashInACombinationalOutput, QuestionMarkInTheOutput, TransitionInTheOutput)
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26:8: Syntax error, [SNT:PA1510] 26:10: Syntax error. Tests: -, ? and (vw) rejected
+    (pass); b and r in the output field skipped. Skipped case LevelOrEdgeSymbolInTheOutputField: HLC accepts b and an edge
+    symbol in the output field of a UDP table row (IEEE 1800-2023 29.3.6). r29 (- in a combinational output), r30 (?) and
+    r33 (a transition) are syntax errors (13:8, 13:9, 13:8). No message for 0 : b; (r31 line 13) or 0 : r; (r32 line 13)
+    (BUG-9)'
   status: Partially supported
   findings:
   - BUG-9
 - clause: 29.3.6
   requirement: 'Combinational entries use level symbols only (Annex A: combinational_entry ::= level_input_list
     : output_symbol ;): no transition and no edge symbol'
-  asserted_by: []
-  hlc_reports: 'r34 ((01) : 1;) and r35 (* : 1;): [SNT:PA1510] 13:12: Syntax error: mismatched input '';'' expecting
-    '':'', and 13:9. HLC rejects both'
-  status: Not tested
+  asserted_by:
+  - illegal_udp_table
+  asserted_note: illegal_udp_table (TransitionInACombinationalRow, EdgeSymbolInACombinationalRow)
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26:15: Syntax error, [SNT:PA1510] 26:10: Syntax error. r34 ((01) : 1;) and r35
+    (* : 1;): [SNT:PA1510] 13:12: Syntax error: mismatched input '';'' expecting '':'', and 13:9. HLC rejects both'
+  status: Supported
 - clause: '29.4'
   requirement: A combinational UDP drives its output from the current input states; the two multiplexers of 29.4
-  asserted_by: []
-  hlc_reports: 'r36 (sym_mux, line 21): no message. The output value is run-time behaviour'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (CombinationalMultiplexer, AbbreviatedMultiplexer)
+  hlc_reports: 'No message. Tests: definitions compile and are modeled; output value is run time. r36 (sym_mux, line 21):
+    no message. The output value is run-time behaviour'
+  status: Supported
 - clause: '29.5'
   requirement: A level-sensitive sequential UDP is a combinational-style table with a reg output and a current-state
     field; the latch of 29.5
-  asserted_by: []
-  hlc_reports: 'r42 (latch, line 36): no message. Behaviour is run time'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (LevelSensitiveLatch)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r42 (latch, line 36): no message. Behaviour is run
+    time'
+  status: Supported
 - clause: '29.6'
   requirement: '"Each table entry can have a transition specification on at most one input." (Annex A: one edge_indicator
     per row)'
@@ -334,30 +384,42 @@ requirements:
 - clause: '29.6'
   requirement: '"All transitions that do not affect the output shall be explicitly specified"; unspecified transitions
     default to x, so the LRM requires no diagnostic'
-  asserted_by: []
-  hlc_reports: 'r42 (edge_unspec, line 1): a flip-flop with two rows only: no message, as the default x makes it
-    legal'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (UnspecifiedTransitions)
+  hlc_reports: 'No message. Tests: legal, no error. r42 (edge_unspec, line 1): a flip-flop with two rows only: no message,
+    as the default x makes it legal'
+  status: Supported
 - clause: '29.6'
   requirement: The rising-edge D flip-flop d_edge_ff of 29.6
-  asserted_by: []
-  hlc_reports: 'r42 (line 23): no message'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (EdgeSensitiveFlipFlop)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r42 (line 23): no message'
+  status: Supported
 - clause: '29.7'
   requirement: The initial statement is optional and holds "one procedural assignment statement", not a block
-  asserted_by: []
-  hlc_reports: 'r22: [SNT:PA1511] 2:10: "begin" is a reserved keyword and cannot be used as a name. and [SNT:PA1510] 2:26: Syntax error: extraneous
-    input ''end'' expecting ''table'', for initial begin q = 1''b1; end. HLC rejects it. Without an initial statement:
-    no message (r42 line 1)'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpInitialBlockTest: BlockInAnInitialStatement; 29.3--udp-prim-type
+    (InitialStatement)'
+  hlc_reports: 'Tests expect: [SNT:PA1511] 25:10: "..." is a reserved keyword and cannot be used as a name. r22: [SNT:PA1511]
+    2:10: "begin" is a reserved keyword and cannot be used as a name. and [SNT:PA1510] 2:26: Syntax error: extraneous input
+    ''end'' expecting ''table'', for initial begin q = 1''b1; end. HLC rejects it. Without an initial statement: no message
+    (r42 line 1)'
+  status: Supported
 - clause: '29.7'
   requirement: '"The procedural assignment statement shall assign a value to a reg whose identifier matches the
     identifier of the output port"; Syntax 29-1 allows initial only in a sequential UDP'
-  asserted_by: []
-  hlc_reports: 'r21: [ERR:CP3340] 6:11: The left-hand side cannot be assigned (see "x"). for a reg that is not the output.
-    r24: [SNT:PA1510] 6:9: Syntax error: mismatched input '';'' expecting '':'', and 7:4 for initial in a combinational
-    UDP. HLC rejects both'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpInitialCombinationalTest: InitialStatementInACombinationalUdp;
+    29.3--udp-prim-type (InitialStatement)'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 27:10: Syntax error. Tests: initial in a combinational UDP rejected, legal lhs
+    is q; a reg other than the output (r21) not tested. r21: [ERR:CP3340] 6:11: The left-hand side cannot be assigned (see
+    "x"). for a reg that is not the output. r24: [SNT:PA1510] 6:9: Syntax error: mismatched input '';'' expecting '':'',
+    and 7:4 for initial in a combinational UDP. HLC rejects both'
+  status: Partially supported
 - clause: '29.7'
   requirement: '"The procedural assignment statement shall assign one of the following values: 1''b1, 1''b0, 1''bx,
     1, 0"'
@@ -369,9 +431,11 @@ requirements:
 - clause: '29.7'
   requirement: '"Delays are not permitted in a UDP initial statement."'
   asserted_by: []
-  hlc_reports: 'r23: [SNT:PA1510] 2:10: Syntax error: extraneous input ''#1'' expecting {''this'', ''randomize'',
-    ''sample'', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER}, for initial #1 q = 1''b1;. HLC rejects it'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-29/29--error_rules, suite UdpInitialDelayTest: DelayInAnInitialStatement'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 25:10: Syntax error. r23: [SNT:PA1510] 2:10: Syntax error: extraneous input ''#1''
+    expecting {''this'', ''randomize'', ''sample'', ESCAPED_IDENTIFIER, SIMPLE_IDENTIFIER}, for initial #1 q = 1''b1;. HLC
+    rejects it'
+  status: Supported
 - clause: '29.7'
   requirement: The initial value is the state when simulation starts and "a delay specification on an instantiated
     UDP does not delay the simulation time of the assignment"
@@ -381,21 +445,29 @@ requirements:
 - clause: '29.8'
   requirement: 'Syntax 29-2: an optional instance name, one or more instances per statement, drive strength and
     delay2 on a UDP instance'
-  asserted_by: []
-  hlc_reports: 'r43 (lines 13-17, 19): no message (control)'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (NamedInstance, UnnamedInstance, InstanceWithTwoDelays, InstanceWithDriveStrength,
+    TwoInstancesInOneStatement)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r43 (lines 13-17, 19): no message (control)'
+  status: Supported
 - clause: '29.8'
   requirement: '"Only two delays may be specified because z is not supported for UDPs."'
-  asserted_by: []
-  hlc_reports: 'r44: [SNT:PA1510] 12:21: Syntax error: mismatched input ''('' expecting '';'', for #(1, 2, 3). HLC
-    rejects it. Two delays: no message (r43 line 16)'
-  status: Not tested
+  asserted_by:
+  - illegal_udp_table
+  - 29.3--udp-prim-type
+  asserted_note: illegal_udp_table (ThreeDelaysOnAnInstance); 29.3--udp-prim-type (InstanceWithTwoDelays)
+  hlc_reports: 'Tests expect: [SNT:PA1510] 32:20: Syntax error. r44: [SNT:PA1510] 12:21: Syntax error: mismatched input
+    ''('' expecting '';'', for #(1, 2, 3). HLC rejects it. Two delays: no message (r43 line 16)'
+  status: Supported
 - clause: '29.8'
   requirement: '"An optional range may be specified for an array of UDP instances."'
-  asserted_by: []
-  hlc_reports: 'r43: no message for ctl2 i6 [3:0] (ya, a, b); with the 4-bit net ya, as for the array of gates g6
-    [3:0] (yb, a, b); (line 20)'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (ArrayOfInstances)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r43: no message for ctl2 i6 [3:0] (ya, a, b); with
+    the 4-bit net ya, as for the array of gates g6 [3:0] (yb, a, b); (line 20)'
+  status: Supported
 - clause: '29.8'
   requirement: '"The terminal connection order is as specified in the UDP definition": one terminal for each port
     (interpretation)'
@@ -412,9 +484,11 @@ requirements:
   status: Not applicable
 - clause: '29.9'
   requirement: A table may mix level-sensitive and edge-sensitive entries; the jk flip-flop of 29.9
-  asserted_by: []
-  hlc_reports: 'r42 (jk_edge_ff, line 46): no message'
-  status: Not tested
+  asserted_by:
+  - 29.3--udp-prim-type
+  asserted_note: 29.3--udp-prim-type (MixedLevelAndEdgeEntries)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r42 (jk_edge_ff, line 46): no message'
+  status: Supported
 - clause: '29.9'
   requirement: '"the edge-sensitive cases are processed first, followed by level-sensitive cases"; the level-sensitive
     case decides when they differ'
