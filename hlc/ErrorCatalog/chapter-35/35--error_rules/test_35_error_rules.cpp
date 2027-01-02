@@ -28,6 +28,12 @@
 // same import written with a plain (non-escaped) identifier parses cleanly.
 // HLC simply cannot parse an escaped identifier in the linkage-name position,
 // legal or not, so the syntax errors are asserted nowhere below.
+//
+// DpiDeclarationsIllegalTest (35--dpi-declarations-illegal.hlc) covers the DPI import and export
+// declarations the standard forbids, each reported on its own line. Its
+// DefaultLinkageNameThatIsNotACIdentifier case is not the same as row 1108: row 1108 writes an
+// explicit c_identifier as an escaped name, while that case has no c_identifier and takes the
+// linkage name from an escaped subroutine name (35.5.4: "either directly or indirectly").
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
@@ -119,13 +125,118 @@ TEST_F(Chapter35ErrorRulesTest, DeprecatedDpiSpecStringOfRow1109ImportIsDiagnose
 
 // --- the dpi_spec_string is a property of the import, not an expression ------
 
-TEST_F(Chapter35ErrorRulesTest, DpiCSpecStringIsRecordedOnTheImport) {
-  expectDpiImport("r1109_m", "r1109_f", vpiDPIC);
-}
+TEST_F(Chapter35ErrorRulesTest, DpiCSpecStringIsRecordedOnTheImport) { expectDpiImport("r1109_m", "r1109_f", vpiDPIC); }
 
 TEST_F(Chapter35ErrorRulesTest, DeprecatedDpiSpecStringIsRecordedOnTheImport) {
   expectDpiImport("r1109_n", "r1109_f", vpiDPI);
   expectDpiImport("r1123_m", "r1123_f", vpiDPI);
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 35--dpi-declarations-illegal.sv: DPI import and export declarations that the standard
+// forbids, each reported on its own line. All of them are decided by the declarations alone.
+//
+// NOT CHECKED: rules that depend on the foreign-language side or on run time (35.5.1, 35.5.3,
+// 35.9), and the deprecated "DPI" string, which has its own test.
+
+class DpiDeclarationsIllegalTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "35--dpi-declarations-illegal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+// 35.5.2 (p.974): "Only nonvoid functions with no output or inout arguments can be specified as
+// pure."
+TEST_F(DpiDeclarationsIllegalTest, PureOnVoidOrOutputOrInoutFunction) {
+  GTEST_SKIP() << "HLC accepts pure on a void import and on an import with an output or inout "
+                  "argument (IEEE 1800-2023 35.5.2)";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "pv", 28), nullptr) << "void pure function";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "po", 29), nullptr) << "output argument";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "pio", 30), nullptr) << "inout argument";
+}
+
+// 35.5.5 (p.979): "The following SystemVerilog data types are allowed for imported function results:
+// void, byte, shortint, int, longint, real, shortreal, chandle, and string; Scalar values of type bit
+// and logic". integer is allowed for arguments (35.5.6) but not for results.
+TEST_F(DpiDeclarationsIllegalTest, IntegerResultOfImport) {
+  GTEST_SKIP() << "HLC accepts an import whose result type is integer (IEEE 1800-2023 35.5.5)";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "ri", 34), nullptr);
+}
+
+// 35.5.4 (p.978): "If not provided, this defaults to the same identifier as the SystemVerilog
+// subroutine name. In either case, this linkage name shall conform to C identifier syntax. An error
+// shall occur if the c_identifier, either directly or indirectly, does not conform to these rules."
+// 35.7 (p.982): "For rules describing c_identifier, see 35.4."
+TEST_F(DpiDeclarationsIllegalTest, DefaultLinkageNameThatIsNotACIdentifier) {
+  GTEST_SKIP() << "HLC accepts an escaped subroutine name that is not a C identifier as the linkage "
+                  "name of an import or export (IEEE 1800-2023 35.4, 35.5.4)";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "foo.bar", 38), nullptr) << "import";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "g+", 40), nullptr) << "export";
+}
+
+// 35.5.4 (p.978): "For any given c_identifier (whether explicitly defined with c_identifier= or
+// automatically determined from the subroutine name), all declarations, regardless of scope, shall
+// have exactly the same type signature." Both modules import sg, once with an int and once with a
+// real argument; which of the two is reported is not specified.
+TEST_F(DpiDeclarationsIllegalTest, SameLinkageNameWithDifferentSignatures) {
+  GTEST_SKIP() << "HLC accepts two imports of one linkage name with different argument types in "
+                  "different modules (IEEE 1800-2023 35.5.4)";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "sg"), nullptr);
+}
+
+// 35.5.4 (p.978): "The qualifier ref cannot be used in import declarations." Syntax 35-1 footnote 27
+// (p.977): "class types cannot be passed at all". 35.5.6 (p.979): "The following SystemVerilog types
+// are the only permitted types for formal arguments of import and export subroutines" (event is not
+// one of them). 35.5.6.1 (p.980): "an unsized dimension shall be the sole packed dimension of a
+// formal argument."
+TEST_F(DpiDeclarationsIllegalTest, ForbiddenFormalArguments) {
+  GTEST_SKIP() << "HLC accepts a ref, a class-type and an event formal argument and an unsized packed "
+                  "dimension next to a sized one in an import (IEEE 1800-2023 35.5.4, 35.5.6, "
+                  "35.5.6.1)";
+  EXPECT_NE(findEvent(EventType::IllegalDpiArgument, "a", 52), nullptr) << "ref argument";
+  EXPECT_NE(findEvent(EventType::IllegalDpiArgument, "obj", 53), nullptr) << "class-type argument";
+  EXPECT_NE(findEvent(EventType::IllegalDpiArgument, "e", 54), nullptr) << "event argument";
+  EXPECT_NE(findEvent(EventType::IllegalDpiArgument, "a", 55), nullptr) << "bit [] [3:0]";
+}
+
+// 35.5.4 (p.977): "multiple imports of the same subroutine name into the same scope are forbidden."
+TEST_F(DpiDeclarationsIllegalTest, SameSubroutineImportedTwiceInOneScope) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "ti", 60), nullptr);
+}
+
+// 35.7 (p.982): "such functions shall adhere to the same restrictions on argument types and results
+// as imposed on imported functions. It is an error to export a function that does not satisfy such
+// constraints." 35.5.6.1 (p.980): "Exported SystemVerilog functions cannot have formal arguments
+// specified as open arrays." 35.5.5 (p.979): "The same restrictions apply for the result types of
+// exported functions."
+TEST_F(DpiDeclarationsIllegalTest, ExportOfFunctionWithForbiddenTypes) {
+  GTEST_SKIP() << "HLC accepts the export of a function with an open-array argument, a packed-vector "
+                  "result or a class-type argument (IEEE 1800-2023 35.5.5, 35.5.6.1, 35.7)";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "eo", 65), nullptr) << "open-array argument";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "er", 67), nullptr) << "logic [7:0] result";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "ec", 69), nullptr) << "class-type argument";
+}
+
+// 35.7 (p.982): "Only one export declaration per function is allowed in a given scope."
+TEST_F(DpiDeclarationsIllegalTest, FunctionExportedTwiceInOneScope) {
+  EXPECT_NE(findEvent(EventType::MultiplyDefinedTaskFunc, "et2", 75), nullptr);
+}
+
+// 35.4 (p.973): "Multiple export declarations with the same c_identifier in the same scope are
+// forbidden." 35.7 (p.982): "No two functions in the same SystemVerilog scope can be exported with
+// the same explicit or implicit c_identifier."
+TEST_F(DpiDeclarationsIllegalTest, TwoFunctionsExportedWithOneCIdentifier) {
+  GTEST_SKIP() << "HLC accepts two functions exported with the same c_identifier in one module "
+                  "(IEEE 1800-2023 35.4, 35.7)";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "eb", 82), nullptr);
+}
+
+// 35.7 (p.982): "Export declarations are allowed to occur only in the scope in which the function
+// being exported is defined." pf is defined in package p_other and only imported into the module.
+TEST_F(DpiDeclarationsIllegalTest, ExportOutsideTheDefiningScope) {
+  GTEST_SKIP() << "HLC does not report the export of a function defined in another scope (IEEE "
+                  "1800-2023 35.7)";
+  EXPECT_NE(findEvent(EventType::IllegalDpiDeclaration, "pf", 91), nullptr);
 }
 
 }  // namespace hlc
