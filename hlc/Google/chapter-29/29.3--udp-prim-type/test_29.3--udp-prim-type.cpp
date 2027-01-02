@@ -14,6 +14,9 @@
  limitations under the License.
 */
 
+// Suite UdpExternTest (29.3--udp-extern.hlc, fixture tests/Google/chapter-29/29.3--udp-extern.sv): an
+// extern UDP declaration with a non-ANSI header and its (.*) definition are one UDP (29.3, 23.5).
+//
 // Source under test: tests/Google/chapter-29/29.3--udp-prim-type.sv
 //
 //    8: primitive dff_before (output reg q, input clk, d);   // sequential
@@ -52,10 +55,19 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/assignment.h>
+#include <hldb/attribute.h>
+#include <hldb/constant.h>
 #include <hldb/design.h>
+#include <hldb/initial.h>
+#include <hldb/io_decl.h>
 #include <hldb/module.h>
+#include <hldb/prim_term.h>
 #include <hldb/primitive.h>
+#include <hldb/range.h>
+#include <hldb/ref_obj.h>
 #include <hldb/udp.h>
+#include <hldb/udp_array.h>
 #include <hldb/udp_defn.h>
 #include <hldb/vpi_user.h>
 
@@ -63,6 +75,54 @@
 #include <string_view>
 
 namespace hlc {
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 29.3--udp-extern.sv: an extern UDP declaration with a non-ANSI header, followed by the
+// definition that uses (.*) for its ports.
+//
+// IEEE 1800-2023:
+//   - 29.3, Syntax 29-1: udp_declaration includes "extern udp_nonansi_declaration" and
+//     "primitive udp_identifier ( . * ) ; { udp_port_declaration } udp_body endprimitive".
+//   - 23.5: ".* as the ports ... shall be equivalent to placing the ports ... of the extern
+//     declaration" on the definition, so the pair is one UDP, primitive ext_nonansi (o, a, b).
+//   - 37.35/37.36: the instance has the udp defn, with its io decls and table entries.
+//
+// Checked: the design has one definition named ext_nonansi, and the instance u1 refers to it, with
+// the ports and rows of the (.*) definition.
+
+class UdpExternTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "29.3--udp-extern.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpExternTest, ExternNonAnsiDeclarationAndDefinitionAreOneUdp) {
+  GTEST_SKIP() << "HLC rejects an extern UDP declaration with a non-ANSI header and reports its (.*) "
+                  "definition as a second definition (IEEE 1800-2023 29.3, 23.5)";
+  ASSERT_NE(m_design, nullptr);
+  ASSERT_NE(m_design->getAllUdps(), nullptr);
+  size_t count = 0;
+  for (const hldb::UdpDefn *udp : *m_design->getAllUdps()) {
+    if (udp->getName() == std::string_view("ext_nonansi")) ++count;
+  }
+  EXPECT_EQ(count, 1u) << "the extern declaration and the (.*) definition are one UDP";
+
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+  const hldb::Udp *const u1 = hldb::findByName<hldb::Udp>("u1", top->getPrimitives());
+  ASSERT_NE(u1, nullptr);
+  const hldb::UdpDefn *const definition = u1->getUdpDefn();
+  ASSERT_NE(definition, nullptr);
+  EXPECT_EQ(definition->getPrimType(), vpiCombPrim);
+  ASSERT_NE(definition->getIODecls(), nullptr);
+  ASSERT_EQ(definition->getIODecls()->size(), 3u);
+  EXPECT_EQ(definition->getIODecls()->at(0)->getName(), std::string_view("o"));
+  EXPECT_EQ(definition->getIODecls()->at(0)->getDirection(), vpiOutput);
+  EXPECT_EQ(definition->getIODecls()->at(1)->getDirection(), vpiInput);
+  EXPECT_EQ(definition->getIODecls()->at(2)->getDirection(), vpiInput);
+  ASSERT_NE(definition->getTableEntries(), nullptr);
+  EXPECT_EQ(definition->getTableEntries()->size(), 3u);
+}
 
 class UdpPrimTypeTest : public Test {
  public:
