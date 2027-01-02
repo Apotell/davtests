@@ -37,6 +37,10 @@
 // and is expected to fail (red) until Clause 20 semantic checking is
 // implemented -- per project convention this is written as the real
 // assertion, never as an assertion that the diagnostic is absent.
+//
+// Second suite, ArgumentCountIllegalTest (fixture 20--argument-count-illegal.hlc, source
+// tests/Google/chapter-20/20--argument-count-illegal.sv): Clause 20 system calls with fewer or more
+// arguments than the syntax box or prototype of their subclause gives, each checked at the call.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
@@ -108,6 +112,52 @@ TEST_F(Chapter20ErrorRulesTest, Row746_RandomSeedMustBeIntegralVariable) {
   // the seed, not a variable.
   EXPECT_NE(findEvent(EventType::IllegalAssignmentLhs, "r746_m"), nullptr)
       << "$random's seed argument must be an integral variable, not a constant (IEEE 1800-2023 20.14.1)";
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 20--argument-count-illegal.sv: Clause 20 system calls with a wrong number of arguments.
+// The syntax boxes and prototypes of Clause 20 fix how many arguments each call takes; a call outside
+// them is an error. The count is written in the source, so this needs no elaboration.
+//
+// Checked: MissingArgument or TooManyArguments at the call -- line:column in the fixture.
+//
+// HLC reports none of these today: the test is skipped with the reason, and asserts the errors the
+// standard requires.
+
+class ArgumentCountIllegalTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "20--argument-count-illegal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(ArgumentCountIllegalTest, WrongNumberOfArguments) {
+  GTEST_SKIP() << "HLC accepts Clause 20 system calls with fewer or more arguments than their syntax gives (IEEE "
+                  "1800-2023 20.2, 20.3, 20.4.3, 20.5, 20.8.2, 20.9, 20.11, 20.15)";
+  // Syntax 20-1: $stop [ ( n ) ] ; -- $stop(1, 2);
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 16, 5), nullptr);
+  // Syntax 20-1: $exit [ ( ) ] ; -- $exit(0);
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 17, 5), nullptr);
+  // Syntax 20-2: $time -- t = $time(1);
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 18, 9), nullptr);
+  // Syntax 20-5: $timeformat [ ( units_number , precision_number , suffix_string , minimum_field_width ) ] ;
+  // -- $timeformat(-9, 3);
+  EXPECT_NE(findEvent(EventType::MissingArgument, 19, 5), nullptr);
+  // 20.5: integer $rtoi ( real_val ) -- c = $rtoi(1.0, 2.0);
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 20, 9), nullptr);
+  // Table 20-4: $sin(x) -- r = $sin(x, x);
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 21, 9), nullptr);
+  // Table 20-4: $pow(x,y) -- r = $pow(x);
+  EXPECT_NE(findEvent(EventType::MissingArgument, 22, 9), nullptr);
+  // Syntax 20-10: $countbits ( expression , list_of_control_bits ) -- c = $countbits(v);
+  EXPECT_NE(findEvent(EventType::MissingArgument, 23, 9), nullptr);
+  // Syntax 20-10: $onehot ( expression ) -- c = $onehot(v, v);
+  EXPECT_NE(findEvent(EventType::TooManyArguments, 24, 9), nullptr);
+  // Syntax 20-12: $assertcontrol ( control_type [ , ... ] ) ; -- $assertcontrol();
+  EXPECT_NE(findEvent(EventType::MissingArgument, 25, 5), nullptr);
+  // 20.15: $q_full (q_id , status ) -- c = $q_full(1);
+  EXPECT_NE(findEvent(EventType::MissingArgument, 26, 9), nullptr);
+  // 20.15: $q_initialize ( q_id , q_type , max_length , status ) ; -- $q_initialize(1, 1, 10);
+  EXPECT_NE(findEvent(EventType::MissingArgument, 27, 5), nullptr);
 }
 
 }  // namespace hlc
