@@ -23,16 +23,29 @@
 //
 // Behaviour observed while writing this file (hlc.exe -d db over the fixture):
 // r573_sub compiles, and the instantiation inside the checker is rejected by
-// the grammar with a single syntax error at 13:2.
+// the grammar with a syntax error at 13:2.
 //
 // Rows 580, 582, 596, 597 were merged in from a sibling snapshot of this same
 // catalog file. All four are semantic (COMP/LINT) violations that parse
 // cleanly. Rows 580, 582 and 597 are not yet implemented in HLC's Linter and
 // are marked GTEST_SKIP() accordingly -- see each test's own comment.
+//
+// The tests without a row number cover rules of Clause 17 that the catalog does
+// not list; their code is at the end of the fixture.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
+
+#include <hldb/Utils.h>
+#include <hldb/checker_decl.h>
+#include <hldb/checker_typespec.h>
+#include <hldb/design.h>
+#include <hldb/module.h>
+#include <hldb/package.h>
+#include <hldb/ref_instance.h>
+
+#include <gtest/gtest.h>
 
 namespace hlc {
 
@@ -115,6 +128,52 @@ TEST_F(Chapter17ErrorRulesTest, Row597_FunctionInCheckerAssignmentMustBeSideEffe
   EXPECT_NE(findEvent(EventType::IllegalSideEffect, "r597_f"), nullptr)
       << "a stateful/side-effecting function used in a checker variable assignment must be diagnosed "
          "(IEEE 1800-2023 17.8)";
+}
+
+// --- interfaces and programs cannot be instantiated in a checker (17.2) -----
+
+TEST_F(Chapter17ErrorRulesTest, InterfaceAndProgramInstantiationInsideACheckerIsRejected) {
+  // "Modules, interfaces, and programs shall not be instantiated inside
+  // checkers." Row 573 checks a module; the syntax has no such item either.
+  EXPECT_NE(findEvent(EventType::ParseError, 76, 2), nullptr) << "interface instance (IEEE 1800-2023 17.2)";
+  EXPECT_NE(findEvent(EventType::ParseError, 79, 2), nullptr) << "program instance (IEEE 1800-2023 17.2)";
+}
+
+// --- no nets in a checker body (17.7) ---------------------------------------
+
+TEST_F(Chapter17ErrorRulesTest, NetInsideACheckerIsRejected) {
+  // "Variables may be defined in checkers, but defining nets in the checker
+  // body shall be illegal."
+  EXPECT_NE(findEvent(EventType::ParseError, 84, 2), nullptr) << "wire in a checker (IEEE 1800-2023 17.7)";
+}
+
+// --- no free variables in functions used in checkers (17.8) -----------------
+
+TEST_F(Chapter17ErrorRulesTest, FreeVariableInCheckerFunctionIsRejected) {
+  // "The formal arguments and internal variables of functions used in checkers
+  // shall not be declared as free variables."
+  EXPECT_NE(findEvent(EventType::ParseError, 91, 4), nullptr) << "internal variable (IEEE 1800-2023 17.8)";
+  EXPECT_NE(findEvent(EventType::ParseError, 109, 6), nullptr) << "formal argument (IEEE 1800-2023 17.8)";
+}
+
+// --- a checker named with its package (17.3) --------------------------------
+
+TEST_F(Chapter17ErrorRulesTest, PackageScopedCheckerInstantiation) {
+  GTEST_SKIP()
+      << "HLC reports a syntax error for the legal instance 'scoped_p::scoped_c scoped_i(b);' of a checker in a "
+         "package; Syntax 17-2 allows a package scope before the name per IEEE 1800-2023 Sec 17.3. Fix pending.";
+  EXPECT_EQ(findEvent(EventType::ParseError, 103), nullptr);
+  const hldb::Package *const package = hldb::findByName<hldb::Package>("scoped_p", m_design->getAllPackages());
+  ASSERT_NE(package, nullptr);
+  const hldb::CheckerDecl *const checker =
+      hldb::findByDefName<hldb::CheckerDecl>("scoped_c", package->getCheckerDecls());
+  ASSERT_NE(checker, nullptr);
+  const hldb::Module *const module = hldb::findByDefName<hldb::Module>("scoped_m", m_design->getAllModules());
+  ASSERT_NE(module, nullptr);
+  const hldb::CheckerTypespec *const typespec = hldb::getActual<hldb::CheckerTypespec>(
+      hldb::findByName<hldb::RefInstance>("scoped_i", module->getRefInstances()));
+  ASSERT_NE(typespec, nullptr);
+  EXPECT_EQ(typespec->getCheckerDecl(), checker);
 }
 
 }  // namespace hlc
