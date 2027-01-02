@@ -311,3 +311,114 @@ class embedded_derived extends embedded_base;
     coverpoint secret;
   endgroup
 endclass
+
+// 19.5: data types of coverpoints. The type shall be integral or real, the
+// expression shall be assignment compatible with it, and a real coverpoint
+// needs explicit bins.
+module point_types_m;
+  bit clk;
+  int a;
+  real r;
+  string s;
+  covergroup cg_types @(posedge clk);
+    string cp_string : coverpoint s;
+    cp_inferred : coverpoint s;
+    int cp_compat : coverpoint s;
+    real cp_real : coverpoint r;
+  endgroup
+endmodule
+
+// 19.5: a coverpoint label names a scope, so it cannot be declared twice. The
+// name of an unlabeled coverpoint of a variable is that variable's name.
+module point_labels_m;
+  bit clk;
+  int x, y;
+  covergroup cg_labels @(posedge clk);
+    coverpoint x;
+    x : coverpoint y;
+    b : coverpoint y;
+    b : cross x, y;
+  endgroup
+endmodule
+
+// 19.5: a coverpoint name cannot be used as a value.
+module point_name_m;
+  bit clk;
+  int a;
+  covergroup cg_name @(posedge clk);
+    only_point : coverpoint a;
+    cp_bad : coverpoint only_point;
+  endgroup
+endmodule
+
+// 19.5: what a covergroup_expression may use.
+module point_values_m;
+  bit clk;
+  int a, global_var;
+  function automatic int f_const_ref(const ref int x); return x; endfunction
+  function automatic int f_output(int x, output int y); y = x; return x; endfunction
+  function automatic int f_inout(inout int x); return x; endfunction
+  function automatic int f_global(int x); return x + global_var; endfunction
+  covergroup cg_values(ref int by_ref, input int by_value) @(posedge clk);
+    cp_values : coverpoint a {
+      bins b_variable = {[0:global_var]};
+      bins b_ref = {[0:by_ref]};
+      bins b_const_ref = {[0:f_const_ref(by_value)]};
+      bins b_output = {[0:f_output(by_value, global_var)]};
+      bins b_inout = {[0:f_inout(global_var)]};
+      bins b_global = {[0:f_global(by_value)]};
+      bins b_system = {[0:$urandom]};
+      ignore_bins b_default = default;
+    }
+  endgroup
+endmodule
+
+// 19.5: initializers of the instance constants that a covergroup uses.
+class constant_late;
+  const int lim;
+  bit [3:0] a;
+  covergroup cg_late;
+    coverpoint a { bins b = {[0:lim]}; }
+  endgroup
+  function new();
+    cg_late = new;
+    lim = 5;
+  endfunction
+endclass
+class constant_loop;
+  const int lim;
+  bit [3:0] a;
+  covergroup cg_loop;
+    coverpoint a { bins b = {[0:lim]}; }
+  endgroup
+  function new();
+    for (int i = 0; i < 1; i++) begin
+      lim = 6;
+      cg_loop = new;
+    end
+  endfunction
+endclass
+class constant_fork;
+  const int lim;
+  bit [3:0] a;
+  covergroup cg_fork;
+    coverpoint a { bins b = {[0:lim]}; }
+  endgroup
+  function new();
+    fork
+      begin
+        lim = 7;
+        cg_fork = new;
+      end
+    join_none
+  endfunction
+endclass
+
+// 19.5: a coverpoint with a data type needs a label.
+module point_unlabeled_m;
+  bit clk;
+  bit [3:0] v;
+  covergroup cg_unlabeled @(posedge clk);
+    bit [3:0] coverpoint v;
+  endgroup
+endmodule

@@ -41,6 +41,10 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <algorithm>
+#include <cstdint>
+#include <initializer_list>
+
 namespace hlc {
 
 class Chapter19ErrorRulesTest : public Test {
@@ -50,6 +54,33 @@ class Chapter19ErrorRulesTest : public Test {
 
  protected:
   // The standard requires an error, not a particular one.
+  bool hasErrorAt(uint32_t line, std::initializer_list<uint32_t> types) {
+    return std::any_of(types.begin(), types.end(),
+                       [this, line](uint32_t type) { return findEvent(type, line) != nullptr; });
+  }
+
+  bool hasCoverpointTypeErrorAt(uint32_t line) {
+    return hasErrorAt(line, {EventType::IncompatibleTypes, EventType::IllegalExpressionContext,
+                             EventType::IllegalReferenceContext, EventType::IllegalBins});
+  }
+
+  bool hasDuplicateLabelErrorAt(uint32_t line) {
+    return hasErrorAt(line, {EventType::DuplicateDeclaration, EventType::MultiplyDefinedVariable,
+                             EventType::MultiplyDefinedCovergroup});
+  }
+
+  // A name or a call that its context does not allow.
+  bool hasReferenceErrorAt(uint32_t line) {
+    return hasErrorAt(line, {EventType::IllegalExpressionContext, EventType::IllegalReferenceContext,
+                             EventType::NotAConstantExpression, EventType::IllegalConstantFunction,
+                             EventType::UndefinedVariable});
+  }
+
+  bool hasInitializerErrorAt(uint32_t line) {
+    return hasErrorAt(line, {EventType::AssignmentToConst, EventType::IllegalConstruction,
+                             EventType::IllegalExpressionContext, EventType::IllegalReferenceContext});
+  }
+
   bool hasCovergroupAssignmentErrorAt(uint32_t line) {
     for (const uint32_t type :
          {EventType::IllegalAssignmentLhs, EventType::IllegalAssignmentTarget, EventType::AssignmentToConst,
@@ -404,6 +435,158 @@ TEST_F(Chapter19ErrorRulesTest, DerivedCovergroupCoveringLocalBasePropertyIsReje
               (findEvent(EventType::IllegalReferenceContext, 311) != nullptr) ||
               (findEvent(EventType::IllegalExpressionContext, 311) != nullptr))
       << "a derived covergroup cannot cover a local property of the base class (IEEE 1800-2023 19.4)";
+}
+
+// --- 19.5: coverpoint data types ---------------------------------------------
+
+// "If a data type is specified, then a cover_point_identifier shall also be
+// specified." 'bit [3:0] coverpoint v;' on line 422 has no label.
+TEST_F(Chapter19ErrorRulesTest, CoverpointTypeWithoutLabelIsASyntaxError) {
+  EXPECT_TRUE((findEvent(EventType::ReservedKeyword, 422, 14) != nullptr) ||
+              (findEvent(EventType::ParseError, 422, 14) != nullptr))
+      << "a coverpoint with a data type needs a label (IEEE 1800-2023 19.5)";
+}
+
+// 'real cp_real : coverpoint r;' on line 327: the explicit form of row 688.
+TEST_F(Chapter19ErrorRulesTest, RealTypedCoverpointWithoutBinsIsRejected) {
+  EXPECT_NE(findEvent(EventType::IllegalBins, "cp_real", 327, 10), nullptr)
+      << "a real coverpoint needs an explicit bins construct (IEEE 1800-2023 19.5)";
+}
+
+// "The data type shall be an integral or real type."
+TEST_F(Chapter19ErrorRulesTest, StringTypedCoverpointIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 19.5 requires the data type of a coverpoint to be "
+                  "integral or real, but 'string cp_string : coverpoint s;' is accepted";
+  EXPECT_TRUE(hasCoverpointTypeErrorAt(324)) << "a coverpoint cannot have the type string (IEEE 1800-2023 19.5)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, CoverpointWithInferredStringTypeIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 19.5 requires the data type of a coverpoint to be "
+                  "integral or real, but 'cp_inferred : coverpoint s;' with a string s is accepted";
+  EXPECT_TRUE(hasCoverpointTypeErrorAt(325))
+      << "a coverpoint cannot have the inferred type string (IEEE 1800-2023 19.5)";
+}
+
+// "If a data type is specified, then the coverpoint expression shall be
+// assignment compatible with the data type."
+TEST_F(Chapter19ErrorRulesTest, CoverpointExpressionMustBeAssignmentCompatible) {
+  GTEST_SKIP() << "no diagnostic implemented; IEEE 1800-2023 19.5 requires the expression to be assignment "
+                  "compatible with the data type, but 'int cp_compat : coverpoint s;' with a string s is accepted";
+  EXPECT_TRUE(hasCoverpointTypeErrorAt(326))
+      << "a string is not assignment compatible with an int coverpoint (IEEE 1800-2023 19.5)";
+}
+
+// --- 19.5: coverpoint labels -------------------------------------------------
+
+// The LRM example marks 'x: coverpoint y;' after 'coverpoint x;' as "INVALID:
+// coverpoint label "x" already exists".
+TEST_F(Chapter19ErrorRulesTest, CoverpointLabelRepeatingImplicitNameIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'coverpoint x;' creates the coverpoint x, so 'x : coverpoint y;' "
+                  "in the same covergroup redeclares it, but it is accepted (IEEE 1800-2023 19.5)";
+  EXPECT_TRUE(hasDuplicateLabelErrorAt(338)) << "the coverpoint label x already exists (IEEE 1800-2023 19.5)";
+}
+
+// 'b: cross y, x;' after 'b: coverpoint y;' is "INVALID: coverpoint label "b"
+// already exists".
+TEST_F(Chapter19ErrorRulesTest, CrossLabelRepeatingCoverpointLabelIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'b : cross x, y;' after 'b : coverpoint y;' in the same covergroup "
+                  "redeclares b, but it is accepted (IEEE 1800-2023 19.5)";
+  EXPECT_TRUE(hasDuplicateLabelErrorAt(340)) << "the coverpoint label b already exists (IEEE 1800-2023 19.5)";
+}
+
+// An identifier can refer to a coverpoint only in a cross, in a hierarchical
+// name or after '::'.
+TEST_F(Chapter19ErrorRulesTest, CoverpointNameUsedAsExpressionIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; in 'cp_bad : coverpoint only_point;' the name only_point, which is "
+                  "only a coverpoint, is accepted as an expression (IEEE 1800-2023 19.5)";
+  EXPECT_TRUE(hasReferenceErrorAt(350)) << "a coverpoint name is not a value (IEEE 1800-2023 19.5)";
+}
+
+// --- 19.5: covergroup_expression ---------------------------------------------
+
+// "Functions shall not contain output, inout, or ref arguments (const ref is
+// allowed)."
+TEST_F(Chapter19ErrorRulesTest, FunctionWithOutputArgumentInBinIsRejected) {
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "f_output", 367, 27), nullptr)
+      << "a function with an output argument cannot be used in a covergroup_expression (IEEE 1800-2023 19.5)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, FunctionWithInoutArgumentInBinIsRejected) {
+  EXPECT_NE(findEvent(EventType::IllegalExpressionContext, "f_inout", 368, 26), nullptr)
+      << "a function with an inout argument cannot be used in a covergroup_expression (IEEE 1800-2023 19.5)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, FunctionWithConstRefArgumentInBinIsAllowed) {
+  GTEST_SKIP() << "known gap: a function with a const ref argument, which IEEE 1800-2023 19.5 allows in a "
+                  "covergroup_expression, is rejected like one with a ref argument: "
+                  "'bins b_const_ref = {[0:f_const_ref(by_value)]};'";
+  EXPECT_TRUE(findEvents(EventType::IllegalExpressionContext, 366).empty())
+      << "a const ref argument is allowed (IEEE 1800-2023 19.5)";
+}
+
+// "Only constant expressions, global and instance constants, or non-ref
+// arguments to the covergroup are allowed to be used as variables in a
+// covergroup_expression."
+TEST_F(Chapter19ErrorRulesTest, VariableInBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins b_variable = {[0:global_var]};' uses a module variable that is "
+                  "not constant, but it is accepted (IEEE 1800-2023 19.5)";
+  EXPECT_TRUE(hasReferenceErrorAt(364)) << "a bin cannot use a variable (IEEE 1800-2023 19.5)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, RefFormalInBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins b_ref = {[0:by_ref]};' uses a ref argument of the covergroup, "
+                  "but it is accepted (IEEE 1800-2023 19.5)";
+  EXPECT_TRUE(hasReferenceErrorAt(365)) << "a bin cannot use a ref argument (IEEE 1800-2023 19.5)";
+}
+
+// "Functions shall not reference non-constant variables outside the local scope
+// of the function."
+TEST_F(Chapter19ErrorRulesTest, FunctionReadingOuterVariableInBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins b_global = {[0:f_global(by_value)]};' calls a function that "
+                  "reads a module variable, but it is accepted (IEEE 1800-2023 19.5)";
+  EXPECT_TRUE(hasReferenceErrorAt(369))
+      << "a function in a bin cannot read a variable outside its scope (IEEE 1800-2023 19.5)";
+}
+
+// "System function calls are restricted to constant system function calls (see
+// 11.2.1)."
+TEST_F(Chapter19ErrorRulesTest, NonConstantSystemFunctionInBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins b_system = {[0:$urandom]};' calls a system function that is not "
+                  "constant, but it is accepted (IEEE 1800-2023 19.5)";
+  EXPECT_TRUE(hasReferenceErrorAt(370)) << "$urandom is not a constant system function (IEEE 1800-2023 19.5)";
+}
+
+// "A default bin cannot be explicitly ignored (see 19.5.5)."
+TEST_F(Chapter19ErrorRulesTest, IgnoredDefaultBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'ignore_bins b_default = default;' is accepted (IEEE 1800-2023 19.5)";
+  EXPECT_NE(findEvent(EventType::IllegalBins, 371), nullptr) << "a default bin cannot be ignored (IEEE 1800-2023 19.5)";
+}
+
+// --- 19.5: initializers of instance constants --------------------------------
+
+// The initializers "shall not appear with the covergroup constructor call in the
+// body of any looping statement (see 12.7) or fork-join_none". The loop is
+// around line 396.
+TEST_F(Chapter19ErrorRulesTest, InstanceConstantInitializedInLoopWithNewIsRejected) {
+  EXPECT_NE(findEvent(EventType::AssignmentToConst, "lim", 396, 7), nullptr)
+      << "an instance constant cannot be initialized in a loop with the covergroup's new (IEEE 1800-2023 19.5)";
+}
+
+TEST_F(Chapter19ErrorRulesTest, InstanceConstantInitializedInForkWithNewIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'fork begin lim = 7; cg_fork = new; end join_none' initializes an "
+                  "instance constant that the covergroup uses, but it is accepted (IEEE 1800-2023 19.5)";
+  EXPECT_TRUE(hasInitializerErrorAt(410) || hasInitializerErrorAt(411))
+      << "an instance constant cannot be initialized in a fork-join_none with the covergroup's new "
+         "(IEEE 1800-2023 19.5)";
+}
+
+// "The initializers for such instance constants shall appear before the
+// referring covergroup constructor call in the class constructor."
+TEST_F(Chapter19ErrorRulesTest, InstanceConstantInitializedAfterNewIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'cg_late = new; lim = 5;' initializes the constant after the "
+                  "covergroup that uses it is created, but it is accepted (IEEE 1800-2023 19.5)";
+  EXPECT_TRUE(hasInitializerErrorAt(385) || hasInitializerErrorAt(384))
+      << "an instance constant must be initialized before the covergroup's new (IEEE 1800-2023 19.5)";
 }
 
 }  // namespace hlc

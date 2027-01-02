@@ -317,3 +317,43 @@ class two_class;
     cv2 = new;
   endfunction
 endclass
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.5: coverpoint expressions and data types.
+// -----------------------------------------------------------------
+interface point_intf;
+  logic [3:0] vif_sig;
+endinterface
+
+module point_mod(input logic clk);
+  virtual point_intf vif;
+  bit [7:0] v_cb, v_wide;
+  real r_pt;
+  clocking cb_pt @(posedge clk);
+    input v_cb;
+  endclocking
+
+  covergroup cg_points @(posedge clk);
+    cp_vif : coverpoint vif.vif_sig;
+    cp_cb : coverpoint cb_pt.v_cb;
+    bit [3:0] cp_bit : coverpoint v_wide;
+    signed [3:0] cp_implicit : coverpoint v_wide;
+    real cp_real : coverpoint r_pt { bins z = {[0.0:1.0]}; }
+  endgroup
+endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.5: an instance constant in a bin; its initializer
+// comes before the constructor call of the covergroup.
+// -----------------------------------------------------------------
+class constant_class;
+  const int m_lim;
+  bit [3:0] m_a;
+  covergroup cg_const;
+    cp_const : coverpoint m_a { bins b = {[0:m_lim]}; }
+  endgroup
+  function new();
+    m_lim = 5;
+    cg_const = new;
+  endfunction
+endclass
