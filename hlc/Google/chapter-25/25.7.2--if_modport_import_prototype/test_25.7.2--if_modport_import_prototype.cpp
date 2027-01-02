@@ -19,6 +19,15 @@
 // (line 26); the prototype matches the task defined in the interface (line 27), and cpuMod,
 // connected through the modport, calls it (line 35).
 // Source: tests/Google/chapter-25/25.7.2--if_modport_import_prototype.sv
+//
+// Suite ModportPrototypeWithoutFormalNamesTest, compiling 25.7--modport-prototype-without-formal-names.hlc:
+// Tests for 25.7--modport-prototype-without-formal-names.sv: a modport import prototype whose
+// argument has no formal name (line 27). 25.7: "Formal argument names in a prototype shall be
+// optional unless default argument values or argument binding by name is used or additional
+// unpacked dimensions are declared." The call 's.neg(3)' (line 32) binds by position.
+//
+// HLC reports a syntax error on the nameless argument today, so every test is skipped with the
+// reason and asserts the model the standard requires.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventListener.h>
@@ -26,21 +35,93 @@
 
 #include <hldb/Utils.h>
 #include <hldb/always.h>
+#include <hldb/assignment.h>
+#include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/event_control.h>
+#include <hldb/func_call.h>
+#include <hldb/function.h>
+#include <hldb/function_decl.h>
 #include <hldb/hldb_vpi_user.h>
+#include <hldb/initial.h>
 #include <hldb/interface.h>
 #include <hldb/io_decl.h>
 #include <hldb/modport.h>
 #include <hldb/module.h>
+#include <hldb/ref_typespec.h>
 #include <hldb/task.h>
 #include <hldb/task_call.h>
 #include <hldb/task_decl.h>
 #include <hldb/vpi_user.h>
 
+#include <gtest/gtest.h>
+
 #include <string_view>
 
 namespace hlc {
+
+class ModportPrototypeWithoutFormalNamesTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "25.7--modport-prototype-without-formal-names.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  static const hldb::Interface *getInterface() {
+    return hldb::findByDefName<hldb::Interface>("i_s", m_design->getAllInterfaces());
+  }
+};
+
+static constexpr const char *kSkipReason =
+    "HLC reports a syntax error on a modport import prototype argument without a formal name "
+    "(IEEE 1800-2023 25.7, Annex A footnote 28)";
+
+// Line 27: 'import function int neg(int)' -- the prototype of neg, one unnamed int argument.
+TEST_F(ModportPrototypeWithoutFormalNamesTest, PrototypeArgumentHasNoName) {
+  GTEST_SKIP() << kSkipReason;
+  const hldb::Interface *const is = getInterface();
+  ASSERT_NE(is, nullptr);
+  const hldb::Function *const neg = hldb::findByName<hldb::Function>("neg", is->getTaskFuncs());
+  ASSERT_NE(neg, nullptr) << "function neg";
+  const hldb::Modport *const mp = hldb::findByName<hldb::Modport>("mp", is->getModports());
+  ASSERT_NE(mp, nullptr);
+  const hldb::IODecl *const imported = hldb::findByName<hldb::IODecl>("neg", mp->getIODecls());
+  ASSERT_NE(imported, nullptr) << "import of neg";
+  const hldb::FunctionDecl *const proto = imported->getExpr<hldb::FunctionDecl>();
+  ASSERT_NE(proto, nullptr) << "the import is a prototype";
+  EXPECT_EQ(proto->getTaskFunc(), neg);
+  ASSERT_NE(proto->getIODecls(), nullptr);
+  ASSERT_EQ(proto->getIODecls()->size(), 1u);
+  const hldb::IODecl *const arg = proto->getIODecls()->at(0);
+  EXPECT_EQ(arg->getName(), std::string_view(""));
+  ASSERT_NE(arg->getTypespec(), nullptr);
+  ASSERT_NE(arg->getTypespec()->getActual(), nullptr);
+  EXPECT_EQ(arg->getTypespec()->getActual()->getAnyType(), hldb::AnyType::IntTypespec);
+}
+
+// Line 32: 'y = s.neg(3);' calls the imported function.
+TEST_F(ModportPrototypeWithoutFormalNamesTest, CallBindsToImportedFunction) {
+  GTEST_SKIP() << kSkipReason;
+  const hldb::Interface *const is = getInterface();
+  ASSERT_NE(is, nullptr);
+  const hldb::Module *const user = hldb::findByDefName<hldb::Module>("user", m_design->getAllModules());
+  ASSERT_NE(user, nullptr);
+  ASSERT_NE(user->getProcesses(), nullptr);
+  ASSERT_EQ(user->getProcesses()->size(), 1u);
+  const hldb::Initial *const init = any_cast<hldb::Initial>(user->getProcesses()->at(0));
+  ASSERT_NE(init, nullptr);
+  const hldb::Assignment *const asgn = init->getStmt<hldb::Assignment>();
+  ASSERT_NE(asgn, nullptr);
+  const hldb::FuncCall *const call = asgn->getRhs<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "s.neg(3)";
+  EXPECT_EQ(call->getTaskFunc(), hldb::findByName<hldb::Function>("neg", is->getTaskFuncs()));
+}
+
+// The file is legal SystemVerilog, so compilation must not report any error.
+TEST_F(ModportPrototypeWithoutFormalNamesTest, CompilesWithoutErrors) {
+  GTEST_SKIP() << kSkipReason;
+  ASSERT_NE(m_session->getEventListener(), nullptr);
+  EXPECT_EQ(m_session->getEventListener()->getStats().m_errors, 0);
+}
 
 class IfModportImportPrototypeTest : public Test {
  public:
