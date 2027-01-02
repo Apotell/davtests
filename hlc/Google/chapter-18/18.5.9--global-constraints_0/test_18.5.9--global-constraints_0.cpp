@@ -411,7 +411,7 @@ TEST_F(GlobalConstraints0Test, ObjectsInArray) {
 
   const std::vector<const hldb::Any *> one = getItems("forest", "c_element");
   ASSERT_EQ(one.size(), 1u);
-  EXPECT_TRUE(isLiteral(getBinaryOperand(one[0], vpiEqOp, 1), "8"));
+  EXPECT_TRUE(isLiteral(getBinaryOperand(one[0], vpiEqOp, 1), "18"));
   const std::vector<const hldb::Any *> path = getPath(getBinaryOperand(one[0], vpiEqOp, 0));
   ASSERT_EQ(path.size(), 2u);
   const hldb::BitSelect *const element = any_cast<hldb::BitSelect>(path[0]);

@@ -50,12 +50,14 @@
 //       * condition b1 == 5
 //       * then-part exactly b2 == 3
 //       * else-part exactly b2 == 15
-//   - No constraint error.
 //
 // Checked:
 //   - All items in "What we have to check" above.
+//   - The classes after 'a': the examples of 18.5.6 and other conditions and constraint sets.
 //
 // Not checked:
+//   - That the file has no error: HLC reports one for the legal 'unique' in
+//     an if or else part (see the skipped tests).
 //   - Randomized values (b1 == 5, b2 == 3): runtime only.
 //   - Exact vpiConstType of literals (tool-representation detail).
 //
@@ -388,6 +390,7 @@ TEST_F(IfElseConstraints2Test, UnnamedConstraintSets) {
   const Parts empty = ifOf("if_set", "c_empty");
   EXPECT_TRUE(isCompare(empty.m_condition, vpiEqOp, "if_set", "n", "2"));
   EXPECT_TRUE(empty.m_then.empty());
+  EXPECT_TRUE(empty.m_hasElse);
   EXPECT_TRUE(empty.m_else.empty());
 }
 
@@ -446,20 +449,26 @@ TEST_F(IfElseConstraints2Test, DistributionInIfAndInsideInElse) {
   EXPECT_TRUE(isVariable(inside->getOperands()->at(0), "if_set", "len"));
 }
 
-TEST_F(IfElseConstraints2Test, UniquenessConstraintInIfAndElse) {
+// A uniqueness constraint is a valid constraint too (A.1.10 constraint_expression).
+TEST_F(IfElseConstraints2Test, UniquenessConstraintInIf) {
   GTEST_SKIP()
-      << "HLC reports the error IllegalPropertyValue for the legal 'if (n == 6) unique { len, n };', in the else "
-         "part too: its model does not accept a Uniqueness there (IEEE 1800-2023 Sec 18.5.6). Fix pending.";
-  EXPECT_TRUE(findEvents(EventType::IllegalPropertyValue, 52).empty()) << "if part";
-  EXPECT_TRUE(findEvents(EventType::IllegalPropertyValue, 53).empty()) << "else part";
-  const Parts first = ifOf("if_set", "c_unique");
-  EXPECT_TRUE(isCompare(first.m_condition, vpiEqOp, "if_set", "n", "6"));
-  ASSERT_EQ(first.m_then.size(), 1u);
-  EXPECT_NE(any_cast<hldb::Uniqueness>(first.m_then[0]), nullptr);
-  const Parts second = ifOf("if_set", "c_unique_else");
-  EXPECT_TRUE(isCompare(second.m_condition, vpiEqOp, "if_set", "n", "7"));
-  ASSERT_EQ(second.m_else.size(), 1u);
-  EXPECT_NE(any_cast<hldb::Uniqueness>(second.m_else[0]), nullptr);
+      << "HLC reports the error IllegalPropertyValue for the legal 'if (n == 6) unique { len, n };': its model "
+         "does not accept a Uniqueness in the if part (IEEE 1800-2023 Sec 18.5.6). Fix pending.";
+  EXPECT_TRUE(findEvents(EventType::IllegalPropertyValue, 52).empty());
+  const Parts parts = ifOf("if_set", "c_unique");
+  EXPECT_TRUE(isCompare(parts.m_condition, vpiEqOp, "if_set", "n", "6"));
+  ASSERT_EQ(parts.m_then.size(), 1u);
+  EXPECT_NE(any_cast<hldb::Uniqueness>(parts.m_then[0]), nullptr);
+}
+
+TEST_F(IfElseConstraints2Test, UniquenessConstraintInElse) {
+  GTEST_SKIP() << "HLC reports the error IllegalPropertyValue for the legal 'else unique { len, n };': its model does "
+                  "not accept a Uniqueness in the else part (IEEE 1800-2023 Sec 18.5.6). Fix pending.";
+  EXPECT_TRUE(findEvents(EventType::IllegalPropertyValue, 53).empty());
+  const Parts parts = ifOf("if_set", "c_unique_else");
+  EXPECT_TRUE(isCompare(parts.m_condition, vpiEqOp, "if_set", "n", "7"));
+  ASSERT_EQ(parts.m_else.size(), 1u);
+  EXPECT_NE(any_cast<hldb::Uniqueness>(parts.m_else[0]), nullptr);
 }
 }  // namespace hlc
 

@@ -74,3 +74,67 @@ class foreach_C;
   constraint fe_bit { foreach (one[i]) x > 0; }
   constraint fe_real { foreach (r[i]) x > 0; }
 endclass
+
+// 18.5.9: no circular ordering; the variables are integral or real.
+class ordering_C;
+  rand int a, b, c;
+  rand ordering_C h;
+  constraint so_two { solve a before b; solve b before a; }
+  constraint so_self { solve c before c; }
+  constraint so_handle { solve h before c; }
+endclass
+class ordering_random_C;
+  rand int a, b;
+  randc bit [3:0] cyc;
+  int state;
+  constraint so_state { solve state before a; }
+  constraint so_state_list { solve a before b, state; }
+  constraint so_randc { solve cyc before a; }
+  constraint so_randc_list { solve a, cyc before b; }
+endclass
+class ordering_blocks_C;
+  rand int a, b, c;
+  constraint so_first { solve a before b; }
+  constraint so_second { solve b before c; }
+  constraint so_third { solve c before a; }
+endclass
+
+// 18.5.10: static on both the prototype and the external block, or on neither.
+class static_C;
+  rand int x;
+  static constraint st_implicit;
+  extern static constraint st_explicit;
+  constraint st_implicit_block;
+  extern constraint st_explicit_block;
+endclass
+constraint static_C::st_implicit { x > 0; }
+constraint static_C::st_explicit { x > 1; }
+static constraint static_C::st_implicit_block { x > 2; }
+static constraint static_C::st_explicit_block { x > 3; }
+
+// 18.5.10: an overriding constraint is static if and only if the pure constraint is.
+virtual class static_pure_C;
+  rand int x;
+  pure static constraint st_pure_static;
+  pure constraint st_pure_plain;
+endclass
+class static_override_C extends static_pure_C;
+  constraint st_pure_static { x > 4; }
+  static constraint st_pure_plain { x > 5; }
+endclass
+
+// 18.5.9, Syntax 18-8: an ordering constraint is an item of a constraint block, not of a constraint set, and it orders
+// variables, not expressions.
+class ordering_syntax_C;
+  rand int a, b;
+  constraint sx_set { if (a > 0) { solve a before b; } }
+endclass
+class ordering_expression_C;
+  rand int a, b;
+  constraint sx_expression { solve a + 1 before b; }
+endclass
+
+// 18.5.10, footnote 11: no override specifier with static.
+class static_specifier_C;
+  static constraint :initial st_initial { }
+endclass

@@ -164,6 +164,16 @@ class ArrayReductionIterativeConstraints0Test : public Test {
     if (call == nullptr || call->getName() != method || call->getTaskFunc() == nullptr) return nullptr;
     return isReference(call->getPrefix(), array) ? call : nullptr;
   }
+
+  // An error on 'line' about the elements of a reduced array; the standard does not fix which one it is.
+  bool hasReductionErrorAt(uint32_t line) {
+    for (const uint32_t type :
+         {EventType::MissingWithClause, EventType::IllegalOperandType, EventType::IncompatibleTypes,
+          EventType::IllegalConstraint, EventType::NoMethodForType, EventType::FailedToBind}) {
+      if (!findEvents(type, line).empty()) return true;
+    }
+    return false;
+  }
 };
 
 TEST_F(ArrayReductionIterativeConstraints0Test, BIsRandFixedSizeUnpackedIntArray) {
@@ -302,17 +312,17 @@ TEST_F(ArrayReductionIterativeConstraints0Test, WithClauseExample) {
   EXPECT_NE(item->getTypespec()->getActual<hldb::BitTypespec>(), nullptr) << "the iterator has the element type";
 }
 
-// The reduction methods of Sec 7.12.3.
+// The reduction methods of Sec 7.12.3; the values hold for n = {3, 3, 7}, in the 4 bits of an element.
 TEST_F(ArrayReductionIterativeConstraints0Test, AllReductionMethods) {
   const hldb::Variable *const n = findVariable("red_forms", "n");
   ASSERT_NE(n, nullptr);
   const struct {
     std::string_view m_constraint, m_method, m_value;
-  } methods[] = {{"c_sum", "sum", "1"},
-                 {"c_product", "product", "2"},
+  } methods[] = {{"c_sum", "sum", "13"},
+                 {"c_product", "product", "15"},
                  {"c_and", "and", "3"},
-                 {"c_or", "or", "4"},
-                 {"c_xor", "xor", "5"}};
+                 {"c_or", "or", "7"},
+                 {"c_xor", "xor", "7"}};
   for (const auto &method : methods) {
     const hldb::Any *const equal = findItem("red_forms", method.m_constraint);
     const hldb::FuncCall *const call = methodCall(operand(equal, vpiEqOp, 0), method.m_method, n);
@@ -331,7 +341,7 @@ TEST_F(ArrayReductionIterativeConstraints0Test, ReductionWithoutParentheses) {
 // 'A.sum(x) with (x > 6)': an iterator with a name of its own.
 TEST_F(ArrayReductionIterativeConstraints0Test, NamedIterator) {
   const hldb::Any *const equal = findItem("red_forms", "c_iterator");
-  EXPECT_TRUE(isLiteral(operand(equal, vpiEqOp, 1), "7"));
+  EXPECT_TRUE(isLiteral(operand(equal, vpiEqOp, 1), "1"));
   const hldb::FuncCall *const sum = methodCall(operand(equal, vpiEqOp, 0), "sum", findVariable("red_forms", "A"));
   ASSERT_NE(sum, nullptr);
   const hldb::Variable *const x = any_cast<hldb::Variable>(sum->getLoopVar());
@@ -405,18 +415,26 @@ TEST_F(ArrayReductionIterativeConstraints0Test, NestedReduction) {
 }
 
 // IEEE 1800-2023 Sec 18.5.7.2: "a single integral value from an unpacked array of integral values (see 7.12.3)".
-TEST_F(ArrayReductionIterativeConstraints0Test, ReductionOfNonIntegralElements) {
-  GTEST_SKIP()
-      << "HLC accepts sum() without a with clause for arrays of string, real and arrays; it should report that "
-         "the elements are not integral per IEEE 1800-2023 Sec 18.5.7.2 and 7.12.3. Fix pending.";
-  for (const uint32_t line : {52, 53, 54}) {
-    EXPECT_TRUE(!findEvents(EventType::MissingWithClause, line).empty() ||
-                !findEvents(EventType::IllegalOperandType, line).empty() ||
-                !findEvents(EventType::IncompatibleTypes, line).empty() ||
-                !findEvents(EventType::IllegalConstraint, line).empty())
-        << "line " << line;
-  }
+TEST_F(ArrayReductionIterativeConstraints0Test, ReductionOfStringElements) {
+  GTEST_SKIP() << "HLC accepts sum() for an array of strings; it should report that the elements are not integral per "
+                  "IEEE 1800-2023 Sec 18.5.7.2 and 7.12.3. Fix pending.";
+  EXPECT_TRUE(hasReductionErrorAt(52));
 }
+
+TEST_F(ArrayReductionIterativeConstraints0Test, ReductionOfRealElements) {
+  GTEST_SKIP() << "HLC accepts sum() for an array of real values; it should report that the elements are not integral "
+                  "per IEEE 1800-2023 Sec 18.5.7.2 and 7.12.3. Fix pending.";
+  EXPECT_TRUE(hasReductionErrorAt(53));
+}
+
+// IEEE 1800-2023 Sec 7.12.3: "The with clause may be omitted if the corresponding arithmetic or Boolean reduction
+// operation is defined for the array element type."
+TEST_F(ArrayReductionIterativeConstraints0Test, ReductionOfArrayElementsWithoutWith) {
+  GTEST_SKIP() << "HLC accepts sum() without a with clause for 'int m[2][3]', whose elements are arrays; it should "
+                  "report it per IEEE 1800-2023 Sec 7.12.3. Fix pending.";
+  EXPECT_TRUE(hasReductionErrorAt(54));
+}
+
 }  // namespace hlc
 
 int main(int argc, char **argv) {

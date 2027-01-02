@@ -31,13 +31,13 @@ class red_forms;
     rand int m[2][3];
     rand bit [3:0] n[3];
     rand int lim;
-    constraint c_sum { n.sum() == 1; }
-    constraint c_product { n.product() == 2; }
+    constraint c_sum { n.sum() == 13; }
+    constraint c_product { n.product() == 15; }
     constraint c_and { n.and() == 3; }
-    constraint c_or { n.or() == 4; }
-    constraint c_xor { n.xor() == 5; }
+    constraint c_or { n.or() == 7; }
+    constraint c_xor { n.xor() == 7; }
     constraint c_brief { A.sum < 101; }
-    constraint c_iterator { A.sum(x) with (x > 6) == 7; }
+    constraint c_iterator { A.sum(x) with (x > 6) == 1; }
     constraint c_inside { A.sum() inside { 8, 9 }; }
     constraint c_implied { (lim > 3) -> A.sum() == lim; }
     constraint c_foreach { foreach (m[i]) m[i].sum() < 10; }

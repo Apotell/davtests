@@ -43,7 +43,7 @@ class forest;
     constraint c_path { tree.left.v < 5; }
     constraint c_this { this.tree.v == 6; }
     constraint c_next { next.tree.right.v != 7; }
-    constraint c_element { leaves[1].v == 8; }
+    constraint c_element { leaves[1].v == 18; }
     constraint c_each { foreach (leaves[i]) leaves[i].v > 9; }
     constraint c_state { tree.v > fixed.v; }
 endclass

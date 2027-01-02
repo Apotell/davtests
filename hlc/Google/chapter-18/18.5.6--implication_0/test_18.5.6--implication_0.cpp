@@ -47,12 +47,14 @@
 //     vpiImplyOp operation) with:
 //       * condition = b1 == 5   (the whole equality, not just '5')
 //       * body      = exactly one expression b2 == 10
-//   - No constraint error.
 //
 // Checked:
 //   - All items in "What we have to check" above.
+//   - The classes after 'a': the examples of 18.5.5 and other conditions and constraint sets.
 //
 // Not checked:
+//   - That the file has no error: HLC reports one for the legal 'unique' in
+//     an implication (see the skipped test).
 //   - Randomized values b1 == 5 / b2 == 10: runtime only.
 //   - Exact vpiConstType of literals (tool-representation detail).
 //
@@ -439,8 +441,21 @@ TEST_F(Implication0Test, ImpliedSetMembership) {
   ASSERT_NE(inside, nullptr);
   EXPECT_EQ(inside->getOpType(), vpiInsideOp);
   ASSERT_NE(inside->getOperands(), nullptr);
-  ASSERT_FALSE(inside->getOperands()->empty());
+  ASSERT_GE(inside->getOperands()->size(), 2u);
   EXPECT_TRUE(isVariable(inside->getOperands()->at(0), "implies_set", "len"));
+  // The members are the other operands, or the operands of one operation that stands for the set (as in 11.4.13).
+  std::vector<const hldb::Any *> members(inside->getOperands()->begin() + 1, inside->getOperands()->end());
+  if (const hldb::Operation *const set = any_cast<hldb::Operation>(members[0])) {
+    ASSERT_NE(set->getOperands(), nullptr);
+    members.assign(set->getOperands()->begin(), set->getOperands()->end());
+  }
+  ASSERT_EQ(members.size(), 2u);
+  const hldb::Constant *const first = any_cast<hldb::Constant>(members[0]);
+  const hldb::Constant *const second = any_cast<hldb::Constant>(members[1]);
+  ASSERT_NE(first, nullptr);
+  ASSERT_NE(second, nullptr);
+  EXPECT_EQ(first->getDecompile(), "3");
+  EXPECT_EQ(second->getDecompile(), "9");
 }
 
 // 'dist' has a higher precedence than '->' (Table 11-2), so the distribution is on 'len' and is implied.

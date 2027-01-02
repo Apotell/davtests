@@ -43,7 +43,7 @@
 //          vpiAutomatic == 0 means "declared static"),
 //        - is declared in-body, so vpiAccessType is 0, not vpiExternAcc
 //          (37.34 detail 3), and is neither virtual nor pure.
-//   5. c1 holds one item: the implication "b1 -> (b2 == 0)" (18.5.6).
+//   5. c1 holds one item: the implication "b1 -> (b2 == 0)" (18.5.5).
 //      The condition must bind to variable b1; the consequent must be the
 //      equality b2 == 0 with operand order preserved (b2 first, 0 second),
 //      and b2 must bind to variable b2. It is a hard constraint (no 'soft').
@@ -53,13 +53,16 @@
 //
 // CHECKED (TEST_F below):
 //   - items 1 to 6 above.
+//   - the classes after 'a': the example of 18.5.9, lists of variables,
+//     ordering next to value constraints, and other kinds of variables.
+//     Illegal orderings are in 18.5.1--explicit-external-constraint_1.
 //
 // NOT CHECKED (and why):
 //   - The changed value probabilities of Table 18-2 (s chosen 50/50 first).
 //     That is constraint-solver behavior at randomize() time; HLC is a
 //     compiler/elaborator and there is no randomize() call in this file.
 //   - "solve...before does not change the solution space": also solver-only.
-//   - Note on item 5: 18.5.6 writes the construct as
+//   - Note on item 5: 18.5.5 writes the construct as
 //     "expression -> constraint_set", but the same text also parses as an
 //     expression_or_dist using the logical implication operator (11.4.7).
 //     Both mean (!b1 || (b2 == 0)), so the test accepts either an
@@ -72,6 +75,7 @@
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/bit_select.h>
 #include <hldb/class_defn.h>
 #include <hldb/constant.h>
 #include <hldb/constraint.h>
@@ -88,6 +92,7 @@
 #include <hldb/vpi_user.h>
 
 #include <string_view>
+#include <vector>
 
 namespace {
 struct ImplicationParts {
@@ -138,6 +143,61 @@ class VariableOrdering0Test : public Test {
  protected:
   const hldb::ClassDefn *getClassA() const {
     return (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("a", m_unit->getClassDefns());
+  }
+
+  static const hldb::ClassDefn *findClass(std::string_view name) {
+    return (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>(name, m_unit->getClassDefns());
+  }
+
+  static const hldb::Variable *findVariable(std::string_view className, std::string_view name) {
+    const hldb::ClassDefn *const cls = findClass(className);
+    return (cls == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, cls->getVariables());
+  }
+
+  // The items of constraint 'consName' of class 'className', in source order.
+  static std::vector<const hldb::Any *> itemsOf(std::string_view className, std::string_view consName) {
+    const hldb::ClassDefn *const cls = findClass(className);
+    if (cls == nullptr) return {};
+    const hldb::Constraint *const cons = hldb::findByName<hldb::Constraint>(consName, cls->getConstraints());
+    if (cons == nullptr || cons->getConstraintItems() == nullptr) return {};
+    return {cons->getConstraintItems()->begin(), cons->getConstraintItems()->end()};
+  }
+
+  // The 'before' or 'after' list of an ordering constraint; empty if 'item' is something else.
+  static std::vector<const hldb::Any *> orderedBefore(const hldb::Any *item) {
+    const hldb::ConstraintOrdering *const order = any_cast<hldb::ConstraintOrdering>(item);
+    if (order == nullptr || order->getSolveBefores() == nullptr) return {};
+    return {order->getSolveBefores()->begin(), order->getSolveBefores()->end()};
+  }
+
+  static std::vector<const hldb::Any *> orderedAfter(const hldb::Any *item) {
+    const hldb::ConstraintOrdering *const order = any_cast<hldb::ConstraintOrdering>(item);
+    if (order == nullptr || order->getSolveAfters() == nullptr) return {};
+    return {order->getSolveAfters()->begin(), order->getSolveAfters()->end()};
+  }
+
+  // Checks that 'list' refers to the variables 'names' of class 'className', in this order.
+  static void expectList(const std::vector<const hldb::Any *> &list, std::string_view className,
+                         const std::vector<std::string_view> &names) {
+    ASSERT_EQ(list.size(), names.size());
+    for (size_t i = 0; i < list.size(); ++i) {
+      const hldb::Variable *const variable = findVariable(className, names[i]);
+      ASSERT_NE(variable, nullptr) << names[i];
+      expectRefTo(list[i], variable);
+    }
+  }
+
+  // Checks that 'expr' is a hierarchical reference whose last two elements are 'object' and 'variable'.
+  static void expectMember(const hldb::Any *expr, std::string_view object, const hldb::Variable *variable) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+    ASSERT_NE(ref, nullptr);
+    ASSERT_NE(ref->getPathElems(), nullptr);
+    ASSERT_EQ(ref->getPathElems()->size(), 2u);
+    EXPECT_EQ(ref->getPathElems()->at(0)->getName(), object);
+    const hldb::RefObj *const member = any_cast<hldb::RefObj>(ref->getPathElems()->at(1));
+    ASSERT_NE(member, nullptr);
+    ASSERT_NE(variable, nullptr);
+    EXPECT_EQ(member->getActual(), variable);
   }
 };
 
@@ -210,7 +270,7 @@ TEST_F(VariableOrdering0Test, C1IsB1ImpliesB2EqualsZero) {
   ASSERT_EQ(c1->getConstraintItems()->size(), 1u) << "c1 has exactly one constraint item";
 
   const ImplicationParts parts = getImplicationParts(c1->getConstraintItems()->at(0));
-  ASSERT_NE(parts.m_condition, nullptr) << "c1 item should be an implication 'b1 -> ...' (18.5.6)";
+  ASSERT_NE(parts.m_condition, nullptr) << "c1 item should be an implication 'b1 -> ...' (18.5.5)";
   ASSERT_NE(parts.m_consequent, nullptr) << "c1 implication should have exactly one consequent";
   expectRefTo(parts.m_condition, b1);
 
@@ -250,6 +310,107 @@ TEST_F(VariableOrdering0Test, C2IsSolveB1BeforeB2) {
   ASSERT_NE(order->getSolveAfters(), nullptr);
   ASSERT_EQ(order->getSolveAfters()->size(), 1u) << "solve-after list is exactly [b2]";
   expectRefTo(order->getSolveAfters()->at(0), b2);
+}
+// The example of IEEE 1800-2023 Sec 18.5.9: 'constraint order { solve s before d; }'.
+TEST_F(VariableOrdering0Test, OrderExample) {
+  const std::vector<const hldb::Any *> implication = itemsOf("B", "c");
+  ASSERT_EQ(implication.size(), 1u);
+  const ImplicationParts parts = getImplicationParts(implication[0]);
+  ASSERT_NE(findVariable("B", "s"), nullptr);
+  expectRefTo(parts.m_condition, findVariable("B", "s"));
+  const hldb::Operation *const equal = any_cast<hldb::Operation>(parts.m_consequent);
+  ASSERT_NE(equal, nullptr);
+  EXPECT_EQ(equal->getOpType(), vpiEqOp);
+  ASSERT_NE(equal->getOperands(), nullptr);
+  ASSERT_EQ(equal->getOperands()->size(), 2u);
+  ASSERT_NE(findVariable("B", "d"), nullptr);
+  expectRefTo(equal->getOperands()->at(0), findVariable("B", "d"));
+
+  const std::vector<const hldb::Any *> order = itemsOf("B", "order");
+  ASSERT_EQ(order.size(), 1u);
+  expectList(orderedBefore(order[0]), "B", {"s"});
+  expectList(orderedAfter(order[0]), "B", {"d"});
+}
+
+// A.1.10: solve_before_list ::= constraint_primary { , constraint_primary }
+TEST_F(VariableOrdering0Test, ListsOfVariables) {
+  const std::vector<const hldb::Any *> items = itemsOf("ordering", "c_lists");
+  ASSERT_EQ(items.size(), 1u);
+  expectList(orderedBefore(items[0]), "ordering", {"x", "y"});
+  expectList(orderedAfter(items[0]), "ordering", {"z", "v", "w"});
+}
+
+// IEEE 1800-2023 Sec 18.5.9: "A constraint block may contain both regular value constraints and ordering constraints."
+// This is the example 'x == 0; x < y; solve y before x;' of the same subclause.
+TEST_F(VariableOrdering0Test, ValueAndOrderingConstraints) {
+  const std::vector<const hldb::Any *> items = itemsOf("ordering", "c_flexible");
+  ASSERT_EQ(items.size(), 3u);
+  const hldb::Operation *const equal = any_cast<hldb::Operation>(items[0]);
+  ASSERT_NE(equal, nullptr);
+  EXPECT_EQ(equal->getOpType(), vpiEqOp);
+  const hldb::Operation *const less = any_cast<hldb::Operation>(items[1]);
+  ASSERT_NE(less, nullptr);
+  EXPECT_EQ(less->getOpType(), vpiLtOp);
+  ASSERT_NE(less->getOperands(), nullptr);
+  expectList({less->getOperands()->begin(), less->getOperands()->end()}, "ordering", {"x", "y"});
+  expectList(orderedBefore(items[2]), "ordering", {"y"});
+  expectList(orderedAfter(items[2]), "ordering", {"x"});
+}
+
+TEST_F(VariableOrdering0Test, SeveralOrderingConstraints) {
+  const std::vector<const hldb::Any *> items = itemsOf("ordering", "c_chain");
+  ASSERT_EQ(items.size(), 2u);
+  expectList(orderedBefore(items[0]), "ordering", {"z"});
+  expectList(orderedAfter(items[0]), "ordering", {"v"});
+  expectList(orderedBefore(items[1]), "ordering", {"v"});
+  expectList(orderedAfter(items[1]), "ordering", {"w"});
+}
+
+// constraint_primary has a select: 'solve arr[0] before arr[2]'.
+TEST_F(VariableOrdering0Test, ElementsOfArray) {
+  const std::vector<const hldb::Any *> items = itemsOf("ordering", "c_elements");
+  ASSERT_EQ(items.size(), 1u);
+  const std::vector<const hldb::Any *> before = orderedBefore(items[0]);
+  const std::vector<const hldb::Any *> after = orderedAfter(items[0]);
+  ASSERT_EQ(before.size(), 1u);
+  ASSERT_EQ(after.size(), 1u);
+  const hldb::Variable *const arr = findVariable("ordering", "arr");
+  ASSERT_NE(arr, nullptr);
+  const struct {
+    const hldb::Any *m_expr;
+    std::string_view m_index;
+  } elements[] = {{before[0], "0"}, {after[0], "2"}};
+  for (const auto &element : elements) {
+    const hldb::BitSelect *const select = any_cast<hldb::BitSelect>(element.m_expr);
+    ASSERT_NE(select, nullptr) << element.m_index;
+    expectRefTo(select->getPrefix(), arr);
+    const hldb::Constant *const index = any_cast<hldb::Constant>(select->getIndex());
+    ASSERT_NE(index, nullptr) << element.m_index;
+    EXPECT_EQ(index->getDecompile(), element.m_index);
+  }
+}
+
+// A variable of another random object, and 'this.' (the implicit_class_handle of constraint_primary).
+TEST_F(VariableOrdering0Test, MembersOfObjects) {
+  const std::vector<const hldb::Any *> items = itemsOf("ordering", "c_members");
+  ASSERT_EQ(items.size(), 1u);
+  const std::vector<const hldb::Any *> before = orderedBefore(items[0]);
+  const std::vector<const hldb::Any *> after = orderedAfter(items[0]);
+  ASSERT_EQ(before.size(), 1u);
+  ASSERT_EQ(after.size(), 1u);
+  expectMember(before[0], "obj", findVariable("B", "s"));
+  expectMember(after[0], "this", findVariable("ordering", "x"));
+}
+
+// IEEE 1800-2023 Sec 18.5.9: "The variables shall be integral or real values."
+TEST_F(VariableOrdering0Test, RealVariable) {
+  const std::vector<const hldb::Any *> items = itemsOf("ordering", "c_real");
+  ASSERT_EQ(items.size(), 1u);
+  expectList(orderedBefore(items[0]), "ordering", {"r"});
+  expectList(orderedAfter(items[0]), "ordering", {"x"});
+  const hldb::Variable *const r = findVariable("ordering", "r");
+  ASSERT_NE(r, nullptr);
+  EXPECT_EQ(typespecKind(r), hldb::AnyType::RealTypespec);
 }
 }  // namespace hlc
 
