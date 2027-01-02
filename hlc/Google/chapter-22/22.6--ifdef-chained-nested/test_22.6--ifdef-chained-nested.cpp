@@ -156,12 +156,18 @@
 //   - Only the top-level instance check is gated on Design::getElaborated():
 //     the instance tree only exists after elaboration. Everything else is
 //     established by parsing and is asserted unconditionally.
+//
+// Second suite, IfdefExpressionsTest (fixture 22.6--ifdef-expressions.hlc, source
+// 22.6--ifdef-expressions.sv): `ifdef, `elsif and `ifndef with an ifdef macro expression in
+// parentheses (Syntax 22-5). It has its own compile because HLC rejects that form with a syntax
+// error today, which must not reach the checks above.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
 #include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
+#include <hldb/Utils.h>
 #include <hldb/checker_decl.h>
 #include <hldb/class_defn.h>
 #include <hldb/config_decl.h>
@@ -172,6 +178,7 @@
 #include <hldb/interface.h>
 #include <hldb/module.h>
 #include <hldb/named_argument.h>
+#include <hldb/net.h>
 #include <hldb/package.h>
 #include <hldb/param_assign.h>
 #include <hldb/port.h>
@@ -478,6 +485,42 @@ TEST_F(IfdefChainedNestedTest, NoOtherDesignObjectsDeclared) {
     EXPECT_EQ(sizeOf(topInstance->getProcesses()), 1u);
     EXPECT_EQ(sizeOf(topInstance->getNets()), 0u);
   }
+}
+
+// -------------------------------------------------------------------------------------------------
+// Tests for 22.6--ifdef-expressions.sv: ifdef macro expressions (22.6, Syntax 22-5, as in
+// Example 4).
+//
+// Checked: which conditional blocks are compiled (DEF0 and DEF1 are defined, DEF2 and DEF3 are not).
+//
+// HLC does not handle this form yet: the test is skipped with the reason.
+
+class IfdefExpressionsTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "22.6--ifdef-expressions.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  static const hldb::Module *getTop() { return hldb::findByDefName<hldb::Module>("top", m_design->getAllModules()); }
+
+  static bool hasNet(std::string_view name) {
+    const hldb::Module *const top = getTop();
+    return (top != nullptr) && (hldb::findByName<hldb::Net>(name, top->getNets()) != nullptr);
+  }
+};
+
+TEST_F(IfdefExpressionsTest, IfdefMacroExpressions) {
+  GTEST_SKIP() << "HLC reports a syntax error for an ifdef macro expression in parentheses (IEEE 1800-2023 22.6)";
+  // 22.6: "When the ifdef_macro_expression is evaluated, all identifiers are replaced with 1 if that
+  // identifier represents a currently defined text macro (see 22.5) or with 0 otherwise; then the
+  // expression is resolved to 1 or 0 according to the rules in 11.8." and "the `ifndef
+  // (ifdef_macro_expression) directive is treated as `ifdef (!(ifdef_macro_expression))."
+  EXPECT_TRUE(hasNet("w4")) << "(DEF0 && DEF1) is 1";
+  EXPECT_FALSE(hasNet("wa")) << "(DEF0 && DEF2) is 0";
+  EXPECT_FALSE(hasNet("wb")) << "(!DEF0 || !DEF1) is 0";
+  EXPECT_TRUE(hasNet("w5")) << "no evaluation succeeded, so the `else block is compiled";
+  EXPECT_TRUE(hasNet("w6")) << "`ifndef (DEF0 -> DEF2) is `ifdef (!(1 -> 0))";
+  EXPECT_TRUE(hasNet("w7")) << "(DEF2 <-> DEF3) is (0 <-> 0)";
 }
 }  // namespace hlc
 
