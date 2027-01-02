@@ -174,7 +174,9 @@ requirements:
   requirement: '"The variables assigned on the left-hand side of assignments shall not be assigned by any other
     process." "However, multiple assignments made to independent elements of a variable are allowed as long as their
     longest static prefixes do not overlap"'
-  asserted_by: []
+  asserted_by:
+  - illegal_process_rules
+  asserted_note: illegal_process_rules (ReportsOtherWriterOfAlwaysCombVariable, skipped)
   hlc_reports: 'Repro r03: always_comb a = b; (line 5) with initial a = 1; (line 6) gives 0 errors, 0 warnings.
     The control, e[0] and e[1] assigned by two always_comb procedures (lines 11-12), is legal and accepted (BUG-1)'
   status: Not supported
@@ -207,7 +209,9 @@ requirements:
   status: Supported
 - clause: 9.2.2.3
   requirement: '"All statements in 9.2.2.2 shall apply to always_latch." (no other process may assign its variables)'
-  asserted_by: []
+  asserted_by:
+  - illegal_process_rules
+  asserted_note: illegal_process_rules (ReportsOtherWriterOfAlwaysLatchVariable, skipped)
   hlc_reports: 'Repro r03: always_latch if (en) c <= b; (line 7) with always @(b) c = b; (line 8) gives 0 errors,
     0 warnings (BUG-1)'
   status: Not supported
@@ -223,7 +227,9 @@ requirements:
 - clause: 9.2.2.4
   requirement: '"The always_ff procedure imposes the restriction that it contains one and only one event control
     and no blocking timing controls."'
-  asserted_by: []
+  asserted_by:
+  - illegal_process_rules
+  asserted_note: illegal_process_rules (ReportsSecondEventControlInAlwaysFf, ReportsDelayInAlwaysFf, skipped)
   hlc_reports: 'Repro r04: a second event control @(negedge clk) (line 5) and a delay #1 (line 8) in always_ff give
     0 errors, 0 warnings. The control, one event control with iff and or (lines 10-11), is legal and accepted (BUG-2)'
   status: Not supported
@@ -233,7 +239,10 @@ requirements:
   requirement: '"Variables on the left-hand side of assignments within an always_ff procedure, including variables
     assigned within functions called by the procedure, have the same restrictions on assignments by other processes
     as they have in always_comb (see 9.2.2.2)."'
-  asserted_by: []
+  asserted_by:
+  - illegal_process_rules
+  asserted_note: illegal_process_rules (ReportsOtherWriterOfAlwaysFfVariable, ReportsOtherWriterOfVariableWrittenByFunctionCalledFromAlwaysFf,
+    skipped)
   hlc_reports: 'Repro r03: always_ff @(posedge clk) d <= b; (line 9) with initial d = 0; (line 10) gives 0 errors,
     0 warnings (BUG-1)'
   status: Not supported
@@ -249,7 +258,9 @@ requirements:
 - clause: 9.2.3
   requirement: '"The only statements allowed inside a final procedure are those permitted inside a function declaration,
     so that they execute within a single simulation cycle."'
-  asserted_by: []
+  asserted_by:
+  - illegal_process_rules
+  asserted_note: illegal_process_rules (ReportsEventControlInFinal, ReportsDelayInFinal, skipped)
   hlc_reports: 'Repro r05: final #5 a = 1; (line 3) gives only [ERR:DV4813] 3:9: Design model property "FinalStmt/vpiStmt"
     has a value of invalid type "DelayControl". (OBS-2); the event control @(b) in a final procedure (line 5) gives
     no message (BUG-3)'
@@ -311,8 +322,11 @@ requirements:
 - clause: 9.3.2
   requirement: '"A return statement within the context of a fork-join block is illegal and shall result in a compilation
     error."'
-  asserted_by: []
-  asserted_note: 'No diagnostic check: 9.3.3--fork_return compiles the LRM example but checks only the model (TEST-5)'
+  asserted_by:
+  - 9.3.3--fork_return
+  - illegal_process_rules
+  asserted_note: 9.3.3--fork_return (ReportsReturnInsideFork, skipped), illegal_process_rules (ReportsReturnInBlockNestedInFork,
+    skipped)
   hlc_reports: 0 errors, 0 warnings for return; in fork ... join_none (fixture line 21) and for repro r01 lines
     5 and 10 (BUG-4)
   status: Not supported
@@ -330,7 +344,10 @@ requirements:
   requirement: '"Within a fork-join_any or fork-join_none block, it shall be illegal to refer to formal arguments
     passed by reference other than in the initialization value expressions of variables declared in a block_item_declaration
     of the fork, unless the argument is declared ref static."'
-  asserted_by: []
+  asserted_by:
+  - legal_process_forms
+  asserted_note: legal_process_forms (CompilesWithoutErrors, skipped; ForkVariableInitializerReadsRefArgument passes
+    for the model of automatic int y = x;)
   hlc_reports: 'Repro r09: x = 1; (line 4) gets [ERR:CP3369] 4:7: Argument "x" passed by reference cannot be used in a fork. (correct), and the legal initializer automatic int y = x; (line 7) gets the same error at 7:25 (BUG-5)'
   status: Partially supported
   findings:
@@ -363,7 +380,7 @@ requirements:
   requirement: '"It shall be an error if the name at the end is different from the block name at the beginning."'
   asserted_by: []
   hlc_reports: 'Repro r02: begin : a ... end : b and fork : f ... join : g give [ERR:CP3109] 2:19: Label "a" does not match the label
-    at the end, 3:9: closing label "b". and [ERR:CP3109] 4:18: Label "f" does not match the label at the end, 5:10: closing label "g".; the control
+    at the end, 3:9: end label "b". and [ERR:CP3109] 4:18: Label "f" does not match the label at the end, 5:10: end label "g".; the control
     begin : ok ... end : ok gives no message'
   status: Not tested
 - clause: 9.3.4
@@ -403,7 +420,9 @@ requirements:
 - clause: 9.3.5
   requirement: '"a matching block name may be specified after the block end, join, join_any, or join_none keyword";
     with the label as the block name, a different end name is an error (9.3.4)'
-  asserted_by: []
+  asserted_by:
+  - illegal_block_label
+  asserted_note: illegal_block_label (ReportsEndNameDifferentFromLabel, ReportsJoinNameDifferentFromLabel, skipped)
   hlc_reports: 'Repro r02: lbl: begin ... end : other (lines 6-7) gives 0 errors, 0 warnings, while the same mismatch
     after begin : a is reported (BUG-6)'
   status: Not supported
@@ -516,6 +535,8 @@ requirements:
   requirement: '"A sequence instance can be used directly in an event expression"'
   asserted_by:
   - 9.4.2.4--event_sequence
+  - legal_process_forms
+  asserted_note: legal_process_forms (SequenceInstanceInEventControlBindsToSequence, skipped)
   hlc_reports: 'AtSeqEventControlResolvesToTheSequenceDecl passes for @seq (no arguments); repro r10 binds @(s0)
     and @s0 too, but @(s(w)) with an argument gives [WRN:DV4830] 11:13: Cannot resolve "s". (BUG-7)'
   status: Partially supported
@@ -524,7 +545,9 @@ requirements:
 - clause: 9.4.2.4
   requirement: '"Arguments to these sequences shall be static; automatic variables used as sequence arguments shall
     result in an error."'
-  asserted_by: []
+  asserted_by:
+  - illegal_process_rules
+  asserted_note: illegal_process_rules (ReportsAutomaticSequenceArgument, skipped)
   hlc_reports: 'Repro r10: @(s(v)) with the automatic variable v (line 8) gives only [WRN:DV4830] 8:7: Cannot resolve "s"., no error (BUG-7)'
   status: Not supported
   findings:
@@ -629,23 +652,31 @@ requirements:
     await, suspend and resume'
   asserted_by:
   - 9.7--process_cls_await
+  - 9.7--process_cls_kill
+  - 9.7--process_cls_self
+  - 9.7--process_cls_suspend_resume
   hlc_reports: ProcessClassExists, JobTypespecIsDynamicArrayOfProcess, SelfAssignmentRhsIsProcessSelfMethodCall
-    and FourthStmtIsAwaitMethodCallOnJobOne pass. Repros r07 and r08 bind self, await, kill, suspend and resume
-    (TEST-7)
+    and FourthStmtIsAwaitMethodCallOnJobOne pass. In the other three programs JobIsAProcessClassVariable,
+    ForkBranchAssignsProcessSelf and the kill, suspend, resume and await statement cases pass; every call binds
+    to a method of process (TEST-7)
   status: Supported
   findings:
   - TEST-7
 - clause: '9.7'
   requirement: '"Users cannot create objects of type process; attempts to call new shall not create a new process
     and shall instead result in an error."'
-  asserted_by: []
+  asserted_by:
+  - illegal_process_rules
+  asserted_note: illegal_process_rules (ReportsNewOfProcess, skipped)
   hlc_reports: 'Repro r06: p = new; for process p; (line 6) gives 0 errors, 0 warnings (BUG-8)'
   status: Not supported
   findings:
   - BUG-8
 - clause: '9.7'
   requirement: '"The process class cannot be extended. Attempts to extend it shall result in a compilation error."'
-  asserted_by: []
+  asserted_by:
+  - illegal_process_rules
+  asserted_note: illegal_process_rules (ReportsExtendingProcess, skipped)
   hlc_reports: 'Repro r06: class myproc extends process; (line 1) gives 0 errors, 0 warnings (BUG-8)'
   status: Not supported
   findings:
@@ -695,7 +726,8 @@ findings:
     9.2.2.2)."'
   actual: '0 errors, 0 warnings: nothing for lines 6, 8 and 10'
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: skipped in illegal_process_rules (ReportsOtherWriterOfAlwaysCombVariable, ReportsOtherWriterOfAlwaysLatchVariable,
+    ReportsOtherWriterOfAlwaysFfVariable, ReportsOtherWriterOfVariableWrittenByFunctionCalledFromAlwaysFf)'
 - id: BUG-2
   title: always_ff with a second event control or a blocking delay is accepted
   clause: 9.2.2.4
@@ -705,7 +737,7 @@ findings:
     no blocking timing controls."'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: skipped in illegal_process_rules (ReportsSecondEventControlInAlwaysFf, ReportsDelayInAlwaysFf)'
 - id: BUG-3
   title: An event control in a final procedure is accepted
   clause: 9.2.3
@@ -718,7 +750,7 @@ findings:
   actual: 'Nothing for line 5. Line 3 gets only [ERR:DV4813] 3:9: Design model property "FinalStmt/vpiStmt" has a
     value of invalid type "DelayControl"., a model check that does not name the rule (OBS-2)'
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: skipped in illegal_process_rules (ReportsEventControlInFinal, ReportsDelayInFinal)'
 - id: BUG-4
   title: A return statement inside a fork-join block is accepted
   clause: 9.3.2
@@ -728,7 +760,7 @@ findings:
     error."'
   actual: 0 errors, 0 warnings for r01, and none in the run log of 9.3.3--fork_return
   component: Semantic checks
-  covered_by: Compiled by 9.3.3--fork_return, which does not check for the error (TEST-5)
+  covered_by: 'Yes: skipped in 9.3.3--fork_return (ReportsReturnInsideFork) and illegal_process_rules (ReportsReturnInBlockNestedInFork)'
 - id: BUG-5
   title: A by-reference argument in the initializer of a fork's own variable is rejected
   clause: 9.3.2
@@ -740,7 +772,7 @@ findings:
   actual: '[ERR:CP3369] 7:25: Argument "x" passed by reference cannot be used in a fork. for the legal line 7, besides
     the correct [ERR:CP3369] 4:7: Argument "x" passed by reference cannot be used in a fork.'
   component: Semantic checks
-  covered_by: 'No. New test needed: legal code, 0 errors expected'
+  covered_by: 'Yes: skipped in legal_process_forms (CompilesWithoutErrors)'
 - id: BUG-6
   title: A labeled block whose end name differs from the label is accepted
   clause: 9.3.5
@@ -749,10 +781,10 @@ findings:
   expected: '9.3.5: "Specifying a statement label before a begin or fork keyword is equivalent to specifying a block
     name after the keyword, and a matching block name may be specified after the block end, join, join_any, or join_none
     keyword." 9.3.4: "It shall be an error if the name at the end is different from the block name at the beginning."'
-  actual: 'Nothing for line 7. The controls get [ERR:CP3109] 2:19: Label "a" does not match the label at the end, 3:9: closing label "b".
-    and [ERR:CP3109] 4:18: Label "f" does not match the label at the end, 5:10: closing label "g".'
+  actual: 'Nothing for line 7. The controls get [ERR:CP3109] 2:19: Label "a" does not match the label at the end, 3:9: end label "b".
+    and [ERR:CP3109] 4:18: Label "f" does not match the label at the end, 5:10: end label "g".'
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: skipped in illegal_block_label (ReportsEndNameDifferentFromLabel, ReportsJoinNameDifferentFromLabel)'
 - id: BUG-7
   title: A sequence instance with arguments in an event control is not bound, and an automatic argument is not reported
   clause: 9.4.2.4
@@ -765,7 +797,7 @@ findings:
     v. In the dump both event conditions stay unbound calls named s, while @(s0) and @s0 bind to the sequence declaration
     (evidence below)'
   component: Definition model (binding); semantic checks
-  covered_by: No. 9.4.2.4--event_sequence uses a sequence without arguments. New test needed
+  covered_by: 'Yes: skipped in illegal_process_rules (ReportsAutomaticSequenceArgument) and legal_process_forms (SequenceInstanceInEventControlBindsToSequence)'
 - id: BUG-8
   title: The built-in process class can be extended and constructed with new
   clause: '9.7'
@@ -776,7 +808,7 @@ findings:
     a compilation error."'
   actual: 0 errors, 0 warnings
   component: Semantic checks
-  covered_by: No. New should-fail test needed
+  covered_by: 'Yes: skipped in illegal_process_rules (ReportsExtendingProcess, ReportsNewOfProcess)'
 - id: TEST-1
   program_case: "9.2.2.2--always_comb \u2022 9.2.2.3--always_latch \u2022 9.2.2.4--always_ff: header comments"
   program:
@@ -788,6 +820,7 @@ findings:
     lines 35-36, and 9.2.2.4--always_ff, line 40, say the same). The cases that check it, NetAIsMarkedAsNetDeclAssign
     and NetsAreMarkedAsNetDeclAssign, pass in this run, so the comments are out of date
   fix: Remove the bug notes from the three headers
+  fixed: 'Test update, 2027-01-02: the bug notes are removed from the three headers'
 - id: TEST-2
   program_case: "9.2.2.2--always_comb (line 48) \u2022 9.2.3--final (line 36) \u2022 9.4.2--event_control_edge (line\
     \ 41) \u2022 9.4.2--event_control_sim (lines 80, 87) \u2022 9.4.2--event_control_sim_minimal (line 75) \u2022\
@@ -802,6 +835,7 @@ findings:
     "the project memory", "documented in this project''s memory", "per this project''s not-checked-skip-test pattern"
     and "this project''s rule"'
   fix: Replace each reference with the LRM text or a SystemVerilog example that supports the expectation
+  fixed: 'Test update, 2027-01-02: every reference is replaced by the rule it stood for, stated in the comment'
 - id: TEST-3
   program_case: 'misplaced_declaration: header comment'
   program:
@@ -810,6 +844,7 @@ findings:
     expects [ERR:CP3103] at int x = 1; (31:9), because 6.21 requires an explicit static there. The placement is
     legal; the declaration is not
   fix: Say that the placement is legal and that x still needs an explicit static (6.21)
+  fixed: 'Test update, 2027-01-02: the header says so'
 - id: TEST-4
   program_case: '9.3.3--event: ModuleScopeEventDeclarationShouldBeNamedEvent, FirstBranchAssignsDelaysThenTriggersEvNonBlocking'
   program:
@@ -817,7 +852,8 @@ findings:
   defect: The first case passes, but its failure message says "HLC currently models named events as a plain Variable
     typed with EventTypespec instead, so Scope::getNamedEvents() does not find it", which is out of date. The second
     checks that ->ev; is a blocking trigger (getBlocking() true), while its name says NonBlocking
-  fix: Drop the stale sentence from the message; rename the second case to FirstBranchAssignsDelaysThenTrigger sEvBlocking
+  fix: Drop the stale sentence from the message; rename the second case to FirstBranchAssignsDelaysThenTriggersEvBlocking
+  fixed: 'Test update, 2027-01-02: the sentence is dropped and the case renamed FirstBranchAssignsDelaysThenTriggersEvBlocking'
 - id: TEST-5
   program_case: 9.3.3--fork_return
   program:
@@ -826,6 +862,8 @@ findings:
     case checks HLC''s errors: the three cases check only the model, so BUG-4 goes unnoticed. The fixture is tagged
     9.3.3, while the rule is in 9.3.2'
   fix: Add a case that expects an error at the return of line 21 (it fails today, BUG-4); tag the fixture 9.3.2
+  fixed: 'Test update, 2027-01-02: ReportsReturnInsideFork expects the error at 21:4 and is skipped (BUG-4); the fixture
+    is tagged 9.3.2'
 - id: TEST-6
   program_case: "9.4.2--event_control_edge \u2022 9.4.2--event_control_negedge \u2022 9.4.2--event_control_posedge\
     \ \u2022 9.4.2--event_control_sim \u2022 9.4.2--event_control_sim_minimal: skip messages"
@@ -839,6 +877,7 @@ findings:
     assistant notes, against the repository's rule "Don't reference docs or git branches in code." The same file
     is cited in comments of 21 chapter 9 programs
   fix: State the reason in the message alone, such as "HLC has no simulator; ..."
+  fixed: 'Test update, 2027-01-02: the reference is removed from the messages and from the comments of the 21 programs'
 - id: TEST-7
   program_case: "9.7--process_cls_kill \u2022 9.7--process_cls_self \u2022 9.7--process_cls_suspend_resume"
   program:
@@ -851,6 +890,10 @@ findings:
     (no -nobuiltin) already shows
   fix: Drop -nobuiltin from the three .hlc files, remove the two skips, check that job's type binds to the process
     class, and add a process::self() check to 9.7--process_cls_self
+  fixed: 'Test update, 2027-01-02: -nobuiltin dropped; JobIsAProcessClassVariable checks a dynamic array of the process
+    class; the kill and suspend_resume statement cases are unskipped and check that kill and resume are function
+    calls and await a task call, each bound to a method of process; ForkBranchAssignsProcessSelf checks the
+    process::self() call. All cases pass'
 - id: OBS-1
   program: 9.4.2.4--event_sequence
   observation: 'Each [ERR:CP3342] ... Illegal lhs of type wire is followed, at the same position, by [ERR:DV4813]

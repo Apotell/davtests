@@ -53,7 +53,7 @@
 // Not checked:
 //   - Runtime sample-then-delayed-write ordering (is "b" really sampled
 //     at time 0 and written into "a" only at time 10) -- HLC is an
-//     elaborator with no simulator (see .claude/hlc_overview.md), so no
+//     elaborator with no simulator, so no
 //     execution ever happens for this test to observe.
 
 #include <hlc/Tests/Test.h>

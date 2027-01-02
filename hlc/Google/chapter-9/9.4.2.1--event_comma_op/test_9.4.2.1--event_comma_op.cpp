@@ -58,7 +58,7 @@
 //
 // Not checked:
 //   - Runtime value of "out" after any input transition -- HLC is an
-//     elaborator with no simulator (see .claude/hlc_overview.md).
+//     elaborator with no simulator.
 
 #include <hlc/Tests/Test.h>
 

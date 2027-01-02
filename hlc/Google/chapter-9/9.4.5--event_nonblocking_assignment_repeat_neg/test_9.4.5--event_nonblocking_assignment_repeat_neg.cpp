@@ -62,8 +62,8 @@
 // Not checked:
 //   - Runtime behavior of a negative repeat count (the LRM does not
 //     define an explicit semantic for repeat() with a negative
-//     expression value) -- HLC is an elaborator with no simulator (see
-//     .claude/hlc_overview.md), so no execution ever happens for this
+//     expression value) -- HLC is an elaborator with no simulator,
+//     so no execution ever happens for this
 //     test to observe.
 
 #include <hlc/Tests/Test.h>

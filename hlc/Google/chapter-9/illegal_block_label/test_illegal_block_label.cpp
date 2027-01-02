@@ -15,7 +15,9 @@
 */
 
 // IEEE 1800-2023 Sec 9.3.5: a block takes either a statement label or a block name, not both.
-// A label alone (lbl3: begin ... end : lbl3) or a name alone (begin : nm) is legal.
+// A label alone (lbl3: begin ... end : lbl3) or a name alone (begin : nm) is legal. The name after
+// end or join shall match the label (Sec 9.3.4, 9.3.5): lbl5: begin ... end : other5 and
+// lbl6: fork ... join : other6 are illegal.
 // Arguments: illegal_block_label.hlc
 
 #include <hlc/Events/EventType.h>
@@ -41,6 +43,14 @@ TEST_F(IllegalBlockLabelTest, ReportsDifferentLabelAndName) {
 
 TEST_F(IllegalBlockLabelTest, ReportsForkLabelAndName) {
   EXPECT_NE(findEvent(EventType::IllegalBlockLabel, "fk", 28, 24), nullptr) << "lbl4: fork : fk";
+}
+
+TEST_F(IllegalBlockLabelTest, ReportsEndNameDifferentFromLabel) {
+  EXPECT_NE(findEvent(EventType::UnmatchedLabel, "lbl5", 30, 11), nullptr) << "lbl5: begin ... end : other5";
+}
+
+TEST_F(IllegalBlockLabelTest, ReportsJoinNameDifferentFromLabel) {
+  EXPECT_NE(findEvent(EventType::UnmatchedLabel, "lbl6", 32, 11), nullptr) << "lbl6: fork ... join : other6";
 }
 
 }  // namespace hlc

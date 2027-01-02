@@ -53,7 +53,7 @@
 //
 // Not checked:
 //   - Runtime value of "y" after any clk/en transition -- HLC is an
-//     elaborator with no simulator (see .claude/hlc_overview.md).
+//     elaborator with no simulator.
 
 #include <hlc/Tests/Test.h>
 

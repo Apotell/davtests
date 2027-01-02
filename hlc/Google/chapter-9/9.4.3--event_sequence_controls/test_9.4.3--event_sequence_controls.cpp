@@ -64,8 +64,8 @@
 // Not checked:
 //   - Runtime scheduling behavior (does the second initial really block
 //     until "enable" becomes 1 at time 10, then further delay to time 20
-//     before assigning "a") -- HLC is an elaborator with no simulator
-//     (see .claude/hlc_overview.md), so no execution ever happens for
+//     before assigning "a") -- HLC is an elaborator with no simulator,
+//     so no execution ever happens for
 //     this test to observe.
 
 #include <hlc/Tests/Test.h>

@@ -65,7 +65,7 @@
 // Not checked:
 //   - Runtime repeat-count-then-triggered-write ordering, or whether "i"'s
 //     value at the time of evaluation is really 3 -- HLC is an elaborator
-//     with no simulator (see .claude/hlc_overview.md), so no execution
+//     with no simulator, so no execution
 //     ever happens for this test to observe.
 
 #include <hlc/Tests/Test.h>

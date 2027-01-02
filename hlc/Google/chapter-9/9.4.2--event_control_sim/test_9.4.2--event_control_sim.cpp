@@ -76,15 +76,13 @@
 //     statements -- IEEE 1800-2023 models "++"/"--" used as a statement
 //     via inc_or_dec_expression, a different grammar production from the
 //     assignment_statement that hldb::Assignment models, and no header in
-//     this build documents a dedicated wrapper class for it; guessing its
-//     shape was avoided per this project's "never guess method names/
-//     shapes" rule.
+//     this build documents a dedicated wrapper class for it, so its shape
+//     is not asserted.
 //   - Every runtime ":assert:" value in the source (i's value and $time
-//     at each step) -- HLC is an elaborator with no simulator (see
-//     .claude/hlc_overview.md), so no post-elaboration/runtime value can
-//     be observed on the HLDB graph. A real (currently-failing) assertion
-//     for the final value of "i" is kept below rather than skipped
-//     outright, per this project's not-checked-skip-test pattern.
+//     at each step) -- HLC is an elaborator with no simulator,
+//     so no post-elaboration/runtime value can
+//     be observed on the HLDB graph. The check for the final value of "i"
+//     is written out below and skipped.
 
 #include <hlc/Tests/Test.h>
 
@@ -243,7 +241,7 @@ TEST_F(EventControlSimTest, AlwaysBlockIsSensitiveToE) {
 }
 
 TEST_F(EventControlSimTest, IFinalValueShouldBeThreeButHlcCannotSimulate) {
-  GTEST_SKIP() << "HLC has no simulator (see .claude/hlc_overview.md); the source's runtime "
+  GTEST_SKIP() << "HLC has no simulator; the source's runtime "
                   ":assert: checks (i reaching 1, 2, then 3, and $time reaching 5, 10, 12, 15) "
                   "cannot be observed on the compiled HLDB graph.";
 

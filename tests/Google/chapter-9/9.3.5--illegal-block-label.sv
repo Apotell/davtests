@@ -27,4 +27,8 @@ module top;
   end
   initial lbl4: fork : fk
   join
+  initial lbl5: begin
+  end : other5
+  initial lbl6: fork
+  join : other6
 endmodule

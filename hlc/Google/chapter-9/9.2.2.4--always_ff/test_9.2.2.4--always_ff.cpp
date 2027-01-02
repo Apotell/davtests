@@ -32,12 +32,7 @@
 // LogicTypespec, no declared Ranges, net_decl_assignment value via
 // getValue() -> Constant "0", vpiIntConst); "q" is a Variable (same
 // typespec shape, plain-value "0" initializer -> vpiIntConst).
-// getNetDeclAssign() is asserted true per Sec 6.7.1 but is a CONFIRMED
-// compiler bug (never set, across every net-declaration-with-initializer
-// shape checked so far: plain scalar, vector with sized/based initializer,
-// multi-net declarations, and multiple net types) -- see
-// 9.2.2.2--always_comb.cpp for the original cross-checked evidence;
-// asserted anyway, intentionally failing.
+// getNetDeclAssign() is true for "a" and "b" (Sec 6.7.1).
 //
 // "@(posedge a) q <= b;" -- Sec 9.4.2 "Event control": an event_control
 // statement. The EventControl node holds the event expression directly as

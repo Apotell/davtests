@@ -30,7 +30,7 @@
 // :name: fork_return
 // :description: illegal return from fork
 // :should_fail_because: illegal return from fork
-// :tags: 9.3.3
+// :tags: 9.3.2
 // :type: simulation
 // */
 // module block_tb ();
@@ -43,13 +43,12 @@
 // endmodule
 // ============================================================================
 //
-// IEEE 1800-2023 construct under test (Sec 9.3.3, "Parallel blocks", and
-// Sec 13.4, "Return statement"): a task whose body is a "fork ... join_none"
-// block containing a bare "return;" as one of its parallel branches. Per
-// IEEE 1800-2023 Sec 13.4: "It shall be an error for a return statement to
-// appear within a fork...join, fork...join_any, or fork...join_none
-// construct" -- the source's own ":should_fail_because:" annotation
-// documents exactly this illegality.
+// IEEE 1800-2023 construct under test (Sec 9.3.2, "Parallel blocks"): a
+// task whose body is a "fork ... join_none" block containing a bare
+// "return;" as one of its parallel branches. Per IEEE 1800-2023 Sec 9.3.2:
+// "A return statement within the context of a fork-join block is illegal
+// and shall result in a compilation error." -- the source's own
+// ":should_fail_because:" annotation documents exactly this illegality.
 //
 // ----------------------------------------------------------------------------
 // CHECKED (this file):
@@ -62,22 +61,8 @@
 //     DelayControl ("#20;", getStmt() == null) and a ReturnStmt (bare
 //     "return;", getCondition() == null -- no return value, matching a
 //     task's void return type).
-//   - hlc's own events/events.lst (an API, not a log file)
-//     was inspected for a dedicated diagnostic covering "return statement
-//     inside fork...join_none"; no such ErrorType constant exists in this
-//     build, so no findEvent() check is made here -- inventing an
-//     ErrorType to search for would not be standard-derived.
-//
-// NOT CHECKED (out of scope; every assertion below states only what IEEE
-// 1800-2023 requires -- none of it is based on reading a .log file or any
-// other tool-output dump):
-//   - Whether HLC actually rejects this construct as illegal. The source's
-//     own ":type: simulation" tag and ":should_fail_because:" annotation
-//     indicate the illegality is meant to be caught by a simulator, not
-//     necessarily by this compiler/elaborator; HLC has no simulation
-//     capability, so no execution ever happens for this test to observe,
-//     and (per the point above) no matching compile-time diagnostic exists
-//     to check for either.
+//   - the "return;" on line 21 is reported as a statement not allowed in
+//     fork_test.
 // ============================================================================
 
 #include <hldb/Utils.h>
@@ -90,6 +75,7 @@
 #include <hldb/task.h>
 #include <hldb/task_func.h>
 
+#include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
 namespace hlc {
@@ -142,6 +128,12 @@ TEST_F(ForkReturnTest, ForkTestBodyIsJoinNoneForkWithDelayAndReturn) {
   ASSERT_NE(ret, nullptr) << "'return;' should produce a ReturnStmt";
   EXPECT_EQ(ret->getCondition(), nullptr) << "bare 'return;' (task, void) has no return value -- getCondition() "
                                               "should be null";
+}
+
+// Line 21: 'return;' inside 'fork ... join_none' (Sec 9.3.2).
+TEST_F(ForkReturnTest, ReportsReturnInsideFork) {
+  EXPECT_NE(findEvent(EventType::IllegalStatementInProcedure, "fork_test", 21, 4), nullptr)
+      << "a return statement within a fork-join block is illegal (IEEE 1800-2023 Sec 9.3.2)";
 }
 
 }  // namespace hlc

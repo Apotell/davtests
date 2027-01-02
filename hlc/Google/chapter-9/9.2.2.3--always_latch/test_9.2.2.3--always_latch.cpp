@@ -30,10 +30,8 @@
 // "wire a = 0" / "wire b = 0" -- same reasoning as 9.2.2.2--always_comb.sv:
 // both are Nets (net-type keyword present), each a 1-bit unsigned
 // LogicTypespec with no declared Ranges, and each net_decl_assignment
-// value resolves via getValue() to Constant "0" (vpiIntConst). As
-// established there, getNetDeclAssign() is asserted true per Sec 6.7.1 but
-// is a CONFIRMED compiler bug (never set) -- see 9.2.2.2--always_comb.cpp
-// for the cross-checked evidence; asserted anyway, intentionally failing.
+// value resolves via getValue() to Constant "0" (vpiIntConst), and
+// getNetDeclAssign() is true (Sec 6.7.1).
 //
 // "reg q = 0" is an ordinary variable, same reasoning as the prior files
 // in this chapter: single-bit, unsigned LogicTypespec, no declared Ranges,
@@ -59,8 +57,8 @@
 //     variable ("q")
 //   - net "a" / net "b": LogicTypespec, unsigned, no declared ranges; net
 //     type vpiWire; getValue() resolves to Constant "0" (vpiIntConst);
-//     not duplicated in the variable collection. getNetDeclAssign() is a
-//     confirmed bug (see above), asserted anyway
+//     not duplicated in the variable collection; getNetDeclAssign() is
+//     true (6.7.1)
 //   - variable "q": LogicTypespec, unsigned, no declared ranges; not
 //     duplicated in the net collection; initial value resolves to
 //     Constant "0" (vpiIntConst)

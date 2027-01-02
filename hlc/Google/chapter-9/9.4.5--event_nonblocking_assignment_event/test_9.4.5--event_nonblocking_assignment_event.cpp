@@ -32,10 +32,10 @@
 // event_control expression`.
 //
 // NOTE ON THE FILE NAME: despite "nonblocking" in the file name, the
-// source text itself uses '=' (blocking assignment), not '<='. Per this
-// project's rule to derive every corner from the .sv text itself (never
-// from a file name, description string, or log), this test asserts
-// getBlocking() == true, matching the actual source, and calls out the
+// source text itself uses '=' (blocking assignment), not '<='. Every
+// check is derived from the source text (never from a file name,
+// description string, or log), so this test asserts getBlocking() ==
+// true, matching the actual source, and calls out the
 // name/content mismatch here rather than silently testing for the
 // nonblocking form the file name implies.
 //
@@ -61,8 +61,8 @@
 //
 // Not checked:
 //   - Runtime sample-then-triggered-write ordering (is "b" really sampled
-//     only once "clk" posedges) -- HLC is an elaborator with no simulator
-//     (see .claude/hlc_overview.md), so no execution ever happens for
+//     only once "clk" posedges) -- HLC is an elaborator with no simulator,
+//     so no execution ever happens for
 //     this test to observe.
 
 #include <hlc/Tests/Test.h>

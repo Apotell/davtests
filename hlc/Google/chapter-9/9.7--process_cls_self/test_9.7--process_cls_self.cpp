@@ -65,6 +65,10 @@
 //     getVariables() -- both locations are checked since no header
 //     documents which one HLC actually uses for a task with no explicit
 //     "begin...end".
+//   - "job" is a dynamic array of the built-in process class.
+//   - the fork branch assigns "process::self()" to "job[k]": a FuncCall
+//     bound to the static method self of the built-in process class
+//     (Sec 9.7), qualified by the class name.
 //   - the task body's first top-level statement is a ForeachStmt whose
 //     getVariable() names "job" and whose single getLoopVars() entry
 //     names "i" (checked as either a RefObj or a freshly-declared
@@ -77,12 +81,9 @@
 //     Constant "8".
 //
 // Not checked:
-//   - The fork branch's own internals: where the "automatic int k = i;"
-//     variable is scoped (the ForkStmt's own Scope::getVariables() vs. an
-//     implicit inner Begin), the exact node type of "process::self()"
-//     (prefix vs. name qualifier -- IEEE 1800-2023's built-in `process`
-//     class has no dedicated header/class in this hldb build to confirm
-//     the call's shape against), the bit-select shape of "job[k]" as an
+//   - The rest of the fork branch's internals: where the "automatic int
+//     k = i;" variable is scoped (the ForkStmt's own Scope::getVariables()
+//     vs. an implicit inner Begin), the bit-select shape of "job[k]" as an
 //     Assignment lhs, and the "$display(...)" call's arguments. IEEE
 //     1800-2023 9.7 only defines process-class semantics, not a VPI
 //     object shape for it, and confirming HLC's internal representation
@@ -90,14 +91,19 @@
 //     sources (not present in this repo) or the compiler's own log
 //     output -- both out of scope for this task.
 //   - Runtime behavior (does each forked branch really capture its own
-//     process handle) -- HLC is an elaborator with no simulator (see
-//     .claude/hlc_overview.md), so no execution ever happens for this
+//     process handle) -- HLC is an elaborator with no simulator,
+//     so no execution ever happens for this
 //     test to observe.
 
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/array_typespec.h>
 #include <hldb/begin.h>
+#include <hldb/class_defn.h>
+#include <hldb/class_typespec.h>
+#include <hldb/func_call.h>
+#include <hldb/function.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/foreach_stmt.h>
@@ -107,6 +113,8 @@
 #include <hldb/io_decl.h>
 #include <hldb/module.h>
 #include <hldb/ref_obj.h>
+#include <hldb/ref_typespec.h>
+#include <hldb/assignment.h>
 #include <hldb/task.h>
 #include <hldb/task_call.h>
 #include <hldb/task_func.h>
@@ -187,6 +195,19 @@ TEST_F(ProcessClsSelfTest, JobIsAProcessClassVariable) {
   const hldb::Variable *const job = FindJobVariable(test);
   ASSERT_NE(job, nullptr) << "'process job[]' uses the built-in class-type keyword 'process' (IEEE 1800-2023 6.8), "
                              "so it must be classified as hldb::Variable";
+
+  // 'process job[]' is a dynamic array (Sec 7.5) whose elements are handles of the built-in class process
+  // (Sec 9.7).
+  const hldb::ArrayTypespec *const arrayType = hldb::getTypespec<hldb::ArrayTypespec>(job);
+  ASSERT_NE(arrayType, nullptr) << "'process job[]' is an array";
+  EXPECT_EQ(arrayType->getArrayType(), vpiDynamicArray);
+  ASSERT_NE(arrayType->getElemTypespec(), nullptr);
+  const hldb::Any *const elemType = arrayType->getElemTypespec()->getActual();
+  ASSERT_NE(elemType, nullptr) << "the element type 'process' must bind";
+  ASSERT_EQ(elemType->getAnyType(), hldb::AnyType::ClassTypespec);
+  const hldb::ClassDefn *const processClass = static_cast<const hldb::ClassTypespec *>(elemType)->getClassDefn();
+  ASSERT_NE(processClass, nullptr);
+  EXPECT_EQ(hldb::getDefName(processClass), std::string_view("process"));
 }
 
 TEST_F(ProcessClsSelfTest, FirstStatementIsForeachOverJobWithForkJoinNone) {
@@ -209,6 +230,41 @@ TEST_F(ProcessClsSelfTest, FirstStatementIsForeachOverJobWithForkJoinNone) {
   const hldb::ForkStmt *const fork = any_cast<hldb::ForkStmt>(foreach->getStmt());
   ASSERT_NE(fork, nullptr) << "the foreach body 'fork ... join_none' must produce a ForkStmt";
   EXPECT_EQ(fork->getJoinType(), vpiJoinNone);
+}
+
+// Line 23: 'job[k] = process::self();' -- 'static function process self();' of the built-in process class
+// (Sec 9.7), called through the class scope.
+TEST_F(ProcessClsSelfTest, ForkBranchAssignsProcessSelf) {
+  const hldb::Module *const top = hldb::findByDefName<hldb::Module>("process_tb", m_design->getAllModules());
+  ASSERT_NE(top, nullptr);
+  const hldb::Task *const test = hldb::findByName<hldb::Task>("test", top->getTaskFuncs());
+  ASSERT_NE(test, nullptr);
+  const std::vector<const hldb::Any *> stmts = TopLevelStatements(test->getStmt());
+  ASSERT_FALSE(stmts.empty());
+  const hldb::ForeachStmt *const foreach = any_cast<hldb::ForeachStmt>(stmts.front());
+  ASSERT_NE(foreach, nullptr);
+  const hldb::ForkStmt *const fork = any_cast<hldb::ForkStmt>(foreach->getStmt());
+  ASSERT_NE(fork, nullptr);
+  ASSERT_NE(fork->getStmts(), nullptr);
+  ASSERT_EQ(fork->getStmts()->size(), 1u) << "the fork has one branch, 'begin ... end'";
+
+  const std::vector<const hldb::Any *> branch = TopLevelStatements(fork->getStmts()->front());
+  ASSERT_EQ(branch.size(), 2u) << "'job[k] = process::self();' and '$display(...)'";
+  const hldb::Assignment *const assignment = any_cast<hldb::Assignment>(branch.front());
+  ASSERT_NE(assignment, nullptr);
+  const hldb::FuncCall *const self = any_cast<hldb::FuncCall>(assignment->getRhs());
+  ASSERT_NE(self, nullptr) << "'process::self()' is a function call";
+  EXPECT_EQ(self->getName(), std::string_view("self"));
+  ASSERT_NE(self->getTaskFunc(), nullptr) << "self must bind to the built-in process class's method";
+  EXPECT_EQ(self->getTaskFunc()->getAnyType(), hldb::AnyType::Function);
+  EXPECT_EQ(hldb::getDefName(self->getTaskFunc()->getParent()), std::string_view("process"));
+
+  const hldb::RefTypespec *const qualifier = self->getNameQualifier<hldb::RefTypespec>();
+  ASSERT_NE(qualifier, nullptr) << "'process::' qualifies the call";
+  ASSERT_NE(qualifier->getActual(), nullptr);
+  ASSERT_EQ(qualifier->getActual()->getAnyType(), hldb::AnyType::ClassTypespec);
+  EXPECT_EQ(static_cast<const hldb::ClassTypespec *>(qualifier->getActual())->getClassDefn(),
+            self->getTaskFunc()->getParent());
 }
 
 TEST_F(ProcessClsSelfTest, InitialCallsTestWithArgumentEight) {

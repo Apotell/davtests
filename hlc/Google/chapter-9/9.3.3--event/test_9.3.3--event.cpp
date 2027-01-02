@@ -123,9 +123,7 @@ TEST_F(EventOrderTest, ModuleScopeEventDeclarationShouldBeNamedEvent) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("block_tb", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::NamedEvent *const ev = hldb::findByName<hldb::NamedEvent>("ev", top->getNamedEvents());
-  EXPECT_NE(ev, nullptr) << "'event ev;' should be a NamedEvent per IEEE 1800-2023 Sec 6.7.1; HLC currently "
-                            "models named events as a plain Variable typed with EventTypespec instead, "
-                            "so Scope::getNamedEvents() does not find it (see test_15.5.2--named-event-wait.cpp).";
+  EXPECT_NE(ev, nullptr) << "'event ev;' should be a NamedEvent per IEEE 1800-2023 Sec 6.7.1";
 }
 
 TEST_F(EventOrderTest, InitialForkBindsDirectlyWithPlainJoinAndTwoBeginBlocks) {
@@ -149,7 +147,7 @@ TEST_F(EventOrderTest, InitialForkBindsDirectlyWithPlainJoinAndTwoBeginBlocks) {
   EXPECT_NE(any_cast<hldb::Begin>(fork->getStmts()->at(1)), nullptr) << "the second branch should be a Begin";
 }
 
-TEST_F(EventOrderTest, FirstBranchAssignsDelaysThenTriggersEvNonBlocking) {
+TEST_F(EventOrderTest, FirstBranchAssignsDelaysThenTriggersEvBlocking) {
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("block_tb", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Initial *const init = any_cast<hldb::Initial>(top->getProcesses()->front());

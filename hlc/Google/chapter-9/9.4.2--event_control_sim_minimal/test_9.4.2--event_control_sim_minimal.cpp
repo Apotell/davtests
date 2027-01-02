@@ -69,10 +69,9 @@
 //     9.4.2--event_control_sim test file's comment for why this was left
 //     unguessed).
 //   - Every runtime ":assert:" value in the source (i's value and $time
-//     before/after the trigger) -- HLC is an elaborator with no simulator
-//     (see .claude/hlc_overview.md). A real (currently-failing) assertion
-//     for the final value of "i" is kept below rather than skipped
-//     outright, per this project's not-checked-skip-test pattern.
+//     before/after the trigger) -- HLC is an elaborator with no simulator.
+//     The check for the final value of "i" is written out below and
+//     skipped.
 
 #include <hlc/Tests/Test.h>
 
@@ -206,7 +205,7 @@ TEST_F(EventControlSimMinimalTest, AlwaysBlockIsSensitiveToE) {
 }
 
 TEST_F(EventControlSimMinimalTest, IFinalValueShouldBeOneButHlcCannotSimulate) {
-  GTEST_SKIP() << "HLC has no simulator (see .claude/hlc_overview.md); the source's runtime "
+  GTEST_SKIP() << "HLC has no simulator; the source's runtime "
                   ":assert: checks (i reaching 1, $time reaching 5) cannot be observed on the "
                   "compiled HLDB graph.";
 

@@ -33,19 +33,16 @@
 // with "= <expr>" is a net_decl_assignment: semantically equivalent to a
 // separate continuous assignment. The Net class carries this directly on
 // itself via getValue() (the assigned expression, correctly populated)
-// and getNetDeclAssign() (a flag meant to mark exactly this form -- but
-// CONFIRMED NEVER SET in this build; see the NetAIsMarkedAsNetDeclAssign
-// test below for the cross-checked evidence). With no explicit data-type
+// and getNetDeclAssign() (the flag that marks exactly this form). With no
+// explicit data-type
 // keyword before "wire", "a" defaults to a 1-bit, unsigned LogicTypespec
 // (Sec 6.7.2), same as an undecorated "logic"/"reg" scalar.
 //
 // "reg b = 0" is an ordinary variable, same reasoning as
 // 9.2.1--initial.sv / 9.2.2.1--always.sv: single-bit, unsigned
 // LogicTypespec, no declared Ranges, in the module's variable collection
-// only. Its "0" initializer is a plain-value literal, so per this
-// codebase's established plain-value classification it is 
-// (see 9.2.1--initial.sv; tracked open question about this vs. vpiIntConst
-// in delay/count contexts, see project memory).
+// only. Its "0" initializer is an unsized decimal number (Sec 5.7.1), a
+// Constant of type vpiIntConst (same as 9.2.1--initial.sv).
 //
 // "~a" is IEEE 1800-2017 Sec 11.4.1's unary bitwise negation operator
 // (vpiBitNegOp), same as 9.2.2.1--always.sv.
@@ -55,9 +52,8 @@
 //     variable ("b")
 //   - net "a": LogicTypespec, unsigned, no declared ranges; net type is
 //     vpiWire; getValue() resolves to Constant "0" (vpiIntConst); not
-//     duplicated in the variable collection. getNetDeclAssign() SHOULD be
-//     true per 6.7.1 but is a confirmed compiler bug (never set) --
-//     asserted anyway and intentionally left failing
+//     duplicated in the variable collection; getNetDeclAssign() is true
+//     (6.7.1)
 //   - variable "b": LogicTypespec, unsigned, no declared ranges; not
 //     duplicated in the net collection; initial value resolves to
 //     Constant "0" (vpiIntConst)

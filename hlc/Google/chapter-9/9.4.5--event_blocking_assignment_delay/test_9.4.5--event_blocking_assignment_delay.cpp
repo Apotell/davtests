@@ -55,7 +55,7 @@
 // Not checked:
 //   - Runtime evaluation-then-delay ordering (is "b" really sampled at
 //     time 0 and assigned to "a" only at time 10) -- HLC is an elaborator
-//     with no simulator (see .claude/hlc_overview.md), so no execution
+//     with no simulator, so no execution
 //     ever happens for this test to observe.
 
 #include <hlc/Tests/Test.h>

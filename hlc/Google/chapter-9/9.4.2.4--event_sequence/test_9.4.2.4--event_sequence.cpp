@@ -93,7 +93,7 @@
 //     way PropertySpec has for properties).
 //   - Runtime behavior of the fork/join, the sequence match itself, or
 //     the ":assert:(True)" $display -- HLC is an elaborator with no
-//     simulator (see .claude/hlc_overview.md), and this is additionally
+//     simulator, and this is additionally
 //     unreachable code once the illegal wire assignments above are
 //     properly rejected.
 //   - If HLC does NOT currently report IllegalWireLhs for these

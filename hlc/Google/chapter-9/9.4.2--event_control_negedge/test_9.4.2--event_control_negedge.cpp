@@ -45,7 +45,7 @@
 //
 // Not checked:
 //   - Runtime toggling behavior of "a" on a negedge -- HLC is an
-//     elaborator with no simulator (see .claude/hlc_overview.md).
+//     elaborator with no simulator.
 
 #include <hlc/Tests/Test.h>
 
@@ -173,7 +173,7 @@ TEST_F(EventControlNegedgeTest, ControlledStatementIsBlockingBitNegAssignment) {
 }
 
 TEST_F(EventControlNegedgeTest, RuntimeToggleShouldFlipAButHlcCannotSimulate) {
-  GTEST_SKIP() << "HLC has no simulator (see .claude/hlc_overview.md); the effect of a negedge "
+  GTEST_SKIP() << "HLC has no simulator; the effect of a negedge "
                   "toggling 'a' via '~a' can only be observed at runtime, not on the elaborated "
                   "HLDB graph.";
 

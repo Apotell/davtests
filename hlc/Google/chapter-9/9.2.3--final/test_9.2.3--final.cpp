@@ -32,10 +32,8 @@
 // "reg a = 0" -- same reasoning as 9.2.1--initial.sv: a Variable (no
 // net-type keyword), single-bit unsigned LogicTypespec, no declared
 // Ranges, in the module's variable collection only. Both "0" and "1" are
-// plain-value bare decimal literals -> vpiIntConst (established
-// precedent; see 9.2.1--initial.sv and the project memory on the
-// vpiIntConst/vpiIntConst split for delay/count vs. plain-value
-// contexts -- this is a plain-value context).
+// unsized decimal numbers (Sec 5.7.1) -> vpiIntConst (same as
+// 9.2.1--initial.sv).
 //
 // Checked:
 //   - design has module "initial_tb" with exactly 1 variable: "a"

@@ -66,8 +66,11 @@
 //     "else", AnyType::IfStmt) with a non-null getCondition() (not
 //     asserting the exact shape of "job[i].status != process::FINISHED",
 //     which involves a property access and a class-scoped enum constant
-//     -- see Not checked) and whose getStmt() is a TaskCall named
-//     "kill" (matching "job[i].kill();").
+//     -- see Not checked) and whose getStmt() is a FuncCall named
+//     "kill" (matching "job[i].kill();": kill is a void function of the
+//     built-in process class, Sec 9.7), bound to that method. "await" is a
+//     task of the same class, and its call binds to it.
+//   - "job" is a dynamic array of the built-in process class.
 //   - exactly one Initial process exists, whose body's single top-level
 //     statement is a TaskCall named "test" with exactly one argument, a
 //     Constant "8".
@@ -80,14 +83,19 @@
 //   - The fork branch's own internals (see the same "Not checked" item
 //     in 9.7--process_cls_self.sv).
 //   - Runtime behavior (does the loop really only kill processes that
-//     have not yet finished) -- HLC is an elaborator with no simulator
-//     (see .claude/hlc_overview.md), so no execution ever happens for
+//     have not yet finished) -- HLC is an elaborator with no simulator,
+//     so no execution ever happens for
 //     this test to observe.
 
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
+#include <hldb/array_typespec.h>
 #include <hldb/begin.h>
+#include <hldb/class_defn.h>
+#include <hldb/class_typespec.h>
+#include <hldb/func_call.h>
+#include <hldb/function.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/foreach_stmt.h>
@@ -173,15 +181,22 @@ TEST_F(ProcessClsKillTest, JobIsAProcessClassVariable) {
 
   const hldb::Variable *const job = FindJobVariable(test);
   ASSERT_NE(job, nullptr) << "'process job[]' uses the built-in class-type keyword 'process' (IEEE 1800-2023 6.8)";
+
+  // 'process job[]' is a dynamic array (Sec 7.5) whose elements are handles of the built-in class process
+  // (Sec 9.7).
+  const hldb::ArrayTypespec *const arrayType = hldb::getTypespec<hldb::ArrayTypespec>(job);
+  ASSERT_NE(arrayType, nullptr) << "'process job[]' is an array";
+  EXPECT_EQ(arrayType->getArrayType(), vpiDynamicArray);
+  ASSERT_NE(arrayType->getElemTypespec(), nullptr);
+  const hldb::Any *const elemType = arrayType->getElemTypespec()->getActual();
+  ASSERT_NE(elemType, nullptr) << "the element type 'process' must bind";
+  ASSERT_EQ(elemType->getAnyType(), hldb::AnyType::ClassTypespec);
+  const hldb::ClassDefn *const processClass = static_cast<const hldb::ClassTypespec *>(elemType)->getClassDefn();
+  ASSERT_NE(processClass, nullptr);
+  EXPECT_EQ(hldb::getDefName(processClass), std::string_view("process"));
 }
 
 TEST_F(ProcessClsKillTest, FourTopLevelStatementsForkThenWaitThenAwaitThenConditionalKill) {
-  GTEST_SKIP() << "This test chains several any_cast steps (Task::getStmt() -> flatten -> "
-                  "ForeachStmt/TaskCall/IfStmt across four top-level statements); which link "
-                  "breaks is not confirmable from a pass/fail result alone, and no further header "
-                  "lead distinguishes the possibilities, so this is left open rather than guessed a "
-                  "third time.";
-
   const hldb::Module *const top = hldb::findByDefName<hldb::Module>("process_tb", m_design->getAllModules());
   ASSERT_NE(top, nullptr);
   const hldb::Task *const test = hldb::findByName<hldb::Task>("test", top->getTaskFuncs());
@@ -203,9 +218,12 @@ TEST_F(ProcessClsKillTest, FourTopLevelStatementsForkThenWaitThenAwaitThenCondit
   ASSERT_NE(wait, nullptr);
   EXPECT_NE(wait->getCondition(), nullptr);
 
+  // Sec 9.7: 'task await();' of the built-in process class.
   const hldb::TaskCall *const await = any_cast<hldb::TaskCall>(stmts.at(2));
   ASSERT_NE(await, nullptr) << "'job[1].await();' must produce a TaskCall";
-  EXPECT_EQ(await->getName(), "await");
+  EXPECT_EQ(await->getName(), std::string_view("await"));
+  ASSERT_NE(await->getTaskFunc(), nullptr) << "await must bind to the built-in process class's method";
+  EXPECT_EQ(hldb::getDefName(await->getTaskFunc()->getParent()), std::string_view("process"));
 
   const hldb::ForeachStmt *const thirdForeach = any_cast<hldb::ForeachStmt>(stmts.at(3));
   ASSERT_NE(thirdForeach, nullptr) << "the trailing conditional-kill loop must be a ForeachStmt";
@@ -215,9 +233,12 @@ TEST_F(ProcessClsKillTest, FourTopLevelStatementsForkThenWaitThenAwaitThenCondit
   ASSERT_NE(ifStmt, nullptr) << "'if(job[i].status != process::FINISHED) job[i].kill();' must produce an IfStmt";
   EXPECT_NE(ifStmt->getCondition(), nullptr) << "the if condition must be present";
 
-  const hldb::TaskCall *const kill = any_cast<hldb::TaskCall>(ifStmt->getStmt());
-  ASSERT_NE(kill, nullptr) << "'job[i].kill();' must produce a TaskCall";
-  EXPECT_EQ(kill->getName(), "kill");
+  // Sec 9.7: 'function void kill();' of the built-in process class, called as a statement.
+  const hldb::FuncCall *const kill = any_cast<hldb::FuncCall>(ifStmt->getStmt());
+  ASSERT_NE(kill, nullptr) << "'job[i].kill();' calls the void function kill";
+  EXPECT_EQ(kill->getName(), std::string_view("kill"));
+  ASSERT_NE(kill->getTaskFunc(), nullptr) << "kill must bind to the built-in process class's method";
+  EXPECT_EQ(hldb::getDefName(kill->getTaskFunc()->getParent()), std::string_view("process"));
 }
 
 TEST_F(ProcessClsKillTest, InitialCallsTestWithArgumentEight) {

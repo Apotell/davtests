@@ -15,7 +15,9 @@
 */
 
 // IEEE 1800-2023 Sec 9.3.1 and 9.3.2: in a begin or fork block the block item declarations come
-// before the statements. int x = 1; int y; ahead of the statements is legal.
+// before the statements. Placing int x = 1; int y; ahead of the statements is legal, but x still
+// needs an explicit static or automatic (Sec 6.21: a variable declared with an initializer in a
+// procedural block of a static scope).
 // Arguments: misplaced_declaration.hlc
 
 #include <hlc/Events/EventType.h>

@@ -62,8 +62,8 @@
 // Not checked:
 //   - Runtime repeat-count-then-triggered-write ordering (does the
 //     assignment really wait for exactly 3 posedges of "clk" before
-//     writing "a") -- HLC is an elaborator with no simulator (see
-//     .claude/hlc_overview.md), so no execution ever happens for this
+//     writing "a") -- HLC is an elaborator with no simulator,
+//     so no execution ever happens for this
 //     test to observe.
 
 #include <hlc/Tests/Test.h>

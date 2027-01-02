@@ -37,9 +37,7 @@
 //   - "a" is declared with the variable-type keyword `reg` (6.8's
 //     data_type grammar), so per 6.7/6.8 it must be classified as
 //     hldb::Variable (module->getVariables()) even though it is declared at
-//     module scope -- this is the net/variable misclassification corner
-//     documented in this project's memory; a mismatch here is a real,
-//     non-skipped failing test, not something to quietly work around.
+//     module scope (a variable declared with reg is never a net).
 //   - exactly one Always process exists on the module, with
 //     getAlwaysType() == vpiAlways (plain "always", not always_comb/ff/
 //     latch).
@@ -62,7 +60,7 @@
 //     assert against without guessing an undocumented internal value.
 //     Left as an open item until such a constant is confirmed.
 //   - Runtime toggling behavior of "a" on a clk transition -- HLC is an
-//     elaborator with no simulator (see .claude/hlc_overview.md), so no
+//     elaborator with no simulator, so no
 //     post-elaboration/runtime value can be observed on the HLDB graph.
 
 #include <hlc/Tests/Test.h>
@@ -202,7 +200,7 @@ TEST_F(EventControlEdgeTest, ControlledStatementIsBlockingBitNegAssignment) {
 }
 
 TEST_F(EventControlEdgeTest, RuntimeToggleShouldFlipAButHlcCannotSimulate) {
-  GTEST_SKIP() << "HLC has no simulator (see .claude/hlc_overview.md); the effect of a 'clk' "
+  GTEST_SKIP() << "HLC has no simulator; the effect of a 'clk' "
                   "transition toggling 'a' via '~a' can only be observed at runtime, not on "
                   "the elaborated HLDB graph.";
 
