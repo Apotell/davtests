@@ -59,6 +59,11 @@
 //     header's import mechanism (23.2.1) that this file targets; the
 //     identity check on the resolved Parameter is the stronger and more
 //     directly relevant assertion.
+//
+// Second suite, ImportWithoutPortListIllegalTest (fixture 23.2.1--import-without-port-list-illegal.hlc,
+// source 23.2.1--import-without-port-list-illegal.sv): a package import in an ANSI module header
+// followed by neither a parameter port list nor a list of port declarations (Syntax 23-1 footnote
+// 1). It has its own compile because the fixture above must compile without errors.
 
 #include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
@@ -218,6 +223,43 @@ TEST_F(HeaderPackageImportTest, LocalparamW2ResolvesThroughTheImport) {
   const hldb::Parameter *const resolved = rhs->getActual<hldb::Parameter>();
   ASSERT_NE(resolved, nullptr);
   EXPECT_EQ(resolved, packageW) << "W2's initializer did not resolve to package p's own parameter W";
+}
+
+// -------------------------------------------------------------------------------------------------
+// Test for 23.2.1--import-without-port-list-illegal.sv: an ANSI module header whose package import is followed by
+// neither a parameter port list nor a list of port declarations.
+//
+// Checked: an error is reported on line 25 of the fixture. No event type names this rule, so any
+// error-class event (fatal, syntax or error) positioned on that line counts.
+
+namespace {
+// True when an error-class event (fatal, syntax or error severity) is positioned on 'line'.
+bool hasErrorOnLine(ISession *session, uint32_t line) {
+  for (const Event &event : session->getEventListener()->getEvents()) {
+    const EventDefinition *const eventDefinition = hldb::findEventDefinition(hlc::getEventTable(), event.getType());
+    if ((eventDefinition == nullptr) || event.getArguments().empty()) continue;
+    const EventSeverity severity = eventDefinition->m_severity;
+    if ((severity != EventSeverity::Fatal) && (severity != EventSeverity::Syntax) &&
+        (severity != EventSeverity::Error)) {
+      continue;
+    }
+    if (event.getArguments().front().m_line == line) return true;
+  }
+  return false;
+}
+}  // namespace
+
+class ImportWithoutPortListIllegalTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "23.2.1--import-without-port-list-illegal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(ImportWithoutPortListIllegalTest, PackageImportNotFollowedByAPortList) {
+  GTEST_SKIP() << "HLC accepts 'module m import p::*;;' (IEEE 1800-2023 23.2.1, Syntax 23-1 footnote 1)";
+  // Syntax 23-1 footnote 1: "A package_import_declaration in a module_ansi_header ... shall be followed by a
+  // parameter_port_list or list_of_port_declarations, or both."
+  EXPECT_TRUE(hasErrorOnLine(m_session, 25));
 }
 }  // namespace hlc
 

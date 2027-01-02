@@ -26,8 +26,15 @@
 //   sub #(.W(5), .W(6)) s6();              line 22: W overridden twice
 // The second override is reported; the overrides as written stay on the instance's type.
 // Arguments: 23.10.2--parameter-overridden-twice.hlc
+//
+// Second suite, MixedParameterAssignmentsIllegalTest (fixture
+// 23.10.2--mixed-parameter-assignments-illegal.hlc, source
+// 23.10.2--mixed-parameter-assignments-illegal.sv): an instantiation that mixes ordered and named
+// parameter value assignments (23.10.2), with its own compile.
 
+#include <hlc/Common/ISession.h>
 #include <hlc/Events/EventDefinition.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -47,6 +54,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cstdint>
 #include <string_view>
 
 namespace hlc {
@@ -182,6 +190,43 @@ TEST_F(ParameterOverriddenTwiceTest, S6WrittenAfterALegalMatchIsReported) {
   ASSERT_EQ(s6->size(), 2u);
   EXPECT_EQ(valueOf(s6->at(1)), std::string_view("6"));
   EXPECT_NE(findEvent(EventType::MultiplyOverriddenParameter, "W", 22, 16), nullptr);
+}
+
+// -------------------------------------------------------------------------------------------------
+// Test for 23.10.2--mixed-parameter-assignments-illegal.sv: an instantiation that mixes ordered and named parameter
+// value assignments.
+//
+// Checked: an error is reported on line 26 of the fixture. No event type names this rule, so any
+// error-class event (fatal, syntax or error) positioned on that line counts.
+
+namespace {
+// True when an error-class event (fatal, syntax or error severity) is positioned on 'line'.
+bool hasErrorOnLine(ISession *session, uint32_t line) {
+  for (const Event &event : session->getEventListener()->getEvents()) {
+    const EventDefinition *const eventDefinition = hldb::findEventDefinition(hlc::getEventTable(), event.getType());
+    if ((eventDefinition == nullptr) || event.getArguments().empty()) continue;
+    const EventSeverity severity = eventDefinition->m_severity;
+    if ((severity != EventSeverity::Fatal) && (severity != EventSeverity::Syntax) &&
+        (severity != EventSeverity::Error)) {
+      continue;
+    }
+    if (event.getArguments().front().m_line == line) return true;
+  }
+  return false;
+}
+}  // namespace
+
+class MixedParameterAssignmentsIllegalTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "23.10.2--mixed-parameter-assignments-illegal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(MixedParameterAssignmentsIllegalTest, OrderedAndNamedAssignmentsMixed) {
+  GTEST_SKIP() << "HLC accepts 'psub #(3, .Q(4)) u();' (IEEE 1800-2023 23.10.2)";
+  // 23.10.2: "The two types of module instance parameter value assignment shall not be mixed; parameter assignments to
+  // a particular module instance shall be entirely by order or entirely by name."
+  EXPECT_TRUE(hasErrorOnLine(m_session, 26));
 }
 
 }  // namespace hlc
