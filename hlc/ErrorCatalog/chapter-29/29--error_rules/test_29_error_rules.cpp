@@ -14,6 +14,11 @@
  limitations under the License.
 */
 
+// Suites UdpInModuleTest, UdpInProgramTest, UdpInInterfaceTest, UdpInPackageTest, UdpNoEndprimitiveTest
+// and UdpNoInputTest (one <case>/<case>.hlc each, fixtures in tests/Google/chapter-29): UDP definitions
+// that the grammar of Syntax 29-1 rejects -- placed inside a design element, or missing endprimitive or
+// an input port (29.3, 29.3.1).
+//
 // Tests for the IEEE 1800-2023 Clause 29 (User-defined primitives) error
 // scenarios catalogued in sv_error_catalog_Latest.xlsx (rows 991, 995, 1005).
 //
@@ -37,7 +42,95 @@
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
+#include <gtest/gtest.h>
+
 namespace hlc {
+
+// -------------------------------------------------------------------------------------------------
+// Tests for UDP definitions and instances that the grammar of Syntax 29-1 rejects: UDP definitions placed inside a
+// design element, or missing endprimitive or an input port (29.3, 29.3.1).
+//
+// Each test suite compiles one fixture of tests/Google/chapter-29, through <case>/<case>.hlc, and
+// checks that the construct is rejected where it breaks the rule. A syntax error ends the
+// parse, so each case has a file of its own.
+
+// 29.3--udp-in-module-err.sv
+class UdpInModuleTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "29.3--udp-in-module-err/29.3--udp-in-module-err.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpInModuleTest, DefinitionInsideAModule) {
+  // 29.3: "They shall not appear between the keywords module...endmodule, program...endprogram,
+  // interface...endinterface, or package...endpackage."
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 2), nullptr) << "at 'primitive'";
+}
+
+// 29.3--udp-in-program-err.sv
+class UdpInProgramTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "29.3--udp-in-program-err/29.3--udp-in-program-err.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpInProgramTest, DefinitionInsideAProgram) {
+  // 29.3: a UDP definition shall not appear between program and endprogram.
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 2), nullptr) << "at 'primitive'";
+}
+
+// 29.3--udp-in-interface-err.sv
+class UdpInInterfaceTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "29.3--udp-in-interface-err/29.3--udp-in-interface-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpInInterfaceTest, DefinitionInsideAnInterface) {
+  // 29.3: a UDP definition shall not appear between interface and endinterface.
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 2), nullptr) << "at 'primitive'";
+}
+
+// 29.3--udp-in-package-err.sv
+class UdpInPackageTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "29.3--udp-in-package-err/29.3--udp-in-package-err.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpInPackageTest, DefinitionInsideAPackage) {
+  // 29.3: a UDP definition shall not appear between package and endpackage.
+  EXPECT_NE(findEvent(EventType::ParseError, 25, 2), nullptr) << "at 'primitive'";
+}
+
+// 29.3.1--udp-no-endprimitive-err.sv
+class UdpNoEndprimitiveTest : public Test {
+ public:
+  static void SetUpTestSuite() {
+    Compile(__FILE__, {"-f", "29.3.1--udp-no-endprimitive-err/29.3.1--udp-no-endprimitive-err.hlc"});
+  }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpNoEndprimitiveTest, MissingEndprimitive) {
+  // 29.3.1: "The UDP definition shall be terminated by the keyword endprimitive."
+  EXPECT_FALSE(findEvents(EventType::ParseError, 30).empty()) << "at 'module'";
+}
+
+// 29.3.1--udp-no-input-err.sv
+class UdpNoInputTest : public Test {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "29.3.1--udp-no-input-err/29.3.1--udp-no-input-err.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(UdpNoInputTest, NoInputPort) {
+  // 29.3.1: "UDPs have multiple input ports and exactly one output port"; Syntax 29-1: udp_port_list ::=
+  // output_port_identifier , input_port_identifier { , input_port_identifier }.
+  EXPECT_NE(findEvent(EventType::ParseError, 24, 21), nullptr) << "at ')'";
+}
 
 class Chapter29ErrorRulesTest : public Test {
  public:
