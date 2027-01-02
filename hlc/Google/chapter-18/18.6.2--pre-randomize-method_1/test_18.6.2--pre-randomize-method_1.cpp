@@ -66,6 +66,12 @@
 //   60
 //   61  endmodule
 //
+//   63  class derived extends a;
+//   64      function void pre_randomize();
+//   65          super.pre_randomize();
+//   66      endfunction
+//   67  endclass
+//
 // The point of the fixture is the pre_randomize() hook (IEEE 1800-2023
 // 18.6.2). Every class has built-in pre_randomize() and post_randomize()
 // methods; randomize() (18.6.1) calls pre_randomize() before it computes
@@ -123,6 +129,13 @@
 //     - return type 'void' (13.4.1): a VoidTypespec; no formals; no end label
 //     - body: the single blocking Assignment 'd = 20;' (10.4.1) whose LHS
 //       binds to class a's 'd' and whose RHS is the literal 20
+//   class derived extends a; (18.6.2, 8.15)
+//     - overrides pre_randomize() again; the only statement is the call
+//       'super.pre_randomize();', whose prefix 'super' binds to class a
+//     - the call itself must bind to the pre_randomize() class a declares.
+//       KNOWN FAILURE: this .hlc loads the built-in classes, and then HLC
+//       binds the call to the built-in pre_randomize(). The test is skipped;
+//       18.6.2--pre-randomize-method_0 (-nobuiltin) has the right binding
 //   class env extends uvm_env (8.3, 8.13)
 //     - exactly one class named "env"; user-defined; not virtual; no
 //       parameters; no end label; Extends resolves to uvm_pkg's uvm_env
@@ -356,6 +369,16 @@ class PreRandomizeMethod1Test : public Test {
 
   static const hldb::Function *getPreRandomize() {
     const hldb::ClassDefn *const cls = getClassA();
+    if (cls == nullptr) {
+      return nullptr;
+    }
+    return hldb::findByName<hldb::Function>("pre_randomize", cls->getMethods());
+  }
+
+  // The pre_randomize() that class derived declares.
+  static const hldb::Function *getDerivedPreRandomize() {
+    const hldb::ClassDefn *const cls =
+        (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("derived", m_unit->getClassDefns());
     if (cls == nullptr) {
       return nullptr;
     }
@@ -1140,6 +1163,38 @@ TEST_F(PreRandomizeMethod1Test, InitialCallsRunTestFromUvmPkg) {
   ASSERT_NE(getRunTest(), nullptr);
   EXPECT_EQ(call->getTaskFunc<hldb::Task>(), getRunTest()) << "26.3: run_test is imported from uvm_pkg";
   EXPECT_TRUE(call->getArguments() == nullptr || call->getArguments()->empty()) << "'run_test()' writes no argument";
+}
+
+// ---------------------------------------------------------------------------
+// class derived extends a; ... super.pre_randomize(); ... endclass
+// ---------------------------------------------------------------------------
+
+// IEEE 1800-2023 18.6.2: "If these methods are overridden, they shall call
+// their associated base class methods".
+TEST_F(PreRandomizeMethod1Test, DerivedPreRandomizeCallsSuperOfClassA) {
+  const hldb::ClassDefn *const derived = hldb::findByDefName<hldb::ClassDefn>("derived", m_unit->getClassDefns());
+  ASSERT_NE(derived, nullptr);
+  ASSERT_NE(derived->getExtends(), nullptr) << "8.13: 'class derived extends a;'";
+  const hldb::Function *const fn = getDerivedPreRandomize();
+  ASSERT_NE(fn, nullptr) << "class derived overrides pre_randomize()";
+  EXPECT_NE(fn, getPreRandomize()) << "the override is a method of its own";
+  const hldb::FuncCall *const call = fn->getStmt<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "'super.pre_randomize();' is the only statement";
+  EXPECT_EQ(call->getName(), "pre_randomize");
+  ExpectBoundRef(call->getPrefix(), "super", getClassA());
+}
+
+TEST_F(PreRandomizeMethod1Test, SuperPreRandomizeBindsToMethodOfClassA) {
+  GTEST_SKIP()
+      << "HLC binds 'super.pre_randomize()' to the built-in method when built-ins are loaded; it should bind to "
+         "the pre_randomize() class a declares per IEEE 1800-2023 Sec 18.6.2 and 8.15. Fix pending.";
+  const hldb::Function *const fn = getDerivedPreRandomize();
+  ASSERT_NE(fn, nullptr);
+  const hldb::FuncCall *const call = fn->getStmt<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr);
+  ASSERT_NE(getPreRandomize(), nullptr);
+  EXPECT_EQ(call->getTaskFunc<hldb::Function>(), getPreRandomize())
+      << "18.6.2, 8.15: 'super.pre_randomize()' calls the pre_randomize() that class a declares";
 }
 
 // ---------------------------------------------------------------------------

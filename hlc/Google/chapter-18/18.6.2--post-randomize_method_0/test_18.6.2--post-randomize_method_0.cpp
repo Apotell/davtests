@@ -29,6 +29,12 @@
 //   23      endfunction
 //   24  endclass
 //
+//   26  class derived extends a;
+//   27      function void post_randomize();
+//   28          super.post_randomize();
+//   29      endfunction
+//   30  endclass
+//
 // The point of the fixture is the post_randomize() hook (IEEE 1800-2023
 // 18.6.2). Every class has built-in pre_randomize() and post_randomize()
 // methods that randomize() calls before and after it computes new random
@@ -64,6 +70,12 @@
 //     - the function's only statement, so not wrapped in a Begin
 //     - a blocking Assignment whose LHS binds to class a's 'd' (not to
 //       'b') and whose RHS is the integer literal 20
+//   class derived extends a; (18.6.2, 8.15)
+//     - overrides post_randomize() again; the only statement is the call
+//       'super.post_randomize();', whose prefix 'super' binds to class a
+//     - the call binds to the post_randomize() class a declares. This .hlc
+//       passes -nobuiltin; 18.6.2--pre-randomize-method_1 has the
+//       pre_randomize() case with the built-in classes loaded
 //   Design
 //     - the file declares no module
 //   Diagnostics
@@ -118,6 +130,7 @@
 #include <hldb/constant.h>
 #include <hldb/constraint.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/int_typespec.h>
 #include <hldb/module.h>
@@ -165,6 +178,16 @@ class PostRandomizeMethod0Test : public Test {
 
   static const hldb::Function *getPostRandomize() {
     const hldb::ClassDefn *const cls = getClassA();
+    if (cls == nullptr) {
+      return nullptr;
+    }
+    return hldb::findByName<hldb::Function>("post_randomize", cls->getMethods());
+  }
+
+  // The post_randomize() that class derived declares.
+  static const hldb::Function *getDerivedPostRandomize() {
+    const hldb::ClassDefn *const cls =
+        (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("derived", m_unit->getClassDefns());
     if (cls == nullptr) {
       return nullptr;
     }
@@ -349,12 +372,41 @@ TEST_F(PostRandomizeMethod0Test, PostRandomizeBodyAssignsTwentyToD) {
 }
 
 // ---------------------------------------------------------------------------
+// class derived extends a; ... super.post_randomize(); ... endclass
+// ---------------------------------------------------------------------------
+
+// IEEE 1800-2023 18.6.2: "If these methods are overridden, they shall call
+// their associated base class methods".
+TEST_F(PostRandomizeMethod0Test, DerivedPostRandomizeCallsSuperOfClassA) {
+  const hldb::ClassDefn *const derived = hldb::findByDefName<hldb::ClassDefn>("derived", m_unit->getClassDefns());
+  ASSERT_NE(derived, nullptr);
+  ASSERT_NE(derived->getExtends(), nullptr) << "8.13: 'class derived extends a;'";
+  const hldb::Function *const fn = getDerivedPostRandomize();
+  ASSERT_NE(fn, nullptr) << "class derived overrides post_randomize()";
+  EXPECT_NE(fn, getPostRandomize()) << "the override is a method of its own";
+  const hldb::FuncCall *const call = fn->getStmt<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "'super.post_randomize();' is the only statement";
+  EXPECT_EQ(call->getName(), "post_randomize");
+  ExpectBoundRef(call->getPrefix(), "super", getClassA());
+}
+
+TEST_F(PostRandomizeMethod0Test, SuperPostRandomizeBindsToMethodOfClassA) {
+  const hldb::Function *const fn = getDerivedPostRandomize();
+  ASSERT_NE(fn, nullptr);
+  const hldb::FuncCall *const call = fn->getStmt<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr);
+  ASSERT_NE(getPostRandomize(), nullptr);
+  EXPECT_EQ(call->getTaskFunc<hldb::Function>(), getPostRandomize())
+      << "18.6.2, 8.15: 'super.post_randomize()' calls the post_randomize() that class a declares";
+}
+
+// ---------------------------------------------------------------------------
 // Design
 // ---------------------------------------------------------------------------
 
 TEST_F(PostRandomizeMethod0Test, FileDeclaresNoModule) {
   EXPECT_TRUE(m_design->getAllModules() == nullptr || m_design->getAllModules()->empty())
-      << "the source declares only class a";
+      << "the source declares only classes";
 }
 
 // ---------------------------------------------------------------------------

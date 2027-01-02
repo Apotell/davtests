@@ -29,6 +29,12 @@
 //   23      endfunction
 //   24  endclass
 //
+//   26  class derived extends a;
+//   27      function void pre_randomize();
+//   28          super.pre_randomize();
+//   29      endfunction
+//   30  endclass
+//
 // The point of the fixture is the pre_randomize() hook (IEEE 1800-2023
 // 18.6.2). Every class has built-in pre_randomize() and post_randomize()
 // methods; randomize() calls pre_randomize() before it computes new random
@@ -64,6 +70,12 @@
 //     - the function's only statement, so not wrapped in a Begin
 //     - a blocking Assignment whose LHS binds to class a's 'd' (not to
 //       'b') and whose RHS is the integer literal 20
+//   class derived extends a; (18.6.2, 8.15)
+//     - overrides pre_randomize() again; the only statement is the call
+//       'super.pre_randomize();', whose prefix 'super' binds to class a
+//     - the call binds to the pre_randomize() class a declares. This .hlc
+//       passes -nobuiltin; 18.6.2--pre-randomize-method_1 has the
+//       pre_randomize() case with the built-in classes loaded
 //   Design
 //     - the file declares no module
 //   Diagnostics
@@ -118,6 +130,7 @@
 #include <hldb/constant.h>
 #include <hldb/constraint.h>
 #include <hldb/design.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
 #include <hldb/int_typespec.h>
 #include <hldb/module.h>
@@ -165,6 +178,16 @@ class PreRandomizeMethod0Test : public Test {
 
   static const hldb::Function *getPreRandomize() {
     const hldb::ClassDefn *const cls = getClassA();
+    if (cls == nullptr) {
+      return nullptr;
+    }
+    return hldb::findByName<hldb::Function>("pre_randomize", cls->getMethods());
+  }
+
+  // The pre_randomize() that class derived declares.
+  static const hldb::Function *getDerivedPreRandomize() {
+    const hldb::ClassDefn *const cls =
+        (m_unit == nullptr) ? nullptr : hldb::findByDefName<hldb::ClassDefn>("derived", m_unit->getClassDefns());
     if (cls == nullptr) {
       return nullptr;
     }
@@ -349,12 +372,41 @@ TEST_F(PreRandomizeMethod0Test, PreRandomizeBodyAssignsTwentyToD) {
 }
 
 // ---------------------------------------------------------------------------
+// class derived extends a; ... super.pre_randomize(); ... endclass
+// ---------------------------------------------------------------------------
+
+// IEEE 1800-2023 18.6.2: "If these methods are overridden, they shall call
+// their associated base class methods".
+TEST_F(PreRandomizeMethod0Test, DerivedPreRandomizeCallsSuperOfClassA) {
+  const hldb::ClassDefn *const derived = hldb::findByDefName<hldb::ClassDefn>("derived", m_unit->getClassDefns());
+  ASSERT_NE(derived, nullptr);
+  ASSERT_NE(derived->getExtends(), nullptr) << "8.13: 'class derived extends a;'";
+  const hldb::Function *const fn = getDerivedPreRandomize();
+  ASSERT_NE(fn, nullptr) << "class derived overrides pre_randomize()";
+  EXPECT_NE(fn, getPreRandomize()) << "the override is a method of its own";
+  const hldb::FuncCall *const call = fn->getStmt<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr) << "'super.pre_randomize();' is the only statement";
+  EXPECT_EQ(call->getName(), "pre_randomize");
+  ExpectBoundRef(call->getPrefix(), "super", getClassA());
+}
+
+TEST_F(PreRandomizeMethod0Test, SuperPreRandomizeBindsToMethodOfClassA) {
+  const hldb::Function *const fn = getDerivedPreRandomize();
+  ASSERT_NE(fn, nullptr);
+  const hldb::FuncCall *const call = fn->getStmt<hldb::FuncCall>();
+  ASSERT_NE(call, nullptr);
+  ASSERT_NE(getPreRandomize(), nullptr);
+  EXPECT_EQ(call->getTaskFunc<hldb::Function>(), getPreRandomize())
+      << "18.6.2, 8.15: 'super.pre_randomize()' calls the pre_randomize() that class a declares";
+}
+
+// ---------------------------------------------------------------------------
 // Design
 // ---------------------------------------------------------------------------
 
 TEST_F(PreRandomizeMethod0Test, FileDeclaresNoModule) {
   EXPECT_TRUE(m_design->getAllModules() == nullptr || m_design->getAllModules()->empty())
-      << "the source declares only class a";
+      << "the source declares only classes";
 }
 
 // ---------------------------------------------------------------------------
