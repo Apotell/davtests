@@ -16,7 +16,7 @@
 
 /*
 :name: program_lifetime_automatic
-:description: program declared with the automatic lifetime (program [ lifetime ] program_identifier)
+:description: program declared with the automatic lifetime (program [ lifetime ] program_identifier); data declared in its body is still static and local to the program
 :tags: 24.3
 */
 
@@ -27,4 +27,11 @@ program automatic test;
     return y;
   endfunction
   initial $display("%0d", twice(3));
+  typedef enum {IDLE, BUSY} state_t;
+  int count;
+  state_t state;
+  task bump();
+    state = BUSY;
+    count = count + 1;
+  endtask
 endprogram
