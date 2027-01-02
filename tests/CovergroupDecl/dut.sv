@@ -433,3 +433,30 @@ module cross_mod(input logic clk);
     }
   endgroup
 endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.6.1 to 19.6.3: bins of a cross.
+// -----------------------------------------------------------------
+module cross_bins_mod(input logic clk);
+  bit [3:0] v_a, v_b;
+
+  covergroup cg_select @(posedge clk);
+    cp_a : coverpoint v_a;
+    cp_b : coverpoint v_b;
+    cx_select : cross cp_a, cp_b {
+      bins in_values = binsof(cp_a) intersect {[1:2], 5};
+      bins not_in_values = ! binsof(cp_b) intersect {[3:$]};
+      bins combined = (binsof(cp_a) intersect {1} || binsof(cp_b) intersect {2}) && ! binsof(cp_a) intersect {3};
+      bins listed = '{ '{1, 2}, '{3, 4} };
+    }
+  endgroup
+
+  covergroup cg_excluded_products(int bad) @(posedge clk);
+    cx_variables : cross v_a, v_b {
+      option.cross_retain_auto_bins = 0;
+      bins of_variable = binsof(v_a) intersect {7};
+      ignore_bins ignored = binsof(v_a) intersect {5, [1:3]};
+      illegal_bins illegal = binsof(v_b) intersect {bad};
+    }
+  endgroup
+endmodule

@@ -84,6 +84,7 @@
 
 #include <algorithm>
 #include <cstddef>
+#include <cstdint>
 #include <string_view>
 #include <vector>
 
@@ -1886,6 +1887,169 @@ TEST_F(CovergroupDeclTest, CrossFunctionIsVisibleInTheCross) {
   const hldb::TFCall *const call = any_cast<hldb::TFCall>(values->getOperands()->front());
   ASSERT_NE(call, nullptr);
   EXPECT_EQ(call->getTaskFunc(), function);
+}
+
+// --- IEEE 1800-2023 19.6.1 to 19.6.3: bins of a cross --------------------
+
+static const hldb::CoverCross *getCrossWithBins(const hldb::Design *design, std::string_view cg,
+                                                std::string_view cross) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("cross_bins_mod", design->getAllModules());
+  const hldb::CoverGroup *const group = findCoverGroup(mod, cg);
+  return (group == nullptr) ? nullptr : hldb::findByName<hldb::CoverCross>(cross, group->getStmts());
+}
+
+// 'binsof(point) intersect {values}', where point denotes the given coverpoint or variable.
+static void expectIntersect(const hldb::Any *expr, const hldb::Any *point, const Texts &values) {
+  const hldb::Operation *const intersect = any_cast<hldb::Operation>(expr);
+  ASSERT_NE(intersect, nullptr);
+  EXPECT_EQ(intersect->getOpType(), vpiIntersectOp);
+  ASSERT_NE(intersect->getOperands(), nullptr);
+  ASSERT_EQ(intersect->getOperands()->size(), 2u);
+  ASSERT_NE(point, nullptr);
+  EXPECT_EQ(getReferenced(intersect->getOperands()->at(0)), point);
+  EXPECT_EQ(getConstants(intersect->getOperands()->at(1)), values);
+}
+
+// The operands of an operation with the given op type, or an empty list.
+static std::vector<const hldb::Any *> getOperandsOf(const hldb::Any *expr, int32_t opType) {
+  const hldb::Operation *const operation = any_cast<hldb::Operation>(expr);
+  if ((operation == nullptr) || (operation->getOpType() != opType) || (operation->getOperands() == nullptr)) return {};
+  return {operation->getOperands()->begin(), operation->getOperands()->end()};
+}
+
+// "binsof( x ) intersect { y } denotes the bins of coverage point x whose values intersect the range
+// given by y." 'bins in_values = binsof(cp_a) intersect {[1:2], 5};'
+TEST_F(CovergroupDeclTest, CrossBinSelectsValuesOfCoverpoint) {
+  const hldb::CoverCross *const cross = getCrossWithBins(m_design, "cg_select", "cx_select");
+  const hldb::CoverBin *const bin = findCrossBin(cross, "in_values");
+  ASSERT_NE(bin, nullptr);
+  const hldb::CoverGroup *const group = cross->getParent<hldb::CoverGroup>();
+  ASSERT_NE(group, nullptr);
+  EXPECT_EQ(bin->getBinType(), vpiBinsTypeBins);
+  expectIntersect(bin->getValue(), findCP(group->getStmts(), "cp_a"), {"1", "2", "5"});
+}
+
+// "! binsof( x ) intersect { y } denotes the bins of coverage point x whose values do not intersect the
+// range given by y." 'bins not_in_values = ! binsof(cp_b) intersect {[3:$]};'
+TEST_F(CovergroupDeclTest, CrossBinNegatesSelection) {
+  const hldb::CoverCross *const cross = getCrossWithBins(m_design, "cg_select", "cx_select");
+  const hldb::CoverBin *const bin = findCrossBin(cross, "not_in_values");
+  ASSERT_NE(bin, nullptr);
+  const hldb::CoverGroup *const group = cross->getParent<hldb::CoverGroup>();
+  ASSERT_NE(group, nullptr);
+  const std::vector<const hldb::Any *> negated = getOperandsOf(bin->getValue(), vpiNotOp);
+  ASSERT_EQ(negated.size(), 1u);
+  expectIntersect(negated[0], findCP(group->getStmts(), "cp_b"), {"3", "$"});
+}
+
+// "The bins selected can be combined with other selected bins using the logical operators && and ||."
+// 'bins combined = (binsof(cp_a) intersect {1} || binsof(cp_b) intersect {2}) && ! binsof(cp_a) intersect {3};'
+TEST_F(CovergroupDeclTest, CrossBinCombinesSelections) {
+  const hldb::CoverCross *const cross = getCrossWithBins(m_design, "cg_select", "cx_select");
+  const hldb::CoverBin *const bin = findCrossBin(cross, "combined");
+  ASSERT_NE(bin, nullptr);
+  const hldb::CoverGroup *const group = cross->getParent<hldb::CoverGroup>();
+  ASSERT_NE(group, nullptr);
+  const std::vector<const hldb::Any *> both = getOperandsOf(bin->getValue(), vpiLogAndOp);
+  ASSERT_EQ(both.size(), 2u);
+  const std::vector<const hldb::Any *> either = getOperandsOf(both[0], vpiLogOrOp);
+  ASSERT_EQ(either.size(), 2u);
+  expectIntersect(either[0], findCP(group->getStmts(), "cp_a"), {"1"});
+  expectIntersect(either[1], findCP(group->getStmts(), "cp_b"), {"2"});
+  const std::vector<const hldb::Any *> negated = getOperandsOf(both[1], vpiNotOp);
+  ASSERT_EQ(negated.size(), 1u);
+  expectIntersect(negated[0], findCP(group->getStmts(), "cp_a"), {"3"});
+}
+
+// "The binsof construct yields the bins of its expression, which can be either a coverage point
+// (explicitly defined or implicitly defined for a single variable) or a coverage point bin."
+// 'cx_variables : cross v_a, v_b { bins of_variable = binsof(v_a) intersect {7}; ... }'
+TEST_F(CovergroupDeclTest, CrossBinSelectsValuesOfImplicitCoverpoint) {
+  const hldb::CoverCross *const cross = getCrossWithBins(m_design, "cg_excluded_products", "cx_variables");
+  const hldb::CoverBin *const bin = findCrossBin(cross, "of_variable");
+  ASSERT_NE(bin, nullptr);
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("cross_bins_mod", m_design->getAllModules());
+  expectIntersect(bin->getValue(), findVariable(mod, "v_a"), {"7"});
+}
+
+// 'bins c2 = binsof(a.a2) || binsof(b.b2);' in module top, where a.a2 is bin a2 of coverpoint a.
+TEST_F(CovergroupDeclTest, CrossBinSelectsBinOfCoverpoint) {
+  GTEST_SKIP() << "known gap: the bin name in 'binsof(a.a2)' does not resolve to bin a2 of coverpoint a "
+                  "(IEEE 1800-2023 19.6.1)";
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("top", m_design->getAllModules());
+  const hldb::CoverGroup *const group = findCoverGroup(mod, "cg");
+  ASSERT_NE(group, nullptr);
+  const hldb::CoverBin *const bin = findCrossBin(findCX(group->getStmts(), "c"), "c2");
+  ASSERT_NE(bin, nullptr);
+  const std::vector<const hldb::Any *> either = getOperandsOf(bin->getValue(), vpiLogOrOp);
+  ASSERT_EQ(either.size(), 2u);
+  const hldb::RefObj *const path = getBinsof(either[0]);
+  ASSERT_NE(path, nullptr);
+  ASSERT_NE(path->getPathElems(), nullptr);
+  ASSERT_EQ(path->getPathElems()->size(), 2u);
+  const hldb::CoverPoint *const point = findCP(group->getStmts(), "a");
+  ASSERT_NE(point, nullptr);
+  EXPECT_EQ(getReferenced(path->getPathElems()->at(0)), point);
+  const hldb::CoverBin *const selected = hldb::findByName<hldb::CoverBin>("a2", point->getStmts());
+  ASSERT_NE(selected, nullptr);
+  EXPECT_EQ(getReferenced(path->getPathElems()->at(1)), selected);
+}
+
+// "User-defined cross bins and automatically generated bins may coexist in the same cross. ... This may
+// be controlled using the cross_retain_auto_bins option."
+TEST_F(CovergroupDeclTest, CrossHasBinsAndRetainAutoBinsOption) {
+  const hldb::CoverCross *const cross = getCrossWithBins(m_design, "cg_excluded_products", "cx_variables");
+  ASSERT_NE(cross, nullptr);
+  const hldb::CoverageOption *const option =
+      hldb::findByName<hldb::CoverageOption>("cross_retain_auto_bins", cross->getStmts());
+  ASSERT_NE(option, nullptr);
+  const hldb::Constant *const value = option->getValue<hldb::Constant>();
+  ASSERT_NE(value, nullptr);
+  EXPECT_EQ(value->getDecompile(), std::string_view("0"));
+  EXPECT_NE(findCrossBin(cross, "of_variable"), nullptr);
+}
+
+// 19.6.1.4: "The cross bin definition uses an array literal to define the bin tuples".
+// 'bins listed = '{ '{1, 2}, '{3, 4} };'
+TEST_F(CovergroupDeclTest, CrossBinListsTuples) {
+  const hldb::CoverBin *const bin = findCrossBin(getCrossWithBins(m_design, "cg_select", "cx_select"), "listed");
+  ASSERT_NE(bin, nullptr);
+  const std::vector<const hldb::Any *> tuples = getOperandsOf(bin->getValue(), vpiAssignmentPatternOp);
+  ASSERT_EQ(tuples.size(), 2u);
+  EXPECT_EQ(getConstants(tuples[0]), (Texts{"1", "2"}));
+  EXPECT_EQ(getConstants(tuples[1]), (Texts{"3", "4"}));
+}
+
+// 19.6.2: "A group of bins can be excluded from coverage by specifying a select expression using
+// ignore_bins." 'ignore_bins ignored = binsof(v_a) intersect {5, [1:3]};'
+TEST_F(CovergroupDeclTest, CrossProductsAreIgnored) {
+  const hldb::CoverBin *const bin =
+      findCrossBin(getCrossWithBins(m_design, "cg_excluded_products", "cx_variables"), "ignored");
+  ASSERT_NE(bin, nullptr);
+  EXPECT_EQ(bin->getBinType(), vpiBinsTypeIgnore);
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("cross_bins_mod", m_design->getAllModules());
+  expectIntersect(bin->getValue(), findVariable(mod, "v_a"), {"5", "1", "3"});
+}
+
+// 19.6.3: "A group of bins can be marked as illegal by specifying a select expression using
+// illegal_bins." 'illegal_bins illegal = binsof(v_b) intersect {bad};', where bad is a covergroup argument.
+TEST_F(CovergroupDeclTest, CrossProductsAreIllegal) {
+  const hldb::CoverCross *const cross = getCrossWithBins(m_design, "cg_excluded_products", "cx_variables");
+  const hldb::CoverBin *const bin = findCrossBin(cross, "illegal");
+  ASSERT_NE(bin, nullptr);
+  EXPECT_EQ(bin->getBinType(), vpiBinsTypeIllegal);
+  const std::vector<const hldb::Any *> select = getOperandsOf(bin->getValue(), vpiIntersectOp);
+  ASSERT_EQ(select.size(), 2u);
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("cross_bins_mod", m_design->getAllModules());
+  ASSERT_NE(findVariable(mod, "v_b"), nullptr);
+  EXPECT_EQ(getReferenced(select[0]), findVariable(mod, "v_b"));
+  const std::vector<const hldb::Any *> values = getOperandsOf(select[1], vpiListOp);
+  ASSERT_EQ(values.size(), 1u);
+  const hldb::CoverGroup *const group = cross->getParent<hldb::CoverGroup>();
+  ASSERT_NE(group, nullptr);
+  const hldb::IODecl *const bad = hldb::findByName<hldb::IODecl>("bad", group->getIODecls());
+  ASSERT_NE(bad, nullptr);
+  EXPECT_EQ(getReferenced(values[0]), bad);
 }
 
 }  // namespace hlc

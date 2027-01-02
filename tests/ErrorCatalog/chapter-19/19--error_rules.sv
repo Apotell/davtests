@@ -549,3 +549,53 @@ module cross_function_m;
   endgroup
   initial v = cross_local(2);
 endmodule
+
+// 19.6.1.2: legal with clauses in cross bins.
+module cross_with_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_with @(posedge clk);
+    cp_v : coverpoint v;
+    cp_w : coverpoint w;
+    cx_with : cross cp_v, cp_w {
+      bins with_select = binsof(cp_v) with (cp_v == cp_w);
+      bins with_cross = cx_with with (cp_v > cp_w);
+      bins whole_cross = cx_with;
+    }
+  endgroup
+endmodule
+
+// 19.6.1, 19.6.1.2, 19.6.1.4: cross bins that are not legal.
+module cross_bad_bins_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_bad_bins @(posedge clk);
+    cp_v : coverpoint v { bins low = {[0:3]}; }
+    cp_w : coverpoint w;
+    cx_bad_bins : cross cp_v, cp_w {
+      bins missing_bin = binsof(cp_v.no_such_bin);
+      bins zero_matches = cx_bad_bins with (cp_v < cp_w) matches 0;
+      bins not_a_queue = 5;
+    }
+  endgroup
+endmodule
+
+// 19.6.1.3: the types that a cross defines.
+module cross_types_m;
+  bit clk;
+  bit [3:0] v, w;
+  covergroup cg_types @(posedge clk);
+    cp_v : coverpoint v;
+    cp_w : coverpoint w;
+    cx_types : cross cp_v, cp_w {
+      function int use_tuple(int value);
+        CrossValType tuple;
+        return value;
+      endfunction
+      function CrossQueueType make_tuples(int count);
+      endfunction
+    }
+  endgroup
+  CrossValType outside_tuple;
+  CrossQueueType outside_queue;
+endmodule

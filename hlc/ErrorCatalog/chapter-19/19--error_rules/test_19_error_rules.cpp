@@ -46,18 +46,33 @@
 
 #include <hldb/Utils.h>
 #include <hldb/any.h>
+#include <hldb/array_typespec.h>
 #include <hldb/constant.h>
 #include <hldb/cover_bin.h>
+#include <hldb/cover_cross.h>
 #include <hldb/cover_group.h>
 #include <hldb/cover_point.h>
 #include <hldb/design.h>
+#include <hldb/function.h>
 #include <hldb/module.h>
 #include <hldb/operation.h>
 #include <hldb/range.h>
+#include <hldb/ref_obj.h>
+#include <hldb/ref_typespec.h>
+#include <hldb/struct.h>
+#include <hldb/struct_typespec.h>
+#include <hldb/sv_vpi_user.h>
 #include <hldb/task_func.h>
 #include <hldb/tf_call.h>
+#include <hldb/typedef.h>
+#include <hldb/typedef_typespec.h>
+#include <hldb/typespec.h>
+#include <hldb/typespec_member.h>
+#include <hldb/variable.h>
+#include <hldb/vpi_user.h>
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <initializer_list>
 #include <string_view>
@@ -867,6 +882,154 @@ TEST_F(Chapter19ErrorRulesTest, CrossFunctionCalledOutsideCovergroupIsRejected) 
   GTEST_SKIP() << "no error implemented; 'initial v = cross_local(2);' calls a function declared in a cross from the "
                   "module, but only a warning is reported (IEEE 1800-2023 19.6)";
   EXPECT_TRUE(hasReferenceErrorAt(550)) << "a function declared in a cross is local to it (IEEE 1800-2023 19.6)";
+}
+
+// --- 19.6.1: bins of a cross -------------------------------------------------
+
+static const hldb::CoverCross *getCross(const hldb::Design *design, std::string_view module, std::string_view cg,
+                                        std::string_view cross) {
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>(module, design->getAllModules());
+  if (mod == nullptr) return nullptr;
+  const hldb::CoverGroup *const group = hldb::findByName<hldb::CoverGroup>(cg, mod->getCoverGroups());
+  return (group == nullptr) ? nullptr : hldb::findByName<hldb::CoverCross>(cross, group->getStmts());
+}
+
+static const hldb::Any *getReferenced(const hldb::Any *expr) {
+  const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+  return (ref == nullptr) ? nullptr : ref->getActual();
+}
+
+// The with clause of a bin of cx_with shall compare coverpoint cp_v with coverpoint cp_w.
+static void expectWithClause(const hldb::CoverCross *cross, std::string_view name, int32_t opType) {
+  ASSERT_NE(cross, nullptr);
+  const hldb::CoverBin *const bin = hldb::findByName<hldb::CoverBin>(name, cross->getStmts());
+  ASSERT_NE(bin, nullptr);
+  ASSERT_NE(cross->getCrossItems(), nullptr);
+  ASSERT_EQ(cross->getCrossItems()->size(), 2u);
+  const hldb::Operation *const with = bin->getWith<hldb::Operation>();
+  ASSERT_NE(with, nullptr);
+  EXPECT_EQ(with->getOpType(), opType);
+  ASSERT_NE(with->getOperands(), nullptr);
+  ASSERT_EQ(with->getOperands()->size(), 2u);
+  for (size_t i = 0; i < 2; ++i) {
+    ASSERT_NE(getReferenced(with->getOperands()->at(i)), nullptr);
+    EXPECT_EQ(getReferenced(with->getOperands()->at(i)), cross->getCrossItems()->at(i)->getActual());
+  }
+}
+
+// "The with clause in a select_expression specifies that only those bin tuples in
+// the subordinate select_expression for which sufficiently many value tuples
+// satisfy the given with_covergroup_expression ... are selected."
+TEST_F(Chapter19ErrorRulesTest, CrossBinSelectionKeepsWithClause) {
+  GTEST_SKIP() << "known gap: the with clause of a cross bin is lost: 'bins with_select = binsof(cp_v) with "
+                  "(cp_v == cp_w);' keeps only 'binsof(cp_v)' (IEEE 1800-2023 19.6.1.2)";
+  expectWithClause(getCross(m_design, "cross_with_m", "cg_with", "cx_with"), "with_select", vpiEqOp);
+}
+
+// "When used with a with clause, the cross bin can be completely described using a
+// with_covergroup_expression."
+TEST_F(Chapter19ErrorRulesTest, CrossNameKeepsWithClause) {
+  GTEST_SKIP() << "known gap: in 'bins with_cross = cx_with with (cp_v > cp_w);' the with expression is stored as the "
+                  "value of the bin, not as its with clause (IEEE 1800-2023 19.6.1.2)";
+  expectWithClause(getCross(m_design, "cross_with_m", "cg_with", "cx_with"), "with_cross", vpiGtOp);
+}
+
+// "When a cross_identifier is used as a select_expression, it selects all possible
+// bin tuples."
+TEST_F(Chapter19ErrorRulesTest, CrossNameSelectsEveryTuple) {
+  GTEST_SKIP() << "known gap: the cross name in 'bins whole_cross = cx_with;' is lost: the bin has no value "
+                  "(IEEE 1800-2023 19.6.1.2)";
+  const hldb::CoverCross *const cross = getCross(m_design, "cross_with_m", "cg_with", "cx_with");
+  ASSERT_NE(cross, nullptr);
+  const hldb::CoverBin *const bin = hldb::findByName<hldb::CoverBin>("whole_cross", cross->getStmts());
+  ASSERT_NE(bin, nullptr);
+  EXPECT_EQ(getReferenced(bin->getValue()), cross);
+}
+
+// 19.6.1: binsof takes a coverage point or a coverage point bin.
+TEST_F(Chapter19ErrorRulesTest, UnknownBinInCrossBinIsRejected) {
+  GTEST_SKIP()
+      << "no error implemented; 'binsof(cp_v.no_such_bin)' names a bin that coverpoint cp_v does not have, but "
+         "only a warning is reported (IEEE 1800-2023 19.6.1)";
+  EXPECT_TRUE(hasReferenceErrorAt(576)) << "binsof needs an existing coverpoint bin (IEEE 1800-2023 19.6.1)";
+}
+
+// "The integer_covergroup_expression shall evaluate to a positive integer or $".
+TEST_F(Chapter19ErrorRulesTest, ZeroMatchesInCrossBinIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins zero_matches = cx_bad_bins with (cp_v < cp_w) matches 0;' is "
+                  "accepted (IEEE 1800-2023 19.6.1.2)";
+  EXPECT_TRUE(hasBinErrorAt(577)) << "the matches count of a cross bin must be positive (IEEE 1800-2023 19.6.1.2)";
+}
+
+// 19.6.1.4: "for cross bins the type of the queue shall be the cross's
+// CrossQueueType".
+TEST_F(Chapter19ErrorRulesTest, IntegerAsCrossBinSetIsRejected) {
+  GTEST_SKIP() << "no diagnostic implemented; 'bins not_a_queue = 5;' in a cross is accepted, but 5 is not a queue of "
+                  "value tuples (IEEE 1800-2023 19.6.1.4)";
+  EXPECT_TRUE(hasBinErrorAt(578)) << "a cross bin set must have the type CrossQueueType (IEEE 1800-2023 19.6.1.4)";
+}
+
+// --- 19.6.1.3: types that a cross defines ------------------------------------
+
+// The type that a name denotes, through any typedefs.
+static const hldb::Typespec *getDefinedType(const hldb::RefTypespec *ref) {
+  const hldb::Typespec *type = (ref == nullptr) ? nullptr : ref->getActual();
+  while (const hldb::TypedefTypespec *const alias = any_cast<hldb::TypedefTypespec>(type)) {
+    const hldb::Typedef *const definition = alias->getTypedef();
+    if ((definition == nullptr) || (definition->getAlias() == nullptr)) return nullptr;
+    type = definition->getAlias()->getActual();
+  }
+  return type;
+}
+
+// "The definition of CrossValType is a SystemVerilog struct consisting of one
+// member for each coverpoint in the cross."
+static void expectTupleType(const hldb::Typespec *type) {
+  const hldb::StructTypespec *const typespec = any_cast<hldb::StructTypespec>(type);
+  ASSERT_NE(typespec, nullptr);
+  ASSERT_NE(typespec->getStruct(), nullptr);
+  ASSERT_NE(typespec->getStruct()->getMembers(), nullptr);
+  ASSERT_EQ(typespec->getStruct()->getMembers()->size(), 2u);
+  EXPECT_EQ(typespec->getStruct()->getMembers()->at(0)->getName(), std::string_view("cp_v"));
+  EXPECT_EQ(typespec->getStruct()->getMembers()->at(1)->getName(), std::string_view("cp_w"));
+}
+
+// "The cross types shall be considered as implicit typedefs in the body of the
+// cross". 'CrossValType tuple;' in a function of the cross.
+TEST_F(Chapter19ErrorRulesTest, CrossDefinesTupleType) {
+  GTEST_SKIP() << "known gap: the type CrossValType, which every cross defines, is not known in the body of the cross: "
+                  "'CrossValType tuple;' (IEEE 1800-2023 19.6.1.3)";
+  const hldb::CoverCross *const cross = getCross(m_design, "cross_types_m", "cg_types", "cx_types");
+  ASSERT_NE(cross, nullptr);
+  const hldb::Function *const function = hldb::findByName<hldb::Function>("use_tuple", cross->getStmts());
+  ASSERT_NE(function, nullptr);
+  const hldb::Variable *const tuple = hldb::findByName<hldb::Variable>("tuple", function->getVariables());
+  ASSERT_NE(tuple, nullptr);
+  expectTupleType(getDefinedType(tuple->getTypespec()));
+}
+
+// "The definition of CrossQueueType is an unbounded queue of CrossValType
+// elements." 'function CrossQueueType make_tuples(int count);'
+TEST_F(Chapter19ErrorRulesTest, CrossDefinesTupleQueueType) {
+  GTEST_SKIP() << "known gap: the type CrossQueueType, which every cross defines, is not known in the body of the "
+                  "cross: 'function CrossQueueType make_tuples(int count);' (IEEE 1800-2023 19.6.1.3)";
+  const hldb::CoverCross *const cross = getCross(m_design, "cross_types_m", "cg_types", "cx_types");
+  ASSERT_NE(cross, nullptr);
+  const hldb::Function *const function = hldb::findByName<hldb::Function>("make_tuples", cross->getStmts());
+  ASSERT_NE(function, nullptr);
+  const hldb::ArrayTypespec *const queue = any_cast<hldb::ArrayTypespec>(getDefinedType(function->getReturn()));
+  ASSERT_NE(queue, nullptr);
+  EXPECT_EQ(queue->getArrayType(), vpiQueueArray);
+  expectTupleType(getDefinedType(queue->getElemTypespec()));
+}
+
+// "The scope of the type names is the cross itself and the types are not
+// accessible outside this scope."
+TEST_F(Chapter19ErrorRulesTest, CrossTypesOutsideTheCrossAreRejected) {
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "CrossValType", 599, 3), nullptr)
+      << "CrossValType is local to a cross (IEEE 1800-2023 19.6.1.3)";
+  EXPECT_NE(findEvent(EventType::UnsupportedTypespec, "CrossQueueType", 600, 3), nullptr)
+      << "CrossQueueType is local to a cross (IEEE 1800-2023 19.6.1.3)";
 }
 
 }  // namespace hlc
