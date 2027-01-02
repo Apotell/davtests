@@ -16,7 +16,7 @@
 
 /*
 :name: gen_case_adder
-:description: LRM 27.5 Example 3, a case-generate that picks an adder by width
+:description: LRM 27.5 Example 3, a case-generate that picks an adder by width; Example 4, the memory module dimm: a case-generate on a concatenation with a loop block and a task
 :tags: 27.5
 */
 
@@ -41,4 +41,45 @@ module adder_top #(parameter WIDTH = 4)
         end
     endcase
   endgenerate
+endmodule
+
+// LRM 27.5 Example 4, the memory module dimm
+module sms_08b216t0 (input clk, csb, cke, ba, input [10:0] addr, input rasb, casb, web,
+                     input udqm, ldqm, inout [15:0] dqi, input [4:0] dev_id);
+  task read_mem;
+    input [31:0] address;
+    output [15:0] data;
+    data = dqi;
+  endtask
+endmodule
+
+module dimm(addr, ba, rasx, casx, csx, wex, cke, clk, dqm, data, dev_id);
+  parameter [31:0] MEM_WIDTH = 16, MEM_SIZE = 8; // in mbytes
+  input [10:0] addr;
+  input ba, rasx, casx, csx, wex, cke, clk;
+  input [ 7:0] dqm;
+  inout [63:0] data;
+  input [ 4:0] dev_id;
+  genvar i;
+  case ({MEM_SIZE, MEM_WIDTH})
+    {32'd8, 32'd16}: // 8Meg x 16 bits wide
+    begin: memory
+      for (i=0; i<4; i=i+1) begin:word16
+        sms_08b216t0 p(.clk(clk), .csb(csx), .cke(cke),.ba(ba),
+          .addr(addr), .rasb(rasx), .casb(casx),
+          .web(wex), .udqm(dqm[2*i+1]), .ldqm(dqm[2*i]),
+          .dqi(data[15+16*i:16*i]), .dev_id(dev_id));
+      end
+      task read_mem;
+        input [31:0] address;
+        output [63:0] data;
+        begin // call read_mem in sms module
+          word16[3].p.read_mem(address, data[63:48]);
+          word16[2].p.read_mem(address, data[47:32]);
+          word16[1].p.read_mem(address, data[31:16]);
+          word16[0].p.read_mem(address, data[15: 0]);
+        end
+      endtask
+    end
+  endcase
 endmodule

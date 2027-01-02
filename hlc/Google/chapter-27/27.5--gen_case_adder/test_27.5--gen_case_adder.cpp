@@ -18,6 +18,15 @@
 // blocks, all named adder: item 1 instantiates adder_1bit x1, item 2 adder_2bit x1, and the
 // default item adder_cla #(WIDTH) x1. Sec 27.5: "it is permissible for there to be more than one
 // block with the same name within a single conditional generate construct".
+//
+// Sec 27.5, Example 4, the memory module dimm: a case-generate on the
+// concatenation {MEM_SIZE, MEM_WIDTH} with the item {32'd8, 32'd16} selects block memory, which
+// holds a loop generate construct (block array word16, one sms_08b216t0 instance p per element)
+// and a task read_mem. The task calls read_mem of each instance through the block array:
+// word16[3].p.read_mem (Sec 23.6 instance select, Sec 27.4 "If the generate block is named, it is
+// a declaration of an array of generate block instances"). The standard prints word[3].p.read_mem;
+// the loop block is named word16, so the fixture uses word16. Only the first case item of the
+// example is kept, and module sms_08b216t0 is given a task read_mem so the calls resolve.
 // Source: tests/Google/chapter-27/27.5--gen_case_adder.sv
 
 #include <hlc/Common/ISession.h>
@@ -26,21 +35,27 @@
 
 #include <hldb/Utils.h>
 #include <hldb/any.h>
+#include <hldb/begin.h>
+#include <hldb/bit_select.h>
 #include <hldb/case_item.h>
 #include <hldb/constant.h>
 #include <hldb/design.h>
 #include <hldb/gen_block.h>
 #include <hldb/gen_case.h>
+#include <hldb/gen_for.h>
 #include <hldb/gen_region.h>
 #include <hldb/module.h>
 #include <hldb/module_typespec.h>
 #include <hldb/named_argument.h>
 #include <hldb/net.h>
+#include <hldb/operation.h>
 #include <hldb/parameter.h>
 #include <hldb/port.h>
 #include <hldb/ref_instance.h>
 #include <hldb/ref_obj.h>
 #include <hldb/select.h>
+#include <hldb/task.h>
+#include <hldb/task_call.h>
 #include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
@@ -136,6 +151,38 @@ class GenCaseAdderTest : public Test {
     ASSERT_NE(mt, nullptr);
     EXPECT_EQ(mt->getDefName(), module);
   }
+
+  // The case-generate of module dimm (Example 4).
+  static const hldb::GenCase *getDimmCase() {
+    const hldb::Module *const m = getModule("dimm");
+    if ((m == nullptr) || (m->getGenStmts() == nullptr) || (m->getGenStmts()->size() != 1)) return nullptr;
+    return any_cast<hldb::GenCase>(m->getGenStmts()->at(0));
+  }
+
+  static const hldb::GenBlock *getMemory() {
+    const hldb::GenCase *const gc = getDimmCase();
+    if ((gc == nullptr) || (gc->getCaseItems() == nullptr) || (gc->getCaseItems()->size() != 1)) return nullptr;
+    return gc->getCaseItems()->at(0)->getStmt<hldb::GenBlock>();
+  }
+
+  static const hldb::GenBlock *getWord16() {
+    const hldb::GenBlock *const memory = getMemory();
+    if ((memory == nullptr) || (memory->getGenStmts() == nullptr) || (memory->getGenStmts()->size() != 1)) {
+      return nullptr;
+    }
+    const hldb::GenFor *const gf = any_cast<hldb::GenFor>(memory->getGenStmts()->at(0));
+    return (gf == nullptr) ? nullptr : gf->getStmt<hldb::GenBlock>();
+  }
+
+  // 'expr' is a concatenation of two operands; returns them, or nullptr when it is not.
+  static const hldb::Operation *getConcat(const hldb::Any *expr) {
+    const hldb::Operation *const op = any_cast<hldb::Operation>(expr);
+    if ((op == nullptr) || (op->getOpType() != vpiConcatOp) || (op->getOperands() == nullptr) ||
+        (op->getOperands()->size() != 2)) {
+      return nullptr;
+    }
+    return op;
+  }
 };
 
 TEST_F(GenCaseAdderTest, CaseOnWidth) {
@@ -219,6 +266,104 @@ TEST_F(GenCaseAdderTest, InstancesConnectToTopPorts) {
     for (size_t k = 0; k < 5; ++k) {
       EXPECT_EQ(argActual(x1, k), hldb::findByName<hldb::Net>(nets[k], m->getNets())) << "item " << i << " port " << k;
     }
+  }
+}
+
+TEST_F(GenCaseAdderTest, CaseOnConcatenationOfParameters) {
+  const hldb::Module *const m = getModule("dimm");
+  ASSERT_NE(m, nullptr);
+  const hldb::GenCase *const gc = getDimmCase();
+  ASSERT_NE(gc, nullptr) << "case ({MEM_SIZE, MEM_WIDTH})";
+  EXPECT_EQ(gc->getStartLine(), 64u);
+  const hldb::Operation *const op = getConcat(gc->getCondition());
+  ASSERT_NE(op, nullptr) << "{MEM_SIZE, MEM_WIDTH}";
+  EXPECT_EQ(hldb::getActual(op->getOperands()->at(0)),
+            hldb::findByName<hldb::Parameter>("MEM_SIZE", m->getParameters()));
+  EXPECT_EQ(hldb::getActual(op->getOperands()->at(1)),
+            hldb::findByName<hldb::Parameter>("MEM_WIDTH", m->getParameters()));
+}
+
+TEST_F(GenCaseAdderTest, ItemIsAConcatenationOfConstants) {
+  const hldb::GenCase *const gc = getDimmCase();
+  ASSERT_NE(gc, nullptr);
+  ASSERT_NE(gc->getCaseItems(), nullptr);
+  ASSERT_EQ(gc->getCaseItems()->size(), 1u) << "{32'd8, 32'd16}: ...";
+  const hldb::CaseItem *const item = gc->getCaseItems()->at(0);
+  ASSERT_NE(item->getExprs(), nullptr);
+  ASSERT_EQ(item->getExprs()->size(), 1u);
+  const hldb::Operation *const op = getConcat(item->getExprs()->at(0));
+  ASSERT_NE(op, nullptr) << "{32'd8, 32'd16}";
+  const char *const values[] = {"32'd8", "32'd16"};
+  for (size_t k = 0; k < 2; ++k) {
+    const hldb::Constant *const c = any_cast<hldb::Constant>(op->getOperands()->at(k));
+    ASSERT_NE(c, nullptr) << values[k];
+    EXPECT_EQ(c->getDecompile(), std::string_view(values[k]));
+    EXPECT_EQ(c->getSize(), 32) << values[k];
+  }
+}
+
+TEST_F(GenCaseAdderTest, BlockMemoryHoldsLoopAndTask) {
+  const hldb::GenBlock *const memory = getMemory();
+  ASSERT_NE(memory, nullptr) << "begin: memory ... end";
+  EXPECT_EQ(memory->getName(), std::string_view("memory"));
+  EXPECT_EQ(memory->getStartLine(), 66u);
+  EXPECT_EQ(memory->getEndLine(), 83u);
+  ASSERT_NE(memory->getGenStmts(), nullptr);
+  ASSERT_EQ(memory->getGenStmts()->size(), 1u) << "for (i=0; i<4; i=i+1) begin:word16";
+  EXPECT_EQ(memory->getGenStmts()->at(0)->getAnyType(), hldb::AnyType::GenFor);
+  const hldb::Task *const t = hldb::findByName<hldb::Task>("read_mem", memory->getTaskFuncs());
+  ASSERT_NE(t, nullptr) << "task read_mem in block memory";
+  EXPECT_EQ(t->getStartLine(), 73u);
+}
+
+TEST_F(GenCaseAdderTest, LoopBlockWord16HoldsInstanceP) {
+  const hldb::GenBlock *const word16 = getWord16();
+  ASSERT_NE(word16, nullptr) << "begin:word16 ... end";
+  EXPECT_EQ(word16->getName(), std::string_view("word16"));
+  const hldb::RefInstance *const p = hldb::findByName<hldb::RefInstance>("p", word16->getRefInstances());
+  ASSERT_NE(p, nullptr) << "sms_08b216t0 p(...)";
+  ASSERT_NE(p->getTypespec(), nullptr);
+  const hldb::ModuleTypespec *const mt = p->getTypespec()->getActual<hldb::ModuleTypespec>();
+  ASSERT_NE(mt, nullptr);
+  EXPECT_EQ(mt->getDefName(), std::string_view("sms_08b216t0"));
+  ASSERT_NE(p->getArguments(), nullptr);
+  EXPECT_EQ(p->getArguments()->size(), 12u) << "12 named port connections";
+}
+
+TEST_F(GenCaseAdderTest, CallsReachTaskOfInstanceThroughBlockArray) {
+  const hldb::GenBlock *const memory = getMemory();
+  ASSERT_NE(memory, nullptr);
+  const hldb::GenBlock *const word16 = getWord16();
+  ASSERT_NE(word16, nullptr);
+  const hldb::RefInstance *const p = hldb::findByName<hldb::RefInstance>("p", word16->getRefInstances());
+  ASSERT_NE(p, nullptr);
+  const hldb::Module *const sms = getModule("sms_08b216t0");
+  ASSERT_NE(sms, nullptr);
+  const hldb::Task *const smsRead = hldb::findByName<hldb::Task>("read_mem", sms->getTaskFuncs());
+  ASSERT_NE(smsRead, nullptr);
+
+  const hldb::Task *const t = hldb::findByName<hldb::Task>("read_mem", memory->getTaskFuncs());
+  ASSERT_NE(t, nullptr);
+  const hldb::Begin *const body = t->getStmt<hldb::Begin>();
+  ASSERT_NE(body, nullptr) << "begin ... end";
+  ASSERT_NE(body->getStmts(), nullptr);
+  ASSERT_EQ(body->getStmts()->size(), 4u);
+  const char *const decompiles[] = {"word16[3].p", "word16[2].p", "word16[1].p", "word16[0].p"};
+  for (size_t k = 0; k < 4; ++k) {
+    const hldb::TaskCall *const call = any_cast<hldb::TaskCall>(body->getStmts()->at(k));
+    ASSERT_NE(call, nullptr) << decompiles[k];
+    EXPECT_EQ(call->getName(), std::string_view("read_mem"));
+    EXPECT_EQ(call->getTaskFunc(), smsRead) << decompiles[k] << ".read_mem";
+    const hldb::RefObj *const prefix = call->getPrefix<hldb::RefObj>();
+    ASSERT_NE(prefix, nullptr) << decompiles[k];
+    EXPECT_EQ(prefix->getDecompile(), std::string_view(decompiles[k]));
+    EXPECT_EQ(prefix->getName(), std::string_view("p"));
+    ASSERT_NE(prefix->getPathElems(), nullptr);
+    ASSERT_EQ(prefix->getPathElems()->size(), 2u) << decompiles[k];
+    const hldb::BitSelect *const sel = any_cast<hldb::BitSelect>(prefix->getPathElems()->at(0));
+    ASSERT_NE(sel, nullptr) << decompiles[k];
+    EXPECT_EQ(hldb::getActual(sel->getPrefix()), word16) << decompiles[k];
+    EXPECT_EQ(hldb::getActual(prefix->getPathElems()->at(1)), p) << decompiles[k];
   }
 }
 
