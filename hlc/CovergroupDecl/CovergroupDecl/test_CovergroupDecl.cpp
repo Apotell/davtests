@@ -34,29 +34,48 @@
 // coverpoint it names, or to a variable crossed directly (IEEE 1800-2023 19.6).
 
 #include <hlc/Common/ISession.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Tests/Test.h>
 
 #include <hldb/Utils.h>
 #include <hldb/any.h>
+#include <hldb/bit_select.h>
+#include <hldb/checker_decl.h>
+#include <hldb/class_defn.h>
 #include <hldb/constant.h>
 #include <hldb/cover_bin.h>
 #include <hldb/cover_cross.h>
 #include <hldb/cover_group.h>
+#include <hldb/cover_group_typespec.h>
 #include <hldb/cover_point.h>
 #include <hldb/coverage_option.h>
 #include <hldb/design.h>
+#include <hldb/event_control.h>
+#include <hldb/func_call.h>
 #include <hldb/function.h>
+#include <hldb/interface.h>
 #include <hldb/io_decl.h>
 #include <hldb/module.h>
+#include <hldb/named_argument.h>
 #include <hldb/operation.h>
+#include <hldb/package.h>
+#include <hldb/part_select.h>
+#include <hldb/program.h>
+#include <hldb/range.h>
 #include <hldb/ref_obj.h>
+#include <hldb/ref_typespec.h>
+#include <hldb/scope.h>
 #include <hldb/sv_vpi_user.h>
+#include <hldb/unit.h>
+#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
 #include <algorithm>
 #include <cstddef>
+#include <string_view>
+#include <vector>
 
 namespace hlc {
 
@@ -1040,6 +1059,321 @@ TEST_F(CovergroupDeclTest, CgParamsBinRefersToCovergroupFormal) {
   ASSERT_NE(ref, nullptr);
   EXPECT_EQ(ref->getName(), std::string_view("lo"));
   EXPECT_EQ(ref->getActual(), lo);
+}
+
+// --- IEEE 1800-2023 19.3: where a covergroup can be defined ----
+// "A covergroup can be defined in a package, module, program, interface, checker, or class."
+
+static const hldb::CoverGroup *findCoverGroup(const hldb::Scope *scope, std::string_view name) {
+  return (scope == nullptr) ? nullptr : hldb::findByName<hldb::CoverGroup>(name, scope->getCoverGroups());
+}
+
+static const hldb::Variable *findVariable(const hldb::Scope *scope, std::string_view name) {
+  return (scope == nullptr) ? nullptr : hldb::findByName<hldb::Variable>(name, scope->getVariables());
+}
+
+// The covergroup that the type of the instance variable 'name' denotes.
+static const hldb::CoverGroup *getInstanceCoverGroup(const hldb::Scope *scope, std::string_view name) {
+  const hldb::Variable *const inst = findVariable(scope, name);
+  if ((inst == nullptr) || (inst->getTypespec() == nullptr)) return nullptr;
+  const hldb::CoverGroupTypespec *const typespec = inst->getTypespec()->getActual<hldb::CoverGroupTypespec>();
+  return (typespec == nullptr) ? nullptr : typespec->getCoverGroup();
+}
+
+// The 'new' call that initializes the instance 'name'.
+static const hldb::FuncCall *getConstructorCall(const hldb::Scope *scope, std::string_view name) {
+  const hldb::Variable *const inst = findVariable(scope, name);
+  const hldb::FuncCall *const call = (inst == nullptr) ? nullptr : inst->getExpr<hldb::FuncCall>();
+  return ((call != nullptr) && (call->getName() == "new")) ? call : nullptr;
+}
+
+// The declaration that the expression, a plain name, refers to.
+static const hldb::Any *getReferenced(const hldb::Any *expr) {
+  const hldb::RefObj *const ref = any_cast<hldb::RefObj>(expr);
+  return (ref == nullptr) ? nullptr : ref->getActual();
+}
+
+// The actual arguments of the 'new' call of the instance 'name'.
+static std::vector<const hldb::Any *> getConstructorActuals(const hldb::Scope *scope, std::string_view name) {
+  std::vector<const hldb::Any *> actuals;
+  const hldb::FuncCall *const call = getConstructorCall(scope, name);
+  if ((call == nullptr) || (call->getArguments() == nullptr)) return actuals;
+  for (const hldb::Any *const any : *call->getArguments()) {
+    const hldb::NamedArgument *const argument = any_cast<hldb::NamedArgument>(any);
+    actuals.emplace_back((argument == nullptr) ? any : argument->getHighConn());
+  }
+  return actuals;
+}
+
+// '<cp> : coverpoint <signal>;' in a covergroup declared in 'scope'; 'expected' is the declaration
+// of the signal.
+static void expectCovergroupInScope(const hldb::Scope *scope, std::string_view cg, std::string_view cp,
+                                    const hldb::Any *expected) {
+  const hldb::CoverGroup *const group = findCoverGroup(scope, cg);
+  ASSERT_NE(group, nullptr) << cg << " is not declared in its scope";
+  EXPECT_EQ(group->getParent(), scope);
+  const hldb::CoverPoint *const point = hldb::findByName<hldb::CoverPoint>(cp, group->getStmts());
+  ASSERT_NE(point, nullptr) << cp;
+  ASSERT_NE(expected, nullptr) << cp;
+  EXPECT_EQ(getReferenced(point->getExpr()), expected) << cp;
+}
+
+// '@(posedge <name>)' as the coverage event of the covergroup; returns the reference to <name>.
+static const hldb::RefObj *getPosedgeSignal(const hldb::CoverGroup *group) {
+  const hldb::EventControl *const event = (group == nullptr) ? nullptr : group->getCoverageEvent<hldb::EventControl>();
+  const hldb::Operation *const edge = (event == nullptr) ? nullptr : event->getCondition<hldb::Operation>();
+  if ((edge == nullptr) || (edge->getOpType() != vpiPosedgeOp)) return nullptr;
+  if ((edge->getOperands() == nullptr) || (edge->getOperands()->size() != 1)) return nullptr;
+  return any_cast<hldb::RefObj>(edge->getOperands()->front());
+}
+
+static void expectClockedBy(const hldb::Scope *scope, std::string_view cg, std::string_view clock) {
+  const hldb::RefObj *const signal = getPosedgeSignal(findCoverGroup(scope, cg));
+  ASSERT_NE(signal, nullptr) << cg << " should be sampled at a posedge";
+  EXPECT_EQ(signal->getName(), clock);
+  EXPECT_NE(signal->getActual(), nullptr) << clock << " should refer to its declaration";
+}
+
+// '<cg> <inst> = new...;' -- the instance is of the covergroup declared in the same scope.
+static void expectInstance(const hldb::Scope *scope, std::string_view inst, std::string_view cg) {
+  ASSERT_NE(findCoverGroup(scope, cg), nullptr) << cg;
+  EXPECT_EQ(getInstanceCoverGroup(scope, inst), findCoverGroup(scope, cg)) << inst;
+  EXPECT_NE(getConstructorCall(scope, inst), nullptr) << inst << " should be created by new";
+}
+
+TEST_F(CovergroupDeclTest, CovergroupDefinedInPackage) {
+  const hldb::Package *const scope = hldb::findByName<hldb::Package>("scope_pkg", m_design->getAllPackages());
+  ASSERT_NE(scope, nullptr);
+  const hldb::CoverGroup *const group = findCoverGroup(scope, "cg_in_package");
+  ASSERT_NE(group, nullptr);
+  const hldb::IODecl *const formal = hldb::findByName<hldb::IODecl>("v", group->getIODecls());
+  ASSERT_NE(formal, nullptr);
+  EXPECT_EQ(formal->getDirection(), vpiRef);
+  expectCovergroupInScope(scope, "cg_in_package", "cp_package", formal);
+}
+
+// 'scope_pkg::cg_in_package inst_pkg = new(v_mod);' -- the package's covergroup, used in a module.
+TEST_F(CovergroupDeclTest, PackageCovergroupInstantiatedInModule) {
+  const hldb::Package *const package = hldb::findByName<hldb::Package>("scope_pkg", m_design->getAllPackages());
+  const hldb::Module *const mod = hldb::findByDefName<hldb::Module>("scope_mod", m_design->getAllModules());
+  ASSERT_NE(findCoverGroup(package, "cg_in_package"), nullptr);
+  EXPECT_EQ(getInstanceCoverGroup(mod, "inst_pkg"), findCoverGroup(package, "cg_in_package"));
+  const std::vector<const hldb::Any *> actuals = getConstructorActuals(mod, "inst_pkg");
+  ASSERT_EQ(actuals.size(), 1u);
+  ASSERT_NE(findVariable(mod, "v_mod"), nullptr);
+  EXPECT_EQ(getReferenced(actuals[0]), findVariable(mod, "v_mod"));
+}
+
+TEST_F(CovergroupDeclTest, CovergroupDefinedInModule) {
+  const hldb::Module *const scope = hldb::findByDefName<hldb::Module>("scope_mod", m_design->getAllModules());
+  ASSERT_NE(scope, nullptr);
+  expectCovergroupInScope(scope, "cg_in_module", "cp_module", findVariable(scope, "a_mod"));
+  expectClockedBy(scope, "cg_in_module", "clk");
+  expectInstance(scope, "inst_mod", "cg_in_module");
+}
+
+TEST_F(CovergroupDeclTest, CovergroupDefinedInProgram) {
+  const hldb::Program *const scope = hldb::findByDefName<hldb::Program>("scope_prog", m_design->getAllPrograms());
+  ASSERT_NE(scope, nullptr);
+  expectCovergroupInScope(scope, "cg_in_program", "cp_program", findVariable(scope, "a_prog"));
+  expectClockedBy(scope, "cg_in_program", "clk");
+  expectInstance(scope, "inst_prog", "cg_in_program");
+}
+
+TEST_F(CovergroupDeclTest, CovergroupDefinedInInterface) {
+  const hldb::Interface *const scope = hldb::findByDefName<hldb::Interface>("scope_intf", m_design->getAllInterfaces());
+  ASSERT_NE(scope, nullptr);
+  expectCovergroupInScope(scope, "cg_in_interface", "cp_interface", findVariable(scope, "a_intf"));
+  expectClockedBy(scope, "cg_in_interface", "clk");
+  expectInstance(scope, "inst_intf", "cg_in_interface");
+}
+
+TEST_F(CovergroupDeclTest, CovergroupDefinedInChecker) {
+  const hldb::CheckerDecl *scope = nullptr;
+  ASSERT_NE(m_design->getUnits(), nullptr);
+  for (const hldb::Unit *const unit : *m_design->getUnits()) {
+    if (scope == nullptr) scope = hldb::findByName<hldb::CheckerDecl>("scope_chk", unit->getCheckerDecls());
+  }
+  ASSERT_NE(scope, nullptr);
+  const hldb::CoverGroup *const group = findCoverGroup(scope, "cg_in_checker");
+  ASSERT_NE(group, nullptr);
+  EXPECT_EQ(group->getParent(), scope);
+  const hldb::CoverPoint *const point = hldb::findByName<hldb::CoverPoint>("cp_checker", group->getStmts());
+  ASSERT_NE(point, nullptr);
+  ASSERT_NE(getReferenced(point->getExpr()), nullptr) << "a_chk should refer to the checker's formal";
+  EXPECT_EQ(getReferenced(point->getExpr())->getName(), std::string_view("a_chk"));
+  expectClockedBy(scope, "cg_in_checker", "clk");
+  expectInstance(scope, "inst_chk", "cg_in_checker");
+}
+
+TEST_F(CovergroupDeclTest, CovergroupDefinedInClass) {
+  const hldb::ClassDefn *scope = nullptr;
+  ASSERT_NE(m_design->getUnits(), nullptr);
+  for (const hldb::Unit *const unit : *m_design->getUnits()) {
+    if (scope == nullptr) scope = hldb::findByName<hldb::ClassDefn>("scope_class", unit->getClassDefns());
+  }
+  ASSERT_NE(scope, nullptr);
+  expectCovergroupInScope(scope, "cg_in_class", "cp_class", findVariable(scope, "a_class"));
+}
+
+// --- IEEE 1800-2023 19.3: the formal arguments of a covergroup ----
+// "When the covergroup specifies a list of formal arguments, its instances shall provide to the
+// new operator all the actual arguments that are not defaulted." A call that omits an argument
+// without a default is illegal; 19--error_rules.sv has that case.
+
+static const hldb::Module *getFormals(const hldb::Design *design) {
+  return hldb::findByDefName<hldb::Module>("cg_formals", design->getAllModules());
+}
+
+// 'covergroup cg_defaulted(int lo, int hi = 10);' -- only hi has a default, and the bin of cp_range
+// uses both formals.
+TEST_F(CovergroupDeclTest, CovergroupFormalKeepsItsDefault) {
+  const hldb::CoverGroup *const group = findCoverGroup(getFormals(m_design), "cg_defaulted");
+  ASSERT_NE(group, nullptr);
+  ASSERT_NE(group->getIODecls(), nullptr);
+  ASSERT_EQ(group->getIODecls()->size(), 2u);
+  const hldb::IODecl *const lo = group->getIODecls()->at(0);
+  const hldb::IODecl *const hi = group->getIODecls()->at(1);
+  EXPECT_EQ(lo->getName(), std::string_view("lo"));
+  EXPECT_EQ(lo->getExpr(), nullptr);
+  EXPECT_EQ(hi->getName(), std::string_view("hi"));
+  ASSERT_NE(hi->getExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(hi->getExpr<hldb::Constant>()->getDecompile(), std::string_view("10"));
+
+  const hldb::CoverBin *const bin = firstBin(hldb::findByName<hldb::CoverPoint>("cp_range", group->getStmts()));
+  ASSERT_NE(bin, nullptr);
+  const hldb::Operation *const list = bin->getValue<hldb::Operation>();
+  ASSERT_NE(list, nullptr);
+  ASSERT_NE(list->getOperands(), nullptr);
+  ASSERT_EQ(list->getOperands()->size(), 1u);
+  const hldb::Range *const range = any_cast<hldb::Range>(list->getOperands()->front());
+  ASSERT_NE(range, nullptr);
+  EXPECT_EQ(getReferenced(range->getLeftExpr()), lo);
+  EXPECT_EQ(getReferenced(range->getRightExpr()), hi);
+}
+
+// 'cg_defaulted inst_omitted = new(1);' -- legal: hi takes its default.
+TEST_F(CovergroupDeclTest, InstanceMayOmitDefaultedActual) {
+  expectInstance(getFormals(m_design), "inst_omitted", "cg_defaulted");
+  const std::vector<const hldb::Any *> actuals = getConstructorActuals(getFormals(m_design), "inst_omitted");
+  ASSERT_EQ(actuals.size(), 1u);
+  ASSERT_NE(any_cast<hldb::Constant>(actuals[0]), nullptr);
+  EXPECT_EQ(any_cast<hldb::Constant>(actuals[0])->getDecompile(), std::string_view("1"));
+}
+
+// 'cg_defaulted inst_all = new(2, 20);'
+TEST_F(CovergroupDeclTest, InstanceProvidesEveryActual) {
+  expectInstance(getFormals(m_design), "inst_all", "cg_defaulted");
+  const std::vector<const hldb::Any *> actuals = getConstructorActuals(getFormals(m_design), "inst_all");
+  ASSERT_EQ(actuals.size(), 2u);
+  ASSERT_NE(any_cast<hldb::Constant>(actuals[0]), nullptr);
+  EXPECT_EQ(any_cast<hldb::Constant>(actuals[0])->getDecompile(), std::string_view("2"));
+  ASSERT_NE(any_cast<hldb::Constant>(actuals[1]), nullptr);
+  EXPECT_EQ(any_cast<hldb::Constant>(actuals[1])->getDecompile(), std::string_view("20"));
+}
+
+// "A clocking event may refer to arguments of the covergroup."
+// 'covergroup cg_event_formal(ref logic ck) @(posedge ck);'
+TEST_F(CovergroupDeclTest, ClockingEventRefersToCovergroupFormal) {
+  const hldb::CoverGroup *const group = findCoverGroup(getFormals(m_design), "cg_event_formal");
+  ASSERT_NE(group, nullptr);
+  const hldb::IODecl *const formal = hldb::findByName<hldb::IODecl>("ck", group->getIODecls());
+  ASSERT_NE(formal, nullptr);
+  EXPECT_EQ(formal->getDirection(), vpiRef);
+  ASSERT_NE(getPosedgeSignal(group), nullptr);
+  EXPECT_EQ(getPosedgeSignal(group)->getActual(), formal);
+  EXPECT_NE(hldb::findByName<hldb::CoverPoint>("cp_ev", group->getStmts()), nullptr);
+}
+
+// 'cg_event_formal inst_event = new(ck_f);' -- the clock is chosen by the instance.
+TEST_F(CovergroupDeclTest, InstanceConnectsSignalToClockFormal) {
+  const hldb::Module *const mod = getFormals(m_design);
+  expectInstance(mod, "inst_event", "cg_event_formal");
+  const std::vector<const hldb::Any *> actuals = getConstructorActuals(mod, "inst_event");
+  ASSERT_EQ(actuals.size(), 1u);
+  ASSERT_NE(findVariable(mod, "ck_f"), nullptr);
+  EXPECT_EQ(getReferenced(actuals[0]), findVariable(mod, "ck_f"));
+}
+
+// --- IEEE 1800-2023 19.3: what a coverage point covers ----
+// "A covergroup can contain one or more coverage points. A coverage point can cover a variable or
+// an expression."
+
+static const hldb::CoverPoint *getExpressionPoint(const hldb::Design *design, std::string_view name) {
+  const hldb::CoverGroup *const group = findCoverGroup(getFormals(design), "cg_expressions");
+  return (group == nullptr) ? nullptr : hldb::findByName<hldb::CoverPoint>(name, group->getStmts());
+}
+
+TEST_F(CovergroupDeclTest, CovergroupContainsSeveralCoverpoints) {
+  const hldb::CoverGroup *const group = findCoverGroup(getFormals(m_design), "cg_expressions");
+  ASSERT_NE(group, nullptr);
+  EXPECT_EQ(countType<hldb::CoverPoint>(group->getStmts()), 4u);
+}
+
+// 'cp_var : coverpoint v_f;'
+TEST_F(CovergroupDeclTest, CoverpointCoversVariable) {
+  const hldb::CoverPoint *const point = getExpressionPoint(m_design, "cp_var");
+  ASSERT_NE(point, nullptr);
+  ASSERT_NE(findVariable(getFormals(m_design), "v_f"), nullptr);
+  EXPECT_EQ(getReferenced(point->getExpr()), findVariable(getFormals(m_design), "v_f"));
+}
+
+// 'cp_sum : coverpoint v_f + w_f;'
+TEST_F(CovergroupDeclTest, CoverpointCoversBinaryExpression) {
+  const hldb::CoverPoint *const point = getExpressionPoint(m_design, "cp_sum");
+  ASSERT_NE(point, nullptr);
+  const hldb::Operation *const sum = point->getExpr<hldb::Operation>();
+  ASSERT_NE(sum, nullptr);
+  EXPECT_EQ(sum->getOpType(), vpiAddOp);
+  ASSERT_NE(sum->getOperands(), nullptr);
+  ASSERT_EQ(sum->getOperands()->size(), 2u);
+  ASSERT_NE(findVariable(getFormals(m_design), "v_f"), nullptr);
+  ASSERT_NE(findVariable(getFormals(m_design), "w_f"), nullptr);
+  EXPECT_EQ(getReferenced(sum->getOperands()->at(0)), findVariable(getFormals(m_design), "v_f"));
+  EXPECT_EQ(getReferenced(sum->getOperands()->at(1)), findVariable(getFormals(m_design), "w_f"));
+}
+
+// 'cp_part : coverpoint w_f[7:4];'
+TEST_F(CovergroupDeclTest, CoverpointCoversPartSelect) {
+  const hldb::CoverPoint *const point = getExpressionPoint(m_design, "cp_part");
+  ASSERT_NE(point, nullptr);
+  const hldb::PartSelect *const part = point->getExpr<hldb::PartSelect>();
+  ASSERT_NE(part, nullptr);
+  ASSERT_NE(findVariable(getFormals(m_design), "w_f"), nullptr);
+  EXPECT_EQ(getReferenced(part->getPrefix()), findVariable(getFormals(m_design), "w_f"));
+  ASSERT_NE(part->getRange(), nullptr);
+  ASSERT_NE(part->getRange()->getLeftExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(part->getRange()->getLeftExpr<hldb::Constant>()->getDecompile(), std::string_view("7"));
+  ASSERT_NE(part->getRange()->getRightExpr<hldb::Constant>(), nullptr);
+  EXPECT_EQ(part->getRange()->getRightExpr<hldb::Constant>()->getDecompile(), std::string_view("4"));
+}
+
+// 'cp_cat : coverpoint {ck_f, v_f[0]};'
+TEST_F(CovergroupDeclTest, CoverpointCoversConcatenation) {
+  const hldb::CoverPoint *const point = getExpressionPoint(m_design, "cp_cat");
+  ASSERT_NE(point, nullptr);
+  const hldb::Operation *const concat = point->getExpr<hldb::Operation>();
+  ASSERT_NE(concat, nullptr);
+  EXPECT_EQ(concat->getOpType(), vpiConcatOp);
+  ASSERT_NE(concat->getOperands(), nullptr);
+  ASSERT_EQ(concat->getOperands()->size(), 2u);
+  ASSERT_NE(findVariable(getFormals(m_design), "ck_f"), nullptr);
+  EXPECT_EQ(getReferenced(concat->getOperands()->at(0)), findVariable(getFormals(m_design), "ck_f"));
+  const hldb::BitSelect *const bit = any_cast<hldb::BitSelect>(concat->getOperands()->at(1));
+  ASSERT_NE(bit, nullptr);
+  ASSERT_NE(findVariable(getFormals(m_design), "v_f"), nullptr);
+  EXPECT_EQ(getReferenced(bit->getPrefix()), findVariable(getFormals(m_design), "v_f"));
+  ASSERT_NE(bit->getIndex<hldb::Constant>(), nullptr);
+  EXPECT_EQ(bit->getIndex<hldb::Constant>()->getDecompile(), std::string_view("0"));
+}
+
+// dut.sv holds legal code only.
+TEST_F(CovergroupDeclTest, LegalCovergroupsCompileWithoutErrors) {
+  ASSERT_NE(m_session->getEventListener(), nullptr);
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_fatals, 0);
+  EXPECT_EQ(stats.m_syntaxes, 0);
+  EXPECT_EQ(stats.m_errors, 0);
 }
 
 }  // namespace hlc

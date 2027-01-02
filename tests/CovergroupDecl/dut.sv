@@ -206,3 +206,79 @@ module cg_extra (
   cg_bins    cg_bins_inst;
   cg_sampled cg_s_inst;
 endmodule : cg_extra
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.3: a covergroup can be defined in a package, module,
+// program, interface, checker or class.
+// -----------------------------------------------------------------
+package scope_pkg;
+  covergroup cg_in_package(ref int v);
+    cp_package : coverpoint v;
+  endgroup
+endpackage
+
+interface scope_intf(input logic clk);
+  logic [3:0] a_intf;
+  covergroup cg_in_interface @(posedge clk);
+    cp_interface : coverpoint a_intf;
+  endgroup
+  cg_in_interface inst_intf = new;
+endinterface
+
+program scope_prog(input logic clk);
+  logic [3:0] a_prog;
+  covergroup cg_in_program @(posedge clk);
+    cp_program : coverpoint a_prog;
+  endgroup
+  cg_in_program inst_prog = new;
+endprogram
+
+checker scope_chk(logic clk, logic [3:0] a_chk);
+  covergroup cg_in_checker @(posedge clk);
+    cp_checker : coverpoint a_chk;
+  endgroup
+  cg_in_checker inst_chk = new();
+endchecker
+
+class scope_class;
+  bit [3:0] a_class;
+  covergroup cg_in_class;
+    cp_class : coverpoint a_class;
+  endgroup
+endclass
+
+module scope_mod(input logic clk);
+  int v_mod;
+  logic [3:0] a_mod;
+  covergroup cg_in_module @(posedge clk);
+    cp_module : coverpoint a_mod;
+  endgroup
+  cg_in_module inst_mod = new;
+  scope_pkg::cg_in_package inst_pkg = new(v_mod);
+endmodule
+
+// -----------------------------------------------------------------
+// IEEE 1800-2023 19.3: formal arguments, and what a coverage point covers.
+// -----------------------------------------------------------------
+module cg_formals;
+  int v_f, w_f;
+  logic ck_f;
+
+  covergroup cg_defaulted(int lo, int hi = 10);
+    cp_range : coverpoint v_f { bins b = {[lo:hi]}; }
+  endgroup
+  cg_defaulted inst_omitted = new(1);      // hi takes its default
+  cg_defaulted inst_all = new(2, 20);
+
+  covergroup cg_event_formal(ref logic ck) @(posedge ck);
+    cp_ev : coverpoint v_f;
+  endgroup
+  cg_event_formal inst_event = new(ck_f);
+
+  covergroup cg_expressions;
+    cp_var : coverpoint v_f;
+    cp_sum : coverpoint v_f + w_f;
+    cp_part : coverpoint w_f[7:4];
+    cp_cat : coverpoint {ck_f, v_f[0]};
+  endgroup
+endmodule
