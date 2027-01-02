@@ -28,7 +28,7 @@ subclauses:
   - BUG-1
 - clause: 30.4.2
   title: Simple module paths
-  status: Not tested
+  status: Supported
 - clause: 30.4.3
   title: Edge-sensitive paths
   status: Partially supported
@@ -36,7 +36,7 @@ subclauses:
   - BUG-3
 - clause: 30.4.4
   title: State-dependent paths
-  status: Not tested
+  status: Supported
 - clause: 30.4.4.1
   title: Conditional expression
   status: Partially supported
@@ -44,7 +44,7 @@ subclauses:
   - BUG-4
 - clause: 30.4.4.2
   title: Simple state-dependent paths
-  status: Not tested
+  status: Supported
 - clause: 30.4.4.3
   title: Edge-sensitive state-dependent paths
   status: Partially supported
@@ -64,19 +64,19 @@ subclauses:
   - BUG-9
 - clause: 30.4.6
   title: Declaring multiple module paths in a single statement
-  status: Not tested
+  status: Supported
 - clause: 30.4.7
   title: Module path polarity
   status: Not applicable
 - clause: 30.4.7.1
   title: Unknown polarity
-  status: Not tested
+  status: Supported
 - clause: 30.4.7.2
   title: Positive polarity
-  status: Not tested
+  status: Partially supported
 - clause: 30.4.7.3
   title: Negative polarity
-  status: Not tested
+  status: Partially supported
 - clause: '30.5'
   title: Assigning delays to module paths
   status: Partially supported
@@ -136,28 +136,34 @@ requirements:
 - clause: '30.3'
   requirement: 'Syntax 30-1: specify_block ::= specify { specify_item } endspecify, where an item is a specparam
     declaration, a pulsestyle or showcancelled declaration, a path declaration or a system timing check'
-  asserted_by: []
-  hlc_reports: 'r01, r20, r29: no message for a block of 15 path declarations, for an empty block and for several
-    blocks in one module. Dump of r01: one SpecifyBlock with vpiSpecifyItem (15 items) (line 565); r29 dump: PulseStyle
-    and ShowCancelled items (lines 203-245)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (TwoSpecifyBlocksOneEmpty, SpecparamsAndTimingCheckInTheBlock, PulseStyleAndShowcancelledDeclarations)
+  hlc_reports: 'No message. Tests: all item kinds, an empty block and two blocks. r01, r20, r29: no message for a block
+    of 15 path declarations, for an empty block and for several blocks in one module. Dump of r01: one SpecifyBlock with
+    vpiSpecifyItem (15 items) (line 565); r29 dump: PulseStyle and ShowCancelled items (lines 203-245)'
+  status: Supported
 - clause: '30.3'
   requirement: '"The specify block shall be bounded by the keywords specify and endspecify, and it shall appear
     inside a module declaration": a block in a program, an interface or outside any module is illegal'
   asserted_by: []
-  hlc_reports: 'r16 (program): [SNT:PA1510] 7:2: Syntax error: mismatched input ''specify'' expecting (list cut).
-    r17 (interface): [SNT:PA1510] 7:2: Syntax error: mismatched input ''specify'' expecting (list cut). r18 (outside
-    a module): [SNT:PA1510] 6: Syntax error: mismatched input ''specify'' expecting <EOF>, (OBS-3). Control in
-    each: a block in a module, no message'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-30/30--error_rules, suite SpecifyInInterfaceTest: BlockInsideAnInterface; hlc/ErrorCatalog/chapter-30/30--error_rules,
+    suite SpecifyOutsideModuleTest: BlockOutsideAnyModule'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 25:2: Syntax error, [SNT:PA1510] 24: Syntax error. Tests: interface and outside
+    any module rejected; program not tested. r16 (program): [SNT:PA1510] 7:2: Syntax error: mismatched input ''specify''
+    expecting (list cut). r17 (interface): [SNT:PA1510] 7:2: Syntax error: mismatched input ''specify'' expecting (list
+    cut). r18 (outside a module): [SNT:PA1510] 6: Syntax error: mismatched input ''specify'' expecting <EOF>, (OBS-3). Control
+    in each: a block in a module, no message'
+  status: Partially supported
   findings:
   - OBS-3
 - clause: '30.3'
   requirement: A specify block inside a procedural block is illegal (Annex A allows it only as a module item)
   asserted_by: []
-  hlc_reports: 'r20: [SNT:PA1510] 12:4: Syntax error: mismatched input ''specify'' expecting (list cut) for the
-    block in an initial block. Control: three blocks in the module, lines 2-11, no message'
-  status: Not tested
+  asserted_note: 'hlc/ErrorCatalog/chapter-30/30--error_rules, suite SpecifyInInitialTest: BlockInsideAProcedure'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26:4: Syntax error. r20: [SNT:PA1510] 12:4: Syntax error: mismatched input ''specify''
+    expecting (list cut) for the block in an initial block. Control: three blocks in the module, lines 2-11, no message'
+  status: Supported
 - clause: '30.3'
   requirement: 'A specify block inside a generate block: Annex A has no specify block among the generate items,
     so it is read as illegal (interpretation)'
@@ -191,17 +197,21 @@ requirements:
 - clause: '30.4'
   requirement: Module paths can connect any combination of vectors and scalars; several sources may have a path
     to one destination, each with its own delay
-  asserted_by: []
-  hlc_reports: 'r01: no message for (a *> z) (scalar to vector), (v *> y) (vectors of 4 and 2 bits), (c, d *> q),
-    (v => z) and (b => q) = (12) (lines 4-10)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (SimplePaths, VectorPaths)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r01: no message for (a *> z) (scalar to vector), (v
+    *> y) (vectors of 4 and 2 bits), (c, d *> q), (v => z) and (b => q) = (12) (lines 4-10)'
+  status: Supported
 - clause: 30.4.1
   requirement: '"The module path source shall be a net that is connected to a module input port or inout port"'
   asserted_by: []
-  hlc_reports: 'r13: [ERR:CP3482] 5:6: Invalid module path: "q". (an output port) and [ERR:CP3482] 6:6: Invalid module
-    path: "w". (a net that is no port). Control: (a => q), line 4, no message. r15: an inout port as source, line
+  asserted_note: 'hlc/ErrorCatalog/chapter-30/30--error_rules, suite SpecifyPathsErrTest: SourceIsAnOutputPort'
+  hlc_reports: 'Tests expect: [ERR:CP3482] 31: Invalid module path: "...". Tests: output-port source rejected; a local net
+    as source not tested. r13: [ERR:CP3482] 5:6: Invalid module path: "q". (an output port) and [ERR:CP3482] 6:6: Invalid
+    module path: "w". (a net that is no port). Control: (a => q), line 4, no message. r15: an inout port as source, line
     5, no message'
-  status: Not tested
+  status: Partially supported
 - clause: 30.4.1
   requirement: '"The module path destination shall be a net or variable that is connected to a module output port
     or inout port"'
@@ -214,18 +224,23 @@ requirements:
   - BUG-1
 - clause: 30.4.2
   requirement: 'Syntax 30-3: a simple path is source *> destination or source => destination'
-  asserted_by: []
-  hlc_reports: 'r01: no message for both forms; r36: no message for interface port terminals (bi.req => q and a
-    => bi.ack, the interface_identifier . port_identifier form of Syntax 30-3); dump vpiPathType: parallel path
-    (2) for => and full path (1) for *>'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (SimplePaths)
+  hlc_reports: 'No message. Tests: both => and *>; interface-port terminals not tested. r01: no message for both forms;
+    r36: no message for interface port terminals (bi.req => q and a => bi.ack, the interface_identifier . port_identifier
+    form of Syntax 30-3); dump vpiPathType: parallel path (2) for => and full path (1) for *>'
+  status: Supported
 - clause: 30.4.3
   requirement: An edge-sensitive path has an optional edge identifier posedge, negedge or edge on an input or inout
     terminal; without an edge identifier the path is active on any transition
-  asserted_by: []
-  hlc_reports: 'r03 lines 3-6: no message. Dump: vpiEdge: posedge (13) (line 349), negedge (50) (line 414) and any
-    edge (63) for the line without an identifier and for edge clk (lines 510 and 538)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (EdgeSensitivePaths)
+  hlc_reports: 'No message. Tests: posedge, negedge, edge and no edge identifier. r03 lines 3-6: no message. Dump: vpiEdge:
+    posedge (13) (line 349), negedge (50) (line 414) and any edge (63) for the line without an identifier and for edge clk
+    (lines 510 and 538)'
+  status: Supported
 - clause: 30.4.3
   requirement: 'Syntax 30-4, second form of both edge-sensitive descriptions: ( [ edge_identifier ] input [ polarity_operator
     ] => output ) and the *> form take no data source'
@@ -235,10 +250,12 @@ requirements:
   status: Not tested
 - clause: 30.4.3
   requirement: 'Syntax 30-4, first form: (posedge clk => (q +: d)) with polarity and a data source expression'
-  asserted_by: []
-  hlc_reports: 'r03 lines 3, 4, 6, 9 and 10: no message. Dump of line 3: vpiModDataPathIn RefObj name:d and vpiDataPolarity:
-    pos (1) (line 384)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (EdgeSensitivePaths)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r03 lines 3, 4, 6, 9 and 10: no message. Dump of line
+    3: vpiModDataPathIn RefObj name:d and vpiDataPolarity: pos (1) (line 384)'
+  status: Supported
 - clause: 30.4.3
   requirement: '"If a vector port is specified as the input terminal descriptor, the edge transition shall be detected
     on the LSB"'
@@ -257,22 +274,30 @@ requirements:
   - BUG-3
 - clause: 30.4.3
   requirement: For full connections (*>), the destination is a list of vector or scalar ports, bit-selects or part-selects
-  asserted_by: []
-  hlc_reports: 'r03 line 9 (negedge clkv *> (qv : d)) = 5; and r01 line 18 (w[3:2] *> z[1:0]) = 5;: no message'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (EdgeSensitivePaths, SelectTerminals)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r03 line 9 (negedge clkv *> (qv : d)) = 5; and r01
+    line 18 (w[3:2] *> z[1:0]) = 5;: no message'
+  status: Supported
 - clause: 30.4.4
   requirement: 'Syntax 30-5: a state-dependent path is if ( module_path_expression ) followed by a simple or edge-sensitive
     path, or ifnone followed by a simple path'
-  asserted_by: []
-  hlc_reports: 'r04 lines 4-12: no message. Dump: a vpiCondition on each if path (lines 539-902) and vpiModPathHasIfNone:
-    true for the ifnone path (line 959)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (SimpleStateDependentPaths, EdgeSensitiveStateDependentPaths, IfnonePaths)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r04 lines 4-12: no message. Dump: a vpiCondition on
+    each if path (lines 539-902) and vpiModPathHasIfNone: true for the ifnone path (line 959)'
+  status: Supported
 - clause: 30.4.4.1
   requirement: The operands of the conditional expression are ports or their bit-selects or part-selects, local
     nets or variables, and compile-time constants (numbers and specparams)
-  asserted_by: []
-  hlc_reports: 'r04 lines 4-11 (port operands, a vector port op2, constants 2''b01 and 2''b10): no message'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (ConditionOperands)
+  hlc_reports: 'No message. Tests: vector port, local net and constants pass; select operands judged ambiguous; variables
+    and specparams not tested. r04 lines 4-11 (port operands, a vector port op2, constants 2''b01 and 2''b10): no message'
+  status: Partially supported
 - clause: 30.4.4.1
   requirement: An output port as operand is not in the list of operands (interpretation)
   asserted_by: []
@@ -284,11 +309,17 @@ requirements:
 - clause: 30.4.4.1
   requirement: 'Table 30-1, read as the unary and binary module path operators of Annex A: the operators other than
     concatenation and replication; other operators are not valid'
-  asserted_by: []
-  hlc_reports: 'r04 lines 4-10: no message for bitwise negation, equality, logical and, logical or, logical not,
-    reduction and, and the conditional operator. r32: [SNT:PA1510] 4:10: Syntax error: no viable alternative at
-    input ''if (a <'', for a relational operator. Control: ==, line 3'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 'hlc/ErrorCatalog/chapter-30/30--error_rules, suite PathConditionOperatorTest: ArithmeticOperatorInCondition;
+    30.4--path_polarity_and_data_source (ConditionOperators)'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26:10: Syntax error. Tests: operators accepted and + rejected (pass); precedence
+    skipped. Skipped case ConditionOperatorPrecedence: HLC groups the binary operators of a module path condition from left
+    to right, ignoring their precedence: ''a & b | a ^ b'' becomes ((a & b) | a) ^ b (IEEE 1800-2023 11.3.2, A.8.4 module_path_expression).
+    r04 lines 4-10: no message for bitwise negation, equality, logical and, logical or, logical not, reduction and, and
+    the conditional operator. r32: [SNT:PA1510] 4:10: Syntax error: no viable alternative at input ''if (a <'', for a relational
+    operator. Control: ==, line 3'
+  status: Partially supported
 - clause: 30.4.4.1
   requirement: Table 30-1 lists concatenation and replication as valid operators
   asserted_by: []
@@ -312,23 +343,30 @@ requirements:
   status: Not tested
 - clause: 30.4.4.2
   requirement: 'Simple state-dependent paths: if (cond) (src => dst) = delay; and the *> form'
-  asserted_by: []
-  hlc_reports: 'r04 lines 4-10: no message; each path holds its condition in the dump'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (SimpleStateDependentPaths)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r04 lines 4-10: no message; each path holds its condition
+    in the dump'
+  status: Supported
 - clause: 30.4.4.3
   requirement: 'An edge-sensitive state-dependent path: if ( !reset && !clear ) ( posedge clock => ( out +: in )
     ) = (10, 8);'
-  asserted_by: []
-  hlc_reports: 'r04 line 11, the same form with a, reset and clk: no message; dump vpiCondition and vpiEdge: posedge
-    (13)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (EdgeSensitiveStateDependentPaths)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r04 line 11, the same form with a, reset and clk: no
+    message; dump vpiCondition and vpiEdge: posedge (13)'
+  status: Supported
 - clause: 30.4.4.3
   requirement: Different delays can be given to the same edge-sensitive path when the edge, the condition or both
     make each declaration unique (Examples 2 and 3)
-  asserted_by: []
-  hlc_reports: 'r09: no message for two paths with unique edges (lines 3, 4) and two with unique conditions (lines
-    5, 6)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (EdgeSensitiveStateDependentPaths)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r09: no message for two paths with unique edges (lines
+    3, 4) and two with unique conditions (lines 5, 6)'
+  status: Supported
 - clause: 30.4.4.3
   requirement: '"The port is referenced in the same way in all path declarations (entire port, bit-select, or part-select)";
     Example 4 (a part-select destination, then a bit-select destination) is not legal'
@@ -358,16 +396,21 @@ requirements:
 - clause: 30.4.4.4
   requirement: Only simple paths take ifnone; the matching state-dependent paths may be simple or edge-sensitive
     (Example 1)
-  asserted_by: []
-  hlc_reports: 'r05: no message for the three valid combinations of Example 1, one with an edge-sensitive path.
-    r07: [SNT:PA1510] 4:12: Syntax error: extraneous input ''posedge'' expecting (list cut) for ifnone (posedge
-    clk => (q +: d)) = (1, 1);. Control: a simple ifnone, line 3'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 'hlc/ErrorCatalog/chapter-30/30--error_rules, suite IfnoneEdgePathTest: IfnoneOnAnEdgeSensitivePath; 30.4--path_polarity_and_data_source
+    (IfnonePaths)'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26:12: Syntax error. r05: no message for the three valid combinations of Example
+    1, one with an edge-sensitive path. r07: [SNT:PA1510] 4:12: Syntax error: extraneous input ''posedge'' expecting (list
+    cut) for ifnone (posedge clk => (q +: d)) = (1, 1);. Control: a simple ifnone, line 3'
+  status: Supported
 - clause: 30.4.4.4
   requirement: An ifnone path with no matching state-dependent path is an unconditional simple path
-  asserted_by: []
-  hlc_reports: 'r06 lines 3-4 (an ifnone path alone for out2): no message'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (IfnonePaths)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r06 lines 3-4 (an ifnone path alone for out2): no message'
+  status: Supported
 - clause: 30.4.4.4
   requirement: '"It is illegal to specify both an ifnone condition for a module path and an unconditional simple
     module path for the same module path" (Example 2)'
@@ -386,9 +429,12 @@ requirements:
 - clause: 30.4.5
   requirement: A full connection does not restrict the size or number of sources and destinations; with scalars
     either operator may be used
-  asserted_by: []
-  hlc_reports: 'r01 lines 9, 10 ((a *> z), (v *> y)) and r11 line 8 ((s => t), two scalars): no message'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (VectorPaths)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r01 lines 9, 10 ((a *> z), (v *> y)) and r11 line 8
+    ((s => t), two scalars): no message'
+  status: Supported
 - clause: 30.4.5
   requirement: '"Parallel module paths can be created only between sources and destinations that contain the same
     number of bits"'
@@ -402,9 +448,12 @@ requirements:
 - clause: 30.4.6
   requirement: 'Several module paths in one statement: a comma-separated list of sources and one of destinations,
     mixing scalars and vectors'
-  asserted_by: []
-  hlc_reports: 'r01 line 7 (a, b, c *> q1, q2) = 10; and line 6 (c, d *> q) = 18;: no message'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (SimplePaths, VectorPaths)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r01 line 7 (a, b, c *> q1, q2) = 10; and line 6 (c,
+    d *> q) = 18;: no message'
+  status: Supported
 - clause: 30.4.7
   requirement: Module paths may have unknown, positive or negative polarity; the polarity does not affect propagation
   asserted_by: []
@@ -412,38 +461,49 @@ requirements:
   status: Not applicable
 - clause: 30.4.7.1
   requirement: A path without a polarity operator + or - has unknown polarity
-  asserted_by: []
-  hlc_reports: 'r02: no message for (a => q) and (b *> q) (lines 3, 4); dump vpiPolarity: unknown (3) (lines 302,
-    333)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (FullPathPolarity)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r02: no message for (a => q) and (b *> q) (lines 3,
+    4); dump vpiPolarity: unknown (3) (lines 302, 333)'
+  status: Supported
 - clause: 30.4.7.2
   requirement: '"A module path with positive polarity shall be specified by prefixing the + polarity operator to
     => or *>"'
-  asserted_by: []
-  hlc_reports: 'r02: (c +*> q1) = 1; (line 5) gives no message and the dump vpiPolarity: positive (1) (line 364).
-    r38: (a +=> q2) = 1; and the control (a + => q1) give no message'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (FullPathPolarity)
+  hlc_reports: 'No message. Tests: +*> tested; +=> not tested. r02: (c +*> q1) = 1; (line 5) gives no message and the dump
+    vpiPolarity: positive (1) (line 364). r38: (a +=> q2) = 1; and the control (a + => q1) give no message'
+  status: Partially supported
 - clause: 30.4.7.3
   requirement: '"A module path with negative polarity shall be specified by prefixing the - polarity operator to
     => or *>"'
-  asserted_by: []
-  hlc_reports: 'r02: (c, b -*> q2) = 1; (line 6) gives no message and the dump vpiPolarity: negative (2) (line 402).
-    r39: (a -=> q2) = 1; and the control (a - => q1) give no message'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (FullPathPolarity)
+  hlc_reports: 'No message. Tests: -*> tested; -=> not tested. r02: (c, b -*> q2) = 1; (line 6) gives no message and the
+    dump vpiPolarity: negative (2) (line 402). r39: (a -=> q2) = 1; and the control (a - => q1) give no message'
+  status: Partially supported
 - clause: '30.5'
   requirement: Delays are assigned to module path descriptions; the delay values may be enclosed in a pair of parentheses
-  asserted_by: []
-  hlc_reports: 'r01 lines 4, 5 (= 10, = (12)): no message'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (SimplePaths)
+  hlc_reports: 'No message. Tests: = 10 and = (12). r01 lines 4, 5 (= 10, = (12)): no message'
+  status: Supported
 - clause: '30.5'
   requirement: '"There may be one, two, three, six, or twelve delay values assigned to a module path"'
-  asserted_by: []
-  hlc_reports: 'r01: no message for 1, 2, 3, 6 and 12 values (lines 4, 8, 11, 12, 13). r22: [SNT:PA1510] 4:27: Syntax
-    error: no viable alternative at input ''1, 2, 3, 4)'', for four values. r23: ''1, 2, 3, 4)'', [SNT:PA1510] 4:30:
-    Syntax error: no viable alternative at input ''1, 2, 3, 4, 5)'', for five. r24: ''1, 2, 3, 4, 5)'', [SNT:PA1510]
-    4:54: Syntax error: no viable alternative at input ''12,'', for thirteen. Controls in each: three and twelve
-    values'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 'hlc/ErrorCatalog/chapter-30/30--error_rules, suite DelayValueCountTest: FourFiveAndThirteenValues; 30.4--path_polarity_and_data_source
+    (DelayValueCounts)'
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26:26: Syntax error, [SNT:PA1510] 31:29: Syntax error, [SNT:PA1510] 36:53: Syntax
+    error. r01: no message for 1, 2, 3, 6 and 12 values (lines 4, 8, 11, 12, 13). r22: [SNT:PA1510] 4:27: Syntax error:
+    no viable alternative at input ''1, 2, 3, 4)'', for four values. r23: ''1, 2, 3, 4)'', [SNT:PA1510] 4:30: Syntax error:
+    no viable alternative at input ''1, 2, 3, 4, 5)'', for five. r24: ''1, 2, 3, 4, 5)'', [SNT:PA1510] 4:54: Syntax error:
+    no viable alternative at input ''12,'', for thirteen. Controls in each: three and twelve values'
+  status: Supported
 - clause: '30.5'
   requirement: '"The delay values shall be constant expressions containing literals or specparams": a variable or
     an input port is not constant'
@@ -460,9 +520,11 @@ requirements:
   status: Partially supported
 - clause: '30.5'
   requirement: A delay value may have the form min:typ:max
-  asserted_by: []
-  hlc_reports: 'r01 lines 14, 15 (1:2:3, (1:2:3, 4:5:6)): no message'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (MinTypMaxDelays)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r01 lines 14, 15 (1:2:3, (1:2:3, 4:5:6)): no message'
+  status: Supported
 - clause: 30.5.1
   requirement: A delay is a typical value or a minimum, typical and maximum value; a negative result is treated
     as zero; Table 30-2 gives the transition each value applies to
@@ -539,10 +601,12 @@ requirements:
 - clause: 30.7.4.1
   requirement: On-event or on-detect pulse filtering is selected by an invocation option or by pulsestyle_onevent
     and pulsestyle_ondetect declarations
-  asserted_by: []
-  hlc_reports: 'r29: no message for the declarations; dump: PulseStyle with vpiPulseStyleType: onevent (1) and ondetect
-    (2) (lines 205, 214)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (PulseStyleAndShowcancelledDeclarations)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r29: no message for the declarations; dump: PulseStyle
+    with vpiPulseStyleType: onevent (1) and ondetect (2) (lines 205, 214)'
+  status: Supported
 - clause: 30.7.4.1
   requirement: '"It is an error if a module path output appears in a pulse style declaration after it has already
     appeared in a module path declaration"'
@@ -555,10 +619,12 @@ requirements:
 - clause: 30.7.4.2
   requirement: Showcancelled behaviour is selected by an invocation option or by showcancelled and noshowcancelled
     declarations
-  asserted_by: []
-  hlc_reports: 'r29: no message; dump: ShowCancelled with vpiShowCancelledType: showcancelled (1) and noshowcancelled
-    (2) (lines 228, 237)'
-  status: Not tested
+  asserted_by:
+  - 30.4--path_polarity_and_data_source
+  asserted_note: 30.4--path_polarity_and_data_source (PulseStyleAndShowcancelledDeclarations)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r29: no message; dump: ShowCancelled with vpiShowCancelledType:
+    showcancelled (1) and noshowcancelled (2) (lines 228, 237)'
+  status: Supported
 - clause: 30.7.4.2
   requirement: '"It is an error if a module path output appears in a showcancelled declaration after it has already
     appeared in a module path declaration" (the LRM''s own example)'
