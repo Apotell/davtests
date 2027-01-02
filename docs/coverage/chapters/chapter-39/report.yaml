@@ -18,17 +18,13 @@ subclauses:
   status: Not applicable
 - clause: 39.3.1
   title: Obtaining assertion handles
-  status: Not supported
+  status: Partially supported
   bugs:
   - BUG-1
   - BUG-2
-  - BUG-3
 - clause: 39.3.2
   title: Obtaining static assertion information
   status: Partially supported
-  bugs:
-  - BUG-4
-  - BUG-5
 - clause: '39.4'
   title: Dynamic information
   status: Not applicable
@@ -83,54 +79,60 @@ requirements:
 - clause: 39.3.1
   requirement: '"Obtain the assertion by name: extend vpi_handle_by_name() to also search for assertion names in
     the appropriate scope(s)."'
-  asserted_by: []
-  hlc_reports: 'The probe, run a: vpi_handle_by_name("a1", m)=NULL and vpi_handle_by_name("c1", m)=NULL (BUG-3)'
-  status: Not supported
-  findings:
-  - BUG-3
+  asserted_by:
+  - 39--assertion-static-info
+  asserted_note: 39--assertion-static-info (HandleByName)
+  hlc_reports: 'Tests: Old BUG-3 no longer reproduces: a1 and c1 found by name in top.'
+  status: Supported
 - clause: 39.3.1
   requirement: '"Unnamed assertions cannot be found by name."'
   asserted_by: []
-  hlc_reports: 'Not tried apart: no assertion is found by name (BUG-3)'
+  hlc_reports: 'Not tried: named assertions are found by name now, but no test looks up an unnamed one'
   status: Not tested
-  findings:
-  - BUG-3
 - clause: 39.3.1
   requirement: To get an assertion of one type, compare vpi_get(vpiType, assertion) with a constant such as vpiCover
-  asserted_by: []
-  hlc_reports: 'The probe, run a, through HLDB''s vpiConcurrentAssertions relation: types 686 (vpiAssert), 688 (vpiCover),
-    687 (vpiAssume), 901 (vpiRestrict) and 686 for lines 2 to 6, as in design_a.sv'
-  status: Not tested
+  asserted_by:
+  - 39--assertion-static-info
+  asserted_note: 39--assertion-static-info (HandleByName, NameAndType)
+  hlc_reports: 'Tests: vpiType gives vpiAssert/vpiAssume/vpiCover/vpiRestrict and immediate kinds; the iteration form of
+    the example is in skipped IterateAssertionsInDesign. The probe, run a, through HLDB''s vpiConcurrentAssertions relation:
+    types 686 (vpiAssert), 688 (vpiCover), 687 (vpiAssume), 901 (vpiRestrict) and 686 for lines 2 to 6, as in design_a.sv'
+  status: Supported
 - clause: 39.3.2
   requirement: 'Static information: "Assertion name"'
-  asserted_by: []
-  hlc_reports: 'The probe, run a: name=(null) for a1, c1, m1 and r1; the model dump keeps each label as vpiLabel
-    Identifier name:a1 (line 39) (BUG-4)'
-  status: Not supported
-  findings:
-  - BUG-4
+  asserted_by:
+  - 39--assertion-static-info
+  asserted_note: 39--assertion-static-info (NameAndType)
+  hlc_reports: 'Tests: Old BUG-4 no longer reproduces for named concurrent assertions; vpiName of a labeled immediate assertion
+    judged ambiguous, not tested.'
+  status: Supported
 - clause: 39.3.2
   requirement: 'Static information: "Assertion type"'
-  asserted_by: []
-  hlc_reports: 'The probe, run a: vpiType is right for all five concurrent assertions'
-  status: Not tested
+  asserted_by:
+  - 39--assertion-static-info
+  asserted_note: 39--assertion-static-info (NameAndType)
+  hlc_reports: 'Tests: All seven assertion types. The probe, run a: vpiType is right for all five concurrent assertions'
+  status: Supported
 - clause: 39.3.2
   requirement: 'Static information: "Assertion source information: the file, line, and column where the assertion
     is defined"'
-  asserted_by: []
-  hlc_reports: 'The probe, run a: vpiLineNo is 2 to 6, as in design_a.sv; file and column not read (vpiColumn is
-    missing from the include files, chapter 36, BUG-1)'
-  status: Not tested
+  asserted_by:
+  - 39--assertion-static-info
+  asserted_note: 39--assertion-static-info (SourceInformation)
+  hlc_reports: 'Tests: File and line pass; column not testable: vpiColumn missing from installed headers. The probe, run
+    a: vpiLineNo is 2 to 6, as in design_a.sv; file and column not read (vpiColumn is missing from the include files, chapter
+    36, BUG-1)'
+  status: Partially supported
   findings:
   - BUG-1
 - clause: 39.3.2
   requirement: 'Static information: "Assertion clocking block/expression"'
-  asserted_by: []
-  hlc_reports: 'The probe, run a: vpi_handle(vpiClockingEvent, a1)=NULL; the model dump holds @(posedge clk) under
-    the assertion''s property spec (vpiClockingEvent Operation start:2:26, line 44) (BUG-5)'
-  status: Not supported
-  findings:
-  - BUG-5
+  asserted_by:
+  - 39--assertion-static-info
+  asserted_note: 39--assertion-static-info (ClockingEvent)
+  hlc_reports: 'Tests: Old BUG-5 no longer reproduces: explicit and inferred clocking event present, vpiIsClockInferred
+    0/1; form of the clock expr judged ambiguous.'
+  status: Supported
 - clause: 39.3.2
   requirement: 'Static information: "Instance in which the assertion occurs" and "Module definition containing the
     assertion"'
@@ -222,6 +224,8 @@ findings:
   actual: a vpi_handle_by_name( "a1", m)=NULL and a vpi_handle_by_name( "c1", m)=NULL
   component: ''
   covered_by: No. New test needed
+  fixed: 'Test program 39--assertion-static-info, case HandleByName, passes: vpi_handle_by_name finds the named assertions
+    a1 and c1'
 - id: BUG-4
   title: Named assertions have no vpiName
   clause: 39.3.2
@@ -232,6 +236,8 @@ findings:
     apart, as vpiLabel Identifier name:a1 start:2:3 end:2:5 (line 39)
   component: ''
   covered_by: No. New test needed
+  fixed: 'Test program 39--assertion-static-info, case NameAndType, passes: vpi_get_str(vpiName) returns the label of each
+    named concurrent assertion (a1, m1, c1, r1, a2)'
 - id: BUG-5
   title: A concurrent assertion has no vpiClockingEvent
   clause: 39.3.2
@@ -244,6 +250,8 @@ findings:
     44)'
   component: ''
   covered_by: No. New test needed
+  fixed: 'Test program 39--assertion-static-info, case ClockingEvent, passes: vpi_handle(vpiClockingEvent) returns the explicit
+    clocking event of a1 and the inferred one of a2'
 - id: TEST-1
   program_case: '(none: no chapter 39 program)'
   program: []
