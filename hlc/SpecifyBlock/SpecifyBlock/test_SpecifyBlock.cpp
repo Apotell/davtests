@@ -14,6 +14,11 @@
  limitations under the License.
 */
 
+// Suites TimingCheckEventsLegalTest (31.7--timing-check-events-legal.hlc), EdgeDescriptorsXzTest,
+// EdgeKeywordTest and WidthTwoArgsTest (<case>/<case>.hlc), fixtures in tests/Google/chapter-31:
+// conditioned timing check events (31.7), edge-control specifiers with x and z and the bare edge
+// keyword (31.5), and $width with two arguments (31.4.4).
+//
 // Validates IEEE 1800-2023 Ch.30 specify block HLDB model produced by
 // HLC for the module in dut.sv.
 //
@@ -38,6 +43,7 @@
 // in stmts.
 
 #include <hlc/Common/ISession.h>
+#include <hlc/Events/EventListener.h>
 #include <hlc/Events/EventType.h>
 #include <hlc/Tests/Test.h>
 
@@ -47,16 +53,240 @@
 #include <hldb/design.h>
 #include <hldb/mod_path.h>
 #include <hldb/module.h>
+#include <hldb/operation.h>
 #include <hldb/ref_obj.h>
 #include <hldb/spec_param.h>
 #include <hldb/specify_block.h>
 #include <hldb/tchk.h>
 #include <hldb/tchk_term.h>
+#include <hldb/variable.h>
 #include <hldb/vpi_user.h>
 
 #include <gtest/gtest.h>
 
+#include <cstdint>
+#include <string_view>
+
 namespace hlc {
+// -------------------------------------------------------------------------------------------------
+// Tests for the legal timing check events and limits of tests/Google/chapter-31:
+//   - 31.7--timing-check-events-legal.sv: conditioned events with each form of
+//     scalar_timing_check_condition and a vector conditioning signal (31.7), a vector signal (31.8),
+//     a min:typ:max limit and specparam limits declared in the module and in the specify block
+//     (31.2), edge-control specifiers made of digits (31.5)
+//   - 31.5--edge-descriptors-xz.sv: edge descriptors that start with x, X, z or Z (31.5)
+//   - 31.5--edge-keyword.sv: the bare edge keyword as a timing check event control (A.7.5.3)
+//   - 31.4.4--width-two-args.sv: $width without threshold and notifier (31.4.4)
+//
+// The model keeps every argument of a timing check, in call order, as one entry of the check's
+// expression list. For an event, the entry holds the signal as its expression, the &&& condition
+// apart as its condition, and the edge (37.40). The edge of an edge-control specifier is the set of
+// its transitions, a transition involving z counting as the one involving x (31.5).
+// Not checked: which transitions enable a check at simulation time and the value of the bare edge
+// keyword as an edge set (the standard does not state it).
+
+class TimingCheckEventsTestBase : public Test {
+ protected:
+  // The timing check of module 'name' that starts on source line 'line'.
+  static const hldb::Tchk *getTchk(std::string_view name, uint32_t line) {
+    const hldb::Module *const module = hldb::findByDefName<hldb::Module>(name, m_design->getAllModules());
+    if ((module == nullptr) || (module->getTchks() == nullptr)) return nullptr;
+    for (const hldb::Tchk *const tchk : *module->getTchks()) {
+      if (tchk->getStartLine() == line) return tchk;
+    }
+    return nullptr;
+  }
+
+  // Argument 'index' of the timing check (call order), or null.
+  static const hldb::TchkTerm *getArg(const hldb::Tchk *tchk, size_t index) {
+    if ((tchk == nullptr) || (tchk->getExprs() == nullptr) || (index >= tchk->getExprs()->size())) return nullptr;
+    return tchk->getExprs()->at(index);
+  }
+
+  // Checks that argument 'index' is a reference to 'name' with the given edge.
+  static void expectSignal(const hldb::Tchk *tchk, size_t index, std::string_view name, int32_t edge) {
+    const hldb::TchkTerm *const term = getArg(tchk, index);
+    ASSERT_NE(term, nullptr) << "argument " << index << " missing";
+    const hldb::RefObj *const ref = term->getExpr<hldb::RefObj>();
+    ASSERT_NE(ref, nullptr) << "argument " << index << " is not a reference";
+    EXPECT_EQ(ref->getName(), name);
+    EXPECT_EQ(term->getEdge(), edge) << "argument " << index;
+  }
+
+  // Checks the conditioned event at argument 'index': signal 'name' with 'edge', conditioned by an
+  // operation 'op', or by a reference to 'reference' when op is -1.
+  static void expectCondition(const hldb::Tchk *tchk, size_t index, std::string_view name, int32_t edge, int32_t op,
+                              std::string_view reference = "") {
+    expectSignal(tchk, index, name, edge);
+    const hldb::TchkTerm *const term = getArg(tchk, index);
+    ASSERT_NE(term, nullptr);
+    ASSERT_NE(term->getCondition(), nullptr) << "condition missing";
+    if (op < 0) {
+      const hldb::RefObj *const ref = term->getCondition<hldb::RefObj>();
+      ASSERT_NE(ref, nullptr);
+      EXPECT_EQ(ref->getName(), reference);
+    } else {
+      const hldb::Operation *const operation = term->getCondition<hldb::Operation>();
+      ASSERT_NE(operation, nullptr);
+      EXPECT_EQ(operation->getOpType(), op);
+    }
+  }
+
+  // Checks that 'object' is a reference bound to a specparam.
+  static void expectSpecparam(const hldb::Any *object) {
+    const hldb::RefObj *const ref = any_cast<hldb::RefObj>(object);
+    ASSERT_NE(ref, nullptr);
+    ASSERT_NE(ref->getActual(), nullptr) << ref->getName();
+    EXPECT_EQ(ref->getActual()->getAnyType(), hldb::AnyType::SpecParam) << ref->getName();
+  }
+};
+
+// --- 31.7--timing-check-events-legal.sv ------------------------------------------------------
+
+class TimingCheckEventsLegalTest : public TimingCheckEventsTestBase {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "31.7--timing-check-events-legal.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+
+ protected:
+  static constexpr std::string_view kConditions = "tc31_conditions";
+  static constexpr std::string_view kEdges = "tc31_edges";
+};
+
+// The file is legal SystemVerilog, so compilation must not report any error.
+TEST_F(TimingCheckEventsLegalTest, CompilesWithoutErrors) {
+  GTEST_SKIP() << "HLC drops the edge-control specifiers and reports the dropped objects (IEEE 1800-2023 31.5)";
+  const EventListener::Stats stats = m_session->getEventListener()->getStats();
+  EXPECT_EQ(stats.m_errors, 0);
+}
+
+TEST_F(TimingCheckEventsLegalTest, ConditionedEvents) {
+  GTEST_SKIP() << "HLC folds a conditioned event into one expression and drops its edge, instead of "
+                  "keeping the signal, its edge and its condition apart (IEEE 1800-2023 31.7, 37.40)";
+  // 31.7: timing_check_event ::= [ timing_check_event_control ] specify_terminal_descriptor
+  //       [ &&& timing_check_condition ], with the scalar_timing_check_condition forms
+  //       expression, ~ expression, ==, ===, != and !== a scalar_constant.
+  expectCondition(getTchk(kConditions, 24), 1, "clk", vpiPosedge, -1, "en");
+  expectCondition(getTchk(kConditions, 25), 1, "clk", vpiPosedge, vpiBitNegOp);
+  expectCondition(getTchk(kConditions, 26), 1, "clk", vpiPosedge, vpiCaseEqOp);
+  expectCondition(getTchk(kConditions, 27), 1, "clk", vpiPosedge, vpiEqOp);
+  expectCondition(getTchk(kConditions, 28), 1, "d", vpiNoEdge, vpiNeqOp);
+  expectCondition(getTchk(kConditions, 29), 1, "d", vpiNoEdge, vpiCaseNeqOp);
+}
+
+TEST_F(TimingCheckEventsLegalTest, VectorConditioningSignal) {
+  GTEST_SKIP() << "HLC folds a conditioned event into one expression and drops its edge "
+                  "(IEEE 1800-2023 31.7, 37.40)";
+  // 31.7: "if a vector net ... is used, then the LSB of the vector net ... is used."
+  expectCondition(getTchk(kConditions, 30), 1, "clk", vpiPosedge, -1, "bus");
+}
+
+TEST_F(TimingCheckEventsLegalTest, VectorSignal) {
+  // 31.8: "Either or both signals in a timing check can be a vector."
+  const hldb::Tchk *const tchk = getTchk(kConditions, 31);
+  ASSERT_NE(tchk, nullptr);
+  EXPECT_EQ(tchk->getTchkType(), vpiSetup);
+  expectSignal(tchk, 0, "dat", vpiNoEdge);
+  const hldb::RefObj *const ref = getArg(tchk, 0)->getExpr<hldb::RefObj>();
+  ASSERT_NE(ref, nullptr);
+  ASSERT_NE(ref->getActual(), nullptr);
+  EXPECT_EQ(ref->getActual()->getAnyType(), hldb::AnyType::Net);
+}
+
+TEST_F(TimingCheckEventsLegalTest, MinTypMaxLimit) {
+  // A.7.5.2: timing_check_limit ::= expression; (1:2:3) is a primary ( mintypmax_expression ).
+  const hldb::TchkTerm *const limit = getArg(getTchk(kConditions, 32), 2);
+  ASSERT_NE(limit, nullptr);
+  const hldb::Operation *const op = limit->getExpr<hldb::Operation>();
+  ASSERT_NE(op, nullptr);
+  EXPECT_EQ(op->getOpType(), vpiMinTypMaxOp);
+}
+
+TEST_F(TimingCheckEventsLegalTest, SpecparamLimits) {
+  GTEST_SKIP() << "HLC does not bind a specparam used as a timing check limit (IEEE 1800-2023 31.2)";
+  // 31.2: "timing check limit values are constant expressions that can include specparams." tSpec
+  // is declared in the specify block, tMod in the module before it is used (6.20.5).
+  for (const uint32_t line : {33u, 34u}) {
+    const hldb::TchkTerm *const limit = getArg(getTchk(kConditions, line), 2);
+    ASSERT_NE(limit, nullptr) << "line " << line;
+    expectSpecparam(limit->getExpr());
+  }
+  const hldb::TchkTerm *const width = getArg(getTchk(kConditions, 35), 1);
+  ASSERT_NE(width, nullptr);
+  const hldb::Operation *const sum = width->getExpr<hldb::Operation>();
+  ASSERT_NE(sum, nullptr);
+  EXPECT_EQ(sum->getOpType(), vpiAddOp);
+  ASSERT_NE(sum->getOperands(), nullptr);
+  ASSERT_EQ(sum->getOperands()->size(), 2u);
+  for (const hldb::Any *const operand : *sum->getOperands()) expectSpecparam(operand);
+}
+
+TEST_F(TimingCheckEventsLegalTest, EdgeControlSpecifiers) {
+  GTEST_SKIP() << "HLC does not keep the transitions of an edge-control specifier (IEEE 1800-2023 31.5)";
+  // 31.5: edge_control_specifier ::= edge [ edge_descriptor { , edge_descriptor } ]
+  expectSignal(getTchk(kEdges, 41), 1, "clk", vpiEdge01);
+  expectSignal(getTchk(kEdges, 42), 1, "clk", vpiEdge01 | vpiEdge10);
+  expectSignal(getTchk(kEdges, 43), 1, "clk", vpiEdge0x | vpiEdge1x);
+  expectSignal(getTchk(kEdges, 44), 1, "clk", vpiEdge0x | vpiEdge1x);
+}
+
+// --- 31.5--edge-descriptors-xz.sv ------------------------------------------------------------
+
+class EdgeDescriptorsXzTest : public TimingCheckEventsTestBase {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "31.5--edge-descriptors-xz/31.5--edge-descriptors-xz.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(EdgeDescriptorsXzTest, DescriptorsStartingWithXOrZ) {
+  GTEST_SKIP() << "HLC reports a syntax error for an edge descriptor that starts with x or z "
+                  "(IEEE 1800-2023 31.5)";
+  // 31.5: edge_descriptor ::= 01 | 10 | z_or_x zero_or_one | zero_or_one z_or_x
+  expectSignal(getTchk("tc31_edges_xz", 21), 1, "clk", vpiEdgex0 | vpiEdgex1);
+  expectSignal(getTchk("tc31_edges_xz", 22), 1, "clk", vpiEdgex0 | vpiEdgex1);
+}
+
+// --- 31.5--edge-keyword.sv -------------------------------------------------------------------
+
+class EdgeKeywordTest : public TimingCheckEventsTestBase {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "31.5--edge-keyword/31.5--edge-keyword.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(EdgeKeywordTest, BareEdgeKeyword) {
+  GTEST_SKIP() << "HLC reports a syntax error for the bare edge keyword in a timing check event "
+                  "(IEEE 1800-2023 31.7, A.7.5.3)";
+  // A.7.5.3: timing_check_event_control ::= posedge | negedge | edge | edge_control_specifier
+  const hldb::Tchk *const tchk = getTchk("tc31_edge_keyword", 21);
+  ASSERT_NE(tchk, nullptr);
+  EXPECT_EQ(tchk->getTchkType(), vpiSetup);
+  ASSERT_NE(getArg(tchk, 1), nullptr);
+  const hldb::RefObj *const ref = getArg(tchk, 1)->getExpr<hldb::RefObj>();
+  ASSERT_NE(ref, nullptr);
+  EXPECT_EQ(ref->getName(), std::string_view("clk"));
+}
+
+// --- 31.4.4--width-two-args.sv ---------------------------------------------------------------
+
+class WidthTwoArgsTest : public TimingCheckEventsTestBase {
+ public:
+  static void SetUpTestSuite() { Compile(__FILE__, {"-f", "31.4.4--width-two-args/31.4.4--width-two-args.hlc"}); }
+  static void TearDownTestSuite() { Shutdown(); }
+};
+
+TEST_F(WidthTwoArgsTest, ThresholdAndNotifierOmitted) {
+  GTEST_SKIP() << "HLC reports a syntax error for $width without threshold (IEEE 1800-2023 31.4.4)";
+  // 31.4.4: "It is permissible to not specify both the threshold and notifier arguments, making the
+  // default value for the threshold zero." Its "Legal Calls" list $width ( negedge clr, lim );
+  const hldb::Tchk *const tchk = getTchk("tc31_width_two_args", 21);
+  ASSERT_NE(tchk, nullptr);
+  EXPECT_EQ(tchk->getTchkType(), vpiWidth);
+  ASSERT_NE(tchk->getExprs(), nullptr);
+  EXPECT_EQ(tchk->getExprs()->size(), 2u);
+  expectSignal(tchk, 0, "clr", vpiNegedge);
+}
+
 class SpecifyBlockTest : public Test {
  public:
   static void SetUpTestSuite() { Compile(__FILE__, {"-f", "SpecifyBlock.hlc"}); }
