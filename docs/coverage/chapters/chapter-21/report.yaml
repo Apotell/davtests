@@ -126,7 +126,7 @@ subclauses:
   status: Not tested
 - clause: 21.4.3
   title: File format considerations for multidimensional unpacked arrays
-  status: Not tested
+  status: Supported
 - clause: '21.5'
   title: Writing memory array data to a file
   status: Partially supported
@@ -137,7 +137,7 @@ subclauses:
   status: Not tested
 - clause: 21.5.2
   title: Writing 2-state types
-  status: Not tested
+  status: Supported
 - clause: 21.5.3
   title: Writing addresses to output file
   status: Not tested
@@ -323,10 +323,12 @@ requirements:
 - clause: 21.2.1.1
   requirement: 'Table 21-1: the escape sequences and the specifiers %m, %l, %p, %0p, %e, %f, %g are legal where
     the table lists them'
-  asserted_by: []
-  hlc_reports: 'r16: no message for $display("%p %0p", st, st); (line 9) and $display("%e %f %g", r, r, r); (line
-    11). r01: none for %m %l %% (line 5)'
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (FormatSpecifications)
+  hlc_reports: 'No message. Tests: specifiers %m %l %% %p %0p %e %f %g asserted; escape sequences not. r16: no message for
+    $display("%p %0p", st, st); (line 9) and $display("%e %f %g", r, r, r); (line 11). r01: none for %m %l %% (line 5)'
+  status: Partially supported
 - clause: 21.2.1.1
   requirement: 'What the specifiers display: values, library.cell for %l, the 2-value and 4-value binary data of
     %u and %z, the native byte order'
@@ -434,9 +436,11 @@ requirements:
   status: Supported
 - clause: 21.3.1
   requirement: Syntax 21-4 also gives mcd = $fopen ( filename ) ; and $fclose ( multi_channel_descriptor ) ;
-  asserted_by: []
-  hlc_reports: 'r04: no message for mcd = $fopen("a.txt"); (line 6)'
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (MultichannelDescriptorOpenOutputAndClose)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r04: no message for mcd = $fopen("a.txt"); (line 6)'
+  status: Supported
 - clause: 21.3.1
   requirement: Syntax 21-4 gives $fopen one or two arguments and $fclose one; "type is an expression that is a string
     literal, string data type, or an integral data type containing a character string of one of the forms in Table
@@ -482,10 +486,12 @@ requirements:
 - clause: 21.3.3
   requirement: 'Syntax 21-6: $swrite, $sformat ( output_var , format_string [ , list_of_arguments ] ) ; and $sformatf
     ( format_string [ , list_of_arguments ] )'
-  asserted_by: []
-  hlc_reports: 'r06: no message for $swrite(s, "x=%d", a);, $sformat(s, "x=%d", a); and s = $sformatf("x=%d", a);
-    (lines 6-8)'
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (FormattingDataToAString)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r06: no message for $swrite(s, "x=%d", a);, $sformat(s,
+    "x=%d", a); and s = $sformatf("x=%d", a); (lines 6-8)'
+  status: Supported
 - clause: 21.3.3
   requirement: '"The first argument to $swrite shall be a variable of integral, unpacked array of byte, or string
     data types"; $sformat and $sformatf need a format argument'
@@ -598,10 +604,12 @@ requirements:
   status: Supported
 - clause: 21.3.4.4
   requirement: 'Syntax 21-7: $fread ( mem , fd [ , [ start ] [ , count ] ] )'
-  asserted_by: []
-  hlc_reports: 'r20: no message for $fread(mem, fd);, $fread(mem, fd, 1);, $fread(mem, fd, 1, 2); and $fread(mem,
-    fd, , 2); (lines 6-9)'
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (FreadIntoAMemory)
+  hlc_reports: 'No message. Tests: start, start+count and omitted start. r20: no message for $fread(mem, fd);, $fread(mem,
+    fd, 1);, $fread(mem, fd, 1, 2); and $fread(mem, fd, , 2); (lines 6-9)'
+  status: Supported
 - clause: 21.3.4.4
   requirement: Syntax 21-7 gives $fread an integral variable or a memory, a descriptor, and at most a start and
     a count
@@ -708,9 +716,12 @@ requirements:
   status: Supported
 - clause: '21.4'
   requirement: The forms with a start address and with a start and a finish address
-  asserted_by: []
-  hlc_reports: 'r09: no message for $readmemh("f.mem", mem, 0, 7); (line 6)'
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (ReadmemWithAddressesIndexAndSlice)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r09: no message for $readmemh("f.mem", mem, 0, 7);
+    (line 6)'
+  status: Supported
 - clause: '21.4'
   requirement: Syntax 21-12 requires a file name and a memory, and allows at most two addresses; "The memory_name
     can be an unpacked array"
@@ -724,8 +735,12 @@ requirements:
   requirement: '"Higher order dimensions shall be specified with an index, rather than a complete or partial dimension
     range." and, for a slice, the addresses "shall fall within the bounds of the slice''s range" (interpretation:
     checked at compile time for constants)'
-  asserted_by: []
-  hlc_reports: 'r18: no message for $readmemh("f.mem", m2[0:1]); and $readmemh("f.mem", m2[1] [0:3], 0, 9); (lines
+  asserted_by:
+  - 21.4--readmemh
+  - 21--io-calls-legal
+  asserted_note: 21.4--readmemh (RangeOnAHigherDimensionIsRejected); 21--io-calls-legal (ReadmemWithAddressesIndexAndSlice)
+  hlc_reports: 'Tests expect: [SNT:PA1510] 26: Syntax error. Tests: range on a higher dimension is rejected (passes); slice-bounds
+    error not asserted. r18: no message for $readmemh("f.mem", m2[0:1]); and $readmemh("f.mem", m2[1] [0:3], 0, 9); (lines
     14, 15). Control: m2, m2[1] and m2[1][0:3] (lines 8-10) (BUG-16)'
   status: Partially supported
   findings:
@@ -738,9 +753,12 @@ requirements:
   status: Not tested
 - clause: 21.4.1
   requirement: A dynamic array or a queue is loaded without resizing; an associative array has an integral index
-  asserted_by: []
-  hlc_reports: 'r18: no message for the dynamic array dq, the queue q and int aa_i [int]; (lines 11-13)'
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (ReadmemWithAddressesIndexAndSlice)
+  hlc_reports: 'No message. Tests: dynamic array, queue and integral-index associative array accepted; loading without resizing
+    is run time. r18: no message for the dynamic array dq, the queue q and int aa_i [int]; (lines 11-13)'
+  status: Supported
 - clause: 21.4.1
   requirement: '"When loading associative arrays, indices shall be of integral types."'
   asserted_by: []
@@ -757,15 +775,20 @@ requirements:
   status: Not tested
 - clause: 21.4.3
   requirement: The tasks work with multidimensional unpacked arrays
-  asserted_by: []
-  hlc_reports: 'r18: no message for $readmemh("f.mem", m2); with logic [7:0] m2 [0:3] [0:3]; (line 8). The file
-    format is run time'
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (ReadmemWithAddressesIndexAndSlice)
+  hlc_reports: 'No message. Tests: mem3[1] of a two-dimensional unpacked array. r18: no message for $readmemh("f.mem", m2);
+    with logic [7:0] m2 [0:3] [0:3]; (line 8). The file format is run time'
+  status: Supported
 - clause: '21.5'
   requirement: 'Syntax 21-13: $writememb ( filename , memory_name [ , start_addr [ , finish_addr ] ] ) ; and $writememh'
-  asserted_by: []
-  hlc_reports: 'r10: no message for $writememb("o.mem", mem); and $writememh("o.mem", mem, 0, 7); (lines 5, 6)'
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (WritememWithAndWithoutAddresses)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r10: no message for $writememb("o.mem", mem); and $writememh("o.mem",
+    mem, 0, 7); (lines 5, 6)'
+  status: Supported
 - clause: '21.5'
   requirement: Syntax 21-13 requires a file name and a memory, and allows at most two addresses
   asserted_by: []
@@ -781,9 +804,11 @@ requirements:
   status: Not tested
 - clause: 21.5.2
   requirement: '"$writememb and $writememh can write out data corresponding to unpacked arrays of 2-state types"'
-  asserted_by: []
-  hlc_reports: Run time, out of scope
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (WritememWithAndWithoutAddresses)
+  hlc_reports: 'No message. Tests: 2-state unpacked array accepted; written data is run time.'
+  status: Supported
 - clause: 21.5.3
   requirement: Address specifiers are not written for unpacked or dynamic arrays and are written for associative
     arrays
@@ -860,10 +885,13 @@ requirements:
   status: Supported
 - clause: 21.7.1.2
   requirement: $dumpvars with a number of levels and a module or a variable
-  asserted_by: []
-  hlc_reports: 'r12: no message for $dumpvars(0, top); (line 6). r14: none for $dumpvars(0, a); (line 6); $dumpvars(0,
-    nosuch); gives [WRN:DV4830] 7:18: Cannot resolve "nosuch". and [ERR:CP3030] 7:18: "nosuch" is not declared.'
-  status: Not tested
+  asserted_by:
+  - 21--io-calls-legal
+  asserted_note: 21--io-calls-legal (DumpvarsWithLevelsAndScopes)
+  hlc_reports: 'No message. Tests: the model is as the tests expect. r12: no message for $dumpvars(0, top); (line 6). r14:
+    none for $dumpvars(0, a); (line 6); $dumpvars(0, nosuch); gives [WRN:DV4830] 7:18: Cannot resolve "nosuch". and [ERR:CP3030]
+    7:18: "nosuch" is not declared.'
+  status: Supported
 - clause: 21.7.1.2
   requirement: '"the execution of all the $dumpvars tasks shall be at the same simulation time"; which variables
     are dumped'
