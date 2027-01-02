@@ -389,15 +389,22 @@ requirements:
   requirement: '"Interpretation of protected envelopes shall not be altered based on whether the sequence of pragma
     expressions occurs in a single protect pragma directive or in a sequence of protect pragma directives."'
   asserted_by: []
-  hlc_reports: Not tried
-  status: Not tested
+  asserted_note: 'hlc/Google/chapter-22/illegal_protect_pragma, suite ProtectEnvelopesLegalTest: EnvelopeKeywordsInTheBeginDirective,
+    EnvelopeKeywordsInDirectivesOfTheirOwn, CompilesWithoutErrors'
+  hlc_reports: 'No message. Tests: same keywords in one directive vs a sequence, both compile and are modeled.'
+  status: Supported
 - clause: '34.2'
   requirement: '"The end pragma expression is said to close the envelope and shall be associated with the most recent
     begin pragma expression."'
   asserted_by: []
-  hlc_reports: 'r02: a begin (line 4) inside an open begin (line 2) gets [ERR:PP1276] 4:1: Missing or unmatched "protect" pragma begin.; chapter 22''s illegal_protect_pragma checks only that a begin left open at the end of the file
-    is an error'
-  status: Not tested
+  asserted_note: 'hlc/Google/chapter-22/illegal_protect_pragma, suite ProtectEnvelopesLegalTest: CompilesWithoutErrors,
+    EnvelopeKeywordsInTheBeginDirective, EnvelopeKeywordsInDirectivesOfTheirOwn'
+  hlc_reports: 'No message. Tests: an envelope in one file compiles without errors and is modeled. Skipped case CompilesWithoutErrors:
+    34.4: HLC pairs the protect begin and end pragmas within one file and reports the begin of the included file as unmatched,
+    though its end follows the `include. r02: a begin (line 4) inside an open begin (line 2) gets [ERR:PP1276] 4:1: Missing
+    or unmatched "protect" pragma begin.; chapter 22''s illegal_protect_pragma checks only that a begin left open at the
+    end of the file is an error'
+  status: Partially supported
 - clause: '34.2'
   requirement: '"The end_protected pragma expression is said to close the envelope and shall be associated with
     the most recent begin_protected that has not already been closed."'
